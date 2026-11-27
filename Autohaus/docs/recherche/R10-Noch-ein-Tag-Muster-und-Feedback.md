@@ -55,7 +55,7 @@ Diese Datei hält die Methodik **nicht** ein, die die Aufgabe verlangt. Das muss
 
 **Was diese Daten können:** Sie zeigen, an welchem **Schritt** Spieler aussteigen, über die gesamte Käuferschaft eines Spiels.
 
-**Was sie nicht können** – vier Einschränkungen, die jede Deutung begrenzen:
+**Was sie nicht können** – drei Einschränkungen, die jede Deutung begrenzen:
 
 - **Keine Zeitachse.** Die Daten sagen nichts über Minuten. Die Frage „warum kippt die Stimmung nach Minute 12" ist mit ihnen **nicht** beantwortbar, nur umkreisbar.
 - **Nenner ist die Käuferschaft, nicht die Spielerschaft**, und **die Erfolgsplatzierung verzerrt alles.** Wer kauft und nie startet, drückt alle Quoten; ein Spiel mit lauter Spätzielen hat niedrige Quoten, auch wenn es Spieler hervorragend hält (Stardew Valley, Civilization). Der Median misst **Erfolgsgestaltung**, nicht Bindung – deshalb sind Quervergleiche zwischen Spielen schwächer als Vergleiche **innerhalb** eines Spiels.
