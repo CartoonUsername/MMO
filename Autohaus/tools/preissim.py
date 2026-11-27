@@ -1280,7 +1280,7 @@ class Betrieb:
 
     def __init__(self, seed: str, strategie: str, stufe_id: str = "fachhaendler",
                  jahre: int = 3, region: str = "walbek", modell: dict | None = None,
-                 kanon: dict | None = None):
+                 kanon: dict | None = None, standorte: int = 1):
         self.modell = modell or lade_modell()
         self.kanon = kanon or lade_kanon_daten()
         self.seed = f"{seed}|{strategie}|{stufe_id}"
@@ -1293,7 +1293,21 @@ class Betrieb:
         self.markttage_gesamt = self.jahre * self.modell["zeit"]["markttage_je_jahr"]
         self.markt = Markt(self.seed, self.modell, self.kanon, self.markttage_gesamt + 400)
 
-        self.eigenkapital = float(self.stufe["eigenkapital_start_eur"])
+        # Das Eigenkapital der Stufe gehoert dem ganzen Betrieb; jeder Standort bekommt
+        # seinen Anteil. Die Privatentnahme des Inhabers faellt nur einmal an, nicht je Hof.
+        self.standorte = max(1, int(standorte))
+        # Ein Hof im Dorf ist kleiner als einer in der Innenstadt. Die Stufe nennt die
+        # Groesse fuer Walbek (dort wurde kalibriert); jeder andere Standort wird mit der
+        # Nachfrage seiner Region skaliert. Ohne das verhungert ein 44-Platz-Hof in
+        # Oberdorne an der Marktsaettigung, obwohl das Geschaeft als solches tragfaehig ist.
+        grund = self.modell["region"]["nachfrage_grundfaktor"]
+        self.regionsgroesse = grund.get(region, 1.0) / grund["walbek"]
+        self.plaetze = max(5, int(round(self.stufe["stellplaetze"] * self.regionsgroesse)))
+        self.buehnen = max(1, int(round(self.stufe["hebebuehnen"] * self.regionsgroesse)))
+        voll = list(self.stufe["mitarbeiter"])
+        anzahl = int(round(len(voll) * self.regionsgroesse))
+        self.mitarbeiter = voll[:max(0, min(len(voll), anzahl))]
+        self.eigenkapital = float(self.stufe["eigenkapital_start_eur"]) / self.standorte
         self.liquiditaet = self.eigenkapital
         self.kredit = 0.0
         self.bestand: list[Posten] = []
@@ -1337,12 +1351,12 @@ class Betrieb:
                       if not name.startswith("_"))
         loehne = 0.0
         lcfg = cfg["loehne_eur_je_marktmonat"]
-        for rolle in self.stufe["mitarbeiter"]:
+        for rolle in self.mitarbeiter:
             loehne += lcfg["verkaeufer_fixum"] if rolle == "verkaeufer" else lcfg.get(rolle, 3000)
         loehne *= (1.0 + lcfg["arbeitgeberaufschlag"])
         # Die Arbeit des Inhabers ist nicht gratis: seine Privatentnahme ist eine Kostenzeile
         # wie jede andere, sonst rechnet sich der Betrieb zu gut.
-        entnahme = cfg["inhaberentnahme_eur_je_marktmonat"][sid]
+        entnahme = cfg["inhaberentnahme_eur_je_marktmonat"][sid] / self.standorte
         return (betrieb + loehne + entnahme) / self.modell["zeit"]["markttage_je_marktmonat"]
 
     def service_je_markttag(self) -> float:
@@ -1352,9 +1366,8 @@ class Betrieb:
         Werkstattmeister schraubt der Inhaber selbst und schafft nur einen Teil davon.
         """
         cfg = self.modell["servicegeschaeft"]
-        personal = sum(1 for r in self.stufe["mitarbeiter"]
-                       if r in ("mechaniker", "werkstattmeister"))
-        bedient = min(self.stufe["hebebuehnen"], max(1, personal))
+        personal = sum(1 for r in self.mitarbeiter if r in ("mechaniker", "werkstattmeister"))
+        bedient = min(self.buehnen, max(1, personal))
         satz = cfg["deckungsbeitrag_je_hebebuehne_je_markttag_eur"]
         if personal == 0:
             satz *= cfg["deckungsbeitrag_ohne_werkstattpersonal_anteil"]
@@ -1390,7 +1403,9 @@ class Betrieb:
                 angebote.append(erzeuge_angebot(self.seed, self.angebotsnummer, tag, self.region,
                                                 self.modell, self.kanon, segment))
         # Die Auktionshalle in Lindhafen ist ein eigener Strom mit eigener Tiefe (R2 Abschnitt 11).
-        for _ in range(self.modell["einkauf"]["auktion_je_marktwoche_je_rang"][self.stufe["id"]]):
+        auktionen = int(round(self.modell["einkauf"]["auktion_je_marktwoche_je_rang"]
+                              [self.stufe["id"]] * self.regionsgroesse))
+        for _ in range(max(1, auktionen)):
             self.angebotsnummer += 1
             f = erzeuge_angebot(self.seed, self.angebotsnummer, tag, self.region,
                                 self.modell, self.kanon)
@@ -1434,11 +1449,11 @@ class Betrieb:
         return True
 
     def _kaufe(self, tag: Tag) -> None:
-        freie_plaetze = self.stufe["stellplaetze"] - len(self.bestand)
+        freie_plaetze = self.plaetze - len(self.bestand)
         if freie_plaetze <= 0:
             return
         s = self.strategie
-        werkstatt = "eigene_werkstatt" if self.stufe["hebebuehnen"] >= 1 else "fremd_frei"
+        werkstatt = "eigene_werkstatt" if self.buehnen >= 1 else "fremd_frei"
         gekauft = 0
         for fahrzeug in self._angebote(tag):
             if gekauft >= freie_plaetze:
@@ -1449,7 +1464,7 @@ class Betrieb:
             # Bestandsdeckel je Segment (Exploitschutz)
             gleiche = sum(1 for p in self.bestand if p.fahrzeug.segment == fahrzeug.segment)
             if gleiche > self.modell["exploitschutz"]["bestandsdeckel_gleiche_segment_region"] \
-                    * self.stufe["stellplaetze"]:
+                    * self.plaetze:
                 continue
             grenze = max_einkaufspreis(fahrzeug, tag, s["zielrohertrag"], s["aufbereitung"],
                                        None, werkstatt, s["reparieren"], self.markt, self.seed,
@@ -1797,14 +1812,19 @@ class Betrieb:
             "standtage_p90": (sorted(standtage)[int(0.9 * (len(standtage) - 1))] if standtage else 0.0),
             "anteil_ueber_90_markttage": (sum(1 for t in standtage if t > 90) / len(standtage)
                                           if standtage else 0.0),
-            "lagerumschlag_je_marktjahr": (len(self.verkaeufe) / max(1, self.stufe["stellplaetze"])
+            "lagerumschlag_je_marktjahr": (len(self.verkaeufe) / max(1, self.plaetze)
                                            / (self.markttage_gesamt / 336.0)) if self.verkaeufe else 0.0,
             "belegung": (sum(v["standtage"] for v in self.verkaeufe)
-                         / (self.stufe["stellplaetze"] * self.markttage_gesamt)
+                         / (self.plaetze * self.markttage_gesamt)
                          if self.verkaeufe else 0.0),
-            "eigenkapital_start_eur": float(self.stufe["eigenkapital_start_eur"]),
+            "plaetze": self.plaetze,
+            "eigenkapital_start_eur": (float(self.stufe["eigenkapital_start_eur"])
+                                       / self.standorte),
+            "standorte": self.standorte,
+            "region": self.region,
             "eigenkapital_ende_eur": self.eigenkapital,
-            "eigenkapital_faktor": self.eigenkapital / max(1.0, float(self.stufe["eigenkapital_start_eur"])),
+            "eigenkapital_faktor": self.eigenkapital
+            / max(1.0, float(self.stufe["eigenkapital_start_eur"]) / self.standorte),
             "jahresergebnis_eur": list(self.jahresergebnis),
             # Anlauf gegen Beharrungszustand: der Vergleich des letzten mit dem ERSTEN Jahr
             # misst vor allem, wie lange der Hof zum Fuellen braucht. Fuer die Frage nach
@@ -1829,9 +1849,19 @@ class Betrieb:
 
 def simuliere_strategie(strategie: str, seeds: list[str], jahre: int = 3,
                         stufe: str = "fachhaendler", modell: dict | None = None,
-                        kanon: dict | None = None) -> dict:
-    """Eine Strategie ueber mehrere Seeds simulieren und die Ergebnisse zusammenfassen."""
-    berichte = [Betrieb(s, strategie, stufe, jahre, "walbek", modell, kanon).laufe() for s in seeds]
+                        kanon: dict | None = None, regionen: list[str] | None = None) -> dict:
+    """Eine Strategie ueber mehrere Seeds simulieren und die Ergebnisse zusammenfassen.
+
+    Ab Stufe 5 hat ein Betrieb mehrere Standorte. Jeder Standort wird einzeln gerechnet,
+    mit der Nachfrage, den Flaechenkosten und dem Nachfrageschwerpunkt seiner Region; die
+    Geldbetraege werden addiert. Das Eigenkapital der Stufe teilt sich auf die Standorte auf.
+    """
+    modell = modell or lade_modell()
+    kanon = kanon or lade_kanon_daten()
+    daten = next(x for x in modell["fortschritt_referenz"]["stufen"] if x["id"] == stufe)
+    orte = regionen or daten.get("regionen") or ["walbek"]
+    berichte = [_fasse_standorte(s, strategie, stufe, jahre, orte, modell, kanon)
+                for s in seeds]
     def mittel(schluessel: str) -> float:
         werte = [b[schluessel] for b in berichte if isinstance(b[schluessel], (int, float))]
         return statistics.fmean(werte) if werte else 0.0
@@ -1841,6 +1871,8 @@ def simuliere_strategie(strategie: str, seeds: list[str], jahre: int = 3,
         "stufe": stufe,
         "seeds": len(seeds),
         "geschaefte": sum(b["geschaefte"] for b in berichte),
+        "standorte": berichte[0].get("standorte", 1) if berichte else 1,
+        "regionen": orte,
     }
     for schluessel in ("umsatz_eur", "handelsspanne_prozent", "rohertrag_prozent",
                        "rohertrag_je_fahrzeug_eur", "deckungsbeitrag_prozent",
@@ -1859,6 +1891,58 @@ def simuliere_strategie(strategie: str, seeds: list[str], jahre: int = 3,
         if berichte and berichte[0]["jahresergebnis_eur"] else []
     zusammen["_berichte"] = berichte
     return zusammen
+
+
+def _fasse_standorte(seed: str, strategie: str, stufe: str, jahre: int, orte: list[str],
+                     modell: dict, kanon: dict) -> dict:
+    """Mehrere Standorte eines Betriebs zu einem Bericht addieren.
+
+    Geldbetraege werden addiert, Verhaeltniszahlen aus den Summen neu gebildet und
+    Standzeiten nach der Zahl der Geschaefte gewichtet.
+    """
+    teile = [Betrieb(f"{seed}|{ort}", strategie, stufe, jahre, ort, modell, kanon,
+                     standorte=len(orte)).laufe() for ort in orte]
+    if len(teile) == 1:
+        return teile[0]
+    gesamt = dict(teile[0])
+    for schluessel in ("geschaefte", "verkaeufe_regulaer", "abgaben_grosshandel", "umsatz_eur",
+                       "einkaufsvolumen_eur", "handelsspanne_eur", "rohertrag_eur",
+                       "deckungsbeitrag_eur", "standkosten_eur", "fixkosten_eur",
+                       "service_db_eur", "zusatz_db_eur", "zinsen_eur", "ertragsteuer_eur",
+                       "ergebnis_eur", "eigenkapital_start_eur", "eigenkapital_ende_eur",
+                       "liquiditaetswarnungen", "saettigungsmeldungen"):
+        gesamt[schluessel] = sum(t[schluessel] for t in teile)
+    gewichte = [t["geschaefte"] for t in teile]
+    gewicht_summe = sum(gewichte) or 1
+    for schluessel in ("mittlere_standtage", "median_standtage", "standtage_p90",
+                       "anteil_ueber_90_markttage", "lagerumschlag_je_marktjahr", "belegung",
+                       "rohertrag_je_fahrzeug_eur", "standkosten_je_verkauf_eur"):
+        gesamt[schluessel] = sum(t[schluessel] * g for t, g in zip(teile, gewichte)) / gewicht_summe
+    u = gesamt["umsatz_eur"] or 1.0
+    gesamt["handelsspanne_prozent"] = gesamt["handelsspanne_eur"] / u
+    gesamt["rohertrag_prozent"] = gesamt["rohertrag_eur"] / u
+    gesamt["deckungsbeitrag_prozent"] = gesamt["deckungsbeitrag_eur"] / u
+    gesamt["umsatzrendite"] = gesamt["ergebnis_eur"] / u
+    gesamt["umsatzrendite_fahrzeuggeschaeft"] = (gesamt["ergebnis_eur"] - gesamt["service_db_eur"]
+                                                 - gesamt["zusatz_db_eur"]) / u
+    db = gesamt["deckungsbeitrag_eur"] + gesamt["service_db_eur"] + gesamt["zusatz_db_eur"]
+    gesamt["serviceanteil_am_db"] = ((gesamt["service_db_eur"] + gesamt["zusatz_db_eur"]) / db
+                                     if db > 0 else 0.0)
+    gesamt["eigenkapital_faktor"] = (gesamt["eigenkapital_ende_eur"]
+                                     / max(1.0, gesamt["eigenkapital_start_eur"]))
+    gesamt["jahresergebnis_eur"] = [sum(x) for x in zip(*[t["jahresergebnis_eur"] for t in teile])]
+    je = gesamt["jahresergebnis_eur"]
+    gesamt["wachstumsverhaeltnis"] = je[-1] / je[-2] if len(je) > 1 and je[-2] > 0 else 0.0
+    gesamt["anlaufverhaeltnis"] = je[-1] / je[0] if len(je) > 1 and je[0] > 0 else 0.0
+    spieltage = jahre * modell["zeit"]["spieltage_je_jahr"]
+    gesamt["tagesgewinn_eur"] = gesamt["ergebnis_eur"] / max(1.0, spieltage)
+    gesamt["wochengewinn_eur"] = gesamt["ergebnis_eur"] / max(1.0, spieltage / 7.0)
+    gesamt["verkaeufe_je_spielwoche"] = gesamt["geschaefte"] / max(1.0, spieltage / 7.0)
+    gesamt["zahlungsunfaehig_am"] = next((t["zahlungsunfaehig_am"] for t in teile
+                                          if t["zahlungsunfaehig_am"] is not None), None)
+    gesamt["standorte"] = len(teile)
+    gesamt["region"] = "+".join(orte)
+    return gesamt
 
 
 def simuliere_stufen(seeds: list[str], jahre: int = 3, strategie: str = "lehrbuch",

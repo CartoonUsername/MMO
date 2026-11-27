@@ -1355,7 +1355,7 @@
   },
   "fortschritt_referenz": {
     "_quelle": "Kanon haendlerraenge (7 Stufen). Alle Zahlen sind Ergebnisse der Simulation tools/preissim.py mit der Strategie 'lehrbuch' ueber vier Seeds und drei Spieljahre (Lauf vom 2026-11-27) und damit Platzhalter, die sich mit jeder Parameteraenderung aendern",
-    "hinweis": "Tages- und Wochengewinn sind Betriebsergebnisse nach allen Kosten und Steuern, in Spieltagen und Spielwochen gerechnet. Ein Spieltag enthaelt 7 Markttage",
+    "hinweis": "Tages- und Wochengewinn sind Betriebsergebnisse nach allen Kosten, nach der Privatentnahme des Inhabers und nach Steuern, gerechnet in Spieltagen und Spielwochen. Ein Spieltag enthaelt 7 Markttage. 'stellplaetze', 'hebebuehnen' und 'mitarbeiter' gelten JE STANDORT, 'eigenkapital_start_eur' und die Gewinne fuer den ganzen Betrieb. Ab Stufe 5 waechst der Betrieb nicht mehr am selben Hof, sondern ueber weitere Standorte: ein einzelner Hof in einer Stadt mit 182.000 Einwohnern saettigt den Markt, und der Grenzgewinn des 60. Stellplatzes ist kleiner als die Kosten des Personals, das ihn betreut. Genau das ist die eingebaute Wachstumsgrenze (Leitplanke: kein Aufkaufen-und-Monopol als Dauergewinn).",
     "stufen": [
       {
         "stufe": 1,
@@ -1369,10 +1369,14 @@
         ],
         "eigenkapital_start_eur": 18000,
         "eigenkapital_ziel_eur": 55000,
-        "tagesgewinn_eur": 0,
-        "wochengewinn_eur": 0,
-        "verkaeufe_je_spielwoche": 0,
-        "aufstieg_bei_eigenkapital_eur": 55000
+        "tagesgewinn_eur": 308,
+        "wochengewinn_eur": 2154,
+        "verkaeufe_je_spielwoche": 4.9,
+        "aufstieg_bei_eigenkapital_eur": 55000,
+        "standorte": 1,
+        "regionen": [
+          "walbek"
+        ]
       },
       {
         "stufe": 2,
@@ -1388,10 +1392,14 @@
         ],
         "eigenkapital_start_eur": 55000,
         "eigenkapital_ziel_eur": 130000,
-        "tagesgewinn_eur": 0,
-        "wochengewinn_eur": 0,
-        "verkaeufe_je_spielwoche": 0,
-        "aufstieg_bei_eigenkapital_eur": 130000
+        "tagesgewinn_eur": 908,
+        "wochengewinn_eur": 6355,
+        "verkaeufe_je_spielwoche": 10.0,
+        "aufstieg_bei_eigenkapital_eur": 130000,
+        "standorte": 1,
+        "regionen": [
+          "walbek"
+        ]
       },
       {
         "stufe": 3,
@@ -1408,15 +1416,19 @@
         ],
         "eigenkapital_start_eur": 130000,
         "eigenkapital_ziel_eur": 280000,
-        "tagesgewinn_eur": 0,
-        "wochengewinn_eur": 0,
-        "verkaeufe_je_spielwoche": 0,
-        "aufstieg_bei_eigenkapital_eur": 280000
+        "tagesgewinn_eur": 1370,
+        "wochengewinn_eur": 9587,
+        "verkaeufe_je_spielwoche": 18.2,
+        "aufstieg_bei_eigenkapital_eur": 280000,
+        "standorte": 1,
+        "regionen": [
+          "walbek"
+        ]
       },
       {
         "stufe": 4,
         "id": "vertragspartner",
-        "stellplaetze": 40,
+        "stellplaetze": 36,
         "hebebuehnen": 3,
         "mitarbeiter": [
           "aufbereiter",
@@ -1429,16 +1441,76 @@
           34000
         ],
         "eigenkapital_start_eur": 280000,
-        "eigenkapital_ziel_eur": 560000,
-        "tagesgewinn_eur": 0,
-        "wochengewinn_eur": 0,
-        "verkaeufe_je_spielwoche": 0,
-        "aufstieg_bei_eigenkapital_eur": 560000
+        "eigenkapital_ziel_eur": 640000,
+        "tagesgewinn_eur": 2309,
+        "wochengewinn_eur": 16163,
+        "verkaeufe_je_spielwoche": 29.8,
+        "aufstieg_bei_eigenkapital_eur": 640000,
+        "standorte": 1,
+        "regionen": [
+          "walbek"
+        ]
       },
       {
         "stufe": 5,
         "id": "spezialist",
-        "stellplaetze": 60,
+        "stellplaetze": 36,
+        "hebebuehnen": 3,
+        "mitarbeiter": [
+          "aufbereiter",
+          "mechaniker",
+          "mechaniker",
+          "verkaeufer"
+        ],
+        "preisband_marktwert_eur": [
+          6000,
+          50000
+        ],
+        "eigenkapital_start_eur": 640000,
+        "eigenkapital_ziel_eur": 1140000,
+        "tagesgewinn_eur": 1750,
+        "wochengewinn_eur": 12248,
+        "verkaeufe_je_spielwoche": 41.8,
+        "aufstieg_bei_eigenkapital_eur": 1140000,
+        "standorte": 2,
+        "regionen": [
+          "walbek",
+          "grauthal_mitte"
+        ]
+      },
+      {
+        "stufe": 6,
+        "id": "haus_mit_namen",
+        "stellplaetze": 40,
+        "hebebuehnen": 4,
+        "mitarbeiter": [
+          "aufbereiter",
+          "mechaniker",
+          "mechaniker",
+          "mechaniker",
+          "verkaeufer"
+        ],
+        "preisband_marktwert_eur": [
+          6000,
+          70000
+        ],
+        "eigenkapital_start_eur": 1140000,
+        "eigenkapital_ziel_eur": 1760000,
+        "tagesgewinn_eur": 2161,
+        "wochengewinn_eur": 15129,
+        "verkaeufe_je_spielwoche": 52.3,
+        "aufstieg_bei_eigenkapital_eur": 1760000,
+        "standorte": 3,
+        "regionen": [
+          "walbek",
+          "grauthal_mitte",
+          "oberdorne"
+        ]
+      },
+      {
+        "stufe": 7,
+        "id": "institution",
+        "stellplaetze": 44,
         "hebebuehnen": 4,
         "mitarbeiter": [
           "aufbereiter",
@@ -1451,71 +1523,21 @@
         ],
         "preisband_marktwert_eur": [
           6000,
-          50000
-        ],
-        "eigenkapital_start_eur": 560000,
-        "eigenkapital_ziel_eur": 950000,
-        "tagesgewinn_eur": 0,
-        "wochengewinn_eur": 0,
-        "verkaeufe_je_spielwoche": 0,
-        "aufstieg_bei_eigenkapital_eur": 950000
-      },
-      {
-        "stufe": 6,
-        "id": "haus_mit_namen",
-        "stellplaetze": 78,
-        "hebebuehnen": 5,
-        "mitarbeiter": [
-          "aufbereiter",
-          "aufbereiter",
-          "mechaniker",
-          "mechaniker",
-          "mechaniker",
-          "mechaniker",
-          "verkaeufer",
-          "verkaeufer",
-          "werkstattmeister",
-          "buchhaltung"
-        ],
-        "preisband_marktwert_eur": [
-          6000,
           70000
         ],
-        "eigenkapital_start_eur": 950000,
-        "eigenkapital_ziel_eur": 1600000,
-        "tagesgewinn_eur": 0,
-        "wochengewinn_eur": 0,
-        "verkaeufe_je_spielwoche": 0,
-        "aufstieg_bei_eigenkapital_eur": 1600000
-      },
-      {
-        "stufe": 7,
-        "id": "institution",
-        "stellplaetze": 85,
-        "hebebuehnen": 6,
-        "mitarbeiter": [
-          "aufbereiter",
-          "aufbereiter",
-          "mechaniker",
-          "mechaniker",
-          "mechaniker",
-          "mechaniker",
-          "mechaniker",
-          "verkaeufer",
-          "einkaeufer",
-          "werkstattmeister",
-          "buchhaltung"
-        ],
-        "preisband_marktwert_eur": [
-          6000,
-          70000
-        ],
-        "eigenkapital_start_eur": 1600000,
-        "eigenkapital_ziel_eur": 2600000,
-        "tagesgewinn_eur": 0,
-        "wochengewinn_eur": 0,
-        "verkaeufe_je_spielwoche": 0,
-        "aufstieg_bei_eigenkapital_eur": null
+        "eigenkapital_start_eur": 1760000,
+        "eigenkapital_ziel_eur": null,
+        "tagesgewinn_eur": 1792,
+        "wochengewinn_eur": 12541,
+        "verkaeufe_je_spielwoche": 57.6,
+        "aufstieg_bei_eigenkapital_eur": null,
+        "standorte": 4,
+        "regionen": [
+          "walbek",
+          "grauthal_mitte",
+          "oberdorne",
+          "seegrund"
+        ]
       }
     ]
   },
@@ -1538,13 +1560,13 @@
       "quartalsziel": 0.4
     },
     "quest_harte_obergrenze_eur_je_stufe": {
-      "hinterhof": 0,
-      "kleinhaendler": 0,
-      "fachhaendler": 0,
-      "vertragspartner": 0,
-      "spezialist": 0,
-      "haus_mit_namen": 0,
-      "institution": 0
+      "hinterhof": 750,
+      "kleinhaendler": 2200,
+      "fachhaendler": 3350,
+      "vertragspartner": 5650,
+      "spezialist": 4300,
+      "haus_mit_namen": 5300,
+      "institution": 4400
     },
     "sachbelohnung_statt_geld_bevorzugt": true,
     "hinweis": "Die harten Obergrenzen je Stufe werden aus fortschritt_referenz.wochengewinn_eur mal quest_anteil_am_wochengewinn.nebenquest_gross berechnet und von tools/preissim.py eingetragen"

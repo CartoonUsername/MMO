@@ -26,6 +26,14 @@
     }
   ],
 
+  "statistik_einheiten": [
+    {
+      "id": "minuten",
+      "bedeutung": "Minuten des Spieltags-Zeitbudgets (Pruefzeit, Wegzeit, Gespraechszeit)",
+      "_begruendung": "Der Kanon kennt tage und monate, aber keine Minuten. K9 rechnet Pruefzeit in Minuten des Tagesbudgets (Pruefschritte dauern 3 bis 150 Minuten), weil Markttage dafuer zu grob sind. Ohne diese Einheit muesste die Statistik 'pruefzeit_gesamt' als 'stueck' gefuehrt werden - das waere falsch beschriftet."
+    }
+  ],
+
   "ereignisse": [
     {
       "id": "warnzeichen_im_inserat_erkannt",
@@ -68,6 +76,12 @@
       "bereich": "betrug_recht",
       "beschreibung": "Ein Mangel zeigt sich erst nach dem Kauf; sein Vorzeichen war vorher sichtbar, der Mangel selbst nicht.",
       "parameter": {"fahrzeug": "id", "bauteil": "id", "mangel": "aufzaehlung", "vorzeichen": "aufzaehlung", "vorzeichen_erkannt": "wahrheitswert", "tage_nach_kauf": "dauer_tage", "kosten_eur": "betrag_eur"}
+    },
+    {
+      "id": "besichtigung_abgeschlossen",
+      "bereich": "einkauf",
+      "beschreibung": "Eine Besichtigung ist beendet; das Spiel loest auf, welche Hinweise sichtbar waren und welche der Spieler gefunden hat.",
+      "parameter": {"fahrzeug": "id", "pruefschritte": "liste", "hinweise_gefunden": "ganzzahl", "hinweise_sichtbar": "ganzzahl", "hinweisquote_prozent": "prozent", "dauer_minuten": "ganzzahl", "kosten_eur": "betrag_eur"}
     },
     {
       "id": "pruefcheckliste_vervollstaendigt",
@@ -116,7 +130,7 @@
       "aus_ereignissen": ["papiere_geprueft"]
     },
     {
-      "id": "widerspruechein_papieren_gefunden",
+      "id": "widersprueche_in_papieren_gefunden",
       "beschreibung": "Summe der in Papieren gefundenen Widersprueche.",
       "bereich": "einkauf",
       "einheit": "stueck",
@@ -154,7 +168,8 @@
       "bereich": "einkauf",
       "einheit": "prozent",
       "art": "maximum",
-      "aus_ereignissen": ["besichtigungen_hinweisquote_ereignisplatzhalter"]
+      "aus_ereignissen": ["besichtigung_abgeschlossen"],
+      "bezug": "hinweisquote_prozent"
     },
     {
       "id": "serie_besichtigungen_ohne_uebersehenen_hinweis",
@@ -162,7 +177,7 @@
       "bereich": "einkauf",
       "einheit": "stueck",
       "art": "serie",
-      "aus_ereignissen": ["besichtigung_vereinbart", "hinweis_uebersehen"]
+      "aus_ereignissen": ["besichtigung_abgeschlossen", "hinweis_uebersehen"]
     },
     {
       "id": "pruefroutinen_angewendet",
@@ -176,9 +191,9 @@
       "id": "pruefzeit_gesamt",
       "beschreibung": "Summe der fuer Pruefungen aufgewendeten Minuten.",
       "bereich": "einkauf",
-      "einheit": "stueck",
+      "einheit": "minuten",
       "art": "summe",
-      "aus_ereignissen": ["sichtpruefung_durchgefuehrt", "technikpruefung_durchgefuehrt", "vollcheck_durchgefuehrt", "papiere_geprueft", "pruefroutine_angewendet"],
+      "aus_ereignissen": ["sichtpruefung_durchgefuehrt", "technikpruefung_durchgefuehrt", "vollcheck_durchgefuehrt", "papiere_geprueft", "pruefroutine_angewendet", "besichtigung_abgeschlossen"],
       "bezug": "dauer_minuten"
     },
     {
