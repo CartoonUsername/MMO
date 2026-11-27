@@ -84,16 +84,9 @@ Gelesen wird so: **„höchster"** ist der am häufigsten freigeschaltete Erfolg
 | Balatro | 2379780 | 20 Feb 2024 | 31 | 89,7 % | 84,3 % | 94 % | **22,4 %** | 5 (16 %) |
 | Potion Craft: Alchemist Simulator | 1210320 | 13 Dec 2022 | 29 | 74,7 % | 66,8 % | 89 % | **21,6 %** | 0 (0 %) |
 | Car Mechanic Simulator 2021 | 1190000 | 11 Aug 2021 | 46 | 74,3 % | 66,3 % | 89 % | **20,9 %** | 8 (17 %) |
-| Transport Fever 2 | 1066780 | 11 Dec 2019 | 61 | 64,0 % | 58,1 % | 91 % | **20,3 %** | 12 (20 %) |
 | PlateUp! | 1599600 | 4 Aug 2022 | 26 | 80,8 % | 69,6 % | 86 % | **19,0 %** | 2 (8 %) |
 | Stardew Valley | 413150 | 26 Feb 2016 | 49 | 62,6 % | 57,6 % | 92 % | **16,4 %** | 12 (24 %) |
-| Factorio | 427520 | 14 Aug 2020 | 88 | 64,4 % | 61,6 % | 96 % | **15,0 %** | 9 (10 %) |
 | Supermarket Simulator | 2670630 | 19 Jun 2025 | 15 | 91,5 % | 87,9 % | 96 % | **14,0 %** | 4 (27 %) |
-| Startup Company | 606800 | 10 Apr 2020 | 29 | 93,5 % | 85,5 % | 91 % | **13,9 %** | 6 (21 %) |
-| Travellers Rest | 1139980 | 28 Jul 2020 | 55 | 53,1 % | 50,7 % | 95 % | **13,0 %** | 14 (25 %) |
-| Two Point Campus | 1649080 | 9 Aug 2022 | 48 | 73,5 % | 71,1 % | 97 % | **9,4 %** | 19 (40 %) |
-| Shop Titans | 1258080 | 5 May 2020 | 94 | 60,2 % | 59,7 % | 99 % | **9,0 %** | 29 (31 %) |
-| Mini Metro | 287980 | 6 Nov 2015 | 73 | 77,3 % | 54,3 % | 70 % | **7,3 %** | 29 (40 %) |
 | Frostpunk 2 | 1601580 | 20 Sep 2024 | 79 | 76,1 % | 55,6 % | 73 % | **7,2 %** | 34 (43 %) |
 | Sid Meier's Civilization V | 8930 | 23 Sep 2010 | 286 | 88,5 % | 84,3 % | 95 % | **4,1 %** | 153 (53 %) |
 | Oxygen Not Included | 457140 | 30 Jul 2019 | 51 | 70,7 % | 51,8 % | 73 % | **3,4 %** | 29 (57 %) |
@@ -105,7 +98,7 @@ Gelesen wird so: **„höchster"** ist der am häufigsten freigeschaltete Erfolg
 | Valheim *(Artefakt)* | 892970 | 9 Sep 2026 | 53 | 20,5 % | 16,3 % | 80 % | **1,0 %** | 42 (79 %) |
 | Software Inc. *(Artefakt)* | 362620 | 1 May 2015 | 15 | 7,8 % | 2,3 % | 29 % | **0,4 %** | 14 (93 %) |
 
-*(Auszug: 32 der 41 gemessenen Spiele. Weggelassen, weil außerhalb des Genres oder ohne eigenen Aussagewert, jeweils mit Median: Moonlighter 2 44,2 %, Graveyard Keeper 2 35,2 %, Punch Club 31,3 %, Gunfire Reborn 30,2 %, Hollow Knight 25,0 %, Spiritfarer 20,4 %, Palworld 15,8 %, My Time at Portia 9,6 %, Tunguska 5,7 % – letzteres ein Fehlgriff meiner Appid-Schätzung. Vollständige Rohdaten im Arbeitsordner.)*
+*(Auszug: 25 der 41 gemessenen Spiele. Weggelassen, weil außerhalb des Genres oder ohne eigenen Aussagewert, jeweils mit Median: Moonlighter 2 44,2 %, Graveyard Keeper 2 35,2 %, Punch Club 31,3 %, Gunfire Reborn 30,2 %, Game Dev Tycoon 27,7 %, Hollow Knight 25,0 %, Spiritfarer 20,4 %, Transport Fever 2 20,3 %, Palworld 15,8 %, Factorio 15,0 %, Startup Company 13,9 %, Travellers Rest 13,0 %, My Time at Portia 9,6 %, Two Point Campus 9,4 %, Shop Titans 9,0 %, Tunguska 5,7 % – letzteres ein Fehlgriff meiner Appid-Schätzung. Vollständige Rohdaten im Arbeitsordner.)*
 
 **Kennzahlen des Feldes:** Median der Medianquoten **16,4 %**, Spanne 0,4 bis 54,6 %. Haltequote vom ersten zum zweiten Erfolg: Median **93 %**, Spanne 29 bis 100 %.
 
