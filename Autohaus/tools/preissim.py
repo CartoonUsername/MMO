@@ -585,6 +585,35 @@ def maengelabzug(fahrzeug: Fahrzeug, modell: dict | None = None, kanon: dict | N
     return {"summe_eur": summe, "posten": posten}
 
 
+def hu_erwartungskosten(fahrzeug: Fahrzeug, modell: dict | None = None,
+                        kanon: dict | None = None) -> dict:
+    """Erwartete Kosten, ein Fahrzeug ohne gueltige HU durch die Hauptuntersuchung zu bringen.
+
+    Belegt sind die Gebuehr (rund 163 EUR), die Nachpruefung (rund 20 EUR) und die
+    Durchfallquote von rund 20 Prozent (R2 Abschnitt 6, Quelle 28 bis 33). Die Staffelung
+    der Quote nach Zustandsstufe ist Schaetzung. Wer durchfaellt, muss nachbessern: als
+    Erwartungswert wird die Instandsetzung der teuersten noch mangelhaften Baugruppe
+    angesetzt, mindestens aber ein Pauschalbetrag fuer Kleinkram (Bremsen, Licht, Reifen).
+    """
+    modell = modell or lade_modell()
+    kanon = kanon or lade_kanon_daten()
+    cfg = modell["hu"]
+    # Die HU prueft Technik, nicht Optik: ein stumpfer Lack faellt nicht durch, eine
+    # verschlissene Bremse schon. Darum zaehlt hier die schlechteste TECHNISCHE Baugruppe.
+    technikstufe = max([fahrzeug.zustand.get(b, 2) for b in modell["zustand"]["technikbauteile"]])
+    quote = cfg["durchfallquote_nach_zustandsstufe"][str(technikstufe)]
+    teuerste = 0.0
+    for bauteil in modell["zustand"]["technikbauteile"]:
+        if fahrzeug.zustand.get(bauteil, 2) > 2:
+            teuerste = max(teuerste, reparaturkosten(fahrzeug, bauteil, "standard", "eigene_werkstatt",
+                                                     None, modell, kanon)["gesamt_eur"])
+    nachbesserung = max(cfg["nachbesserung_pauschal_eur"], teuerste)
+    erwartet = quote * (nachbesserung + cfg["nachpruefung_eur"])
+    return {"gebuehr_eur": cfg["kosten_eur"], "durchfallquote": quote,
+            "nachbesserung_erwartet_eur": erwartet,
+            "gesamt_eur": cfg["kosten_eur"] + erwartet}
+
+
 def aufbereitungswirkung(fahrzeug: Fahrzeug, umfang: str = "standard",
                          modell: dict | None = None, kanon: dict | None = None) -> dict:
     """Kanon-Schnittstelle aufbereitungswirkung(fahrzeug, umfang). Technik bleibt unberuehrt."""
@@ -825,7 +854,8 @@ def standzeit_prognose(fahrzeug: Fahrzeug, preis_eur: float, tag: Tag, **kw) -> 
 
 def standkosten(markttage: float, fahrzeug: Fahrzeug, tag: Tag | None = None,
                 markt: Markt | None = None, seed: str = "autohaus", modell: dict | None = None,
-                kanon: dict | None = None, wert_eur: float | None = None) -> dict:
+                kanon: dict | None = None, wert_eur: float | None = None,
+                flaechenfaktor: float = 1.0) -> dict:
     """Kanon-Schnittstelle standkosten(markttage, fahrzeug).
 
     Satz = Stellplatzkosten(Region) + Pflege und Standschaeden
@@ -838,7 +868,8 @@ def standkosten(markttage: float, fahrzeug: Fahrzeug, tag: Tag | None = None,
     tag = tag or tag_aus_spieltag(1)
     if wert_eur is None:
         wert_eur = marktwert(fahrzeug, tag, markt, seed, modell, kanon)["marktwert_eur"]
-    stellplatz = modell["region"]["stellplatzkosten_eur_je_markttag"].get(fahrzeug.region, 9.0)
+    stellplatz = (modell["region"]["stellplatzkosten_eur_je_markttag"].get(fahrzeug.region, 9.0)
+                  * flaechenfaktor)
     pflege = cfg["pflege_und_standschaeden_eur_je_markttag"]
     alter = fahrzeug.alter_jahre
     acfg = modell["alterskurve"]
@@ -923,7 +954,8 @@ def max_einkaufspreis(fahrzeug: Fahrzeug, tag: Tag, zielrohertrag_prozent: float
                       aufbereitung: str = "standard", ziel_standzeit_markttage: int | None = None,
                       werkstatt: str = "eigene_werkstatt", reparieren: bool = True,
                       markt: Markt | None = None, seed: str = "autohaus",
-                      modell: dict | None = None, kanon: dict | None = None) -> dict:
+                      modell: dict | None = None, kanon: dict | None = None,
+                      pruefstufe: str = "sichtpruefung", flaechenfaktor: float = 1.0) -> dict:
     """Kanon-Schnittstelle max_einkaufspreis(fahrzeug, zielrohertrag_prozent).
 
     Top-down-Rechnung der Branche. Mit Differenzbesteuerung gilt exakt:
@@ -952,14 +984,18 @@ def max_einkaufspreis(fahrzeug: Fahrzeug, tag: Tag, zielrohertrag_prozent: float
     bewertung = marktwert(nach, tag, markt, seed, modell, kanon)
     v = bewertung["marktwert_eur"]
     ziel = ziel_standzeit_markttage or modell["verkaufswahrscheinlichkeit"]["zielstandzeit_markttage"]
-    satz = standkosten(1, nach, tag, markt, seed, modell, kanon, wert_eur=v)["satz_eur_je_markttag"]
+    satz = standkosten(1, nach, tag, markt, seed, modell, kanon, wert_eur=v,
+                       flaechenfaktor=flaechenfaktor)["satz_eur_je_markttag"]
     standtage = ziel + reparatur_markttage + aufbereitung_markttage
     standkosten_eur = satz * standtage
     gewaehr = gewaehrleistungsrisiko(nach, v, True, modell)["ruecklage_eur"]
     nk = modell["nebenkosten"]
+    pruefkosten_eur = modell["einkauf"]["pruefstufen"][pruefstufe]["kosten_eur"]
+    hu_eur = hu_erwartungskosten(nach, modell, kanon)["gesamt_eur"] if not fahrzeug.hu_gueltig \
+        else 0.0
     nebenkosten_eur = (nk["transport_selbst_eur"]
                        + nk["inseratsgebuehr_eur_je_marktmonat"]["onlineboerse"] * standtage / 28.0
-                       + (modell["hu"]["kosten_eur"] if not fahrzeug.hu_gueltig else 0.0))
+                       + pruefkosten_eur + hu_eur)
     if fahrzeug.einkaufsquelle == "haendlerauktion":
         nebenkosten_eur += nk["auktion_kommission_fix_eur"]
 
@@ -980,6 +1016,7 @@ def max_einkaufspreis(fahrzeug: Fahrzeug, tag: Tag, zielrohertrag_prozent: float
         "standtage_erwartet": standtage,
         "gewaehrleistungsruecklage_eur": gewaehr,
         "nebenkosten_eur": nebenkosten_eur,
+        "pruefkosten_eur": pruefkosten_eur,
         "zielrohertrag_eur": ziel_eur,
         "zielrohertrag_prozent": ziel_eur / v if v > 0 else 0.0,
         "steuerhebel": steuerhebel,
@@ -1134,6 +1171,8 @@ def erzeuge_angebot(seed: str, nummer: int, tag: Tag, region: str, modell: dict,
 
 STRATEGIEN: dict[str, dict] = {
     "lehrbuch": {
+        "reserve_marktmonate": 1.5,
+        "pruefstufe": "vollcheck",
         "beschreibung": "Top-down-Disziplin: kauft nur unter der eigenen Einkaufsgrenze, bereitet auf, "
                         "repariert was sich rechnet, inseriert zum Vorschlagspreis",
         "zielrohertrag": None, "aufbereitung": "standard", "reparieren": True,
@@ -1143,22 +1182,28 @@ STRATEGIEN: dict[str, dict] = {
         "kredit": 0.5, "sicherheitsabstand": 0.0,
     },
     "billigkauf_flipper": {
+        "reserve_marktmonate": 1.0,
+        "pruefstufe": "sichtpruefung",
         "beschreibung": "Nur billige Fahrzeuge, keine Reparatur, kleinste Aufbereitung, hohe Stueckzahl",
         "zielrohertrag": None, "aufbereitung": "basis", "reparieren": False,
         "preisaufschlag": 0.01, "kanaele": ["hof", "onlineboerse"], "fotos": 6,
         "offenlegen": False, "senkung_je_schwelle": 0.05, "grosshandel_ab": 90,
-        "wertfilter": (0, 6500), "zustandsfilter": None, "altersfilter": None, "quellenfilter": None,
+        "wertfilter": (0, 9000), "zustandsfilter": None, "altersfilter": None, "quellenfilter": None,
         "kredit": 0.4, "sicherheitsabstand": 0.0,
     },
     "qualitaetsfokus": {
+        "reserve_marktmonate": 2.0,
+        "pruefstufe": "gutachten",
         "beschreibung": "Nur junge, gut erhaltene Fahrzeuge, Premium-Aufbereitung, hoher Preis, Geduld",
         "zielrohertrag": None, "aufbereitung": "premium", "reparieren": True,
         "preisaufschlag": 0.05, "kanaele": ["hof", "onlineboerse"], "fotos": 16,
         "offenlegen": True, "senkung_je_schwelle": 0.03, "grosshandel_ab": 140,
-        "wertfilter": (9000, 10 ** 9), "zustandsfilter": 2, "altersfilter": (0, 7),
+        "wertfilter": (9000, 10 ** 9), "zustandsfilter": 3, "altersfilter": (0, 10),
         "quellenfilter": None, "kredit": 0.6, "sicherheitsabstand": 0.0,
     },
     "reparatur_flip": {
+        "reserve_marktmonate": 1.5,
+        "pruefstufe": "technikpruefung",
         "beschreibung": "Kauft absichtlich Fahrzeuge mit Technikmaengeln und setzt sie instand",
         "zielrohertrag": None, "aufbereitung": "standard", "reparieren": True,
         "preisaufschlag": 0.0, "kanaele": ["hof", "onlineboerse"], "fotos": 12,
@@ -1167,6 +1212,8 @@ STRATEGIEN: dict[str, dict] = {
         "braucht_mangel": True, "kredit": 0.55, "sicherheitsabstand": 0.0,
     },
     "preisdruecker": {
+        "reserve_marktmonate": 1.0,
+        "pruefstufe": "probefahrt",
         "beschreibung": "Inseriert deutlich unter dem Inseratsniveau fuer kurze Standzeiten",
         "zielrohertrag": None, "aufbereitung": "basis", "reparieren": False,
         "preisaufschlag": -0.08, "kanaele": ["hof", "onlineboerse"], "fotos": 10,
@@ -1175,6 +1222,8 @@ STRATEGIEN: dict[str, dict] = {
         "kredit": 0.5, "sicherheitsabstand": 0.08,
     },
     "inserat_spam": {
+        "reserve_marktmonate": 1.0,
+        "pruefstufe": "sichtpruefung",
         "beschreibung": "Alle Kanaele, viele Fotos, hoher Preis - testet die Inseratsgebuehren",
         "zielrohertrag": None, "aufbereitung": "basis", "reparieren": False,
         "preisaufschlag": 0.12, "kanaele": ["hof", "onlineboerse", "anzeigenblatt", "stammkunde"],
@@ -1183,6 +1232,8 @@ STRATEGIEN: dict[str, dict] = {
         "kredit": 0.6, "sicherheitsabstand": 0.0,
     },
     "auktions_arbitrage": {
+        "reserve_marktmonate": 1.2,
+        "pruefstufe": "probefahrt",
         "beschreibung": "Kauft nur auf Haendlerauktionen und verkauft schnell weiter",
         "zielrohertrag": None, "aufbereitung": "standard", "reparieren": True,
         "preisaufschlag": -0.03, "kanaele": ["hof", "onlineboerse"], "fotos": 12,
@@ -1192,6 +1243,8 @@ STRATEGIEN: dict[str, dict] = {
         "kredit": 0.6, "sicherheitsabstand": 0.0,
     },
     "kredithebel": {
+        "reserve_marktmonate": 0.15,
+        "pruefstufe": "technikpruefung",
         "beschreibung": "Reizt die Kreditlinie aus und haelt den Hof dauerhaft voll",
         "zielrohertrag": None, "aufbereitung": "standard", "reparieren": True,
         "preisaufschlag": 0.0, "kanaele": ["hof", "onlineboerse"], "fotos": 12,
@@ -1287,7 +1340,25 @@ class Betrieb:
         for rolle in self.stufe["mitarbeiter"]:
             loehne += lcfg["verkaeufer_fixum"] if rolle == "verkaeufer" else lcfg.get(rolle, 3000)
         loehne *= (1.0 + lcfg["arbeitgeberaufschlag"])
-        return (betrieb + loehne) / self.modell["zeit"]["markttage_je_marktmonat"]
+        # Die Arbeit des Inhabers ist nicht gratis: seine Privatentnahme ist eine Kostenzeile
+        # wie jede andere, sonst rechnet sich der Betrieb zu gut.
+        entnahme = cfg["inhaberentnahme_eur_je_marktmonat"][sid]
+        return (betrieb + loehne + entnahme) / self.modell["zeit"]["markttage_je_marktmonat"]
+
+    def service_je_markttag(self) -> float:
+        """Deckungsbeitrag der Werkstatt je Markttag.
+
+        Eine Hebebuehne verdient nur, wenn jemand an ihr arbeitet. Ohne Mechaniker oder
+        Werkstattmeister schraubt der Inhaber selbst und schafft nur einen Teil davon.
+        """
+        cfg = self.modell["servicegeschaeft"]
+        personal = sum(1 for r in self.stufe["mitarbeiter"]
+                       if r in ("mechaniker", "werkstattmeister"))
+        bedient = min(self.stufe["hebebuehnen"], max(1, personal))
+        satz = cfg["deckungsbeitrag_je_hebebuehne_je_markttag_eur"]
+        if personal == 0:
+            satz *= cfg["deckungsbeitrag_ohne_werkstattpersonal_anteil"]
+        return satz * bedient
 
     def kreditlinie(self) -> float:
         cfg = self.modell["finanzierung"]
@@ -1296,23 +1367,35 @@ class Betrieb:
                 + cfg["kreditlinie_anteil_eigenkapital"] * max(0.0, self.eigenkapital)) \
             * self.strategie["kredit"]
 
+    def flaechenfaktor(self) -> float:
+        return self.modell["region"]["stellplatzkosten_rangfaktor"][self.stufe["id"]]
+
     def _satz(self, posten: Posten, tag: Tag) -> float:
         return standkosten(1, posten.fahrzeug, tag, self.markt, self.seed, self.modell,
-                           self.kanon, wert_eur=posten.marktwert_bei_einkauf_eur)["satz_eur_je_markttag"]
+                           self.kanon, wert_eur=posten.marktwert_bei_einkauf_eur,
+                           flaechenfaktor=self.flaechenfaktor())["satz_eur_je_markttag"]
 
     # -- Einkauf ----------------------------------------------------------
     def _angebote(self, tag: Tag) -> list[Fahrzeug]:
         cfg = self.modell["einkauf"]["angebote_je_marktwoche_je_segment"]
-        rang_bonus = 1.0 + cfg["haendlerrang_bonus"] * (self.stufe["stufe"] - 1)
+        anteil = min(cfg["deckel_anteil_von_markttiefe"],
+                     cfg["anteil_von_markttiefe_je_rang"][self.stufe["id"]])
         angebote: list[Fahrzeug] = []
         for segment, tiefe in self.modell["nachfrage"]["markttiefe_je_marktmonat"].items():
             if segment.startswith("_"):
                 continue
-            anzahl = max(cfg["mindestens"], int(round(tiefe / 4.0 * cfg["anteil_von_markttiefe"] * rang_bonus)))
+            anzahl = max(cfg["mindestens"], int(round(tiefe / 4.0 * anteil)))
             for _ in range(anzahl):
                 self.angebotsnummer += 1
                 angebote.append(erzeuge_angebot(self.seed, self.angebotsnummer, tag, self.region,
                                                 self.modell, self.kanon, segment))
+        # Die Auktionshalle in Lindhafen ist ein eigener Strom mit eigener Tiefe (R2 Abschnitt 11).
+        for _ in range(self.modell["einkauf"]["auktion_je_marktwoche_je_rang"][self.stufe["id"]]):
+            self.angebotsnummer += 1
+            f = erzeuge_angebot(self.seed, self.angebotsnummer, tag, self.region,
+                                self.modell, self.kanon)
+            f.einkaufsquelle = "haendlerauktion"
+            angebote.append(f)
         return angebote
 
     def _einkaufspreis(self, fahrzeug: Fahrzeug, marktwert_eur: float, tag: Tag) -> float:
@@ -1370,18 +1453,62 @@ class Betrieb:
                 continue
             grenze = max_einkaufspreis(fahrzeug, tag, s["zielrohertrag"], s["aufbereitung"],
                                        None, werkstatt, s["reparieren"], self.markt, self.seed,
-                                       self.modell, self.kanon)
+                                       self.modell, self.kanon, s["pruefstufe"],
+                                       self.flaechenfaktor())
             preis = self._einkaufspreis(fahrzeug, roh["marktwert_eur"], tag)
-            schwelle = grenze["max_einkaufspreis_eur"] * (1.0 - s["sicherheitsabstand"])
+            # Der Haendler kennt den Marktwert nicht genau. Er entscheidet mit seiner
+            # Schaetzung, bezahlt aber den echten Preis und verkauft zum echten Wert.
+            fehler = self._schaetzfehler(fahrzeug)
+            schwelle = (grenze["max_einkaufspreis_eur"] + fehler * roh["marktwert_eur"]) \
+                * (1.0 - s["sicherheitsabstand"])
             if preis > schwelle or preis <= 0:
                 continue
-            verfuegbar = self.liquiditaet + (self.kreditlinie() - self.kredit)
+            if self._schon_weg(fahrzeug, preis, schwelle, roh["marktwert_eur"]):
+                continue
+            # Liquiditaetsreserve: ein disziplinierter Haendler kauft nicht bis zum letzten
+            # Euro der Kreditlinie. Ohne diese Reserve stand der Hof immer voll und die Linie
+            # immer am Anschlag - jede Kostenspitze fuehrte zur Zahlungsunfaehigkeit
+            # (Fehler im ersten Entwurf). Die Reserve ist der Risikohebel der Strategien.
+            verfuegbar = self.liquiditaet + (self.kreditlinie() - self.kredit) - self._reserve()
             gesamtaufwand = preis + grenze["reparatur_eur"] + grenze["aufbereitung_eur"] \
                 + grenze["nebenkosten_eur"]
-            if gesamtaufwand > verfuegbar * 0.9:
+            if gesamtaufwand > verfuegbar:
                 continue
             self._buche_kauf(fahrzeug, preis, grenze, tag, werkstatt)
             gekauft += 1
+
+    def _schon_weg(self, fahrzeug: Fahrzeug, preis: float, schwelle: float,
+                   marktwert_eur: float) -> bool:
+        """Hat ein Mitbewerber das Angebot zuerst gehabt?
+
+        Je weiter ein Angebot unter dem eigenen Grenzpreis liegt, desto wahrscheinlicher war
+        ein anderer Haendler schneller. Ohne diesen Griff der Konkurrenz kauft ein
+        disziplinierter Spieler nur noch das beste Zehntel des Marktes.
+        """
+        cfg = self.modell["wettbewerb"]
+        if marktwert_eur <= 0:
+            return False
+        vorteil = max(0.0, (schwelle - preis) / marktwert_eur)
+        p_weg = min(cfg["abgriff_deckel"],
+                    cfg["abgriff_je_prozentpunkt_unter_grenze"] * vorteil * 100.0)
+        p_weg *= max(0.0, 1.0 - cfg["vorsprung_je_rang"] * (self.stufe["stufe"] - 1))
+        return _gleichverteilt(self.seed, "wettbewerb", self.angebotsnummer) < p_weg
+
+    def _reserve(self) -> float:
+        """Liquiditaet, die der Betrieb nicht in Fahrzeuge steckt, in Marktmonaten Fixkosten."""
+        return (self.fixkosten_je_markttag() * self.modell["zeit"]["markttage_je_marktmonat"]
+                * self.strategie["reserve_marktmonate"])
+
+    def _schaetzfehler(self, fahrzeug: Fahrzeug) -> float:
+        """Schaetzfehler auf den Marktwert, abhaengig von der gewaehlten Pruefstufe.
+
+        Dreieckverteilt um 0: der typische Fehler ist klein, der belegte Hoechstwert
+        (25 Prozent ohne Pruefung, R2 Abschnitt 20.2) wird nur selten erreicht. Die
+        Pruefstufe ist damit der wichtigste Meisterschaftshebel im Einkauf.
+        """
+        spanne = self.modell["einkauf"]["schaetzfehler_ohne_pruefung"][self.strategie["pruefstufe"]]
+        u = _gleichverteilt(self.seed, "schaetzfehler", self.angebotsnummer)
+        return _dreieck(u, -spanne, 0.0, spanne)
 
     def _buche_kauf(self, fahrzeug: Fahrzeug, preis: float, grenze: dict, tag: Tag,
                     werkstatt: str) -> None:
@@ -1410,7 +1537,14 @@ class Betrieb:
         self.reparatur_gesamt += grenze["reparatur_eur"]
         self.aufbereitung_gesamt += grenze["aufbereitung_eur"]
         self.nebenkosten_gesamt += nebenkosten
-        self._ergebnis_jahr -= grenze["reparatur_eur"] + grenze["aufbereitung_eur"] + nebenkosten
+        # Reparatur, Aufbereitung und Nebenkosten mindern das Jahres- UND das Quartalsergebnis.
+        # Im ersten Entwurf fehlte die Quartalszeile: die Ertragsteuer wurde dann auf einen
+        # Gewinn erhoben, den es nicht gab (beim Spezialisten 113.638 statt 24.770 EUR je
+        # Marktjahr). Die Umsatzsteuer der Differenzbesteuerung bleibt davon unberuehrt -
+        # dort mindern Reparaturen die Bemessungsgrundlage wirklich nicht (Paragraf 25a UStG).
+        aufwand = grenze["reparatur_eur"] + grenze["aufbereitung_eur"] + nebenkosten
+        self._ergebnis_jahr -= aufwand
+        self._ergebnis_quartal -= aufwand
         posten.satz = self._satz(posten, tag)
         self._tagesburn += posten.satz
         self.markt.melde_kauf(nach.segment, tag.markttag)
@@ -1513,8 +1647,7 @@ class Betrieb:
     # -- Lauf -------------------------------------------------------------
     def laufe(self) -> dict:
         fix_je_tag = self.fixkosten_je_markttag()
-        service_je_tag = self.modell["servicegeschaeft"]["deckungsbeitrag_je_hebebuehne_je_markttag_eur"] \
-            * self.stufe["hebebuehnen"]
+        service_je_tag = self.service_je_markttag()
         schwellen = self.modell["verkaufswahrscheinlichkeit"]["standtagsschwellen_markttage"]
         faktor = self.modell["zeit"]["marktzeit_faktor"]
         je_marktmonat = self.modell["zeit"]["markttage_je_marktmonat"]
@@ -1553,14 +1686,22 @@ class Betrieb:
                     self._senke_preis(posten, tag)
                 if markttag >= posten.verkaufstag:
                     self._verkaufe(posten, tag)
-            # Liquiditaet
+            # Liquiditaet: Kreditlinie ziehen, wenn das Konto leer ist ...
+            schwelle = fix_je_tag * je_marktmonat * \
+                self.modell["finanzierung"]["liquiditaetswarnschwelle_marktmonate"]
             if self.liquiditaet < 0:
-                moeglich = min(self.kreditlinie() - self.kredit, -self.liquiditaet + 5000)
+                moeglich = min(self.kreditlinie() - self.kredit, -self.liquiditaet + schwelle)
                 if moeglich > 0:
                     self.kredit += moeglich
                     self.liquiditaet += moeglich
-            schwelle = fix_je_tag * je_marktmonat * \
-                self.modell["finanzierung"]["liquiditaetswarnschwelle_marktmonate"]
+            # ... und sie zurueckzahlen, sobald Geld ueber der Warnschwelle liegt. Ohne
+            # diese Zeile waechst der Kredit nur, das Konto traegt gleichzeitig Guthaben,
+            # und der Betrieb stirbt an Zinsen, die er nie haette zahlen muessen
+            # (Fehler im ersten Entwurf: alle vier Saaten gingen in die Zahlungsunfaehigkeit).
+            elif self.kredit > 0 and self.liquiditaet > schwelle:
+                rueckzahlung = min(self.kredit, self.liquiditaet - schwelle)
+                self.kredit -= rueckzahlung
+                self.liquiditaet -= rueckzahlung
             if self.liquiditaet < schwelle:
                 self.liquiditaetswarnungen += 1
             if self.liquiditaet < self.modell["finanzierung"]["zahlungsunfaehig_wenn_liquiditaet_unter"]:
