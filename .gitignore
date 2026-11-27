@@ -1,4 +1,6 @@
 *.pyc
 .codex/
+Autohaus/godot/.godot/
+Autohaus/web/
 Tools/spielanalyse/sessions/
 __pycache__/
