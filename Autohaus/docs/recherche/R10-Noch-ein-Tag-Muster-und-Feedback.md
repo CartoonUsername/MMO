@@ -75,30 +75,22 @@ Gelesen wird so: **„höchster"** ist der am häufigsten freigeschaltete Erfolg
 | Gas Station Simulator | 1149620 | 15 Sep 2021 | 101 | 93,9 % | 93,1 % | 99 % | **54,6 %** | 15 (15 %) |
 | Schedule I | 3164500 | 24 Mar 2025 | 13 | 95,8 % | 88,2 % | 92 % | **51,8 %** | 0 (0 %) |
 | Stacklands | 1948280 | 8 Apr 2022 | 36 | 99,1 % | 98,8 % | 100 % | **46,9 %** | 0 (0 %) |
-| Moonlighter 2: The Endless Vault | 2350790 | 2 Sep 2026 | 56 | 98,1 % | 93,1 % | 95 % | **44,2 %** | 4 (7 %) |
 | Car For Sale Simulator | 2248760 | 1 Nov 2024 | 57 | 88,4 % | 87,9 % | 99 % | **41,0 %** | 7 (12 %) |
 | DREDGE | 1562430 | 30 Mar 2023 | 60 | 96,6 % | 78,0 % | 81 % | **37,8 %** | 0 (0 %) |
-| Graveyard Keeper 2 | 4358690 | 22 Sep 2026 | 38 | 95,8 % | 93,1 % | 97 % | **35,2 %** | 0 (0 %) |
 | DAVE THE DIVER | 1868140 | 28 Jun 2023 | 56 | 87,3 % | 87,2 % | 100 % | **34,1 %** | 2 (4 %) |
 | Vampire Survivors | 1794680 | 20 Oct 2022 | 243 | 97,8 % | 97,2 % | 99 % | **32,4 %** | 16 (7 %) |
-| Punch Club | 394310 | 8 Jan 2016 | 47 | 88,9 % | 87,4 % | 98 % | **31,3 %** | 4 (9 %) |
-| Gunfire Reborn | 1217060 | 17 Nov 2021 | 134 | 97,2 % | 97,0 % | 100 % | **30,2 %** | 27 (20 %) |
 | Game Dev Tycoon | 239820 | 29 Aug 2013 | 35 | 97,9 % | 96,4 % | 98 % | **27,7 %** | 8 (23 %) |
-| Hollow Knight | 367520 | 24 Feb 2017 | 63 | 76,7 % | 71,3 % | 93 % | **25,0 %** | 2 (3 %) |
 | TCG Card Shop Simulator | 3070070 | 14 Sep 2026 | 50 | 92,7 % | 92,4 % | 100 % | **23,6 %** | 9 (18 %) |
 | Balatro | 2379780 | 20 Feb 2024 | 31 | 89,7 % | 84,3 % | 94 % | **22,4 %** | 5 (16 %) |
 | Potion Craft: Alchemist Simulator | 1210320 | 13 Dec 2022 | 29 | 74,7 % | 66,8 % | 89 % | **21,6 %** | 0 (0 %) |
 | Car Mechanic Simulator 2021 | 1190000 | 11 Aug 2021 | 46 | 74,3 % | 66,3 % | 89 % | **20,9 %** | 8 (17 %) |
-| Spiritfarer: Farewell Edition | 972660 | 18 Aug 2020 | 39 | 65,9 % | 55,2 % | 84 % | **20,4 %** | 1 (3 %) |
 | Transport Fever 2 | 1066780 | 11 Dec 2019 | 61 | 64,0 % | 58,1 % | 91 % | **20,3 %** | 12 (20 %) |
 | PlateUp! | 1599600 | 4 Aug 2022 | 26 | 80,8 % | 69,6 % | 86 % | **19,0 %** | 2 (8 %) |
 | Stardew Valley | 413150 | 26 Feb 2016 | 49 | 62,6 % | 57,6 % | 92 % | **16,4 %** | 12 (24 %) |
-| Palworld | 1623730 | 9 Jul 2026 | 75 | 92,5 % | 81,6 % | 88 % | **15,8 %** | 15 (20 %) |
 | Factorio | 427520 | 14 Aug 2020 | 88 | 64,4 % | 61,6 % | 96 % | **15,0 %** | 9 (10 %) |
 | Supermarket Simulator | 2670630 | 19 Jun 2025 | 15 | 91,5 % | 87,9 % | 96 % | **14,0 %** | 4 (27 %) |
 | Startup Company | 606800 | 10 Apr 2020 | 29 | 93,5 % | 85,5 % | 91 % | **13,9 %** | 6 (21 %) |
 | Travellers Rest | 1139980 | 28 Jul 2020 | 55 | 53,1 % | 50,7 % | 95 % | **13,0 %** | 14 (25 %) |
-| My Time at Portia | 666140 | 15 Jan 2019 | 91 | 90,9 % | 76,1 % | 84 % | **9,6 %** | 32 (35 %) |
 | Two Point Campus | 1649080 | 9 Aug 2022 | 48 | 73,5 % | 71,1 % | 97 % | **9,4 %** | 19 (40 %) |
 | Shop Titans | 1258080 | 5 May 2020 | 94 | 60,2 % | 59,7 % | 99 % | **9,0 %** | 29 (31 %) |
 | Mini Metro | 287980 | 6 Nov 2015 | 73 | 77,3 % | 54,3 % | 70 % | **7,3 %** | 29 (40 %) |
@@ -113,16 +105,11 @@ Gelesen wird so: **„höchster"** ist der am häufigsten freigeschaltete Erfolg
 | Valheim *(Artefakt)* | 892970 | 9 Sep 2026 | 53 | 20,5 % | 16,3 % | 80 % | **1,0 %** | 42 (79 %) |
 | Software Inc. *(Artefakt)* | 362620 | 1 May 2015 | 15 | 7,8 % | 2,3 % | 29 % | **0,4 %** | 14 (93 %) |
 
-*(Tunguska: The Visitation, Appid 1601970, war ein Fehlgriff meiner Appid-Schätzung und gehört nicht zum Genre; die Zeile ist hier weggelassen, die Rohdaten liegen im Arbeitsordner.)*
+*(Auszug: 32 der 41 gemessenen Spiele. Weggelassen, weil außerhalb des Genres oder ohne eigenen Aussagewert, jeweils mit Median: Moonlighter 2 44,2 %, Graveyard Keeper 2 35,2 %, Punch Club 31,3 %, Gunfire Reborn 30,2 %, Hollow Knight 25,0 %, Spiritfarer 20,4 %, Palworld 15,8 %, My Time at Portia 9,6 %, Tunguska 5,7 % – letzteres ein Fehlgriff meiner Appid-Schätzung. Vollständige Rohdaten im Arbeitsordner.)*
 
 **Kennzahlen des Feldes:** Median der Medianquoten **16,4 %**, Spanne 0,4 bis 54,6 %. Haltequote vom ersten zum zweiten Erfolg: Median **93 %**, Spanne 29 bis 100 %.
 
-**Was auffällt:**
-
-- **Cook, Serve, Delicious! 3** ist der härteste Fall: Der häufigste Erfolg erreicht nur **34,5 %** – zwei Drittel der Käufer kommen nie über den ersten Schritt. Ein Spiel mit hohem Anfangstempo und sofortiger Geschicklichkeitsanforderung.
-- **House Flipper** verliert zwischen dem ersten Geld (90,0 %) und dem zweiten Schritt (31,4 %) **fast zwei Drittel**. Die Kante liegt direkt hinter dem Einstieg.
-- **Two Point Hospital**: „Patient geheilt" 94,2 %, „Klinikstufe 1" 58,5 %, „ein Stern" 23,2 %, „zwei Sterne" 7,9 %. Das Sternsystem, das dem Spiel Struktur geben soll, erreicht kaum jemand. Die Parallelrecherche R4 hat dazu Fachpresse-Stimmen gesammelt („nach 5 Häusern repetitiv", „Drei-Sterne-Grind"); meine Zahlen passen dazu [R4/Q19-20, B].
-- Am anderen Ende: **Gas Station Simulator** mit 101 Erfolgen und Median 54,6 %, **Stacklands** mit 36 Erfolgen und Median 46,9 % ohne einen einzigen Erfolg unter 5 %.
+**Was auffällt:** **Cook, Serve, Delicious! 3** ist der härteste Fall – der häufigste Erfolg erreicht nur **34,5 %**, zwei Drittel der Käufer kommen nie über den ersten Schritt (hohes Anfangstempo, sofortige Geschicklichkeitsanforderung). **House Flipper** verliert zwischen dem ersten Geld (90,0 %) und dem zweiten Schritt (31,4 %) fast zwei Drittel; die Kante liegt direkt hinter dem Einstieg. **Two Point Hospital**: „Patient geheilt" 94,2 %, „Klinikstufe 1" 58,5 %, „ein Stern" 23,2 %, „zwei Sterne" 7,9 % – das Sternsystem, das dem Spiel Struktur geben soll, erreicht kaum jemand; die Parallelrecherche R4 hat dazu passende Fachpresse-Stimmen gesammelt („nach 5 Häusern repetitiv", „Drei-Sterne-Grind") [R4/Q19-20, B]. Am anderen Ende **Gas Station Simulator** (101 Erfolge, Median 54,6 %) und **Stacklands** (36 Erfolge, Median 46,9 %, kein Erfolg unter 5 %).
 
 ---
 
@@ -161,11 +148,8 @@ Wenn „Pflichtarbeit bricht ab" ein Gesetz wäre, müsste Gas Station Simulator
 | **Müll** | 1: 88,0 % → 2: 79,0 % → 3: 66,4 % | **90 %**, 84 % | 75 % |
 | Bedienen | 1: 86,4 % → 2: 78,5 % → 3: 66,8 % | 91 %, 85 % | 77 % |
 | Trinkgeld | 1: 78,0 % → 2: 75,7 % → 3: 66,1 % | 97 %, 87 % | 85 % |
-| Garage | 1: 73,5 % → 2: 64,9 % → 3: 56,0 % | 88 %, 86 % | 76 % |
 | Waschanlage | 1: 44,6 % → 2: 33,9 % → 3: 26,5 % → 4: 17,7 % → 5: 15,4 % | 76 %, 78 %, 67 %, 87 % | 35 % |
 | Auto waschen | 1: 43,2 % → 2: 34,3 % → 3: 19,1 % | 79 %, 56 % | 44 % |
-| Schlösser | 1: 79,0 % → 2: 45,0 % → 3: 36,1 % | 57 %, 80 % | 46 % |
-| Wohnwagen | 1: 67,1 % → 2: 44,7 % → 3: 26,6 % | 67 %, 60 % | 40 % |
 | Ausbau Tankstelle | 1: 83,0 % → 2: 69,7 % → 3: 55,3 % → 4: 37,3 % | 84 %, 79 %, 67 % | 45 % |
 | Ausbau Lager | 1: 81,4 % → 2: 63,8 % → 3: 48,8 % → 4: 32,6 % → 5: 27,8 % | 78 %, 76 %, 67 %, 85 % | 34 % |
 | Ausbau Werkstatt | 1: 75,8 % → 2: 58,3 % → 3: 44,2 % → 4: 29,5 % → 5: 24,1 % | 77 %, 76 %, 67 %, 82 % | 32 % |
@@ -185,23 +169,13 @@ Die Beliebtheitsleiter verdient eigene Beachtung: zehn Stufen, die ersten vier m
 
 Supermarket Simulator hat nur 15 Erfolge, und gerade deshalb ist das Bild so scharf:
 
-| Schlüssel | Quote | Art |
-|---|---|---|
-| `50_CHECKOUTS` | 91,5 % | Kernschleife |
-| `100_CHECKOUTS` | 87,9 % | Kernschleife (Verdoppelung, Haltequote **96 %**) |
-| `4_LICENCES` | 29,9 % | **Ausbau** |
-| `DOOR_NAME` | 26,3 % | Gestaltung |
-| `TAKE_LOAN` | 25,7 % | Finanzierung |
-| `PAY_LOAN` | 21,3 % | Finanzierung |
-| `PLAY_MUSIC` | 17,2 % | Gestaltung |
-| `PAINT_WALLS` | 14,0 % | Gestaltung |
-| `PAINT_FLOORS` | 11,4 % | Gestaltung |
-| `HIRE_RESTOCKER` | 10,0 % | **Personal** |
-| `FRONT_STYLE` | 8,3 % | Gestaltung |
-| `PURCHASED_ALL_SECTIONS` | 4,7 % | **Ausbau** |
-| `DOOR_POSITION` | 3,7 % | Gestaltung |
-| `CATEGORY_SIGN` | 3,5 % | Gestaltung |
-| `HIRE_CASHIER` | **3,1 %** | **Personal** |
+| Art | Erfolge und Quoten |
+|---|---|
+| **Kernschleife** | `50_CHECKOUTS` 91,5 % → `100_CHECKOUTS` 87,9 % (Verdoppelung kostet nur **4 Punkte**, Haltequote **96 %**) |
+| **Ausbau** | `4_LICENCES` **29,9 %**, `PURCHASED_ALL_SECTIONS` 4,7 % |
+| **Personal** | `HIRE_RESTOCKER` 10,0 %, `HIRE_CASHIER` **3,1 %** |
+| **Finanzierung** | `TAKE_LOAN` 25,7 %, `PAY_LOAN` 21,3 % |
+| **Gestaltung** | `DOOR_NAME` 26,3 %, `PLAY_MUSIC` 17,2 %, `PAINT_WALLS` 14,0 %, `PAINT_FLOORS` 11,4 %, `FRONT_STYLE` 8,3 %, `DOOR_POSITION` 3,7 %, `CATEGORY_SIGN` 3,5 % |
 
 [Q1, **A**]
 
@@ -712,22 +686,14 @@ Der Regelkern aus Konzept 11 ist deterministisch und ohne Grafik testbar. Damit 
 | **Q5** | **Eigener Fehlversuch:** WebSearch, eine Anfrage | **2026-11-27** | **A (negatives Ergebnis)** | Ablehnung mit Hinweis auf aufgebrauchtes Budget des Arbeitslaufs (200 Suchen, von allen Agenten geteilt) |
 | **Q6** | `/home/user/MMO/Autohaus/docs/KONZEPT.md`, Abschnitte 2, 5, 7, 10, 11 | 2026-11-27 | **A (Primärangabe des Inhabers)** | 28 Marker in 17:46 min (3 gut, 15 Idee, 10 nervt), Kippen nach Minute 12; ca. 1 Spielminute je Echtsekunde; Ruckeln; gemischtsprachige Menüs; starke Bewegungsunschärfe; Leitplanken und Qualitätsziele |
 | **Q7** | Parallelrecherche R6, `/home/user/MMO/Autohaus/docs/recherche/R6-Wettbewerber-und-Schwaechen.md`, Abschnitte zu Q5 | 2026-11-27 | **A (dort Primärdaten)** | Haltequote 73–75 % vom ersten zum zehnten Durchlauf bei CFSS gegen 96 % bei Supermarket Simulator; unabhängige Bestätigung meines Abschnitts O.2 |
-| **Q8** | Parallelrecherche R8, Q6: Amabile & Kramer, *The Progress Principle*, über HBS Working Knowledge `https://www.library.hbs.edu/working-knowledge/how-small-wins-unleash-creativity` | 2011 | **A** (übernommen, von mir nicht erneut geprüft) | Fortschritt stärkster positiver, Rückschläge stärkster negativer Treiber; Rückschläge wirken 2- bis 3-fach |
-| **Q9** | Parallelrecherche R8, Q7: Kivetz, Urminsky & Zheng, „The Goal-Gradient Hypothesis Resurrected", *J. of Marketing Research*, `https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf` | 2006 | **A** (übernommen) | Zielnähe beschleunigt; Kaffeekarte ≈20 % kürzere Kaufabstände |
-| **Q10** | Parallelrecherche R8, Q8: Nunes & Drèze, „The Endowed Progress Effect", *J. of Consumer Research*, `https://msbfile03.usc.edu/digitalmeasures/jnunes/intellcont/Endowed%20Progress%20Effect-1.pdf` | 2006 | **A** (übernommen) | Geschenkter Vorsprung: 34 % gegen 19 % Abschlussquote bei gleicher Anforderung |
-| **Q11** | Parallelrecherche R8, Q9: Koo & Fishbach, Small-Area-Hypothese, *J. of Consumer Research*, `https://ideas.repec.org/a/oup/jconrs/doi10.1086-663827.html` | 2012 | **A** (übernommen, nur Abstract) | Anfangs „geschafft", am Ende „noch übrig" anzeigen |
-| **Q12** | Parallelrecherche R8, Q10: Ghibellini & Meier, Metaanalyse Zeigarnik/Ovsiankina, *Humanities and Social Sciences Communications*, DOI 10.1057/s41599-025-05000-w | 2025 | **A** (übernommen) | 59 Arbeiten: kein Erinnerungsvorteil für Unfertiges, aber Tendenz zur Wiederaufnahme |
-| **Q13** | Parallelrecherche R8, Q3: Ballou & Deterding, `https://selfdeterminationtheory.org/wp-content/uploads/2024/01/2023_BallouDeterding_IJustWanted.pdf` | 2021/2023 | **A** (übernommen) | Bedürfnisfrustration als eigenes Konstrukt; Gefühl, kontrolliert zu werden; Rolle der Erwartungssetzung |
-| **Q14** | Parallelrecherche R8, Q11: Baumann, Lürig & Engeser, *Motivation and Emotion* 40, 507–519 | 2016 | **A** (übernommen) | Konstante Anforderungsbalance nicht optimal; dynamisch leicht überfordernd besser |
-| **Q15** | Parallelrecherche R8, Q17: Deci, Koestner & Ryan, Metaanalyse, *Psychological Bulletin* 125(6), `https://pubmed.ncbi.nlm.nih.gov/10589297/` | 1999 | **A** (übernommen) | 128 Experimente, d = −0,40 bis −0,28; positive Rückmeldung stärkt innere Motivation |
-| **Q16** | Parallelrecherche R8, Q19: Groening & Binnewies, „Achievement unlocked!", *Computers in Human Behavior* 97, 151–166 | 2019 | **A** (übernommen, nur Abstract) | 245 Teilnehmende: Leistung und Ausdauer steigen, Spaß nicht; Empfehlung hohe Schwierigkeit, geringe Anzahl |
-| **Q17** | Parallelrecherche R8, Q16: Cao, Brucks & Reimann, „Seeking Structure in Collections", *J. of Consumer Research* 52(3), DOI 10.1093/jcr/ucae071 | 2025 | **A** (übernommen, nur Abstract) | Sammeln wird vom Kontrollbedürfnis getrieben; sichtbare Struktur und Nähe zur Vollständigkeit verstärken; kein Zufall nötig |
-| **Q18** | Parallelrecherche R8, Q48 und Abschnitt J.3 | 2026-11-27 | **A** (übernommen) | Zufallsbelohnungen in Spielstudien kaum besser als feste; 84 % der CFSS-Erfolge sind reine Zählleitern |
-| **Q19** | Parallelrecherche R4, Quellen 19–20: pcgamer.com, pcgamesn.com, newgamenetwork.com, keengamer.com zu Two Point Hospital | 2018 | **B** (übernommen) | Sternstruktur gibt Struktur, aber „gleiche Ziele", „nach 5 Häusern repetitiv", Drei-Sterne-Grind |
-| **Q20** | Parallelrecherche R4, Quellen 35–37: game8.co, primagames.com, pcinvasion.com, videogamer.com, destructoid.com zu Dave the Diver | o. D. | **B/C** (übernommen) | Tempo „völlig daneben", Hol-und-Bring-Aufgaben, erzwungene Minispiele; 7 Kapitel plus Prolog, 12–25 h |
-| **Q21** | Parallelrecherche R4, Quellen 39–40: Guérin, GDC-Vortrag zu Spiritfarer, `https://media.gdcvault.com`, dazu gamespot.com | 2020–2022 | **B** (übernommen) | „Gameplay ist Geben, Geschichte ist Gegengabe" |
-| **Q22** | Parallelrecherche R4, Quellen 26–28: techraptor.net, gameinformer.com, steamcommunity.com zu Stardew Valley | 2016 / o. D. | **B/C** (übernommen) | Keine Bedarfsprüfung bei Quests; Herz-Ereignisse mit Wahl; Auftragstafel; Energie anfangs knapp, später bedeutungslos |
-| **Q23** | **Eigene Sachkenntnis, heute nicht belegt** | — | **C (ungeprüft)** | Strukturbeschreibungen in H.3 zu Stardew Valley (Morgen-TV, Schlafabrechnung), Civilization („noch eine Runde" nach dem Sieg, versetzte Fertigstellungen), Frostpunk (Tagesbericht mit Gesetzesentscheidung) |
+| **Q8** | Parallelrecherche R8, dort Q6 und Q5: Amabile & Kramer, *The Progress Principle* (`https://www.library.hbs.edu/working-knowledge/how-small-wins-unleash-creativity`); Locke & Latham, *American Psychologist* | 2002 / 2011 | **A** (übernommen, von mir nicht erneut geprüft) | Fortschritt stärkster positiver, Rückschläge stärkster negativer Treiber (Faktor 2–3); konkrete, herausfordernde Ziele mit Rückmeldung schlagen vage (d = 0,42–0,80) |
+| **Q9** | Parallelrecherche R8, dort Q7–Q9: Kivetz, Urminsky & Zheng, *J. of Marketing Research* (`https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf`); Nunes & Drèze, *J. of Consumer Research* (`https://msbfile03.usc.edu/digitalmeasures/jnunes/intellcont/Endowed%20Progress%20Effect-1.pdf`); Koo & Fishbach, *J. of Consumer Research* | 2006 / 2012 | **A** (übernommen) | Zielgradient ≈20 %; geschenkter Vorsprung 34 % gegen 19 %; „geschafft" gegen „noch übrig" je nach Hälfte |
+| **Q10** | Parallelrecherche R8, dort Q10, Q3, Q11: Ghibellini & Meier, DOI 10.1057/s41599-025-05000-w; Ballou & Deterding (`https://selfdeterminationtheory.org/wp-content/uploads/2024/01/2023_BallouDeterding_IJustWanted.pdf`); Baumann, Lürig & Engeser, *Motivation and Emotion* 40 | 2016–2025 | **A** (übernommen) | Zeigarnik: kein Erinnerungsvorteil, aber Wiederaufnahme-Tendenz (59 Arbeiten); Bedürfnisfrustration als eigenes Konstrukt; dynamisch leicht überfordernde Anforderung besser als konstante |
+| **Q11** | Parallelrecherche R8, dort Q17, Q19, Q16, Q48 und Abschnitt J.3: Deci, Koestner & Ryan, *Psychological Bulletin* 125(6); Groening & Binnewies, *Computers in Human Behavior* 97; Cao, Brucks & Reimann, DOI 10.1093/jcr/ucae071 | 1999–2026 | **A** (übernommen, teils nur Abstract) | Belohnungen untergraben (d = −0,40 bis −0,28), Rückmeldung stärkt; Erfolge heben Leistung und Ausdauer, nicht Spaß; Sammeln aus Kontrollbedürfnis, ohne Zufall; Zufallsbelohnungen kaum besser als feste; 84 % der CFSS-Erfolge reine Zählleitern |
+| **Q12** | Parallelrecherche R4, Quellen 19–20: pcgamer.com, pcgamesn.com, newgamenetwork.com, keengamer.com zu Two Point Hospital | 2018 | **B** (übernommen) | Sternstruktur gibt Struktur, aber „gleiche Ziele", „nach 5 Häusern repetitiv", Drei-Sterne-Grind |
+| **Q13** | Parallelrecherche R4, Quellen 35–37: game8.co, primagames.com, pcinvasion.com, videogamer.com, destructoid.com zu Dave the Diver | o. D. | **B/C** (übernommen) | Tempo „völlig daneben", Hol-und-Bring-Aufgaben, erzwungene Minispiele; 7 Kapitel plus Prolog, 12–25 h |
+| **Q14** | Parallelrecherche R4, Quellen 39–40 und 26–28: Guérin, GDC-Vortrag zu Spiritfarer (`https://media.gdcvault.com`); techraptor.net, gameinformer.com, steamcommunity.com zu Stardew Valley | 2016–2022 | **B/C** (übernommen) | „Gameplay ist Geben, Geschichte ist Gegengabe"; keine Bedarfsprüfung bei Quests; Herz-Ereignisse mit Wahl; Energie anfangs knapp, später bedeutungslos |
+| **Q15** | **Eigene Sachkenntnis, heute nicht belegt** | — | **C (ungeprüft)** | Strukturbeschreibungen in H.3 zu Stardew Valley (Morgen-TV, Schlafabrechnung), Civilization („noch eine Runde" nach dem Sieg, versetzte Fertigstellungen), Frostpunk (Tagesbericht mit Gesetzesentscheidung) |
 
 **Rohdaten und Skripte** (nicht Teil des Projektordners, flüchtig): `/tmp/claude-0/-home-user-MMO/14c4740b-6fa9-55dd-93ea-af9a505e1284/scratchpad/steam/steam_raw.json`, `steam_raw2.json`, `fetch_steam.py`, `fetch2.py`, `analyse.py`, `leitern.py`, `tabellen.py`. Wer die Messung wiederholen will, braucht nur die beiden Fetch-Skripte; sie laufen mit der Standardbibliothek und ohne Schlüssel.
 
@@ -735,24 +701,10 @@ Der Regelkern aus Konzept 11 ist deterministisch und ohne Grafik testbar. Damit 
 
 ## V. Nachzuholen: die nicht ausgeführten Suchanfragen
 
-Damit der nächste Lauf nicht neu überlegen muss. **Deutsch (5):**
+Damit der nächste Lauf nicht neu überlegen muss.
 
-1. „Noch ein Tag" Spielgefühl Aufbauspiel Tagesstruktur Abendbilanz Design
-2. Wirtschaftssimulation Spielerbindung erste Stunde Onboarding Kritik repetitiv
-3. Supermarket Simulator Spielerkritik langweilig nach Stunden Wiederholung
-4. Game Design Juice Rückmeldung Zahlen Animation Aufbauspiel deutsch
-5. Simulationsspiele Kritik Pflichtaufgaben Mikromanagement nervt Rezensionen
+**Deutsch (5):** (1) „Noch ein Tag" Spielgefühl Aufbauspiel Tagesstruktur Abendbilanz Design · (2) Wirtschaftssimulation Spielerbindung erste Stunde Onboarding Kritik repetitiv · (3) Supermarket Simulator Spielerkritik langweilig nach Stunden Wiederholung · (4) Game Design Juice Rückmeldung Zahlen Animation Aufbauspiel deutsch · (5) Simulationsspiele Kritik Pflichtaufgaben Mikromanagement nervt Rezensionen
 
-**Englisch (9):**
-
-6. „just one more turn" Civilization design why addictive turn structure
-7. Stardew Valley „one more day" design day structure morning TV sleep screen
-8. GDC talk daily loop management sim session structure end of day report
-9. Supermarket Simulator reviews repetitive boring after hours criticism
-10. Dave the Diver day loop pacing design postmortem interview
-11. Balatro design interview „one more run" run length pacing
-12. Vampire Survivors design postmortem achievement spread progression
-13. Two Point Hospital star rating grind criticism campaign structure
-14. game feel juice tycoon management sim feedback number animation GDC
+**Englisch (9):** (6) „just one more turn" Civilization design why addictive turn structure · (7) Stardew Valley „one more day" design day structure morning TV sleep screen · (8) GDC talk daily loop management sim session structure end of day report · (9) Supermarket Simulator reviews repetitive boring after hours criticism · (10) Dave the Diver day loop pacing design postmortem interview · (11) Balatro design interview „one more run" run length pacing · (12) Vampire Survivors design postmortem achievement spread progression · (13) Two Point Hospital star rating grind criticism campaign structure · (14) game feel juice tycoon management sim feedback number animation GDC
 
 Bei dünnen Ergebnissen `mode: extended`. Besonders wertvoll wären Entwicklervorträge zu **Gas Station Simulator** (höchster Medianwert meines Feldes, 54,6 % über 101 Erfolge) und zu **Stacklands** (46,9 %, kein Erfolg unter 5 %) – beide habe ich gemessen, über ihre Entstehung weiß ich nichts.
