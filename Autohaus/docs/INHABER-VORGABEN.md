@@ -1,0 +1,42 @@
+# Vorgaben des Projektinhabers (verbindlich)
+
+Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt hat. Sie hat Vorrang vor allen Vorschlägen in den Kapiteln. Jeder Agent, der am Konzept arbeitet, liest sie zuerst. Nichts hier darf ohne ausdrückliche Zustimmung des Inhabers geändert werden.
+
+| Nr | Datum | Vorgabe | Status |
+|---|---|---|---|
+| V1 | 2026-11-27 | Nächstes Projekt: Autohändler-Simulation für Steam/PC, Einzelspieler zuerst. | bestätigt |
+| V2 | 2026-11-27 | Prototyp mit Platzhalter-Optik, spielbarer Kern zuerst. | bestätigt |
+| V3 | 2026-11-27 | Engine: Godot 4. | bestätigt |
+| V4 | 2026-11-27 | Erfundene Marken statt Lizenzen, angelehnt an reale Vorbilder, aber eigenständig. | bestätigt |
+| V5 | 2026-11-27 | Erfolge, auch zum Privatleben der Spielfigur; Nebenquests; Hauptquest; neue passende Funktionen. | bestätigt |
+| V6 | 2026-11-27 | Starker Sog ("Suchtfaktor") über Erfolge, Fortschritt und Meisterschaft — ausdrücklich **nicht** über Glücksspiel. | bestätigt |
+| V7 | 2026-11-27 | Realistische Preise und Verkäufe. | bestätigt |
+| V8 | 2026-11-27 | **Handelsspanne: rund 10 Prozent je Fahrzeug ist der realistische Normalfall. Steuern und Abgaben fallen an und gehören ins Modell.** Die niedrige Branchenrendite von 1,0 bis 1,4 Prozent vom Umsatz ist das Ergebnis **nach** allen Kosten, nicht die Spanne je Auto. Beide Ebenen müssen im Spiel getrennt sichtbar sein. | bestätigt |
+
+## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
+
+Zwei Kennzahlen, die nicht verwechselt werden dürfen:
+
+1. **Rohertrag (Handelsspanne) je Fahrzeug:** 10 bis 18 Prozent vom Verkaufspreis (R1, Abschnitt 3.1 und 5.6). Das ist die Zahl, die der Spieler bei jedem Verkauf sieht.
+2. **Umsatzrendite des Betriebs:** 1,0 bis 1,4 Prozent (R1, Abschnitt 3.3). Das ist, was nach Steuern, Standkosten, Löhnen, Miete und Gewährleistung übrig bleibt.
+
+Beispiel, das im Kapitel K1 als Musterrechnung stehen soll (Platzhalterzahlen, Herkunft R1/R2):
+
+| Posten | Betrag | Herkunft |
+|---|---|---|
+| Verkaufspreis | 18.000 € | |
+| Einkaufspreis | 15.300 € | |
+| **Rohertrag (15 %)** | **2.700 €** | R1: 10–18 % Zielrohertrag |
+| Differenzbesteuerung (19/119 der Marge) | − 431 € | R2, § 25a UStG |
+| Standkosten (56 Tage × 25 €) | − 1.400 € | R1: Standzeit und Standkosten |
+| Aufbereitung und kleine Reparatur | − 400 € | R1/R2, Platzhalter |
+| Gewährleistungsrücklage | − 150 € | R2, Platzhalter |
+| **Deckungsbeitrag je Fahrzeug** | **≈ 320 €** | |
+| davon Anteil an Löhnen, Miete, Werbung, Versicherung | − 140 € | Platzhalter |
+| **Gewinn je Fahrzeug** | **≈ 180 € (1,0 % vom Umsatz)** | passt zu R1, Abschnitt 3.3 |
+
+Daraus folgen drei Regeln für das Spiel:
+
+1. **Die Standzeit ist der wichtigste Hebel**, nicht der Aufschlag: Jeder Tag kostet rund 25 Euro, 56 Tage fressen die halbe Marge. Schneller verkaufen schlägt teurer verkaufen.
+2. **Steuern und Abgaben sind sichtbare Spielelemente**, keine unsichtbare Pauschale: Differenzbesteuerung (19/119 der Marge, nicht des Verkaufspreises), Gewerbesteuer, Versicherung, Werkstattkosten mit realem Stundensatz (R2: 202 Euro Mechanik, 220 Euro Lack, Stand 2024).
+3. **Zwei Zahlen in der Oberfläche:** je Verkauf der Rohertrag (das Erfolgserlebnis) und am Abend die Betriebsbilanz nach allen Kosten (die ehrliche Wahrheit). Der Spieler soll genau diesen Unterschied lernen — das ist der Kern des Spiels und zugleich das, was die Vorbilder nicht zeigen.
