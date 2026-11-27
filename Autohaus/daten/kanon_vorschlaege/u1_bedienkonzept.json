@@ -1,8 +1,10 @@
 {
-  "kapitel": "K3",
-  "kennung": "u1_bedienkonzept",
+  "kapitel": "03",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
   "stand": "2026-11-27",
-  "status": "Vorschlag (Claude). Ergaenzt den Kanon, aendert nichts darin.",
+  "_kennung": "u1_bedienkonzept",
+  "_status": "Vorschlag (Claude). Ergaenzt den Kanon, aendert nichts darin.",
   "_hinweis": "Ereignisse und Statistiken, mit denen die Ziele des Bedienkonzepts messbar werden: Leerlaufanteil, Abkuerzungsnutzung, Lesedauer des Tagesabschlusses, fehlende Textschluessel. Ohne diese Ereignisse bleiben die Zielwerte in docs/kapitel/03-Bedienkonzept.md Behauptungen. Begruendung je Eintrag steht dort in Abschnitt 14.",
   "ereignisse": [
     {

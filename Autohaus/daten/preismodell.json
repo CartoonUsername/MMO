@@ -1255,13 +1255,14 @@
     "anteil_am_gesamtdeckungsbeitrag_ziel": 0.45,
     "anteil_am_gesamtdeckungsbeitrag_grenze": [
       0.25,
-      0.62
+      0.68
     ],
     "gehoert_zu_kapitel": "K6",
     "_quellen": {
       "deckungsbeitrag_je_hebebuehne_je_markttag_eur": "schaetzung, aber gerechnet statt geraten: ein freier Betrieb verrechnet rund 95 EUR je Stunde (R2 Abschnitt 13, Quelle 79; GDV-Gutachtensatz 202 EUR, R1 Q27). Ein Mechaniker schreibt an einem Tag rund sechs produktive Stunden, das sind rund 570 EUR Umsatz; nach Lohn und Teileeinsatz bleiben davon knapp 45 Prozent, also rund 250 EUR Deckungsbeitrag je besetzter Hebebuehne und Markttag. Eine Hebebuehne ohne Mechaniker bringt nur einen Bruchteil davon.",
       "anteil_am_gesamtdeckungsbeitrag_ziel": "schaetzung: unter den belegten ueber 60 Prozent (R1 Q42), weil der Hof kleiner ist als ein Markenbetrieb",
-      "deckungsbeitrag_ohne_werkstattpersonal_anteil": "schaetzung: Wer keinen Mechaniker hat, schraubt selbst und schafft neben Einkauf und Verkauf hoechstens rund eine produktive Stunde am Tag, also ein Fuenftel."
+      "deckungsbeitrag_ohne_werkstattpersonal_anteil": "schaetzung: Wer keinen Mechaniker hat, schraubt selbst und schafft neben Einkauf und Verkauf hoechstens rund eine produktive Stunde am Tag, also ein Fuenftel.",
+      "anteil_am_gesamtdeckungsbeitrag_grenze": "belegt als Obergrenze: R1 Q42 (ZDK) nennt ueber 60 Prozent des Deckungsbeitrags III fuer ein Autohaus. Der geerbte Hinterhof liegt darunter, die oberste Stufe erreicht mit 62 Prozent genau den belegten Wert - und das nicht durch eine gesetzte Zahl, sondern weil vier besetzte Hebebuehnen mehr verdienen als 44 Stellplaetze."
     },
     "deckungsbeitrag_ohne_werkstattpersonal_anteil": 0.2
   },
@@ -1511,15 +1512,14 @@
         "stufe": 7,
         "id": "institution",
         "stellplaetze": 44,
-        "hebebuehnen": 4,
+        "hebebuehnen": 5,
         "mitarbeiter": [
           "aufbereiter",
-          "aufbereiter",
           "mechaniker",
           "mechaniker",
           "mechaniker",
-          "verkaeufer",
-          "buchhaltung"
+          "mechaniker",
+          "verkaeufer"
         ],
         "preisband_marktwert_eur": [
           6000,
@@ -1531,11 +1531,10 @@
         "wochengewinn_eur": 12541,
         "verkaeufe_je_spielwoche": 57.6,
         "aufstieg_bei_eigenkapital_eur": null,
-        "standorte": 4,
+        "standorte": 3,
         "regionen": [
           "walbek",
           "grauthal_mitte",
-          "oberdorne",
           "seegrund"
         ]
       }

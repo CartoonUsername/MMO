@@ -181,6 +181,27 @@ class TestSammeln(unittest.TestCase):
         daten = {"ziele": [{"form": "statistik", "statistik": "x", "min": 1}]}
         self.assertEqual(len(vd.sammle_trigger(daten)), 1)
 
+    def test_fremde_form_ist_keine_bedingung(self):
+        # Echter Fall aus daten/preismodell.json: 'saison.form' ist eine Kurvenform ueber das
+        # Jahr, keine Bedingung. Wer jedes 'form' als Trigger prueft, meldet hier einen
+        # Fehler, der keiner ist - und macht damit die ganze Datei rot.
+        daten = {"saison": {"form": "kosinus", "amplitude": {"standard": 0.025}}}
+        self.assertEqual(vd.sammle_trigger(daten), [])
+        self.assertEqual(vd.sammle_fremde_formen(daten), [("saison", "kosinus")])
+
+    def test_fremde_form_unter_bedingung_bleibt_bedingung(self):
+        # Umgekehrt: steht dieselbe unbekannte Form unter einem Bedingungsschluessel, ist es
+        # ein Schreibfehler in einer echten Bedingung und muss weiter auffallen.
+        daten = {"erfolge": [{"id": "a", "bedingung": {"form": "kosinus"}}]}
+        self.assertEqual(len(vd.sammle_trigger(daten)), 1)
+        self.assertEqual(vd.sammle_fremde_formen(daten), [])
+
+    def test_karosserieform_ist_keine_bedingung(self):
+        # Zweiter Fall derselben Art: 'form' als Sachangabe am Fahrzeug.
+        daten = {"modelle": [{"id": "veldo", "form": "limousine"}]}
+        self.assertEqual(vd.sammle_trigger(daten), [])
+        self.assertEqual(vd.sammle_fremde_formen(daten), [("modelle[0]", "limousine")])
+
 
 class TestDoppelteIds(unittest.TestCase):
 
@@ -363,6 +384,12 @@ class TestTrigger(unittest.TestCase):
         daten = {"trigger": {"form": "wuerfelwurf"}}
         befunde = vd.pruefe_trigger_in_datei(daten, mini_kanon(), "x.json")
         self.assertEqual(stufen(befunde), [vd.FEHLER])
+
+    def test_form_ausserhalb_einer_bedingung_ist_nur_ein_hinweis(self):
+        daten = {"saison": {"form": "kosinus"}}
+        befunde = vd.pruefe_trigger_in_datei(daten, mini_kanon(), "x.json")
+        self.assertEqual(stufen(befunde), [vd.HINWEIS])
+        self.assertIn("keine Bedingung", befunde[0].text)
 
     def test_filter_auf_fremdem_parameter_ist_fehler(self):
         daten = {"trigger": {"form": "ereignis", "ereignis": "fahrzeug_verkauft",

@@ -42,7 +42,8 @@ from kanon_lib import (  # noqa: E402
 
 __all__ = [
     "Befund", "FEHLER", "WARNUNG", "HINWEIS", "LANDKARTE", "REFERENZ_FELDER",
-    "kanon_index", "lies_json_datei", "sammle_ids", "sammle_trigger",
+    "kanon_index", "lies_json_datei", "sammle_ids", "sammle_trigger", "sammle_fremde_formen",
+    "TRIGGER_SCHLUESSEL",
     "pruefe_doppelte_ids", "pruefe_sprachpaare", "pruefe_querverweise", "pruefe_trigger_in_datei",
     "pruefe_datei", "pruefe_ordner", "main",
 ]
@@ -154,6 +155,10 @@ NIE_VERWEIS_UNTERBAUM = ("parameter",)
 # Teilbaeume, die von der allgemeinen Verweis- und Triggersuche ausgenommen sind, weil sie
 # Feldnamen oder Schemabeschreibungen enthalten statt Verweisen auf Kanon-IDs. Diese Teile
 # prueft tools/kanon_lib.pruefe_kanon bereits mit eigenen, genaueren Regeln.
+# Schluessel, unter denen eine Bedingung steht. Nur dort ist ein Objekt auch ohne gueltige
+# 'form' als Bedingung gemeint; ein fehlendes oder falsches 'form' ist dann ein Fehler.
+TRIGGER_SCHLUESSEL = ("trigger", "bedingung", "bedingungen")
+
 AUSNAHME_PFADE = (
     "trigger_schema",             # beschreibt die Formen; die Beispiele prueft kanon_lib
     "lokalisierung.pflichtfelder",  # Werte sind Feldnamen ('name'), keine IDs
@@ -298,24 +303,58 @@ def sammle_ids(daten: object) -> set[str]:
 
 
 def sammle_trigger(daten: object, pfad: str = "",
-                   ausnahmen: tuple[str, ...] = AUSNAHME_PFADE) -> list[tuple[str, dict]]:
-    """Alle Trigger-Bedingungen einsammeln: Objekte mit dem Feld 'form' oder unter 'trigger'."""
+                   ausnahmen: tuple[str, ...] = AUSNAHME_PFADE,
+                   erwartet: bool = False) -> list[tuple[str, dict]]:
+    """Alle Trigger-Bedingungen einsammeln.
+
+    Ein Objekt gilt als Bedingung, wenn es unter einem der TRIGGER_SCHLUESSEL steht oder
+    seine 'form' eine bekannte Triggerform ist. Das Feld 'form' allein genuegt NICHT:
+    in daten/preismodell.json ist saison.form = 'kosinus' eine Kurvenform ueber das Jahr
+    und keine Bedingung. Wer jedes 'form' als Trigger prueft, meldet dort einen Fehler,
+    der keiner ist. Formen, die hier durchfallen, sammelt sammle_fremde_formen als Hinweis,
+    damit ein echter Schreibfehler in einer Bedingung nicht stillschweigend durchgeht.
+    """
     gefunden: list[tuple[str, dict]] = []
     if pfad and _ausgenommen(pfad, ausnahmen):
         return gefunden
     if isinstance(daten, dict):
-        if "form" in daten:
+        if erwartet or daten.get("form") in TRIGGER_FORMEN:
             gefunden.append((pfad or "trigger", daten))
-            return gefunden
+            return gefunden  # Unterbedingungen prueft kanon_lib.pruefe_trigger selbst
         for schluessel, wert in daten.items():
             unterpfad = f"{pfad}.{schluessel}" if pfad else schluessel
-            if schluessel == "trigger" and isinstance(wert, dict):
-                gefunden.append((unterpfad, wert))
-            else:
-                gefunden.extend(sammle_trigger(wert, unterpfad, ausnahmen))
+            gefunden.extend(sammle_trigger(wert, unterpfad, ausnahmen,
+                                           schluessel in TRIGGER_SCHLUESSEL))
     elif isinstance(daten, list):
         for i, wert in enumerate(daten):
-            gefunden.extend(sammle_trigger(wert, f"{pfad}[{i}]", ausnahmen))
+            gefunden.extend(sammle_trigger(wert, f"{pfad}[{i}]", ausnahmen, erwartet))
+    return gefunden
+
+
+def sammle_fremde_formen(daten: object, pfad: str = "",
+                         ausnahmen: tuple[str, ...] = AUSNAHME_PFADE,
+                         erwartet: bool = False) -> list[tuple[str, str]]:
+    """Objekte mit 'form', die keine Bedingung sind: (Pfad, Formname).
+
+    Erwartet wird hier das Gegenstueck zu sammle_trigger. Treffer sind in Ordnung, solange
+    die Form wirklich etwas anderes beschreibt; sie werden nur als Hinweis gemeldet, damit
+    ein verschriebenes 'form' in einer echten Bedingung auffaellt.
+    """
+    gefunden: list[tuple[str, str]] = []
+    if pfad and _ausgenommen(pfad, ausnahmen):
+        return gefunden
+    if isinstance(daten, dict):
+        if erwartet or daten.get("form") in TRIGGER_FORMEN:
+            return gefunden
+        if isinstance(daten.get("form"), str):
+            gefunden.append((pfad or "form", daten["form"]))
+        for schluessel, wert in daten.items():
+            unterpfad = f"{pfad}.{schluessel}" if pfad else schluessel
+            gefunden.extend(sammle_fremde_formen(wert, unterpfad, ausnahmen,
+                                                 schluessel in TRIGGER_SCHLUESSEL))
+    elif isinstance(daten, list):
+        for i, wert in enumerate(daten):
+            gefunden.extend(sammle_fremde_formen(wert, f"{pfad}[{i}]", ausnahmen, erwartet))
     return gefunden
 
 
@@ -460,6 +499,12 @@ def pruefe_trigger_in_datei(daten: object, kanon: dict, datei: str) -> list[Befu
     for pfad, trigger in sammle_trigger(daten):
         for text in pruefe_trigger(trigger, kanon, pfad):
             befunde.append(Befund(FEHLER, datei, text))
+    for pfad, form in sammle_fremde_formen(daten):
+        befunde.append(Befund(HINWEIS, datei, f"{pfad}: 'form' = {form!r} ist keine Bedingung "
+                                              f"und wird nicht gegen das trigger_schema "
+                                              f"geprueft. Wenn hier eine Bedingung gemeint "
+                                              f"ist, gehoert sie unter "
+                                              f"{'/'.join(TRIGGER_SCHLUESSEL)}."))
     return befunde
 
 
