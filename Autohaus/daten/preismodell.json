@@ -1187,6 +1187,8 @@
     "kreditlinie_anteil_bestandswert": 0.6,
     "kreditlinie_anteil_eigenkapital": 1.5,
     "zinsaufschlag_je_10prozent_auslastung": 0.004,
+    "auslastung_deckel": 1.5,
+    "zinssatz_deckel_jahr": 0.18,
     "vermittlungsprovision_eur": [
       200,
       600
@@ -1199,6 +1201,8 @@
     "_quellen": {
       "einkaufsfinanzierung_zins_jahr": "schaetzung: identisch mit dem Zinsanteil der Standkosten, damit keine Doppelrechnung entsteht",
       "kreditlinie_anteil_bestandswert": "schaetzung: R2 Quelle 111 beschreibt den Briefeinbehalt der Bank als Sicherheit, nennt keine Quote",
+      "auslastung_deckel": "frei: Rechenschutz. Die Kreditlinie schrumpft mit dem Bestand, der Kredit kann sie ueberschreiten; ohne Deckel waechst der Zinsaufschlag ins Unendliche",
+      "zinssatz_deckel_jahr": "frei: harte Obergrenze des Zinssatzes, damit eine Schieflage nicht rechnerisch explodiert",
       "vermittlungsprovision_eur": "schaetzung (R2 Abschnitt 10, Luecke): 200 bis 600 EUR, kleiner als der Fahrzeug-Rohertrag, nie laufend"
     }
   },

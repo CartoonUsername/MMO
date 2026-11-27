@@ -1578,9 +1578,13 @@ class Betrieb:
 
     def _monatliches(self, tag: Tag, je_marktmonat: int) -> None:
         fcfg = self.modell["finanzierung"]
-        auslastung = self.kredit / max(1.0, self.kreditlinie())
-        zins = fcfg["betriebsmittelkredit_zins_jahr"] + \
-            fcfg["zinsaufschlag_je_10prozent_auslastung"] * (auslastung * 10)
+        # Die Kreditlinie schrumpft, wenn Bestand verkauft und Eigenkapital kleiner wird.
+        # Der Kredit kann sie dann ueberschreiten. Die Auslastung wird gedeckelt, sonst
+        # waechst der Zinssatz ins Unendliche (Fehler im ersten Entwurf: 98 Mio. EUR Zinsen).
+        auslastung = min(fcfg["auslastung_deckel"], self.kredit / max(1.0, self.kreditlinie()))
+        zins = min(fcfg["zinssatz_deckel_jahr"],
+                   fcfg["betriebsmittelkredit_zins_jahr"]
+                   + fcfg["zinsaufschlag_je_10prozent_auslastung"] * (auslastung * 10))
         monatszins = self.kredit * zins / 12.0
         self.liquiditaet -= monatszins
         self.zinsen_gesamt += monatszins
@@ -1595,15 +1599,19 @@ class Betrieb:
         self.nebenkosten_gesamt += gebuehren
         self._ergebnis_jahr -= gebuehren
         self._ergebnis_quartal -= gebuehren
-        # Ertragsteuer je Marktquartal, vereinfacht
-        if (tag.markttag // je_marktmonat) % 3 == 0 and self._ergebnis_quartal > 0:
-            steuer = self._ergebnis_quartal * self.modell["steuern"]["ertragsteuer_satz_vereinfacht"]
-            self.liquiditaet -= steuer
-            self.ertragsteuer_gesamt += steuer
-            self._ergebnis_jahr -= steuer
-            self._ergebnis_quartal = 0.0
-        elif (tag.markttag // je_marktmonat) % 3 == 0:
-            self._ergebnis_quartal = 0.0
+        # Ertragsteuer je Marktquartal, vereinfacht. Verluste werden vorgetragen: ohne
+        # Verlustvortrag zahlt der Betrieb in guten Quartalen Steuer und bekommt in
+        # schlechten nichts zurueck, was den Satz von 30 Prozent auf ueber 80 Prozent
+        # treibt (Fehler im ersten Entwurf).
+        if (tag.markttag // je_marktmonat) % 3 == 0:
+            if self._ergebnis_quartal > 0:
+                steuer = self._ergebnis_quartal \
+                    * self.modell["steuern"]["ertragsteuer_satz_vereinfacht"]
+                self.liquiditaet -= steuer
+                self.ertragsteuer_gesamt += steuer
+                self._ergebnis_jahr -= steuer
+                self._ergebnis_quartal = 0.0
+            # negatives Quartalsergebnis bleibt stehen und mindert das naechste
 
     def bericht(self) -> dict:
         echte = [v for v in self.verkaeufe if not v["grosshandel"]]
