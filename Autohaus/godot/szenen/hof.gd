@@ -1,8 +1,8 @@
 extends Node3D
-## Hauptszene des Grafik-Grundgeruests: Umgebung, Licht, Hof, Kamera, Messleiste und Anzeige.
-## Zweck dieser Stufe: beweisen, dass Masse, Daten und Darstellung zusammenpassen - nicht, dass es huebsch ist.
-## Steuerung: Maus ziehen = drehen, Rad = Abstand, WASD = verschieben, 1 bis 5 = feste Blicke,
-## M = Messleiste, R = Raster, Z = Zustandsfarben, Leertaste = langsame Drehung.
+## Hauptszene: Umgebung, Licht, Hof, Kamera und die Bedienoberflaeche.
+## Zweck dieser Stufe: die Kernschleife lesbar machen. Links der Bestand mit Standzeit-Ampel,
+## rechts die Kalkulation des gewaehlten Fahrzeugs, mit T der Tagesabschluss - also genau der
+## Unterschied zwischen Spanne je Auto und dem, was am Ende uebrig bleibt (Vorgabe V8).
 
 const BLICKE := {
 	KEY_1: {"name": "Uebersicht", "ziel": Vector3(23, 0, 15), "abstand": 46.0, "hoehe": 38.0, "drehung": 35.0},
@@ -14,18 +14,20 @@ const BLICKE := {
 
 var kamera: Camera3D
 var hof: HofBauer
+var ui: Oberflaeche
 var ziel := Vector3(23, 0, 15)
 var abstand := 46.0
 var hoehe_grad := 38.0
 var drehung_grad := 35.0
+var blick_name := "Uebersicht"
 var dreht_sich := false
 var zeigt_messleiste := true
 var zeigt_raster := false
 var zeigt_zustand := false
-var anzeige: Label
-var hinweis: Label
 var messleiste: Node3D
 var raster: Node3D
+var markierung: Node3D
+var maus_bewegt := 0.0
 
 
 func _ready() -> void:
@@ -36,8 +38,12 @@ func _ready() -> void:
 	hof.baue()
 	_messleiste()
 	_raster()
+	_markierung()
 	_kamera()
-	_anzeige()
+	ui = Oberflaeche.new()
+	ui.name = "Oberflaeche"
+	add_child(ui)
+	ui.fahrzeug_gewaehlt.connect(_auf_fahrzeug_gewaehlt)
 	_setze_blick(BLICKE[KEY_1])
 	_verarbeite_kommandozeile()
 
@@ -49,23 +55,19 @@ func _umgebung() -> void:
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
 	var mat := ProceduralSkyMaterial.new()
-	mat.sky_top_color = Color(0.38, 0.52, 0.70)
-	mat.sky_horizon_color = Color(0.72, 0.76, 0.80)
+	mat.sky_top_color = Color(0.36, 0.50, 0.69)
+	mat.sky_horizon_color = Color(0.73, 0.77, 0.81)
 	mat.ground_bottom_color = Color(0.26, 0.28, 0.26)
 	mat.ground_horizon_color = Color(0.60, 0.62, 0.60)
-	mat.sun_angle_max = 12.0
 	sky.sky_material = mat
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.9
+	env.ambient_light_energy = 0.95
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_white = 1.2
-	env.ssao_enabled = true
-	env.ssao_intensity = 1.1
-	env.ssao_radius = 1.4
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.70, 0.75, 0.80)
-	env.fog_density = 0.0016
+	env.fog_density = 0.0015
 	we.environment = env
 	add_child(we)
 
@@ -75,32 +77,27 @@ func _umgebung() -> void:
 	sonne.light_color = Color(1.0, 0.97, 0.90)
 	sonne.shadow_enabled = true
 	sonne.directional_shadow_max_distance = 140.0
-	sonne.directional_shadow_blend_splits = true
 	add_child(sonne)
 
 	var fuell := DirectionalLight3D.new()
 	fuell.rotation_degrees = Vector3(-24, 58, 0)
-	fuell.light_energy = 0.28
+	fuell.light_energy = 0.30
 	fuell.light_color = Color(0.78, 0.84, 0.95)
-	fuell.shadow_enabled = false
 	add_child(fuell)
 
 
-# ---------------------------------------------------------------- Messleiste ----
-## Legt einen 10-Meter-Massstab und Beschriftungen in die Szene, damit man die Groessen pruefen kann.
 func _messleiste() -> void:
 	messleiste = Node3D.new()
 	messleiste.name = "Messleiste"
 	add_child(messleiste)
 	var start := Vector3(3.0, 0.03, 11.5)
 	for i in 10:
-		var hell := i % 2 == 0
 		var stueck := MeshInstance3D.new()
 		var b := BoxMesh.new()
 		b.size = Vector3(1.0, 0.03, 0.30)
 		stueck.mesh = b
 		var m := StandardMaterial3D.new()
-		m.albedo_color = Color(0.95, 0.95, 0.92) if hell else Color(0.15, 0.16, 0.18)
+		m.albedo_color = Color(0.95, 0.95, 0.92) if i % 2 == 0 else Color(0.15, 0.16, 0.18)
 		m.roughness = 0.8
 		stueck.material_override = m
 		stueck.position = start + Vector3(i + 0.5, 0, 0)
@@ -115,20 +112,6 @@ func _messleiste() -> void:
 	beschriftung.outline_size = 16
 	beschriftung.outline_modulate = Color(0, 0, 0, 0.8)
 	messleiste.add_child(beschriftung)
-
-	# Einen Stellplatz vermassen: 2,75 x 5,50 m (Ausstellungsplatz)
-	var typ: Dictionary = Daten.hof["stellplatz_typen"]["ausstellung"]
-	var pos: Vector3 = hof.platz_positionen["ausstellung_vorn:0"]["pos"]
-	var text := Label3D.new()
-	text.text = "Stellplatz %.2f x %.2f m" % [float(typ["breite"]), float(typ["laenge"])]
-	text.font_size = 44
-	text.pixel_size = 0.0035
-	text.position = pos + Vector3(0, 2.6, 0)
-	text.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	text.modulate = Color(0.75, 0.92, 1.0)
-	text.outline_size = 14
-	text.outline_modulate = Color(0, 0, 0, 0.8)
-	messleiste.add_child(text)
 
 
 func _raster() -> void:
@@ -158,7 +141,36 @@ func _linie(pos: Vector3, groesse: Vector3) -> MeshInstance3D:
 	return mi
 
 
-# ---------------------------------------------------------------- Kamera und Anzeige ----
+## Leuchtender Rahmen auf dem Boden um das gewaehlte Fahrzeug.
+func _markierung() -> void:
+	markierung = Node3D.new()
+	markierung.name = "Markierung"
+	markierung.visible = false
+	add_child(markierung)
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.29, 0.64, 1.0)
+	m.emission_enabled = true
+	m.emission = Color(0.20, 0.50, 0.95)
+	m.emission_energy_multiplier = 1.6
+	for i in 4:
+		var mi := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(1, 0.05, 0.10) if i < 2 else Vector3(0.10, 0.05, 1)
+		mi.mesh = bm
+		mi.material_override = m
+		markierung.add_child(mi)
+	var pfeil := MeshInstance3D.new()
+	var kegel := CylinderMesh.new()
+	kegel.top_radius = 0.0
+	kegel.bottom_radius = 0.34
+	kegel.height = 0.7
+	pfeil.mesh = kegel
+	pfeil.material_override = m
+	pfeil.rotation_degrees = Vector3(180, 0, 0)
+	pfeil.name = "Pfeil"
+	markierung.add_child(pfeil)
+
+
 func _kamera() -> void:
 	kamera = Camera3D.new()
 	kamera.fov = 55.0
@@ -166,79 +178,45 @@ func _kamera() -> void:
 	add_child(kamera)
 
 
-func _anzeige() -> void:
-	var schicht := CanvasLayer.new()
-	add_child(schicht)
-
-	var rahmen := PanelContainer.new()
-	rahmen.position = Vector2(16, 16)
-	rahmen.custom_minimum_size = Vector2(420, 0)
-	var stil := StyleBoxFlat.new()
-	stil.bg_color = Color(0.05, 0.07, 0.10, 0.80)
-	stil.corner_radius_top_left = 8
-	stil.corner_radius_top_right = 8
-	stil.corner_radius_bottom_left = 8
-	stil.corner_radius_bottom_right = 8
-	stil.content_margin_left = 14
-	stil.content_margin_right = 14
-	stil.content_margin_top = 10
-	stil.content_margin_bottom = 10
-	rahmen.add_theme_stylebox_override("panel", stil)
-	schicht.add_child(rahmen)
-
-	anzeige = Label.new()
-	anzeige.add_theme_font_size_override("font_size", 15)
-	anzeige.add_theme_color_override("font_color", Color(0.90, 0.93, 0.97))
-	rahmen.add_child(anzeige)
-
-	var rahmen2 := PanelContainer.new()
-	rahmen2.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	rahmen2.position = Vector2(16, -64)
-	rahmen2.add_theme_stylebox_override("panel", stil)
-	schicht.add_child(rahmen2)
-	hinweis = Label.new()
-	hinweis.add_theme_font_size_override("font_size", 13)
-	hinweis.add_theme_color_override("font_color", Color(0.75, 0.80, 0.86))
-	hinweis.text = "Maus ziehen: drehen · Rad: Abstand · WASD: verschieben · 1-5: feste Blicke · M: Messleiste · R: Raster · Z: Zustandsfarben · Leertaste: drehen"
-	rahmen2.add_child(hinweis)
-	_aktualisiere_anzeige("Uebersicht")
-
-
-func _aktualisiere_anzeige(blick: String) -> void:
-	var g: Dictionary = Daten.hof["grundstueck"]
-	var s: Dictionary = hof.statistik
-	var zeilen := [
-		"AUTOHAUS - Grafik-Grundgeruest (Graubox)",
-		"Grundstueck %.0f x %.0f m = %.0f m2" % [float(g["breite"]), float(g["tiefe"]), float(s.get("grundstueck_qm", 0))],
-		"Stellplaetze: %d   Fahrzeuge aus JSON: %d" % [int(s.get("stellplaetze", 0)), int(s.get("fahrzeuge", 0))],
-		"Blick: %s   Abstand %.0f m" % [blick, abstand],
-	]
-	if Daten.fehler.size() > 0:
-		zeilen.append("DATENFEHLER: %d (siehe Protokoll)" % Daten.fehler.size())
-	else:
-		zeilen.append("Datenpruefung: in Ordnung")
-	anzeige.text = "\n".join(zeilen)
-
-
 func _setze_blick(b: Dictionary) -> void:
 	ziel = b["ziel"]
 	abstand = b["abstand"]
 	hoehe_grad = b["hoehe"]
 	drehung_grad = b["drehung"]
+	blick_name = String(b["name"])
 	_bewege_kamera()
-	_aktualisiere_anzeige(String(b["name"]))
 
 
 func _bewege_kamera() -> void:
 	var h := deg_to_rad(clampf(hoehe_grad, 4.0, 88.0))
 	var d := deg_to_rad(drehung_grad)
-	var pos := ziel + Vector3(
-		abstand * cos(h) * sin(d),
-		abstand * sin(h),
-		abstand * cos(h) * cos(d)
-	)
-	kamera.position = pos
+	kamera.position = ziel + Vector3(abstand * cos(h) * sin(d), abstand * sin(h), abstand * cos(h) * cos(d))
 	kamera.look_at(ziel, Vector3.UP)
+	if ui:
+		ui.aktualisiere_kopf(blick_name, abstand)
+
+
+func _auf_fahrzeug_gewaehlt(id: String) -> void:
+	var knoten := hof.get_node_or_null("Fahrzeug_" + id)
+	if knoten == null:
+		markierung.visible = false
+		return
+	var typ: Dictionary = knoten.get_meta("typ")
+	var l := float(typ["laenge"]) + 0.5
+	var b := float(typ["breite"]) + 0.5
+	markierung.visible = true
+	markierung.position = knoten.position + Vector3(0, 0.03, 0)
+	markierung.rotation = knoten.rotation
+	var kinder := markierung.get_children()
+	(kinder[0] as MeshInstance3D).mesh.size = Vector3(b, 0.05, 0.10)
+	kinder[0].position = Vector3(0, 0, -l * 0.5)
+	(kinder[1] as MeshInstance3D).mesh.size = Vector3(b, 0.05, 0.10)
+	kinder[1].position = Vector3(0, 0, l * 0.5)
+	(kinder[2] as MeshInstance3D).mesh.size = Vector3(0.10, 0.05, l)
+	kinder[2].position = Vector3(-b * 0.5, 0, 0)
+	(kinder[3] as MeshInstance3D).mesh.size = Vector3(0.10, 0.05, l)
+	kinder[3].position = Vector3(b * 0.5, 0, 0)
+	kinder[4].position = Vector3(0, float(typ["hoehe"]) + 1.1, 0)
 
 
 func _process(delta: float) -> void:
@@ -251,22 +229,30 @@ func _process(delta: float) -> void:
 	if Input.is_key_pressed(KEY_A): richtung.x -= 1
 	if Input.is_key_pressed(KEY_D): richtung.x += 1
 	if richtung != Vector3.ZERO:
-		var r := richtung.rotated(Vector3.UP, deg_to_rad(drehung_grad)).normalized()
-		ziel += r * delta * abstand * 0.45
+		ziel += richtung.rotated(Vector3.UP, deg_to_rad(drehung_grad)).normalized() * delta * abstand * 0.45
 		_bewege_kamera()
+	if markierung.visible:
+		var pfeil: Node3D = markierung.get_child(4)
+		pfeil.position.y += sin(Time.get_ticks_msec() / 360.0) * 0.004
 
 
 func _unhandled_input(ereignis: InputEvent) -> void:
 	if ereignis is InputEventMouseMotion and (ereignis.button_mask & MOUSE_BUTTON_MASK_LEFT):
+		maus_bewegt += ereignis.relative.length()
 		drehung_grad -= ereignis.relative.x * 0.35
 		hoehe_grad = clampf(hoehe_grad + ereignis.relative.y * 0.25, 4.0, 88.0)
 		_bewege_kamera()
-	elif ereignis is InputEventMouseButton and ereignis.pressed:
+	elif ereignis is InputEventMouseButton:
 		var k: Dictionary = Daten.hof["kamera"]
-		if ereignis.button_index == MOUSE_BUTTON_WHEEL_UP:
+		if ereignis.button_index == MOUSE_BUTTON_LEFT:
+			if ereignis.pressed:
+				maus_bewegt = 0.0
+			elif maus_bewegt < 6.0:
+				_klick_auf_fahrzeug(ereignis.position)
+		elif ereignis.pressed and ereignis.button_index == MOUSE_BUTTON_WHEEL_UP:
 			abstand = clampf(abstand * 0.9, float(k["min_abstand"]), float(k["max_abstand"]))
 			_bewege_kamera()
-		elif ereignis.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		elif ereignis.pressed and ereignis.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			abstand = clampf(abstand * 1.1, float(k["min_abstand"]), float(k["max_abstand"]))
 			_bewege_kamera()
 	elif ereignis is InputEventKey and ereignis.pressed and not ereignis.echo:
@@ -281,11 +267,42 @@ func _unhandled_input(ereignis: InputEvent) -> void:
 		elif ereignis.keycode == KEY_Z:
 			zeigt_zustand = not zeigt_zustand
 			_zustandsfarben(zeigt_zustand)
+			ui.zeige_meldung("Zustandsfarben " + ("an" if zeigt_zustand else "aus"))
 		elif ereignis.keycode == KEY_SPACE:
 			dreht_sich = not dreht_sich
+		elif ereignis.keycode == KEY_T:
+			ui.zeige_bilanz(not ui.bilanz_rahmen.visible)
+		elif ereignis.keycode == KEY_B:
+			ui.schalte_liste()
+		elif ereignis.keycode == KEY_F1:
+			ui.setze_sortierung("standtage")
+		elif ereignis.keycode == KEY_F2:
+			ui.setze_sortierung("preis")
+		elif ereignis.keycode == KEY_F3:
+			ui.setze_sortierung("ertrag")
 
 
-## Faerbt die Fahrzeuge nach Zustandsnote ein - Pruefhilfe, kein Spielinhalt.
+func _klick_auf_fahrzeug(bildschirm: Vector2) -> void:
+	var von := kamera.project_ray_origin(bildschirm)
+	var nach := von + kamera.project_ray_normal(bildschirm) * 400.0
+	var abfrage := PhysicsRayQueryParameters3D.create(von, nach)
+	abfrage.collision_mask = 2
+	var treffer := get_world_3d().direct_space_state.intersect_ray(abfrage)
+	if treffer.is_empty():
+		return
+	var knoten: Node = treffer["collider"]
+	while knoten != null and not knoten.name.begins_with("Fahrzeug_"):
+		knoten = knoten.get_parent()
+	if knoten == null:
+		return
+	var f: Dictionary = knoten.get_meta("fahrzeug")
+	var id := String(f.get("id", ""))
+	if float(f.get("preis_eur", 0)) <= 0:
+		ui.zeige_meldung("Das ist kein Fahrzeug aus dem Bestand.")
+		return
+	ui.waehle(id)
+
+
 func _zustandsfarben(an: bool) -> void:
 	var skala := {1: Color(0.75, 0.15, 0.15), 2: Color(0.85, 0.45, 0.12), 3: Color(0.85, 0.78, 0.18), 4: Color(0.45, 0.72, 0.25), 5: Color(0.20, 0.70, 0.45)}
 	for kind in hof.get_children():
@@ -293,7 +310,7 @@ func _zustandsfarben(an: bool) -> void:
 			continue
 		var f: Dictionary = kind.get_meta("fahrzeug")
 		for teil in kind.get_children():
-			if teil is MeshInstance3D and teil.name in ["Unterbau", "Kabine"]:
+			if teil is MeshInstance3D and teil.name == "Karosserie":
 				var m: StandardMaterial3D = teil.material_override
 				if an:
 					if not teil.has_meta("alt"):
@@ -304,9 +321,6 @@ func _zustandsfarben(an: bool) -> void:
 
 
 # ---------------------------------------------------------------- Automatische Pruefung ----
-## Aufruf: godot --headless? Nein - fuer Bilder mit Fenster:
-##   godot --path . --resolution 1600x900 -- --screenshots /pfad [--blick 1]
-## Macht nacheinander alle festen Blicke und beendet sich. Fuer die eigene Pruefung gedacht.
 func _verarbeite_kommandozeile() -> void:
 	var argumente := OS.get_cmdline_user_args()
 	var verzeichnis := ""
@@ -321,21 +335,41 @@ func _verarbeite_kommandozeile() -> void:
 
 func _mache_bilder(verzeichnis: String) -> void:
 	DirAccess.make_dir_recursive_absolute(verzeichnis)
-	var reihenfolge := [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5]
-	var namen := ["1-uebersicht", "2-ausstellung", "3-einzelfahrzeug", "4-werkstatt", "5-vogelperspektive"]
-	for i in reihenfolge.size():
-		_setze_blick(BLICKE[reihenfolge[i]])
-		if namen[i] == "2-ausstellung":
-			zeigt_raster = true
-			raster.visible = true
-		else:
-			raster.visible = false
-		for _f in 12:
+	var schritte := [
+		{"datei": "1-uebersicht", "blick": KEY_1},
+		{"datei": "2-ausstellung", "blick": KEY_2, "raster": true},
+		{"datei": "3-fahrzeug-gewaehlt", "blick": KEY_3, "waehle": "f01"},
+		{"datei": "4-langsteher", "blick": KEY_2, "waehle_laengsten": true},
+		{"datei": "5-tagesabschluss", "blick": KEY_1, "bilanz": true},
+		{"datei": "6-werkstatt", "blick": KEY_4},
+		{"datei": "7-vogelperspektive", "blick": KEY_5, "zustand": true},
+	]
+	for s in schritte:
+		_setze_blick(BLICKE[s["blick"]])
+		raster.visible = bool(s.get("raster", false))
+		ui.zeige_bilanz(bool(s.get("bilanz", false)))
+		if s.has("waehle"):
+			ui.waehle(String(s["waehle"]))
+		if s.get("waehle_laengsten", false):
+			ui.setze_sortierung("standtage")
+			var laengster := ""
+			var max_tage := -1.0
+			for f in Daten.fahrzeuge.get("bestand", []):
+				if float(f.get("preis_eur", 0)) > 0 and float(f.get("standtage", 0)) > max_tage:
+					max_tage = float(f.get("standtage", 0))
+					laengster = String(f.get("id", ""))
+			if laengster != "":
+				ui.waehle(laengster)
+		if s.get("zustand", false):
+			_zustandsfarben(true)
+		for _f in 14:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		var bild := get_viewport().get_texture().get_image()
-		var pfad := verzeichnis.path_join("hof-%s.png" % namen[i])
-		var fehler := bild.save_png(pfad)
-		print("Bild gespeichert: %s (%d)" % [pfad, fehler])
-	print("FERTIG Datenfehler=%d Fahrzeuge=%d Stellplaetze=%d" % [Daten.fehler.size(), int(hof.statistik.get("fahrzeuge", 0)), int(hof.statistik.get("stellplaetze", 0))])
+		bild.save_png(verzeichnis.path_join("ui-%s.png" % s["datei"]))
+		print("Bild: ui-%s.png" % s["datei"])
+	var w := Kalkulation.betrieb()
+	print("FERTIG Datenfehler=%d Fahrzeuge=%d Bestandswert=%.0f Fixkosten/Monat=%.0f noetige_Verkaeufe=%.1f ueber90Tage=%d" % [
+		Daten.fehler.size(), int(w["bestand"]), w["bestandswert"], w["fixkosten_monat"], w["noetige_verkaeufe_monat"], int(w["ueber_risiko"])
+	])
 	get_tree().quit()

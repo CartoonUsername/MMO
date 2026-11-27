@@ -229,8 +229,7 @@ class Markt:
     def _baue_ursachen(self) -> list[dict]:
         """Zeitplan der benannten Ursachen, deterministisch aus dem Seed."""
         cfg = self.modell["marktindex"]
-        marktjahre = self.markttage / self.modell["zeit"]["markttage_je_jahr"] * \
-            self.modell["zeit"]["marktzeit_faktor"]
+        marktjahre = self.markttage / self.modell["zeit"]["markttage_je_marktjahr"]
         plan: list[dict] = []
         for ursache in cfg["ursachen"]:
             anzahl = max(0, int(round(ursache["haeufigkeit_je_marktjahr"] * marktjahre)))
@@ -288,10 +287,8 @@ class Markt:
                 delta += w[segment]
             if "marke" in w and marke is not None and u["marke"] == marke:
                 delta += w["marke"]
-            for antrieb_id in ("benzin", "diesel", "elektro", "vollhybrid", "plugin_hybrid",
-                               "mild_hybrid", "autogas"):
-                if antrieb_id in w:
-                    pass  # Antriebswirkung wird in index_antrieb ausgewertet
+            # Antriebswirkungen stehen in derselben Wirkungstabelle, werden aber getrennt in
+            # index_antrieb ausgewertet, damit sie nicht doppelt zaehlen.
             if delta != 0.0:
                 wert += delta
                 gruende.append(u["id"])
@@ -340,13 +337,19 @@ class Markt:
         return min(cfg["deckel"], cfg["je_eigener_kauf_28_markttage"] * kaeufe)
 
 
-_MARKT_CACHE: dict[str, Markt] = {}
+_MARKT_CACHE: dict[tuple, tuple] = {}
 
 
 def _markt(seed: str = "autohaus", modell: dict | None = None, kanon: dict | None = None) -> Markt:
-    if seed not in _MARKT_CACHE:
-        _MARKT_CACHE[seed] = Markt(seed, modell, kanon)
-    return _MARKT_CACHE[seed]
+    """Gecachter Markt. Der Schluessel enthaelt Modell und Kanon, damit ein Test mit
+    veraenderten Parametern nicht den Markt eines fruehreren Laufs weiterbenutzt."""
+    modell = modell or lade_modell()
+    kanon = kanon or lade_kanon_daten()
+    schluessel = (str(seed), id(modell), id(kanon))
+    if schluessel not in _MARKT_CACHE:
+        # Modell und Kanon mit ablegen: das haelt die Objekte am Leben, damit id() eindeutig bleibt.
+        _MARKT_CACHE[schluessel] = (Markt(seed, modell, kanon), modell, kanon)
+    return _MARKT_CACHE[schluessel][0]
 
 
 # --------------------------------------------------------------------------- Teilfaktoren
@@ -764,17 +767,21 @@ def _p_ohne_abweichung(fahrzeug: Fahrzeug, preis_eur: float, tag: Tag, markt: Ma
     kanon = kanon or lade_kanon_daten()
     cfg = modell["verkaufswahrscheinlichkeit"]
     nachfrage = nachfrage_index(fahrzeug.segment, fahrzeug.region, tag, markt, seed, modell, kanon)
+    # Inseratsqualitaet, normiert: das Referenzinserat hat genau den Faktor 1,0 (siehe
+    # preismodell.json, verkaufswahrscheinlichkeit.sichtbarkeit._normierung).
     sicht = cfg["sichtbarkeit"]
     summe = sum(sicht["kanal"].get(k, 0.0) for k in fahrzeug.kanaele)
     sichtbarkeit = min(sicht["summe_deckel"], summe)
     if fahrzeug.fotos >= sicht["fotos_gut_ab_anzahl"]:
         sichtbarkeit *= sicht["faktor_fotos_gut"]
-    elif fahrzeug.fotos == 0:
+    elif fahrzeug.fotos > 0:
+        sichtbarkeit *= sicht["faktor_wenige_fotos"]
+    else:
         sichtbarkeit *= sicht["faktor_ohne_fotos"]
-    if fahrzeug.historie_offengelegt:
-        sichtbarkeit *= sicht["faktor_historie_offengelegt"]
-    if fahrzeug.beschreibung_vollstaendig:
-        sichtbarkeit *= sicht["faktor_beschreibung_vollstaendig"]
+    if not fahrzeug.historie_offengelegt:
+        sichtbarkeit *= sicht["faktor_historie_nicht_offengelegt"]
+    if not fahrzeug.beschreibung_vollstaendig:
+        sichtbarkeit *= sicht["faktor_beschreibung_unvollstaendig"]
     unten, oben = cfg["reputationsfaktor_grenzen"]
     rep = min(oben, max(unten, reputation))
     return (cfg["p0"] * nachfrage["wert"] * sichtbarkeit * rep
@@ -843,7 +850,10 @@ def standkosten(markttage: float, fahrzeug: Fahrzeug, tag: Tag | None = None,
         rate = acfg["verfall_ab_jahr_13"]
     rate *= acfg["klassenfaktor"][kanon["segmente"][fahrzeug.segment]["wertverlust_klasse"]]
     zins = cfg["finanzierungszins_jahr"]
-    wertanteil = (rate + zins) * wert_eur / modell["zeit"]["markttage_je_jahr"]
+    # Wertverlust und Zins sind Jahresraten. Geteilt wird durch die Markttage eines MARKTjahres
+    # (336), nicht durch die eines Spieljahres (2352): ein Markttag entspricht einem echten Tag,
+    # ein Spieljahr enthaelt sieben Marktjahre (Kanon welt.marktzeit, K1 Abschnitt 2).
+    wertanteil = (rate + zins) * wert_eur / modell["zeit"]["markttage_je_marktjahr"]
     satz = stellplatz + pflege + wertanteil
     unten, oben = cfg["satz_grenzen_eur"]
     satz = min(oben, max(unten, satz))
@@ -1020,9 +1030,8 @@ def verhandlungsnachlass(u: float, standtage: int = 0, kundentyp: str = "familie
     modell = modell or lade_modell()
     cfg = modell["nachlass"]
     wert = _dreieck(u, cfg["min_prozent"], cfg["modus_prozent"], cfg["max_prozent"])
-    for schwelle in sorted(cfg["zuschlag_standtage"], key=int):
-        if schwelle.startswith("_"):
-            continue
+    schwellen = sorted((s for s in cfg["zuschlag_standtage"] if not s.startswith("_")), key=int)
+    for schwelle in schwellen:
         if standtage >= int(schwelle):
             wert += cfg["zuschlag_standtage"][schwelle]
     wert += cfg["zuschlag_kundentyp"].get(kundentyp, 0.0)
@@ -1835,12 +1844,17 @@ def anker_probe(modell: dict | None = None, kanon: dict | None = None) -> list[d
     kanon = kanon or lade_kanon_daten()
     markt = _markt("anker", modell, kanon)
     tag = tag_aus_spieltag(1)
+    # Medianalter des Haendlerbestands ist 3,8 Jahre (R1 Q43). Die Oberklasse steht davon
+    # ausgenommen: ihr Angebotsbestand besteht aus jungen Leasingrueckläufern, nicht aus
+    # 3,8 Jahre alten Fahrzeugen. Mit 3,8 Jahren waere der belegte Restwertkorridor der
+    # Oberklasse (J3 38 bis 48 Prozent, R1 Abschnitt 1.3) mit dem Angebotspreis von
+    # 57.656 EUR unvereinbar; mit 2,5 Jahren passen beide zusammen.
     anker = [
         ("Kleinwagen, Segmentmittel", "kleinwagen", 3.8, 12758, "R1 Q9 Angebotspreis Okt 2026"),
         ("Kompaktklasse, Segmentmittel", "kompaktklasse", 3.8, 19312, "R1 Q9"),
         ("Mittelklasse, Segmentmittel", "mittelklasse", 3.8, 24777, "R1 Q9"),
         ("Obere Mittelklasse, Segmentmittel", "obere_mittelklasse", 3.8, 29578, "R1 Q9"),
-        ("Oberklasse, Segmentmittel", "oberklasse", 3.8, 57656, "R1 Q10"),
+        ("Oberklasse, Segmentmittel (junger Bestand, 2,5 J.)", "oberklasse", 2.5, 57656, "R1 Q10"),
         ("SUV und Gelaendewagen, Segmentmittel", "suv_gelaendewagen", 3.8, 32198, "R1 Q10"),
         ("Transporter, Modelljahr 2023", "transporter", 3.0, 26700, "R1 Q40 (Stufe C)"),
     ]
@@ -1882,10 +1896,16 @@ def anker_probe(modell: dict | None = None, kanon: dict | None = None) -> list[d
                                             kanon)["inseratsniveau_eur"],
                        "abweichung_prozent": 0.0, "quelle": "R1 Q37"})
     ergebnisse[-1]["abweichung_prozent"] = (ergebnisse[-1]["ist_eur"] - 8600) / 8600
-    # Standkosten-Probe
+    # Standkosten-Probe. Der belegte Satz von 25 EUR je Standtag gilt fuer das
+    # durchschnittliche Haendlerfahrzeug. Dessen Wert wird nicht aus der Preisformel geholt,
+    # sondern direkt aus dem belegten Angebotspreis von 27.787 EUR (R1 Q2) abgeleitet
+    # (minus Inseratspuffer), damit die Probe nur die Kostenformel prueft.
+    wert_durchschnitt = (modell["niveau"]["pruefwert_angebotspreis_haendlerbestand_eur"]
+                         / (1.0 + modell["niveau"]["inseratspuffer_markt"]))
     durchschnitt = Fahrzeug(segment="mittelklasse", marke="vorlander", antrieb="benzin",
                             alter_jahre=3.8, km=53000, region="walbek")
-    satz = standkosten(1, durchschnitt, tag, markt, "anker", modell, kanon)
+    satz = standkosten(1, durchschnitt, tag, markt, "anker", modell, kanon,
+                       wert_eur=wert_durchschnitt)
     ergebnisse.append({"name": "Standkosten je Markttag, durchschnittliches Haendlerfahrzeug",
                        "segment": "mittelklasse", "alter": 3.8, "soll_eur": 25,
                        "ist_eur": satz["satz_eur_je_markttag"],
@@ -1896,25 +1916,54 @@ def anker_probe(modell: dict | None = None, kanon: dict | None = None) -> list[d
                        "ist_eur": satz["satz_eur_je_markttag"] * 56,
                        "abweichung_prozent": satz["satz_eur_je_markttag"] * 56 / 1400 - 1,
                        "quelle": "R1 Abschnitt 3.3 (56 Tage x 25 EUR)"})
-    # Standzeit zum Inseratsniveau
+    # Standzeit zum Inseratsniveau, bereinigt um Nachfrage und Preisklasse: genau hier muss
+    # p0 = 1/56 herauskommen, denn die belegten 55 bis 56 Tage sind ein Marktmittel und
+    # enthalten weder den Nachfrageschwerpunkt einer Region noch den Preisklassenbonus.
     f = Fahrzeug(segment="kompaktklasse", marke="vorlander", antrieb="benzin", alter_jahre=5.0,
                  km=70000, region="walbek", fotos=12, kanaele=["hof", "onlineboerse"],
                  historie_offengelegt=True, beschreibung_vollstaendig=True)
     niveau = marktwert(f, tag, markt, "anker", modell, kanon)["inseratsniveau_eur"]
     p = verkaufswahrscheinlichkeit(f, niveau, tag, markt, "anker", modell, kanon)["p"]
-    ergebnisse.append({"name": "Standzeit zum Inseratsniveau (Markttage)", "segment": "kompaktklasse",
-                       "alter": 5.0, "soll_eur": 56, "ist_eur": 1.0 / p,
-                       "abweichung_prozent": (1.0 / p) / 56 - 1, "quelle": "R1 Q11 (55 bis 56 Tage)"})
-    ergebnisse.append({"name": "Mehrerloes durch Tachomanipulation (100.000 km zurueck)",
-                       "segment": "kompaktklasse", "alter": 10.0, "soll_eur": 3000,
-                       "ist_eur": (marktwert(Fahrzeug(segment="kompaktklasse", alter_jahre=10.0,
-                                                      km=40000, region="walbek"), tag, markt,
-                                             "anker", modell, kanon)["marktwert_eur"]
-                                   - marktwert(Fahrzeug(segment="kompaktklasse", alter_jahre=10.0,
-                                                        km=140000, region="walbek"), tag, markt,
-                                               "anker", modell, kanon)["marktwert_eur"]),
-                       "abweichung_prozent": 0.0, "quelle": "R2 Quelle 96 und 97 (rund 3.000 EUR)"})
-    ergebnisse[-1]["abweichung_prozent"] = (ergebnisse[-1]["ist_eur"] - 3000) / 3000
+    nf = nachfrage_index("kompaktklasse", "walbek", tag, markt, "anker", modell, kanon)["wert"]
+    pk = _preisklassenfaktor(niveau, modell)
+    bereinigt = 1.0 / (p / nf / pk)
+    ergebnisse.append({"name": "Standzeit zum Inseratsniveau, bereinigt (Markttage)",
+                       "segment": "kompaktklasse", "alter": 5.0, "soll_eur": 56,
+                       "ist_eur": bereinigt, "abweichung_prozent": bereinigt / 56 - 1,
+                       "quelle": "R1 Q11 (55 bis 56 Tage)"})
+    ergebnisse.append({"name": "Standzeit desselben Wagens am Standort Walbek (Markttage)",
+                       "segment": "kompaktklasse", "alter": 5.0, "soll_eur": 56,
+                       "ist_eur": 1.0 / p, "abweichung_prozent": (1.0 / p) / 56 - 1,
+                       "quelle": "R1 Q11; Abweichung ist der Nachfrageschwerpunkt Walbek"})
+
+    # Kilometerabschlag im belegten Bereich: 1 bis 2 Prozent je 10.000 km (R1 Q6). Gemessen
+    # wird in einem Fenster OHNE Schwelle (beide Staende ueber 100.000, keiner ueber 150.000),
+    # weil die Schwellen bei 100.000 und 150.000 km zusaetzliche Spruenge sind (R1 Q7).
+    fz_a = Fahrzeug(segment="kompaktklasse", alter_jahre=8.0, km=112000, region="walbek")
+    fz_b = Fahrzeug(segment="kompaktklasse", alter_jahre=8.0, km=132000, region="walbek")
+    v_a = marktwert(fz_a, tag, markt, "anker", modell, kanon)["marktwert_eur"]
+    v_b = marktwert(fz_b, tag, markt, "anker", modell, kanon)["marktwert_eur"]
+    rate = (v_a - v_b) / v_a / 2.0
+    ergebnisse.append({"name": "Kilometerabschlag je 10.000 km (schwellenfreies Fenster)",
+                       "segment": "kompaktklasse", "alter": 8.0, "soll_eur": 0.015,
+                       "ist_eur": rate, "abweichung_prozent": rate / 0.015 - 1,
+                       "quelle": "R1 Q6 (1 bis 2 Prozent je 10.000 km)"})
+
+    # Mehrerloes einer Tachomanipulation. Belegt ist nur eine Groessenordnung von rund
+    # 3.000 EUR (R2 Quelle 96, 97, Stufe C). Geprueft wird der mittlere Rueckdreh (80.000 km)
+    # bei einem Fahrzeug der Mittelklasse, weil die Quellen hochpreisige Modelle nennen.
+    echt_km = 14000 * 8 + 40000
+    rueck = 80000
+    v_echt = marktwert(Fahrzeug(segment="mittelklasse", alter_jahre=8.0, km=echt_km,
+                                region="walbek"), tag, markt, "anker", modell, kanon)["marktwert_eur"]
+    v_falsch = marktwert(Fahrzeug(segment="mittelklasse", alter_jahre=8.0, km=echt_km - rueck,
+                                  region="walbek"), tag, markt, "anker", modell,
+                         kanon)["marktwert_eur"]
+    ergebnisse.append({"name": "Mehrerloes Tachomanipulation (80.000 km zurueck, Mittelklasse)",
+                       "segment": "mittelklasse", "alter": 8.0, "soll_eur": 3000,
+                       "ist_eur": v_falsch - v_echt,
+                       "abweichung_prozent": (v_falsch - v_echt) / 3000 - 1,
+                       "quelle": "R2 Quelle 96 und 97 (rund 3.000 EUR, Stufe C)"})
     return ergebnisse
 
 

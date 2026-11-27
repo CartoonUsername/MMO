@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-27",
+  "kapitel": "W1 – Weltbibel",
+  "_hinweis": "Ergaenzungen des Kapitels W1 (docs/kapitel/01-Weltbibel.md) zum Kanon. Diese Datei aendert nichts am Kanon, sie fuegt nur hinzu, was die Weltbibel braucht und was in daten/kanon.json fehlte: vier Ereignisse und drei Statistiken fuer den Jahreskalender, dreizehn Orte fuer die Betriebe der Stadt und zwei Nebenfiguren. Status: Vorschlag (Claude). Schreibweise wie im Kanon: ASCII, Umlaute als ae/oe/ue/ss. Die sechzehn Hauptfiguren stehen im Kanon und werden hier NICHT wiederholt.",
+  "_abgrenzung": "Nicht in dieser Datei: Preis-, Saison- und Regionsfaktoren (K1, daten/preismodell.json), Erfolge (K3), Questinhalte und Dialoge (K4), Privatleben-Regeln (K5), Oberflaechentexte (K7/U1). Die Weltbibel liefert nur den erzaehlerischen Rahmen und die Namen.",
+  "_personenbudget": "kanon_lib.MINDESTMENGEN erlaubt hoechstens 18 Personen; der Kanon hat 16. Deshalb kommen hier nur zwei Nebenfiguren hinzu (elfi_trommer, udo_lenkeit), ausgewaehlt nach erzaehlerischem Gewicht. Vier weitere Inhaber (Reifenhaus Jandt, Teilehof Grasnick, Sattlerei Pahl, Versicherungsbuero Dechant) bleiben absichtlich unbenannt und stehen in daten/welt.json nur als Rolle. Wenn der Inhaber die Obergrenze auf 22 hebt, koennen sie zu Figuren werden – siehe docs/kapitel/01-Weltbibel.md, Abschnitt 13.",
+  "ereignisse": [
+    {
+      "id": "jahresereignis_begonnen",
+      "bereich": "zeit",
+      "beschreibung": "Ein Eintrag des Jahreskalenders aus daten/welt.json hat begonnen: Fest, Messe, Saisonwechsel, Stichtag oder Jahreswechsel. Das Ereignis sagt nur, dass der Zeitabschnitt laeuft; welche Wirkung er hat, entscheiden K1 (Preise) und K4 (Quests).",
+      "parameter": {
+        "kennung": "id",
+        "art": "aufzaehlung",
+        "gebiet": "id",
+        "tag": "tag",
+        "dauer_tage": "dauer_tage",
+        "vorangekuendigt": "wahrheitswert"
+      }
+    },
+    {
+      "id": "jahresereignis_beendet",
+      "bereich": "zeit",
+      "beschreibung": "Ein Eintrag des Jahreskalenders ist abgelaufen. 'genutzt' haelt fest, ob der Spieler ihn ueberhaupt angefasst hat – daraus entsteht spaeter der ehrliche Rueckblick ('Du hast den Cabriotag zweimal verpasst'), nie eine Strafe.",
+      "parameter": {
+        "kennung": "id",
+        "art": "aufzaehlung",
+        "tag": "tag",
+        "genutzt": "wahrheitswert"
+      }
+    },
+    {
+      "id": "messe_besucht",
+      "bereich": "geschaeft",
+      "beschreibung": "Der Spieler war auf einer Fahrzeug- oder Haendlermesse des Jahreskalenders. Kostet Zeit und Standgeld, bringt Kontakte und Marktwissen, nie unmittelbar Geld.",
+      "parameter": {
+        "kennung": "id",
+        "ort": "id",
+        "kosten": "betrag_eur",
+        "neue_kontakte": "ganzzahl",
+        "eigener_stand": "wahrheitswert"
+      }
+    },
+    {
+      "id": "stadtfest_besucht",
+      "bereich": "privatleben",
+      "beschreibung": "Der Spieler hat ein Fest oder Treffen der Stadt besucht, statt zu arbeiten. Abendentscheidung nach kanon.welt.spieltag.phasen; wirkt auf Erholung und Beziehungen, nie auf Geld, Preise oder Fertigkeiten (Leitplanke 6).",
+      "parameter": {
+        "kennung": "id",
+        "ort": "id",
+        "begleitung": "id",
+        "dauer_tage": "dauer_tage"
+      }
+    }
+  ],
+  "statistiken": [
+    {
+      "id": "jahresereignisse_erlebt",
+      "bereich": "zeit",
+      "beschreibung": "Wie viele Eintraege des Jahreskalenders der Spielstand schon gesehen hat. Dient der Chronik und dem Jahresrueckblick, nicht der Balance.",
+      "art": "zaehler",
+      "einheit": "stueck",
+      "aus_ereignissen": [
+        "jahresereignis_begonnen"
+      ]
+    },
+    {
+      "id": "messen_besucht",
+      "bereich": "geschaeft",
+      "beschreibung": "Anzahl besuchter Fahrzeug- und Haendlermessen. Grundlage fuer Ziele und Erfolge in K3/K8, hier nur definiert.",
+      "art": "zaehler",
+      "einheit": "stueck",
+      "aus_ereignissen": [
+        "messe_besucht"
+      ]
+    },
+    {
+      "id": "stadtfeste_besucht",
+      "bereich": "privatleben",
+      "beschreibung": "Anzahl besuchter Feste und Treffen der Stadt. Zaehlt Abende, an denen der Spieler nicht gearbeitet hat – bewusst ohne Geldwirkung.",
+      "art": "zaehler",
+      "einheit": "stueck",
+      "aus_ereignissen": [
+        "stadtfest_besucht"
+      ]
+    }
+  ],
+  "personen": [
+    {
+      "id": "udo_lenkeit",
+      "name": "Udo Lenkeit",
+      "rolle": "Inhaber des Autohauses Lenkeit in Grauthal-Mitte",
+      "bereich": "geschaeft",
+      "kurzbeschreibung": "63, kleiner Mitbewerber und alter Bekannter des Grossvaters. Verkauft seit dreissig Jahren dieselben drei Segmente und ist damit zufrieden. Nebenfigur aus W1: zeigt, dass Wettbewerb nicht Feindschaft heisst, und ist der ehrliche Vergleichspreis in der Stadt."
+    },
+    {
+      "id": "elfi_trommer",
+      "name": "Elfi Trommer",
+      "rolle": "Baeckerin gegenueber vom Hof",
+      "bereich": "privat",
+      "kurzbeschreibung": "58, sieht jeden, der auf den Hof geht, und erinnert sich an jeden. Nebenfigur aus W1: die Stimme der Nachbarschaft – was sie morgens sagt, ist das, was Walbek ueber den neuen Inhaber denkt."
+    }
+  ],
+  "orte": [
+    {
+      "id": "reifenhaus_jandt",
+      "name": "Reifenhaus Jandt",
+      "region": "walbek",
+      "art": "geschaeft",
+      "funktion": "Reifen, Winterraeder, Einlagerung; haeufigster kleiner Lieferant des Hofs",
+      "personen": []
+    },
+    {
+      "id": "lackiererei_brauch",
+      "name": "Lackiererei Brauch",
+      "region": "walbek",
+      "art": "geschaeft",
+      "funktion": "Lackarbeiten, Beilackierung, Smart-Repair; teuer, gut, immer ausgebucht",
+      "personen": []
+    },
+    {
+      "id": "teilehof_grasnick",
+      "name": "Teilehof Grasnick",
+      "region": "oberdorne",
+      "art": "geschaeft",
+      "funktion": "Gebrauchtteile und Schlachtfahrzeuge: billig, langsam, ohne Garantie",
+      "personen": []
+    },
+    {
+      "id": "aufbereitung_walbek",
+      "name": "Aufbereitung Walbek",
+      "region": "walbek",
+      "art": "geschaeft",
+      "funktion": "Fremdaufbereitung fuer Spitzen: Waesche, Politur, Innenraum, Geruchsentfernung",
+      "personen": []
+    },
+    {
+      "id": "sattlerei_pahl",
+      "name": "Sattlerei Pahl",
+      "region": "oberdorne",
+      "art": "geschaeft",
+      "funktion": "Polster, Himmel, Verdecke, Handarbeit fuer Klassiker",
+      "personen": []
+    },
+    {
+      "id": "abschleppdienst_lossau",
+      "name": "Abschleppdienst Lossau",
+      "region": "walbek",
+      "art": "geschaeft",
+      "funktion": "Abholung nicht fahrbereiter Fahrzeuge, Pannenhilfe bei Kundenbeschwerden",
+      "personen": []
+    },
+    {
+      "id": "imbiss_hebebock",
+      "name": "Imbiss Zum Hebebock",
+      "region": "walbek",
+      "art": "privat",
+      "funktion": "Mittagspause, Branchengeruechte, kurze Gespraeche zwischen zwei Terminen",
+      "personen": []
+    },
+    {
+      "id": "autohaus_lenkeit",
+      "name": "Autohaus Lenkeit",
+      "region": "grauthal_mitte",
+      "art": "markt",
+      "funktion": "Kleiner Mitbewerber in der Stadt: Vergleichspreise, gelegentlicher Tausch, kollegialer Rat",
+      "personen": [
+        "udo_lenkeit"
+      ]
+    },
+    {
+      "id": "fahrschule_welp",
+      "name": "Fahrschule Welp",
+      "region": "walbek",
+      "art": "geschaeft",
+      "funktion": "Flottenkunde fuer Kleinwagen mit Doppelpedalen; Quelle junger Erstkaeufer",
+      "personen": []
+    },
+    {
+      "id": "schrottplatz_immen",
+      "name": "Schrottplatz Immen",
+      "region": "oberdorne",
+      "art": "geschaeft",
+      "funktion": "Verwertung, Verwertungsnachweis, letzte Station fuer Fahrzeuge ohne Zukunft",
+      "personen": []
+    },
+    {
+      "id": "versicherungsbuero_dechant",
+      "name": "Versicherungsbuero Dechant",
+      "region": "grauthal_mitte",
+      "art": "geschaeft",
+      "funktion": "Haendlerpolice, Haftung, Gewaehrleistungsrisiko, Schadenmeldung",
+      "personen": []
+    },
+    {
+      "id": "baeckerei_trommer",
+      "name": "Baeckerei Trommer",
+      "region": "walbek",
+      "art": "privat",
+      "funktion": "Gegenueber vom Hof: Nachbarschaft, Geruechte, der erste Satz des Tages",
+      "personen": [
+        "elfi_trommer"
+      ]
+    },
+    {
+      "id": "kfz_innung_grauthal",
+      "name": "Kfz-Innung Grauthal",
+      "region": "grauthal_mitte",
+      "art": "behoerde",
+      "funktion": "Branchenruf, Schlichtung, Zertifikate, Pflichtfortbildung; Sitz des Haendlerstammtischs",
+      "personen": []
+    }
+  ]
+}

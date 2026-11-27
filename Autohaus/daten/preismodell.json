@@ -12,30 +12,58 @@
     "zeit_kalender": "Spieltage (336 je Spieljahr, 28 je Spielmonat, Kanon)",
     "faktor": "Multiplikator auf den Marktwert, 1,0 = neutral"
   },
-
   "zeit": {
     "_quelle": "Kanon welt.marktzeit und welt.kalender (Faktor 7, 336 Spieltage); Aufteilung der Uhren ist Festlegung K1, begruendet in K1 Abschnitt 2",
     "marktzeit_faktor": 7,
-    "marktzeit_faktor_bereich": [3, 10],
+    "marktzeit_faktor_bereich": [
+      3,
+      10
+    ],
     "spieltage_je_jahr": 336,
     "spieltage_je_monat": 28,
     "markttage_je_jahr": 2352,
+    "markttage_je_marktjahr": 336,
+    "marktjahre_je_spieljahr": 7,
     "markttage_je_marktmonat": 28,
     "markttage_je_spielmonat": 196,
-    "in_marktzeit": ["standzeit", "standkosten", "verkaufswahrscheinlichkeit", "marktindex", "miete", "loehne", "versicherung", "werbung", "software", "buchhaltung", "kreditzinsen", "inseratsgebuehr"],
-    "in_spielzeit": ["kalender", "jahreszeit", "saisonfaktor", "fahrzeugalter", "quartalsabschluss", "steuerperiode"],
+    "in_marktzeit": [
+      "standzeit",
+      "standkosten",
+      "verkaufswahrscheinlichkeit",
+      "marktindex",
+      "miete",
+      "loehne",
+      "versicherung",
+      "werbung",
+      "software",
+      "buchhaltung",
+      "kreditzinsen",
+      "inseratsgebuehr"
+    ],
+    "in_spielzeit": [
+      "kalender",
+      "jahreszeit",
+      "saisonfaktor",
+      "fahrzeugalter",
+      "quartalsabschluss",
+      "steuerperiode"
+    ],
     "_quellen": {
-      "markttage_je_jahr": "belegt (abgeleitet): 336 Spieltage x Faktor 7 (Kanon)",
+      "markttage_je_jahr": "belegt (abgeleitet): 336 Spieltage x Faktor 7 (Kanon). ACHTUNG: Das sind die Markttage eines SPIELjahres, nicht eines Marktjahres",
+      "markttage_je_marktjahr": "Festlegung K1: ein Markttag entspricht einem echten Tag, ein Marktjahr hat 12 Marktmonate x 28 = 336 Markttage. Alle Jahresraten (Wertverlust, Zins) werden durch diese Zahl geteilt, nicht durch markttage_je_jahr",
+      "marktjahre_je_spieljahr": "belegt (abgeleitet): 2352 / 336 = 7. Ein Spieljahr enthaelt sieben Marktjahre - das ist die Zeitkompression (K1 Abschnitt 2)",
       "markttage_je_marktmonat": "Festlegung K1: ein Marktmonat hat 28 Markttage, damit Marktzeit und Kalender denselben Monatsraster nutzen"
     }
   },
-
   "niveau": {
     "_quelle": "R1 Abschnitt 1.1 (DAT 18.310 EUR Transaktion gegen AutoScout24 27.787 EUR Angebot) und R2 Widerspruch W2; Zerlegung in Mischungseffekt und Verhandlungspuffer ist Schaetzung (Claude)",
     "anker_liegt_auf": "inseratsniveau",
     "faktor_anker_zu_marktwert": 0.952,
     "inseratspuffer_markt": 0.05,
-    "inseratspuffer_bereich": [0.03, 0.06],
+    "inseratspuffer_bereich": [
+      0.03,
+      0.06
+    ],
     "pruefwert_transaktionspreis_gesamtmarkt_eur": 18310,
     "pruefwert_angebotspreis_haendlerbestand_eur": 27787,
     "_quellen": {
@@ -45,7 +73,6 @@
       "pruefwert_angebotspreis_haendlerbestand_eur": "belegt: AutoScout24 2025 (R1 Q2)"
     }
   },
-
   "alterskurve": {
     "_quelle": "R1 Abschnitt 1.2 und 1.3; Jahr-1-Verlust 24 bis 25 Prozent belegt (Q3, Q5); Staffelung ab Jahr 2 ist Schaetzung, aber gegen DAT-BEV-Restwert 49 Prozent nach 3 Jahren (Q25) geprueft",
     "verlust_jahr_eins": 0.24,
@@ -85,12 +112,16 @@
       "ab_jahr": 30,
       "wiederanstieg_je_jahr": 0.012,
       "nur_bei_zustandsstufe_bis": 2,
-      "nur_bei_segmenten": ["sportwagen_coupe", "cabrio_roadster", "suv_gelaendewagen", "transporter"],
+      "nur_bei_segmenten": [
+        "sportwagen_coupe",
+        "cabrio_roadster",
+        "suv_gelaendewagen",
+        "transporter"
+      ],
       "deckel_faktor": 1.45,
       "hinweis": "Ohne gute Zustandsstufe gilt die normale Kurve: alte Autos sind keine sichere Geldanlage"
     }
   },
-
   "bodenwert": {
     "_quelle": "R1 Abschnitt 4 (Plausibilitaetskontrolle Anker 7: 15 Jahre, 157.000 km, rund 8.600 EUR) und R1 Abschnitt 5.1 (Bodenwert 1.200 EUR plus Schrottwert, Platzhalter)",
     "basis_eur": 1200,
@@ -112,7 +143,6 @@
     },
     "gilt_nur_wenn_fahrbereit": true
   },
-
   "kilometer": {
     "_quelle": "R1 Abschnitt 2.1: 1 bis 2 Prozent je 10.000 km (Q6), linear bis 150.000 km und danach steiler (Q7), Schwellen bei 100.000 und 150.000 km (Q7); Normlaufleistung 14.000 km/Jahr ist Schaetzung, gegengerechnet an Median 3,8 Jahre und 48.500 km (Q43)",
     "normlaufleistung_je_jahr": 14000,
@@ -120,7 +150,11 @@
     "abschlag_je_10000km_ab_150000": 0.025,
     "zuschlag_je_10000km_unter_norm": 0.01,
     "zuschlag_deckel": 0.12,
-    "schwellen_km": [100000, 150000, 200000],
+    "schwellen_km": [
+      100000,
+      150000,
+      200000
+    ],
     "schwellenabschlag": 0.02,
     "faktor_untergrenze": 0.45,
     "_quellen": {
@@ -130,7 +164,6 @@
       "faktor_untergrenze": "frei: verhindert, dass Laufleistung allein den Wert vernichtet"
     }
   },
-
   "zustand": {
     "_quelle": "R1 Abschnitt 2.2 und 5.2; eigene Skala, weil fuer Gebrauchtwagen keine offizielle Notenskala mit Prozentwerten belegbar ist. Trennung in Optikfaktor und Maengelabzug ist Festlegung K1 (begruendet in K1 Abschnitt 5.4)",
     "optikbauteile": {
@@ -148,17 +181,26 @@
       "4": 0.1,
       "5": 0.16
     },
-    "technikbauteile": ["motor", "getriebe", "fahrwerk", "bremsen", "elektrik", "karosserie"],
+    "technikbauteile": [
+      "motor",
+      "getriebe",
+      "fahrwerk",
+      "bremsen",
+      "elektrik",
+      "karosserie"
+    ],
     "maengelabzug_faktor": 1.15,
     "maengelabzug_deckel_anteil_am_wert": 0.75,
-    "optikfaktor_grenzen": [0.84, 1.06],
+    "optikfaktor_grenzen": [
+      0.84,
+      1.06
+    ],
     "_quellen": {
       "maengelabzug_faktor": "schaetzung: der Markt zieht mehr ab als die reine Reparaturrechnung, weil Risiko und Aufwand mitbezahlt werden",
       "maengelabzug_deckel_anteil_am_wert": "frei: ein Fahrzeug faellt durch Maengel nicht unter den Schrottwert",
       "technikbauteile": "Kanon bauteile.wirkung (technik und beides)"
     }
   },
-
   "ausstattung": {
     "_quelle": "R1 Abschnitt 2.3: Ausstattung wird in allen Quellen als Wertfaktor genannt, aber nirgends quantifiziert. Alle Zahlen sind Schaetzung; die groessere Wirkung liegt bewusst in der Nachfrage je Kundentyp (K2), nicht im Preis",
     "zuschlag": {
@@ -174,9 +216,11 @@
     "deckel": 0.12,
     "alterungsabschlag_je_jahr": 0.06,
     "alterungsrest_min": 0.25,
-    "sonderaufbau_nur_segmente": ["transporter", "suv_gelaendewagen"]
+    "sonderaufbau_nur_segmente": [
+      "transporter",
+      "suv_gelaendewagen"
+    ]
   },
-
   "antrieb": {
     "_quelle": "R1 Abschnitt 2.5 (Angebotspreise je Antrieb Okt 2026, Q9) und Kanon antriebe; Preisfaktoren sind Schaetzung, die Standzeitfaktoren sind belegt",
     "preisfaktor": {
@@ -194,15 +238,20 @@
       "belegt_mittel": 0.98,
       "unbelegt": 0.88,
       "belegt_schwach": 0.78,
-      "gilt_fuer": ["elektro", "plugin_hybrid", "vollhybrid"]
+      "gilt_fuer": [
+        "elektro",
+        "plugin_hybrid",
+        "vollhybrid"
+      ]
     },
     "diesel_umweltzone_faktor": 0.92,
-    "diesel_umweltzone_regionen": ["grauthal_mitte"],
+    "diesel_umweltzone_regionen": [
+      "grauthal_mitte"
+    ],
     "_quellen": {
       "diesel_umweltzone_faktor": "schaetzung: Kanon welt.regionen nennt die Umweltzone in Grauthal-Mitte, R1 Q14 belegt die langen Dieselstandzeiten"
     }
   },
-
   "marke": {
     "_quelle": "Kanon marken; die Marken sind erfunden, die Faktoren sind frei gewaehlt und dienen der Lesbarkeit der Einkaufsentscheidung",
     "preisfaktor": {
@@ -223,7 +272,6 @@
       "sehr_hoch": 1.6
     }
   },
-
   "saison": {
     "_quelle": "R1 Abschnitt 2.9: Richtung belegt durch C-Quellen (Q35), Amplitude in keiner Quelle genannt. Amplituden sind Schaetzung aus R1 Abschnitt 2.9 (Cabrio und Sportwagen 8 bis 12 Prozent, SUV und Allrad 4 bis 6 Prozent, Rest 2 bis 3 Prozent)",
     "form": "kosinus",
@@ -246,7 +294,6 @@
       "nachfrage_amplitude_faktor": "schaetzung: die Saison bewegt die Nachfrage staerker als den Preis, weil Haendler ihre Preise langsamer anpassen als Kunden ihre Kaufabsicht"
     }
   },
-
   "region": {
     "_quelle": "R1 Abschnitt 2.10: Spannweite 2.000 bis 4.000 EUR je Modell, Enyaq NRW gegen BW 12,7 Prozent (Q33), allgemein plus/minus 5 bis 10 Prozent. Zuordnung zu den vier Kanon-Regionen ist Schaetzung",
     "grundfaktor": {
@@ -257,7 +304,10 @@
     },
     "schwerpunktzuschlag": 0.04,
     "nichtschwerpunktabschlag": 0.03,
-    "faktor_grenzen": [0.93, 1.07],
+    "faktor_grenzen": [
+      0.93,
+      1.07
+    ],
     "nachfrage_grundfaktor": {
       "_quelle": "schaetzung aus Kanon welt.regionen.charakter (Kaufkraft und Durchgangsverkehr)",
       "grauthal_mitte": 1.12,
@@ -266,14 +316,13 @@
       "oberdorne": 0.74
     },
     "stellplatzkosten_eur_je_markttag": {
-      "_quelle": "schaetzung: Kanon nennt teure Flaechen in Grauthal-Mitte und guenstige in Walbek; Summe mit Wertverlust und Zins ergibt die belegten 25 EUR je Standtag (R1 Q13, Q14)",
-      "grauthal_mitte": 14.0,
-      "walbek": 8.0,
-      "seegrund": 12.0,
-      "oberdorne": 7.0
+      "_quelle": "schaetzung: Kanon nennt teure Flaechen in Grauthal-Mitte und guenstige in Walbek. Kalibriert: zusammen mit Pflege, Wertverlust und Zins ergibt sich beim durchschnittlichen Haendlerfahrzeug (Angebotspreis 27.787 EUR, R1 Q2) in Walbek genau der belegte Satz von 25 EUR je Standtag, und keine Region verlaesst den belegten Bereich 20 bis 30 EUR (R1 Q13, Q14)",
+      "grauthal_mitte": 11.0,
+      "walbek": 7.0,
+      "seegrund": 9.0,
+      "oberdorne": 6.0
     }
   },
-
   "nachfrage": {
     "_quelle": "R1 Abschnitt 3.9: drei Viertel aller Anfragen unter 25.000 EUR, deutlicher Knick ueber 30.000 EUR (Q36); Nachfrageveraenderung SUV minus 10,1 Prozent und Oberklasse minus 11,9 Prozent (Q9). Die Elastizitaet ist in keiner Quelle veroeffentlicht",
     "grundniveau": 1.0,
@@ -291,17 +340,47 @@
       "cabrio_roadster": 0.0,
       "sportwagen_coupe": 0.0
     },
-    "trend_deckel": [0.8, 1.2],
+    "trend_deckel": [
+      0.8,
+      1.2
+    ],
     "preisklassenfaktor_stuetzpunkte": [
-      [0, 1.15],
-      [10000, 1.12],
-      [15000, 1.05],
-      [20000, 1.0],
-      [25000, 0.92],
-      [30000, 0.66],
-      [40000, 0.55],
-      [60000, 0.45],
-      [120000, 0.35]
+      [
+        0,
+        1.15
+      ],
+      [
+        10000,
+        1.12
+      ],
+      [
+        15000,
+        1.05
+      ],
+      [
+        20000,
+        1.0
+      ],
+      [
+        25000,
+        0.92
+      ],
+      [
+        30000,
+        0.66
+      ],
+      [
+        40000,
+        0.55
+      ],
+      [
+        60000,
+        0.45
+      ],
+      [
+        120000,
+        0.35
+      ]
     ],
     "markttiefe_je_marktmonat": {
       "_quelle": "schaetzung: abgeleitet aus 6,5 Mio. Halterwechseln im Jahr (R1 Q41) heruntergerechnet auf eine Stadt mit 182.000 Einwohnern (Kanon) und auf einen Marktmonat; keine Quelle nennt Stadtwerte",
@@ -317,22 +396,148 @@
       "sportwagen_coupe": 6
     }
   },
-
   "marktindex": {
     "_quelle": "R1 Abschnitt 1.1 (Preisreihe 2022 bis 2025: plus 19,4, dann minus 1,0, minus 0,1, minus 1,6 Prozent) und R1 Abschnitt 5.7 (Zufall nur ueber Seed, nie ohne benannte Ursache). Die Ursachenliste und ihre Staerken sind Schaetzung",
-    "grenzen": [0.88, 1.12],
+    "grenzen": [
+      0.88,
+      1.12
+    ],
     "grundschwankung": 0.02,
     "ursachen": [
-      {"id": "spritpreis_hoch", "wirkung": {"elektro": 0.05, "vollhybrid": 0.03, "diesel": -0.02, "suv_gelaendewagen": -0.04, "kleinwagen": 0.03}, "dauer_markttage": [56, 168], "haeufigkeit_je_marktjahr": 1.2, "quelle": "belegt: hohe Spritpreise machen gebrauchte E-Autos teurer (R1 Q25)"},
-      {"id": "zinsanstieg", "wirkung": {"alle": -0.03, "oberklasse": -0.05, "obere_mittelklasse": -0.04}, "dauer_markttage": [84, 252], "haeufigkeit_je_marktjahr": 0.6, "quelle": "schaetzung: Zinsniveau als Nachfragebremse, R2 Abschnitt 19 nennt Kreditgeber als Insolvenzgrund"},
-      {"id": "neuwagenfoerderung", "wirkung": {"elektro": -0.06, "plugin_hybrid": -0.03}, "dauer_markttage": [112, 336], "haeufigkeit_je_marktjahr": 0.4, "quelle": "belegt: Neuwagenfoerderung drueckt die Gebrauchtpreise von oben (R1 Q25)"},
-      {"id": "rueckruf", "wirkung": {"marke": -0.07}, "dauer_markttage": [28, 84], "haeufigkeit_je_marktjahr": 0.8, "quelle": "schaetzung: Rueckruf als benannte Ursache (R1 Abschnitt 5.7)"},
-      {"id": "messe_in_lindhafen", "wirkung": {"sportwagen_coupe": 0.05, "cabrio_roadster": 0.04, "oberklasse": 0.03}, "dauer_markttage": [14, 28], "haeufigkeit_je_marktjahr": 1.0, "quelle": "frei: Spielereignis, erzeugt eine planbare Gelegenheit"},
-      {"id": "umweltzone_verschaerft", "wirkung": {"diesel": -0.08}, "dauer_markttage": [168, 672], "haeufigkeit_je_marktjahr": 0.25, "quelle": "schaetzung: Kanon nennt die Umweltzone in Grauthal-Mitte"},
-      {"id": "konjunkturdelle", "wirkung": {"alle": -0.04, "kleinwagen": 0.02, "kleinstwagen": 0.03}, "dauer_markttage": [168, 504], "haeufigkeit_je_marktjahr": 0.3, "quelle": "belegt: Kaufzurueckhaltung und Preisdruck (R2 Quelle 112, 113)"},
-      {"id": "bestandsaufbau_im_handel", "wirkung": {"alle": -0.025}, "dauer_markttage": [84, 196], "haeufigkeit_je_marktjahr": 0.7, "quelle": "belegt: steigende Bestaende, sinkende Preise (R1 Q44)"},
-      {"id": "winterandrang_allrad", "wirkung": {"suv_gelaendewagen": 0.05, "transporter": 0.02}, "dauer_markttage": [28, 70], "haeufigkeit_je_marktjahr": 0.9, "quelle": "belegt (C): SUV und Allrad ziehen mit dem ersten Schnee an (R1 Q35)"},
-      {"id": "pendlerwelle", "wirkung": {"kompaktklasse": 0.03, "kleinwagen": 0.03, "diesel": 0.02}, "dauer_markttage": [28, 84], "haeufigkeit_je_marktjahr": 0.8, "quelle": "frei: Spielereignis, bindet das Walbeker Pendlermilieu (Kanon) an den Markt"}
+      {
+        "id": "spritpreis_hoch",
+        "wirkung": {
+          "elektro": 0.05,
+          "vollhybrid": 0.03,
+          "diesel": -0.02,
+          "suv_gelaendewagen": -0.04,
+          "kleinwagen": 0.03
+        },
+        "dauer_markttage": [
+          56,
+          168
+        ],
+        "haeufigkeit_je_marktjahr": 1.2,
+        "quelle": "belegt: hohe Spritpreise machen gebrauchte E-Autos teurer (R1 Q25)"
+      },
+      {
+        "id": "zinsanstieg",
+        "wirkung": {
+          "alle": -0.03,
+          "oberklasse": -0.05,
+          "obere_mittelklasse": -0.04
+        },
+        "dauer_markttage": [
+          84,
+          252
+        ],
+        "haeufigkeit_je_marktjahr": 0.6,
+        "quelle": "schaetzung: Zinsniveau als Nachfragebremse, R2 Abschnitt 19 nennt Kreditgeber als Insolvenzgrund"
+      },
+      {
+        "id": "neuwagenfoerderung",
+        "wirkung": {
+          "elektro": -0.06,
+          "plugin_hybrid": -0.03
+        },
+        "dauer_markttage": [
+          112,
+          336
+        ],
+        "haeufigkeit_je_marktjahr": 0.4,
+        "quelle": "belegt: Neuwagenfoerderung drueckt die Gebrauchtpreise von oben (R1 Q25)"
+      },
+      {
+        "id": "rueckruf",
+        "wirkung": {
+          "marke": -0.07
+        },
+        "dauer_markttage": [
+          28,
+          84
+        ],
+        "haeufigkeit_je_marktjahr": 0.8,
+        "quelle": "schaetzung: Rueckruf als benannte Ursache (R1 Abschnitt 5.7)"
+      },
+      {
+        "id": "messe_in_lindhafen",
+        "wirkung": {
+          "sportwagen_coupe": 0.05,
+          "cabrio_roadster": 0.04,
+          "oberklasse": 0.03
+        },
+        "dauer_markttage": [
+          14,
+          28
+        ],
+        "haeufigkeit_je_marktjahr": 1.0,
+        "quelle": "frei: Spielereignis, erzeugt eine planbare Gelegenheit"
+      },
+      {
+        "id": "umweltzone_verschaerft",
+        "wirkung": {
+          "diesel": -0.08
+        },
+        "dauer_markttage": [
+          168,
+          672
+        ],
+        "haeufigkeit_je_marktjahr": 0.25,
+        "quelle": "schaetzung: Kanon nennt die Umweltzone in Grauthal-Mitte"
+      },
+      {
+        "id": "konjunkturdelle",
+        "wirkung": {
+          "alle": -0.04,
+          "kleinwagen": 0.02,
+          "kleinstwagen": 0.03
+        },
+        "dauer_markttage": [
+          168,
+          504
+        ],
+        "haeufigkeit_je_marktjahr": 0.3,
+        "quelle": "belegt: Kaufzurueckhaltung und Preisdruck (R2 Quelle 112, 113)"
+      },
+      {
+        "id": "bestandsaufbau_im_handel",
+        "wirkung": {
+          "alle": -0.025
+        },
+        "dauer_markttage": [
+          84,
+          196
+        ],
+        "haeufigkeit_je_marktjahr": 0.7,
+        "quelle": "belegt: steigende Bestaende, sinkende Preise (R1 Q44)"
+      },
+      {
+        "id": "winterandrang_allrad",
+        "wirkung": {
+          "suv_gelaendewagen": 0.05,
+          "transporter": 0.02
+        },
+        "dauer_markttage": [
+          28,
+          70
+        ],
+        "haeufigkeit_je_marktjahr": 0.9,
+        "quelle": "belegt (C): SUV und Allrad ziehen mit dem ersten Schnee an (R1 Q35)"
+      },
+      {
+        "id": "pendlerwelle",
+        "wirkung": {
+          "kompaktklasse": 0.03,
+          "kleinwagen": 0.03,
+          "diesel": 0.02
+        },
+        "dauer_markttage": [
+          28,
+          84
+        ],
+        "haeufigkeit_je_marktjahr": 0.8,
+        "quelle": "frei: Spielereignis, bindet das Walbeker Pendlermilieu (Kanon) an den Markt"
+      }
     ],
     "max_gleichzeitig": 3,
     "wirkt_auf_nachfrage_faktor": 1.5,
@@ -342,7 +547,6 @@
       "wirkt_auf_nachfrage_faktor": "schaetzung: eine Ursache bewegt die Nachfrage staerker als den Preis"
     }
   },
-
   "historie": {
     "_quelle": "R1 Abschnitt 2.6 bis 2.8 und R2 Abschnitt 2, 7, 17",
     "unfall_deklariert": {
@@ -360,10 +564,18 @@
       "rate_haendlerauktion": 0.02,
       "rate_inzahlungnahme": 0.08,
       "rate_leasingrueckgabe": 0.01,
-      "typischer_rueckdreh_km": [40000, 120000],
+      "typischer_rueckdreh_km": [
+        40000,
+        120000
+      ],
       "pruefwert_mehrerloes_eur": 3000,
       "faktor_nach_nachweis": 0.8,
-      "hinweise": ["km_stand_der_hu_passt_nicht", "verschleiss_passt_nicht_zur_laufleistung", "historienluecke", "scheckheft_unvollstaendig"]
+      "hinweise": [
+        "km_stand_der_hu_passt_nicht",
+        "verschleiss_passt_nicht_zur_laufleistung",
+        "historienluecke",
+        "scheckheft_unvollstaendig"
+      ]
     },
     "historienluecke": {
       "_quelle": "R2 Abschnitt 7: die ZB II nennt nur aktuellen und vorherigen Halter, HU-Kilometerstaende erst seit 2018; Werte sind Schaetzung",
@@ -376,7 +588,11 @@
       "faktor_bis_2": 1.0,
       "faktor_3_bis_4": 0.98,
       "faktor_ab_5": 0.96,
-      "wirkt_auf": ["vertrauen", "nachfrage_je_kundentyp", "hinweisliste"]
+      "wirkt_auf": [
+        "vertrauen",
+        "nachfrage_je_kundentyp",
+        "hinweisliste"
+      ]
     },
     "hu": {
       "_quelle": "R2 Abschnitt 6: HU alle 2 Jahre, Kosten rund 143 bis 170 EUR, Bundesdurchschnitt rund 163 EUR, 66,1 Prozent maengelfrei, rund 20 Prozent erhebliche Maengel. Preiswirkung ist Schaetzung (R2 Abschnitt 20.1 nennt nur die Richtung)",
@@ -392,24 +608,40 @@
       "wasserschaden_faktor": "schaetzung: R2 Abschnitt 17 beschreibt Spaetfolgen und Offenlegungspflicht, nennt keinen Prozentwert"
     }
   },
-
   "preislabel": {
     "_quelle": "R1 Abschnitt 3.8 und 5.4: die Boersen veroeffentlichen ihre Schwellen nicht (Q38). Eigene Schwellen, offen dokumentiert, fuer Spieler und Kunden-KI identisch (Kanon-Leitplanke)",
     "bezug": "inseratsniveau",
     "schwellen": [
-      {"id": "toppreis", "bis_abweichung": -0.1},
-      {"id": "guter_preis", "bis_abweichung": -0.04},
-      {"id": "fairer_preis", "bis_abweichung": 0.04},
-      {"id": "erhoeht", "bis_abweichung": 0.12},
-      {"id": "hoch", "bis_abweichung": null}
+      {
+        "id": "toppreis",
+        "bis_abweichung": -0.1
+      },
+      {
+        "id": "guter_preis",
+        "bis_abweichung": -0.04
+      },
+      {
+        "id": "fairer_preis",
+        "bis_abweichung": 0.04
+      },
+      {
+        "id": "erhoeht",
+        "bis_abweichung": 0.12
+      },
+      {
+        "id": "hoch",
+        "bis_abweichung": null
+      }
     ]
   },
-
   "verkaufswahrscheinlichkeit": {
     "_quelle": "R1 Abschnitt 5.5: p_tag = p0 x exp(minus k x Preisabweichung). p0 = 1/56 aus der belegten Standzeit von 55 bis 56 Tagen (Q11); k = 10 ist aus 'privat dreimal so viele Anfragen' (Q37) zurueckgerechnet und ausdruecklich kalibrierungsbeduerftig",
     "p0": 0.018,
     "k": 10.0,
-    "k_bereich": [6, 14],
+    "k_bereich": [
+      6,
+      14
+    ],
     "p_deckel": 0.25,
     "p_untergrenze_anteil_von_p0": 0.05,
     "zielstandzeit_markttage": 56,
@@ -433,23 +665,32 @@
     },
     "sichtbarkeit": {
       "_quelle": "schaetzung: Kanon verkaufskanaele; keine Quelle nennt Reichweiten je Kanal. R1 Q37 belegt nur, dass private Golf-Angebote dreimal so viele Anfragen erhalten wie Haendlerangebote",
+      "_normierung": "Das Referenzinserat (Hof plus Onlineboerse, mindestens 10 Fotos, Historie offengelegt, Beschreibung vollstaendig) hat genau den Faktor 1,0. Nur so gilt p0 = 1/56 wirklich fuer die belegte mittlere Standzeit: die 55 bis 56 Tage (R1 Q11) sind an Haendlerinseraten gemessen, und die haben Fotos und Beschreibung. Maengel ziehen ab, zusaetzliche Kanaele bringen hoechstens 12 Prozent.",
       "kanal": {
-        "hof": 0.45,
-        "onlineboerse": 1.0,
-        "anzeigenblatt": 0.25,
-        "stammkunde": 0.35,
-        "flottenvertrag": 0.6,
+        "hof": 0.25,
+        "onlineboerse": 0.75,
+        "anzeigenblatt": 0.08,
+        "stammkunde": 0.12,
+        "flottenvertrag": 0.25,
         "grosshandel": 0.0
       },
-      "summe_deckel": 1.35,
+      "summe_deckel": 1.12,
       "fotos_gut_ab_anzahl": 10,
-      "faktor_fotos_gut": 1.15,
+      "faktor_fotos_gut": 1.0,
+      "faktor_wenige_fotos": 0.88,
       "faktor_ohne_fotos": 0.7,
-      "faktor_historie_offengelegt": 1.08,
-      "faktor_beschreibung_vollstaendig": 1.05
+      "faktor_historie_nicht_offengelegt": 0.95,
+      "faktor_beschreibung_unvollstaendig": 0.93
     },
-    "reputationsfaktor_grenzen": [0.85, 1.15],
-    "standtagsschwellen_markttage": [30, 60, 90],
+    "reputationsfaktor_grenzen": [
+      0.85,
+      1.15
+    ],
+    "standtagsschwellen_markttage": [
+      30,
+      60,
+      90
+    ],
     "risikobestand_ab_markttage": 90,
     "_quellen": {
       "standtagsschwellen_markttage": "belegt nur fuer 90 Tage als Risikomarke (R1 Q13); 30 und 60 stammen aus einem US-Ratgeber (R1 Abschnitt 3.2) und sind als Erinnerung uebernommen",
@@ -457,7 +698,6 @@
       "reputationsfaktor_grenzen": "frei: Deckel, damit Reputation den Markt nicht ersetzt"
     }
   },
-
   "nachlass": {
     "_quelle": "R1 Abschnitt 3.6: 2 bis 6 Prozent als Normalfall, 8 bis 10 Prozent als Ausnahme (Schaetzung aus Rohertrag und Rendite); die Behauptung 'bis 30 Prozent' ist mit der Branchenrendite unvereinbar und verworfen",
     "verteilung": "dreieck",
@@ -488,7 +728,6 @@
       "barzahlungsrabatt_max": "belegt (C): Barzahlungsrabatt bis 5 Prozent (R1 Q32)"
     }
   },
-
   "zahlungsbereitschaft": {
     "_quelle": "Festlegung K1 als Grundlage fuer K2 (Kanon-Schnittstelle zahlungsbereitschaft). Keine Quelle nennt Zahlungsbereitschaften; alle Werte sind Schaetzung aus Kanon kundentypen.merkmale",
     "aufschlag_kundentyp": {
@@ -522,15 +761,20 @@
     },
     "budget_deckel_mit_finanzierung": 1.15
   },
-
   "standkosten": {
     "_quelle": "R1 Abschnitt 3.3: rund 25 EUR je Pkw und Standtag (DAT-Barometer, Q13 und Q14), abweichend 30 EUR; Zusammensetzung aus Wertverlust, Finanzierung, Flaeche und Standschaeden (Q13). Die Aufteilung in Grundbetrag und wertabhaengigen Anteil ist Festlegung K1, kalibriert auf 25 EUR beim durchschnittlichen Haendlerfahrzeug",
     "formel": "satz = stellplatzkosten(region) + pflege_und_standschaeden + (verfall_rate_jahr + finanzierungszins_jahr) * marktwert / markttage_je_jahr",
-    "pflege_und_standschaeden_eur_je_markttag": 2.0,
+    "pflege_und_standschaeden_eur_je_markttag": 3.0,
     "finanzierungszins_jahr": 0.075,
-    "satz_grenzen_eur": [6.0, 120.0],
+    "satz_grenzen_eur": [
+      6.0,
+      120.0
+    ],
     "pruefwert_mittel_eur_je_markttag": 25,
-    "pruefwert_bereich_eur": [20, 30],
+    "pruefwert_bereich_eur": [
+      20,
+      30
+    ],
     "pruefwert_je_fahrzeug_eur": 1400,
     "_quellen": {
       "pflege_und_standschaeden_eur_je_markttag": "schaetzung: in R1 Q13 als Bestandteil genannt, nicht beziffert",
@@ -539,7 +783,6 @@
       "pruefwert_je_fahrzeug_eur": "belegt (abgeleitet): 56 Standtage x 25 EUR (R1 Abschnitt 3.3)"
     }
   },
-
   "reparatur": {
     "_quelle": "R2 Abschnitt 13: kein belastbarer Bundesdurchschnitt des Stundenverrechnungssatzes; GDV nennt 202 EUR/h Mechanik und 220 EUR/h Lack fuer Versicherungsschaeden (R1 Q27), freie Werkstaetten liegen darunter. Teilepreise und Arbeitszeiten sind durchweg Schaetzung",
     "stundensatz_eur": {
@@ -605,17 +848,53 @@
       "durchlaufzeit_markttage_je_stunde": "schaetzung: in Deutschland ist keine Aufbereitungs- oder Reparaturdauer belegt (R2 Abschnitt 13, Luecke)"
     }
   },
-
   "aufbereitung": {
     "_quelle": "R2 Abschnitt 13: komplett ab rund 200 EUR, typische Spanne 250 bis 750 EUR, Werkstatt bis 825 EUR (Quelle 76 bis 78); Preiswirkung bis 15 Prozent (Quelle 78); Zielwert Durchlaufzeit 3 Tage, je 2,5 Tage kuerzer ein zusaetzlicher Lagerumschlag im Jahr (Quelle 54, 55)",
     "umfang": {
-      "keine": {"kosten_eur": 0, "dauer_markttage": 0, "hebt_optikstufen": []},
-      "basis": {"kosten_eur": 180, "dauer_markttage": 7, "hebt_optikstufen": ["lack", "innenraum"]},
-      "standard": {"kosten_eur": 450, "dauer_markttage": 21, "hebt_optikstufen": ["lack", "innenraum", "reifen", "karosserie"]},
-      "premium": {"kosten_eur": 820, "dauer_markttage": 35, "hebt_optikstufen": ["lack", "innenraum", "reifen", "karosserie"]}
+      "keine": {
+        "kosten_eur": 0,
+        "dauer_markttage": 0,
+        "hebt_optikstufen": []
+      },
+      "basis": {
+        "kosten_eur": 180,
+        "dauer_markttage": 3,
+        "hebt_optikstufen": [
+          "lack",
+          "innenraum"
+        ]
+      },
+      "standard": {
+        "kosten_eur": 450,
+        "dauer_markttage": 7,
+        "hebt_optikstufen": [
+          "lack",
+          "innenraum",
+          "reifen",
+          "karosserie"
+        ]
+      },
+      "premium": {
+        "kosten_eur": 820,
+        "dauer_markttage": 12,
+        "hebt_optikstufen": [
+          "lack",
+          "innenraum",
+          "reifen",
+          "karosserie"
+        ]
+      }
     },
-    "stufen_hebung": {"basis": 1, "standard": 1, "premium": 2},
-    "beste_erreichbare_stufe": {"basis": 2, "standard": 2, "premium": 1},
+    "stufen_hebung": {
+      "basis": 1,
+      "standard": 1,
+      "premium": 2
+    },
+    "beste_erreichbare_stufe": {
+      "basis": 2,
+      "standard": 2,
+      "premium": 1
+    },
     "preiswirkung_deckel": 0.15,
     "unwirtschaftlich_ab_kostenanteil": 0.12,
     "segment_kostenfaktor": {
@@ -630,22 +909,28 @@
       "cabrio_roadster": 1.25,
       "sportwagen_coupe": 1.35
     },
-    "zielzeit_markttage": 21,
-    "hebel_ein_umschlag_je_markttage": 17.5,
+    "zielzeit_markttage": 3,
+    "normalzeit_markttage": 7,
+    "wartezeit_je_fehlende_hebebuehne_markttage": 4,
+    "hebel_ein_umschlag_je_markttage": 2.5,
     "_quellen": {
-      "umfang": "Kosten belegt als Spanne (R2 Quelle 76 bis 78); die Dauern sind in Markttagen umgerechnet aus dem belegten Zielwert 3 Tage (Quelle 54) mal Marktzeitfaktor 7; die Zuordnung zu Umfangsstufen ist Schaetzung",
-      "zielzeit_markttage": "belegt (abgeleitet): Zielwert 3 Tage Durchlaufzeit (R2 Quelle 54) in Marktzeit",
-      "hebel_ein_umschlag_je_markttage": "belegt (abgeleitet): je 2,5 Tage kuerzere Durchlaufzeit ein Lagerumschlag mehr (R2 Quelle 55), in Marktzeit",
+      "umfang": "Kosten belegt als Spanne (R2 Quelle 76 bis 78). Die Dauern stehen in Markttagen, und ein Markttag entspricht einem echten Tag: 3 Markttage fuer die Basisaufbereitung sind genau der belegte Zielwert (R2 Quelle 54), 7 fuer die Standardaufbereitung und 12 fuer die Premiumaufbereitung sind Schaetzung. Die belegte Luecke zwischen Bestands- und Inseratsdauer von 16 bis 42 Tagen (R2 Abschnitt 16) ist NICHT die reine Arbeitszeit, sondern enthaelt Warten auf Werkstattkapazitaet, Teile und HU - im Spiel entsteht diese Wartezeit aus der begrenzten Zahl der Hebebuehnen",
+      "zielzeit_markttage": "belegt: Zielwert 3 Tage Durchlaufzeit (R2 Quelle 54, Stufe A)",
+      "normalzeit_markttage": "schaetzung: Standardaufbereitung eines kleinen Hofs mit einem Aufbereiter",
+      "wartezeit_je_fehlende_hebebuehne_markttage": "schaetzung: erklaert die belegte Luecke zwischen Bestandsdauer und Inseratsdauer (R2 Abschnitt 16) als Kapazitaetsproblem, nicht als Arbeitszeit",
+      "hebel_ein_umschlag_je_markttage": "belegt: je 2,5 Tage kuerzere Durchlaufzeit ein Lagerumschlag mehr im Jahr (R2 Quelle 55)",
       "stufen_hebung": "frei: Spielregel, wie stark eine Aufbereitungsstufe die Optikstufen hebt",
       "beste_erreichbare_stufe": "frei: Aufbereitung veraendert nie die Technik (Kanon-Schnittstelle aufbereitungswirkung)",
       "segment_kostenfaktor": "schaetzung: groessere Fahrzeuge kosten mehr Aufbereitung; keine Quelle"
     }
   },
-
   "hu": {
     "_quelle": "R2 Abschnitt 6: Intervall 2 Jahre, Kosten rund 143 bis 170 EUR mit zitiertem Bundesdurchschnitt 163 EUR, Nachpruefung rund 20 EUR, Dauer rund 30 Minuten, rund 20 Prozent erhebliche Maengel (Quelle 28 bis 33)",
     "kosten_eur": 163,
-    "kosten_bereich_eur": [143, 170],
+    "kosten_bereich_eur": [
+      143,
+      170
+    ],
     "nachpruefung_eur": 20,
     "dauer_markttage": 1,
     "intervall_monate": 24,
@@ -662,7 +947,6 @@
       "dauer_markttage": "schaetzung: 30 Minuten Pruefdauer (belegt) plus Weg und Wartezeit, in Marktzeit auf einen Markttag gerundet"
     }
   },
-
   "gewaehrleistung": {
     "_quelle": "R2 Abschnitt 2 und 3: Haftung 2 Jahre, auf 1 Jahr verkuerzbar nur mit Hinweis und gesonderter Vereinbarung; Beweislastumkehr 12 Monate; Garantieprodukte 150 bis 400 EUR je Jahr (R1 Q28), Haendlerpraemien in keiner Quelle belegt (R2 Abschnitt 3, Luecke)",
     "haftung_monate_standard": 24,
@@ -681,7 +965,10 @@
       "je_technikbauteil_stufe3": 0.1,
       "je_technikbauteil_stufe4": 0.35,
       "alle_maengel_offengelegt": -0.25,
-      "grenzen": [0.6, 3.0]
+      "grenzen": [
+        0.6,
+        3.0
+      ]
     },
     "reklamationsgewicht": {
       "_quelle": "belegt: Verteilung der Schiedsstellenfaelle (R2 Abschnitt 18 und 20.3)",
@@ -692,13 +979,15 @@
     },
     "garantieprodukt": {
       "_quelle": "R1 Q28 und R2 Abschnitt 3: Verkaufspreis 150 bis 400 EUR je Jahr (ADAC), Deckel 2.500 bis 10.000 EUR, Selbstbeteiligung waehlbar; Einkaufspreis des Haendlers ist nicht belegt",
-      "erloes_eur": [150, 600],
+      "erloes_eur": [
+        150,
+        600
+      ],
       "eigener_aufwand_anteil": 0.6,
       "abschlussquote": 0.35,
       "hinweis": "Der Deckungsbeitrag des Garantieprodukts muss unter dem Rohertrag des Fahrzeugs liegen, sonst waere das Produkt am Markt nicht verkaeuflich (R2 Abschnitt 3)"
     }
   },
-
   "nebenkosten": {
     "_quelle": "R2 Abschnitt 5, 11, 12: Kurzzeitkennzeichen gesamt rund 60 bis 150 EUR, Auktionskommission ab 250 EUR und rund 300 EUR bei 10.000 EUR Zuschlag, Ueberfuehrung selbst rund 100 EUR und Dienstleister 400 bis 2.500 EUR, EU-Import mit COC rund 100 bis 200 EUR und ohne COC 200 bis 500 EUR",
     "inseratsgebuehr_eur_je_marktmonat": {
@@ -727,7 +1016,6 @@
       "fotos_dienstleister_eur": "frei: Spielpreis, keine Quelle"
     }
   },
-
   "steuern": {
     "_quelle": "R2 Abschnitt 4: Differenzbesteuerung nach Paragraf 25a UStG, Bemessungsgrundlage nur die Marge, enthaltene Umsatzsteuer gleich Marge mal 19/119, kein Vorsteuerabzug aus dem Einkauf, Reparaturkosten mindern die Bemessungsgrundlage nicht, negative Marge ergibt null",
     "differenzbesteuerung": true,
@@ -735,7 +1023,11 @@
     "faktor_in_der_marge": 0.15966386554621848,
     "reparatur_mindert_marge": false,
     "negative_marge_ergibt_null": true,
-    "regelbesteuerung_moeglich_bei": ["haendlerkollege", "firmenflotte", "exporthaendler"],
+    "regelbesteuerung_moeglich_bei": [
+      "haendlerkollege",
+      "firmenflotte",
+      "exporthaendler"
+    ],
     "ertragsteuer_satz_vereinfacht": 0.3,
     "ertragsteuer_faellig_je": "quartal",
     "_quellen": {
@@ -743,27 +1035,32 @@
       "ertragsteuer_satz_vereinfacht": "schaetzung: bewusste Vereinfachung auf eine Zeile (R2 Abschnitt 20.1); keine Steuerberatung"
     }
   },
-
   "einkauf": {
     "_quelle": "R1 Abschnitt 3.1, 3.4, 3.7 und R2 Abschnitt 9, 11: Haendlermarge 10 bis 20 Prozent (C), Inzahlungnahme bei 3.000-EUR-Fahrzeugen oft nur rund 50 Prozent, Top-down-Kalkulation als Branchenlogik; ein methodisch dokumentierter Durchschnittsabschlag fehlt",
-    "zielrohertrag_grundbetrag_eur": 600,
-    "zielrohertrag_anteil_vom_marktwert": 0.042,
-    "zielrohertrag_grenzen_prozent": [0.045, 0.22],
-    "pruefwert_rohertrag_je_fahrzeug_usd": [1409, 1634],
+    "zielrohertrag_grundbetrag_eur": 300,
+    "zielrohertrag_anteil_vom_marktwert": 0.055,
+    "zielrohertrag_grenzen_prozent": [
+      0.03,
+      0.13
+    ],
+    "pruefwert_rohertrag_je_fahrzeug_usd": [
+      1409,
+      1634
+    ],
     "abschlag_erwartet": {
-      "_quelle": "R1 Abschnitt 5.3 und R2 Abschnitt 9: privat 15 bis 35 Prozent unter Haendlerverkauf, bis 50 Prozent unter 4.000 EUR; die Werte je Quelle sind Schaetzung",
-      "privatinserat": 0.2,
-      "haendlerauktion": 0.14,
-      "inzahlungnahme": 0.3,
-      "insolvenzposten": 0.32,
-      "behoerdenverkauf": 0.28,
-      "leasingrueckgabe": 0.12,
-      "haendlerkollege": 0.1,
-      "import": 0.18,
-      "nachlass": 0.26,
-      "streuung": 0.08,
-      "kleinbetrag_grenze_eur": 4000,
-      "kleinbetrag_abschlag_max": 0.5
+      "_quelle": "R1 Abschnitt 5.3 und R2 Abschnitt 9: privat 15 bis 35 Prozent unter Haendlerverkauf, bis 50 Prozent unter 4.000 EUR; die Werte je Quelle sind Schaetzung. Der Mittelwert 0,25 mit Streuung 0,10 bildet die belegte Bandbreite 15 bis 35 Prozent genau ab - nicht nur ihre untere Haelfte. Das ist der Grund, warum der Spieler suchen muss: nur das obere Drittel der Angebote liegt unter dem Top-down-Grenzpreis",
+      "privatinserat": 0.25,
+      "haendlerauktion": 0.18,
+      "inzahlungnahme": 0.32,
+      "insolvenzposten": 0.36,
+      "behoerdenverkauf": 0.32,
+      "leasingrueckgabe": 0.15,
+      "haendlerkollege": 0.12,
+      "import": 0.22,
+      "nachlass": 0.3,
+      "streuung": 0.1,
+      "kleinbetrag_grenze_eur": 6000,
+      "kleinbetrag_abschlag_max": 0.52
     },
     "einkaufsaufschlag_bei_eigener_nachfrage": {
       "_quelle": "frei: Exploitschutz. Keine Quelle; verhindert, dass ein Spieler ein Segment unbegrenzt leerkauft",
@@ -778,11 +1075,26 @@
     },
     "pruefstufen": {
       "_quelle": "R2 Abschnitt 8 und 20.2: TUEV Rheinland Proficheck rund 29,90 EUR, TUEV SUED Standard rund 79 EUR, TUEV NORD Gebrauchtwagencheck rund 89 EUR mit 80 Pruefpunkten, DEKRA ab rund 49 EUR, ADAC Premium bis 299 EUR. Die Dauern sind in keiner Quelle belegt",
-      "sichtpruefung": {"kosten_eur": 0, "dauer_markttage": 0},
-      "probefahrt": {"kosten_eur": 0, "dauer_markttage": 0},
-      "technikpruefung": {"kosten_eur": 49, "dauer_markttage": 1},
-      "vollcheck": {"kosten_eur": 89, "dauer_markttage": 1},
-      "gutachten": {"kosten_eur": 299, "dauer_markttage": 3}
+      "sichtpruefung": {
+        "kosten_eur": 0,
+        "dauer_markttage": 0
+      },
+      "probefahrt": {
+        "kosten_eur": 0,
+        "dauer_markttage": 0
+      },
+      "technikpruefung": {
+        "kosten_eur": 49,
+        "dauer_markttage": 1
+      },
+      "vollcheck": {
+        "kosten_eur": 89,
+        "dauer_markttage": 1
+      },
+      "gutachten": {
+        "kosten_eur": 299,
+        "dauer_markttage": 3
+      }
     },
     "schaetzfehler_ohne_pruefung": {
       "_quelle": "R2 Abschnitt 20.2: jeder vierte Haendler hat Probleme bei der Preisfindung (belegt B); die Hoehe der Fehlbewertung ist Schaetzung",
@@ -793,7 +1105,6 @@
       "gutachten": 0.015
     }
   },
-
   "grosshandel": {
     "_quelle": "R1 Abschnitt 3.2: Risikobestand ueber 90 Tage, Abgabeentscheidung am Tag 90; Kanon verkaufskanaele.grosshandel. Der Abschlag ist Schaetzung",
     "gebot_anteil_am_marktwert": 0.82,
@@ -803,7 +1114,6 @@
     "angebot_ab_markttage": 60,
     "hinweis": "Der Grosshandel ist der garantierte Ausgang nach unten. Er ist nie der beste Weg, aber er verhindert, dass ein Fehlkauf den Spielstand blockiert"
   },
-
   "fixkosten": {
     "_quelle": "R2 Abschnitt 15: Personalkosten rund 55.000 EUR je Mitarbeiter und Jahr, Anteil am Rohertrag 57 Prozent (Quelle 90); Loehne je Rolle aus R2 Abschnitt 20.3; die uebrigen Posten sind Schaetzung, weil eine deutsche Kennzahl 'Kosten je Verkauf' nicht existiert (R2 Abschnitt 16, Luecke)",
     "abrechnung": "je Marktmonat, verbucht je Markttag",
@@ -823,14 +1133,53 @@
     "warnschwelle_personalkosten_anteil_rohertrag": 0.57,
     "betrieb_eur_je_marktmonat": {
       "_quelle": "schaetzung: keine Quelle nennt Betriebskosten eines Gebrauchtwagenhofs. Die Stellplatzmiete steckt bewusst in den Standkosten, hier stehen nur fahrzeugunabhaengige Kosten",
-      "gebaeude_und_buero": {"hinterhof": 350, "kleinhaendler": 900, "fachhaendler": 2200, "vertragspartner": 3600, "spezialist": 5200, "haus_mit_namen": 7000, "institution": 9500},
-      "versicherung": {"hinterhof": 150, "kleinhaendler": 260, "fachhaendler": 450, "vertragspartner": 640, "spezialist": 820, "haus_mit_namen": 1050, "institution": 1350},
-      "software_und_telefon": {"hinterhof": 110, "kleinhaendler": 190, "fachhaendler": 320, "vertragspartner": 440, "spezialist": 560, "haus_mit_namen": 700, "institution": 880},
-      "werbung": {"hinterhof": 90, "kleinhaendler": 260, "fachhaendler": 600, "vertragspartner": 950, "spezialist": 1300, "haus_mit_namen": 1800, "institution": 2400},
-      "buchhaltung_extern": {"hinterhof": 160, "kleinhaendler": 240, "fachhaendler": 380, "vertragspartner": 480, "spezialist": 560, "haus_mit_namen": 640, "institution": 760}
+      "gebaeude_und_buero": {
+        "hinterhof": 350,
+        "kleinhaendler": 900,
+        "fachhaendler": 2200,
+        "vertragspartner": 3600,
+        "spezialist": 5200,
+        "haus_mit_namen": 7000,
+        "institution": 9500
+      },
+      "versicherung": {
+        "hinterhof": 150,
+        "kleinhaendler": 260,
+        "fachhaendler": 450,
+        "vertragspartner": 640,
+        "spezialist": 820,
+        "haus_mit_namen": 1050,
+        "institution": 1350
+      },
+      "software_und_telefon": {
+        "hinterhof": 110,
+        "kleinhaendler": 190,
+        "fachhaendler": 320,
+        "vertragspartner": 440,
+        "spezialist": 560,
+        "haus_mit_namen": 700,
+        "institution": 880
+      },
+      "werbung": {
+        "hinterhof": 90,
+        "kleinhaendler": 260,
+        "fachhaendler": 600,
+        "vertragspartner": 950,
+        "spezialist": 1300,
+        "haus_mit_namen": 1800,
+        "institution": 2400
+      },
+      "buchhaltung_extern": {
+        "hinterhof": 160,
+        "kleinhaendler": 240,
+        "fachhaendler": 380,
+        "vertragspartner": 480,
+        "spezialist": 560,
+        "haus_mit_namen": 640,
+        "institution": 760
+      }
     }
   },
-
   "finanzierung": {
     "_quelle": "R2 Abschnitt 10 und 19: Finanzierung fast immer ueber Haendler- oder Herstellerbank, Provision belegt aber nicht beziffert; fehlende Liquiditaet ist der belegte Insolvenzgrund (Quelle 110, 111). Zinssaetze und Kreditlinien sind Schaetzung",
     "einkaufsfinanzierung_zins_jahr": 0.075,
@@ -838,7 +1187,10 @@
     "kreditlinie_anteil_bestandswert": 0.6,
     "kreditlinie_anteil_eigenkapital": 1.5,
     "zinsaufschlag_je_10prozent_auslastung": 0.004,
-    "vermittlungsprovision_eur": [200, 600],
+    "vermittlungsprovision_eur": [
+      200,
+      600
+    ],
     "vermittlungsquote": 0.25,
     "provision_nur_einmalig": true,
     "liquiditaetswarnschwelle_marktmonate": 1.0,
@@ -850,35 +1202,60 @@
       "vermittlungsprovision_eur": "schaetzung (R2 Abschnitt 10, Luecke): 200 bis 600 EUR, kleiner als der Fahrzeug-Rohertrag, nie laufend"
     }
   },
-
   "servicegeschaeft": {
     "_quelle": "R1 Q42 (ZDK): das Servicegeschaeft traegt ueber 60 Prozent des Deckungsbeitrags III eines Autohauses. K1 rechnet damit, weil das Fahrzeuggeschaeft allein die belegte Zielrendite von 3 Prozent nicht erreichen kann (Begruendung in K1 Abschnitt 11)",
     "deckungsbeitrag_je_hebebuehne_je_markttag_eur": 48,
     "anteil_am_gesamtdeckungsbeitrag_ziel": 0.45,
-    "anteil_am_gesamtdeckungsbeitrag_grenze": [0.25, 0.62],
+    "anteil_am_gesamtdeckungsbeitrag_grenze": [
+      0.25,
+      0.62
+    ],
     "gehoert_zu_kapitel": "K6",
     "_quellen": {
       "deckungsbeitrag_je_hebebuehne_je_markttag_eur": "schaetzung: rueckgerechnet aus dem Zielanteil von 45 Prozent; keine Quelle nennt den Deckungsbeitrag je Hebebuehne",
       "anteil_am_gesamtdeckungsbeitrag_ziel": "schaetzung: unter den belegten ueber 60 Prozent (R1 Q42), weil der Hof kleiner ist als ein Markenbetrieb"
     }
   },
-
   "kennzahlen": {
     "_quelle": "R1 Abschnitt 3.1 bis 3.3 und 5.3, R2 Abschnitt 16: Umsatzrendite real 1,1 Prozent und Branchenziel 3 Prozent; Rohertrag je Gebrauchtwagen unter 7 Prozent vom Verkaufspreis; Handelsspanne 5 bis 15 Prozent bzw. Rohmarge 10 bis 20 Prozent; Standzeit 55 bis 56 Inseratstage; Lagerumschlag Deutschland abgeleitet 3,7 bis 6,6, international 7 bis 12",
-    "handelsspanne_prozent_ziel": [0.1, 0.2],
-    "rohertrag_prozent_ziel": [0.04, 0.07],
+    "handelsspanne_prozent_ziel": [
+      0.1,
+      0.2
+    ],
+    "rohertrag_prozent_ziel": [
+      0.04,
+      0.07
+    ],
     "rohertrag_prozent_obergrenze_belegt": 0.07,
-    "deckungsbeitrag_je_fahrzeug_prozent_ziel": [0.015, 0.04],
-    "umsatzrendite_fahrzeuggeschaeft_ziel": [0.008, 0.025],
-    "umsatzrendite_betrieb_ziel": [0.02, 0.04],
+    "deckungsbeitrag_je_fahrzeug_prozent_ziel": [
+      0.015,
+      0.04
+    ],
+    "umsatzrendite_fahrzeuggeschaeft_ziel": [
+      0.008,
+      0.025
+    ],
+    "umsatzrendite_betrieb_ziel": [
+      0.02,
+      0.04
+    ],
     "umsatzrendite_betrieb_warnung_ab": 0.06,
     "umsatzrendite_betrieb_fehler_ab": 0.08,
-    "standzeit_markttage_ziel": [40, 70],
+    "standzeit_markttage_ziel": [
+      40,
+      70
+    ],
     "standzeit_markttage_meisterschaft": 30,
     "anteil_ueber_90_markttage_ziel_max": 0.18,
-    "lagerumschlag_je_marktjahr_ziel": [4.0, 9.0],
+    "lagerumschlag_je_marktjahr_ziel": [
+      4.0,
+      9.0
+    ],
     "lagerumschlag_meisterschaft": 12.0,
-    "standkosten_je_verkauf_eur_ziel": [500, 1700],
+    "standkosten_je_verkauf_eur_ziel": [
+      500,
+      1700
+    ],
     "_quellen": {
       "umsatzrendite_betrieb_fehler_ab": "belegt (abgeleitet): R1 Abschnitt 5.3 nennt mehr als 5 Prozent Umsatzrendite einer Bot-Saison als zu grosszuegig; 8 Prozent ist die harte Fehlergrenze der Pruefung",
       "anteil_ueber_90_markttage_ziel_max": "belegt: Risikobestand von 38 auf 18 Prozent gesunken (R1 Q13)",
@@ -886,7 +1263,6 @@
       "standzeit_markttage_meisterschaft": "belegt: NADA 30 Tage, Spitzenbetriebe 20 Tage (R2 Quelle 54, 55)"
     }
   },
-
   "exploitschutz": {
     "_quelle": "Kanon-Leitplanken (keine unendliche passive Geldquelle, kein sinnloses Wiederholen) und R1 Abschnitt 5.7; die Zahlen sind frei gewaehlt und per Simulation kalibriert",
     "marktsaettigung_k": 1.4,
@@ -906,14 +1282,27 @@
     "bestandsdeckel_gleiche_segment_region": 0.4,
     "zweigbetrieb_nur_kostendeckend": true,
     "keine_offline_einnahmen": true,
-    "senken": ["standkosten", "fixkosten", "umsatzsteuer_auf_marge", "ertragsteuer", "kreditzinsen", "gewaehrleistungsfaelle", "reklamationen", "reparatur", "aufbereitung", "inseratsgebuehren", "hu", "pruefkosten", "grosshandelsverlust"],
+    "senken": [
+      "standkosten",
+      "fixkosten",
+      "umsatzsteuer_auf_marge",
+      "ertragsteuer",
+      "kreditzinsen",
+      "gewaehrleistungsfaelle",
+      "reklamationen",
+      "reparatur",
+      "aufbereitung",
+      "inseratsgebuehren",
+      "hu",
+      "pruefkosten",
+      "grosshandelsverlust"
+    ],
     "_quellen": {
       "marktsaettigung_k": "frei: eigene Verkaeufe im Fenster senken die Nachfrage; per Simulation kalibriert, damit Inserat-Spam und Monopolkauf nicht tragen",
       "bestandsdeckel_gleiche_segment_region": "frei: hoechstens 40 Prozent des Bestands in einem Segment und einer Region, sonst greift die Saettigung voll",
       "inseratspreis_deckel_faktor": "frei: oberhalb von 30 Prozent ueber dem Inseratsniveau faellt die Verkaufswahrscheinlichkeit auf ihre Untergrenze"
     }
   },
-
   "fortschritt_referenz": {
     "_quelle": "Kanon haendlerraenge (7 Stufen). Alle Zahlen sind Ergebnisse der Simulation tools/preissim.py mit der Strategie 'lehrbuch' ueber vier Seeds und drei Spieljahre (Lauf vom 2026-11-27) und damit Platzhalter, die sich mit jeder Parameteraenderung aendern",
     "hinweis": "Tages- und Wochengewinn sind Betriebsergebnisse nach allen Kosten und Steuern, in Spieltagen und Spielwochen gerechnet. Ein Spieltag enthaelt 7 Markttage",
@@ -924,7 +1313,10 @@
         "stellplaetze": 7,
         "hebebuehnen": 1,
         "mitarbeiter": [],
-        "preisband_marktwert_eur": [2500, 9000],
+        "preisband_marktwert_eur": [
+          3500,
+          11000
+        ],
         "eigenkapital_start_eur": 18000,
         "eigenkapital_ziel_eur": 55000,
         "tagesgewinn_eur": 0,
@@ -935,10 +1327,15 @@
       {
         "stufe": 2,
         "id": "kleinhaendler",
-        "stellplaetze": 12,
+        "stellplaetze": 14,
         "hebebuehnen": 1,
-        "mitarbeiter": ["aufbereiter"],
-        "preisband_marktwert_eur": [3500, 14000],
+        "mitarbeiter": [
+          "aufbereiter"
+        ],
+        "preisband_marktwert_eur": [
+          3500,
+          15000
+        ],
         "eigenkapital_start_eur": 55000,
         "eigenkapital_ziel_eur": 130000,
         "tagesgewinn_eur": 0,
@@ -949,10 +1346,16 @@
       {
         "stufe": 3,
         "id": "fachhaendler",
-        "stellplaetze": 20,
+        "stellplaetze": 24,
         "hebebuehnen": 2,
-        "mitarbeiter": ["aufbereiter", "mechaniker", "verkaeufer"],
-        "preisband_marktwert_eur": [5000, 22000],
+        "mitarbeiter": [
+          "aufbereiter",
+          "mechaniker"
+        ],
+        "preisband_marktwert_eur": [
+          4500,
+          24000
+        ],
         "eigenkapital_start_eur": 130000,
         "eigenkapital_ziel_eur": 280000,
         "tagesgewinn_eur": 0,
@@ -963,10 +1366,17 @@
       {
         "stufe": 4,
         "id": "vertragspartner",
-        "stellplaetze": 32,
+        "stellplaetze": 40,
         "hebebuehnen": 3,
-        "mitarbeiter": ["aufbereiter", "mechaniker", "verkaeufer", "werkstattmeister", "buchhaltung"],
-        "preisband_marktwert_eur": [6000, 32000],
+        "mitarbeiter": [
+          "aufbereiter",
+          "mechaniker",
+          "verkaeufer"
+        ],
+        "preisband_marktwert_eur": [
+          5000,
+          34000
+        ],
         "eigenkapital_start_eur": 280000,
         "eigenkapital_ziel_eur": 560000,
         "tagesgewinn_eur": 0,
@@ -977,10 +1387,20 @@
       {
         "stufe": 5,
         "id": "spezialist",
-        "stellplaetze": 45,
+        "stellplaetze": 60,
         "hebebuehnen": 4,
-        "mitarbeiter": ["aufbereiter", "mechaniker", "mechaniker", "verkaeufer", "verkaeufer", "werkstattmeister", "buchhaltung"],
-        "preisband_marktwert_eur": [8000, 48000],
+        "mitarbeiter": [
+          "aufbereiter",
+          "aufbereiter",
+          "mechaniker",
+          "mechaniker",
+          "verkaeufer",
+          "buchhaltung"
+        ],
+        "preisband_marktwert_eur": [
+          6000,
+          50000
+        ],
         "eigenkapital_start_eur": 560000,
         "eigenkapital_ziel_eur": 950000,
         "tagesgewinn_eur": 0,
@@ -991,10 +1411,22 @@
       {
         "stufe": 6,
         "id": "haus_mit_namen",
-        "stellplaetze": 60,
+        "stellplaetze": 85,
         "hebebuehnen": 5,
-        "mitarbeiter": ["aufbereiter", "aufbereiter", "mechaniker", "mechaniker", "verkaeufer", "verkaeufer", "einkaeufer", "werkstattmeister", "buchhaltung", "auszubildender"],
-        "preisband_marktwert_eur": [8000, 65000],
+        "mitarbeiter": [
+          "aufbereiter",
+          "aufbereiter",
+          "mechaniker",
+          "mechaniker",
+          "verkaeufer",
+          "verkaeufer",
+          "werkstattmeister",
+          "buchhaltung"
+        ],
+        "preisband_marktwert_eur": [
+          6000,
+          70000
+        ],
         "eigenkapital_start_eur": 950000,
         "eigenkapital_ziel_eur": 1600000,
         "tagesgewinn_eur": 0,
@@ -1005,10 +1437,28 @@
       {
         "stufe": 7,
         "id": "institution",
-        "stellplaetze": 80,
-        "hebebuehnen": 6,
-        "mitarbeiter": ["aufbereiter", "aufbereiter", "mechaniker", "mechaniker", "mechaniker", "verkaeufer", "verkaeufer", "verkaeufer", "einkaeufer", "werkstattmeister", "buchhaltung", "auszubildender", "hofleitung"],
-        "preisband_marktwert_eur": [8000, 95000],
+        "stellplaetze": 120,
+        "hebebuehnen": 7,
+        "mitarbeiter": [
+          "aufbereiter",
+          "aufbereiter",
+          "aufbereiter",
+          "mechaniker",
+          "mechaniker",
+          "mechaniker",
+          "verkaeufer",
+          "verkaeufer",
+          "verkaeufer",
+          "einkaeufer",
+          "werkstattmeister",
+          "buchhaltung",
+          "auszubildender",
+          "hofleitung"
+        ],
+        "preisband_marktwert_eur": [
+          6000,
+          95000
+        ],
         "eigenkapital_start_eur": 1600000,
         "eigenkapital_ziel_eur": 2600000,
         "tagesgewinn_eur": 0,
@@ -1018,11 +1468,16 @@
       }
     ]
   },
-
   "belohnungsdeckel": {
     "_quelle": "Kanon-Leitplanke 'Erfolge und Privatleben veraendern nie Geld, Preise, Marktwerte, Kundenverhalten oder Fertigkeiten'; die Quest-Anteile sind frei gewaehlt und beziehen sich auf den Wochengewinn aus fortschritt_referenz",
     "erfolge_geldbelohnung_eur": 0,
-    "erfolge_belohnung_art": ["eintrag", "rekordtafel", "enzyklopaedie", "titel", "album"],
+    "erfolge_belohnung_art": [
+      "eintrag",
+      "rekordtafel",
+      "enzyklopaedie",
+      "titel",
+      "album"
+    ],
     "quest_anteil_am_wochengewinn": {
       "tagesziel": 0.05,
       "nebenquest_klein": 0.15,
@@ -1043,17 +1498,56 @@
     "sachbelohnung_statt_geld_bevorzugt": true,
     "hinweis": "Die harten Obergrenzen je Stufe werden aus fortschritt_referenz.wochengewinn_eur mal quest_anteil_am_wochengewinn.nebenquest_gross berechnet und von tools/preissim.py eingetragen"
   },
-
   "offene_kalibrierung": [
-    {"was": "Preiselastizitaet k", "warum": "In keiner Quelle veroeffentlicht (R1 Abschnitt 3.9). Der Wert 10 ist aus 'privat dreimal so viele Anfragen' zurueckgerechnet", "wie_pruefen": "Playtest: fuehlt sich eine Preissenkung von 5 Prozent spuerbar an, ohne dass Unterbieten alles loest?"},
-    {"was": "Rohertrag je Gebrauchtwagen in Deutschland", "warum": "Groesste Datenluecke beider Recherchen; nur US-Werte und ein C-Richtwert", "wie_pruefen": "DAT-Report 2026 oder ZDK-Branchendaten kaufen"},
-    {"was": "Aufteilung der Standkosten in Grundbetrag und wertabhaengigen Anteil", "warum": "Belegt ist nur die Summe von rund 25 EUR je Standtag", "wie_pruefen": "Gegenprobe an Haendlerkalkulationen; im Spiel am Verhalten der Billigfahrzeuge"},
-    {"was": "Durchschnittlich gewaehrter Verhandlungsnachlass", "warum": "Nur Obergrenzen belegt, teils unglaubwuerdig", "wie_pruefen": "ADAC-Studie im Original"},
-    {"was": "Restwerte je Segment ab Jahr 8", "warum": "Keine deutsche Quelle jenseits von Jahr 5", "wie_pruefen": "Eigene Auswertung oeffentlicher Inserate nach Alter, Kilometern und Segment"},
-    {"was": "Anteil des Servicegeschaefts am Deckungsbeitrag", "warum": "Belegt sind ueber 60 Prozent fuer Markenbetriebe, nicht fuer einen reinen Gebrauchtwagenhof", "wie_pruefen": "Playtest: fuehlt sich die Werkstatt als zweite Saeule richtig an oder als Pflichtaufgabe?"},
-    {"was": "Marktzeitfaktor 7", "warum": "Freie Festlegung des Kanons; entscheidet, wie viele Geschaefte je Spieljahr moeglich sind", "wie_pruefen": "Playtest: Sitzungslaenge 30 bis 90 Minuten gegen Zahl der Entscheidungen"},
-    {"was": "Saisonamplituden", "warum": "Keine Quelle liefert eine Preiskurve nach Monat", "wie_pruefen": "Playtest: ist 'Cabrio im Winter kaufen' eine lohnende, aber nicht dominante Strategie?"},
-    {"was": "Hoehe der Inseratsgebuehren", "warum": "Keine Quelle; sie sind nur als Exploitschutz noetig", "wie_pruefen": "Simulation der Strategie 'Inserat-Spam'"},
-    {"was": "Tachomanipulationsquote", "warum": "Quellen zwischen 1,99 und 30 Prozent, keine belastbar", "wie_pruefen": "Bleibt bewusst offener Designparameter; Playtest auf Lesbarkeit der Hinweise"}
+    {
+      "was": "Preiselastizitaet k",
+      "warum": "In keiner Quelle veroeffentlicht (R1 Abschnitt 3.9). Der Wert 10 ist aus 'privat dreimal so viele Anfragen' zurueckgerechnet",
+      "wie_pruefen": "Playtest: fuehlt sich eine Preissenkung von 5 Prozent spuerbar an, ohne dass Unterbieten alles loest?"
+    },
+    {
+      "was": "Rohertrag je Gebrauchtwagen in Deutschland",
+      "warum": "Groesste Datenluecke beider Recherchen; nur US-Werte und ein C-Richtwert",
+      "wie_pruefen": "DAT-Report 2026 oder ZDK-Branchendaten kaufen"
+    },
+    {
+      "was": "Aufteilung der Standkosten in Grundbetrag und wertabhaengigen Anteil",
+      "warum": "Belegt ist nur die Summe von rund 25 EUR je Standtag",
+      "wie_pruefen": "Gegenprobe an Haendlerkalkulationen; im Spiel am Verhalten der Billigfahrzeuge"
+    },
+    {
+      "was": "Durchschnittlich gewaehrter Verhandlungsnachlass",
+      "warum": "Nur Obergrenzen belegt, teils unglaubwuerdig",
+      "wie_pruefen": "ADAC-Studie im Original"
+    },
+    {
+      "was": "Restwerte je Segment ab Jahr 8",
+      "warum": "Keine deutsche Quelle jenseits von Jahr 5",
+      "wie_pruefen": "Eigene Auswertung oeffentlicher Inserate nach Alter, Kilometern und Segment"
+    },
+    {
+      "was": "Anteil des Servicegeschaefts am Deckungsbeitrag",
+      "warum": "Belegt sind ueber 60 Prozent fuer Markenbetriebe, nicht fuer einen reinen Gebrauchtwagenhof",
+      "wie_pruefen": "Playtest: fuehlt sich die Werkstatt als zweite Saeule richtig an oder als Pflichtaufgabe?"
+    },
+    {
+      "was": "Marktzeitfaktor 7",
+      "warum": "Freie Festlegung des Kanons; entscheidet, wie viele Geschaefte je Spieljahr moeglich sind",
+      "wie_pruefen": "Playtest: Sitzungslaenge 30 bis 90 Minuten gegen Zahl der Entscheidungen"
+    },
+    {
+      "was": "Saisonamplituden",
+      "warum": "Keine Quelle liefert eine Preiskurve nach Monat",
+      "wie_pruefen": "Playtest: ist 'Cabrio im Winter kaufen' eine lohnende, aber nicht dominante Strategie?"
+    },
+    {
+      "was": "Hoehe der Inseratsgebuehren",
+      "warum": "Keine Quelle; sie sind nur als Exploitschutz noetig",
+      "wie_pruefen": "Simulation der Strategie 'Inserat-Spam'"
+    },
+    {
+      "was": "Tachomanipulationsquote",
+      "warum": "Quellen zwischen 1,99 und 30 Prozent, keine belastbar",
+      "wie_pruefen": "Bleibt bewusst offener Designparameter; Playtest auf Lesbarkeit der Hinweise"
+    }
   ]
 }

@@ -8,9 +8,21 @@ Ergebnis sofort sieht. Das ist der Zweck dieser Stufe - nicht Schoenheit, sonder
 Projektordner `Autohaus/godot` in Godot 4.5 oeffnen (Projekt importieren). Beim ersten Start
 importiert Godot das Symbol, danach startet `szenen/hof.tscn`.
 
+## Bedienoberflaeche
+Die Oberflaeche zeigt genau den Unterschied, den die Vorbilder verschweigen (Vorgabe V8):
+
+* **Kopfleiste**: Datum, Phase, Kasse, Bestandswert, gebundenes Kapital, Kosten des Tages, Zahl der Langsteher.
+* **Bestandsliste links**: jedes Fahrzeug mit Standzeit-Ampel (gruen bis 31 Tage, gelb, orange ab 56, rot ab 90 Tagen - die Schwellen stammen aus R1). Sortierbar nach Standzeit, Preis oder Ertrag.
+* **Fahrzeugkarte rechts** (Klick auf die Liste oder auf das Auto im Hof): Masse, dann die ganze Rechnung - Einkauf, Reparatur, Aufbereitung, Verkaufspreis, **Rohertrag in Euro und Prozent**, danach Differenzbesteuerung, Standkosten und Gewaehrleistungsruecklage und **was wirklich uebrig bleibt**. Bei Langstehern steht der Hinweis dabei, dass die Standkosten die Marge aufgefressen haben.
+* **Tagesabschluss (T)**: Bestand, Kosten je Tag, erwarteter Rohertrag gegen tatsaechlichen Deckungsbeitrag und die Zahl der Verkaeufe im Monat, die allein die Fixkosten deckt.
+
 ## Steuerung
 | Eingabe | Wirkung |
 |---|---|
+| Klick auf ein Fahrzeug | auswaehlen, Kalkulation anzeigen |
+| T | Tagesabschluss |
+| B | Bestandsliste ein und aus |
+| F1 F2 F3 | sortieren nach Standzeit, Preis, Ertrag |
 | Maus ziehen | drehen |
 | Mausrad | Abstand |
 | W A S D | verschieben |
@@ -59,7 +71,18 @@ Der Export landet in `Autohaus/web/` und ist **nicht eingecheckt** (38 MB WebAss
 Geprueft am 2026-11-27 mit Chromium und Playwright: laedt, rendert mit WebGL 2, Tastensteuerung
 funktioniert, null Konsolenfehler.
 
+## Rechenmodell (vorlaeufig)
+`skripte/kalkulation.gd` bildet die Vorgabe V8 ab. Zwei Punkte sind dabei wichtig und wurden beim Bauen erst sichtbar:
+
+1. **Die prozentuale Spanne faellt mit dem Preis.** Bei einem Auto fuer 2.000 Euro deckt eine Spanne von 10 Prozent nicht einmal die Standkosten; Haendler kalkulieren dort 40 bis 60 Prozent Aufschlag, bei teuren Fahrzeugen dagegen 8 bis 12. Massgeblich ist die absolute Marge.
+2. **Standkosten haengen am Fahrzeugwert.** Die 25 Euro je Standtag aus R1 gelten fuer den Durchschnittswagen von rund 18.000 Euro. Hier aufgeteilt in 8 Euro fest plus 0,09 Prozent des Einkaufswerts je Tag - das trifft die Quelle bei 18.000 Euro und bleibt bei guenstigen Fahrzeugen plausibel.
+
+Beides steht als Vorschlag in `daten/fahrzeuge_graubox.json` und gehoert als naechstes in Kapitel K1 geprueft.
+Mit dem aktuellen Beispielbestand ergibt sich: 22 Fahrzeuge, 223.350 Euro Verkaufswert, 39.834 Euro Rohertrag,
+davon 14.760 Euro Deckungsbeitrag, also 671 Euro je Fahrzeug - und damit 18,8 Verkaeufe im Monat, nur um die
+Fixkosten von 12.600 Euro zu decken. Fuenf Fahrzeuge sind bereits im Minus, weil sie zu lange stehen.
+
 ## Stand und Grenzen
-Es gibt noch keine Spiellogik: keine Preise, kein Handel, keine Kunden, keine Oberflaeche ausser
-der Messanzeige. Die Fahrzeugdaten in `daten/fahrzeuge_graubox.json` sind Platzhalter und noch
+Es gibt noch keine Spiellogik: kein Handel, keine Kunden, keine Verhandlung, kein Zeitablauf.
+Die Oberflaeche zeigt einen festen Spielstand aus der JSON. Die Fahrzeugdaten in `daten/fahrzeuge_graubox.json` sind Platzhalter und noch
 **nicht** mit `Autohaus/daten/kanon.json` und dem Fahrzeugkatalog abgeglichen - das ist der naechste Schritt.

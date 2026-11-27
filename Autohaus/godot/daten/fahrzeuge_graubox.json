@@ -230,7 +230,12 @@
       "modell": "Vorlander Arvent",
       "baujahr": 2021,
       "km": 48000,
-      "preis_eur": 18900
+      "preis_eur": 18900,
+      "einkauf_eur": 16570,
+      "standtage": 35,
+      "reparatur_eur": 0,
+      "aufbereitung_eur": 183,
+      "eingekauft_bei": "Inzahlungnahme"
     },
     {
       "id": "f02",
@@ -241,7 +246,12 @@
       "modell": "Berghauer Kolm",
       "baujahr": 2020,
       "km": 62000,
-      "preis_eur": 24500
+      "preis_eur": 24500,
+      "einkauf_eur": 20950,
+      "standtage": 55,
+      "reparatur_eur": 0,
+      "aufbereitung_eur": 174,
+      "eingekauft_bei": "Inzahlungnahme"
     },
     {
       "id": "f03",
@@ -252,7 +262,12 @@
       "modell": "Mirell Tavio",
       "baujahr": 2019,
       "km": 71000,
-      "preis_eur": 12750
+      "preis_eur": 12750,
+      "einkauf_eur": 10310,
+      "standtage": 74,
+      "reparatur_eur": 0,
+      "aufbereitung_eur": 254,
+      "eingekauft_bei": "Haendlerboerse"
     },
     {
       "id": "f04",
@@ -263,7 +278,12 @@
       "modell": "Valtor Scapa",
       "baujahr": 2018,
       "km": 39000,
-      "preis_eur": 31900
+      "preis_eur": 31900,
+      "einkauf_eur": 27920,
+      "standtage": 9,
+      "reparatur_eur": 0,
+      "aufbereitung_eur": 160,
+      "eingekauft_bei": "Privat"
     },
     {
       "id": "f05",
@@ -274,7 +294,12 @@
       "modell": "Torrek Senator",
       "baujahr": 2017,
       "km": 128000,
-      "preis_eur": 16400
+      "preis_eur": 16400,
+      "einkauf_eur": 14350,
+      "standtage": 62,
+      "reparatur_eur": 0,
+      "aufbereitung_eur": 328,
+      "eingekauft_bei": "Privat"
     },
     {
       "id": "f06",
@@ -285,7 +310,12 @@
       "modell": "Kaldra Lumen",
       "baujahr": 2016,
       "km": 94000,
-      "preis_eur": 11200
+      "preis_eur": 11200,
+      "einkauf_eur": 8510,
+      "standtage": 17,
+      "reparatur_eur": 0,
+      "aufbereitung_eur": 287,
+      "eingekauft_bei": "Privat"
     },
     {
       "id": "f07",
@@ -296,7 +326,12 @@
       "modell": "Nirako Pico",
       "baujahr": 2020,
       "km": 35000,
-      "preis_eur": 9800
+      "preis_eur": 9800,
+      "einkauf_eur": 7800,
+      "standtage": 63,
+      "reparatur_eur": 0,
+      "aufbereitung_eur": 174,
+      "eingekauft_bei": "Auktion"
     },
     {
       "id": "f08",
@@ -307,7 +342,12 @@
       "modell": "Vorlander Kontor",
       "baujahr": 2019,
       "km": 88000,
-      "preis_eur": 19600
+      "preis_eur": 19600,
+      "einkauf_eur": 16880,
+      "standtage": 32,
+      "reparatur_eur": 0,
+      "aufbereitung_eur": 110,
+      "eingekauft_bei": "Inzahlungnahme"
     },
     {
       "id": "f09",
@@ -318,7 +358,12 @@
       "modell": "Mirell Tavio",
       "baujahr": 2015,
       "km": 142000,
-      "preis_eur": 6400
+      "preis_eur": 6400,
+      "einkauf_eur": 3460,
+      "standtage": 38,
+      "reparatur_eur": 738,
+      "aufbereitung_eur": 310,
+      "eingekauft_bei": "Auktion"
     },
     {
       "id": "f10",
@@ -329,7 +374,12 @@
       "modell": "Nirako Pico",
       "baujahr": 2014,
       "km": 158000,
-      "preis_eur": 4200
+      "preis_eur": 4200,
+      "einkauf_eur": 2570,
+      "standtage": 57,
+      "reparatur_eur": 145,
+      "aufbereitung_eur": 250,
+      "eingekauft_bei": "Privat"
     },
     {
       "id": "f11",
@@ -340,7 +390,12 @@
       "modell": "Vorlander Arvent",
       "baujahr": 2013,
       "km": 196000,
-      "preis_eur": 5600
+      "preis_eur": 5600,
+      "einkauf_eur": 3380,
+      "standtage": 56,
+      "reparatur_eur": 328,
+      "aufbereitung_eur": 296,
+      "eingekauft_bei": "Haendlerboerse"
     },
     {
       "id": "f12",
@@ -351,7 +406,12 @@
       "modell": "Nirako Zip",
       "baujahr": 2012,
       "km": 134000,
-      "preis_eur": 2900
+      "preis_eur": 2900,
+      "einkauf_eur": 590,
+      "standtage": 54,
+      "reparatur_eur": 680,
+      "aufbereitung_eur": 141,
+      "eingekauft_bei": "Haendlerboerse"
     },
     {
       "id": "f13",
@@ -362,7 +422,12 @@
       "modell": "Berghauer Kolm",
       "baujahr": 2014,
       "km": 171000,
-      "preis_eur": 9300
+      "preis_eur": 9300,
+      "einkauf_eur": 6970,
+      "standtage": 28,
+      "reparatur_eur": 187,
+      "aufbereitung_eur": 129,
+      "eingekauft_bei": "Konkursverwertung"
     },
     {
       "id": "f14",
@@ -373,7 +438,12 @@
       "modell": "Kaldra Vint",
       "baujahr": 2018,
       "km": 79000,
-      "preis_eur": 10900
+      "preis_eur": 10900,
+      "einkauf_eur": 8230,
+      "standtage": 31,
+      "reparatur_eur": 0,
+      "aufbereitung_eur": 328,
+      "eingekauft_bei": "Inzahlungnahme"
     },
     {
       "id": "f15",
@@ -384,7 +454,12 @@
       "modell": "Torrek Linea",
       "baujahr": 2016,
       "km": 118000,
-      "preis_eur": 8700
+      "preis_eur": 8700,
+      "einkauf_eur": 6080,
+      "standtage": 4,
+      "reparatur_eur": 352,
+      "aufbereitung_eur": 356,
+      "eingekauft_bei": "Privat"
     },
     {
       "id": "f16",
@@ -395,7 +470,12 @@
       "modell": "Mirell Fio",
       "baujahr": 2011,
       "km": 187000,
-      "preis_eur": 2400
+      "preis_eur": 2400,
+      "einkauf_eur": 590,
+      "standtage": 111,
+      "reparatur_eur": 218,
+      "aufbereitung_eur": 353,
+      "eingekauft_bei": "Auktion"
     },
     {
       "id": "f17",
@@ -406,7 +486,12 @@
       "modell": "Nirako Zip",
       "baujahr": 2009,
       "km": 212000,
-      "preis_eur": 1100
+      "preis_eur": 1100,
+      "einkauf_eur": 200,
+      "standtage": 95,
+      "reparatur_eur": 256,
+      "aufbereitung_eur": 275,
+      "eingekauft_bei": "Inzahlungnahme"
     },
     {
       "id": "f18",
@@ -417,7 +502,12 @@
       "modell": "Kaldra Vint",
       "baujahr": 2010,
       "km": 224000,
-      "preis_eur": 1900
+      "preis_eur": 1900,
+      "einkauf_eur": 200,
+      "standtage": 48,
+      "reparatur_eur": 925,
+      "aufbereitung_eur": 219,
+      "eingekauft_bei": "Inzahlungnahme"
     },
     {
       "id": "f19",
@@ -428,7 +518,12 @@
       "modell": "Torrek Linea",
       "baujahr": 2008,
       "km": 261000,
-      "preis_eur": 1400
+      "preis_eur": 1400,
+      "einkauf_eur": 200,
+      "standtage": 88,
+      "reparatur_eur": 1270,
+      "aufbereitung_eur": 255,
+      "eingekauft_bei": "Auktion"
     },
     {
       "id": "f20",
@@ -439,7 +534,12 @@
       "modell": "Vorlander Kontor",
       "baujahr": 2011,
       "km": 203000,
-      "preis_eur": 3200
+      "preis_eur": 3200,
+      "einkauf_eur": 1190,
+      "standtage": 62,
+      "reparatur_eur": 875,
+      "aufbereitung_eur": 94,
+      "eingekauft_bei": "Privat"
     },
     {
       "id": "f21",
@@ -450,7 +550,12 @@
       "modell": "Berghauer Fracht",
       "baujahr": 2017,
       "km": 164000,
-      "preis_eur": 13400
+      "preis_eur": 13400,
+      "einkauf_eur": 10260,
+      "standtage": 25,
+      "reparatur_eur": 828,
+      "aufbereitung_eur": 275,
+      "eingekauft_bei": "Privat"
     },
     {
       "id": "f22",
@@ -461,7 +566,12 @@
       "modell": "Berghauer Fracht",
       "baujahr": 2013,
       "km": 248000,
-      "preis_eur": 6900
+      "preis_eur": 6900,
+      "einkauf_eur": 3260,
+      "standtage": 61,
+      "reparatur_eur": 960,
+      "aufbereitung_eur": 333,
+      "eingekauft_bei": "Privat"
     },
     {
       "id": "k01",
@@ -472,7 +582,11 @@
       "modell": "Kundenfahrzeug",
       "baujahr": 2019,
       "km": 0,
-      "preis_eur": 0
+      "preis_eur": 0,
+      "einkauf_eur": 0,
+      "standtage": 0,
+      "reparatur_eur": 0,
+      "aufbereitung_eur": 0
     },
     {
       "id": "k02",
@@ -483,7 +597,11 @@
       "modell": "Kundenfahrzeug",
       "baujahr": 2016,
       "km": 0,
-      "preis_eur": 0
+      "preis_eur": 0,
+      "einkauf_eur": 0,
+      "standtage": 0,
+      "reparatur_eur": 0,
+      "aufbereitung_eur": 0
     },
     {
       "id": "w01",
@@ -495,7 +613,76 @@
       "baujahr": 2014,
       "km": 183000,
       "preis_eur": 0,
-      "angehoben": 1.7
+      "angehoben": 1.7,
+      "einkauf_eur": 0,
+      "standtage": 0,
+      "reparatur_eur": 0,
+      "aufbereitung_eur": 0
     }
-  ]
+  ],
+  "kaufmaennisch": {
+    "_hinweis": "Vereinfachtes Rechenmodell fuer das Grundgeruest. Es bildet die Vorgabe V8 ab: Handelsspanne rund 10 Prozent je Fahrzeug, aber nach Standkosten, Steuern und Fixkosten bleibt etwa 1 Prozent vom Umsatz. Die endgueltigen Werte kommen aus Autohaus/daten/preismodell.json (Kapitel K1).",
+    "quelle_standkosten": "R1 nennt rund 25 Euro je Pkw und Standtag (DAT-Barometer Juni 2026). Dieser Wert gilt fuer den Durchschnitts-Gebrauchtwagen von etwa 18.000 Euro. Fuer ein 1.500-Euro-Auto waere er unsinnig hoch, weil der groesste Teil aus Kapitalbindung und Wertverlust besteht. Deshalb hier aufgeteilt: 8 Euro fester Anteil (Flaeche, Versicherung, Pflege, Verwaltung) plus 0,09 Prozent des Einkaufswerts je Tag (Kapitalkosten und Wertverlust). Das ergibt bei 18.000 Euro rund 24 Euro je Tag und trifft damit die Quelle, bleibt aber bei guenstigen Fahrzeugen plausibel. VORSCHLAG (Claude).",
+    "differenzbesteuerung_anteil": 0.1596,
+    "quelle_steuer": "R2, Paragraf 25a UStG: 19/119 der Marge, nicht des Verkaufspreises",
+    "gewaehrleistungsruecklage_prozent_vk": 0.9,
+    "standzeit_median_tage": 56,
+    "standzeit_warnung_tage": 56,
+    "standzeit_risiko_tage": 90,
+    "fixkosten_eur_pro_monat": {
+      "miete_pacht": 2400,
+      "loehne": 7800,
+      "versicherung": 420,
+      "strom_heizung": 560,
+      "werbung_inserate": 680,
+      "software_steuerberater": 390,
+      "sonstiges": 350
+    },
+    "_spannen_hinweis": "Die prozentuale Handelsspanne faellt mit dem Preis: bei einem 2000-Euro-Auto deckt 10 Prozent nicht einmal die Standkosten, deshalb kalkulieren Haendler dort 40 bis 60 Prozent Aufschlag, bei teuren Fahrzeugen dagegen 8 bis 12 Prozent. Massgeblich ist die absolute Marge, nicht die prozentuale (Vorgabe V8, R1 Abschnitt 3.1).",
+    "spannen_nach_preis": [
+      {
+        "bis_eur": 3000,
+        "spanne_prozent": [
+          40,
+          60
+        ]
+      },
+      {
+        "bis_eur": 8000,
+        "spanne_prozent": [
+          22,
+          35
+        ]
+      },
+      {
+        "bis_eur": 15000,
+        "spanne_prozent": [
+          14,
+          22
+        ]
+      },
+      {
+        "bis_eur": 25000,
+        "spanne_prozent": [
+          10,
+          15
+        ]
+      },
+      {
+        "bis_eur": 999999,
+        "spanne_prozent": [
+          8,
+          12
+        ]
+      }
+    ],
+    "standkosten_fix_eur_pro_tag": 8.0,
+    "standkosten_anteil_prozent_pro_tag": 0.09
+  },
+  "betrieb": {
+    "kontostand_eur": 48500,
+    "tag": 1,
+    "datum": "Montag, 1. Oktober, Jahr 1",
+    "phase": "Morgen"
+  }
 }
