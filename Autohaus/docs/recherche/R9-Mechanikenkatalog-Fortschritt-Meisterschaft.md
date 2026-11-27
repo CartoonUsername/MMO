@@ -96,8 +96,8 @@ einzige Spiel mit Käufen im Spiel und hat **null** Steam-Erfolge: Erfolge sind 
 | Serie | Spiel | Stufen und Quoten | Gesamtabfall |
 |---|---|---|---|
 | `questmaster_00…05` | Dorfromantik | 11,5 → 10,8 → 9,7 → 7,4 → 6,0 → **4,8 %** | **2,4×** |
-| `TROPHY_x1…x3` (Beispielkette) | PowerWash Simulator | 82,3 → 62,7 → 55,8 % | 1,5× |
-| Regionen-Kette | Wartales | 52,8 → 51,3 → 28,2 → 26,6 → 24,3 → 15,0 → **12,2 %** | 4,3× |
+| `TROPHY_41 → 42 → 43` | PowerWash Simulator | 62,7 → 60,2 → **55,8 %** | **1,1×** |
+| `…_champion_completed` je Region | Wartales | 51,3 → 28,2 → 24,0 → 15,0 → **11,8 %** | 4,3× |
 | `ACH_CardCollector1…5` | TCG Card Shop Simulator | 83,9 → 43,1 → 14,4 → 7,0 → **1,7 %** | **49×** |
 | `Vintageprestige1…3` | Car Dealer Simulator | 0,9 → 0,3 → **0,1 %** | 9× |
 | `AchBronze/SilverSkellyTrophy` | Hades | 12,4 → **7,3 %** | 1,7× |
@@ -203,7 +203,7 @@ aber: *wie* man die Stufen schneidet, entscheidet mehr als *dass* es eine Sammlu
 
 | Nr | Mechanik | Beispiel (Beleg) | Funktionsweise | Antrieb | Risiken | Eignung | Aufw. |
 |---|---|---|---|---|---|---|---|
-| M28 | **Drei gleichzeitige Ziele unterschiedlicher Länge** | ▲R8 K.1; ■ Wartales Regionen-Kette 52,8→12,2 % | Immer sichtbar: das nächstfertige, ein mittleres, ein langfristiges. Nach jedem Abschluss rückt eins nach | Planungslust, Kompetenz | **Hamsterrad**, wenn Ziele erzeugt statt ausgewählt werden (▲R8 V8) | **sehr hoch** | M |
+| M28 | **Drei gleichzeitige Ziele unterschiedlicher Länge** | ▲R8 K.1; ■ Wartales Regionen-Kette 51,3→11,8 % | Immer sichtbar: das nächstfertige, ein mittleres, ein langfristiges. Nach jedem Abschluss rückt eins nach | Planungslust, Kompetenz | **Hamsterrad**, wenn Ziele erzeugt statt ausgewählt werden (▲R8 V8) | **sehr hoch** | M |
 | M29 | **Stufenziel mit neuer Regel je Stufe** | ▲R4 Bauart B (Szenarienkette); ■ Two Point Campus Median 9,4 % | Jede Stufe bringt eine **neue Regel** (Leasing, Flotte, Umweltzone), nicht eine höhere Zahl | Neugier, Kompetenz | ▲R4: „fast alle Szenarien haben die gleichen Ziele" ⇒ Wiederholungsgefühl | **hoch** | L |
 | M30 | **Quartalsziele ohne Neuanfang** | ▲R4 §6.3 | Abschnittsziele mit wechselndem Schwerpunkt, aber der Betrieb bleibt bestehen | Planungslust | Ziel wirkt beliebig, wenn es nicht aus dem Bestand folgt | **hoch** | M |
 | M31 | **Endlicher, handgeschriebener Zielkatalog** | ▲R8 V8 | Feste Zielliste in Daten, Auswahl nach Lage; **kein** Generator | Autonomie | Katalog muss groß genug sein (Platzhalter: 120–200 Ziele) | **hoch** | M |
@@ -281,11 +281,7 @@ ohne den Erfolg zu holen, ist unsichtbar. Der Befund ist ein Warnsignal, kein Be
 | M58 | **Selbstgesetzte Ziele als Spielweise** | ▲R8 K.1 („offene" Zielebene) | Spieler legt Regeln für sich fest: „nur ehrlich", „nur Transporter", „nie über 5.000 € einkaufen" – das Spiel zählt mit | Autonomie, Kompetenz | ohne Mitzählen bleibt es Fantasie ⇒ Spiel muss die Regel prüfen können | **sehr hoch** | M |
 | M59 | **Neue Rolle nach der Kampagne** | ○ | Gutachter, Auktionator oder Ausbilder werden: dieselbe Welt, andere Aufgabe und andere Kennzahlen | Neugier, Kompetenz | fast ein zweites Spiel; Umfangsrisiko | mittel | L |
 
-**Anmerkung zur Gruppe – „was motiviert nach 30 Stunden?"** Der Inhaber hat **62,8 Stunden** in *Car For Sale
-Simulator* und 41 von 57 Erfolgen (72 %) ▲. Das Spiel hat ihn also deutlich über 30 Stunden gehalten, und dennoch
-kippte die Stimmung in der Aufnahme nach Minute 12 ▲. **Das ist kein Widerspruch:** Stundenzahl misst Gewohnheit,
-Marker messen Erleben. Für das Endgame heißt das: Die Antwort nach 30 Stunden darf nicht „mehr vom Gleichen mit
-größeren Zahlen" sein, sondern muss aus M56–M59 kommen (offene Ziele, neue Rolle, Sandkasten, Szenarien).
+**Anmerkung zur Gruppe – „was motiviert nach 30 Stunden?"** Der Inhaber hat **62,8 Stunden** in *Car For Sale Simulator* und 41 von 57 Erfolgen (72 %) ▲. Das Spiel hat ihn also deutlich über 30 Stunden gehalten, und dennoch kippte die Stimmung in der Aufnahme nach Minute 12 ▲. **Das ist kein Widerspruch:** Stundenzahl misst Gewohnheit, Marker messen Erleben. Für das Endgame heißt das: Die Antwort nach 30 Stunden darf nicht „mehr vom Gleichen mit größeren Zahlen" sein, sondern muss aus M56–M59 kommen (offene Ziele, neue Rolle, Sandkasten, Szenarien).
 
 ### Gruppe O – Mod- und Szenario-Editor
 
@@ -568,8 +564,8 @@ diesem Lauf nicht belegt. **Alle Abrufe 2026-11-27.**
 2. **Keine Rezensionszahlen** (Q4 fehlgeschlagen). Aussagen „kommerziell erfolgreich" sind deshalb nicht belegt.
 3. **Keine Erfolgs-Klartextnamen.** Die offene Schnittstelle liefert nur technische Bezeichner. Bei kryptischen Namen
    (`TROPHY_32`, `AchBronzeSkellyTrophy`) ist die **Zuordnung zu einer Mechanik eine Vermutung**, nicht gemessen.
-   Besonders unsicher: die PowerWash-`TROPHY`-Kette (ich habe sie als Fortschrittskette gelesen, belegt ist nur die
-   Nummerierung).
+   Besonders unsicher: die PowerWash-`TROPHY_41/42/43`-Kette (ich lese die Nummerierung als Fortschrittskette; belegt
+   ist nur, dass die Bezeichner so aufeinander folgen).
 4. **Deep Rock Galactic, Monster Hunter, Forza:** Die Rang- und Beförderungssysteme sind über die offene
    Schnittstelle **nicht** auffindbar (keine passenden Bezeichner). Belegt ist nur der Werbetext.
 5. **Keine Beteiligungsdaten für Sammlungen ohne Erfolg.** Wer ein Album füllt, ohne dass ein Erfolg daran hängt,
