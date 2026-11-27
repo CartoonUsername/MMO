@@ -34,7 +34,7 @@ class MssGrabber:
 
     def __init__(self, monitor: int = 1) -> None:
         import mss
-        self._sct = mss.mss()
+        self._sct = (getattr(mss, "MSS", None) or mss.mss)()          # neuere Versionen: mss.MSS (mss.mss ist veraltet)
         self._monitor = monitor
 
     def grab(self) -> Image.Image:
