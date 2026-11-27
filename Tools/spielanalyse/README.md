@@ -18,6 +18,13 @@ python spielanalyse.py report sessions\2026-11-27_20-15-03
 ```
 Im Ordner `zum_hochladen` liegen `bericht.md`, Übersichtsbilder (je 9 Bilder mit Zeit) und alle markierten Momente. **Lade diese Dateien in den Chat hoch** und schreibe das Spiel dazu. Zum Löschen: `python spielanalyse.py clean sessions\<Sitzung>`.
 
+## Stattdessen aus einem fertigen Video (z. B. Xbox Game Bar, Windows-Taste + G, oder OBS)
+```bash
+python -m pip install opencv-python-headless
+python spielanalyse.py video "C:\Users\<Name>\Videos\Captures\<Datei>.mp4" --interval 10
+```
+Das zieht alle 10 Sekunden ein Bild (Standbilder und Menüs werden übersprungen) und baut gleich den Ordner `zum_hochladen` (die Zeiten im Bericht sind Zeiten im Video). Marker gibt es hier nicht, schreib stattdessen Zeitpunkte und Eindrücke in den Chat.
+
 ## Datenschutz
 Es wird der ganze Hauptmonitor fotografiert: schließe vorher Chat-, Mail- und Passwort-Fenster oder spiele im Vollbild. Tastendrücke werden nur für F6–F10 ausgewertet und nie gespeichert. Prüfe die Bilder vor dem Hochladen, wenn dort Privates zu sehen sein könnte.
 

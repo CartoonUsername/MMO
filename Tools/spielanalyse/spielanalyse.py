@@ -184,6 +184,55 @@ def build_report(session: str | Path, max_sheets: int = 8, per_sheet: int = 9, m
     return out
 
 
+# ---------------------------------------------------------------- Video einlesen ----
+class VideoGrabber:
+    """Liefert das Bild des Videos an der gewünschten Zeit (benötigt `opencv-python-headless`)."""
+
+    def __init__(self, path: str | Path) -> None:
+        try:
+            import cv2
+        except ImportError as e:
+            raise SystemExit("Für Videos fehlt ein Paket. Einmal ausführen:  python -m pip install opencv-python-headless") from e
+        self._cv2 = cv2
+        self._cap = cv2.VideoCapture(str(path))
+        if not self._cap.isOpened():
+            raise SystemExit(f"Video lässt sich nicht öffnen: {path}")
+        fps = self._cap.get(cv2.CAP_PROP_FPS) or 0
+        frames = self._cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0
+        self.duration = frames / fps if fps > 0 else 0.0
+        self.t = 0.0
+
+    def grab(self) -> Image.Image:
+        self._cap.set(self._cv2.CAP_PROP_POS_MSEC, self.t * 1000)
+        ok, frame = self._cap.read()
+        if not ok:
+            raise EOFError
+        return Image.fromarray(self._cv2.cvtColor(frame, self._cv2.COLOR_BGR2RGB))
+
+
+def import_video(path: str | Path, out_root: str | Path = "sessions", interval: float = 10.0, max_width: int = 1280,
+                 grabber: Any = None, diff_threshold: float = 0.012) -> Path:
+    """Zieht aus einem Video alle `interval` Sekunden ein Bild (Menüs/Standbilder werden übersprungen) und legt eine Sitzung an,
+    aus der `report` wie gewohnt die Übersichtsbilder baut. Zeiten im Bericht sind Zeiten im Video."""
+    g = grabber or VideoGrabber(path)
+    session = Path(out_root) / ("video_" + re.sub(r"[^A-Za-z0-9_-]+", "_", Path(path).stem)[:40])
+    if session.exists():
+        shutil.rmtree(session)
+    now = [0.0]
+    rec = Recorder(session, g, interval=interval, max_width=max_width, diff_threshold=diff_threshold, max_frames=10_000, clock=lambda: now[0])
+    t = 0.0
+    while t <= g.duration:
+        now[0] = g.t = t
+        try:
+            rec.snap()
+        except EOFError:
+            break
+        t += interval
+    (session / "session.json").write_text(json.dumps({"start": f"Video {Path(path).name}", "interval": interval, "max_width": max_width,
+                                                      "video_seconds": round(g.duration, 1)}), encoding="utf-8")
+    return session
+
+
 # ---------------------------------------------------------------- Tastatur und Aufnahme ----
 def _beep(freq: int) -> None:
     try:
@@ -230,6 +279,10 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--out", default="sessions")
     r.add_argument("--interval", type=float, default=10.0, help="Sekunden zwischen automatischen Bildern")
     r.add_argument("--monitor", type=int, default=1, help="1 = Hauptmonitor")
+    v = sub.add_parser("video", help="Aus einer Videodatei Bilder ziehen und gleich den Bericht bauen")
+    v.add_argument("datei")
+    v.add_argument("--out", default="sessions")
+    v.add_argument("--interval", type=float, default=10.0, help="Sekunden zwischen den Bildern")
     b = sub.add_parser("report", help="Übersichtsbilder und Bericht bauen")
     b.add_argument("session")
     c = sub.add_parser("clean", help="Sitzung löschen")
@@ -238,6 +291,10 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "record":
         s = record(a.out, a.interval, a.monitor)
         print("Bericht bauen:", f'python spielanalyse.py report "{s}"')
+    elif a.cmd == "video":
+        sess = import_video(a.datei, a.out, a.interval)
+        print(f"{len(read_frames(sess))} Bilder aus dem Video gezogen.")
+        print("Fertig. Dateien zum Hochladen:", build_report(sess))
     elif a.cmd == "report":
         print("Fertig. Dateien zum Hochladen:", build_report(a.session))
     elif a.cmd == "clean":

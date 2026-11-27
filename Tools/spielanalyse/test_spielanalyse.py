@@ -146,5 +146,39 @@ class ReportTests(unittest.TestCase):
         self.assertEqual((sa._hms(5), sa._hms(75), sa._hms(3725)), ("00:05", "01:15", "1:02:05"))
 
 
+class VideoTests(unittest.TestCase):
+    def test_video_wird_in_bilder_und_bericht_verwandelt(self):
+        try:
+            import cv2
+            import numpy as np
+        except ImportError:
+            self.skipTest("opencv/numpy nicht installiert")
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "spiel.mp4"
+            w = cv2.VideoWriter(str(video), cv2.VideoWriter_fourcc(*"mp4v"), 10, (320, 180))
+            for i in range(100):                                       # 10 s Video; Szene wechselt alle 3 s deutlich
+                frame = np.zeros((180, 320, 3), np.uint8)
+                frame[:] = [(i // 30) * 80 % 255, 60, 200 - (i // 30) * 50]
+                w.write(frame)
+            w.release()
+            sess = sa.import_video(video, Path(tmp) / "out", interval=1.0, max_width=160)
+            frames = sa.read_frames(sess)
+            self.assertGreaterEqual(len(frames), 3)                    # mehrere Szenen erkannt
+            self.assertLess(len(frames), 10)                           # gleiche Sekunden übersprungen
+            self.assertEqual(frames[0]["t"], 0.0)
+            with Image.open(sess / frames[0]["file"]) as im:
+                self.assertEqual(im.width, 160)
+            out = sa.build_report(sess)
+            self.assertIn("Video spiel.mp4", (out / "bericht.md").read_text(encoding="utf-8"))
+
+    def test_fehlendes_video(self):
+        try:
+            import cv2  # noqa: F401
+        except ImportError:
+            self.skipTest("opencv nicht installiert")
+        with self.assertRaises(SystemExit):
+            sa.VideoGrabber("gibt_es_nicht.mp4")
+
+
 if __name__ == "__main__":
     unittest.main()
