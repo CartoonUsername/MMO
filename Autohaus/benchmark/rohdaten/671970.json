@@ -1,0 +1,411 @@
+{
+ "appid": 671970,
+ "anzeigename": "Junkyard Simulator",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=671970&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=671970&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Junkyard%20Simulator&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Junkyard Simulator",
+ "aufloesung_treffer": [
+  {
+   "id": 671970,
+   "name": "Junkyard Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 3097660,
+   "name": "Rusty Junkyard Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 2782920,
+   "name": "Gas Station Simulator - Car Junkyard DLC",
+   "typ": "app"
+  },
+  {
+   "id": 3281630,
+   "name": "Junkyard Empire Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 1210200,
+   "name": "Biker Garage Mechanic Simulator - Junkyard DLC",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "ZBIERZ_KASE_1K",
+     "percent": "79.6"
+    },
+    {
+     "name": "ZNALAZLES_WOZEK_ZLOMIARZA",
+     "percent": "68.4"
+    },
+    {
+     "name": "ZBIERZ_KASE_10K",
+     "percent": "63.7"
+    },
+    {
+     "name": "ZNAJDZ_1000KG_ZELAZO",
+     "percent": "60.1"
+    },
+    {
+     "name": "ZNAJDZ_PARKING_SAMOCHODOWY",
+     "percent": "59.8"
+    },
+    {
+     "name": "ZNAJDZ_GIELDE_SUROWCOW",
+     "percent": "57.9"
+    },
+    {
+     "name": "ZNAJDZ_WARSZTAT",
+     "percent": "57.3"
+    },
+    {
+     "name": "KUP_STANOWISKO_MALOWANIA",
+     "percent": "49.8"
+    },
+    {
+     "name": "POZNANIE_ZLECENIODAWCY_BOBA",
+     "percent": "48.4"
+    },
+    {
+     "name": "ZNAJDZ_SAMOCHOD_BENZ",
+     "percent": "43.7"
+    },
+    {
+     "name": "ZNAJDZ_SAMOCHOD_ANTELOPE",
+     "percent": "42.0"
+    },
+    {
+     "name": "ZNAJDZ_SAMOCHOD_BENTLEY",
+     "percent": "41.3"
+    },
+    {
+     "name": "POZNANIE_ZLECENIODAWCY_LUCY",
+     "percent": "37.5"
+    },
+    {
+     "name": "KUP_PODNOSNIK_KOLUMNOWY",
+     "percent": "35.3"
+    },
+    {
+     "name": "ZAKUP_PARCELI",
+     "percent": "34.8"
+    },
+    {
+     "name": "POZNANIE_ZLECENIODAWCY_FELIXA",
+     "percent": "30.8"
+    },
+    {
+     "name": "PARCELA_PART_A",
+     "percent": "29.2"
+    },
+    {
+     "name": "ZNAJDZ_PRASE_STACJONARNA",
+     "percent": "28.9"
+    },
+    {
+     "name": "ZNAJDZ_LOMBARD",
+     "percent": "27.6"
+    },
+    {
+     "name": "ZNAJDZ_ZLOMOWISKO",
+     "percent": "25.5"
+    },
+    {
+     "name": "KUP_PRASE_STACJONARNA",
+     "percent": "24.3"
+    },
+    {
+     "name": "ZBIERZ_KASE_100k",
+     "percent": "23.3"
+    },
+    {
+     "name": "POZNANIE_ZLECENIODAWCY_STARSZA_PANI",
+     "percent": "22.1"
+    },
+    {
+     "name": "KUP_JUNKY_DODGE",
+     "percent": "22.1"
+    },
+    {
+     "name": "KUP_PIERWSZA_TASME",
+     "percent": "21.8"
+    },
+    {
+     "name": "ZNAJDZ_MOTEL",
+     "percent": "21.5"
+    },
+    {
+     "name": "PARCELA_PART_D",
+     "percent": "20.6"
+    },
+    {
+     "name": "OTWORZ_PIERWSZY_KONTENER",
+     "percent": "19.7"
+    },
+    {
+     "name": "ZNAJDZ_1000KG_ZELIWO",
+     "percent": "17.5"
+    },
+    {
+     "name": "KUP_CAMARO",
+     "percent": "15.2"
+    },
+    {
+     "name": "PARCELA_PART_B",
+     "percent": "13.1"
+    },
+    {
+     "name": "ZNAJDZ_FABRYKE",
+     "percent": "12.3"
+    },
+    {
+     "name": "PARCELA_PART_E",
+     "percent": "12.2"
+    },
+    {
+     "name": "PARCELA_PART_G",
+     "percent": "11.2"
+    },
+    {
+     "name": "PARCELA_PART_F",
+     "percent": "11.1"
+    },
+    {
+     "name": "PARCELA_PART_C",
+     "percent": "11.1"
+    },
+    {
+     "name": "PARCELA_PART_H",
+     "percent": "9.5"
+    },
+    {
+     "name": "PARCELA_PART_I",
+     "percent": "9.3"
+    },
+    {
+     "name": "ZNAJDZ_1000KG_ALUMINIUM",
+     "percent": "8.6"
+    },
+    {
+     "name": "ZBIERZ_KASE_1M",
+     "percent": "7.1"
+    },
+    {
+     "name": "ZNAJDZ_SAMOCHOD_MERCURY",
+     "percent": "5.7"
+    },
+    {
+     "name": "ZBIERZ_KASE_10M",
+     "percent": "2.9"
+    },
+    {
+     "name": "ZNAJDZ_1000KG_MOSIADZ",
+     "percent": "2.3"
+    },
+    {
+     "name": "ZBIERZ_KASE_50M",
+     "percent": "2.3"
+    },
+    {
+     "name": "ZNAJDZ_WSZYSTKIE_SAMOCHODY_DO_RENOWACJI",
+     "percent": "2.1"
+    },
+    {
+     "name": "ZBIERZ_KASE_20M",
+     "percent": "2.0"
+    },
+    {
+     "name": "ZNAJDZ_1000KG_TKANINA",
+     "percent": "1.5"
+    },
+    {
+     "name": "ZNAJDZ_1000KG_PLASTIK",
+     "percent": "1.2"
+    },
+    {
+     "name": "ZNAJDZ_1000KG_OLOW",
+     "percent": "1.2"
+    },
+    {
+     "name": "ZNAJDZ_1000KG_SZKLO",
+     "percent": "1.0"
+    },
+    {
+     "name": "ZNAJDZ_1000KG_MIEDZ",
+     "percent": "1.0"
+    },
+    {
+     "name": "ZNAJDZ_1000KG_MAGNEZ",
+     "percent": "1.0"
+    },
+    {
+     "name": "ZNAJDZ_1000KG_CYNK",
+     "percent": "1.0"
+    },
+    {
+     "name": "ZNAJDZ_1000KG_CYNA",
+     "percent": "1.0"
+    },
+    {
+     "name": "ZNAJDZ_1000KG_ORGANICZNY",
+     "percent": "0.9"
+    },
+    {
+     "name": "ZNAJDZ_1000KG_DREWNO",
+     "percent": "0.8"
+    },
+    {
+     "name": "ZNAJDZ_1000KG_MAKULATURA",
+     "percent": "0.7"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Junkyard Simulator",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "13. Okt. 2021"
+  },
+  "achievements": {
+   "total": 57,
+   "highlighted": [
+    {
+     "icon": "717086d8a54c749708e3102e3b6f26b41580f5bb.jpg",
+     "localized_name": "Blue Car",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Blue Car",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/671970/717086d8a54c749708e3102e3b6f26b41580f5bb.jpg"
+    },
+    {
+     "icon": "958d36b270c004f5422afd34a1507bbe7e5133ae.jpg",
+     "localized_name": "Pickup1950",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Pickup1950",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/671970/958d36b270c004f5422afd34a1507bbe7e5133ae.jpg"
+    },
+    {
+     "icon": "89d5fa18ed10dc44456697c1eecdd8a897e7bb38.jpg",
+     "localized_name": "Conveyor Belt",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Conveyor Belt",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/671970/89d5fa18ed10dc44456697c1eecdd8a897e7bb38.jpg"
+    },
+    {
+     "icon": "cee51296c3befd02108ae068d2259e872c85a780.jpg",
+     "localized_name": "Two-column Lift",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Two-column Lift",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/671970/cee51296c3befd02108ae068d2259e872c85a780.jpg"
+    },
+    {
+     "icon": "d56d271938915bef2981692bd22ae9093c785c17.jpg",
+     "localized_name": "Stationary Press",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Stationary Press",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/671970/d56d271938915bef2981692bd22ae9093c785c17.jpg"
+    },
+    {
+     "icon": "113a308ac71ecfc5a7bdaeb8b5f961fe4f55ddaa.jpg",
+     "localized_name": "Renovation Stand",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Renovation Stand",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/671970/113a308ac71ecfc5a7bdaeb8b5f961fe4f55ddaa.jpg"
+    },
+    {
+     "icon": "90f342aa866b844dc99f76536fa5cd0190c42443.jpg",
+     "localized_name": "Container",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Container",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/671970/90f342aa866b844dc99f76536fa5cd0190c42443.jpg"
+    },
+    {
+     "icon": "c17f6ff4fcc796c36d912d796e89a7f4a9299035.jpg",
+     "localized_name": "Bob",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Bob",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/671970/c17f6ff4fcc796c36d912d796e89a7f4a9299035.jpg"
+    },
+    {
+     "icon": "f76ef7de8ae0c89d4feff133952e875f21ec15ea.jpg",
+     "localized_name": "Felix",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Felix",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/671970/f76ef7de8ae0c89d4feff133952e875f21ec15ea.jpg"
+    },
+    {
+     "icon": "bf3c9ff64aa8e58f3af69c57d503a5ee49f7c15a.jpg",
+     "localized_name": "Lucy",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Lucy",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/671970/bf3c9ff64aa8e58f3af69c57d503a5ee49f7c15a.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Rebelia Games"
+  ],
+  "publishers": [
+   "PlayWay S.A."
+  ],
+  "genres": [
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "2",
+    "description": "Strategie"
+   },
+   {
+    "id": "70",
+    "description": "Early Access"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1999,
+   "final": 539,
+   "discount_percent": 73,
+   "initial_formatted": "$19.99",
+   "final_formatted": "$5.39"
+  },
+  "dlc_anzahl": 0,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Unterstützung für DUALSHOCK Controller",
+   "Unterstützung für DUALSHOCK Controller",
+   "Teilweise Controllerunterstützung",
+   "Steam Cloud",
+   "Familienbibliothek"
+  ]
+ }
+}

@@ -1,0 +1,514 @@
+{
+ "appid": 2679810,
+ "kurzname": "CFSS DLC (2679810)",
+ "gruppe": "dlc",
+ "abrufdatum": "2026-11-27",
+ "appdetails_http": 200,
+ "appdetails": {
+  "type": "dlc",
+  "name": "Car For Sale Simulator - Super Sports DLC",
+  "steam_appid": 2679810,
+  "required_age": 0,
+  "is_free": false,
+  "detailed_description": "<p class=\"bb_paragraph\" >Dieses neue DLC wird den Spielern ein aufregendes Erlebnis bieten, da es insgesamt 10 Supersportwagen enthält.</p><p class=\"bb_paragraph\" ></p><p class=\"bb_paragraph\" >Die Fans dieses Spiels werden ein Spiel mit Geschwindigkeit und Aufregung erleben, die die brandneuen Sportwagen mit sich bringen. Das DLC bietet eine Vielzahl von Sportwagen, die für verschiedene Fahrkünste und Stile geeignet sind. Einige Spieler mögen es, die Höchstgeschwindigkeit zu erreichen, während andere Luxus und Komfort bevorzugen können.</p><p class=\"bb_paragraph\" ></p><p class=\"bb_paragraph\" >Jedes dieser Fahrzeuge wird Ihr Spielerlebnis mit detaillierten Modellen, leistungsstarken Motoren und einzigartigen Fahrdynamiken bereichern, was Ihr Spielerlebnis perfektioniert. Jedes Auto hat seine eigene Persönlichkeit und Vorteile, daher wird die Auswahl des richtigen Autos eine große Freude sein.</p><p class=\"bb_paragraph\" ></p><p class=\"bb_paragraph\" >Dieses DLC für &quot;Car For Sale Simulator&quot; wird Ihr Spiel mit mehr Geschwindigkeit und Adrenalin füllen. Sie können Ihre eigene Garage erstellen und unterhaltsame Stunden beim Fahren dieser großartigen Supersportwagen verbringen. </p><p class=\"bb_paragraph\" ></p><p class=\"bb_paragraph\" >Indem Sie dieses DLC zu Ihrem Spiel hinzufügen, werden Sie in ein aufregendes Fahrerlebnis eintauchen und Ihre Autosammlung bereichern. Dieses DLC ist die perfekte Wahl für diejenigen, die Geschwindigkeit und Stil in der Welt der Spiele suchen, und es macht &quot;Car For Sale Simulator&quot; noch spezieller. Verpassen Sie nicht die Gelegenheit und holen Sie sich dieses großartige DLC, um diese beeindruckenden Supersportwagen zu erleben!</p>",
+  "about_the_game": "<p class=\"bb_paragraph\" >Dieses neue DLC wird den Spielern ein aufregendes Erlebnis bieten, da es insgesamt 10 Supersportwagen enthält.</p><p class=\"bb_paragraph\" ></p><p class=\"bb_paragraph\" >Die Fans dieses Spiels werden ein Spiel mit Geschwindigkeit und Aufregung erleben, die die brandneuen Sportwagen mit sich bringen. Das DLC bietet eine Vielzahl von Sportwagen, die für verschiedene Fahrkünste und Stile geeignet sind. Einige Spieler mögen es, die Höchstgeschwindigkeit zu erreichen, während andere Luxus und Komfort bevorzugen können.</p><p class=\"bb_paragraph\" ></p><p class=\"bb_paragraph\" >Jedes dieser Fahrzeuge wird Ihr Spielerlebnis mit detaillierten Modellen, leistungsstarken Motoren und einzigartigen Fahrdynamiken bereichern, was Ihr Spielerlebnis perfektioniert. Jedes Auto hat seine eigene Persönlichkeit und Vorteile, daher wird die Auswahl des richtigen Autos eine große Freude sein.</p><p class=\"bb_paragraph\" ></p><p class=\"bb_paragraph\" >Dieses DLC für &quot;Car For Sale Simulator&quot; wird Ihr Spiel mit mehr Geschwindigkeit und Adrenalin füllen. Sie können Ihre eigene Garage erstellen und unterhaltsame Stunden beim Fahren dieser großartigen Supersportwagen verbringen. </p><p class=\"bb_paragraph\" ></p><p class=\"bb_paragraph\" >Indem Sie dieses DLC zu Ihrem Spiel hinzufügen, werden Sie in ein aufregendes Fahrerlebnis eintauchen und Ihre Autosammlung bereichern. Dieses DLC ist die perfekte Wahl für diejenigen, die Geschwindigkeit und Stil in der Welt der Spiele suchen, und es macht &quot;Car For Sale Simulator&quot; noch spezieller. Verpassen Sie nicht die Gelegenheit und holen Sie sich dieses großartige DLC, um diese beeindruckenden Supersportwagen zu erleben!</p>",
+  "short_description": "Dieses neue DLC bietet den Spielern ein aufregendes Erlebnis, denn es enthält insgesamt 10 Supersportwagen. Fans des Spiels werden mit diesem DLC ein Gameplay erleben, das von Geschwindigkeit und Adrenalin geprägt ist. Jedes Auto verfügt über detaillierte Modelle",
+  "fullgame": {
+   "appid": "2248760",
+   "name": "Car For Sale Simulator"
+  },
+  "supported_languages": "Englisch, Türkisch, Französisch, Italienisch, Deutsch, Spanisch – Spanien, Japanisch, Russisch, Arabisch, Brasilianisches Portugiesisch, Dänisch, Niederländisch, Finnisch, Chinesisch (traditionell), Polnisch, Ungarisch, Norwegisch, Portugiesisch – Portugal, Ukrainisch, Griechisch, Tschechisch, Schwedisch",
+  "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/4f63c8b207fa9427afdf79d9ed927829e9b18e77/header.jpg?t=1787817463",
+  "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/07d049ded08c750b05c0e56c5b917172db9e601f/capsule_231x87.jpg?t=1787817463",
+  "capsule_imagev5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/07d049ded08c750b05c0e56c5b917172db9e601f/capsule_184x69.jpg?t=1787817463",
+  "website": null,
+  "pc_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus</li></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus</li></ul>"
+  },
+  "mac_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "linux_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "developers": [
+   "Red Axe Games"
+  ],
+  "publishers": [
+   "Red Axe Games"
+  ],
+  "price_overview": {
+   "currency": "EUR",
+   "initial": 299,
+   "final": 239,
+   "discount_percent": 20,
+   "initial_formatted": "2,99€",
+   "final_formatted": "2,39€"
+  },
+  "packages": [
+   959960
+  ],
+  "package_groups": [
+   {
+    "name": "default",
+    "title": "Car For Sale Simulator - Super Sports DLC kaufen",
+    "description": "",
+    "selection_text": "Kaufoption auswählen",
+    "save_text": "",
+    "display_type": 0,
+    "is_recurring_subscription": "false",
+    "subs": [
+     {
+      "packageid": 959960,
+      "percent_savings_text": "-20% ",
+      "percent_savings": 0,
+      "option_text": "Car For Sale Simulator 2023 - Super Sports DLC - <span class=\"discount_original_price\">2,99€</span> 2,39€",
+      "option_description": "",
+      "can_get_free_license": "0",
+      "is_free_license": false,
+      "price_in_cents_with_discount": 239
+     }
+    ]
+   }
+  ],
+  "platforms": {
+   "windows": true,
+   "mac": false,
+   "linux": false
+  },
+  "categories": [
+   {
+    "id": 2,
+    "description": "Einzelspieler"
+   },
+   {
+    "id": 21,
+    "description": "Zusatzinhalte"
+   },
+   {
+    "id": 22,
+    "description": "Steam-Errungenschaften"
+   },
+   {
+    "id": 29,
+    "description": "Steam-Sammelkarten"
+   },
+   {
+    "id": 55,
+    "description": "Unterstützung für DUALSHOCK Controller"
+   },
+   {
+    "id": 56,
+    "description": "Unterstützung für DUALSHOCK Controller"
+   },
+   {
+    "id": 57,
+    "description": "DualSense-Controllerunterstützung"
+   },
+   {
+    "id": 58,
+    "description": "DualSense-Controllerunterstützung"
+   },
+   {
+    "id": 18,
+    "description": "Teilweise Controllerunterstützung"
+   },
+   {
+    "id": 23,
+    "description": "Steam Cloud"
+   },
+   {
+    "id": 62,
+    "description": "Familienbibliothek"
+   }
+  ],
+  "genres": [
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 0,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/c303eba6af9242349c222f75556563bfab63f2ef/ss_c303eba6af9242349c222f75556563bfab63f2ef.600x338.jpg?t=1787817463",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/c303eba6af9242349c222f75556563bfab63f2ef/ss_c303eba6af9242349c222f75556563bfab63f2ef.1920x1080.jpg?t=1787817463"
+   },
+   {
+    "id": 1,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/f1f3c6881f3a8ed2d36234a70ddbf1328a7f83d7/ss_f1f3c6881f3a8ed2d36234a70ddbf1328a7f83d7.600x338.jpg?t=1787817463",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/f1f3c6881f3a8ed2d36234a70ddbf1328a7f83d7/ss_f1f3c6881f3a8ed2d36234a70ddbf1328a7f83d7.1920x1080.jpg?t=1787817463"
+   },
+   {
+    "id": 2,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/d60d7795f6c3ff7a91bf328732401b577dc0da3c/ss_d60d7795f6c3ff7a91bf328732401b577dc0da3c.600x338.jpg?t=1787817463",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/d60d7795f6c3ff7a91bf328732401b577dc0da3c/ss_d60d7795f6c3ff7a91bf328732401b577dc0da3c.1920x1080.jpg?t=1787817463"
+   },
+   {
+    "id": 3,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/2543948f854d3ca63b731f9a760b57425943a8b5/ss_2543948f854d3ca63b731f9a760b57425943a8b5.600x338.jpg?t=1787817463",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/2543948f854d3ca63b731f9a760b57425943a8b5/ss_2543948f854d3ca63b731f9a760b57425943a8b5.1920x1080.jpg?t=1787817463"
+   },
+   {
+    "id": 4,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/4bc5275e35fb9a670b1fff31e855fe4a245dd3f1/ss_4bc5275e35fb9a670b1fff31e855fe4a245dd3f1.600x338.jpg?t=1787817463",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/4bc5275e35fb9a670b1fff31e855fe4a245dd3f1/ss_4bc5275e35fb9a670b1fff31e855fe4a245dd3f1.1920x1080.jpg?t=1787817463"
+   },
+   {
+    "id": 5,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/3176cdf96fb4be8ed23495ba01127850e9b9d337/ss_3176cdf96fb4be8ed23495ba01127850e9b9d337.600x338.jpg?t=1787817463",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/3176cdf96fb4be8ed23495ba01127850e9b9d337/ss_3176cdf96fb4be8ed23495ba01127850e9b9d337.1920x1080.jpg?t=1787817463"
+   },
+   {
+    "id": 6,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/2b20efb3e7b834d576e02470c099bd47b5a077e9/ss_2b20efb3e7b834d576e02470c099bd47b5a077e9.600x338.jpg?t=1787817463",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/2b20efb3e7b834d576e02470c099bd47b5a077e9/ss_2b20efb3e7b834d576e02470c099bd47b5a077e9.1920x1080.jpg?t=1787817463"
+   }
+  ],
+  "release_date": {
+   "coming_soon": false,
+   "date": "23. Okt. 2025"
+  },
+  "support_info": {
+   "url": "http://redaxegames.com/",
+   "email": "contact@redaxegames.com"
+  },
+  "background": "https://store.akamai.steamstatic.com/images/storepagebackground/app/2679810?t=1787817463",
+  "background_raw": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679810/e6581e097d602681cb74f6364ba92cf6e8d3ee53/page_bg_raw.jpg?t=1787817463",
+  "content_descriptors": {
+   "ids": [],
+   "notes": null
+  },
+  "ratings": {
+   "dejus": {
+    "rating": "l"
+   },
+   "steam_germany": {
+    "rating_generated": "1",
+    "rating": "0",
+    "required_age": "0",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   }
+  }
+ },
+ "histogram_http": 200,
+ "histogram": {
+  "success": 1,
+  "results": {
+   "start_date": 1761177600,
+   "end_date": 1794700800,
+   "weeks": [],
+   "rollups": [
+    {
+     "date": 1761177600,
+     "recommendations_up": 23,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1761782400,
+     "recommendations_up": 4,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1762387200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1763596800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1765411200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1766620800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1769040000,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1769644800,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1770854400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1772668800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1773878400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1774483200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1775692800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1776297600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1776902400,
+     "recommendations_up": 3,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1778112000,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1781136000,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1782950400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1784160000,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784764800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1785369600,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1786579200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1787788800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1788393600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1792022400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1793232000,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1794441600,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    }
+   ],
+   "rollup_type": "week",
+   "recent": [
+    {
+     "date": 1792195200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792281600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1792368000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792454400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792540800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792627200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792713600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792800000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792886400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792972800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793059200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793145600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793232000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793318400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1793404800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793491200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793577600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793664000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793750400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793836800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793923200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794009600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794096000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794182400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794268800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794355200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794441600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794528000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794614400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794700800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    }
+   ]
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "news_http": 200,
+ "news": {
+  "appnews": {
+   "appid": 2679810,
+   "newsitems": [],
+   "count": 0
+  }
+ },
+ "achievements_http": 403,
+ "achievements": null
+}

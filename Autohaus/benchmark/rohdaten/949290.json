@@ -1,0 +1,258 @@
+{
+ "appid": 949290,
+ "anzeigename": "Winkeltje: The Little Shop",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=949290&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=949290&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Winkeltje%3A%20The%20Little%20Shop&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Winkeltje: The Little Shop",
+ "aufloesung_treffer": [
+  {
+   "id": 949290,
+   "name": "Winkeltje: The Little Shop",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "IRON_PRICE",
+     "percent": "53.4"
+    },
+    {
+     "name": "CRAFT_10",
+     "percent": "43.8"
+    },
+    {
+     "name": "MONEY_HOARD_1000",
+     "percent": "37.9"
+    },
+    {
+     "name": "EMPLOYEE_HIRE",
+     "percent": "37.0"
+    },
+    {
+     "name": "CRAFT_10_OPEN",
+     "percent": "35.3"
+    },
+    {
+     "name": "TRADER_BUY_1000",
+     "percent": "25.3"
+    },
+    {
+     "name": "GAME_EASY",
+     "percent": "20.3"
+    },
+    {
+     "name": "SHOP_LEVEL_30",
+     "percent": "17.7"
+    },
+    {
+     "name": "CRAFT_PERFECT",
+     "percent": "17.3"
+    },
+    {
+     "name": "GAME_NORMAL",
+     "percent": "16.6"
+    },
+    {
+     "name": "MONEY_HOARD_10000",
+     "percent": "14.9"
+    },
+    {
+     "name": "SHOP_EXPAND_1",
+     "percent": "11.4"
+    },
+    {
+     "name": "EMPLOYEE_3_MAXLEVEL",
+     "percent": "7.3"
+    },
+    {
+     "name": "APPEAL_LEVEL_30",
+     "percent": "6.6"
+    },
+    {
+     "name": "CRAFTING_MAX_STOVE",
+     "percent": "6.0"
+    },
+    {
+     "name": "SHOP_LEVEL_40",
+     "percent": "5.8"
+    },
+    {
+     "name": "CRAFTING_MAX_PLANTER",
+     "percent": "5.8"
+    },
+    {
+     "name": "CRAFTING_MAX_FORGE",
+     "percent": "4.7"
+    },
+    {
+     "name": "CRAFTING_MAX_CURE",
+     "percent": "4.5"
+    },
+    {
+     "name": "CRAFTING_MAX_CLOTHING",
+     "percent": "4.0"
+    },
+    {
+     "name": "GAME_HARD",
+     "percent": "3.5"
+    },
+    {
+     "name": "GAME_VERYHARD",
+     "percent": "2.4"
+    },
+    {
+     "name": "SHOP_EXPAND_2",
+     "percent": "2.2"
+    },
+    {
+     "name": "CRAFTING_MAX_ALL",
+     "percent": "2.2"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Winkeltje: The Little Shop",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "22. Apr. 2022"
+  },
+  "achievements": {
+   "total": 24,
+   "highlighted": [
+    {
+     "icon": "e356334b5c3139072c23a7ed63ea367f18804d77.jpg",
+     "localized_name": "The Shopkeeper",
+     "archived": 0,
+     "hidden": 0,
+     "name": "The Shopkeeper",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949290/e356334b5c3139072c23a7ed63ea367f18804d77.jpg"
+    },
+    {
+     "icon": "53b5d6b9e1fca8c00256ee3ad9a80d4167823132.jpg",
+     "localized_name": "Crowd pleaser",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Crowd pleaser",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949290/53b5d6b9e1fca8c00256ee3ad9a80d4167823132.jpg"
+    },
+    {
+     "icon": "8d08cc7956db19fc74475e93cb2f91d6f84a5143.jpg",
+     "localized_name": "Easy going",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Easy going",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949290/8d08cc7956db19fc74475e93cb2f91d6f84a5143.jpg"
+    },
+    {
+     "icon": "99ce5930e00f2f4bd8627fa295e69c6e89d5fad7.jpg",
+     "localized_name": "The usual",
+     "archived": 0,
+     "hidden": 0,
+     "name": "The usual",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949290/99ce5930e00f2f4bd8627fa295e69c6e89d5fad7.jpg"
+    },
+    {
+     "icon": "0cab835acb7e2823b6ca7f6d082bad94d835630c.jpg",
+     "localized_name": "Was that so hard?",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Was that so hard?",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949290/0cab835acb7e2823b6ca7f6d082bad94d835630c.jpg"
+    },
+    {
+     "icon": "2159a2d717242adafaac1af1f0a4064236b1959a.jpg",
+     "localized_name": "Is this even possible?",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Is this even possible?",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949290/2159a2d717242adafaac1af1f0a4064236b1959a.jpg"
+    },
+    {
+     "icon": "09c73e543b04dbdfa9b5968b1c0b4de8c0758c3b.jpg",
+     "localized_name": "Hoarder",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Hoarder",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949290/09c73e543b04dbdfa9b5968b1c0b4de8c0758c3b.jpg"
+    },
+    {
+     "icon": "007ce94470cb26cdbaa473ee5ee1d17678772759.jpg",
+     "localized_name": "Silver throne",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Silver throne",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949290/007ce94470cb26cdbaa473ee5ee1d17678772759.jpg"
+    },
+    {
+     "icon": "a2fe8192aad38bf03906128e096108770c499ea3.jpg",
+     "localized_name": "Paid the iron price",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Paid the iron price",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949290/a2fe8192aad38bf03906128e096108770c499ea3.jpg"
+    },
+    {
+     "icon": "200a611f98d24ac9084c3abe0cd3be113e679ed4.jpg",
+     "localized_name": "P is for priceless",
+     "archived": 0,
+     "hidden": 0,
+     "name": "P is for priceless",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949290/200a611f98d24ac9084c3abe0cd3be113e679ed4.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Sassybot"
+  ],
+  "publishers": [
+   "Sassybot"
+  ],
+  "genres": [
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "2",
+    "description": "Strategie"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1499,
+   "final": 1499,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$14.99"
+  },
+  "dlc_anzahl": 1,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Volle Controllerunterstützung",
+   "Steam-Sammelkarten",
+   "Steam Cloud",
+   "Familienbibliothek"
+  ]
+ }
+}

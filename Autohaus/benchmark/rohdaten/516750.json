@@ -1,0 +1,466 @@
+{
+ "appid": 516750,
+ "anzeigename": "My Summer Car",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=516750&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=516750&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=My%20Summer%20Car&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "My Summer Car",
+ "aufloesung_treffer": [
+  {
+   "id": 516750,
+   "name": "My Summer Car",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "PERMADEATH",
+     "percent": "73.8"
+    },
+    {
+     "name": "COWARD",
+     "percent": "69.0"
+    },
+    {
+     "name": "ULTIMATE_SURVIVOR",
+     "percent": "51.9"
+    },
+    {
+     "name": "PARTY_TIME",
+     "percent": "43.9"
+    },
+    {
+     "name": "AND_IT_IS_GONE",
+     "percent": "36.8"
+    },
+    {
+     "name": "IT_RUNS",
+     "percent": "35.9"
+    },
+    {
+     "name": "JONNE",
+     "percent": "33.6"
+    },
+    {
+     "name": "A_TRUE_HILLBILLY",
+     "percent": "30.5"
+    },
+    {
+     "name": "POOR_PEOPLE_GO_AWAY",
+     "percent": "30.5"
+    },
+    {
+     "name": "CASE_SOLVED",
+     "percent": "29.4"
+    },
+    {
+     "name": "WELCOME_TO_FINLAND",
+     "percent": "25.7"
+    },
+    {
+     "name": "FINNISH_WEDDING",
+     "percent": "21.1"
+    },
+    {
+     "name": "MAGIC_PORTAL",
+     "percent": "20.7"
+    },
+    {
+     "name": "100KM",
+     "percent": "19.3"
+    },
+    {
+     "name": "GOLDEN_STEAM",
+     "percent": "17.2"
+    },
+    {
+     "name": "AN_IDIOT",
+     "percent": "16.3"
+    },
+    {
+     "name": "MONEY_WELL_SPENT",
+     "percent": "15.4"
+    },
+    {
+     "name": "GRAND_THEFT_TEIMO",
+     "percent": "15.0"
+    },
+    {
+     "name": "GRANNYS_LITTLE_HELPER",
+     "percent": "14.9"
+    },
+    {
+     "name": "RESPONSIBLE_CITIZEN",
+     "percent": "14.0"
+    },
+    {
+     "name": "YEAST_FEST",
+     "percent": "13.5"
+    },
+    {
+     "name": "YOU_HAVE_A_NEW_FRIEND",
+     "percent": "12.7"
+    },
+    {
+     "name": "OUT_OF_JAIL",
+     "percent": "12.6"
+    },
+    {
+     "name": "MR_KILJU",
+     "percent": "11.3"
+    },
+    {
+     "name": "DAKAR_RALLY",
+     "percent": "10.9"
+    },
+    {
+     "name": "PC_MASTER_RACE",
+     "percent": "9.6"
+    },
+    {
+     "name": "SHOCK_POINT",
+     "percent": "8.9"
+    },
+    {
+     "name": "WORKING_MANS_SATURDAY",
+     "percent": "8.2"
+    },
+    {
+     "name": "FINNISH_SUMMER",
+     "percent": "6.6"
+    },
+    {
+     "name": "DALTON_OF_PERAJARVI",
+     "percent": "5.8"
+    },
+    {
+     "name": "1000KM",
+     "percent": "5.3"
+    },
+    {
+     "name": "GT_SATSUMA",
+     "percent": "5.0"
+    },
+    {
+     "name": "FULL_OF_CRAP",
+     "percent": "4.8"
+    },
+    {
+     "name": "100KG",
+     "percent": "4.5"
+    },
+    {
+     "name": "KELATAXI",
+     "percent": "4.4"
+    },
+    {
+     "name": "PIMPED",
+     "percent": "3.9"
+    },
+    {
+     "name": "TOTAL_IDIOT",
+     "percent": "3.8"
+    },
+    {
+     "name": "AMISAUTO",
+     "percent": "3.5"
+    },
+    {
+     "name": "THUNDER_RINGS",
+     "percent": "3.4"
+    },
+    {
+     "name": "SMOKING_KILLS",
+     "percent": "3.2"
+    },
+    {
+     "name": "FEEL_ALIVE",
+     "percent": "3.2"
+    },
+    {
+     "name": "JACKPOT",
+     "percent": "2.6"
+    },
+    {
+     "name": "THANK_YOU_GOVERNMENT",
+     "percent": "2.3"
+    },
+    {
+     "name": "RUSTING_FAST",
+     "percent": "2.3"
+    },
+    {
+     "name": "CANT_STOP_SMOKING_NOW",
+     "percent": "2.1"
+    },
+    {
+     "name": "TOO_MUCH_POWER",
+     "percent": "1.9"
+    },
+    {
+     "name": "THANK_YOU_FOR_PLAYING",
+     "percent": "1.9"
+    },
+    {
+     "name": "10000KM",
+     "percent": "1.9"
+    },
+    {
+     "name": "METHANOL_MAN",
+     "percent": "1.8"
+    },
+    {
+     "name": "DRAG",
+     "percent": "1.7"
+    },
+    {
+     "name": "STRAWBERRYPRO",
+     "percent": "1.5"
+    },
+    {
+     "name": "DARWIN_AWARD",
+     "percent": "1.5"
+    },
+    {
+     "name": "386_PIENO",
+     "percent": "1.4"
+    },
+    {
+     "name": "LOTTERY_WINNER",
+     "percent": "1.3"
+    },
+    {
+     "name": "386_FISHGAME",
+     "percent": "1.2"
+    },
+    {
+     "name": "KIDDY_CHAMP",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_WILDVEST",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_SORMILKI",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_GAUNTLET",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_RAPULA",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_WORLDMAN",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_MASSACRE",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_FILOSOFI",
+     "percent": "1.1"
+    },
+    {
+     "name": "FINNISH_SISU",
+     "percent": "1.1"
+    },
+    {
+     "name": "FIRST_LOSER",
+     "percent": "1.1"
+    },
+    {
+     "name": "FLYING_FINN",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_RALLY95",
+     "percent": "1.0"
+    },
+    {
+     "name": "386_JOULU",
+     "percent": "1.0"
+    },
+    {
+     "name": "386_GRILLI",
+     "percent": "1.0"
+    },
+    {
+     "name": "386_INVAPASI",
+     "percent": "1.0"
+    },
+    {
+     "name": "386_ALLIKKO",
+     "percent": "1.0"
+    },
+    {
+     "name": "386_JFKRACE",
+     "percent": "1.0"
+    },
+    {
+     "name": "HANNES_KOLEHMAINEN",
+     "percent": "1.0"
+    },
+    {
+     "name": "SLIDING_SWEDE",
+     "percent": "1.0"
+    },
+    {
+     "name": "POKERIREETI",
+     "percent": "0.9"
+    },
+    {
+     "name": "386_PROPILKKI",
+     "percent": "0.9"
+    },
+    {
+     "name": "386_ALCO",
+     "percent": "0.3"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "My Summer Car",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "8. Jan. 2025"
+  },
+  "achievements": {
+   "total": 77,
+   "highlighted": [
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Party time",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Party time",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Finnish wedding",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Finnish wedding",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "436cd367da534737357fe22ee14da658960e9794.jpg",
+     "localized_name": "Rusting fast",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Rusting fast",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/436cd367da534737357fe22ee14da658960e9794.jpg"
+    },
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Full of crap",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Full of crap",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Case solved",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Case solved",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Working man's Saturday",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Working man's Saturday",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Golden steam",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Golden steam",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Dakar rally",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Dakar rally",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Poor people go away",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Poor people go away",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "436cd367da534737357fe22ee14da658960e9794.jpg",
+     "localized_name": "Thank you government",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Thank you government",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/436cd367da534737357fe22ee14da658960e9794.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Amistech Games"
+  ],
+  "publishers": [
+   "Amistech Games"
+  ],
+  "genres": [
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "9",
+    "description": "Rennspiele"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1499,
+   "final": 1499,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$14.99"
+  },
+  "dlc_anzahl": 0,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Steam-Sammelkarten",
+   "Teilweise Controllerunterstützung",
+   "Steam Cloud",
+   "Familienbibliothek"
+  ]
+ }
+}

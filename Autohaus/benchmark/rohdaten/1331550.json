@@ -1,0 +1,657 @@
+{
+ "appid": 1331550,
+ "anzeigename": "Big Ambitions",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=1331550&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=1331550&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Big%20Ambitions&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Big Ambitions",
+ "aufloesung_treffer": [
+  {
+   "id": 1331550,
+   "name": "Big Ambitions",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "Product Pusher - Bronze",
+     "percent": "76.3"
+    },
+    {
+     "name": "Your Best Friend - Bronze",
+     "percent": "63.8"
+    },
+    {
+     "name": "Employee of the Month - Bronze",
+     "percent": "59.7"
+    },
+    {
+     "name": "Dirty Floors - Bronze",
+     "percent": "51.8"
+    },
+    {
+     "name": "Money Maker - Bronze",
+     "percent": "49.2"
+    },
+    {
+     "name": "Boss Man - Bronze",
+     "percent": "44.6"
+    },
+    {
+     "name": "Your Best Friend - Silver",
+     "percent": "42.8"
+    },
+    {
+     "name": "Carpark - Bronze",
+     "percent": "42.6"
+    },
+    {
+     "name": "Employee of the Month - Silver",
+     "percent": "41.6"
+    },
+    {
+     "name": "Big Stacks - Bronze",
+     "percent": "39.1"
+    },
+    {
+     "name": "Employee of the Month - Gold",
+     "percent": "33.8"
+    },
+    {
+     "name": "Mad Whip - Bronze",
+     "percent": "33.8"
+    },
+    {
+     "name": "Dirty Floors - Silver",
+     "percent": "32.5"
+    },
+    {
+     "name": "Suit Castles - Bronze",
+     "percent": "32.4"
+    },
+    {
+     "name": "The Designer - Bronze",
+     "percent": "31.1"
+    },
+    {
+     "name": "Money Maker - Silver",
+     "percent": "30.8"
+    },
+    {
+     "name": "Your Best Friend - Gold",
+     "percent": "26.1"
+    },
+    {
+     "name": "Boss Man - Silver",
+     "percent": "26.1"
+    },
+    {
+     "name": "Blue Cheese - Bronze",
+     "percent": "25.7"
+    },
+    {
+     "name": "Home Sweet Home - Bronze",
+     "percent": "25.5"
+    },
+    {
+     "name": "Mad Whip - Silver",
+     "percent": "25.1"
+    },
+    {
+     "name": "The Passenger - Bronze",
+     "percent": "23.9"
+    },
+    {
+     "name": "Product Pusher - Silver",
+     "percent": "23.8"
+    },
+    {
+     "name": "Right and Wrong - Bronze",
+     "percent": "23.6"
+    },
+    {
+     "name": "Storage King - Bronze",
+     "percent": "23.5"
+    },
+    {
+     "name": "Mechanic Paradise - Bronze",
+     "percent": "23.1"
+    },
+    {
+     "name": "Private Mansion - Bronze",
+     "percent": "22.4"
+    },
+    {
+     "name": "Big Stacks - Silver",
+     "percent": "21.8"
+    },
+    {
+     "name": "Boss Man - Gold",
+     "percent": "18.5"
+    },
+    {
+     "name": "Money Maker - Gold",
+     "percent": "17.6"
+    },
+    {
+     "name": "Private Mansion - Silver",
+     "percent": "16.4"
+    },
+    {
+     "name": "Mad Whip - Gold",
+     "percent": "16.3"
+    },
+    {
+     "name": "Lucky Potato - Bronze",
+     "percent": "15.1"
+    },
+    {
+     "name": "Mechanic Paradise - Silver",
+     "percent": "13.9"
+    },
+    {
+     "name": "Society's Friend - Bronze",
+     "percent": "13.6"
+    },
+    {
+     "name": "Human Resources - Bronze",
+     "percent": "13.4"
+    },
+    {
+     "name": "Blue Cheese - Silver",
+     "percent": "13.4"
+    },
+    {
+     "name": "Dirty Floors - Gold",
+     "percent": "13.2"
+    },
+    {
+     "name": "Geek Squad - Bronze",
+     "percent": "13.2"
+    },
+    {
+     "name": "Big Stacks - Gold",
+     "percent": "13.1"
+    },
+    {
+     "name": "The Designer - Silver",
+     "percent": "12.4"
+    },
+    {
+     "name": "The Passenger - Silver",
+     "percent": "12.4"
+    },
+    {
+     "name": "Right and Wrong - Silver",
+     "percent": "11.7"
+    },
+    {
+     "name": "Ludomani - Bronze",
+     "percent": "10.5"
+    },
+    {
+     "name": "Private Mansion - Gold",
+     "percent": "10.1"
+    },
+    {
+     "name": "Hoarder - Bronze",
+     "percent": "8.9"
+    },
+    {
+     "name": "Bricks and Mortar - Bronze",
+     "percent": "7.8"
+    },
+    {
+     "name": "Lucky Potato - Silver",
+     "percent": "7.6"
+    },
+    {
+     "name": "Freightshakers - Bronze",
+     "percent": "7.4"
+    },
+    {
+     "name": "Bling Cribs - Bronze",
+     "percent": "7.4"
+    },
+    {
+     "name": "Geek Squad - Silver",
+     "percent": "6.9"
+    },
+    {
+     "name": "Mechanic Paradise - Gold",
+     "percent": "6.4"
+    },
+    {
+     "name": "Crime Rider - Bronze",
+     "percent": "6.3"
+    },
+    {
+     "name": "Storage King - Silver",
+     "percent": "5.5"
+    },
+    {
+     "name": "Blue Cheese - Gold",
+     "percent": "5.4"
+    },
+    {
+     "name": "Carpark - Silver",
+     "percent": "5.1"
+    },
+    {
+     "name": "Suit Castles - Silver",
+     "percent": "5.1"
+    },
+    {
+     "name": "Executive Producer - Bronze",
+     "percent": "5.0"
+    },
+    {
+     "name": "Right and Wrong - Gold",
+     "percent": "4.9"
+    },
+    {
+     "name": "Lucky Potato - Gold",
+     "percent": "4.7"
+    },
+    {
+     "name": "Sea Bling - Bronze",
+     "percent": "4.2"
+    },
+    {
+     "name": "They See Me Rollin' - Bronze",
+     "percent": "3.7"
+    },
+    {
+     "name": "Executive Producer - Silver",
+     "percent": "3.7"
+    },
+    {
+     "name": "Party Planning Committee - Bronze",
+     "percent": "3.6"
+    },
+    {
+     "name": "Graphic Design Is My Passion - Bronze",
+     "percent": "3.6"
+    },
+    {
+     "name": "Oh, the Places You'll Go - Bronze",
+     "percent": "3.2"
+    },
+    {
+     "name": "They See Me Rollin' - Silver",
+     "percent": "3.1"
+    },
+    {
+     "name": "Bricks and Mortar - Silver",
+     "percent": "3.1"
+    },
+    {
+     "name": "Sea Bling - Silver",
+     "percent": "3.1"
+    },
+    {
+     "name": "Ludomani - Silver",
+     "percent": "3.0"
+    },
+    {
+     "name": "Expensive Drops - Bronze",
+     "percent": "3.0"
+    },
+    {
+     "name": "Human Resources - Silver",
+     "percent": "2.8"
+    },
+    {
+     "name": "Freightshakers - Silver",
+     "percent": "2.7"
+    },
+    {
+     "name": "Geek Squad - Gold",
+     "percent": "2.7"
+    },
+    {
+     "name": "The Passenger - Gold",
+     "percent": "2.4"
+    },
+    {
+     "name": "They See Me Rollin' - Gold",
+     "percent": "2.3"
+    },
+    {
+     "name": "Society's Friend - Silver",
+     "percent": "2.3"
+    },
+    {
+     "name": "Bling Cribs - Silver",
+     "percent": "2.3"
+    },
+    {
+     "name": "Insomnia - Bronze",
+     "percent": "2.0"
+    },
+    {
+     "name": "The Sailer - Bronze",
+     "percent": "1.9"
+    },
+    {
+     "name": "Storage King - Gold",
+     "percent": "1.9"
+    },
+    {
+     "name": "Product Pusher - Gold",
+     "percent": "1.9"
+    },
+    {
+     "name": "Executive Producer - Gold",
+     "percent": "1.8"
+    },
+    {
+     "name": "Suit Castles - Gold",
+     "percent": "1.8"
+    },
+    {
+     "name": "Graphic Design Is My Passion - Silver",
+     "percent": "1.6"
+    },
+    {
+     "name": "The Designer - Gold",
+     "percent": "1.6"
+    },
+    {
+     "name": "Sea Bling - Gold",
+     "percent": "1.6"
+    },
+    {
+     "name": "Oh, the Places You'll Go - Silver",
+     "percent": "1.5"
+    },
+    {
+     "name": "Crime Rider - Silver",
+     "percent": "1.5"
+    },
+    {
+     "name": "Bricks and Mortar - Gold",
+     "percent": "1.5"
+    },
+    {
+     "name": "Party Planning Committee - Silver",
+     "percent": "1.4"
+    },
+    {
+     "name": "Home Sweet Home - Silver",
+     "percent": "1.4"
+    },
+    {
+     "name": "Ludomani - Gold",
+     "percent": "1.2"
+    },
+    {
+     "name": "Society's Friend - Gold",
+     "percent": "1.0"
+    },
+    {
+     "name": "Freightshakers - Gold",
+     "percent": "1.0"
+    },
+    {
+     "name": "Bling Cribs - Gold",
+     "percent": "0.9"
+    },
+    {
+     "name": "Human Resources - Gold",
+     "percent": "0.8"
+    },
+    {
+     "name": "The Sailer - Silver",
+     "percent": "0.8"
+    },
+    {
+     "name": "Insomnia - Silver",
+     "percent": "0.7"
+    },
+    {
+     "name": "Hoarder - Silver",
+     "percent": "0.7"
+    },
+    {
+     "name": "Home Sweet Home - Gold",
+     "percent": "0.7"
+    },
+    {
+     "name": "Arch-nemesis - Bronze",
+     "percent": "0.6"
+    },
+    {
+     "name": "Oh, the Places You'll Go - Gold",
+     "percent": "0.6"
+    },
+    {
+     "name": "Graphic Design Is My Passion - Gold",
+     "percent": "0.6"
+    },
+    {
+     "name": "Crime Rider - Gold",
+     "percent": "0.6"
+    },
+    {
+     "name": "The Sailer - Gold",
+     "percent": "0.6"
+    },
+    {
+     "name": "Carpark - Gold",
+     "percent": "0.6"
+    },
+    {
+     "name": "Just Tap It In - Bronze",
+     "percent": "0.5"
+    },
+    {
+     "name": "Party Planning Committee - Gold",
+     "percent": "0.5"
+    },
+    {
+     "name": "Insomnia - Gold",
+     "percent": "0.4"
+    },
+    {
+     "name": "Expensive Drops - Gold",
+     "percent": "0.4"
+    },
+    {
+     "name": "Expensive Drops - Silver",
+     "percent": "0.4"
+    },
+    {
+     "name": "Hoarder - Gold",
+     "percent": "0.4"
+    },
+    {
+     "name": "Pound Sand",
+     "percent": "0.3"
+    },
+    {
+     "name": "Bullseye",
+     "percent": "0.3"
+    },
+    {
+     "name": "Just Tap It In - Silver",
+     "percent": "0.3"
+    },
+    {
+     "name": "Arch-nemesis - Silver",
+     "percent": "0.3"
+    },
+    {
+     "name": "Another One - Bronze",
+     "percent": "0.3"
+    },
+    {
+     "name": "Hostile Takeover",
+     "percent": "0.2"
+    },
+    {
+     "name": "A Game of Love - Silver",
+     "percent": "0.2"
+    },
+    {
+     "name": "A Game of Love - Bronze",
+     "percent": "0.2"
+    },
+    {
+     "name": "Just Tap It In - Gold",
+     "percent": "0.2"
+    },
+    {
+     "name": "Arch-nemesis - Gold",
+     "percent": "0.2"
+    },
+    {
+     "name": "Another One - Gold",
+     "percent": "0.2"
+    },
+    {
+     "name": "Another One - Silver",
+     "percent": "0.2"
+    },
+    {
+     "name": "A Game of Love - Gold",
+     "percent": "0.1"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Big Ambitions",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "28. Aug. 2026"
+  },
+  "achievements": {
+   "total": 126,
+   "highlighted": [
+    {
+     "icon": "18e2077bad97bbec0c4d5194a649388ee9ceaeb8.jpg",
+     "localized_name": "Suit Castles - Bronze",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Suit Castles - Bronze",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1331550/18e2077bad97bbec0c4d5194a649388ee9ceaeb8.jpg"
+    },
+    {
+     "icon": "47d9a6c290702a284c3ed5c23e4212e52e46b07a.jpg",
+     "localized_name": "Suit Castles - Silver",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Suit Castles - Silver",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1331550/47d9a6c290702a284c3ed5c23e4212e52e46b07a.jpg"
+    },
+    {
+     "icon": "db0472e1eb10d52f48b6427c941644f512eae8ad.jpg",
+     "localized_name": "Suit Castles - Gold",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Suit Castles - Gold",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1331550/db0472e1eb10d52f48b6427c941644f512eae8ad.jpg"
+    },
+    {
+     "icon": "622e1b702cda88ae0f78828656ca91103bc92fe0.jpg",
+     "localized_name": "Product Pusher - Bronze",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Product Pusher - Bronze",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1331550/622e1b702cda88ae0f78828656ca91103bc92fe0.jpg"
+    },
+    {
+     "icon": "ee182fcbedbc84e50d5b3c299636a256428f580b.jpg",
+     "localized_name": "Product Pusher - Silver",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Product Pusher - Silver",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1331550/ee182fcbedbc84e50d5b3c299636a256428f580b.jpg"
+    },
+    {
+     "icon": "03fafee29050a3655cd611877096e117ff96619a.jpg",
+     "localized_name": "Product Pusher - Gold",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Product Pusher - Gold",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1331550/03fafee29050a3655cd611877096e117ff96619a.jpg"
+    },
+    {
+     "icon": "8d8d52525679be038ec9feefb6f58d7be4e677b0.jpg",
+     "localized_name": "Mad Whip - Bronze",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Mad Whip - Bronze",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1331550/8d8d52525679be038ec9feefb6f58d7be4e677b0.jpg"
+    },
+    {
+     "icon": "c35d8b59cfcfaf7de30a6ebcab4c97a5c63149e0.jpg",
+     "localized_name": "Mad Whip - Silver",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Mad Whip - Silver",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1331550/c35d8b59cfcfaf7de30a6ebcab4c97a5c63149e0.jpg"
+    },
+    {
+     "icon": "958ccf3b773fe7b24daf3960a1cc37c0eb782f88.jpg",
+     "localized_name": "Mad Whip - Gold",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Mad Whip - Gold",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1331550/958ccf3b773fe7b24daf3960a1cc37c0eb782f88.jpg"
+    },
+    {
+     "icon": "b6832518833d6f47e2bbca01ccd87ffeab0726ae.jpg",
+     "localized_name": "Carpark - Bronze",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Carpark - Bronze",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1331550/b6832518833d6f47e2bbca01ccd87ffeab0726ae.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Hovgaard Games"
+  ],
+  "publishers": [
+   "Hovgaard Games"
+  ],
+  "genres": [
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 2599,
+   "final": 2079,
+   "discount_percent": 20,
+   "initial_formatted": "$25.99",
+   "final_formatted": "$20.79"
+  },
+  "dlc_anzahl": 0,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Steam Workshop",
+   "Steam Cloud",
+   "Familienbibliothek"
+  ]
+ }
+}

@@ -1,0 +1,1020 @@
+{
+ "appid": 2141690,
+ "kurzname": "Car Dealership Simulator",
+ "gruppe": "autohandel",
+ "abrufdatum": "2026-11-27",
+ "appdetails_http": 200,
+ "appdetails": {
+  "type": "game",
+  "name": "Car Dealership Simulator",
+  "steam_appid": 2141690,
+  "required_age": 0,
+  "is_free": false,
+  "detailed_description": "<span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/c34c593809d646d8a2c20dadd9c2cea7.avif?t=1683652641\" width=600 height=213 /></span><br><br><strong>Car Dealership Simulator is an extremely comprehensive and detailed car dealership business simulation game.</strong><br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/ec5f10762fa429b3249bf2e8b01ca979.poster.avif?t=1683652641\" width=600 height=244 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/ec5f10762fa429b3249bf2e8b01ca979.webm?t=1683652641\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/ec5f10762fa429b3249bf2e8b01ca979.mp4?t=1683652641\" type=\"video/mp4\"></video></span><br><strong>Car Dealership Simulator contains detailed car buying and selling mechanics. Buy, price, clean and sell your cars.<br>Upgrade, improve, keep your car dealership clean and earn the respect of your customers, be the best car dealer around!</strong><br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/084d0e4e021161680f9d37c8edee0f2c.poster.avif?t=1683652641\" width=600 height=244 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/084d0e4e021161680f9d37c8edee0f2c.webm?t=1683652641\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/084d0e4e021161680f9d37c8edee0f2c.mp4?t=1683652641\" type=\"video/mp4\"></video></span><br><strong>Find the best cars to sell!</strong><br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/608e3f84ac9ff733236cfafa1d0e8408.poster.avif?t=1683652641\" width=600 height=244 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/608e3f84ac9ff733236cfafa1d0e8408.webm?t=1683652641\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/608e3f84ac9ff733236cfafa1d0e8408.mp4?t=1683652641\" type=\"video/mp4\"></video></span><br><strong>Keep your cars clean and earn the respect of customers.</strong><br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/a49d2adf1f5882cd3aa8c2bfce5904b9.poster.avif?t=1683652641\" width=600 height=244 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/a49d2adf1f5882cd3aa8c2bfce5904b9.webm?t=1683652641\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/a49d2adf1f5882cd3aa8c2bfce5904b9.mp4?t=1683652641\" type=\"video/mp4\"></video></span><br><strong>You can earn money with other job opportunities.</strong><br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/6df24d6c97bc577c81cf7f9ebe835edd.poster.avif?t=1683652641\" width=600 height=244 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/6df24d6c97bc577c81cf7f9ebe835edd.webm?t=1683652641\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/6df24d6c97bc577c81cf7f9ebe835edd.mp4?t=1683652641\" type=\"video/mp4\"></video></span><br><strong>Every customer comes with different pricing, don't sell your car now and don't miss the next deals!!</strong>",
+  "about_the_game": "<span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/c34c593809d646d8a2c20dadd9c2cea7.avif?t=1683652641\" width=600 height=213 /></span><br><br><strong>Car Dealership Simulator is an extremely comprehensive and detailed car dealership business simulation game.</strong><br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/ec5f10762fa429b3249bf2e8b01ca979.poster.avif?t=1683652641\" width=600 height=244 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/ec5f10762fa429b3249bf2e8b01ca979.webm?t=1683652641\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/ec5f10762fa429b3249bf2e8b01ca979.mp4?t=1683652641\" type=\"video/mp4\"></video></span><br><strong>Car Dealership Simulator contains detailed car buying and selling mechanics. Buy, price, clean and sell your cars.<br>Upgrade, improve, keep your car dealership clean and earn the respect of your customers, be the best car dealer around!</strong><br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/084d0e4e021161680f9d37c8edee0f2c.poster.avif?t=1683652641\" width=600 height=244 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/084d0e4e021161680f9d37c8edee0f2c.webm?t=1683652641\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/084d0e4e021161680f9d37c8edee0f2c.mp4?t=1683652641\" type=\"video/mp4\"></video></span><br><strong>Find the best cars to sell!</strong><br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/608e3f84ac9ff733236cfafa1d0e8408.poster.avif?t=1683652641\" width=600 height=244 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/608e3f84ac9ff733236cfafa1d0e8408.webm?t=1683652641\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/608e3f84ac9ff733236cfafa1d0e8408.mp4?t=1683652641\" type=\"video/mp4\"></video></span><br><strong>Keep your cars clean and earn the respect of customers.</strong><br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/a49d2adf1f5882cd3aa8c2bfce5904b9.poster.avif?t=1683652641\" width=600 height=244 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/a49d2adf1f5882cd3aa8c2bfce5904b9.webm?t=1683652641\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/a49d2adf1f5882cd3aa8c2bfce5904b9.mp4?t=1683652641\" type=\"video/mp4\"></video></span><br><strong>You can earn money with other job opportunities.</strong><br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/6df24d6c97bc577c81cf7f9ebe835edd.poster.avif?t=1683652641\" width=600 height=244 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/6df24d6c97bc577c81cf7f9ebe835edd.webm?t=1683652641\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/extras/6df24d6c97bc577c81cf7f9ebe835edd.mp4?t=1683652641\" type=\"video/mp4\"></video></span><br><strong>Every customer comes with different pricing, don't sell your car now and don't miss the next deals!!</strong>",
+  "short_description": "Car Dealership Simulator is an extremely comprehensive and detailed car dealership business simulation game.",
+  "supported_languages": "Englisch, Türkisch",
+  "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/header.jpg?t=1683652641",
+  "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/capsule_231x87.jpg?t=1683652641",
+  "capsule_imagev5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/capsule_184x69.jpg?t=1683652641",
+  "website": null,
+  "pc_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"><li><strong>Betriebssystem:</strong> Windows (64-bit)<br></li><li><strong>Prozessor:</strong> İntel Core i5 3.0 GHz<br></li><li><strong>Arbeitsspeicher:</strong> 8 GB RAM<br></li><li><strong>Grafik:</strong> Nvidia Geforce GTX 1050ti 4 GB<br></li><li><strong>DirectX:</strong> Version 11<br></li><li><strong>Speicherplatz:</strong> 2 GB verfügbarer Speicherplatz</li></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"><li><strong>Betriebssystem:</strong> Windows (64-bit)<br></li><li><strong>Prozessor:</strong> İntel Core i7 3.5 GHz<br></li><li><strong>Arbeitsspeicher:</strong> 8 GB RAM<br></li><li><strong>Grafik:</strong> Nvidia Geforce GTX 1660ti 6 GB<br></li><li><strong>DirectX:</strong> Version 11<br></li><li><strong>Speicherplatz:</strong> 2 GB verfügbarer Speicherplatz</li></ul>"
+  },
+  "mac_requirements": [],
+  "linux_requirements": [],
+  "developers": [
+   "Quadfix Games"
+  ],
+  "publishers": [
+   "Quadfix Games"
+  ],
+  "price_overview": {
+   "currency": "EUR",
+   "initial": 975,
+   "final": 975,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "9,75€"
+  },
+  "packages": [
+   766119
+  ],
+  "package_groups": [
+   {
+    "name": "default",
+    "title": "Car Dealership Simulator kaufen",
+    "description": "",
+    "selection_text": "Kaufoption auswählen",
+    "save_text": "",
+    "display_type": 0,
+    "is_recurring_subscription": "false",
+    "subs": [
+     {
+      "packageid": 766119,
+      "percent_savings_text": " ",
+      "percent_savings": 0,
+      "option_text": "Car Dealership Simulator - 9,75€",
+      "option_description": "",
+      "can_get_free_license": "0",
+      "is_free_license": false,
+      "price_in_cents_with_discount": 975
+     }
+    ]
+   }
+  ],
+  "platforms": {
+   "windows": true,
+   "mac": false,
+   "linux": false
+  },
+  "categories": [
+   {
+    "id": 2,
+    "description": "Einzelspieler"
+   },
+   {
+    "id": 22,
+    "description": "Steam-Errungenschaften"
+   },
+   {
+    "id": 62,
+    "description": "Familienbibliothek"
+   }
+  ],
+  "genres": [
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 0,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_710196e5124e7f36e24d52b1e8c929f1e13a81f7.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_710196e5124e7f36e24d52b1e8c929f1e13a81f7.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 1,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_6b0f512c71d0f8027b44e13ff2eb766d5c1e78b9.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_6b0f512c71d0f8027b44e13ff2eb766d5c1e78b9.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 2,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_f655f2423d8bc6a5eb21841bdb5549b1fb14f635.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_f655f2423d8bc6a5eb21841bdb5549b1fb14f635.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 3,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_c5acae6e73e090849c999f4e5752a1c3a9c37e2c.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_c5acae6e73e090849c999f4e5752a1c3a9c37e2c.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 4,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_271b4424f668b129aa98aa9a9039000fd7ce01af.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_271b4424f668b129aa98aa9a9039000fd7ce01af.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 5,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_826faf3cf777566d9b5ced4af2bf4c650c5037bc.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_826faf3cf777566d9b5ced4af2bf4c650c5037bc.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 6,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_2a1211fdddeea32080e46ee4d2f93dee730c310b.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_2a1211fdddeea32080e46ee4d2f93dee730c310b.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 7,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_5867287b87f6c953b4268e17545b0d08ac6334f2.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_5867287b87f6c953b4268e17545b0d08ac6334f2.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 8,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_d58937d39769e1ec1b1f054b5cd7786e51ec4369.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_d58937d39769e1ec1b1f054b5cd7786e51ec4369.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 9,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_9b79fcceaa7125c3bbfbb571a6f7df3965180f0d.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_9b79fcceaa7125c3bbfbb571a6f7df3965180f0d.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 10,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_9fddaf87c565c76d29e250431429df42a431dcd2.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_9fddaf87c565c76d29e250431429df42a431dcd2.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 11,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_d69ca1f2c0bd3132a07849447ab8e82c72a16db9.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_d69ca1f2c0bd3132a07849447ab8e82c72a16db9.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 12,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_fb75ea39d88ae18a117852ec33090a4f82ef2e12.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_fb75ea39d88ae18a117852ec33090a4f82ef2e12.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 13,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_0707ea56e8c102a69c0c206b89185ddde6f7ac24.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_0707ea56e8c102a69c0c206b89185ddde6f7ac24.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 14,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_c64f8939ef77c47bb9cc156ce8714fb5e48526dc.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_c64f8939ef77c47bb9cc156ce8714fb5e48526dc.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 15,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_10f50f47cb846aa94b6a27fae6be9a83a18e6ac5.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_10f50f47cb846aa94b6a27fae6be9a83a18e6ac5.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 16,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_26ed54992073cc64b48543481c4797bc9c3f4ebc.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_26ed54992073cc64b48543481c4797bc9c3f4ebc.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 17,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_9d91fbb69a622fac2a24fe55412a0cd0682282c0.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_9d91fbb69a622fac2a24fe55412a0cd0682282c0.1920x1080.jpg?t=1683652641"
+   },
+   {
+    "id": 18,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_977d361a4bc7a7da3fb99461df25d83244d9b984.600x338.jpg?t=1683652641",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141690/ss_977d361a4bc7a7da3fb99461df25d83244d9b984.1920x1080.jpg?t=1683652641"
+   }
+  ],
+  "movies": [
+   {
+    "id": 256903846,
+    "name": "Car Dealership Simulator Trailer",
+    "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256903846/movie.293x165.jpg?t=1662463399",
+    "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/2141690/492837/06513ef0f8fad6829bf29a0de3ccb42d1d042c7e/1750837351/dash_av1.mpd?t=1662463399",
+    "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/2141690/492837/06513ef0f8fad6829bf29a0de3ccb42d1d042c7e/1750837351/dash_h264.mpd?t=1662463399",
+    "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/2141690/492837/06513ef0f8fad6829bf29a0de3ccb42d1d042c7e/1750837351/hls_264_master.m3u8?t=1662463399",
+    "highlight": true
+   }
+  ],
+  "recommendations": {
+   "total": 1788
+  },
+  "achievements": {
+   "total": 12,
+   "highlighted": [
+    {
+     "icon": "c2a13a5a62bd5137bce33b781a6f6dd398b7ca83.jpg",
+     "localized_name": "First Car",
+     "archived": 0,
+     "hidden": 0,
+     "name": "First Car",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2141690/c2a13a5a62bd5137bce33b781a6f6dd398b7ca83.jpg"
+    },
+    {
+     "icon": "b1634388a3b26d243178387945e65e33f5d6c4e2.jpg",
+     "localized_name": "Yummy",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Yummy",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2141690/b1634388a3b26d243178387945e65e33f5d6c4e2.jpg"
+    },
+    {
+     "icon": "2f0715062498f5b36fb18eb562ed1e8c77a53362.jpg",
+     "localized_name": "Sell Car",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Sell Car",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2141690/2f0715062498f5b36fb18eb562ed1e8c77a53362.jpg"
+    },
+    {
+     "icon": "5ec7ae934e77d2b644700eb64497b90e1bb0ac07.jpg",
+     "localized_name": "5 Slot",
+     "archived": 0,
+     "hidden": 0,
+     "name": "5 Slot",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2141690/5ec7ae934e77d2b644700eb64497b90e1bb0ac07.jpg"
+    },
+    {
+     "icon": "fcf5f8f1c61353e3c4c9122e5372701da107b860.jpg",
+     "localized_name": "8 Slot",
+     "archived": 0,
+     "hidden": 0,
+     "name": "8 Slot",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2141690/fcf5f8f1c61353e3c4c9122e5372701da107b860.jpg"
+    },
+    {
+     "icon": "32207b1def3c5c66957926360bde8208b162b19a.jpg",
+     "localized_name": "Respect",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Respect",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2141690/32207b1def3c5c66957926360bde8208b162b19a.jpg"
+    },
+    {
+     "icon": "b11ed70112f076d1d5a0d5045f1c742490c65e44.jpg",
+     "localized_name": "1 Million",
+     "archived": 0,
+     "hidden": 0,
+     "name": "1 Million",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2141690/b11ed70112f076d1d5a0d5045f1c742490c65e44.jpg"
+    },
+    {
+     "icon": "8e1cc9931cc3c9ef2dd2a7d6682b256d2d7df356.jpg",
+     "localized_name": "Luxury Car",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Luxury Car",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2141690/8e1cc9931cc3c9ef2dd2a7d6682b256d2d7df356.jpg"
+    },
+    {
+     "icon": "f2b0857cea2b9713338eb96c2c6ef3c3de3e010a.jpg",
+     "localized_name": "Bankruptcy",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Bankruptcy",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2141690/f2b0857cea2b9713338eb96c2c6ef3c3de3e010a.jpg"
+    },
+    {
+     "icon": "a7050b6ec2d282a1e3b07978ea761991250a580a.jpg",
+     "localized_name": "100. Day",
+     "archived": 0,
+     "hidden": 0,
+     "name": "100. Day",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2141690/a7050b6ec2d282a1e3b07978ea761991250a580a.jpg"
+    }
+   ]
+  },
+  "release_date": {
+   "coming_soon": false,
+   "date": "9. Mai 2023"
+  },
+  "support_info": {
+   "url": "",
+   "email": "QuadfixStudio@outlook.com"
+  },
+  "background": "https://store.akamai.steamstatic.com/images/storepagebackground/app/2141690?t=1683652641",
+  "background_raw": "https://store.akamai.steamstatic.com/images/storepagebackground/app/2141690?t=1683652641",
+  "content_descriptors": {
+   "ids": [],
+   "notes": null
+  },
+  "ratings": {
+   "dejus": {
+    "rating": "l"
+   },
+   "steam_germany": {
+    "rating_generated": "1",
+    "rating": "0",
+    "required_age": "0",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   }
+  }
+ },
+ "histogram_http": 200,
+ "histogram": {
+  "success": 1,
+  "results": {
+   "start_date": 1663545600,
+   "end_date": 1794960000,
+   "weeks": [],
+   "rollups": [
+    {
+     "date": 1661990400,
+     "recommendations_up": 151,
+     "recommendations_down": 25
+    },
+    {
+     "date": 1664582400,
+     "recommendations_up": 318,
+     "recommendations_down": 94
+    },
+    {
+     "date": 1667260800,
+     "recommendations_up": 138,
+     "recommendations_down": 25
+    },
+    {
+     "date": 1669852800,
+     "recommendations_up": 46,
+     "recommendations_down": 13
+    },
+    {
+     "date": 1672531200,
+     "recommendations_up": 64,
+     "recommendations_down": 34
+    },
+    {
+     "date": 1675209600,
+     "recommendations_up": 51,
+     "recommendations_down": 19
+    },
+    {
+     "date": 1677628800,
+     "recommendations_up": 54,
+     "recommendations_down": 18
+    },
+    {
+     "date": 1680307200,
+     "recommendations_up": 47,
+     "recommendations_down": 11
+    },
+    {
+     "date": 1682899200,
+     "recommendations_up": 58,
+     "recommendations_down": 48
+    },
+    {
+     "date": 1685577600,
+     "recommendations_up": 32,
+     "recommendations_down": 21
+    },
+    {
+     "date": 1688169600,
+     "recommendations_up": 45,
+     "recommendations_down": 21
+    },
+    {
+     "date": 1690848000,
+     "recommendations_up": 24,
+     "recommendations_down": 13
+    },
+    {
+     "date": 1693526400,
+     "recommendations_up": 24,
+     "recommendations_down": 7
+    },
+    {
+     "date": 1696118400,
+     "recommendations_up": 26,
+     "recommendations_down": 17
+    },
+    {
+     "date": 1698796800,
+     "recommendations_up": 67,
+     "recommendations_down": 21
+    },
+    {
+     "date": 1701388800,
+     "recommendations_up": 14,
+     "recommendations_down": 9
+    },
+    {
+     "date": 1704067200,
+     "recommendations_up": 15,
+     "recommendations_down": 10
+    },
+    {
+     "date": 1706745600,
+     "recommendations_up": 9,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1709251200,
+     "recommendations_up": 17,
+     "recommendations_down": 7
+    },
+    {
+     "date": 1711929600,
+     "recommendations_up": 9,
+     "recommendations_down": 5
+    },
+    {
+     "date": 1714521600,
+     "recommendations_up": 10,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1717200000,
+     "recommendations_up": 12,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1719792000,
+     "recommendations_up": 9,
+     "recommendations_down": 9
+    },
+    {
+     "date": 1722470400,
+     "recommendations_up": 9,
+     "recommendations_down": 6
+    },
+    {
+     "date": 1725148800,
+     "recommendations_up": 9,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1727740800,
+     "recommendations_up": 6,
+     "recommendations_down": 6
+    },
+    {
+     "date": 1730419200,
+     "recommendations_up": 15,
+     "recommendations_down": 6
+    },
+    {
+     "date": 1733011200,
+     "recommendations_up": 6,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1735689600,
+     "recommendations_up": 13,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1738368000,
+     "recommendations_up": 6,
+     "recommendations_down": 5
+    },
+    {
+     "date": 1740787200,
+     "recommendations_up": 15,
+     "recommendations_down": 8
+    },
+    {
+     "date": 1743465600,
+     "recommendations_up": 6,
+     "recommendations_down": 6
+    },
+    {
+     "date": 1746057600,
+     "recommendations_up": 4,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1748736000,
+     "recommendations_up": 4,
+     "recommendations_down": 5
+    },
+    {
+     "date": 1751328000,
+     "recommendations_up": 4,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1754006400,
+     "recommendations_up": 1,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1756684800,
+     "recommendations_up": 6,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1759276800,
+     "recommendations_up": 5,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1761955200,
+     "recommendations_up": 6,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1764547200,
+     "recommendations_up": 5,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1767225600,
+     "recommendations_up": 2,
+     "recommendations_down": 6
+    },
+    {
+     "date": 1769904000,
+     "recommendations_up": 2,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1772323200,
+     "recommendations_up": 6,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1775001600,
+     "recommendations_up": 1,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1777593600,
+     "recommendations_up": 3,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1780272000,
+     "recommendations_up": 2,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1782864000,
+     "recommendations_up": 2,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1785542400,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1788220800,
+     "recommendations_up": 4,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1790812800,
+     "recommendations_up": 1,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1793491200,
+     "recommendations_up": 0,
+     "recommendations_down": 4
+    }
+   ],
+   "rollup_type": "month",
+   "recent": [
+    {
+     "date": 1792454400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1792540800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792627200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792713600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792800000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792886400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1792972800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793059200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793145600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793232000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793318400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793404800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793491200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793577600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793664000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793750400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793836800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793923200,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1794009600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794096000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794182400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794268800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794355200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794441600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794528000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794614400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794700800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794787200,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1794873600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794960000,
+     "recommendations_up": 0,
+     "recommendations_down": 2
+    }
+   ]
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "news_http": 200,
+ "news": {
+  "appnews": {
+   "appid": 2141690,
+   "newsitems": [
+    {
+     "gid": "1809869180132136",
+     "title": "Car Dealership Simulator 2 – Development Update & Release Date",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1809869180132136",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "Hello everyone!We’ve been quiet for a while, but during this time we’ve made significant progress on our game. With this update, we want to share the details of our new title, Car Dealership Simulator 2, and celebrate our excitement with you.Big news: We’re launching on September 26th!We’ve expanded the map by adding new regions and made the gameplay smoother and more enjoyable. Each vehicle has been carefully crafted; we’ve enhanced their visual details with precision and improved their driving dynamics to deliver a more realistic and satisfying experience.Even after release, we’ll continue updating the game with new cars, refined mechanics, and community-driven content shaped by your feedback. With every update, our goal is to make the experience even more fun and fulfilling, while growing the game together by listening to our players’ requests and suggestions.Join us on this journey by supporting the development of our game—share your thoughts, comments, and feedback so we can take it even further together!Our new gameplay trailer is live!Don’t forget to like and comment on our trailer! Share your thoughts with us.Here are some new in-game screenshots! Also, make sure to add our...",
+     "feedlabel": "Community Announcements",
+     "date": 1757251509,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690
+    },
+    {
+     "gid": "1801617199529688",
+     "title": "Car Dealership Simulator 2 Announcement! Add it to your wishlist now!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1801617199529688",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "Hello everyone!👋We’re excited to introduce our new game, Car Dealership Simulator 2! Get ready for a vast open world and a fresh experience with detailed cars for every budget.We’ve prepared this update to walk you through some exciting game mechanics and notable features, giving you a clear picture of how the game works and what it has to offer. Enjoy reading!Steam Next Fest 📢💥⚠️\"Our game is currently featured in Steam Next Fest! You can download the limited demo, try it out, and share any bugs or content suggestions you'd like to see added during development. Your support means a lot to us!\"⚠️Used car markets and dealerships will be located in specific areas on the map. Vehicles will be sold at dealerships by class, while used car markets offer affordable options for buying and selling. This lets you choose between new and used vehicles.Vehicles are classified into super sports, luxury, mid-range, and lower segment classes. Each class has its own dealerships, and some vehicles are also sold in used car markets according to these classes.Vehicles have basic features like acceleration and weight, plus unique details. Sports and luxury cars’ brake discs can heat up, while super spor...",
+     "feedlabel": "Community Announcements",
+     "date": 1749489010,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690
+    },
+    {
+     "gid": "5519792046263675686",
+     "title": "Dealer Simulator OUT NOW!!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5519792046263675686",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "Hello Everyone, Dealer Simulator OUT NOW!! {STEAM_CLAN_IMAGE}/42975423/673fc432ddb38ffcab7f6030f118ba6e869f10d1.jpg With upcoming updates, we are introducing new mechanics to the gaming experience with the auction system and casino updates. You can pursue rare items and try your luck in thrilling casino games, adding an exciting dimension to the overall gameplay. {STEAM_CLAN_IMAGE}/42975423/45cfc9e0df0a8bbb78be878617e704444b120d43.jpg We will continue to draw inspiration from your feedback throughout the game development process. Your opinions are highly valuable to us. You can join our Discord server to communicate with us and share your ideas. https://store.steampowered.com/app/2625620/Dealer_Simulator ",
+     "feedlabel": "Community Announcements",
+     "date": 1706552698,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690
+    },
+    {
+     "gid": "5410576585192393936",
+     "title": "Dealer Simulator information.",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5410576585192393936",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "Hello everyone, I'd like to announce that our new game, \"Dealer Simulator\" will be launching very soon. I wanted to share the updated screenshots and the game trailer with you. We're looking forward to your support! {STEAM_CLAN_IMAGE}/42975423/94e7db0a5c5297a96219279aaf2581444b0605cd.png{STEAM_CLAN_IMAGE}/42975423/3e92123e359a476da2c6d765cd69720dc9dfd527.png {STEAM_CLAN_IMAGE}/42975423/0fe5a969997d029fe27d0dac0601b8ce497a3562.png {STEAM_CLAN_IMAGE}/42975423/673877f5d694a34aaefdf81d004d4f3fff6d4724.png {STEAM_CLAN_IMAGE}/42975423/aa06026f50a6e2f5d1df1fed8abca15df79fe449.png {STEAM_CLAN_IMAGE}/42975423/25b5b9e733da061bbcd76ab5c3d57925dee42377.png {STEAM_CLAN_IMAGE}/42975423/669af6c40d08b1625192cecc86c973dd68f6e43b.png {STEAM_CLAN_IMAGE}/42975423/0a70a14633a75a44e4a794a67e2ba61a1d048aa8.png {STEAM_CLAN_IMAGE}/42975423/67606e7c9f8183e6483c3d68fa655781c5775361.png {STEAM_CLAN_IMAGE}/42975423/7759fd22d4626485d30c7b09554e6962ff09ee48.png {STEAM_CLAN_IMAGE}/42975423/43ea0f8c5a5ba4a99927e804a27413161e07aec1.png {STEAM_CLAN_IMAGE}/42975423/44f9ac92aa364dcffa68149a81c6475d63c8f287.png Trailer Don't forget to add it to your 'Wishlist' to support us!!! https://store.steampowered.com/app/2625620...",
+     "feedlabel": "Community Announcements",
+     "date": 1704644380,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690
+    },
+    {
+     "gid": "5218041989047959324",
+     "title": "\"Dealer Simulator\" Announcement.",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5218041989047959324",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "{STEAM_CLAN_IMAGE}/42975423/55339750e0a052cc6ad916bc4d6bac546b06a905.jpg Hello, everyone! Firstly, we share our information and screenshots on our Discord server in advance. If you'd like to get in touch or see the content, you can join our server by clicking on the image above or by clicking on the link: (Discord/QuadfixStudio). We would be delighted to see you among us! You can support us by adding our upcoming game to your wish list! Dealer Simulator, invites you to a world where your bargaining skills will be tested to the limits, and you'll never know what lies behind each door. Are you ready to become a top-tier trader? Join the warehouse adventure with Dealer Simulator! Realistic Open World. Realistic item and vehicle physics. Take full control of your shop. Shop interior design, store location, customer numbers, and much more. More than 5 drivable vehicle options. Over 400 item varieties. (We keep adding new models, and this number may increase in our future update notes.) Bargaining skills. Screenshots {STEAM_CLAN_IMAGE}/42975423/203a4427e585742a8ca5cdc117a5b6cc35a18e12.jpg {STEAM_CLAN_IMAGE}/42975423/a8143d25ef60aa50444e4444cc675783b3760113.jpg {STEAM_CLAN_IMAGE}/42975423...",
+     "feedlabel": "Community Announcements",
+     "date": 1697839805,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690
+    },
+    {
+     "gid": "5138087875098306518",
+     "title": "Car Dealership Simulator 1.2 Full Released",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5138087875098306518",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "Hello everyone! Car Dealership Simulator 1.2 Update, Full Released. Recruitment system added. Added information screen showing profit rate from vehicles. Added 3 new vehicles. Added 2 different purchasable vehicles of our own. Information screen {STEAM_CLAN_IMAGE}/42975423/6723b3550fc7af341659cb12e704dfc806940e26.png Recruitment system {STEAM_CLAN_IMAGE}/42975423/c5eb37b0161863e71712bd759275b2ca669816ed.png {STEAM_CLAN_IMAGE}/42975423/87dd2eaaee8a678f11755d90943f059ca11d3ece.png {STEAM_CLAN_IMAGE}/42975423/2009c208ee4cf003b0392abffdc7be58ca1672b1.png {STEAM_CLAN_IMAGE}/42975423/d7baf6006a40e774a3eb1421064b9db996aa39e0.png New Vehicles {STEAM_CLAN_IMAGE}/42975423/0a315ef5132c89f776fd7e3a3d6620b6423d895e.png {STEAM_CLAN_IMAGE}/42975423/103b4281009a462996b804998d3f97daaa2d01ea.png{STEAM_CLAN_IMAGE}/42975423/ab1f10ad8bf7c3832e212766e482463a1210c279.png Purchasable vehicles of our own. {STEAM_CLAN_IMAGE}/42975423/565c8c805b9c8448c3dc85b056164d8efe7975d5.png{STEAM_CLAN_IMAGE}/42975423/b8b059948d51f446bb355148254e31178b69cf4c.png {STEAM_CLAN_IMAGE}/42975423/348b6070bfb97f9d66f312e339b15aa4513f2706.jpg \"Project Nara\" Coming Soon!",
+     "feedlabel": "Community Announcements",
+     "date": 1683652536,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690
+    },
+    {
+     "gid": "5059268543376368712",
+     "title": "Car Dealership Simulator 1.1 Update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5059268543376368712",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "Hey, Everyone! Car Dealership Simulator 1.1 Update UI Design renewed. ",
+     "feedlabel": "Community Announcements",
+     "date": 1677619911,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "5035621474418925846",
+     "title": "Car Dealership Simulator 1.0 Update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5035621474418925846",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "Hello everyone! Car Dealership Simulator 1.0 Update New used car market location. Added serve the customer. Fixed some codes. Some vehicles positions in the vehicle market have been changed. Graphics improvements have been made. City sounds have been increased. {STEAM_CLAN_IMAGE}/42975423/b461a541f8f1e88c0b568e31ec7dea11ef6bd452.jpg {STEAM_CLAN_IMAGE}/42975423/102c1001356bd2ccf02caeb40390bdc194f9f635.jpg {STEAM_CLAN_IMAGE}/42975423/9dcb4e63c058b411a1f31850134d84b097f0d00e.jpg",
+     "feedlabel": "Community Announcements",
+     "date": 1674322318,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690
+    },
+    {
+     "gid": "5000716037490622160",
+     "title": "Car Dealership Simulator 0.9 Update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5000716037490622160",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "Hello everyone! Car Dealership Simulator 0.9 Update There was a saving error in some vehicles, it has been fixed. The probability of rain in the weather has been reduced. Basketball hoop and ball were renewed. Water dispenser added. 2 New car added. (New Cars) {STEAM_CLAN_IMAGE}/42975423/acb052ad747a1b046bd02829595d6fb04280b0cb.png {STEAM_CLAN_IMAGE}/42975423/1af44b1351477f05d4b02c5c41289ca914fe74f6.png {STEAM_CLAN_IMAGE}/42975423/6e54aafe0631c4ece7e178a0e69cd5421edc715e.png {STEAM_CLAN_IMAGE}/42975423/471691b24388383db457a5c7809eaf6b977657e0.png (Water Dispenser) {STEAM_CLAN_IMAGE}/42975423/9e372da8ee6304b0d64bed849a73296a81c3c543.png ",
+     "feedlabel": "Community Announcements",
+     "date": 1672858387,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690
+    },
+    {
+     "gid": "4836332027664091685",
+     "title": "Car Dealership Simulator 0.8 Update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4836332027664091685",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "Hello everyone! Car Dealership Simulator 0.8 Update Optimization improvements were made in the paint control system. Increased the probability of customers coming to dealer. While bargaining, you could not buy the vehicle even if your money was equal, Fixed. Optimization improvements were made in the code for buying and selling vehicles. Rain sound was sometimes broken, fixed. Added tents to the vehicle market when it's raining. Food place in the used vehicle market has been removed and a new one has been added. Street lights added to used vehicle market. {STEAM_CLAN_IMAGE}/42975423/17c683a3c979369db1f8fc347441e04acd30b877.png {STEAM_CLAN_IMAGE}/42975423/228c9236d38e98ac724ed9446713c075cd7209a9.png {STEAM_CLAN_IMAGE}/42975423/4a8b321ba537b23de52c05dc84850206a8f619a2.png",
+     "feedlabel": "Community Announcements",
+     "date": 1669501412,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690
+    },
+    {
+     "gid": "4732747437210575829",
+     "title": "Car Dealership Simulator 0.7 Update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4732747437210575829",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "Hello everyone! Car Dealership Simulator 0.7 Update Character footsteps have been changed. New vehicles have been added to the traffic. Added city sounds. Weather added. (Clear weather, Partly cloudy, Cloudy, Heavy rain, Heavy rain) Added washing of vehicles if the weather is rainy. {STEAM_CLAN_IMAGE}/42975423/c770c4bb2d911eff3634f13017b472854fc38aad.png ",
+     "feedlabel": "Community Announcements",
+     "date": 1667685799,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690
+    },
+    {
+     "gid": "4714731755424438653",
+     "title": "Car Dealership Simulator 0.6 Update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4714731755424438653",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "Hello everyone! Car Dealership Simulator 0.6 Update Starting money has been changed. (Gameplay difficulty has been increased.) Customers are now breaking even more prices. Some vehicles had dirt bugs, fixed. Car wash price changed. (500 TL) Car wash speeds have been increased. Improvements have been made to the foam effect. Polishing speed has been increased. Polish color has been changed. There were bugs in some vehicles in the polishing area, fixed. Added new 8 cars. Added 3 new players cars. Added auto wash. (Last stage.) (New Cars) {STEAM_CLAN_IMAGE}/42975423/8d6b22b3f38740130647b60d33b55c2551332736.jpg {STEAM_CLAN_IMAGE}/42975423/e2832fd96e752d746af6de92dd08af9248d5f6e6.jpg {STEAM_CLAN_IMAGE}/42975423/dc4b5cd65923c567241c3e8089f9a6d6415f87ab.jpg {STEAM_CLAN_IMAGE}/42975423/1c01a904a8124b3155d773ddee202a42e9865814.jpg {STEAM_CLAN_IMAGE}/42975423/2079fc18f72fc2f9e21526cf5305f7c3596c9d9f.jpg {STEAM_CLAN_IMAGE}/42975423/89d8fc908e8182f27a7acc770b95d3b4a7f10b3f.jpg {STEAM_CLAN_IMAGE}/42975423/a6f10884e262e44cc48034d4829be8eae387a02a.jpg {STEAM_CLAN_IMAGE}/42975423/bbd77156e445fd0009e7ac15cbdf26038b753a13.jpg (New Automatic Car Wash) {STEAM_CLAN_IMAGE}/42975423/6e35c9e6f26488e0a5047...",
+     "feedlabel": "Community Announcements",
+     "date": 1666561723,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690
+    },
+    {
+     "gid": "4613399405959623041",
+     "title": "Car Dealership Simulator 0.5 Update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4613399405959623041",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "Hello everyone! Car Dealership Simulator 0.5 Update - Fixed some license plates of some vehicles. - Tool keys changed, and new tools added. (You can't do it without the tools!) (1. Button - Wash) (2. Button - Foam) (3. Button - Car Polish) (4. Button - Color Control) (5. Button - Wheel Gun) - Fixed 300th day achievement. - Added car polish system. - Added hand models to character. - Car wash system has been changed. (It is set to foam first, then wash.) - Car gallery font changed. - Garage interior textures have been changed. - Added brightness to interior lights. {STEAM_CLAN_IMAGE}/42975423/72e06ff9d48ec752441c05ed8849428378d398cc.png{STEAM_CLAN_IMAGE}/42975423/894f3502f5e6bf18258b92132a8e2fd3001f3fd3.png {STEAM_CLAN_IMAGE}/42975423/af6f684daed189ae540a96f45c2a6415c2ae4e20.png{STEAM_CLAN_IMAGE}/42975423/dbdcea57393d63936fedde64a9c0b0f53d8300e5.png{STEAM_CLAN_IMAGE}/42975423/425c371b61a3b294e644780ad7a360f7c4da86b8.png {STEAM_CLAN_IMAGE}/42975423/430e3ea215662b4e8312a56a991a5ec724f65868.png",
+     "feedlabel": "Community Announcements",
+     "date": 1665522965,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690
+    },
+    {
+     "gid": "4588629064124080912",
+     "title": "Car Dealership Simulator 0.4 Update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4588629064124080912",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "Hello everyone! Car Dealership Simulator 0.4 Update Important!! Question: Is my save file broken in this update? Answer: Yes. Question: Will my save file continue to get broken as the game receives updates? Answer: Yes, your save files will be broken as new content is added to the game. Because the newly added features do not match your save files. Thank you for your understanding!! - There was a save error in a vehicle, fixed. - There were bugs in car gallery upgrades, fixed. - Added 11 new vehicles. - Added online vehicle purchase. - Added change player vehicle. - Part paint control system has been added to vehicles purchased from the internet. - Added 2 new car gallery upgrades. - Car parks has been increased to 15. - Tax added to vehicles. - Added luxury vehicle buy place. - Car wash model has been changed. New Vehicles {STEAM_CLAN_IMAGE}/42975423/a45352a10c741e932f6675955ca00ef4c8e81d05.jpg {STEAM_CLAN_IMAGE}/42975423/9749843142d55f74aaa0756214f3a1c979e1703c.jpg {STEAM_CLAN_IMAGE}/42975423/b6197c4e680ff7c5b681cecf320ea80d646a390e.jpg {STEAM_CLAN_IMAGE}/42975423/46e3f9bc7707a5010556bfe3470e3a48e6d2e093.jpg {STEAM_CLAN_IMAGE}/42975423/285f85921d4b0a086ac803ed06c8517bf47be0af.jpg...",
+     "feedlabel": "Community Announcements",
+     "date": 1664776600,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690
+    },
+    {
+     "gid": "4589754330744898095",
+     "title": "Car Dealership Simulator 0.3 Update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4589754330744898095",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "Hello everyone! Car Dealership Simulator 0.3 Update - When closing the application after entering the gallery name, mouse cursor disappears, fixed. - Wheel machine closing speed increased. - License plate areas have been expanded. - A customer had text bug, fixed. - Car gallery upgrade prices have been increased. - Bargain system added. - Added ability to turn additional jobs on and off. - A warning message has been added when you drink too much food or water. - Added vehicle price increase according to engine condition. - Added making toast. Bargain System. {STEAM_CLAN_IMAGE}/42975423/efcbd473e38c19da4d106adff3b8262fecfc6e2c.jpg {STEAM_CLAN_IMAGE}/42975423/40a18427e14099a7da262075b343edd0fc40c9cf.jpg Additional jobs on and off. {STEAM_CLAN_IMAGE}/42975423/9083fa1a70369245f5d3a694f564a807f0b35c8b.jpg Making toast. {STEAM_CLAN_IMAGE}/42975423/b41331d739d09acbea0348c10f7c7dc2dcb83040.jpg",
+     "feedlabel": "Community Announcements",
+     "date": 1664157373,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690
+    },
+    {
+     "gid": "4589754330733767745",
+     "title": "Car Dealership Simulator 0.2 Update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4589754330733767745",
+     "is_external_url": true,
+     "author": "SAMURAI",
+     "contents": "Hello everyone! Car Dealership Simulator 0.2 Update (Save file may be broke when the update. Please start new game.) - Work time has been changed. (10:00-17:00) - Customer waiting time has been increased. - Fixed an error when entering the gallery name on the computer screen. - Fixed the gallery upgrade button disappearing when there was no money. - Fixed the viewing distance on the computer screen. - The washing times of the vehicles have been accelerated. - Added \"eat\" and \"drink\" text on food and drinks. - New garage added. (New upcoming works will also be here.) - Added tire changing mechanics. - Added tea brewing mechanics. - Added 3 new cars. - A warning message has been added that you cannot change vehicle prices while the shop is open. - The street lamp was added. Garage {STEAM_CLAN_IMAGE}/42975423/c2083df9d80c9e8496b141a2f56397f73af1b064.jpg {STEAM_CLAN_IMAGE}/42975423/01c9505e26b892f9fac6463b2b53afbc82bf63d8.jpg {STEAM_CLAN_IMAGE}/42975423/6d510197e215cc9416de0a3e8e37d746891bb3d3.jpg New Cars {STEAM_CLAN_IMAGE}/42975423/dc8ce0db5a9714d4c898612ec17a7206949ba39b.jpg {STEAM_CLAN_IMAGE}/42975423/cd5c7815fded05903fc1f7e350ee52774b00f61d.jpg {STEAM_CLAN_IMAGE}/42975423/27c2ad01...",
+     "feedlabel": "Community Announcements",
+     "date": 1663893377,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 2141690
+    }
+   ],
+   "count": 16
+  }
+ },
+ "achievements_http": 200,
+ "achievements": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "NEW_ACHIEVEMENT_1_1",
+     "percent": "84.6"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_0",
+     "percent": "84.1"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_2",
+     "percent": "68.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_6",
+     "percent": "41.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_5",
+     "percent": "30.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_7",
+     "percent": "27.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_3",
+     "percent": "26.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_8",
+     "percent": "24.3"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_4",
+     "percent": "18.7"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_9",
+     "percent": "6.3"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_11",
+     "percent": "2.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_10",
+     "percent": "2.0"
+    }
+   ]
+  }
+ }
+}

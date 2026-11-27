@@ -1,0 +1,532 @@
+{
+ "appid": 3298720,
+ "kurzname": "Fish Shop Simulator",
+ "gruppe": "laden",
+ "abrufdatum": "2026-11-27",
+ "appdetails_http": 200,
+ "appdetails": {
+  "type": "game",
+  "name": "Fish Shop Simulator",
+  "steam_appid": 3298720,
+  "required_age": 0,
+  "is_free": false,
+  "detailed_description": "<p class=\"bb_paragraph\" >In <i>Fish Shop Simulator</i> führst du deinen eigenen Aquarienladen in einem gemütlichen Viertel von New York. Baue dein Traumaquarium-Geschäft auf, indem du sorgfältig Fische, Aquarien und Dekorationen auswählst, um wunderschöne Unterwasserwelten für deine Kunden zu schaffen.</p><p class=\"bb_paragraph\" >Führe deinen eigenen Aquarienladen</p><p class=\"bb_paragraph\" >Bediene eine Vielzahl von Kunden</p><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/90db445e6c0f3cf8851fcc1befd8e36d.poster.avif?t=1743523845\" width=576 height=324 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/90db445e6c0f3cf8851fcc1befd8e36d.webm?t=1743523845\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/90db445e6c0f3cf8851fcc1befd8e36d.mp4?t=1743523845\" type=\"video/mp4\"></video></span></p><p class=\"bb_paragraph\" >Entwirf und verkaufe maßgeschneiderte Aquarien</p><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/1713678edfad07765d274b1337d0a942.poster.avif?t=1743523845\" width=576 height=324 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/1713678edfad07765d274b1337d0a942.webm?t=1743523845\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/1713678edfad07765d274b1337d0a942.mp4?t=1743523845\" type=\"video/mp4\"></video></span></p><p class=\"bb_paragraph\" >Schalte neue Artikel, Aquarien und seltene Fische frei, während du dein Geschäft erweiterst und mehr Kunden anziehst</p><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/ea4fcfb5fff8e658d10d953f730f641c.poster.avif?t=1743523845\" width=576 height=278 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/ea4fcfb5fff8e658d10d953f730f641c.webm?t=1743523845\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/ea4fcfb5fff8e658d10d953f730f641c.mp4?t=1743523845\" type=\"video/mp4\"></video></span></p><p class=\"bb_paragraph\" >Behalte den Überblick über Vorräte und Ladendekorationen, um ein florierendes Geschäft zu führen</p><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/247af36316402b244becacdc955d5197.poster.avif?t=1743523845\" width=576 height=232 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/247af36316402b244becacdc955d5197.webm?t=1743523845\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/247af36316402b244becacdc955d5197.mp4?t=1743523845\" type=\"video/mp4\"></video></span></p><p class=\"bb_paragraph\" >Genieße eine Mischung aus entspannter Verwaltung und kreativem Design, während du deinen Laden in ein Unterwasserparadies verwandelst.</p>",
+  "about_the_game": "<p class=\"bb_paragraph\" >In <i>Fish Shop Simulator</i> führst du deinen eigenen Aquarienladen in einem gemütlichen Viertel von New York. Baue dein Traumaquarium-Geschäft auf, indem du sorgfältig Fische, Aquarien und Dekorationen auswählst, um wunderschöne Unterwasserwelten für deine Kunden zu schaffen.</p><p class=\"bb_paragraph\" >Führe deinen eigenen Aquarienladen</p><p class=\"bb_paragraph\" >Bediene eine Vielzahl von Kunden</p><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/90db445e6c0f3cf8851fcc1befd8e36d.poster.avif?t=1743523845\" width=576 height=324 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/90db445e6c0f3cf8851fcc1befd8e36d.webm?t=1743523845\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/90db445e6c0f3cf8851fcc1befd8e36d.mp4?t=1743523845\" type=\"video/mp4\"></video></span></p><p class=\"bb_paragraph\" >Entwirf und verkaufe maßgeschneiderte Aquarien</p><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/1713678edfad07765d274b1337d0a942.poster.avif?t=1743523845\" width=576 height=324 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/1713678edfad07765d274b1337d0a942.webm?t=1743523845\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/1713678edfad07765d274b1337d0a942.mp4?t=1743523845\" type=\"video/mp4\"></video></span></p><p class=\"bb_paragraph\" >Schalte neue Artikel, Aquarien und seltene Fische frei, während du dein Geschäft erweiterst und mehr Kunden anziehst</p><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/ea4fcfb5fff8e658d10d953f730f641c.poster.avif?t=1743523845\" width=576 height=278 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/ea4fcfb5fff8e658d10d953f730f641c.webm?t=1743523845\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/ea4fcfb5fff8e658d10d953f730f641c.mp4?t=1743523845\" type=\"video/mp4\"></video></span></p><p class=\"bb_paragraph\" >Behalte den Überblick über Vorräte und Ladendekorationen, um ein florierendes Geschäft zu führen</p><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/247af36316402b244becacdc955d5197.poster.avif?t=1743523845\" width=576 height=232 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/247af36316402b244becacdc955d5197.webm?t=1743523845\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/extras/247af36316402b244becacdc955d5197.mp4?t=1743523845\" type=\"video/mp4\"></video></span></p><p class=\"bb_paragraph\" >Genieße eine Mischung aus entspannter Verwaltung und kreativem Design, während du deinen Laden in ein Unterwasserparadies verwandelst.</p>",
+  "short_description": "Führe deinen eigenen Aquarienladen in einem gemütlichen Viertel von New York. Kaufe und verkaufe Fische, Aquarien und Dekorationen an freundliche Kunden. Gestalte wunderschön dekorierte Aquarien und mache Profit, indem du sie verkaufst!",
+  "supported_languages": "Englisch, Französisch, Italienisch, Deutsch, Spanisch – Spanien, Niederländisch, Portugiesisch – Portugal, Russisch",
+  "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/header.jpg?t=1743523845",
+  "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/2ee6f0bafb03988ac5afc45dfe4c3a57f79c07c2/capsule_231x87.jpg?t=1743523845",
+  "capsule_imagev5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/2ee6f0bafb03988ac5afc45dfe4c3a57f79c07c2/capsule_184x69.jpg?t=1743523845",
+  "website": null,
+  "pc_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus<br></li><li><strong>Betriebssystem:</strong> Windows (64-bit) 10<br></li><li><strong>Prozessor:</strong> Intel Core i5-3550<br></li><li><strong>Arbeitsspeicher:</strong> 8 GB RAM<br></li><li><strong>Grafik:</strong> NVidia GeForce GTX 1050<br></li><li><strong>DirectX:</strong> Version 11<br></li><li><strong>Speicherplatz:</strong> 2 GB verfügbarer Speicherplatz</li></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus<br></li><li><strong>Betriebssystem:</strong> Windows (64-bit) 10<br></li><li><strong>Prozessor:</strong> Intel Core i5-6400<br></li><li><strong>Arbeitsspeicher:</strong> 8 GB RAM<br></li><li><strong>Grafik:</strong> NVidia GeForce GTX 1070<br></li><li><strong>DirectX:</strong> Version 11<br></li><li><strong>Speicherplatz:</strong> 2 GB verfügbarer Speicherplatz</li></ul>"
+  },
+  "mac_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "linux_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "developers": [
+   "Lazy Turtle Games"
+  ],
+  "publishers": [
+   "Lazy Turtle Games"
+  ],
+  "price_overview": {
+   "currency": "EUR",
+   "initial": 1179,
+   "final": 1179,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "11,79€"
+  },
+  "packages": [
+   1168343
+  ],
+  "package_groups": [
+   {
+    "name": "default",
+    "title": "Fish Shop Simulator kaufen",
+    "description": "",
+    "selection_text": "Kaufoption auswählen",
+    "save_text": "",
+    "display_type": 0,
+    "is_recurring_subscription": "false",
+    "subs": [
+     {
+      "packageid": 1168343,
+      "percent_savings_text": " ",
+      "percent_savings": 0,
+      "option_text": "Fish Shop Simulator - 11,79€",
+      "option_description": "",
+      "can_get_free_license": "0",
+      "is_free_license": false,
+      "price_in_cents_with_discount": 1179
+     }
+    ]
+   }
+  ],
+  "platforms": {
+   "windows": true,
+   "mac": false,
+   "linux": false
+  },
+  "categories": [
+   {
+    "id": 2,
+    "description": "Einzelspieler"
+   },
+   {
+    "id": 62,
+    "description": "Familienbibliothek"
+   }
+  ],
+  "genres": [
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 0,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_0868139b1c87e63aea76a4afeb25318979f897dc.600x338.jpg?t=1743523845",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_0868139b1c87e63aea76a4afeb25318979f897dc.1920x1080.jpg?t=1743523845"
+   },
+   {
+    "id": 1,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_6cbb1d47e84623435946654833bbabe98471a271.600x338.jpg?t=1743523845",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_6cbb1d47e84623435946654833bbabe98471a271.1920x1080.jpg?t=1743523845"
+   },
+   {
+    "id": 2,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_a725f53eb8c196f3d8d83f8d11f52564c84e950b.600x338.jpg?t=1743523845",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_a725f53eb8c196f3d8d83f8d11f52564c84e950b.1920x1080.jpg?t=1743523845"
+   },
+   {
+    "id": 3,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_3e3a2e1028a91dca88a8fea16b3f42327482b4eb.600x338.jpg?t=1743523845",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_3e3a2e1028a91dca88a8fea16b3f42327482b4eb.1920x1080.jpg?t=1743523845"
+   },
+   {
+    "id": 4,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_a6131f9c5a399fca1cd0e790b036340d7438f22f.600x338.jpg?t=1743523845",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_a6131f9c5a399fca1cd0e790b036340d7438f22f.1920x1080.jpg?t=1743523845"
+   },
+   {
+    "id": 5,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_bcaa9648332186c5e2798201e5004d0b9cc6641a.600x338.jpg?t=1743523845",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_bcaa9648332186c5e2798201e5004d0b9cc6641a.1920x1080.jpg?t=1743523845"
+   },
+   {
+    "id": 6,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_f0a703f23495d6feaf0fa66df5472f1fc7257477.600x338.jpg?t=1743523845",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_f0a703f23495d6feaf0fa66df5472f1fc7257477.1920x1080.jpg?t=1743523845"
+   },
+   {
+    "id": 7,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_74e963c13d7820858750e118fc28b281f523ba60.600x338.jpg?t=1743523845",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_74e963c13d7820858750e118fc28b281f523ba60.1920x1080.jpg?t=1743523845"
+   },
+   {
+    "id": 8,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_198d1c131b98cbb5856b46cfd53c54981bb5fd13.600x338.jpg?t=1743523845",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_198d1c131b98cbb5856b46cfd53c54981bb5fd13.1920x1080.jpg?t=1743523845"
+   },
+   {
+    "id": 9,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_a5e45d73e35fdc8efa5d4fdc9a8afa0d8d07556d.600x338.jpg?t=1743523845",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_a5e45d73e35fdc8efa5d4fdc9a8afa0d8d07556d.1920x1080.jpg?t=1743523845"
+   },
+   {
+    "id": 10,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_b7a396ff379c0c9b60e5d23f5d23cbf047f317c1.600x338.jpg?t=1743523845",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_b7a396ff379c0c9b60e5d23f5d23cbf047f317c1.1920x1080.jpg?t=1743523845"
+   },
+   {
+    "id": 11,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_d56b392f16de02c0a9c04c71f2c9c2321a32dd23.600x338.jpg?t=1743523845",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3298720/ss_d56b392f16de02c0a9c04c71f2c9c2321a32dd23.1920x1080.jpg?t=1743523845"
+   }
+  ],
+  "movies": [
+   {
+    "id": 257065771,
+    "name": "trailer",
+    "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257065771/69541572345ee67722692dfe0192b43709cf856b/movie_600x337.jpg?t=1729606140",
+    "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/3298720/772839/dd0650ff5348be25cca9c933ca2a0e4c8d016ca5/1750976976/dash_av1.mpd?t=1729606140",
+    "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/3298720/772839/dd0650ff5348be25cca9c933ca2a0e4c8d016ca5/1750976976/dash_h264.mpd?t=1729606140",
+    "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/3298720/772839/dd0650ff5348be25cca9c933ca2a0e4c8d016ca5/1750976976/hls_264_master.m3u8?t=1729606140",
+    "highlight": true
+   }
+  ],
+  "release_date": {
+   "coming_soon": false,
+   "date": "1. Apr. 2025"
+  },
+  "support_info": {
+   "url": "",
+   "email": "info@lazyturtlegames.com"
+  },
+  "background": "https://store.akamai.steamstatic.com/images/storepagebackground/app/3298720?t=1743523845",
+  "background_raw": "https://store.akamai.steamstatic.com/images/storepagebackground/app/3298720?t=1743523845",
+  "content_descriptors": {
+   "ids": [],
+   "notes": null
+  },
+  "ratings": {
+   "dejus": {
+    "rating_generated": "1",
+    "rating": "l",
+    "required_age": "0",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   },
+   "steam_germany": {
+    "rating_generated": "1",
+    "rating": "0",
+    "required_age": "0",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   }
+  }
+ },
+ "histogram_http": 200,
+ "histogram": {
+  "success": 1,
+  "results": {
+   "start_date": 1743465600,
+   "end_date": 1786838400,
+   "weeks": [],
+   "rollups": [
+    {
+     "date": 1743465600,
+     "recommendations_up": 7,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1744070400,
+     "recommendations_up": 3,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1744675200,
+     "recommendations_up": 4,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1745280000,
+     "recommendations_up": 3,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1745884800,
+     "recommendations_up": 2,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1747699200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1748304000,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1748908800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1749513600,
+     "recommendations_up": 3,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1750723200,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1751328000,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1751932800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1754352000,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1754956800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1756771200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1757980800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1758585600,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1759190400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1767657600,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1773705600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1777939200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1786406400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    }
+   ],
+   "rollup_type": "week",
+   "recent": [
+    {
+     "date": 1784332800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784419200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784505600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784592000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784678400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784764800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784851200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784937600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785024000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785110400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785196800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785283200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785369600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785456000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785542400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785628800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785715200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785801600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785888000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785974400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1786060800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1786147200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1786233600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1786320000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1786406400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1786492800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1786579200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1786665600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1786752000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1786838400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    }
+   ]
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "news_http": 200,
+ "news": {
+  "appnews": {
+   "appid": 3298720,
+   "newsitems": [
+    {
+     "gid": "1797820624584569",
+     "title": "Update notes for Apr 28",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1797820624584569",
+     "is_external_url": true,
+     "author": "lazyturtle",
+     "contents": "+ Fixed bug with storage shelves. Now you can store cardboard boxes on the shelf + Sell furniture by pressing T key",
+     "feedlabel": "Community Announcements",
+     "date": 1745833912,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3298720,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1796631172264641",
+     "title": "Update notes for Apr 11",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1796631172264641",
+     "is_external_url": true,
+     "author": "lazyturtle",
+     "contents": "Small update that fixes following issues - Customers are not entering the shop if shelf is placed too close to the window - Walls painting - Game is actually paused in menu",
+     "feedlabel": "Community Announcements",
+     "date": 1744340060,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3298720,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1795283637965667",
+     "title": "Fish Shop Simulator will be released on Apr 1st!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1795283637965667",
+     "is_external_url": true,
+     "author": "lazyturtle",
+     "contents": "In Fish Shop Simulator, you’re not just selling fish—you’re creating a mesmerizing aquatic experience! Design beautiful aquariums, carefully select and care for exotic fish, and impress customers with your stunning displays. Balance business and creativity as you grow your shop into the go-to destination for fish enthusiasts. Launching April 1st - dive in and start your fishkeeping journey! ",
+     "feedlabel": "Community Announcements",
+     "date": 1743472168,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3298720
+    }
+   ],
+   "count": 3
+  }
+ },
+ "achievements_http": 403,
+ "achievements": null
+}

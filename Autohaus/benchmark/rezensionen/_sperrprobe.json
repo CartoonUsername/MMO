@@ -1,0 +1,55 @@
+{
+ "abrufdatum": "2026-11-27T19:08:04Z",
+ "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+ "hinweis": "Weiterleitungen absichtlich NICHT gefolgt, damit der echte Statuscode sichtbar bleibt.",
+ "proben": [
+  {
+   "zweck": "appreviews CFSS",
+   "url": "https://store.steampowered.com/appreviews/2248760?json=1&filter=all&language=german&review_type=negative&num_per_page=100&cursor=%2A",
+   "status": 302,
+   "location": "https://store.steampowered.com/",
+   "content_type": "text/html; charset=UTF-8",
+   "body_anfang": ""
+  },
+  {
+   "zweck": "appreviews TF2 (Gegenprobe)",
+   "url": "https://store.steampowered.com/appreviews/440?json=1&num_per_page=100&cursor=%2A",
+   "status": 302,
+   "location": "https://store.steampowered.com/",
+   "content_type": "text/html; charset=UTF-8",
+   "body_anfang": ""
+  },
+  {
+   "zweck": "appreviews Supermarket (Gegenprobe)",
+   "url": "https://store.steampowered.com/appreviews/2670630?json=1&num_per_page=100&cursor=%2A",
+   "status": 302,
+   "location": "https://store.steampowered.com/",
+   "content_type": "text/html; charset=UTF-8",
+   "body_anfang": ""
+  },
+  {
+   "zweck": "api/appreviews CFSS",
+   "url": "https://store.steampowered.com/api/appreviews/2248760?json=1",
+   "status": 403,
+   "location": null,
+   "content_type": "application/json; charset=utf-8",
+   "body_anfang": "\u001f�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003�V*.MNN-.V�JK�)N�QJ-*�/R�RJ\u0004\u000b+���e��(�\u0002\u0000\u0014ь7)\u0000\u0000\u0000"
+  },
+  {
+   "zweck": "appdetails CFSS (Kontrolle: muss gehen)",
+   "url": "https://store.steampowered.com/api/appdetails?appids=2248760&l=german&cc=de",
+   "status": 200,
+   "location": null,
+   "content_type": "application/json; charset=utf-8",
+   "body_anfang": "{\"2248760\":{\"success\":true,\"data\":{\"type\":\"game\",\"name\":\"Car For Sale Simulator\",\"steam_appid\":2248760,\"required_age\":0,"
+  },
+  {
+   "zweck": "appreviewhistogram CFSS (Kontrolle: muss gehen)",
+   "url": "https://store.steampowered.com/appreviewhistogram/2248760?l=german",
+   "status": 200,
+   "location": null,
+   "content_type": "application/json; charset=utf-8",
+   "body_anfang": "{\"success\":1,\"results\":{\"start_date\":1684368000,\"end_date\":1795737600,\"weeks\":[],\"rollups\":[{\"date\":1682899200,\"recommen"
+  }
+ ]
+}

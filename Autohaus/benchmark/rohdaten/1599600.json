@@ -1,0 +1,279 @@
+{
+ "appid": 1599600,
+ "anzeigename": "PlateUp!",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=1599600&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=1599600&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Plate%20Up&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Plate Up",
+ "aufloesung_treffer": [
+  {
+   "id": 1599600,
+   "name": "PlateUp!",
+   "typ": "app"
+  },
+  {
+   "id": 1755940,
+   "name": "PlateUp! Demo",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "WHAT_A_STATE",
+     "percent": "80.9"
+    },
+    {
+     "name": "DISH_STEAK",
+     "percent": "69.6"
+    },
+    {
+     "name": "CHEF_SCHOOL",
+     "percent": "68.1"
+    },
+    {
+     "name": "DISH_SALAD",
+     "percent": "52.5"
+    },
+    {
+     "name": "FLAWLESS_TIMING",
+     "percent": "50.6"
+    },
+    {
+     "name": "DISH_PIZZA",
+     "percent": "49.8"
+    },
+    {
+     "name": "PLEASE_WAIT",
+     "percent": "47.5"
+    },
+    {
+     "name": "DISH_BURGER",
+     "percent": "38.0"
+    },
+    {
+     "name": "NEW_CHEF_PLUS",
+     "percent": "37.5"
+    },
+    {
+     "name": "ANTISOCIAL",
+     "percent": "25.8"
+    },
+    {
+     "name": "DISH_PIE",
+     "percent": "23.4"
+    },
+    {
+     "name": "DAY_20",
+     "percent": "20.8"
+    },
+    {
+     "name": "DISH_FISH",
+     "percent": "19.4"
+    },
+    {
+     "name": "FIRE_RECOVERY",
+     "percent": "18.7"
+    },
+    {
+     "name": "DISH_HOTDOG",
+     "percent": "15.2"
+    },
+    {
+     "name": "DISH_BREAKFAST",
+     "percent": "12.4"
+    },
+    {
+     "name": "DAY_25",
+     "percent": "9.9"
+    },
+    {
+     "name": "CIRCLE_LINE",
+     "percent": "9.5"
+    },
+    {
+     "name": "WORK_SMART",
+     "percent": "9.4"
+    },
+    {
+     "name": "LEARNING_BY_DOING",
+     "percent": "8.4"
+    },
+    {
+     "name": "DISH_STIR_FRY",
+     "percent": "8.0"
+    },
+    {
+     "name": "SAFETY_LAST",
+     "percent": "7.4"
+    },
+    {
+     "name": "DAY_30",
+     "percent": "5.9"
+    },
+    {
+     "name": "CHARCOAL_FACTORY",
+     "percent": "5.5"
+    },
+    {
+     "name": "OH_NO",
+     "percent": "3.8"
+    },
+    {
+     "name": "FIRE_BRIGADE",
+     "percent": "3.8"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "PlateUp!",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "4. Aug. 2022"
+  },
+  "achievements": {
+   "total": 26,
+   "highlighted": [
+    {
+     "icon": "cf8e7333881792385701b7cfd85f1e27d1a7bfe0.jpg",
+     "localized_name": "Es wurden Steaks gemacht",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Es wurden Steaks gemacht",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1599600/cf8e7333881792385701b7cfd85f1e27d1a7bfe0.jpg"
+    },
+    {
+     "icon": "cf3660012d6cfe286d118b256791f2b434c90172.jpg",
+     "localized_name": "Aufgeheizt",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Aufgeheizt",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1599600/cf3660012d6cfe286d118b256791f2b434c90172.jpg"
+    },
+    {
+     "icon": "36d3d0d14cec6492b73f21f6e09eca4604cfe196.jpg",
+     "localized_name": "Ein Teil der Action",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Ein Teil der Action",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1599600/36d3d0d14cec6492b73f21f6e09eca4604cfe196.jpg"
+    },
+    {
+     "icon": "6251ddf410f13bbb4cde4dfca97a83857104d41f.jpg",
+     "localized_name": "Ein neues Blatt",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Ein neues Blatt",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1599600/6251ddf410f13bbb4cde4dfca97a83857104d41f.jpg"
+    },
+    {
+     "icon": "9144ef4c3447c80ead03df7230587aac73a3a511.jpg",
+     "localized_name": "Feuchter Boden",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Feuchter Boden",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1599600/9144ef4c3447c80ead03df7230587aac73a3a511.jpg"
+    },
+    {
+     "icon": "0a18ca860bc1c17b096290eb42b8a1b13e214f9f.jpg",
+     "localized_name": "Es riecht nach Fisch",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Es riecht nach Fisch",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1599600/0a18ca860bc1c17b096290eb42b8a1b13e214f9f.jpg"
+    },
+    {
+     "icon": "934d3a1b0283fc99662bca6d081c0559ef93c8c3.jpg",
+     "localized_name": "Des Menschen bester Freund?",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Des Menschen bester Freund?",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1599600/934d3a1b0283fc99662bca6d081c0559ef93c8c3.jpg"
+    },
+    {
+     "icon": "b193d2a2f881716f2364b85a2fdc05572577a1bd.jpg",
+     "localized_name": "Unwichtigste Mahlzeit",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Unwichtigste Mahlzeit",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1599600/b193d2a2f881716f2364b85a2fdc05572577a1bd.jpg"
+    },
+    {
+     "icon": "4dd21bd02267a273d08d3ba4db272c8dff8d19b7.jpg",
+     "localized_name": "Burger-Prinz",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Burger-Prinz",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1599600/4dd21bd02267a273d08d3ba4db272c8dff8d19b7.jpg"
+    },
+    {
+     "icon": "3bb663e137a4fcb6669e12b137b001fbad67180e.jpg",
+     "localized_name": "Das ist schön",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Das ist schön",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1599600/3bb663e137a4fcb6669e12b137b001fbad67180e.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "It's happening"
+  ],
+  "publishers": [
+   "Yogscast Games",
+   "Gamersky Games"
+  ],
+  "genres": [
+   {
+    "id": "1",
+    "description": "Action"
+   },
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "2",
+    "description": "Strategie"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1999,
+   "final": 499,
+   "discount_percent": 75,
+   "initial_formatted": "$19.99",
+   "final_formatted": "$4.99"
+  },
+  "dlc_anzahl": 0,
+  "categories": [
+   "Einzelspieler",
+   "Mehrspieler",
+   "Koop",
+   "Online-Koop",
+   "Koop-Spiele mit geteiltem Bildschirm",
+   "Geteilter Bildschirm",
+   "Steam-Errungenschaften",
+   "Volle Controllerunterstützung",
+   "Steam Workshop",
+   "Steam Cloud",
+   "Remote Play auf TV-Geräten",
+   "Remote Play Together",
+   "Familienbibliothek"
+  ]
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "appid": 1904360,
+ "kurzname": "Pawn Shop Simulator",
+ "gruppe": "laden",
+ "abrufdatum": "2026-11-27",
+ "appdetails_http": 200,
+ "appdetails": {
+  "type": "game",
+  "name": "Pawn Shop Simulator",
+  "steam_appid": 1904360,
+  "required_age": 0,
+  "is_free": false,
+  "dlc": [
+   4764060
+  ],
+  "detailed_description": "Tauchen Sie ein in die faszinierende Welt des Pfandleihens und der Schatzsuche in &quot;Pawn Shop - Storage Auction&quot;.<br />\r\n<br />\r\nBeginnen Sie damit, einen verfallenen Laden wiederzubeleben, und tauchen Sie ein in das atemberaubende Geschehen der Lagerkriege. Ob Sie direkt bei Kunden kaufen oder Ihre Konkurrenten bei Auktionen überbieten, jedes Objekt birgt das Versprechen verborgener Schätze, die darauf warten, entdeckt zu werden.<br />\r\n<br />\r\nIhr Abenteuer endet nicht mit dem Erwerb - krempeln Sie die Ärmel hoch und bringen Sie Ihre Funde wieder zum Glänzen. Vom Streichen bis zur Reparatur von defekten Teilen - jeder Schritt des Restaurationsprozesses erhöht den Wert Ihres Inventars. Werden Sie zum Meister des Pfandhandels und bauen Sie Ihren Ruf als den Anlaufpunkt für Pfandleiher in der Stadt auf?<br />\r\n<br />\r\nNavigieren Sie durch die Herausforderungen der Branche, entwickeln Sie Strategien für Ihre Einkäufe und sehen Sie zu, wie Ihr Imperium wächst, während Sie die Welt des Pfandhandels erobern. Aber seien Sie auf der Hut vor der Konkurrenz - der Erfolg ist nicht garantiert, und Sie müssen wachsam bleiben, um in diesem knallharten Geschäft die Oberhand zu behalten.",
+  "about_the_game": "Tauchen Sie ein in die faszinierende Welt des Pfandleihens und der Schatzsuche in &quot;Pawn Shop - Storage Auction&quot;.<br />\r\n<br />\r\nBeginnen Sie damit, einen verfallenen Laden wiederzubeleben, und tauchen Sie ein in das atemberaubende Geschehen der Lagerkriege. Ob Sie direkt bei Kunden kaufen oder Ihre Konkurrenten bei Auktionen überbieten, jedes Objekt birgt das Versprechen verborgener Schätze, die darauf warten, entdeckt zu werden.<br />\r\n<br />\r\nIhr Abenteuer endet nicht mit dem Erwerb - krempeln Sie die Ärmel hoch und bringen Sie Ihre Funde wieder zum Glänzen. Vom Streichen bis zur Reparatur von defekten Teilen - jeder Schritt des Restaurationsprozesses erhöht den Wert Ihres Inventars. Werden Sie zum Meister des Pfandhandels und bauen Sie Ihren Ruf als den Anlaufpunkt für Pfandleiher in der Stadt auf?<br />\r\n<br />\r\nNavigieren Sie durch die Herausforderungen der Branche, entwickeln Sie Strategien für Ihre Einkäufe und sehen Sie zu, wie Ihr Imperium wächst, während Sie die Welt des Pfandhandels erobern. Aber seien Sie auf der Hut vor der Konkurrenz - der Erfolg ist nicht garantiert, und Sie müssen wachsam bleiben, um in diesem knallharten Geschäft die Oberhand zu behalten.",
+  "short_description": "Erlebe ein aufregendes Abenteuer in &quot;Pawn Shop - Storage Auction&quot;. Restauriere Schätze, überbiete Rivalen und baue dein Pfandleih-Imperium auf. Ein süchtig machendes Simulationsspiel mit Pfandleihe, Auktion und Lagerkrieg. Wirst du der ultimative Mogul?",
+  "supported_languages": "Englisch<strong>*</strong>, Französisch, Italienisch, Deutsch, Spanisch – Spanien, Russisch, Chinesisch (vereinfacht), Spanisch – Lateinamerika<br><strong>*</strong>Sprachen mit voller Audiounterstützung",
+  "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904360/header.jpg?t=1779717385",
+  "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904360/5f5d0940d7277e72a142217e78e669bee4156c7f/capsule_231x87.jpg?t=1779717385",
+  "capsule_imagev5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904360/5f5d0940d7277e72a142217e78e669bee4156c7f/capsule_184x69.jpg?t=1779717385",
+  "website": null,
+  "pc_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"><li><strong>Betriebssystem *:</strong> Win 7 - 11<br></li><li><strong>Prozessor:</strong> Quad Core CPU<br></li><li><strong>Arbeitsspeicher:</strong> 4 GB RAM<br></li><li><strong>Grafik:</strong> GTX 970</li></ul>"
+  },
+  "mac_requirements": [],
+  "linux_requirements": [],
+  "developers": [
+   "Silent Parrot Studio SRL"
+  ],
+  "publishers": [
+   "Silent Parrot Studio SRL"
+  ],
+  "package_groups": [],
+  "platforms": {
+   "windows": true,
+   "mac": false,
+   "linux": false
+  },
+  "categories": [
+   {
+    "id": 2,
+    "description": "Einzelspieler"
+   },
+   {
+    "id": 22,
+    "description": "Steam-Errungenschaften"
+   },
+   {
+    "id": 62,
+    "description": "Familienbibliothek"
+   }
+  ],
+  "genres": [
+   {
+    "id": "1",
+    "description": "Action"
+   },
+   {
+    "id": "25",
+    "description": "Abenteuer"
+   },
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "3",
+    "description": "Rollenspiel"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "70",
+    "description": "Early Access"
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 0,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904360/ss_05141d527f3703c4f724db84ac41e1fcca988f82.600x338.jpg?t=1779717385",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904360/ss_05141d527f3703c4f724db84ac41e1fcca988f82.1920x1080.jpg?t=1779717385"
+   },
+   {
+    "id": 1,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904360/ss_0bdc23178974283058a7648b12748978bf5067e8.600x338.jpg?t=1779717385",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904360/ss_0bdc23178974283058a7648b12748978bf5067e8.1920x1080.jpg?t=1779717385"
+   },
+   {
+    "id": 2,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904360/ss_106105adb5e318f13f1ff188ec5993e82c2455b9.600x338.jpg?t=1779717385",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904360/ss_106105adb5e318f13f1ff188ec5993e82c2455b9.1920x1080.jpg?t=1779717385"
+   },
+   {
+    "id": 3,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904360/ss_d989f50c58cd8ecb031de72174831a3824e2b943.600x338.jpg?t=1779717385",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904360/ss_d989f50c58cd8ecb031de72174831a3824e2b943.1920x1080.jpg?t=1779717385"
+   },
+   {
+    "id": 4,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904360/ss_d77bc52de150fc915daee8a111cca6a220c1f85a.600x338.jpg?t=1779717385",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904360/ss_d77bc52de150fc915daee8a111cca6a220c1f85a.1920x1080.jpg?t=1779717385"
+   },
+   {
+    "id": 5,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904360/ss_0d08700ab0416f9101c8214fcd270f795be4f7c4.600x338.jpg?t=1779717385",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904360/ss_0d08700ab0416f9101c8214fcd270f795be4f7c4.1920x1080.jpg?t=1779717385"
+   }
+  ],
+  "movies": [
+   {
+    "id": 256999707,
+    "name": "Trailer 1",
+    "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256999707/movie.293x165.jpg?t=1717757668",
+    "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/1904360/660074/9483da34e9a6b5354212ffd8ad5921d453a291f8/1751045758/dash_av1.mpd?t=1717757668",
+    "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/1904360/660074/9483da34e9a6b5354212ffd8ad5921d453a291f8/1751045758/dash_h264.mpd?t=1717757668",
+    "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/1904360/660074/9483da34e9a6b5354212ffd8ad5921d453a291f8/1751045758/hls_264_master.m3u8?t=1717757668",
+    "highlight": true
+   }
+  ],
+  "release_date": {
+   "coming_soon": true,
+   "date": "Bald verfügbar"
+  },
+  "support_info": {
+   "url": "",
+   "email": "silentparrotstudio@gmail.com"
+  },
+  "background": "https://store.akamai.steamstatic.com/images/storepagebackground/app/1904360?t=1779717385",
+  "background_raw": "https://store.akamai.steamstatic.com/images/storepagebackground/app/1904360?t=1779717385",
+  "content_descriptors": {
+   "ids": [],
+   "notes": null
+  },
+  "ratings": {
+   "dejus": {
+    "rating_generated": "1",
+    "rating": "l",
+    "required_age": "0",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   },
+   "steam_germany": {
+    "rating_generated": "1",
+    "rating": "0",
+    "required_age": "0",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   }
+  }
+ },
+ "histogram_http": 200,
+ "histogram": {
+  "success": 1,
+  "results": {
+   "start_date": null,
+   "end_date": null,
+   "weeks": [],
+   "rollup_type": "week",
+   "recent": []
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "news_http": 200,
+ "news": {
+  "appnews": {
+   "appid": 1904360,
+   "newsitems": [
+    {
+     "gid": "1789580505255108",
+     "title": "Devlog #2",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1789580505255108",
+     "is_external_url": true,
+     "author": "SPS Dev",
+     "contents": "Hello everyone, Some of you might think the project is abandoned or something.. but it's not. Last summer I refactorized the entire game. Since then I started adding new content. I won't show everything now because I (hopefully) will release another devlog and the demo/Prologue in February. Here is a short list with what the features I already added or are work in progress: Let's start with the \"Renovation\" part: Breakable furniture like benches and metal cabinets Paintable walls - choose what paint to use either from the paint buckets or from UI Floors and ceilings have a texture for now, but later will replace it with a proper wooden floor model or something Trash - can be collected, as the broken parts from furniture, and earn some money when putting in the trash bin Now regarding the shop: Buy fruniture like shelves and place them inside the shop from the laptop Place objects either on walls (ex paintings) or on the shelves Receive customers - not all customers who enter the shop will buy an item or items Meet customers at the checkout: - if they want to buy something, take the money and give change (if any) - if they want to sell something, inspect the item and if you decide t...",
+     "feedlabel": "Community Announcements",
+     "date": 1737503705,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 1904360
+    },
+    {
+     "gid": "5746109972557568496",
+     "title": "Devlog #1",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5746109972557568496",
+     "is_external_url": true,
+     "author": "SPS Dev",
+     "contents": "Hi everyone, I want to start by thanking everyone for following and wishlisting the game :) Below I will present the current state of the game. Renovate the store by: Cleaning the floor {STEAM_CLAN_IMAGE}/44880014/118cb5b771f604154d29818f845670065b1c82f8.gif Painting (for now) the floor and ceiling: {STEAM_CLAN_IMAGE}/44880014/1b7d6b884684942f5e243aa36f8432837e24b8c0.gif {STEAM_CLAN_IMAGE}/44880014/2dfb6d594dc57b8e466ad1f50a30ceb2b58a3362.gif Painting the walls by either selecting a texture/color from the UI or buckets: {STEAM_CLAN_IMAGE}/44880014/5b3ca9bf425256454d4efd861b3cf0dbb46c1eac.gif {STEAM_CLAN_IMAGE}/44880014/5f37e745bbbd302a4f5ad0ead028c5d34ea4f70b.gif Now you can: Receive clients {STEAM_CLAN_IMAGE}/44880014/a0475af04418d83dcb11fa95baca11ba1c8b0783.gif Buy or sell objects {STEAM_CLAN_IMAGE}/44880014/5e0490516d5a208594129127bc402a8143091903.gif Take or give money to the client: {STEAM_CLAN_IMAGE}/44880014/58f3e6ec21da33df199524aab6fa7a0a7fb10b66.gif Buy furniture (only one model for now): {STEAM_CLAN_IMAGE}/44880014/7df70fccccb2fb06d238afb317459f3b057720c8.gif Place objects in shop: {STEAM_CLAN_IMAGE}/44880014/738c4fbec63e714647c6d9beae6b20642a97a510.gif Go to storage auc...",
+     "feedlabel": "Community Announcements",
+     "date": 1717885797,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 1904360,
+     "tags": [
+      "workshop"
+     ]
+    }
+   ],
+   "count": 2
+  }
+ },
+ "achievements_http": 403,
+ "achievements": null
+}

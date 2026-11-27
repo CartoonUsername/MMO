@@ -1,0 +1,539 @@
+{
+ "appid": 1258080,
+ "anzeigename": "Shop Titans",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=1258080&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=1258080&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Shop%20Titans&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Shop Titans",
+ "aufloesung_treffer": [
+  {
+   "id": 1258080,
+   "name": "Shop Titans",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "chest01",
+     "percent": "60.2"
+    },
+    {
+     "name": "tutorial",
+     "percent": "59.7"
+    },
+    {
+     "name": "commonres01",
+     "percent": "55.9"
+    },
+    {
+     "name": "gold01",
+     "percent": "53.0"
+    },
+    {
+     "name": "craft01",
+     "percent": "44.6"
+    },
+    {
+     "name": "sell01",
+     "percent": "43.9"
+    },
+    {
+     "name": "expansion01",
+     "percent": "41.9"
+    },
+    {
+     "name": "level01",
+     "percent": "39.6"
+    },
+    {
+     "name": "energy01",
+     "percent": "35.8"
+    },
+    {
+     "name": "workers01",
+     "percent": "34.5"
+    },
+    {
+     "name": "blueprint01",
+     "percent": "34.1"
+    },
+    {
+     "name": "bigsale01",
+     "percent": "34.0"
+    },
+    {
+     "name": "gold02",
+     "percent": "32.5"
+    },
+    {
+     "name": "jackslot01",
+     "percent": "27.8"
+    },
+    {
+     "name": "master01",
+     "percent": "27.0"
+    },
+    {
+     "name": "advlevel01",
+     "percent": "25.7"
+    },
+    {
+     "name": "loot01",
+     "percent": "24.0"
+    },
+    {
+     "name": "boss01",
+     "percent": "23.9"
+    },
+    {
+     "name": "damage01",
+     "percent": "23.6"
+    },
+    {
+     "name": "craft02",
+     "percent": "23.5"
+    },
+    {
+     "name": "commonres02",
+     "percent": "22.0"
+    },
+    {
+     "name": "gold03",
+     "percent": "20.5"
+    },
+    {
+     "name": "quest01",
+     "percent": "20.1"
+    },
+    {
+     "name": "workers02",
+     "percent": "19.7"
+    },
+    {
+     "name": "level02",
+     "percent": "18.1"
+    },
+    {
+     "name": "ascend01",
+     "percent": "16.8"
+    },
+    {
+     "name": "advlevel02",
+     "percent": "16.2"
+    },
+    {
+     "name": "furniture01",
+     "percent": "15.8"
+    },
+    {
+     "name": "help01",
+     "percent": "14.6"
+    },
+    {
+     "name": "blueprint02",
+     "percent": "14.6"
+    },
+    {
+     "name": "master02",
+     "percent": "14.0"
+    },
+    {
+     "name": "energy02",
+     "percent": "14.0"
+    },
+    {
+     "name": "champions01",
+     "percent": "12.8"
+    },
+    {
+     "name": "twinenchant01",
+     "percent": "12.7"
+    },
+    {
+     "name": "gold04",
+     "percent": "12.7"
+    },
+    {
+     "name": "bigsale02",
+     "percent": "12.2"
+    },
+    {
+     "name": "chest02",
+     "percent": "10.9"
+    },
+    {
+     "name": "uncommonres01",
+     "percent": "10.5"
+    },
+    {
+     "name": "damage02",
+     "percent": "10.2"
+    },
+    {
+     "name": "master03",
+     "percent": "10.0"
+    },
+    {
+     "name": "expansion02",
+     "percent": "9.6"
+    },
+    {
+     "name": "advlevel03",
+     "percent": "9.6"
+    },
+    {
+     "name": "sell02",
+     "percent": "9.5"
+    },
+    {
+     "name": "loot02",
+     "percent": "9.1"
+    },
+    {
+     "name": "workers03",
+     "percent": "9.1"
+    },
+    {
+     "name": "craft03",
+     "percent": "9.1"
+    },
+    {
+     "name": "boss02",
+     "percent": "9.0"
+    },
+    {
+     "name": "commonres03",
+     "percent": "9.0"
+    },
+    {
+     "name": "gold05",
+     "percent": "8.6"
+    },
+    {
+     "name": "enchant01",
+     "percent": "8.2"
+    },
+    {
+     "name": "ascend02",
+     "percent": "8.0"
+    },
+    {
+     "name": "quest02",
+     "percent": "8.0"
+    },
+    {
+     "name": "damage03",
+     "percent": "7.8"
+    },
+    {
+     "name": "help02",
+     "percent": "7.7"
+    },
+    {
+     "name": "furniture02",
+     "percent": "7.4"
+    },
+    {
+     "name": "uncommonres02",
+     "percent": "7.3"
+    },
+    {
+     "name": "bigsale03",
+     "percent": "6.9"
+    },
+    {
+     "name": "level03",
+     "percent": "6.9"
+    },
+    {
+     "name": "rareres01",
+     "percent": "6.6"
+    },
+    {
+     "name": "legenchant01",
+     "percent": "6.5"
+    },
+    {
+     "name": "energy03",
+     "percent": "6.1"
+    },
+    {
+     "name": "advlevel04",
+     "percent": "5.9"
+    },
+    {
+     "name": "gold06",
+     "percent": "5.9"
+    },
+    {
+     "name": "typeunlock01",
+     "percent": "5.3"
+    },
+    {
+     "name": "chest03",
+     "percent": "5.2"
+    },
+    {
+     "name": "rareres02",
+     "percent": "4.9"
+    },
+    {
+     "name": "blueprint03",
+     "percent": "4.7"
+    },
+    {
+     "name": "loot03",
+     "percent": "4.4"
+    },
+    {
+     "name": "master04",
+     "percent": "4.3"
+    },
+    {
+     "name": "furniture03",
+     "percent": "4.1"
+    },
+    {
+     "name": "argon_a",
+     "percent": "4.0"
+    },
+    {
+     "name": "lilu_a",
+     "percent": "3.9"
+    },
+    {
+     "name": "craft04",
+     "percent": "3.8"
+    },
+    {
+     "name": "ascend03",
+     "percent": "3.5"
+    },
+    {
+     "name": "jackslot02",
+     "percent": "3.4"
+    },
+    {
+     "name": "yami_a",
+     "percent": "3.3"
+    },
+    {
+     "name": "sia_a",
+     "percent": "3.3"
+    },
+    {
+     "name": "expansion03",
+     "percent": "3.3"
+    },
+    {
+     "name": "uncommonres03",
+     "percent": "3.1"
+    },
+    {
+     "name": "advlevel05",
+     "percent": "3.1"
+    },
+    {
+     "name": "rudo_a",
+     "percent": "3.0"
+    },
+    {
+     "name": "commonres04",
+     "percent": "3.0"
+    },
+    {
+     "name": "quest03",
+     "percent": "2.6"
+    },
+    {
+     "name": "master05",
+     "percent": "2.1"
+    },
+    {
+     "name": "boss03",
+     "percent": "2.1"
+    },
+    {
+     "name": "loot04",
+     "percent": "2.1"
+    },
+    {
+     "name": "rareres03",
+     "percent": "2.0"
+    },
+    {
+     "name": "enchant02",
+     "percent": "1.9"
+    },
+    {
+     "name": "craft05",
+     "percent": "1.9"
+    },
+    {
+     "name": "level04",
+     "percent": "1.9"
+    },
+    {
+     "name": "jackslot03",
+     "percent": "1.7"
+    },
+    {
+     "name": "sell03",
+     "percent": "1.7"
+    },
+    {
+     "name": "quest04",
+     "percent": "1.6"
+    },
+    {
+     "name": "help03",
+     "percent": "1.4"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Shop Titans",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "5. Mai 2020"
+  },
+  "achievements": {
+   "total": 94,
+   "highlighted": [
+    {
+     "icon": "bb03bcb7258d614f92ec7902e7ac4642d2d4a47f.jpg",
+     "localized_name": "Erste Schritte für Titanen",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Erste Schritte für Titanen",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1258080/bb03bcb7258d614f92ec7902e7ac4642d2d4a47f.jpg"
+    },
+    {
+     "icon": "ad001f5d97a39fefe7c90a32627d9ab11c972c9a.jpg",
+     "localized_name": "Angehender Händler",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Angehender Händler",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1258080/ad001f5d97a39fefe7c90a32627d9ab11c972c9a.jpg"
+    },
+    {
+     "icon": "5e75d0798c4441a6574e26d53bd9eb23402d168a.jpg",
+     "localized_name": "Versierter Händler",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Versierter Händler",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1258080/5e75d0798c4441a6574e26d53bd9eb23402d168a.jpg"
+    },
+    {
+     "icon": "ad001f5d97a39fefe7c90a32627d9ab11c972c9a.jpg",
+     "localized_name": "Meisterhafter Händler",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Meisterhafter Händler",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1258080/ad001f5d97a39fefe7c90a32627d9ab11c972c9a.jpg"
+    },
+    {
+     "icon": "ad001f5d97a39fefe7c90a32627d9ab11c972c9a.jpg",
+     "localized_name": "Herausragender Händler",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Herausragender Händler",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1258080/ad001f5d97a39fefe7c90a32627d9ab11c972c9a.jpg"
+    },
+    {
+     "icon": "3b5153751a7537f276512c21eee1840ca00bfbe7.jpg",
+     "localized_name": "Münzengeklimper",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Münzengeklimper",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1258080/3b5153751a7537f276512c21eee1840ca00bfbe7.jpg"
+    },
+    {
+     "icon": "3b5153751a7537f276512c21eee1840ca00bfbe7.jpg",
+     "localized_name": "Hübsches Sümmchen",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Hübsches Sümmchen",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1258080/3b5153751a7537f276512c21eee1840ca00bfbe7.jpg"
+    },
+    {
+     "icon": "3b5153751a7537f276512c21eee1840ca00bfbe7.jpg",
+     "localized_name": "Goldige Mäuse",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Goldige Mäuse",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1258080/3b5153751a7537f276512c21eee1840ca00bfbe7.jpg"
+    },
+    {
+     "icon": "3b5153751a7537f276512c21eee1840ca00bfbe7.jpg",
+     "localized_name": "Majestätisches Lösegeld",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Majestätisches Lösegeld",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1258080/3b5153751a7537f276512c21eee1840ca00bfbe7.jpg"
+    },
+    {
+     "icon": "3b5153751a7537f276512c21eee1840ca00bfbe7.jpg",
+     "localized_name": "Krösus",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Krösus",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1258080/3b5153751a7537f276512c21eee1840ca00bfbe7.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Kabam Games, Inc."
+  ],
+  "publishers": [
+   "Kabam Games, Inc."
+  ],
+  "genres": [
+   {
+    "id": "25",
+    "description": "Abenteuer"
+   },
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "3",
+    "description": "Rollenspiel"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "37",
+    "description": "Kostenlos spielbar"
+   }
+  ],
+  "price_overview": null,
+  "dlc_anzahl": 0,
+  "categories": [
+   "Einzelspieler",
+   "Mehrspieler",
+   "MMO",
+   "Koop",
+   "Online-Koop",
+   "Plattformübergreifender Mehrspieler",
+   "Steam-Errungenschaften",
+   "Steam-Sammelkarten",
+   "Käufe im Spiel",
+   "Familienbibliothek"
+  ]
+ }
+}

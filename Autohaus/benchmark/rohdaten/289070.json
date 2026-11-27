@@ -1,0 +1,1464 @@
+{
+ "appid": 289070,
+ "anzeigename": "Sid Meier's Civilization VI",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=289070&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=289070&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Sid%20Meier%27s%20Civilization%20VI&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Sid Meier's Civilization VI",
+ "aufloesung_treffer": [
+  {
+   "id": 289070,
+   "name": "Sid Meier’s Civilization® VI",
+   "typ": "app"
+  },
+  {
+   "id": 947510,
+   "name": "Sid Meier's Civilization® VI: Gathering Storm",
+   "typ": "app"
+  },
+  {
+   "id": 645402,
+   "name": "Sid Meier’s Civilization® VI: Rise and Fall",
+   "typ": "app"
+  },
+  {
+   "id": 1388850,
+   "name": "Sid Meier's Civilization® VI: Babylon Pack",
+   "typ": "app"
+  },
+  {
+   "id": 1478300,
+   "name": "Sid Meier's Civilization® VI: Portugal Pack",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "NEW_ACHIEVEMENT_4_14",
+     "percent": "74.3"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_20",
+     "percent": "73.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_13",
+     "percent": "70.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_23",
+     "percent": "68.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_16",
+     "percent": "64.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_15",
+     "percent": "60.6"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_17",
+     "percent": "49.7"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_12",
+     "percent": "39.1"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_18",
+     "percent": "38.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_0",
+     "percent": "37.3"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_0",
+     "percent": "36.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_28",
+     "percent": "36.8"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_35",
+     "percent": "35.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_19",
+     "percent": "34.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_1",
+     "percent": "33.7"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_2",
+     "percent": "32.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_3",
+     "percent": "29.9"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_35",
+     "percent": "27.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_5",
+     "percent": "25.5"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_20",
+     "percent": "24.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_31",
+     "percent": "24.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_8",
+     "percent": "21.3"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_28",
+     "percent": "20.9"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_36",
+     "percent": "20.8"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_30",
+     "percent": "20.6"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_22",
+     "percent": "20.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_11",
+     "percent": "20.0"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_16",
+     "percent": "19.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_27",
+     "percent": "19.8"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_24",
+     "percent": "19.8"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_10",
+     "percent": "19.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_30",
+     "percent": "16.0"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_33",
+     "percent": "15.7"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_10",
+     "percent": "15.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_4",
+     "percent": "15.3"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_14",
+     "percent": "14.8"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_26",
+     "percent": "14.1"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_3",
+     "percent": "13.6"
+    },
+    {
+     "name": "DLC4_ACHIEVEMENT_05",
+     "percent": "12.1"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_32",
+     "percent": "11.3"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_9",
+     "percent": "11.3"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_26",
+     "percent": "11.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_5",
+     "percent": "10.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_29",
+     "percent": "10.1"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_29",
+     "percent": "9.4"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_32",
+     "percent": "9.1"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_21",
+     "percent": "9.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_12",
+     "percent": "9.0"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_31",
+     "percent": "8.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_22",
+     "percent": "8.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_24",
+     "percent": "8.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_6",
+     "percent": "8.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_11",
+     "percent": "8.1"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_10",
+     "percent": "7.9"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_38",
+     "percent": "7.9"
+    },
+    {
+     "name": "STK5_ACHIEVEMENT_03",
+     "percent": "7.7"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_37",
+     "percent": "7.7"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_30",
+     "percent": "7.7"
+    },
+    {
+     "name": "STK4_ACHIEVEMENT_03",
+     "percent": "7.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_7",
+     "percent": "7.1"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_2",
+     "percent": "6.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_26",
+     "percent": "6.8"
+    },
+    {
+     "name": "STK4_ACHIEVEMENT_02",
+     "percent": "6.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_19",
+     "percent": "6.3"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_33",
+     "percent": "6.1"
+    },
+    {
+     "name": "STK3_ACHIEVEMENT_06",
+     "percent": "5.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_23",
+     "percent": "5.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_1",
+     "percent": "5.8"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_31",
+     "percent": "5.8"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_25",
+     "percent": "5.7"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_21",
+     "percent": "5.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_14",
+     "percent": "5.3"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_28",
+     "percent": "5.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_13",
+     "percent": "5.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_16",
+     "percent": "4.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_28",
+     "percent": "4.8"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_23",
+     "percent": "4.8"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_20",
+     "percent": "4.7"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_24",
+     "percent": "4.5"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_05",
+     "percent": "4.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_4",
+     "percent": "4.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_1",
+     "percent": "4.5"
+    },
+    {
+     "name": "STK5_ACHIEVEMENT_05",
+     "percent": "4.3"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_22",
+     "percent": "4.3"
+    },
+    {
+     "name": "STK5_ACHIEVEMENT_06",
+     "percent": "4.2"
+    },
+    {
+     "name": "STK2_ACHIEVEMENT_03",
+     "percent": "4.2"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_07",
+     "percent": "4.2"
+    },
+    {
+     "name": "STK5_ACHIEVEMENT_04",
+     "percent": "4.1"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_17",
+     "percent": "4.1"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_25",
+     "percent": "4.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_22",
+     "percent": "4.0"
+    },
+    {
+     "name": "STK4_ACHIEVEMENT_06",
+     "percent": "3.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_6",
+     "percent": "3.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_13",
+     "percent": "3.8"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_27",
+     "percent": "3.8"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_21",
+     "percent": "3.8"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_18",
+     "percent": "3.8"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_29",
+     "percent": "3.7"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_10",
+     "percent": "3.6"
+    },
+    {
+     "name": "DLC3_ACHIEVEMENT_01",
+     "percent": "3.6"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_22",
+     "percent": "3.6"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_21",
+     "percent": "3.6"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_4",
+     "percent": "3.6"
+    },
+    {
+     "name": "STK2_ACHIEVEMENT_04",
+     "percent": "3.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_2",
+     "percent": "3.5"
+    },
+    {
+     "name": "STK2_ACHIEVEMENT_05",
+     "percent": "3.4"
+    },
+    {
+     "name": "DLC4_ACHIEVEMENT_01",
+     "percent": "3.4"
+    },
+    {
+     "name": "STK1_ACHIEVEMENT_05",
+     "percent": "3.3"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_21",
+     "percent": "3.3"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_2_15",
+     "percent": "3.3"
+    },
+    {
+     "name": "STK4_ACHIEVEMENT_01",
+     "percent": "3.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_24",
+     "percent": "3.2"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_23",
+     "percent": "3.1"
+    },
+    {
+     "name": "DLC5_ACHIEVEMENT_05",
+     "percent": "3.1"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_0",
+     "percent": "3.1"
+    },
+    {
+     "name": "DLC6_ACHIEVEMENT_01",
+     "percent": "3.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_15",
+     "percent": "3.0"
+    },
+    {
+     "name": "STK4_ACHIEVEMENT_07",
+     "percent": "2.9"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_20",
+     "percent": "2.9"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_09",
+     "percent": "2.9"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_17",
+     "percent": "2.9"
+    },
+    {
+     "name": "DLC5_ACHIEVEMENT_01",
+     "percent": "2.9"
+    },
+    {
+     "name": "DLC3_ACHIEVEMENT_10",
+     "percent": "2.9"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_06",
+     "percent": "2.8"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_09",
+     "percent": "2.7"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_03",
+     "percent": "2.7"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_05",
+     "percent": "2.6"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_02",
+     "percent": "2.6"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_04",
+     "percent": "2.5"
+    },
+    {
+     "name": "DLC2_ACHIEVEMENT_01",
+     "percent": "2.5"
+    },
+    {
+     "name": "STK6_ACHIEVEMENT_01",
+     "percent": "2.4"
+    },
+    {
+     "name": "STK4_ACHIEVEMENT_04",
+     "percent": "2.4"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_06",
+     "percent": "2.4"
+    },
+    {
+     "name": "STK3_ACHIEVEMENT_01",
+     "percent": "2.3"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_15",
+     "percent": "2.3"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_25",
+     "percent": "2.3"
+    },
+    {
+     "name": "DLC4_ACHIEVEMENT_02",
+     "percent": "2.3"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_12",
+     "percent": "2.3"
+    },
+    {
+     "name": "STK3_ACHIEVEMENT_02",
+     "percent": "2.2"
+    },
+    {
+     "name": "STK2_ACHIEVEMENT_06",
+     "percent": "2.2"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_04",
+     "percent": "2.2"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_01",
+     "percent": "2.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_29",
+     "percent": "2.2"
+    },
+    {
+     "name": "STK1_ACHIEVEMENT_02",
+     "percent": "2.1"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_08",
+     "percent": "2.1"
+    },
+    {
+     "name": "DLC6_ACHIEVEMENT_02",
+     "percent": "2.1"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_20",
+     "percent": "2.1"
+    },
+    {
+     "name": "NEB_ACHIEVEMENT_06",
+     "percent": "2.0"
+    },
+    {
+     "name": "ROYALE_ACHIEVEMENT_04",
+     "percent": "2.0"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_03",
+     "percent": "2.0"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_01",
+     "percent": "2.0"
+    },
+    {
+     "name": "STK1_ACHIEVEMENT_01",
+     "percent": "1.8"
+    },
+    {
+     "name": "DLC1_ACHIEVEMENT_01",
+     "percent": "1.8"
+    },
+    {
+     "name": "STK5_ACHIEVEMENT_01",
+     "percent": "1.7"
+    },
+    {
+     "name": "STK2_ACHIEVEMENT_01",
+     "percent": "1.7"
+    },
+    {
+     "name": "ROYALE_ACHIEVEMENT_01",
+     "percent": "1.7"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_08",
+     "percent": "1.7"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_07",
+     "percent": "1.7"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_30",
+     "percent": "1.7"
+    },
+    {
+     "name": "STK5_ACHIEVEMENT_02",
+     "percent": "1.6"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_18",
+     "percent": "1.6"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_5_3",
+     "percent": "1.6"
+    },
+    {
+     "name": "ARR_ACHIEVEMENT_07",
+     "percent": "1.5"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_31",
+     "percent": "1.5"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_02",
+     "percent": "1.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_31",
+     "percent": "1.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_10",
+     "percent": "1.5"
+    },
+    {
+     "name": "ROYALE_ACHIEVEMENT_03",
+     "percent": "1.4"
+    },
+    {
+     "name": "ROYALE_ACHIEVEMENT_02",
+     "percent": "1.4"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_27",
+     "percent": "1.4"
+    },
+    {
+     "name": "STK6_ACHIEVEMENT_04",
+     "percent": "1.3"
+    },
+    {
+     "name": "ARR_ACHIEVEMENT_05",
+     "percent": "1.3"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_16",
+     "percent": "1.3"
+    },
+    {
+     "name": "NEB_ACHIEVEMENT_11",
+     "percent": "1.2"
+    },
+    {
+     "name": "NEB_ACHIEVEMENT_04",
+     "percent": "1.2"
+    },
+    {
+     "name": "DLC5_ACHIEVEMENT_06",
+     "percent": "1.2"
+    },
+    {
+     "name": "DLC2_ACHIEVEMENT_03",
+     "percent": "1.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_5_0",
+     "percent": "1.2"
+    },
+    {
+     "name": "NEB_ACHIEVEMENT_02",
+     "percent": "1.1"
+    },
+    {
+     "name": "NEB_ACHIEVEMENT_01",
+     "percent": "1.1"
+    },
+    {
+     "name": "ARR_ACHIEVEMENT_10",
+     "percent": "1.1"
+    },
+    {
+     "name": "DLC6_ACHIEVEMENT_07",
+     "percent": "1.1"
+    },
+    {
+     "name": "NEB_ACHIEVEMENT_10",
+     "percent": "1.0"
+    },
+    {
+     "name": "NEB_ACHIEVEMENT_03",
+     "percent": "1.0"
+    },
+    {
+     "name": "STK3_ACHIEVEMENT_05",
+     "percent": "1.0"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_34",
+     "percent": "1.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_5_1",
+     "percent": "1.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_27",
+     "percent": "1.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_9",
+     "percent": "1.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_8",
+     "percent": "1.0"
+    },
+    {
+     "name": "NEB_ACHIEVEMENT_12",
+     "percent": "0.9"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_23",
+     "percent": "0.9"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_19",
+     "percent": "0.9"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_15",
+     "percent": "0.9"
+    },
+    {
+     "name": "DLC4_ACHIEVEMENT_06",
+     "percent": "0.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_5_2",
+     "percent": "0.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_17",
+     "percent": "0.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_7",
+     "percent": "0.9"
+    },
+    {
+     "name": "NEB_ACHIEVEMENT_13",
+     "percent": "0.8"
+    },
+    {
+     "name": "NEB_ACHIEVEMENT_07",
+     "percent": "0.8"
+    },
+    {
+     "name": "ARR_ACHIEVEMENT_02",
+     "percent": "0.8"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_12",
+     "percent": "0.8"
+    },
+    {
+     "name": "DLC6_ACHIEVEMENT_03",
+     "percent": "0.8"
+    },
+    {
+     "name": "DLC4_ACHIEVEMENT_08",
+     "percent": "0.8"
+    },
+    {
+     "name": "DLC1_ACHIEVEMENT_05",
+     "percent": "0.8"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_6",
+     "percent": "0.8"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_5",
+     "percent": "0.8"
+    },
+    {
+     "name": "NEB_ACHIEVEMENT_09",
+     "percent": "0.7"
+    },
+    {
+     "name": "NEB_ACHIEVEMENT_08",
+     "percent": "0.7"
+    },
+    {
+     "name": "STK6_ACHIEVEMENT_03",
+     "percent": "0.7"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_34",
+     "percent": "0.7"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_28",
+     "percent": "0.7"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_18",
+     "percent": "0.7"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_19",
+     "percent": "0.7"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_14",
+     "percent": "0.7"
+    },
+    {
+     "name": "DLC2_ACHIEVEMENT_05",
+     "percent": "0.7"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_26",
+     "percent": "0.7"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_14",
+     "percent": "0.7"
+    },
+    {
+     "name": "NEB_ACHIEVEMENT_05",
+     "percent": "0.6"
+    },
+    {
+     "name": "STK5_ACHIEVEMENT_08",
+     "percent": "0.6"
+    },
+    {
+     "name": "STK4_ACHIEVEMENT_05",
+     "percent": "0.6"
+    },
+    {
+     "name": "ARR_ACHIEVEMENT_08",
+     "percent": "0.6"
+    },
+    {
+     "name": "STK3_ACHIEVEMENT_03",
+     "percent": "0.6"
+    },
+    {
+     "name": "ROYALE_ACHIEVEMENT_05",
+     "percent": "0.6"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_39",
+     "percent": "0.6"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_29",
+     "percent": "0.6"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_16",
+     "percent": "0.6"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_11",
+     "percent": "0.6"
+    },
+    {
+     "name": "DLC6_ACHIEVEMENT_06",
+     "percent": "0.6"
+    },
+    {
+     "name": "DLC4_ACHIEVEMENT_04",
+     "percent": "0.6"
+    },
+    {
+     "name": "DLC2_ACHIEVEMENT_04",
+     "percent": "0.6"
+    },
+    {
+     "name": "DLC1_ACHIEVEMENT_06",
+     "percent": "0.6"
+    },
+    {
+     "name": "DLC1_ACHIEVEMENT_04",
+     "percent": "0.6"
+    },
+    {
+     "name": "DLC1_ACHIEVEMENT_02",
+     "percent": "0.6"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_25",
+     "percent": "0.6"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_11",
+     "percent": "0.6"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_9",
+     "percent": "0.6"
+    },
+    {
+     "name": "STK3_ACHIEVEMENT_07",
+     "percent": "0.5"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_50",
+     "percent": "0.5"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_48",
+     "percent": "0.5"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_42",
+     "percent": "0.5"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_38",
+     "percent": "0.5"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_37",
+     "percent": "0.5"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_36",
+     "percent": "0.5"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_11",
+     "percent": "0.5"
+    },
+    {
+     "name": "RAF_ACHIEVEMENT_13",
+     "percent": "0.5"
+    },
+    {
+     "name": "DLC6_ACHIEVEMENT_10",
+     "percent": "0.5"
+    },
+    {
+     "name": "DLC6_ACHIEVEMENT_08",
+     "percent": "0.5"
+    },
+    {
+     "name": "DLC6_ACHIEVEMENT_05",
+     "percent": "0.5"
+    },
+    {
+     "name": "DLC5_ACHIEVEMENT_3",
+     "percent": "0.5"
+    },
+    {
+     "name": "DLC3_ACHIEVEMENT_08",
+     "percent": "0.5"
+    },
+    {
+     "name": "DLC3_ACHIEVEMENT_06",
+     "percent": "0.5"
+    },
+    {
+     "name": "DLC3_ACHIEVEMENT_05",
+     "percent": "0.5"
+    },
+    {
+     "name": "DLC3_ACHIEVEMENT_04",
+     "percent": "0.5"
+    },
+    {
+     "name": "DLC3_ACHIEVEMENT_03",
+     "percent": "0.5"
+    },
+    {
+     "name": "DLC2_ACHIEVEMENT_06",
+     "percent": "0.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_18",
+     "percent": "0.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_3",
+     "percent": "0.5"
+    },
+    {
+     "name": "STK6_ACHIEVEMENT_02",
+     "percent": "0.4"
+    },
+    {
+     "name": "ARR_ACHIEVEMENT_06",
+     "percent": "0.4"
+    },
+    {
+     "name": "ARR_ACHIEVEMENT_01",
+     "percent": "0.4"
+    },
+    {
+     "name": "STK1_ACHIEVEMENT_04",
+     "percent": "0.4"
+    },
+    {
+     "name": "STK1_ACHIEVEMENT_03",
+     "percent": "0.4"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_49",
+     "percent": "0.4"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_47",
+     "percent": "0.4"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_44",
+     "percent": "0.4"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_43",
+     "percent": "0.4"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_41",
+     "percent": "0.4"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_40",
+     "percent": "0.4"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_30",
+     "percent": "0.4"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_27",
+     "percent": "0.4"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_26",
+     "percent": "0.4"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_25",
+     "percent": "0.4"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_13",
+     "percent": "0.4"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_12",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC6_ACHIEVEMENT_09",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC6_ACHIEVEMENT_04",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC5_ACHIEVEMENT_10",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC5_ACHIEVEMENT_09",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC5_ACHIEVEMENT_08",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC5_ACHIEVEMENT_07",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC5_ACHIEVEMENT_02",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC4_ACHIEVEMENT_10",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC4_ACHIEVEMENT_09",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC4_ACHIEVEMENT_03",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC3_ACHIEVEMENT_09",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC3_ACHIEVEMENT_07",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC3_ACHIEVEMENT_02",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC2_ACHIEVEMENT_02",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC1_ACHIEVEMENT_07",
+     "percent": "0.4"
+    },
+    {
+     "name": "DLC1_ACHIEVEMENT_03",
+     "percent": "0.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_8",
+     "percent": "0.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_4_7",
+     "percent": "0.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_3_19",
+     "percent": "0.4"
+    },
+    {
+     "name": "STK6_ACHIEVEMENT_05",
+     "percent": "0.3"
+    },
+    {
+     "name": "STK5_ACHIEVEMENT_07",
+     "percent": "0.3"
+    },
+    {
+     "name": "ARR_ACHIEVEMENT_09",
+     "percent": "0.3"
+    },
+    {
+     "name": "ARR_ACHIEVEMENT_04",
+     "percent": "0.3"
+    },
+    {
+     "name": "ARR_ACHIEVEMENT_03",
+     "percent": "0.3"
+    },
+    {
+     "name": "STK3_ACHIEVEMENT_04",
+     "percent": "0.3"
+    },
+    {
+     "name": "STK2_ACHIEVEMENT_02",
+     "percent": "0.3"
+    },
+    {
+     "name": "RD2_ACHIEVEMENT_11",
+     "percent": "0.3"
+    },
+    {
+     "name": "RD2_ACHIEVEMENT_10",
+     "percent": "0.3"
+    },
+    {
+     "name": "RD2_ACHIEVEMENT_09",
+     "percent": "0.3"
+    },
+    {
+     "name": "RD2_ACHIEVEMENT_08",
+     "percent": "0.3"
+    },
+    {
+     "name": "RD2_ACHIEVEMENT_07",
+     "percent": "0.3"
+    },
+    {
+     "name": "RD2_ACHIEVEMENT_06",
+     "percent": "0.3"
+    },
+    {
+     "name": "RD2_ACHIEVEMENT_05",
+     "percent": "0.3"
+    },
+    {
+     "name": "RD2_ACHIEVEMENT_04",
+     "percent": "0.3"
+    },
+    {
+     "name": "RD2_ACHIEVEMENT_03",
+     "percent": "0.3"
+    },
+    {
+     "name": "RD2_ACHIEVEMENT_02",
+     "percent": "0.3"
+    },
+    {
+     "name": "RD2_ACHIEVEMENT_01",
+     "percent": "0.3"
+    },
+    {
+     "name": "STK1_ACHIEVEMENT_07",
+     "percent": "0.3"
+    },
+    {
+     "name": "STK1_ACHIEVEMENT_06",
+     "percent": "0.3"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_46",
+     "percent": "0.3"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_45",
+     "percent": "0.3"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_24",
+     "percent": "0.3"
+    },
+    {
+     "name": "VSV_ACHIEVEMENT_17",
+     "percent": "0.3"
+    },
+    {
+     "name": "DLC5_ACHIEVEMENT_4",
+     "percent": "0.3"
+    },
+    {
+     "name": "DLC4_ACHIEVEMENT_07",
+     "percent": "0.3"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Sid Meier’s Civilization® VI",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "20. Okt. 2016"
+  },
+  "achievements": {
+   "total": 320,
+   "highlighted": [
+    {
+     "icon": "007c03740680788b98da8aaf1d99c63534815103.jpg",
+     "localized_name": "Spiel, Siedler, Sieg",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Spiel, Siedler, Sieg",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/289070/007c03740680788b98da8aaf1d99c63534815103.jpg"
+    },
+    {
+     "icon": "e9a1bccdc9bcddc8e4c1af59073588384830b7d6.jpg",
+     "localized_name": "Häuptling",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Häuptling",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/289070/e9a1bccdc9bcddc8e4c1af59073588384830b7d6.jpg"
+    },
+    {
+     "icon": "d356d0e71850a067f609fa37b5f612947a82bc5c.jpg",
+     "localized_name": "Kriegsherrschaft",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Kriegsherrschaft",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/289070/d356d0e71850a067f609fa37b5f612947a82bc5c.jpg"
+    },
+    {
+     "icon": "70e3525b8ad1176a44fa745094f4c7d700ccd3cb.jpg",
+     "localized_name": "Großes Werk von Machiavelli",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Großes Werk von Machiavelli",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/289070/70e3525b8ad1176a44fa745094f4c7d700ccd3cb.jpg"
+    },
+    {
+     "icon": "29d7c58b97642b1252fcdbbf5bedaf0dbb211140.jpg",
+     "localized_name": "Von Gottes Gnaden",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Von Gottes Gnaden",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/289070/29d7c58b97642b1252fcdbbf5bedaf0dbb211140.jpg"
+    },
+    {
+     "icon": "6a9d828a146f8dcd267ad738e644415682a82331.jpg",
+     "localized_name": "Des Kaisers neues Spiel",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Des Kaisers neues Spiel",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/289070/6a9d828a146f8dcd267ad738e644415682a82331.jpg"
+    },
+    {
+     "icon": "c3b0519cf885984ae64a80356adb46dbf6963523.jpg",
+     "localized_name": "12 Heldentaten des Herkules",
+     "archived": 0,
+     "hidden": 0,
+     "name": "12 Heldentaten des Herkules",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/289070/c3b0519cf885984ae64a80356adb46dbf6963523.jpg"
+    },
+    {
+     "icon": "0bc83fc6a8c6ee08c7fd840b33e234daffb13703.jpg",
+     "localized_name": "Gottgleich",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Gottgleich",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/289070/0bc83fc6a8c6ee08c7fd840b33e234daffb13703.jpg"
+    },
+    {
+     "icon": "10e1f60706143d2d0ed05b532fa58b9c0de471bf.jpg",
+     "localized_name": "Reise zum Mars",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Reise zum Mars",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/289070/10e1f60706143d2d0ed05b532fa58b9c0de471bf.jpg"
+    },
+    {
+     "icon": "d8ab5716df374dc658b4fc311cf549d1da64fd3a.jpg",
+     "localized_name": "Nirwana",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Nirwana",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/289070/d8ab5716df374dc658b4fc311cf549d1da64fd3a.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Firaxis Games",
+   "Aspyr (Mac)",
+   "Aspyr (Linux)"
+  ],
+  "publishers": [
+   "2K",
+   "Aspyr (Mac)",
+   "Aspyr (Linux)"
+  ],
+  "genres": [
+   {
+    "id": "2",
+    "description": "Strategie"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 5999,
+   "final": 599,
+   "discount_percent": 90,
+   "initial_formatted": "$59.99",
+   "final_formatted": "$5.99"
+  },
+  "dlc_anzahl": 10,
+  "categories": [
+   "Einzelspieler",
+   "Mehrspieler",
+   "PvP",
+   "Online-PvP",
+   "LAN-PvP",
+   "PvP-Spiele mit geteiltem Bildschirm",
+   "Geteilter Bildschirm",
+   "Plattformübergreifender Mehrspieler",
+   "Steam-Errungenschaften",
+   "Steam-Sammelkarten",
+   "Steam Workshop",
+   "Käufe im Spiel",
+   "Steam-Spielzugbenachrichtigungen",
+   "Remote Play auf Tablets",
+   "Remote Play Together",
+   "Familienbibliothek"
+  ]
+ }
+}

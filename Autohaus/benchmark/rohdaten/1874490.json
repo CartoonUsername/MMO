@@ -1,0 +1,298 @@
+{
+ "appid": 1874490,
+ "anzeigename": "Potionomics",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=1874490&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=1874490&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Potionomics&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Potionomics",
+ "aufloesung_treffer": [
+  {
+   "id": 1874490,
+   "name": "Potionomics",
+   "typ": "app"
+  },
+  {
+   "id": 3240680,
+   "name": "Potionomics - Boss Finn Content Pack",
+   "typ": "app"
+  },
+  {
+   "id": 2170740,
+   "name": "Potionomics - Artbook",
+   "typ": "app"
+  },
+  {
+   "id": 2142970,
+   "name": "Potionomics - Originaler Game-Soundtrack",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "Debt_Acquired",
+     "percent": "97.7"
+    },
+    {
+     "name": "Money_500",
+     "percent": "79.6"
+    },
+    {
+     "name": "Carnival_Beat_Roxanne",
+     "percent": "65.1"
+    },
+    {
+     "name": "Money_10000",
+     "percent": "53.9"
+    },
+    {
+     "name": "IngredientExpansion_30",
+     "percent": "50.6"
+    },
+    {
+     "name": "PotionBrew_100",
+     "percent": "47.3"
+    },
+    {
+     "name": "Carnival_InstantRoundWin",
+     "percent": "46.6"
+    },
+    {
+     "name": "MukTuk_Upgrade_Max",
+     "percent": "41.8"
+    },
+    {
+     "name": "Carnival_Beat_Corsac",
+     "percent": "39.9"
+    },
+    {
+     "name": "Money_2500",
+     "percent": "39.6"
+    },
+    {
+     "name": "IngredientExpansion_60",
+     "percent": "34.4"
+    },
+    {
+     "name": "Money_0",
+     "percent": "29.1"
+    },
+    {
+     "name": "Carnival_Beat_BossFinn",
+     "percent": "26.8"
+    },
+    {
+     "name": "Relationship_Romantic",
+     "percent": "25.9"
+    },
+    {
+     "name": "PotionBrew_300",
+     "percent": "25.0"
+    },
+    {
+     "name": "IngredientExpansion_100",
+     "percent": "23.2"
+    },
+    {
+     "name": "PotionBrew_MaxTier",
+     "percent": "22.7"
+    },
+    {
+     "name": "Carnival_Beat_Anubia",
+     "percent": "20.5"
+    },
+    {
+     "name": "Debt_PaidOff",
+     "percent": "17.3"
+    },
+    {
+     "name": "Carnival_Beat_Robin",
+     "percent": "17.3"
+    },
+    {
+     "name": "Relationship_Max_1",
+     "percent": "17.1"
+    },
+    {
+     "name": "Adventure_Complete_MavensTower",
+     "percent": "14.8"
+    },
+    {
+     "name": "Haggle_StressGameOver",
+     "percent": "14.0"
+    },
+    {
+     "name": "Gift_Luna_Bug",
+     "percent": "11.9"
+    },
+    {
+     "name": "ShopUpgrade_Complete",
+     "percent": "11.3"
+    },
+    {
+     "name": "Relationship_Max_3",
+     "percent": "9.2"
+    },
+    {
+     "name": "PotionBrew_MaxTier_All",
+     "percent": "8.1"
+    },
+    {
+     "name": "Relationship_Decline",
+     "percent": "7.5"
+    },
+    {
+     "name": "Relationship_Max_7",
+     "percent": "6.2"
+    },
+    {
+     "name": "Relationship_Max_10",
+     "percent": "5.1"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Potionomics",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "17. Okt. 2022"
+  },
+  "achievements": {
+   "total": 30,
+   "highlighted": [
+    {
+     "icon": "8d163a7b50d2d46fb078a8f8e36407a65addc0b3.jpg",
+     "localized_name": "Contractual Obligations",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Contractual Obligations",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1874490/8d163a7b50d2d46fb078a8f8e36407a65addc0b3.jpg"
+    },
+    {
+     "icon": "caabc7c1ffd374e4e48b56eb7742b3f070dbf7f1.jpg",
+     "localized_name": "Roxanne's Ruin",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Roxanne's Ruin",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1874490/caabc7c1ffd374e4e48b56eb7742b3f070dbf7f1.jpg"
+    },
+    {
+     "icon": "4809090f3a83c03b92afb1dbbc3d982332cfee59.jpg",
+     "localized_name": "Corsac's Comeuppance",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Corsac's Comeuppance",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1874490/4809090f3a83c03b92afb1dbbc3d982332cfee59.jpg"
+    },
+    {
+     "icon": "e9adfdcbfec9c16127e7131df07c58b63680c8dd.jpg",
+     "localized_name": "Boss Finn's Bane",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Boss Finn's Bane",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1874490/e9adfdcbfec9c16127e7131df07c58b63680c8dd.jpg"
+    },
+    {
+     "icon": "c61ce77338eab1b7ef515d191b236f046e727a05.jpg",
+     "localized_name": "Anubia's Annihilator",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Anubia's Annihilator",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1874490/c61ce77338eab1b7ef515d191b236f046e727a05.jpg"
+    },
+    {
+     "icon": "ae18f4aa6ec45e250cbd2a2ea636757650f30ba9.jpg",
+     "localized_name": "Toppled the Monarch",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Toppled the Monarch",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1874490/ae18f4aa6ec45e250cbd2a2ea636757650f30ba9.jpg"
+    },
+    {
+     "icon": "f6b943d83949c8528c3d3c495d89e32dbb809501.jpg",
+     "localized_name": "No Contest",
+     "archived": 0,
+     "hidden": 0,
+     "name": "No Contest",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1874490/f6b943d83949c8528c3d3c495d89e32dbb809501.jpg"
+    },
+    {
+     "icon": "0e494d65844a654853c6bd72c4c5970a7e2a1c42.jpg",
+     "localized_name": "Out of Debt",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Out of Debt",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1874490/0e494d65844a654853c6bd72c4c5970a7e2a1c42.jpg"
+    },
+    {
+     "icon": "12b23fdf92fc3ce32729e94896f226e1542cb2d6.jpg",
+     "localized_name": "Flat Broke",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Flat Broke",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1874490/12b23fdf92fc3ce32729e94896f226e1542cb2d6.jpg"
+    },
+    {
+     "icon": "63fcf6288813bfcc08dd8ca4ce465467cf13d491.jpg",
+     "localized_name": "Chump Change",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Chump Change",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1874490/63fcf6288813bfcc08dd8ca4ce465467cf13d491.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Voracious Games"
+  ],
+  "publishers": [
+   "XSEED Games",
+   "Marvelous USA, Inc."
+  ],
+  "genres": [
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "3",
+    "description": "Rollenspiel"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "2",
+    "description": "Strategie"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 2499,
+   "final": 2499,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$24.99"
+  },
+  "dlc_anzahl": 3,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Volle Controllerunterstützung",
+   "Steam-Sammelkarten",
+   "Steam Cloud",
+   "Familienbibliothek"
+  ]
+ }
+}

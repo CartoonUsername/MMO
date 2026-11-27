@@ -1,0 +1,471 @@
+{
+ "appid": 3400450,
+ "kurzname": "CFSS DLC (3400450)",
+ "gruppe": "dlc",
+ "abrufdatum": "2026-11-27",
+ "appdetails_http": 200,
+ "appdetails": {
+  "type": "dlc",
+  "name": "Car For Sale Simulator - Japanese Pack",
+  "steam_appid": 3400450,
+  "required_age": 0,
+  "is_free": false,
+  "controller_support": "full",
+  "detailed_description": "<h2 class=\"bb_tag\" ><strong>Inspirationen aus Japan</strong></h2><p class=\"bb_paragraph\" >Machen Sie sich bereit, den ikonischen Geist der japanischen Automobilwelt zu entdecken. Diese Kollektion ist nicht nur eine Frage der Ingenieurskunst; sie repräsentiert einen Lebensstil, eine ästhetische Philosophie und eine unerschütterliche Dominanz auf den Rennstrecken. Mit dem perfektionistischen Ansatz japanischer Ingenieurskunst vorbereitet, bietet dieser Inhalt eine breite Palette an Fahrzeugen für alle Arten von Fahrdynamik.</p><h2 class=\"bb_tag\" ><strong>Straßenkultur und Drift-Erbe</strong></h2><p class=\"bb_paragraph\" >Bringen Sie den unverzichtbaren Charakter von Leichtbau-Chassis und Hinterradantrieb der Drift-Welt in Ihre Garage. Mit Breitbau-Kits, modifikationsbereiten ästhetischen Details und ikonischen Designlinien bestimmen Sie den Rhythmus der Straßen. Diese Fahrzeuge sind für Fahrer optimiert, die mit hoher Manövrierfähigkeit die Grenzen der Drift-Kultur verschieben wollen.</p><h2 class=\"bb_tag\" ><strong>Rallye-Disziplin und Stadtkomfort</strong></h2><p class=\"bb_paragraph\" >Spüren Sie den Geist der Rallye-Strecken, nicht nur des Asphalts. Modelle, die starke Straßenlage und Rallye-Disziplin kombinieren, sorgen dafür, dass Sie unter allen Bedingungen die Kontrolle behalten. Kompakte Strukturen für den Stadteinsatz und Hochleistungs-Limousinen mit aggressiven Linien bieten eine perfekte Harmonie zwischen Geschwindigkeit und Balance.</p><h2 class=\"bb_tag\" ><strong>Pure Performance und Freiheit</strong></h2><p class=\"bb_paragraph\" >Hochtourige Motorstrukturen und aerodynamische Designs, die auf beste Rundenzeiten abzielen, bilden das Herzstück dieses Pakets. Neben den Supersport-Linien bieten offene Roadster-Modelle ein Gefühl von Freiheit auf höchstem Niveau und verbinden Nostalgie mit modernem Fahrvergnügen.</p><h2 class=\"bb_tag\" ><strong>Japan-Paket für ein perfektes Erlebnis</strong></h2><p class=\"bb_paragraph\" >Dieses Paket, in dem Design und Leistung aufeinandertreffen, bietet einzigartige Inhalte, um Ihr Autogeschäft auf die nächste Stufe zu heben oder die Garage Ihrer Träume zu bauen. Schreiben Sie Ihre eigene Fahrgeschichte mit dieser Kollektion, in der Qualität und Vielfalt perfekt verschmelzen.</p>",
+  "about_the_game": "<h2 class=\"bb_tag\" ><strong>Inspirationen aus Japan</strong></h2><p class=\"bb_paragraph\" >Machen Sie sich bereit, den ikonischen Geist der japanischen Automobilwelt zu entdecken. Diese Kollektion ist nicht nur eine Frage der Ingenieurskunst; sie repräsentiert einen Lebensstil, eine ästhetische Philosophie und eine unerschütterliche Dominanz auf den Rennstrecken. Mit dem perfektionistischen Ansatz japanischer Ingenieurskunst vorbereitet, bietet dieser Inhalt eine breite Palette an Fahrzeugen für alle Arten von Fahrdynamik.</p><h2 class=\"bb_tag\" ><strong>Straßenkultur und Drift-Erbe</strong></h2><p class=\"bb_paragraph\" >Bringen Sie den unverzichtbaren Charakter von Leichtbau-Chassis und Hinterradantrieb der Drift-Welt in Ihre Garage. Mit Breitbau-Kits, modifikationsbereiten ästhetischen Details und ikonischen Designlinien bestimmen Sie den Rhythmus der Straßen. Diese Fahrzeuge sind für Fahrer optimiert, die mit hoher Manövrierfähigkeit die Grenzen der Drift-Kultur verschieben wollen.</p><h2 class=\"bb_tag\" ><strong>Rallye-Disziplin und Stadtkomfort</strong></h2><p class=\"bb_paragraph\" >Spüren Sie den Geist der Rallye-Strecken, nicht nur des Asphalts. Modelle, die starke Straßenlage und Rallye-Disziplin kombinieren, sorgen dafür, dass Sie unter allen Bedingungen die Kontrolle behalten. Kompakte Strukturen für den Stadteinsatz und Hochleistungs-Limousinen mit aggressiven Linien bieten eine perfekte Harmonie zwischen Geschwindigkeit und Balance.</p><h2 class=\"bb_tag\" ><strong>Pure Performance und Freiheit</strong></h2><p class=\"bb_paragraph\" >Hochtourige Motorstrukturen und aerodynamische Designs, die auf beste Rundenzeiten abzielen, bilden das Herzstück dieses Pakets. Neben den Supersport-Linien bieten offene Roadster-Modelle ein Gefühl von Freiheit auf höchstem Niveau und verbinden Nostalgie mit modernem Fahrvergnügen.</p><h2 class=\"bb_tag\" ><strong>Japan-Paket für ein perfektes Erlebnis</strong></h2><p class=\"bb_paragraph\" >Dieses Paket, in dem Design und Leistung aufeinandertreffen, bietet einzigartige Inhalte, um Ihr Autogeschäft auf die nächste Stufe zu heben oder die Garage Ihrer Träume zu bauen. Schreiben Sie Ihre eigene Fahrgeschichte mit dieser Kollektion, in der Qualität und Vielfalt perfekt verschmelzen.</p>",
+  "short_description": "&quot;Erstelle deine Traumkollektion japanischer Autos mit dem Japanese Pack! Vollgepackt mit ikonischen JDM-Modellen ist dieses DLC ein Muss für Liebhaber von Geschwindigkeit und Stil!&quot;",
+  "fullgame": {
+   "appid": "2248760",
+   "name": "Car For Sale Simulator"
+  },
+  "supported_languages": "Englisch, Türkisch, Französisch, Italienisch, Deutsch, Spanisch – Spanien, Japanisch, Russisch, Arabisch, Brasilianisches Portugiesisch, Dänisch, Niederländisch, Finnisch, Chinesisch (traditionell), Polnisch, Ungarisch, Norwegisch, Portugiesisch – Portugal, Ukrainisch, Griechisch, Tschechisch, Schwedisch",
+  "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/9171b1d7cf55be18ccc32d76a692978268b7d9ec/header.jpg?t=1787816831",
+  "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/a722f2cbe69e670b95bee51c7f70027c198c9ee8/capsule_231x87.jpg?t=1787816831",
+  "capsule_imagev5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/a722f2cbe69e670b95bee51c7f70027c198c9ee8/capsule_184x69.jpg?t=1787816831",
+  "website": null,
+  "pc_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus<br></li><li><strong>Betriebssystem:</strong> -<br></li><li><strong>Prozessor:</strong> -<br></li><li><strong>Grafik:</strong> -<br></li><li><strong>Soundkarte:</strong> -<br></li><li><strong>VR-Unterstützung:</strong> -<br></li><li><strong>Zusätzliche Anmerkungen:</strong> -</li></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus<br></li><li><strong>Betriebssystem:</strong> -<br></li><li><strong>Prozessor:</strong> -<br></li><li><strong>Grafik:</strong> -<br></li><li><strong>Soundkarte:</strong> -<br></li><li><strong>VR-Unterstützung:</strong> -<br></li><li><strong>Zusätzliche Anmerkungen:</strong> -</li></ul>"
+  },
+  "mac_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "linux_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "developers": [
+   "Red Axe Games"
+  ],
+  "publishers": [
+   "Red Axe Games"
+  ],
+  "price_overview": {
+   "currency": "EUR",
+   "initial": 315,
+   "final": 252,
+   "discount_percent": 20,
+   "initial_formatted": "3,15€",
+   "final_formatted": "2,52€"
+  },
+  "packages": [
+   1202991
+  ],
+  "package_groups": [
+   {
+    "name": "default",
+    "title": "Car For Sale Simulator - Japanese Pack kaufen",
+    "description": "",
+    "selection_text": "Kaufoption auswählen",
+    "save_text": "",
+    "display_type": 0,
+    "is_recurring_subscription": "false",
+    "subs": [
+     {
+      "packageid": 1202991,
+      "percent_savings_text": "-20% ",
+      "percent_savings": 0,
+      "option_text": "Car For Sale Simulator 2023 - Japanese Pack - <span class=\"discount_original_price\">3,15€</span> 2,52€",
+      "option_description": "",
+      "can_get_free_license": "0",
+      "is_free_license": false,
+      "price_in_cents_with_discount": 252
+     }
+    ]
+   }
+  ],
+  "platforms": {
+   "windows": true,
+   "mac": false,
+   "linux": false
+  },
+  "categories": [
+   {
+    "id": 2,
+    "description": "Einzelspieler"
+   },
+   {
+    "id": 1,
+    "description": "Mehrspieler"
+   },
+   {
+    "id": 9,
+    "description": "Koop"
+   },
+   {
+    "id": 38,
+    "description": "Online-Koop"
+   },
+   {
+    "id": 48,
+    "description": "LAN-Koop"
+   },
+   {
+    "id": 21,
+    "description": "Zusatzinhalte"
+   },
+   {
+    "id": 22,
+    "description": "Steam-Errungenschaften"
+   },
+   {
+    "id": 28,
+    "description": "Volle Controllerunterstützung"
+   },
+   {
+    "id": 29,
+    "description": "Steam-Sammelkarten"
+   },
+   {
+    "id": 23,
+    "description": "Steam Cloud"
+   },
+   {
+    "id": 15,
+    "description": "Statistiken"
+   },
+   {
+    "id": 25,
+    "description": "Steam-Bestenlisten"
+   },
+   {
+    "id": 62,
+    "description": "Familienbibliothek"
+   }
+  ],
+  "genres": [
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 0,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_aee32592b3c441b3c35cb154c86ac813a92d28ec.600x338.jpg?t=1787816831",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_aee32592b3c441b3c35cb154c86ac813a92d28ec.1920x1080.jpg?t=1787816831"
+   },
+   {
+    "id": 1,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_e6bef377b198c06a33312c33ac8a18578b1f0e65.600x338.jpg?t=1787816831",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_e6bef377b198c06a33312c33ac8a18578b1f0e65.1920x1080.jpg?t=1787816831"
+   },
+   {
+    "id": 2,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_f1dfea15f134f9eb870dc0ea156dfac37962b807.600x338.jpg?t=1787816831",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_f1dfea15f134f9eb870dc0ea156dfac37962b807.1920x1080.jpg?t=1787816831"
+   },
+   {
+    "id": 3,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_2cf7c79db43e945edbf70bee1b568ef2bdff5c34.600x338.jpg?t=1787816831",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_2cf7c79db43e945edbf70bee1b568ef2bdff5c34.1920x1080.jpg?t=1787816831"
+   },
+   {
+    "id": 4,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_b919c636afa11815ec9bb9247c9cd6efbd0337af.600x338.jpg?t=1787816831",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_b919c636afa11815ec9bb9247c9cd6efbd0337af.1920x1080.jpg?t=1787816831"
+   },
+   {
+    "id": 5,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_e229dc9cee000eb8ce47897722be67fe7e0e7390.600x338.jpg?t=1787816831",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_e229dc9cee000eb8ce47897722be67fe7e0e7390.1920x1080.jpg?t=1787816831"
+   },
+   {
+    "id": 6,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_b44e299b4fbcd5664206d248d5f2002a3d7b7e36.600x338.jpg?t=1787816831",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_b44e299b4fbcd5664206d248d5f2002a3d7b7e36.1920x1080.jpg?t=1787816831"
+   },
+   {
+    "id": 7,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_e0e6ee7bfae511909521d63b5beba2defdac3a36.600x338.jpg?t=1787816831",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_e0e6ee7bfae511909521d63b5beba2defdac3a36.1920x1080.jpg?t=1787816831"
+   },
+   {
+    "id": 8,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_2a06cd38a7555203c4da4cee3906127253010d81.600x338.jpg?t=1787816831",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_2a06cd38a7555203c4da4cee3906127253010d81.1920x1080.jpg?t=1787816831"
+   },
+   {
+    "id": 9,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_a3b204644d377ab41f40f22c86e8424038ec69ad.600x338.jpg?t=1787816831",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/ss_a3b204644d377ab41f40f22c86e8424038ec69ad.1920x1080.jpg?t=1787816831"
+   }
+  ],
+  "release_date": {
+   "coming_soon": false,
+   "date": "24. Apr. 2026"
+  },
+  "support_info": {
+   "url": "http://redaxegames.com/",
+   "email": "contact@redaxegames.com"
+  },
+  "background": "https://store.akamai.steamstatic.com/images/storepagebackground/app/3400450?t=1787816831",
+  "background_raw": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400450/b0a79d234065d326c0f41d1d0d3d7ae30fe96ff0/page_bg_raw.jpg?t=1787816831",
+  "content_descriptors": {
+   "ids": [],
+   "notes": null
+  },
+  "ratings": {
+   "dejus": {
+    "rating": "l"
+   },
+   "steam_germany": {
+    "rating_generated": "1",
+    "rating": "12",
+    "required_age": "12",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   },
+   "igrs": {
+    "rating_generated": "1",
+    "rating": "3",
+    "required_age": "3",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": "Interaksi Daring"
+   }
+  }
+ },
+ "histogram_http": 200,
+ "histogram": {
+  "success": 1,
+  "results": {
+   "start_date": 1776988800,
+   "end_date": 1795392000,
+   "weeks": [],
+   "rollups": [
+    {
+     "date": 1776988800,
+     "recommendations_up": 7,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1777593600,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1778198400,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1778803200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1779408000,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1780012800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1781222400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1783641600,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784246400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785456000,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792713600,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795132800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    }
+   ],
+   "rollup_type": "week",
+   "recent": [
+    {
+     "date": 1792886400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792972800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793059200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793145600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793232000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793318400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793404800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793491200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793577600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793664000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793750400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793836800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793923200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794009600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794096000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794182400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794268800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794355200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794441600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794528000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794614400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794700800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794787200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794873600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794960000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795046400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795132800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795219200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795305600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795392000,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    }
+   ]
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "news_http": 200,
+ "news": {
+  "appnews": {
+   "appid": 3400450,
+   "newsitems": [],
+   "count": 0
+  }
+ },
+ "achievements_http": 403,
+ "achievements": null
+}

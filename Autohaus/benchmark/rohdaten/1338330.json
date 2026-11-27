@@ -1,0 +1,231 @@
+{
+ "appid": 1338330,
+ "anzeigename": "Lemon Cake",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=1338330&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=1338330&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Lemon%20Cake&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Lemon Cake",
+ "aufloesung_treffer": [
+  {
+   "id": 1338330,
+   "name": "Lemon Cake",
+   "typ": "app"
+  },
+  {
+   "id": 2317200,
+   "name": "Lemon Cake (Original Game Soundtrack)",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "COMPLETE_TUTORIAL",
+     "percent": "92.4"
+    },
+    {
+     "name": "EARN_100_COINS",
+     "percent": "63.2"
+    },
+    {
+     "name": "REACH_LEVEL_10",
+     "percent": "37.3"
+    },
+    {
+     "name": "BURN_PASTRY",
+     "percent": "32.0"
+    },
+    {
+     "name": "EARN_1000_COINS",
+     "percent": "25.9"
+    },
+    {
+     "name": "PERFECT_ORDERS",
+     "percent": "21.9"
+    },
+    {
+     "name": "SPRINT_1000",
+     "percent": "16.4"
+    },
+    {
+     "name": "REACH_LEVEL_20",
+     "percent": "15.1"
+    },
+    {
+     "name": "CLEAN_SPILLS",
+     "percent": "11.6"
+    },
+    {
+     "name": "ADOPT_CATS",
+     "percent": "10.4"
+    },
+    {
+     "name": "REBUILD_STORE",
+     "percent": "9.7"
+    },
+    {
+     "name": "REBUILD_KITCHEN",
+     "percent": "9.7"
+    },
+    {
+     "name": "REACH_LEVEL_30",
+     "percent": "8.7"
+    },
+    {
+     "name": "REBUILD_GREENHOUSE",
+     "percent": "8.2"
+    },
+    {
+     "name": "BAKE_LEMON_CAKE",
+     "percent": "5.2"
+    },
+    {
+     "name": "REACH_LEVEL_40",
+     "percent": "4.6"
+    },
+    {
+     "name": "EARN_10000_COINS",
+     "percent": "3.0"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Lemon Cake",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "18. Feb. 2021"
+  },
+  "achievements": {
+   "total": 17,
+   "highlighted": [
+    {
+     "icon": "2e8fe69576aa116fccf40db122d36fe40d231e86.jpg",
+     "localized_name": "Bakery Startup",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Bakery Startup",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1338330/2e8fe69576aa116fccf40db122d36fe40d231e86.jpg"
+    },
+    {
+     "icon": "460f03baff1aac22c54dfc6f895252882a61421c.jpg",
+     "localized_name": "Bakery Business",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Bakery Business",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1338330/460f03baff1aac22c54dfc6f895252882a61421c.jpg"
+    },
+    {
+     "icon": "58bd587bbe7b617bd1da6cb64eb15e7a7ad7d979.jpg",
+     "localized_name": "Bakery Empire",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Bakery Empire",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1338330/58bd587bbe7b617bd1da6cb64eb15e7a7ad7d979.jpg"
+    },
+    {
+     "icon": "c7ffde6355d55d21ea68b517558ba6b1cb67fb8e.jpg",
+     "localized_name": "Apprentice Baker",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Apprentice Baker",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1338330/c7ffde6355d55d21ea68b517558ba6b1cb67fb8e.jpg"
+    },
+    {
+     "icon": "1f9b3a3ad559ecfb70545b19042d7ceaaf183ccd.jpg",
+     "localized_name": "Adept Baker",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Adept Baker",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1338330/1f9b3a3ad559ecfb70545b19042d7ceaaf183ccd.jpg"
+    },
+    {
+     "icon": "e118d1c63c5f4fd2cae3369cbc5430197b876e4e.jpg",
+     "localized_name": "Expert Baker",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Expert Baker",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1338330/e118d1c63c5f4fd2cae3369cbc5430197b876e4e.jpg"
+    },
+    {
+     "icon": "71b09919d0f2a1758f045148d01a2812698eac88.jpg",
+     "localized_name": "Master Baker",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Master Baker",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1338330/71b09919d0f2a1758f045148d01a2812698eac88.jpg"
+    },
+    {
+     "icon": "62107d2855edc277a136738031687b7c7b81aec5.jpg",
+     "localized_name": "Verdant Greenhouse",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Verdant Greenhouse",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1338330/62107d2855edc277a136738031687b7c7b81aec5.jpg"
+    },
+    {
+     "icon": "7a5ab66770d1598e22ed33a24cfe7e5a5088d3ba.jpg",
+     "localized_name": "Luxury Kitchen",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Luxury Kitchen",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1338330/7a5ab66770d1598e22ed33a24cfe7e5a5088d3ba.jpg"
+    },
+    {
+     "icon": "e1b4ee4754b48be61ad5075b8f84a9f9e6adcfaf.jpg",
+     "localized_name": "Bustling Store",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Bustling Store",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1338330/e1b4ee4754b48be61ad5075b8f84a9f9e6adcfaf.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Cozy Bee Games"
+  ],
+  "publishers": [
+   "Cozy Bee Games"
+  ],
+  "genres": [
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1499,
+   "final": 1499,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$14.99"
+  },
+  "dlc_anzahl": 0,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Steam Cloud",
+   "Remote Play auf Smartphones",
+   "Remote Play auf Tablets",
+   "Familienbibliothek"
+  ]
+ }
+}

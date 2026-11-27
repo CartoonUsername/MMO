@@ -1,0 +1,338 @@
+{
+ "appid": 770810,
+ "anzeigename": "Good Pizza, Great Pizza",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=770810&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=770810&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Good%20Pizza%20Great%20Pizza&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Good Pizza Great Pizza",
+ "aufloesung_treffer": [
+  {
+   "id": 770810,
+   "name": "Good Pizza, Great Pizza - Gemütliche Kochsimulation",
+   "typ": "app"
+  },
+  {
+   "id": 1499790,
+   "name": "Good Pizza, Great Pizza - Festive Set - Winter 2020",
+   "typ": "app"
+  },
+  {
+   "id": 1863040,
+   "name": "Good Pizza, Great Pizza - Winter Holidays Set - Winter 2021",
+   "typ": "app"
+  },
+  {
+   "id": 2206780,
+   "name": "Good Pizza, Great Pizza - Autumn 2021 Set",
+   "typ": "app"
+  },
+  {
+   "id": 2177930,
+   "name": "Good Pizza, Great Pizza - Halloween 2019 Set",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "achievement55",
+     "percent": "39.1"
+    },
+    {
+     "name": "achievement248",
+     "percent": "36.2"
+    },
+    {
+     "name": "achievement41",
+     "percent": "33.1"
+    },
+    {
+     "name": "achievement84",
+     "percent": "30.8"
+    },
+    {
+     "name": "achievement67",
+     "percent": "29.9"
+    },
+    {
+     "name": "achievement36",
+     "percent": "27.3"
+    },
+    {
+     "name": "achievement385",
+     "percent": "24.2"
+    },
+    {
+     "name": "achievement249",
+     "percent": "22.5"
+    },
+    {
+     "name": "achievement25",
+     "percent": "20.4"
+    },
+    {
+     "name": "achievement198",
+     "percent": "15.3"
+    },
+    {
+     "name": "achievement58",
+     "percent": "14.6"
+    },
+    {
+     "name": "achievement93",
+     "percent": "13.7"
+    },
+    {
+     "name": "achievement66",
+     "percent": "13.7"
+    },
+    {
+     "name": "achievement307",
+     "percent": "12.4"
+    },
+    {
+     "name": "achievement215",
+     "percent": "12.2"
+    },
+    {
+     "name": "achievement308",
+     "percent": "11.5"
+    },
+    {
+     "name": "achievement80",
+     "percent": "11.5"
+    },
+    {
+     "name": "achievement18",
+     "percent": "11.3"
+    },
+    {
+     "name": "achievement59",
+     "percent": "11.0"
+    },
+    {
+     "name": "achievement32",
+     "percent": "10.6"
+    },
+    {
+     "name": "achievement69",
+     "percent": "10.3"
+    },
+    {
+     "name": "achievement13",
+     "percent": "10.1"
+    },
+    {
+     "name": "achievement65",
+     "percent": "10.0"
+    },
+    {
+     "name": "achievement81",
+     "percent": "10.0"
+    },
+    {
+     "name": "achievement386",
+     "percent": "9.7"
+    },
+    {
+     "name": "achievement83",
+     "percent": "8.6"
+    },
+    {
+     "name": "achievement19",
+     "percent": "8.4"
+    },
+    {
+     "name": "achievement39",
+     "percent": "7.9"
+    },
+    {
+     "name": "achievement200",
+     "percent": "7.9"
+    },
+    {
+     "name": "achievement387",
+     "percent": "7.0"
+    },
+    {
+     "name": "achievement220",
+     "percent": "5.9"
+    },
+    {
+     "name": "achievement388",
+     "percent": "5.0"
+    },
+    {
+     "name": "achievement57",
+     "percent": "4.7"
+    },
+    {
+     "name": "achievement222",
+     "percent": "4.2"
+    },
+    {
+     "name": "achievement92",
+     "percent": "4.1"
+    },
+    {
+     "name": "achievement349",
+     "percent": "3.0"
+    },
+    {
+     "name": "achievement348",
+     "percent": "2.9"
+    },
+    {
+     "name": "achievement340",
+     "percent": "2.8"
+    },
+    {
+     "name": "achievement389",
+     "percent": "2.7"
+    },
+    {
+     "name": "achievement91",
+     "percent": "1.0"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Good Pizza, Great Pizza - Gemütliche Kochsimulation",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "6. Jan. 2023"
+  },
+  "achievements": {
+   "total": 40,
+   "highlighted": [
+    {
+     "icon": "3353544c1ce21cf11b0dbe4f8199c4b2aa2f66c1.jpg",
+     "localized_name": "Wau Wau!",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Wau Wau!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/770810/3353544c1ce21cf11b0dbe4f8199c4b2aa2f66c1.jpg"
+    },
+    {
+     "icon": "6040deb05a4c282d4f1f5df4a9c4a7000d01009a.jpg",
+     "localized_name": "Fauler Tag",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Fauler Tag",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/770810/6040deb05a4c282d4f1f5df4a9c4a7000d01009a.jpg"
+    },
+    {
+     "icon": "f48b6880ce0a86b3c38aae7901603185e47e79c7.jpg",
+     "localized_name": "Soßenstudent",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Soßenstudent",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/770810/f48b6880ce0a86b3c38aae7901603185e47e79c7.jpg"
+    },
+    {
+     "icon": "10ca8b1ddab137b762d300b571db198d02fa3471.jpg",
+     "localized_name": "Der Soßenmacher",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Der Soßenmacher",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/770810/10ca8b1ddab137b762d300b571db198d02fa3471.jpg"
+    },
+    {
+     "icon": "4e1f240a5dd0d6e7c576f0c7264d818e1623e721.jpg",
+     "localized_name": "Zwei ausbalancierte Seiten ",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Zwei ausbalancierte Seiten ",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/770810/4e1f240a5dd0d6e7c576f0c7264d818e1623e721.jpg"
+    },
+    {
+     "icon": "9ba7ed5d8934047a3c40cc5a5f563ee3b3aa9e57.jpg",
+     "localized_name": "Gesungene Lieder und geschleuderte Pizzen",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Gesungene Lieder und geschleuderte Pizzen",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/770810/9ba7ed5d8934047a3c40cc5a5f563ee3b3aa9e57.jpg"
+    },
+    {
+     "icon": "62b3f10b107772ddc48b0d882aa017e005dbb1b7.jpg",
+     "localized_name": "Pizza-Poet",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Pizza-Poet",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/770810/62b3f10b107772ddc48b0d882aa017e005dbb1b7.jpg"
+    },
+    {
+     "icon": "ef44f3b7e783a92f66298e8979b048fc6c6403ec.jpg",
+     "localized_name": "Lieferheld",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Lieferheld",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/770810/ef44f3b7e783a92f66298e8979b048fc6c6403ec.jpg"
+    },
+    {
+     "icon": "ebd2a3ecbb49c59e13697c231520a2fa20607ec0.jpg",
+     "localized_name": "Social Network Star",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Social Network Star",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/770810/ebd2a3ecbb49c59e13697c231520a2fa20607ec0.jpg"
+    },
+    {
+     "icon": "68022f7fb26411c798bf8cf7cf4c47e063e5a2c7.jpg",
+     "localized_name": "Reisekumpel",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Reisekumpel",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/770810/68022f7fb26411c798bf8cf7cf4c47e063e5a2c7.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "TapBlaze"
+  ],
+  "publishers": [
+   "TapBlaze"
+  ],
+  "genres": [
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 999,
+   "final": 599,
+   "discount_percent": 40,
+   "initial_formatted": "$9.99",
+   "final_formatted": "$5.99"
+  },
+  "dlc_anzahl": 49,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Steam-Sammelkarten",
+   "Käufe im Spiel",
+   "Steam-Bestenlisten",
+   "Familienbibliothek"
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "appid": 1904360,
+ "anzeigename": "Pawn Shop Simulator",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=1904360&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=1904360&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Pawnshop%20Simulator&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Pawnshop Simulator",
+ "aufloesung_treffer": [
+  {
+   "id": 5490500,
+   "name": "Occult Pawnshop Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 4328760,
+   "name": "Ghost Receipt - A Cyberpunk Pawnshop Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 1904360,
+   "name": "Pawn Shop Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 3954140,
+   "name": "Pawn Shop Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 3036140,
+   "name": "Pawn Shop Simulator: Prologue",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": "HTTPError: HTTP Error 403: Forbidden",
+  "store": null
+ },
+ "rohdaten_quoten": null,
+ "rohdaten_store_auszug": {
+  "name": "Pawn Shop Simulator",
+  "type": "game",
+  "release_date": {
+   "coming_soon": true,
+   "date": "Bald verfügbar"
+  },
+  "achievements": null,
+  "developers": [
+   "Silent Parrot Studio SRL"
+  ],
+  "publishers": [
+   "Silent Parrot Studio SRL"
+  ],
+  "genres": [
+   {
+    "id": "1",
+    "description": "Action"
+   },
+   {
+    "id": "25",
+    "description": "Abenteuer"
+   },
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "3",
+    "description": "Rollenspiel"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "70",
+    "description": "Early Access"
+   }
+  ],
+  "price_overview": null,
+  "dlc_anzahl": 1,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Familienbibliothek"
+  ]
+ }
+}

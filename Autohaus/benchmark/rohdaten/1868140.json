@@ -1,0 +1,410 @@
+{
+ "appid": 1868140,
+ "anzeigename": "DAVE THE DIVER",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=1868140&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=1868140&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Dave%20the%20Diver&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Dave the Diver",
+ "aufloesung_treffer": [
+  {
+   "id": 1868140,
+   "name": "DAVE THE DIVER",
+   "typ": "app"
+  },
+  {
+   "id": 4394810,
+   "name": "DAVE THE DIVER - In the Jungle Content Pack",
+   "typ": "app"
+  },
+  {
+   "id": 5246570,
+   "name": "DAVE THE DIVER - Subnautica 2 Content Pack",
+   "typ": "app"
+  },
+  {
+   "id": 2492320,
+   "name": "DAVE THE DIVER Digital Extra",
+   "typ": "app"
+  },
+  {
+   "id": 3543180,
+   "name": "DAVE THE DIVER - Ichiban's Holiday Content Pack",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "Achievement_14130004",
+     "percent": "87.3"
+    },
+    {
+     "name": "Achievement_14130002",
+     "percent": "87.2"
+    },
+    {
+     "name": "Achievement_14130001",
+     "percent": "85.7"
+    },
+    {
+     "name": "Achievement_14130012",
+     "percent": "80.4"
+    },
+    {
+     "name": "PlayerDeadCnt_0",
+     "percent": "79.9"
+    },
+    {
+     "name": "Achievement_14130010",
+     "percent": "79.4"
+    },
+    {
+     "name": "KillFishes_GTID_2",
+     "percent": "78.6"
+    },
+    {
+     "name": "Achievement_14130009",
+     "percent": "75.9"
+    },
+    {
+     "name": "Achievement_14130003",
+     "percent": "69.0"
+    },
+    {
+     "name": "Achievement_14130006",
+     "percent": "67.1"
+    },
+    {
+     "name": "RootingItems_GTID_1",
+     "percent": "65.4"
+    },
+    {
+     "name": "CloseCombatExpert_0",
+     "percent": "65.0"
+    },
+    {
+     "name": "Achievement_14130028",
+     "percent": "59.1"
+    },
+    {
+     "name": "Achievement_14230001",
+     "percent": "57.6"
+    },
+    {
+     "name": "Achievement_14130011",
+     "percent": "57.6"
+    },
+    {
+     "name": "Achievement_14130005",
+     "percent": "55.1"
+    },
+    {
+     "name": "Achievement_14230010",
+     "percent": "48.7"
+    },
+    {
+     "name": "Achievement_14230009",
+     "percent": "44.8"
+    },
+    {
+     "name": "Achievement_14130018",
+     "percent": "42.1"
+    },
+    {
+     "name": "Achievement_14230004",
+     "percent": "41.6"
+    },
+    {
+     "name": "KillingCount_ByGTIDWeapons_3",
+     "percent": "41.0"
+    },
+    {
+     "name": "Achievement_14130035",
+     "percent": "39.2"
+    },
+    {
+     "name": "Achievement_14130026",
+     "percent": "38.5"
+    },
+    {
+     "name": "Achievement_14130042",
+     "percent": "38.0"
+    },
+    {
+     "name": "Achievement_14130022",
+     "percent": "37.4"
+    },
+    {
+     "name": "Achievement_14130029",
+     "percent": "35.7"
+    },
+    {
+     "name": "Achievement_14130020",
+     "percent": "35.2"
+    },
+    {
+     "name": "Achievement_14230014",
+     "percent": "34.6"
+    },
+    {
+     "name": "Achievement_14130024",
+     "percent": "33.5"
+    },
+    {
+     "name": "Achievement_14130023",
+     "percent": "33.2"
+    },
+    {
+     "name": "Achievement_14230007",
+     "percent": "33.0"
+    },
+    {
+     "name": "Achievement_14230003",
+     "percent": "32.4"
+    },
+    {
+     "name": "Achievement_14230008",
+     "percent": "32.3"
+    },
+    {
+     "name": "Achievement_14230013",
+     "percent": "29.0"
+    },
+    {
+     "name": "Achievement_14230011",
+     "percent": "28.6"
+    },
+    {
+     "name": "Achievement_14130019",
+     "percent": "26.9"
+    },
+    {
+     "name": "Achievement_14130045",
+     "percent": "25.4"
+    },
+    {
+     "name": "Achievement_14130021",
+     "percent": "25.4"
+    },
+    {
+     "name": "Achievement_14130046",
+     "percent": "25.0"
+    },
+    {
+     "name": "Achievement_14130039",
+     "percent": "23.3"
+    },
+    {
+     "name": "Achievement_14230006",
+     "percent": "22.6"
+    },
+    {
+     "name": "Achievement_14130038",
+     "percent": "20.6"
+    },
+    {
+     "name": "Achievement_14130040",
+     "percent": "19.3"
+    },
+    {
+     "name": "Achievement_14130032",
+     "percent": "17.9"
+    },
+    {
+     "name": "Achievement_14130025",
+     "percent": "14.4"
+    },
+    {
+     "name": "Achievement_14230012",
+     "percent": "13.9"
+    },
+    {
+     "name": "Achievement_14130044",
+     "percent": "13.8"
+    },
+    {
+     "name": "Achievement_14230005",
+     "percent": "10.6"
+    },
+    {
+     "name": "Achievement_14130041",
+     "percent": "10.3"
+    },
+    {
+     "name": "Achievement_14130043",
+     "percent": "9.8"
+    },
+    {
+     "name": "Achievement_14130027",
+     "percent": "9.3"
+    },
+    {
+     "name": "Achievement_14130030",
+     "percent": "8.6"
+    },
+    {
+     "name": "Achievement_14130031",
+     "percent": "7.5"
+    },
+    {
+     "name": "Achievement_14130036",
+     "percent": "7.0"
+    },
+    {
+     "name": "Achievement_14130037",
+     "percent": "4.3"
+    },
+    {
+     "name": "Achievement_14130034",
+     "percent": "3.6"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "DAVE THE DIVER",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "28. Jun. 2023"
+  },
+  "achievements": {
+   "total": 56,
+   "highlighted": [
+    {
+     "icon": "bf957b96afe8080b9c70985fabd423aaab7f68e5.jpg",
+     "localized_name": "Bancho Sushi ist Zurück!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Bancho Sushi ist Zurück!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1868140/bf957b96afe8080b9c70985fabd423aaab7f68e5.jpg"
+    },
+    {
+     "icon": "0b9ff64100024632b0bcecd6411f6d808ed10004.jpg",
+     "localized_name": "Unterwasser Revolverheld",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Unterwasser Revolverheld",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1868140/0b9ff64100024632b0bcecd6411f6d808ed10004.jpg"
+    },
+    {
+     "icon": "addff091e934e55061e4b47b4fe03bcde8510b37.jpg",
+     "localized_name": "Neuer Unterwasser Freund",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Neuer Unterwasser Freund",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1868140/addff091e934e55061e4b47b4fe03bcde8510b37.jpg"
+    },
+    {
+     "icon": "ca7addff950571594a2f9e6525e5020770861a7b.jpg",
+     "localized_name": "Bessere Ausrüstung",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Bessere Ausrüstung",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1868140/ca7addff950571594a2f9e6525e5020770861a7b.jpg"
+    },
+    {
+     "icon": "6dc4a365093f0c2c5765d1d1124c0af171c83434.jpg",
+     "localized_name": "Unterwasser Zivilisation!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Unterwasser Zivilisation!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1868140/6dc4a365093f0c2c5765d1d1124c0af171c83434.jpg"
+    },
+    {
+     "icon": "af9556111e49643a0bec59c98999de6185dfad8e.jpg",
+     "localized_name": "Tiefsee Taucher",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Tiefsee Taucher",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1868140/af9556111e49643a0bec59c98999de6185dfad8e.jpg"
+    },
+    {
+     "icon": "9e5f15250dea7537781a9f92e43dbf95eaa5562f.jpg",
+     "localized_name": "Kulinarischer Forscher",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Kulinarischer Forscher",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1868140/9e5f15250dea7537781a9f92e43dbf95eaa5562f.jpg"
+    },
+    {
+     "icon": "263d0b26dcb383112058e7ff850ca42dc2602363.jpg",
+     "localized_name": "Kulinarischer Meister",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Kulinarischer Meister",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1868140/263d0b26dcb383112058e7ff850ca42dc2602363.jpg"
+    },
+    {
+     "icon": "eb1794085a31bb10c4016583cb441de1d241efeb.jpg",
+     "localized_name": "Ah, der Laden sieht gut aus!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Ah, der Laden sieht gut aus!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1868140/eb1794085a31bb10c4016583cb441de1d241efeb.jpg"
+    },
+    {
+     "icon": "c603cd299950257cab2817a8b46f8ed4afaca22c.jpg",
+     "localized_name": "Influencer",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Influencer",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1868140/c603cd299950257cab2817a8b46f8ed4afaca22c.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "MINTROCKET"
+  ],
+  "publishers": [
+   "MINTROCKET"
+  ],
+  "genres": [
+   {
+    "id": "25",
+    "description": "Abenteuer"
+   },
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "3",
+    "description": "Rollenspiel"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1999,
+   "final": 1999,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$19.99"
+  },
+  "dlc_anzahl": 7,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Volle Controllerunterstützung",
+   "Steam-Sammelkarten",
+   "Unterstützung für DUALSHOCK Controller",
+   "Unterstützung für DUALSHOCK Controller",
+   "DualSense-Controllerunterstützung",
+   "DualSense-Controllerunterstützung",
+   "Steam Cloud",
+   "Familienbibliothek"
+  ]
+ }
+}

@@ -1,0 +1,2030 @@
+{
+ "appid": 989770,
+ "kurzname": "Biker Garage: Mechanic Simulator",
+ "gruppe": "werkstatt",
+ "abrufdatum": "2026-11-27",
+ "appdetails_http": 200,
+ "appdetails": {
+  "type": "game",
+  "name": "Biker Garage: Mechanic Simulator",
+  "steam_appid": 989770,
+  "required_age": 0,
+  "is_free": false,
+  "dlc": [
+   1210200,
+   1258490,
+   1227560,
+   1341350,
+   1341351
+  ],
+  "detailed_description": "<h1>Upcoming games!</h1><p><br></p><br><h1>Games From Our Friends</h1><p><br></p><br><h1>Infos zum Spiel</h1><p class=\"bb_paragraph\" style=\"text-align: center\">Biker Garage: Mechanic Simulator lässt dich ein Weltklasse-Motorradmechaniker sein. Dein Ziel ist, der beste Mechaniker von allen mit einer rundum zufriedenen Kundschaft zu werden.</p><p class=\"bb_paragraph\" ></p><p class=\"bb_paragraph\" style=\"text-align: center\">Du beginnst dein Abenteuer in einer kleinen Heimwerkstatt, die du zur besten Motorradwerkstatt der Welt ausbauen musst. Fahre deine Motorräder auf der Rennstrecke, überprüfe die Qualität deiner Reparaturen und steigere die Leistung der Motorräder durch Feintuning.</p><p class=\"bb_paragraph\" ></p><p class=\"bb_paragraph\" style=\"text-align: center\">Du modifizierst nicht nur Motorräder auf Wunsch von Kunden, du kannst auch dein eigenes Traummotorrad fertigen. Finde ein Motorrad auf dem Schrottplatz oder kaufe es in Geschäft und verändere es, wie es dir gefällt. Verwende Hunderte verschiedene Teile, von Reifen bis zum Auspuff.</p><p class=\"bb_paragraph\" ></p><p class=\"bb_paragraph\" style=\"text-align: center\">Wenn du dein Unternehmen (und deine Werkstatt) ausbaust, schaltest du immer neue Funktionen wie das Auktionssystem, Rennen und neue Fähigkeiten für schwierigere Aufgaben frei.</p><p class=\"bb_paragraph\" >Merkmale:</p><p class=\"bb_paragraph\" >· 15 Motorräder!</p><p class=\"bb_paragraph\" >· Reguläre und anspruchsvolle Kundenwünsche.</p><p class=\"bb_paragraph\" >· Reparatursystem (kaufe, verkaufe, montiere und demontiere Teile).</p><p class=\"bb_paragraph\" >· Lackiere Teile.</p><p class=\"bb_paragraph\" >· Auktionssystem (Kaufe, restauriere und verkaufe Motorräder mit Gewinn).</p><p class=\"bb_paragraph\" >· Verbessere deine Fähigkeiten.</p><p class=\"bb_paragraph\" >· Erweitere deine Werkstatt.</p><p class=\"bb_paragraph\" >· Motorrad-Modifikation.</p><p class=\"bb_paragraph\" >· Schrottplatz.</p><p class=\"bb_paragraph\" >· Fahre deine Motorräder auf der Beschleunigungsrennstrecke!</p><p class=\"bb_paragraph\" >· Endloses Gameplay - Kunden kommen mit immer neuen Anfragen zurück.</p>",
+  "about_the_game": "<p class=\"bb_paragraph\" style=\"text-align: center\">Biker Garage: Mechanic Simulator lässt dich ein Weltklasse-Motorradmechaniker sein. Dein Ziel ist, der beste Mechaniker von allen mit einer rundum zufriedenen Kundschaft zu werden.</p><p class=\"bb_paragraph\" ></p><p class=\"bb_paragraph\" style=\"text-align: center\">Du beginnst dein Abenteuer in einer kleinen Heimwerkstatt, die du zur besten Motorradwerkstatt der Welt ausbauen musst. Fahre deine Motorräder auf der Rennstrecke, überprüfe die Qualität deiner Reparaturen und steigere die Leistung der Motorräder durch Feintuning.</p><p class=\"bb_paragraph\" ></p><p class=\"bb_paragraph\" style=\"text-align: center\">Du modifizierst nicht nur Motorräder auf Wunsch von Kunden, du kannst auch dein eigenes Traummotorrad fertigen. Finde ein Motorrad auf dem Schrottplatz oder kaufe es in Geschäft und verändere es, wie es dir gefällt. Verwende Hunderte verschiedene Teile, von Reifen bis zum Auspuff.</p><p class=\"bb_paragraph\" ></p><p class=\"bb_paragraph\" style=\"text-align: center\">Wenn du dein Unternehmen (und deine Werkstatt) ausbaust, schaltest du immer neue Funktionen wie das Auktionssystem, Rennen und neue Fähigkeiten für schwierigere Aufgaben frei.</p><p class=\"bb_paragraph\" >Merkmale:</p><p class=\"bb_paragraph\" >· 15 Motorräder!</p><p class=\"bb_paragraph\" >· Reguläre und anspruchsvolle Kundenwünsche.</p><p class=\"bb_paragraph\" >· Reparatursystem (kaufe, verkaufe, montiere und demontiere Teile).</p><p class=\"bb_paragraph\" >· Lackiere Teile.</p><p class=\"bb_paragraph\" >· Auktionssystem (Kaufe, restauriere und verkaufe Motorräder mit Gewinn).</p><p class=\"bb_paragraph\" >· Verbessere deine Fähigkeiten.</p><p class=\"bb_paragraph\" >· Erweitere deine Werkstatt.</p><p class=\"bb_paragraph\" >· Motorrad-Modifikation.</p><p class=\"bb_paragraph\" >· Schrottplatz.</p><p class=\"bb_paragraph\" >· Fahre deine Motorräder auf der Beschleunigungsrennstrecke!</p><p class=\"bb_paragraph\" >· Endloses Gameplay - Kunden kommen mit immer neuen Anfragen zurück.</p>",
+  "short_description": "Werde ein Weltklasse-Motorradmechaniker. Kaufe gebrauchte Motorräder, repariere sie und verkaufe sie mit Gewinn. Arbeite mit 15 Motorradtypen. Bau deine Werkstatt auf und ziehe möglichst viel Kundschaft an.",
+  "supported_languages": "Englisch, Französisch, Italienisch, Deutsch, Spanisch – Spanien, Chinesisch (traditionell), Chinesisch (vereinfacht), Japanisch, Portugiesisch – Portugal, Brasilianisches Portugiesisch, Russisch",
+  "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/header.jpg?t=1770738260",
+  "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/capsule_231x87.jpg?t=1770738260",
+  "capsule_imagev5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/capsule_184x69.jpg?t=1770738260",
+  "website": null,
+  "pc_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"><li><strong>Betriebssystem *:</strong> Windows 7+<br></li><li><strong>Prozessor:</strong> Intel Core i5 4590<br></li><li><strong>Arbeitsspeicher:</strong> 8 GB RAM<br></li><li><strong>Grafik:</strong> Nvidia GeForce GTX 970/AMD Radeon R9 290</li></ul>"
+  },
+  "mac_requirements": [],
+  "linux_requirements": [],
+  "developers": [
+   "BeardedBrothers.games"
+  ],
+  "publishers": [
+   "astragon Entertainment"
+  ],
+  "price_overview": {
+   "currency": "EUR",
+   "initial": 2099,
+   "final": 125,
+   "discount_percent": 94,
+   "initial_formatted": "20,99€",
+   "final_formatted": "1,25€"
+  },
+  "packages": [
+   326146
+  ],
+  "package_groups": [
+   {
+    "name": "default",
+    "title": "Biker Garage: Mechanic Simulator kaufen",
+    "description": "",
+    "selection_text": "Kaufoption auswählen",
+    "save_text": "",
+    "display_type": 0,
+    "is_recurring_subscription": "false",
+    "subs": [
+     {
+      "packageid": 326146,
+      "percent_savings_text": "-94% ",
+      "percent_savings": 0,
+      "option_text": "Biker Garage - <span class=\"discount_original_price\">20,99€</span> 1,25€",
+      "option_description": "",
+      "can_get_free_license": "0",
+      "is_free_license": false,
+      "price_in_cents_with_discount": 125
+     }
+    ]
+   }
+  ],
+  "platforms": {
+   "windows": true,
+   "mac": false,
+   "linux": false
+  },
+  "categories": [
+   {
+    "id": 2,
+    "description": "Einzelspieler"
+   },
+   {
+    "id": 18,
+    "description": "Teilweise Controllerunterstützung"
+   },
+   {
+    "id": 62,
+    "description": "Familienbibliothek"
+   }
+  ],
+  "genres": [
+   {
+    "id": "9",
+    "description": "Rennspiele"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 0,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_014b5a982e1e319df7fa75025398e3639abff8ab.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_014b5a982e1e319df7fa75025398e3639abff8ab.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 1,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_e2d7f42ac68bb703114a6b29e03945f6da494537.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_e2d7f42ac68bb703114a6b29e03945f6da494537.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 2,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_8f3a0017fba4893b4536816a723175f6b4c9647a.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_8f3a0017fba4893b4536816a723175f6b4c9647a.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 3,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_b9b01101e7c18ec05f117f40e07fd7c89bc0b100.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_b9b01101e7c18ec05f117f40e07fd7c89bc0b100.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 4,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_5947f0c925dd1a9664a1a43ac6695ea4a4591fb2.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_5947f0c925dd1a9664a1a43ac6695ea4a4591fb2.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 5,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_d1e7c0ef0a5999de7a0a341f1338cb66a9f36e86.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_d1e7c0ef0a5999de7a0a341f1338cb66a9f36e86.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 6,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_834ec2970419b4ab68dbdf2cc7d091a35cdbf0e0.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_834ec2970419b4ab68dbdf2cc7d091a35cdbf0e0.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 7,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_4776d4aabcce1136becf536c1ebeb817097a0f87.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_4776d4aabcce1136becf536c1ebeb817097a0f87.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 8,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_fae276cbd99b7f07123fe786c2e223edbf6d0149.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_fae276cbd99b7f07123fe786c2e223edbf6d0149.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 9,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_ce0090fb3dd03506f0778e1a967b67ab0a788c8a.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_ce0090fb3dd03506f0778e1a967b67ab0a788c8a.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 10,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_f805417f7c296f634bfd39a30da813e31babd885.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_f805417f7c296f634bfd39a30da813e31babd885.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 11,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_1f2dbeb5451552a4a58dc3e80c9aa3b93d570f75.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_1f2dbeb5451552a4a58dc3e80c9aa3b93d570f75.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 12,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_35512a36acab0e1735c1017a4a193c5527c66da1.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_35512a36acab0e1735c1017a4a193c5527c66da1.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 13,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_43177a3891a1ad657083f507fb8b329aa3378ae5.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_43177a3891a1ad657083f507fb8b329aa3378ae5.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 14,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_bb287e67b5f4a6e4eaf8168c3e751fe665038e30.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_bb287e67b5f4a6e4eaf8168c3e751fe665038e30.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 15,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_89f1bd9eec12050207087fd04c85a5cb05173eef.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_89f1bd9eec12050207087fd04c85a5cb05173eef.1920x1080.jpg?t=1770738260"
+   },
+   {
+    "id": 16,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_1809333205e15335e40beeeb0a7dae30b25555a7.600x338.jpg?t=1770738260",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/989770/ss_1809333205e15335e40beeeb0a7dae30b25555a7.1920x1080.jpg?t=1770738260"
+   }
+  ],
+  "movies": [
+   {
+    "id": 256815821,
+    "name": "trailer_colors",
+    "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256815821/movie.293x165.jpg?t=1608658424",
+    "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/989770/336272/8d01cec8f1c25fa7ff41b69ba11d8d47dfc745ee/1751173015/dash_av1.mpd?t=1608658424",
+    "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/989770/336272/8d01cec8f1c25fa7ff41b69ba11d8d47dfc745ee/1751173015/dash_h264.mpd?t=1608658424",
+    "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/989770/336272/8d01cec8f1c25fa7ff41b69ba11d8d47dfc745ee/1751173015/hls_264_master.m3u8?t=1608658424",
+    "highlight": true
+   }
+  ],
+  "recommendations": {
+   "total": 479
+  },
+  "release_date": {
+   "coming_soon": false,
+   "date": "28. Nov. 2019"
+  },
+  "support_info": {
+   "url": "",
+   "email": "lukasz@beardedbrothers.games"
+  },
+  "background": "https://store.akamai.steamstatic.com/images/storepagebackground/app/989770?t=1770738260",
+  "background_raw": "https://store.akamai.steamstatic.com/images/storepagebackground/app/989770?t=1770738260",
+  "content_descriptors": {
+   "ids": [],
+   "notes": null
+  },
+  "ratings": {
+   "dejus": {
+    "rating": "l"
+   },
+   "steam_germany": {
+    "rating_generated": "1",
+    "rating": "0",
+    "required_age": "0",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   }
+  }
+ },
+ "histogram_http": 200,
+ "histogram": {
+  "success": 1,
+  "results": {
+   "start_date": 1574899200,
+   "end_date": 1795219200,
+   "weeks": [],
+   "rollups": [
+    {
+     "date": 1572566400,
+     "recommendations_up": 30,
+     "recommendations_down": 10
+    },
+    {
+     "date": 1575158400,
+     "recommendations_up": 55,
+     "recommendations_down": 10
+    },
+    {
+     "date": 1577836800,
+     "recommendations_up": 26,
+     "recommendations_down": 10
+    },
+    {
+     "date": 1580515200,
+     "recommendations_up": 13,
+     "recommendations_down": 5
+    },
+    {
+     "date": 1583020800,
+     "recommendations_up": 12,
+     "recommendations_down": 9
+    },
+    {
+     "date": 1585699200,
+     "recommendations_up": 14,
+     "recommendations_down": 7
+    },
+    {
+     "date": 1588291200,
+     "recommendations_up": 6,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1590969600,
+     "recommendations_up": 16,
+     "recommendations_down": 5
+    },
+    {
+     "date": 1593561600,
+     "recommendations_up": 4,
+     "recommendations_down": 6
+    },
+    {
+     "date": 1596240000,
+     "recommendations_up": 10,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1598918400,
+     "recommendations_up": 7,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1601510400,
+     "recommendations_up": 3,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1604188800,
+     "recommendations_up": 5,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1606780800,
+     "recommendations_up": 7,
+     "recommendations_down": 5
+    },
+    {
+     "date": 1609459200,
+     "recommendations_up": 3,
+     "recommendations_down": 6
+    },
+    {
+     "date": 1612137600,
+     "recommendations_up": 6,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1614556800,
+     "recommendations_up": 8,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1617235200,
+     "recommendations_up": 4,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1619827200,
+     "recommendations_up": 4,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1622505600,
+     "recommendations_up": 5,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1625097600,
+     "recommendations_up": 3,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1627776000,
+     "recommendations_up": 1,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1630454400,
+     "recommendations_up": 0,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1633046400,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1635724800,
+     "recommendations_up": 3,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1640995200,
+     "recommendations_up": 2,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1643673600,
+     "recommendations_up": 3,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1646092800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1648771200,
+     "recommendations_up": 3,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1651363200,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1654041600,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1656633600,
+     "recommendations_up": 2,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1659312000,
+     "recommendations_up": 2,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1664582400,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1675209600,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1677628800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1680307200,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1682899200,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1685577600,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1688169600,
+     "recommendations_up": 0,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1690848000,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1693526400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1696118400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1701388800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1704067200,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1706745600,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1709251200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1711929600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1714521600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1719792000,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1727740800,
+     "recommendations_up": 3,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1730419200,
+     "recommendations_up": 2,
+     "recommendations_down": 5
+    },
+    {
+     "date": 1733011200,
+     "recommendations_up": 6,
+     "recommendations_down": 5
+    },
+    {
+     "date": 1735689600,
+     "recommendations_up": 1,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1738368000,
+     "recommendations_up": 2,
+     "recommendations_down": 6
+    },
+    {
+     "date": 1740787200,
+     "recommendations_up": 6,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1743465600,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1746057600,
+     "recommendations_up": 4,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1748736000,
+     "recommendations_up": 1,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1751328000,
+     "recommendations_up": 3,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1754006400,
+     "recommendations_up": 2,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1756684800,
+     "recommendations_up": 0,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1759276800,
+     "recommendations_up": 4,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1761955200,
+     "recommendations_up": 4,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1764547200,
+     "recommendations_up": 2,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1767225600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1769904000,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1772323200,
+     "recommendations_up": 1,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1775001600,
+     "recommendations_up": 2,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1777593600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1780272000,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1782864000,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1785542400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1788220800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790812800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1793491200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    }
+   ],
+   "rollup_type": "month",
+   "recent": [
+    {
+     "date": 1792713600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792800000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792886400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1792972800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793059200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793145600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793232000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793318400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793404800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793491200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793577600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793664000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793750400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793836800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793923200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794009600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794096000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794182400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794268800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794355200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794441600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794528000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794614400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794700800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794787200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794873600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794960000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795046400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795132800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795219200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    }
+   ]
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "news_http": 200,
+ "news": {
+  "appnews": {
+   "appid": 989770,
+   "newsitems": [
+    {
+     "gid": "1794102528310124",
+     "title": "Sale Extended - Biker Garage is 95% Off!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1794102528310124",
+     "is_external_url": true,
+     "author": "AlexBBG",
+     "contents": "Hi Biker Fans, The Spring Sale might have wrapped up, but we’re keeping the good vibes rolling! Biker Garage is still available at 95% OFF —don’t miss this chance to rev up your collection. But wait, there’s more! Already own Biker Garage? Expand your library with Storage Hunter Simulator. Explore our exclusive bundles for even greater savings! https://store.steampowered.com/bundle/46087/Repair__Bid/ ",
+     "feedlabel": "Community Announcements",
+     "date": 1742496472,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "1794102528080376",
+     "title": "🌸Spring Sale - 90% OFF🌸",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1794102528080376",
+     "is_external_url": true,
+     "author": "AlexBBG",
+     "contents": "Hey Biker Fans, For Spring Sale, Biker Garage is 90% off! But that’s not all—if you already own Biker Garage, you can snag Underground Garage or Storage Hunter Simulator in our exclusive bundles for even more savings. Check out our bundles: https://store.steampowered.com/bundle/46087/Repair__Bid/ https://store.steampowered.com/bundle/47046/Ultra_Garage_Bundle/ Happy gaming, The Biker Garage Team",
+     "feedlabel": "Community Announcements",
+     "date": 1741888075,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "1790214123251384",
+     "title": "Biker Garage at 95% OFF + Bundle Deals!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1790214123251384",
+     "is_external_url": true,
+     "author": "AlexBBG",
+     "contents": "Hey Biker Fans, We’ve got some news for you: Biker Garage is now a massive 95% off until February 18th! But that’s not all—if you already own Biker Garage, you can snag Underground Garage or Storage Hunter Simulator in our exclusive bundles for even more savings. Check out our bundles: https://store.steampowered.com/bundle/46087/Repair__Bid/ https://store.steampowered.com/bundle/47046/Ultra_Garage_Bundle/ Happy gaming, The Biker Garage Team",
+     "feedlabel": "Community Announcements",
+     "date": 1738692045,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "1784506359250516",
+     "title": "Sale Extended - Biker Garage is 95% Off!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1784506359250516",
+     "is_external_url": true,
+     "author": "AlexBBG",
+     "contents": "Hi Biker Fans, The Autumn Sale might have wrapped up, but we’re keeping the good vibes rolling! Biker Garage is still available at 95% off until December 19th—don’t miss this chance to rev up your collection. But wait, there’s more! Already own Biker Garage? Expand your library with Underground Garage or Storage Hunter Simulator. Explore our exclusive bundles for even greater savings! https://store.steampowered.com/bundle/46087/Repair__Bid/ https://store.steampowered.com/bundle/47046/Ultra_Garage_Bundle/ Thank you for your continued support and happy gaming! Cheers, The Biker Garage Team ",
+     "feedlabel": "Community Announcements",
+     "date": 1733421767,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "1784506358985428",
+     "title": "Biker Garage is 95% Off",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1784506358985428",
+     "is_external_url": true,
+     "author": "AlexBBG",
+     "contents": "Hi Biker Fans, We're excited to announce that Biker Garage is now available at a massive 95% discount during the Autumn Sale! But that's not all! If you already own Biker Garage, you can expand your collection with Underground Garage or Storage Hunter Simulator. Grab them as part of our exclusive bundles and enjoy additional discounts! Check out our bundles: https://store.steampowered.com/bundle/46087/Repair__Bid/ https://store.steampowered.com/bundle/47046/Ultra_Garage_Bundle/ The sale lasts for one week only, so don't miss out on this incredible deal! All the best, The Biker Garage Team ",
+     "feedlabel": "Community Announcements",
+     "date": 1732730651,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "6148070194801601455",
+     "title": "Underground Garage is NOW LIVE on Steam!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6148070194801601455",
+     "is_external_url": true,
+     "author": "AlexBBG",
+     "contents": "Hello Biker Fans! Our newest game, Underground Garage, is NOW LIVE on Steam! Start your career as a car mechanic and expert tuner in the Underground Garage. https://store.steampowered.com/app/1452250/Underground_Garage/ Experience more than just a mechanic simulator – dive into a simulation game that combines car customization with fast racing. Create unique builds for every car and test them in an open world full of challenges. Fix cars, tune them up, and hit the road. Special Offer: Already own Biker Garage? You can grab Underground Garage as part of our bundle with an exclusive 25% discount! https://store.steampowered.com/bundle/47046/ Want to know more? Watch our launch trailer and see what's under the hood. See you on the garage! Cheers, BeardedBrothers.Games Team",
+     "feedlabel": "Community Announcements",
+     "date": 1730999257,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "6931694080291901064",
+     "title": "Biker Garage: Mechanic Simulator x Storage Hunter Simulator Bundle",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6931694080291901064",
+     "is_external_url": true,
+     "author": "AlexBBG",
+     "contents": "Hello everyone! We made a bundle with our brand-new game - Storage Hunter Simulator. https://store.steampowered.com/bundle/46087/Repair__Bid/ Storage Hunter Simulator is all about hitting up storage auctions, digging through mystery items, and flipping your finds for profit. You never know what treasure (or junk!) you'll uncover next. It's fun, competitive, and full of surprises. Cheers, The Biker Garage Team",
+     "feedlabel": "Community Announcements",
+     "date": 1728576664,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "6350729003494183938",
+     "title": "Underground Garage Release Date Announcement + Demo",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6350729003494183938",
+     "is_external_url": true,
+     "author": "AleksandraBBGames",
+     "contents": "Hello everyone! Big news! If you loved Biker Garage, you're going to be thrilled with its successor—Underground Garage! We are officially launching in Early Access on October 24, 2024! Mark your calendars, because this fall, it’s time to hit the pavement and dominate the underground racing scene. 🏎️💨 To kick off the excitement, we’ve dropped a brand-new release date trailer! It’s packed with action, high-stakes racing, and a glimpse of the adrenaline-pumping world waiting for you. 🔥 Watch it here: But wait, there's more! You can dive in today with our new demo now live on Steam! Get a taste of what it's like to wrench, tune, and customize your ride into a race-ready machine. Whether you're perfecting your engine or adding that perfect street racer flair, we can't wait for you to experience it all firsthand. -> PLAY THE DEMO ",
+     "feedlabel": "Community Announcements",
+     "date": 1727960748,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "6341720536502642348",
+     "title": "Biker Garage 80% Off",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6341720536502642348",
+     "is_external_url": true,
+     "author": "AleksandraBBGames",
+     "contents": "Hello! Biker Garage Mechanic Simulator is tearing up the shop floor with an 80% discount—now until September 22nd! Don’t miss your chance to start your mechanic dream! But that’s not all! We’ve got something else to share with you - our other game Storage Hunter Simulator will officially launch in Early Access on October 10, 2024! Get ready to uncover hidden gems, outbid your fiercest rivals, and build the ultimate treasure-hunting empire. To kick off the excitement, we've just released a brand-new trailer: Be sure to vist the Storage Hunter Steampageand play it's demo for free ",
+     "feedlabel": "Community Announcements",
+     "date": 1726751104,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "5220292521195812823",
+     "title": "Weeklong Deal: Dive into Biker Garage: Mechanic Simulator at 85% OFF!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5220292521195812823",
+     "is_external_url": true,
+     "author": "AleksandraBBGames",
+     "contents": "Attention all motorheads! \"Biker Garage: Mechanic Simulator\" is NOW 85% OFF in our special weeklong deal! ːsteamhappyː For those who dream of twisting wrenches and tuning motorcycles - your adventure starts in a small home workshop with the ambition to evolve into the world’s premier motorcycle workshop. 🌍🔩 Grab Biker Garage with an 85% discount! Don’t miss your chance to start your mechanic dream! Rev those engines and see you in the workshop! — The Biker Garage Team ",
+     "feedlabel": "Community Announcements",
+     "date": 1696870857,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "4224939245930190655",
+     "title": "Biker Garage is out now on Nintendo Switch!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4224939245930190655",
+     "is_external_url": true,
+     "author": "AleksandraBBGames",
+     "contents": "Hello Bikers! It's finally here! Biker Garage has come to Nintendo Switch, and you get it right now on Nintendo eShop. 🎉 We're suuper excited. It's our first game on Switch, and we couldn't have started the year in a better way. We're grateful for your support, and we hope you will have a fantastic time playing it on Switch. Big thanks to our publisher, Pineapple Works! We couldn't do it without them! 🥰 ▶️ Check it out on the Nintendo eShop ◀️ In the meantime - check out our Discord to keep up to date with everything that's going on! ːsteamhappyː Feel free to share your thoughts with us!",
+     "feedlabel": "Community Announcements",
+     "date": 1641300150,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "4103335143102234077",
+     "title": "New Update - the tutorial!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4103335143102234077",
+     "is_external_url": true,
+     "author": "AleksandraBBGames",
+     "contents": "Hi Bikers! Long time no see! In this update, we’re bringing you an in-game tutorial to help some less advanced mechanics get their garage started :) We want everyone to have fun when playing the game, and we know the beginning of the game can sometimes be quite overwhelming. Showing you some basic steps at the start will make the experience much more pleasant! In the tutorial, you will learn how to get commissions, get acquainted with the tools you have at your disposal in the garage, and learn the basics of the repair mechanism. Of course, there are still things to be discovered later, but it will give you an excellent head start and introduction to the game :) {STEAM_CLAN_IMAGE}/34022082/f03656b94a26337dfa21d1eb35890435cc8dbb63.png {STEAM_CLAN_IMAGE}/34022082/cf26ecc32ff265e666b523cb8038f2bf98beda3d.png {STEAM_CLAN_IMAGE}/34022082/fb00f3b5878033c09709ccb9645f7eafbd2db645.png {STEAM_CLAN_IMAGE}/34022082/7b33b742413ce4feb72bd58a150da1d9ba52d519.png {STEAM_CLAN_IMAGE}/34022082/18a074b3f7f300f801f50425657ea3e0d0be55c9.png {STEAM_CLAN_IMAGE}/34022082/f75948b2124a2dee56b5ac3d2a88199185abce31.png You can expect more updates soon, as well as news on the console versions of the game! In t...",
+     "feedlabel": "Community Announcements",
+     "date": 1634741175,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "4032392655072253686",
+     "title": "New Update - bug fixes. And Summer Sale :) Discount 60%!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4032392655072253686",
+     "is_external_url": true,
+     "author": "BeardedBrothers.games",
+     "contents": "Hey! We've recently made improvements to the game based on our Flow Analyze Machine tool and from bugs reported by you. We hope they will improve your perception of the game! Highlight on the door with information that it can be unlocked by doing more missions. Highlighting of parts at the dump (mapped the same as the highlighting of parts in the garage) Improved text readability above the paint shop (added dark shadow) Fixed running on the pad Fixed problem with painting without selected color Disabling circular menu when launching the tablet Fixed bug reported recently by a player - due to a broken part in the save he could not use the paint shop Fixed bug in incorrect part saving preventing use of paint shop Fixed incorrect behavior of the status display when switching the pause menu on and off Removed barely visible debug reset button in paint view Also - new motorcycles, language fixes, console versions and new languages coming soon. It's going to happen :) In the meantime, we invite you to participate in the Summer Sale - 60% off!",
+     "feedlabel": "Community Announcements",
+     "date": 1624742257,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "4032392655064324836",
+     "title": "Summer Sale -60% off!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4032392655064324836",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi Bikers! This is time for Summer Sale. Now you can buy Biker Garage -60%. And there is more! Our friends from Raccoons Studio make an interesting game Shipwreck Escape, and now you can buy this game in a bundle with Biker Garage with 15% discount! https://store.steampowered.com/bundle/21679/Build_nad_Survive/",
+     "feedlabel": "Community Announcements",
+     "date": 1624554045,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "4570566565007147811",
+     "title": "-60% Discount!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4570566565007147811",
+     "is_external_url": true,
+     "author": "BeardedBrothers.games",
+     "contents": "Hello! We announce new 60% discount for Biker Garage: Mechanic Simulator! Enjoy!",
+     "feedlabel": "Community Announcements",
+     "date": 1618856883,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "4703417046200492411",
+     "title": "60% Discount - Lunar New Year Sale!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4703417046200492411",
+     "is_external_url": true,
+     "author": "BeardedBrothers.games",
+     "contents": "Hi Bikers! Welcome to the Lunar New Year Sale Try Biker Garage Anniversary Edition at -60% discount! Best Regards, The Biker Garage: Mechanic Simulator team",
+     "feedlabel": "Community Announcements",
+     "date": 1613072464,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3917534300066795619",
+     "title": "Winter Sale along with the Anniversary Update!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3917534300066795619",
+     "is_external_url": true,
+     "author": "MarcelinaBBGames",
+     "contents": "The biggest discount on Biker on Steam is coming along with the Anniversary Update! Buy the game for -60% and enjoy: a completely new interface! dozens fixes of bugs reported by the community! better game performance thanks to optimization! {STEAM_CLAN_IMAGE}/34022082/2d58ea128bd8c634392a8e6e21f377f53d0dc650.jpg {STEAM_CLAN_IMAGE}/34022082/d32597163b17e386e4e44c4578390a02b1485f84.jpg {STEAM_CLAN_IMAGE}/34022082/1a2a50d7f747e60092f36ebbb3ebedfaefcdb43e.jpg {STEAM_CLAN_IMAGE}/34022082/98f41a124fd72a55b31ec216c1736c8ee57bbc73.jpg {STEAM_CLAN_IMAGE}/34022082/6b1037b13057d65a67ee5c7ca182fe91413729ca.jpg Special thanks to Pineapple Works for the support with the Anniversary Update process, they made fixes to the game, changed the interface, and psst....They are working on the console version Best Regards, The Biker Garage: Mechanic Simulator team",
+     "feedlabel": "Community Announcements",
+     "date": 1608661990,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "4090922416498569162",
+     "title": "Anniversary Update is coming!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4090922416498569162",
+     "is_external_url": true,
+     "author": "MarcelinaBBGames",
+     "contents": "Hi Bikers! In a few days you will see the Anniversary Update in Biker Garage! A few screenshots from the game in a new setting: {STEAM_CLAN_IMAGE}/34022082/942f13403f57a2fca962a2f36add7acf7399b042.png {STEAM_CLAN_IMAGE}/34022082/e35a5fcca0f52ce6e189ab6e5dbb7f560a42f26b.png Stay tuned! Marcelina xxx",
+     "feedlabel": "Community Announcements",
+     "date": 1608291060,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3856733252003206045",
+     "title": "57% Discount on Autumn Sale!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3856733252003206045",
+     "is_external_url": true,
+     "author": "MarcelinaBBGames",
+     "contents": "Hi guys! Welcome to the Steam autumn sale! Try Biker Garage at -57% discount before we release our next hit - Underground Garage! Best Regards, The Biker Garage: Mechanic Simulator team",
+     "feedlabel": "Community Announcements",
+     "date": 1606327217,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3872494575602043570",
+     "title": "Underground Garage - become a car mechanic in the world of illegal racing!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3872494575602043570",
+     "is_external_url": true,
+     "author": "MarcelinaBBGames",
+     "contents": "Hi! Some of you probably already know, but for several months we have been working very hard on a new project. Now, we can show you a lot more - check out our teaser, screenshots, and make sure you add the game to your Steam wishlist: https://store.steampowered.com/app/1452250/Underground_Garage/ Please welcome Underground Garage, a car mechanic simulator in the world of illegal racing! {STEAM_CLAN_IMAGE}/34022082/f3d7e9a6489d476dfb51924a0017a72d59ce612d.jpg {STEAM_CLAN_IMAGE}/34022082/e26c3e6cbfd857022e4f5337936ec4b329b8a8ed.jpg {STEAM_CLAN_IMAGE}/34022082/e6d77445ee39b3c8664efd77dd816dc00285359e.jpg {STEAM_CLAN_IMAGE}/34022082/2d7767ef1c30988f9814ab587b5864aa50996132.jpg {STEAM_CLAN_IMAGE}/34022082/0f2443eaf24010f99a1c63d63b995c2aa2511f57.jpg {STEAM_CLAN_IMAGE}/34022082/76ac0cfafac8ec8f71a71914cf7416b569a8d4de.jpg Stay tuned! Marcelina xxx",
+     "feedlabel": "Community Announcements",
+     "date": 1605530687,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3887130640408009898",
+     "title": "55% Discount in a Weeklong Deal",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3887130640408009898",
+     "is_external_url": true,
+     "author": "MarcelinaBBGames",
+     "contents": "Hello, Bikers! We have a huge announcement to make! Today starts, the biggest in our history, 55% Discount on Biker Garage in a Weeklong Deal! If you still don't have Biker Garage - buy now and get ready for the upcoming Update! Best Regards, the Biker Garage: Mechanic Simulator team ",
+     "feedlabel": "Community Announcements",
+     "date": 1604944814,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3884878205210753439",
+     "title": "Biker Garage Anniversary Update - Coming Soon!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3884878205210753439",
+     "is_external_url": true,
+     "author": "MarcelinaBBGames",
+     "contents": "Hey, Bikers! It’s been a long time coming, but we’re finally able to announce that in mid-December, a new version will be released as the Biker Garage Anniversary Update and it’s gonna be big! As you all probably already know the most important change will be the new interface, but that’s not it! We’ve also fixed the bugs reported by you in the past months. Here are some of the bugs that have been fixed: Filtering the wishlist by category in the store we are in You can repair parts that are below 20%, contrary to what the tutorial and help section suggest You can drain the brake fluid to many liters in the minus. Additionally, the target amount may be -1 for a second You can paint a part with multiple colors and when you finish, the color of the whole part will change to the last one you’ve selected On weaker computers, the dynamometer does not display the generated information You can get stuck in the junkyard, due to the player's character falling very slowly The technical condition of all motorcycles in the parking lot shows 0% Incorrect speed measurement on the track Some parts fall below the junkyard and fall perpetually The tires have normal maps turned upside down and they s...",
+     "feedlabel": "Community Announcements",
+     "date": 1603887979,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3819572206282563434",
+     "title": "Biker Garage on Sale! 53% Discount!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3819572206282563434",
+     "is_external_url": true,
+     "author": "BeardedBrothers.games",
+     "contents": "Hi! Today starts the 53% discount of Biker Garage! It's a great opportunity to build bikes from your dreams! Best Regards, the Biker Garage: Mechanic Simulator team",
+     "feedlabel": "Community Announcements",
+     "date": 1600709384,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3819572206263915604",
+     "title": "Dev Diary September",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3819572206263915604",
+     "is_external_url": true,
+     "author": "MarcelinaBBGames",
+     "contents": "Hi everyone! We'd like to share with you something that makes us very excited. We're currently working on a new interface for Biker Garage: Mechanic Simulator. We've gathered and analyzed your suggestions and decided to implement a few changes to the game so that the gameplay is even more enjoyable. The UI is designed to port the game to consoles, but there will be an update for the PC version as well. {STEAM_CLAN_IMAGE}/34022082/8fb1aa72772c8690b9693b1e74f9e4cac417b85d.jpg {STEAM_CLAN_IMAGE}/34022082/bf2b3f4b39b0ff2161bc5726489109ed46295459.jpg {STEAM_CLAN_IMAGE}/34022082/d72963103823973044ea704263378e6b1daf5480.jpg {STEAM_CLAN_IMAGE}/34022082/f1c380d64c286575573f0c894722142178531c66.jpg {STEAM_CLAN_IMAGE}/34022082/bfad8191fe2428b90a6d1e6f135a55d2e072268d.jpg {STEAM_CLAN_IMAGE}/34022082/00c978785baa8e5ae7047d17ac8683020afacd0d.jpg {STEAM_CLAN_IMAGE}/34022082/da088b89955c4ae9457a3e24cc76519cb0832b23.jpg Kind regards, Marcelina",
+     "feedlabel": "Community Announcements",
+     "date": 1600263581,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3664193578975057918",
+     "title": "Biggest Discount Ever!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3664193578975057918",
+     "is_external_url": true,
+     "author": "BeardedBrothers.games",
+     "contents": "Hi! Today starts the biggest, 53% discount in the history of Biker Garage. After fixing most of the bugs in the latest update, we hope you'll have a lot of fun building the bikes of your dreams! Best Regards, the Biker Garage: Mechanic Simulator team",
+     "feedlabel": "Community Announcements",
+     "date": 1596482310,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3978319116839861212",
+     "title": "Bug fixes after the latest update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3978319116839861212",
+     "is_external_url": true,
+     "author": "MarcelinaBBGames",
+     "contents": "Hi, in the latest updates we fixed the following bugs, we hope that the game got better and you’re building great motorcycles :) 1. A fix to unlock the purchase of parts at the junkyard 2. A fix to unlock the purchase of motorcycles at the junkyard 3. A fix of the bug that caused showing incorrect damage to engines 4. A new controller added (improved movement around the garage) 5. Descriptions, of what the particular stores contain, added 6. Interface fix - Hiding material customization behind a separate button 7. A fix of the bug that caused showing incorrect parts icons during sale 8. Gameplay fix - the paint shop is available from the beginning of the game 9. Improvements to the Sport CR9 motorcycle 10. Improvements to the Sport 9Z motorcycle 11. Interface fix – customization of particular parts blocked (brake pads, drive belt etc.) 12. Improvements to new seat models for Chopper Long Fork 13. Translation correction of the drive belt in Chopper Black 14. Correction of the drive belt material in Chopper Black 15. A fix for falling under the map Kind regards, Marcelina",
+     "feedlabel": "Community Announcements",
+     "date": 1595596028,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "3444639924512473401",
+     "title": "Bugfixing 30.06.2020",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3444639924512473401",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi, We fixed the primary bug with freezing the game for some users at the loading screen (on 90% load). We also fixed some minor issues with assembling and disassembling parts (piston in the boxer engine and screws in particular models). We're sorry for inconveniences, and we hope you will enjoy the new update now :)",
+     "feedlabel": "Community Announcements",
+     "date": 1593531373,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes",
+      "workshop"
+     ]
+    },
+    {
+     "gid": "3444639924494617190",
+     "title": "Build Your Bike! Customization Update Available NOW!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3444639924494617190",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hello, Bikers! We have the most significant announcement in our history :) We changed the entire experience of Biker Garage: Mechanic Simulator. So far, you could only repair and paint your motorcycles. FROM NOW, YOU CAN CUSTOMIZE YOUR BIKES and BUILD MOTORCYCLE FROM YOUR IMAGINATION! Check what we prepared for you: If you enjoy it, share it with your friends :) If you don't have Biker Garage: Mechanic Simulator, buy it now with 44% Discount on Summer Sale! Important info: it's a big change in the entire game, so we recommend to start New game after the update. We did our best to make old saves working fine, but a better option is to start the new game. If you start your old saves and have any problems, please contact us on our Discord(on support channel): https://discord.gg/F9N4tep or directly to lukasz@beardedbrothers.games. Check out some screens: {STEAM_CLAN_IMAGE}/34022082/922d73ba012fc9c1f19f5b464519882e82289914.jpg {STEAM_CLAN_IMAGE}/34022082/4f799e7800b8cdc9718a28dd51edcd4c53f7efd3.jpg {STEAM_CLAN_IMAGE}/34022082/05dd8755db2c01394f8a7477dbfe00acd5ac30a1.jpg {STEAM_CLAN_IMAGE}/34022082/9981ea53012584fd215b4e039157f958e01bdd11.jpg {STEAM_CLAN_IMAGE}/34022082/0d110bbb870b30e60...",
+     "feedlabel": "Community Announcements",
+     "date": 1593104465,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "3384966595866374828",
+     "title": "The customization update is coming June 25th, 2020!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3384966595866374828",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi, Bikers! The customization update is coming June 25th, 2020! We know that you waited for this for a long time, but we are sure that you will love new features, parts, and motorcycles! Check our video announcement here: https://youtu.be/Q6riG2YxQIo Buy now for a 44% discount and try the game before this big update! :) Best, Biker Team!",
+     "feedlabel": "Community Announcements",
+     "date": 1592394346,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "3309530667991002676",
+     "title": "Biker Garage with a 44% discount available NOW!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3309530667991002676",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi, Bikers! Biker Garage with a 44% discount available NOW! If you want to talk with the community around Biker Garage, join our Discord now! ( https://discord.gg/CfrDPGD ) Also, if you have any problem with the game, you can speak with us directly on #support channel :) PS. Yes, I know that most of you wait for Customization Update. Last tests, it will be available SOON! Our engaged Testers from Discord are helping us now to deliver the best. motorcycle customization in gaming EVER :D Best, Your Biker Garage Dev Team",
+     "feedlabel": "Community Announcements",
+     "date": 1592240432,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3157533548741182642",
+     "title": "Two new motorcycles are coming in June (with customization update ;))!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3157533548741182642",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi, Bikers! we have a little announcement here before a huge June update. Two new bikes are coming in June. Two are sport, and two are fast :) We called them Sport CR9 https://store.steampowered.com/app/1341351/Biker_Garage__Sport_CR9/ and Sport Z9 https://store.steampowered.com/app/1341350/Biker_Garage__Sport_Z9/ {STEAM_CLAN_IMAGE}/34022082/c2f4de6a390160958a7c0b520299f46fb8c42a1d.png {STEAM_CLAN_IMAGE}/34022082/b33775f32b8352c60b4ad15655ad66726fc429d4.png {STEAM_CLAN_IMAGE}/34022082/8c00e973d533c5a10a0f80e9f1f09d526dd9f6d4.png {STEAM_CLAN_IMAGE}/34022082/bf04ed443e9e96c0a77d12f4869646d5442c96bb.png Check new bikes, add DLCs to your wishlist :) Best, Your Biker Dev Team!",
+     "feedlabel": "Community Announcements",
+     "date": 1591279603,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3112493747281867559",
+     "title": "41% Discount in a Weeklong Deal!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3112493747281867559",
+     "is_external_url": true,
+     "author": "BeardedBrothers.games",
+     "contents": "Hello, Bikers! We announce 41% Discount on Biker Garage in a Weeklong Deal! If you don't have Biker Garage now, you can buy now and prepare yourself for the upcoming Customization Update! {STEAM_CLAN_IMAGE}/34022082/af7b4e9c4b0287109fb25f4021151e627b6823ad.png ",
+     "feedlabel": "Community Announcements",
+     "date": 1588007066,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3112492477889707793",
+     "title": "Customization Update - Coming Soon!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3112492477889707793",
+     "is_external_url": true,
+     "author": "BeardedBrothers.games",
+     "contents": "Hi! We know that a lot of you are waiting for this announcement. You said that is the most crucial feature that you don't see in the game - the possibility to make a unique look of your motorcycle. What are we adding to the game? Hundreds of new, unique parts for motorcycles, New textures for tires, New versions for actual parts (including chromed parts), Possibility to use some parts between bikes, Two new sports bikes! We are close to finish and release this update - we are now at the internal testing stage, then we will share this update with community testers on Discord, and when we fix all the bugs, we will send this update to you! See what we prepared(it's only a small example of what you will be able to do in the new version!) ChopperFB: {STEAM_CLAN_IMAGE}/34022082/3beb5a5820e14a8d3d5cc1e7fc1f5e46b6025130.jpg Keep your fingers crossed! We plan to release this update at the start of May! ",
+     "feedlabel": "Community Announcements",
+     "date": 1586528212,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3893864668614118409",
+     "title": "Biker Garage - 36% Discount - Last Weekend!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3893864668614118409",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi, Bikers! This is the last weekend with 36% discount! Event link: https://steamcommunity.com/games/989770/announcements/detail/1705114423322986862 Buy here: https://store.steampowered.com/app/989770/Biker_Garage_Mechanic_Simulator/ ",
+     "feedlabel": "Community Announcements",
+     "date": 1584115624,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "ModAct_382931822_1583774985_0"
+     ]
+    },
+    {
+     "gid": "2579938650938458960",
+     "title": "Biker Garage - 36% Discount right now!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2579938650938458960",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi, Bikers! Did you know that we released Biker Garage more than three months ago? That was a hard time - we polished the game, listened to what do you want in the game. I believe we did it, and now most of you are satisfied when playing Biker Garage. I hope you'll like the surprise that we prepared for you - a 36% discount on Steam! If you didn't play Biker, you should do it now :) For our current players - I hope you like the new motorcycle that we released last week. Now, we're preparing new big updates faster than we promised before. We finished all new parts for customization, and we're adding them to the game. The 3D artist is finishing race track for testing bikes. And it's not our last word! Wait for updates on Steam and FB :) Best, BeardedBrothers.games",
+     "feedlabel": "Community Announcements",
+     "date": 1583773245,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "2578812118956818109",
+     "title": "New Free DLC - Chopper VV Motorbike",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2578812118956818109",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi guys! We present you new free motorcycle. We hope you like it. Have fun! Your Biker dev team",
+     "feedlabel": "Community Announcements",
+     "date": 1582907149,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "2578811485596237589",
+     "title": "The largest and the most expected UPDATE!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2578811485596237589",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi everybody, We present to you the largest and the most expected update so far. The new camera system! We've also launched: the y-axis invert option, changed the animation of the screws, corrected the display of the game interface, repaired minor bugs you reported, added a few new tracks to the soundtrack. We hope you enjoy the changes. Your Biker Garage Dev Team.",
+     "feedlabel": "Community Announcements",
+     "date": 1582310203,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "3183419193834735859",
+     "title": "Now you can test our new camera view!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3183419193834735859",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi! We are near to release the update that a lot of you asked for - a new camera view. If you want to help us in this challenge, you can test it and send feedback to us right now :) If you want to play with new camera mode, you should click the right mouse button on the Biker Garage: Mechanic Simulator in your Library menu on Steam client. After that, check properties, then Betas on the tab menu, and select \"tests\" from the select list. If you don't like to play the beta version, you can wait until next week when we update the game with the final version. {STEAM_CLAN_IMAGE}/34022082/26928fa8a75b67c3532e4a7d4772459a494420ca.png",
+     "feedlabel": "Community Announcements",
+     "date": 1581776005,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "2609208878383894486",
+     "title": "We're working on camera improvement",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2609208878383894486",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi! You told us great feedback about the camera and how we can make it better. So, we're prototyping the new solution. What do you think? ",
+     "feedlabel": "Community Announcements",
+     "date": 1580476227,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2597949245065762022",
+     "title": "Roadmap Update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2597949245065762022",
+     "is_external_url": true,
+     "author": "Anasiina",
+     "contents": "Hello! We have received a lot of feedback from you and thank you for that. You told us about the problems you have when you are working on a motorcycle and according to your suggestions we decided to improve this part of the game. Because we are working on issues that bother you the most, the dates from the roadmap may change. Some content will appear sooner and some later, so that your game needs are met as soon as possible. Motorcycles will appear as planned. We will be adding 1 motorcycle per month.",
+     "feedlabel": "Community Announcements",
+     "date": 1580230985,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2597949245047850505",
+     "title": "New Bike available with Lunar Sale!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2597949245047850505",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi, Bikers! As you can see, Lunar Sale started. You can buy Biker Garage still at a discounted 20% price. We are happy to announce that you can play now with the new Cafe Racer motorcycle! We are delighted that you like Junkyard, I hope you'll also like our future updates :) Important message for you: we're gathering all feedback about what we can change in the interface and what most piss you in our game ]:->. We want to make the next update with fixing that stuff, so lets the hate begin, we're waiting! PS. We see that a lot of you play our game for a long time. If you like our game, please send a review on Steam. May you don't know, but reviews are crucial on Steam, and for us, as a new developer, it is even more critical. So, if you want to support us in expanding Biker Garage, please write a review :)",
+     "feedlabel": "Community Announcements",
+     "date": 1579802732,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2597949245047244444",
+     "title": "Could you help us make a better game?",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2597949245047244444",
+     "is_external_url": true,
+     "author": "BeardedBrothers.games",
+     "contents": "Hello! We have small news before the new motorcycle arrives. We want to ask you for help in making our game better. We added to the game our analytic engine - Flow Analyze Machine. It collects anonymous data when and where you clicked/push button(only in Biker Garage). It'll help us understand where are the major problems in the game design and interface design. The data are entirely anonymous, and we will have only info about how you use the game. We don't collect your nickname, e-mail, IP address, or any data that we can identify you. If you want to help us, please accept EULA on the screen before the menu. But, if you don't like the whole idea, just click \"Don't accept\" and still enjoy the game. Best, BeardedBrothers.games team",
+     "feedlabel": "Community Announcements",
+     "date": 1579788243,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3690071589841790004",
+     "title": "Junkyard DLC for FREE! and -20% discount for a game!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3690071589841790004",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi, Bikers! We want to announce big news, but before that, we want to THANK YOU! You reviewed our game as \"Very Positive\" on Steam, and that means 80%+ of you like our game and tell what they think to other players. As you probably know, we had a hard task after the premiere with fixing bugs and updating Biker with new features. Considering that, we are pleased even more that you appreciated our efforts by writing great reviews! To the point: you can now use a new feature in the game - Junkyard. I hope you'll like it! When you will have some ideas about what we can improve, let us know. Your feedback is the most crucial thing in building our To-Do list :) https://store.steampowered.com/app/1210200/Biker_Garage_Mechanic_Simulator__Junkyard_DLC/ {STEAM_CLAN_IMAGE}/34022082/fee1b50fb6fd9960455d3e6d8ddf2d7c5b3f54f3.png Also, we set up a 20% discount to celebrate the first FREE DLC! In the Junkyard, you can find parts that you can repair and use in your work or the entire motorcycles to fix and sell (or keep in your collection). {STEAM_CLAN_IMAGE}/34022082/af769efdf4eda0963a177911a546c5c945551cc2.png",
+     "feedlabel": "Community Announcements",
+     "date": 1579197652,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "2600199781647924307",
+     "title": "New motorbike with a new boxer engine - devlog",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2600199781647924307",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "{STEAM_CLAN_IMAGE}/34022082/4fb84f81627cd7956c6951dd4ff4a29893fc9582.jpg We also work on the new FREE motorcycle to Biker Garage that we release in January! New bike with a new boxer engine! {STEAM_CLAN_IMAGE}/34022082/cff789b3e78df56f68a2475e1dffc23337058974.jpg {STEAM_CLAN_IMAGE}/34022082/5b755a7611f7c1a58e75e282564f56488f1484bd.jpg {STEAM_CLAN_IMAGE}/34022082/353f2329457c7c1420e9c180103a9819b0da24a2.jpg ",
+     "feedlabel": "Community Announcements",
+     "date": 1578764074,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2592316573876612560",
+     "title": "Junkyard DLC will be available January 16th",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2592316573876612560",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi! We announce when we will release the first FREE DLC - Junkyard. The release date is 16.01.2020! You can see now what we plan and add to wishlist this DLC now: https://store.steampowered.com/app/1210200/Biker_Garage_Mechanic_Simulator__Junkyard_DLC/ We decided to release Junkyard little sooner than we planned earlier, but we had more things to polish in the main game than we anticipated, and we want to make proper tests before release. {STEAM_CLAN_IMAGE}/34022082/36ced6d0d96ee5730b61d1b2346598216f416ccc.png Also, in January, we will add a new bike, and you can expect some minor fixes in the game based on your feedback. {STEAM_CLAN_IMAGE}/34022082/af769efdf4eda0963a177911a546c5c945551cc2.png {STEAM_CLAN_IMAGE}/34022082/fee1b50fb6fd9960455d3e6d8ddf2d7c5b3f54f3.png",
+     "feedlabel": "Community Announcements",
+     "date": 1577460609,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3370312875266846947",
+     "title": "Tutorial Added!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3370312875266846947",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi! We just added the feature for new players - Tutorial! You can see a video tutorial before you take the necessary actions in the game. We also fixed some minor problems (ex. bug with footstep sounds) {STEAM_CLAN_IMAGE}/34022082/3c2d8951bb3e9d21c8687cafba6eee22e7ef93f8.png {STEAM_CLAN_IMAGE}/34022082/c85bbfcbd675a518a34f57e22cf22f178d8961b9.png",
+     "feedlabel": "Community Announcements",
+     "date": 1576598237,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "2587811707184668874",
+     "title": "Camera update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2587811707184668874",
+     "is_external_url": true,
+     "author": "Anasiina",
+     "contents": "Hi, the next update from us. We fixed the problems with finish 44th mission (you should try to do this mission again), and also we made some changes in how camera works. Let us know what do you think it! ",
+     "feedlabel": "Community Announcements",
+     "date": 1576003065,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2587811707170133789",
+     "title": "Mission Overview and AZERTY keyboard",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2587811707170133789",
+     "is_external_url": true,
+     "author": "Anasiina",
+     "contents": "Hi! We added two new features to the game. From now, you can see what you need to do with the motorcycle to fix it. {STEAM_CLAN_IMAGE}/34022082/a84168caeddd6e22b31f0009035ddf8ccb9d38e7.png {STEAM_CLAN_IMAGE}/34022082/e5975cafa0c0c5412ba2c63989a0f7bf86312d2d.png Also, a lot of you asked us about the AZERTY keyboard - you can change it now in options! Stay tuned for more - we're working now on some camera fixes, tutorial, and junkyard. We also carefully checked all your ideas and suggestions, and a lot of them we add to the game!",
+     "feedlabel": "Community Announcements",
+     "date": 1575655527,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2587811707162912783",
+     "title": "Last 24h with our launch discount!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2587811707162912783",
+     "is_external_url": true,
+     "author": "Anasiina",
+     "contents": "It's the last chance to get Biker Garage: Mechanic Simulator in the launch discount! Biker Garage, unfortunately, will not be available in the Winter Sale (we can't our game to the Sale because we launch the game too late). Additional info: - we're testing now new feature - mission overview where you will see what you have to do in a particular mission. What we have in our to-do next: - AZERTY keyboard, - checking your feedback about the camera.",
+     "feedlabel": "Community Announcements",
+     "date": 1575482885,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2551782186277432313",
+     "title": "New bike available NOW!!!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2551782186277432313",
+     "is_external_url": true,
+     "author": "Anasiina",
+     "contents": "Hi! Today is a first update (of many we plan) with the new bike! You can find this bike in missions, auctions, and in the shop. I hope you'll have a lot of fun! Also, we made the small update on the Options screen - it should be more readable now.",
+     "feedlabel": "Community Announcements",
+     "date": 1575396554,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2551782186273878524",
+     "title": "All Reviews: Mostly Positive. Yeah!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2551782186273878524",
+     "is_external_url": true,
+     "author": "Anasiina",
+     "contents": "Hi! It's the fourth day after the premiere. That was a hard time, but we are happy that we delivered the game to you. We thank Biker Garage fans for all support and kindness that we received in the past few days, also at the entire process of development. It's great to see that after the first launch problems now most of you wrote good reviews and you are happy about the game. Thank you for all the reviews, good and bad. We saw a lot of feedback there, and based on that, we plan how to improve the game. I want to share this plan with you and ask what do you think/what we miss from your feedback. We want to do what we did before - working with the community on our game. It worked previously, and I hope it'll work now too! Features which we work on now: - A lot of you ask for a tutorial. We think about adding feature - popup where you can see the description of how to handle things in-game with a short video. What do you think? - Improving UI - adding an automated checklist to mission overview so that you can see your progress in the mission. At the next steps, reinventing the entire UI based on the style in the laptop. In this process, we want to add a new page with your progress in...",
+     "feedlabel": "Community Announcements",
+     "date": 1575311587,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2551782186269639391",
+     "title": "Small fix (controllers)",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2551782186269639391",
+     "is_external_url": true,
+     "author": "BeardedBrothers.games",
+     "contents": "Hi! We noticed that some of you still have problems with controllers. We changed priorities for using controllers in the game. At now, only the keyboard and mouse works after starting the game. If you want to use a keyboard+mouse+pad, you can change it in Options. In the meantime, we're working on the next features and improvements, but we wanted to fix this problem ASAP. {STEAM_CLAN_IMAGE}/34022082/0a90903ae75b20438d13b25307d9e3e81557a9c9.png",
+     "feedlabel": "Community Announcements",
+     "date": 1575210233,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "2551782186262956892",
+     "title": "MAJOR BUG FIXES",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2551782186262956892",
+     "is_external_url": true,
+     "author": "Anasiina",
+     "contents": "We just updated the game with two major issues that you reported. - We fix the major issue with crashes in store, - You can play with a mouse, keyboard, and controller at the same time. We're working on next fixes and improvements. Thanks for your feedback!",
+     "feedlabel": "Community Announcements",
+     "date": 1575050455,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2551782186259618151",
+     "title": "Biker Garage: Mechanic Simulator is available NOW!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2551782186259618151",
+     "is_external_url": true,
+     "author": "Anasiina",
+     "contents": "Hello! It’s a big day for us. Our first game developed from scratch at BeardedBrothers.games is now available on Steam. I hope this is a significant moment not only for us, but also for dozens of thousands of fans like you, who have been waiting for our game. Some of you have been with us for year, some of you joined in recent weeks, even days. Biker Garage will try to meet your expectations, and we keep our fingers crossed that you will love what you see. The game has been played by alpha and beta testers who’ve looked for bugs, and sent us feedback and suggestions for improvement. They really loved Biker Garage – and we hope that you’ll feel the same way! If you have any problems with the game, let us know. Now, let’s play! Best, Darek, Łukasz and rest of the BeardedBrothers.games and DevJuice team PS. If you’ve come here for the first time - you can check the gameplay we’ve recorded: and the YouTubers’: PS2 Roadmap! We aim for constant growth in terms of content and features for our game. We’re sharing our basic plan with you here – which we’ll adapt according to your suggestions and feedback. At first, we’ll deal with any necessary bug fixes, that is, if you find something that...",
+     "feedlabel": "Community Announcements",
+     "date": 1574970638,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop",
+      "ModAct_969847436_1574966339.874_0",
+      "ModAct_382931822_1574966381.139_0"
+     ]
+    },
+    {
+     "gid": "2551782186259339704",
+     "title": "Biker Garage: Mechanic Simulator is available NOW!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2551782186259339704",
+     "is_external_url": true,
+     "author": "Anasiina",
+     "contents": "Hello! It’s a big day for us. Our first game developed from scratch at BeardedBrothers.games is now available on Steam. I hope this is a significant moment not only for us, but also for dozens of thousands of fans like you, who have been waiting for our game. Some of you have been with us for year, some of you joined in recent weeks, even days. Biker Garage will try to meet your expectations, and we keep our fingers crossed that you will love what you see. The game has been played by alpha and beta testers who’ve looked for bugs, and sent us feedback and suggestions for improvement. They really loved Biker Garage – and we hope that you’ll feel the same way! If you have any problems with the game, let us know. Now, let’s play! Best, Darek, Łukasz and rest of the BeardedBrothers.games and DevJuice team PS. If you’ve come here for the first time - you can check the gameplay we’ve recorded: and the YouTubers’: PS2 Roadmap! We aim for constant growth in terms of content and features for our game. We’re sharing our basic plan with you here – which we’ll adapt according to your suggestions and feedback. At first, we’ll deal with any necessary bug fixes, that is, if you find something that...",
+     "feedlabel": "Community Announcements",
+     "date": 1574963981,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2551782186251646724",
+     "title": "Two days until the release!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2551782186251646724",
+     "is_external_url": true,
+     "author": "Anasiina",
+     "contents": "Developing the game has been a difficult journey, but a real adventure. We've had our good moments and some bad ones, but we're now heading towards the final day in the best mood ever and it's all down to your amazing support. You helped us get through the tough times and we want to thank you by letting you in on our plans to expand the game following the release - take a look at our roadmap! {STEAM_CLAN_IMAGE}/34022082/03f45c40ba63696feee7595ba3881a63df2410fe.jpg",
+     "feedlabel": "Community Announcements",
+     "date": 1574780085,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2468465044731641165",
+     "title": "New release date: 28/11/2019, 6 PM GMT.",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2468465044731641165",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "We are happy to announce that we are finally implementing languages, so we can set a new release date. We hope to meet you there! ",
+     "feedlabel": "Community Announcements",
+     "date": 1574707983,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "3657414904092752117",
+     "title": "Battle lost with translations :(",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3657414904092752117",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Dear All, At the beginning, we would like to apologize to you all, but unfortunately, we have overestimated our time capabilities and we are forced to postpone the premiere. We thought that we would manage with everything today, but not everything is ready, and we don’t want to give you a product that is not polished and tested from every side. We know that you have been waiting excitedly for today, but we care most about your satisfaction with the game and we want it to be ready not in 100% but in 1000%. We are not able to give you the release date at the moment, but we promise that it will take place in November. The game is ready, but we lost a battle with translations. We promise to reward you for waiting with additional content for the game.",
+     "feedlabel": "Community Announcements",
+     "date": 1573847845,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2504491307422132823",
+     "title": "New Trailer is online!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2504491307422132823",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi Bikers! Beta is live. Our Discord testers give us a huuuge feedback right now. We see new YT videos from influencers day by day. We are close to the premiere date, so we created a new trailer. We want to show to all the world that we have most detailed simulator (in the opinion of the tester of course :) ) What do you think? Best, your developers team!",
+     "feedlabel": "Community Announcements",
+     "date": 1572366915,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2504491307415801000",
+     "title": "Biker Garage will be available in Augmented Reality!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2504491307415801000",
+     "is_external_url": true,
+     "author": "Cers",
+     "contents": "{STEAM_CLAN_IMAGE}/34022082/bfeb6ecfec572c88b83e067c815585f3ed6683d2.png Hi. We want to announce that Biker Garage will work on the holographic system Tilt Five! What does it mean? We want to offer the experience to assembling, disassembling and repairing parts in front of you - try to imagine untwisting parts of the engine by your controller and see it in front of your glasses :) {STEAM_CLAN_IMAGE}/34022082/84b6865c3af19691eb05c9703932e1d891f66f74.gif Tilt Five system will work with Steam games, and we will extend our game to this system for our Steam players for free. About Tilt Five you can read more on their KS page: https://www.kickstarter.com/projects/tiltfive/holographic-tabletop-gaming When Tilt Five will start ship system to their backers, we add free DLC to the Steam version that will work with the system. What do you think about other extended versions, like VR?",
+     "feedlabel": "Community Announcements",
+     "date": 1572215545,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "2504491307407359337",
+     "title": "Beta is streaming all over the world!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2504491307407359337",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi BIkers! Beta is live now. Discord players are testing the game, and some are recording tests on their YT channels. I paste a link to a movie from which I do not understand a word, but words such as WOW, Super are international, and we are glad that players in Vietnam enjoy our game. https://www.youtube.com/watch?v=Pp1w07jTTKI Do you have a YT or Twitch channel? Join our Beta at www.bikergaragegame.com and show Biker Garage to your subscribers You can get a key here too: KeyMailer Beta is streaming all over the world!",
+     "feedlabel": "Community Announcements",
+     "date": 1572013704,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2404285581875778584",
+     "title": "Closed Beta is live now!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2404285581875778584",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hey all We are happy to inform you that we have launched the Beta version. In the Beta version, we have blocked several functionalities that we tested earlier: - paint shop - auctions - building custom bikes - dyno - workshop extension - junkyard - parking - you can test only sportbikes on track All these functionalities are activated in the full version of the game after 20 missions or later. (beta version is ending on 20th mission) However, remember that after the premiere, we will be adding one free DLC with at least one motorcycle every month. And once in a few months, additional free DLC with new gameplay elements. We are planning 2 DLC with a junkyard and a second one with two motorcycles during the post-launch week. Register here: https://bikergaragegame.com/ Join our Discord: https://discord.gg/7XawnzH We will send all keys on October 22, 2019. {STEAM_CLAN_IMAGE}/34022082/943afb792115e7a85dff84bf902a65e4f2e50109.png Best, your developers' team!",
+     "feedlabel": "Community Announcements",
+     "date": 1571676918,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "3051677487675327514",
+     "title": "Junkyard - DevLog",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3051677487675327514",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi Bikers! {STEAM_CLAN_IMAGE}/34022082/bcecd6355eaea4a37f66246c8bca6f1f917e2f87.png Now we are working on many things, but one of them is Junkyard. It is on the map, and now we have the first screen. Take a look and tell me, what do you think about it? We are hope, so we going to finish it at the premiere ",
+     "feedlabel": "Community Announcements",
+     "date": 1570718211,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2426802221711886665",
+     "title": "Another Engine - DevLog",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2426802221711886665",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi Bikers! take a look at another engine from Biker Garage game: What do you think? And we have other information. We are finishing beta now! New mission, testing, and almost all finished game is waiting. We gonna give you a sign here when it will be ready.",
+     "feedlabel": "Community Announcements",
+     "date": 1569941985,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "3658535001306080025",
+     "title": "Sport Bike Explosion - Devlog",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3658535001306080025",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi Bikers! Let's take a look at this. We want to show you how detailed machines are. More bikes soon ;)",
+     "feedlabel": "Community Announcements",
+     "date": 1568645611,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770
+    },
+    {
+     "gid": "2413288973188550174",
+     "title": "V2 Chopper Engine is ready - devlog",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2413288973188550174",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi Bikers! we've just finished another motorbike engine. This engine has many parts, so prepare for many hours of play :D Remember to add to wishlist: https://store.steampowered.com/app/989770/Biker_Garage_Mechanic_Simulator/",
+     "feedlabel": "Community Announcements",
+     "date": 1567683010,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2412160539858692924",
+     "title": "New Bike in alpha testing",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2412160539858692924",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi Bikers, https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/c3b6245f5001a416c526c67ee6e5b55d36c1905b.png the new bike just arrived in alpha testing build. I want to say BIG thanks to all the testers, you are doing a great job. I appreciate. PS. You can join our discord channel: https://discord.gg/gcDwRM Best Lucas ",
+     "feedlabel": "Community Announcements",
+     "date": 1565380717,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "2412159905926914562",
+     "title": "Register to alpha testing here - Demo/Alpha",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2412159905926914562",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Now, this is the time! https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/47bde6a940c34e869e4a37c208e574f6c16791b2.png Please read carefully all the terms and conditions, Key will be sent tomorrow with info about things to test. Please register here - https://beardedbrothers.games/bikeralpha/",
+     "feedlabel": "Community Announcements",
+     "date": 1564689537,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "2413284533106300866",
+     "title": "It's all about... demo ;)",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2413284533106300866",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi Bikers, we had more work than we expected. Now we are creating a website, add more missions and this... https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/6ed62d73a179274f2f9ffc6c229a73a35fc66f13.png we decided to make this engine again because the previous one wasn't good enough. We give you a sign in another announcement about the website to signup for tests. Yes, tests. Because this demo will contain almost all mechanics that we goona use in the game, so you bikers are gonna be testers. We do not allow streaming this test! All testers can join our Discord server.",
+     "feedlabel": "Community Announcements",
+     "date": 1563789479,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "2436926440570744557",
+     "title": "Demo is coming!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2436926440570744557",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi, Bikers! Probably next week we gonna give you demo Steam keys! We must set up our web page to have the opportunity to send keys. https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/9f2759ae11e98fd34380e347e73fd2f4d92a680c.png This screen is from my game session :) It's only a demo, but you can unscrew everything :D PS. It is NOT a render, it's real gameplay, and you gonna check this as soon as possible (probably next week, as I said) Best regards Lukasz",
+     "feedlabel": "Community Announcements",
+     "date": 1561732970,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "2408775863516018485",
+     "title": "Big update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2408775863516018485",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/378e8596f587aa23aadcd94c288a8bb9a04bc7e6.png Hi Bikers, long time, no see, but we're still working. Check the new teaser on the Steam page including real gameplay ;) with repairing, painting, auctions, racing with three models of motorcycles. We work now on finishing racing, first quests for the players and new models. The playable demo will be soon! :) ",
+     "feedlabel": "Community Announcements",
+     "date": 1558542882,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes",
+      "workshop"
+     ]
+    },
+    {
+     "gid": "3763229740660700138",
+     "title": "There will be much more - devlog",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3763229740660700138",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi Bikers, we have much more to do, but we found time to show you something new! https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/3178e652c5ba2d0dafb7bc355b998f4095aaac45.gif (sorry for gif quality, but we have some restrictions here) For now, we have more new bikes! Chopper and Cafe Racer will be much more stay tuned :) Best Regards, and remember to add Biker Garage to your wishlist https://store.steampowered.com/app/989770/Biker_Garage_Mechanic_Simulator/",
+     "feedlabel": "Community Announcements",
+     "date": 1555423904,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes",
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2543878145172171321",
+     "title": "A little sneak peek from developers - devlog",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2543878145172171321",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/1b36d4108d482f275ffaf651f4a59a9937eea18c.gif Only you, your tools, and your engine to repair. Now you can be a real mechanic. Enjoy! :) Remember to add to wishlist, and be up to date ;) Add to wishlist here ",
+     "feedlabel": "Community Announcements",
+     "date": 1553184239,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes",
+      "workshop"
+     ]
+    },
+    {
+     "gid": "3140604542245170870",
+     "title": "Biker Garage: Mechanic Simulator - new logo",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3140604542245170870",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/567efa3701a2d8738eeeee0b58f62a3dbaa22fa3.jpg Hi Bikers! little update today. We add Mechanic Simulator to our game title, that everyone now knows what the game is about. Yes, you can still test and drive bikes, racing, build your workshop, but you are mechanic first :) Also, we add a new logo, what do you think about it? Best regards, your Biker Garage developers team",
+     "feedlabel": "Community Announcements",
+     "date": 1552660266,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "2534869043303898602",
+     "title": "Paint shop and pneumatic wrench - devlog",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2534869043303898602",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Hi bikers, today we have a double update! We add a paint shop: https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/641ddbbe8bb859bb2f5e313132f38ff6862efe07.png And now you can use a pneumatic wrench to unscrewing parts: https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/017dc6b70b9330b47598d824d3abdb5bd4f4b510.png Stay tuned for new trailer :) Your Biker Garage developers team",
+     "feedlabel": "Community Announcements",
+     "date": 1551353238,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes",
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2480825216196670589",
+     "title": "Parts need to repair - devlog",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2480825216196670589",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/72222bd479ec72f94d1664de5b040b23f2f114d4.png Hi Bikers! Now we are working on rust textures. When you see something like this now you know that part needs to repair. So you can see that we have work progress, add us to wishlist to get more news from the best motorbike game ;) Your Biker Garage developer team",
+     "feedlabel": "Community Announcements",
+     "date": 1550939861,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes",
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2461683368385928366",
+     "title": "Test your bike in the city - devblog",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2461683368385928366",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/bcefd815f94e13f233b52ee55b3f6ef9af35e767.gif Hi Bikers! We decided to add the possibility of testing your bikes in the city! We will add testing on track too, but we think that testing on the streets is more exciting :) Add Biker Garage to Wishlist, because we have more announcements and surprises soon. This is not our last word :) Your Bikers Garage development team",
+     "feedlabel": "Community Announcements",
+     "date": 1549570988,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes",
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2425653583379660566",
+     "title": "Game menu example - devlog",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2425653583379660566",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/cfd3b4107ea31ff1f0697e0859fa9b7a810d9c29.gif Hi Bikers! we have some new game menu. Is it a good way? :) And we are working about replacing more parts. Now you can diagnose hole bike, repair and earn money from the first client. More here https://youtu.be/Dh1FrMzrDE0 And one more.... we've just started work about riding bikes, but you must wait a little more time :)",
+     "feedlabel": "Community Announcements",
+     "date": 1548274881,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes",
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2711631078224757917",
+     "title": "We add diagnosis options",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2711631078224757917",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/723952bf5c5fdefcf2b582c9ab5e793a90c4e8b9.png Hi Bikers! We just add more options to diagnosis your client motorbike. Now you can check what is wrong, repair and earn some money :) More gameplay in new trailer on Steam page",
+     "feedlabel": "Community Announcements",
+     "date": 1547393162,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes",
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2417769111334452598",
+     "title": "New trailer is coming!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2417769111334452598",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Time to improve your mechanic skills and repair rear suspension :) https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/b951af7622957408bf6f3654f4bf8395bb3d8057.png",
+     "feedlabel": "Community Announcements",
+     "date": 1546529243,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes",
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2417769111287431318",
+     "title": "Rear disc breaks replacement - dev log",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2417769111287431318",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "As we told in another post we add some more gameplay https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/d14aac6b7558f88de6bdb69737afb678b8ab1eef.gif",
+     "feedlabel": "Community Announcements",
+     "date": 1545404975,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes",
+      "workshop"
+     ]
+    },
+    {
+     "gid": "3244179105178272226",
+     "title": "Work in progress - Dev Log",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3244179105178272226",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "This new model has amazing details, take a look at the sneak peek from programmers https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/f6531dee31ff8111e596d81cfdd7c45ebf051283.gif",
+     "feedlabel": "Community Announcements",
+     "date": 1545146431,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes",
+      "workshop"
+     ]
+    },
+    {
+     "gid": "3244179105161357026",
+     "title": "New motorcycle in our garage!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3244179105161357026",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Take a look at this awesome sportbike. This is our first sport motorbike in game. We will add more gameplay with this one soon. https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/877c61e5582aed9e28d9695377f69871c6a6cb27.gif",
+     "feedlabel": "Community Announcements",
+     "date": 1544742000,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes",
+      "workshop"
+     ]
+    },
+    {
+     "gid": "2415515408483386046",
+     "title": "Unscrewing Parts - DevLog",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2415515408483386046",
+     "is_external_url": true,
+     "author": "lukasz",
+     "contents": "Now we are working on a system of unscrewing parts that will fit for all gamers. What do you think about it? https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans/34022082/b7ead544df63159afc805594bd32ebeba39faa7e.gif",
+     "feedlabel": "Community Announcements",
+     "date": 1543840123,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 989770,
+     "tags": [
+      "patchnotes"
+     ]
+    }
+   ],
+   "count": 84
+  }
+ },
+ "achievements_http": 403,
+ "achievements": null
+}
