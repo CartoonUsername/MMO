@@ -126,16 +126,32 @@ class Monotonie(unittest.TestCase):
             self.assertLessEqual(nachher, vorher + 1e-12, f"p steigt mit dem Preis: {werte}")
 
     def test_elastizitaet_entspricht_dem_parameter_k(self):
-        """p(Abweichung) = p0 * exp(-k * Abweichung) - genau so, wie R1 Abschnitt 5.5 es vorgibt."""
+        """p(Abweichung) = p0 * exp(-k * Abweichung) - genau so, wie R1 Abschnitt 5.5 es vorgibt.
+
+        Herausgerechnet wird der Preisklassenfaktor: er haengt ebenfalls am Preis (R1 Q36,
+        Nachfrageknick ueber 30.000 EUR) und verstaerkt die Elastizitaet um einen knappen
+        Prozentpunkt. Nach seiner Bereinigung muss genau die Exponentialkurve uebrig bleiben.
+        """
         f = fahrzeug(fotos=12, kanaele=["hof", "onlineboerse"], historie_offengelegt=True,
                      beschreibung_vollstaendig=True)
         niveau = P.marktwert(f, TAG, None, "test", MODELL, KANON)["inseratsniveau_eur"]
         k = MODELL["verkaufswahrscheinlichkeit"]["k"]
-        p0 = P.verkaufswahrscheinlichkeit(f, niveau, TAG, None, "test", MODELL, KANON)["p"]
+        p0 = (P.verkaufswahrscheinlichkeit(f, niveau, TAG, None, "test", MODELL, KANON)["p"]
+              / P._preisklassenfaktor(niveau, MODELL))
         for offset in (-0.05, -0.02, 0.02, 0.05):
-            p = P.verkaufswahrscheinlichkeit(f, niveau * (1 + offset), TAG, None, "test",
-                                             MODELL, KANON)["p"]
-            self.assertAlmostEqual(p / p0, pow(2.718281828459045, -k * offset), places=4)
+            preis = niveau * (1 + offset)
+            p = (P.verkaufswahrscheinlichkeit(f, preis, TAG, None, "test", MODELL, KANON)["p"]
+                 / P._preisklassenfaktor(preis, MODELL))
+            self.assertAlmostEqual(p / p0, pow(2.718281828459045, -k * offset), places=5)
+
+    def test_preisklasse_verstaerkt_die_elastizitaet_leicht(self):
+        """Der Nachfrageknick ueber 30.000 EUR wirkt zusaetzlich zur Preiselastizitaet."""
+        unter = P._preisklassenfaktor(15000, MODELL)
+        ueber = P._preisklassenfaktor(35000, MODELL)
+        self.assertGreater(unter, ueber, "Billige Fahrzeuge muessen gefragter sein (R1 Q36)")
+        self.assertGreater(P._preisklassenfaktor(20000, MODELL),
+                           P._preisklassenfaktor(30000, MODELL) * 1.3,
+                           "Der Knick ueber 30.000 EUR ist nicht deutlich genug")
 
     def test_standkosten_steigen_mit_tagen_und_mit_wert(self):
         f = fahrzeug()
@@ -674,24 +690,39 @@ class Exploitschutz(unittest.TestCase):
         self.assertLess(tief["umsatzrendite"], mitte["umsatzrendite"] + 0.02)
 
     def test_jeder_parameter_nennt_seine_herkunft(self):
-        """Arbeitsregel: zu jedem Parameter gehoert Quelle oder Schaetzung."""
+        """Arbeitsregel: zu jedem Parameter gehoert Quelle oder Schaetzung.
+
+        Die Herkunft darf an der Gruppe selbst oder an einer darueberliegenden Gruppe stehen -
+        'ausstattung._quelle' deckt also 'ausstattung.zuschlag' mit ab. Geprueft wird nur,
+        dass ueber jeder Zahl irgendwo eine Herkunftsangabe steht.
+        """
         ohne = []
 
-        def pruefe(knoten, pfad: str, tiefe: int = 0) -> None:
-            if not isinstance(knoten, dict) or tiefe > 3:
+        def dokumentiert(knoten: dict) -> bool:
+            return any(k.startswith("_") and isinstance(v, (str, dict))
+                       for k, v in knoten.items())
+
+        def pruefe(knoten, pfad: str, geerbt: bool, tiefe: int = 0) -> None:
+            if not isinstance(knoten, dict) or tiefe > 4:
                 return
-            hat_zahlen = any(isinstance(v, (int, float)) for v in knoten.values())
-            if hat_zahlen and not any(k.startswith("_") for k in knoten):
+            hier = geerbt or dokumentiert(knoten)
+            if any(isinstance(v, (int, float)) for v in knoten.values()) and not hier:
                 ohne.append(pfad)
             for schluessel, v in knoten.items():
                 if not schluessel.startswith("_"):
-                    pruefe(v, f"{pfad}.{schluessel}", tiefe + 1)
+                    pruefe(v, f"{pfad}.{schluessel}", hier, tiefe + 1)
 
         for schluessel, v in MODELL.items():
             if schluessel.startswith("_") or not isinstance(v, dict):
                 continue
-            pruefe(v, schluessel)
+            pruefe(v, schluessel, False)
         self.assertEqual(ohne, [], f"Parametergruppen ohne Herkunftsangabe: {ohne}")
+
+    def test_jede_oberste_parametergruppe_hat_eine_quelle(self):
+        """Auf der obersten Ebene ist die Herkunftsangabe Pflicht, nicht nur erbbar."""
+        ohne = [k for k, v in MODELL.items()
+                if isinstance(v, dict) and not k.startswith("_") and "_quelle" not in v]
+        self.assertEqual(ohne, [], f"Gruppen ohne eigenes Feld '_quelle': {ohne}")
 
 
 if __name__ == "__main__":

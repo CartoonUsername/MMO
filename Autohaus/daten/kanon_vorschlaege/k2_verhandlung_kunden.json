@@ -1,0 +1,698 @@
+{
+ "kapitel": "K2",
+ "version": 1,
+ "regelversion": "autohaus_regeln_v1",
+ "stand": "2026-11-27",
+ "_hinweis": "Ergaenzungen des Kapitels K2 (Verkauf, Verhandlung und Kunden) zum Kanon. STATUS: Vorschlag (Claude). Diese Datei aendert den Kanon nicht, sie ergaenzt ihn nach daten/kanon.json erweiterung.erlaubt. Benutzt werden ausschliesslich die beiden Schluessel 'ereignisse' und 'statistiken'. Alle Zahlenwerte des Kapitels stehen in daten/verhandlung.json, nicht hier - der Kanon enthaelt keine Balancezahlen. Die vorhandenen Ereignisse des Bereichs verhandlung (verhandlung_begonnen, argument_vorgebracht, zugestaendnis_gemacht, verhandlung_geschlossen und so weiter) werden unveraendert weiterbenutzt; hier stehen nur die, die dem Gespraech als Ablauf noch fehlten.",
+ "ereignisse": [
+  {
+   "id": "anfrage_eingegangen",
+   "bereich": "verkauf",
+   "beschreibung": "Eine Kaufanfrage erreicht den Hof ueber einen Kanal. Der Kanal bestimmt, wie viel der Spieler vor dem Gespraech weiss.",
+   "parameter": {
+    "anfrage": "id",
+    "quelle": "aufzaehlung",
+    "kanal": "aufzaehlung",
+    "fahrzeug": "id",
+    "kunde": "id",
+    "frage": "text",
+    "tag": "ganzzahl"
+   }
+  },
+  {
+   "id": "anfrage_beantwortet",
+   "bereich": "verkauf",
+   "beschreibung": "Der Spieler antwortet auf eine Anfrage. Die Reaktionszeit ist der groesste belegte Schwachpunkt der Branche.",
+   "parameter": {
+    "anfrage": "id",
+    "reaktionszeit_stunden": "dezimal",
+    "art": "aufzaehlung",
+    "termin_vereinbart": "wahrheitswert"
+   }
+  },
+  {
+   "id": "anfrage_verfallen",
+   "bereich": "verkauf",
+   "beschreibung": "Eine Anfrage bleibt zu lange unbeantwortet und erledigt sich; der Interessent kauft anderswo.",
+   "parameter": {
+    "anfrage": "id",
+    "offen_stunden": "dezimal",
+    "fahrzeug": "id"
+   }
+  },
+  {
+   "id": "inseratstext_verfasst",
+   "bereich": "geschaeft",
+   "beschreibung": "Beschreibung, Fotoauswahl und Preislabel eines Inserats werden festgelegt; sie wirken auf die Zahl der Anfragen, nicht auf den Wert.",
+   "parameter": {
+    "fahrzeug": "id",
+    "fotos": "ganzzahl",
+    "beschreibung_vollstaendig": "wahrheitswert",
+    "historie_offengelegt": "wahrheitswert",
+    "maengel_genannt": "ganzzahl",
+    "preislabel": "aufzaehlung"
+   }
+  },
+  {
+   "id": "bedarf_ermittelt",
+   "bereich": "verkauf",
+   "beschreibung": "Der Spieler stellt Bedarfsfragen und deckt damit Kundentyp, Leitfeld und einzelne Posten der Zahlungsbereitschaft auf.",
+   "parameter": {
+    "kunde": "id",
+    "fragen": "ganzzahl",
+    "erkannter_typ": "id",
+    "typ_richtig": "wahrheitswert",
+    "leitfeld": "aufzaehlung",
+    "aufgedeckte_posten": "id_liste"
+   }
+  },
+  {
+   "id": "kundentyp_erkannt",
+   "bereich": "verkauf",
+   "beschreibung": "Der Spieler benennt den Kundentyp richtig, bevor der erste Preis genannt wurde - der Lesenachweis.",
+   "parameter": {
+    "kunde": "id",
+    "kundentyp": "id",
+    "vor_preisnennung": "wahrheitswert",
+    "merkmal": "aufzaehlung"
+   }
+  },
+  {
+   "id": "einwand_vorgebracht",
+   "bereich": "verhandlung",
+   "beschreibung": "Der Kunde bringt einen Einwand aus dem Katalog vor; ein harter Einwand verhindert den Abschluss, bis er behandelt ist.",
+   "parameter": {
+    "verhandlung": "id",
+    "einwand": "aufzaehlung",
+    "hart": "wahrheitswert",
+    "abzug_eur": "betrag_eur",
+    "runde": "ganzzahl"
+   }
+  },
+  {
+   "id": "einwand_behandelt",
+   "bereich": "verhandlung",
+   "beschreibung": "Der Spieler antwortet auf einen Einwand ueber einen der Wege Beleg, Zugestaendnis, Preis, Frage, Bedingung oder Ablehnung.",
+   "parameter": {
+    "verhandlung": "id",
+    "einwand": "aufzaehlung",
+    "weg": "aufzaehlung",
+    "antwort": "aufzaehlung",
+    "wirkung": "aufzaehlung",
+    "beleg_vorhanden": "wahrheitswert",
+    "eigener_aufwand_eur": "betrag_eur",
+    "erledigt": "wahrheitswert"
+   }
+  },
+  {
+   "id": "einwand_vorweggenommen",
+   "bereich": "verhandlung",
+   "beschreibung": "Ein Beleg wird in der Fahrzeugvorstellung vorgelegt, bevor der Kunde den zugehoerigen Einwand ausspricht; der Einwand entsteht dann nicht.",
+   "parameter": {
+    "verhandlung": "id",
+    "einwand": "aufzaehlung",
+    "beleg": "aufzaehlung"
+   }
+  },
+  {
+   "id": "zahlungsbereitschaft_geschaetzt",
+   "bereich": "verhandlung",
+   "beschreibung": "Der Spieler schaetzt vor dem Abschluss, was dieser Kunde hoechstens zahlt - die Kernhandlung der Verhandlungsmeisterschaft.",
+   "parameter": {
+    "verhandlung": "id",
+    "kunde": "id",
+    "geschaetzt_eur": "betrag_eur",
+    "bedarf_ermittelt": "wahrheitswert"
+   }
+  },
+  {
+   "id": "zahlungsbereitschaft_aufgeloest",
+   "bereich": "verhandlung",
+   "beschreibung": "Nach dem Abschluss zeigt das Spiel die vollstaendige Begruendungsliste: jeder Euro Zahlungsbereitschaft mit benannter Herkunft, dazu die Abweichung der Schaetzung.",
+   "parameter": {
+    "verhandlung": "id",
+    "kunde": "id",
+    "geschaetzt_eur": "betrag_eur",
+    "tatsaechlich_eur": "betrag_eur",
+    "abweichung_prozent": "prozent",
+    "posten": "liste",
+    "liegengelassen_eur": "betrag_eur"
+   }
+  },
+  {
+   "id": "abschlussfrage_gestellt",
+   "bereich": "verhandlung",
+   "beschreibung": "Der Spieler fragt nach dem Abschluss - offen, als Alternativfrage oder mit Druck.",
+   "parameter": {
+    "verhandlung": "id",
+    "art": "aufzaehlung",
+    "bedingung_erfuellt": "wahrheitswert",
+    "fehlender_punkt": "aufzaehlung"
+   }
+  },
+  {
+   "id": "kunde_gehen_gelassen",
+   "bereich": "verhandlung",
+   "beschreibung": "Der Spieler beendet das Gespraech bewusst, weil der moegliche Abschluss unter der Untergrenze liegt oder Warnzeichen vorliegen.",
+   "parameter": {
+    "verhandlung": "id",
+    "kunde": "id",
+    "grund": "aufzaehlung",
+    "letztes_angebot_eur": "betrag_eur",
+    "untergrenze_eur": "betrag_eur"
+   }
+  },
+  {
+   "id": "bedingung_gestellt",
+   "bereich": "verhandlung",
+   "beschreibung": "Das Geschaeft laeuft weiter, aber nur unter einer Bedingung: Ueberweisung statt Bargeld, Vereinbarung, Identitaetsnachweis, Teilzahlung.",
+   "parameter": {
+    "verhandlung": "id",
+    "kunde": "id",
+    "bedingung": "aufzaehlung",
+    "angenommen": "wahrheitswert"
+   }
+  },
+  {
+   "id": "kunde_wiedergekommen",
+   "bereich": "verhandlung",
+   "beschreibung": "Ein Kunde kommt nach einem abgebrochenen oder verschobenen Gespraech wieder, mit Erinnerung an das letzte Mal.",
+   "parameter": {
+    "kunde": "id",
+    "besuch": "ganzzahl",
+    "tage_seit_letztem": "dauer_tage",
+    "vertrauen": "ganzzahl",
+    "mit_termin": "wahrheitswert"
+   }
+  },
+  {
+   "id": "mehrfachinteresse_entschieden",
+   "bereich": "verhandlung",
+   "beschreibung": "Mehrere Interessenten wollen dasselbe Fahrzeug am selben Markttag; der Spieler waehlt, mit wem er spricht.",
+   "parameter": {
+    "fahrzeug": "id",
+    "interessenten": "id_liste",
+    "gewaehlt": "id_liste",
+    "verschoben": "id_liste",
+    "tag": "ganzzahl"
+   }
+  },
+  {
+   "id": "schnellverkauf_genutzt",
+   "bereich": "verhandlung",
+   "beschreibung": "Der Spieler nimmt das Kundenangebot mit einer Eingabe an, statt zu verhandeln; das Spiel hat vorher angezeigt, was das kostet.",
+   "parameter": {
+    "verhandlung": "id",
+    "ergebnis_preis_eur": "betrag_eur",
+    "moeglich_gewesen_eur": "betrag_eur",
+    "verzicht_eur": "betrag_eur"
+   }
+  },
+  {
+   "id": "gespraech_delegiert",
+   "bereich": "verhandlung",
+   "beschreibung": "Ein angestellter Verkaeufer fuehrt das Gespraech nach denselben Regeln mit seinen eigenen Werten.",
+   "parameter": {
+    "verhandlung": "id",
+    "mitarbeiter": "id",
+    "ergebnis_preis_eur": "betrag_eur",
+    "abstand_zum_spieler_eur": "betrag_eur"
+   }
+  },
+  {
+   "id": "uebungsgespraech_gefuehrt",
+   "bereich": "verhandlung",
+   "beschreibung": "Ein altes Gespraech wird im Uebungsmodus mit festem Seed wiederholt; es gibt kein Geld und keine Erfolge, nur die eigene Bestleistung.",
+   "parameter": {
+    "verhandlung": "id",
+    "versuch": "ganzzahl",
+    "ergebnis_preis_eur": "betrag_eur",
+    "bestleistung_eur": "betrag_eur",
+    "verbessert": "wahrheitswert"
+   }
+  },
+  {
+   "id": "abschlussblatt_gefaltet",
+   "bereich": "verhandlung",
+   "beschreibung": "Der Spieler zeigt dem Kunden nur Anzahlung und Rate statt der vier Felder - ein Grauzonenweg mit Ruf- und Rueckgabefolge.",
+   "parameter": {
+    "verhandlung": "id",
+    "kunde": "id",
+    "vorteil_eur": "betrag_eur",
+    "ruf_wirkung": "aufzaehlung"
+   }
+  },
+  {
+   "id": "zusatzgeschaeft_angeboten",
+   "bereich": "verkauf",
+   "beschreibung": "Ein Zusatzgeschaeft wird angeboten, vor oder nach der Unterschrift.",
+   "parameter": {
+    "fahrzeug": "id",
+    "kunde": "id",
+    "produkt": "aufzaehlung",
+    "zeitpunkt": "aufzaehlung",
+    "angenommen": "wahrheitswert",
+    "deckungsbeitrag_eur": "betrag_eur"
+   }
+  },
+  {
+   "id": "gewaehrleistung_verkuerzt_vereinbart",
+   "bereich": "verkauf",
+   "beschreibung": "Die Haftung wird auf ein Jahr verkuerzt - nur mit Hinweis und gesonderter Vereinbarung wirksam.",
+   "parameter": {
+    "fahrzeug": "id",
+    "kunde": "id",
+    "hinweis_erteilt": "wahrheitswert",
+    "gesondert_vereinbart": "wahrheitswert",
+    "ruecklage_ersparnis_eur": "betrag_eur"
+   }
+  },
+  {
+   "id": "zusage_schriftlich_gegeben",
+   "bereich": "verkauf",
+   "beschreibung": "Eine Zusage wird in den Kaufvertrag aufgenommen: Nacharbeit mit Termin, Zugabe, Eigenschaft wie unfallfrei.",
+   "parameter": {
+    "fahrzeug": "id",
+    "kunde": "id",
+    "zusage": "aufzaehlung",
+    "frist_tage": "dauer_tage",
+    "belegt": "wahrheitswert"
+   }
+  },
+  {
+   "id": "zusage_nicht_eingehalten",
+   "bereich": "verkauf",
+   "beschreibung": "Eine schriftliche Zusage wird nicht oder nicht rechtzeitig erfuellt; daraus entsteht eine Reklamation ohne technischen Mangel.",
+   "parameter": {
+    "fahrzeug": "id",
+    "kunde": "id",
+    "zusage": "aufzaehlung",
+    "tage_ueberfaellig": "dauer_tage"
+   }
+  },
+  {
+   "id": "reklamation_zufrieden_geloest",
+   "bereich": "verkauf",
+   "beschreibung": "Eine Reklamation endet mit einem zufriedenen Kunden - der Nachweis, dass die Nachverkaufsschleife beherrscht wird.",
+   "parameter": {
+    "reklamation": "id",
+    "kunde": "id",
+    "loesung": "aufzaehlung",
+    "kosten_eur": "betrag_eur",
+    "kunde_bleibt": "wahrheitswert"
+   }
+  },
+  {
+   "id": "begruendungsliste_angezeigt",
+   "bereich": "meisterschaft_sammlung",
+   "beschreibung": "Nach dem Abschluss wird die Liste der Gruende gezeigt: was die Zahlungsbereitschaft gehoben hat, was sie gesenkt hat, und was liegengeblieben ist.",
+   "parameter": {
+    "verhandlung": "id",
+    "posten": "ganzzahl",
+    "liegengelassen_eur": "betrag_eur",
+    "bester_nicht_genutzter_zug": "aufzaehlung"
+   }
+  }
+ ],
+ "statistiken": [
+  {
+   "id": "anfragen_eingegangen",
+   "beschreibung": "Eingegangene Kaufanfragen ueber alle Kanaele.",
+   "bereich": "verkauf",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "anfrage_eingegangen"
+   ]
+  },
+  {
+   "id": "anfragen_verfallen",
+   "beschreibung": "Anfragen, die unbeantwortet verfallen sind.",
+   "bereich": "verkauf",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "anfrage_verfallen"
+   ]
+  },
+  {
+   "id": "mittlere_reaktionszeit",
+   "beschreibung": "Mittlere Reaktionszeit auf Anfragen in Stunden.",
+   "bereich": "verkauf",
+   "einheit": "quote",
+   "art": "verhaeltnis",
+   "aus_ereignissen": [
+    "anfrage_beantwortet"
+   ],
+   "bezug": "reaktionszeit_stunden"
+  },
+  {
+   "id": "bedarfsermittlungen",
+   "beschreibung": "Gespraeche mit Bedarfsermittlung vor der Praesentation.",
+   "bereich": "verkauf",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "bedarf_ermittelt"
+   ]
+  },
+  {
+   "id": "kundentypen_erkannt",
+   "beschreibung": "Verschiedene Kundentypen, die mindestens einmal vor der ersten Preisnennung richtig erkannt wurden.",
+   "bereich": "verkauf",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "kundentyp_erkannt"
+   ],
+   "filter": {
+    "vor_preisnennung": true
+   }
+  },
+  {
+   "id": "serie_kundentyp_richtig_erkannt",
+   "beschreibung": "Laengste Kette von Gespraechen, in denen der Kundentyp vor der Preisnennung richtig erkannt wurde.",
+   "bereich": "verkauf",
+   "einheit": "stueck",
+   "art": "serie",
+   "aus_ereignissen": [
+    "kundentyp_erkannt",
+    "bedarf_ermittelt"
+   ]
+  },
+  {
+   "id": "einwaende_erhalten",
+   "beschreibung": "Vorgebrachte Kundeneinwaende.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "einwand_vorgebracht"
+   ]
+  },
+  {
+   "id": "einwaende_behandelt",
+   "beschreibung": "Behandelte Einwaende, ueber alle Wege.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "einwand_behandelt"
+   ]
+  },
+  {
+   "id": "einwaende_mit_beleg_entkraeftet",
+   "beschreibung": "Einwaende, die mit einem Beleg entkraeftet wurden - ohne Geld.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "einwand_behandelt"
+   ],
+   "filter": {
+    "weg": "beleg"
+   }
+  },
+  {
+   "id": "einwaende_mit_preis_erledigt",
+   "beschreibung": "Einwaende, die mit Preisnachlass erledigt wurden - der teuerste Weg.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "einwand_behandelt"
+   ],
+   "filter": {
+    "weg": "preis"
+   }
+  },
+  {
+   "id": "belegquote_einwaende",
+   "beschreibung": "Anteil der Einwaende, die mit Beleg statt mit Geld erledigt wurden.",
+   "bereich": "verhandlung",
+   "einheit": "prozent",
+   "art": "verhaeltnis",
+   "aus_ereignissen": [
+    "einwand_behandelt"
+   ]
+  },
+  {
+   "id": "serie_einwaende_ohne_nachlass",
+   "beschreibung": "Laengste Kette behandelter Einwaende ohne einen einzigen Preisnachlass.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "serie",
+   "aus_ereignissen": [
+    "einwand_behandelt"
+   ]
+  },
+  {
+   "id": "einwaende_vorweggenommen",
+   "beschreibung": "Einwaende, die durch einen vorgelegten Beleg gar nicht entstanden sind.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "einwand_vorweggenommen"
+   ]
+  },
+  {
+   "id": "zb_schaetzungen",
+   "beschreibung": "Abgegebene Schaetzungen der Zahlungsbereitschaft.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "zahlungsbereitschaft_geschaetzt"
+   ]
+  },
+  {
+   "id": "mittlere_zb_schaetzabweichung",
+   "beschreibung": "Mittlere Abweichung der geschaetzten von der tatsaechlichen Zahlungsbereitschaft, letzte 20 Gespraeche.",
+   "bereich": "verhandlung",
+   "einheit": "prozent",
+   "art": "verhaeltnis",
+   "aus_ereignissen": [
+    "zahlungsbereitschaft_aufgeloest"
+   ],
+   "bezug": "abweichung_prozent"
+  },
+  {
+   "id": "beste_zb_treffergenauigkeit",
+   "beschreibung": "Bestwert der Treffergenauigkeit einer einzelnen Schaetzung der Zahlungsbereitschaft.",
+   "bereich": "verhandlung",
+   "einheit": "prozent",
+   "art": "maximum",
+   "aus_ereignissen": [
+    "zahlungsbereitschaft_aufgeloest"
+   ],
+   "bezug": "abweichung_prozent"
+  },
+  {
+   "id": "serie_zb_schaetzungen_unter_fuenf_prozent",
+   "beschreibung": "Laengste Kette von Schaetzungen der Zahlungsbereitschaft mit unter fuenf Prozent Abweichung.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "serie",
+   "aus_ereignissen": [
+    "zahlungsbereitschaft_aufgeloest"
+   ]
+  },
+  {
+   "id": "liegengelassener_erloes",
+   "beschreibung": "Summe dessen, was in den Gespraechen moeglich gewesen waere und nicht genutzt wurde.",
+   "bereich": "verhandlung",
+   "einheit": "eur",
+   "art": "summe",
+   "aus_ereignissen": [
+    "zahlungsbereitschaft_aufgeloest"
+   ],
+   "bezug": "liegengelassen_eur"
+  },
+  {
+   "id": "kunden_gehen_gelassen",
+   "beschreibung": "Gespraeche, die der Spieler bewusst beendet hat, weil der Abschluss unter der Untergrenze gelegen haette.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "kunde_gehen_gelassen"
+   ]
+  },
+  {
+   "id": "bedingungen_gestellt",
+   "beschreibung": "Geschaefte, die nur unter einer gestellten Bedingung weitergelaufen sind.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "bedingung_gestellt"
+   ]
+  },
+  {
+   "id": "kunden_wiedergekommen",
+   "beschreibung": "Kunden, die nach einem abgebrochenen oder verschobenen Gespraech wiedergekommen sind.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "kunde_wiedergekommen"
+   ]
+  },
+  {
+   "id": "wiederkommer_mit_termin",
+   "beschreibung": "Davon die, die mit einem vereinbarten Termin wiedergekommen sind - das einzige belegte Gegenmittel.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "kunde_wiedergekommen"
+   ],
+   "filter": {
+    "mit_termin": true
+   }
+  },
+  {
+   "id": "mehrfachinteresse_entscheidungen",
+   "beschreibung": "Entscheidungen zwischen mehreren Interessenten am selben Fahrzeug.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "mehrfachinteresse_entschieden"
+   ]
+  },
+  {
+   "id": "schnellverkaeufe",
+   "beschreibung": "Mit einer Eingabe angenommene Kundenangebote.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "schnellverkauf_genutzt"
+   ]
+  },
+  {
+   "id": "schnellverkauf_verzicht",
+   "beschreibung": "Summe dessen, was die Schnellverkaeufe gegenueber dem gefuehrten Gespraech gekostet haben.",
+   "bereich": "verhandlung",
+   "einheit": "eur",
+   "art": "summe",
+   "aus_ereignissen": [
+    "schnellverkauf_genutzt"
+   ],
+   "bezug": "verzicht_eur"
+  },
+  {
+   "id": "delegierte_gespraeche",
+   "beschreibung": "Von Angestellten gefuehrte Gespraeche.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "gespraech_delegiert"
+   ]
+  },
+  {
+   "id": "uebungsgespraeche",
+   "beschreibung": "Gefuehrte Uebungsgespraeche ohne Geldfolgen.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "uebungsgespraech_gefuehrt"
+   ]
+  },
+  {
+   "id": "abschlussblaetter_gefaltet",
+   "beschreibung": "Abschluesse, bei denen nur Anzahlung und Rate gezeigt wurden - der Grauzonenweg.",
+   "bereich": "verhandlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "abschlussblatt_gefaltet"
+   ]
+  },
+  {
+   "id": "zusatzgeschaefte_angeboten",
+   "beschreibung": "Angebotene Zusatzgeschaefte.",
+   "bereich": "verkauf",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "zusatzgeschaeft_angeboten"
+   ]
+  },
+  {
+   "id": "zusatzgeschaeft_abschlussquote",
+   "beschreibung": "Anteil der angebotenen Zusatzgeschaefte, die angenommen wurden.",
+   "bereich": "verkauf",
+   "einheit": "prozent",
+   "art": "verhaeltnis",
+   "aus_ereignissen": [
+    "zusatzgeschaeft_angeboten"
+   ]
+  },
+  {
+   "id": "zusatzgeschaeft_deckungsbeitrag",
+   "beschreibung": "Summe der Deckungsbeitraege aus angenommenen Zusatzgeschaeften.",
+   "bereich": "verkauf",
+   "einheit": "eur",
+   "art": "summe",
+   "aus_ereignissen": [
+    "zusatzgeschaeft_angeboten"
+   ],
+   "bezug": "deckungsbeitrag_eur"
+  },
+  {
+   "id": "schriftliche_zusagen",
+   "beschreibung": "In den Kaufvertrag aufgenommene Zusagen.",
+   "bereich": "verkauf",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "zusage_schriftlich_gegeben"
+   ]
+  },
+  {
+   "id": "zusagen_gebrochen",
+   "beschreibung": "Nicht eingehaltene schriftliche Zusagen.",
+   "bereich": "verkauf",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "zusage_nicht_eingehalten"
+   ]
+  },
+  {
+   "id": "reklamationen_zufrieden_geloest",
+   "beschreibung": "Reklamationen, die mit einem zufriedenen Kunden geendet haben.",
+   "bereich": "verkauf",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "reklamation_zufrieden_geloest"
+   ]
+  },
+  {
+   "id": "verkuerzte_gewaehrleistungen",
+   "beschreibung": "Verkaeufe mit auf ein Jahr verkuerzter Haftung.",
+   "bereich": "verkauf",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "gewaehrleistung_verkuerzt_vereinbart"
+   ]
+  },
+  {
+   "id": "begruendungslisten_gesehen",
+   "beschreibung": "Angezeigte Begruendungslisten nach dem Abschluss - die Lernflaeche des Kapitels.",
+   "bereich": "meisterschaft_sammlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "begruendungsliste_angezeigt"
+   ]
+  }
+ ]
+}

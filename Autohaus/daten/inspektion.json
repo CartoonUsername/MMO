@@ -3158,7 +3158,7 @@
       "name_de": "Haendlerauktion",
       "name_en": "Dealer auction",
       "preisfaktor_bereich": [
-        0.68,
+        0.66,
         0.86
       ],
       "maengelrisiko": 1.1,

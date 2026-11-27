@@ -1,0 +1,396 @@
+{
+  "kapitel": "K1",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-27",
+  "_hinweis": "Ergaenzungen des Kapitels K1 (Preise und Verkaeufe) zum Kanon. STATUS: Vorschlag (Claude), alle Zahlen sind Platzhalter. Diese Datei aendert daten/kanon.json nicht, sie ergaenzt ihn nach den Regeln aus docs/kapitel/00-Kanon.md (ergaenzen, nicht aendern). Die Begruendung je Eintrag steht im Eintrag selbst und ausfuehrlich in docs/kapitel/K1-Preise-und-Verkaeufe.md. Bewusst NICHT vorgeschlagen: 'hu_ergebnis' - der Kanon fuehrt dieses Ereignis schon, K1 benutzt es unveraendert und ergaenzt nur die erwarteten Kosten (Schnittstelle hu_erwartungskosten).",
+  "ereignisse": [
+    {
+      "id": "marktbericht_erstellt",
+      "bereich": "geschaeft",
+      "beschreibung": "Der Abendbericht fasst die Marktbewegung des Tages zusammen: Inseratsniveau und tatsaechlich erzielte Preise je Segment, dazu die benannten Ursachen.",
+      "parameter": {
+        "tag": "tag",
+        "segment": "id",
+        "inseratsniveau_eur": "betrag_eur",
+        "erzielt_eur": "betrag_eur",
+        "ursachen": "id_liste"
+      },
+      "_begruendung": "Traegt die wichtigste Lehre aus R1 Abschnitt 1.1: Angebotspreis (27.787 EUR) und Transaktionspreis (18.310 EUR) sind zwei Zahlen, und der Spieler muss beide sehen. Der Kanon kennt 'marktbericht_gelesen' (die Handlung des Spielers), aber nicht die Entstehung des Berichts."
+    },
+    {
+      "id": "marktursache_begonnen",
+      "bereich": "geschaeft",
+      "beschreibung": "Eine benannte Ursache beginnt auf den Markt zu wirken (Spritpreis, Zins, Foerderung, Rueckruf, Messe, Umweltzone, Konjunktur, Bestandsaufbau, Winterandrang, Pendlerwelle).",
+      "parameter": {
+        "tag": "tag",
+        "ursache": "aufzaehlung",
+        "betroffen": "id_liste",
+        "wirkung_prozent": "prozent",
+        "dauer_markttage": "dauer_tage"
+      },
+      "_begruendung": "Leitplanke aus R1 Abschnitt 5.7: Zufall nur ueber den Seed, und keine Preisbewegung ohne benannte Ursache. Ohne dieses Ereignis koennte der Marktindex sich bewegen, ohne dass das Spiel es erklaeren muss."
+    },
+    {
+      "id": "marktursache_beendet",
+      "bereich": "geschaeft",
+      "beschreibung": "Eine Marktursache laeuft aus; ihre Wirkung auf Preis und Nachfrage entfaellt.",
+      "parameter": {
+        "tag": "tag",
+        "ursache": "aufzaehlung",
+        "dauer_markttage": "dauer_tage"
+      },
+      "_begruendung": "Gegenstueck zu 'marktursache_begonnen'. Nur mit beiden Enden ist die Historie eines Preises nachrechenbar (Blueprint-Prinzip der nachpruefbaren Geschichte)."
+    },
+    {
+      "id": "preisschild_gesetzt",
+      "bereich": "verkauf",
+      "beschreibung": "Der Spieler zeichnet ein Fahrzeug aus. Festgehalten werden Preis, Abweichung zum Inseratsniveau, Preislabel und die erwartete Standzeit.",
+      "parameter": {
+        "fahrzeug": "id",
+        "preis_eur": "betrag_eur",
+        "inseratsniveau_eur": "betrag_eur",
+        "abweichung": "prozent",
+        "label": "aufzaehlung",
+        "erwartete_standzeit_markttage": "dauer_tage"
+      },
+      "_begruendung": "Die zentrale Entscheidung des Kapitels. Der Kanon kennt 'fahrzeug_inseriert' (der Akt des Inserierens), aber nicht die Preisentscheidung mit ihrer Prognose. Ohne diesen Eintrag ist nicht pruefbar, ob der Spieler seine Prognose getroffen hat - und genau das ist der Lerneffekt."
+    },
+    {
+      "id": "preis_gesenkt",
+      "bereich": "verkauf",
+      "beschreibung": "Der Spieler senkt den Auszeichnungspreis, in der Regel an einer Standtagsschwelle.",
+      "parameter": {
+        "fahrzeug": "id",
+        "alt_eur": "betrag_eur",
+        "neu_eur": "betrag_eur",
+        "standtage": "dauer_tage",
+        "grund": "aufzaehlung"
+      },
+      "_begruendung": "Die Preisstaffel nach 30, 60 und 90 Standtagen (R1 Abschnitt 3.2) ist eine eigene Handlung mit eigener Wirkung und soll in der Historie stehen, nicht im Preisschild-Ereignis verschwinden."
+    },
+    {
+      "id": "standtagsschwelle_erreicht",
+      "bereich": "verkauf",
+      "beschreibung": "Ein Fahrzeug erreicht 30, 60 oder 90 Standtage; die Hofansicht faerbt sich, der Abendbericht nennt die aufgelaufenen Standkosten.",
+      "parameter": {
+        "fahrzeug": "id",
+        "schwelle_markttage": "dauer_tage",
+        "standkosten_bisher_eur": "betrag_eur",
+        "risikobestand": "wahrheitswert"
+      },
+      "_begruendung": "Die 90-Tage-Marke ist die einzige im deutschen Markt belegte Stufe (R1 Q13: Risikobestand von 38 auf 18 Prozent gesunken). Sie muss ein Ereignis sein, damit Erfolge und Quests darauf zugreifen koennen ('Nichts ueber sechzig')."
+    },
+    {
+      "id": "grosshandel_abgegeben",
+      "bereich": "verkauf",
+      "beschreibung": "Ein Fahrzeug wird an den Grosshandel abgegeben - der garantierte Ausgang nach unten, fast immer mit Verlust.",
+      "parameter": {
+        "fahrzeug": "id",
+        "gebot_eur": "betrag_eur",
+        "marktwert_eur": "betrag_eur",
+        "verlust_eur": "betrag_eur",
+        "standtage": "dauer_tage"
+      },
+      "_begruendung": "Loest die Forderung, dass ein Fehlkauf den Spielstand nicht blockiert, ohne ihn gratis zu machen. Braucht ein eigenes Ereignis, weil hier keine Gewaehrleistung entsteht und kein Kunde beteiligt ist."
+    },
+    {
+      "id": "wettbewerber_war_schneller",
+      "bereich": "einkauf",
+      "beschreibung": "Ein Angebot, das unter dem eigenen Grenzpreis lag, war bereits verkauft. Je groesser das Schnaeppchen, desto wahrscheinlicher.",
+      "parameter": {
+        "angebot": "id",
+        "preis_eur": "betrag_eur",
+        "eigener_grenzpreis_eur": "betrag_eur",
+        "vorteil": "prozent"
+      },
+      "_begruendung": "R2 Abschnitt 11 belegt rund 30.000 Haendler auf denselben Boersen, R1 Q37 das Mehrfache an Anfragen bei guenstigen Angeboten. Ohne diese Konkurrenz kauft ein disziplinierter Spieler nur noch das beste Zehntel des Marktes; die Simulation zeigte dann 16 Prozent Rohertrag statt der belegten unter 7 Prozent. Das Ereignis macht den Verlust lesbar statt unsichtbar."
+    },
+    {
+      "id": "schaetzung_bestaetigt",
+      "bereich": "einkauf",
+      "beschreibung": "Nach dem Verkauf wird die Einkaufsschaetzung mit dem tatsaechlich erzielten Preis verglichen.",
+      "parameter": {
+        "fahrzeug": "id",
+        "geschaetzt_eur": "betrag_eur",
+        "erzielt_eur": "betrag_eur",
+        "fehler": "prozent",
+        "pruefstufe": "aufzaehlung"
+      },
+      "_begruendung": "R2 Abschnitt 20.2: jeder vierte Haendler hat Probleme bei der Preisfindung. Der Schaetzfehler haengt an der gewaehlten Pruefstufe (0 bis 25 Prozent) und ist damit der wichtigste Meisterschaftshebel im Einkauf. Ohne Rueckmeldung lernt der Spieler ihn nie."
+    },
+    {
+      "id": "ertragsteuer_gezahlt",
+      "bereich": "finanzen",
+      "beschreibung": "Quartalszahlung auf das Ergebnis, vereinfacht. Verluste werden vorgetragen.",
+      "parameter": {
+        "quartal": "ganzzahl",
+        "bemessungsgrundlage_eur": "betrag_eur",
+        "steuer_eur": "betrag_eur",
+        "verlustvortrag_eur": "betrag_eur"
+      },
+      "_begruendung": "Der Kanon kennt die Differenzbesteuerung je Verkauf, aber keine Ertragsteuer. Sie ist die zweitgroesste Senke nach den Standkosten. Der Verlustvortrag gehoert in die Parameter: ohne ihn zahlte der Betrieb in der Simulation auf einen Gewinn, den es nicht gab."
+    },
+    {
+      "id": "kreditlinie_bewegt",
+      "bereich": "finanzen",
+      "beschreibung": "Die Kreditlinie wird gezogen oder zurueckgezahlt; der Zinssatz haengt an der Auslastung.",
+      "parameter": {
+        "tag": "tag",
+        "richtung": "aufzaehlung",
+        "betrag_eur": "betrag_eur",
+        "stand_eur": "betrag_eur",
+        "linie_eur": "betrag_eur",
+        "zinssatz": "prozent"
+      },
+      "_begruendung": "R2 Abschnitt 19 belegt fehlende Liquiditaet als Insolvenzgrund und den Briefeinbehalt der Bank. Die Linie schrumpft mit dem Bestand - wer sie ausreizt, steht bei der ersten Kostenspitze ohne Luft da. Das muss sichtbar protokolliert sein, sonst wirkt die Insolvenz willkuerlich."
+    },
+    {
+      "id": "standort_eroeffnet",
+      "bereich": "ausbau",
+      "beschreibung": "Ein weiterer Hof in einer anderen Region wird eroeffnet.",
+      "parameter": {
+        "region": "id",
+        "stellplaetze": "ganzzahl",
+        "hebebuehnen": "ganzzahl",
+        "investition_eur": "betrag_eur"
+      },
+      "_begruendung": "Die Simulation zeigt: ein einzelner Hof saettigt den Markt einer Stadt mit 182.000 Einwohnern. Ab Stufe 5 waechst der Betrieb nur noch ueber weitere Regionen, und bei vier Standorten verhungert einer. Das ist die eingebaute Wachstumsgrenze und braucht ein eigenes Ereignis."
+    }
+  ],
+  "statistiken": [
+    {
+      "id": "handelsspanne_mittel",
+      "beschreibung": "Mittlere Handelsspanne (Verkaufspreis minus Einkaufspreis) in Prozent vom Verkaufspreis.",
+      "bereich": "verkauf",
+      "einheit": "prozent",
+      "art": "verhaeltnis",
+      "aus_ereignissen": [
+        "fahrzeug_verkauft"
+      ],
+      "_begruendung": "R2 Abschnitt 16 trennt ausdruecklich Handelsspanne (VK minus EK) und Rohertrag (nach Aufbereitung, Transport, Garantie, Nebenkosten). Das Spiel braucht beide Zahlen, sonst wird der Widerspruch W6 der Recherche zum Rechenfehler im Spiel."
+    },
+    {
+      "id": "rohertrag_mittel",
+      "beschreibung": "Mittlerer Rohertrag je verkauftem Fahrzeug, in Euro und in Prozent vom Verkaufspreis.",
+      "bereich": "verkauf",
+      "einheit": "eur",
+      "art": "verhaeltnis",
+      "aus_ereignissen": [
+        "fahrzeug_verkauft"
+      ],
+      "_begruendung": "Die Kennzahl, an der die Wirtschaft kalibriert wird: belegt sind unter 7 Prozent im Branchenmittel (R2 Quelle 47) und 1.409 bis 1.634 USD je Fahrzeug in den USA (R1 Q17)."
+    },
+    {
+      "id": "standtage_mittel",
+      "beschreibung": "Mittlere Standzeit der verkauften Fahrzeuge in Markttagen.",
+      "bereich": "verkauf",
+      "einheit": "tage",
+      "art": "verhaeltnis",
+      "aus_ereignissen": [
+        "fahrzeug_verkauft"
+      ],
+      "_begruendung": "Die belegte Zielgroesse des Kapitels (55 bis 56 Inseratstage, R1 Q11). Der Kanon fuehrt 'lagerumschlag' und 'standkosten_gesamt', aber nicht die Standzeit selbst - die ist die Ursache von beidem."
+    },
+    {
+      "id": "fahrzeuge_ueber_90_markttage",
+      "beschreibung": "Fahrzeuge im Bestand, die die 90-Markttage-Marke ueberschritten haben (Risikobestand).",
+      "bereich": "verkauf",
+      "einheit": "stueck",
+      "art": "maximum",
+      "aus_ereignissen": [
+        "standtagsschwelle_erreicht"
+      ],
+      "_begruendung": "R1 Q13: der Risikobestand ueber 90 Tage sank von 38 auf 18 Prozent. Das ist die einzige belegte Stufe im deutschen Markt und damit die natuerliche Grundlage fuer Erfolge wie 'Nichts ueber sechzig'."
+    },
+    {
+      "id": "belegung_mittel",
+      "beschreibung": "Mittlere Auslastung der Stellplaetze.",
+      "bereich": "geschaeft",
+      "einheit": "prozent",
+      "art": "verhaeltnis",
+      "aus_ereignissen": [
+        "fahrzeug_gekauft",
+        "fahrzeug_verkauft"
+      ],
+      "_begruendung": "Ein leerer Hof traegt die Fixkosten nicht, ein voller bindet das Kapital. Ohne diese Zahl ist in der Simulation nicht zu unterscheiden, ob eine Strategie am Fahrzeug oder am Durchsatz scheitert - genau diese Verwechslung hat beim ersten Entwurf vier von sieben Stufen falsch aussehen lassen."
+    },
+    {
+      "id": "schaetzfehler_mittel",
+      "beschreibung": "Mittlerer Betrag, um den die Einkaufsschaetzung neben dem spaeter erzielten Preis lag.",
+      "bereich": "einkauf",
+      "einheit": "prozent",
+      "art": "verhaeltnis",
+      "aus_ereignissen": [
+        "schaetzung_bestaetigt"
+      ],
+      "_begruendung": "Macht Meisterschaft im Einkauf messbar und begruendet die Pruefstufen (Sichtpruefung 25 Prozent Fehler bis Gutachten 1,5 Prozent). Grundlage fuer die Meisterschaftskurve in K8."
+    },
+    {
+      "id": "wettbewerber_schneller_anzahl",
+      "beschreibung": "Wie oft ein kaufbares Angebot schon verkauft war, als der Spieler zugreifen wollte.",
+      "bereich": "einkauf",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": [
+        "wettbewerber_war_schneller"
+      ],
+      "_begruendung": "Macht die Konkurrenz sichtbar statt unsichtbar und ist der Fortschrittsanzeiger fuer Einkaeufer, Kontakte und Rang."
+    },
+    {
+      "id": "werkstatt_deckungsbeitrag",
+      "beschreibung": "Deckungsbeitrag des Servicegeschaefts, getrennt vom Fahrzeughandel.",
+      "bereich": "werkstatt",
+      "einheit": "eur",
+      "art": "summe",
+      "aus_ereignissen": [
+        "werkstattauftrag_abgeschlossen"
+      ],
+      "_begruendung": "R1 Q42 (ZDK): das Servicegeschaeft traegt ueber 60 Prozent des Deckungsbeitrags III. Die Simulation bestaetigt das von selbst - auf der obersten Stufe sind es 62 Prozent. Diese Zahl muss getrennt stehen, sonst sieht der Spieler nicht, wovon er lebt."
+    },
+    {
+      "id": "inhaberentnahme_gesamt",
+      "beschreibung": "Summe der Privatentnahmen des Inhabers.",
+      "bereich": "finanzen",
+      "einheit": "eur",
+      "art": "summe",
+      "aus_ereignissen": [
+        "monatsabschluss_erstellt"
+      ],
+      "_begruendung": "Die Arbeit des Inhabers ist keine Gratisleistung. Ohne diese Kostenzeile erzielte der geerbte Hinterhof in der Simulation 9,4 Prozent Umsatzrendite, also mehr als das Dreifache der Branchen-Zielgroesse von 3 Prozent (R2 Quelle 46). Gleichzeitig ist die Entnahme die Verbindung des Wirtschaftsmodells zum Privatleben in K5."
+    }
+  ],
+  "schnittstellen": [
+    {
+      "id": "inseratsniveau",
+      "name": "inseratsniveau",
+      "kapitel": "K1",
+      "parameter": [
+        {
+          "name": "fahrzeug",
+          "typ": "objekt"
+        },
+        {
+          "name": "tag",
+          "typ": "tag"
+        }
+      ],
+      "rueckgabe": "Preisniveau, auf dem vergleichbare Fahrzeuge ausgeschrieben sind. Bezugsgroesse fuer Preislabel und Standzeit.",
+      "hinweis": "Zweite Haelfte des belegten Widerspruchs aus R1 Abschnitt 1.1: der Marktwert ist, was gezahlt wird, das Inseratsniveau ist, was auf dem Schild steht. Beide Zahlen stehen im Marktbericht.",
+      "_begruendung": "Der Kanon nennt 'marktwert' und 'preislabel', aber nicht die Bezugsgroesse des Labels. Ohne eigene Schnittstelle muessten K2 und K6 den Puffer selbst nachrechnen."
+    },
+    {
+      "id": "zielrohertrag",
+      "name": "zielrohertrag",
+      "kapitel": "K1",
+      "parameter": [
+        {
+          "name": "marktwert_eur",
+          "typ": "betrag_eur"
+        }
+      ],
+      "rueckgabe": "Beitrag, den dieses Fahrzeug zu Gemeinkosten und Gewinn leisten soll - Grundbetrag plus Anteil am Marktwert.",
+      "hinweis": "Bei billigen Fahrzeugen prozentual viel, absolut wenig. Genau das erklaert, warum der Haendler fuer ein 3.000-EUR-Auto nur die Haelfte bietet (R1 Q31).",
+      "_begruendung": "Die Groesse steht in der Top-down-Rechnung aus R1 Abschnitt 5.3 und wird von K2 (Verhandlungsspielraum) und K6 (Betriebsplanung) gebraucht."
+    },
+    {
+      "id": "maengelabzug",
+      "name": "maengelabzug",
+      "kapitel": "K1",
+      "parameter": [
+        {
+          "name": "fahrzeug",
+          "typ": "objekt"
+        }
+      ],
+      "rueckgabe": "Marktabzug fuer bekannte Technikmaengel, aufgeschluesselt je Baugruppe.",
+      "hinweis": "Der Markt zieht mehr ab als die reine Reparaturrechnung, weil Risiko und Aufwand mitbezahlt werden. Getrennt vom Optikfaktor, damit 'Politur ersetzt keinen Motor' auch rechnerisch stimmt.",
+      "_begruendung": "Trennung von Optik und Technik ist die Grundlage dafuer, dass Aufbereitung nie den technischen Zustand aendert (Kanon-Schnittstelle aufbereitungswirkung)."
+    },
+    {
+      "id": "bodenwert",
+      "name": "bodenwert",
+      "kapitel": "K1",
+      "parameter": [
+        {
+          "name": "fahrzeug",
+          "typ": "objekt"
+        }
+      ],
+      "rueckgabe": "Nutzwert eines fahrbereiten Fahrzeugs und sein Schrottwert.",
+      "hinweis": "Ein fahrendes Auto faellt nicht unter seinen Nutzwert; ein nicht fahrbereites schon. Belegt durch die Plausibilitaetskontrolle in R1 Abschnitt 4 (15 Jahre, 157.000 km, rund 8.600 EUR).",
+      "_begruendung": "Ohne Bodenwert faellt die Alterskurve bei alten Fahrzeugen zu steil - das war der einzige echte Treffer der Ankerkontrolle in R1."
+    },
+    {
+      "id": "hu_erwartungskosten",
+      "name": "hu_erwartungskosten",
+      "kapitel": "K1",
+      "parameter": [
+        {
+          "name": "fahrzeug",
+          "typ": "objekt"
+        }
+      ],
+      "rueckgabe": "Erwartete Kosten, ein Fahrzeug ohne gueltige HU durch die Hauptuntersuchung zu bringen: Gebuehr plus Durchfallquote mal Nachbesserung.",
+      "hinweis": "Prueft Technik, nicht Optik. Ein stumpfer Lack faellt nicht durch, eine verschlissene Bremse schon.",
+      "_begruendung": "R2 Abschnitt 6 belegt Gebuehr, Nachpruefung und die Quote von rund 20 Prozent. Die Groesse gehoert in die Einkaufsrechnung, sonst ist 'ohne HU' im Spiel ein Schoenheitsfehler statt eines Kostenpostens."
+    },
+    {
+      "id": "verhandlungsnachlass",
+      "name": "verhandlungsnachlass",
+      "kapitel": "K1",
+      "parameter": [
+        {
+          "name": "zufallswert",
+          "typ": "dezimal"
+        },
+        {
+          "name": "standtage",
+          "typ": "dauer_tage"
+        },
+        {
+          "name": "kundentyp",
+          "typ": "id"
+        }
+      ],
+      "rueckgabe": "Nachlass auf den Inseratspreis als Anteil, mit harter Obergrenze.",
+      "hinweis": "2 bis 6 Prozent sind der Normalfall, 8 bis 10 Prozent die Ausnahme (R1 Abschnitt 3.6). Die Behauptung 'bis 30 Prozent' ist mit der Branchenrendite unvereinbar und bewusst verworfen.",
+      "_begruendung": "K1 liefert die Verteilung, K2 baut darauf das Verhandlungsspiel. Ohne gemeinsame Quelle wuerden beide Kapitel verschiedene Nachlaesse verwenden."
+    },
+    {
+      "id": "standortgroesse",
+      "name": "standortgroesse",
+      "kapitel": "K1",
+      "parameter": [
+        {
+          "name": "stufe",
+          "typ": "id"
+        },
+        {
+          "name": "region",
+          "typ": "id"
+        }
+      ],
+      "rueckgabe": "Stellplaetze, Hebebuehnen und Personal, die ein Standort in dieser Region traegt.",
+      "hinweis": "Ein Hof im Dorf ist kleiner als einer in der Innenstadt. Wer die Groesse der Innenstadt ins Umland kopiert, verhungert an der Marktsaettigung.",
+      "_begruendung": "In der Simulation ging ein 44-Platz-Hof in Oberdorne regelmaessig in die Zahlungsunfaehigkeit, obwohl dieselbe Groesse in Grauthal-Mitte Gewinn machte. Die Regionsgroesse muss deshalb eine Regel sein und keine Spielerentscheidung ins Leere."
+    }
+  ],
+  "orte": [
+    {
+      "id": "grosshandelsplatz_dorneufer",
+      "name": "Grosshandelsplatz am Dorneufer",
+      "name_en": "Wholesale lot on the Dorne bank",
+      "region": "walbek",
+      "beschreibung": "Betonflaeche hinter dem Hafenbecken, auf der Exporthaendler und Aufkaeufer Standzeitfahrzeuge in Posten uebernehmen. Keine Gewaehrleistung, kein Gespraech, Zahlung sofort.",
+      "_begruendung": "Der Kanon hat den Verkaufskanal 'grosshandel' und die Auktionshalle in Lindhafen, aber keinen Ort fuer die Abgabe nach unten. Der garantierte Ausgang braucht einen sichtbaren Ort, sonst bleibt er eine Menuezeile."
+    }
+  ],
+  "statistik_einheiten": [
+    {
+      "id": "eur_je_tag",
+      "bedeutung": "Euro je Markttag - die Einheit der Standkosten und des Werkstatt-Deckungsbeitrags.",
+      "_begruendung": "Der Kanon kennt 'eur' und 'tage', aber nicht den Satz. Die wichtigste Zahl des Kapitels (rund 25 EUR je Pkw und Standtag, R1 Q13 und Q14) ist genau eine solche Rate und waere als 'eur' falsch beschriftet."
+    }
+  ]
+}

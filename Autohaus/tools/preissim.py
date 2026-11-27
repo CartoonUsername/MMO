@@ -1007,8 +1007,10 @@ def max_einkaufspreis(fahrzeug: Fahrzeug, tag: Tag, zielrohertrag_prozent: float
     kosten_ohne_ek = reparatur_eur + aufbereitung_eur + standkosten_eur + gewaehr + nebenkosten_eur
     steuerhebel = 1.0 / (1.0 - modell["steuern"]["faktor_in_der_marge"])  # = 1,19
     ek = v - steuerhebel * (ziel_eur + kosten_ohne_ek)
+    handelbar = ek > 0
     return {
         "max_einkaufspreis_eur": ek,
+        "handelbar": handelbar,
         "marktwert_nach_arbeit_eur": v,
         "reparatur_eur": reparatur_eur,
         "aufbereitung_eur": aufbereitung_eur,
@@ -1020,8 +1022,8 @@ def max_einkaufspreis(fahrzeug: Fahrzeug, tag: Tag, zielrohertrag_prozent: float
         "zielrohertrag_eur": ziel_eur,
         "zielrohertrag_prozent": ziel_eur / v if v > 0 else 0.0,
         "steuerhebel": steuerhebel,
-        "handelsspanne_eur": v - ek,
-        "handelsspanne_prozent": (v - ek) / v if v > 0 else 0.0,
+        "handelsspanne_eur": v - ek if handelbar else None,
+        "handelsspanne_prozent": (v - ek) / v if (handelbar and v > 0) else None,
         "fahrzeug_nach_arbeit": nach,
     }
 
@@ -1961,8 +1963,19 @@ def simuliere_stufen(seeds: list[str], jahre: int = 3, strategie: str = "lehrbuc
 
 # --------------------------------------------------------------------------- Beispiele
 
+REFERENZINSERAT = dict(fotos=12, kanaele=["hof", "onlineboerse"], historie_offengelegt=True,
+                       beschreibung_vollstaendig=True)
+
+
 def beispiel_fahrzeuge(kanon: dict | None = None) -> list[tuple[str, Fahrzeug, Tag, dict]]:
-    """Die durchgerechneten Beispiele des Kapitels K1."""
+    """Die durchgerechneten Beispiele des Kapitels K1.
+
+    Alle Beispielfahrzeuge tragen das Referenzinserat (Hof plus Onlineboerse, 12 Fotos,
+    Historie offengelegt, Beschreibung vollstaendig). Ohne diese Angabe messen die Beispiele
+    die Inseratsqualitaet mit: ein Fahrzeug ohne Fotos, nur auf dem Hof und ohne Offenlegung
+    muss rund 18 Prozent unter dem Inseratsniveau ausgezeichnet werden, um ueberhaupt die
+    Zielstandzeit zu erreichen.
+    """
     t_okt = tag_aus_spieltag(1)                     # Oktober, Jahr 1
     t_mai = tag_aus_spieltag(1 + 7 * 28)            # Mai, Jahr 1
     t_nov = tag_aus_spieltag(1 + 1 * 28)            # November, Jahr 1
@@ -1970,30 +1983,30 @@ def beispiel_fahrzeuge(kanon: dict | None = None) -> list[tuple[str, Fahrzeug, T
 
     beispiele.append((
         "B1 Lehrbuchfall: Kompaktklasse, 8 Jahre, Zustand gut",
-        Fahrzeug(segment="kompaktklasse", marke="vorlander", antrieb="benzin", alter_jahre=8.0,
+        Fahrzeug(**REFERENZINSERAT, segment="kompaktklasse", marke="vorlander", antrieb="benzin", alter_jahre=8.0,
                  km=112000, region="walbek", ausstattung=["basis", "komfort"], scheckheft=True,
                  hu_gueltig=True, hu_markttage_seit=40),
         t_okt, {"aufbereitung": "standard", "reparieren": True}))
 
-    f2 = Fahrzeug(segment="kleinwagen", marke="kaldra", antrieb="benzin", alter_jahre=13.0,
+    f2 = Fahrzeug(**REFERENZINSERAT, segment="kleinwagen", marke="kaldra", antrieb="benzin", alter_jahre=13.0,
                   km=168000, region="walbek", hu_gueltig=False,
                   zustand=dict(STANDARDZUSTAND) | {"lack": 4, "innenraum": 4, "bremsen": 3})
     beispiele.append(("B2 Billigfahrzeug: Kleinwagen, 13 Jahre, Lack und Innenraum schlecht",
                       f2, t_okt, {"aufbereitung": "basis", "reparieren": True}))
 
-    f3 = Fahrzeug(segment="kompaktklasse", marke="vorlander", antrieb="benzin", alter_jahre=9.0,
+    f3 = Fahrzeug(**REFERENZINSERAT, segment="kompaktklasse", marke="vorlander", antrieb="benzin", alter_jahre=9.0,
                   km=126000, region="walbek", zustand=dict(STANDARDZUSTAND) | {"motor": 4})
     beispiele.append(("B3 Reparatur-Flip: derselbe Wagen mit Motorschaden",
                       f3, t_okt, {"aufbereitung": "standard", "reparieren": True}))
 
-    f4 = Fahrzeug(segment="cabrio_roadster", marke="mirell", antrieb="benzin", alter_jahre=11.0,
+    f4 = Fahrzeug(**REFERENZINSERAT, segment="cabrio_roadster", marke="mirell", antrieb="benzin", alter_jahre=11.0,
                   km=118000, region="seegrund", ausstattung=["basis", "komfort", "optik"])
     beispiele.append(("B4 Saisonkauf: Cabrio im November gekauft",
                       f4, t_nov, {"aufbereitung": "standard", "reparieren": True}))
     beispiele.append(("B5 Saisonverkauf: dasselbe Cabrio im Mai",
                       copy.deepcopy(f4), t_mai, {"aufbereitung": "standard", "reparieren": True}))
 
-    f6 = Fahrzeug(segment="kompaktklasse", marke="nuvolt", antrieb="elektro", alter_jahre=3.0,
+    f6 = Fahrzeug(**REFERENZINSERAT, segment="kompaktklasse", marke="nuvolt", antrieb="elektro", alter_jahre=3.0,
                   km=42000, region="grauthal_mitte", batteriezustand="belegt_gut",
                   ausstattung=["basis", "komfort", "infotainment"], hu_markttage_seit=30)
     beispiele.append(("B6 Elektro, Batterie belegt: Nuvolt Kompakt, 3 Jahre",
@@ -2003,30 +2016,30 @@ def beispiel_fahrzeuge(kanon: dict | None = None) -> list[tuple[str, Fahrzeug, T
     beispiele.append(("B7 Derselbe Wagen ohne Batteriebeleg",
                       f7, t_okt, {"aufbereitung": "standard", "reparieren": True}))
 
-    f8 = Fahrzeug(segment="obere_mittelklasse", marke="valtor", antrieb="diesel", alter_jahre=6.0,
+    f8 = Fahrzeug(**REFERENZINSERAT, segment="obere_mittelklasse", marke="valtor", antrieb="diesel", alter_jahre=6.0,
                   km=168000, region="grauthal_mitte", ausstattung=["basis", "komfort", "sicherheit"],
                   unfall="mittel", unfall_reparaturkosten_eur=4600.0, historienluecken=1)
     beispiele.append(("B8 Unfallwagen mit Historienluecke: Valtor Diesel in der Umweltzone",
                       f8, t_okt, {"aufbereitung": "standard", "reparieren": True}))
 
-    f9 = Fahrzeug(segment="mittelklasse", marke="nirako", antrieb="vollhybrid", alter_jahre=5.0,
+    f9 = Fahrzeug(**REFERENZINSERAT, segment="mittelklasse", marke="nirako", antrieb="vollhybrid", alter_jahre=5.0,
                   km=70000, region="grauthal_mitte", ausstattung=["basis", "komfort", "sicherheit"],
                   scheckheft=True, hu_markttage_seit=20, zustand=dict(STANDARDZUSTAND) | {"reifen": 3})
     beispiele.append(("B9 Qualitaetsfall: Nirako Vollhybrid, 5 Jahre, Scheckheft",
                       f9, t_okt, {"aufbereitung": "premium", "reparieren": True}))
 
-    f10 = Fahrzeug(segment="kompaktklasse", marke="vorlander", antrieb="benzin", alter_jahre=10.0,
+    f10 = Fahrzeug(**REFERENZINSERAT, segment="kompaktklasse", marke="vorlander", antrieb="benzin", alter_jahre=10.0,
                    km=70000, region="walbek", tacho_manipuliert=True, km_echt=170000,
                    historienluecken=1)
     beispiele.append(("B10 Tachofall: Stand auf 70.000 zurueckgedreht, echt 170.000",
                       f10, t_okt, {"aufbereitung": "basis", "reparieren": True}))
 
-    f11 = Fahrzeug(segment="transporter", marke="berghauer", antrieb="diesel", alter_jahre=9.0,
+    f11 = Fahrzeug(**REFERENZINSERAT, segment="transporter", marke="berghauer", antrieb="diesel", alter_jahre=9.0,
                    km=196000, region="oberdorne", ausstattung=["basis", "zugkraft", "sonderaufbau"])
     beispiele.append(("B11 Nutzfahrzeug: Transporter, 9 Jahre, 196.000 km, Oberdorne",
                       f11, t_okt, {"aufbereitung": "basis", "reparieren": True}))
 
-    f12 = Fahrzeug(segment="kleinstwagen", marke="kaldra", antrieb="benzin", alter_jahre=18.0,
+    f12 = Fahrzeug(**REFERENZINSERAT, segment="kleinstwagen", marke="kaldra", antrieb="benzin", alter_jahre=18.0,
                    km=205000, region="walbek", hu_gueltig=False,
                    zustand=dict(STANDARDZUSTAND) | {"karosserie": 4, "lack": 4, "innenraum": 3})
     beispiele.append(("B12 Bodenwertfall: Kleinstwagen, 18 Jahre, Rost",
@@ -2048,8 +2061,8 @@ def rechne_beispiel(name: str, fahrzeug: Fahrzeug, tag: Tag, optionen: dict,
                                         modell=modell, kanon=kanon)
     v = grenze["marktwert_nach_arbeit_eur"]
     ek = grenze["max_einkaufspreis_eur"]
-    steuer = differenzbesteuerung(ek, v, modell)
-    rohertrag = (v - ek - steuer["umsatzsteuer_eur"] - grenze["reparatur_eur"]
+    steuer = differenzbesteuerung(max(0.0, ek), v, modell)
+    rohertrag = (v - max(0.0, ek) - steuer["umsatzsteuer_eur"] - grenze["reparatur_eur"]
                  - grenze["aufbereitung_eur"] - grenze["nebenkosten_eur"]
                  - grenze["gewaehrleistungsruecklage_eur"])
     return {
@@ -2073,8 +2086,9 @@ def rechne_beispiel(name: str, fahrzeug: Fahrzeug, tag: Tag, optionen: dict,
         "zielrohertrag_eur": grenze["zielrohertrag_eur"],
         "zielrohertrag_prozent": grenze["zielrohertrag_prozent"],
         "max_einkaufspreis_eur": ek,
-        "handelsspanne_eur": grenze["handelsspanne_eur"],
-        "handelsspanne_prozent": grenze["handelsspanne_prozent"],
+        "handelbar": grenze["handelbar"],
+        "handelsspanne_eur": grenze["handelsspanne_eur"] or 0.0,
+        "handelsspanne_prozent": grenze["handelsspanne_prozent"] or 0.0,
         "umsatzsteuer_eur": steuer["umsatzsteuer_eur"],
         "rohertrag_eur": rohertrag,
         "rohertrag_prozent": rohertrag / v if v else 0.0,
@@ -2372,7 +2386,12 @@ def zeige_beispiele() -> None:
               f"  - Standkosten {_eur(e['standkosten_eur'])} ({e['standtage_erwartet']:.0f} Markttage)")
         print(f"  - Gewaehrleistung {_eur(e['gewaehrleistung_eur'])}  - Nebenkosten {_eur(e['nebenkosten_eur'])}"
               f"  - Zielrohertrag {_eur(e['zielrohertrag_eur'])} ({e['zielrohertrag_prozent']:.1%})")
-        print(f"  x 1,19 (Differenzbesteuerung) -> max. Einkaufspreis {_eur(e['max_einkaufspreis_eur'])} EUR")
+        print(f"  x 1,19 (Differenzbesteuerung) -> max. Einkaufspreis "
+              f"{_eur(e['max_einkaufspreis_eur'])} EUR"
+              + ("" if e["handelbar"] else "  ==> NICHT HANDELBAR: die Kosten uebersteigen "
+                                           "den Marktwert, kein Preis rettet dieses Geschaeft"))
+        if not e["handelbar"]:
+            continue
         print(f"Handelsspanne {_eur(e['handelsspanne_eur'])} EUR ({e['handelsspanne_prozent']:.1%}), "
               f"USt {_eur(e['umsatzsteuer_eur'])}, Rohertrag {_eur(e['rohertrag_eur'])} "
               f"({e['rohertrag_prozent']:.1%}), Deckungsbeitrag {_eur(e['deckungsbeitrag_eur'])}")
