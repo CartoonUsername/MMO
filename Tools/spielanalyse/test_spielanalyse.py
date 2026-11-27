@@ -186,6 +186,94 @@ class WindowTests(unittest.TestCase):
             self.assertEqual(len(sa.read_frames(r.dir)), 1)
 
 
+class SystemTests(unittest.TestCase):
+    def rows(self, cpu):
+        return [{"t": i * 2.0, "cpu": c, "ram": 50.0, "gpu": None, "vram": None} for i, c in enumerate(cpu)]
+
+    def test_sampler_schreibt_zeitreihe(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            clock = Clock()
+            vals = iter([{"cpu": 0.0, "ram": 1.0}, {"cpu": 40.0, "ram": 50.0}, {"cpu": 95.0, "ram": 51.0}])
+            sm = sa.SystemSampler(Path(tmp) / "system.jsonl", t0=clock(), clock=clock, provider=lambda: next(vals))   # 1. Aufruf: Vorwärmen
+            clock.t += 2
+            sm.sample()
+            clock.t += 2
+            sm.sample()
+            rows = sa.read_system(Path(tmp))
+            self.assertEqual([(r["t"], r["cpu"]) for r in rows], [(2.0, 40.0), (4.0, 95.0)])
+
+    def test_sampler_schleife_stoppt_und_ueberlebt_fehler(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            n = {"i": 0}
+
+            def prov():
+                n["i"] += 1
+                if n["i"] == 3:
+                    raise RuntimeError("Messfehler")
+                return {"cpu": 10.0}
+            sm = sa.SystemSampler(Path(tmp) / "system.jsonl", t0=0, provider=prov)
+            stop = threading.Event()
+            calls = []
+
+            def fake_sleep(s):
+                calls.append(s)
+                if len(calls) == 4:
+                    stop.set()
+            sm.run(stop, sleep=fake_sleep)
+            self.assertEqual(len(sa.read_system(Path(tmp))), 3)       # 4 Versuche, einer fehlgeschlagen
+
+    def test_spitzen_nur_bei_mindestens_drei_messungen_in_folge(self):
+        r = self.rows([10, 95, 96, 20, 99, 99, 99, 99, 10, 91, 92])
+        self.assertEqual(sa.peaks(r, "cpu", 90), [(8.0, 14.0)])
+        self.assertEqual(sa.peaks(self.rows([95, 95, 95]), "cpu", 90), [(0.0, 4.0)])         # Spitze bis zum Ende
+        self.assertEqual(sa.peaks(r, "gpu", 90), [])                                          # fehlende Werte zählen nicht
+        self.assertEqual(sa.peaks(self.rows([90, 90, 90]), "cpu", 90), [(0.0, 4.0)])         # Grenzwert zählt mit (>=)
+        self.assertEqual(sa.peaks(self.rows([89.9, 89.9, 89.9]), "cpu", 90), [])
+
+    def test_nearest(self):
+        r = self.rows([1, 2, 3])
+        self.assertEqual(sa.nearest(r, 3.1)["cpu"], 3)
+        self.assertEqual(sa.nearest(r, 0.4)["cpu"], 1)
+        self.assertEqual(sa.nearest(r, 2.9)["cpu"], 2)
+        self.assertIsNone(sa.nearest([], 1))
+
+    def test_bericht_mit_auslastung_und_bild(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r, clock = rec(tmp, [((i * 37) % 255, 0, 0) for i in range(20)], diff_threshold=0)
+            for i in range(10):
+                clock.t += 10
+                r.mark("nervt") if i == 4 else r.snap()
+            sm = sa.SystemSampler(r.dir / "system.jsonl", t0=r.t0, clock=clock, provider=lambda: {"cpu": 97.0, "ram": 60.0, "gpu": 99.0, "vram": 40.0})
+            for _ in range(8):
+                sm.clock = (lambda c=iter(range(0, 100, 2)): r.t0 + next(c))
+                sm.sample()
+            out = sa.build_report(r.dir)
+            text = (out / "bericht.md").read_text(encoding="utf-8")
+            self.assertIn("Systemauslastung", text)
+            self.assertIn("Mittel 97 %", text)
+            self.assertIn("CPU über 90 %", text)
+            self.assertIn("NERVT: CPU 97.0 %", text)
+            with Image.open(out / "auslastung.png") as im:
+                self.assertEqual(im.size, (1400, 420))
+
+    def test_bericht_ohne_messdaten(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r, _ = rec(tmp, [(1, 1, 1)])
+            r.snap()
+            out = sa.build_report(r.dir)
+            self.assertNotIn("Systemauslastung", (out / "bericht.md").read_text(encoding="utf-8"))
+            self.assertFalse((out / "auslastung.png").exists())
+
+    def test_echte_messung_liefert_zahlen_wenn_psutil_da_ist(self):
+        try:
+            import psutil  # noqa: F401
+        except ImportError:
+            self.skipTest("psutil nicht installiert")
+        m = sa.default_metrics()
+        self.assertTrue(0 <= m["ram"] <= 100)
+        self.assertIn("gpu", m)
+
+
 class VideoTests(unittest.TestCase):
     def test_video_wird_in_bilder_und_bericht_verwandelt(self):
         try:

@@ -180,6 +180,111 @@ class Recorder:
             wait(self.interval)
 
 
+# ---------------------------------------------------------------- Systemauslastung ----
+_GPU_OK: bool | None = None
+
+
+def default_metrics() -> dict[str, float | None]:
+    """CPU- und Speicherauslastung (psutil) und, falls eine NVIDIA-Karte da ist, GPU- und Grafikspeicher-Auslastung (nvidia-smi)."""
+    global _GPU_OK
+    import psutil
+    out: dict[str, float | None] = {"cpu": psutil.cpu_percent(None), "ram": psutil.virtual_memory().percent, "gpu": None, "vram": None}
+    if _GPU_OK is False:
+        return out
+    try:
+        import subprocess
+        r = subprocess.run(["nvidia-smi", "--query-gpu=utilization.gpu,memory.used,memory.total", "--format=csv,noheader,nounits"],
+                           capture_output=True, text=True, timeout=3)
+        g, used, total = [float(x) for x in r.stdout.strip().splitlines()[0].split(",")]
+        out["gpu"], out["vram"] = g, round(100 * used / total, 1)
+        _GPU_OK = True
+    except Exception:
+        _GPU_OK = False
+    return out
+
+
+class SystemSampler:
+    """Schreibt alle `interval` Sekunden die Auslastung nach system.jsonl (Zeit seit Aufnahmebeginn)."""
+
+    def __init__(self, out_file: str | Path, t0: float, interval: float = 2.0, clock: Callable[[], float] = time.time,
+                 provider: Callable[[], dict[str, float | None]] | None = None) -> None:
+        self.file, self.t0, self.interval, self.clock = Path(out_file), t0, interval, clock
+        self.provider = provider or default_metrics
+        self.provider()                                       # erster Aufruf von psutil liefert 0: einmal vorwärmen
+
+    def sample(self) -> dict[str, Any]:
+        row = {"t": round(self.clock() - self.t0, 1), **self.provider()}
+        with open(self.file, "a", encoding="utf-8") as f:
+            f.write(json.dumps(row) + "\n")
+        return row
+
+    def run(self, stop: threading.Event, sleep: Callable[[float], None] | None = None) -> None:
+        wait = sleep or (lambda s: stop.wait(s))
+        while not stop.is_set():
+            try:
+                self.sample()
+            except Exception:
+                pass
+            wait(self.interval)
+
+
+def read_system(session: Path) -> list[dict[str, Any]]:
+    f = session / "system.jsonl"
+    return [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()] if f.exists() else []
+
+
+def peaks(rows: list[dict[str, Any]], key: str, limit: float, min_samples: int = 3) -> list[tuple[float, float]]:
+    """Zeitspannen (von, bis), in denen `key` mindestens `min_samples` Messungen in Folge >= limit lag."""
+    out, start, n, last = [], None, 0, 0.0
+    for r in rows:
+        v = r.get(key)
+        if v is not None and v >= limit:
+            if start is None:
+                start, n = r["t"], 0
+            n += 1
+            last = r["t"]
+        else:
+            if start is not None and n >= min_samples:
+                out.append((start, last))
+            start, n = None, 0
+    if start is not None and n >= min_samples:
+        out.append((start, last))
+    return out
+
+
+def nearest(rows: list[dict[str, Any]], t: float) -> dict[str, Any] | None:
+    return min(rows, key=lambda r: abs(r["t"] - t)) if rows else None
+
+
+def draw_load_chart(rows: list[dict[str, Any]], marks: list[dict[str, Any]], path: Path, width: int = 1400, height: int = 420) -> None:
+    img = Image.new("RGB", (width, height), (24, 24, 28))
+    d = ImageDraw.Draw(img)
+    left, right, top, bottom = 50, width - 20, 20, height - 40
+    tmax = max([r["t"] for r in rows] + [m["t"] for m in marks] + [1.0])
+    x = lambda t: left + (right - left) * t / tmax
+    y = lambda v: bottom - (bottom - top) * min(max(v, 0), 100) / 100
+    for v in (0, 25, 50, 75, 100):
+        d.line((left, y(v), right, y(v)), fill=(60, 60, 66))
+        d.text((8, y(v) - 6), f"{v}%", fill=(170, 170, 170))
+    for k in range(0, int(tmax) + 1, 60 if tmax > 300 else 30):
+        d.text((x(k) - 12, bottom + 6), _hms(k), fill=(170, 170, 170))
+    colors = {"cpu": (255, 160, 60), "gpu": (90, 220, 120), "ram": (90, 160, 255), "vram": (190, 120, 255)}
+    for key, col in colors.items():
+        pts = [(x(r["t"]), y(r[key])) for r in rows if r.get(key) is not None]
+        if len(pts) > 1:
+            d.line(pts, fill=col, width=2)
+    tagcol = {"nervt": (255, 70, 70), "gut": (90, 220, 120), "idee": (120, 170, 255)}
+    for m in marks:
+        d.line((x(m["t"]), top, x(m["t"]), bottom), fill=tagcol.get(m.get("tag"), (200, 200, 200)), width=1)
+    lx = left
+    for key, col in colors.items():
+        d.rectangle((lx, 3, lx + 12, 13), fill=col)
+        d.text((lx + 16, 2), key.upper(), fill=(220, 220, 220))
+        lx += 70
+    d.text((lx + 20, 2), "Senkrechte Striche: Marker (rot = nervt, grün = gut, blau = Idee)", fill=(200, 200, 200))
+    img.save(path)
+
+
 # ---------------------------------------------------------------- Bericht ----
 def read_frames(session: Path) -> list[dict[str, Any]]:
     f = session / "frames.jsonl"
@@ -260,6 +365,26 @@ def build_report(session: str | Path, max_sheets: int = 8, per_sheet: int = 9, m
     lines += [f"- {_hms(f['t'])}  {TAG_LABEL.get(f['tag'], f['tag'])}  → {f['file'].split('/')[-1]}" for f in marked] or ["- (keine)"]
     lines += ["", "## Notizen (notizen.txt)", ""]
     lines += [f"- {_hms(t)}  {txt}" for t, txt in notes] or ["- (keine)"]
+    system = read_system(s)
+    if system:
+        def stat(key: str) -> str:
+            vals = [r[key] for r in system if r.get(key) is not None]
+            return f"Mittel {sum(vals) / len(vals):.0f} %, Höchstwert {max(vals):.0f} %" if vals else "nicht verfügbar"
+        lines += ["", "## Systemauslastung (alle 2 Sekunden gemessen)", "",
+                  f"- Prozessor (CPU): {stat('cpu')}", f"- Arbeitsspeicher: {stat('ram')}",
+                  f"- Grafikkarte (GPU, nur NVIDIA): {stat('gpu')}", f"- Grafikspeicher: {stat('vram')}", ""]
+        for key, label, limit in (("cpu", "CPU", 90), ("gpu", "GPU", 95), ("ram", "RAM", 90)):
+            pk = peaks(system, key, limit)
+            if pk:
+                lines.append(f"- {label} über {limit} % (mindestens 3 Messungen in Folge): " + ", ".join(f"{_hms(a)}–{_hms(b)}" for a, b in pk))
+        if marked:
+            lines += ["", "Auslastung zum Zeitpunkt der Marker:", ""]
+            for f in marked:
+                r = nearest(system, f["t"])
+                if r:
+                    lines.append(f"- {_hms(f['t'])} {TAG_LABEL.get(f['tag'], f['tag'])}: CPU {r.get('cpu')} %, RAM {r.get('ram')} %, GPU {r.get('gpu')} %")
+        draw_load_chart(system, marked, out / "auslastung.png")
+        lines += ["", "Verlauf als Bild: `auslastung.png`."]
     lines += ["", "## So geht es weiter", "Lade alle Dateien aus diesem Ordner (`zum_hochladen`) in den Chat und schreibe dazu, welches Spiel das war."]
     (out / "bericht.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out
@@ -329,6 +454,11 @@ def record(out_root: str, interval: float, monitor: int, window: str | None = No
     grabber = WindowGrabber(window, monitor) if window else MssGrabber(monitor)
     rec = Recorder(session, grabber, interval=interval)
     stop = threading.Event()
+    try:
+        sampler = SystemSampler(session / "system.jsonl", rec.t0)
+        threading.Thread(target=sampler.run, args=(stop,), daemon=True).start()
+    except ImportError:
+        print("Hinweis: Ohne das Paket psutil gibt es keine Auslastungsdaten (python -m pip install psutil).")
 
     def on_press(key: Any) -> None:
         name = getattr(key, "name", None)

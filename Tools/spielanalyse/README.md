@@ -26,6 +26,9 @@ python spielanalyse.py video "C:\Users\<Name>\Videos\Captures\<Datei>.mp4" --int
 ```
 Das zieht alle 10 Sekunden ein Bild (Standbilder und Menüs werden übersprungen) und baut gleich den Ordner `zum_hochladen` (die Zeiten im Bericht sind Zeiten im Video). Marker gibt es hier nicht, schreib stattdessen Zeitpunkte und Eindrücke in den Chat.
 
+## Systemauslastung (gegen Ruckeln)
+Während der Aufnahme misst das Werkzeug alle 2 Sekunden Prozessor- und Arbeitsspeicher-Auslastung, bei NVIDIA-Grafikkarten auch GPU und Grafikspeicher (über `nvidia-smi`). Im Bericht stehen Mittel- und Höchstwerte, Zeitspannen mit Dauerlast (CPU/RAM ab 90 %, GPU ab 95 %), die Werte zum Zeitpunkt jedes Markers und das Bild `auslastung.png` mit Verlauf und Marker-Strichen. Das ersetzt keine FPS-Anzeige, zeigt aber, ob dein PC an der Grenze ist. Es werden nur Zahlen gespeichert, keine Prozessnamen.
+
 ## Datenschutz
 Ohne Fenstertitel wird der ganze Hauptmonitor fotografiert: schließe dann vorher Chat-, Mail- und Passwort-Fenster oder spiele im Vollbild. Tastendrücke werden nur für F6–F10 ausgewertet und nie gespeichert. Prüfe die Bilder vor dem Hochladen, wenn dort Privates zu sehen sein könnte.
 
