@@ -37,7 +37,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from kanon_lib import (  # noqa: E402
-    KanonFehler, ID_MUSTER, lade_kanon, pruefe_kanon, pruefe_trigger,
+    ID_MUSTER, TRIGGER_FORMEN, KanonFehler, lade_kanon, pruefe_kanon, pruefe_trigger,
 )
 
 __all__ = [

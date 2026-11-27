@@ -1,0 +1,242 @@
+{
+  "kapitel": "K9",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-27",
+  "_hinweis": "Ergaenzungen des Kapitels K9 (Einkauf, Inspektion und Maengeldiagnose) zum Kanon. STATUS: Vorschlag (Claude), alle Zahlen sind Platzhalter. Diese Datei aendert den Kanon nicht, sie ergaenzt ihn nach den Regeln aus docs/kapitel/00-Kanon.md Abschnitt 14 (ergaenzen, nicht aendern). Begruendung je Eintrag steht in docs/kapitel/K9-Einkauf-und-Inspektion.md Abschnitt 16.",
+
+  "einkaufsquellen": [
+    {
+      "id": "zeitungsanzeige",
+      "name_de": "Zeitungsanzeige",
+      "name_en": "Newspaper advert",
+      "_begruendung": "Vom Inhaberauftrag ausdruecklich als eigene Quelle verlangt. Unterscheidet sich vom Privatinserat durch sehr wenige Angaben (kein Pflichtfeldsatz, keine Fotos), dafuer kaum Konkurrenz: der Informationsmangel ist die Spielmechanik."
+    },
+    {
+      "id": "onlineauktion",
+      "name_de": "Onlineauktion",
+      "name_en": "Online auction",
+      "_begruendung": "Eigene Quelle neben der Saalauktion, weil Blindgebot und Sofortkauf dort stattfinden (R2 Abschnitt 11) und weil keine Besichtigung moeglich ist. Das ist ein anderes Entscheidungsproblem als die Haendlerauktion mit Besichtigungstag."
+    },
+    {
+      "id": "bekanntenkreis",
+      "name_de": "Tipp aus dem Bekanntenkreis",
+      "name_en": "Tip-off from an acquaintance",
+      "_begruendung": "Vom Inhaberauftrag verlangt. Traegt die Personenketten aus R4 und die Fundliste aus R9 (M16: Hinweise statt Wuerfel); haengt am Ruf in der Nachbarschaft, nicht am Geld."
+    }
+  ],
+
+  "ereignisse": [
+    {
+      "id": "warnzeichen_im_inserat_erkannt",
+      "bereich": "einkauf",
+      "beschreibung": "Eine Formulierung in einer Anzeige wird als Warnzeichen markiert, bevor eine Besichtigung vereinbart ist.",
+      "parameter": {"angebot": "id", "floskel": "aufzaehlung", "bedeutung": "aufzaehlung", "bestaetigt": "wahrheitswert"}
+    },
+    {
+      "id": "papiere_geprueft",
+      "bereich": "einkauf",
+      "beschreibung": "Zulassungsbescheinigung, Serviceheft und HU-Berichte werden gegeneinander gelesen.",
+      "parameter": {"fahrzeug": "id", "dokumente": "liste", "widersprueche": "ganzzahl", "dauer_minuten": "ganzzahl"}
+    },
+    {
+      "id": "hinweis_erkannt",
+      "bereich": "einkauf",
+      "beschreibung": "Der Spieler notiert einen Hinweis auf einen Mangel und ordnet ihn einem Bauteil zu.",
+      "parameter": {"fahrzeug": "id", "hinweis": "id", "art": "aufzaehlung", "pruefschritt": "aufzaehlung", "bauteil": "id", "vor_kauf": "wahrheitswert"}
+    },
+    {
+      "id": "hinweis_uebersehen",
+      "bereich": "einkauf",
+      "beschreibung": "Ein vorhandener Hinweis war in einem durchgefuehrten Pruefschritt sichtbar, wurde aber nicht notiert.",
+      "parameter": {"fahrzeug": "id", "hinweis": "id", "art": "aufzaehlung", "pruefschritt": "aufzaehlung", "folge": "aufzaehlung"}
+    },
+    {
+      "id": "pruefroutine_angewendet",
+      "bereich": "einkauf",
+      "beschreibung": "Eine eingeuebte Pruefroutine laeuft in einem Schritt ab, statt Schritt fuer Schritt geklickt zu werden.",
+      "parameter": {"routine": "id", "fahrzeug": "id", "schritte": "ganzzahl", "dauer_minuten": "ganzzahl", "kosten_eur": "betrag_eur"}
+    },
+    {
+      "id": "gegenprobe_durchgefuehrt",
+      "bereich": "betrug_recht",
+      "beschreibung": "Ein Betrugsverdacht wird mit einem zweiten, unabhaengigen Mittel geprueft.",
+      "parameter": {"fahrzeug": "id", "muster": "aufzaehlung", "mittel": "aufzaehlung", "ergebnis": "aufzaehlung", "kosten_eur": "betrag_eur"}
+    },
+    {
+      "id": "verborgener_mangel_aufgetreten",
+      "bereich": "betrug_recht",
+      "beschreibung": "Ein Mangel zeigt sich erst nach dem Kauf; sein Vorzeichen war vorher sichtbar, der Mangel selbst nicht.",
+      "parameter": {"fahrzeug": "id", "bauteil": "id", "mangel": "aufzaehlung", "vorzeichen": "aufzaehlung", "vorzeichen_erkannt": "wahrheitswert", "tage_nach_kauf": "dauer_tage", "kosten_eur": "betrag_eur"}
+    },
+    {
+      "id": "pruefcheckliste_vervollstaendigt",
+      "bereich": "meisterschaft_sammlung",
+      "beschreibung": "Alle Hinweise eines Bauteils sind mindestens einmal selbst gefunden worden; die Checkliste dieses Bauteils ist voll.",
+      "parameter": {"bauteil": "id", "hinweise": "ganzzahl", "tag": "ganzzahl"}
+    },
+    {
+      "id": "auktionslimit_gesetzt",
+      "bereich": "einkauf",
+      "beschreibung": "Vor dem ersten Gebot wird ein Hoechstpreis festgelegt, abgeleitet aus der eigenen Einkaufsgrenze.",
+      "parameter": {"los": "id", "fahrzeug": "id", "limit_eur": "betrag_eur", "grundlage": "aufzaehlung"}
+    },
+    {
+      "id": "auktionslimit_ueberschritten",
+      "bereich": "einkauf",
+      "beschreibung": "Ein Gebot liegt ueber dem selbst gesetzten Limit – das messbare Gegenstueck zur Reue.",
+      "parameter": {"los": "id", "limit_eur": "betrag_eur", "gebot_eur": "betrag_eur", "abstand_prozent": "prozent"}
+    }
+  ],
+
+  "statistiken": [
+    {
+      "id": "warnzeichen_erkannt",
+      "beschreibung": "Als Warnzeichen markierte Formulierungen in Anzeigen.",
+      "bereich": "einkauf",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["warnzeichen_im_inserat_erkannt"]
+    },
+    {
+      "id": "warnzeichen_treffer_quote",
+      "beschreibung": "Anteil der markierten Warnzeichen, die sich bei der Besichtigung bestaetigt haben.",
+      "bereich": "einkauf",
+      "einheit": "prozent",
+      "art": "verhaeltnis",
+      "aus_ereignissen": ["warnzeichen_im_inserat_erkannt"],
+      "filter": {"bestaetigt": true}
+    },
+    {
+      "id": "papierpruefungen",
+      "beschreibung": "Durchgefuehrte Pruefungen der Fahrzeugpapiere.",
+      "bereich": "einkauf",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["papiere_geprueft"]
+    },
+    {
+      "id": "widerspruechein_papieren_gefunden",
+      "beschreibung": "Summe der in Papieren gefundenen Widersprueche.",
+      "bereich": "einkauf",
+      "einheit": "stueck",
+      "art": "summe",
+      "aus_ereignissen": ["papiere_geprueft"],
+      "bezug": "widersprueche"
+    },
+    {
+      "id": "hinweise_erkannt",
+      "beschreibung": "Selbst gefundene Hinweise auf Maengel.",
+      "bereich": "einkauf",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["hinweis_erkannt"]
+    },
+    {
+      "id": "hinweise_uebersehen",
+      "beschreibung": "Hinweise, die sichtbar waren und nicht notiert wurden.",
+      "bereich": "einkauf",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["hinweis_uebersehen"]
+    },
+    {
+      "id": "hinweisquote",
+      "beschreibung": "Anteil der gefundenen an allen sichtbaren Hinweisen.",
+      "bereich": "einkauf",
+      "einheit": "prozent",
+      "art": "verhaeltnis",
+      "aus_ereignissen": ["hinweis_erkannt", "hinweis_uebersehen"]
+    },
+    {
+      "id": "beste_hinweisquote",
+      "beschreibung": "Bestwert der Hinweisquote einer einzelnen Besichtigung.",
+      "bereich": "einkauf",
+      "einheit": "prozent",
+      "art": "maximum",
+      "aus_ereignissen": ["besichtigungen_hinweisquote_ereignisplatzhalter"]
+    },
+    {
+      "id": "serie_besichtigungen_ohne_uebersehenen_hinweis",
+      "beschreibung": "Laengste Kette von Besichtigungen, in denen kein sichtbarer Hinweis uebersehen wurde.",
+      "bereich": "einkauf",
+      "einheit": "stueck",
+      "art": "serie",
+      "aus_ereignissen": ["besichtigung_vereinbart", "hinweis_uebersehen"]
+    },
+    {
+      "id": "pruefroutinen_angewendet",
+      "beschreibung": "In einem Schritt abgelaufene Pruefroutinen.",
+      "bereich": "einkauf",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["pruefroutine_angewendet"]
+    },
+    {
+      "id": "pruefzeit_gesamt",
+      "beschreibung": "Summe der fuer Pruefungen aufgewendeten Minuten.",
+      "bereich": "einkauf",
+      "einheit": "stueck",
+      "art": "summe",
+      "aus_ereignissen": ["sichtpruefung_durchgefuehrt", "technikpruefung_durchgefuehrt", "vollcheck_durchgefuehrt", "papiere_geprueft", "pruefroutine_angewendet"],
+      "bezug": "dauer_minuten"
+    },
+    {
+      "id": "gegenproben_durchgefuehrt",
+      "beschreibung": "Mit einem zweiten Mittel geprueft Betrugsverdachte.",
+      "bereich": "betrug_recht",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["gegenprobe_durchgefuehrt"]
+    },
+    {
+      "id": "verborgene_maengel_aufgetreten",
+      "beschreibung": "Maengel, die erst nach dem Kauf aufgetreten sind.",
+      "bereich": "betrug_recht",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["verborgener_mangel_aufgetreten"]
+    },
+    {
+      "id": "vorzeichen_erkannt_quote",
+      "beschreibung": "Anteil der verborgenen Maengel, deren Vorzeichen vorher erkannt war.",
+      "bereich": "betrug_recht",
+      "einheit": "prozent",
+      "art": "verhaeltnis",
+      "aus_ereignissen": ["verborgener_mangel_aufgetreten"],
+      "filter": {"vorzeichen_erkannt": true}
+    },
+    {
+      "id": "pruefchecklisten_voll",
+      "beschreibung": "Bauteile, deren Hinweis-Checkliste vollstaendig selbst gefuellt wurde.",
+      "bereich": "meisterschaft_sammlung",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["pruefcheckliste_vervollstaendigt"]
+    },
+    {
+      "id": "auktionslimits_gesetzt",
+      "beschreibung": "Vor dem Bieten festgelegte Hoechstpreise.",
+      "bereich": "einkauf",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["auktionslimit_gesetzt"]
+    },
+    {
+      "id": "limitueberschreitungen",
+      "beschreibung": "Gebote ueber dem eigenen Limit.",
+      "bereich": "einkauf",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["auktionslimit_ueberschritten"]
+    },
+    {
+      "id": "serie_auktionen_im_limit",
+      "beschreibung": "Laengste Kette von Auktionen ohne Ueberschreitung des eigenen Limits.",
+      "bereich": "einkauf",
+      "einheit": "stueck",
+      "art": "serie",
+      "aus_ereignissen": ["auktionslimit_gesetzt", "auktionslimit_ueberschritten"]
+    }
+  ]
+}

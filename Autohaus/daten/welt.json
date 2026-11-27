@@ -1,0 +1,850 @@
+{
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-27",
+  "kapitel": "W1 – Weltbibel",
+  "status": "Vorschlag (Claude). Alle Zahlen sind Platzhalter.",
+  "_hinweis": "Erzaehlerischer Rahmen des Spiels: Stadt, Regionen, Strassen, Orte, Figuren, Beziehungen, Jahreskalender, Medien, Betriebe. Diese Datei ergaenzt daten/kanon.json, sie ersetzt ihn nicht. Alle Figuren- und Orts-IDs stammen aus dem Kanon oder aus daten/kanon_vorschlaege/w1_weltbibel.json. Schreibweise wie im Kanon: ASCII, Umlaute als ae/oe/ue/ss ausgeschrieben. Eigennamen bleiben in allen Sprachen unveraendert (kanon.lokalisierung.namen), deshalb ist name_en bei Eigennamen gleich name_de; uebersetzt werden nur Gattungswoerter und Beschreibungen.",
+  "quellen": {
+    "kanon": "daten/kanon.json (welt, personen, orte, segmente)",
+    "vorgaben": "docs/INHABER-VORGABEN.md V1 bis V9",
+    "recherche": "R1 (Regionsfaktor, Saison), R2 (Haendlerpraxis), R4 (Quests, Privatleben), R5 (Ethik), R10 (Tagesrhythmus, Wiedereinstieg)",
+    "preise": "Preisfaktoren und Kurven gehoeren nach K1 (daten/preismodell.json). Die Zahlen hier sind erzaehlerisch begruendete Eingaben, keine Preisregeln."
+  },
+
+  "stadt": {
+    "id": "grauthal",
+    "name": "Grauthal",
+    "name_de": "Grauthal",
+    "name_en": "Grauthal",
+    "einwohner": 182000,
+    "kennzeichen": "GRT",
+    "fluss": "Dorne",
+    "charakter_de": "Mittelgrosse Industrie- und Verwaltungsstadt an der Dorne: Hafenbecken im Westen, See im Sueden, Bauernland im Norden.",
+    "charakter_en": "Mid-sized industrial and administrative town on the river Dorne: dock basin in the west, lake in the south, farmland in the north.",
+    "lage_de": "Im Becken zwischen zwei Huegelzuegen, 40 Kilometer vom Meer, zwei Fahrstunden suedoestlich der Grossstadt Lindhafen.",
+    "lage_en": "In a basin between two ranges of hills, 40 kilometres from the sea, two hours' drive south-east of the city of Lindhafen.",
+    "flaeche_qkm": 96,
+    "hoehe_meter": 48,
+    "geschichte": [
+      {"jahr": -200, "ereignis_de": "Verladeplatz und Zollstelle an der Dornebruecke; die Alte Zollstrasse ist der aelteste Weg der Stadt.", "ereignis_en": "Loading point and customs post at the Dorne bridge; Alte Zollstrasse is the town's oldest road."},
+      {"jahr": -150, "ereignis_de": "Das Waggonwerk entsteht. Walbek wird als Arbeitersiedlung aus dem Boden gestampft, in geraden Reihen, mit Hinterhoefen.", "ereignis_en": "The railway-carriage works is built. Walbek is thrown up as a workers' settlement in straight rows with back yards."},
+      {"jahr": -95, "ereignis_de": "Das Hafenbecken wird ausgehoben, dazu ein Walzwerk. Walbek riecht ab jetzt nach Oel und Fluss.", "ereignis_en": "The dock basin is dug out, with a rolling mill beside it. From then on Walbek smells of oil and river."},
+      {"jahr": -52, "ereignis_de": "Walter Dornegg eroeffnet an der Walbeker Strasse 12 einen Fuhr- und Reparaturbetrieb; der Handel mit gebrauchten Wagen kommt dazu, weil die Kunden ihre alten dalassen.", "ereignis_en": "Walter Dornegg opens a haulage and repair shop at Walbeker Strasse 12; used-car trading follows because customers leave their old cars behind."},
+      {"jahr": -30, "ereignis_de": "Das Waggonwerk schrumpft, Behoerden und Verwaltung ziehen in die Innenstadt. Seegrund wird vom Ausflugsziel zum Villenvorort.", "ereignis_en": "The works shrinks, public authorities move into the centre. Seegrund turns from a day-trip spot into a villa suburb."},
+      {"jahr": -12, "ereignis_de": "Vorlander baut ein Werk bei Lindhafen. Grauthal wird Pendlerstadt; Leasingrueckleufer in Dreijahreswellen pruegen den Markt.", "ereignis_en": "Vorlander builds a plant near Lindhafen. Grauthal becomes a commuter town; lease returns in three-year waves shape the market."},
+      {"jahr": -4, "ereignis_de": "Die Umweltzone in Grauthal-Mitte wird beschlossen. Diesel verliert in der Innenstadt, im Umland nicht.", "ereignis_en": "The low-emission zone in Grauthal centre is decided. Diesel loses value in the centre, but not in the countryside."},
+      {"jahr": -2, "ereignis_de": "Nordkranz Automobile kauft drei kleine Hoefe in Grauthal und macht zwei davon zu Abholstationen.", "ereignis_en": "Nordkranz Automobile buys three small lots in Grauthal and turns two of them into pick-up stations."},
+      {"jahr": -1, "ereignis_de": "Walter Dornegg stirbt im Dezember. Greta haelt den Hof neun Monate mit Muehe offen.", "ereignis_en": "Walter Dornegg dies in December. Greta keeps the lot open for nine months with difficulty."},
+      {"jahr": 1, "ereignis_de": "Am 1. Oktober uebernimmt die Spielfigur den Hof.", "ereignis_en": "On 1 October the player character takes over the lot."}
+    ],
+    "wirtschaft": {
+      "arbeitgeber_de": ["Waggonwerk Grauthal (noch rund 1400 Stellen)", "Stadt- und Kreisverwaltung", "Kreisklinik und Pflegedienste", "Bau und Handwerk", "Speditionen am Hafenbecken", "Fachhochschule", "Pendler zum Vorlander-Werk Lindhafen"],
+      "arbeitgeber_en": ["Grauthal carriage works (about 1,400 jobs left)", "Town and district administration", "District hospital and care services", "Construction and trades", "Haulage firms at the dock basin", "University of applied sciences", "Commuters to the Vorlander plant in Lindhafen"],
+      "lage_de": "Kein Aufschwung, kein Absturz: Loehne mittelmaessig, Mieten moderat, Arbeitslosigkeit leicht ueber dem Durchschnitt, zwei Milieus mit Geld (Mitte, Seegrund) und zwei ohne (Walbek, Oberdorne).",
+      "lage_en": "No boom, no bust: average wages, moderate rents, slightly above-average unemployment, two districts with money (centre, Seegrund) and two without (Walbek, Oberdorne)."
+    },
+    "warum_autohandel_lohnt": [
+      {"grund_de": "Pendlerstadt ohne Bahn ins Umland: hohe Fahrzeugdichte, viele Zweitwagen, kurze Haltedauer.", "grund_en": "Commuter town with no rail link to the countryside: many cars per household, many second cars, short holding periods.", "wirkung": "Grundnachfrage ueber alle Segmente"},
+      {"grund_de": "Leasingrueckleufer vom Vorlander-Werk und Flotten der Behoerden liefern gleichmaessig junge Gebrauchte.", "grund_en": "Lease returns from the Vorlander plant and public-authority fleets supply young used cars steadily.", "wirkung": "verlaesslicher Einkauf, enge Margen"},
+      {"grund_de": "Vier Milieus auf zwanzig Kilometern: jede Region will etwas anderes.", "grund_en": "Four milieus within twenty kilometres: each region wants something different.", "wirkung": "Spezialisierung wird eine echte Entscheidung"},
+      {"grund_de": "Die Umweltzone verzerrt die Preise: derselbe Diesel ist in Mitte billig und in Oberdorne teuer.", "grund_en": "The low-emission zone distorts prices: the same diesel is cheap in the centre and dear in Oberdorne.", "wirkung": "lernbare Arbitrage statt Zufallsgewinn"},
+      {"grund_de": "Die Auktionshalle steht zwei Fahrstunden weg in Lindhafen: Transport kostet Zeit und Geld.", "grund_en": "The auction hall is two hours away in Lindhafen: transport costs time and money.", "wirkung": "Einkauf ist eine Rechnung, kein Knopf"},
+      {"grund_de": "Im Umland ein Klassikerkreis, der Vertrauen hoeher bewertet als Kapital.", "grund_en": "In the countryside a classic-car circle that values trust more than capital.", "wirkung": "Nische, die ohne Geld, aber nicht ohne Ruf zugaenglich ist"}
+    ]
+  },
+
+  "gebiete": [
+    {
+      "id": "grauthaler_becken",
+      "name_de": "Grauthaler Becken",
+      "name_en": "Grauthal basin",
+      "art": "umland",
+      "charakter_de": "Doerfer, Hoefe, Pendlerverkehr, lange Wege, schlechte Busverbindungen.",
+      "charakter_en": "Villages, farms, commuter traffic, long distances, poor bus services.",
+      "gehoert_zu": "grauthal"
+    },
+    {
+      "id": "lindhafen",
+      "name_de": "Lindhafen",
+      "name_en": "Lindhafen",
+      "art": "nachbarstadt",
+      "charakter_de": "Grossstadt zwei Fahrstunden nordwestlich: Auktionshalle, Messehalle, Vorlander-Werk und der Sitz von Nordkranz.",
+      "charakter_en": "City two hours' drive to the north-west: auction hall, trade-fair hall, Vorlander plant and the seat of Nordkranz.",
+      "gehoert_zu": null,
+      "kennzeichen": "LH",
+      "fahrzeit_stunden": 2.0
+    }
+  ],
+
+  "regionen": [
+    {
+      "id": "grauthal_mitte",
+      "name_de": "Grauthal-Mitte",
+      "name_en": "Grauthal centre",
+      "charakter_de": "Innenstadt mit Amtsplatz, Fussgaengerzone, Umweltzone und teuren Flaechen. Wer hier kauft, kauft mit dem Kopf und nach Vergleich.",
+      "charakter_en": "Town centre with the administrative square, pedestrian zone, low-emission zone and expensive sites. People here buy with their heads, after comparing.",
+      "einwohner": 54000,
+      "kaufkraft_index": 1.2,
+      "flaechenkosten_index": 1.45,
+      "kundenstrom_index": 1.3,
+      "preisfaktor_platzhalter": 1.06,
+      "saison_amplitude": "mittel",
+      "nachfrageprofil": {
+        "kleinstwagen": 1.1,
+        "kleinwagen": 1.05,
+        "kompaktklasse": 1.2,
+        "mittelklasse": 1.1,
+        "obere_mittelklasse": 1.25,
+        "oberklasse": 1.3,
+        "suv_gelaendewagen": 0.95,
+        "transporter": 0.7,
+        "cabrio_roadster": 1.0,
+        "sportwagen_coupe": 1.05
+      },
+      "besonderheiten_de": ["Umweltzone: Diesel schwer verkaeuflich, Elektro und Hybrid bevorzugt", "Hoechste Stellplatzmiete der Stadt", "Kunden erwarten Probefahrt und Vergleichspreis auf Papier"],
+      "besonderheiten_en": ["Low-emission zone: diesel hard to sell, electric and hybrid preferred", "Highest parking-space rent in town", "Customers expect a test drive and a written price comparison"],
+      "schwer_verkaeuflich": ["transporter", "suv_gelaendewagen"],
+      "verhandlungsstil_de": "Sachlich, gut informiert, mit ausgedruckten Vergleichsangeboten. Zugeständnisse wirken besser als Nachlass.",
+      "verhandlungsstil_en": "Matter-of-fact, well informed, with printed comparison offers. Concessions work better than discounts."
+    },
+    {
+      "id": "walbek",
+      "name_de": "Walbek",
+      "name_en": "Walbek",
+      "charakter_de": "Arbeiter- und Gewerbeviertel am Hafenbecken: gerade Strassenreihen, Werkstaetten, Imbiss, Durchgangsverkehr. Hier steht der eigene Hof.",
+      "charakter_en": "Working-class and light-industry district at the dock basin: straight rows of streets, workshops, a snack stand, through traffic. The player's own lot stands here.",
+      "einwohner": 47000,
+      "kaufkraft_index": 0.85,
+      "flaechenkosten_index": 0.8,
+      "kundenstrom_index": 1.05,
+      "preisfaktor_platzhalter": 0.96,
+      "saison_amplitude": "niedrig",
+      "nachfrageprofil": {
+        "kleinstwagen": 1.15,
+        "kleinwagen": 1.3,
+        "kompaktklasse": 1.2,
+        "mittelklasse": 0.95,
+        "obere_mittelklasse": 0.7,
+        "oberklasse": 0.6,
+        "suv_gelaendewagen": 0.85,
+        "transporter": 1.35,
+        "cabrio_roadster": 0.7,
+        "sportwagen_coupe": 0.75
+      },
+      "besonderheiten_de": ["Knappe Budgets, harte Verhandlungen, oft Barzahlung", "Empfehlung von Nachbar zu Nachbar wirkt stark", "Nordkranz-Filiale 300 Meter entfernt"],
+      "besonderheiten_en": ["Tight budgets, hard bargaining, often cash payment", "Neighbour-to-neighbour recommendations carry a lot of weight", "Nordkranz branch 300 metres away"],
+      "schwer_verkaeuflich": ["oberklasse", "sportwagen_coupe", "cabrio_roadster"],
+      "verhandlungsstil_de": "Direkt, misstrauisch gegenueber Hochglanz, fragt nach dem Preis und dann nach dem Haken.",
+      "verhandlungsstil_en": "Direct, suspicious of polish, asks the price first and then what the catch is."
+    },
+    {
+      "id": "seegrund",
+      "name_de": "Seegrund",
+      "name_en": "Seegrund",
+      "charakter_de": "Villenvorort am Grauthaler See: Hecken, Einfahrten mit Rasengittersteinen, Zweit- und Saisonwagen hinter dem Tor.",
+      "charakter_en": "Villa suburb on Lake Grauthal: hedges, driveways with grass pavers, second and seasonal cars behind the gate.",
+      "einwohner": 21000,
+      "kaufkraft_index": 1.35,
+      "flaechenkosten_index": 1.15,
+      "kundenstrom_index": 0.8,
+      "preisfaktor_platzhalter": 1.08,
+      "saison_amplitude": "hoch",
+      "nachfrageprofil": {
+        "kleinstwagen": 0.8,
+        "kleinwagen": 0.85,
+        "kompaktklasse": 0.95,
+        "mittelklasse": 1.05,
+        "obere_mittelklasse": 1.2,
+        "oberklasse": 1.35,
+        "suv_gelaendewagen": 1.25,
+        "transporter": 0.65,
+        "cabrio_roadster": 1.4,
+        "sportwagen_coupe": 1.3
+      },
+      "besonderheiten_de": ["Starke Saisonwirkung bei Cabrio und Sportwagen", "Kunden erwarten Vorfuehrfahrzeug, Lieferung und Rueckholung", "Wenig Laufkundschaft, dafuer hohe Einzelbetraege"],
+      "besonderheiten_en": ["Strong seasonal effect on convertibles and sports cars", "Customers expect a demonstrator, delivery and collection", "Little passing trade, but high individual amounts"],
+      "schwer_verkaeuflich": ["kleinstwagen", "transporter"],
+      "verhandlungsstil_de": "Hoeflich, langsam, unverbindlich. Wer draengt, verliert. Wer liefert, gewinnt.",
+      "verhandlungsstil_en": "Polite, slow, non-committal. Push and you lose; deliver and you win."
+    },
+    {
+      "id": "oberdorne",
+      "name_de": "Oberdorne",
+      "name_en": "Oberdorne",
+      "charakter_de": "Laendlicher Norden im Grauthaler Becken: Hoefe, Vereinsheime, Muehlenfeld, Klassikerhalle, lange Anfahrten.",
+      "charakter_en": "Rural north within the Grauthal basin: farms, club houses, Muehlenfeld, the classic-car hall, long journeys.",
+      "einwohner": 34000,
+      "kaufkraft_index": 0.95,
+      "flaechenkosten_index": 0.55,
+      "kundenstrom_index": 0.7,
+      "preisfaktor_platzhalter": 0.98,
+      "saison_amplitude": "mittel",
+      "nachfrageprofil": {
+        "kleinstwagen": 1.05,
+        "kleinwagen": 1.15,
+        "kompaktklasse": 1.0,
+        "mittelklasse": 0.95,
+        "obere_mittelklasse": 0.8,
+        "oberklasse": 0.7,
+        "suv_gelaendewagen": 1.35,
+        "transporter": 1.25,
+        "cabrio_roadster": 0.8,
+        "sportwagen_coupe": 0.75
+      },
+      "besonderheiten_de": ["Allradnachfrage steigt mit dem ersten Schnee", "Diesel bleibt gefragt, weil keine Umweltzone gilt", "Der Klassikerkreis oeffnet Fundlisten gegen Zuverlaessigkeit, nicht gegen Geld"],
+      "besonderheiten_en": ["Demand for all-wheel drive rises with the first snow", "Diesel stays in demand because no low-emission zone applies", "The classic-car circle opens its find lists for reliability, not for money"],
+      "schwer_verkaeuflich": ["oberklasse", "sportwagen_coupe"],
+      "verhandlungsstil_de": "Umstaendlich, mit Umwegen, mit Verwandtschaft im Hintergrund. Der Ruf kommt vor dem Preis.",
+      "verhandlungsstil_en": "Roundabout, with detours and relatives in the background. Reputation comes before price."
+    }
+  ],
+
+  "strassen": [
+    {"id": "walbeker_strasse", "name_de": "Walbeker Strasse", "name_en": "Walbeker Strasse", "region": "walbek", "charakter_de": "Hauptachse des Viertels: Hof Nummer 12, Nordkranz-Filiale Nummer 40, dazwischen Imbiss, Reifendienst, Kiosk.", "charakter_en": "The district's main axis: the lot at number 12, the Nordkranz branch at number 40, with a snack stand, tyre shop and kiosk in between."},
+    {"id": "hafenbeckenweg", "name_de": "Hafenbeckenweg", "name_en": "Hafenbeckenweg", "region": "walbek", "charakter_de": "Kopfsteinpflaster zum Wasser, Spedition, Containerstapel, Moewen auf den Laternen.", "charakter_en": "Cobbles down to the water, a haulage yard, stacked containers, gulls on the lamp posts."},
+    {"id": "giesserstrasse", "name_de": "Giesserstrasse", "name_en": "Giesserstrasse", "region": "walbek", "charakter_de": "Werkstattstrasse: Kessel gegenueber, Lackiererei zwei Tore weiter, immer ein Auto mit offener Haube am Bordstein.", "charakter_en": "Workshop street: Kessel opposite, the paint shop two gates along, always a car with its bonnet up at the kerb."},
+    {"id": "waggonwerkring", "name_de": "Waggonwerkring", "name_en": "Waggonwerkring", "region": "walbek", "charakter_de": "Werksring mit Schichtwechsel um 6, 14 und 22 Uhr; dreimal am Tag ist die Strasse voll und der Hof leer.", "charakter_en": "Ring road around the works with shift changes at 6, 2 and 10; three times a day the street is full and the lot is empty."},
+    {"id": "alte_zollstrasse", "name_de": "Alte Zollstrasse", "name_en": "Alte Zollstrasse", "region": "grauthal_mitte", "charakter_de": "Aelteste Strasse der Stadt, schmal, Kopfsteinpflaster, Lieferverbot ab zehn Uhr.", "charakter_en": "The town's oldest street: narrow, cobbled, deliveries banned after ten."},
+    {"id": "amtsplatz", "name_de": "Amtsplatz", "name_en": "Amtsplatz", "region": "grauthal_mitte", "charakter_de": "Zulassungsstelle, Ordnungsamt, zwei Baeume, eine Wartenummernanzeige, die nie stimmt.", "charakter_en": "Registration office, public-order office, two trees and a queue display that is never right."},
+    {"id": "dornebruecke", "name_de": "Dornebruecke", "name_en": "Dornebruecke", "region": "grauthal_mitte", "charakter_de": "Stahlbruecke mit Gitterrost; im April der Flohmarkt, sonst Stau in beide Richtungen.", "charakter_en": "Steel bridge with a grated deck; the flea market in April, otherwise jams in both directions."},
+    {"id": "kranichgasse", "name_de": "Kranichgasse", "name_en": "Kranichgasse", "region": "grauthal_mitte", "charakter_de": "Gasse hinter dem Markt: Cafe Dorneblick, Redaktion im zweiten Stock, Fahrradstaender voll.", "charakter_en": "Lane behind the market: Cafe Dorneblick, the newspaper office on the second floor, the bike racks full."},
+    {"id": "hochschulweg", "name_de": "Hochschulweg", "name_en": "Hochschulweg", "region": "grauthal_mitte", "charakter_de": "Fachhochschule, Mensa, der Markt fuer erste eigene Autos unter 3000 Euro.", "charakter_en": "The university of applied sciences, canteen, and the market for first cars under 3,000 euros."},
+    {"id": "seeweg", "name_de": "Seeweg", "name_en": "Seeweg", "region": "seegrund", "charakter_de": "Uferstrasse mit Hecken und Doppelgaragen; im Mai stehen die Cabrios wieder draussen.", "charakter_en": "Lakeside road with hedges and double garages; in May the convertibles are back outside."},
+    {"id": "seegrunder_ufer", "name_de": "Seegrunder Ufer", "name_en": "Seegrunder Ufer", "region": "seegrund", "charakter_de": "Promenade, Bootsverleih, Festplatz fuer das Seefest, Parkverbot bei Veranstaltungen.", "charakter_en": "Promenade, boat rental, the festival ground for the lake festival, no parking during events."},
+    {"id": "oberdorner_landstrasse", "name_de": "Oberdorner Landstrasse", "name_en": "Oberdorner Landstrasse", "region": "oberdorne", "charakter_de": "Zwanzig Kilometer gerade, Alleebaeume, Traktoren, im November Nebel bis Mittag.", "charakter_en": "Twenty kilometres dead straight, avenue trees, tractors, and in November fog until noon."},
+    {"id": "muehlenfeld", "name_de": "Muehlenfeld", "name_en": "Muehlenfeld", "region": "oberdorne", "charakter_de": "Feldweg zu drei Hoefen und einer Scheune, in der etwas unter einer Plane steht.", "charakter_en": "Farm track to three farmsteads and a barn with something under a tarpaulin."},
+    {"id": "nordkranzring", "name_de": "Nordkranzring", "name_en": "Nordkranzring", "region": "lindhafen", "charakter_de": "Noerdlicher Ring um Lindhafen; hier stand der erste Platz der Kette, daher ihr Name.", "charakter_en": "The northern ring road around Lindhafen; the chain's first lot stood here, which is where its name comes from."}
+  ],
+
+  "orte": [
+    {"id": "hof_dornegg", "name_de": "Hof des Autohauses Dornegg", "name_en": "Autohaus Dornegg yard", "region": "walbek", "strasse": "walbeker_strasse", "atmosphaere_de": "Sieben Stellplaetze auf geflicktem Asphalt, eine Fahne ohne Wind, auf dem Boden der Umriss eines Autos, das lange nicht bewegt wurde.", "atmosphaere_en": "Seven spaces on patched asphalt, a flag with no wind, and on the ground the outline of a car that has not moved in a long time."},
+    {"id": "schauraum_dornegg", "name_de": "Schauraum", "name_en": "Showroom", "region": "walbek", "strasse": "walbeker_strasse", "atmosphaere_de": "Zwei Fahrzeuge im Trockenen, Platz fuer sechs; ein Heizluefter, eine Urkunde von vor zwanzig Jahren, der Boden glaenzt nur in der Mitte.", "atmosphaere_en": "Two cars under cover, room for six; a fan heater, a certificate from twenty years ago, and a floor that shines only in the middle."},
+    {"id": "werkstatt_dornegg", "name_de": "Eigene Werkstatt", "name_en": "Own workshop", "region": "walbek", "strasse": "giesserstrasse", "atmosphaere_de": "Eine Hebebuehne, ein Radio, das immer laeuft, Werkzeug in der Ordnung eines anderen Menschen.", "atmosphaere_en": "One lift, a radio that is always on, and tools arranged in someone else's order."},
+    {"id": "teilelager_dornegg", "name_de": "Teilelager", "name_en": "Parts store", "region": "walbek", "strasse": "giesserstrasse", "atmosphaere_de": "Regale bis unter die Decke, vier Winterradsaetze ohne Zettel, ein Karton mit der Aufschrift 'Kombi, nicht wegwerfen'.", "atmosphaere_en": "Shelves to the ceiling, four sets of winter wheels with no labels, and a box marked 'estate car, do not throw away'."},
+    {"id": "buero_dornegg", "name_de": "Buero", "name_en": "Office", "region": "walbek", "strasse": "walbeker_strasse", "atmosphaere_de": "Aktenschraenke mit Jahreszahlen, ein Stuhl, der knarzt, an der Wand die Chronik und ein leerer Haken fuer die Rekordtafel.", "atmosphaere_en": "Filing cabinets labelled by year, a chair that creaks, the chronicle on the wall and an empty hook for the records board."},
+    {"id": "wohnung_ueber_dem_hof", "name_de": "Wohnung ueber dem Hof", "name_en": "Flat above the yard", "region": "walbek", "strasse": "walbeker_strasse", "atmosphaere_de": "Zwei Zimmer, Kuechentisch am Fenster, von dort sieht man jeden Kunden und jedes Auto von Nordkranz.", "atmosphaere_en": "Two rooms, a kitchen table at the window, and from there you see every customer and every Nordkranz car."},
+    {"id": "wohnung_seeweg", "name_de": "Wohnung am Seeweg", "name_en": "Flat on Seeweg", "region": "seegrund", "strasse": "seeweg", "atmosphaere_de": "Hell, leise, teuer; morgens zwanzig Minuten Fahrt und abends das Gefuehl, wirklich nach Hause zu kommen.", "atmosphaere_en": "Bright, quiet, expensive; a twenty-minute drive in the morning and the feeling of really coming home at night."},
+    {"id": "werkstatt_kessel", "name_de": "Werkstatt Kessel", "name_en": "Kessel's workshop", "region": "walbek", "strasse": "giesserstrasse", "atmosphaere_de": "Kalter Kaffee, warmer Motor, ein Hund, der nie aufsteht, und ein Meister, der zuhoert, bevor er hinsieht.", "atmosphaere_en": "Cold coffee, a warm engine, a dog that never gets up, and a master mechanic who listens before he looks."},
+    {"id": "pruefstelle_grauthal", "name_de": "Pruefstelle Grauthal", "name_en": "Grauthal test centre", "region": "grauthal_mitte", "strasse": "alte_zollstrasse", "atmosphaere_de": "Weisse Halle, Grubenlicht, Klemmbretter; hier wird nichts diskutiert, hier wird gemessen.", "atmosphaere_en": "A white hall, pit lighting, clipboards; nothing is argued here, things are measured."},
+    {"id": "zulassungsstelle", "name_de": "Zulassungsstelle", "name_en": "Vehicle registration office", "region": "grauthal_mitte", "strasse": "amtsplatz", "atmosphaere_de": "Wartenummern, Stempel, freundliche Langsamkeit; wer seine Mappe sortiert hat, ist in zehn Minuten draussen.", "atmosphaere_en": "Queue numbers, rubber stamps, friendly slowness; with your folder in order you are out in ten minutes."},
+    {"id": "auktionshalle_lindhafen", "name_de": "Auktionshalle Lindhafen", "name_en": "Lindhafen auction hall", "region": "lindhafen", "strasse": "nordkranzring", "atmosphaere_de": "Hallenhall, Nummern an Windschutzscheiben, der Auktionator spricht schneller, als man rechnen kann.", "atmosphaere_en": "Echoing hall, numbers on windscreens, and an auctioneer who talks faster than you can calculate."},
+    {"id": "regionalbank_grauthal", "name_de": "Regionalbank Grauthal", "name_en": "Grauthal regional bank", "region": "grauthal_mitte", "strasse": "amtsplatz", "atmosphaere_de": "Teppich, Glastuer, zwei Stuehle und ein Bildschirm, den man als Kunde nicht sehen kann.", "atmosphaere_en": "Carpet, a glass door, two chairs and a screen the customer cannot see."},
+    {"id": "nordkranz_filiale_walbek", "name_de": "Nordkranz-Filiale Walbek", "name_en": "Nordkranz Walbek branch", "region": "walbek", "strasse": "walbeker_strasse", "atmosphaere_de": "Vierzig Fahrzeuge in Reihe, alle gleich weit vom Bordstein, Fahnen im Gleichtakt, Musik aus Lautsprechern im Carport.", "atmosphaere_en": "Forty cars in a row, all the same distance from the kerb, flags in step, music from speakers under the carport."},
+    {"id": "klassikerhalle_oberdorne", "name_de": "Klassikerhalle Oberdorne", "name_en": "Oberdorne classic-car hall", "region": "oberdorne", "strasse": "muehlenfeld", "atmosphaere_de": "Scheunenhalle mit Oelflecken als Landkarte, Kuchen auf einer Tapeziertischplatte, elf Maenner und zwei Frauen, die alles wissen.", "atmosphaere_en": "A barn hall with oil stains for a map, cake on a pasting table, eleven men and two women who know everything."},
+    {"id": "speditionshof_walbek", "name_de": "Speditionshof am Hafenbecken", "name_en": "Haulage yard at the dock basin", "region": "walbek", "strasse": "hafenbeckenweg", "atmosphaere_de": "Diesel, Kaffee aus dem Automaten, Fahrer, die lachen, und ein Tor, das um 22 Uhr zugeht.", "atmosphaere_en": "Diesel, vending-machine coffee, drivers laughing, and a gate that closes at ten."},
+    {"id": "cafe_dorneblick", "name_de": "Cafe Dorneblick", "name_en": "Cafe Dorneblick", "region": "grauthal_mitte", "strasse": "kranichgasse", "atmosphaere_de": "Vier Tische drinnen, zwei draussen, Blick auf die Bruecke; hier redet man ueber Dinge, die nicht in Akten stehen.", "atmosphaere_en": "Four tables inside, two outside, a view of the bridge; here people talk about things that are not in any file."},
+    {"id": "bauhof_renk", "name_de": "Bauhof Renk", "name_en": "Renk builders' yard", "region": "oberdorne", "strasse": "oberdorner_landstrasse", "atmosphaere_de": "Kies, Container, acht Transporter in Reihe, ein Buero aus Fertigteilen und eine Frau mit Klemmbrett und Termin.", "atmosphaere_en": "Gravel, containers, eight vans in a row, a prefabricated office and a woman with a clipboard and a deadline."},
+    {"id": "redaktion_anzeiger", "name_de": "Redaktion Grauthaler Anzeiger", "name_en": "Grauthaler Anzeiger newsroom", "region": "grauthal_mitte", "strasse": "kranichgasse", "atmosphaere_de": "Zweiter Stock, drei Schreibtische, Stapel alter Ausgaben, an der Wand eine Karte der Stadt mit Nadeln.", "atmosphaere_en": "Second floor, three desks, piles of back issues, and a pinned map of the town on the wall."},
+    {"id": "zweigbetrieb_seegrund", "name_de": "Zweigbetrieb Seegrund", "name_en": "Seegrund branch", "region": "seegrund", "strasse": "seegrunder_ufer", "atmosphaere_de": "Spaeterer zweiter Hof: gepflasterte Einfahrt, zwoelf Plaetze, Hecke statt Zaun und ein Mietvertrag, der jeden Monat weh tut.", "atmosphaere_en": "A later second site: paved entrance, twelve spaces, a hedge instead of a fence and a lease that hurts every month."},
+    {"id": "teilehof_oberdorne", "name_de": "Teilehof Oberdorne", "name_en": "Oberdorne parts yard", "region": "oberdorne", "strasse": "muehlenfeld", "atmosphaere_de": "Zwei Hektar Gebrauchtteile nach Baujahr sortiert, ein Schaeferhund, ein Kassenbuch aus Papier.", "atmosphaere_en": "Two hectares of used parts sorted by year, one German shepherd and a paper cash book."},
+    {"id": "lackiererei_fenn", "name_de": "Lackiererei Fenn", "name_en": "Fenn paint shop", "region": "walbek", "strasse": "giesserstrasse", "atmosphaere_de": "Absauganlage, Farbmusterwand, Terminkalender voll bis uebernaechste Woche, Preise an der Tafel mit Kreide.", "atmosphaere_en": "Extraction plant, a wall of colour samples, a diary full for the next fortnight, prices chalked on a board."},
+    {"id": "imbiss_hebebock", "name_de": "Imbiss Hebebock", "name_en": "Hebebock snack stand", "region": "walbek", "strasse": "walbeker_strasse", "atmosphaere_de": "Stehtische, ein Fernseher ohne Ton, zwei Mechaniker und ein Kunde, der sich noch nicht entschieden hat.", "atmosphaere_en": "Standing tables, a television with the sound off, two mechanics and a customer who has not made up his mind."},
+    {"id": "waggonwerk_grauthal", "name_de": "Waggonwerk Grauthal", "name_en": "Grauthal carriage works", "region": "walbek", "strasse": "waggonwerkring", "atmosphaere_de": "Backstein, Krane, Sirene zum Schichtwechsel; die halbe Kundschaft des Viertels kommt hier heraus.", "atmosphaere_en": "Brick, cranes, a siren at shift change; half the district's customers come out of here."},
+    {"id": "messehalle_lindhafen", "name_de": "Messehalle Lindhafen", "name_en": "Lindhafen trade-fair hall", "region": "lindhafen", "strasse": "nordkranzring", "atmosphaere_de": "Teppichboden ueber Beton, Stehempfaenge, Namensschilder, einmal im Jahr die ganze Branche an einem Ort.", "atmosphaere_en": "Carpet over concrete, standing receptions, name badges, and once a year the whole trade in one place."},
+    {"id": "fachhochschule_grauthal", "name_de": "Fachhochschule Grauthal", "name_en": "Grauthal university of applied sciences", "region": "grauthal_mitte", "strasse": "hochschulweg", "atmosphaere_de": "Fahrradstaender, Aushangbrett mit Zetteln, der Markt fuer das erste eigene Auto und die erste eigene Enttaeuschung.", "atmosphaere_en": "Bike racks, a notice board full of slips, the market for a first car and a first disappointment."}
+  ],
+
+  "figuren": [
+    {
+      "id": "greta_dornegg",
+      "name": "Greta Dornegg",
+      "rolle_de": "Grossmutter, wohnt ueber dem Hof",
+      "rolle_en": "Grandmother, lives above the yard",
+      "bereich": "privat",
+      "alter": 74,
+      "heimat": "walbek",
+      "ort": "wohnung_ueber_dem_hof",
+      "sprechweise_de": "Kurze Saetze, Fragen statt Ratschlaege, Namen von Leuten statt Zahlen.",
+      "sprechweise_en": "Short sentences, questions instead of advice, people's names instead of figures.",
+      "will_de": "Dass der Hof nicht an Nordkranz geht und dass das Enkelkind nicht wird wie Walter.",
+      "verbirgt_de": "Dass sie von der Sache Teichmann wusste und geschwiegen hat.",
+      "verhaeltnis_zum_spieler_de": "Rueckhalt und Gewissen in einer Person.",
+      "entwicklung": ["Stufe 1: erzaehlt die Chronik des Hofs", "Stufe 2: gibt den Brief heraus", "Stufe 3: sagt die Wahrheit ueber Walter"],
+      "quests": ["kap1_der_hof", "kap2_die_luecke", "kap6_abrechnung"],
+      "privatleben": ["strang_familie"]
+    },
+    {
+      "id": "walter_dornegg",
+      "name": "Walter Dornegg",
+      "rolle_de": "Grossvater und Gruender, verstorben",
+      "rolle_en": "Grandfather and founder, deceased",
+      "bereich": "beides",
+      "alter": 79,
+      "heimat": "walbek",
+      "ort": "buero_dornegg",
+      "sprechweise_de": "Nur in Briefen, Randnotizen und Rechnungsrueckseiten: knapp, selbstsicher, manchmal zu selbstsicher.",
+      "sprechweise_en": "Only in letters, marginal notes and the backs of invoices: terse, self-assured, sometimes too self-assured.",
+      "will_de": "Wollte den Hof halten, ohne jemanden um Hilfe zu bitten.",
+      "verbirgt_de": "Vier Fahrzeuge mit unklarer Herkunft, eine nie bezahlte Rechnung, eine Unterschrift, die nicht seine war.",
+      "verhaeltnis_zum_spieler_de": "Vorbild am ersten Tag, Fall am zwanzigsten, Mensch am Ende.",
+      "entwicklung": ["Stufe 1: der Grossvater als Held", "Stufe 2: der Grossvater als Schlamper", "Stufe 3: der Grossvater als muede gewordener Mann"],
+      "quests": ["kap2_die_luecke", "kap6_abrechnung"],
+      "privatleben": ["strang_familie"]
+    },
+    {
+      "id": "lena_dornegg",
+      "name": "Lena Dornegg",
+      "rolle_de": "Schwester, Steuerberaterin in Lindhafen",
+      "rolle_en": "Sister, tax adviser in Lindhafen",
+      "bereich": "beides",
+      "alter": 38,
+      "heimat": "lindhafen",
+      "ort": "buero_dornegg",
+      "sprechweise_de": "Vollstaendige Saetze, Zahlen zuerst, Pausen an den unangenehmen Stellen.",
+      "sprechweise_en": "Complete sentences, figures first, pauses at the uncomfortable points.",
+      "will_de": "Dass niemand noch einmal fuer eine Familienidee haftet.",
+      "verbirgt_de": "Dass sie den Hof heimlich bewundert und das fuer eine Schwaeche haelt.",
+      "verhaeltnis_zum_spieler_de": "Kostenlose, unbestechliche Pruefung und der schaerfste Streit am Kuechentisch.",
+      "entwicklung": ["Stufe 1: prueft die Buecher", "Stufe 2: richtet die Buchfuehrung ein", "Stufe 3: wird stille Gesellschafterin oder zieht sich zurueck"],
+      "quests": ["kap1_der_hof", "kap5_das_angebot", "kap6_abrechnung"],
+      "privatleben": ["strang_familie"]
+    },
+    {
+      "id": "vera_halm",
+      "name": "Vera Halm",
+      "rolle_de": "Regionalleiterin Nordkranz Automobile",
+      "rolle_en": "Regional manager, Nordkranz Automobile",
+      "bereich": "geschaeft",
+      "alter": 46,
+      "heimat": "lindhafen",
+      "ort": "nordkranz_filiale_walbek",
+      "sprechweise_de": "Freundlich, vorbereitet, mit Zahlen aus dem Kopf; sagt nie etwas, das man gegen sie verwenden kann.",
+      "sprechweise_en": "Friendly, prepared, figures from memory; never says anything that can be used against her.",
+      "will_de": "Ihre Flaechenziele erreichen, ohne den Standort kaputtzumachen, den sie eines Tages leiten will.",
+      "verbirgt_de": "Dass sie selbst unter Vorgaben steht und ihr Bereich im zweiten Jahr auf der Streichliste steht.",
+      "verhaeltnis_zum_spieler_de": "Gegnerin mit Respekt: bietet, kauft auf, bietet Franchise, haelt Zusagen ein.",
+      "entwicklung": ["Stufe 1: Preisvergleich", "Stufe 2: Gegengebot", "Stufe 3: Kaufangebot", "Stufe 4: Partnerschaft oder offener Preiskampf"],
+      "quests": ["kap4_der_rivale", "kap5_das_angebot", "kap6_abrechnung"],
+      "privatleben": []
+    },
+    {
+      "id": "bruno_kessel",
+      "name": "Bruno Kessel",
+      "rolle_de": "Kfz-Meister der Werkstatt gegenueber",
+      "rolle_en": "Master mechanic of the workshop opposite",
+      "bereich": "beides",
+      "alter": 58,
+      "heimat": "walbek",
+      "ort": "werkstatt_kessel",
+      "sprechweise_de": "Erklaert in Bildern, nie in Fachwoertern; sagt 'hoer mal' und meint es wortwoertlich.",
+      "sprechweise_en": "Explains in images, never in jargon; says 'listen' and means it literally.",
+      "will_de": "Dass das Handwerk im Viertel nicht ausstirbt und dass ihm jemand zuhoert.",
+      "verbirgt_de": "Dass seine Werkstatt zwei Jahre vor dem Aus steht und er Walters letzte Rechnung nie gestellt hat.",
+      "verhaeltnis_zum_spieler_de": "Lehrer im Fach: nimmt Auftraege an und erklaert Maengel so, dass man sie danach selbst findet.",
+      "entwicklung": ["Stufe 1: nimmt Auftraege an", "Stufe 2: zeigt die Diagnose", "Stufe 3: gemeinsame Werkstatt oder Nachfolge"],
+      "quests": ["kap1_der_hof", "kap3_der_kunde", "kap6_abrechnung"],
+      "privatleben": ["strang_fach"]
+    },
+    {
+      "id": "ilka_marosch",
+      "name": "Ilka Marosch",
+      "rolle_de": "Freie Kfz-Sachverstaendige",
+      "rolle_en": "Independent vehicle assessor",
+      "bereich": "geschaeft",
+      "alter": 35,
+      "heimat": "grauthal_mitte",
+      "ort": "pruefstelle_grauthal",
+      "sprechweise_de": "Exakt, unhoeflich kurz bei Unsinn, ausfuehrlich bei echten Fragen; nennt immer die Messmethode.",
+      "sprechweise_en": "Precise, curtly impolite about nonsense, thorough about real questions; always names the measuring method.",
+      "will_de": "Gutachten, die vor Gericht halten, und Kunden, die sie nicht in Verlegenheit bringen.",
+      "verbirgt_de": "Dass sie selbst einmal ein Gutachten geschoenigt hat und seitdem keine Ausnahme mehr macht.",
+      "verhaeltnis_zum_spieler_de": "Teuerste stille Strafe des Spiels: wer wiederholt Maengel verschweigt, verliert ihren Namen.",
+      "entwicklung": ["Stufe 1: nimmt Auftraege an", "Stufe 2: bringt Fundstuecke mit", "Stufe 3: empfiehlt den Hof weiter oder kuendigt die Zusammenarbeit"],
+      "quests": ["kap2_die_luecke", "kap3_der_kunde"],
+      "privatleben": []
+    },
+    {
+      "id": "tarek_sonnberg",
+      "name": "Tarek Sonnberg",
+      "rolle_de": "Jugendfreund, Fernfahrer",
+      "rolle_en": "Childhood friend, long-distance driver",
+      "bereich": "privat",
+      "alter": 29,
+      "heimat": "walbek",
+      "ort": "speditionshof_walbek",
+      "sprechweise_de": "Schnell, warm, mit Abkuerzungen und Spitznamen; erzaehlt vom Weg, nicht vom Ziel.",
+      "sprechweise_en": "Quick, warm, full of abbreviations and nicknames; talks about the journey, not the destination.",
+      "will_de": "Abende mit Freunden, kein Auftragsverhaeltnis, irgendwann einen eigenen Wagen.",
+      "verbirgt_de": "Dass er die Fernstrecke nicht mehr lange faehrt und nicht weiss, was danach kommt.",
+      "verhaeltnis_zum_spieler_de": "Der einzige Mensch, der nichts vom Hof will. Wer ihn nur benutzt, verliert ihn.",
+      "entwicklung": ["Stufe 1: ein Abend im Imbiss", "Stufe 2: Kontakte und Transport ohne Rechnung", "Stufe 3: bleibt in Grauthal oder geht endgueltig"],
+      "quests": ["kap4_der_rivale"],
+      "privatleben": ["strang_freund"]
+    },
+    {
+      "id": "hanne_pries",
+      "name": "Hanne Pries",
+      "rolle_de": "Leiterin eines Pflegedienstes, Stammkundin",
+      "rolle_en": "Head of a care service, regular customer",
+      "bereich": "geschaeft",
+      "alter": 61,
+      "heimat": "walbek",
+      "ort": "cafe_dorneblick",
+      "sprechweise_de": "Hoeflich, hartnaeckig, rechnet laut vor; sagt 'das kann ich mir nicht leisten' und meint es.",
+      "sprechweise_en": "Polite, persistent, calculates out loud; says 'I can't afford that' and means it.",
+      "will_de": "Fahrzeuge, die morgens anspringen, zu Preisen, die ihr Dienstplan traegt.",
+      "verbirgt_de": "Dass ihr Dienst zwei Monate hinter den Zahlungen liegt.",
+      "verhaeltnis_zum_spieler_de": "Lehrfigur fuer den Wert von Stammkunden: zahlt nie viel, empfiehlt oft.",
+      "entwicklung": ["Stufe 1: billiges Fahrzeug", "Stufe 2: zuverlaessiges Fahrzeug", "Stufe 3: groesseres Fahrzeug und drei Empfehlungen"],
+      "quests": ["kette_pries_1", "kette_pries_2", "kette_pries_3"],
+      "privatleben": []
+    },
+    {
+      "id": "jonas_wiegand",
+      "name": "Jonas Wiegand",
+      "rolle_de": "Auszubildender, spaeter Aufbereiter",
+      "rolle_en": "Apprentice, later detailer",
+      "bereich": "geschaeft",
+      "alter": 23,
+      "heimat": "walbek",
+      "ort": "werkstatt_dornegg",
+      "sprechweise_de": "Zu viele Woerter, zu schnell, Begriffe halb richtig; wird genauer, je mehr man ihm erklaert.",
+      "sprechweise_en": "Too many words, too fast, terms half right; gets more precise the more you explain to him.",
+      "will_de": "Die Pruefung bestehen und einmal ein Auto ganz allein verkaufen.",
+      "verbirgt_de": "Dass er zweimal durchgefallen ist und ein Angebot von Nordkranz in der Tasche hat.",
+      "verhaeltnis_zum_spieler_de": "Erster Mitarbeiter: schnell, schlampig, lernfaehig; seine Entwicklung haengt sichtbar an der Arbeit, die man ihm gibt.",
+      "entwicklung": ["Stufe 1: Aufbereitung", "Stufe 2: Beifahrer im Verkaufsgespraech", "Stufe 3: eigener Verkauf oder Wechsel zu Nordkranz"],
+      "quests": ["kap3_der_kunde", "kap4_der_rivale"],
+      "privatleben": []
+    },
+    {
+      "id": "sibel_arlan",
+      "name": "Sibel Arlan",
+      "rolle_de": "Firmenkundenberaterin der Regionalbank Grauthal",
+      "rolle_en": "Business customer adviser, Grauthal regional bank",
+      "bereich": "geschaeft",
+      "alter": 41,
+      "heimat": "grauthal_mitte",
+      "ort": "regionalbank_grauthal",
+      "sprechweise_de": "Ruhig, gegliedert, in Wenn-dann-Saetzen; wiederholt Zusagen wortgleich, damit nichts missverstanden wird.",
+      "sprechweise_en": "Calm, structured, in if-then sentences; repeats commitments word for word so nothing is misunderstood.",
+      "will_de": "Einen Kunden, der ihre Warnungen liest, bevor er sie braucht.",
+      "verbirgt_de": "Dass auch Nordkranz bei ihr finanziert und sie deshalb beide Seiten kennt.",
+      "verhaeltnis_zum_spieler_de": "Entscheidet ueber Kredit, Rahmen und Fahrzeugbriefe; warnt frueh und genau einmal.",
+      "entwicklung": ["Stufe 1: Rahmen gegen Sicherheiten", "Stufe 2: Rahmen gegen Zahlen", "Stufe 3: Rahmen gegen Ruf"],
+      "quests": ["kap1_der_hof", "kap5_das_angebot"],
+      "privatleben": []
+    },
+    {
+      "id": "rolf_teichmann",
+      "name": "Rolf Teichmann",
+      "rolle_de": "Altkunde mit offener Beschwerde",
+      "rolle_en": "Long-standing customer with an unresolved complaint",
+      "bereich": "geschaeft",
+      "alter": 52,
+      "heimat": "walbek",
+      "ort": "hof_dornegg",
+      "sprechweise_de": "Laut am Anfang, leise am Ende; erzaehlt dieselbe Geschichte zum dritten Mal, weil ihr niemand zugehoert hat.",
+      "sprechweise_en": "Loud at first, quiet at the end; tells the same story for the third time because nobody has listened to it.",
+      "will_de": "Nicht Geld, sondern dass jemand zugibt, was damals passiert ist.",
+      "verbirgt_de": "Dass er den Wagen danach weitergefahren und weiterverkauft hat, ohne den Schaden zu nennen.",
+      "verhaeltnis_zum_spieler_de": "Die Altlast in Person: steht am zweiten Spieltag auf dem Hof und bestimmt, wie die Nachbarschaft redet.",
+      "entwicklung": ["Stufe 1: Beschwerde", "Stufe 2: Akteneinsicht", "Stufe 3: Einigung, Anzeige oder Schweigen"],
+      "quests": ["kap1_der_hof", "kap2_die_luecke", "kap6_abrechnung"],
+      "privatleben": []
+    },
+    {
+      "id": "mila_brehm",
+      "name": "Mila Brehm",
+      "rolle_de": "Sachbearbeiterin Zulassungs- und Ordnungsamt",
+      "rolle_en": "Case officer, registration and public-order office",
+      "bereich": "geschaeft",
+      "alter": 44,
+      "heimat": "grauthal_mitte",
+      "ort": "zulassungsstelle",
+      "sprechweise_de": "Amtlich und menschlich gleichzeitig: nennt die Vorschrift und sagt dann, wie man sie erfuellt.",
+      "sprechweise_en": "Official and human at the same time: states the rule, then says how to meet it.",
+      "will_de": "Vollstaendige Unterlagen und einen Feierabend ohne Nacharbeit.",
+      "verbirgt_de": "Dass sie Nordkranz zweimal gemeldet hat und nichts geschehen ist.",
+      "verhaeltnis_zum_spieler_de": "Freundlich, unbestechlich, langsam: wer ordentlich arbeitet, bekommt Termine; wer auffaellt, bekommt Pruefungen.",
+      "entwicklung": ["Stufe 1: Schalter", "Stufe 2: Terminzusage", "Stufe 3: Hinweis vor der Pruefung"],
+      "quests": ["kap2_die_luecke", "kap3_der_kunde"],
+      "privatleben": []
+    },
+    {
+      "id": "derya_kolbe",
+      "name": "Derya Kolbe",
+      "rolle_de": "Redakteurin des Grauthaler Anzeigers",
+      "rolle_en": "Editor at the Grauthaler Anzeiger",
+      "bereich": "geschaeft",
+      "alter": 33,
+      "heimat": "grauthal_mitte",
+      "ort": "redaktion_anzeiger",
+      "sprechweise_de": "Fragt zweimal dasselbe mit anderen Worten; notiert mit, auch wenn man bittet, es zu lassen.",
+      "sprechweise_en": "Asks the same thing twice in different words; takes notes even when asked not to.",
+      "will_de": "Eine Serie, die etwas aendert, und eine Quelle, die nicht luegt.",
+      "verbirgt_de": "Dass ihre Serie von der Anzeigenabteilung schon einmal gestoppt wurde.",
+      "verhaeltnis_zum_spieler_de": "Ein Bericht veraendert den Kundenstrom in beide Richtungen; sie prueft nach und laesst sich nicht kaufen.",
+      "entwicklung": ["Stufe 1: kurze Notiz", "Stufe 2: Portraet", "Stufe 3: Serie ueber den Markt, mit oder ohne den Hof darin"],
+      "quests": ["kap3_der_kunde", "kap4_der_rivale", "kap6_abrechnung"],
+      "privatleben": []
+    },
+    {
+      "id": "norbert_sahm",
+      "name": "Norbert Sahm",
+      "rolle_de": "Vorsitzender des Klassikerkreises Oberdorne",
+      "rolle_en": "Chairman of the Oberdorne classic-car circle",
+      "bereich": "beides",
+      "alter": 67,
+      "heimat": "oberdorne",
+      "ort": "klassikerhalle_oberdorne",
+      "sprechweise_de": "Lange Saetze mit Abzweigungen, immer mit einem Vorbesitzer im Nebensatz; nennt Fahrzeuge beim Vornamen ihrer Besitzer.",
+      "sprechweise_en": "Long sentences with detours, always a previous owner in a subordinate clause; names cars after their owners' first names.",
+      "will_de": "Dass die Fahrzeuge im Umland bleiben und nicht in Container verschwinden.",
+      "verbirgt_de": "Dass er selbst zwei Wagen stehen hat, die er nie wieder fahrbereit macht.",
+      "verhaeltnis_zum_spieler_de": "Oeffnet Fundlisten und Hinweise gegen Zuverlaessigkeit, nicht gegen Geld.",
+      "entwicklung": ["Stufe 1: Gast in der Halle", "Stufe 2: Fundhinweise", "Stufe 3: Vermittlung im Kreis und ein Platz auf dem Treffen"],
+      "quests": ["kap2_die_luecke", "kette_klassiker_1"],
+      "privatleben": ["strang_fach"]
+    },
+    {
+      "id": "paula_renk",
+      "name": "Paula Renk",
+      "rolle_de": "Fuhrparkleiterin eines Bauunternehmens",
+      "rolle_en": "Fleet manager of a construction company",
+      "bereich": "geschaeft",
+      "alter": 44,
+      "heimat": "oberdorne",
+      "ort": "bauhof_renk",
+      "sprechweise_de": "Terminsprache: Datum, Menge, Bedingung, Ende. Freundlich, aber nie laenger als noetig.",
+      "sprechweise_en": "Deadline language: date, quantity, condition, end. Friendly, but never longer than necessary.",
+      "will_de": "Vier gleiche Transporter zum gleichen Termin, und zwar jedes Jahr wieder.",
+      "verbirgt_de": "Dass ihre Zahlungsfristen nicht von ihr kommen und sie sich dafuer schaemt.",
+      "verhaeltnis_zum_spieler_de": "Lehrfigur fuer Flottengeschaeft: zahlt ordentlich, aber spaet, und bindet damit Kapital.",
+      "entwicklung": ["Stufe 1: Einzelkauf", "Stufe 2: Posten", "Stufe 3: Rahmenvertrag mit festen Terminen"],
+      "quests": ["flotte_renk_1", "flotte_renk_2"],
+      "privatleben": []
+    },
+    {
+      "id": "matthias_kuell",
+      "name": "Matthias Kuell",
+      "rolle_de": "Freier Einkaeufer und Auktionsvermittler",
+      "rolle_en": "Freelance buyer and auction agent",
+      "bereich": "geschaeft",
+      "alter": 49,
+      "heimat": "lindhafen",
+      "ort": "auktionshalle_lindhafen",
+      "sprechweise_de": "Branchenkurzsprache, Zahlen ohne Einheit, Komplimente als Verhandlungsmittel.",
+      "sprechweise_en": "Trade shorthand, numbers without units, compliments used as a bargaining tool.",
+      "will_de": "Kommission von beiden Seiten und keinen Streit mit beiden Seiten.",
+      "verbirgt_de": "Fuer wen er heute arbeitet.",
+      "verhaeltnis_zum_spieler_de": "Verschafft Zugang und Information, arbeitet aber auch fuer Nordkranz.",
+      "entwicklung": ["Stufe 1: Eintrittskarte in die Halle", "Stufe 2: Vorabliste", "Stufe 3: Exklusivzugang oder endgueltiger Seitenwechsel"],
+      "quests": ["kap4_der_rivale", "kette_auktion_1"],
+      "privatleben": []
+    }
+  ],
+
+  "beziehungsarten": [
+    {"id": "freund_von", "name_de": "Freund von", "name_en": "friend of", "gegenstueck": "freund_von"},
+    {"id": "kennt_von_frueher", "name_de": "Kennt von frueher", "name_en": "knows from earlier days", "gegenstueck": "kennt_von_frueher"},
+    {"id": "berufskontakt", "name_de": "Berufskontakt", "name_en": "professional contact", "gegenstueck": "berufskontakt"},
+    {"id": "nachbar_von", "name_de": "Nachbar von", "name_en": "neighbour of", "gegenstueck": "nachbar_von"},
+    {"id": "ehepartner_von", "name_de": "Ehepartner von", "name_en": "spouse of", "gegenstueck": "ehepartner_von"},
+    {"id": "grosselternteil_von", "name_de": "Grosselternteil von", "name_en": "grandparent of", "gegenstueck": "enkelkind_von"},
+    {"id": "enkelkind_von", "name_de": "Enkelkind von", "name_en": "grandchild of", "gegenstueck": "grosselternteil_von"},
+    {"id": "mentor_von", "name_de": "Mentor von", "name_en": "mentor of", "gegenstueck": "lernt_von"},
+    {"id": "lernt_von", "name_de": "Lernt von", "name_en": "learns from", "gegenstueck": "mentor_von"},
+    {"id": "misstraut", "name_de": "Misstraut", "name_en": "distrusts", "gegenstueck": "wird_misstraut_von"},
+    {"id": "wird_misstraut_von", "name_de": "Wird misstraut von", "name_en": "is distrusted by", "gegenstueck": "misstraut"},
+    {"id": "beauftragt_gelegentlich", "name_de": "Beauftragt gelegentlich", "name_en": "occasionally hires", "gegenstueck": "arbeitet_gelegentlich_fuer"},
+    {"id": "arbeitet_gelegentlich_fuer", "name_de": "Arbeitet gelegentlich fuer", "name_en": "occasionally works for", "gegenstueck": "beauftragt_gelegentlich"},
+    {"id": "recherchiert_ueber", "name_de": "Recherchiert ueber", "name_en": "investigates", "gegenstueck": "steht_im_bericht_von"},
+    {"id": "steht_im_bericht_von", "name_de": "Steht im Bericht von", "name_en": "is reported on by", "gegenstueck": "recherchiert_ueber"},
+    {"id": "ist_quelle_von", "name_de": "Ist Quelle von", "name_en": "is a source for", "gegenstueck": "hat_als_quelle"},
+    {"id": "hat_als_quelle", "name_de": "Hat als Quelle", "name_en": "has as a source", "gegenstueck": "ist_quelle_von"},
+    {"id": "hat_geschaedigt", "name_de": "Hat geschaedigt", "name_en": "has wronged", "gegenstueck": "wurde_geschaedigt_von"},
+    {"id": "wurde_geschaedigt_von", "name_de": "Wurde geschaedigt von", "name_en": "was wronged by", "gegenstueck": "hat_geschaedigt"},
+    {"id": "wirbt_ab", "name_de": "Wirbt ab", "name_en": "poaches", "gegenstueck": "wird_abgeworben_von"},
+    {"id": "wird_abgeworben_von", "name_de": "Wird abgeworben von", "name_en": "is being poached by", "gegenstueck": "wirbt_ab"}
+  ],
+
+  "beziehungen": [
+    {"von": "greta_dornegg", "zu": "walter_dornegg", "art": "ehepartner_von", "beschreibung_de": "52 Jahre verheiratet, zwanzig davon im Buero nebeneinander."},
+    {"von": "walter_dornegg", "zu": "greta_dornegg", "art": "ehepartner_von", "beschreibung_de": "Hat ihr die Zahlen nie gezeigt, die Kundennamen immer."},
+
+    {"von": "greta_dornegg", "zu": "lena_dornegg", "art": "grosselternteil_von", "beschreibung_de": "Stolz und Vorwurf im gleichen Satz."},
+    {"von": "lena_dornegg", "zu": "greta_dornegg", "art": "enkelkind_von", "beschreibung_de": "Ruft jeden Sonntag an, kommt selten."},
+
+    {"von": "walter_dornegg", "zu": "lena_dornegg", "art": "grosselternteil_von", "beschreibung_de": "Hat ihr als Kind das Rechnen beigebracht und sie spaeter nicht in die Buecher sehen lassen."},
+    {"von": "lena_dornegg", "zu": "walter_dornegg", "art": "enkelkind_von", "beschreibung_de": "Hat ihm zweimal gesagt, dass es schiefgeht."},
+
+    {"von": "walter_dornegg", "zu": "bruno_kessel", "art": "freund_von", "beschreibung_de": "Vierzig Jahre Nachbarschaft, zwei Streitjahre am Ende."},
+    {"von": "bruno_kessel", "zu": "walter_dornegg", "art": "freund_von", "beschreibung_de": "Hat ihm die letzte Rechnung nie gestellt."},
+
+    {"von": "walter_dornegg", "zu": "rolf_teichmann", "art": "hat_geschaedigt", "beschreibung_de": "Verkaufte ihm im Jahr -9 einen Kombi mit verschwiegenem Unfallschaden."},
+    {"von": "rolf_teichmann", "zu": "walter_dornegg", "art": "wurde_geschaedigt_von", "beschreibung_de": "Kam nie zu seinem Recht, weil die Akte fehlte."},
+
+    {"von": "walter_dornegg", "zu": "norbert_sahm", "art": "kennt_von_frueher", "beschreibung_de": "Zwei Jahrzehnte dieselben Treffen im Umland."},
+    {"von": "norbert_sahm", "zu": "walter_dornegg", "art": "kennt_von_frueher", "beschreibung_de": "Weiss von vier Fahrzeugen, die er lieber nicht erwaehnt."},
+
+    {"von": "greta_dornegg", "zu": "hanne_pries", "art": "kennt_von_frueher", "beschreibung_de": "Seit dem Krankenhausaufenthalt vor zwoelf Jahren."},
+    {"von": "hanne_pries", "zu": "greta_dornegg", "art": "kennt_von_frueher", "beschreibung_de": "Bringt Kuchen und erwartet dafuer ehrliche Preise."},
+
+    {"von": "greta_dornegg", "zu": "bruno_kessel", "art": "freund_von", "beschreibung_de": "Trinkt mit ihm Kaffee und schimpft mit ihm ueber das Rauchen."},
+    {"von": "bruno_kessel", "zu": "greta_dornegg", "art": "freund_von", "beschreibung_de": "Raeumt bei ihr den Schnee, ohne zu fragen."},
+
+    {"von": "greta_dornegg", "zu": "tarek_sonnberg", "art": "kennt_von_frueher", "beschreibung_de": "Hat ihn als Kind im Hof spielen lassen."},
+    {"von": "tarek_sonnberg", "zu": "greta_dornegg", "art": "kennt_von_frueher", "beschreibung_de": "Nennt sie noch heute Tante Greta."},
+
+    {"von": "greta_dornegg", "zu": "rolf_teichmann", "art": "kennt_von_frueher", "beschreibung_de": "Hat ihm damals Kaffee gebracht und nichts gesagt."},
+    {"von": "rolf_teichmann", "zu": "greta_dornegg", "art": "kennt_von_frueher", "beschreibung_de": "Macht ihr keinen Vorwurf, und das ist das Schlimmste."},
+
+    {"von": "lena_dornegg", "zu": "sibel_arlan", "art": "berufskontakt", "beschreibung_de": "Dieselben Unterlagen von zwei Seiten des Tisches."},
+    {"von": "sibel_arlan", "zu": "lena_dornegg", "art": "berufskontakt", "beschreibung_de": "Vertraut ihren Zahlen, nicht ihren Prognosen."},
+
+    {"von": "lena_dornegg", "zu": "mila_brehm", "art": "berufskontakt", "beschreibung_de": "Telefoniert mit ihr ueber Fristen, nie ueber Personen."},
+    {"von": "mila_brehm", "zu": "lena_dornegg", "art": "berufskontakt", "beschreibung_de": "Schaetzt, dass bei ihr nie etwas fehlt."},
+
+    {"von": "bruno_kessel", "zu": "jonas_wiegand", "art": "mentor_von", "beschreibung_de": "Laesst ihn zuhoeren, bevor er ihn anfassen laesst."},
+    {"von": "jonas_wiegand", "zu": "bruno_kessel", "art": "lernt_von", "beschreibung_de": "Haelt ihn fuer altmodisch und merkt sich jedes Wort."},
+
+    {"von": "bruno_kessel", "zu": "ilka_marosch", "art": "berufskontakt", "beschreibung_de": "Er hoert den Fehler, sie beweist ihn."},
+    {"von": "ilka_marosch", "zu": "bruno_kessel", "art": "berufskontakt", "beschreibung_de": "Schickt ihm Faelle, die eine zweite Meinung brauchen."},
+
+    {"von": "bruno_kessel", "zu": "norbert_sahm", "art": "freund_von", "beschreibung_de": "Zwei Alte, die sich seit dreissig Jahren ueber Vergaser streiten."},
+    {"von": "norbert_sahm", "zu": "bruno_kessel", "art": "freund_von", "beschreibung_de": "Holt ihn, wenn in der Halle etwas nicht laeuft."},
+
+    {"von": "ilka_marosch", "zu": "mila_brehm", "art": "berufskontakt", "beschreibung_de": "Gutachten und Akte, dieselbe Sprache."},
+    {"von": "mila_brehm", "zu": "ilka_marosch", "art": "berufskontakt", "beschreibung_de": "Nimmt ihre Berichte ohne Rueckfrage an."},
+
+    {"von": "ilka_marosch", "zu": "vera_halm", "art": "misstraut", "beschreibung_de": "Hat drei Gutachten fuer Nordkranz geschrieben und zwei Widersprueche erlebt."},
+    {"von": "vera_halm", "zu": "ilka_marosch", "art": "wird_misstraut_von", "beschreibung_de": "Weiss es und bestellt sie trotzdem, weil ihr Name zaehlt."},
+
+    {"von": "vera_halm", "zu": "matthias_kuell", "art": "beauftragt_gelegentlich", "beschreibung_de": "Bezahlt ihn pro Posten, nicht pro Stunde."},
+    {"von": "matthias_kuell", "zu": "vera_halm", "art": "arbeitet_gelegentlich_fuer", "beschreibung_de": "Erwaehnt es nicht, wenn man nicht fragt."},
+
+    {"von": "vera_halm", "zu": "derya_kolbe", "art": "steht_im_bericht_von", "beschreibung_de": "Gibt Interviews mit abgestimmten Saetzen."},
+    {"von": "derya_kolbe", "zu": "vera_halm", "art": "recherchiert_ueber", "beschreibung_de": "Sucht seit einem Jahr jemanden, der ueber die Kette redet."},
+
+    {"von": "vera_halm", "zu": "jonas_wiegand", "art": "wirbt_ab", "beschreibung_de": "Bietet Schichtzulage, Berufsschule und ein Firmenpolo."},
+    {"von": "jonas_wiegand", "zu": "vera_halm", "art": "wird_abgeworben_von", "beschreibung_de": "Hat den Zettel in der Jackentasche."},
+
+    {"von": "vera_halm", "zu": "sibel_arlan", "art": "berufskontakt", "beschreibung_de": "Finanziert ihre Standorte bei derselben Bank."},
+    {"von": "sibel_arlan", "zu": "vera_halm", "art": "berufskontakt", "beschreibung_de": "Kennt beide Seiten und sagt beiden nichts."},
+
+    {"von": "derya_kolbe", "zu": "mila_brehm", "art": "berufskontakt", "beschreibung_de": "Fragt Zahlen ab, die oeffentlich sind, und hofft auf mehr."},
+    {"von": "mila_brehm", "zu": "derya_kolbe", "art": "berufskontakt", "beschreibung_de": "Gibt nur heraus, was im Amtsblatt steht."},
+
+    {"von": "rolf_teichmann", "zu": "derya_kolbe", "art": "ist_quelle_von", "beschreibung_de": "Erzaehlt seine Geschichte jedem, der zuhoert; sie hoert zu."},
+    {"von": "derya_kolbe", "zu": "rolf_teichmann", "art": "hat_als_quelle", "beschreibung_de": "Prueft seine Geschichte nach und findet die Luecke."},
+
+    {"von": "tarek_sonnberg", "zu": "matthias_kuell", "art": "kennt_von_frueher", "beschreibung_de": "Hat Fahrzeuge fuer ihn transportiert, als es noch legal unkompliziert war."},
+    {"von": "matthias_kuell", "zu": "tarek_sonnberg", "art": "kennt_von_frueher", "beschreibung_de": "Weiss, dass Tarek nicht mehr alles faehrt."},
+
+    {"von": "tarek_sonnberg", "zu": "jonas_wiegand", "art": "freund_von", "beschreibung_de": "Dieselbe Strasse, sechs Jahre Unterschied, gleicher Humor."},
+    {"von": "jonas_wiegand", "zu": "tarek_sonnberg", "art": "freund_von", "beschreibung_de": "Will werden wie er und weiss nicht, warum das traurig ist."},
+
+    {"von": "tarek_sonnberg", "zu": "paula_renk", "art": "berufskontakt", "beschreibung_de": "Faehrt ihre Maschinen, wenn die eigene Spedition nicht kann."},
+    {"von": "paula_renk", "zu": "tarek_sonnberg", "art": "berufskontakt", "beschreibung_de": "Ruft ihn an, wenn ein Termin kippt."},
+
+    {"von": "norbert_sahm", "zu": "paula_renk", "art": "nachbar_von", "beschreibung_de": "Dieselbe Landstrasse, zwei Hoefe Abstand."},
+    {"von": "paula_renk", "zu": "norbert_sahm", "art": "nachbar_von", "beschreibung_de": "Leiht ihm den Hublader, wenn kein Termin draengt."},
+
+    {"von": "norbert_sahm", "zu": "matthias_kuell", "art": "misstraut", "beschreibung_de": "Hat erlebt, wie zwei Fahrzeuge aus dem Umland im Container verschwanden."},
+    {"von": "matthias_kuell", "zu": "norbert_sahm", "art": "wird_misstraut_von", "beschreibung_de": "Findet das ungerecht und hat trotzdem nichts dagegen zu sagen."},
+
+    {"von": "hanne_pries", "zu": "mila_brehm", "art": "berufskontakt", "beschreibung_de": "Zwei Frauen, die Formulare als Handwerk begreifen."},
+    {"von": "mila_brehm", "zu": "hanne_pries", "art": "berufskontakt", "beschreibung_de": "Erklaert ihr Kurzzeitkennzeichen zum dritten Mal, ohne zu seufzen."},
+
+    {"von": "hanne_pries", "zu": "paula_renk", "art": "berufskontakt", "beschreibung_de": "Tauscht mit ihr Erfahrungen ueber Dienstwagen und Zahlungsfristen."},
+    {"von": "paula_renk", "zu": "hanne_pries", "art": "berufskontakt", "beschreibung_de": "Hat ihr zweimal einen Transporter geliehen."}
+  ],
+
+  "jahreskalender": [
+    {
+      "monat": "januar", "monat_name_de": "Januar", "monat_name_en": "January", "jahreszeit": "winter",
+      "markt_einkauf": "guenstig", "markt_verkauf": "schwach",
+      "ereignisse": [{"id": "eiswochen", "name_de": "Eiswochen", "name_en": "Ice weeks", "ort": null, "region": null, "wirkung_de": "Nachfrage am Jahrestief, Standzeiten lang, Nachlaesse am Markt gross.", "wirkung_en": "Demand at its yearly low, long days in stock, big discounts on the market."}],
+      "erzaehlfunktion_de": "Die stille Zeit, in der sich zeigt, wer im November richtig eingekauft hat."
+    },
+    {
+      "monat": "februar", "monat_name_de": "Februar", "monat_name_en": "February", "jahreszeit": "winter",
+      "markt_einkauf": "guenstig", "markt_verkauf": "schwach",
+      "ereignisse": [{"id": "pruefwochen", "name_de": "Pruefwochen", "name_en": "Inspection weeks", "ort": "pruefstelle_grauthal", "region": "grauthal_mitte", "wirkung_de": "Hauptuntersuchungswelle: Werkstaetten voll, Termine knapp, Maengelfahrzeuge billig.", "wirkung_en": "Wave of roadworthiness tests: workshops full, slots scarce, defective cars cheap."}],
+      "erzaehlfunktion_de": "Der Monat, in dem Werkstattkapazitaet wertvoller ist als Bargeld."
+    },
+    {
+      "monat": "maerz", "monat_name_de": "Maerz", "monat_name_en": "March", "jahreszeit": "fruehjahr",
+      "markt_einkauf": "teuer", "markt_verkauf": "steigend",
+      "ereignisse": [{"id": "fruehjahrsmarkt_grauthal", "name_de": "Grauthaler Fruehjahrsmarkt", "name_en": "Grauthal spring market", "ort": "fachhochschule_grauthal", "region": "grauthal_mitte", "wirkung_de": "Stadtfest in der Innenstadt; Laufkundschaft hoch, Konkurrenz um Anzeigenplaetze.", "wirkung_en": "Town festival in the centre; high passing trade, competition for advertising slots."}],
+      "erzaehlfunktion_de": "Alle kaufen gleichzeitig ein, also kauft man jetzt nicht ein."
+    },
+    {
+      "monat": "april", "monat_name_de": "April", "monat_name_en": "April", "jahreszeit": "fruehjahr",
+      "markt_einkauf": "teuer", "markt_verkauf": "gut",
+      "ereignisse": [{"id": "flohmarkt_dornebruecke", "name_de": "Flohmarkt an der Dornebruecke", "name_en": "Dorne bridge flea market", "ort": null, "region": "grauthal_mitte", "wirkung_de": "Teilemarkt und Geruechteboerse; Fundhinweise fuer Klassiker, guenstige Gebrauchtteile.", "wirkung_en": "Parts market and rumour exchange; leads on classic cars, cheap used parts."}],
+      "erzaehlfunktion_de": "Der Monat der Zufallsbegegnungen, die keine Zufaelle sind."
+    },
+    {
+      "monat": "mai", "monat_name_de": "Mai", "monat_name_en": "May", "jahreszeit": "fruehjahr",
+      "markt_einkauf": "teuer", "markt_verkauf": "sehr gut",
+      "ereignisse": [{"id": "seefest_seegrund", "name_de": "Seefest Seegrund", "name_en": "Seegrund lake festival", "ort": "zweigbetrieb_seegrund", "region": "seegrund", "wirkung_de": "Cabrio- und Sportwagennachfrage auf dem Jahreshoch; Vorfuehrfahrzeuge erwartet.", "wirkung_en": "Demand for convertibles and sports cars at its yearly peak; demonstrators expected."}],
+      "erzaehlfunktion_de": "Die Belohnung fuer den Wintereinkauf: jetzt zahlt sich Geduld in Zahlen aus."
+    },
+    {
+      "monat": "juni", "monat_name_de": "Juni", "monat_name_en": "June", "jahreszeit": "sommer",
+      "markt_einkauf": "mittel", "markt_verkauf": "gut",
+      "ereignisse": [{"id": "klassikertreffen_oberdorne", "name_de": "Klassikertreffen Oberdorne", "name_en": "Oberdorne classic-car meeting", "ort": "klassikerhalle_oberdorne", "region": "oberdorne", "wirkung_de": "Zugang zum Klassikerkreis, Fundlisten, Ruf bei Enthusiasten; kein Verkauf ohne Vertrauen.", "wirkung_en": "Access to the classic-car circle, find lists, standing among enthusiasts; no sale without trust."}],
+      "erzaehlfunktion_de": "Der Monat, in dem Ruf mehr wert ist als Kapital."
+    },
+    {
+      "monat": "juli", "monat_name_de": "Juli", "monat_name_en": "July", "jahreszeit": "sommer",
+      "markt_einkauf": "guenstig", "markt_verkauf": "schwach",
+      "ereignisse": [{"id": "werksferien_waggonwerk", "name_de": "Werksferien im Waggonwerk", "name_en": "Works holidays at the carriage works", "ort": "waggonwerk_grauthal", "region": "walbek", "wirkung_de": "Walbek ist leer, Flottenkunden nicht erreichbar, Privatverkaeufer brauchen Urlaubsgeld.", "wirkung_en": "Walbek is empty, fleet customers unreachable, private sellers need holiday money."}],
+      "erzaehlfunktion_de": "Ruhe als Gelegenheit: wenig Kundschaft, aber die besten Privatangebote des Jahres."
+    },
+    {
+      "monat": "august", "monat_name_de": "August", "monat_name_en": "August", "jahreszeit": "sommer",
+      "markt_einkauf": "mittel", "markt_verkauf": "mittel",
+      "ereignisse": [{"id": "hafenbeckenfest_walbek", "name_de": "Hafenbeckenfest Walbek", "name_en": "Walbek dock-basin festival", "ort": "speditionshof_walbek", "region": "walbek", "wirkung_de": "Handwerk und Spedition feiern; Transporternachfrage und Nachbarschaftsgespraech auf dem Hoechststand.", "wirkung_en": "Trades and haulage celebrate; van demand and neighbourhood word of mouth at their highest."}],
+      "erzaehlfunktion_de": "Das Viertel schaut hin: ein guter Monat fuer Ruf, ein schlechter fuer Ausreden."
+    },
+    {
+      "monat": "september", "monat_name_de": "September", "monat_name_en": "September", "jahreszeit": "herbst",
+      "markt_einkauf": "mittel", "markt_verkauf": "gut",
+      "ereignisse": [{"id": "fahrzeugmesse_lindhafen", "name_de": "Fahrzeugmesse Lindhafen", "name_en": "Lindhafen vehicle trade fair", "ort": "messehalle_lindhafen", "region": "lindhafen", "wirkung_de": "Branchentreffen: Zertifikate, Lieferanten, Pressetermine, Nordkranz mit dem groessten Stand.", "wirkung_en": "Industry gathering: certificates, suppliers, press appointments, Nordkranz with the biggest stand."}],
+      "erzaehlfunktion_de": "Einmal im Jahr steht der kleine Hof neben der Kette, im gleichen Licht."
+    },
+    {
+      "monat": "oktober", "monat_name_de": "Oktober", "monat_name_en": "October", "jahreszeit": "herbst",
+      "markt_einkauf": "mittel", "markt_verkauf": "mittel",
+      "ereignisse": [{"id": "raederwochen", "name_de": "Raederwochen", "name_en": "Wheel-change weeks", "ort": "werkstatt_dornegg", "region": "walbek", "wirkung_de": "Reifenwechsel fuellt die Werkstatt, Winterradsaetze werden zum Verhandlungsmittel, Allradnachfrage beginnt.", "wirkung_en": "Tyre changes fill the workshop, winter wheel sets become a bargaining chip, all-wheel-drive demand starts."}],
+      "erzaehlfunktion_de": "Spielbeginn: der Monat, in dem ein Satz Winterreifen mehr wirkt als 200 Euro Nachlass."
+    },
+    {
+      "monat": "november", "monat_name_de": "November", "monat_name_en": "November", "jahreszeit": "herbst",
+      "markt_einkauf": "sehr guenstig", "markt_verkauf": "mittel",
+      "ereignisse": [{"id": "jahresendziele_hersteller", "name_de": "Jahresendziele der Hersteller", "name_en": "Manufacturers' year-end targets", "ort": null, "region": null, "wirkung_de": "Leasingrueckleufer- und Vorfuehrwagenwelle, Haendler unter Abgabedruck: bester Einkaufsmonat des Jahres.", "wirkung_en": "A wave of lease returns and demonstrators, dealers under pressure to move stock: the best buying month of the year."}],
+      "erzaehlfunktion_de": "Wer jetzt Platz, Bargeld und Nerven hat, verdient im Mai."
+    },
+    {
+      "monat": "dezember", "monat_name_de": "Dezember", "monat_name_en": "December", "jahreszeit": "winter",
+      "markt_einkauf": "guenstig", "markt_verkauf": "schwach",
+      "ereignisse": [
+        {"id": "lichtermarkt_grauthal", "name_de": "Lichtermarkt Grauthal", "name_en": "Grauthal festival of lights", "ort": "cafe_dorneblick", "region": "grauthal_mitte", "wirkung_de": "Innenstadt voll, Hof leer; die Zeit der Gespraeche, nicht der Abschluesse.", "wirkung_en": "The centre is full, the lot is empty; a time for conversations, not for closings."},
+        {"id": "bilanzwoche", "name_de": "Bilanzwoche", "name_en": "Accounts week", "ort": "buero_dornegg", "region": "walbek", "wirkung_de": "Jahreswechsel: Lena prueft, die Chronik wird fortgeschrieben, die Rekordtafel bekommt ihre Jahreszeile.", "wirkung_en": "Turn of the year: Lena audits, the chronicle is continued, the records board gets its annual line."}
+      ],
+      "erzaehlfunktion_de": "Der ehrliche Monat: hier steht, was das Jahr wirklich gebracht hat."
+    }
+  ],
+
+  "wiederkehrende_rhythmen": [
+    {"id": "monatsende", "name_de": "Monatsende", "name_en": "End of month", "wirkung_de": "Verhandlungsdruck bei Haendlern und Verkaeufern steigt (R1 §2.9).", "wirkung_en": "Bargaining pressure on dealers and sellers rises (R1 §2.9)."},
+    {"id": "quartalsende", "name_de": "Quartalsende", "name_en": "End of quarter", "wirkung_de": "Quartalsziel wird abgerechnet, neues Ziel mit neuer Regel gesetzt (R4 §6.3).", "wirkung_en": "The quarterly goal is settled and a new goal with a new rule is set (R4 §6.3)."},
+    {"id": "wochenende", "name_de": "Wochenende", "name_en": "Weekend", "wirkung_de": "Samstag ist der beste Verkaufstag, Sonntag ist Ruhetag; Besichtigung ja, Abschluss nein.", "wirkung_en": "Saturday is the best selling day, Sunday is a day of rest; viewings yes, closings no."},
+    {"id": "schichtwechsel", "name_de": "Schichtwechsel im Waggonwerk", "name_en": "Shift change at the carriage works", "wirkung_de": "Dreimal am Tag Laufkundschaft in Walbek, dazwischen Leerlauf.", "wirkung_en": "Passing trade in Walbek three times a day, idle in between."}
+  ],
+
+  "medien": [
+    {"id": "grauthaler_anzeiger", "name_de": "Grauthaler Anzeiger", "name_en": "Grauthaler Anzeiger", "art_de": "Tageszeitung", "art_en": "daily newspaper", "reichweite": "stadt_und_umland", "figur": "derya_kolbe", "haltung_de": "Neugierig, pruefend, lokalpatriotisch bis zur Schmerzgrenze.", "haltung_en": "Curious, fact-checking, locally patriotic up to a point.", "wirkung_de": "Ein Bericht verschiebt den Kundenstrom in beide Richtungen."},
+    {"id": "walbeker_wochenblatt", "name_de": "Walbeker Wochenblatt", "name_en": "Walbeker Wochenblatt", "art_de": "Anzeigenblatt, wochentlich, kostenlos", "art_en": "free weekly advertiser", "reichweite": "walbek", "figur": null, "haltung_de": "Keine Haltung, nur Anzeigen und Vereinsnachrichten.", "haltung_en": "No stance, just adverts and club news.", "wirkung_de": "Billigste Werbung mit der hoechsten Wirkung im eigenen Viertel."},
+    {"id": "radio_dornewelle", "name_de": "Radio Dornewelle", "name_en": "Radio Dornewelle", "art_de": "Lokalradio", "art_en": "local radio", "reichweite": "stadt_und_becken", "figur": null, "haltung_de": "Verkehrsmeldungen, Musik, Werbeblocks im Berufsverkehr.", "haltung_en": "Traffic news, music, advertising slots during rush hour.", "wirkung_de": "Teuer, breit, unscharf: wirkt auf Laufkundschaft, nicht auf Vertrauen."},
+    {"id": "blechpost", "name_de": "Blechpost", "name_en": "Blechpost", "art_de": "Monatsheft fuer Klassiker", "art_en": "monthly classic-car magazine", "reichweite": "ueberregional", "figur": "norbert_sahm", "haltung_de": "Fachlich streng, misstrauisch gegenueber Haendlern, verliebt in Vorbesitzergeschichten.", "haltung_en": "Technically strict, suspicious of dealers, in love with previous-owner stories.", "wirkung_de": "Eine Erwaehnung oeffnet die Klassikernische, eine schlechte schliesst sie fuer ein Jahr."},
+    {"id": "blechmarkt", "name_de": "Blechmarkt", "name_en": "Blechmarkt", "art_de": "Fahrzeugportal im Netz", "art_en": "online vehicle marketplace", "reichweite": "landesweit", "figur": null, "haltung_de": "Rangliste nach Preis, bezahlte Spitzenplaetze, Bewertungssterne.", "haltung_en": "Ranked by price, paid top placements, star ratings.", "wirkung_de": "Der Ort, an dem der Spieler gegen Nordkranz direkt verglichen wird."}
+  ],
+
+  "betriebe": [
+    {"id": "autohaus_dornegg", "name_de": "Autohaus Dornegg", "name_en": "Autohaus Dornegg", "art_de": "Gebrauchtwagenhandel mit Werkstatt", "art_en": "used-car dealership with workshop", "region": "walbek", "ort": "hof_dornegg", "inhaber": null, "groesse_de": "7 Stellplaetze, 1 Hebebuehne, 1 Mitarbeiter", "rolle_im_spiel_de": "Der eigene Betrieb."},
+    {"id": "nordkranz_automobile", "name_de": "Nordkranz Automobile", "name_en": "Nordkranz Automobile", "art_de": "Haendlerkette", "art_en": "dealer chain", "region": "lindhafen", "ort": null, "inhaber": "vera_halm", "groesse_de": "11 Standorte, rund 2900 Fahrzeuge Bestand, mittlere Standzeit 31 Tage (Platzhalter)", "rolle_im_spiel_de": "Der Rivale; spielt nach denselben Regeln."},
+    {"id": "nordkranz_filiale_walbek", "name_de": "Nordkranz-Filiale Walbek", "name_en": "Nordkranz Walbek branch", "art_de": "Filiale der Kette", "art_en": "branch of the chain", "region": "walbek", "ort": "nordkranz_filiale_walbek", "inhaber": "vera_halm", "groesse_de": "40 Stellplaetze, 4 Verkaeufer, kein eigener Meister", "rolle_im_spiel_de": "Preisvergleich und Kundenstrom direkt vor der Haustuer."},
+    {"id": "werkstatt_kessel", "name_de": "Werkstatt Kessel", "name_en": "Kessel's workshop", "art_de": "Freie Kfz-Werkstatt", "art_en": "independent garage", "region": "walbek", "ort": "werkstatt_kessel", "inhaber": "bruno_kessel", "groesse_de": "2 Hebebuehnen, 1 Meister, 1 Aushilfe", "rolle_im_spiel_de": "Fremdwerkstatt fuer Spitzen und schwierige Diagnosen."},
+    {"id": "lackiererei_fenn", "name_de": "Lackiererei Fenn", "name_en": "Fenn paint shop", "art_de": "Lack- und Karosseriefachbetrieb", "art_en": "paint and body shop", "region": "walbek", "ort": "lackiererei_fenn", "inhaber": null, "groesse_de": "1 Kabine, Termine mit zwei Wochen Vorlauf", "rolle_im_spiel_de": "Lack und Beulen: hoher Preis, langer Termin, sichtbarer Eindruck."},
+    {"id": "teilehof_oberdorne", "name_de": "Teilehof Oberdorne", "name_en": "Oberdorne parts yard", "art_de": "Gebrauchtteilehandel und Verwertung", "art_en": "used-parts dealer and scrapyard", "region": "oberdorne", "ort": "teilehof_oberdorne", "inhaber": null, "groesse_de": "2 Hektar, Lieferung zweimal pro Woche", "rolle_im_spiel_de": "Guenstige Gebrauchtteile gegen Wartezeit und Fahrtweg."},
+    {"id": "imbiss_hebebock", "name_de": "Imbiss Hebebock", "name_en": "Hebebock snack stand", "art_de": "Imbiss", "art_en": "snack stand", "region": "walbek", "ort": "imbiss_hebebock", "inhaber": null, "groesse_de": "4 Stehtische", "rolle_im_spiel_de": "Treffpunkt fuer Abende, Geruechte und unverbindliche Gespraeche."},
+    {"id": "auktionshalle_lindhafen", "name_de": "Auktionshalle Lindhafen", "name_en": "Lindhafen auction hall", "art_de": "Haendlerauktion", "art_en": "dealer auction", "region": "lindhafen", "ort": "auktionshalle_lindhafen", "inhaber": "matthias_kuell", "groesse_de": "3 Auktionstage pro Woche, Kommission und Transport extra", "rolle_im_spiel_de": "Einkaufsquelle mit Wettbewerb, Gebotsformaten und Nebenkosten."},
+    {"id": "regionalbank_grauthal", "name_de": "Regionalbank Grauthal", "name_en": "Grauthal regional bank", "art_de": "Regionalbank", "art_en": "regional bank", "region": "grauthal_mitte", "ort": "regionalbank_grauthal", "inhaber": "sibel_arlan", "groesse_de": "Filiale am Amtsplatz", "rolle_im_spiel_de": "Kredit, Einkaufsrahmen, Fahrzeugbriefe, Liquiditaetswarnung."},
+    {"id": "bauhof_renk", "name_de": "Bauhof Renk", "name_en": "Renk builders' yard", "art_de": "Bauunternehmen mit Fuhrpark", "art_en": "construction company with a fleet", "region": "oberdorne", "ort": "bauhof_renk", "inhaber": "paula_renk", "groesse_de": "8 Transporter, 3 Baustellen", "rolle_im_spiel_de": "Flottenkunde: Mengenpreis gegen Kapitalbindung."},
+    {"id": "pflegedienst_pries", "name_de": "Pflegedienst Pries", "name_en": "Pries care service", "art_de": "Ambulanter Pflegedienst", "art_en": "home care service", "region": "walbek", "ort": null, "inhaber": "hanne_pries", "groesse_de": "11 Mitarbeiterinnen, 4 Dienstwagen", "rolle_im_spiel_de": "Stammkundin mit kleinem Budget und grossem Empfehlungsnetz."},
+    {"id": "speditionshof_walbek", "name_de": "Speditionshof am Hafenbecken", "name_en": "Haulage yard at the dock basin", "art_de": "Spedition", "art_en": "haulage firm", "region": "walbek", "ort": "speditionshof_walbek", "inhaber": null, "groesse_de": "14 Zugmaschinen, 2 Autotransporter", "rolle_im_spiel_de": "Transport, Import, Abholung; Tarek kennt die Fahrer."},
+    {"id": "waggonwerk_grauthal", "name_de": "Waggonwerk Grauthal", "name_en": "Grauthal carriage works", "art_de": "Industriebetrieb", "art_en": "industrial plant", "region": "walbek", "ort": "waggonwerk_grauthal", "inhaber": null, "groesse_de": "rund 1400 Stellen, drei Schichten", "rolle_im_spiel_de": "Kundenquelle, Taktgeber des Viertels, Herkunft der Werksferien."},
+    {"id": "vorlander_werk_lindhafen", "name_de": "Vorlander-Werk Lindhafen", "name_en": "Vorlander plant Lindhafen", "art_de": "Fahrzeugwerk", "art_en": "vehicle plant", "region": "lindhafen", "ort": null, "inhaber": null, "groesse_de": "Grosswerk, Pendlerziel, Dienstwagenflotte", "rolle_im_spiel_de": "Quelle der Leasingrueckleufer in Dreijahreswellen."},
+    {"id": "fahrschule_walbek", "name_de": "Fahrschule Walbek", "name_en": "Walbek driving school", "art_de": "Fahrschule", "art_en": "driving school", "region": "walbek", "ort": null, "inhaber": null, "groesse_de": "3 Fahrzeuge, hohe Laufleistung", "rolle_im_spiel_de": "Kunde mit Sonderwunsch und Lieferant stark gelaufener Fahrzeuge."},
+    {"id": "klassikerhalle_oberdorne", "name_de": "Klassikerhalle Oberdorne", "name_en": "Oberdorne classic-car hall", "art_de": "Vereinshalle", "art_en": "club hall", "region": "oberdorne", "ort": "klassikerhalle_oberdorne", "inhaber": "norbert_sahm", "groesse_de": "Halle mit 12 Plaetzen, Werkstattecke", "rolle_im_spiel_de": "Zugang zur Klassikernische, Fundlisten, Ruf bei Enthusiasten."},
+    {"id": "redaktion_anzeiger", "name_de": "Redaktion Grauthaler Anzeiger", "name_en": "Grauthaler Anzeiger newsroom", "art_de": "Zeitungsredaktion", "art_en": "newspaper office", "region": "grauthal_mitte", "ort": "redaktion_anzeiger", "inhaber": "derya_kolbe", "groesse_de": "3 Redakteure, 1 Anzeigenabteilung", "rolle_im_spiel_de": "Presse, Reputation, Marktberichte."},
+    {"id": "pruefstelle_grauthal", "name_de": "Pruefstelle Grauthal", "name_en": "Grauthal test centre", "art_de": "Pruefstelle", "art_en": "testing centre", "region": "grauthal_mitte", "ort": "pruefstelle_grauthal", "inhaber": "ilka_marosch", "groesse_de": "2 Prueflinien, Gutachterbuero", "rolle_im_spiel_de": "Hauptuntersuchung, Nachpruefung, Gutachten."},
+    {"id": "zulassungsstelle_grauthal", "name_de": "Zulassungsstelle", "name_en": "Vehicle registration office", "art_de": "Behoerde", "art_en": "public authority", "region": "grauthal_mitte", "ort": "zulassungsstelle", "inhaber": "mila_brehm", "groesse_de": "6 Schalter, Wartenummern", "rolle_im_spiel_de": "Zulassung, Kurzzeitkennzeichen, Auflagen, Bussgelder."}
+  ],
+
+  "spielerstart": {
+    "name_frei_waehlbar": true,
+    "familienname": "Dornegg",
+    "verwandtschaft": "Enkelkind von Greta und Walter, Geschwisterkind von Lena",
+    "uebernahmedatum": "Montag, 1. Oktober, Jahr 1",
+    "erbe": [
+      "7 Stellplaetze auf eigenem Grund",
+      "1 Hebebuehne, Werkzeug, Teilelager ohne Liste",
+      "Buero mit Aktenschraenken von -52 bis -4, danach Lueckenhaftes",
+      "halbleerer Schauraum fuer 6 Fahrzeuge",
+      "4 Fahrzeuge mit unklarer Historie",
+      "1 offener Kredit bei der Regionalbank",
+      "1 veraergerter Altkunde",
+      "1 Grossmutter ueber dem Hof"
+    ],
+    "motive": [
+      {"id": "schuld_begleichen", "name_de": "Ich bringe es in Ordnung", "name_en": "I will put it right", "wirkung_de": "Der Altlast-Strang beginnt am Tag 2 statt am Tag 5; Epilogtext anders."},
+      {"id": "besser_koennen", "name_de": "Ich kann es besser als er", "name_en": "I can do it better than he did", "wirkung_de": "Meisterschaftsziele werden frueher sichtbar; Epilogtext anders."},
+      {"id": "brauche_arbeit", "name_de": "Ich brauche einfach Arbeit", "name_en": "I just need work", "wirkung_de": "Nuechterner Ton in den Kapiteltexten; Epilogtext anders."}
+    ],
+    "hinweis": "Die Motivwahl aendert Reihenfolge und Ton, nie Werte oder Preise. Kein Motiv ist das gute (R4 §6.2)."
+  },
+
+  "rivale": {
+    "id": "nordkranz",
+    "betrieb": "nordkranz_automobile",
+    "figur": "vera_halm",
+    "gegruendet": "Jahr -34 am Nordkranzring in Lindhafen",
+    "eigentuemer_de": "Seit Jahr -6 eine Beteiligungsgesellschaft, die im Spiel nie auftritt. Der Druck hat kein Gesicht; Vera Halm hat eines.",
+    "methoden": [
+      {"id": "standzeitdisziplin", "name_de": "Standzeitdisziplin", "name_en": "Days-in-stock discipline", "beschreibung_de": "Nach 45 Markttagen Preis herunter, nach 70 in die Auktion. Keine Diskussion, kein Lieblingsauto."},
+      {"id": "finanzierung_im_haus", "name_de": "Finanzierung im Haus", "name_en": "In-house financing", "beschreibung_de": "Verkauft Raten statt Preise und verdient zweimal am selben Fahrzeug."},
+      {"id": "garantiepaket", "name_de": "Garantiepaket als Standard", "name_en": "Warranty package as standard", "beschreibung_de": "24 Monate mit kalkulierter Rueckstellung: teuer bei schlechten Autos, unschlagbar bei guten."},
+      {"id": "flaechenstrategie", "name_de": "Flaechenstrategie", "name_en": "Site strategy", "beschreibung_de": "Kauft kleine Hoefe und macht sie zu Abholstationen; wer verkauft, bekommt einen fairen Preis und keinen Namen mehr."},
+      {"id": "einkaufsmacht", "name_de": "Einkaufsmacht in der Auktion", "name_en": "Buying power at auction", "beschreibung_de": "Blockgebote auf ganze Posten; Einzelkaeufer kommen nur an das, was uebrig bleibt."},
+      {"id": "werbedruck", "name_de": "Werbedruck", "name_en": "Advertising pressure", "beschreibung_de": "Radio im Berufsverkehr, Spitzenplatz im Portal, zwei Lockfahrzeuge unter Marktpreis."},
+      {"id": "abwerben", "name_de": "Abwerben", "name_en": "Poaching", "beschreibung_de": "Nimmt Mitarbeitern die Unsicherheit und dem Spieler die Leute."}
+    ],
+    "staerken": ["Kapital", "Standzeit", "Finanzierungsmarge", "Werbereichweite", "Garantie als Verkaufsargument"],
+    "schwaechen": [
+      "Vorgaben von oben: kein Spielraum im Gespraech",
+      "Personalwechsel: niemand kennt den Kunden von vorher",
+      "Keine Ortskenntnis: bewertet Allrad in Oberdorne und Diesel in der Umweltzone falsch",
+      "Zentraleinkauf: verpasst Einzelfunde, Nachlaesse und Scheunenware",
+      "Garantiekosten: schlechte Autos kosten die Kette mehr als den Spieler",
+      "Ruf: 'Da wirst du durchgeschleust'"
+    ],
+    "stufen": [
+      {"stufe": 1, "ab_haendlerrang": 1, "auftritt_de": "Preisschild im Wochenblatt, 200 Euro unter dem eigenen."},
+      {"stufe": 2, "ab_haendlerrang": 2, "auftritt_de": "Kunden kommen mit einem Nordkranz-Angebot in der Hand."},
+      {"stufe": 3, "ab_haendlerrang": 3, "auftritt_de": "Gegengebot in der Auktionshalle, auf genau das Fahrzeug, das man braucht."},
+      {"stufe": 4, "ab_haendlerrang": 4, "auftritt_de": "Das Kaufangebot fuer den Hof und das Franchise-Angebot (Kapitel 5)."},
+      {"stufe": 5, "ab_haendlerrang": 5, "auftritt_de": "Nach der Wegwahl: Vorgaben als Partner oder offener Preiskampf in Walbek."}
+    ],
+    "tut_nie": ["Sabotage", "Drohung", "Gewalt", "Einbruch", "Bestechung von Behoerden", "Luegen, die vor Gericht haltbar nachweisbar waeren"]
+  },
+
+  "motive_und_themen": [
+    {"id": "vertrauen_gegen_gewinn", "name_de": "Vertrauen gegen schnellen Gewinn", "name_en": "Trust versus quick profit", "kern_de": "Jede Abkuerzung zahlt sich heute aus und kostet in dreissig Tagen mehr.", "zeigt_sich_in": ["gewaehrleistung", "reputation", "stammkunden", "ilka_marosch"]},
+    {"id": "auto_als_geschichte", "name_de": "Ein Auto ist die Geschichte seiner Besitzer", "name_en": "A car is the story of its owners", "kern_de": "Die Historie ist nicht Beiwerk, sondern Beweismittel und Erzaehlstoff.", "zeigt_sich_in": ["fahrzeughistorie", "historienfall", "wiedersehen"]},
+    {"id": "zeit_kostet_geld", "name_de": "Die Zeit kostet das Geld", "name_en": "Time is what costs the money", "kern_de": "Nicht der Aufschlag entscheidet, sondern der Tag (V8: 56 Tage fressen die halbe Marge).", "zeigt_sich_in": ["standzeituhr", "standkosten", "abendbilanz"]},
+    {"id": "erbe_und_versaeumnis", "name_de": "Man erbt nicht nur Dinge", "name_en": "You do not only inherit things", "kern_de": "Der Hof kommt mit Versaeumnissen; aufraeumen ist Arbeit, nicht Schuld.", "zeigt_sich_in": ["altlast", "rolf_teichmann", "walter_dornegg"]},
+    {"id": "groesse_ist_nicht_erfolg", "name_de": "Groesse ist nicht Erfolg", "name_en": "Size is not success", "kern_de": "Zwei Zahlen, die man nicht verwechseln darf: Rohertrag je Auto und Ergebnis des Betriebs (V8).", "zeigt_sich_in": ["nordkranz", "betriebsbilanz", "haendlerraenge"]}
+  ],
+
+  "nicht_enthalten": [
+    "Echte Marken, Modellnamen, Logos, Schriftzuege, Kuehlergrillformen",
+    "Reale Staedte, Strassen, Behoerden, Firmen, Personen",
+    "Politik, Parteien, Wahlen, Stadtpolitik",
+    "Gewalt, Waffen, Drohung, Sabotage, Einbruch",
+    "Kundentypen nach Herkunft, Hautfarbe, Religion oder Akzent",
+    "Glücksspiel, Zufallskisten, Wetten, Lotterien",
+    "Romantik und Sexualitaet im MVP",
+    "Klinische Diagnosen als Figurenmerkmal",
+    "Verhoehnung beim Scheitern",
+    "Paragrafennummern in der Oberflaeche",
+    "Kinder oder Tiere als Druckmittel",
+    "Krieg, Seuche, Katastrophe als Marktereignis",
+    "Betrug als folgenlose Belohnung"
+  ]
+}

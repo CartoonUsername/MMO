@@ -1,0 +1,143 @@
+{
+  "_hinweis": "Grafik-Grundgeruest (Graubox). Alle Masse in METERN, 1 Godot-Einheit = 1 Meter. Die Masse sind an die in Deutschland ueblichen Werte fuer Stellplaetze, Fahrgassen und Werkstattplaetze angelehnt (PLATZHALTER, Vorschlag Claude, vor dem Bau gegen Bauordnung und Betriebspraxis pruefen).",
+  "version": 1,
+  "quellen_hinweis": "Stellplatzmasse und Fahrgassenbreiten sind in Deutschland Laendersache (Garagenverordnungen der Bundeslaender) und liegen typischerweise bei 2,30 bis 2,50 m Breite und 5,00 m Laenge je Stellplatz, Fahrgasse bei 90-Grad-Aufstellung 6,00 bis 6,50 m. Die hier verwendeten Werte sind die komfortable Variante, wie sie ein Autohaus fuer Ausstellungsflaechen waehlt. Nicht durch eine Primaerquelle in dieser Umgebung belegt.",
+
+  "grundstueck": {
+    "breite": 46.0,
+    "tiefe": 34.0,
+    "bemerkung": "Kleines Stadtrand-Autohaus, etwa 1560 Quadratmeter. Entspricht der Ausgangslage im Konzept (geerbter kleiner Betrieb)."
+  },
+
+  "belag": {
+    "hof": "asphalt",
+    "stellflaeche": "beton",
+    "gruenstreifen_tiefe": 1.5
+  },
+
+  "stellplatz_typen": {
+    "standard": { "breite": 2.50, "laenge": 5.00, "farbe_markierung": "#e8e8e0" },
+    "ausstellung": { "breite": 2.75, "laenge": 5.50, "farbe_markierung": "#ffd45e" },
+    "transporter": { "breite": 3.00, "laenge": 6.50, "farbe_markierung": "#e8e8e0" },
+    "kunde": { "breite": 2.50, "laenge": 5.00, "farbe_markierung": "#9ad0ff" },
+    "behindert": { "breite": 3.50, "laenge": 5.00, "farbe_markierung": "#9ad0ff" }
+  },
+
+  "fahrgasse": {
+    "breite_90_grad": 6.00,
+    "breite_45_grad": 3.50,
+    "einfahrt_breite": 7.00
+  },
+
+  "reihen": [
+    {
+      "id": "ausstellung_vorn",
+      "beschreibung": "Ausstellungsreihe zur Strasse hin, die besten Fahrzeuge",
+      "typ": "ausstellung",
+      "anzahl": 8,
+      "ursprung": [3.0, 0.0, 3.0],
+      "richtung": [1, 0, 0],
+      "ausrichtung_grad": 0
+    },
+    {
+      "id": "bestand_mitte",
+      "beschreibung": "Normaler Bestand, zweite Reihe",
+      "typ": "standard",
+      "anzahl": 10,
+      "ursprung": [3.0, 0.0, 14.5],
+      "richtung": [1, 0, 0],
+      "ausrichtung_grad": 180
+    },
+    {
+      "id": "bestand_hinten",
+      "beschreibung": "Hinterer Bestand, Zulieferungen und Problemfaelle",
+      "typ": "standard",
+      "anzahl": 10,
+      "ursprung": [3.0, 0.0, 20.5],
+      "richtung": [1, 0, 0],
+      "ausrichtung_grad": 0
+    },
+    {
+      "id": "transporter",
+      "beschreibung": "Nutzfahrzeuge, breitere Plaetze",
+      "typ": "transporter",
+      "anzahl": 3,
+      "ursprung": [31.0, 0.0, 20.0],
+      "richtung": [1, 0, 0],
+      "ausrichtung_grad": 0
+    },
+    {
+      "id": "kundenparkplatz",
+      "beschreibung": "Besucherparkplaetze neben der Einfahrt, einer davon barrierefrei",
+      "typ": "kunde",
+      "anzahl": 4,
+      "ursprung": [38.0, 0.0, 3.0],
+      "richtung": [0, 0, 1],
+      "ausrichtung_grad": 90
+    }
+  ],
+
+  "gebaeude": [
+    {
+      "id": "showroom",
+      "name_de": "Verkaufsraum",
+      "name_en": "Showroom",
+      "position": [3.0, 0.0, 26.5],
+      "breite": 14.0,
+      "tiefe": 9.0,
+      "hoehe": 4.2,
+      "farbe": "#8d99a8",
+      "glasfront": { "seite": "sued", "hoehe": 3.2, "farbe": "#5a9fd4" },
+      "bemerkung": "Platz fuer 4 Fahrzeuge innen, etwa 30 Quadratmeter je Fahrzeug."
+    },
+    {
+      "id": "werkstatt",
+      "name_de": "Werkstatt",
+      "name_en": "Workshop",
+      "position": [19.0, 0.0, 26.5],
+      "breite": 16.0,
+      "tiefe": 9.0,
+      "hoehe": 4.6,
+      "farbe": "#7a8292",
+      "tore": [
+        { "position_x": 3.0, "breite": 3.5, "hoehe": 3.5 },
+        { "position_x": 9.5, "breite": 3.5, "hoehe": 3.5 }
+      ],
+      "bemerkung": "Hoehe 4,60 m wegen Zwei-Saeulen-Hebebuehne. Zwei Arbeitsplaetze im Raster 4 mal 7 Meter."
+    },
+    {
+      "id": "buero",
+      "name_de": "Buero",
+      "name_en": "Office",
+      "position": [37.0, 0.0, 26.5],
+      "breite": 7.0,
+      "tiefe": 9.0,
+      "hoehe": 3.2,
+      "farbe": "#96a0ad"
+    }
+  ],
+
+  "werkstattplaetze": [
+    { "id": "hebebuehne_1", "position": [22.0, 0.0, 29.0], "breite": 4.0, "laenge": 7.0, "typ": "hebebuehne" },
+    { "id": "hebebuehne_2", "position": [28.5, 0.0, 29.0], "breite": 4.0, "laenge": 7.0, "typ": "hebebuehne" }
+  ],
+
+  "einrichtung": [
+    { "id": "einfahrt", "typ": "einfahrt", "position": [20.0, 0.0, 0.0], "breite": 7.0 },
+    { "id": "fahnenmast_1", "typ": "mast", "position": [2.0, 0.0, 1.0], "hoehe": 7.0 },
+    { "id": "fahnenmast_2", "typ": "mast", "position": [44.0, 0.0, 1.0], "hoehe": 7.0 },
+    { "id": "mast_licht_1", "typ": "lichtmast", "position": [12.0, 0.0, 12.0], "hoehe": 6.0 },
+    { "id": "mast_licht_2", "typ": "lichtmast", "position": [30.0, 0.0, 12.0], "hoehe": 6.0 },
+    { "id": "preisschild_wand", "typ": "schild", "position": [3.0, 0.0, 2.0], "breite": 2.0, "hoehe": 1.2 },
+    { "id": "waschplatz", "typ": "waschplatz", "position": [37.0, 0.0, 14.0], "breite": 6.0, "tiefe": 8.0 }
+  ],
+
+  "kamera": {
+    "startziel": [23.0, 0.0, 15.0],
+    "startabstand": 42.0,
+    "starthoehe_grad": 38.0,
+    "startdrehung_grad": 35.0,
+    "min_abstand": 8.0,
+    "max_abstand": 90.0
+  }
+}

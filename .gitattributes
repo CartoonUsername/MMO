@@ -1,4 +1,5 @@
-# Git LFS für Unreal-Binärassets. Vor dem ersten Asset-Commit: `git lfs install`.
+# Git LFS fuer grosse Binaerassets. Vor dem ersten Asset-Commit: `git lfs install`.
+# Stand 2026-11-27: kein Eintrag ist aktiv in Benutzung (git lfs ls-files ist leer).
 # "lockable" = Datei-Locks (`git lfs lock`), da .uasset/.umap nicht mergebar sind.
 *.uasset filter=lfs diff=lfs merge=lfs -text lockable
 *.umap   filter=lfs diff=lfs merge=lfs -text lockable
@@ -15,10 +16,19 @@
 *.psd    filter=lfs diff=lfs merge=lfs -text
 *.tga    filter=lfs diff=lfs merge=lfs -text
 *.exr    filter=lfs diff=lfs merge=lfs -text
-*.png    filter=lfs diff=lfs merge=lfs -text
-*.jpg    filter=lfs diff=lfs merge=lfs -text
+# PNG/JPG bewusst NICHT in LFS: die 29 vorhandenen Bilder (40 MB) liegen bereits als
+# normale Git-Objekte im Repo. Eine nachtraegliche Migration braeuchte History-Rewrite und
+# Force-Push; die LFS-Regel ohne Migration fuehrte dazu, dass git-lfs die Dateien als
+# "should have been pointers" meldet und sie beim Auschecken zu 132-Byte-Platzhaltern
+# verkuerzt haette (am 2026-11-27 aufgetreten). Grosse Quellformate bleiben in LFS.
 *.wav    filter=lfs diff=lfs merge=lfs -text
 *.mp4    filter=lfs diff=lfs merge=lfs -text
+# Godot-Quellassets (Projektwechsel Unreal -> Godot 4)
+*.glb    filter=lfs diff=lfs merge=lfs -text
+*.gltf   filter=lfs diff=lfs merge=lfs -text
+*.ogg    filter=lfs diff=lfs merge=lfs -text
+*.ktx2   filter=lfs diff=lfs merge=lfs -text
+*.hdr    filter=lfs diff=lfs merge=lfs -text
 # Text bleibt Text (Zeilenenden stabil)
 *.cpp text eol=lf
 *.h   text eol=lf
@@ -30,3 +40,7 @@
 *.uproject text eol=lf
 *.bat text eol=crlf
 *.ps1 text eol=crlf
+*.gd  text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.godot text eol=lf
