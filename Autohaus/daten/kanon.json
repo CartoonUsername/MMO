@@ -5540,12 +5540,11 @@
     },
     {
       "id": "hu_durchfallquote",
-      "beschreibung": "Anteil der Vorfuehrungen ohne Plakette.",
+      "beschreibung": "Anteil der Untersuchungen ohne Plakette an allen Ergebnissen.",
       "einheit": "prozent",
       "art": "verhaeltnis",
       "aus_ereignissen": [
-        "hu_ergebnis",
-        "hu_vorgefuehrt"
+        "hu_ergebnis"
       ],
       "filter": {
         "bestanden": false
