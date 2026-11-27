@@ -28,13 +28,13 @@
 2. **Erfolgsnamen sind oft nur interne Kürzel.** Ich kenne die angezeigten Namen nur für die zehn „highlighted" Erfolge je Spiel; die Beschreibungen fehlen (dafür braucht es einen Steam-Schlüssel, R7 Abschnitt 9). Wo ich aus einem Namen auf eine Bedeutung schließe, steht **(abgeleitet)**.
 3. **Erfolgsquoten haben Steams Nenner.** Nenner sind alle Besitzer mit Statistik, nicht alle Spieler – alle Quoten sind systematisch zu niedrig (R7 Abschnitt 3.1). Vergleiche zwischen Spielen sind nur in der Richtung, nicht in der Höhe belastbar.
 4. **Neue und kleine Spiele sind verzerrt.** *Pawnbroker Simulator* (11.03.2026, 27 Erfolge) hat eine kleine, selbst ausgewählte Käuferschaft. Seine hohen Quoten sind ein Hinweis, kein Beweis.
-5. **Eingabezahlen und Gesprächsdauern sind fast nirgends veröffentlicht.** Nur für *Potionomics* gibt es eine belegte Zeitangabe (PC Gamer: ein Zug dauert unter zehn Sekunden). Alle anderen Werte in Tabelle 1.20 sind als **Schätzung (Claude)** gekennzeichnet und aus Mechanikbeschreibungen abgeleitet.
+5. **Eingabezahlen und Gesprächsdauern sind fast nirgends veröffentlicht.** Nur für *Potionomics* gibt es eine belegte Zeitangabe (PC Gamer: ein Zug dauert unter zehn Sekunden). Alle anderen Werte in Tabelle 1.19 sind **Schätzung (Claude)**, aus Mechanikbeschreibungen abgeleitet.
 6. **Für *Car For Sale Simulator* fand ich keine einzige Beschreibung der Verhandlungsmechanik** – weder in Presse noch in Ratgebern. Die Beschreibung in Abschnitt 1.8 stützt sich auf die Steam-Seite, die Erfolgsnamen und die Spielaufnahme des Inhabers (KONZEPT.md Abschnitt 2). Das ist eine echte Lücke, denn es ist unser Hauptvorbild.
-7. **Sid Meier's Pirates** ließ sich nicht belegen: keine Quelle beschreibt ein Handelsgespräch. Was gefunden wurde, steht in 1.15 – es ist weniger, als die Aufgabe erwartet hat.
+7. **Sid Meier's Pirates** ließ sich nicht belegen: keine Quelle beschreibt ein Handelsgespräch. Was gefunden wurde, steht in 1.14 – es ist weniger, als die Aufgabe erwartet hat.
 
 ---
 
-## 1. Tiefenanalyse: 21 Spiele mit Handels- oder Verhandlungssystem
+## 1. Tiefenanalyse: 26 Titel in 18 Fallstudien
 
 ### 1.1 Potionomics (2022, 24,99 €) – der Maßstab, an dem wir uns messen
 
@@ -47,10 +47,7 @@
 
 **Was gelobt wird.** PC Gamer (87 %) nennt die Verhandlung „leicht, flott und trotzdem charmant" und hebt hervor, dass **ein Zug unter zehn Sekunden** dauert; das Spiel vermeide „die Mühsal prozentlastiger Kartenminispiele" [5][6]. Mehrere Tests loben die Spannung zwischen Kundengeduld und eigenem Stress als lohnend [1][14].
 
-**Was kritisiert wird.**
-- **Dominante Strategien, früh gefunden.** Nutzer: Brau- und Verhandlungsminispiel hätten „klare dominante Strategien, die fast sofort zur Routine werden" [13]. Zwei Spieleranleitungen beschreiben ein Deck, das „auf jeder Verhandlung das theoretische Maximum erreicht" und bei dem „der Kunde nie einen Zug bekommt" – mit einer Endloskarten-Schleife ab 20 Karten und einem vermuteten Fehler, der Geduld ins Negative und damit zurück ins Positive dreht [11][12]. Beides ist Spielerbehauptung (Stufe C), aber die Richtung ist eindeutig.
-- **Ermüdung zur Mitte.** PC Gamer selbst: das Spiel werde „auf der Hälfte abgestanden und wiederholt" und sei zu lang [6]. RPGFan: „nach etwa zwanzig Stunden enden die Überraschungen und der Grind beginnt" [7].
-- **Zeitdruck.** Siehe R4 Abschnitt 2.2: The Guardian nennt die Struktur „unnötig strafend"; der „Cozy"-Modus kam erst zwei Jahre später nach.
+**Was kritisiert wird.** *Dominante Strategien, früh gefunden:* Nutzer nennen „klare dominante Strategien, die fast sofort zur Routine werden" [13]; zwei Spieleranleitungen beschreiben ein Deck, das „auf jeder Verhandlung das theoretische Maximum erreicht" und bei dem „der Kunde nie einen Zug bekommt" – mit Endlosschleife ab 20 Karten und einem vermuteten Fehler, der Geduld ins Negative und zurück dreht [11][12] (Stufe C, aber die Richtung ist eindeutig). *Ermüdung zur Mitte:* PC Gamer selbst nennt das Spiel „auf der Hälfte abgestanden und wiederholt" und zu lang [6]; RPGFan: „nach etwa zwanzig Stunden enden die Überraschungen und der Grind beginnt" [7]. *Zeitdruck:* The Guardian „unnötig strafend", der „Cozy"-Modus kam erst zwei Jahre später nach (R4 Abschnitt 2.2).
 
 **Eigene Primärdaten (Stufe A, Abruf 2026-11-27).** 30 Erfolge, höchster 97,7 %, Median 24,1 %, seltenster 5,1 %. Interessant ist genau ein Erfolg: **`Haggle_StressGameOver` 14,0 %** – nur jeder siebte Besitzer hat überhaupt je eine Verhandlung durch Stress verloren.
 **Deutung (Schätzung):** Das System ist **nachsichtig**. Scheitern ist selten, also ist der Einsatz niedrig. Das erklärt beide Rezensionslager gleichzeitig: in Stunde 1 angenehm leicht, in Stunde 20 ohne Spannung.
@@ -130,10 +127,7 @@ Steam-Seite (A): „Pfandleiher-Simulator mit rundenbasierten Duellen um Gegenst
 | `auction_1PutCar` → `auction_10PutCar` | 20,8 → **1,6 %** | **7,7 %** |
 | `sellmetal_10` → `sellmetal_100` | 18,0 → 4,3 % | 23,9 % |
 
-**Drei Folgerungen.**
-1. **Verhandeln ist die haltbarste Tätigkeit des Spiels** (65,8 % Verbleib gegen 34,7 % beim Verkaufen selbst). Das bestätigt R7 Abschnitt 5 und R10 Abschnitt D: Spieler wiederholen Entscheidungen, nicht Pflichtarbeit.
-2. **Mehr Leute verhandeln 100-mal (49,9 %), als 100 Autos verkaufen (28,6 %).** Eine Verhandlung ist also **nicht** deckungsgleich mit einem Verkauf – entweder zählt der Zähler auch Einkaufsverhandlungen, oder ein Auto braucht mehrere Versuche, oder beides. Welches, ist **nicht belegt** (W8).
-3. **Die Auktion ist praktisch tot**: 1,6 % stellen zehn Autos ein. Bei *Dealer's Life 2* sind es 47,9 % für zehn Auktionsverkäufe. Eine Auktion ist kein Selbstläufer; sie muss in dieselbe Entscheidung eingebettet sein wie der Normalverkauf.
+**Drei Folgerungen.** (1) **Verhandeln ist die haltbarste Tätigkeit des Spiels** – 65,8 % Verbleib gegen 34,7 % beim Verkaufen selbst; das bestätigt R7 Abschnitt 5 und R10 Abschnitt D (Spieler wiederholen Entscheidungen, nicht Pflichtarbeit). (2) **Mehr Leute verhandeln 100-mal (49,9 %), als 100 Autos verkaufen (28,6 %)** – eine Verhandlung ist also nicht deckungsgleich mit einem Verkauf; ob der Zähler Einkaufsverhandlungen mitnimmt oder ein Auto mehrere Versuche braucht, ist **nicht belegt** (W8). (3) **Die Auktion ist praktisch tot** (1,6 % stellen zehn Autos ein, bei *Dealer's Life 2* 47,9 %) – sie muss in dieselbe Entscheidung eingebettet sein wie der Normalverkauf.
 
 **Dazu die Spielaufnahme des Inhabers** (28 Marker in 17:46 min, KONZEPT.md 2): Stimmung kippt nach Minute 12, 7 von 10 „nervt"-Markern danach. Ursachen offen. Für die Verhandlung heißt das: **das System muss in Minute 12 eine neue Entscheidungsart liefern**, nicht die dritte Wiederholung derselben.
 
@@ -144,7 +138,7 @@ Steam-Seite (A): „Pfandleiher-Simulator mit rundenbasierten Duellen um Gegenst
 
 **Car Dealership Simulator 1 und 2.** Über das Verhandeln sagen beide Steam-Seiten nichts (A). Primärdaten: Teil 1 12 Erfolge, Median 26,8 %; Teil 2 **`SellTenCars` 51,8 % → `SellOneHundredCars` 2,5 %, Verbleib 4,8 %**. Zehn Autos schafft die Hälfte, hundert jeder Vierzigste – eine Leiter von 10 auf 100 ist im Genre belegt tödlich (R7 Abschnitt 8.3).
 
-### 1.11 Mount & Blade II: Bannerlord – Überzeugen mit Argumenten, aber als Würfel
+### 1.10 Mount & Blade II: Bannerlord – Überzeugen mit Argumenten, aber als Würfel
 
 **Anspruch des Entwicklers (A).** TaleWorlds beschreibt Überzeugen als „fortgeschritteneres Dialogsystem", mit dem man Nichtspielerfiguren zu etwas bewegt, und nennt es „einen der Hauptwege, auf denen Persönlichkeits- und Reputationssystem ins Spiel kommen" [39][40].
 **Was Spieler erleben.** „Komplett ZUFÄLLIG" [41]; eine Mod-Beschreibung: das System sei „selbst bei hohen Charme-Werten extrem hart gegenüber dem Spieler" und dadurch frustrierend [42]; die angezeigten Prozentzahlen seien „von geringer Bedeutung" (Spielertheorie, unbelegt) [44]; PCInvasion nennt Diplomatie und Dialog „äußerst dürftig" [43].
@@ -152,7 +146,7 @@ Steam-Seite (A): „Pfandleiher-Simulator mit rundenbasierten Duellen um Gegenst
 
 **Lehre, und sie ist präzise.** Bannerlord macht formal alles richtig (Argumente, Persönlichkeit, Reputation, sichtbare Prozentzahl) und scheitert an einer Stelle: **am Ende entscheidet ein Würfel, und der Spieler erkennt den Zusammenhang zwischen seinem Argument und dem Ergebnis nicht.** Das ist der Unterschied zwischen „nachvollziehbar" und „zufällig" – und genau die Grenze, die V9 zieht.
 
-### 1.12 Disco Elysium – sichtbare Gründe, und das Scheitern gehört dazu
+### 1.11 Disco Elysium – sichtbare Gründe, und das Scheitern gehört dazu
 
 **Mechanik (A, Entwicklerblog).** **Weiße Proben** sind wiederholbar, sobald die Fertigkeit steigt oder man neue Information findet; **rote Proben** nur ein einziges Mal, „hier und jetzt" [45]. Das Spiel nennt die Erfolgsaussicht vor der Probe; Doppel-1 und Doppel-6 entscheiden immer [47]. Vor allem: Der Bildschirm **listet alle Modifikatoren mit Grund auf** – jeder Punkt Erfolgsaussicht hat eine Herkunft (Fertigkeit, Kleidung, Wissen, Gedanke).
 **Lob.** PC Gamer: Scheitern sei „die erfrischendste Änderung im Rollenspieldesign seit Jahren" [46]. Entwickler: es sei „lohnend, in manchen Dingen schlecht zu sein", weil interessante rote Fehlschläge entstehen [45].
@@ -161,7 +155,7 @@ Steam-Seite (A): „Pfandleiher-Simulator mit rundenbasierten Duellen um Gegenst
 
 **Das ist die wichtigste Einzelübernahme für unser Spiel:** nicht der Würfel, sondern die **Modifikatorenliste mit Gründen**. Übertragen: „Käufer zahlt bis 17.400 € — lückenloses Serviceheft +600, frische HU +250, Unfall im Gutachten −900, zwei Vorbesitzer −150, Winterreifen fehlen −200." Der Spieler sieht, **warum**, und lernt daraus für den nächsten Einkauf.
 
-### 1.13 Fallout New Vegas / Fallout 3 / Fallout 4 – sichtbare Schwelle gegen verborgenes Gefühl
+### 1.12 Fallout New Vegas / Fallout 3 / Fallout 4 – sichtbare Schwelle gegen verborgenes Gefühl
 
 **Was die Quellen sagen – und wo sie sich widersprechen (W2).** Fallout 3 zeigte eine Prozentzahl; New Vegas habe daraus „eine glatte Rechnung statt einer Prozentzahl" gemacht, also **feste Mindestschwellen statt Würfel** [52]. Das Serien-Wiki beschreibt dagegen Proben in der Form `[Speech 25%]` mit Erfolgsformel [48]. Beides konnte ich nicht auflösen; möglicherweise beschreibt das Wiki die älteren Teile.
 **Fallout 4** verzichtete auf Zahlen zugunsten einer „instinktiveren Darstellung mit unterschiedlichem Ergebnis"; ein Beispiel: eine schwere Probe mit 10 % Aussicht, die dem Spieler **nicht** gezeigt wird [50]. Kritik: Sprachproben hätten sich „nie besonders interessant oder bedeutsam angefühlt" [49].
@@ -170,38 +164,34 @@ Steam-Seite (A): „Pfandleiher-Simulator mit rundenbasierten Duellen um Gegenst
 
 **Folgerung für uns.** Die Schwelle gehört sichtbar gemacht, der **Würfel** gehört weg. Dann gibt es nichts mehr zu laden – denn das Ergebnis ist keine Ziehung, sondern eine Rechnung. Das löst beide Lager gleichzeitig und ist zugleich die Leitplanke „deterministisch mit Seed".
 
-### 1.14 Papers, Please (2013) – Prüfen und Entscheiden unter Zeitdruck
+### 1.13 Papers, Please (2013) – Prüfen und Entscheiden unter Zeitdruck
 
 **Mechanik und Entwicklerabsicht (B).** Lucas Pope: Die Bürokratie war „bequem, weil Regeln sich Tag für Tag ändern lassen, um den Druck zu erhöhen oder die Geschichte zu lenken" [54]; die Tagesstruktur habe es leicht gemacht, „einen komplexen, spielorientierten Satz Regeln und Vorschriften auszufüllen" [53]. PC Gamer: Das Spiel halte Langeweile fern, indem es **allmählich Anreize einführt, Regeln zu verbiegen oder zu brechen** [55]. Die wirtschaftliche Klemme trägt den moralischen Druck: „Um die Familie zu ernähren, brauchst du Geld. Um Geld zu bekommen, musst du so viele Grenzgänger wie möglich abarbeiten" [PopMatters-Analyse, B].
 **Eigene Primärdaten (A).** 13 Erfolge, höchster 57,4 %, Median 15,0 %. **Kein Erfolg für Prüfgenauigkeit** – auch hier wird Können nicht gemessen.
 
-**Vier Bauteile, die wir direkt übernehmen können.**
-1. **Ein Regelwerk, das sich jeden Tag um genau eine Zeile ändert** (bei uns: Marktbericht, neue Umweltzone, neue Gewährleistungsregel, Rückruf).
-2. **Widersprüche zwischen Papieren als Kernaufgabe** – bei uns: Historie gegen Tachostand gegen Serviceheft (KONZEPT 6.1).
-3. **Zeitdruck aus Geld, nicht aus einer Uhr.** Bei uns: Standkosten 25 €/Tag, nicht ein Countdown im Gespräch.
-4. **Nichtwissen als Reiz.** Nicht Zufall, sondern verborgene Information, die man prüfen *kann* (vgl. 2.1).
+**Vier Bauteile, die wir direkt übernehmen können.** (1) **Ein Regelwerk, das sich jeden Tag um genau eine Zeile ändert** – bei uns Marktbericht, neue Umweltzone, Gewährleistungsregel, Rückruf. (2) **Widersprüche zwischen Papieren als Kernaufgabe** – Historie gegen Tachostand gegen Serviceheft (KONZEPT 6.1). (3) **Zeitdruck aus Geld, nicht aus einer Uhr** – Standkosten 25 €/Tag statt Countdown im Gespräch. (4) **Nichtwissen als Reiz** – nicht Zufall, sondern verborgene Information, die man prüfen *kann* (vgl. 2.1).
 
-### 1.15 Sid Meier's Pirates! und Port Royale 4 – Handelsgespräch: wenig belegt, viel Warnung
+### 1.14 Sid Meier's Pirates! und Port Royale 4 – Handelsgespräch: wenig belegt, viel Warnung
 
 **Pirates!** Ich fand **keine Beschreibung eines Handelsgesprächs**. Das Fan-Wiki nennt nur: in jedem Hafen gibt es einen Händler; angezeigt werden die verfügbaren Waren, der Preis je Warentyp und **das Geld, das der Händler für Waren des Spielers ausgeben kann** [58]. Diese Obergrenze ist mechanisch interessant (ein Käufer hat ein Budget und kann nicht beliebig viel aufnehmen) – belegt ist sie nur über ein Fan-Wiki (C).
 **Port Royale 4.** Kritik: die automatisierten Handelsrouten, die Kleinarbeit abnehmen sollen, „haben genau diese mühsame Kleinarbeit schon beim Anlegen der Route" [59]; „solides Handels- und Verwaltungsspiel, das mit der Zeit einfach wiederholend wird und am Ende ein Warten darauf ist, dass Zahlen langsam größer werden" [60]; die Oberfläche sei „einfach problematisch und unintuitiv" [59]. Gegenstimme: das Routensystem sei „sehr intuitiv" [60].
 
 **Lehre.** Wer das Verhandeln automatisiert, ohne die **Entscheidung** zu behalten, bekommt Verwaltung statt Spiel. Automatisierung ist richtig für **Routine**, falsch für den **Kern** (siehe Abschnitt 4).
 
-### 1.16 TCG Card Shop Simulator (2026, 20,49 €) – Preissetzen mit Werkzeugen
+### 1.15 TCG Card Shop Simulator (2026, 20,49 €) – Preissetzen mit Werkzeugen
 
 **Mechanik.** Kein Gespräch, sondern Preisauszeichnung. Ein Fan-Wiki nennt die Faktoren: **Seltenheit, Nachfrage, Markttrend, Ladenruf** – und: ein höherer Ruf erlaubt leicht höhere Preise, ohne Kunden zu verärgern [63]. Ein Test: das Spiel gebe „genug Werkzeuge, dass man nicht blind auszeichnet" [64].
 **Lob.** Mehrere Tests nennen es süchtig machend; der Reiz liegt im Päckchen-Öffnen [62][64]. **Kritik.** Die Bewertung („grading") sei zu glückslastig [64].
 **Eigene Primärdaten (A).** 50 Erfolge, Median 23,6 %. `ACH_SellCard1/2/3` 70,4 → 23,9 → **15,0 %**; `ACH_Profit1/2/3` 65,6 → 23,3 → 13,0 %; `ACH_CustomerPlay1/2/3` 81,5 → 35,4 → 12,1 %.
 **Befund:** Selbst beim bestbewerteten Nachbarn des Genres (95,9 % Zustimmung, R6 Abschnitt 3) fällt jede Dreierleiter auf etwa ein Fünftel. **Dreistufige Leitern sind kein Fortschrittssystem.**
 
-### 1.17 Supermarket Simulator – die Preiskurve, von Spielern vermessen
+### 1.16 Supermarket Simulator – die Preiskurve, von Spielern vermessen
 
 Es gibt keine Verhandlung, nur Preissetzung gegen einen Marktpreis; Kunden beschweren sich über „zu teuer". Spieler haben die Kurve selbst vermessen – und **widersprechen sich (W4)**: ein Aufschlag von 4 % kostete einen Verkauf; 8–10 % gelten als sicher; bei +15 % stiegen die Beschwerden (12 bei +10 %, 45 bei +15 %), der Rohertrag war aber bei den niedrigeren Aufschlägen am höchsten; ein Spieler berichtet, der Bruttoumsatz habe von Marktpreis bis **doppeltem** Marktpreis nur um ein paar hundert Dollar geschwankt [65]. Eine Mod modelliert es offen: Kaufwahrscheinlichkeit steigt entlang einer Kurve von 0 % bei Maximalpreis bis 100 % bei Marktpreis [66].
 **Eigene Primärdaten (A).** 15 Erfolge; `50_CHECKOUTS` 91,5 % → `100_CHECKOUTS` 87,9 % = **96,1 % Verbleib** – der beste Wert des ganzen Feldes.
 **Lehre.** Eine Preis-Nachfrage-Kurve muss **im Spiel sichtbar** sein, sonst vermessen sie die Spieler im Forum. Unsere Antwort: Preiselastizität als Kurve im Inserat anzeigen (R1 Abschnitt 5.5, Platzhalter k = 10).
 
-### 1.18 Drei Randfälle: House Flipper, Big Ambitions, Dave the Diver
+### 1.17 Drei Randfälle: House Flipper, Big Ambitions, Dave the Diver
 
 **House Flipper 1 / 2 – Verhandeln als Randnotiz.** Spielerkritik (C): „völlig kaputt", es gebe „keine Möglichkeit, ein Gegenangebot zu machen, die einzige Option ist Abbrechen"; einer nahm nach mehreren Ablehnungen einfach den Erstpreis; in Teil 2 trifft die Kritik die **fehlende Rückmeldung** („Renovieren ist langweilig ohne die Seitenleiste, die sagt, was die Leute wollen") [68]. Primärdaten (A): 96 Erfolge, Median 2,0 %, **`Negotiator` 1,7 %** (Bedingung laut Ratgeber: 50.000 € über dem Einkauf verhandeln [69]). **Lehre:** Verhandeln ohne Gegenangebot ist das Ja/Nein-Rätsel, das V9 verbietet – und 1,7 % ist, was es an Beteiligung erzeugt.
 
@@ -209,12 +199,12 @@ Es gibt keine Verhandlung, nur Preissetzung gegen einen Marktpreis; Kunden besch
 
 **Dave the Diver – Verkaufen als Menüarbeit.** Speisekarte setzen, Preise anheben, Personal zuweisen. Kritik: das Restaurant habe „überfrachtet, was Speisekarte, Rezeptforschung, eine Instagram-Nachbildung und Personalzuweisung betrifft" [73]; „ein flaches Tauch-Minispiel neben einem flachen Gastro-Minispiel" [72]; Game8 6/10, „künstlich verlängert" (R4 Abschnitt 2.3). Primärdaten (A): 56 Erfolge, Median 34,0 % – und **kein einziger** Erfolg zu Verkauf, Preis, Kunde oder Handel. Verkaufen ist hier keine gemessene Tätigkeit.
 
-### 1.19 Double Dealers (13.10.2026, 7,79 €) – Auktion mit verborgener Wahrheit
+### 1.18 Double Dealers (13.10.2026, 7,79 €) – Auktion mit verborgener Wahrheit
 
 Steam (A): 3–6 Spieler; jede Runde ist einer **Verkäufer und kennt allein die ganze Wahrheit** über das Angebot. Er sieht den echten Marktwert und **zwei verborgene Klauseln**, die Käufer nicht. In Echtzeit wird verhandelt, gedrängt, geblufft und überboten; läuft der Zeitgeber ab, wird verkauft und die Wahrheit aufgedeckt. Die Klauseln können nützlich oder schädlich sein [34]. Steam-Bewertung laut Suchtreffer „Mostly Positive (75 % von 81)" (C, nicht selbst verifiziert).
 **Lehre.** Die saubere Bauform für „mehrere Interessenten": **asymmetrische Information plus Aufdeckung am Ende**. Für unseren Einzelspieler-Fall heißt das: mehrere Interessenten mit verschiedenen verborgenen Zahlungsbereitschaften, und die Wahrheit kommt **nach** dem Zuschlag heraus (Abschnitt 5).
 
-### 1.20 Vergleichstabelle: Eingaben, Dauer, Zehnter-Mal-Test
+### 1.19 Vergleichstabelle: Eingaben, Dauer, Zehnter-Mal-Test
 
 Eingabezahl und Dauer sind, wo nicht anders gekennzeichnet, **Schätzung (Claude)** aus der Mechanikbeschreibung. Nur die Potionomics-Zeit ist belegt [5].
 „Spaß beim zehnten Mal?" ist mein Urteil aus Kritik plus Erfolgsquoten, nicht eine Messung.
@@ -239,11 +229,10 @@ Eingabezahl und Dauer sind, wo nicht anders gekennzeichnet, **Schätzung (Claude
 | TCG Card Shop Sim | Preis auszeichnen, 4 sichtbare Faktoren [63] | 1–2 je Ware | 5–10 s | Ja, trägt aber über das Päckchen-Öffnen [62] |
 | Supermarket Sim | Preis gegen Marktpreis | 1 je Ware | 3–8 s | Ja – 96,1 % Verbleib, aber Kurve unsichtbar (A) |
 | House Flipper | Angebot annehmen oder abbrechen | 1 | 3–5 s | **Nein** – `Negotiator` 1,7 % (A) |
-| Big Ambitions | keine Verhandlung | 0 | – | – |
 | Dave the Diver | Preis im Menü | 1 je Gericht | 3–5 s | Nein – 0 von 56 Erfolgen zum Verkauf (A) |
 | Double Dealers | Echtzeit-Auktion mit Bluff | viele, Mehrspieler | 60–120 s | Ja, aber nur gegen Menschen [34] |
 
-**Das Muster über alle 21 Fälle:** Verhandlungen, die beim zehnten Mal noch tragen, haben **verborgene Information, die man durch Arbeit aufdecken kann**, und **sichtbare Gründe für das Ergebnis**. Verhandlungen, die abfallen, haben entweder nichts zu entdecken (Moonlighter, House Flipper) oder keine erkennbare Ursache-Wirkung (Winkeltje, Bannerlord).
+**Das Muster über alle 19 Zeilen:** Verhandlungen, die beim zehnten Mal noch tragen, haben **verborgene Information, die man durch Arbeit aufdecken kann**, und **sichtbare Gründe für das Ergebnis**. Die abfallenden haben entweder nichts zu entdecken (Moonlighter, House Flipper) oder keine erkennbare Ursache-Wirkung (Winkeltje, Bannerlord).
 
 ---
 
@@ -270,10 +259,7 @@ Ein Gespräch, das nicht scheitern kann, hat keinen Einsatz – siehe Potionomic
 ### 2.4 Wiederholbarkeit ohne Ermüdung
 
 Hier sitzt die Hauptgefahr. Potionomics ermüdet, weil das Deck nach einigen Stunden gelöst ist [11][13]; Recettear, weil die Archetypen bekannt sind [17]. Papers, Please ermüdet nicht, weil **jeden Tag eine Regel dazukommt** [54] und weil Anreize zum Regelbrechen allmählich eingeführt werden [55].
-**Für uns, drei Mittel:**
-1. **Neue Einwandart statt neuer Zahl.** Der Einwandkatalog ist endlich und handgeschrieben (R4 Abschnitt 2.2: kein Zielgenerator), öffnet sich aber in Stufen: Kapitel 1 drei Einwände, Kapitel 3 sieben, Kapitel 5 zwölf.
-2. **Neue Abschlussart.** Barkauf → Inzahlungnahme → Finanzierung → Flottengeschäft. Jede bringt eine neue Zahl ins Gespräch.
-3. **Delegieren.** Ab Kapitel 3 übernimmt ein angestellter Verkäufer Routinegespräche nach den **gleichen Regeln** (KONZEPT 6.6: keine Sonderrechte für die KI), mit sichtbar schlechterem Ergebnis als der geübte Spieler.
+**Für uns, drei Mittel.** (1) **Neue Einwandart statt neuer Zahl:** der Einwandkatalog ist endlich und handgeschrieben (R4 Abschnitt 2.2: kein Zielgenerator), öffnet sich aber in Stufen – Kapitel 1 drei Einwände, Kapitel 3 sieben, Kapitel 5 zwölf. (2) **Neue Abschlussart:** Barkauf → Inzahlungnahme → Finanzierung → Flottengeschäft, jede bringt eine neue Zahl ins Gespräch. (3) **Delegieren:** ab Kapitel 3 übernimmt ein angestellter Verkäufer Routinegespräche nach den **gleichen Regeln** (KONZEPT 6.6: keine Sonderrechte für die KI), mit sichtbar schlechterem Ergebnis als der geübte Spieler.
 
 ### 2.5 Tempo und Eingabeaufwand
 
@@ -290,10 +276,7 @@ Die Forschung sagt, woran das liegt und was hilft:
 - Spiellogdaten machen Verbesserung messbar: eine Auswertung von StarCraft-2-Wiederholungen zeigte, dass in ruhigen Lagen eingeübte Gewohnheiten später unter Druck getragen werden [85].
 - Warnung: „Das Design klassischer ‚Casual'-Spiele kann den Grundsätzen des Fertigkeitserwerbs durch bewusstes Üben widersprechen" [87]. Genau diese Falle steht uns offen.
 
-**Übertragung (Vorschlag), drei Bauteile:**
-1. **Trefferquote der eigenen Schätzung** über die letzten 20 Gespräche, als Verlauf, nie überschrieben (R9 Rang 1 und M20). Vor jedem Gespräch schätzt der Spieler die Zahlungsbereitschaft; danach zeigt das Spiel die Abweichung in Prozent.
-2. **Abweichungsanzeige mit Begründungsliste** nach jedem Abschluss, im Stil von Disco Elysiums Modifikatoren – nicht „gut gemacht", sondern „du hast 380 € über deiner Untergrenze abgeschlossen, 220 € davon kamen aus dem Serviceheft, 160 € aus der frischen HU; 300 € hast du liegengelassen, weil du die Winterreifen nicht angeboten hast."
-3. **Übungsmodus ohne Geldfolgen** (die „bewusste Übung" aus [86]): ein Gesprächsarchiv, in dem alte Gespräche mit festem Seed wiederholbar sind, mit Zielwert „schlage dein eigenes Ergebnis". Keine Belohnung, keine Erfolge, kein Geld – nur die eigene Bestleistung.
+**Übertragung (Vorschlag), drei Bauteile.** (1) **Trefferquote der eigenen Schätzung** über die letzten 20 Gespräche, als Verlauf, nie überschrieben (R9 Rang 1 und M20): vor dem Gespräch schätzt der Spieler die Zahlungsbereitschaft, danach zeigt das Spiel die Abweichung in Prozent. (2) **Abweichungsanzeige mit Begründungsliste** nach jedem Abschluss, im Stil von Disco Elysiums Modifikatoren – nicht „gut gemacht", sondern „du hast 380 € über deiner Untergrenze abgeschlossen, 220 € davon aus dem Serviceheft, 160 € aus der frischen HU; 300 € liegengelassen, weil du die Winterreifen nicht angeboten hast." (3) **Übungsmodus ohne Geldfolgen** (die „bewusste Übung" aus [86]): ein Gesprächsarchiv, in dem alte Gespräche mit festem Seed wiederholbar sind, Zielwert „schlage dein eigenes Ergebnis" – keine Belohnung, keine Erfolge, kein Geld, nur die eigene Bestleistung.
 
 ---
 
@@ -308,8 +291,7 @@ Die Forschung sagt, woran das liegt und was hilft:
 | **Belohnung fürs Spam-Klicken** | Potionomics: Endlosschleife, „der Kunde bekommt nie einen Zug" [11] | Optimale Strategie ist mechanisch, nicht gedanklich | Jede Eingabe kostet **Geduld**, und Geduldkosten steigen je Runde (Potionomics' eigene gute Idee [9]); Interesse gedeckelt |
 | **„Laden, bis es passt"** | Fallout: sichtbare Prozentzahlen „verwandelten die Fertigkeit in eine Speichern-und-Laden-Angelegenheit" [52]; Disco Elysium: Spieler laden bei Fehlschlag [78] | Zerstört jeden Einsatz | Kein Würfel im Ausgang ⇒ Laden ändert nichts. Zusätzlich: Angebot und Zahlungsbereitschaft des Kunden sind **beim Betreten des Hofs** festgelegt und bleiben über Laden hinweg gleich (Seed) |
 | **Verhandeln ohne Gegenangebot** | House Flipper: „keine Möglichkeit für ein Gegenangebot, einzige Option Abbrechen" [68]; `Negotiator` 1,7 % (A) | Ja/Nein-Rätsel – von V9 ausdrücklich verboten | Immer mindestens drei Antwortwege: Beleg, Zugeständnis, Preis |
-| **Rückmeldung ohne Einsatz** | Moonlighter: „keine nennenswerte Strafe für falsche Preise" [22]; „kein Anreiz, den Satz zu ändern" [21] | Lernen ohne Grund | Fehlpreis kostet messbar: Standkosten je Tag, Rohertrag je Nachlass |
-| **Kurve nur im Forum** | Supermarket Simulator: Spieler vermessen Preisschwellen selbst, mit widersprüchlichen Ergebnissen [65]; eine Mod liefert die Kurve nach [66] | Wissen bleibt außerhalb des Spiels | Preis-Anfragen-Kurve **im Inserat anzeigen** |
+| **Rückmeldung ohne Einsatz, Kurve nur im Forum** | Moonlighter „keine Strafe für falsche Preise", „kein Anreiz, den Satz zu ändern" [21][22]; Supermarket Simulator: Spieler vermessen die Preisschwellen selbst, widersprüchlich [65], eine Mod liefert die Kurve nach [66] | Lernen ohne Grund; Wissen bleibt außerhalb des Spiels | Fehlpreis kostet messbar (Standkosten je Tag, Rohertrag je Nachlass) **und** Preis-Anfragen-Kurve im Inserat anzeigen |
 | **Grauzone als bequemster Weg** | Dealer's Life 2: `ITEMS_SOLD_FAKE_10` 26,4 % (A); Car Dealer Sim `SleazySalesman` 77,3 % (A, Deutung unsicher); R6 Befund 7 | Unehrlichkeit wird Standard | Entdeckungsrate steigt mit Häufigkeit und Höhe; Zielverhältnis 3:1 (Synthese Abschnitt 5) |
 | **Leitern von 10 auf 100** | Car Dealership Sim 2: 51,8 % → 2,5 % (A); CFSS `sellcar` 82,4 % → 28,6 % (A) | 95 von 100 sehen das Ende nie | Höchstens Verdopplung je Stufe, höchstens drei Stufen (R7 8.3) |
 
@@ -319,9 +301,7 @@ Die Forschung sagt, woran das liegt und was hilft:
 
 **Was die Richtlinien sagen.** Die *Game Accessibility Guidelines* fordern: „Herausforderungen, die außerhalb der Kernmechanik liegen, optional machen – über eine kontextbezogene Überspring-Möglichkeit, über Einstellungen oder als Teil der Schwierigkeitswahl" [74]. Das Muster „Bypass" von accessible.games greift, wenn ein Spieler einen Teil selbst nach Anpassungen nicht bewältigen kann; Beispiel: *Marvel's Spider-Man* erlaubt es, Rätsel zu überspringen, auch handlungspflichtige, und Reaktionssequenzen automatisch zu lösen [75]. In *Life is Strange: True Colors* gibt das Überspringen sogar das **bessere** Ergebnis – „ein Minispiel wird automatisch gewonnen" [75]. Eine Speedrun-Gemeinschaft bewertete eine Auto-Minispiel-Einstellung als zulässig, weil sie nur Schwierigkeit senkt, ohne Wettbewerbsvorteil [75]. Entwickler lösen es oft so: überspringbar **nach dem ersten Mal**, oder Auto-Auflösung nach mehreren Fehlversuchen [75].
 
-**Wann Überspringen gut ist – und wann es das Spiel zerstört.** *Port Royale 4* ist die Warnung: Automatisierung, die die **Entscheidung** mitnimmt, hinterlässt Verwaltung [59][60]. Umgekehrt: *Winkeltje*-Spieler wünschen sich ausdrücklich, Preise beim Auslegen zu setzen statt jeden Verkauf zu verhandeln [25] – also Automatisierung für den Routinefall.
-
-**Vorschlag für uns, drei Stufen, jederzeit in den Einstellungen umschaltbar:**
+**Wann Überspringen gut ist – und wann es das Spiel zerstört.** *Port Royale 4* ist die Warnung: Automatisierung, die die **Entscheidung** mitnimmt, hinterlässt Verwaltung [59][60]. Umgekehrt wünschen *Winkeltje*-Spieler ausdrücklich, Preise beim Auslegen zu setzen statt jeden Verkauf zu verhandeln [25] – also Automatisierung für den Routinefall. **Vorschlag: drei Stufen, jederzeit in den Einstellungen umschaltbar.**
 
 | Stufe | Was passiert | Ergebnis | Für wen |
 |---|---|---|---|
@@ -401,24 +381,21 @@ Hand: (1) Serviceheft lückenlos   1 Geduld   gegen [zu teuer]
 
 **Bildschirm (Textskizze).**
 ```
-┌─ VERHANDLUNGSBOGEN ─ Kombi Nordvik 2.0 · Schild 17.400 € ──────────────────────────────┐
-│ Frau Behrend · Pendlerin · Budget unklar · fragte zuerst nach der Rate   ⚑ Tell        │
-│                                                                                        │
-│ Deine Schätzung: 17.000 €        Geduld ███████░░░ 7      Zugeständnisbudget 620 €     │
-│                                                                                        │
-│ EINWÄNDE                                   ANTWORTEN                                   │
-│ 1. „Die Rate wäre mir zu hoch."            › Finanzierung: 48 statt 36 Monate          │
-│                                            › Anzahlung senken                          │
-│                                            › Preis −400 €                              │
-│ 2. „Zwei Vorbesitzer in vier Jahren?"      › Historie vorlegen  (Beleg vorhanden ✓)    │
-│                                            › Gutachten zeigen   (kostet 120 €)         │
-│ 3. „Die HU läuft im Februar ab."           › Frische HU dazu   (−150 €)                │
-│                                                                                        │
-│ WARUM SIE ZAHLT, WAS SIE ZAHLT:  Serviceheft +600 · ein Halter weniger als erwartet    │
-│   +150 · Unfall im Gutachten −900 · Winterreifen fehlen −200                           │
-│                                                                                        │
-│ [Antworten]   [Abschlussblatt]   [Auf morgen verschieben]   [Schnellverkauf 16.900 €]  │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+VERHANDLUNGSBOGEN · Kombi Nordvik 2.0 · Schild 17.400 €
+Frau Behrend · Pendlerin · Budget unklar · fragte zuerst nach der Rate        ⚑ Tell
+Deine Schätzung 17.000 €    Geduld ███████░░░ 7    Zugeständnisbudget 620 €
+
+EINWÄNDE                                ANTWORTEN
+1. „Die Rate wäre mir zu hoch."         › Finanzierung: 48 statt 36 Monate
+                                        › Anzahlung senken   › Preis −400 €
+2. „Zwei Vorbesitzer in vier Jahren?"   › Historie vorlegen (Beleg vorhanden ✓)
+                                        › Gutachten zeigen (kostet 120 €)
+3. „Die HU läuft im Februar ab."        › Frische HU dazu (−150 €)
+
+WARUM SIE ZAHLT, WAS SIE ZAHLT: Serviceheft +600 · ein Halter weniger als
+erwartet +150 · Unfall im Gutachten −900 · Winterreifen fehlen −200
+
+[Antworten] [Abschlussblatt] [Auf morgen verschieben] [Schnellverkauf 16.900 €]
 ```
 **Eingaben:** 4–9. **Dauer:** 50–110 s (Routinefall mit einem Einwand: 3 Eingaben, 30 s).
 **Vorteile:** spricht **Autohaussprache** und entspricht V9 Wort für Wort; die Begründungsliste ist das belegt wirksamste Einzelelement des ganzen Feldes [45][46] und liefert gleichzeitig die Meisterschaftsmessung (2.6); Einwände sind handgeschrieben und damit erweiterbar, ohne Balance zu brechen; skaliert sauber von einem auf vier Einwände und damit über Kapitel hinweg.
@@ -433,20 +410,16 @@ Hand: (1) Serviceheft lückenlos   1 Geduld   gegen [zu teuer]
 
 **Bildschirm (Textskizze).**
 ```
-┌─ ABSCHLUSSBLATT ─ Kombi Nordvik 2.0 ───────────────────────────────────────────────────┐
-│                                                                                        │
-│    INZAHLUNGNAHME            FAHRZEUGPREIS          Rohertrag jetzt   2.310 €          │
-│    Golfkombi, 11 J.          17.400 €               Untergrenze      15.090 €          │
-│    sie erwartet  3.000 €     Nachlass  −400 €       Diff.besteuerung   −369 €          │
-│    du bietest    2.100 €                            Standkosten bisher −900 €          │
-│                                                                                        │
-│    ANZAHLUNG                 MONATSRATE                                                │
-│    2.000 €                   48 Monate · 268 €      Provision Bank    +380 €           │
-│                                                                                        │
-│    Frau Behrend schaut auf: ► MONATSRATE  (ihr Ziel: unter 280 €)                      │
-│                                                                                        │
-│    [Blatt offen hinlegen]   [Blatt falten – nur Rate zeigen]   ⚠ Ruf −3, Rückgabe +8 % │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+ABSCHLUSSBLATT · Kombi Nordvik 2.0
+  INZAHLUNGNAHME          FAHRZEUGPREIS        Rohertrag jetzt    2.310 €
+  Golfkombi, 11 J.        17.400 €             Untergrenze       15.090 €
+  sie erwartet 3.000 €    Nachlass −400 €      Diff.besteuerung    −369 €
+  du bietest   2.100 €                         Standkosten bisher  −900 €
+  ANZAHLUNG               MONATSRATE
+  2.000 €                 48 Monate · 268 €    Provision Bank      +380 €
+
+  Frau Behrend schaut auf: ► MONATSRATE (ihr Ziel: unter 280 €)
+  [Blatt offen hinlegen]  [Blatt falten – nur Rate zeigen]  ⚠ Ruf −3, Rückgabe +8 %
 ```
 **Eingaben:** 3–6 (je Feld eine Anpassung plus Abschluss). **Dauer:** 40–70 s.
 **Vorteile:** das ehrlichste Stück Branchenrealität im ganzen Entwurfsfeld, und zugleich die **Lehrmaschine für V8** – der Spieler sieht Rohertrag, Differenzbesteuerung und Standkosten in derselben Ansicht, in der er verhandelt; Inzahlungnahme und Finanzierung sind nicht Zusatzknöpfe, sondern konstruktiv eingebaut (R2 Abschnitt 9 und 10); „falten" liefert eine Grauzone, die ihren Preis hat.
@@ -462,13 +435,12 @@ Hand: (1) Serviceheft lückenlos   1 Geduld   gegen [zu teuer]
 Begründung, in der Reihenfolge der Belegstärke:
 
 1. **B ist die einzige Form, die V9 vollständig abdeckt.** Einwände, Argumente mit Belegen, Zugeständnisse statt Preisnachlass, Inzahlungnahme, Finanzierung, Abschluss, Nachbetreuung – das sind sieben Anforderungen, und B hat für jede einen Schritt. A hat vier, C hat drei.
-2. **Die Begründungsliste ist das belegt stärkste Einzelelement des Feldes.** Disco Elysiums sichtbare Modifikatoren sind der einzige Mechanismus in 21 untersuchten Spielen, den Presse als Designfortschritt feiert [46], und gleichzeitig die Voraussetzung dafür, dass Übung zu Können wird [87]. Sie löst außerdem drei Fehler auf einmal: Schieberegler ohne Gründe, Zufall statt Können, Rückmeldung ohne Einsatz.
+2. **Die Begründungsliste ist das belegt stärkste Einzelelement des Feldes.** Disco Elysiums sichtbare Modifikatoren sind der einzige Mechanismus in 26 untersuchten Titeln, den Presse als Designfortschritt feiert [46], und gleichzeitig die Voraussetzung dafür, dass Übung zu Können wird [87]. Sie löst außerdem drei Fehler auf einmal: Schieberegler ohne Gründe, Zufall statt Können, Rückmeldung ohne Einsatz.
 3. **A ist belegt anfällig.** Die Kartenform ist in ihrem eigenen Vorbild gelöst worden („der Kunde bekommt nie einen Zug" [11]), und Nutzer nennen dominante Strategien, die „fast sofort zur Routine" werden [13]. Dazu: *Haggle Battle* baut genau diese Form gerade mit Kampfvokabular [33] – ein Markt, in dem wir der zweite wären, mit der Form, die V9 ablehnt.
 4. **C allein wäre ein halbes System**, als Abschluss von B dagegen genau richtig: Der Zielkonflikt aus Abschnitt 2.2 (Nachlass gegen Standzeit, Zugeständnis gegen Preis) braucht eine Ansicht, in der Rohertrag, Steuer und Standkosten gleichzeitig sichtbar sind. Das ist Vorgabe V8, Regel 3 („zwei Zahlen in der Oberfläche"), und C erfüllt sie.
-5. **Das Tempo trägt.** Routinefall 3 Eingaben in 30 Sekunden, schwerer Fall 9 Eingaben in 110 Sekunden, Schnellverkauf 1 Eingabe. Bei 6–10 Verkäufen je Spieltag bleibt die Verhandlung unter der Hälfte der Tagesphase.
-6. **Das Risiko ist bekannt und beherrschbar:** B ist textlastig. Gegenmaßnahme: harter Deckel von zwei Zeilen je Einwand und zwei Zeilen je Antwort, Katalog zuerst mit **drei** Einwänden im Prototyp, Erweiterung erst nach dem Markerverfahren des Inhabers am spielbaren Kern (M2).
+5. **Das Tempo trägt und das Risiko ist beherrschbar.** Routinefall 3 Eingaben in 30 Sekunden, schwerer Fall 9 Eingaben in 110 Sekunden, Schnellverkauf 1 Eingabe – bei 6–10 Verkäufen je Spieltag bleibt die Verhandlung unter der Hälfte der Tagesphase. Dass B textlastig ist, bleibt das Hauptrisiko; Gegenmaßnahme: harter Deckel von zwei Zeilen je Einwand und zwei je Antwort, Katalog zuerst mit **drei** Einwänden im Prototyp, Erweiterung erst nach dem Markerverfahren des Inhabers am spielbaren Kern (M2).
 
-**Was ausdrücklich nicht gebaut wird:** ein Schieberegler für den Preis · ein Würfel im Gesprächsausgang · eine Kartenhand mit Ziehzufall · eine Verhandlung ohne Gegenangebot · eine Zählleiter über 25 Gesprächen hinaus · eine Echtzeituhr im Gespräch.
+**Nicht gebaut wird:** ein Schieberegler für den Preis · ein Würfel im Gesprächsausgang · eine Kartenhand mit Ziehzufall · eine Verhandlung ohne Gegenangebot · eine Zählleiter über 25 Gespräche hinaus · eine Echtzeituhr im Gespräch.
 
 ---
 
@@ -662,19 +634,16 @@ Abrufdatum aller eigenen Abrufe: **2026-11-27**. „o. D." = kein Datum auf der 
 
 ### 12.1 Ausdrücklich fehlend
 
-1. **Die Verhandlungsmechanik unseres Hauptvorbilds ist unbeschrieben.** Keine Quelle erklärt, was in *Car For Sale Simulator* beim Verhandeln passiert. **Schließbar in einer Stunde:** Der Inhaber hat das Spiel und hat schon einmal aufgezeichnet – eine zweite, gezielte Aufnahme von **fünf Verhandlungen** mit Zählung der Eingaben und Messung der Dauer würde die größte Lücke dieser Datei schließen und Tabelle 1.20 von Schätzung auf Messung heben.
+1. **Die Verhandlungsmechanik unseres Hauptvorbilds ist unbeschrieben.** Keine Quelle erklärt, was in *Car For Sale Simulator* beim Verhandeln passiert. **Schließbar in einer Stunde:** Der Inhaber hat das Spiel und hat schon einmal aufgezeichnet – eine zweite, gezielte Aufnahme von **fünf Verhandlungen** mit Zählung der Eingaben und Messung der Dauer würde die größte Lücke dieser Datei schließen und Tabelle 1.19 von Schätzung auf Messung heben.
 2. **Keine Steam-Rezensionstexte** (HTTP 302 bei 13 von 13). Alles, was hier „Spieler kritisieren" heißt, kommt aus Presse, Foren und Aggregatoren. Vor Umsetzungsentscheidungen echte Spielerstimmen selbst erheben (M5).
 3. **Erfolgsbeschreibungen fehlen.** 919 Erfolge, aber nur die zehn „highlighted" je Spiel mit Anzeigenamen. Mit einem kostenlosen Steam-Schlüssel wäre `GetSchemaForGame` abrufbar und alle „(abgeleitet)"-Markierungen würden zu belegten Aussagen – insbesondere `SleazySalesman` (77,3 %) und Winkeltjes `IRON_PRICE` (53,4 %, W5).
-4. **Eingabezahlen und Gesprächsdauern** sind für 19 von 21 Spielen Schätzung. Nur eine eigene Messung hilft.
-5. **Potionomics' Kartenbalance nach dem Masterwork-Update** (22.10.2024) ist unbelegt; der behauptete Geduld-Fehler [11] könnte längst behoben sein. Für unsere Folgerung ist das unerheblich (wir bauen keine Karten), für die Fairness gegenüber dem Spiel nicht.
-6. **Haggle Battle ist unveröffentlicht.** Sobald es erscheint, ist es der direkteste Wettbewerber zu unserem Verhandlungskern und sollte nachgemessen werden (Erfolgsquoten, Monatszustimmung).
-7. **Durchschnittlich gewährter Nachlass im deutschen Gebrauchtwagenhandel** bleibt offen (R1 Abschnitt 3.6: nur Obergrenzen, „bis 30 %" mit der Branchenrendite unvereinbar). Unsere Werte in 10.3 sind daran **nicht** kalibriert, sondern an V8.
-8. **Keine Forschung zu Verhandlungsmechaniken in Wirtschaftssimulationen.** Die Fertigkeitsforschung ([85][86][87]) stammt aus Schach, StarCraft und Laborversuchen. Alles in Abschnitt 2.6 ist **Übertragung**, nicht Befund.
+4. **Eingabezahlen und Gesprächsdauern** sind in Tabelle 1.19 für 17 von 19 Zeilen Schätzung (einzige belegte Zeitangabe: Potionomics; Haggle Battle ist unbekannt). Nur eine eigene Messung hilft.
+5. **Potionomics' Kartenbalance nach dem Masterwork-Update** (22.10.2024) ist unbelegt; der behauptete Geduld-Fehler [11] könnte längst behoben sein (für unsere Folgerung unerheblich, für die Fairness gegenüber dem Spiel nicht). Und **Haggle Battle ist unveröffentlicht** – sobald es erscheint, ist es der direkteste Wettbewerber zu unserem Verhandlungskern und sollte nachgemessen werden.
+6. **Durchschnittlich gewährter Nachlass im deutschen Gebrauchtwagenhandel** bleibt offen (R1 Abschnitt 3.6: nur Obergrenzen, „bis 30 %" mit der Branchenrendite unvereinbar) – unsere Werte in 10.3 sind daran **nicht** kalibriert, sondern an V8. Und es gibt **keine Forschung zu Verhandlungsmechaniken in Wirtschaftssimulationen**: die Fertigkeitsforschung [85][86][87] stammt aus Schach, StarCraft und Laborversuchen, alles in Abschnitt 2.6 ist **Übertragung**, nicht Befund.
 
 ### 12.2 Nächste Schritte (Vorschlag)
 
 1. **Zweite Spielaufnahme des Inhabers**, gezielt auf fünf Verhandlungen im Vorbild (Lücke 1 und 4).
 2. **Entwurf B als Papierprototyp** mit drei Einwänden und zwei Kundentypen – auf Papier spielbar, bevor eine Zeile Code entsteht.
 3. **Steam-Schlüssel holen** und `GetSchemaForGame` für die 19 gemessenen Spiele abrufen (Lücke 3; nützt auch R3 und R7).
-4. **Bot-Simulation für P10 und P11** (keine dominante Strategie, Schnellverkauf nie besser) sobald der Regelkern aus M1 steht.
-5. **Entscheidung des Inhabers** zu den zwei Fragen in 10.5 einholen; ohne Antwort gilt der Standardvorschlag.
+4. **Bot-Simulation für P10 und P11** (keine dominante Strategie, Schnellverkauf nie besser), sobald der Regelkern aus M1 steht – und **Entscheidung des Inhabers** zu den zwei Fragen in 10.5 einholen; ohne Antwort gilt der Standardvorschlag.
