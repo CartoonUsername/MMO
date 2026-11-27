@@ -145,9 +145,8 @@ Weiter belegt: Valve erstattet grundsätzlich jeden Titel innerhalb der Frist mi
 
 **Folgerungen [Vorschlag], unmittelbar bauwirksam:**
 
-1. Das Spiel muss **innerhalb von zwei Stunden** seinen eigentlichen Reiz gezeigt haben – nicht angedeutet, gezeigt. Alles, was „nach ein paar Stunden richtig gut wird“, ist für die Rückerstattungsquote wertlos.
+1. Das Spiel muss **innerhalb von zwei Stunden** seinen eigentlichen Reiz gezeigt haben – nicht angedeutet, gezeigt. Alles, was „nach ein paar Stunden richtig gut wird“, ist für die Rückerstattungsquote wertlos. Daraus folgt ein hartes, prüfbares Qualitätsziel für KONZEPT §10: **„Nach 90 Minuten hat der Spieler mindestens einen vollen Spieltag abgeschlossen, einen versteckten Mangel selbst gefunden, eine Verhandlung gewonnen und eine Spezialisierungsentscheidung gesehen.“**
 2. Der Early-Access-Hinweis ist eine Falle für M5 (KONZEPT §15): In Early Access verbrauchen Tester das Zwei-Stunden-Fenster, bevor die 14 Tage überhaupt laufen. **Eine Demo ist deshalb der sicherere Weg zum Wunschlisten-Test als ein früher Verkauf** [Vorschlag].
-3. Die Zeitgrenze liefert uns ein hartes, prüfbares Qualitätsziel für KONZEPT §10: **„Nach 90 Minuten hat der Spieler mindestens einen vollen Spieltag abgeschlossen, einen versteckten Mangel selbst gefunden, eine Verhandlung gewonnen und eine Spezialisierungsentscheidung gesehen.“**
 
 ### 3.3 Sitzungslänge als Zielgröße
 
@@ -200,8 +199,7 @@ Stichprobe: 3.582 PC-Titel (2025), **F2P und Premium gemischt** [Q25]. **Empfehl
 **Die drei lehrreichsten Einzelfälle:**
 
 1. **Supermarket Simulator** – nur 15 Erfolge, und die Form ist brutal: `50_CHECKOUTS` 91,5 %, `100_CHECKOUTS` 87,9 %, dann `4_LICENCES` **30,0 %**, `DOOR_NAME` 26,4 %, `TAKE_LOAN` 25,7 %, bis `PURCHASED_ALL_SECTIONS` 4,7 %. Also: **Fast neun von zehn Käufern kassieren hundert Kunden ab, aber nur drei von zehn erweitern den Laden auf vier Lizenzen.** Die Wiederholungshandlung wird massenhaft gemacht, die Breite des Spiels sehen die meisten nie.
-2. **Two Point Hospital** – `CURE_PATIENT` 94,2 %, dann `HOSPITAL_LEVEL_1` 58,5 %, `CURE_PATIENTS_LARGE` 35,0 %. **Mehr als ein Drittel der Käufer kommt nicht einmal durch das erste Krankenhaus.** 80,3 % aller Erfolge liegen unter 10 %.
-3. **Gas Station Simulator** – der Gegenentwurf: zwölf Erfolge über 83 %, Median 54,6 %, nur 17,8 % der Erfolge unter 10 %. Die ersten Stunden sind mit vielen, dicht liegenden, erreichbaren Zielen bestückt.
+2. **Two Point Hospital** – `CURE_PATIENT` 94,2 %, dann `HOSPITAL_LEVEL_1` 58,5 %, `CURE_PATIENTS_LARGE` 35,0 %: **mehr als ein Drittel der Käufer kommt nicht einmal durch das erste Krankenhaus**, 80,3 % aller Erfolge liegen unter 10 %. **Gas Station Simulator** ist der Gegenentwurf: zwölf Erfolge über 83 %, Median 54,6 %, nur 17,8 % unter 10 % – die ersten Stunden sind mit vielen, dicht liegenden, erreichbaren Zielen bestückt.
 
 **Was diese Daten belegen und was nicht – ausdrücklich:**
 
@@ -290,11 +288,8 @@ Die Kategorien überschneiden sich; alle beruhen auf psychologischer Beeinflussu
 
 ### 5.3 Deutschland: Jugendschutz und USK
 
-- Die USK stuft **nicht-inhaltsbezogene Elemente wie In-Game-Käufe mit zufälligen Spielvorteilen aus rechtlichen Gründen nicht in die Altersfreigabe ein**, berücksichtigt sie aber über **Zusatzinformationen und Deskriptoren** [Q34, B; Q36, B].
-- Seit 2023 führt die USK neue Logos und Hinweise auf Verpackungen, unter anderem zu Zusatzfunktionen wie Chats oder In-Game-Käufen [Q35, B].
-- In der USK-Datenbank sichtbare Praxis [Q37, A]: „Enthält: In-Game-Käufe + zufällige Objekte“ (Battlemons, USK 12), „Glücksspielthematik, Erhöhte Kaufanreize“ (Heroes of History, USK 16). **„Erhöhte Kaufanreize“ und „Glücksspielthematik“ sind eigene Deskriptoren.**
-- Die USK bezeichnet Deskriptoren als geeignetes Mittel, neben Inhaltsrisiken auch **Interaktionsrisiken** auszuweisen [Q34a, A].
-- Eine Stellungnahme im Lobbyregister des Bundestags verweist darauf, dass für Lootboxen in Games klare jugendschutzrechtliche Vorgaben existieren [Q34b, B].
+- Die USK stuft **nicht-inhaltsbezogene Elemente wie In-Game-Käufe mit zufälligen Spielvorteilen aus rechtlichen Gründen nicht in die Altersfreigabe ein**, berücksichtigt sie aber über **Zusatzinformationen und Deskriptoren** [Q34, B; Q36, B] – nach eigener Darstellung ein geeignetes Mittel, neben Inhalts- auch **Interaktionsrisiken** auszuweisen [Q34a, A]. Seit 2023 gibt es dafür neue Logos und Verpackungshinweise, etwa zu Chats oder In-Game-Käufen [Q35, B].
+- In der USK-Datenbank sichtbare Praxis [Q37, A]: „Enthält: In-Game-Käufe + zufällige Objekte“ (Battlemons, USK 12), „Glücksspielthematik, Erhöhte Kaufanreize“ (Heroes of History, USK 16). **„Erhöhte Kaufanreize“ und „Glücksspielthematik“ sind eigene Deskriptoren.** Eine Stellungnahme im Lobbyregister des Bundestags verweist darauf, dass für Lootboxen klare jugendschutzrechtliche Vorgaben existieren [Q34b, B].
 
 **Widerspruch, den ich nicht auflösen konnte:** Eine Meldung berichtet, die USK habe ihre Leitkriterien um „Glücksspiel“ **erweitert**, während eine andere berichtet, Glücksspiel beeinflusse die Einstufung, **Beuteboxen aber nicht** [Q34 gegen Q36]. Beide können gleichzeitig stimmen (Glücksspielthematik als *Inhalt* wirkt, Kaufmechanik als *Funktion* nicht), belegt ist diese Auflösung aber nicht. **[offen]**
 
@@ -503,8 +498,7 @@ Alle fünf sind **[Vorschlag]**, nicht belegt. Die Prüfspalte ist der eigentlic
 2. Entscheidung über den Pausehinweis (Standard an/aus) und die Sitzungsübersicht. **[offen]**
 3. Leerlaufanteil und Entscheidungsvielfalt der ersten 15 Minuten aus der vorhandenen Aufnahme des Vorbilds auszählen – das geht ohne neue Recherche.
 4. Die Ausschlussliste §9.4 als Abschnitt in `KONZEPT.md` aufnehmen, damit sie bei späteren Erweiterungen (Mehrspieler, DLC) gilt.
-5. Vor Veröffentlichung: Datenschutz und USK-Einstufung durch eine Fachperson prüfen lassen (dieses Dokument ist kein Rechtsrat).
-6. Wenn Suchbudget wieder verfügbar: die vier fehlenden Anfragen aus §0 nachholen, besonders zum Stimmungsabfall und zu Supermarket Simulator.
+5. Vor Veröffentlichung Datenschutz und USK-Einstufung fachlich prüfen lassen; bei wieder verfügbarem Suchbudget die vier fehlenden Anfragen aus §0 nachholen.
 
 ## 10. Quellentabelle
 
@@ -588,13 +582,11 @@ Alle fünf sind **[Vorschlag]**, nicht belegt. Die Prüfspalte ist der eigentlic
 1. **Der Stimmungsabfall nach 10–15 Minuten in Simulationsspielen ist nicht durch Literatur belegt.** Keine Studie gefunden; vier geplante Suchanfragen fielen dem erschöpften Suchbudget zum Opfer. §7 ist Hypothesenarbeit mit Prüfplan, nicht Befund.
 2. **Keine Rezensionsdaten.** Die Steam-Schnittstelle antwortet mit HTTP 302. Damit fehlen: Median-Spielzeit bei negativer gegen positive Rezension, Anteil negativer Rezensionen unter 2 Stunden Spielzeit, Stichwortzählung („repetitive“, „grind“, „langweilig“, „Übersetzung“). **Das war der beste geplante Beleg und er fehlt.**
 3. **Keine Steam-eigene Regel zu Zufallsgegenständen geprüft.** Was Valve Entwicklern vorschreibt, ist offen.
-4. **JuSchG- und USK-Rechtslage nur über Sekundärquellen.** Der Gesetzestext ist ungeprüft; der Widerspruch W7 bleibt ungelöst.
-5. **Auktionsdarstellung und „Glücksspielthematik“:** Ob eine Spielgeld-Auktion mit Spannungsdarstellung einen USK-Deskriptor auslöst, ist **nicht** geklärt und sollte vor dem Bau von KONZEPT §6.2 geklärt werden.
-6. **Keine Bindungskennzahlen für Einzelspieler-Premium-PC-Spiele.** Alle Vergleichswerte mischen Free-to-Play und Mehrspieler.
-7. **Erfolgsquoten-Nenner unbekannt** (§4.3). Absolutwerte sind Untergrenzen, Vergleich nur über die Form zulässig.
-8. **Kritische Literatur zur Gaming-Disorder-Diagnose nicht erreicht** (Przybylski, Ferguson). §6.1 ist einseitig in Richtung der Befürworter belegt.
-9. **Keine Design-Analysen zu Stardew Valley, Supermarket Simulator, Two Point Hospital.** Zu diesen Titeln liegen nur meine Erfolgsdaten vor, keine Aussagen über ihre Gestaltungsabsichten.
-10. **Kein Rechtsrat.** Alles in §5 ist Recherche durch einen Nicht-Juristen. Vor Veröffentlichung ist fachliche Prüfung nötig (Datenschutz, USK, Verbraucherrecht).
+4. **JuSchG- und USK-Rechtslage nur über Sekundärquellen.** Der Gesetzestext ist ungeprüft, der Widerspruch W7 bleibt ungelöst. Offen bleibt damit auch, ob eine **Spielgeld-Auktion mit Spannungsdarstellung** einen Deskriptor „Glücksspielthematik“ auslöst – zu klären vor dem Bau von KONZEPT §6.2.
+5. **Keine Bindungskennzahlen für Einzelspieler-Premium-PC-Spiele.** Alle Vergleichswerte mischen Free-to-Play und Mehrspieler. **Erfolgsquoten-Nenner unbekannt** (§4.3): Absolutwerte sind Untergrenzen, Vergleich nur über die Form zulässig.
+6. **Kritische Literatur zur Gaming-Disorder-Diagnose nicht erreicht** (Przybylski, Ferguson). §6.1 ist einseitig in Richtung der Befürworter belegt.
+7. **Keine Design-Analysen zu Stardew Valley, Supermarket Simulator, Two Point Hospital.** Zu diesen Titeln liegen nur meine Erfolgsdaten vor, keine Aussagen über ihre Gestaltungsabsichten.
+8. **Kein Rechtsrat.** Alles in §5 ist Recherche durch einen Nicht-Juristen. Vor Veröffentlichung ist fachliche Prüfung nötig (Datenschutz, USK, Verbraucherrecht).
 
 **Entscheidungen, die der Inhaber treffen sollte:**
 
