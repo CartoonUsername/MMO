@@ -146,6 +146,46 @@ class ReportTests(unittest.TestCase):
         self.assertEqual((sa._hms(5), sa._hms(75), sa._hms(3725)), ("00:05", "01:15", "1:02:05"))
 
 
+class WindowTests(unittest.TestCase):
+    def grabber(self, fg, regions):
+        def shot(region):
+            regions.append(region)
+            return Image.new("RGB", (region["width"], region["height"]), (9, 9, 9))
+        return sa.WindowGrabber("car for sale", foreground=lambda: fg[0], shot=shot, bounds=(0, 0, 1920, 1080))
+
+    def test_titelvergleich(self):
+        self.assertTrue(sa.title_matches("Car For Sale Simulator", "car for sale"))
+        self.assertFalse(sa.title_matches("Discord", "car for sale"))
+        self.assertFalse(sa.title_matches("Irgendwas", ""))
+
+    def test_nur_das_spielfenster_im_vordergrund_wird_aufgenommen(self):
+        regions, fg = [], [("Car For Sale Simulator", (100, 50, 1100, 650))]
+        g = self.grabber(fg, regions)
+        self.assertEqual(g.grab().size, (1000, 600))
+        self.assertEqual(regions[-1], {"left": 100, "top": 50, "width": 1000, "height": 600})
+        for other in (("Claude", (0, 0, 1920, 1080)), None, ("Car For Sale", (0, 0, 10, 10))):   # anderes Fenster, kein Fenster, minimiert/winzig
+            fg[0] = other
+            with self.assertRaises(sa.SkipFrame):
+                g.grab()
+        self.assertEqual(len(regions), 1)                                                     # nichts anderes wurde fotografiert
+
+    def test_fenster_wird_auf_den_monitor_begrenzt(self):
+        regions, fg = [], [("Car For Sale", (-8, -8, 1928, 1088))]
+        self.grabber(fg, regions).grab()
+        self.assertEqual(regions[0], {"left": 0, "top": 0, "width": 1920, "height": 1080})
+
+    def test_recorder_ueberspringt_ohne_fenster_und_protokolliert_nichts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            regions, fg = [], [("Claude", (0, 0, 800, 600))]
+            r = sa.Recorder(Path(tmp) / "s", self.grabber(fg, regions), diff_threshold=0)
+            self.assertIsNone(r.snap())
+            self.assertIsNone(r.mark("nervt"))                                                # auch Marker nur bei Spielfenster
+            self.assertEqual(sa.read_frames(r.dir), [])
+            fg[0] = ("Car For Sale Simulator", (0, 0, 800, 600))
+            self.assertIsNotNone(r.snap())
+            self.assertEqual(len(sa.read_frames(r.dir)), 1)
+
+
 class VideoTests(unittest.TestCase):
     def test_video_wird_in_bilder_und_bericht_verwandelt(self):
         try:

@@ -29,6 +29,84 @@ def _hms(seconds: float) -> str:
     return f"{s // 3600:d}:{s % 3600 // 60:02d}:{s % 60:02d}" if s >= 3600 else f"{s // 60:02d}:{s % 60:02d}"
 
 
+class SkipFrame(Exception):
+    """Aktuell kein Bild aufnehmen (z. B. Spielfenster nicht im Vordergrund)."""
+
+
+def title_matches(title: str, needle: str) -> bool:
+    return bool(needle) and needle.casefold() in title.casefold()
+
+
+def _win_foreground() -> tuple[str, tuple[int, int, int, int]] | None:
+    """Titel und Rechteck (links, oben, rechts, unten) des Vordergrundfensters – nur Windows."""
+    import ctypes
+    from ctypes import wintypes
+    u = ctypes.windll.user32
+    h = u.GetForegroundWindow()
+    if not h:
+        return None
+    buf = ctypes.create_unicode_buffer(512)
+    u.GetWindowTextW(h, buf, 512)
+    r = wintypes.RECT()
+    if not u.GetWindowRect(h, ctypes.byref(r)) or u.IsIconic(h):
+        return None
+    return buf.value, (r.left, r.top, r.right, r.bottom)
+
+
+def list_windows() -> list[str]:
+    """Titel aller sichtbaren Fenster (Hilfe zum Finden des richtigen Namens) – nur Windows."""
+    import ctypes
+    from ctypes import wintypes
+    u = ctypes.windll.user32
+    titles: list[str] = []
+    proc = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+
+    def cb(h: Any, _: Any) -> bool:
+        if u.IsWindowVisible(h):
+            buf = ctypes.create_unicode_buffer(256)
+            u.GetWindowTextW(h, buf, 256)
+            if buf.value.strip():
+                titles.append(buf.value)
+        return True
+    u.EnumWindows(proc(cb), 0)
+    return sorted(set(titles))
+
+
+class WindowGrabber:
+    """Fotografiert nur das Fenster, dessen Titel `needle` enthält, und nur solange es im Vordergrund ist (alles andere bleibt unaufgenommen)."""
+
+    def __init__(self, needle: str, monitor: int = 1, foreground: Callable[[], Any] | None = None,
+                 shot: Callable[[dict[str, int]], Image.Image] | None = None, bounds: tuple[int, int, int, int] | None = None) -> None:
+        self.needle = needle
+        self._fg = foreground or _win_foreground
+        if shot is None:
+            import mss
+            sct = (getattr(mss, "MSS", None) or mss.mss)()
+            mon = sct.monitors[monitor]
+            bounds = (mon["left"], mon["top"], mon["left"] + mon["width"], mon["top"] + mon["height"])
+
+            def shot(region: dict[str, int]) -> Image.Image:
+                raw = sct.grab(region)
+                return Image.frombytes("RGB", raw.size, raw.bgra, "raw", "BGRX")
+        self._shot, self._bounds = shot, bounds or (0, 0, 1 << 15, 1 << 15)
+        try:                                                  # Bildschirmskalierung: Fensterkoordinaten in echten Pixeln
+            import ctypes
+            ctypes.windll.user32.SetProcessDPIAware()
+        except Exception:
+            pass
+
+    def grab(self) -> Image.Image:
+        fg = self._fg()
+        if not fg or not title_matches(fg[0], self.needle):
+            raise SkipFrame
+        l, t, r, b = fg[1]
+        L, T, R, B = self._bounds
+        l, t, r, b = max(l, L), max(t, T), min(r, R), min(b, B)
+        if r - l < 64 or b - t < 64:
+            raise SkipFrame
+        return self._shot({"left": l, "top": t, "width": r - l, "height": b - t})
+
+
 class MssGrabber:
     """Fotografiert einen Monitor (1 = Hauptmonitor) mit der Bibliothek `mss`."""
 
@@ -73,7 +151,10 @@ class Recorder:
         with self._lock:
             if self.n >= self.max_frames and tag is None:
                 return None
-            img = self.grabber.grab().convert("RGB")
+            try:
+                img = self.grabber.grab().convert("RGB")
+            except SkipFrame:
+                return None
             if tag is None and self._last is not None and difference(img, self._last) < self.diff_threshold:
                 return None
             self._last = img
@@ -242,10 +323,11 @@ def _beep(freq: int) -> None:
         pass
 
 
-def record(out_root: str, interval: float, monitor: int) -> Path:
+def record(out_root: str, interval: float, monitor: int, window: str | None = None) -> Path:
     from pynput import keyboard
     session = Path(out_root) / dt.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    rec = Recorder(session, MssGrabber(monitor), interval=interval)
+    grabber = WindowGrabber(window, monitor) if window else MssGrabber(monitor)
+    rec = Recorder(session, grabber, interval=interval)
     stop = threading.Event()
 
     def on_press(key: Any) -> None:
@@ -261,6 +343,8 @@ def record(out_root: str, interval: float, monitor: int) -> Path:
             _beep(400)
     listener = keyboard.Listener(on_press=on_press)
     listener.start()
+    if window:
+        print(f"Es wird nur ein Fenster aufgenommen, dessen Titel „{window}“ enthält, und nur solange es im Vordergrund ist.")
     print(f"Aufnahme läuft ({session}). Marker: F8 = nervt, F9 = gut, F10 = Idee, F7 = Pause, F6 = Ende. (Strg+C geht auch)")
     try:
         rec.run(stop)
@@ -279,6 +363,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--out", default="sessions")
     r.add_argument("--interval", type=float, default=10.0, help="Sekunden zwischen automatischen Bildern")
     r.add_argument("--monitor", type=int, default=1, help="1 = Hauptmonitor")
+    r.add_argument("--window", default=None, help="nur das Fenster aufnehmen, dessen Titel diesen Text enthält (nur im Vordergrund)")
+    sub.add_parser("windows", help="Titel der geöffneten Fenster anzeigen (um --window zu finden)")
     v = sub.add_parser("video", help="Aus einer Videodatei Bilder ziehen und gleich den Bericht bauen")
     v.add_argument("datei")
     v.add_argument("--out", default="sessions")
@@ -289,8 +375,11 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("session")
     a = ap.parse_args(argv)
     if a.cmd == "record":
-        s = record(a.out, a.interval, a.monitor)
+        s = record(a.out, a.interval, a.monitor, a.window)
         print("Bericht bauen:", f'python spielanalyse.py report "{s}"')
+    elif a.cmd == "windows":
+        for t in list_windows():
+            print(t)
     elif a.cmd == "video":
         sess = import_video(a.datei, a.out, a.interval)
         print(f"{len(read_frames(sess))} Bilder aus dem Video gezogen.")
