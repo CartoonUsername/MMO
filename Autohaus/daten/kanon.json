@@ -4668,6 +4668,7 @@
     {
       "id": "angebote_gesichtet",
       "beschreibung": "Wie viele Angebote der Spieler ueberhaupt gesehen hat.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4677,6 +4678,7 @@
     {
       "id": "besichtigungen_durchgefuehrt",
       "beschreibung": "Durchgefuehrte Besichtigungstermine.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4686,6 +4688,7 @@
     {
       "id": "fahrzeuge_gekauft",
       "beschreibung": "Gekaufte Fahrzeuge insgesamt.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4695,6 +4698,7 @@
     {
       "id": "einkaufsvolumen",
       "beschreibung": "Summe aller Kaufpreise.",
+      "bereich": "einkauf",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -4705,6 +4709,7 @@
     {
       "id": "einkauf_privat",
       "beschreibung": "Kaeufe von privaten Verkaeufern.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4717,6 +4722,7 @@
     {
       "id": "einkauf_auktion",
       "beschreibung": "Kaeufe auf Haendlerauktionen.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4729,6 +4735,7 @@
     {
       "id": "einkauf_import",
       "beschreibung": "Abgeschlossene Importe.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4738,6 +4745,7 @@
     {
       "id": "kaeufe_abgelehnt",
       "beschreibung": "Angebote, die der Spieler bewusst liegen gelassen hat.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4747,6 +4755,7 @@
     {
       "id": "auktionen_besucht",
       "beschreibung": "Besuchte Auktionen.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4756,6 +4765,7 @@
     {
       "id": "auktionsgebote",
       "beschreibung": "Abgegebene Gebote.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4765,6 +4775,7 @@
     {
       "id": "auktionen_gewonnen",
       "beschreibung": "Erhaltene Zuschlaege.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4774,6 +4785,7 @@
     {
       "id": "auktionsquote",
       "beschreibung": "Anteil gewonnener Lose an allen eigenen Geboten.",
+      "bereich": "einkauf",
       "einheit": "prozent",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -4784,6 +4796,7 @@
     {
       "id": "bester_einkaufsabschlag",
       "beschreibung": "Groesster Abschlag unter Marktwert bei einem Einkauf.",
+      "bereich": "einkauf",
       "einheit": "prozent",
       "art": "maximum",
       "aus_ereignissen": [
@@ -4794,6 +4807,7 @@
     {
       "id": "mittlerer_einkaufsabschlag",
       "beschreibung": "Durchschnittlicher Abschlag unter Marktwert beim Einkauf.",
+      "bereich": "einkauf",
       "einheit": "prozent",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -4804,6 +4818,7 @@
     {
       "id": "pruefungen_sicht",
       "beschreibung": "Durchgefuehrte Sichtpruefungen.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4813,6 +4828,7 @@
     {
       "id": "pruefungen_technik",
       "beschreibung": "Durchgefuehrte Technikpruefungen.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4822,6 +4838,7 @@
     {
       "id": "pruefungen_vollcheck",
       "beschreibung": "Durchgefuehrte Vollchecks.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4831,6 +4848,7 @@
     {
       "id": "gutachten_beauftragt",
       "beschreibung": "Beauftragte Gutachten.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4840,6 +4858,7 @@
     {
       "id": "pruefkosten_gesamt",
       "beschreibung": "Summe aller Pruef- und Gutachtenkosten.",
+      "bereich": "einkauf",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -4852,6 +4871,7 @@
     {
       "id": "wertschaetzungen",
       "beschreibung": "Abgegebene eigene Wertschaetzungen.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4861,6 +4881,7 @@
     {
       "id": "mittlere_schaetzabweichung",
       "beschreibung": "Mittlere Abweichung der eigenen Schaetzung vom Marktwert, letzte 20 Bewertungen.",
+      "bereich": "einkauf",
       "einheit": "prozent",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -4871,6 +4892,7 @@
     {
       "id": "beste_treffergenauigkeit",
       "beschreibung": "Bestwert der Treffergenauigkeit (100 minus Abweichung) einer einzelnen Schaetzung.",
+      "bereich": "einkauf",
       "einheit": "prozent",
       "art": "maximum",
       "aus_ereignissen": [
@@ -4881,6 +4903,7 @@
     {
       "id": "serie_schaetzungen_unter_fuenf_prozent",
       "beschreibung": "Laengste Kette von Schaetzungen mit unter fuenf Prozent Abweichung.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "serie",
       "aus_ereignissen": [
@@ -4890,6 +4913,7 @@
     {
       "id": "einkaufsgrenzen_berechnet",
       "beschreibung": "Wie oft der Spieler die Top-down-Rechnung benutzt hat.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4899,6 +4923,7 @@
     {
       "id": "inzahlungnahmen",
       "beschreibung": "Angerechnete Altfahrzeuge.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4908,6 +4933,7 @@
     {
       "id": "inzahlungnahme_volumen",
       "beschreibung": "Summe der Anrechnungen.",
+      "bereich": "einkauf",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -4918,6 +4944,7 @@
     {
       "id": "fahrzeuge_verkauft",
       "beschreibung": "Verkaufte Fahrzeuge insgesamt.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4927,6 +4954,7 @@
     {
       "id": "umsatz",
       "beschreibung": "Summe aller Verkaufspreise.",
+      "bereich": "verkauf",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -4937,6 +4965,7 @@
     {
       "id": "rohertrag",
       "beschreibung": "Summe der Rohertraege aus Verkaeufen.",
+      "bereich": "verkauf",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -4947,6 +4976,7 @@
     {
       "id": "hoechster_einzelrohertrag",
       "beschreibung": "Bester Rohertrag aus einem einzelnen Verkauf.",
+      "bereich": "verkauf",
       "einheit": "eur",
       "art": "maximum",
       "aus_ereignissen": [
@@ -4957,6 +4987,7 @@
     {
       "id": "hoechster_verkaufspreis",
       "beschreibung": "Teuerstes verkauftes Fahrzeug.",
+      "bereich": "verkauf",
       "einheit": "eur",
       "art": "maximum",
       "aus_ereignissen": [
@@ -4967,6 +4998,7 @@
     {
       "id": "verkaeufe_differenzbesteuert",
       "beschreibung": "Verkaeufe mit Differenzbesteuerung.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4979,6 +5011,7 @@
     {
       "id": "verkaeufe_grosshandel",
       "beschreibung": "An Grosshandel oder Export abgegebene Fahrzeuge.",
+      "bereich": "geschaeft",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -4988,6 +5021,7 @@
     {
       "id": "grosshandel_verlust",
       "beschreibung": "Summe der Verluste aus Grosshandelsabgaben.",
+      "bereich": "geschaeft",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -4998,6 +5032,7 @@
     {
       "id": "besucher",
       "beschreibung": "Kunden, die auf den Hof gekommen sind.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5007,6 +5042,7 @@
     {
       "id": "abschlussquote",
       "beschreibung": "Anteil der Besucher, die gekauft haben.",
+      "bereich": "verkauf",
       "einheit": "prozent",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -5017,6 +5053,7 @@
     {
       "id": "beratungen",
       "beschreibung": "Gefuehrte Beratungsgespraeche.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5026,6 +5063,7 @@
     {
       "id": "probefahrten",
       "beschreibung": "Durchgefuehrte Probefahrten.",
+      "bereich": "geschaeft",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5035,6 +5073,7 @@
     {
       "id": "mittlere_standtage",
       "beschreibung": "Durchschnittliche Standzeit verkaufter Fahrzeuge in Markttagen.",
+      "bereich": "verkauf",
       "einheit": "tage",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -5045,6 +5084,7 @@
     {
       "id": "beste_standzeitersparnis",
       "beschreibung": "Groesste Ersparnis gegenueber der Zielstandzeit bei einem Verkauf.",
+      "bereich": "verkauf",
       "einheit": "tage",
       "art": "maximum",
       "aus_ereignissen": [
@@ -5055,6 +5095,7 @@
     {
       "id": "fahrzeuge_ueber_neunzig_tagen",
       "beschreibung": "Fahrzeuge, die die 90-Markttage-Schwelle erreicht haben.",
+      "bereich": "geschaeft",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5067,6 +5108,7 @@
     {
       "id": "lagerumschlag",
       "beschreibung": "Umschlaege des Bestands je Spieljahr.",
+      "bereich": "verkauf",
       "einheit": "quote",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -5077,6 +5119,7 @@
     {
       "id": "hoechster_tagesumsatz",
       "beschreibung": "Bester Tagesumsatz.",
+      "bereich": "zeit",
       "einheit": "eur",
       "art": "maximum",
       "aus_ereignissen": [
@@ -5087,6 +5130,7 @@
     {
       "id": "zusatzprodukte_verkauft",
       "beschreibung": "Verkaufte Zusatzprodukte.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5096,6 +5140,7 @@
     {
       "id": "zusatzprodukte_erloes",
       "beschreibung": "Erloes aus Zusatzprodukten.",
+      "bereich": "verkauf",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -5106,6 +5151,7 @@
     {
       "id": "finanzierungen_vermittelt",
       "beschreibung": "Vermittelte Finanzierungen und Leasingvertraege.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5116,6 +5162,7 @@
     {
       "id": "finanzierungsprovision",
       "beschreibung": "Summe der einmaligen Provisionen.",
+      "bereich": "verkauf",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -5127,6 +5174,7 @@
     {
       "id": "flottenfahrzeuge_geliefert",
       "beschreibung": "Im Rahmen von Flottenvertraegen gelieferte Fahrzeuge.",
+      "bereich": "quests",
       "einheit": "stueck",
       "art": "summe",
       "aus_ereignissen": [
@@ -5137,6 +5185,7 @@
     {
       "id": "reklamationen",
       "beschreibung": "Eingegangene Reklamationen.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5146,6 +5195,7 @@
     {
       "id": "reklamationsquote",
       "beschreibung": "Reklamationen je Verkauf.",
+      "bereich": "verkauf",
       "einheit": "prozent",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -5156,6 +5206,7 @@
     {
       "id": "reklamationen_technik",
       "beschreibung": "Reklamationen wegen technischer Maengel (der Alltagsfall).",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5168,6 +5219,7 @@
     {
       "id": "reklamationen_unfall",
       "beschreibung": "Reklamationen wegen verschwiegener Unfallschaeden.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5180,6 +5232,7 @@
     {
       "id": "reklamationen_km_stand",
       "beschreibung": "Reklamationen wegen falscher Kilometerangabe (selten, aber schwer).",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5192,6 +5245,7 @@
     {
       "id": "serie_verkaeufe_ohne_reklamation",
       "beschreibung": "Laengste Kette von Verkaeufen ohne Reklamation.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "serie",
       "aus_ereignissen": [
@@ -5202,6 +5256,7 @@
     {
       "id": "garantiefaelle",
       "beschreibung": "Eingetretene Garantie- und Gewaehrleistungsfaelle.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5211,6 +5266,7 @@
     {
       "id": "garantiekosten",
       "beschreibung": "Summe der Kosten aus Garantie- und Gewaehrleistungsfaellen.",
+      "bereich": "verkauf",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -5221,6 +5277,7 @@
     {
       "id": "ruecktritte",
       "beschreibung": "Rueckabgewickelte Kaeufe.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5230,6 +5287,7 @@
     {
       "id": "schiedsstellenfaelle",
       "beschreibung": "Faelle vor der Schiedsstelle.",
+      "bereich": "betrug_recht",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5239,6 +5297,7 @@
     {
       "id": "verkaeufe_mit_offenlegung",
       "beschreibung": "Verkaeufe mit vollstaendiger Offenlegung aller bekannten Maengel.",
+      "bereich": "betrug_recht",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5248,6 +5307,7 @@
     {
       "id": "ehrlichkeitsquote",
       "beschreibung": "Anteil der Verkaeufe mit vollstaendiger Offenlegung.",
+      "bereich": "betrug_recht",
       "einheit": "prozent",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -5258,6 +5318,7 @@
     {
       "id": "maengel_offengelegt",
       "beschreibung": "Einzeln offengelegte Maengel.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5267,6 +5328,7 @@
     {
       "id": "maengel_verschwiegen",
       "beschreibung": "Bewusst verschwiegene Maengel.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5276,6 +5338,7 @@
     {
       "id": "eigene_taeuschungen",
       "beschreibung": "Eigene Taeuschungen (Kilometerstand, Unfall, Mangel, Historie).",
+      "bereich": "betrug_recht",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5285,6 +5348,7 @@
     {
       "id": "taeuschungen_aufgedeckt",
       "beschreibung": "Davon aufgedeckte Faelle.",
+      "bereich": "betrug_recht",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5294,6 +5358,7 @@
     {
       "id": "bussgelder",
       "beschreibung": "Summe der verhaengten Bussgelder.",
+      "bereich": "betrug_recht",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -5304,6 +5369,7 @@
     {
       "id": "serie_tage_ohne_beschwerde",
       "beschreibung": "Laengste Kette von Spieltagen ohne oeffentliche Beschwerde.",
+      "bereich": "zeit",
       "einheit": "tage",
       "art": "serie",
       "aus_ereignissen": [
@@ -5314,6 +5380,7 @@
     {
       "id": "verhandlungen",
       "beschreibung": "Gefuehrte Verhandlungen.",
+      "bereich": "verhandlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5323,6 +5390,7 @@
     {
       "id": "verhandlungen_geschlossen",
       "beschreibung": "Verhandlungen mit Abschluss.",
+      "bereich": "verhandlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5332,6 +5400,7 @@
     {
       "id": "verhandlungserfolgsquote",
       "beschreibung": "Anteil der Verhandlungen, die zu einem Abschluss gefuehrt haben.",
+      "bereich": "verhandlung",
       "einheit": "prozent",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -5342,6 +5411,7 @@
     {
       "id": "mittlere_abweichung_marktwert",
       "beschreibung": "Mittlere Abweichung der Abschlusspreise vom Marktwert.",
+      "bereich": "verhandlung",
       "einheit": "prozent",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -5352,6 +5422,7 @@
     {
       "id": "bester_verhandlungsgewinn",
       "beschreibung": "Groesster Vorteil gegenueber dem Marktwert in einer Verhandlung.",
+      "bereich": "verhandlung",
       "einheit": "eur",
       "art": "maximum",
       "aus_ereignissen": [
@@ -5362,6 +5433,7 @@
     {
       "id": "zugestaendnisse_gegeben",
       "beschreibung": "Gegebene Zugestaendnisse statt Preisnachlass.",
+      "bereich": "verhandlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5371,6 +5443,7 @@
     {
       "id": "verhandlungen_ohne_nachlass",
       "beschreibung": "Abschluesse zum Inseratspreis, nur mit Zugestaendnissen.",
+      "bereich": "verhandlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5380,6 +5453,7 @@
     {
       "id": "serie_verhandlungen_ohne_nachlass",
       "beschreibung": "Laengste Kette von Abschluessen ohne Preisnachlass.",
+      "bereich": "verhandlung",
       "einheit": "stueck",
       "art": "serie",
       "aus_ereignissen": [
@@ -5390,6 +5464,7 @@
     {
       "id": "argumente_wirksam",
       "beschreibung": "Argumente, die die Stimmung oder den Preis bewegt haben.",
+      "bereich": "verhandlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5402,6 +5477,7 @@
     {
       "id": "verhandlungen_gescheitert",
       "beschreibung": "Verhandlungen ohne Abschluss.",
+      "bereich": "verhandlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5411,6 +5487,7 @@
     {
       "id": "kunden_abgesprungen",
       "beschreibung": "Gegenueber, die das Gespraech abgebrochen haben.",
+      "bereich": "verhandlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5420,6 +5497,7 @@
     {
       "id": "werkstattauftraege",
       "beschreibung": "Abgeschlossene Werkstattauftraege.",
+      "bereich": "werkstatt",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5429,6 +5507,7 @@
     {
       "id": "reparaturkosten",
       "beschreibung": "Summe der Reparaturkosten.",
+      "bereich": "werkstatt",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -5439,6 +5518,7 @@
     {
       "id": "mittlere_durchlaufzeit",
       "beschreibung": "Durchschnittliche Dauer von Auftrag bis Freigabe in Spieltagen.",
+      "bereich": "werkstatt",
       "einheit": "tage",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -5449,6 +5529,7 @@
     {
       "id": "aufbereitungen",
       "beschreibung": "Abgeschlossene Aufbereitungen.",
+      "bereich": "werkstatt",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5458,6 +5539,7 @@
     {
       "id": "aufbereitungskosten",
       "beschreibung": "Summe der Aufbereitungskosten.",
+      "bereich": "werkstatt",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -5468,6 +5550,7 @@
     {
       "id": "aufbereitungen_unter_drei_tagen",
       "beschreibung": "Aufbereitungen, die in hoechstens drei Tagen fertig waren.",
+      "bereich": "werkstatt",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5477,6 +5560,7 @@
     {
       "id": "serie_aufbereitung_schnell",
       "beschreibung": "Laengste Kette von Aufbereitungen unter drei Tagen.",
+      "bereich": "werkstatt",
       "einheit": "stueck",
       "art": "serie",
       "aus_ereignissen": [
@@ -5486,6 +5570,7 @@
     {
       "id": "maengel_entdeckt",
       "beschreibung": "Entdeckte Maengel.",
+      "bereich": "werkstatt",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5495,6 +5580,7 @@
     {
       "id": "maengel_behoben",
       "beschreibung": "Behobene Maengel.",
+      "bereich": "werkstatt",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5504,6 +5590,7 @@
     {
       "id": "notloesungen",
       "beschreibung": "Eingebaute Notloesungen.",
+      "bereich": "werkstatt",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5513,6 +5600,7 @@
     {
       "id": "diagnosen_bestaetigt",
       "beschreibung": "Eigene Diagnosen, die sich bestaetigt haben.",
+      "bereich": "meisterschaft_sammlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5522,6 +5610,7 @@
     {
       "id": "diagnosetreffer_quote",
       "beschreibung": "Anteil bestaetigter Diagnosen an allen abgegebenen.",
+      "bereich": "meisterschaft_sammlung",
       "einheit": "prozent",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -5532,6 +5621,7 @@
     {
       "id": "hu_vorfuehrungen",
       "beschreibung": "Vorfuehrungen zur Hauptuntersuchung.",
+      "bereich": "werkstatt",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5541,6 +5631,7 @@
     {
       "id": "hu_durchfallquote",
       "beschreibung": "Anteil der Untersuchungen ohne Plakette an allen Ergebnissen.",
+      "bereich": "werkstatt",
       "einheit": "prozent",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -5553,6 +5644,7 @@
     {
       "id": "teile_nicht_lieferbar",
       "beschreibung": "Faelle, in denen ein Teil nicht zu bekommen war.",
+      "bereich": "werkstatt",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5562,6 +5654,7 @@
     {
       "id": "werkstattkapazitaet_erschoepft_tage",
       "beschreibung": "Tage, an denen alle Hebebuehnen belegt waren.",
+      "bereich": "werkstatt",
       "einheit": "tage",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5571,6 +5664,7 @@
     {
       "id": "standkosten_gesamt",
       "beschreibung": "Summe aller Standkosten – der groesste Kostenblock.",
+      "bereich": "finanzen",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -5581,6 +5675,7 @@
     {
       "id": "standkosten_je_verkauf",
       "beschreibung": "Standkosten je verkauftes Fahrzeug.",
+      "bereich": "finanzen",
       "einheit": "eur",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -5591,6 +5686,7 @@
     {
       "id": "personalkosten",
       "beschreibung": "Summe aus Loehnen, Provisionen und Arbeitgeberaufschlag.",
+      "bereich": "finanzen",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -5601,6 +5697,7 @@
     {
       "id": "mietkosten",
       "beschreibung": "Summe aller Mieten und Pachten.",
+      "bereich": "finanzen",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -5611,6 +5708,7 @@
     {
       "id": "steuern_gezahlt",
       "beschreibung": "Summe der abgefuehrten Steuern.",
+      "bereich": "finanzen",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -5621,6 +5719,7 @@
     {
       "id": "kredite_aufgenommen",
       "beschreibung": "Gewaehrte Kredite.",
+      "bereich": "finanzen",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5630,6 +5729,7 @@
     {
       "id": "kreditzinsen",
       "beschreibung": "Summe der gezahlten Zinsen.",
+      "bereich": "finanzen",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -5640,6 +5740,7 @@
     {
       "id": "hoechste_restschuld",
       "beschreibung": "Hoechste je erreichte Restschuld.",
+      "bereich": "finanzen",
       "einheit": "eur",
       "art": "maximum",
       "aus_ereignissen": [
@@ -5650,6 +5751,7 @@
     {
       "id": "liquiditaetswarnungen",
       "beschreibung": "Wie oft die Fruehwarnung ausgeloest hat.",
+      "bereich": "finanzen",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5659,6 +5761,7 @@
     {
       "id": "serie_tage_ohne_liquiditaetswarnung",
       "beschreibung": "Laengste Kette von Spieltagen ohne Liquiditaetswarnung.",
+      "bereich": "zeit",
       "einheit": "tage",
       "art": "serie",
       "aus_ereignissen": [
@@ -5669,6 +5772,7 @@
     {
       "id": "bester_monatsgewinn",
       "beschreibung": "Bester Monatsabschluss.",
+      "bereich": "finanzen",
       "einheit": "eur",
       "art": "maximum",
       "aus_ereignissen": [
@@ -5679,6 +5783,7 @@
     {
       "id": "bester_quartalsgewinn",
       "beschreibung": "Beste Umsatzrendite in einem Quartal.",
+      "bereich": "zeit",
       "einheit": "prozent",
       "art": "maximum",
       "aus_ereignissen": [
@@ -5689,6 +5794,7 @@
     {
       "id": "monate_mit_gewinn",
       "beschreibung": "Monate mit positivem Ergebnis.",
+      "bereich": "zeit",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5698,6 +5804,7 @@
     {
       "id": "serie_monate_mit_gewinn",
       "beschreibung": "Laengste Kette von Monaten mit positivem Ergebnis.",
+      "bereich": "zeit",
       "einheit": "monate",
       "art": "serie",
       "aus_ereignissen": [
@@ -5707,6 +5814,7 @@
     {
       "id": "umsatzrendite",
       "beschreibung": "Umsatzrendite des Betriebs.",
+      "bereich": "finanzen",
       "einheit": "prozent",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -5717,6 +5825,7 @@
     {
       "id": "buchungsfehler",
       "beschreibung": "Fehler in Monatsabschluessen (Buchhaltung).",
+      "bereich": "finanzen",
       "einheit": "stueck",
       "art": "summe",
       "aus_ereignissen": [
@@ -5727,6 +5836,7 @@
     {
       "id": "forderungen_ueberfaellig",
       "beschreibung": "Faelle ueberfaelliger Kundenzahlungen.",
+      "bereich": "finanzen",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5736,6 +5846,7 @@
     {
       "id": "mitarbeiter_eingestellt",
       "beschreibung": "Eingestellte Mitarbeiter.",
+      "bereich": "mitarbeiter",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5745,6 +5856,7 @@
     {
       "id": "arbeitsvorgaenge",
       "beschreibung": "In die Arbeitshistorie geschriebene Vorgaenge.",
+      "bereich": "mitarbeiter",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5754,6 +5866,7 @@
     {
       "id": "mitarbeiterfehler",
       "beschreibung": "Fehler von Mitarbeitern.",
+      "bereich": "mitarbeiter",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5763,6 +5876,7 @@
     {
       "id": "fortbildungen_abgeschlossen",
       "beschreibung": "Bestandene Fortbildungen und Pruefungen.",
+      "bereich": "mitarbeiter",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5772,6 +5886,7 @@
     {
       "id": "kuendigungen",
       "beschreibung": "Beendete Arbeitsverhaeltnisse.",
+      "bereich": "mitarbeiter",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5781,6 +5896,7 @@
     {
       "id": "fertigkeitsstufen_mitarbeiter",
       "beschreibung": "Von Mitarbeitern erreichte Fertigkeitsstufen insgesamt.",
+      "bereich": "mitarbeiter",
       "einheit": "stufen",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5790,6 +5906,7 @@
     {
       "id": "stellplaetze",
       "beschreibung": "Gebaute Stellplaetze.",
+      "bereich": "ausbau",
       "einheit": "stueck",
       "art": "summe",
       "aus_ereignissen": [
@@ -5800,6 +5917,7 @@
     {
       "id": "hebebuehnen",
       "beschreibung": "Gebaute Hebebuehnen.",
+      "bereich": "ausbau",
       "einheit": "stueck",
       "art": "summe",
       "aus_ereignissen": [
@@ -5810,6 +5928,7 @@
     {
       "id": "ausbaukosten",
       "beschreibung": "Summe aller Ausbaukosten.",
+      "bereich": "ausbau",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -5823,6 +5942,7 @@
     {
       "id": "zertifikate",
       "beschreibung": "Erworbene Zertifikate.",
+      "bereich": "ausbau",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5832,6 +5952,7 @@
     {
       "id": "hoechster_haendlerrang",
       "beschreibung": "Hoechste erreichte Rangstufe.",
+      "bereich": "ausbau",
       "einheit": "stufen",
       "art": "maximum",
       "aus_ereignissen": [
@@ -5841,6 +5962,7 @@
     {
       "id": "zweigbetriebe",
       "beschreibung": "Eroeffnete Zweigbetriebe.",
+      "bereich": "ausbau",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5850,6 +5972,7 @@
     {
       "id": "bewertungen",
       "beschreibung": "Erhaltene Kundenbewertungen.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5859,6 +5982,7 @@
     {
       "id": "mittlere_bewertung",
       "beschreibung": "Durchschnittliche Sternbewertung.",
+      "bereich": "verkauf",
       "einheit": "sterne",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -5869,6 +5993,7 @@
     {
       "id": "stammkunden",
       "beschreibung": "Gewonnene Stammkunden.",
+      "bereich": "reputation",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5878,6 +6003,7 @@
     {
       "id": "stammkunden_verloren",
       "beschreibung": "Verlorene Stammkunden.",
+      "bereich": "reputation",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5887,6 +6013,7 @@
     {
       "id": "empfehlungen",
       "beschreibung": "Weiterempfehlungen durch Kunden.",
+      "bereich": "reputation",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5897,6 +6024,7 @@
     {
       "id": "presseberichte",
       "beschreibung": "Berichte in der Presse.",
+      "bereich": "reputation",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5906,6 +6034,7 @@
     {
       "id": "hoechster_ruf_kaeufer",
       "beschreibung": "Hoechststand des Rufs bei Kaeufern.",
+      "bereich": "reputation",
       "einheit": "prozent",
       "art": "maximum",
       "aus_ereignissen": [
@@ -5919,6 +6048,7 @@
     {
       "id": "auszeichnungen",
       "beschreibung": "Erhaltene Auszeichnungen.",
+      "bereich": "reputation",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5928,6 +6058,7 @@
     {
       "id": "tachomanipulationen_erkannt",
       "beschreibung": "Vor dem Kauf nachgewiesene Kilometerstandsmanipulationen.",
+      "bereich": "betrug_recht",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5940,6 +6071,7 @@
     {
       "id": "unfallschaeden_erkannt",
       "beschreibung": "Vor dem Kauf erkannte verschwiegene Unfallschaeden.",
+      "bereich": "betrug_recht",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5952,6 +6084,7 @@
     {
       "id": "wasserschaeden_erkannt",
       "beschreibung": "Erkannte Hochwasserfahrzeuge.",
+      "bereich": "betrug_recht",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5961,6 +6094,7 @@
     {
       "id": "gefaelschte_papiere_erkannt",
       "beschreibung": "Erkannte Faelschungen in den Fahrzeugpapieren.",
+      "bereich": "betrug_recht",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5970,6 +6104,7 @@
     {
       "id": "fake_inserate_erkannt",
       "beschreibung": "Erkannte Scheinangebote.",
+      "bereich": "betrug_recht",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5979,6 +6114,7 @@
     {
       "id": "vorkasse_verluste",
       "beschreibung": "Summe des Geldes, das durch Vorkassebetrug verloren ging.",
+      "bereich": "betrug_recht",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -5989,6 +6125,7 @@
     {
       "id": "historienluecken_gefunden",
       "beschreibung": "Gefundene Luecken in Fahrzeughistorien.",
+      "bereich": "betrug_recht",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -5998,6 +6135,7 @@
     {
       "id": "historien_geschlossen",
       "beschreibung": "Durch Belege geschlossene Historienluecken.",
+      "bereich": "betrug_recht",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6007,6 +6145,7 @@
     {
       "id": "serie_betrug_vor_kauf_erkannt",
       "beschreibung": "Laengste Kette von Kaeufen ohne uebersehenen Betrug.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "serie",
       "aus_ereignissen": [
@@ -6017,6 +6156,7 @@
     {
       "id": "auftraege_angeboten",
       "beschreibung": "Angebotene Auftraege.",
+      "bereich": "quests",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6026,6 +6166,7 @@
     {
       "id": "auftraege_angenommen",
       "beschreibung": "Angenommene Auftraege.",
+      "bereich": "quests",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6035,6 +6176,7 @@
     {
       "id": "auftraege_abgelehnt",
       "beschreibung": "Abgelehnte Auftraege (ausdruecklich erlaubt, kein Malus).",
+      "bereich": "quests",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6044,6 +6186,7 @@
     {
       "id": "auftraege_erfuellt",
       "beschreibung": "Erfuellte Auftraege.",
+      "bereich": "quests",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6053,6 +6196,7 @@
     {
       "id": "auftraege_gescheitert",
       "beschreibung": "Gescheiterte Auftraege.",
+      "bereich": "quests",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6062,6 +6206,7 @@
     {
       "id": "auftragserfuellungsquote",
       "beschreibung": "Anteil der angenommenen Auftraege, die erfuellt wurden.",
+      "bereich": "quests",
       "einheit": "prozent",
       "art": "verhaeltnis",
       "aus_ereignissen": [
@@ -6072,6 +6217,7 @@
     {
       "id": "historienfaelle_geloest",
       "beschreibung": "Geloeste Historienfaelle – das Alleinstellungsmerkmal in Zahlen.",
+      "bereich": "quests",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6081,6 +6227,7 @@
     {
       "id": "auftragspraemien",
       "beschreibung": "Summe der Auftragspraemien.",
+      "bereich": "quests",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -6091,6 +6238,7 @@
     {
       "id": "tagesziele_erreicht",
       "beschreibung": "Erreichte Tagesziele.",
+      "bereich": "quests",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6100,6 +6248,7 @@
     {
       "id": "serie_tagesziele",
       "beschreibung": "Laengste Kette von Spieltagen mit erreichtem Tagesziel.",
+      "bereich": "quests",
       "einheit": "tage",
       "art": "serie",
       "aus_ereignissen": [
@@ -6110,6 +6259,7 @@
     {
       "id": "quartalsziele_erreicht",
       "beschreibung": "Erreichte Quartalsziele.",
+      "bereich": "quests",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6122,6 +6272,7 @@
     {
       "id": "wochenlagen_gespielt",
       "beschreibung": "Gespielte Wochenlagen mit festem Startwert.",
+      "bereich": "quests",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6131,6 +6282,7 @@
     {
       "id": "bestes_wochenlage_perzentil",
       "beschreibung": "Bestes Ergebnis in einer Wochenlage, als Perzentil.",
+      "bereich": "quests",
       "einheit": "prozent",
       "art": "maximum",
       "aus_ereignissen": [
@@ -6141,6 +6293,7 @@
     {
       "id": "kapitel_abgeschlossen",
       "beschreibung": "Abgeschlossene Kampagnenkapitel.",
+      "bereich": "kampagne",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6150,6 +6303,7 @@
     {
       "id": "altlasten_bereinigt",
       "beschreibung": "Bereinigte Altlasten des Grossvaters.",
+      "bereich": "kampagne",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6159,6 +6313,7 @@
     {
       "id": "rivalenbegegnungen",
       "beschreibung": "Begegnungen mit der Rivalin.",
+      "bereich": "kampagne",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6168,6 +6323,7 @@
     {
       "id": "abende_gearbeitet",
       "beschreibung": "Abende, an denen gearbeitet wurde.",
+      "bereich": "privatleben",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6180,6 +6336,7 @@
     {
       "id": "abende_ausgeruht",
       "beschreibung": "Abende, an denen die Figur ausgeruht hat.",
+      "bereich": "privatleben",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6192,6 +6349,7 @@
     {
       "id": "abende_mit_menschen",
       "beschreibung": "Abende, an denen die Figur jemanden getroffen hat.",
+      "bereich": "privatleben",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6204,6 +6362,7 @@
     {
       "id": "serie_abende_ohne_arbeit",
       "beschreibung": "Laengste Kette von Abenden ohne Arbeitshandlung.",
+      "bereich": "privatleben",
       "einheit": "stueck",
       "art": "serie",
       "aus_ereignissen": [
@@ -6213,6 +6372,7 @@
     {
       "id": "treffen",
       "beschreibung": "Treffen mit Figuren aus dem Privatleben.",
+      "bereich": "privatleben",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6222,6 +6382,7 @@
     {
       "id": "szenen_gespielt",
       "beschreibung": "Gespielte geschriebene Szenen.",
+      "bereich": "privatleben",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6231,6 +6392,7 @@
     {
       "id": "beziehungsstufen_erreicht",
       "beschreibung": "Erreichte Beziehungsstufen insgesamt.",
+      "bereich": "privatleben",
       "einheit": "stufen",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6240,6 +6402,7 @@
     {
       "id": "hoechste_beziehungsstufe",
       "beschreibung": "Hoechste mit einer Figur erreichte Stufe.",
+      "bereich": "privatleben",
       "einheit": "stufen",
       "art": "maximum",
       "aus_ereignissen": [
@@ -6250,6 +6413,7 @@
     {
       "id": "beziehungen_abgekuehlt",
       "beschreibung": "Figuren, die sich zurueckgezogen haben.",
+      "bereich": "privatleben",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6259,6 +6423,7 @@
     {
       "id": "tage_erschoepft",
       "beschreibung": "Spieltage im Zustand erschoepft.",
+      "bereich": "privatleben",
       "einheit": "tage",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6271,6 +6436,7 @@
     {
       "id": "serie_tage_ausgeruht",
       "beschreibung": "Laengste Kette von Spieltagen im Zustand ausgeruht.",
+      "bereich": "privatleben",
       "einheit": "tage",
       "art": "serie",
       "aus_ereignissen": [
@@ -6280,6 +6446,7 @@
     {
       "id": "verhandlungen_erschoepft",
       "beschreibung": "Verhandlungen, die im Zustand erschoepft gefuehrt wurden.",
+      "bereich": "verhandlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6289,6 +6456,7 @@
     {
       "id": "wochenenden_frei",
       "beschreibung": "Vollstaendig freie Wochenenden.",
+      "bereich": "privatleben",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6298,6 +6466,7 @@
     {
       "id": "termine_fuer_menschen_abgesagt",
       "beschreibung": "Geschaeftstermine, die fuer eine Person abgesagt wurden.",
+      "bereich": "privatleben",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6310,6 +6479,7 @@
     {
       "id": "privatwagen_behalten",
       "beschreibung": "Fahrzeuge, die bewusst nicht verkauft wurden.",
+      "bereich": "privatleben",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6319,6 +6489,7 @@
     {
       "id": "lebensereignisse",
       "beschreibung": "Erlebte Lebensereignisse.",
+      "bereich": "privatleben",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6328,6 +6499,7 @@
     {
       "id": "umzuege",
       "beschreibung": "Wohnungswechsel.",
+      "bereich": "privatleben",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6337,6 +6509,7 @@
     {
       "id": "hobbyabende",
       "beschreibung": "Abende mit einem Hobby.",
+      "bereich": "privatleben",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6346,6 +6519,7 @@
     {
       "id": "fertigkeitsstufen_spieler",
       "beschreibung": "Vom Spieler erreichte Fertigkeitsstufen insgesamt.",
+      "bereich": "meisterschaft_sammlung",
       "einheit": "stufen",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6355,6 +6529,7 @@
     {
       "id": "albumfelder_gefuellt",
       "beschreibung": "Gefuellte Felder in den Sammelachsen.",
+      "bereich": "meisterschaft_sammlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6364,6 +6539,7 @@
     {
       "id": "albumsets_abgeschlossen",
       "beschreibung": "Vollstaendig abgeschlossene Sammelachsen.",
+      "bereich": "meisterschaft_sammlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6373,6 +6549,7 @@
     {
       "id": "enzyklopaedieeintraege",
       "beschreibung": "Freigeschaltete Eintraege im Nachschlagewerk.",
+      "bereich": "meisterschaft_sammlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6382,6 +6559,7 @@
     {
       "id": "fundstuecke",
       "beschreibung": "Gefundene Fahrzeuge von der Fundliste.",
+      "bereich": "meisterschaft_sammlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6391,6 +6569,7 @@
     {
       "id": "hinweise_genutzt",
       "beschreibung": "Genutzte Hinweise bei der Suche nach Fundstuecken.",
+      "bereich": "meisterschaft_sammlung",
       "einheit": "stueck",
       "art": "summe",
       "aus_ereignissen": [
@@ -6401,6 +6580,7 @@
     {
       "id": "museumsstuecke",
       "beschreibung": "Fahrzeuge im eigenen Schauraum statt im Verkauf.",
+      "bereich": "meisterschaft_sammlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6410,6 +6590,7 @@
     {
       "id": "museum_verzicht",
       "beschreibung": "Summe der Erloese, auf die fuer die Sammlung verzichtet wurde.",
+      "bereich": "meisterschaft_sammlung",
       "einheit": "eur",
       "art": "summe",
       "aus_ereignissen": [
@@ -6420,6 +6601,7 @@
     {
       "id": "kundenkartei_eintraege",
       "beschreibung": "Notierte Kundenmerkmale.",
+      "bereich": "meisterschaft_sammlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6429,6 +6611,7 @@
     {
       "id": "erfolge_freigeschaltet",
       "beschreibung": "Freigeschaltete Erfolge.",
+      "bereich": "meisterschaft_sammlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6438,6 +6621,7 @@
     {
       "id": "erfolge_ausgeblendet",
       "beschreibung": "Vom Spieler ausgeblendete Erfolge.",
+      "bereich": "meisterschaft_sammlung",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6447,6 +6631,7 @@
     {
       "id": "marken_gehandelt",
       "beschreibung": "Verschiedene Marken, mit denen gehandelt wurde.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6456,6 +6641,7 @@
     {
       "id": "segmente_gehandelt",
       "beschreibung": "Verschiedene Segmente, mit denen gehandelt wurde.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6465,6 +6651,7 @@
     {
       "id": "antriebe_gehandelt",
       "beschreibung": "Verschiedene Antriebsarten, mit denen gehandelt wurde.",
+      "bereich": "verkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6474,6 +6661,7 @@
     {
       "id": "baujahrzehnte_gehandelt",
       "beschreibung": "Verschiedene Baujahrzehnte im eigenen Bestand.",
+      "bereich": "einkauf",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6483,6 +6671,7 @@
     {
       "id": "bestleistungen_aufgestellt",
       "beschreibung": "Aufgestellte persoenliche Bestleistungen.",
+      "bereich": "rekorde",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6492,6 +6681,7 @@
     {
       "id": "chronikeintraege",
       "beschreibung": "Eintraege in der Chronik des Hofs und der Lebenshistorie.",
+      "bereich": "rekorde",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6502,6 +6692,7 @@
     {
       "id": "hall_of_fame_eintraege",
       "beschreibung": "Erinnerte Geschaefte in der Hall of Fame.",
+      "bereich": "rekorde",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6511,6 +6702,7 @@
     {
       "id": "spieltage",
       "beschreibung": "Gespielte Spieltage.",
+      "bereich": "zeit",
       "einheit": "tage",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6520,6 +6712,7 @@
     {
       "id": "markttage",
       "beschreibung": "Verstrichene Markttage.",
+      "bereich": "zeit",
       "einheit": "tage",
       "art": "summe",
       "aus_ereignissen": [
@@ -6530,6 +6723,7 @@
     {
       "id": "serie_tage_im_plus",
       "beschreibung": "Laengste Kette von Spieltagen mit positivem Ergebnis.",
+      "bereich": "zeit",
       "einheit": "tage",
       "art": "serie",
       "aus_ereignissen": [
@@ -6539,6 +6733,7 @@
     {
       "id": "szenarien_gespielt",
       "beschreibung": "Beendete Szenarien mit festem Startwert.",
+      "bereich": "meta",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6548,6 +6743,7 @@
     {
       "id": "eigene_ziele_gesetzt",
       "beschreibung": "Selbst gesetzte Ziele, die das Spiel mitzaehlt.",
+      "bereich": "quests",
       "einheit": "stueck",
       "art": "zaehler",
       "aus_ereignissen": [
@@ -6817,8 +7013,7 @@
           "typ": "dauer_tage"
         }
       ],
-      "ruechgabe_hinweis": "",
-      "rueckgabe": "Vorschlag fuer den Auszeichnungspreis inklusive Verhandlungspuffer.",
+      "rueckgabe": "Vorschlag fuer den Auszeichnungspreis inklusive Verhandlungspuffer, dazu die erwartete Standzeit.",
       "hinweis": "Zeigt dem Spieler zwei Zahlen: Inseratspreis und erwartete Standzeit. Nie automatisch setzen."
     },
     {

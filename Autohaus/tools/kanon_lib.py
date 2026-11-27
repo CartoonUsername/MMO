@@ -334,13 +334,12 @@ def _pruefe_ids(kanon: dict, fehler: list[str]) -> None:
             if not isinstance(eintrag, dict):
                 fehler.append(f"{schluessel}[{i}]: Eintrag ist kein Objekt.")
                 continue
-            eid = eintrag.get("id") or eintrag.get("name")
-            if schluessel in ("zustandsstufen",) and "id" not in eintrag:
-                eid = eintrag.get("id")
+            # Schnittstellen werden ueber 'name' gefuehrt (Funktionsname mit Klammern waere keine ID),
+            # alles andere ueber 'id'.
+            feld = "name" if schluessel == "schnittstellen" else "id"
+            eid = eintrag.get(feld)
             if not isinstance(eid, str):
-                fehler.append(f"{schluessel}[{i}]: Feld 'id' fehlt oder ist kein Text.")
-                continue
-            if schluessel in ("schnittstellen",):
+                fehler.append(f"{schluessel}[{i}]: Feld '{feld}' fehlt oder ist kein Text.")
                 continue
             if not ID_MUSTER.match(eid):
                 fehler.append(
@@ -389,6 +388,7 @@ def _pruefe_statistiken(kanon: dict, fehler: list[str]) -> None:
     einheiten = {x.get("id") for x in _liste(kanon, "statistik_einheiten") if isinstance(x, dict)}
     arten = {x.get("id") for x in _liste(kanon, "statistik_arten") if isinstance(x, dict)} or set(
         STATISTIK_ARTEN_STANDARD)
+    bereiche = {b.get("id") for b in _liste(kanon, "ereignisbereiche") if isinstance(b, dict)}
     for s in _liste(kanon, "statistiken"):
         if not isinstance(s, dict):
             continue
@@ -400,6 +400,8 @@ def _pruefe_statistiken(kanon: dict, fehler: list[str]) -> None:
                           f"({', '.join(sorted(arten))}).")
         if einheiten and s.get("einheit") not in einheiten:
             fehler.append(f"statistik '{sid}': Einheit '{s.get('einheit')}' ist unbekannt.")
+        if "bereich" in s and bereiche and s["bereich"] not in bereiche:
+            fehler.append(f"statistik '{sid}': Bereich '{s['bereich']}' ist kein bekannter Ereignisbereich.")
         aus = s.get("aus_ereignissen")
         if not isinstance(aus, list) or not aus:
             fehler.append(f"statistik '{sid}': 'aus_ereignissen' muss eine nicht leere Liste sein – ohne "
