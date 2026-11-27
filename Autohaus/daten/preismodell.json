@@ -1063,18 +1063,19 @@
     "abschlag_erwartet": {
       "_quelle": "R1 Abschnitt 5.3 und R2 Abschnitt 9: privat 15 bis 35 Prozent unter Haendlerverkauf, bis 50 Prozent unter 4.000 EUR; die Werte je Quelle sind Schaetzung. Der Mittelwert 0,25 mit Streuung 0,10 bildet die belegte Bandbreite 15 bis 35 Prozent genau ab - nicht nur ihre untere Haelfte. Das ist der Grund, warum der Spieler suchen muss: nur das obere Drittel der Angebote liegt unter dem Top-down-Grenzpreis",
       "privatinserat": 0.25,
-      "haendlerauktion": 0.18,
+      "haendlerauktion": 0.24,
       "inzahlungnahme": 0.32,
       "insolvenzposten": 0.36,
       "behoerdenverkauf": 0.32,
-      "leasingrueckgabe": 0.15,
+      "leasingrueckgabe": 0.2,
       "haendlerkollege": 0.12,
       "import": 0.22,
       "nachlass": 0.3,
       "streuung": 0.1,
       "kleinbetrag_grenze_eur": 9000,
       "kleinbetrag_abschlag_max": 0.58,
-      "_kleinbetrag": "Belegt ist ein Punkt: bei Fahrzeugen um 3.000 EUR bietet der Haendler oft nur rund die Haelfte des Werts (R1 Q31, R2 Abschnitt 9). Die Gerade durch diesen Punkt: Abschlag = grund + (max - grund) * (1 - Marktwert/9000); bei 3.000 EUR ergibt das 49,7 Prozent, bei 9.000 EUR und darueber gilt der normale Abschlag. Grund dafuer ist nicht Willkuer, sondern Rechnen: Pruefung, Transport, Gewaehrleistungsruecklage und Flaeche kosten bei einem 3.000-EUR-Auto fast dasselbe wie bei einem 30.000-EUR-Auto."
+      "_kleinbetrag": "Belegt ist ein Punkt: bei Fahrzeugen um 3.000 EUR bietet der Haendler oft nur rund die Haelfte des Werts (R1 Q31, R2 Abschnitt 9). Die Gerade durch diesen Punkt: Abschlag = grund + (max - grund) * (1 - Marktwert/9000); bei 3.000 EUR ergibt das 49,7 Prozent, bei 9.000 EUR und darueber gilt der normale Abschlag. Grund dafuer ist nicht Willkuer, sondern Rechnen: Pruefung, Transport, Gewaehrleistungsruecklage und Flaeche kosten bei einem 3.000-EUR-Auto fast dasselbe wie bei einem 30.000-EUR-Auto.",
+      "_haendlerauktion": "Die Haendlerauktion ist der Ort, an dem Haendler zum Haendlereinkaufspreis kaufen; die Schwacke-Liste nennt genau diesen Preis neben dem Haendlerverkaufspreis (R2 Abschnitt 9, Quelle 61). Veroeffentlicht ist der Abstand nicht. 24 Prozent liegen in der belegten Bandbreite 15 bis 35 Prozent (R2 Abschnitt 9) und sind so gewaehlt, dass ein Auktionsfahrzeug nach der Kommission von 250 EUR plus 1 Prozent (R2 Quelle 66) den Top-down-Grenzpreis ueberhaupt erreichen kann. Mit 18 Prozent war die Strategie 'Auktions-Arbitrage' in der Simulation nicht spielbar."
     },
     "einkaufsaufschlag_bei_eigener_nachfrage": {
       "_quelle": "frei: Exploitschutz. Keine Quelle; verhindert, dass ein Spieler ein Segment unbegrenzt leerkauft",

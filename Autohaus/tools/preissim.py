@@ -1799,6 +1799,9 @@ class Betrieb:
                                           if standtage else 0.0),
             "lagerumschlag_je_marktjahr": (len(self.verkaeufe) / max(1, self.stufe["stellplaetze"])
                                            / (self.markttage_gesamt / 336.0)) if self.verkaeufe else 0.0,
+            "belegung": (sum(v["standtage"] for v in self.verkaeufe)
+                         / (self.stufe["stellplaetze"] * self.markttage_gesamt)
+                         if self.verkaeufe else 0.0),
             "eigenkapital_start_eur": float(self.stufe["eigenkapital_start_eur"]),
             "eigenkapital_ende_eur": self.eigenkapital,
             "eigenkapital_faktor": self.eigenkapital / max(1.0, float(self.stufe["eigenkapital_start_eur"])),
@@ -1837,7 +1840,7 @@ def simuliere_strategie(strategie: str, seeds: list[str], jahre: int = 3,
                        "standkosten_je_verkauf_eur", "umsatzrendite",
                        "umsatzrendite_fahrzeuggeschaeft", "serviceanteil_am_db",
                        "mittlere_standtage", "median_standtage", "standtage_p90",
-                       "anteil_ueber_90_markttage", "lagerumschlag_je_marktjahr",
+                       "anteil_ueber_90_markttage", "lagerumschlag_je_marktjahr", "belegung",
                        "eigenkapital_ende_eur", "eigenkapital_faktor", "wachstumsverhaeltnis",
                        "tagesgewinn_eur", "wochengewinn_eur", "verkaeufe_je_spielwoche",
                        "abgaben_grosshandel", "liquiditaetswarnungen"):
@@ -2271,14 +2274,15 @@ def zeige_strategien(seeds: list[str], jahre: int, stufe: str) -> dict:
             name, str(e["geschaefte"]),
             _eur(e["rohertrag_je_fahrzeug_eur"]), f"{e['rohertrag_prozent']:.1%}",
             f"{e['handelsspanne_prozent']:.1%}", f"{e['mittlere_standtage']:.0f}",
-            f"{e['anteil_ueber_90_markttage']:.0%}", f"{e['lagerumschlag_je_marktjahr']:.1f}",
+            f"{e['anteil_ueber_90_markttage']:.0%}", f"{e['belegung']:.0%}",
+            f"{e['lagerumschlag_je_marktjahr']:.1f}",
             f"{e['umsatzrendite']:.2%}", f"{e['eigenkapital_faktor']:.1f}x",
             f"{e['wachstumsverhaeltnis']:.2f}", str(int(e["abgaben_grosshandel"])),
             str(e["pleiten"]),
         ])
     print(_tabelle(["Strategie", "Geschaefte", "Rohertrag/Fz", "Rohertrag %", "Spanne %",
-                    "Standtage", ">90 Tage", "Umschlag", "Rendite", "EK-Faktor", "Wachstum",
-                    "Grosshandel", "Pleiten"], zeilen))
+                    "Standtage", ">90 Tage", "Belegung", "Umschlag", "Rendite", "EK-Faktor",
+                    "Wachstum", "Grosshandel", "Pleiten"], zeilen))
     print(f"\nGeschaefte insgesamt: {sum(e['geschaefte'] for e in ergebnisse.values())}")
     return ergebnisse
 
