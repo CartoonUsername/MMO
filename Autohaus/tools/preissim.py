@@ -1806,8 +1806,15 @@ class Betrieb:
             "eigenkapital_ende_eur": self.eigenkapital,
             "eigenkapital_faktor": self.eigenkapital / max(1.0, float(self.stufe["eigenkapital_start_eur"])),
             "jahresergebnis_eur": list(self.jahresergebnis),
-            "wachstumsverhaeltnis": (self.jahresergebnis[-1] / self.jahresergebnis[0]
-                                     if len(self.jahresergebnis) > 1 and self.jahresergebnis[0] > 0 else 0.0),
+            # Anlauf gegen Beharrungszustand: der Vergleich des letzten mit dem ERSTEN Jahr
+            # misst vor allem, wie lange der Hof zum Fuellen braucht. Fuer die Frage nach
+            # unbegrenztem Wachstum zaehlt der Vergleich der beiden LETZTEN Jahre.
+            "wachstumsverhaeltnis": (self.jahresergebnis[-1] / self.jahresergebnis[-2]
+                                     if len(self.jahresergebnis) > 1
+                                     and self.jahresergebnis[-2] > 0 else 0.0),
+            "anlaufverhaeltnis": (self.jahresergebnis[-1] / self.jahresergebnis[0]
+                                  if len(self.jahresergebnis) > 1
+                                  and self.jahresergebnis[0] > 0 else 0.0),
             "tagesgewinn_eur": ergebnis / max(1.0, spieltage),
             "wochengewinn_eur": ergebnis / max(1.0, spieltage / 7.0),
             "verkaeufe_je_spielwoche": len(self.verkaeufe) / max(1.0, spieltage / 7.0),
@@ -1843,6 +1850,7 @@ def simuliere_strategie(strategie: str, seeds: list[str], jahre: int = 3,
                        "anteil_ueber_90_markttage", "lagerumschlag_je_marktjahr", "belegung",
                        "eigenkapital_ende_eur", "eigenkapital_faktor", "wachstumsverhaeltnis",
                        "tagesgewinn_eur", "wochengewinn_eur", "verkaeufe_je_spielwoche",
+                       "anlaufverhaeltnis",
                        "abgaben_grosshandel", "liquiditaetswarnungen"):
         zusammen[schluessel] = mittel(schluessel)
     zusammen["pleiten"] = sum(1 for b in berichte if b["zahlungsunfaehig_am"] is not None)
@@ -2119,6 +2127,37 @@ def anker_probe(modell: dict | None = None, kanon: dict | None = None) -> list[d
     return ergebnisse
 
 
+def preisfenster(offsets: tuple[float, ...] = (-0.12, -0.08, -0.04, 0.0, 0.04, 0.08, 0.12),
+                 seeds: list[str] | None = None, jahre: int = 2, stufe: str = "fachhaendler",
+                 modell: dict | None = None, kanon: dict | None = None) -> list[dict]:
+    """Nur den Auszeichnungspreis veraendern, alles andere gleich lassen.
+
+    Das ist die Kalibrierprobe fuer die Elastizitaet k: Unterbieten muss die Standzeit
+    deutlich verkuerzen, darf aber nicht geschenkt sein, und Ueberbieten muss wehtun.
+    Erwartet wird ein flaches Optimum nahe dem Inseratsniveau.
+    """
+    modell = modell or lade_modell()
+    kanon = kanon or lade_kanon_daten()
+    seeds = seeds or ["saat-1", "saat-2", "saat-3", "saat-4"]
+    ergebnisse = []
+    for offset in offsets:
+        name = f"_preisfenster_{offset:+.2f}"
+        STRATEGIEN[name] = dict(STRATEGIEN["lehrbuch"], preisaufschlag=offset,
+                                beschreibung=f"Lehrbuch mit Preisaufschlag {offset:+.0%}")
+        try:
+            e = simuliere_strategie(name, seeds, jahre, stufe, modell, kanon)
+        finally:
+            STRATEGIEN.pop(name, None)
+        ergebnisse.append({"offset": offset, "standtage": e["mittlere_standtage"],
+                           "rohertrag_je_fahrzeug_eur": e["rohertrag_je_fahrzeug_eur"],
+                           "umschlag": e["lagerumschlag_je_marktjahr"],
+                           "belegung": e["belegung"],
+                           "umsatzrendite": e["umsatzrendite"],
+                           "wochengewinn_eur": e["wochengewinn_eur"],
+                           "geschaefte": e["geschaefte"]})
+    return ergebnisse
+
+
 # --------------------------------------------------------------------------- Pruefungen
 
 def pruefe_alles(seeds: list[str] | None = None, jahre: int = 3, stufe: str = "fachhaendler",
@@ -2302,6 +2341,16 @@ def zeige_stufen(seeds: list[str], jahre: int) -> list[dict]:
     return stufen
 
 
+def zeige_preisfenster(seeds: list[str], jahre: int, stufe: str) -> list[dict]:
+    reihen = preisfenster(seeds=seeds, jahre=jahre, stufe=stufe)
+    zeilen = [[f"{r['offset']:+.0%}", f"{r['standtage']:.0f}", _eur(r["rohertrag_je_fahrzeug_eur"]),
+               f"{r['umschlag']:.1f}", f"{r['belegung']:.0%}", f"{r['umsatzrendite']:.2%}",
+               _eur(r["wochengewinn_eur"]), str(r["geschaefte"])] for r in reihen]
+    print(_tabelle(["Preis zum Niveau", "Standtage", "Rohertrag/Fz", "Umschlag", "Belegung",
+                    "Rendite", "Wochengewinn", "Geschaefte"], zeilen))
+    return reihen
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Preis- und Wirtschaftssimulation fuer Autohaus (K1)")
     p.add_argument("--seed", action="append", default=None, help="Seed (mehrfach moeglich)")
@@ -2312,6 +2361,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--anker", action="store_true", help="Plausibilitaetsprobe gegen die Marktanker")
     p.add_argument("--strategien", action="store_true", help="Strategievergleich")
     p.add_argument("--stufen", action="store_true", help="Fortschrittsstufen")
+    p.add_argument("--preisfenster", action="store_true",
+                   help="Abtastung des Auszeichnungspreises (Kalibrierprobe fuer k)")
     p.add_argument("--pruefe", action="store_true", help="Alle Pruefungen, Exit-Code 0 oder 1")
     p.add_argument("--schreibe-referenz", action="store_true",
                    help="fortschritt_referenz und belohnungsdeckel in preismodell.json eintragen")
@@ -2320,7 +2371,7 @@ def main(argv: list[str] | None = None) -> int:
     seeds = a.seed or ["saat-1", "saat-2", "saat-3", "saat-4"]
 
     nichts_gewaehlt = not any([a.beispiele, a.anker, a.strategien, a.stufen, a.pruefe,
-                               a.schreibe_referenz])
+                               a.schreibe_referenz, a.preisfenster])
     if a.beispiele:
         zeige_beispiele()
     if a.anker:
@@ -2329,6 +2380,8 @@ def main(argv: list[str] | None = None) -> int:
         zeige_strategien(seeds, a.jahre, a.stufe)
     if a.stufen:
         zeige_stufen(seeds, a.jahre)
+    if a.preisfenster:
+        zeige_preisfenster(seeds, a.jahre, a.stufe)
     if a.schreibe_referenz:
         ergebnis = schreibe_referenz(seeds, a.jahre)
         print(f"fortschritt_referenz und belohnungsdeckel geschrieben: {ergebnis['datei']}")
