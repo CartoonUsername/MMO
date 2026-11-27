@@ -1,0 +1,150 @@
+"""Tests für das Spielanalyse-Werkzeug (ohne Bildschirm: mit einem Fake-Grabber)."""
+import json
+import tempfile
+import threading
+import unittest
+from pathlib import Path
+
+from PIL import Image
+
+import spielanalyse as sa
+
+
+class FakeGrab:
+    def __init__(self, colors):
+        self.colors, self.i = colors, 0
+
+    def grab(self):
+        c = self.colors[min(self.i, len(self.colors) - 1)]
+        self.i += 1
+        im = Image.new("RGB", (1920, 1080), c)
+        return im
+
+
+class Clock:
+    def __init__(self):
+        self.t = 1000.0
+
+    def __call__(self):
+        return self.t
+
+
+def rec(tmp, colors, **kw):
+    clock = Clock()
+    r = sa.Recorder(Path(tmp) / "s", FakeGrab(colors), clock=clock, **kw)
+    return r, clock
+
+
+class RecorderTests(unittest.TestCase):
+    def test_bild_wird_verkleinert_und_protokolliert(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r, clock = rec(tmp, [(200, 10, 10)], max_width=640)
+            clock.t += 75
+            p = r.snap()
+            self.assertEqual(Image.open(p).size, (640, 360))
+            row = json.loads((r.dir / "frames.jsonl").read_text().splitlines()[0])
+            self.assertEqual((row["n"], row["t"], row["tag"]), (1, 75.0, None))
+            self.assertIn("01-15", p.name)
+
+    def test_fast_gleiche_bilder_werden_uebersprungen_markierte_nie(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r, _ = rec(tmp, [(10, 10, 10), (10, 10, 11), (200, 200, 200), (200, 200, 200)])
+            self.assertIsNotNone(r.snap())
+            self.assertIsNone(r.snap())                              # fast gleich
+            self.assertIsNotNone(r.snap())                           # deutlich anders
+            self.assertIsNotNone(r.mark("nervt"))                    # markiert: immer gespeichert
+            self.assertEqual([x["tag"] for x in sa.read_frames(r.dir)], [None, None, "nervt"])
+
+    def test_obergrenze_gilt_nur_fuer_automatische_bilder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r, _ = rec(tmp, [(i * 20, 0, 0) for i in range(10)], max_frames=2)
+            r.snap(); r.snap()
+            self.assertIsNone(r.snap())
+            self.assertIsNotNone(r.mark("gut"))
+
+    def test_schleife_nimmt_regelmaessig_auf_und_pausiert(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r, clock = rec(tmp, [(i * 25, 0, 0) for i in range(10)], interval=10)
+            stop = threading.Event()
+            calls = []
+
+            def fake_sleep(s):
+                calls.append(s)
+                clock.t += s
+                if len(calls) == 2:
+                    r.paused = True
+                if len(calls) == 4:
+                    stop.set()
+            r.run(stop, sleep=fake_sleep)
+            ts = [x["t"] for x in sa.read_frames(r.dir)]
+            self.assertEqual(ts, [0.0, 10.0])                        # nach der Pause keine weiteren Bilder
+            self.assertEqual(calls, [10, 10, 10, 10])
+
+
+class ReportTests(unittest.TestCase):
+    def make(self, tmp, n=30, marks=((5, "nervt"), (12, "gut"))):
+        r, clock = rec(tmp, [((i * 37) % 255, (i * 11) % 255, 0) for i in range(n + 5)], diff_threshold=0.0)
+        for i in range(n):
+            clock.t += 10
+            if any(m[0] == i for m in marks):
+                r.mark(dict(marks)[i])
+            else:
+                r.snap()
+        return r.dir
+
+    def test_bericht_hat_uebersichten_markierte_und_notizen(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = self.make(tmp)
+            (d / "notizen.txt").write_text("00:42 Verkaufen dauert zu lange\n1:02:03 Idee: Auktion\nkein Zeitstempel\n", encoding="utf-8")
+            out = sa.build_report(d, max_sheets=2, per_sheet=9)
+            names = sorted(p.name for p in out.iterdir())
+            self.assertEqual(len([n for n in names if n.startswith("uebersicht_")]), 2)
+            self.assertEqual(len([n for n in names if n.startswith("markiert_")]), 2)
+            self.assertIn("bericht.md", names)
+            text = (out / "bericht.md").read_text(encoding="utf-8")
+            self.assertIn("NERVT", text)
+            self.assertIn("GUT", text)
+            self.assertIn("00:42  Verkaufen dauert zu lange", text)
+            self.assertIn("1:02:03  Idee: Auktion", text)
+            self.assertNotIn("kein Zeitstempel", text)
+            with Image.open(out / "uebersicht_01_00-10.jpg") as im:
+                self.assertEqual(im.width, 3 * 640 + 4 * 4)                # 3 Spalten
+
+    def test_zu_viele_markierte_werden_gleichmaessig_gekuerzt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = self.make(tmp, n=30, marks=tuple((i, "idee") for i in range(30)))
+            out = sa.build_report(d, max_marked=5)
+            self.assertEqual(len([p for p in out.iterdir() if p.name.startswith("markiert_")]), 5)
+            self.assertIn("markiert: 30", (out / "bericht.md").read_text(encoding="utf-8"))
+
+    def test_leere_sitzung_und_erneuter_bericht(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r, _ = rec(tmp, [(1, 1, 1)])
+            with self.assertRaises(SystemExit):
+                sa.build_report(r.dir)
+            r.snap()
+            a = sa.build_report(r.dir)
+            b = sa.build_report(r.dir)                               # überschreibt sauber
+            self.assertEqual(a, b)
+
+    def test_even_sample(self):
+        self.assertEqual(sa.even_sample(list(range(10)), 3), [0, 4, 9])
+        self.assertEqual(sa.even_sample([1, 2], 5), [1, 2])
+        self.assertEqual(sa.even_sample([1, 2, 3], 1), [2])
+        self.assertEqual(sa.even_sample([1, 2, 3], 0), [])
+        s = sa.even_sample(list(range(100)), 9)
+        self.assertEqual((s[0], s[-1], len(set(s))), (0, 99, 9))
+
+    def test_cli_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = self.make(tmp, n=3, marks=())
+            self.assertEqual(sa.main(["report", str(d)]), 0)
+            self.assertEqual(sa.main(["clean", str(d)]), 0)
+            self.assertFalse(d.exists())
+
+    def test_hms(self):
+        self.assertEqual((sa._hms(5), sa._hms(75), sa._hms(3725)), ("00:05", "01:15", "1:02:05"))
+
+
+if __name__ == "__main__":
+    unittest.main()

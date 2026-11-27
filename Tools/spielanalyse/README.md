@@ -1,0 +1,25 @@
+# Spielanalyse – Spiele auswerten, während du spielst
+
+Läuft nur auf **deinem PC**, speichert nur dort und lädt nichts hoch. Es macht alle 10 Sekunden ein verkleinertes Bildschirmfoto (fast gleiche Bilder werden übersprungen) und merkt sich Momente, die du mit einer Taste markierst. Danach baut es aus allem wenige Übersichtsbilder, die du in den Chat hochlädst.
+
+## Einmal einrichten (Windows)
+1. Python 3.11+ installieren (python.org, „Add to PATH“ anhaken), falls noch nicht da.
+2. Ordner `Tools/spielanalyse` aus dem Repo auf den PC holen (`git pull`).
+3. Doppelklick auf `start.bat` (installiert beim ersten Mal die drei kleinen Pakete und startet die Aufnahme).
+
+## Beim Spielen
+- Fenster-/Vollbild-Spiel starten (am besten im **Fenster ohne Rand** oder Vollbild auf dem Hauptmonitor).
+- **F8** = „das nervt“, **F9** = „das ist gut“, **F10** = „Idee“ (jeweils ein Piepton und ein Bild in voller Qualität). **F7** = Pause/weiter. **F6** = Aufnahme beenden.
+- Optional: Schreibe in die Datei `notizen.txt` im Sitzungsordner Zeilen wie `12:30 Verkaufen dauert zu lange` (Zeit seit Aufnahmebeginn, steht im Dateinamen der Bilder).
+
+## Danach
+```bash
+python spielanalyse.py report sessions\2026-11-27_20-15-03
+```
+Im Ordner `zum_hochladen` liegen `bericht.md`, Übersichtsbilder (je 9 Bilder mit Zeit) und alle markierten Momente. **Lade diese Dateien in den Chat hoch** und schreibe das Spiel dazu. Zum Löschen: `python spielanalyse.py clean sessions\<Sitzung>`.
+
+## Datenschutz
+Es wird der ganze Hauptmonitor fotografiert: schließe vorher Chat-, Mail- und Passwort-Fenster oder spiele im Vollbild. Tastendrücke werden nur für F6–F10 ausgewertet und nie gespeichert. Prüfe die Bilder vor dem Hochladen, wenn dort Privates zu sehen sein könnte.
+
+## Grenzen
+Das ist keine Live-Übertragung: ich sehe die Bilder erst, wenn du sie hochlädst. Das Aufnahmeteil (Bildschirm, Tasten) konnte ich auf dem Linux-Server nicht testen; Bildaufnahme-Logik, Bericht und Übersichtsbilder sind mit Fake-Bildern getestet (`python -m unittest test_spielanalyse`). Wenn etwas auf deinem PC nicht startet, schick mir die Fehlermeldung.

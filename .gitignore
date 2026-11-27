@@ -1,3 +1,4 @@
 *.pyc
 .codex/
+Tools/spielanalyse/sessions/
 __pycache__/
