@@ -1,0 +1,581 @@
+{
+ "appid": 613100,
+ "anzeigename": "House Flipper",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=613100&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=613100&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=House%20Flipper&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "House Flipper",
+ "aufloesung_treffer": [
+  {
+   "id": 1190970,
+   "name": "House Flipper 2",
+   "typ": "app"
+  },
+  {
+   "id": 613100,
+   "name": "House Flipper",
+   "typ": "app"
+  },
+  {
+   "id": 4351410,
+   "name": "House Flipper 2 - Sakura DLC",
+   "typ": "app"
+  },
+  {
+   "id": 3672960,
+   "name": "House Flipper 2 - Scooby-Doo DLC",
+   "typ": "app"
+  },
+  {
+   "id": 2649200,
+   "name": "House Flipper 2 - Supporter Pack",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "FirstMoney",
+     "percent": "90.0"
+    },
+    {
+     "name": "BeginnerGardener",
+     "percent": "31.4"
+    },
+    {
+     "name": "Strongman",
+     "percent": "29.5"
+    },
+    {
+     "name": "RafaelErko",
+     "percent": "23.1"
+    },
+    {
+     "name": "TheChoiceIsYours",
+     "percent": "21.7"
+    },
+    {
+     "name": "StepUpYourGame",
+     "percent": "21.6"
+    },
+    {
+     "name": "MrAndMrsJantart",
+     "percent": "19.9"
+    },
+    {
+     "name": "SmothFamily",
+     "percent": "18.0"
+    },
+    {
+     "name": "DolanTrusk",
+     "percent": "18.0"
+    },
+    {
+     "name": "JimmyTraitor",
+     "percent": "12.7"
+    },
+    {
+     "name": "BigFamily",
+     "percent": "12.0"
+    },
+    {
+     "name": "VeronicaLiptson",
+     "percent": "11.2"
+    },
+    {
+     "name": "CallMeEdward",
+     "percent": "10.9"
+    },
+    {
+     "name": "WhacMole",
+     "percent": "9.7"
+    },
+    {
+     "name": "WholeFamily",
+     "percent": "8.4"
+    },
+    {
+     "name": "JuniorEstateAgent",
+     "percent": "8.4"
+    },
+    {
+     "name": "Gardener",
+     "percent": "7.5"
+    },
+    {
+     "name": "Competitor",
+     "percent": "5.6"
+    },
+    {
+     "name": "Pets_Achv_Box",
+     "percent": "5.2"
+    },
+    {
+     "name": "PreppersFamily",
+     "percent": "5.2"
+    },
+    {
+     "name": "Millionaire",
+     "percent": "5.0"
+    },
+    {
+     "name": "Lonewolf37",
+     "percent": "4.9"
+    },
+    {
+     "name": "WindowsUpdate",
+     "percent": "4.8"
+    },
+    {
+     "name": "GoodLayout",
+     "percent": "4.6"
+    },
+    {
+     "name": "Pets_Achv_FloorIsYourCanvas",
+     "percent": "4.5"
+    },
+    {
+     "name": "TimeWarp",
+     "percent": "4.5"
+    },
+    {
+     "name": "Perfectionist",
+     "percent": "4.5"
+    },
+    {
+     "name": "Pets_Achv_TapTap",
+     "percent": "4.1"
+    },
+    {
+     "name": "Pets_Achv_Playtime",
+     "percent": "4.0"
+    },
+    {
+     "name": "EstateAgent",
+     "percent": "4.0"
+    },
+    {
+     "name": "Pets_Achv_FreshCleanDry",
+     "percent": "3.6"
+    },
+    {
+     "name": "Pets_Achv_Caretaker",
+     "percent": "3.6"
+    },
+    {
+     "name": "GorgioShanua",
+     "percent": "3.4"
+    },
+    {
+     "name": "Pets_Achv_Teamwork",
+     "percent": "3.2"
+    },
+    {
+     "name": "ModernSolutions",
+     "percent": "2.9"
+    },
+    {
+     "name": "TheFurnisher",
+     "percent": "2.8"
+    },
+    {
+     "name": "IHopeTheresNoCellar",
+     "percent": "2.8"
+    },
+    {
+     "name": "Renovator",
+     "percent": "2.8"
+    },
+    {
+     "name": "TrulyOpenSpace",
+     "percent": "2.8"
+    },
+    {
+     "name": "PrepperWoman",
+     "percent": "2.8"
+    },
+    {
+     "name": "Pets_Achv_GrowFast",
+     "percent": "2.5"
+    },
+    {
+     "name": "IAmRich",
+     "percent": "2.5"
+    },
+    {
+     "name": "ChimneySweeper",
+     "percent": "2.4"
+    },
+    {
+     "name": "Farm_Achv_TheBiggerTheBetter",
+     "percent": "2.3"
+    },
+    {
+     "name": "FollowingTheRules",
+     "percent": "2.3"
+    },
+    {
+     "name": "WorkOnFreshAir",
+     "percent": "2.1"
+    },
+    {
+     "name": "YouDoItWrong",
+     "percent": "2.1"
+    },
+    {
+     "name": "JackTarinton",
+     "percent": "2.1"
+    },
+    {
+     "name": "FullyEquipped",
+     "percent": "2.0"
+    },
+    {
+     "name": "ChangChoi",
+     "percent": "2.0"
+    },
+    {
+     "name": "YouAreTooCreative",
+     "percent": "1.9"
+    },
+    {
+     "name": "LuxuryIsAlwaysInStyle",
+     "percent": "1.9"
+    },
+    {
+     "name": "CarMechanic",
+     "percent": "1.8"
+    },
+    {
+     "name": "OliviersWay",
+     "percent": "1.7"
+    },
+    {
+     "name": "Negotiator",
+     "percent": "1.7"
+    },
+    {
+     "name": "Pets_Achv_VersatileCaretaker",
+     "percent": "1.6"
+    },
+    {
+     "name": "Pets_Achv_JourneyFluffiness",
+     "percent": "1.6"
+    },
+    {
+     "name": "KnockKnock",
+     "percent": "1.6"
+    },
+    {
+     "name": "DoItASAP",
+     "percent": "1.6"
+    },
+    {
+     "name": "Pets_Achv_WelcomeCozyVillage",
+     "percent": "1.5"
+    },
+    {
+     "name": "GameOver",
+     "percent": "1.5"
+    },
+    {
+     "name": "DineOut_Achv_Appetite",
+     "percent": "1.4"
+    },
+    {
+     "name": "Farm_Achv_TalentedRoofer",
+     "percent": "1.4"
+    },
+    {
+     "name": "Farm_Achv_CaptainHook",
+     "percent": "1.4"
+    },
+    {
+     "name": "AnyOneKnowsTheWiFiPassword",
+     "percent": "1.4"
+    },
+    {
+     "name": "GretasTouch",
+     "percent": "1.4"
+    },
+    {
+     "name": "DownToTheLastPenny",
+     "percent": "1.4"
+    },
+    {
+     "name": "Farm_Achv_MusicToMyEars",
+     "percent": "1.3"
+    },
+    {
+     "name": "IFixedIt",
+     "percent": "1.3"
+    },
+    {
+     "name": "LetsSwim",
+     "percent": "1.3"
+    },
+    {
+     "name": "Farm_Achiv_LongDayCountryside",
+     "percent": "1.2"
+    },
+    {
+     "name": "Pets_Achv_PicturePerfect",
+     "percent": "1.2"
+    },
+    {
+     "name": "AllThePossibilities",
+     "percent": "1.2"
+    },
+    {
+     "name": "HomersHouse",
+     "percent": "1.1"
+    },
+    {
+     "name": "SeniorEstateAgent",
+     "percent": "1.1"
+    },
+    {
+     "name": "BeachPlease",
+     "percent": "1.0"
+    },
+    {
+     "name": "Vegan",
+     "percent": "1.0"
+    },
+    {
+     "name": "DineOut_Achv_LandInHotWater",
+     "percent": "0.9"
+    },
+    {
+     "name": "DineOut_Achv_RestaurantSign",
+     "percent": "0.8"
+    },
+    {
+     "name": "DineOut_Achv_WayToHeart",
+     "percent": "0.8"
+    },
+    {
+     "name": "DonKichot",
+     "percent": "0.8"
+    },
+    {
+     "name": "Farm_Achv_SweetDreams",
+     "percent": "0.7"
+    },
+    {
+     "name": "DineOut_Achv_FlipperFiveStars",
+     "percent": "0.6"
+    },
+    {
+     "name": "DineOut_Achv_IcingOnCake",
+     "percent": "0.6"
+    },
+    {
+     "name": "Farm_Achv_FreeSpirit",
+     "percent": "0.6"
+    },
+    {
+     "name": "Farm_Achv_HardworkingFarmer",
+     "percent": "0.6"
+    },
+    {
+     "name": "Panorama",
+     "percent": "0.6"
+    },
+    {
+     "name": "Farm_Achv_They'reAllInOneBasket",
+     "percent": "0.5"
+    },
+    {
+     "name": "Farm_Achv_DroneMaster",
+     "percent": "0.5"
+    },
+    {
+     "name": "Farm_Achiv_OldMcDonald",
+     "percent": "0.5"
+    },
+    {
+     "name": "ThisBelongsToMuseum",
+     "percent": "0.5"
+    },
+    {
+     "name": "DineOut_Achv_PropertyManager",
+     "percent": "0.4"
+    },
+    {
+     "name": "DineOut_Achv_BreadAndWater",
+     "percent": "0.4"
+    },
+    {
+     "name": "Farm_Achv_Don’tHoldYourHorses",
+     "percent": "0.4"
+    },
+    {
+     "name": "DineOut_Achv_FlavoursHunter",
+     "percent": "0.3"
+    },
+    {
+     "name": "DineOut_Achv_TableDeckYourself",
+     "percent": "0.3"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "House Flipper",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "17. Mai 2018"
+  },
+  "achievements": {
+   "total": 96,
+   "highlighted": [
+    {
+     "icon": "fc908dbf2d2c80f85b30a7b27277d73aaa22cd10.jpg",
+     "localized_name": "Familienmensch",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Familienmensch",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/613100/fc908dbf2d2c80f85b30a7b27277d73aaa22cd10.jpg"
+    },
+    {
+     "icon": "60e825d9744772da70bd43708372f43b4fc38b21.jpg",
+     "localized_name": "Nerd",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Nerd",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/613100/60e825d9744772da70bd43708372f43b4fc38b21.jpg"
+    },
+    {
+     "icon": "bd80157159cfc2fb2665c423160d1c636d879600.jpg",
+     "localized_name": "ist sein Geld wert",
+     "archived": 0,
+     "hidden": 0,
+     "name": "ist sein Geld wert",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/613100/bd80157159cfc2fb2665c423160d1c636d879600.jpg"
+    },
+    {
+     "icon": "cd98c903e0f4ebe8ff555fe2562e2af138fa27ff.jpg",
+     "localized_name": "Ich bin Belieber",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Ich bin Belieber",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/613100/cd98c903e0f4ebe8ff555fe2562e2af138fa27ff.jpg"
+    },
+    {
+     "icon": "94c957ab3548befade6b83aca255c3e3eea7d04f.jpg",
+     "localized_name": "Wall Street-Hai",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Wall Street-Hai",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/613100/94c957ab3548befade6b83aca255c3e3eea7d04f.jpg"
+    },
+    {
+     "icon": "ca8c030e9d4e29bfea647182c10d5f0699034614.jpg",
+     "localized_name": "Der Geheimnisvolle",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Der Geheimnisvolle",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/613100/ca8c030e9d4e29bfea647182c10d5f0699034614.jpg"
+    },
+    {
+     "icon": "89d0599fd331bc9cd39cc325791243b16277ff01.jpg",
+     "localized_name": "Gerade ausreichend",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Gerade ausreichend",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/613100/89d0599fd331bc9cd39cc325791243b16277ff01.jpg"
+    },
+    {
+     "icon": "f0f14f875d820c9b21936ff7a7e222a8d1165c49.jpg",
+     "localized_name": "Tactical Prepper",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Tactical Prepper",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/613100/f0f14f875d820c9b21936ff7a7e222a8d1165c49.jpg"
+    },
+    {
+     "icon": "37b232f36b76a1e127515dde6725843656564512.jpg",
+     "localized_name": "Überlebenskünstler",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Überlebenskünstler",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/613100/37b232f36b76a1e127515dde6725843656564512.jpg"
+    },
+    {
+     "icon": "134a5cac220728c9e5d33a4b66dec1ee901c4cd8.jpg",
+     "localized_name": "Doomsday Prepper",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Doomsday Prepper",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/613100/134a5cac220728c9e5d33a4b66dec1ee901c4cd8.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Empyrean"
+  ],
+  "publishers": [
+   "Frozen District",
+   "PlayWay S.A."
+  ],
+  "genres": [
+   {
+    "id": "1",
+    "description": "Action"
+   },
+   {
+    "id": "25",
+    "description": "Abenteuer"
+   },
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "29",
+    "description": "MMO"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "2",
+    "description": "Strategie"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 2499,
+   "final": 2499,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$24.99"
+  },
+  "dlc_anzahl": 10,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Volle Controllerunterstützung",
+   "Steam-Sammelkarten",
+   "Steam Workshop",
+   "Steam Cloud",
+   "Remote Play auf Tablets",
+   "Familienbibliothek"
+  ]
+ }
+}

@@ -1,0 +1,432 @@
+{
+ "appid": 1190970,
+ "anzeigename": "House Flipper 2",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=1190970&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=1190970&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=House%20Flipper&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "House Flipper",
+ "aufloesung_treffer": [
+  {
+   "id": 1190970,
+   "name": "House Flipper 2",
+   "typ": "app"
+  },
+  {
+   "id": 613100,
+   "name": "House Flipper",
+   "typ": "app"
+  },
+  {
+   "id": 4351410,
+   "name": "House Flipper 2 - Sakura DLC",
+   "typ": "app"
+  },
+  {
+   "id": 3672960,
+   "name": "House Flipper 2 - Scooby-Doo DLC",
+   "typ": "app"
+  },
+  {
+   "id": 2649200,
+   "name": "House Flipper 2 - Supporter Pack",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "Hello",
+     "percent": "87.8"
+    },
+    {
+     "name": "FirstSteps",
+     "percent": "87.3"
+    },
+    {
+     "name": "TrickShot",
+     "percent": "80.3"
+    },
+    {
+     "name": "ItAintThatEasy",
+     "percent": "68.7"
+    },
+    {
+     "name": "ItWarmsNotOnlyMyHeart",
+     "percent": "66.2"
+    },
+    {
+     "name": "YoFlipperChan",
+     "percent": "64.8"
+    },
+    {
+     "name": "AnotherMystery",
+     "percent": "64.2"
+    },
+    {
+     "name": "ThisHouseIsClean",
+     "percent": "58.9"
+    },
+    {
+     "name": "WorkSmartNotHard",
+     "percent": "55.5"
+    },
+    {
+     "name": "CharmingTalker",
+     "percent": "52.7"
+    },
+    {
+     "name": "AsInstructed",
+     "percent": "50.8"
+    },
+    {
+     "name": "AntiquesAficionado",
+     "percent": "48.9"
+    },
+    {
+     "name": "FullyPrepared",
+     "percent": "47.7"
+    },
+    {
+     "name": "FriendsInStrangestPlaces",
+     "percent": "41.9"
+    },
+    {
+     "name": "WalkOfInfamy",
+     "percent": "39.8"
+    },
+    {
+     "name": "EverythingMatches",
+     "percent": "38.3"
+    },
+    {
+     "name": "BusinessIsBooming",
+     "percent": "36.8"
+    },
+    {
+     "name": "LockCharmer",
+     "percent": "35.9"
+    },
+    {
+     "name": "Millionaire",
+     "percent": "31.9"
+    },
+    {
+     "name": "HouseHoarder",
+     "percent": "31.8"
+    },
+    {
+     "name": "ThatWasALot",
+     "percent": "29.5"
+    },
+    {
+     "name": "MoneySink",
+     "percent": "28.8"
+    },
+    {
+     "name": "PinnacoveSuburbs",
+     "percent": "27.0"
+    },
+    {
+     "name": "MarathonRunner",
+     "percent": "25.1"
+    },
+    {
+     "name": "ChangeOfMind",
+     "percent": "23.5"
+    },
+    {
+     "name": "ChangeOfEnvironment",
+     "percent": "23.2"
+    },
+    {
+     "name": "CoralrootForest",
+     "percent": "22.4"
+    },
+    {
+     "name": "CrayfishCoast",
+     "percent": "21.9"
+    },
+    {
+     "name": "YouDidIt",
+     "percent": "21.7"
+    },
+    {
+     "name": "MyHomeIsACastle",
+     "percent": "19.6"
+    },
+    {
+     "name": "MountEverest",
+     "percent": "18.9"
+    },
+    {
+     "name": "IsMoonMadeOfCheese",
+     "percent": "18.1"
+    },
+    {
+     "name": "WabiSabiMeansBeautiful",
+     "percent": "17.6"
+    },
+    {
+     "name": "Bullseye",
+     "percent": "17.4"
+    },
+    {
+     "name": "ImGrateful",
+     "percent": "14.8"
+    },
+    {
+     "name": "MeddlingKid",
+     "percent": "14.6"
+    },
+    {
+     "name": "TheyComeAndTheyGo",
+     "percent": "13.0"
+    },
+    {
+     "name": "DejaVu",
+     "percent": "12.2"
+    },
+    {
+     "name": "WithGreatPower",
+     "percent": "11.6"
+    },
+    {
+     "name": "Tinkerer",
+     "percent": "10.4"
+    },
+    {
+     "name": "ImAnArchitect",
+     "percent": "10.0"
+    },
+    {
+     "name": "SpookyRoommate",
+     "percent": "9.8"
+    },
+    {
+     "name": "SellOneOrAHundred",
+     "percent": "9.3"
+    },
+    {
+     "name": "ReallyRemoteWork",
+     "percent": "8.8"
+    },
+    {
+     "name": "TheFastAndTheCleanest",
+     "percent": "8.8"
+    },
+    {
+     "name": "FullControl",
+     "percent": "8.8"
+    },
+    {
+     "name": "WishMeLuck",
+     "percent": "8.2"
+    },
+    {
+     "name": "DontTryThisAtHome",
+     "percent": "7.5"
+    },
+    {
+     "name": "StaringContest",
+     "percent": "6.8"
+    },
+    {
+     "name": "UnrealEstates",
+     "percent": "6.5"
+    },
+    {
+     "name": "CustomPCCooling",
+     "percent": "6.3"
+    },
+    {
+     "name": "Tourist",
+     "percent": "4.8"
+    },
+    {
+     "name": "LockedAndSafe",
+     "percent": "4.8"
+    },
+    {
+     "name": "TeaCeremony",
+     "percent": "4.2"
+    },
+    {
+     "name": "TheTablesHaveTurned",
+     "percent": "4.1"
+    },
+    {
+     "name": "FinalFlipperVIII",
+     "percent": "2.9"
+    },
+    {
+     "name": "SenseiWouldBeProud",
+     "percent": "2.8"
+    },
+    {
+     "name": "FullHouse",
+     "percent": "2.8"
+    },
+    {
+     "name": "KO",
+     "percent": "1.9"
+    },
+    {
+     "name": "WorldsBestFlipper",
+     "percent": "1.4"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "House Flipper 2",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "14. Dez. 2023"
+  },
+  "achievements": {
+   "total": 60,
+   "highlighted": [
+    {
+     "icon": "756e6b7c35f506c16403798ea450579553121e56.jpg",
+     "localized_name": "Volltreffer",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Volltreffer",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190970/756e6b7c35f506c16403798ea450579553121e56.jpg"
+    },
+    {
+     "icon": "ef8f0f21a541683d4d7f821344c125b6ff59f04a.jpg",
+     "localized_name": "Volles Haus",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Volles Haus",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190970/ef8f0f21a541683d4d7f821344c125b6ff59f04a.jpg"
+    },
+    {
+     "icon": "d5555c7daf77705ea43a9e49b45b4e54e4662f1a.jpg",
+     "localized_name": "Ich bin Architekt!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Ich bin Architekt!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190970/d5555c7daf77705ea43a9e49b45b4e54e4662f1a.jpg"
+    },
+    {
+     "icon": "3d6b63246e5c11e55f20f7e508313878a644f242.jpg",
+     "localized_name": "Was für eine Plackerei",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Was für eine Plackerei",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190970/3d6b63246e5c11e55f20f7e508313878a644f242.jpg"
+    },
+    {
+     "icon": "a7d48fcb118e60e462a8bd81427eec0dcdab31c9.jpg",
+     "localized_name": "Mount Everest",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Mount Everest",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190970/a7d48fcb118e60e462a8bd81427eec0dcdab31c9.jpg"
+    },
+    {
+     "icon": "bb450478678d22443d66ff9cdb4fca2c6c7343c1.jpg",
+     "localized_name": "Du hast es geschafft!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Du hast es geschafft!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190970/bb450478678d22443d66ff9cdb4fca2c6c7343c1.jpg"
+    },
+    {
+     "icon": "3ae39556c7438fd147f880b3fad1f3a81fe706ac.jpg",
+     "localized_name": "Das Geschäft blüht",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Das Geschäft blüht",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190970/3ae39556c7438fd147f880b3fad1f3a81fe706ac.jpg"
+    },
+    {
+     "icon": "f38fe33b529f00665c6fe23621be2bfaa568c1ad.jpg",
+     "localized_name": "Alles passt zusammen",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Alles passt zusammen",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190970/f38fe33b529f00665c6fe23621be2bfaa568c1ad.jpg"
+    },
+    {
+     "icon": "8ff11b4f21b4402cd61a5cf6f113cedd4e5b9090.jpg",
+     "localized_name": "Umgebungswechsel",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Umgebungswechsel",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190970/8ff11b4f21b4402cd61a5cf6f113cedd4e5b9090.jpg"
+    },
+    {
+     "icon": "6f67229bb29fd69dd9b4cc61564386d1256c80de.jpg",
+     "localized_name": "Déjà-vu",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Déjà-vu",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190970/6f67229bb29fd69dd9b4cc61564386d1256c80de.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Frozen District"
+  ],
+  "publishers": [
+   "Frozen District"
+  ],
+  "genres": [
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 3999,
+   "final": 3999,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$39.99"
+  },
+  "dlc_anzahl": 5,
+  "categories": [
+   "Einzelspieler",
+   "Mehrspieler",
+   "Koop",
+   "Online-Koop",
+   "LAN-Koop",
+   "Plattformübergreifender Mehrspieler",
+   "Steam-Errungenschaften",
+   "Volle Controllerunterstützung",
+   "Steam-Sammelkarten",
+   "Benutzerdefinierte Lautstärkeregelung",
+   "Spielbar ohne zeitgesteuerte Eingabe",
+   "Unterstützung für DUALSHOCK Controller",
+   "Unterstützung für DUALSHOCK Controller",
+   "DualSense-Controllerunterstützung",
+   "DualSense-Controllerunterstützung",
+   "Jederzeit speichern",
+   "Stereo-Sound",
+   "Steam Cloud",
+   "Enthält Level-Editor",
+   "Familienbibliothek"
+  ]
+ }
+}

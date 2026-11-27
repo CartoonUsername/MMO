@@ -1,0 +1,417 @@
+{
+ "appid": 645630,
+ "anzeigename": "Car Mechanic Simulator 2018",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=645630&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=645630&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Car%20Mechanic%20Simulator%202018&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Car Mechanic Simulator 2018",
+ "aufloesung_treffer": [
+  {
+   "id": 645630,
+   "name": "Car Mechanic Simulator 2018",
+   "typ": "app"
+  },
+  {
+   "id": 754922,
+   "name": "Car Mechanic Simulator 2018 - RAM DLC",
+   "typ": "app"
+  },
+  {
+   "id": 947930,
+   "name": "Car Mechanic Simulator 2018 - Porsche DLC",
+   "typ": "app"
+  },
+  {
+   "id": 672270,
+   "name": "Car Mechanic Simulator 2018 - Mazda DLC",
+   "typ": "app"
+  },
+  {
+   "id": 868280,
+   "name": "Car Mechanic Simulator 2018 - Ford DLC",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "cozaduzo",
+     "percent": "51.5"
+    },
+    {
+     "name": "test",
+     "percent": "48.8"
+    },
+    {
+     "name": "owalone",
+     "percent": "47.6"
+    },
+    {
+     "name": "liczysiekasa_bronze",
+     "percent": "39.8"
+    },
+    {
+     "name": "bomniestac_bronze",
+     "percent": "39.3"
+    },
+    {
+     "name": "internet",
+     "percent": "35.6"
+    },
+    {
+     "name": "krew",
+     "percent": "34.1"
+    },
+    {
+     "name": "regeneracja_bronze",
+     "percent": "28.1"
+    },
+    {
+     "name": "brakzartow",
+     "percent": "25.6"
+    },
+    {
+     "name": "liczysiewyglad",
+     "percent": "24.7"
+    },
+    {
+     "name": "muzyk_bronze",
+     "percent": "24.4"
+    },
+    {
+     "name": "liczysiekasa_silver",
+     "percent": "24.3"
+    },
+    {
+     "name": "szybki",
+     "percent": "24.2"
+    },
+    {
+     "name": "moremoney",
+     "percent": "24.1"
+    },
+    {
+     "name": "mistrzklucza_bronze",
+     "percent": "24.1"
+    },
+    {
+     "name": "moreexp",
+     "percent": "24.0"
+    },
+    {
+     "name": "boss",
+     "percent": "23.2"
+    },
+    {
+     "name": "zlomek",
+     "percent": "23.2"
+    },
+    {
+     "name": "gadgeciarz",
+     "percent": "23.1"
+    },
+    {
+     "name": "liczysiewnetrze",
+     "percent": "22.4"
+    },
+    {
+     "name": "racer",
+     "percent": "22.0"
+    },
+    {
+     "name": "bomniestac_silver",
+     "percent": "21.0"
+    },
+    {
+     "name": "licytator",
+     "percent": "20.7"
+    },
+    {
+     "name": "pojdzienahandel",
+     "percent": "20.7"
+    },
+    {
+     "name": "wszyscy",
+     "percent": "20.1"
+    },
+    {
+     "name": "wulkanizator_bronze",
+     "percent": "19.7"
+    },
+    {
+     "name": "salon",
+     "percent": "14.9"
+    },
+    {
+     "name": "zfabryki",
+     "percent": "11.8"
+    },
+    {
+     "name": "regeneracja_silver",
+     "percent": "10.8"
+    },
+    {
+     "name": "liczysiekasa_gold",
+     "percent": "8.0"
+    },
+    {
+     "name": "regeneracja_gold",
+     "percent": "7.4"
+    },
+    {
+     "name": "siewyklepie_bronze",
+     "percent": "7.1"
+    },
+    {
+     "name": "dream",
+     "percent": "6.4"
+    },
+    {
+     "name": "bomniestac_gold",
+     "percent": "5.8"
+    },
+    {
+     "name": "smieciarz",
+     "percent": "5.7"
+    },
+    {
+     "name": "wulkanizator_silver",
+     "percent": "5.7"
+    },
+    {
+     "name": "odkrywca_bronze",
+     "percent": "5.5"
+    },
+    {
+     "name": "dealer_bronze",
+     "percent": "5.1"
+    },
+    {
+     "name": "muzyk_silver",
+     "percent": "3.6"
+    },
+    {
+     "name": "siewyklepie_silver",
+     "percent": "3.0"
+    },
+    {
+     "name": "parkingowy",
+     "percent": "3.0"
+    },
+    {
+     "name": "bieda",
+     "percent": "2.7"
+    },
+    {
+     "name": "wybredny_bronze",
+     "percent": "2.3"
+    },
+    {
+     "name": "scigant",
+     "percent": "2.1"
+    },
+    {
+     "name": "siewyklepie_gold",
+     "percent": "2.0"
+    },
+    {
+     "name": "odkrywca_silver",
+     "percent": "1.8"
+    },
+    {
+     "name": "dealer_silver",
+     "percent": "1.8"
+    },
+    {
+     "name": "gameover",
+     "percent": "1.7"
+    },
+    {
+     "name": "kiedysbyly",
+     "percent": "1.5"
+    },
+    {
+     "name": "wybredny_silver",
+     "percent": "1.3"
+    },
+    {
+     "name": "wybredny_gold",
+     "percent": "1.1"
+    },
+    {
+     "name": "specjalista_bronze",
+     "percent": "1.1"
+    },
+    {
+     "name": "wulkanizator_gold",
+     "percent": "1.1"
+    },
+    {
+     "name": "muzyk_gold",
+     "percent": "1.0"
+    },
+    {
+     "name": "specjalista_silver",
+     "percent": "1.0"
+    },
+    {
+     "name": "odkrywca_gold",
+     "percent": "0.9"
+    },
+    {
+     "name": "dealer_gold",
+     "percent": "0.9"
+    },
+    {
+     "name": "mistrzklucza_silver",
+     "percent": "0.9"
+    },
+    {
+     "name": "mistrzklucza_gold",
+     "percent": "0.9"
+    },
+    {
+     "name": "specjalista_gold",
+     "percent": "0.9"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Car Mechanic Simulator 2018",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "28. Jul. 2017"
+  },
+  "achievements": {
+   "total": 60,
+   "highlighted": [
+    {
+     "icon": "34e048d78e88697afc7c1952bbdc0fd8e06613a7.jpg",
+     "localized_name": "Vulcanizer (Gold)",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Vulcanizer (Gold)",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/645630/34e048d78e88697afc7c1952bbdc0fd8e06613a7.jpg"
+    },
+    {
+     "icon": "55b8e48d00f8c309b702f79bc27eb3d1f347badb.jpg",
+     "localized_name": "Vulcanizer (Silver)",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Vulcanizer (Silver)",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/645630/55b8e48d00f8c309b702f79bc27eb3d1f347badb.jpg"
+    },
+    {
+     "icon": "b7a2cc719dcff770f57c78337bf4dc1e5129eb65.jpg",
+     "localized_name": "Vulcanizer (Bronze)",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Vulcanizer (Bronze)",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/645630/b7a2cc719dcff770f57c78337bf4dc1e5129eb65.jpg"
+    },
+    {
+     "icon": "473bacd775502c306c879949faf58ab80a48d0e9.jpg",
+     "localized_name": "For sale",
+     "archived": 0,
+     "hidden": 0,
+     "name": "For sale",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/645630/473bacd775502c306c879949faf58ab80a48d0e9.jpg"
+    },
+    {
+     "icon": "c5aef7518d9f26095421a5e3509ef432afe546d9.jpg",
+     "localized_name": "Gadgeteer",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Gadgeteer",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/645630/c5aef7518d9f26095421a5e3509ef432afe546d9.jpg"
+    },
+    {
+     "icon": "19d6dfad3bf0e3e013625349c9b2ccd727ba29dd.jpg",
+     "localized_name": "I can afford that (Gold)",
+     "archived": 0,
+     "hidden": 0,
+     "name": "I can afford that (Gold)",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/645630/19d6dfad3bf0e3e013625349c9b2ccd727ba29dd.jpg"
+    },
+    {
+     "icon": "3742cd631019c2765765402fad6d3db64e771f7c.jpg",
+     "localized_name": "I can afford that (Silver)",
+     "archived": 0,
+     "hidden": 0,
+     "name": "I can afford that (Silver)",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/645630/3742cd631019c2765765402fad6d3db64e771f7c.jpg"
+    },
+    {
+     "icon": "c6fea16c274f9b99ad3744eb2d7f9c4d40904198.jpg",
+     "localized_name": "I can afford that (Bronze)",
+     "archived": 0,
+     "hidden": 0,
+     "name": "I can afford that (Bronze)",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/645630/c6fea16c274f9b99ad3744eb2d7f9c4d40904198.jpg"
+    },
+    {
+     "icon": "e2a40acf2b7870ff761f21c28f95e12ee0da21b7.jpg",
+     "localized_name": "GAME OVER",
+     "archived": 0,
+     "hidden": 0,
+     "name": "GAME OVER",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/645630/e2a40acf2b7870ff761f21c28f95e12ee0da21b7.jpg"
+    },
+    {
+     "icon": "3e7b7e8ea3baca3387a44560d910682b6893548a.jpg",
+     "localized_name": "Cash only (Gold)",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Cash only (Gold)",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/645630/3e7b7e8ea3baca3387a44560d910682b6893548a.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Red Dot Games"
+  ],
+  "publishers": [
+   "PlayWay S.A."
+  ],
+  "genres": [
+   {
+    "id": "9",
+    "description": "Rennspiele"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1999,
+   "final": 1999,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$19.99"
+  },
+  "dlc_anzahl": 21,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Steam-Sammelkarten",
+   "Steam Workshop",
+   "Teilweise Controllerunterstützung",
+   "Steam Cloud",
+   "Statistiken",
+   "Enthält Level-Editor",
+   "Familienbibliothek"
+  ]
+ }
+}

@@ -1,0 +1,361 @@
+{
+ "appid": 1190000,
+ "anzeigename": "Car Mechanic Simulator 2021",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=1190000&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=1190000&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Car%20Mechanic%20Simulator%202021&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Car Mechanic Simulator 2021",
+ "aufloesung_treffer": [
+  {
+   "id": 1190000,
+   "name": "Car Mechanic Simulator 2021",
+   "typ": "app"
+  },
+  {
+   "id": 2601200,
+   "name": "Car Mechanic Simulator 2021 - BMW DLC",
+   "typ": "app"
+  },
+  {
+   "id": 4651970,
+   "name": "Car Mechanic Simulator 2021 - Pickup DLC",
+   "typ": "app"
+  },
+  {
+   "id": 2721070,
+   "name": "Car Mechanic Simulator 2021 - Rims DLC",
+   "typ": "app"
+  },
+  {
+   "id": 1685720,
+   "name": "Car Mechanic Simulator 2021 - Nissan DLC",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "achiv_finish_order_stage1",
+     "percent": "74.3"
+    },
+    {
+     "name": "achiv_wheels_balanced_stage1",
+     "percent": "66.3"
+    },
+    {
+     "name": "achiv_bonus_money_stage1",
+     "percent": "55.4"
+    },
+    {
+     "name": "achiv_bonus_exp_stage1",
+     "percent": "55.3"
+    },
+    {
+     "name": "achiv_level_stage1",
+     "percent": "53.7"
+    },
+    {
+     "name": "achiv_buy_parts_stage1",
+     "percent": "49.9"
+    },
+    {
+     "name": "achiv_visit_junkyard_stage1",
+     "percent": "42.3"
+    },
+    {
+     "name": "achiv_visit_salon",
+     "percent": "40.2"
+    },
+    {
+     "name": "achiv_shed_oil_stage1",
+     "percent": "39.4"
+    },
+    {
+     "name": "achiv_finish_testtrack",
+     "percent": "36.0"
+    },
+    {
+     "name": "achiv_buy_carjunkyard_stage1",
+     "percent": "32.4"
+    },
+    {
+     "name": "achiv_visit_barn_stage1",
+     "percent": "31.7"
+    },
+    {
+     "name": "achiv_scrap_stage1",
+     "percent": "29.2"
+    },
+    {
+     "name": "achiv_sell_car_stage1",
+     "percent": "29.0"
+    },
+    {
+     "name": "achiv_full_garage_stage1",
+     "percent": "27.7"
+    },
+    {
+     "name": "achiv_finish_testpath_stage1",
+     "percent": "27.4"
+    },
+    {
+     "name": "achiv_sell_car_stage2",
+     "percent": "26.9"
+    },
+    {
+     "name": "achiv_paint_car_stage1",
+     "percent": "25.8"
+    },
+    {
+     "name": "achiv_level_stage2",
+     "percent": "25.3"
+    },
+    {
+     "name": "achiv_fix_parts_stage1",
+     "percent": "25.0"
+    },
+    {
+     "name": "achiv_buy_barn_stage1",
+     "percent": "24.7"
+    },
+    {
+     "name": "achiv_sell_fix_car_stage1",
+     "percent": "21.0"
+    },
+    {
+     "name": "achiv_sell_junk_stage1",
+     "percent": "20.9"
+    },
+    {
+     "name": "achiv_fix_parts_stage2",
+     "percent": "20.8"
+    },
+    {
+     "name": "achiv_swap_stage1",
+     "percent": "16.6"
+    },
+    {
+     "name": "achiv_scrap_stage2",
+     "percent": "15.6"
+    },
+    {
+     "name": "achiv_fix_body_stage1",
+     "percent": "15.6"
+    },
+    {
+     "name": "achiv_wheels_balanced_stage2",
+     "percent": "15.5"
+    },
+    {
+     "name": "achiv_unlock_allupgrade_stage1",
+     "percent": "14.7"
+    },
+    {
+     "name": "achiv_win_car_stage1",
+     "percent": "13.6"
+    },
+    {
+     "name": "achiv_buy_parts_stage2",
+     "percent": "12.8"
+    },
+    {
+     "name": "achiv_buy_carsalon_stage1",
+     "percent": "9.7"
+    },
+    {
+     "name": "achiv_fix_body_stage2",
+     "percent": "9.3"
+    },
+    {
+     "name": "achiv_timeattack_stage1",
+     "percent": "9.0"
+    },
+    {
+     "name": "achiv_buy_carjunkyard_stage2",
+     "percent": "6.7"
+    },
+    {
+     "name": "achiv_finish_order_stage2",
+     "percent": "6.2"
+    },
+    {
+     "name": "achiv_level_stage3",
+     "percent": "5.9"
+    },
+    {
+     "name": "achiv_unscrew_stage1",
+     "percent": "5.7"
+    },
+    {
+     "name": "achiv_win_car_stage2",
+     "percent": "4.7"
+    },
+    {
+     "name": "achiv_finish_allmissions_stage1",
+     "percent": "4.1"
+    },
+    {
+     "name": "achiv_paint_car_stage2",
+     "percent": "3.8"
+    },
+    {
+     "name": "achiv_visit_barn_stage2",
+     "percent": "3.5"
+    },
+    {
+     "name": "achiv_finish_testpath_stage2",
+     "percent": "3.3"
+    },
+    {
+     "name": "achiv_unlock_parking_stage1",
+     "percent": "2.9"
+    },
+    {
+     "name": "achiv_buy_barn_stage2",
+     "percent": "2.8"
+    },
+    {
+     "name": "achiv_sell_fix_car_stage2",
+     "percent": "1.9"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Car Mechanic Simulator 2021",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "11. Aug. 2021"
+  },
+  "achievements": {
+   "total": 46,
+   "highlighted": [
+    {
+     "icon": "d9714d92daaf4da93e4167726398ccff01e11b92.jpg",
+     "localized_name": "Vulcanizer",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Vulcanizer",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190000/d9714d92daaf4da93e4167726398ccff01e11b92.jpg"
+    },
+    {
+     "icon": "3a7b8501faf9f57d4a5f34784e444bcd8168ad42.jpg",
+     "localized_name": "Professional vulcanizer",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Professional vulcanizer",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190000/3a7b8501faf9f57d4a5f34784e444bcd8168ad42.jpg"
+    },
+    {
+     "icon": "9fbbb938fcf0f97f0b30b74d563452f525cbce55.jpg",
+     "localized_name": "Welcome to the world of junk",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Welcome to the world of junk",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190000/9fbbb938fcf0f97f0b30b74d563452f525cbce55.jpg"
+    },
+    {
+     "icon": "cd0492318a0f3e4eb217dbdee0f82377fcc1d2e6.jpg",
+     "localized_name": "Smash! Bash!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Smash! Bash!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190000/cd0492318a0f3e4eb217dbdee0f82377fcc1d2e6.jpg"
+    },
+    {
+     "icon": "86b616f27b0318bb7ee1b59e85000c3133ba63e6.jpg",
+     "localized_name": "Sculptor",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Sculptor",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190000/86b616f27b0318bb7ee1b59e85000c3133ba63e6.jpg"
+    },
+    {
+     "icon": "7ac937b09b2c565dc46effc83d689c7b0ec716c8.jpg",
+     "localized_name": "Handyman",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Handyman",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190000/7ac937b09b2c565dc46effc83d689c7b0ec716c8.jpg"
+    },
+    {
+     "icon": "60b6c9502341878e6163ae7b1af7f0cf53e66100.jpg",
+     "localized_name": "Regenerator",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Regenerator",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190000/60b6c9502341878e6163ae7b1af7f0cf53e66100.jpg"
+    },
+    {
+     "icon": "4703420461d234020da2821413f14d7de69a8c7f.jpg",
+     "localized_name": "Like a boss",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Like a boss",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190000/4703420461d234020da2821413f14d7de69a8c7f.jpg"
+    },
+    {
+     "icon": "4b8de2918b62a50923122c49e5ffdc6f4ea9cd59.jpg",
+     "localized_name": "Job done!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Job done!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190000/4b8de2918b62a50923122c49e5ffdc6f4ea9cd59.jpg"
+    },
+    {
+     "icon": "298ba5a027c45123e07985766762075d0a4802b7.jpg",
+     "localized_name": "Hard worker",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Hard worker",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1190000/298ba5a027c45123e07985766762075d0a4802b7.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Red Dot Games"
+  ],
+  "publishers": [
+   "PlayWay S.A."
+  ],
+  "genres": [
+   {
+    "id": "9",
+    "description": "Rennspiele"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 2499,
+   "final": 2499,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$24.99"
+  },
+  "dlc_anzahl": 21,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Steam-Sammelkarten",
+   "Steam Workshop",
+   "Teilweise Controllerunterstützung",
+   "Steam Cloud",
+   "Statistiken",
+   "Enthält Level-Editor",
+   "Familienbibliothek"
+  ]
+ }
+}

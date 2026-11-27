@@ -1,0 +1,419 @@
+{
+ "appid": 535930,
+ "anzeigename": "Two Point Hospital",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=535930&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=535930&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Two%20Point%20Hospital&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Two Point Hospital",
+ "aufloesung_treffer": [
+  {
+   "id": 535930,
+   "name": "Two Point Hospital",
+   "typ": "app"
+  },
+  {
+   "id": 966690,
+   "name": "Two Point Hospital: Bigfoot",
+   "typ": "app"
+  },
+  {
+   "id": 1257570,
+   "name": "Two Point Hospital Soundtrack",
+   "typ": "app"
+  },
+  {
+   "id": 1377080,
+   "name": "Two Point Hospital: Culture Shock",
+   "typ": "app"
+  },
+  {
+   "id": 1901750,
+   "name": "Two Point Hospital: Speedy Recovery",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "ACHIEVEMENT_CURE_PATIENT",
+     "percent": "94.2"
+    },
+    {
+     "name": "ACHIEVEMENT_HOSPITAL_LEVEL_1",
+     "percent": "58.5"
+    },
+    {
+     "name": "ACHIEVEMENT_CURE_PATIENTS_LARGE",
+     "percent": "35.0"
+    },
+    {
+     "name": "ACHIEVEMENT_UPGRADE_MACHINES",
+     "percent": "34.4"
+    },
+    {
+     "name": "ACHIEVEMENT_MONOBROW_SHOT",
+     "percent": "31.3"
+    },
+    {
+     "name": "ACHIEVEMENT_CAPTURE_GHOSTS",
+     "percent": "24.2"
+    },
+    {
+     "name": "ACHIEVEMENT_STARS_1",
+     "percent": "23.2"
+    },
+    {
+     "name": "ACHIEVEMENT_HOSPITAL_LEVEL_2",
+     "percent": "18.6"
+    },
+    {
+     "name": "ACHIEVEMENT_EXPLOSION_INJURY",
+     "percent": "16.4"
+    },
+    {
+     "name": "ACHIEVEMENT_SILVER",
+     "percent": "16.4"
+    },
+    {
+     "name": "ACHIEVEMENT_MULTIPLAYER_CHALLENGE",
+     "percent": "14.4"
+    },
+    {
+     "name": "ACHIEVEMENT_COMPLETE_SUPERBUG_1",
+     "percent": "10.6"
+    },
+    {
+     "name": "ACHIEVEMENT_ORGANISATION_VALUE",
+     "percent": "9.5"
+    },
+    {
+     "name": "ACHIEVEMENT_COMPLETE_RESEARCH",
+     "percent": "9.0"
+    },
+    {
+     "name": "ACHIEVEMENT_STARS_2",
+     "percent": "7.9"
+    },
+    {
+     "name": "ACHIEVEMENT_TRAIN_RESEARCHER",
+     "percent": "7.0"
+    },
+    {
+     "name": "ACHIEVEMENT_TRAIN_PSYCHIATRIST",
+     "percent": "6.8"
+    },
+    {
+     "name": "ACHIEVEMENT_AWARD_WINNER",
+     "percent": "6.6"
+    },
+    {
+     "name": "ACHIEVEMENT_COMPLETE_MARKETING",
+     "percent": "5.7"
+    },
+    {
+     "name": "ACHIEVEMENT_STARS_3",
+     "percent": "3.7"
+    },
+    {
+     "name": "ACHIEVEMENT_TRAIN_SURGEON",
+     "percent": "3.5"
+    },
+    {
+     "name": "ACHIEVEMENT_TOP_REVIEW_YETI",
+     "percent": "3.4"
+    },
+    {
+     "name": "ACHIEVEMENT_COMPLETE_REGION_6",
+     "percent": "3.2"
+    },
+    {
+     "name": "ACHIEVEMENT_TIME_CURE_100",
+     "percent": "2.7"
+    },
+    {
+     "name": "ACHIEVEMENT_RESEARCH_CHEESY_GUBBINS",
+     "percent": "2.7"
+    },
+    {
+     "name": "ACHIEVEMENT_CURE_FROGBORNE",
+     "percent": "2.3"
+    },
+    {
+     "name": "ACHIEVEMENT_STARS_4",
+     "percent": "2.3"
+    },
+    {
+     "name": "ACHIEVEMENT_HERB_GARDEN_CURE",
+     "percent": "2.2"
+    },
+    {
+     "name": "ACHIEVEMENT_COMPLETE_REGION_7",
+     "percent": "2.2"
+    },
+    {
+     "name": "ACHIEVEMENT_CURING_SPREE",
+     "percent": "2.1"
+    },
+    {
+     "name": "ACHIEVEMENT_MAX_ECO_RATING",
+     "percent": "2.0"
+    },
+    {
+     "name": "ACHIEVEMENT_REMIX_REGION_1",
+     "percent": "2.0"
+    },
+    {
+     "name": "ACHIEVEMENT_EXPOSE_ALIENS",
+     "percent": "1.7"
+    },
+    {
+     "name": "ACHIEVEMENT_STARS_5",
+     "percent": "1.7"
+    },
+    {
+     "name": "ACHIEVEMENT_COMPLETE_REGION_8",
+     "percent": "1.6"
+    },
+    {
+     "name": "ACHIEVEMENT_TIME_CURE_LIGHTHEADED_VARIANTS",
+     "percent": "1.5"
+    },
+    {
+     "name": "ACHIEVEMENT_COMPLETE_REGION_11",
+     "percent": "1.5"
+    },
+    {
+     "name": "ACHIEVEMENT_COMPLETE_REGION_10",
+     "percent": "1.5"
+    },
+    {
+     "name": "ACHIEVEMENT_COMPLETE_REGION_9",
+     "percent": "1.5"
+    },
+    {
+     "name": "ACHIEVEMENT_BESTERIZER",
+     "percent": "1.3"
+    },
+    {
+     "name": "ACHIEVEMENT_REMIX_REGION_2",
+     "percent": "1.3"
+    },
+    {
+     "name": "ACHIEVEMENT_STARS_6",
+     "percent": "1.3"
+    },
+    {
+     "name": "ACHIEVEMENT_COMPLETE_REGION_12",
+     "percent": "1.1"
+    },
+    {
+     "name": "ACHIEVEMENT_STARS_7",
+     "percent": "1.1"
+    },
+    {
+     "name": "ACHIEVEMENT_SICK_IN_THE_MUD",
+     "percent": "1.0"
+    },
+    {
+     "name": "ACHIEVEMENT_LEVEL_5_DELUX_SUITE",
+     "percent": "1.0"
+    },
+    {
+     "name": "ACHIEVEMENT_GOOD_VIBE",
+     "percent": "0.9"
+    },
+    {
+     "name": "ACHIEVEMENT_COMPLETE_SUPERBUG_NODES",
+     "percent": "0.9"
+    },
+    {
+     "name": "ACHIEVEMENT_STARS_8",
+     "percent": "0.8"
+    },
+    {
+     "name": "ACHIEVEMENT_TRAIN_RODERICK",
+     "percent": "0.8"
+    },
+    {
+     "name": "ACHIEVEMENT_ACTIVATE_JANITORS",
+     "percent": "0.8"
+    },
+    {
+     "name": "ACHIEVEMENT_MONOBROW_SHOT_LARGE",
+     "percent": "0.8"
+    },
+    {
+     "name": "ACHIEVEMENT_TOP_ALL_LEAGUES",
+     "percent": "0.7"
+    },
+    {
+     "name": "ACHIEVEMENT_STARS_9",
+     "percent": "0.7"
+    },
+    {
+     "name": "ACHIEVEMENT_GREEN_ENERGY",
+     "percent": "0.7"
+    },
+    {
+     "name": "ACHIEVEMENT_UNLOCK_ALL_PLOTS_OVERGROWTH",
+     "percent": "0.7"
+    },
+    {
+     "name": "ACHIEVEMENT_COMPLETE_SUPERBUG_5",
+     "percent": "0.6"
+    },
+    {
+     "name": "ACHIEVEMENT_FINAL_WAVE_TOPLESS_MOUNTAIN",
+     "percent": "0.5"
+    },
+    {
+     "name": "ACHIEVEMENT_STARS_108",
+     "percent": "0.4"
+    },
+    {
+     "name": "ACHIEVEMENT_ALL_AMBULANCES",
+     "percent": "0.3"
+    },
+    {
+     "name": "ACHIEVEMENT_CLOWN_CAR",
+     "percent": "0.3"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Two Point Hospital",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "29. Aug. 2018"
+  },
+  "achievements": {
+   "total": 61,
+   "highlighted": [
+    {
+     "icon": "9ca879acae487e18fda09ff5e648faf62aeb6226.jpg",
+     "localized_name": "Gib einem Mann ein Krankenhaus ...",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Gib einem Mann ein Krankenhaus ...",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/535930/9ca879acae487e18fda09ff5e648faf62aeb6226.jpg"
+    },
+    {
+     "icon": "85418e162f00a28542121cf666466d80c7eb5787.jpg",
+     "localized_name": "Lehre einen Mann Krankenhausleitung ...",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Lehre einen Mann Krankenhausleitung ...",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/535930/85418e162f00a28542121cf666466d80c7eb5787.jpg"
+    },
+    {
+     "icon": "bd51b73994c929dd842563021427bd2da572d6b6.jpg",
+     "localized_name": "Flemings Erbe",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Flemings Erbe",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/535930/bd51b73994c929dd842563021427bd2da572d6b6.jpg"
+    },
+    {
+     "icon": "90e4bef685c539f09e1ffe4ceb3075a174483679.jpg",
+     "localized_name": "Im Herzen Jung",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Im Herzen Jung",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/535930/90e4bef685c539f09e1ffe4ceb3075a174483679.jpg"
+    },
+    {
+     "icon": "32a4dd9a31abed5a8081d61416a8dc578f65edb8.jpg",
+     "localized_name": "Einen Schnitt voraus",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Einen Schnitt voraus",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/535930/32a4dd9a31abed5a8081d61416a8dc578f65edb8.jpg"
+    },
+    {
+     "icon": "005b14c37935cfc1a2fd391bd10eaf6fcbdf25c6.jpg",
+     "localized_name": "Gut informiert",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Gut informiert",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/535930/005b14c37935cfc1a2fd391bd10eaf6fcbdf25c6.jpg"
+    },
+    {
+     "icon": "8306ff0459e7c70ac43bd92dd2aeda02ee7ea977.jpg",
+     "localized_name": "Auf unermüdlicher Heilungsmission",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Auf unermüdlicher Heilungsmission",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/535930/8306ff0459e7c70ac43bd92dd2aeda02ee7ea977.jpg"
+    },
+    {
+     "icon": "86b02268236efe6ad624cd138a66ef0e151ab775.jpg",
+     "localized_name": "Mit allem Drum und Dran",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Mit allem Drum und Dran",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/535930/86b02268236efe6ad624cd138a66ef0e151ab775.jpg"
+    },
+    {
+     "icon": "0a5cada6f7fcedcd1e4affc13874e71d013accde.jpg",
+     "localized_name": "Ich. Sehe. Dich.",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Ich. Sehe. Dich.",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/535930/0a5cada6f7fcedcd1e4affc13874e71d013accde.jpg"
+    },
+    {
+     "icon": "d320e3821b8a9e2dbd4433b27b7a6cf4d43e0d84.jpg",
+     "localized_name": "Im ganzen County",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Im ganzen County",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/535930/d320e3821b8a9e2dbd4433b27b7a6cf4d43e0d84.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Two Point Studios"
+  ],
+  "publishers": [
+   "SEGA"
+  ],
+  "genres": [
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 2999,
+   "final": 749,
+   "discount_percent": 75,
+   "initial_formatted": "$29.99",
+   "final_formatted": "$7.49"
+  },
+  "dlc_anzahl": 13,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Steam-Sammelkarten",
+   "Steam Workshop",
+   "Steam Cloud",
+   "Remote Play auf Tablets",
+   "Familienbibliothek"
+  ]
+ }
+}

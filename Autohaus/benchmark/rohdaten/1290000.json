@@ -1,0 +1,586 @@
+{
+ "appid": 1290000,
+ "anzeigename": "PowerWash Simulator",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=1290000&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=1290000&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=PowerWash%20Simulator&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "PowerWash Simulator",
+ "aufloesung_treffer": [
+  {
+   "id": 2968420,
+   "name": "PowerWash Simulator 2",
+   "typ": "app"
+  },
+  {
+   "id": 1290000,
+   "name": "PowerWash Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 4229450,
+   "name": "PowerWash Simulator 2 - STAR WARS Pack",
+   "typ": "app"
+  },
+  {
+   "id": 4556380,
+   "name": "PowerWash Simulator 2 - Barbie™ Pack",
+   "typ": "app"
+  },
+  {
+   "id": 4173830,
+   "name": "PowerWash Simulator 2 - Adventure Time Pack",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "TROPHY_32",
+     "percent": "82.3"
+    },
+    {
+     "name": "TROPHY_41",
+     "percent": "62.7"
+    },
+    {
+     "name": "TROPHY_51",
+     "percent": "61.1"
+    },
+    {
+     "name": "TROPHY_91",
+     "percent": "60.2"
+    },
+    {
+     "name": "TROPHY_42",
+     "percent": "60.2"
+    },
+    {
+     "name": "TROPHY_52",
+     "percent": "60.0"
+    },
+    {
+     "name": "TROPHY_71",
+     "percent": "59.7"
+    },
+    {
+     "name": "TROPHY_92",
+     "percent": "57.3"
+    },
+    {
+     "name": "TROPHY_72",
+     "percent": "57.3"
+    },
+    {
+     "name": "TROPHY_61",
+     "percent": "57.2"
+    },
+    {
+     "name": "TROPHY_81",
+     "percent": "56.6"
+    },
+    {
+     "name": "TROPHY_43",
+     "percent": "55.8"
+    },
+    {
+     "name": "TROPHY_2",
+     "percent": "55.6"
+    },
+    {
+     "name": "TROPHY_53",
+     "percent": "55.2"
+    },
+    {
+     "name": "TROPHY_62",
+     "percent": "55.0"
+    },
+    {
+     "name": "TROPHY_82",
+     "percent": "54.9"
+    },
+    {
+     "name": "TROPHY_44",
+     "percent": "54.9"
+    },
+    {
+     "name": "TROPHY_45",
+     "percent": "54.4"
+    },
+    {
+     "name": "TROPHY_73",
+     "percent": "54.0"
+    },
+    {
+     "name": "TROPHY_54",
+     "percent": "53.6"
+    },
+    {
+     "name": "TROPHY_98",
+     "percent": "53.4"
+    },
+    {
+     "name": "TROPHY_87",
+     "percent": "53.3"
+    },
+    {
+     "name": "TROPHY_83",
+     "percent": "53.3"
+    },
+    {
+     "name": "TROPHY_93",
+     "percent": "53.1"
+    },
+    {
+     "name": "TROPHY_63",
+     "percent": "53.0"
+    },
+    {
+     "name": "TROPHY_96",
+     "percent": "52.5"
+    },
+    {
+     "name": "TROPHY_94",
+     "percent": "52.5"
+    },
+    {
+     "name": "TROPHY_55",
+     "percent": "51.9"
+    },
+    {
+     "name": "TROPHY_95",
+     "percent": "51.3"
+    },
+    {
+     "name": "TROPHY_74",
+     "percent": "51.2"
+    },
+    {
+     "name": "TROPHY_64",
+     "percent": "49.8"
+    },
+    {
+     "name": "TROPHY_75",
+     "percent": "49.6"
+    },
+    {
+     "name": "TROPHY_88",
+     "percent": "49.5"
+    },
+    {
+     "name": "TROPHY_84",
+     "percent": "49.2"
+    },
+    {
+     "name": "TROPHY_46",
+     "percent": "48.6"
+    },
+    {
+     "name": "TROPHY_89",
+     "percent": "47.9"
+    },
+    {
+     "name": "TROPHY_85",
+     "percent": "47.0"
+    },
+    {
+     "name": "TROPHY_57",
+     "percent": "44.7"
+    },
+    {
+     "name": "TROPHY_33",
+     "percent": "43.7"
+    },
+    {
+     "name": "TROPHY_65",
+     "percent": "43.4"
+    },
+    {
+     "name": "TROPHY_58",
+     "percent": "39.5"
+    },
+    {
+     "name": "TROPHY_1",
+     "percent": "39.1"
+    },
+    {
+     "name": "TROPHY_67",
+     "percent": "36.7"
+    },
+    {
+     "name": "TROPHY_76",
+     "percent": "35.4"
+    },
+    {
+     "name": "TROPHY_34",
+     "percent": "35.3"
+    },
+    {
+     "name": "TROPHY_56",
+     "percent": "33.9"
+    },
+    {
+     "name": "TROPHY_3",
+     "percent": "33.6"
+    },
+    {
+     "name": "TROPHY_79",
+     "percent": "32.7"
+    },
+    {
+     "name": "TROPHY_40",
+     "percent": "32.5"
+    },
+    {
+     "name": "TROPHY_6",
+     "percent": "32.3"
+    },
+    {
+     "name": "TROPHY_99",
+     "percent": "31.3"
+    },
+    {
+     "name": "TROPHY_97",
+     "percent": "31.0"
+    },
+    {
+     "name": "TROPHY_100",
+     "percent": "29.5"
+    },
+    {
+     "name": "TROPHY_59",
+     "percent": "29.5"
+    },
+    {
+     "name": "TROPHY_80",
+     "percent": "29.2"
+    },
+    {
+     "name": "TROPHY_60",
+     "percent": "28.4"
+    },
+    {
+     "name": "TROPHY_66",
+     "percent": "27.0"
+    },
+    {
+     "name": "TROPHY_86",
+     "percent": "26.8"
+    },
+    {
+     "name": "TROPHY_78",
+     "percent": "26.7"
+    },
+    {
+     "name": "TROPHY_69",
+     "percent": "26.7"
+    },
+    {
+     "name": "TROPHY_77",
+     "percent": "26.5"
+    },
+    {
+     "name": "TROPHY_68",
+     "percent": "26.4"
+    },
+    {
+     "name": "TROPHY_70",
+     "percent": "25.9"
+    },
+    {
+     "name": "TROPHY_4",
+     "percent": "25.8"
+    },
+    {
+     "name": "TROPHY_49",
+     "percent": "25.1"
+    },
+    {
+     "name": "TROPHY_48",
+     "percent": "25.1"
+    },
+    {
+     "name": "TROPHY_35",
+     "percent": "25.1"
+    },
+    {
+     "name": "TROPHY_90",
+     "percent": "24.5"
+    },
+    {
+     "name": "TROPHY_50",
+     "percent": "24.5"
+    },
+    {
+     "name": "TROPHY_47",
+     "percent": "22.5"
+    },
+    {
+     "name": "TROPHY_30",
+     "percent": "19.6"
+    },
+    {
+     "name": "TROPHY_5",
+     "percent": "18.2"
+    },
+    {
+     "name": "TROPHY_16",
+     "percent": "17.8"
+    },
+    {
+     "name": "TROPHY_14",
+     "percent": "17.3"
+    },
+    {
+     "name": "TROPHY_11",
+     "percent": "16.7"
+    },
+    {
+     "name": "TROPHY_8",
+     "percent": "14.8"
+    },
+    {
+     "name": "TROPHY_37",
+     "percent": "14.3"
+    },
+    {
+     "name": "TROPHY_19",
+     "percent": "12.3"
+    },
+    {
+     "name": "TROPHY_13",
+     "percent": "11.1"
+    },
+    {
+     "name": "TROPHY_20",
+     "percent": "10.1"
+    },
+    {
+     "name": "TROPHY_31",
+     "percent": "9.4"
+    },
+    {
+     "name": "TROPHY_7",
+     "percent": "9.2"
+    },
+    {
+     "name": "TROPHY_15",
+     "percent": "9.1"
+    },
+    {
+     "name": "TROPHY_17",
+     "percent": "8.4"
+    },
+    {
+     "name": "TROPHY_25",
+     "percent": "8.1"
+    },
+    {
+     "name": "TROPHY_18",
+     "percent": "8.1"
+    },
+    {
+     "name": "TROPHY_26",
+     "percent": "7.8"
+    },
+    {
+     "name": "TROPHY_12",
+     "percent": "7.8"
+    },
+    {
+     "name": "TROPHY_9",
+     "percent": "7.8"
+    },
+    {
+     "name": "TROPHY_38",
+     "percent": "7.7"
+    },
+    {
+     "name": "TROPHY_24",
+     "percent": "7.7"
+    },
+    {
+     "name": "TROPHY_27",
+     "percent": "7.4"
+    },
+    {
+     "name": "TROPHY_10",
+     "percent": "7.4"
+    },
+    {
+     "name": "TROPHY_23",
+     "percent": "6.9"
+    },
+    {
+     "name": "TROPHY_22",
+     "percent": "6.8"
+    },
+    {
+     "name": "TROPHY_21",
+     "percent": "6.7"
+    },
+    {
+     "name": "TROPHY_29",
+     "percent": "6.6"
+    },
+    {
+     "name": "TROPHY_28",
+     "percent": "6.5"
+    },
+    {
+     "name": "TROPHY_36",
+     "percent": "4.7"
+    },
+    {
+     "name": "TROPHY_39",
+     "percent": "3.8"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "PowerWash Simulator",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "14. Jul. 2022"
+  },
+  "achievements": {
+   "total": 100,
+   "highlighted": [
+    {
+     "icon": "9575c00c8c7dc69f36852a0d8da709ee2ddb93fa.jpg",
+     "localized_name": "Seifenkenner",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Seifenkenner",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1290000/9575c00c8c7dc69f36852a0d8da709ee2ddb93fa.jpg"
+    },
+    {
+     "icon": "effa8503af67fb597053ba0a2eee06cf1f02e070.jpg",
+     "localized_name": "Voll ausgerüstet",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Voll ausgerüstet",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1290000/effa8503af67fb597053ba0a2eee06cf1f02e070.jpg"
+    },
+    {
+     "icon": "96616ecb5829a6485851ad9045e03cd93c3b9034.jpg",
+     "localized_name": "Urban X-perte",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Urban X-perte",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1290000/96616ecb5829a6485851ad9045e03cd93c3b9034.jpg"
+    },
+    {
+     "icon": "8cd6d10bcdaf670a0cc90d959b0c877472c0459e.jpg",
+     "localized_name": "Kräftig zuschlagen",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Kräftig zuschlagen",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1290000/8cd6d10bcdaf670a0cc90d959b0c877472c0459e.jpg"
+    },
+    {
+     "icon": "195003bbaecde7c577596454bdac3912ac020084.jpg",
+     "localized_name": "Unbegrenzte Hochdruckreinigung",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Unbegrenzte Hochdruckreinigung",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1290000/195003bbaecde7c577596454bdac3912ac020084.jpg"
+    },
+    {
+     "icon": "a845509eca4159e925e3f6bd301d4c440874c53b.jpg",
+     "localized_name": "Fashionista",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Fashionista",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1290000/a845509eca4159e925e3f6bd301d4c440874c53b.jpg"
+    },
+    {
+     "icon": "7135e68f23505ff7fe7231f6d1c114e6cb596994.jpg",
+     "localized_name": "Kraftvoller Druck-Purist",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Kraftvoller Druck-Purist",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1290000/7135e68f23505ff7fe7231f6d1c114e6cb596994.jpg"
+    },
+    {
+     "icon": "f48bcbae8e5cab9131401b62ba4533ab12f67a41.jpg",
+     "localized_name": "Erste Schritte",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Erste Schritte",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1290000/f48bcbae8e5cab9131401b62ba4533ab12f67a41.jpg"
+    },
+    {
+     "icon": "b5b675ab1524efbaa66cceaf5e689ba9f896b710.jpg",
+     "localized_name": "Stego-Punkte",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Stego-Punkte",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1290000/b5b675ab1524efbaa66cceaf5e689ba9f896b710.jpg"
+    },
+    {
+     "icon": "18aabec6a5220c2287bdd906cdf2cd9cd86eac2d.jpg",
+     "localized_name": "In der Regenrinne",
+     "archived": 0,
+     "hidden": 0,
+     "name": "In der Regenrinne",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1290000/18aabec6a5220c2287bdd906cdf2cd9cd86eac2d.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "FuturLab"
+  ],
+  "publishers": [
+   "FuturLab"
+  ],
+  "genres": [
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 2499,
+   "final": 2499,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$24.99"
+  },
+  "dlc_anzahl": 15,
+  "categories": [
+   "Einzelspieler",
+   "Mehrspieler",
+   "Koop",
+   "Online-Koop",
+   "Plattformübergreifender Mehrspieler",
+   "Steam-Errungenschaften",
+   "Volle Controllerunterstützung",
+   "Steam-Sammelkarten",
+   "Unterstützung für DUALSHOCK Controller",
+   "Unterstützung für DUALSHOCK Controller",
+   "DualSense-Controllerunterstützung",
+   "DualSense-Controllerunterstützung",
+   "Steam Cloud",
+   "Familienbibliothek"
+  ]
+ }
+}
