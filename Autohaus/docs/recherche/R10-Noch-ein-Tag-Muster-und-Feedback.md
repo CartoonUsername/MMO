@@ -58,15 +58,14 @@ Diese Datei hält die Methodik **nicht** ein, die die Aufgabe verlangt. Das muss
 **Was sie nicht können** – vier Einschränkungen, die jede Deutung begrenzen:
 
 - **Keine Zeitachse.** Die Daten sagen nichts über Minuten. Die Frage „warum kippt die Stimmung nach Minute 12" ist mit ihnen **nicht** beantwortbar, nur umkreisbar.
-- **Nenner ist die Käuferschaft, nicht die Spielerschaft.** Wer kauft und nie startet, drückt alle Quoten. Deshalb sind Quervergleiche zwischen Spielen schwächer als Vergleiche **innerhalb** eines Spiels.
-- **Erfolgsplatzierung verzerrt alles.** Ein Spiel mit lauter Spätzielen hat niedrige Quoten, auch wenn es Spieler hervorragend hält (Stardew Valley, Civilization). Der Median misst **Erfolgsgestaltung**, nicht Bindung.
+- **Nenner ist die Käuferschaft, nicht die Spielerschaft**, und **die Erfolgsplatzierung verzerrt alles.** Wer kauft und nie startet, drückt alle Quoten; ein Spiel mit lauter Spätzielen hat niedrige Quoten, auch wenn es Spieler hervorragend hält (Stardew Valley, Civilization). Der Median misst **Erfolgsgestaltung**, nicht Bindung – deshalb sind Quervergleiche zwischen Spielen schwächer als Vergleiche **innerhalb** eines Spiels.
 - **Nachträglich eingebaute Erfolge täuschen.** Valheim (höchster Erfolg 20,5 %) und Software Inc. (7,8 %) sind Datenartefakte: Die Erfolge kamen lange nach dem Verkaufsstart, die Altkäufer erscheinen als Abbrecher. **Beide Zeilen nicht als Bindungsmaß lesen.**
 
 Die Unterschiede **innerhalb eines Spiels** – gleiche Spieler, gleiche Zählweise – sind von all dem kaum betroffen. Darauf stützen sich die Abschnitte D bis F, und deshalb sind sie der Kern dieser Recherche.
 
 ---
 
-## C. Die Abbruchkante: Tabelle aller 41 gemessenen Spiele
+## C. Die Abbruchkante: Tabelle der gemessenen Spiele (Auszug)
 
 Gelesen wird so: **„höchster"** ist der am häufigsten freigeschaltete Erfolg, meist der erste Schritt überhaupt. **„2./1."** ist die Haltequote von dort zum zweithäufigsten – das grobe Maß für die erste Kante. **„Median"** sagt, wie breit die Erfolge über die Spielerschaft streuen; hoch heißt früh und feinstufig verteilt, niedrig heißt spät und grobstufig.
 
@@ -98,7 +97,7 @@ Gelesen wird so: **„höchster"** ist der am häufigsten freigeschaltete Erfolg
 | Valheim *(Artefakt)* | 892970 | 9 Sep 2026 | 53 | 20,5 % | 16,3 % | 80 % | **1,0 %** | 42 (79 %) |
 | Software Inc. *(Artefakt)* | 362620 | 1 May 2015 | 15 | 7,8 % | 2,3 % | 29 % | **0,4 %** | 14 (93 %) |
 
-*(Auszug: 25 der 41 gemessenen Spiele. Weggelassen, weil außerhalb des Genres oder ohne eigenen Aussagewert, jeweils mit Median: Moonlighter 2 44,2 %, Graveyard Keeper 2 35,2 %, Punch Club 31,3 %, Gunfire Reborn 30,2 %, Game Dev Tycoon 27,7 %, Hollow Knight 25,0 %, Spiritfarer 20,4 %, Transport Fever 2 20,3 %, Palworld 15,8 %, Factorio 15,0 %, Startup Company 13,9 %, Travellers Rest 13,0 %, My Time at Portia 9,6 %, Two Point Campus 9,4 %, Shop Titans 9,0 %, Tunguska 5,7 % – letzteres ein Fehlgriff meiner Appid-Schätzung. Vollständige Rohdaten im Arbeitsordner.)*
+*(Auszug: 25 der 41 gemessenen Spiele. Weggelassen, weil außerhalb des Genres oder ohne eigenen Aussagewert, jeweils mit Median: Moonlighter 2 44,2 %, Graveyard Keeper 2 35,2 %, Punch Club 31,3 %, Gunfire Reborn 30,2 %, Hollow Knight 25,0 %, Spiritfarer 20,4 %, Transport Fever 2 20,3 %, Palworld 15,8 %, Factorio 15,0 %, Startup Company 13,9 %, Travellers Rest 13,0 %, My Time at Portia 9,6 %, Two Point Campus 9,4 %, Shop Titans 9,0 %, Mini Metro 7,3 %, Tunguska 5,7 % – letzteres ein Fehlgriff meiner Appid-Schätzung. Vollständige Rohdaten im Arbeitsordner.)*
 
 **Kennzahlen des Feldes:** Median der Medianquoten **16,4 %**, Spanne 0,4 bis 54,6 %. Haltequote vom ersten zum zweiten Erfolg: Median **93 %**, Spanne 29 bis 100 %.
 
@@ -302,14 +301,7 @@ Zwei Befunde, beide aus R8 übernommen, beide Stufe A, beide direkt umsetzbar:
 
 ### I.3 Offene Schleifen ohne Zwang
 
-Eine offene Schleife zieht, eine offene **Pflicht** drückt. Der Unterschied:
-
-| Zieht (Vorschlag) | Drückt (zu vermeiden) |
-|---|---|
-| „Der Käufer von gestern ruft morgen zurück." | „Dein Auto rostet, wenn du nicht morgen kommst." |
-| Ein Auto steht in der Werkstatt, fertig morgen Mittag. | Tagesaufgabe läuft ab, Belohnung verfällt. |
-| Ein Interessent hat sich für ein Auto gemeldet, das du nicht hast. | Anmeldebonus-Reihe reißt bei einem Tag Pause. |
-| Ein Gutachten kommt morgen zurück. | Zeitlich begrenztes Angebot mit Uhr. |
+Eine offene Schleife zieht, eine offene **Pflicht** drückt. **Zieht (Vorschlag):** Der Käufer von gestern ruft morgen zurück · ein Auto steht in der Werkstatt, fertig morgen Mittag · ein Interessent sucht ein Auto, das du nicht hast · ein Gutachten kommt morgen zurück. **Drückt (zu vermeiden):** „Dein Auto rostet, wenn du nicht morgen kommst" · ablaufende Tagesaufgabe mit verfallender Belohnung · Anmeldebonus-Reihe, die bei einem Tag Pause reißt · zeitlich begrenztes Angebot mit laufender Uhr.
 
 Die Unterscheidung ist nicht Geschmack: Bedürfnis**frustration** ist ein eigenes Konstrukt und sagt negative Folgen **stärker** vorher als Befriedigung die positiven; sie entsteht aus dem Gefühl, **kontrolliert oder gezwungen** zu werden [R8/Q3, A]. Ablaufende Tagesaufgaben sind genau das. Die Forschung zu „daily quests or daily pests" liegt in R8 als Q34 vor.
 
@@ -365,12 +357,10 @@ Wartezeit ist in Simulationen unvermeidlich (Reparatur dauert, Kunden kommen nic
 
 | Umgang mit Wartezeit | Wirkung |
 |---|---|
-| **Parallelität** – während die Werkstatt arbeitet, kann man einkaufen, auszeichnen, verhandeln | gut: Wartezeit verschwindet aus der Wahrnehmung |
+| **Parallelität** – während die Werkstatt arbeitet, einkaufen, auszeichnen, verhandeln | gut: Wartezeit verschwindet aus der Wahrnehmung |
 | **Zeitraffer mit Unterbrechung** – Zeit läuft schneller, hält bei Ereignissen an | gut: Spieler behält Kontrolle (Autonomie) |
 | **Überbrückungstätigkeit mit Entscheidung** – Preise nachjustieren, Kunden ansprechen | gut |
-| Leerlauf mit Fortschrittsbalken | schlecht: erzwungene Pause ohne Entscheidung |
-| Pflichtweg über den Hof, um etwas abzuholen | schlecht: Zeitkosten ohne Entscheidung |
-| Echtzeit-Warten (Reparatur dauert 4 echte Minuten) | schlecht und außerdem gegen die Leitplanken |
+| Leerlauf mit Fortschrittsbalken; Pflichtweg über den Hof; Echtzeit-Warten | schlecht: Zeitkosten ohne Entscheidung, Echtzeit zusätzlich gegen die Leitplanken |
 
 Das Vorbild läuft nach Beobachtung des Inhabers mit **etwa einer Spielminute je Echtsekunde** (Konzept Abschnitt 2) – ein Tag ist also in wenigen Minuten vorbei. Das erzeugt Hektik statt Sog. **Vorschlag:** Tageslänge einstellbar, Standard so, dass ein vollständiger Tag **8 bis 12 Minuten** dauert, jederzeit pausierbar, mit Zeitraffer für Leerlauf. Begründung der Spannweite: Bei 8 bis 12 Minuten passen vier bis sieben Tage in eine Sitzung von 60 bis 90 Minuten (Konzept Abschnitt 3), und jeder Tag erreicht die „mittlere Fertigstellung" aus der Tempotabelle. **Platzhalter, muss gemessen werden.**
 
@@ -383,13 +373,11 @@ Juice ist die Summe der kleinen Rückmeldungen, die eine Handlung spürbar mache
 | Mittel | Konkret für unser Spiel | Aufwand |
 |---|---|---|
 | **Ton je Handlung** | Unterschrift, Schlüsselübergabe, Kassengeräusch, Werkzeug, Türschlag – jeweils 2 bis 3 Varianten gegen Abnutzung | niedrig |
-| **Zahl, die aufsteigt** | Gewinn fliegt vom Auto zum Kontostand und zählt dort hoch | niedrig |
-| **Zählanimation** | Kontostand zählt in 0,4 bis 0,8 s hoch, statt zu springen | niedrig |
-| **Kurze Kamerafahrt** | beim Verkauf einmal auf das Auto und den Kunden, 1,5 bis 2 s, **überspringbar** | mittel |
+| **Zahl, die aufsteigt** | Gewinn fliegt vom Auto zum Kontostand und zählt dort in 0,4 bis 0,8 s hoch, statt zu springen | niedrig |
+| **Kurze Kamerafahrt** | beim Verkauf einmal auf Auto und Kunden, 1,5 bis 2 s, **überspringbar** | mittel |
 | **Reaktion des Kunden** | Körperhaltung, Kopfnicken, Mimik beim guten Argument | mittel |
 | **Hof füllt sich** | neue Autos sichtbar auf den Plätzen, Schilder, Beleuchtung | mittel |
-| **Abendlicht** | Tagesverlauf am Licht erkennbar, Abendbilanz bei warmem Licht | niedrig |
-| **Bildschirmruhe nach Abschluss** | nach dem Verkauf 1 s nichts, dann die Bilanzzeile | niedrig |
+| **Abendlicht und Ruhe** | Tagesverlauf am Licht erkennbar; nach dem Verkauf 1 s Stille, dann die Bilanzzeile | niedrig |
 
 **Drei Juice-Fehler, die in Simulationen besonders häufig sind (Vorschlag, Claude):**
 
@@ -430,17 +418,9 @@ Punkt 4 ist nach meiner Einschätzung der stärkste unausgenutzte Hebel des ganz
 
 Dies ist der am häufigsten vernachlässigte und am billigsten zu bauende Sog-Mechanismus. Weil der Zeigarnik-Effekt die **Wiederaufnahme** begünstigt, nicht die Erinnerung [R8/Q10, A], muss das Spiel die offene Schleife beim Start **wieder vorzeigen**.
 
-**Vorschlag (Claude), Wiedereinstiegskarte beim Laden eines Spielstands:**
+**Vorschlag (Claude), Wiedereinstiegskarte beim Laden eines Spielstands – fünf Zeilen:** (1) *Wo du stehst:* „Tag 34, 12.400 € Kasse, 7 Autos auf dem Hof" · (2) *Was offen ist:* „Der Kombi ist morgen Mittag aus der Werkstatt" · (3) *Was jemand will:* „Frau Berger wartet auf eine Antwort zum Kleinwagen" · (4) *Dein nächstes Ziel:* „Noch 2 Verkäufe bis zur Händlerlizenz" · (5) *Ein Satz Rückblick:* „Letzter Tag: +820 €, bester Tag der Woche".
 
-| Zeile | Inhalt | Beispiel |
-|---|---|---|
-| 1 | Wo du stehst | „Tag 34, 12.400 € Kasse, 7 Autos auf dem Hof" |
-| 2 | Was offen ist | „Der Kombi ist morgen Mittag aus der Werkstatt" |
-| 3 | Was jemand will | „Frau Berger wartet auf eine Antwort zum Kleinwagen" |
-| 4 | Dein nächstes Ziel | „Noch 2 Verkäufe bis zur Händlerlizenz" |
-| 5 | Ein Satz Rückblick | „Letzter Tag: +820 €, bester Tag der Woche" |
-
-Fünf Zeilen, überspringbar, in zehn Sekunden gelesen. Das ersetzt den Hintergrundtext auf dem Ladebildschirm, den das Vorbild dort stattdessen zeigt (Konzept Abschnitt 2).
+Überspringbar, in zehn Sekunden gelesen. Das ersetzt den Hintergrundtext auf dem Ladebildschirm, den das Vorbild dort stattdessen zeigt (Konzept Abschnitt 2).
 
 ### N.2 Erzählerische Haken ohne Textwand
 
@@ -460,8 +440,7 @@ Sog und Respekt vor der Zeit des Spielers sind kein Widerspruch – ein Spiel, d
 | Jederzeit pausierbar | echte Pause, auch im Kundengespräch |
 | Autospeicherung | bei jedem Tagesende **und** vor jeder großen Ausgabe; mehrere Generationen; Prüfsumme (Konzept 11) |
 | Guter Ausstiegspunkt | nach der Abendbilanz; das Spiel sagt es: „Guter Moment zum Aufhören – morgen wartet …" |
-| Kein Verlust durch Beenden | kein Fortschritt, der nur im laufenden Tag existiert |
-| Kein Offline-Fortschritt | ausdrücklich nicht (Konzept 7) |
+| Kein Verlust, kein Offline-Gewinn | kein Fortschritt, der nur im laufenden Tag existiert; kein Offline-Verdienen (Konzept 7) |
 
 Dass ein Spiel den guten Ausstiegspunkt **selbst benennt**, klingt dem Sog entgegengesetzt. Nach der Befundlage ist es das Gegenteil: Bedürfnisfrustration – das Gefühl, kontrolliert zu werden – sagt negative Folgen stärker vorher als Befriedigung die positiven [R8/Q3, A]. Ein Spiel, das einen gehen lässt, erzeugt keine Frustration, und die Vorschau auf morgen bleibt trotzdem stehen.
 
@@ -526,51 +505,36 @@ Der Inhaber hat in 17:46 Minuten 28 Marker gesetzt (3 gut, 15 Idee, 10 nervt) un
 
 Alle Regeln sind **Vorschlag (Claude)**, konfigurierbar zu bauen und jederzeit änderbar. Die Stufe in Klammern sagt, worauf die Regel sich stützt.
 
-**Tagesstruktur**
-
-1. Jeder Tag hat drei klar getrennte Phasen mit je eigener Aufgabe: morgens **entscheiden**, tagsüber **umsetzen**, abends **verstehen**. (Vorschlag)
-2. Ein vollständiger Tag dauert im Standard **8 bis 12 Minuten** (Platzhalter), einstellbar, jederzeit pausierbar. (Vorschlag)
-3. Jeder Tag endet mit **genau einer** Vorschau auf morgen und **genau einem** nahen Ziel. (A: [R8/Q5, Q7])
-4. In der ersten Spielstunde nennt die Vorschau **immer etwas Neues**, nie eine Wiederholung. (A: Abschnitt O.2)
-
-**Rückmeldung**
-
-5. Der Abendbericht zeigt höchstens **5 Zahlen**, jede mit Vergleich zum Vortag und **einem Satz Ursache**. (Vorschlag)
-6. Ein Rückschlag steht **nie allein**: immer mit einem erreichbaren Teilziel dahinter. (A: Rückschläge wirken 2- bis 3-fach [R8/Q6])
-7. Restwege in **Stückzahlen und Worten** anzeigen („noch 2 Verkäufe bis …"), nicht als nackter Bruch. (A: [R8/Q7])
-8. Unter 50 % Fortschritt „geschafft" betonen, über 50 % „noch übrig". (A: [R8/Q9])
-9. Der erste Fortschrittsbalken des Spiels startet **nicht bei null**. (A: 34 % gegen 19 % [R8/Q8])
-
-**Wiederholung und Pflichtarbeit**
-
-10. Jede Tätigkeit, die der Spieler mehr als dreimal tun soll, enthält eine **Entscheidung**. Hat sie keine, wird sie delegierbar, abkürzbar oder gestrichen. (**A**: 94 % gegen 21 bis 26 % [Q1])
-11. Pflichtarbeit in der ersten Stunde: **ein** Beispiel, danach delegierbar. (A: Abschnitt D)
-12. Ab dem dritten Mal bekommt jede wiederholte Handlung eine Abkürzung; ab dem fünften Mal verkürzt sich ihre Animation automatisch. (Vorschlag)
-13. **Keine reinen Zählleiter-Erfolge.** Zielwert 0 % gegen 84 % beim Vorbild. (A: [R8/J.3, Q1])
-
-**Wachstum**
-
-14. Die **erste sichtbare Vergrößerung** liegt in der ersten Spielstunde, der erste Ausbauschritt vor Minute 30. (**A**: 3,1 % bzw. 18,6 % bei den Vorbildern [Q1])
-15. Ausbau in **viele kleine Stufen** statt wenige große; Zielwert Haltequote **über 75 %** je Stufe. (A: GSS 67–85 % gegen TCG 33–61 % [Q1])
-16. **Eine** lange Dachleiter über alles: Ruf des Autohauses, 10 Stufen. (A: Beliebtheitsleiter GSS [Q1])
-17. Jede Ausbaustufe ist **am Hof sichtbar**, mit kurzem Vorher/Nachher. (Vorschlag)
-18. Hauptquest mit **höchstens 6 bis 8 Abschnitten** planen und nichts Wichtiges hinter Abschnitt 5 verstecken. (**A**: 75–85 % je Abschnitt, Abschnitt F)
-
-**Tempo und Spielgefühl**
-
-19. Keine **30 Sekunden** ohne Entscheidung; alle 2 bis 3 Minuten eine kleine Fertigstellung. (A: Abschnitt D, K)
-20. Wartezeit ist immer **parallelisierbar oder raffbar**; kein Echtzeit-Warten. (Vorschlag; Konzept 7)
-21. Der stärkste Juice liegt auf der **Verhandlung**, nicht auf der Pflichtarbeit. (**A**: Abschnitt D)
-22. Jede Animation über 1 Sekunde ist abschaltbar. Bewegungsunschärfe standardmäßig aus. (A: [Q6])
-23. Anforderung in **Wellen** steigen lassen, nicht als gerade Linie. (A: [R8/Q11])
-
-**Überraschung, Erzählung, Respekt**
-
-24. Zufall nur in **Angebot und Lage**, niemals in der Belohnung für erbrachte Leistung. (A: [R8/Q48]; Leitplanke)
-25. **Wiedersehen mit verkauften Autos** als wiederkehrende Überraschung aus der Fahrzeughistorie. (Vorschlag; Konzept 6.1)
-26. **Wiedereinstiegskarte** mit fünf Zeilen beim Laden jedes Spielstands. (A: [R8/Q10])
-27. Das Spiel **benennt gute Ausstiegspunkte** und speichert dort automatisch. (A: [R8/Q3])
-28. **Keine** ablaufenden Tagesaufgaben, keine Anmeldereihen, kein Offline-Fortschritt. (Leitplanke; A: [R8/Q3, Q34])
+| Nr | Feld | Regel | Stütze |
+|---|---|---|---|
+| 1 | Tagesstruktur | Jeder Tag hat drei getrennte Phasen mit je eigener Aufgabe: morgens **entscheiden**, tagsüber **umsetzen**, abends **verstehen** | Vorschlag |
+| 2 | Tagesstruktur | Ein vollständiger Tag dauert im Standard **8 bis 12 Minuten** (Platzhalter), einstellbar, jederzeit pausierbar | Vorschlag |
+| 3 | Tagesstruktur | Jeder Tag endet mit **genau einer** Vorschau auf morgen und **genau einem** nahen Ziel | A: [R8/Q5, Q7] |
+| 4 | Tagesstruktur | In der ersten Spielstunde nennt die Vorschau **immer etwas Neues**, nie eine Wiederholung | A: Abschnitt O.2 |
+| 5 | Rückmeldung | Der Abendbericht zeigt höchstens **5 Zahlen**, jede mit Vergleich zum Vortag und **einem Satz Ursache** | Vorschlag |
+| 6 | Rückmeldung | Ein Rückschlag steht **nie allein**: immer mit einem erreichbaren Teilziel dahinter | A: Faktor 2–3 [R8/Q6] |
+| 7 | Rückmeldung | Restwege in **Stückzahlen und Worten** („noch 2 Verkäufe bis …"), nicht als nackter Bruch | A: [R8/Q7] |
+| 8 | Rückmeldung | Unter 50 % Fortschritt „geschafft" betonen, über 50 % „noch übrig" | A: [R8/Q9] |
+| 9 | Rückmeldung | Der erste Fortschrittsbalken des Spiels startet **nicht bei null** | A: 34 % gegen 19 % [R8/Q8] |
+| 10 | Wiederholung | Jede Tätigkeit, die mehr als dreimal zu tun ist, enthält eine **Entscheidung**. Hat sie keine, wird sie delegierbar, abkürzbar oder gestrichen | **A**: 94 % gegen 21–26 % [Q1] |
+| 11 | Wiederholung | Pflichtarbeit in der ersten Stunde: **ein** Beispiel, danach delegierbar | A: Abschnitt D |
+| 12 | Wiederholung | Ab dem dritten Mal eine Abkürzung; ab dem fünften Mal verkürzt sich die Animation automatisch | Vorschlag |
+| 13 | Wiederholung | **Keine reinen Zählleiter-Erfolge.** Zielwert 0 % gegen 84 % beim Vorbild | A: [R8/J.3, Q1] |
+| 14 | Wachstum | **Erste sichtbare Vergrößerung** in der ersten Spielstunde, erster Ausbauschritt vor Minute 30 | **A**: 3,1 % bzw. 18,6 % [Q1] |
+| 15 | Wachstum | Ausbau in **viele kleine Stufen** statt wenige große; Zielwert Haltequote **über 75 %** je Stufe | A: GSS 67–85 % gegen TCG 33–61 % [Q1] |
+| 16 | Wachstum | **Eine** lange Dachleiter über alles: Ruf des Autohauses, 10 Stufen | A: Beliebtheitsleiter GSS [Q1] |
+| 17 | Wachstum | Jede Ausbaustufe ist **am Hof sichtbar**, mit kurzem Vorher/Nachher | Vorschlag |
+| 18 | Wachstum | Hauptquest mit **höchstens 6 bis 8 Abschnitten**; nichts Wichtiges hinter Abschnitt 5 | **A**: 75–85 % je Abschnitt (F) |
+| 19 | Tempo | Keine **30 Sekunden** ohne Entscheidung; alle 2 bis 3 Minuten eine kleine Fertigstellung | A: Abschnitt D, K |
+| 20 | Tempo | Wartezeit ist immer **parallelisierbar oder raffbar**; kein Echtzeit-Warten | Vorschlag; Konzept 7 |
+| 21 | Spielgefühl | Der stärkste Juice liegt auf der **Verhandlung**, nicht auf der Pflichtarbeit | **A**: Abschnitt D |
+| 22 | Spielgefühl | Jede Animation über 1 Sekunde ist abschaltbar; Bewegungsunschärfe standardmäßig aus | A: [Q6] |
+| 23 | Spielgefühl | Anforderung in **Wellen** steigen lassen, nicht als gerade Linie | A: [R8/Q11] |
+| 24 | Überraschung | Zufall nur in **Angebot und Lage**, niemals in der Belohnung für erbrachte Leistung | A: [R8/Q48]; Leitplanke |
+| 25 | Überraschung | **Wiedersehen mit verkauften Autos** als wiederkehrende Überraschung aus der Fahrzeughistorie | Vorschlag; Konzept 6.1 |
+| 26 | Respekt | **Wiedereinstiegskarte** mit fünf Zeilen beim Laden jedes Spielstands | A: [R8/Q10] |
+| 27 | Respekt | Das Spiel **benennt gute Ausstiegspunkte** und speichert dort automatisch | A: [R8/Q3] |
+| 28 | Respekt | **Keine** ablaufenden Tagesaufgaben, keine Anmeldereihen, kein Offline-Fortschritt | Leitplanke; A: [R8/Q3, Q34] |
 
 ---
 
@@ -657,14 +621,12 @@ Der Regelkern aus Konzept 11 ist deterministisch und ohne Grafik testbar. Damit 
 
 1. **Keine einzige Websuche ausgeführt** (Budget des Arbeitslaufs aufgebraucht, Abschnitt 0). Damit fehlt alles, was die Aufgabe als Belegquelle verlangt hat: Spielerberichte, Rezensionen, Entwicklervorträge, Postmortems. **Die 14 nachzuholenden Anfragen stehen in Abschnitt V.**
 2. **Keine wörtlichen Zitate.** Die Steam-Rezensionsschnittstelle antwortet aus dieser Umgebung mit HTTP 302 (fünf Varianten versucht). Alle Aussagen über das *Erleben* von Spielern sind daher entweder gemessen, aus den Parallelrecherchen übernommen oder als **[ungeprüft]** gekennzeichnet.
-3. **Keine Zeitachse in meinen Daten.** Die Kernfrage „warum kippt es nach Minute 12" ist mit Erfolgsquoten **nicht** beantwortbar. Abschnitt O.2 ist eine Hypothese, kein Befund.
+3. **Keine Zeitachse in meinen Daten, und Erfolgsquoten sind kein Bindungsmaß.** Die Kernfrage „warum kippt es nach Minute 12" ist mit ihnen **nicht** beantwortbar – Abschnitt O.2 ist eine Hypothese, kein Befund. Dazu: Nenner ist die Käuferschaft, Erfolgsplatzierung verzerrt, nachträglich eingebaute Erfolge täuschen (Abschnitt B, G, W2, W7).
 4. **Zählschwellen unbekannt** bei allen Spielen außer Car For Sale Simulator. Deshalb ist der Vergleich der Haltequoten **zwischen** Spielen unzulässig (Widerspruch W1).
-5. **Erfolgsquoten sind kein Bindungsmaß.** Nenner ist die Käuferschaft; Erfolgsplatzierung verzerrt; nachträglich eingebaute Erfolge täuschen (Abschnitt B, G, W2, W7).
-6. **Zwei Spiele messe ich im Nachfolger statt im Erstteil** (Moonlighter 2, Graveyard Keeper 2), weil die Store-Suche diese zuerst liefert. Die Erstteile sind nicht gemessen.
-7. **Keine Daten** zu RimWorld, Recettear, TCG Card Shop Simulator (Erstfassung), Ravenswatch – teils 403, teils keine öffentlichen Erfolge.
-8. **Alle Zeit- und Zahlenangaben in Abschnitten H bis S sind Platzhalter** ohne empirische Grundlage am eigenen Spiel. Besonders die Tageslänge (8 bis 12 Minuten) und die Minutenwerte der Prüfliste sind begründete Schätzungen, keine Messwerte.
-9. **Die Aussagen über Stardew Valley, Civilization und Frostpunk in H.3** stammen aus meiner Sachkenntnis und sind heute **nicht** belegt. Sie sind als **[ungeprüft]** markiert und sollten vor Verwendung in Konzepttexten geprüft werden.
-10. **Nicht untersucht**, weil außerhalb des Auftrags oder in Parallelrecherchen behandelt: Erfolgsgestaltung im Detail (R3), Erfolgsquoten-Benchmark (R7), Quests und Privatleben (R4), Wettbewerber und Schwächen (R6), Psychologie des Sogs (R8). Diese Datei verweist darauf statt sie zu wiederholen.
+5. **Zwei Spiele im Nachfolger statt im Erstteil gemessen** (Moonlighter 2, Graveyard Keeper 2), weil die Store-Suche diese zuerst liefert; keine Daten zu RimWorld, Recettear, TCG Card Shop Simulator (Erstfassung), Ravenswatch – teils 403, teils keine öffentlichen Erfolge.
+6. **Alle Zeit- und Zahlenangaben in Abschnitten H bis S sind Platzhalter** ohne empirische Grundlage am eigenen Spiel. Besonders die Tageslänge (8 bis 12 Minuten) und die Minutenwerte der Prüfliste sind begründete Schätzungen, keine Messwerte.
+7. **Die Aussagen über Stardew Valley, Civilization und Frostpunk in H.3** stammen aus meiner Sachkenntnis und sind heute **nicht** belegt. Sie sind als **[ungeprüft]** markiert und sollten vor Verwendung in Konzepttexten geprüft werden.
+8. **Nicht untersucht**, weil außerhalb des Auftrags oder in Parallelrecherchen behandelt: Erfolgsgestaltung im Detail (R3), Erfolgsquoten-Benchmark (R7), Quests und Privatleben (R4), Wettbewerber und Schwächen (R6), Psychologie des Sogs (R8). Diese Datei verweist darauf statt sie zu wiederholen.
 
 ---
 
