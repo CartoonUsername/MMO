@@ -24,7 +24,13 @@
 *.wav    filter=lfs diff=lfs merge=lfs -text
 *.mp4    filter=lfs diff=lfs merge=lfs -text
 # Godot-Quellassets (Projektwechsel Unreal -> Godot 4)
-*.glb    filter=lfs diff=lfs merge=lfs -text
+# *.glb bewusst NICHT in LFS, gleiche Begruendung wie bei PNG/JPG oben:
+# client/godot/assets/models/rathaus.glb (11 MB) liegt bereits als normales Git-Objekt im
+# Repo. Mit der LFS-Regel verkuerzte jeder frische Klon diese Datei auf einen 133-Byte-
+# Pointer und meldete sie dauerhaft als geaendert ("should have been a pointer"). Damit kam
+# das Modell beim Klonen kaputt an, und jedes Skript, das vor einem Update auf eigene
+# Aenderungen prueft, sah immer welche. Am 2026-11-28 beim Test des Mac-Starters gefunden.
+# Eine echte Migration braeuchte History-Rewrite und Force-Push und bleibt ausgeschlossen.
 *.gltf   filter=lfs diff=lfs merge=lfs -text
 *.ogg    filter=lfs diff=lfs merge=lfs -text
 *.ktx2   filter=lfs diff=lfs merge=lfs -text

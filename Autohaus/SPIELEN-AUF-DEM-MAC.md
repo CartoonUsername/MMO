@@ -1,0 +1,126 @@
+# Autohaus auf dem MacBook spielen und bearbeiten
+
+Stand: 2026-11-28 · Zwei Dateien zum Anklicken, danach nie wieder Terminal.
+
+---
+
+## Einmal einrichten
+
+Terminal öffnen (Cmd+Leertaste, „Terminal“ eingeben, Eingabetaste) und **diese eine
+Zeile** einfügen und mit Eingabetaste bestätigen:
+
+```bash
+cd ~ && git clone -b claude/awesome-dirac-9k6p3n https://github.com/CartoonUsername/MMO.git Autohaus-MMO && chmod +x Autohaus-MMO/Autohaus/*.command && open Autohaus-MMO/Autohaus
+```
+
+Das macht vier Dinge: holt das Projekt in den Ordner `Autohaus-MMO` in deinem
+Benutzerordner, macht die Startdateien anklickbar, und öffnet den Ordner im Finder.
+
+Wenn macOS beim ersten Mal fragt, ob die **Befehlszeilentools** installiert werden
+sollen: ja, bestätigen und warten. Das ist Apples eigenes Git und einmalig nötig.
+
+---
+
+## Danach: nur noch doppelklicken
+
+Im geöffneten Ordner liegen zwei Dateien:
+
+| Datei | Was sie tut |
+|---|---|
+| **`start.command`** | Spielen. Holt den neuesten Stand und startet das Spiel. |
+| **`bearbeiten.command`** | Bauen und testen. Öffnet den Godot-Editor mit dem Projekt. |
+
+Beim ersten Doppelklick lädt sich Godot selbst herunter (rund 120 MB, nur dieses eine
+Mal). Jeder weitere Start geht sofort los und holt vorher automatisch meinen neuesten
+Stand — du musst nichts aktualisieren.
+
+**Beim allerersten Doppelklick** sagt macOS vermutlich, die Datei stamme von einem
+nicht verifizierten Entwickler. Dann: Rechtsklick auf die Datei → **Öffnen** →
+im Dialog noch einmal **Öffnen**. Das ist nur beim ersten Mal nötig.
+
+Tipp: Zieh die beiden Dateien ins Dock oder in die Finder-Seitenleiste, dann sind sie
+immer einen Klick entfernt.
+
+---
+
+## Im Spiel (`start.command`)
+
+| Taste | Wirkung |
+|---|---|
+| `1` bis `5` | Fünf feste Blickwinkel über den Hof |
+| `T` | Tagesabschluss: Kosten, Erträge, nötige Verkäufe |
+| `B` | Bestandsliste ein- und ausblenden |
+| `F1` `F2` `F3` | Liste sortieren: Standzeit, Preis, Ertrag |
+| Mausklick | Fahrzeug auswählen, zeigt Maße und Kalkulation |
+| `M` | Messleiste (prüft die Maße im Hof) |
+| `R` | Raster auf dem Boden |
+| `Z` | Zustandsfarben statt Lackfarben |
+| Leertaste | Markierung auf dem gewählten Stellplatz |
+| `Esc` | Beenden |
+
+Das ist ein **Entwurf**, kein Spiel: Du siehst den Hof mit echten Maßen, 25 Fahrzeuge
+aus einer Datendatei, die Bestandsliste mit Standzeit-Ampel und für jedes Fahrzeug die
+vollständige Rechnung bis zur Zeile „Bleibt übrig“. Kaufen, verkaufen und verhandeln
+gibt es noch nicht — das sind die Kapitel, die gerade entstehen.
+
+---
+
+## Im Editor (`bearbeiten.command`)
+
+Godot ist die Software, in der gebaut **und** sofort getestet wird — beides im selben
+Fenster:
+
+| Taste | Wirkung |
+|---|---|
+| `F5` | Spiel starten |
+| `F6` | nur die gerade offene Szene starten |
+| `F8` | laufendes Spiel beenden |
+
+Unten im Fenster: Reiter **Ausgabe** zeigt Meldungen, während es läuft, Reiter
+**Debugger** hält bei einem Fehler an und zeigt die Zeile.
+
+Wo was liegt:
+
+| Pfad | Inhalt |
+|---|---|
+| `godot/szenen/hof.tscn` | die Szene, die beim Start läuft |
+| `godot/skripte/` | der Code: Hofbau, Fahrzeugbau, Karosserie, Kalkulation, Oberfläche |
+| `godot/daten/hof.json` | alle Maße des Grundstücks, Stellplätze, Gebäude |
+| `godot/daten/fahrzeuge_graubox.json` | Fahrzeugtypen, Lackfarben, Bestand, Rechenwerte |
+
+Am schnellsten siehst du etwas, wenn du in den beiden JSON-Dateien eine Zahl änderst
+und `F5` drückst — die Szene wird vollständig daraus gebaut.
+
+**Wichtig:** Änderungen, die du hier machst, liegen erst nur auf deinem Mac. Der
+Starter überschreibt sie nicht, aktualisiert dann aber auch nicht mehr, sondern nennt
+dir die betroffenen Dateien. Sag mir, was du geändert hast, dann übernehme ich es ins
+Repository.
+
+---
+
+## Wenn etwas nicht geht
+
+Jede Fehlermeldung im schwarzen Fenster sagt, was zu tun ist. Das Fenster bleibt offen,
+bis du die Eingabetaste drückst — schick mir den Text daraus, dann sehe ich nach.
+
+| Meldung | Bedeutung |
+|---|---|
+| „GitHub ist nicht erreichbar“ | Kein Netz. Das Spiel startet trotzdem, mit dem Stand auf der Platte. |
+| „Es gibt eigene Änderungen“ | Du hast selbst etwas geändert. Es wird nichts überschrieben und nicht aktualisiert. |
+| „Godot fehlt noch“ | Normal beim ersten Start, der Download läuft gerade. |
+| „Das Spielprojekt fehlt“ | Die angeklickte Datei liegt nicht im Ordner `Autohaus`. |
+
+Godot landet unter `~/Library/Application Support/Autohaus/Godot.app`. Hast du Godot
+4.5 schon selbst im Programme-Ordner, wird das genommen und nichts geladen.
+
+---
+
+## Was geprüft ist und was nicht
+
+Ehrlich gesagt: Die Skripte sind auf Linux geschrieben und dort geprüft — Syntax,
+Shellcheck ohne Warnungen, und die Logik (Stand holen, eigene Änderungen erkennen,
+fehlendes Projekt melden, Projekt einlesen) ist in einem frischen Klon durchgespielt.
+**Auf einem Mac konnte ich sie nicht ausführen**, weil ich keinen habe. Nicht erprobt
+sind damit der Godot-Download für macOS, das Entfernen der Gatekeeper-Quarantäne und
+das Verhalten beim Doppelklick im Finder. Wenn einer dieser Schritte klemmt, schick mir
+die Meldung — das ist dann in Minuten behoben.
