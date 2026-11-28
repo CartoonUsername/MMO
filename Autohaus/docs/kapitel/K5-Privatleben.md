@@ -18,7 +18,7 @@
 1. **Privatleben gibt dem Handeln einen Sinn, keinen Zusatzjob.** Es beantwortet die Frage, wofür die zweite Zahl aus V8 – der Gewinn nach allen Kosten – eigentlich da ist: davon lebt ein Mensch.
 2. **Drei Gefahren** – Pflichtgefühl, Leerlauf, Kitsch – und gegen jede eine überprüfbare Regel (Abschnitt 1.3).
 3. **Die Spielfigur hat keine Werte.** Name, Anrede, Vorgeschichte, Ankunftswagen. Sie verändert sich durch Chronik und Wortwahl, nicht durch Punkte.
-4. **Privatkasse getrennt von der Betriebskasse.** Sie wird nur aus der Entnahme des Inhabers gefüllt (K1/K10: 1.600 bis 4.400 € je Marktmonat). Privatleben kann damit nie Geld erzeugen.
+4. **Privatkasse getrennt von der Betriebskasse.** Sie wird nur aus der Entnahme des Inhabers gefüllt (K1/K10: 1.300 bis 5.200 € je Marktmonat). Privatleben kann damit nie Geld erzeugen.
 5. **Vier Wohnstufen, keine ist ein Upgrade im engen Sinn.** Wohnen ändert, *wie viele freie Abende* man braucht, nie *wie stark* die Erholung wirkt.
 6. **Erholung: vier Zustände, eine Obergrenze.** Bester Zustand +10 Prozentpunkte, schlechtester −45. **Ein freier Abend je Woche plus Sonntag reicht in jeder Wohnstufe**, um ohne Abzug zu arbeiten. Wer jeden Abend frei nimmt, liegt höchstens 10 Punkte vorn. Das Prüfskript rechnet das für 4 Wohnstufen × 3 Modi × 6 Wochenstrategien nach.
 7. **Beziehungen sind Figuren mit Anliegen.** Drei im Kern (Greta, Tarek, Bruno), drei erweitert (Lena, Norbert, Elfi). Je drei Stufen, jede eine Szene. Abkühlen nur durch Entscheidungen, nie durch Zeit, nie in der Pause.
@@ -129,12 +129,12 @@ Betriebskasse und Privatkasse sind getrennt wie im echten Einzelunternehmen. Die
 
 | Nr | Stufe | Ort | einmalig | laufend/MM | Rückfluss | ab Rang | Erholung (A·E·R)¹ | Was man sieht |
 |---|---|---|---|---|---|---|---|---|
-| 1 | **Zwei Zimmer über dem Hof** | `wohnung_ueber_dem_hof` | 0 € | 380 € | 0 € | Start | 3 · 5 · **2** | Matratze, Kartons, nachts die Nordkranz-Werbung an der Decke |
-| 2 | **Die Wohnung, ausgebaut** | `wohnung_ueber_dem_hof` | 14.500 € | 380 € | 0 € | Hinterhof + Greta Stufe 1 | 3 · 5 · 1 | Schallschutzfenster, Walters Schreibtisch am Fenster |
+| 1 | **Zwei Zimmer über dem Hof** | `wohnung_ueber_dem_hof` | 0 € | 250 € | 0 € | Start | 3 · 5 · **2** | Matratze, Kartons, nachts die Nordkranz-Werbung an der Decke |
+| 2 | **Die Wohnung, ausgebaut** | `wohnung_ueber_dem_hof` | 14.500 € | 250 € | 0 € | Hinterhof + Greta Stufe 1 | 3 · 5 · 1 | Schallschutzfenster, Walters Schreibtisch am Fenster |
 | 3 | **Wohnung am Seeweg** | `wohnung_seeweg` | 3.360 € | 960 € | 2.160 € (Kaution) | Kleinhändler | 3 · **4** · 1 | Balkon zum Wasser, Arbeitsschuhe im Flur |
 | 4 | **Haus am Birkenhang** | `haus_birkenhang` (neu) | 102.000 € | 1.649 € | 68.000 € (Eigenkapital) | Fachhändler + 84 Tage ohne Liquiditätswarnung | 3 · 5 · 1 | Garage mit Werkbank, ein Zimmer für Greta |
 
-¹ A = Arbeitsabende in Folge bis „angespannt", E = bis „erschöpft", R = Ruheabende in Folge bis „ausgeruht". Herkunft aller Beträge: SCHÄTZUNG, einzeln begründet in `privatleben.json`. Das Haus: Kaufpreis 340.000 €, 20 % Eigenkapital, rund 10 % Kaufnebenkosten (Grunderwerbsteuer je Land 3,5 bis 6,5 %, Notar und Grundbuch rund 2 %, Makler bis 3,57 % – Größenordnungen, kein Rechtsrat), Darlehen 272.000 € zu 3,6 % Zins und 2 % Tilgung = 1.269 € Rate plus 380 € Nebenkosten und Rücklage.
+¹ A = Arbeitsabende in Folge bis „angespannt", E = bis „erschöpft", R = Ruheabende in Folge bis „ausgeruht". Herkunft aller Beträge: SCHÄTZUNG, einzeln begründet in `privatleben.json`. Die laufenden Kosten der Hofwohnung sind am 2026-11-28 von 380 auf 250 € gesunken: Sie gehört zum Betrieb, es fallen nur Nebenkosten an; abgestimmt mit der Entnahme auf dem Hinterhof (1.300 €, K1 Abschnitt 23). Das Haus: Kaufpreis 340.000 €, 20 % Eigenkapital, rund 10 % Kaufnebenkosten (Grunderwerbsteuer je Land 3,5 bis 6,5 %, Notar und Grundbuch rund 2 %, Makler bis 3,57 % – Größenordnungen, kein Rechtsrat), Darlehen 272.000 € zu 3,6 % Zins und 2 % Tilgung = 1.269 € Rate plus 380 € Nebenkosten und Rücklage.
 
 ### 3.3 Warum das kein Upgrade-Pfad ist
 

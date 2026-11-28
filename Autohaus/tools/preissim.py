@@ -1618,7 +1618,15 @@ class Betrieb:
         return _gleichverteilt(self.seed, "wettbewerb", self.angebotsnummer) < p_weg
 
     def _reserve(self) -> float:
-        """Liquiditaet, die der Betrieb nicht in Fahrzeuge steckt, in Marktmonaten Fixkosten."""
+        """Liquiditaet, die der Betrieb nicht in Fahrzeuge steckt, in Marktmonaten Fixkosten.
+
+        Mit leerem Hof gilt keine Reserve: ohne Fahrzeug gibt es keinen Umsatz, und die Reserve
+        wird ohnehin von den Fixkosten aufgezehrt. Bis zur Stufen-Neuauslegung (2026-11-28)
+        hielt der Haendler sein Geld mit leerem Hof zurueck und ging so in einer von zwoelf
+        Startvarianten des Hinterhofs pleite, ohne ein einziges Fahrzeug im Bestand.
+        """
+        if not self.bestand and self.modell["finanzierung"].get("reserve_entfaellt_bei_leerem_hof", False):
+            return 0.0
         return (self.fixkosten_je_markttag() * self.modell["zeit"]["markttage_je_marktmonat"]
                 * self.strategie["reserve_marktmonate"])
 

@@ -6829,7 +6829,7 @@
       "name_en": "Owner's draw",
       "k1_schluessel": "fixkosten.inhaberentnahme_eur_je_marktmonat",
       "je_rang_eur_je_marktmonat": {
-        "hinterhof": 1600,
+        "hinterhof": 1000,
         "kleinhaendler": 2200,
         "fachhaendler": 2800,
         "vertragspartner": 3400,
@@ -6838,7 +6838,7 @@
         "institution": 5200
       },
       "spanne_eur_je_marktmonat": [
-        1600,
+        1000,
         5200
       ],
       "skaliert_mit": "haendlerrang",
@@ -6953,8 +6953,8 @@
         "fixkosten_eur_je_marktmonat": {
           "betrieb": 860.0,
           "loehne_mit_aufschlag": 0.0,
-          "inhaberentnahme": 1600.0,
-          "summe": 2460.0
+          "inhaberentnahme": 1000.0,
+          "summe": 1860.0
         },
         "mittleres_preisband_eur": 7250.0,
         "deckungsbeitrag_je_fahrzeug_eur": {
@@ -6963,19 +6963,19 @@
           "k1_unterer_rand": 108.8
         },
         "noetige_verkaeufe_je_marktmonat_ohne_werkstatt": {
-          "grundgeruest_671": 3.7,
-          "k1_oberer_rand": 8.5,
-          "k1_unterer_rand": 22.6
+          "grundgeruest_671": 2.8,
+          "k1_oberer_rand": 6.4,
+          "k1_unterer_rand": 17.1
         },
         "werkstattbeitrag_eur_je_marktmonat": 1400.0,
         "werkstattanteil_simulation": 0.47,
-        "restfixkosten_nach_werkstatt_eur": 1060.0,
+        "restfixkosten_nach_werkstatt_eur": 460.0,
         "noetige_verkaeufe_je_marktmonat_mit_werkstatt": {
-          "grundgeruest_671": 1.6,
-          "k1_oberer_rand": 3.7,
-          "k1_unterer_rand": 9.7
+          "grundgeruest_671": 0.7,
+          "k1_oberer_rand": 1.6,
+          "k1_unterer_rand": 4.2
         },
-        "tatsaechliche_verkaeufe_je_marktmonat_k1": 3.7,
+        "tatsaechliche_verkaeufe_je_marktmonat_k1": 3.8,
         "traegt_sich_bei_k1_oberem_rand": true
       },
       {

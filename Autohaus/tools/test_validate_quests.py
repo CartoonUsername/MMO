@@ -81,15 +81,21 @@ class EchteDaten(Grundlage):
 
 class Wirtschaft(Grundlage):
     def test_deckel_wie_k1(self):
+        # Unabhaengig nachgerechnet aus K1 (preismodell.json: fortschritt_referenz.wochengewinn_eur
+        # mal belohnungsdeckel.quest_anteil_am_wochengewinn, grosse Quest hoechstens die harte
+        # Obergrenze). Frueher standen hier feste Zahlen (224, 500, 896, 3450), die bei jeder
+        # Kalibrierung von K1 brachen.
         wi = vq.wirtschaft(self.kontext)
-        h = wi["rang"]["hinterhof"]
-        # Werte aus K1 belohnungsdeckel nach V8-Kalibrierung und Stufen-Neuauslegung vom
-        # 2026-11-28 (urspruenglich 224, 500, 896 und 3450). Sie folgen aus fortschritt_referenz; wer K1 neu kalibriert,
-        # rechnet sie mit preissim.py --schreibe-referenz neu und traegt sie hier nach.
-        self.assertEqual(h["deckel_klein"], 191)
-        self.assertEqual(h["deckel_gross"], 446)
-        self.assertEqual(h["deckel_akt"], 764)
-        self.assertEqual(wi["rang"]["fachhaendler"]["deckel_gross"], 2400)
+        pm = self.kontext["preismodell"]
+        anteile = pm["belohnungsdeckel"]["quest_anteil_am_wochengewinn"]
+        hart = pm["belohnungsdeckel"]["quest_harte_obergrenze_eur_je_stufe"]
+        for stufe in pm["fortschritt_referenz"]["stufen"]:
+            r = wi["rang"][stufe["id"]]
+            woche = stufe["wochengewinn_eur"]
+            self.assertEqual(r["deckel_klein"], round(woche * anteile["nebenquest_klein"]), stufe["id"])
+            self.assertEqual(r["deckel_gross"], min(round(woche * anteile["nebenquest_gross"]),
+                                                    hart.get(stufe["id"], 10 ** 9)), stufe["id"])
+            self.assertEqual(r["deckel_akt"], round(woche * anteile["hauptquest_kapitel"]), stufe["id"])
 
     def test_phasengewinn_ist_eigenkapitalzuwachs(self):
         wi = vq.wirtschaft(self.kontext)
