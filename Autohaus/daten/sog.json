@@ -1,0 +1,3491 @@
+{
+ "kapitel": "K8",
+ "version": 1,
+ "regelversion": "autohaus_regeln_v1",
+ "stand": "2026-11-28",
+ "_hinweis": "Sog, Meisterschaft und Langzeitmotivation des Spiels 'Autohaus' (Arbeitstitel). Baut auf K3 (daten/erfolge.json) auf und wiederholt dessen Erfolge, Album, Meisterschaftsstufen, Bestleistungen, Serien und Tagesziele NICHT. Diese Datei legt fest: psychologische Antriebe mit Beleg, Mechanismen mit Ethikbewertung und Kippgrenze, die Abendhaken fuer 'noch ein Tag', die Anzeigen fuehlbaren Fortschritts, Chronik-Eintragstypen und Hall of Fame, die Sammlung als Kapitalentscheidung, optionale Herausforderungen und Szenarien mit festem Startwert, Spaetspiel, Wiederspielwert, Mod-Ausblick und die Liste dessen, was nicht gebaut wird. Geprueft mit tools/validate_sog.py.",
+ "_status": "Vorschlag (Claude, autorisiert nach CLAUDE.md). Nichts hier ist vom Inhaber bestaetigt ausser V6 (Sog ueber Erfolge, Fortschritt und Meisterschaft, nicht ueber Gluecksspiel) und V8 (Handelsspanne rund 10 Prozent, Gewinn rund 1 Prozent vom Umsatz). Alle Zahlen sind PLATZHALTER mit Herkunft oder SCHAETZUNG.",
+ "_leitplanken": [
+  "Sog aus Koennen, Planung und Erinnerung - nie aus Verlustangst, Zufall in der Belohnung, Echtzeit oder Echtgeld.",
+  "Nichts verfaellt, wenn der Spieler aufhoert; nichts waechst, wenn er nicht spielt.",
+  "Jeder Mechanismus traegt eine Ethikbewertung, eine Kippgrenze und die Antworten auf die Pruefliste.",
+  "Herausforderungen und Szenarien sind freiwillig, folgenlos abbrechbar und belohnen nur mit Titel, Dekoration oder Chronikeintrag.",
+  "Keine Bedingung dieser Datei haengt an Spielzeit, Anmeldungen, Ladevorgaengen oder Bildschirmwechseln."
+ ],
+ "motive": [
+  {
+   "id": "motiv_kompetenz",
+   "name_de": "Kompetenz",
+   "name_en": "Competence",
+   "befund": "Kompetenz, Autonomie und Verbundenheit sagen Spielfreude und Weiterspielen unabhaengig voneinander vorher.",
+   "quelle": "R8 §C, Q1 (Ryan, Rigby, Przybylski 2006)",
+   "belegstufe": "A",
+   "grenze": "Erklaert, warum Spiele reizen, aber nicht problematisches Spielen (R8 §C)."
+  },
+  {
+   "id": "motiv_autonomie",
+   "name_de": "Autonomie",
+   "name_en": "Autonomy",
+   "befund": "Beduerfnisfrustration - das Gefuehl, kontrolliert oder gezwungen zu werden - sagt negative Folgen staerker vorher als Befriedigung die positiven.",
+   "quelle": "R8 §C, Q3 (Ballou und Deterding)",
+   "belegstufe": "A",
+   "grenze": "Frustration ist ein eigenes Konstrukt; mehr Befriedigung gleicht sie nicht aus."
+  },
+  {
+   "id": "motiv_verbundenheit",
+   "name_de": "Verbundenheit",
+   "name_en": "Relatedness",
+   "befund": "Beziehungen, die etwas bedeuten, tragen auch im Einzelspieler: Stammkunden, Mitarbeiter, Figuren.",
+   "quelle": "R8 §C, Q1",
+   "belegstufe": "A",
+   "grenze": "Soziale Zwangsmuster (Fortschritt durch Anwerben) sind ausgeschlossen (R5 §9.4 Nr. 11)."
+  },
+  {
+   "id": "motiv_zielgradient",
+   "name_de": "Zielnähe",
+   "name_en": "Goal gradient",
+   "befund": "Je naeher das Ziel, desto staerker der Antrieb: Kaufabstaende beschleunigen um etwa 20 Prozent vom ersten zum letzten Stempel.",
+   "quelle": "R8 §D, Q7 (Kaffeekarten-Feldversuch)",
+   "belegstufe": "A",
+   "grenze": "Wirkt nur fuer Ziele, die der Spieler fuer sich angenommen hat."
+  },
+  {
+   "id": "motiv_kleine_flaeche",
+   "name_de": "Die kleinere Fläche",
+   "name_en": "Small-area framing",
+   "befund": "Anfangs 'geschafft', am Ende 'noch uebrig' anzeigen - jeweils die kleinere Flaeche motiviert mehr.",
+   "quelle": "R8 §D.4, Q9",
+   "belegstufe": "A",
+   "grenze": "Reine Darstellungsregel, kein eigener Antrieb."
+  },
+  {
+   "id": "motiv_verdienter_vorsprung",
+   "name_de": "Verdienter Vorsprung",
+   "name_en": "Earned head start",
+   "befund": "Ein geschenkter Vorsprung fast verdoppelt die Abschlussquote: 34 gegen 19 Prozent bei gleicher Anforderung.",
+   "quelle": "R8 §D.3, Q8",
+   "belegstufe": "A",
+   "grenze": "Wir nutzen nur den verdienten Teil: eingetragen wird, was der Spieler wirklich getan hat (K3 §10.2)."
+  },
+  {
+   "id": "motiv_wiederaufnahme",
+   "name_de": "Wiederaufnahme",
+   "name_en": "Resumption",
+   "befund": "Metaanalyse ueber 59 Arbeiten: kein Erinnerungsvorteil fuer Unfertiges, wohl aber eine Tendenz zur Wiederaufnahme.",
+   "quelle": "R8 §D.5, Q10",
+   "belegstufe": "A",
+   "grenze": "Offene Schleifen muessen beim Zurueckkommen sichtbar sein, nicht beim Aufhoeren draengen."
+  },
+  {
+   "id": "motiv_kontrolle_sammeln",
+   "name_de": "Ordnung beim Sammeln",
+   "name_en": "Control through collecting",
+   "befund": "Sammeln wird vom Kontrollbeduerfnis getrieben, verstaerkt durch sichtbare Struktur und Naehe zur Vollstaendigkeit - ohne Zufall.",
+   "quelle": "R8 §E.3, Q16 (Cao et al. 2025, sechs Studien)",
+   "belegstufe": "A",
+   "grenze": "Sammelleitern brechen steil ab (83,9 auf 1,7 Prozent, R9 §1.2); nur kleine Sets."
+  },
+  {
+   "id": "motiv_selbstvergleich",
+   "name_de": "Vergleich mit sich selbst",
+   "name_en": "Self-comparison",
+   "befund": "Sozialvergleich wirkt demotivierend, sogar wenn das eigene Ziel erreichbar bleibt; mastery-orientierte Personen reagieren auf die eigene Entwicklung.",
+   "quelle": "R8 §I, Q47, Q12 (Chan und Briers 2019)",
+   "belegstufe": "B",
+   "grenze": "Keine Studie testet persoenliche Bestleistungen direkt gegen Ranglisten (R8 §I, offen)."
+  },
+  {
+   "id": "motiv_sinnvolles_scheitern",
+   "name_de": "Scheitern mit Sinn",
+   "name_en": "Meaningful failure",
+   "befund": "Rueckschlaege wirken 2- bis 3-mal staerker negativ als Fortschritt positiv; Beharrlichkeit entsteht, wenn Scheitern fair und zweckhaft wirkt.",
+   "quelle": "R8 §D.2 und §H, Q6, Q36",
+   "belegstufe": "B",
+   "grenze": "Faktor 2 bis 3 stammt aus Sekundaerquellen; Volltext Amabile und Kramer pruefen (R8 §N.4)."
+  },
+  {
+   "id": "motiv_vorfreude",
+   "name_de": "Vorfreude auf Planbares",
+   "name_en": "Anticipation",
+   "befund": "Ein Tag ist eine abgeschlossene Einheit mit Haltepunkt; die Vorschau auf morgen zieht, ohne dass etwas verloren geht.",
+   "quelle": "R10 §H.1, §I.3",
+   "belegstufe": "B",
+   "grenze": "Teilweise ungepruefte Sachkenntnis ueber Vorbilder (R10 §H.3)."
+  },
+  {
+   "id": "motiv_mechanik",
+   "name_de": "Lust am System",
+   "name_en": "Love of mechanics",
+   "befund": "Die Unterkomponente 'Mechanics' (Zahlen optimieren, Systeme analysieren) ist in Haendlersimulationen die Kerngruppe und braucht keine Zufallsmechanik.",
+   "quelle": "R8 §B, Q23 (Yee)",
+   "belegstufe": "A",
+   "grenze": "Die Faktorzuordnung schwankt je Fassung (R8 Widerspruch W2)."
+  },
+  {
+   "id": "motiv_ausdruck",
+   "name_de": "Ausdruck und Identität",
+   "name_en": "Expression and identity",
+   "befund": "Harmonische Leidenschaft entsteht aus autonomer Verinnerlichung in die Identitaet - der Hof als eigenes Werk.",
+   "quelle": "R8 §G.1, Q26 (Vallerand et al. 2003)",
+   "belegstufe": "A",
+   "grenze": "Quellen ueberwiegend aus der Vallerand-Gruppe, nicht voll unabhaengig."
+  },
+  {
+   "id": "motiv_erinnerung",
+   "name_de": "Erinnerung",
+   "name_en": "Memory",
+   "befund": "Erinnerung an eigene Geschaefte bindet staerker als Zahlen; Hall of Fame ist auf Basis der Arbeitshistorie sehr billig.",
+   "quelle": "R9 M25 (Rang 18 der Top 25), R10 §M Punkt 4",
+   "belegstufe": "C",
+   "grenze": "Vorschlag ohne Primaerbeleg; im Spieltest pruefen."
+  }
+ ],
+ "pruefliste": [
+  {
+   "id": "pr_verlust_beim_aufhoeren",
+   "frage": "Verliert der Spieler etwas, wenn er aufhoert oder eine Woche nicht spielt?",
+   "verboten_wenn": true,
+   "quelle": "R5 §6.2, R8 §G.5"
+  },
+  {
+   "id": "pr_echtzeit",
+   "frage": "Haengt eine Wirkung an der echten Uhr, am Kalender oder an Anmeldetagen?",
+   "verboten_wenn": true,
+   "quelle": "R5 §5.2, R8 §G.6 Nr. 1"
+  },
+  {
+   "id": "pr_zufall_in_belohnung",
+   "frage": "Ist die Belohnung fuer eine erbrachte Leistung zufaellig?",
+   "verboten_wenn": true,
+   "quelle": "R5 §9.3, R10 Regel 24"
+  },
+  {
+   "id": "pr_echtgeld",
+   "frage": "Laesst sich der Mechanismus mit Echtgeld beschleunigen, freischalten oder beeinflussen?",
+   "verboten_wenn": true,
+   "quelle": "R5 §9.4 Nr. 1, Leitplanke"
+  },
+  {
+   "id": "pr_warten_ohne_entscheidung",
+   "frage": "Muss der Spieler warten, ohne etwas zu entscheiden?",
+   "verboten_wenn": true,
+   "quelle": "R5 §5.2, R10 Regel 20"
+  },
+  {
+   "id": "pr_spielstaerke",
+   "frage": "Gibt der Mechanismus Geld, bessere Preise, Marktvorteile oder Fertigkeiten?",
+   "verboten_wenn": true,
+   "quelle": "K3 L7, R8 §F.1"
+  },
+  {
+   "id": "pr_sozialdruck",
+   "frage": "Erzwingt er den Vergleich mit anderen Spielern im Spielfluss?",
+   "verboten_wenn": true,
+   "quelle": "R8 §I, R9 M47"
+  },
+  {
+   "id": "pr_menge_statt_koennen",
+   "frage": "Waechst er durch blosse Wiederholung ohne Entscheidung?",
+   "verboten_wenn": true,
+   "quelle": "R10 §D, R8 §J.4"
+  },
+  {
+   "id": "pr_abschaltbar",
+   "frage": "Laesst er sich ausblenden oder ignorieren, ohne dass das Kernspiel schlechter wird?",
+   "verboten_wenn": false,
+   "quelle": "R3 §8.5, R5 §6.3"
+  }
+ ],
+ "mechanismen": [
+  {
+   "id": "mech_sofortrueckmeldung",
+   "name_de": "Sofortige Abweichung",
+   "name_en": "Instant deviation",
+   "motive": [
+    "motiv_kompetenz",
+    "motiv_mechanik"
+   ],
+   "quelle": "R8 §E.1, §N.1 F1; R9 M10 (Rang 2)",
+   "mechanik_r9": [
+    "M07",
+    "M10"
+   ],
+   "baut_auf": "K1, K9 §11, K2 §10",
+   "neu_in_k8": false,
+   "aus_ereignissen": [
+    "wertschaetzung_aufgeloest",
+    "zahlungsbereitschaft_aufgeloest",
+    "diagnose_bestaetigt",
+    "diagnose_widerlegt"
+   ],
+   "beschreibung": "Nach jeder Schaetzung, jeder Zahlungsbereitschafts-Schaetzung und jeder Diagnose steht sofort die Abweichung mit einem Satz Ursache da.",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: positive Rueckmeldung staerkt innere Motivation (R8 §F.1). Es ist Information, keine Bezahlung.",
+    "kippgrenze": "Kippt, sobald die Abweichung bewertet statt erklaert wird ('schlecht!', rote Blitze) oder ein Fehler etwas kostet, das nicht ohnehin im Geschaeft steckt.",
+    "gegenmittel": "Sachlicher Ton ('9 Prozent zu niedrig'), keine Wertungswoerter, keine Strafanimation.",
+    "messgroesse": "Anteil Spieler, die die Abweichungsanzeige abschalten; Ziel unter 10 Prozent."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   },
+   "nutzt_statistiken": [
+    "mittlere_schaetzabweichung",
+    "mittlere_zb_schaetzabweichung",
+    "diagnosetreffer_quote"
+   ]
+  },
+  {
+   "id": "mech_damals_heute",
+   "name_de": "Damals und heute",
+   "name_en": "Then and now",
+   "motive": [
+    "motiv_kompetenz",
+    "motiv_selbstvergleich"
+   ],
+   "quelle": "R8 §E.1 (bewusstes Ueben braucht detaillierte Rueckmeldung), R8 §I (Selbstvergleich), R9 M11",
+   "mechanik_r9": [
+    "M11",
+    "M20"
+   ],
+   "baut_auf": "K3 §6.4, K9 §11, K2 §10",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "damals_heute_gezeigt",
+    "fertigkeit_spieler_gewachsen",
+    "jahresrueckblick_erstellt"
+   ],
+   "beschreibung": "Beim Stufenwechsel und im Jahresrueckblick stellt das Spiel die ersten zwanzig Vorgaenge eines Bereichs neben die letzten zwanzig: 'Tag 3: 22 Prozent daneben. Heute: 4 Prozent.'",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: macht echtes Besserwerden sichtbar, ohne Punktestand. Der Vergleich ist mit sich selbst, nie mit anderen.",
+    "kippgrenze": "Kippt, wenn der Vergleich zur Pflichtanzeige wird oder ein schlechter Zeitraum als Ruecksetzer dargestellt wird ('Du bist schlechter geworden!').",
+    "gegenmittel": "Nur an zwei Stellen (Stufenwechsel, Jahresrueckblick), sonst nur auf Abruf im Werdegang; ein schlechterer Zeitraum steht als Verlauf ohne Wertung.",
+    "messgroesse": "Aufruf des Werdegangs nach einer Vergleichskarte; Lesedauer unter 10 Sekunden."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   },
+   "nutzt_statistiken": [
+    "mittlere_schaetzabweichung",
+    "diagnosetreffer_quote",
+    "mittlere_zb_schaetzabweichung",
+    "belegquote_einwaende"
+   ]
+  },
+  {
+   "id": "mech_fallkarte",
+   "name_de": "Der Fall, an dem du es merkst",
+   "name_en": "The case that shows it",
+   "motive": [
+    "motiv_kompetenz",
+    "motiv_erinnerung"
+   ],
+   "quelle": "R8 §H (Rueckschlag mit lesbarer Ursache), R8 §F.1 (Rueckmeldung statt Bezahlung)",
+   "mechanik_r9": [
+    "M06",
+    "M09"
+   ],
+   "baut_auf": "K3 §6.3, K9 §5.2",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "fertigkeit_spieler_gewachsen",
+    "diagnose_bestaetigt",
+    "tachomanipulation_nachgewiesen"
+   ],
+   "beschreibung": "Eine Meisterschaftsstufe wird nicht mit einer Zahl gemeldet, sondern mit dem konkreten Fall, der sie ausgeloest hat: 'Der Kombi von Tag 41 - Riss am Laengstraeger, von dir vor dem Kauf benannt.'",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: Kompetenz wird an einer eigenen Tat festgemacht; das ist Rueckmeldung, keine Belohnung.",
+    "kippgrenze": "Kippt, wenn die Karte das Spiel unterbricht oder bei jedem kleinen Treffer kommt und so zur Pop-up-Flut wird, die der Inhaber an den Vorbildern markiert hat.",
+    "gegenmittel": "Hoechstens eine Fallkarte je Spieltag, immer im Abendbericht statt mitten im Gespraech; Einstellung 'alle / nur Stufen / keine' wie K3 §10.2.",
+    "messgroesse": "Anteil abgeschalteter Fallkarten; Zahl der Karten je Spielstunde (Ziel unter 1)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  },
+  {
+   "id": "mech_mitarbeiter_lebenslauf",
+   "name_de": "Lebenslauf statt Punktestand",
+   "name_en": "Work history, not points",
+   "motive": [
+    "motiv_verbundenheit",
+    "motiv_kompetenz"
+   ],
+   "quelle": "R9 M08 (Rang 8), M42; K10 §5.3",
+   "mechanik_r9": [
+    "M08",
+    "M42"
+   ],
+   "baut_auf": "K10 §5.3 und §6",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "arbeitsvorgang_verbucht",
+    "fertigkeit_gewachsen",
+    "aufgabe_delegiert"
+   ],
+   "beschreibung": "Mitarbeiter zeigen, was sie getan haben ('142 Transporter bewertet, 11 Fehlkaeufe; dreimal von dir vorgemacht'), nicht eine Stufe mit Punkten. Ihr Wachstum ist an Faellen nachlesbar.",
+   "ethik": {
+    "bewertung": "mit_auflagen",
+    "darf_das_so": "Ja, mit dem Deckel aus K10: kein Mitarbeiter wird besser als 90 Prozent des Bestwerts des Spielers, sonst nimmt er das Spiel weg (R9 M42).",
+    "kippgrenze": "Kippt, wenn Mitarbeiter durch blosses Laufenlassen besser werden (Nutzungs-Grind) oder besser als der Spieler arbeiten und so die eigene Entscheidung ueberfluessig machen.",
+    "gegenmittel": "Guetetor und Tagesdeckel aus K10 §5.3 (hoechstens 6 Vorgaenge je Mitarbeiter und Markttag, Nacharbeitsquote je Stufe); Deckel 90 Prozent des Spielerbestwerts; jede Delegation ruecknehmbar.",
+    "messgroesse": "Delegationsanteil gegen Spielerbestwert; Anzahl zurueckgenommener Delegationen (hoch = Delegation fuehlt sich falsch an)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   },
+   "nutzt_statistiken": [
+    "fertigkeitsstufen_mitarbeiter",
+    "arbeitsvorgaenge",
+    "delegationen_zurueckgenommen"
+   ]
+  },
+  {
+   "id": "mech_kundenwortwahl",
+   "name_de": "Die Kunden reden anders",
+   "name_en": "Customers talk differently",
+   "motive": [
+    "motiv_kompetenz",
+    "motiv_verbundenheit"
+   ],
+   "quelle": "K2 §10 Punkt 1, K3 §6.2 Wirkungsart 'wortwahl'",
+   "mechanik_r9": [
+    "M05"
+   ],
+   "baut_auf": "K2 §10, K3 §6.3",
+   "neu_in_k8": false,
+   "aus_ereignissen": [
+    "einwand_behandelt",
+    "kunde_wiedergekommen"
+   ],
+   "beschreibung": "Ab einer Belegquote von 70 Prozent ueber zwanzig Gespraeche sagen Stammkunden 'Bei Ihnen weiss man, woran man ist'. Die Zahlen darunter aendern sich nicht.",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: Ruf als Wortwahl, nicht als Rabatt; die Rechnung des Gespraechs bleibt gleich.",
+    "kippgrenze": "Kippt, sobald die Wortwahl eine verdeckte Preiswirkung bekommt - dann waere es Spielstaerke durch die Hintertuer.",
+    "gegenmittel": "Pruefregel aus K3: Wirkungstexte duerfen Werte anzeigen, nie veraendern; Replay-Test mit und ohne Wortwahlstufe muss dieselben Preise liefern.",
+    "messgroesse": "Replay-Gleichheit der Preise mit und ohne Wortwahlstufe (muss 100 Prozent sein)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   },
+   "nutzt_statistiken": [
+    "belegquote_einwaende"
+   ]
+  },
+  {
+   "id": "mech_abendhaken",
+   "name_de": "Ein Haken für morgen",
+   "name_en": "One hook for tomorrow",
+   "motive": [
+    "motiv_vorfreude",
+    "motiv_wiederaufnahme"
+   ],
+   "quelle": "R10 §H.1, §I.3, Regel 3; R8 §D.5",
+   "mechanik_r9": [
+    "M28"
+   ],
+   "baut_auf": "03 §5.4, K3 §10.4",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "tag_abgeschlossen",
+    "werkstattauftrag_begonnen",
+    "gutachten_beauftragt",
+    "anfrage_eingegangen",
+    "kundenwunsch_aufgenommen"
+   ],
+   "beschreibung": "Der Abendbericht nennt genau eine Sache, die morgen ohnehin geschieht oder entschieden werden kann - aus dem Katalog 'abendvorschau.haken' dieser Datei.",
+   "ethik": {
+    "bewertung": "mit_auflagen",
+    "darf_das_so": "Ja, solange der Haken Vorfreude erzeugt und nichts verloren geht, wenn man aufhoert (R10 §I.3: 'eine offene Schleife zieht, eine offene Pflicht drueckt').",
+    "kippgrenze": "Kippt, wenn der Haken droht ('der Kunde ist morgen weg'), eine Frist in Echtzeit nennt, mehr als eine Sache aufzaehlt oder die Sitzung kuenstlich verlaengert.",
+    "gegenmittel": "Genau ein Haken; nur Ereignisse, die ohnehin eintreten; daneben gleichwertig 'Guter Moment zum Aufhoeren'; Pruefskript verlangt verfaellt_bei_pause=false und droht=false.",
+    "messgroesse": "Anteil Sitzungen, die direkt nach der Abendbilanz enden (gesund: hoch); Anteil Spieler, die den Haken abschalten."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  },
+  {
+   "id": "mech_guter_ausstieg",
+   "name_de": "Guter Moment zum Aufhören",
+   "name_en": "Good moment to stop",
+   "motive": [
+    "motiv_autonomie"
+   ],
+   "quelle": "R10 §N.3, Regel 27; R8 §G.6 Nr. 3 und 5",
+   "mechanik_r9": [
+    "M57"
+   ],
+   "baut_auf": "03 L10, 03 §5.4",
+   "neu_in_k8": false,
+   "aus_ereignissen": [
+    "tag_abgeschlossen",
+    "spielstand_gespeichert"
+   ],
+   "beschreibung": "Nach der Abendbilanz speichert das Spiel und sagt es: 'Guter Moment zum Aufhoeren - morgen wartet ...'. 'Speichern und beenden' ist so gross wie 'Weiter'.",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: ein Spiel, das einen gehen laesst, erzeugt keine Frustration (R8 §C, Q3); die Vorschau bleibt trotzdem stehen.",
+    "kippgrenze": "Kippt, wenn 'Beenden' kleiner, versteckt oder mit Nachfrage versehen wird (dunkles Oberflaechenmuster, R5 §9.4 Nr. 9).",
+    "gegenmittel": "Gleich grosse Knoepfe, keine Rueckfrage beim Beenden nach dem Autospeichern.",
+    "messgroesse": "Zeit von Abendbilanz bis Beenden; Zahl der Rueckfragen beim Beenden (muss 0 sein)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  },
+  {
+   "id": "mech_wiedereinstieg",
+   "name_de": "Wiedereinstiegskarte",
+   "name_en": "Welcome-back card",
+   "motive": [
+    "motiv_wiederaufnahme"
+   ],
+   "quelle": "R10 §N.1, Regel 26; R8 §D.5",
+   "mechanik_r9": [
+    "M24"
+   ],
+   "baut_auf": "03 §5.4",
+   "neu_in_k8": false,
+   "aus_ereignissen": [
+    "wiedereinstiegskarte_gezeigt"
+   ],
+   "beschreibung": "Beim Laden fuenf Zeilen: wo du stehst, was offen ist, wer etwas will, dein naechstes Ziel, ein Satz Rueckblick. Festgelegt in 03; K8 verlangt nur, dass dort nie steht, was man verloren hat.",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: die offene Schleife zeigt sich beim Zurueckkommen, nicht beim Aufhoeren.",
+    "kippgrenze": "Kippt, wenn die Karte nach einer Pause Verluste meldet ('waehrend du weg warst ...') - das waere Offline-Verfall in Worten.",
+    "gegenmittel": "Es gibt keinen Offline-Verlauf; die Karte zeigt nur Spielstand-Zustaende.",
+    "messgroesse": "Lesedauer unter 10 Sekunden (03 §7)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  },
+  {
+   "id": "mech_rekordmoment",
+   "name_de": "Alter Rekord, neuer Rekord",
+   "name_en": "Old record, new record",
+   "motive": [
+    "motiv_selbstvergleich",
+    "motiv_erinnerung"
+   ],
+   "quelle": "R8 §I (Rekorde nie ueberschreiben, Verlauf fuehren); K3 §7",
+   "mechanik_r9": [
+    "M20"
+   ],
+   "baut_auf": "K3 §7.2",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "bestleistung_aufgestellt",
+    "bestleistung_verlauf_ergaenzt"
+   ],
+   "beschreibung": "Faellt eine Bestmarke, zeigt die Rekordtafel den alten Eintrag mit Datum und Fahrzeug neben dem neuen - und bei Umsatz- oder Preisrekorden immer den Deckungsbeitrag daneben (V8, Ebene 2).",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: Selbstvergleich, alte Rekorde bleiben Beweis des Fortschritts.",
+    "kippgrenze": "Kippt, wenn ein Rekord zum Anreiz wird, gegen die eigene Rechnung zu handeln (Umsatzrekord durch Verkauf unter Wert) - deshalb nie eine Bestmarke ohne zweite Zahl.",
+    "gegenmittel": "Begleitzahl Deckungsbeitrag Pflicht bei Umsatz und Preis (K3 §7.2); keine Bestmarke fuer Restschuld.",
+    "messgroesse": "Anteil Rekordverkaeufe mit negativem Deckungsbeitrag (Ziel unter 5 Prozent)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   },
+   "nutzt_statistiken": [
+    "bester_monatsgewinn"
+   ]
+  },
+  {
+   "id": "mech_vorjahr",
+   "name_de": "Vorjahresvergleich",
+   "name_en": "Year-over-year",
+   "motive": [
+    "motiv_selbstvergleich",
+    "motiv_mechanik"
+   ],
+   "quelle": "R1 Saisonalitaet (Preise schwanken im Jahreslauf); R10 §I.1 (Zahl ohne Vergleich ist keine Rueckmeldung)",
+   "mechanik_r9": [
+    "M64"
+   ],
+   "baut_auf": "K3 §11.2 (zweites Geschaeftsjahr)",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "monatsabschluss_erstellt"
+   ],
+   "beschreibung": "Ab dem zweiten Geschaeftsjahr vergleicht der Monatsabschluss jede Zahl mit demselben Monat des Vorjahres: 'Oktober: 41 statt 63 Standtage im Mittel.' So wird der zweite Durchlauf durch die Saison zum Beweis, dass man gelernt hat.",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: ein ehrlicher Selbstvergleich ueber die Saison, ohne neue Pflicht.",
+    "kippgrenze": "Kippt, wenn der Vorjahreswert zur Sollvorgabe mit Strafe wird ('Ziel verfehlt').",
+    "gegenmittel": "Vergleich ohne Zielvorgabe; ein schlechterer Monat bekommt immer einen Satz Ursache und ein nahes Teilziel (R8 §H Regel 3).",
+    "messgroesse": "Haltequote vom ersten ins zweite Geschaeftsjahr (Erfolg zweites_geschaeftsjahr, Zielwert 12 Prozent aus K3)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   },
+   "nutzt_statistiken": [
+    "standtage_mittel",
+    "bester_monatsgewinn",
+    "umsatzrendite"
+   ]
+  },
+  {
+   "id": "mech_chronik",
+   "name_de": "Chronik des Hofs",
+   "name_en": "Yard chronicle",
+   "motive": [
+    "motiv_erinnerung",
+    "motiv_ausdruck"
+   ],
+   "quelle": "K3 §10.3 (zwei getrennte Buecher, Vorbild Sims 4 nach R3 §5.1); R9 M26",
+   "mechanik_r9": [
+    "M26"
+   ],
+   "baut_auf": "K3 §10.3",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "chronikeintrag_geschaeft"
+   ],
+   "beschreibung": "Geschaeftliche Ereignisse werden nach den Eintragstypen dieser Datei zu Saetzen: wer, welches Auto, welches Argument, welcher Tag. Die Chronik ist vollstaendig und wird nie gekuerzt.",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: Erzaehlung statt Zaehler.",
+    "kippgrenze": "Kippt, wenn jeder Eintrag zum Sammelziel wird ('noch 3 Chronikeintraege bis ...').",
+    "gegenmittel": "Kein Erfolg, kein Ziel und keine Zahl haengt an der Zahl der Chronikeintraege; Erfolge nur, wo eine Leistung dahintersteht (K3 §10.3).",
+    "messgroesse": "Aufrufe der Chronik je zehn Spielstunden (Spieltest)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  },
+  {
+   "id": "mech_lebenshistorie",
+   "name_de": "Lebenshistorie",
+   "name_en": "Life story",
+   "motive": [
+    "motiv_erinnerung",
+    "motiv_sinnvolles_scheitern"
+   ],
+   "quelle": "K3 §10.3, R8 §K.3 (negative Erfolge vermeiden), R8 §H",
+   "mechanik_r9": [
+    "M26"
+   ],
+   "baut_auf": "K3 §10.3, K5",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "chronikeintrag_privat"
+   ],
+   "beschreibung": "Auch Fehler stehen darin: der erste Kredit, die erste Reklamation, die Beinahe-Insolvenz. Nie als Erfolg, immer mit dem, was danach kam.",
+   "ethik": {
+    "bewertung": "mit_auflagen",
+    "darf_das_so": "Ja, wenn Fehler erzaehlt und nicht ausgestellt werden: vollstaendig, ohne Spott, ohne Steam-Erfolg.",
+    "kippgrenze": "Kippt, wenn negative Eintraege oeffentlich, als Erfolg oder mit Spott erscheinen - dann beschuldigen Spieler das Spiel statt sich (R8 §K.3).",
+    "gegenmittel": "Nie ein Steam-Erfolg fuer Lebenshistorie-Eintraege; jeder negative Eintrag wird spaeter mit dem Gegeneintrag verknuepft ('... und drei Monate spaeter: Krise ueberwunden').",
+    "messgroesse": "Anteil negativer Eintraege mit spaeterem Gegeneintrag."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  },
+  {
+   "id": "mech_hall_of_fame",
+   "name_de": "Hall of Fame",
+   "name_en": "Hall of fame",
+   "motive": [
+    "motiv_erinnerung",
+    "motiv_ausdruck",
+    "motiv_autonomie"
+   ],
+   "quelle": "R9 M25 (Rang 18), M51",
+   "mechanik_r9": [
+    "M25",
+    "M51"
+   ],
+   "baut_auf": "K3 §10.1",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "hall_of_fame_vorgeschlagen",
+    "hall_of_fame_eintrag"
+   ],
+   "beschreibung": "Das Spiel schlaegt besondere Verkaeufe vor; der Spieler entscheidet, was hineinkommt. Begrenzte Plaetze machen daraus eine kleine Kuratierungsentscheidung.",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: Erinnerung, Ausdruck, kein Spielvorteil.",
+    "kippgrenze": "Kippt, wenn die Hall of Fame Plaetze verkauft, Eintraege verfallen oder Vorschlaege das Spiel taeglich unterbrechen.",
+    "gegenmittel": "Hoechstens ein Vorschlag je Spieltag, Ablehnen folgenlos, Eintraege bleiben, bis der Spieler sie selbst ersetzt.",
+    "messgroesse": "Annahmequote der Vorschlaege (zu niedrig = schlechte Auswahl)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  },
+  {
+   "id": "mech_album_kapital",
+   "name_de": "Ausstellen oder verkaufen",
+   "name_en": "Display or sell",
+   "motive": [
+    "motiv_kontrolle_sammeln",
+    "motiv_mechanik"
+   ],
+   "quelle": "R8 §E.3; K3 §5.4 (Rechnung); R1 und F9 (Klassiker sind keine sichere Geldanlage)",
+   "mechanik_r9": [
+    "M12",
+    "M13"
+   ],
+   "baut_auf": "K3 §5.3 und §5.4",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "museumsstueck_aufgenommen",
+    "sammlerfahrzeug_freigegeben"
+   ],
+   "beschreibung": "Wer ein Fahrzeug ausstellt, sieht vorher, was es kostet - in Euro je Spielmonat und in Verkaeufen Deckungsbeitrag nach V8. Freigeben ist jederzeit moeglich, der Albumstand bleibt.",
+   "ethik": {
+    "bewertung": "mit_auflagen",
+    "darf_das_so": "Ja, als echte Abwaegung Geld gegen Sammlung - nicht als Falle und nicht als Geldanlage.",
+    "kippgrenze": "Kippt in zwei Richtungen: als Falle, wenn Ausstellen den Betrieb ruiniert (R9 M13), und als passive Geldquelle, wenn Ausstellen Ertrag oder garantierte Wertsteigerung bringt.",
+    "gegenmittel": "Kostenanzeige vor der Entscheidung; eigener Sockelsatz (K3); kein Ertrag, keine Zinsen, keine garantierte Wertsteigerung; Freigabe folgenlos.",
+    "messgroesse": "museumsstuecke, museum_verzicht und sammlerfahrzeuge_freigegeben gemeinsam gelesen (K3 §5.4)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   },
+   "nutzt_statistiken": [
+    "museumsstuecke",
+    "museum_verzicht",
+    "sammlerfahrzeuge_freigegeben"
+   ]
+  },
+  {
+   "id": "mech_fundliste",
+   "name_de": "Fundliste mit Hinweisen",
+   "name_en": "Find list with clues",
+   "motive": [
+    "motiv_kontrolle_sammeln",
+    "motiv_vorfreude"
+   ],
+   "quelle": "R9 M16 (Rang 17); R10 §M",
+   "mechanik_r9": [
+    "M16"
+   ],
+   "baut_auf": "K3 §5.5",
+   "neu_in_k8": false,
+   "aus_ereignissen": [
+    "fundliste_hinweis_erhalten",
+    "fundstueck_gefunden"
+   ],
+   "beschreibung": "Zwoelf benannte Fahrzeuge, jedes ueber Hinweise von Figuren auffindbar. Der Zufall steckt nur darin, wann ein Hinweis fallen kann, nie darin, ob das Fahrzeug existiert.",
+   "ethik": {
+    "bewertung": "grenzfall",
+    "darf_das_so": "Ja, aber es ist der Mechanismus, der einer Lotterie am naechsten liegt; deshalb die Folge-Bedingung aus K3.",
+    "kippgrenze": "Kippt, sobald ein Fundstueck ohne Hinweis auftauchen kann oder die Hinweishaeufigkeit sich durch Geld oder Wiederholung erzwingen laesst.",
+    "gegenmittel": "Bedingung 'fundliste_hinweis_erhalten DANN fundstueck_gefunden'; Hinweise gegen Zuverlaessigkeit oder Honorar, nie gegen Wiederholen; Zeitpunkt aus dem Seed, also nachvollziehbar.",
+    "messgroesse": "Spannweite der Spieltage bis zum ersten Hinweis je Eintrag ueber 100 Seeds (Ziel: kein Eintrag erst nach Stunde 60)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  },
+  {
+   "id": "mech_herausforderungen",
+   "name_de": "Optionale Herausforderungen",
+   "name_en": "Optional challenges",
+   "motive": [
+    "motiv_autonomie",
+    "motiv_kompetenz"
+   ],
+   "quelle": "R9 M58 (selbstgesetzte Ziele), M43; R8 §D (konkrete, herausfordernde Ziele, d = 0,42 bis 0,80)",
+   "mechanik_r9": [
+    "M58",
+    "M43"
+   ],
+   "baut_auf": "K3 §11.2 (eigene_regel)",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "herausforderung_angenommen",
+    "herausforderung_bestanden",
+    "herausforderung_zurueckgelegt"
+   ],
+   "beschreibung": "Ein endlicher, handgeschriebener Katalog von Proben mit einer Regel und einem Ziel ('Ein Quartal mit offenen Karten'). Angenommen wird freiwillig, zurueckgelegt folgenlos.",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: konkrete, schwere, selbst gewaehlte Ziele - der staerkste Zielbefund der Psychologie.",
+    "kippgrenze": "Kippt, wenn Herausforderungen ablaufen, sich selbst nachfuellen oder Geld und Spielstaerke geben.",
+    "gegenmittel": "Katalog endlich; keine Echtzeitfrist; Belohnung nur Titel, Dekoration oder Chronikeintrag; Regelbruch beendet nur den Versuch.",
+    "messgroesse": "Annahmequote je Herausforderung und Anteil zurueckgelegter Versuche."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   },
+   "nutzt_statistiken": [
+    "herausforderungen_bestanden"
+   ]
+  },
+  {
+   "id": "mech_szenarien",
+   "name_de": "Szenarien mit festem Startwert",
+   "name_en": "Seeded scenarios",
+   "motive": [
+    "motiv_kompetenz",
+    "motiv_mechanik"
+   ],
+   "quelle": "R9 M43 (Rang 22), M46 (Rang 23); R4 (jedes Szenario eine neue Regel)",
+   "mechanik_r9": [
+    "M43",
+    "M46"
+   ],
+   "baut_auf": "K3 §11.2, K10 §13",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "szenario_gestartet",
+    "szenario_beendet"
+   ],
+   "beschreibung": "Feste Startlage, fester Startwert, genau eine neue Regel, ein Ziel. Jederzeit spielbar, ohne Freischaltung, ohne Einfluss auf den Hauptspielstand.",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: Wiederspielwert ohne neue Inhalte, nachrechenbar aus dem Replay.",
+    "kippgrenze": "Kippt, wenn Szenarien den Hauptspielstand speisen (Geld oder Fahrzeuge hinueber) oder hinter Kampagnenfortschritt versteckt werden.",
+    "gegenmittel": "Szenarien sind getrennte Spielstaende; Ergebnis nur Chronikeintrag und Bestmarke je Szenario.",
+    "messgroesse": "Zahl gestarteter gegen beendeter Szenarien; Abbruchtag."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   },
+   "nutzt_statistiken": [
+    "szenarien_gespielt"
+   ]
+  },
+  {
+   "id": "mech_wochenlage",
+   "name_de": "Wochenlage",
+   "name_en": "Weekly scenario",
+   "motive": [
+    "motiv_selbstvergleich",
+    "motiv_kompetenz"
+   ],
+   "quelle": "R9 M44, M47, M49; R8 §I",
+   "mechanik_r9": [
+    "M44",
+    "M47",
+    "M49"
+   ],
+   "baut_auf": "K3 §11.2, KONZEPT §6.8",
+   "neu_in_k8": false,
+   "aus_ereignissen": [
+    "wochenlage_begonnen",
+    "wochenlage_abgeschlossen"
+   ],
+   "beschreibung": "Der einzige Ort fuer Vergleich mit anderen: gleiche Lage fuer alle, Anzeige als Perzentil, freiwillig. Alle Lagen bleiben dauerhaft spielbar.",
+   "ethik": {
+    "bewertung": "grenzfall",
+    "darf_das_so": "Ja, mit Auflagen: Vergleich ist freiwillig und ausserhalb der Kampagne; nichts verfaellt.",
+    "kippgrenze": "Kippt, sobald nur die Lage 'dieser Woche' zaehlt, eine Rangliste im Hauptmenue erscheint oder eine Belohnung an die laufende Woche gebunden ist (FOMO).",
+    "gegenmittel": "Alle Lagen sind von Anfang an waehlbar; die Hervorhebung der Lage zur Kalenderwoche ist nur ein Vorschlag; Perzentil statt Platz; Ranglisten aus dem Replay nachgerechnet; Mods ausgeschlossen.",
+    "messgroesse": "Anteil gespielter alter Lagen (gesund: deutlich ueber null)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   },
+   "nutzt_statistiken": [
+    "bestes_wochenlage_perzentil"
+   ]
+  },
+  {
+   "id": "mech_seed_teilen",
+   "name_de": "Lage weitergeben",
+   "name_en": "Share a seed",
+   "motive": [
+    "motiv_verbundenheit",
+    "motiv_selbstvergleich"
+   ],
+   "quelle": "R9 M45",
+   "mechanik_r9": [
+    "M45"
+   ],
+   "baut_auf": "04 (deterministischer Regelkern)",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "spiel_begonnen",
+    "szenario_gestartet"
+   ],
+   "beschreibung": "Jeder Spielstand und jedes Szenario hat einen kurzen Startwert-Code ('Lage 4711'), den man weitergeben kann. Ein Freund spielt genau denselben Hof.",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: Verbundenheit ohne Zwang, keine Einladung noetig, kein Vorteil fuer den Werber.",
+    "kippgrenze": "Kippt, wenn das Teilen belohnt wird (Fortschritt durch Anwerben, R5 §9.4 Nr. 11).",
+    "gegenmittel": "Keine Belohnung fuers Teilen; der Code ist nur Text.",
+    "messgroesse": "Zahl eingegebener fremder Codes (nur lokal, nur mit Opt-in, F17)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  },
+  {
+   "id": "mech_haertegrade",
+   "name_de": "Härtegrade als Regeln",
+   "name_en": "Difficulty as rules",
+   "motive": [
+    "motiv_autonomie",
+    "motiv_kompetenz"
+   ],
+   "quelle": "R9 M46; F10 Standardvorschlag",
+   "mechanik_r9": [
+    "M46"
+   ],
+   "baut_auf": "Kanon haertegrade, K10 §10",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "haertegrad_gesetzt"
+   ],
+   "beschreibung": "Vier Regelsaetze statt Zahlenschrauben: ruhig, standard, haendler, jahr_eins. Rekorde werden je Haertegrad getrennt gefuehrt.",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: jeder findet seine Hoehe, ohne dass Zahlen aufgeblaeht werden.",
+    "kippgrenze": "Kippt, wenn ein Haertegrad Erfolge sperrt oder der leichte Grad als 'unecht' markiert wird.",
+    "gegenmittel": "Erfolge sind unabhaengig vom Haertegrad erreichbar; Bestmarken je Haertegrad getrennt, ohne Wertung.",
+    "messgroesse": "Verteilung der gewaehlten Haertegrade; Wechsel waehrend des Spiels."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  },
+  {
+   "id": "mech_zweigbetrieb",
+   "name_de": "Zweigbetrieb statt Neustart",
+   "name_en": "Second yard instead of reset",
+   "motive": [
+    "motiv_autonomie",
+    "motiv_mechanik"
+   ],
+   "quelle": "R9 M41; K3 §11.1; K10 §13 Nr. 7",
+   "mechanik_r9": [
+    "M41"
+   ],
+   "baut_auf": "K3 §11.1, K10 §7.5",
+   "neu_in_k8": false,
+   "aus_ereignissen": [
+    "zweigbetrieb_eroeffnet",
+    "standort_eroeffnet"
+   ],
+   "beschreibung": "Ein zweiter Hof mit eigener Lage und eigenen Regeln; nichts wird zurueckgesetzt.",
+   "ethik": {
+    "bewertung": "mit_auflagen",
+    "darf_das_so": "Ja, solange der erste Hof unter Hofleitung nur kostendeckend laeuft.",
+    "kippgrenze": "Kippt, sobald der Hof ohne Aufsicht Gewinn macht - dann ist er eine unendliche passive Geldquelle.",
+    "gegenmittel": "Hofleitung kostendeckend (Kanon, K10); ein Test bewacht das in validate_betrieb.py.",
+    "messgroesse": "Ergebnis des ersten Hofs unter Hofleitung je Marktmonat (muss um null liegen)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  },
+  {
+   "id": "mech_mitarbeiterbogen",
+   "name_de": "Laufbahn einer Figur",
+   "name_en": "A character's career",
+   "motive": [
+    "motiv_verbundenheit",
+    "motiv_erinnerung"
+   ],
+   "quelle": "R9 M42; K10 §13 Nr. 3; R4 §6.4",
+   "mechanik_r9": [
+    "M42"
+   ],
+   "baut_auf": "K10 §13, K4",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "fertigkeit_gewachsen",
+    "fortbildung_abgeschlossen",
+    "szene_gespielt"
+   ],
+   "beschreibung": "Jonas Wiegand vom Auszubildenden zum Aufbereiter zum Werkstattmeister: jede Stufe eine kurze Szene, kein Zaehler.",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: Verbundenheit mit einer Figur, die man selbst angelernt hat.",
+    "kippgrenze": "Kippt, wenn die Laufbahn nur durch Wiederholen weitergeht oder die Figur geht, weil man nicht oft genug gespielt hat.",
+    "gegenmittel": "Fortschritt nur aus Arbeitshistorie und Entscheidungen; keine Abwanderung wegen Spielpausen.",
+    "messgroesse": "Anteil Spieler mit mindestens einer Laufbahnszene nach 20 Stunden."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  },
+  {
+   "id": "mech_hof_sichtbar",
+   "name_de": "Der Hof zeigt es",
+   "name_en": "The yard shows it",
+   "motive": [
+    "motiv_ausdruck",
+    "motiv_kompetenz"
+   ],
+   "quelle": "R10 §J.2, Regeln 14 bis 17",
+   "mechanik_r9": [
+    "M53",
+    "M54",
+    "M55"
+   ],
+   "baut_auf": "K10 §7.2",
+   "neu_in_k8": false,
+   "aus_ereignissen": [
+    "ausbau_abgeschlossen",
+    "schild_aufgestellt",
+    "dekoration_platziert"
+   ],
+   "beschreibung": "Jede Ausbaustufe ist am Hof sichtbar, mit kurzem Vorher-Nachher; Erfolge und Albumsets haengen als Dekoration an Wand und Tor.",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: Wachstum, das man sieht, ohne Wartezeit und ohne Angriff (die Antwort auf die Frage des Inhabers nach Clash of Clans: Aufbau ja, Warten nein).",
+    "kippgrenze": "Kippt, wenn Ausbau in Echtzeit dauert, beschleunigt werden kann oder Dekoration Kunden direkt beeinflusst.",
+    "gegenmittel": "Bauzeit nur in Spieltagen und parallel zum Handel; Dekoration ohne Geschaeftswirkung (Parameter wirkt_auf_geschaeft im Kanon).",
+    "messgroesse": "Haltequote je Ausbaustufe ueber 75 Prozent (R10 Regel 15)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  },
+  {
+   "id": "mech_wiedersehen",
+   "name_de": "Wiedersehen",
+   "name_en": "Reunion",
+   "motive": [
+    "motiv_erinnerung",
+    "motiv_vorfreude"
+   ],
+   "quelle": "R10 §M Punkt 4 und Regel 25 ('der staerkste unausgenutzte Hebel')",
+   "mechanik_r9": [
+    "M25"
+   ],
+   "baut_auf": "K2 (Inzahlungnahme), K9 §8",
+   "neu_in_k8": true,
+   "aus_ereignissen": [
+    "inzahlungnahme_angeboten",
+    "kunde_wiedergekommen"
+   ],
+   "beschreibung": "Ein Auto, das du verkauft hast, kommt Monate spaeter zur Inzahlungnahme zurueck - mit mehr Kilometern, einer neuen Delle und deiner alten Historie.",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: Ueberraschung ohne Gluecksspiel, weil die Historie ohnehin existiert und die Rueckkehr aus dem Seed folgt.",
+    "kippgrenze": "Kippt, wenn das Wiedersehen eine Pflicht erzeugt (Rueckkaufzwang) oder nur dann kommt, wenn man taeglich spielt.",
+    "gegenmittel": "Ablehnen folgenlos; Zeitpunkt in Markttagen aus dem Seed.",
+    "messgroesse": "Anteil angenommener Wiedersehen; Chronikeintraege vom Typ chr_wiedersehen."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  },
+  {
+   "id": "mech_marktfunde",
+   "name_de": "Kleine Überraschungen",
+   "name_en": "Small surprises",
+   "motive": [
+    "motiv_vorfreude",
+    "motiv_mechanik"
+   ],
+   "quelle": "R10 §M (Zufall nur in Angebot und Lage); R8 §A Nr. 12 (Q48)",
+   "mechanik_r9": [
+    "M16"
+   ],
+   "baut_auf": "K9 §2.11, K1 Marktursachen",
+   "neu_in_k8": false,
+   "aus_ereignissen": [
+    "marktursache_begonnen",
+    "jahresereignis_begonnen"
+   ],
+   "beschreibung": "Ungewoehnliche Angebote und Marktnachrichten, am Vorabend angekuendigt, damit Vorbereitung statt Pech entscheidet.",
+   "ethik": {
+    "bewertung": "grenzfall",
+    "darf_das_so": "Ja, weil der Zufall im Angebot liegt und nicht in der Belohnung fuer eine Leistung.",
+    "kippgrenze": "Kippt, wenn ein Fund ohne Vorbereitung nur durch haeufiges Nachsehen erreichbar ist oder wenn das Angebot in Echtzeit verschwindet.",
+    "gegenmittel": "Ankuendigung am Vorabend (Kanon: jahresereignis_begonnen.vorangekuendigt); Angebote bleiben mindestens einen ganzen Spieltag; alles aus dem Seed nachvollziehbar.",
+    "messgroesse": "Anteil Marktnachrichten mit Vorankuendigung (muss 100 Prozent sein)."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  },
+  {
+   "id": "mech_sandkasten",
+   "name_de": "Sandkasten nach der Kampagne",
+   "name_en": "Sandbox after the campaign",
+   "motive": [
+    "motiv_autonomie",
+    "motiv_ausdruck"
+   ],
+   "quelle": "R9 M56, M57",
+   "mechanik_r9": [
+    "M56",
+    "M57"
+   ],
+   "baut_auf": "K3 §11.3, K4 §3.7",
+   "neu_in_k8": false,
+   "aus_ereignissen": [
+    "kampagne_abgeschlossen"
+   ],
+   "beschreibung": "Nach der Kampagne laeuft der Betrieb weiter (Endlosmodus); zusaetzlich ein getrennter Sandkasten mit allem frei und abschaltbarem Geldzwang.",
+   "ethik": {
+    "bewertung": "unbedenklich",
+    "darf_das_so": "Ja: Ausdruck und Ausprobieren, ohne die Freischaltungen des Hauptspiels zu entwerten, weil er erst danach aufgeht.",
+    "kippgrenze": "Kippt, wenn der Sandkasten Erfolge oder Wochenlagen speist - dann entwertet er sie.",
+    "gegenmittel": "Sandkasten-Spielstaende zaehlen fuer keine Erfolge, Ranglisten oder Bestmarken.",
+    "messgroesse": "Anteil Spieler, die nach der Kampagne weiterspielen (Endlos) gegen Sandkasten."
+   },
+   "pruefung": {
+    "pr_verlust_beim_aufhoeren": false,
+    "pr_echtzeit": false,
+    "pr_zufall_in_belohnung": false,
+    "pr_echtgeld": false,
+    "pr_warten_ohne_entscheidung": false,
+    "pr_spielstaerke": false,
+    "pr_sozialdruck": false,
+    "pr_menge_statt_koennen": false,
+    "pr_abschaltbar": true
+   }
+  }
+ ],
+ "abendvorschau": {
+  "regeln": [
+   {
+    "id": "regel_genau_ein_haken",
+    "text": "Die Abendvorschau nennt genau einen Haken, nie null, nie zwei (R10 Regel 3).",
+    "quelle": "R10 §I.1"
+   },
+   {
+    "id": "regel_nur_was_ohnehin_geschieht",
+    "text": "Ein Haken beschreibt etwas, das morgen ohnehin eintritt oder entschieden werden kann - nie etwas, das nur eintritt, wenn man sofort weiterspielt.",
+    "quelle": "R10 §I.3"
+   },
+   {
+    "id": "regel_kein_verlust_bei_pause",
+    "text": "Wer nach der Abendbilanz eine Woche nicht spielt, findet denselben Haken am selben Spieltag wieder. Es laeuft keine Uhr.",
+    "quelle": "R5 §5.2, R8 §G.6"
+   },
+   {
+    "id": "regel_aufhoeren_gleichwertig",
+    "text": "Neben dem Haken steht gleichwertig 'Guter Moment zum Aufhoeren'; der Knopf zum Beenden ist so gross wie der zum Weiterspielen.",
+    "quelle": "R10 Regel 27, R5 §9.4 Nr. 9"
+   },
+   {
+    "id": "regel_nach_rotem_tag_nahes_ziel",
+    "text": "Nach einem Tag mit negativem Ergebnis ist der Haken bevorzugt ein nahes Teilziel (Faktor 2 bis 3).",
+    "quelle": "R8 §D.2, §H Regel 3"
+   },
+   {
+    "id": "regel_erste_stunde_neu",
+    "text": "In der ersten Spielstunde nennt der Haken immer etwas Neues, nie eine Wiederholung.",
+    "quelle": "R10 Regel 4, 03 §5.4"
+   },
+   {
+    "id": "regel_keine_drohung",
+    "text": "Kein Haken droht: keine Formulierung mit 'sonst', 'nur noch', 'verfaellt' oder einer Frist ausserhalb der Spielzeit.",
+    "quelle": "R10 §I.3, R5 §5.2"
+   }
+  ],
+  "vorrang": [
+   "neu_in_erster_stunde",
+   "nahes_ziel_nach_rotem_tag",
+   "person_oder_kunde",
+   "geplante_fertigstellung",
+   "markt"
+  ],
+  "haken": [
+   {
+    "id": "haken_werkstatt_fertig",
+    "name_de": "Fertig aus der Werkstatt",
+    "name_en": "Out of the workshop",
+    "ereignis": "werkstattauftrag_begonnen",
+    "art": "geplante_fertigstellung",
+    "beispiel_de": "Der Kombi kommt morgen Mittag von der Hebebühne – dann kann er inseriert werden.",
+    "beispiel_en": "The estate comes off the lift tomorrow at noon – then it can be listed.",
+    "zieht_weil": "Eigene Arbeit wird sichtbar fertig; die Entscheidung danach (Preis, Kanal) liegt beim Spieler.",
+    "verfaellt_bei_pause": false,
+    "droht": false
+   },
+   {
+    "id": "haken_gutachten_kommt",
+    "name_de": "Das Gutachten kommt",
+    "name_en": "The report arrives",
+    "ereignis": "gutachten_beauftragt",
+    "art": "geplante_fertigstellung",
+    "beispiel_de": "Ilka Maroschs Gutachten zum Coupé liegt morgen früh vor – war die eigene Diagnose richtig?",
+    "beispiel_en": "Ilka Marosch's report on the coupé is ready tomorrow morning – was your own diagnosis right?",
+    "zieht_weil": "Verbindet Neugier mit der eigenen Diagnosequote (K9): morgen erfaehrt man, ob man richtig lag.",
+    "verfaellt_bei_pause": false,
+    "droht": false
+   },
+   {
+    "id": "haken_probefahrt",
+    "name_de": "Probefahrt verabredet",
+    "name_en": "Test drive booked",
+    "ereignis": "anfrage_eingegangen",
+    "art": "person_oder_kunde",
+    "beispiel_de": "Die Interessentin vom Vormittag kommt morgen um zehn zur Probefahrt mit dem Kleinwagen.",
+    "beispiel_en": "This morning's interested buyer comes back at ten tomorrow to test-drive the small car.",
+    "zieht_weil": "Ein Gespraech, auf das man sich vorbereiten kann: Einwaende vorwegnehmen, Belege bereitlegen (K2).",
+    "verfaellt_bei_pause": false,
+    "droht": false
+   },
+   {
+    "id": "haken_suchauftrag",
+    "name_de": "Gesucht wird",
+    "name_en": "Wanted",
+    "ereignis": "kundenwunsch_aufgenommen",
+    "art": "person_oder_kunde",
+    "beispiel_de": "Gesucht: Hochdachkombi bis 9.000 € für den Pflegedienst – morgen ist Händlerauktion in Lindhafen.",
+    "beispiel_en": "Wanted: a high-roof van up to €9,000 for the care service – tomorrow is the dealer auction in Lindhafen.",
+    "zieht_weil": "Ein Ziel mit Gesicht und ein Ort, an dem man es erreichen kann.",
+    "verfaellt_bei_pause": false,
+    "droht": false
+   },
+   {
+    "id": "haken_ziel_nah",
+    "name_de": "Fast geschafft",
+    "name_en": "Almost there",
+    "ereignis": "zielstapel_aktualisiert",
+    "art": "nahes_ziel_nach_rotem_tag",
+    "beispiel_de": "Noch ein Verkauf ohne Reklamation bis zur Stufe Fachhändler.",
+    "beispiel_en": "One more sale without a complaint to reach Specialist Dealer.",
+    "zieht_weil": "Zielgradient: das letzte Stueck zieht am staerksten (R8 Q7); nach einem roten Tag das noetige Gegengewicht.",
+    "verfaellt_bei_pause": false,
+    "droht": false
+   },
+   {
+    "id": "haken_marktnachricht",
+    "name_de": "Morgen im Markt",
+    "name_en": "Tomorrow in the market",
+    "ereignis": "marktursache_begonnen",
+    "art": "markt",
+    "beispiel_de": "Ab morgen gilt in Grauthal-Mitte die Umweltzone: alte Diesel werden dort schwerer verkäuflich.",
+    "beispiel_en": "From tomorrow the low-emission zone applies in Grauthal-Mitte: old diesels get harder to sell there.",
+    "zieht_weil": "Vorbereitung statt Pech: wer es heute liest, kann morgen umplanen (R10 §M Punkt 5).",
+    "verfaellt_bei_pause": false,
+    "droht": false
+   },
+   {
+    "id": "haken_fundhinweis",
+    "name_de": "Ein Hinweis",
+    "name_en": "A clue",
+    "ereignis": "fundliste_hinweis_erhalten",
+    "art": "person_oder_kunde",
+    "beispiel_de": "Norbert Sahm: In Oberdorne steht ein Wagen, der zu Ihrer Liste passen könnte. Er erzählt morgen mehr.",
+    "beispiel_en": "Norbert Sahm: there's a car in Oberdorne that might fit your list. He'll tell you more tomorrow.",
+    "zieht_weil": "Sammeln mit sichtbarer Luecke (R8 Q16) und eine Figur, die sich meldet.",
+    "verfaellt_bei_pause": false,
+    "droht": false
+   },
+   {
+    "id": "haken_wiedersehen",
+    "name_de": "Ein alter Bekannter",
+    "name_en": "An old acquaintance",
+    "ereignis": "inzahlungnahme_angeboten",
+    "art": "person_oder_kunde",
+    "beispiel_de": "Der blaue Kombi, den du an Tag 12 verkauft hast, soll morgen in Zahlung gegeben werden.",
+    "beispiel_en": "The blue estate you sold on day 12 is being offered as a trade-in tomorrow.",
+    "zieht_weil": "Die eigene Geschichte kommt zurueck - der staerkste unausgenutzte Hebel nach R10 §M.",
+    "verfaellt_bei_pause": false,
+    "droht": false
+   },
+   {
+    "id": "haken_mitarbeiter",
+    "name_de": "Er kann es jetzt",
+    "name_en": "He can do it now",
+    "ereignis": "fertigkeit_gewachsen",
+    "art": "geplante_fertigstellung",
+    "beispiel_de": "Jonas hat den fünften Bremsensatz ohne Nacharbeit gemacht – morgen könnte er die Bremsen allein übernehmen.",
+    "beispiel_en": "Jonas has done his fifth brake job with no rework – tomorrow he could take over brakes on his own.",
+    "zieht_weil": "Delegation als verdienter Moment (K10 §6 Stufe 4).",
+    "verfaellt_bei_pause": false,
+    "droht": false
+   },
+   {
+    "id": "haken_anruf",
+    "name_de": "Jemand hat angerufen",
+    "name_en": "Someone called",
+    "ereignis": "person_hat_angerufen",
+    "art": "person_oder_kunde",
+    "beispiel_de": "Lena fragt, ob du am Samstag Zeit für das Stadtfest hast.",
+    "beispiel_en": "Lena asks whether you have time for the town fair on Saturday.",
+    "zieht_weil": "Verbundenheit; die Antwort ist eine Abendentscheidung (K5), keine Pflicht.",
+    "verfaellt_bei_pause": false,
+    "droht": false
+   },
+   {
+    "id": "haken_post",
+    "name_de": "Post für morgen",
+    "name_en": "Tomorrow's post",
+    "ereignis": "brief_gelesen",
+    "art": "neu_in_erster_stunde",
+    "beispiel_de": "Im Briefkasten liegt ein Umschlag aus Walter Dorneggs alten Akten.",
+    "beispiel_en": "There's an envelope from Walter Dornegg's old files in the letterbox.",
+    "zieht_weil": "Die Hauptgeschichte meldet sich morgens in der Post, nicht im Questlog (R10 §N.2).",
+    "verfaellt_bei_pause": false,
+    "droht": false
+   }
+  ],
+  "kein_haken": [
+   {
+    "id": "kein_haken_standzeit",
+    "grund": "'Dein Auto steht seit 90 Tagen' ist eine Kosteninformation des Abendberichts (V8), aber kein Haken - als Vorschau formuliert wird es eine Drohung."
+   },
+   {
+    "id": "kein_haken_liquiditaet",
+    "grund": "Die Liquiditaetswarnung gehoert in die fuenf Zahlen des Abends (K3 §10.4) mit Vorschlaegen, nicht in die Vorfreude-Zeile."
+   },
+   {
+    "id": "kein_haken_abwanderung",
+    "grund": "'Der Kunde ist morgen weg' gibt es nicht: Kunden gehen aus Gruenden im Gespraech, nie wegen einer Spielpause."
+   }
+  ]
+ },
+ "fortschritt_fuehlbar": [
+  {
+   "id": "fb_schaetzkurve",
+   "name_de": "Schätzkurve",
+   "name_en": "Appraisal curve",
+   "mechanismus": "mech_damals_heute",
+   "anzeigeform": "kurve",
+   "baut_auf": "K3 §6.4, K9 §11",
+   "nutzt_statistiken": [
+    "mittlere_schaetzabweichung",
+    "beste_treffergenauigkeit"
+   ],
+   "zeigt": "Die letzten zwanzig Schaetzungen als Linie, daneben die ersten zwanzig als blasse Linie.",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "wertschaetzung_aufgeloest",
+    "anzahl": 20
+   }
+  },
+  {
+   "id": "fb_diagnose_bestaetigt",
+   "name_de": "Gesagt – bestätigt",
+   "name_en": "Called it – confirmed",
+   "mechanismus": "mech_fallkarte",
+   "anzeigeform": "fallkarte",
+   "baut_auf": "K9 §5.2 und §11",
+   "nutzt_statistiken": [
+    "diagnosetreffer_quote",
+    "hinweisquote"
+   ],
+   "zeigt": "Werkstattbefund neben der eigenen Vorhersage: 'Du: Getriebe. Bruno: Getriebe.' Eine Zeile, im Abendbericht.",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "diagnose_bestaetigt"
+   }
+  },
+  {
+   "id": "fb_verhandlungsliste",
+   "name_de": "Weniger Überraschungen",
+   "name_en": "Fewer surprises",
+   "mechanismus": "mech_damals_heute",
+   "anzeigeform": "vergleich",
+   "baut_auf": "K2 §10 Punkt 2",
+   "nutzt_statistiken": [
+    "mittlere_zb_schaetzabweichung",
+    "liegengelassener_erloes",
+    "belegquote_einwaende"
+   ],
+   "zeigt": "Die Begruendungsliste nach dem Gespraech: Anzahl Posten, die der Spieler vorher nicht kannte - damals sieben, heute einer.",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "begruendungsliste_angezeigt",
+    "anzahl": 20
+   }
+  },
+  {
+   "id": "fb_lebenslauf",
+   "name_de": "Was er schon gemacht hat",
+   "name_en": "What he has done",
+   "mechanismus": "mech_mitarbeiter_lebenslauf",
+   "anzeigeform": "lebenslauf",
+   "baut_auf": "K10 §5.3",
+   "nutzt_statistiken": [
+    "fertigkeitsstufen_mitarbeiter",
+    "arbeitsvorgaenge"
+   ],
+   "zeigt": "Personalkarte als Lebenslauf: Faelle, Fehler, Baugruppen; die Stufe klein daneben.",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "fertigkeit_gewachsen"
+   }
+  },
+  {
+   "id": "fb_vorgemacht",
+   "name_de": "Dreimal vorgemacht",
+   "name_en": "Shown three times",
+   "mechanismus": "mech_mitarbeiter_lebenslauf",
+   "anzeigeform": "fallkarte",
+   "baut_auf": "K10 §6 Stufe 4",
+   "nutzt_statistiken": [
+    "delegierte_aufgaben"
+   ],
+   "zeigt": "Beim dauerhaften Abgeben einer Aufgabe die drei eigenen Vorgaenge, von denen der Mitarbeiter gelernt hat.",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "aufgabe_delegiert",
+    "filter": {
+     "dauerhaft": true
+    }
+   }
+  },
+  {
+   "id": "fb_vorjahr",
+   "name_de": "Wie letztes Jahr – nur besser",
+   "name_en": "Like last year – only better",
+   "mechanismus": "mech_vorjahr",
+   "anzeigeform": "vergleich",
+   "baut_auf": "K3 §11.2",
+   "nutzt_statistiken": [
+    "standtage_mittel",
+    "umsatzrendite"
+   ],
+   "zeigt": "Monatsabschluss mit Spalte 'Vorjahresmonat'.",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "monat_abgeschlossen",
+    "anzahl": 13
+   }
+  },
+  {
+   "id": "fb_hof_vorher_nachher",
+   "name_de": "Vorher – nachher",
+   "name_en": "Before – after",
+   "mechanismus": "mech_hof_sichtbar",
+   "anzeigeform": "sichtbar_am_hof",
+   "baut_auf": "K10 §7.2, R10 Regel 17",
+   "nutzt_statistiken": [
+    "ausbaustufen_abgeschlossen"
+   ],
+   "zeigt": "Zwei Sekunden alte Ansicht, dann die neue; abschaltbar.",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "ausbau_abgeschlossen"
+   }
+  },
+  {
+   "id": "fb_kundenkartei",
+   "name_de": "Der Karteikasten wird voller",
+   "name_en": "The card file fills up",
+   "mechanismus": "mech_kundenwortwahl",
+   "anzeigeform": "sichtbar_am_hof",
+   "baut_auf": "K2 §10 Punkt 3",
+   "nutzt_statistiken": [
+    "kundenkartei_eintraege",
+    "stammkunden"
+   ],
+   "zeigt": "Der Karteikasten im Buero wird sichtbar dicker; keine Prozentzahl.",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "kundenkartei_ergaenzt",
+    "anzahl": 10
+   }
+  }
+ ],
+ "chronik_eintragstypen": [
+  {
+   "id": "chr_erster_kauf",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "fahrzeug_gekauft",
+    "anzahl": 1
+   },
+   "vorlage_de": "Tag {tag}: das erste eigene Fahrzeug gekauft, {abschlag_prozent} Prozent unter Marktwert.",
+   "vorlage_en": "Day {tag}: bought the first car of your own, {abschlag_prozent} percent below market value.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_erster_verkauf",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "fahrzeug_verkauft",
+    "anzahl": 1
+   },
+   "vorlage_de": "Tag {tag}: der erste Verkauf – nach {markttage} Markttagen, {rohertrag_eur} € Rohertrag.",
+   "vorlage_en": "Day {tag}: the first sale – after {markttage} market days, €{rohertrag_eur} gross margin.",
+   "hall_of_fame_kandidat": true,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_bestleistung",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "bestleistung_aufgestellt"
+   },
+   "vorlage_de": "Tag {tag}: neue Bestmarke {kennzahl}: {wert} (vorher {vorheriger_wert}).",
+   "vorlage_en": "Day {tag}: new personal best {kennzahl}: {wert} (before {vorheriger_wert}).",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_rang",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "haendlerrang_erreicht"
+   },
+   "vorlage_de": "Tag {tag}: Aufstieg zum Rang {rang}. Neu offen: {oeffnet}.",
+   "vorlage_en": "Day {tag}: promoted to {rang}. Newly open: {oeffnet}.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_zertifikat",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "zertifikat_erworben"
+   },
+   "vorlage_de": "Zertifikat {zertifikat} erworben, nachgewiesen durch {nachweise}.",
+   "vorlage_en": "Certificate {zertifikat} earned, proven by {nachweise}.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_albumset",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "albumset_abgeschlossen"
+   },
+   "vorlage_de": "Albumachse {achse} vollständig: {felder} Felder.",
+   "vorlage_en": "Album axis {achse} complete: {felder} slots.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_fundstueck",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "fundstueck_gefunden"
+   },
+   "vorlage_de": "Gefunden: {eintrag} in {ort}, nach {hinweise_genutzt} Hinweisen.",
+   "vorlage_en": "Found: {eintrag} in {ort}, after {hinweise_genutzt} clues.",
+   "hall_of_fame_kandidat": true,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_meisterschaft",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "fertigkeit_spieler_gewachsen"
+   },
+   "vorlage_de": "Im Bereich {bereich} von Stufe {stufe_alt} auf {stufe_neu} – sichtbar an: {grundlage}.",
+   "vorlage_en": "In {bereich} from level {stufe_alt} to {stufe_neu} – shown by: {grundlage}.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_mitarbeiter",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "fertigkeit_gewachsen"
+   },
+   "vorlage_de": "{mitarbeiter} ist im Bereich {bereich} gewachsen: {grundlage}.",
+   "vorlage_en": "{mitarbeiter} has grown in {bereich}: {grundlage}.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_delegation",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "aufgabe_delegiert",
+    "filter": {
+     "dauerhaft": true
+    }
+   },
+   "vorlage_de": "{aufgabe} macht jetzt {mitarbeiter} – {vorgemacht_mal} Mal vorgemacht.",
+   "vorlage_en": "{mitarbeiter} now does {aufgabe} – shown {vorgemacht_mal} times.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_betrug_vorher",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "tachomanipulation_nachgewiesen",
+    "filter": {
+     "vor_kauf": true
+    }
+   },
+   "vorlage_de": "Vor dem Kauf entdeckt: {abweichung_km} km zurückgedreht, belegt durch {beweis}.",
+   "vorlage_en": "Spotted before buying: {abweichung_km} km rolled back, proven by {beweis}.",
+   "hall_of_fame_kandidat": true,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_historienfall",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "historienfall_geloest"
+   },
+   "vorlage_de": "Akte geschlossen: {aufklaerung}.",
+   "vorlage_en": "Case closed: {aufklaerung}.",
+   "hall_of_fame_kandidat": true,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_gerettet",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "fahrzeug_vor_verwertung_bewahrt"
+   },
+   "vorlage_de": "Vor der Verwertung bewahrt, in {ort}.",
+   "vorlage_en": "Saved from scrapping, in {ort}.",
+   "hall_of_fame_kandidat": true,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_stammkunde",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "stammkunde_gewonnen"
+   },
+   "vorlage_de": "Neuer Stammkunde nach {verkaeufe} Käufen.",
+   "vorlage_en": "New regular customer after {verkaeufe} purchases.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_wiedersehen",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "kunde_wiedergekommen"
+   },
+   "vorlage_de": "{kunde} ist wiedergekommen, nach {tage_seit_letztem} Tagen.",
+   "vorlage_en": "{kunde} came back after {tage_seit_letztem} days.",
+   "hall_of_fame_kandidat": true,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_ausbau",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "ausbau_abgeschlossen"
+   },
+   "vorlage_de": "Ausbaustufe {stufe} fertig: {sichtbare_veraenderung}.",
+   "vorlage_en": "Expansion stage {stufe} done: {sichtbare_veraenderung}.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_quartal",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "quartal_abgeschlossen"
+   },
+   "vorlage_de": "Quartal {quartal}/{jahr} abgeschlossen: {umsatzrendite_prozent} Prozent Umsatzrendite.",
+   "vorlage_en": "Quarter {quartal}/{jahr} closed: {umsatzrendite_prozent} percent return on sales.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_kapitel",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "kapitel_abgeschlossen"
+   },
+   "vorlage_de": "Kapitel {kapitel} abgeschlossen, nach {dauer_tage} Tagen.",
+   "vorlage_en": "Chapter {kapitel} completed after {dauer_tage} days.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_szenario",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "szenario_beendet"
+   },
+   "vorlage_de": "Szenario {szenario} beendet: {bewertung}.",
+   "vorlage_en": "Scenario {szenario} finished: {bewertung}.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_herausforderung",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "herausforderung_bestanden"
+   },
+   "vorlage_de": "Probe bestanden: {herausforderung}, in {dauer_tage} Spieltagen.",
+   "vorlage_en": "Challenge passed: {herausforderung}, in {dauer_tage} game days.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_jahresrueckblick",
+   "buch": "chronik_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "jahresrueckblick_erstellt"
+   },
+   "vorlage_de": "Rückblick auf das Jahr {jahr}: {bestleistungen} Bestmarken, {chronikeintraege} Einträge.",
+   "vorlage_en": "Looking back on year {jahr}: {bestleistungen} personal bests, {chronikeintraege} entries.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_erster_kredit",
+   "buch": "lebenshistorie",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "kredit_gewaehrt",
+    "anzahl": 1
+   },
+   "vorlage_de": "Der erste Kredit: {betrag_eur} € zu {zinssatz_prozent} Prozent.",
+   "vorlage_en": "The first loan: €{betrag_eur} at {zinssatz_prozent} percent.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_erste_reklamation",
+   "buch": "lebenshistorie",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "reklamation_eingegangen",
+    "anzahl": 1
+   },
+   "vorlage_de": "Die erste Reklamation, {tage_nach_verkauf} Tage nach dem Verkauf. Grund: {grund}.",
+   "vorlage_en": "The first complaint, {tage_nach_verkauf} days after the sale. Reason: {grund}.",
+   "hall_of_fame_kandidat": false,
+   "negativ": true,
+   "steam_erfolg": false,
+   "gegeneintrag": "chr_reklamation_geloest"
+  },
+  {
+   "id": "chr_reklamation_geloest",
+   "buch": "lebenshistorie",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "reklamation_zufrieden_geloest"
+   },
+   "vorlage_de": "Reklamation gelöst: {loesung}.",
+   "vorlage_en": "Complaint resolved: {loesung}.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_beinahe_insolvenz",
+   "buch": "lebenshistorie",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "liquiditaetswarnung",
+    "anzahl": 1
+   },
+   "vorlage_de": "Zum ersten Mal knapp: noch {tage_bis_zahlungsunfaehigkeit} Tage Geld.",
+   "vorlage_en": "Tight for the first time: money for {tage_bis_zahlungsunfaehigkeit} more days.",
+   "hall_of_fame_kandidat": false,
+   "negativ": true,
+   "steam_erfolg": false,
+   "gegeneintrag": "chr_krise_ueberwunden"
+  },
+  {
+   "id": "chr_krise_ueberwunden",
+   "buch": "lebenshistorie",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "liquiditaetskrise_ueberwunden"
+   },
+   "vorlage_de": "Die Krise überstanden, nach {dauer_tage} Tagen. Geholfen hat: {massnahmen}.",
+   "vorlage_en": "Weathered the crisis after {dauer_tage} days. What helped: {massnahmen}.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_kuendigung",
+   "buch": "lebenshistorie",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "mitarbeiter_gekuendigt",
+    "anzahl": 1
+   },
+   "vorlage_de": "{mitarbeiter} geht. Grund: {grund}.",
+   "vorlage_en": "{mitarbeiter} is leaving. Reason: {grund}.",
+   "hall_of_fame_kandidat": false,
+   "negativ": true,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_beziehung",
+   "buch": "lebenshistorie",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "beziehungsstufe_erreicht"
+   },
+   "vorlage_de": "Mit {person} näher gekommen: {nachweis}.",
+   "vorlage_en": "Grown closer to {person}: {nachweis}.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_umzug",
+   "buch": "lebenshistorie",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "wohnung_gewechselt"
+   },
+   "vorlage_de": "Umgezogen nach {nach_ort}.",
+   "vorlage_en": "Moved to {nach_ort}.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  },
+  {
+   "id": "chr_projektwagen",
+   "buch": "lebenshistorie",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "projektwagen_fertiggestellt"
+   },
+   "vorlage_de": "Der Projektwagen läuft – nach {abende} Abenden.",
+   "vorlage_en": "The project car runs – after {abende} evenings.",
+   "hall_of_fame_kandidat": false,
+   "negativ": false,
+   "steam_erfolg": false
+  }
+ ],
+ "hall_of_fame": {
+  "plaetze": 30,
+  "plaetze_herkunft": "SCHAETZUNG: so viele, dass eine Wand im Buero voll wird (R9 M51), so wenige, dass Auswahl noetig ist.",
+  "vorschlaege_je_spieltag_hoechstens": 1,
+  "automatisch_aufgenommen": false,
+  "ablehnen_folgenlos": true,
+  "eintrag_verfaellt": false,
+  "eintrag_zeigt": [
+   "fahrzeug",
+   "kunde",
+   "tag",
+   "warum",
+   "rohertrag_eur",
+   "deckungsbeitrag_eur",
+   "foto"
+  ],
+  "eintrag_zeigt_hinweis": "Rohertrag UND Deckungsbeitrag desselben Geschaefts (V8: zwei Ebenen getrennt sichtbar).",
+  "kriterien": [
+   {
+    "id": "hof_kriterium_fundstueck",
+    "name_de": "Ein Fundstück",
+    "name_en": "A find",
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "fundstueck_gefunden"
+    }
+   },
+   {
+    "id": "hof_kriterium_wiedersehen",
+    "name_de": "Er kam zurück",
+    "name_en": "It came back",
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "kunde_wiedergekommen",
+     "filter": {
+      "mit_termin": true
+     }
+    }
+   },
+   {
+    "id": "hof_kriterium_betrug_vorher",
+    "name_de": "Vor dem Kauf durchschaut",
+    "name_en": "Seen through before buying",
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "tachomanipulation_nachgewiesen",
+     "filter": {
+      "vor_kauf": true
+     }
+    }
+   },
+   {
+    "id": "hof_kriterium_gerettet",
+    "name_de": "Vor der Presse bewahrt",
+    "name_en": "Saved from the crusher",
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "fahrzeug_vor_verwertung_bewahrt"
+    }
+   },
+   {
+    "id": "hof_kriterium_historienfall",
+    "name_de": "Die Akte geschlossen",
+    "name_en": "Case closed",
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "historienfall_geloest"
+    }
+   },
+   {
+    "id": "hof_kriterium_rekord",
+    "name_de": "Ein Rekordgeschäft",
+    "name_en": "A record deal",
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "bestleistung_aufgestellt",
+     "filter": {
+      "kennzahl": "hoechster_einzelrohertrag"
+     }
+    }
+   },
+   {
+    "id": "hof_kriterium_offen",
+    "name_de": "Mit offenen Karten",
+    "name_en": "All cards on the table",
+    "bedingung": {
+     "form": "und",
+     "bedingungen": [
+      {
+       "form": "ereignis",
+       "ereignis": "offenlegung_vollstaendig"
+      },
+      {
+       "form": "ereignis",
+       "ereignis": "kunde_empfohlen"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "sammlung_kapital": {
+  "baut_auf": "K3 §5.3 und §5.4",
+  "groessen": {
+   "sockelsatz_eur_markttag": {
+    "wert": 9,
+    "herkunft": "K3 §5.4 (Platzhalter: Zinsen, Flaeche, Pflege ohne Wertverlust)"
+   },
+   "verkaufsstellplatz_eur_markttag": {
+    "wert": 25,
+    "herkunft": "V8 Musterrechnung, R1 §3.3"
+   },
+   "markttage_je_spielmonat": {
+    "wert": 196,
+    "herkunft": "Kanon: 28 Spieltage mal Marktzeit-Faktor 7"
+   },
+   "deckungsbeitrag_je_fahrzeug_v8_eur": {
+    "wert": 320,
+    "herkunft": "V8 Musterrechnung (Deckungsbeitrag je Fahrzeug)"
+   },
+   "gewinn_je_fahrzeug_v8_eur": {
+    "wert": 180,
+    "herkunft": "V8 Musterrechnung (1,0 Prozent vom Umsatz)"
+   },
+   "deckungsbeitrag_grundgeruest_eur": {
+    "wert": 671,
+    "herkunft": "K3 §5.4 nach godot/skripte/kalkulation.gd"
+   }
+  },
+  "rechnung": {
+   "sockel_kosten_je_spielmonat_eur": 1764,
+   "verkaeufe_deckungsbeitrag_v8": 5.5,
+   "verkaeufe_deckungsbeitrag_grundgeruest": 2.6,
+   "verkaeufe_gewinn_v8": 9.8,
+   "stellplatz_kosten_je_spielmonat_eur": 4900
+  },
+  "regeln": [
+   "Vor dem Ausstellen zeigt das Spiel die Kosten je Spielmonat in Euro und in Verkaeufen Deckungsbeitrag (V8-Ebene 2).",
+   "Ausstellen bringt keinen Ertrag: keine Eintrittsgelder, keine Zinsen, keine Miete.",
+   "Kein Fahrzeug gewinnt garantiert an Wert; Klassiker und Youngtimer koennen fallen (R1 §1.4: Vitara -21,3 Prozent in einem Jahr, Youngtimer bis -52 Prozent in fuenf Jahren; F9).",
+   "Freigeben ist jederzeit moeglich; das Albumfeld behaelt seine erreichte Stufe (K3 §5.3).",
+   "Die Zahl der Sockel ist die harte Grenze; mehr Sockel kosten Ausbau (K10).",
+   "Das Album zaehlt Handeln, nicht Besitzen: Stufe 2 'gehandelt' ist der Normalfall, nur Stufe 4 bindet Kapital."
+  ],
+  "ertrag_eur_markttag": 0,
+  "wertsteigerung_garantiert": false,
+  "befund": "Mit V8-Zahlen kostet ein Schaustueck 5,5 Verkaeufe Deckungsbeitrag je Spielmonat statt 2,6 nach dem Grundgeruest (K3 §5.4). Das ist spuerbar teurer als in K3 angenommen. Kalibrierung offen (K1/K10), siehe Kapitel K8 §6.3."
+ },
+ "erreichbarkeit": {
+  "_hinweis": "Obergrenzen je Spieltag (PLATZHALTER) fuer die Pruefung 'jede Herausforderung und jedes Szenario ist erreichbar'. 'obergrenze' ist das, was ein Spieler mit vollem Hof an einem Spieltag hoechstens schaffen kann; 'typisch' der Mittelwert einer normalen Sitzung. Herkunft: SCHAETZUNG aus K10 (Kapazitaet), K2 (Gespraechsdauer), K9 (Besichtigungsdauer) und dem Kalender des Kanons.",
+  "raten_je_spieltag": {
+   "fahrzeug_verkauft": {
+    "obergrenze": 4,
+    "typisch": 1.0
+   },
+   "fahrzeug_gekauft": {
+    "obergrenze": 4,
+    "typisch": 1.0
+   },
+   "wertschaetzung_aufgeloest": {
+    "obergrenze": 6,
+    "typisch": 1.5
+   },
+   "zahlungsbereitschaft_aufgeloest": {
+    "obergrenze": 6,
+    "typisch": 1.5
+   },
+   "werkstattauftrag_abgeschlossen": {
+    "obergrenze": 8,
+    "typisch": 2.0
+   },
+   "historienfall_geloest": {
+    "obergrenze": 0.5,
+    "typisch": 0.05
+   },
+   "kunde_wiedergekommen": {
+    "obergrenze": 3,
+    "typisch": 0.3
+   },
+   "einwand_behandelt": {
+    "obergrenze": 10,
+    "typisch": 3.0
+   },
+   "diagnose_bestaetigt": {
+    "obergrenze": 6,
+    "typisch": 1.0
+   },
+   "auktionslimit_gesetzt": {
+    "obergrenze": 6,
+    "typisch": 0.5
+   },
+   "aufgabe_delegiert": {
+    "obergrenze": 2,
+    "typisch": 0.1
+   },
+   "fertigkeit_gewachsen": {
+    "obergrenze": 1,
+    "typisch": 0.05
+   },
+   "monat_abgeschlossen": {
+    "obergrenze": 0.036,
+    "typisch": 0.036
+   },
+   "tag_abgeschlossen": {
+    "obergrenze": 1,
+    "typisch": 1
+   },
+   "reklamation_eingegangen": {
+    "obergrenze": 4,
+    "typisch": 0.1
+   },
+   "historie_geschlossen": {
+    "obergrenze": 4,
+    "typisch": 0.3
+   },
+   "offenlegung_vollstaendig": {
+    "obergrenze": 4,
+    "typisch": 1.0
+   },
+   "hu_ergebnis": {
+    "obergrenze": 4,
+    "typisch": 0.5
+   },
+   "flottenvertrag_geschlossen": {
+    "obergrenze": 1,
+    "typisch": 0.02
+   },
+   "kundenauftrag_werkstatt_angenommen": {
+    "obergrenze": 6,
+    "typisch": 1.0
+   },
+   "wettbewerber_war_schneller": {
+    "obergrenze": 4,
+    "typisch": 0.3
+   }
+  },
+  "haertegrad_sperren": {
+   "jahr_eins": [
+    "kredit_gewaehrt",
+    "kreditlinie_bewegt",
+    "mitarbeiter_eingestellt"
+   ]
+  },
+  "zeit_bereich": "zeit",
+  "_zeit_bereich_hinweis": "Ereignisse aus dem Kanon-Bereich 'zeit' zaehlen nie als Leistung: eine Bedingung braucht mindestens ein positives Blatt ausserhalb dieses Bereichs."
+ },
+ "verbotene_bedingungen": {
+  "_hinweis": "Kein Ziel, keine Herausforderung, kein Szenario und kein Chronikeintrag darf an Anwesenheit, Spielzeit oder Bedienung haengen. Das ist die Datenform des Verbots von Tageslogin-Belohnungen und Spielzeit-Erfolgen.",
+  "ereignisse": [
+   "spiel_geladen",
+   "spielstand_gespeichert",
+   "wiedereinstiegskarte_gezeigt",
+   "tagesabschluss_gelesen",
+   "bildschirm_gewechselt",
+   "einstellung_geaendert",
+   "telemetrie_einwilligung",
+   "spieltempo_geaendert",
+   "zeit_pausiert",
+   "hilfetext_geoeffnet",
+   "tag_begonnen",
+   "phase_gewechselt",
+   "marktzeit_fortgeschritten"
+  ],
+  "statistiken": [
+   "spieltage",
+   "markttage",
+   "wiedereinstiege",
+   "tagesabschluesse_gelesen",
+   "bildschirmwechsel",
+   "hilfetexte_geoeffnet",
+   "abkuerzungen_genutzt"
+  ]
+ },
+ "verbotene_woerter": [
+  "lootbox",
+  "beutekiste",
+  "glücksrad",
+  "gluecksrad",
+  "jackpot",
+  "anmeldebonus",
+  "login-bonus",
+  "tagesbonus",
+  "energie",
+  "countdown",
+  "nur heute",
+  "letzte chance",
+  "jetzt kaufen",
+  "premium",
+  "echtgeld",
+  "truhe",
+  "gratis",
+  "spin",
+  "streak"
+ ],
+ "erlaubte_belohnungen": [
+  "chronikeintrag",
+  "titel",
+  "dekoration"
+ ],
+ "erlaubte_dienste": [
+  "keiner",
+  "steamworks_ohne_zusatzkosten"
+ ],
+ "herausforderungen": [
+  {
+   "id": "hf_offene_karten",
+   "name_de": "Ein Quartal mit offenen Karten",
+   "name_en": "A quarter with all cards on the table",
+   "beschreibung_de": "Zwölf Verkäufe in 84 Spieltagen, kein einziger Mangel verschwiegen, keine Täuschung.",
+   "beschreibung_en": "Twelve sales in 84 game days, not a single defect concealed, no deception.",
+   "art": "eigene_regel",
+   "bedingung": {
+    "form": "zeitfenster",
+    "tage": 84,
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "fahrzeug_verkauft",
+     "anzahl": 12
+    }
+   },
+   "statistik_ab_annahme": false,
+   "abbruch_folgenlos": true,
+   "wiederholbar": true,
+   "belohnung": {
+    "art": "titel",
+    "titel_de": "Händler mit offenen Karten",
+    "titel_en": "Dealer with nothing to hide",
+    "keine_spielstaerke": true
+   },
+   "beispielweg": "Normaler Handel mit Offenlegung; 12 Verkaeufe in 84 Tagen sind 0,14 je Tag, typisch ist 1.",
+   "regelbruch": {
+    "bedingung": {
+     "form": "oder",
+     "bedingungen": [
+      {
+       "form": "ereignis",
+       "ereignis": "mangel_verschwiegen"
+      },
+      {
+       "form": "ereignis",
+       "ereignis": "eigene_taeuschung_begangen"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "hf_ohne_spickzettel",
+   "name_de": "Ohne Spickzettel",
+   "name_en": "No crib sheet",
+   "beschreibung_de": "Zehn Wertschätzungen ohne Marktwertanzeige, im Mittel höchstens 8 Prozent daneben.",
+   "beschreibung_en": "Ten appraisals without the market value display, on average no more than 8 percent off.",
+   "art": "meisterpruefung",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "wertschaetzung_aufgeloest",
+      "anzahl": 10
+     },
+     {
+      "form": "statistik",
+      "statistik": "mittlere_schaetzabweichung",
+      "max": 8
+     }
+    ]
+   },
+   "statistik_ab_annahme": true,
+   "abbruch_folgenlos": true,
+   "wiederholbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "beispielweg": "Entspricht Meisterschaftsstufe 3 im Einkauf (K3 §6.3), aber ohne Hilfen.",
+   "hilfen_aus": [
+    "marktwertanzeige",
+    "preisvorschlag"
+   ]
+  },
+  {
+   "id": "hf_eigene_kraft",
+   "name_de": "Ein Jahr aus eigener Kraft",
+   "name_en": "A year on your own",
+   "beschreibung_de": "Zwölf Monatsabschlüsse ohne Kredit und ohne Kreditlinie, davon sechs mit Gewinn in Folge.",
+   "beschreibung_en": "Twelve monthly closings without a loan or credit line, six of them profitable in a row.",
+   "art": "eigene_regel",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "zeitfenster",
+      "tage": 336,
+      "bedingung": {
+       "form": "ereignis",
+       "ereignis": "monat_abgeschlossen",
+       "anzahl": 12
+      }
+     },
+     {
+      "form": "statistik",
+      "statistik": "serie_monate_mit_gewinn",
+      "min": 6
+     }
+    ]
+   },
+   "statistik_ab_annahme": true,
+   "abbruch_folgenlos": true,
+   "wiederholbar": true,
+   "belohnung": {
+    "art": "titel",
+    "titel_de": "Schuldenfrei",
+    "titel_en": "Debt-free",
+    "keine_spielstaerke": true
+   },
+   "beispielweg": "Ab Rang kleinhaendler mit kleinem Bestand moeglich; V8-Rendite von rund 1 Prozent reicht fuer Gewinn.",
+   "regelbruch": {
+    "bedingung": {
+     "form": "oder",
+     "bedingungen": [
+      {
+       "form": "ereignis",
+       "ereignis": "kredit_gewaehrt"
+      },
+      {
+       "form": "ereignis",
+       "ereignis": "kreditlinie_bewegt"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "hf_kein_auto_wird_alt",
+   "name_de": "Kein Auto wird alt",
+   "name_en": "No car grows old",
+   "beschreibung_de": "Acht Verkäufe in 56 Spieltagen bei höchstens 35 Standtagen im Mittel – ohne an den Großhandel abzugeben.",
+   "beschreibung_en": "Eight sales in 56 game days at no more than 35 days on the lot on average – without dumping to the trade.",
+   "art": "eigene_regel",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "zeitfenster",
+      "tage": 56,
+      "bedingung": {
+       "form": "ereignis",
+       "ereignis": "fahrzeug_verkauft",
+       "anzahl": 8
+      }
+     },
+     {
+      "form": "statistik",
+      "statistik": "mittlere_standtage",
+      "max": 35
+     }
+    ]
+   },
+   "statistik_ab_annahme": true,
+   "abbruch_folgenlos": true,
+   "wiederholbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "beispielweg": "V8 Regel 1: Standzeit ist der wichtigste Hebel. Ehrlich auszeichnen, schnell aufbereiten.",
+   "regelbruch": {
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "grosshandel_abgegeben"
+    }
+   }
+  },
+  {
+   "id": "hf_fuenfzehn_sauber",
+   "name_de": "Fünfzehn ohne Nacharbeit",
+   "name_en": "Fifteen without rework",
+   "beschreibung_de": "Fünfzehn Werkstattaufträge in Folge ohne Nacharbeit – und keine einzige Notlösung.",
+   "beschreibung_en": "Fifteen workshop jobs in a row without rework – and not a single makeshift fix.",
+   "art": "eigene_regel",
+   "bedingung": {
+    "form": "statistik",
+    "statistik": "serie_auftraege_ohne_nacharbeit",
+    "min": 15
+   },
+   "statistik_ab_annahme": true,
+   "abbruch_folgenlos": true,
+   "wiederholbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "beispielweg": "Neuteil oder Nachbauteil statt Notloesung (K10 §3.3).",
+   "regelbruch": {
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "notloesung_eingebaut"
+    }
+   }
+  },
+  {
+   "id": "hf_spurenleser",
+   "name_de": "Drei Akten in vier Monaten",
+   "name_en": "Three files in four months",
+   "beschreibung_de": "Drei Historienfälle in 112 Spieltagen lösen.",
+   "beschreibung_en": "Solve three vehicle-history cases in 112 game days.",
+   "art": "meisterpruefung",
+   "bedingung": {
+    "form": "zeitfenster",
+    "tage": 112,
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "historienfall_geloest",
+     "anzahl": 3
+    }
+   },
+   "statistik_ab_annahme": false,
+   "abbruch_folgenlos": true,
+   "wiederholbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "beispielweg": "Historienfaelle kommen aus Auftraegen (K4) und Einkaeufen mit Luecken (K9 §8)."
+  },
+  {
+   "id": "hf_die_kommen_wieder",
+   "name_de": "Die kommen wieder",
+   "name_en": "They come back",
+   "beschreibung_de": "Sechs Kunden kommen in 84 Spieltagen wieder – und keine schriftliche Zusage wird gebrochen.",
+   "beschreibung_en": "Six customers return within 84 game days – and no written promise is broken.",
+   "art": "eigene_regel",
+   "bedingung": {
+    "form": "zeitfenster",
+    "tage": 84,
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "kunde_wiedergekommen",
+     "anzahl": 6
+    }
+   },
+   "statistik_ab_annahme": false,
+   "abbruch_folgenlos": true,
+   "wiederholbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "beispielweg": "Kundenkartei pflegen, Zusagen nur geben, wenn sie haltbar sind (K2 §9).",
+   "regelbruch": {
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "zusage_nicht_eingehalten"
+    }
+   }
+  },
+  {
+   "id": "hf_gedanken_lesen",
+   "name_de": "Gedanken lesen",
+   "name_en": "Mind reading",
+   "beschreibung_de": "Sechs Schätzungen der Zahlungsbereitschaft in Folge mit weniger als fünf Prozent Abweichung.",
+   "beschreibung_en": "Six willingness-to-pay estimates in a row within five percent.",
+   "art": "meisterpruefung",
+   "bedingung": {
+    "form": "statistik",
+    "statistik": "serie_zb_schaetzungen_unter_fuenf_prozent",
+    "min": 6
+   },
+   "statistik_ab_annahme": true,
+   "abbruch_folgenlos": true,
+   "wiederholbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "beispielweg": "Bedarf vor dem Preis ermitteln (K2 §3.1)."
+  },
+  {
+   "id": "hf_limit_ist_limit",
+   "name_de": "Limit ist Limit",
+   "name_en": "A limit is a limit",
+   "beschreibung_de": "Acht Auktionen in Folge, in denen kein Gebot über dem selbst gesetzten Limit lag.",
+   "beschreibung_en": "Eight auctions in a row in which no bid went above your own limit.",
+   "art": "eigene_regel",
+   "bedingung": {
+    "form": "statistik",
+    "statistik": "serie_auktionen_im_limit",
+    "min": 8
+   },
+   "statistik_ab_annahme": true,
+   "abbruch_folgenlos": true,
+   "wiederholbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "beispielweg": "Limit aus der Einkaufsgrenze ableiten (K9 §10.3)."
+  },
+  {
+   "id": "hf_mit_belegen",
+   "name_de": "Mit Belegen statt mit Geld",
+   "name_en": "Evidence, not discounts",
+   "beschreibung_de": "Zehn Einwände in 28 Spieltagen mit einem Beleg entkräften.",
+   "beschreibung_en": "Answer ten objections with evidence within 28 game days.",
+   "art": "meisterpruefung",
+   "bedingung": {
+    "form": "zeitfenster",
+    "tage": 28,
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "einwand_behandelt",
+     "anzahl": 10,
+     "filter": {
+      "beleg_vorhanden": true
+     }
+    }
+   },
+   "statistik_ab_annahme": false,
+   "abbruch_folgenlos": true,
+   "wiederholbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "beispielweg": "Gutachten, Historie und Vergleichspreise bereitlegen (V9, K2 §3.4)."
+  },
+  {
+   "id": "hf_gesagt_bestaetigt",
+   "name_de": "Gesagt – bestätigt",
+   "name_en": "Called it",
+   "beschreibung_de": "Acht Diagnosen in 56 Spieltagen, die die Werkstatt bestätigt.",
+   "beschreibung_en": "Eight diagnoses within 56 game days that the workshop confirms.",
+   "art": "meisterpruefung",
+   "bedingung": {
+    "form": "zeitfenster",
+    "tage": 56,
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "diagnose_bestaetigt",
+     "anzahl": 8
+    }
+   },
+   "statistik_ab_annahme": false,
+   "abbruch_folgenlos": true,
+   "wiederholbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "beispielweg": "Sichtpruefung genau lesen, Vorhersage vor dem Werkstattauftrag abgeben (K9 §5)."
+  },
+  {
+   "id": "hf_zeigen_dann_abgeben",
+   "name_de": "Erst zeigen, dann abgeben",
+   "name_en": "Show first, then hand over",
+   "beschreibung_de": "Drei Aufgaben dauerhaft an Mitarbeiter übergeben, die dabei zweimal gewachsen sind.",
+   "beschreibung_en": "Hand three tasks over permanently to staff who grew twice along the way.",
+   "art": "eigene_regel",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "aufgabe_delegiert",
+      "anzahl": 3,
+      "filter": {
+       "dauerhaft": true
+      }
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "fertigkeit_gewachsen",
+      "anzahl": 2
+     }
+    ]
+   },
+   "statistik_ab_annahme": false,
+   "abbruch_folgenlos": true,
+   "wiederholbar": true,
+   "belohnung": {
+    "art": "dekoration",
+    "dekoration_de": "Dienstplan mit drei Namen an der Werkstattwand",
+    "dekoration_en": "Duty roster with three names on the workshop wall",
+    "keine_spielstaerke": true
+   },
+   "beispielweg": "K10 §6: jede Aufgabe dreimal selbst vormachen."
+  }
+ ],
+ "szenarien": [
+  {
+   "id": "sz_neun_sorgenkinder",
+   "name_de": "Neun Sorgenkinder",
+   "name_en": "Nine problem children",
+   "beschreibung_de": "Ein Hof mit neun Problemautos, zwei Hebebühnen und Schulden. Jedes Auto hat einen benannten Mangel.",
+   "beschreibung_en": "A yard with nine problem cars, two lifts and debt. Every car has a named defect.",
+   "seed": 4711,
+   "haertegrad": "jahr_eins",
+   "ort": "hof_dornegg",
+   "startlage": {
+    "kasse_eur": 6000,
+    "schulden_eur": 4000,
+    "fahrzeuge": 9,
+    "stellplaetze": 10,
+    "hebebuehnen": 2,
+    "herkunft": "PLATZHALTER (Claude), an K10 Ausbaustufen und K1 Startkapital zu kalibrieren"
+   },
+   "neue_regel_de": "Kein Kredit, kein Personal: was nicht du selbst reparierst, geht an die Werkstatt gegenüber.",
+   "neue_regel_en": "No loan, no staff: whatever you don't fix yourself goes to the workshop across the road.",
+   "gesperrte_ereignisse": [],
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "fahrzeug_verkauft",
+      "anzahl": 9
+     },
+     {
+      "form": "statistik",
+      "statistik": "reklamationen",
+      "max": 1
+     }
+    ]
+   },
+   "dauer_spieltage": 84,
+   "bewertung": [
+    "umsatzrendite",
+    "mittlere_bewertung",
+    "ehrlichkeitsquote"
+   ],
+   "freischaltung": "sofort",
+   "eigener_spielstand": true,
+   "replay_pruefbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "empfohlen_nach": "nach Kapitel 2 der Kampagne (Werkstatt und Diagnose bekannt)"
+  },
+  {
+   "id": "sz_bargeld",
+   "name_de": "Bargeld lacht",
+   "name_en": "Cash only",
+   "beschreibung_de": "Keine Bank, keine Finanzierung: Kunden zahlen bar oder gar nicht.",
+   "beschreibung_en": "No bank, no finance: customers pay cash or not at all.",
+   "seed": 30117,
+   "haertegrad": "standard",
+   "ort": "hof_dornegg",
+   "startlage": {
+    "kasse_eur": 18000,
+    "schulden_eur": 0,
+    "fahrzeuge": 5,
+    "stellplaetze": 10,
+    "hebebuehnen": 1,
+    "herkunft": "PLATZHALTER (Claude), an K10 Ausbaustufen und K1 Startkapital zu kalibrieren"
+   },
+   "neue_regel_de": "Finanzierung, Leasing und Kreditlinie sind gesperrt.",
+   "neue_regel_en": "Finance, leasing and credit lines are locked.",
+   "gesperrte_ereignisse": [
+    "finanzierung_vermittelt",
+    "leasing_vermittelt",
+    "kredit_gewaehrt",
+    "kreditlinie_bewegt"
+   ],
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "fahrzeug_verkauft",
+      "anzahl": 10
+     },
+     {
+      "form": "statistik",
+      "statistik": "serie_tage_ohne_liquiditaetswarnung",
+      "min": 28
+     }
+    ]
+   },
+   "dauer_spieltage": 56,
+   "bewertung": [
+    "umsatzrendite",
+    "mittlere_bewertung",
+    "ehrlichkeitsquote"
+   ],
+   "freischaltung": "sofort",
+   "eigener_spielstand": true,
+   "replay_pruefbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "empfohlen_nach": "nach dem ersten Monatsabschluss"
+  },
+  {
+   "id": "sz_eigene_augen",
+   "name_de": "Eigene Augen",
+   "name_en": "Your own eyes",
+   "beschreibung_de": "Ein Markt voller Blender – und kein Gutachter weit und breit.",
+   "beschreibung_en": "A market full of lemons – and no surveyor anywhere.",
+   "seed": 52203,
+   "haertegrad": "standard",
+   "ort": "hof_dornegg",
+   "startlage": {
+    "kasse_eur": 22000,
+    "schulden_eur": 0,
+    "fahrzeuge": 2,
+    "stellplaetze": 10,
+    "hebebuehnen": 1,
+    "herkunft": "PLATZHALTER (Claude), an K10 Ausbaustufen und K1 Startkapital zu kalibrieren"
+   },
+   "neue_regel_de": "Kein Gutachten: jede Prüfung machst du selbst.",
+   "neue_regel_en": "No surveyor reports: you do every inspection yourself.",
+   "gesperrte_ereignisse": [
+    "gutachten_beauftragt",
+    "gutachten_erhalten"
+   ],
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "fahrzeug_gekauft",
+      "anzahl": 12
+     },
+     {
+      "form": "statistik",
+      "statistik": "serie_betrug_vor_kauf_erkannt",
+      "min": 12
+     }
+    ]
+   },
+   "dauer_spieltage": 56,
+   "bewertung": [
+    "umsatzrendite",
+    "mittlere_bewertung",
+    "ehrlichkeitsquote"
+   ],
+   "freischaltung": "sofort",
+   "eigener_spielstand": true,
+   "replay_pruefbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "empfohlen_nach": "ab Diagnosestufe 'Zuhoerer' (K3)"
+  },
+  {
+   "id": "sz_salzluft",
+   "name_de": "Salzluft",
+   "name_en": "Salt air",
+   "beschreibung_de": "Ein kleiner Hof am See. Rost an Unterboden und Bremsen ist hier die Regel.",
+   "beschreibung_en": "A small yard by the lake. Rust on underbody and brakes is the rule here.",
+   "seed": 60415,
+   "haertegrad": "standard",
+   "ort": "zweigbetrieb_seegrund",
+   "startlage": {
+    "kasse_eur": 15000,
+    "schulden_eur": 0,
+    "fahrzeuge": 4,
+    "stellplaetze": 8,
+    "hebebuehnen": 1,
+    "herkunft": "PLATZHALTER (Claude), an K10 Ausbaustufen und K1 Startkapital zu kalibrieren"
+   },
+   "neue_regel_de": "Jedes Fahrzeug hat einen verdeckten Korrosionszustand, der nur von unten sichtbar ist.",
+   "neue_regel_en": "Every vehicle has a hidden corrosion state that can only be seen from below.",
+   "gesperrte_ereignisse": [],
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "fahrzeug_verkauft",
+      "anzahl": 10
+     },
+     {
+      "form": "statistik",
+      "statistik": "reklamationen_technik",
+      "max": 1
+     }
+    ]
+   },
+   "dauer_spieltage": 84,
+   "bewertung": [
+    "umsatzrendite",
+    "mittlere_bewertung",
+    "ehrlichkeitsquote"
+   ],
+   "freischaltung": "sofort",
+   "eigener_spielstand": true,
+   "replay_pruefbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "empfohlen_nach": "nach dem ersten Werkstattmonat"
+  },
+  {
+   "id": "sz_kommission",
+   "name_de": "Der Nachlass",
+   "name_en": "The estate",
+   "beschreibung_de": "Zwölf Fahrzeuge aus einem Nachlass. Sie gehören dir nicht – du verkaufst sie für die Erben.",
+   "beschreibung_en": "Twelve cars from an estate. They are not yours – you sell them for the heirs.",
+   "seed": 77031,
+   "haertegrad": "standard",
+   "ort": "hof_dornegg",
+   "startlage": {
+    "kasse_eur": 8000,
+    "schulden_eur": 0,
+    "fahrzeuge": 12,
+    "stellplaetze": 14,
+    "hebebuehnen": 1,
+    "herkunft": "PLATZHALTER (Claude), an K10 Ausbaustufen und K1 Startkapital zu kalibrieren"
+   },
+   "neue_regel_de": "Kommission statt Einkauf: dein Ertrag ist eine feste Provision, und die Erben lesen jede Offenlegung.",
+   "neue_regel_en": "Consignment instead of buying: your income is a fixed commission, and the heirs read every disclosure.",
+   "gesperrte_ereignisse": [
+    "fahrzeug_gekauft",
+    "eigene_taeuschung_begangen"
+   ],
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "fahrzeug_verkauft",
+      "anzahl": 12
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "offenlegung_vollstaendig",
+      "anzahl": 12
+     }
+    ]
+   },
+   "dauer_spieltage": 56,
+   "bewertung": [
+    "umsatzrendite",
+    "mittlere_bewertung",
+    "ehrlichkeitsquote"
+   ],
+   "freischaltung": "sofort",
+   "eigener_spielstand": true,
+   "replay_pruefbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "empfohlen_nach": "jederzeit; gut als Lehrszenario fuer Offenlegung"
+  },
+  {
+   "id": "sz_flotte",
+   "name_de": "Zehn Transporter",
+   "name_en": "Ten vans",
+   "beschreibung_de": "Ein Flottenvertrag mit fester Frist: zehn Transporter, jeder mit frischer Hauptuntersuchung.",
+   "beschreibung_en": "A fleet contract with a fixed deadline: ten vans, each with a fresh inspection.",
+   "seed": 81960,
+   "haertegrad": "haendler",
+   "ort": "hof_dornegg",
+   "startlage": {
+    "kasse_eur": 30000,
+    "schulden_eur": 10000,
+    "fahrzeuge": 3,
+    "stellplaetze": 14,
+    "hebebuehnen": 2,
+    "herkunft": "PLATZHALTER (Claude), an K10 Ausbaustufen und K1 Startkapital zu kalibrieren"
+   },
+   "neue_regel_de": "Ein einziger Großkunde: der Vertrag zählt, nicht der Einzelpreis.",
+   "neue_regel_en": "One single large customer: the contract counts, not the individual price.",
+   "gesperrte_ereignisse": [],
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "flottenvertrag_geschlossen"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "hu_ergebnis",
+      "anzahl": 10,
+      "filter": {
+       "bestanden": true
+      }
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "fahrzeug_verkauft",
+      "anzahl": 10
+     }
+    ]
+   },
+   "dauer_spieltage": 28,
+   "bewertung": [
+    "umsatzrendite",
+    "mittlere_bewertung",
+    "ehrlichkeitsquote"
+   ],
+   "freischaltung": "sofort",
+   "eigener_spielstand": true,
+   "replay_pruefbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "empfohlen_nach": "ab Rang fachhaendler (Flottenkunden, K3 §9.1)"
+  },
+  {
+   "id": "sz_klassikerhalle",
+   "name_de": "Die Halle in Oberdorne",
+   "name_en": "The hall in Oberdorne",
+   "beschreibung_de": "Nur Fahrzeuge vor 2000. Jeder Wert hängt am Zustand und an den Papieren, nicht an der Liste.",
+   "beschreibung_en": "Only cars built before 2000. Every value depends on condition and paperwork, not the list price.",
+   "seed": 90873,
+   "haertegrad": "standard",
+   "ort": "zweigbetrieb_oberdorne",
+   "startlage": {
+    "kasse_eur": 40000,
+    "schulden_eur": 0,
+    "fahrzeuge": 3,
+    "stellplaetze": 6,
+    "hebebuehnen": 1,
+    "herkunft": "PLATZHALTER (Claude), an K10 Ausbaustufen und K1 Startkapital zu kalibrieren"
+   },
+   "neue_regel_de": "Kein Fahrzeug jünger als Baujahr 2000; Marktwerte schwanken mit der Historie, nicht mit dem Alter.",
+   "neue_regel_en": "No car newer than model year 2000; market values move with the history, not with age.",
+   "gesperrte_ereignisse": [],
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "historie_geschlossen",
+      "anzahl": 6
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "fahrzeug_verkauft",
+      "anzahl": 6
+     }
+    ]
+   },
+   "dauer_spieltage": 84,
+   "bewertung": [
+    "umsatzrendite",
+    "mittlere_bewertung",
+    "ehrlichkeitsquote"
+   ],
+   "freischaltung": "sofort",
+   "eigener_spielstand": true,
+   "replay_pruefbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "empfohlen_nach": "ab Historienstufe 'Sammler von Belegen' (K3)"
+  },
+  {
+   "id": "sz_gegenueber",
+   "name_de": "Die Filiale gegenüber",
+   "name_en": "The branch across the road",
+   "beschreibung_de": "Nordkranz bietet auf jedes Inserat mit. Wer schneller und besser beschreibt, gewinnt den Kunden.",
+   "beschreibung_en": "Nordkranz bids on every listing too. Whoever describes faster and better wins the customer.",
+   "seed": 13579,
+   "haertegrad": "haendler",
+   "ort": "hof_dornegg",
+   "startlage": {
+    "kasse_eur": 20000,
+    "schulden_eur": 5000,
+    "fahrzeuge": 6,
+    "stellplaetze": 12,
+    "hebebuehnen": 1,
+    "herkunft": "PLATZHALTER (Claude), an K10 Ausbaustufen und K1 Startkapital zu kalibrieren"
+   },
+   "neue_regel_de": "Jedes Inserat hat einen Mitbewerber mit eigenem Preis.",
+   "neue_regel_en": "Every listing has a competitor with its own price.",
+   "gesperrte_ereignisse": [],
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "fahrzeug_verkauft",
+      "anzahl": 12
+     },
+     {
+      "form": "statistik",
+      "statistik": "wettbewerber_schneller_anzahl",
+      "max": 4
+     }
+    ]
+   },
+   "dauer_spieltage": 56,
+   "bewertung": [
+    "umsatzrendite",
+    "mittlere_bewertung",
+    "ehrlichkeitsquote"
+   ],
+   "freischaltung": "sofort",
+   "eigener_spielstand": true,
+   "replay_pruefbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "empfohlen_nach": "nach Akt 4 der Kampagne (Nordkranz bekannt)"
+  },
+  {
+   "id": "sz_erst_schrauben",
+   "name_de": "Erst schrauben, dann handeln",
+   "name_en": "Wrench first, deal later",
+   "beschreibung_de": "Nur drei Stellplätze, aber vier Hebebühnen: Fremdaufträge tragen den Hof.",
+   "beschreibung_en": "Only three parking spots but four lifts: outside jobs carry the yard.",
+   "seed": 24680,
+   "haertegrad": "standard",
+   "ort": "zweigbetrieb_grauthal",
+   "startlage": {
+    "kasse_eur": 12000,
+    "schulden_eur": 0,
+    "fahrzeuge": 1,
+    "stellplaetze": 3,
+    "hebebuehnen": 4,
+    "herkunft": "PLATZHALTER (Claude), an K10 Ausbaustufen und K1 Startkapital zu kalibrieren"
+   },
+   "neue_regel_de": "Verkaufsfläche ist knapp; die Werkstatt muss den Betrieb tragen.",
+   "neue_regel_en": "Sales space is scarce; the workshop has to carry the business.",
+   "gesperrte_ereignisse": [],
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "kundenauftrag_werkstatt_angenommen",
+      "anzahl": 15
+     },
+     {
+      "form": "statistik",
+      "statistik": "werkstatterloes_fremde_fahrzeuge",
+      "min": 20000
+     }
+    ]
+   },
+   "dauer_spieltage": 56,
+   "bewertung": [
+    "umsatzrendite",
+    "mittlere_bewertung",
+    "ehrlichkeitsquote"
+   ],
+   "freischaltung": "sofort",
+   "eigener_spielstand": true,
+   "replay_pruefbar": true,
+   "belohnung": {
+    "art": "chronikeintrag",
+    "keine_spielstaerke": true
+   },
+   "empfohlen_nach": "nach dem ersten Mechaniker (K10 §6 Stufe 3)"
+  }
+ ],
+ "spaetspiel": [
+  {
+   "id": "spaet_30",
+   "ab_stunden": 30,
+   "lage": "Kampagne meist durch, Betrieb laeuft, Rang 4 bis 5.",
+   "frage": "Was ist noch eine Entscheidung, nicht nur Wiederholung?",
+   "aus_k3_k10": "K3 §11.1 (Quartalsziele, Zweigbetrieb, teure Albumachsen, Meisterschaft 3 und 4), K10 §13",
+   "inhalte": [
+    "mech_vorjahr",
+    "mech_herausforderungen",
+    "hf_ohne_spickzettel",
+    "hf_kein_auto_wird_alt",
+    "mech_album_kapital",
+    "mech_mitarbeiterbogen",
+    "mech_zweigbetrieb"
+   ]
+  },
+  {
+   "id": "spaet_60",
+   "ab_stunden": 60,
+   "lage": "Zweites Geschaeftsjahr, Rang 5 bis 6, mehrere Hoefe moeglich.",
+   "frage": "Wie gut, nicht wie gross?",
+   "aus_k3_k10": "K3 §11.2 (Wochenlage, Szenarien, eigene Regeln, zweites Geschaeftsjahr)",
+   "inhalte": [
+    "mech_szenarien",
+    "sz_neun_sorgenkinder",
+    "sz_bargeld",
+    "sz_eigene_augen",
+    "sz_gegenueber",
+    "mech_wochenlage",
+    "hf_eigene_kraft",
+    "hf_offene_karten",
+    "mech_hall_of_fame"
+   ]
+  },
+  {
+   "id": "spaet_100",
+   "ab_stunden": 100,
+   "lage": "Rang 7 moeglich, Album weitgehend voll; laut K10 §13 traegt Vergroesserung ab Rang 6 nichts mehr.",
+   "frage": "Was bleibt, wenn alles erreicht ist?",
+   "aus_k3_k10": "K3 §11.3 (alles_abgehakt, institution, nie_erwischt, Sandkasten)",
+   "inhalte": [
+    "mech_sandkasten",
+    "sz_klassikerhalle",
+    "sz_erst_schrauben",
+    "sz_salzluft",
+    "mech_seed_teilen",
+    "mech_haertegrade",
+    "mech_chronik"
+   ]
+  }
+ ],
+ "wiederspielwert": {
+  "startherkuenfte": [
+   "aus_der_werkstatt",
+   "aus_dem_verkauf",
+   "von_woanders"
+  ],
+  "startherkunft_quelle": "daten/privatleben.json (K5), Merkmal 'herkunft': aendert Worte und Einfuehrung, nie Zahlen.",
+  "startregionen": [
+   {
+    "id": "start_walbek",
+    "startregion": "walbek",
+    "ort": "hof_dornegg",
+    "name_de": "Walbek – der Hof Dornegg",
+    "name_en": "Walbek – the Dornegg yard",
+    "kampagne": true,
+    "eigenart": "Kanon-Start der Kampagne: Erbe, Altlasten, Nordkranz gegenueber."
+   },
+   {
+    "id": "start_seegrund",
+    "startregion": "seegrund",
+    "ort": "zweigbetrieb_seegrund",
+    "name_de": "Seegrund – am See",
+    "name_en": "Seegrund – by the lake",
+    "kampagne": false,
+    "eigenart": "Freies Spiel: Cabrios und Kombis, Salzluft (Rost), wohlhabendere Kundschaft."
+   },
+   {
+    "id": "start_grauthal",
+    "startregion": "grauthal_mitte",
+    "ort": "zweigbetrieb_grauthal",
+    "name_de": "Grauthal-Mitte – in der Stadt",
+    "name_en": "Grauthal-Mitte – in town",
+    "kampagne": false,
+    "eigenart": "Freies Spiel: wenig Flaeche, viele Kleinwagen, Umweltzone als Marktursache."
+   },
+   {
+    "id": "start_oberdorne",
+    "startregion": "oberdorne",
+    "ort": "zweigbetrieb_oberdorne",
+    "name_de": "Oberdorne – auf dem Land",
+    "name_en": "Oberdorne – in the country",
+    "kampagne": false,
+    "eigenart": "Freies Spiel: Allrad, Transporter, Klassikerkreis, weite Wege zur Auktion."
+   }
+  ],
+  "haertegrade": [
+   "ruhig",
+   "standard",
+   "haendler",
+   "jahr_eins"
+  ],
+  "seed_frei_waehlbar": true,
+  "seed_anzeige": "Kurzer Code ('Lage 4711'), teilbar als Text, ohne Konto und ohne Server.",
+  "privatleben_modi": "voll, leicht, aus (K5, F12)",
+  "regel": "Kampagne immer in Walbek (Kanon). Freies Spiel in jeder der vier Regionen, mit jedem Haertegrad und jedem Startwert. Album, Nachschlagewerk und Chronik gehoeren zum Spielstand; Steam-Erfolge gelten spielstanduebergreifend."
+ },
+ "mod_ausblick": [
+  {
+   "id": "mod_offene_daten",
+   "name_de": "Daten als offene Dateien",
+   "name_en": "Data as open files",
+   "mechanik_r9": "M60",
+   "status": "ausblick",
+   "dienst": "keiner",
+   "voraussetzung": "Datenformate aus 04a stabil, Pruefskripte als Mod-Pruefer mitgeliefert.",
+   "risiko": "Mod-Fahrzeuge brechen die Wirtschaft (V8-Spanne); Mods werden markiert und von Ranglisten ausgeschlossen.",
+   "ranglisten_ausschluss": true
+  },
+  {
+   "id": "mod_szenario_editor",
+   "name_de": "Szenario-Editor",
+   "name_en": "Scenario editor",
+   "mechanik_r9": "M62",
+   "status": "ausblick",
+   "dienst": "keiner",
+   "voraussetzung": "Szenarien dieser Datei laufen stabil; Editor schreibt dasselbe Format und ruft validate_sog.py auf.",
+   "risiko": "Teuer (Aufwand L); nur sinnvoll, wenn die mitgelieferten Szenarien gespielt werden.",
+   "ranglisten_ausschluss": true
+  },
+  {
+   "id": "mod_workshop",
+   "name_de": "Workshop-Anbindung",
+   "name_en": "Workshop support",
+   "mechanik_r9": "M61",
+   "status": "ausblick",
+   "dienst": "steamworks_ohne_zusatzkosten",
+   "voraussetzung": "Offene Daten und Editor zuerst; Betreuung der Inhalte muss leistbar sein.",
+   "risiko": "Rechtsfragen bei nachgebauten echten Marken (V4, KONZEPT §13); Missbrauch bei Logos.",
+   "ranglisten_ausschluss": true
+  },
+  {
+   "id": "mod_eigene_herausforderung",
+   "name_de": "Eigene Herausforderungen teilen",
+   "name_en": "Share your own challenges",
+   "mechanik_r9": "M58",
+   "status": "ausblick",
+   "dienst": "keiner",
+   "voraussetzung": "Herausforderungen sind Daten mit trigger_schema; ein Text-Code genuegt zum Teilen.",
+   "risiko": "Unerreichbare Proben; deshalb laeuft dieselbe Erreichbarkeitspruefung wie fuer den Katalog.",
+   "ranglisten_ausschluss": true
+  }
+ ],
+ "nicht_gebaut": [
+  {
+   "id": "nie_tageslogin_verfall",
+   "name_de": "Tageslogin-Belohnung mit Verfall",
+   "name_en": "Daily login reward with decay",
+   "erkannt_durch": [
+    "pr_echtzeit",
+    "pr_verlust_beim_aufhoeren"
+   ],
+   "begruendung": "Belohnt Anwesenheit statt Entscheidung und bestraft den einen verpassten Tag; 'Playing by appointment' ist ein belegtes dunkles Muster. Skeptische Spieler sehen es als Muster, das ihnen nicht nuetzt.",
+   "quelle": "R8 §G.4 (Q32, Q34, Q35), R5 §5.2, §9.4 Nr. 3",
+   "pflicht": true
+  },
+  {
+   "id": "nie_streak_strafe",
+   "name_de": "Serien mit Strafe",
+   "name_en": "Streaks with penalties",
+   "erkannt_durch": [
+    "pr_verlust_beim_aufhoeren",
+    "pr_echtzeit"
+   ],
+   "begruendung": "Rueckschlaege wirken 2- bis 3-mal staerker als Fortschritt; eine Serie, deren Abbruch etwas wegnimmt, ist eine Drohung. Unsere Serien (K3 §7.3) zaehlen Spielvorgaenge, nie Kalendertage, und ein Abbruch loescht nie die Bestlaenge.",
+   "quelle": "R8 §D.2, §G.4 (Path of Exile, Q35); K3 §7.3",
+   "pflicht": true
+  },
+  {
+   "id": "nie_fomo_ereignis",
+   "name_de": "Zeitlich begrenzte Ereignisse (FOMO)",
+   "name_en": "Limited-time events (FOMO)",
+   "erkannt_durch": [
+    "pr_echtzeit",
+    "pr_verlust_beim_aufhoeren"
+   ],
+   "begruendung": "Verpassensangst erzeugt Dringlichkeit, staerker bei sozial aengstlichen Menschen, und wirkt auch, wenn man den Trick kennt. Jahreszeiten gibt es nur im Spielkalender, wiederkehrend und nie verpassbar.",
+   "quelle": "R8 §G.4 (Q35), R9 M63/M64 (Deep Rock Galactic gegen Forza Horizon 5), R5 §9.4 Nr. 6",
+   "pflicht": true
+  },
+  {
+   "id": "nie_zufallsbelohnung",
+   "name_de": "Zufallsbelohnungen mit Glücksspielcharakter",
+   "name_en": "Gambling-style random rewards",
+   "erkannt_durch": [
+    "pr_zufall_in_belohnung",
+    "pr_echtgeld"
+   ],
+   "begruendung": "Zufallsbelohnungen sind in Spielstudien kaum besser als feste; der Verzicht kostet nach Datenlage wenig. Zufall nur in Angebot und Lage, nie in der Belohnung fuer eine Leistung. Auch keine Gluecksspiel-Formsprache (Walzen, Raeder, Spannungspause beim Aufdecken).",
+   "quelle": "R8 §A Nr. 12 (Q48), R10 Regel 24, R5 §9.4 Nr. 1 und 8",
+   "pflicht": true
+  },
+  {
+   "id": "nie_energie_warten",
+   "name_de": "Energie- und Wartesysteme",
+   "name_en": "Energy and wait timers",
+   "erkannt_durch": [
+    "pr_warten_ohne_entscheidung",
+    "pr_echtzeit",
+    "pr_echtgeld"
+   ],
+   "begruendung": "Echtzeit-Warten und Energie-Riegel sind 'Komm spaeter wieder'-Mechanik und die Vorstufe von Pay-to-skip. Werkstattzeiten und Bauzeiten laufen in Spielzeit und sind parallel zum Handel.",
+   "quelle": "R5 §5.2, §9.4 Nr. 4; R10 Regel 20",
+   "pflicht": true
+  },
+  {
+   "id": "nie_offline",
+   "name_de": "Offline-Fortschritt und Offline-Verfall",
+   "name_en": "Offline progress and offline decay",
+   "erkannt_durch": [
+    "pr_verlust_beim_aufhoeren",
+    "pr_echtzeit"
+   ],
+   "begruendung": "Beides bindet an die echte Uhr: das eine lockt zurueck, das andere bestraft die Pause.",
+   "quelle": "R5 §9.4 Nr. 5, KONZEPT §6.7",
+   "pflicht": false
+  },
+  {
+   "id": "nie_echtgeld",
+   "name_de": "Echtgeld im Spiel",
+   "name_en": "Real money in the game",
+   "erkannt_durch": [
+    "pr_echtgeld"
+   ],
+   "begruendung": "Einmalkauf, keine Mikrotransaktionen, kein Pay-to-win, kein Pay-to-skip, keine Waehrungspakete (F15).",
+   "quelle": "R5 §9.4 Nr. 1 und 2, Leitplanke",
+   "pflicht": false
+  },
+  {
+   "id": "nie_rueckkehrbonus",
+   "name_de": "Rückkehrbonus nach Pause",
+   "name_en": "Come-back bonus after a break",
+   "erkannt_durch": [
+    "pr_echtzeit"
+   ],
+   "begruendung": "Ein Geschenk fuer die Rueckkehr nach Echtzeitpause ist dieselbe Mechanik wie der Tageslogin mit umgekehrtem Vorzeichen.",
+   "quelle": "R8 §G.6 Nr. 1, R10 §I.3",
+   "pflicht": false
+  },
+  {
+   "id": "nie_benachrichtigung",
+   "name_de": "Benachrichtigungen außerhalb des Spiels",
+   "name_en": "Notifications outside the game",
+   "erkannt_durch": [
+    "pr_echtzeit"
+   ],
+   "begruendung": "Keine Steam-Mitteilungen, E-Mails oder Desktop-Hinweise, die zum Spielen auffordern ('Dein Kunde wartet!').",
+   "quelle": "R5 §5.2 (kuenstliche Dringlichkeit)",
+   "pflicht": false
+  },
+  {
+   "id": "nie_spielzeit_erfolg",
+   "name_de": "Erfolge für Spielzeit oder Anmeldetage",
+   "name_en": "Achievements for playtime or login days",
+   "erkannt_durch": [
+    "pr_menge_statt_koennen",
+    "pr_echtzeit"
+   ],
+   "begruendung": "Dunkles Muster; das Triggerschema und die Liste 'verbotene_bedingungen' dieser Datei verhindern es technisch.",
+   "quelle": "R8 §G.6 Nr. 6, K3 L3",
+   "pflicht": false
+  },
+  {
+   "id": "nie_globale_rangliste",
+   "name_de": "Rangliste im Spielfluss",
+   "name_en": "Leaderboard in the main flow",
+   "erkannt_durch": [
+    "pr_sozialdruck"
+   ],
+   "begruendung": "Sozialvergleich demotiviert auch bei erreichbarem Ziel; nur die freiwillige Wochenlage, als Perzentil.",
+   "quelle": "R8 §I, R9 §5.1",
+   "pflicht": false
+  },
+  {
+   "id": "nie_vollstaendigkeitsprozent",
+   "name_de": "Globale Vollständigkeitsprozentzahl",
+   "name_en": "Global completion percentage",
+   "erkannt_durch": [
+    "pr_menge_statt_koennen"
+   ],
+   "begruendung": "Kippt das Spielgefuehl ins Pflichtgefuehl.",
+   "quelle": "R3 §4.5, K3 L13",
+   "pflicht": false
+  },
+  {
+   "id": "nie_prestige",
+   "name_de": "Prestige mit Übertrag und Neustartzwang",
+   "name_en": "Prestige resets",
+   "erkannt_durch": [
+    "pr_verlust_beim_aufhoeren",
+    "pr_menge_statt_koennen"
+   ],
+   "begruendung": "Entwertet den ersten Durchgang; Prestige-Kette beim Genre-Nachbarn 0,9 / 0,3 / 0,1 Prozent.",
+   "quelle": "R9 §1.5, §5.1; K3 L6",
+   "pflicht": false
+  },
+  {
+   "id": "nie_zielgenerator",
+   "name_de": "Sich selbst nachfüllendes Zielrad",
+   "name_en": "Self-refilling goal wheel",
+   "erkannt_durch": [
+    "pr_menge_statt_koennen"
+   ],
+   "begruendung": "Ein Generator erzeugt das Hamsterrad; Kataloge sind endlich und handgeschrieben.",
+   "quelle": "R8 §N.2 V8, R9 M31",
+   "pflicht": false
+  },
+  {
+   "id": "nie_passive_geldquelle",
+   "name_de": "Ertrag ohne Aufsicht",
+   "name_en": "Income without supervision",
+   "erkannt_durch": [
+    "pr_spielstaerke"
+   ],
+   "begruendung": "Leitplanke 'keine unendliche passive Geldquelle': Hofleitung kostendeckend, Sammlung ohne Ertrag.",
+   "quelle": "Leitplanke, K10, diese Datei sammlung_kapital",
+   "pflicht": false
+  },
+  {
+   "id": "nie_anwerben",
+   "name_de": "Fortschritt durch Anwerben",
+   "name_en": "Progress by recruiting friends",
+   "erkannt_durch": [
+    "pr_sozialdruck"
+   ],
+   "begruendung": "Soziales Zwangsmuster; auch im spaeteren Mehrspieler ausgeschlossen (F8).",
+   "quelle": "R5 §9.4 Nr. 11",
+   "pflicht": false
+  }
+ ]
+}

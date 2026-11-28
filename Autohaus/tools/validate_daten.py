@@ -100,6 +100,8 @@ LANDKARTE = (
      "zweck": "Tagesablauf, Zielstapel, Haltekurven, Pruefliste erste Stunde"},
     {"datei": "funktionen.json", "pflicht": False, "kapitel": "K7",
      "zweck": "Liste der Spielfunktionen mit Meilenstein und Abhaengigkeiten"},
+    {"datei": "sog.json", "pflicht": False, "kapitel": "K8",
+     "zweck": "Sog und Meisterschaft: Antriebe, Mechanismen mit Ethik, Chronik, Herausforderungen, Szenarien"},
 )
 
 
