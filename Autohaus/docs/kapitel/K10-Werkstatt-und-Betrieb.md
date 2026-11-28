@@ -710,7 +710,7 @@ Abgerechnet wird je **Marktmonat** = 28 Markttage = 4 Spieltage (K1 `zeit`). Ein
 
 | Ausbaustand | Pl | Büh | MA | Betrieb | Löhne | Entnahme | **Fixkosten** | Werkstatt | **Rest** | nötig (DB 671) | nötig (DB 4 %) | **möglich** | trägt sich |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 hinterhof | 7 | 1 | 0 | 860 | 0 | 1.000 | **1.860 €** | 1.400 € | 460 € | 0,7 | 1,6 | 3,8 | ja |
+| 1 hinterhof | 7 | 1 | 0 | 860 | 0 | 1.300 | **2.160 €** | 1.400 € | 760 € | 1,1 | 2,6 | 3,8 | ja |
 | 2 kleinhaendler | 14 | 1 | 1 | 1.850 | 3.782 | 2.200 | **7.832 €** | 7.000 € | 832 € | 1,2 | 2,2 | 7,3 | ja |
 | 3 fachhaendler | 24 | 2 | 3 | 3.950 | 11.102 | 2.800 | **17.852 €** | 14.000 € | 3.852 € | 5,7 | 6,8 | 13,0 | ja |
 | 4 vertragspartner | 36 | 3 | 4 | 6.110 | 14.884 | 3.400 | **24.394 €** | 21.000 € | 3.394 € | 5,1 | 4,4 | 18,5 | ja |
@@ -724,8 +724,8 @@ Abgerechnet wird je **Marktmonat** = 28 Markttage = 4 Spieltage (K1 `zeit`). Ein
 > **Stand nach der Stufen-Neuauslegung (2026-11-28):** Die Tabelle oben ist neu gerechnet (`validate_betrieb.py --deckung`); Abschnitt 9.2 beschreibt noch den ursprünglichen Stand. Geändert in K1 und hier in den Ausbauständen:
 > - **Je Hebebühne ein Mechaniker.** Eine leere Bühne kostet Platz und bringt nichts; der Befund „Drittens" unten (zweite Bühne ohne zweiten Mechaniker) ist damit in die Referenzbesetzung übernommen.
 > - **Kein Pflicht-Verkäufer** in den Referenzstufen. Der Verkäufer wirkt jetzt im Modell (+25 Prozent Verkaufswahrscheinlichkeit, Provision je Verkauf), trägt sich mit V8-Margen aber erst bei mehr Menge; im Spiel bleibt er eine Einstellungsoption.
-> - **Werkstatt 250 Euro** je besetzter Bühne und Markttag (Begründung berichtigt, siehe oben), **Inhaberentnahme** 1.000 Euro auf dem Hinterhof, danach steigend um 600 Euro je Stufe, **Betriebskosten** von Haus mit Namen und Institution wachsen ungefähr wie die Stellplätze, und Zweigbetriebe tragen Betriebskosten nach ihrer Regionsgröße.
-> - **Ergebnis:** Alle Ausbaustände tragen sich, und der Gewinn steigt mit jeder Stufe: Tagesgewinn laut K1 `fortschritt_referenz` 308 € → 656 € → 986 € → 1.264 € → 2.185 € → 2.953 € → 4.157 € (Hinterhof bis Institution). Vorher verdiente der Kleinhändler mehr als der Fachhändler.
+> - **Werkstatt 250 Euro** je besetzter Bühne und Markttag (Begründung berichtigt, siehe oben), **Inhaberentnahme** 1.300 Euro auf dem Hinterhof, danach steigend um 600 Euro je Stufe, **Betriebskosten** von Haus mit Namen und Institution wachsen ungefähr wie die Stellplätze, und Zweigbetriebe tragen Betriebskosten nach ihrer Regionsgröße.
+> - **Ergebnis:** Alle Ausbaustände tragen sich, und der Gewinn steigt mit jeder Stufe: Tagesgewinn laut K1 `fortschritt_referenz` 260 € → 656 € → 986 € → 1.264 € → 2.185 € → 2.953 € → 4.157 € (Hinterhof bis Institution). Vorher verdiente der Kleinhändler mehr als der Fachhändler.
 
 ### 9.2 Was die Tabelle lehrt
 

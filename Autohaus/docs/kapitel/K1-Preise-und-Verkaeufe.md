@@ -1597,20 +1597,20 @@ Jede geänderte Zahl trägt ihre Begründung und den alten Wert in `preismodell.
 | 4 | **Zweigbetriebe zahlten volle Betriebskosten.** Der Hof in Oberdorne trug Gebäude, Werbung und Versicherung eines Haupthauses und ging als einziger Standort pleite. | Betriebskosten skalieren mit der Regionsgröße wie Stellplätze und Personal |
 | 5 | **Leere Hebebühnen** in fünf von sieben Referenzstufen. | Je Hebebühne ein Mechaniker |
 | 6 | **Pflicht-Verkäufer**, der sich mit V8-Margen nicht trägt. | Nicht mehr in der Referenzbesetzung, im Spiel weiter einstellbar |
-| 7 | **Inhaberentnahme fiel** vom Kleinhändler (3.000 €) zum Fachhändler (2.800 €). | Hinterhof 1.000 €, danach steigend um 600 € je Stufe (2.200 bis 5.200 €) |
+| 7 | **Inhaberentnahme fiel** vom Kleinhändler (3.000 €) zum Fachhändler (2.800 €). | Hinterhof 1.300 €, danach steigend um 600 € je Stufe (2.200 bis 5.200 €) |
 | 9 | **Kein Notverkauf.** In der Geldklemme hielt der Händler an unverkauften Autos fest, bis er zahlungsunfähig war. | Bei leerem Konto und ausgeschöpfter Kreditlinie geht das am längsten stehende Auto an den Großhandel (`finanzierung.notverkauf_an_grosshandel`) |
-| 10 | **Der erste Hof war nicht überlebensfähig.** 18.000 € Startkapital reichen nicht für sieben Plätze; mit 1.600 € Entnahme ging der Hinterhof in zwei von sechs Startvarianten im ersten Jahr pleite. | Entnahme auf dem Hinterhof 1.000 € (der Erbe wohnt über der Werkstatt, Weltbibel); alle acht geprüften Varianten überleben |
+| 10 | **Der erste Hof war nicht überlebensfähig.** 18.000 € Startkapital reichen nicht für sieben Plätze; mit 1.600 € Entnahme ging der Hinterhof in zwei von sechs Startvarianten im ersten Jahr pleite. | Entnahme auf dem Hinterhof 1.300 €, genau Lebenshaltung plus Nebenkosten der Hofwohnung aus K5 (der Erbe wohnt über der Werkstatt, Weltbibel); dazu entfällt die Liquiditätsreserve bei leerem Hof. Alle 16 geprüften Startvarianten überleben |
 | 8 | **Betriebskosten** von Haus mit Namen und Institution wuchsen um je rund 33 Prozent, die Stellplätze um 10. | Wachsen jetzt ungefähr wie die Stellplätze (Schätzung) |
 
 Dadurch kann der Werkstattbeitrag wieder auf **250 €** je besetzter Bühne und Markttag (mit berichtigter Begründung: Lohn nicht abgezogen, dafür rund 140 € Werkstatt-Gemeinkosten), und der Zielrohertrag auf **150 € + 1 Prozent** – praktisch die V8-Musterrechnung (rund 330 € bei 18.000 €).
 
 ### 23.2 Ergebnis (echter Lauf, `preissim.py --pruefe`, 4 Seeds, 3 Spieljahre)
 
-**0 Fehler**, 76.713 Geschäfte. Tagesgewinn je Stufe (`fortschritt_referenz`, neu geschrieben):
+**0 Fehler**, 76.718 Geschäfte; alle 16 Prüfer ohne Fehler, Testsammlung 1.332 Tests OK. Tagesgewinn je Stufe (`fortschritt_referenz`, neu geschrieben):
 
 | Hinterhof | Kleinhändler | Fachhändler | Vertragspartner | Spezialist | Haus mit Namen | Institution |
 |---|---|---|---|---|---|---|
-| 308 € | 656 € | 986 € | 1.264 € | 2.185 € | 2.953 € | 4.157 € |
+| 260 € | 656 € | 986 € | 1.264 € | 2.185 € | 2.953 € | 4.157 € |
 
 Jede Stufe verdient mehr als die davor, keine geht pleite (Test `test_jede_stufe_verdient_mehr_als_die_davor`).
 
@@ -1633,4 +1633,4 @@ Spanne im V8-Referenzband (15.000 bis 25.000 €): **17,4 Prozent** (Staffel 10 
 * **Wirkung von Vertrauen und Verkäufer** (6 Prozent Deckel, +25 Prozent je Verkäufer) ist Schätzung; die Richtung ist belegt (R2 Abschnitt 14), die Höhe nicht.
 * **V8-1** (Spanne über 25.000 €) bleibt offen.
 * **Vertrauen und Marktdurchschnitt.** Die Standzeit-Eichung aus R1 (56 Tage) gilt für den Markt ohne Vertrauenswirkung; ein vollständig offenlegender Händler verkauft schneller. Ein Versuch, nur Vertrauen über der Offenlegung zählen zu lassen, ließ die Stufenleiter einbrechen (Spezialist mit Verlust) und wurde zurückgenommen. Die Eichungstests rechnen ausdrücklich ohne Vertrauenswirkung, ein eigener Test prüft, dass Offenlegung schneller verkauft.
-* **Folgen in anderen Kapiteln, schon nachgezogen:** K10 Ausbaustände, laufende Kosten und Deckungstabelle (alle Stände tragen sich); K4 Questdeckel (alle Belohnungen passen unverändert); K2 Kennzahlen im Text.
+* **Folgen in anderen Kapiteln, schon nachgezogen:** K10 Ausbaustände, laufende Kosten und Deckungstabelle (alle Stände tragen sich); K4 Questdeckel (alle Belohnungen passen unverändert; der Test rechnet die Deckel jetzt aus K1 nach); K5 Hofwohnung 250 statt 380 € laufende Kosten; K2 Kennzahlen im Text.
