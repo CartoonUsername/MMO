@@ -706,8 +706,10 @@
     "_quellen": {
       "standtagsschwellen_markttage": "belegt nur fuer 90 Tage als Risikomarke (R1 Q13); 30 und 60 stammen aus einem US-Ratgeber (R1 Abschnitt 3.2) und sind als Erinnerung uebernommen",
       "risikobestand_ab_markttage": "belegt: Risikobestand ueber 90 Tage, von 38 auf 18 Prozent gesunken (R1 Q13)",
-      "reputationsfaktor_grenzen": "frei: Deckel, damit Reputation den Markt nicht ersetzt"
-    }
+      "reputationsfaktor_grenzen": "frei: Deckel, damit Reputation den Markt nicht ersetzt",
+      "vertrauen_hebt_inseratsniveau": "Stufen-Neuauslegung 2026-11-28, VORSCHLAG (Claude): Belegtes Vertrauen (offene Historie, Gutachten, frische HU, Garantie; Werte und Deckel aus zahlungsbereitschaft.vertrauensbonus) hebt das Inseratsniveau, an dem die Preisabweichung gemessen wird. Ein gepruefter Wagen darf so viel teurer inseriert werden, ohne laenger zu stehen. Richtung belegt (R2 Abschnitt 14: Gutachten, frische HU und Garantie als Verkaufsargumente), Hoehe Schaetzung. Vorher wirkte Vertrauen nur auf die Zahlungsbereitschaft; die Strategie Qualitaetsfokus ging daran viermal von vier pleite."
+    },
+    "vertrauen_hebt_inseratsniveau": true
   },
   "nachlass": {
     "_quelle": "R1 Abschnitt 3.6: 2 bis 6 Prozent als Normalfall, 8 bis 10 Prozent als Ausnahme (Schaetzung aus Rohertrag und Rendite); die Behauptung 'bis 30 Prozent' ist mit der Branchenrendite unvereinbar und verworfen",
@@ -1053,8 +1055,8 @@
   },
   "einkauf": {
     "_quelle": "R1 Abschnitt 3.1, 3.4, 3.7 und R2 Abschnitt 9, 11: Haendlermarge 10 bis 20 Prozent (C), Inzahlungnahme bei 3.000-EUR-Fahrzeugen oft nur rund 50 Prozent, Top-down-Kalkulation als Branchenlogik; ein methodisch dokumentierter Durchschnittsabschlag fehlt",
-    "zielrohertrag_grundbetrag_eur": 200,
-    "zielrohertrag_anteil_vom_marktwert": 0.015,
+    "zielrohertrag_grundbetrag_eur": 150,
+    "zielrohertrag_anteil_vom_marktwert": 0.01,
     "zielrohertrag_grenzen_prozent": [
       0.01,
       0.06
@@ -1142,7 +1144,7 @@
       "institution": 46
     },
     "_quellen": {
-      "zielrohertrag": "V8-Kalibrierung 2026-11-28 (Inhaber-Vorgabe V8, docs/INHABER-VORGABEN.md): Der Zielrohertrag ist der Deckungsbeitrag, den der Haendler je Fahrzeug einplant. V8 rechnet 320 EUR bei 18.000 EUR, die einen Fixkostenanteil von 140 EUR und 180 EUR Gewinn decken. Beim Fachhaendler der Simulation liegt der Fixkostenanteil nach Werkstatt bei rund 300 EUR je Fahrzeug, also gilt 300 + 180 = rund 480 EUR; Gewaehlt 200 EUR + 1,5 Prozent (rund 470 EUR bei 18.000 EUR), abgestimmt mit dem Werkstattbeitrag von 350 EUR."
+      "zielrohertrag": "Stufen-Neuauslegung 2026-11-28, VORSCHLAG (Claude): 150 EUR + 1,0 Prozent vom Marktwert (rund 330 EUR bei 18.000 EUR, praktisch die V8-Musterrechnung mit 320 EUR). Vorher 300 EUR + 5,5 Prozent (rund 1.290 EUR), in der V8-Kalibrierung zwischenzeitlich 200 EUR + 1,5 Prozent und 175 EUR + 1,25 Prozent. Mit voll besetzten Werkstaetten und wirksamem Vertrauen im Verkauf traegt der Betrieb die Fixkosten auch mit dem V8-Wert."
     }
   },
   "grosshandel": {
@@ -1195,7 +1197,9 @@
       "buchhaltung": 3300,
       "auszubildender": 1150,
       "hofleitung": 3400,
-      "arbeitgeberaufschlag": 0.22
+      "arbeitgeberaufschlag": 0.22,
+      "verkaeufer_hebt_verkaufswahrscheinlichkeit": 0.25,
+      "verkaeufer_hebel_deckel": 0.5
     },
     "warnschwelle_personalkosten_anteil_rohertrag": 0.57,
     "betrieb_eur_je_marktmonat": {
@@ -1207,7 +1211,7 @@
         "vertragspartner": 3600,
         "spezialist": 5200,
         "haus_mit_namen": 7000,
-        "institution": 9500
+        "institution": 7700
       },
       "versicherung": {
         "hinterhof": 150,
@@ -1216,7 +1220,7 @@
         "vertragspartner": 640,
         "spezialist": 820,
         "haus_mit_namen": 1050,
-        "institution": 1350
+        "institution": 1150
       },
       "software_und_telefon": {
         "hinterhof": 110,
@@ -1225,7 +1229,7 @@
         "vertragspartner": 440,
         "spezialist": 560,
         "haus_mit_namen": 700,
-        "institution": 880
+        "institution": 770
       },
       "werbung": {
         "hinterhof": 90,
@@ -1234,7 +1238,7 @@
         "vertragspartner": 950,
         "spezialist": 1300,
         "haus_mit_namen": 1800,
-        "institution": 2400
+        "institution": 1980
       },
       "buchhaltung_extern": {
         "hinterhof": 160,
@@ -1243,19 +1247,26 @@
         "vertragspartner": 480,
         "spezialist": 560,
         "haus_mit_namen": 640,
-        "institution": 760
-      }
+        "institution": 700
+      },
+      "_institution": "Stufen-Neuauslegung 2026-11-28, VORSCHLAG (Claude): Betriebskosten der Institution von 14.890 auf 12.300 EUR je Marktmonat (rund 10 Prozent ueber Haus mit Namen statt 33 Prozent); sie wuchsen staerker als die Stellplaetze (+10 Prozent), und die Institution verdiente weniger als die Stufe davor. Weiterhin Schaetzung."
     },
     "inhaberentnahme_eur_je_marktmonat": {
       "_quelle": "Festlegung K1. Keine Quelle nennt die Privatentnahme eines selbststaendigen Haendlers; R2 Abschnitt 15 belegt nur Angestelltengehaelter (Verkaeufer rund 48.700 EUR, Kfz-Meister rund 42.700 EUR im Jahr). Ohne diesen Posten rechnet sich der Betrieb falsch: die Arbeit des Inhabers waere gratis, und der geerbte Hinterhof erzielte 9,4 Prozent Umsatzrendite - mehr als das Dreifache der Branchen-Zielgroesse. Die Entnahme steigt mit der Stufe, weil der Inhaber groesser wohnt und mehr abgibt; das ist die Verbindung zu K5 (Wohnung, Privatleben).",
       "hinterhof": 1600,
-      "kleinhaendler": 3000,
+      "kleinhaendler": 2200,
       "fachhaendler": 2800,
-      "vertragspartner": 3200,
-      "spezialist": 3600,
-      "haus_mit_namen": 4000,
-      "institution": 4400
-    }
+      "vertragspartner": 3400,
+      "spezialist": 4000,
+      "haus_mit_namen": 4600,
+      "institution": 5200,
+      "_stufen_neuauslegung": "Stufen-Neuauslegung 2026-11-28, VORSCHLAG (Claude): Entnahme steigt mit jeder Stufe um 600 EUR. Vorher entnahm der Inhaber des Kleinhaendlers (3.000 EUR) mehr als der des Fachhaendlers (2.800 EUR). Vorher: {\"hinterhof\": 1600, \"kleinhaendler\": 3000, \"fachhaendler\": 2800, \"vertragspartner\": 3200, \"spezialist\": 3600, \"haus_mit_namen\": 4000, \"institution\": 4400}"
+    },
+    "_quellen": {
+      "verkaeufer": "Stufen-Neuauslegung 2026-11-28, VORSCHLAG (Claude): Ein Verkaeufer hebt die Verkaufswahrscheinlichkeit um 25 Prozent (bis hoechstens 50 Prozent bei mehreren) und kostet je Verkauf die Provision verkaeufer_provision_anteil_rohertrag (10 Prozent, mindestens 100 EUR, plus Arbeitgeberaufschlag). Vorher war er reine Kosten ohne Wirkung, die Provision wurde nie gebucht. Hoehe der Wirkung Schaetzung. Mit V8-Margen traegt sich ein angestellter Verkaeufer erst bei mehr Menge; die Referenzstufen haben deshalb keinen, im Spiel bleibt er eine Einstellungsoption.",
+      "betrieb_skaliert_mit_regionsgroesse": "Stufen-Neuauslegung 2026-11-28, VORSCHLAG (Claude): Gebaeude, Versicherung, Software, Werbung und Buchhaltung eines Zweigbetriebs skalieren mit der Regionsgroesse wie Stellplaetze, Buehnen und Personal. Vorher zahlte der Hof in Oberdorne die vollen Kosten des Haupthauses und ging als einziger Standort pleite (exploitschutz.zweigbetrieb_nur_kostendeckend)."
+    },
+    "betrieb_skaliert_mit_regionsgroesse": true
   },
   "finanzierung": {
     "_quelle": "R2 Abschnitt 10 und 19: Finanzierung fast immer ueber Haendler- oder Herstellerbank, Provision belegt aber nicht beziffert; fehlende Liquiditaet ist der belegte Insolvenzgrund (Quelle 110, 111). Zinssaetze und Kreditlinien sind Schaetzung",
@@ -1285,7 +1296,7 @@
   },
   "servicegeschaeft": {
     "_quelle": "R1 Q42 (ZDK): das Servicegeschaeft traegt ueber 60 Prozent des Deckungsbeitrags III eines Autohauses. K1 rechnet damit, weil das Fahrzeuggeschaeft allein die belegte Zielrendite von 3 Prozent nicht erreichen kann (Begruendung in K1 Abschnitt 11)",
-    "deckungsbeitrag_je_hebebuehne_je_markttag_eur": 350,
+    "deckungsbeitrag_je_hebebuehne_je_markttag_eur": 250,
     "anteil_am_gesamtdeckungsbeitrag_ziel": 0.45,
     "anteil_am_gesamtdeckungsbeitrag_grenze": [
       0.25,
@@ -1293,14 +1304,14 @@
     ],
     "gehoert_zu_kapitel": "K6",
     "_quellen": {
-      "deckungsbeitrag_je_hebebuehne_je_markttag_eur": "V8-Kalibrierung 2026-11-28, VORSCHLAG (Claude), bewusst grosszuegig. Ein freier Betrieb verrechnet rund 95 EUR je Stunde (R2 Abschnitt 13, Quelle 79); sechs produktive Stunden ergeben rund 570 EUR Werkstattumsatz je Markttag. Der alte Wert 250 EUR zog davon den Mechanikerlohn ab, der aber schon in fixkosten.loehne_eur_je_marktmonat steht (Doppelzaehlung). Ohne Lohn bleibt nach rund 31 Prozent Teileeinsatz rund 390 EUR. BEKANNTE SCHWAECHE: Gemeinkosten der Werkstatt (Energie, Werkzeug, Wartung, Entsorgung, Annahme) stehen in keinem Posten; damit bringt ein Mechaniker rund 45 Prozent Marge auf seinen Umsatz, mehr als eine echte freie Werkstatt. Mit 250 EUR gehen aber Fachhaendler und Vertragspartner bei V8-Margen pleite, weil die Ausbaustufen (fortschritt_referenz, K10) auf die alten, zu hohen Fahrzeugmargen ausgelegt sind. Gewaehlt sind 350 EUR: rund 40 EUR je Tag Werkstatt-Gemeinkosten (Schaetzung) werden abgezogen; damit haelt der Werkstattanteil am Gesamtdeckungsbeitrag die belegte Obergrenze von 68 Prozent ein (mit 390 EUR waren es 69,4 Prozent). Der Wert bleibt vorlaeufig bei 350 EUR, bis die Stufen neu ausgelegt sind (offener Punkt V8-2 in K1 Abschnitt 22). Eigene Reparaturen kosten 55 EUR je Stunde, das entspricht dem entgangenen Fremdumsatz dieser Stunde (390 / 6 = 65 EUR).",
+      "deckungsbeitrag_je_hebebuehne_je_markttag_eur": "Stufen-Neuauslegung 2026-11-28, VORSCHLAG (Claude): wieder 250 EUR. Ein freier Betrieb verrechnet rund 95 EUR je Stunde (R2 Abschnitt 13, Quelle 79); sechs produktive Stunden ergeben rund 570 EUR Werkstattumsatz je Markttag. Abzuziehen sind rund 31 Prozent Teileeinsatz und rund 140 EUR Gemeinkosten der Werkstatt (Energie, Werkzeug, Wartung der Buehne, Entsorgung, Auftragsannahme), die in keinem Fixkostenposten stehen; der Mechanikerlohn steht in fixkosten.loehne_eur_je_marktmonat und wird hier NICHT abgezogen. Ein Mechaniker bringt damit 7.000 - 3.782 EUR Lohn = rund 3.200 EUR im Monat, rund 20 Prozent seines Umsatzes. Zwischenzeitlich galten 390 und 350 EUR; beide machten die Werkstatt zum Hauptgeschaeft und waren nur noetig, weil die Ausbaustufen leere Hebebuehnen hatten (jetzt: je Buehne ein Mechaniker).",
       "anteil_am_gesamtdeckungsbeitrag_ziel": "schaetzung: unter den belegten ueber 60 Prozent (R1 Q42), weil der Hof kleiner ist als ein Markenbetrieb",
       "deckungsbeitrag_ohne_werkstattpersonal_anteil": "schaetzung: Wer keinen Mechaniker hat, schraubt selbst und schafft neben Einkauf und Verkauf hoechstens rund eine produktive Stunde am Tag, also ein Fuenftel.",
       "anteil_am_gesamtdeckungsbeitrag_grenze": "belegt als Obergrenze: R1 Q42 (ZDK) nennt ueber 60 Prozent des Deckungsbeitrags III fuer ein Autohaus. Der geerbte Hinterhof liegt darunter, die oberste Stufe erreicht mit 62 Prozent genau den belegten Wert - und das nicht durch eine gesetzte Zahl, sondern weil vier besetzte Hebebuehnen mehr verdienen als 44 Stellplaetze.",
-      "deckungsbeitrag_anteil_am_werkstattumsatz": "V8-Kalibrierung 2026-11-28: 350 / 570 EUR. Daraus rechnet preissim.py den Werkstattumsatz, der in den Nenner der Umsatzrendite gehoert (die Branchenrendite bezieht sich auf den Gesamtumsatz)."
+      "deckungsbeitrag_anteil_am_werkstattumsatz": "Stufen-Neuauslegung 2026-11-28, VORSCHLAG (Claude): 250 / 570 EUR; daraus der Werkstattumsatz im Nenner der Umsatzrendite."
     },
     "deckungsbeitrag_ohne_werkstattpersonal_anteil": 0.2,
-    "deckungsbeitrag_anteil_am_werkstattumsatz": 0.614
+    "deckungsbeitrag_anteil_am_werkstattumsatz": 0.439
   },
   "kennzahlen": {
     "_quelle": "R1 Abschnitt 3.1 bis 3.3 und 5.3, R2 Abschnitt 16: Umsatzrendite real 1,1 Prozent und Branchenziel 3 Prozent; Rohertrag je Gebrauchtwagen unter 7 Prozent vom Verkaufspreis; Handelsspanne 5 bis 15 Prozent bzw. Rohmarge 10 bis 20 Prozent; Standzeit 55 bis 56 Inseratstage; Lagerumschlag Deutschland abgeleitet 3,7 bis 6,6, international 7 bis 12",
@@ -1488,6 +1499,7 @@
         "hebebuehnen": 2,
         "mitarbeiter": [
           "aufbereiter",
+          "mechaniker",
           "mechaniker"
         ],
         "preisband_marktwert_eur": [
@@ -1514,7 +1526,7 @@
           "aufbereiter",
           "mechaniker",
           "mechaniker",
-          "verkaeufer"
+          "mechaniker"
         ],
         "preisband_marktwert_eur": [
           5000,
@@ -1540,7 +1552,7 @@
           "aufbereiter",
           "mechaniker",
           "mechaniker",
-          "verkaeufer"
+          "mechaniker"
         ],
         "preisband_marktwert_eur": [
           6000,
@@ -1568,7 +1580,7 @@
           "mechaniker",
           "mechaniker",
           "mechaniker",
-          "verkaeufer"
+          "mechaniker"
         ],
         "preisband_marktwert_eur": [
           6000,
@@ -1598,7 +1610,7 @@
           "mechaniker",
           "mechaniker",
           "mechaniker",
-          "verkaeufer"
+          "mechaniker"
         ],
         "preisband_marktwert_eur": [
           6000,
@@ -1617,7 +1629,8 @@
           "seegrund"
         ]
       }
-    ]
+    ],
+    "_besetzung": "Stufen-Neuauslegung 2026-11-28, VORSCHLAG (Claude): Je Hebebuehne ein Mechaniker (ab der ersten Mechanikerstelle); eine leere Buehne kostet Platz und bringt nichts. Kein Pflicht-Verkaeufer in den Referenzstufen (siehe fixkosten._quellen.verkaeufer). Vorher: {\"hinterhof\": [], \"kleinhaendler\": [\"mechaniker\"], \"fachhaendler\": [\"aufbereiter\", \"mechaniker\"], \"vertragspartner\": [\"aufbereiter\", \"mechaniker\", \"mechaniker\", \"verkaeufer\"], \"spezialist\": [\"aufbereiter\", \"mechaniker\", \"mechaniker\", \"verkaeufer\"], \"haus_mit_namen\": [\"aufbereiter\", \"mechaniker\", \"mechaniker\", \"mechaniker\", \"verkaeufer\"], \"institution\": [\"aufbereiter\", \"mechaniker\", \"mechaniker\", \"mechaniker\", \"mechaniker\", \"verkaeufer\"]}"
   },
   "belohnungsdeckel": {
     "_quelle": "Kanon-Leitplanke 'Erfolge und Privatleben veraendern nie Geld, Preise, Marktwerte, Kundenverhalten oder Fertigkeiten'; die Quest-Anteile sind frei gewaehlt und beziehen sich auf den Wochengewinn aus fortschritt_referenz",

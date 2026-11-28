@@ -830,6 +830,12 @@ def verkaufswahrscheinlichkeit(fahrzeug: Fahrzeug, preis_eur: float, tag: Tag,
     cfg = modell["verkaufswahrscheinlichkeit"]
     bewertung = marktwert(fahrzeug, tag, markt, seed, modell, kanon)
     niveau = bewertung["inseratsniveau_eur"]
+    # Belegtes Vertrauen (offene Historie, Gutachten, frische HU, Garantie) laesst Kaeufer einen
+    # hoeheren Preis ohne laengere Standzeit akzeptieren - dieselben Bonusse und derselbe Deckel
+    # wie in zahlungsbereitschaft(). Vorher wirkten sie nur auf die Zahlungsbereitschaft, nicht
+    # auf die Verkaufsgeschwindigkeit; ein geprueftes Auto stand so lange wie ein ungeprueftes.
+    if cfg.get("vertrauen_hebt_inseratsniveau", False):
+        niveau *= 1.0 + vertrauensbonus(fahrzeug, modell)
     abweichung = (preis_eur - niveau) / niveau if niveau > 0 else 0.0
     p_basis = _p_ohne_abweichung(fahrzeug, preis_eur, tag, markt, seed, modell, kanon, reputation)
     p = p_basis * math.exp(-cfg["k"] * abweichung)
@@ -1092,6 +1098,27 @@ def max_einkaufspreis(fahrzeug: Fahrzeug, tag: Tag, zielrohertrag_prozent: float
     }
 
 
+def vertrauensbonus(fahrzeug: Fahrzeug, modell: dict | None = None) -> float:
+    """Belegtes Vertrauen als Anteil am Wert: offene Historie, Gutachten, frische HU, Garantie.
+
+    Gedeckelt (zahlungsbereitschaft.vertrauensbonus.deckel). Genutzt von der
+    Zahlungsbereitschaft und - seit der Stufen-Neuauslegung - vom Inseratsniveau, an dem die
+    Verkaufswahrscheinlichkeit die Preisabweichung misst.
+    """
+    modell = modell or lade_modell()
+    vb = modell["zahlungsbereitschaft"]["vertrauensbonus"]
+    vertrauen = 0.0
+    if fahrzeug.historie_offengelegt:
+        vertrauen += vb["vollstaendige_offenlegung"]
+    if fahrzeug.gutachten_vorhanden:
+        vertrauen += vb["gutachten_vorhanden"]
+    if fahrzeug.hu_gueltig and fahrzeug.hu_markttage_seit <= modell["historie"]["hu"]["frisch_bis_markttage"]:
+        vertrauen += vb["hu_frisch"]
+    if fahrzeug.garantie_enthalten:
+        vertrauen += vb["garantie_enthalten"]
+    return min(vb["deckel"], vertrauen)
+
+
 def zahlungsbereitschaft(kundentyp: str, fahrzeug: Fahrzeug, tag: Tag, budget_eur: float | None = None,
                          passung: float = 0.5, finanzierung: bool = False,
                          markt: Markt | None = None, seed: str = "autohaus",
@@ -1104,16 +1131,7 @@ def zahlungsbereitschaft(kundentyp: str, fahrzeug: Fahrzeug, tag: Tag, budget_eu
     aufschlag = cfg["aufschlag_kundentyp"].get(kundentyp, 0.0)
     passungsbonus = cfg["passungsbonus_deckel"] * max(0.0, min(1.0, passung))
     vb = cfg["vertrauensbonus"]
-    vertrauen = 0.0
-    if fahrzeug.historie_offengelegt:
-        vertrauen += vb["vollstaendige_offenlegung"]
-    if fahrzeug.gutachten_vorhanden:
-        vertrauen += vb["gutachten_vorhanden"]
-    if fahrzeug.hu_gueltig and fahrzeug.hu_markttage_seit <= modell["historie"]["hu"]["frisch_bis_markttage"]:
-        vertrauen += vb["hu_frisch"]
-    if fahrzeug.garantie_enthalten:
-        vertrauen += vb["garantie_enthalten"]
-    vertrauen = min(vb["deckel"], vertrauen)
+    vertrauen = vertrauensbonus(fahrzeug, modell)
     if fahrzeug.tacho_nachgewiesen or (fahrzeug.unfall != "keine" and not fahrzeug.unfall_offengelegt):
         vertrauen += vb["verschweigen_aufgedeckt"]
     if fahrzeug.gewaehrleistung_verkuerzt:
@@ -1373,6 +1391,10 @@ class Betrieb:
         voll = list(self.stufe["mitarbeiter"])
         anzahl = int(round(len(voll) * self.regionsgroesse))
         self.mitarbeiter = voll[:max(0, min(len(voll), anzahl))]
+        # Verkaeufer: bis zur Stufen-Neuauslegung (2026-11-28) reine Kosten ohne Wirkung - er
+        # verkaufte kein Auto schneller, und seine Provision wurde nie gebucht. Jetzt hebt er
+        # die Verkaufswahrscheinlichkeit und kostet je Verkauf Provision.
+        self.verkaeufer = sum(1 for r in self.mitarbeiter if r == "verkaeufer")
         self.eigenkapital = float(self.stufe["eigenkapital_start_eur"]) / self.standorte
         self.liquiditaet = self.eigenkapital
         self.kredit = 0.0
@@ -1396,6 +1418,7 @@ class Betrieb:
         self.zinsen_gesamt = 0.0
         self.ertragsteuer_gesamt = 0.0
         self.service_db_gesamt = 0.0
+        self.provision_gesamt = 0.0
         # Umsatz der Werkstatt mit fremden Kunden. Er gehoert in den Nenner der Umsatzrendite:
         # die belegte Branchenrendite von 1,0 bis 1,4 Prozent (V8, R1 Abschnitt 3.3) bezieht
         # sich auf den Gesamtumsatz, nicht auf den Fahrzeugumsatz allein. Ohne ihn erschien ein
@@ -1420,6 +1443,13 @@ class Betrieb:
         sid = self.stufe["id"]
         betrieb = sum(posten[sid] for name, posten in cfg["betrieb_eur_je_marktmonat"].items()
                       if not name.startswith("_"))
+        # Ein Zweigbetrieb in einer schwachen Region ist kleiner (Stellplaetze, Buehnen, Personal
+        # werden schon mit der Regionsgroesse skaliert) - dann auch Gebaeude, Versicherung,
+        # Werbung. Bis zur Stufen-Neuauslegung (2026-11-28) zahlte der Hof in Oberdorne die vollen
+        # Betriebskosten des Haupthauses und ging als einziger Standort pleite, obwohl K1 selbst
+        # verlangt: Zweigbetrieb nur kostendeckend (exploitschutz.zweigbetrieb_nur_kostendeckend).
+        if cfg.get("betrieb_skaliert_mit_regionsgroesse", False):
+            betrieb *= self.regionsgroesse
         loehne = 0.0
         lcfg = cfg["loehne_eur_je_marktmonat"]
         for rolle in self.mitarbeiter:
@@ -1604,6 +1634,11 @@ class Betrieb:
         nach.kanaele = list(self.strategie["kanaele"])
         nach.historie_offengelegt = self.strategie["offenlegen"]
         nach.beschreibung_vollstaendig = self.strategie["offenlegen"]
+        # Wer beim Einkauf ein Gutachten bezahlt, hat es beim Verkauf in der Hand. Bis zur
+        # Stufen-Neuauslegung (2026-11-28) fehlte diese Zeile: die Strategie Qualitaetsfokus
+        # zahlte 299 EUR je Fahrzeug und bekam den Vertrauensbonus nie.
+        nach.gutachten_vorhanden = (self.strategie["pruefstufe"] == "gutachten"
+                                    or fahrzeug.gutachten_vorhanden)
         nach.einkaufspreis_eur = preis
         nebenkosten = grenze["nebenkosten_eur"]
         if not fahrzeug.hu_gueltig:
@@ -1645,11 +1680,27 @@ class Betrieb:
     def _plane_verkauf(self, posten: Posten, tag: Tag) -> None:
         p = verkaufswahrscheinlichkeit(posten.fahrzeug, posten.inseratspreis_eur, tag, self.markt,
                                        self.seed, self.modell, self.kanon, self.reputation)["p"]
+        p *= self._verkaeuferfaktor()
         u = _gleichverteilt(self.seed, "verkauf", posten.gekauft_am, posten.senkungen,
                             int(posten.inseratspreis_eur))
         u = min(0.999999, max(1e-6, u))
         schritte = max(1, int(math.ceil(math.log(1.0 - u) / math.log(1.0 - min(0.5, p)))))
         posten.verkaufstag = tag.markttag + schritte
+
+    def _verkaeuferfaktor(self) -> float:
+        """Wie viel schneller verkauft wird, weil eigene Verkaeufer Anfragen und Gespraeche fuehren."""
+        cfg = self.modell["fixkosten"]["loehne_eur_je_marktmonat"]
+        hebel = cfg.get("verkaeufer_hebt_verkaufswahrscheinlichkeit", 0.0)
+        return 1.0 + min(cfg.get("verkaeufer_hebel_deckel", 0.0), hebel * self.verkaeufer)
+
+    def _provision(self, spanne_eur: float, umsatzsteuer_eur: float) -> float:
+        """Provision der Verkaeufer je Verkauf (fixkosten.loehne_eur_je_marktmonat)."""
+        if not self.verkaeufer:
+            return 0.0
+        cfg = self.modell["fixkosten"]["loehne_eur_je_marktmonat"]
+        return max(cfg["verkaeufer_provision_min_eur"],
+                   cfg["verkaeufer_provision_anteil_rohertrag"] * max(0.0, spanne_eur - umsatzsteuer_eur)) \
+            * (1.0 + cfg["arbeitgeberaufschlag"])
 
     def _senke_preis(self, posten: Posten, tag: Tag) -> None:
         posten.senkungen += 1
@@ -1674,13 +1725,15 @@ class Betrieb:
         gewaehr = 0.0 if grosshandel else gewaehrleistungsrisiko(
             posten.fahrzeug, vk, self.strategie["offenlegen"], self.modell)["ruecklage_eur"]
         spanne = vk - posten.einkauf_eur
+        provision = 0.0 if grosshandel else self._provision(spanne, steuer["umsatzsteuer_eur"])
         rohertrag = (spanne - steuer["umsatzsteuer_eur"] - posten.aufbereitung_eur
-                     - posten.reparatur_eur - posten.nebenkosten_eur - gewaehr)
+                     - posten.reparatur_eur - posten.nebenkosten_eur - gewaehr - provision)
         db = rohertrag - posten.standkosten_eur
         zusatz = 0.0
         if not grosshandel:
             zusatz = self._zusatzgeschaeft(posten, vk, tag)
-        self.liquiditaet += vk - steuer["umsatzsteuer_eur"] - gewaehr + zusatz
+        self.liquiditaet += vk - steuer["umsatzsteuer_eur"] - gewaehr + zusatz - provision
+        self.provision_gesamt += provision
         self.umsatz += vk
         self.handelsspanne += spanne
         self.umsatzsteuer += steuer["umsatzsteuer_eur"]
@@ -1688,8 +1741,8 @@ class Betrieb:
         self.deckungsbeitrag += db
         self.gewaehrleistung_gesamt += gewaehr
         self.zusatz_db_gesamt += zusatz
-        self._ergebnis_jahr += spanne - steuer["umsatzsteuer_eur"] - gewaehr + zusatz
-        self._ergebnis_quartal += spanne - steuer["umsatzsteuer_eur"] - gewaehr + zusatz
+        self._ergebnis_jahr += spanne - steuer["umsatzsteuer_eur"] - gewaehr + zusatz - provision
+        self._ergebnis_quartal += spanne - steuer["umsatzsteuer_eur"] - gewaehr + zusatz - provision
         if grosshandel:
             self.abgaben_grosshandel += 1
             self.grosshandelsverluste += max(0.0, -db)
@@ -1845,7 +1898,7 @@ class Betrieb:
     def bericht(self) -> dict:
         echte = [v for v in self.verkaeufe if not v["grosshandel"]]
         standtage = [v["standtage"] for v in self.verkaeufe]
-        ergebnis = (self.handelsspanne - self.umsatzsteuer - self.aufbereitung_gesamt
+        ergebnis = (self.handelsspanne - self.umsatzsteuer - self.aufbereitung_gesamt - self.provision_gesamt
                     - self.reparatur_gesamt - self.nebenkosten_gesamt - self.gewaehrleistung_gesamt
                     - self.standkosten_gesamt - self.fixkosten_gesamt - self.zinsen_gesamt
                     - self.ertragsteuer_gesamt + self.service_db_gesamt + self.zusatz_db_gesamt)
