@@ -1288,7 +1288,9 @@ def kennzahlen(daten: dict) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Erfolgs- und Sammlungsdaten pruefen (daten/erfolge.json).")
-    p.add_argument("--basis", default=".", help="Projektordner (Standard: aktueller Ordner)")
+    p.add_argument("--basis",
+                   default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                   help="Projektordner (Standard: der Ordner ueber tools/, unabhaengig vom Aufrufort)")
     p.add_argument("--kurz", action="store_true", help="nur die Ergebniszeilen ausgeben")
     p.add_argument("--streng", action="store_true", help="Warnungen zaehlen wie Fehler")
     args = p.parse_args(argv)

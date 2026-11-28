@@ -147,6 +147,8 @@ class Lage:
     einwaende: list = field(default_factory=list)       # Einwand-IDs in der Reihenfolge des Auftretens
     belege_vorhanden: set = field(default_factory=set)
     spanne_eur: float = 0.0
+    nebenkosten_eur: float = 0.0                         # Transport, Pruefung, Inserat (K1, versunken)
+    finanzierungsluft_eur: float = 0.0                   # was die Finanzierung an Budgetgrenze freimacht
 
 
 @dataclass
@@ -223,6 +225,8 @@ def _kundentyp_gewichte(vd: dict) -> dict[str, float]:
 PRIVATTYPEN = ["schnaeppchenjaeger", "familie", "berufspendler", "erstkaeufer", "rentnerpaar",
                "enthusiast", "unentschlossener", "misstrauischer_pruefer", "rueckgabe_trickser",
                "oldtimer_sammler"]
+# Geschaeftskunden aus dem Handel: kaufen zum Weiterverkauf, ohne Gewaehrleistung, ohne Zusatzgeschaeft.
+B2B_TYPEN = ("haendler_konkurrent", "exporthaendler")
 KANAL_TYPEN: dict[str, list[str]] = {
     "laufkunde": PRIVATTYPEN + ["handwerksbetrieb"],
     "onlineboerse_anfrage": PRIVATTYPEN + ["handwerksbetrieb", "pflegedienst", "firmenflotte",
@@ -469,6 +473,23 @@ def erzeuge_lagen(anzahl: int = STANDARD_ANZAHL, seed: str = STANDARD_SEED,
                                     + gewaehr + mindest)
 
         kunde = erzeuge_kunde(seed, i, f, vd)
+        if kunde.typ in B2B_TYPEN:
+            # Verkauf an einen Haendler ist ein Geschaeft unter Unternehmern: keine
+            # Gewaehrleistungsruecklage (preismodell.grosshandel.keine_gewaehrleistung) und kein
+            # Mindestrohertrag - wer an einen Kollegen verkauft, kauft Liquiditaet, nicht Marge.
+            # Die Untergrenze ist darum die bessere von zwei Alternativen: das jederzeit verfuegbare
+            # Grosshandelsgebot, und - solange das Fahrzeug noch jung im Bestand ist - die
+            # Kostendeckung, denn ein frisches Fahrzeug verkauft man nicht mit Verlust an die
+            # Konkurrenz. Ab Markttag 60 (preismodell.grosshandel.angebot_ab_markttage) zaehlt nur
+            # noch das Grosshandelsgebot: dann ist der Kollege der bessere Ausgang nach unten.
+            gh = modell["grosshandel"]
+            gebot = max(0.0, mw * gh["gebot_anteil_am_marktwert"] - gh["abzug_fix_eur"])
+            kostendeckung = ek + hebel * (grenze["reparatur_eur"] + grenze["aufbereitung_eur"])
+            if standtage >= gh["angebot_ab_markttage"]:
+                untergrenze = gebot
+            else:
+                untergrenze = max(gebot, kostendeckung)
+            gewaehr = 0.0
         # Budget erst jetzt, weil es an der ungedeckelten Zahlungsbereitschaft haengt. Es ist eine
         # ECHTE Grenze, soll aber nicht immer binden - sonst waere jedes Gespraech ein Budgetgespraech
         # und nie ein Argumentgespraech. Mit 0,95 bis 1,22 bindet es in rund einem Drittel der Faelle,
@@ -491,6 +512,14 @@ def erzeuge_lagen(anzahl: int = STANDARD_ANZAHL, seed: str = STANDARD_SEED,
                     standkosten_bisher_eur=standkosten_bisher, gewaehrleistung_eur=gewaehr,
                     untergrenze_eur=untergrenze, zielrohertrag_eur=ziel,
                     zb_grund_eur=zb["zahlungsbereitschaft_eur"])
+        lage.nebenkosten_eur = grenze["nebenkosten_eur"]
+        # Finanzierung hebt die Budgetgrenze (preismodell budget_deckel_mit_finanzierung), nicht den
+        # Wert. Die Luft ist darum null, wenn das Budget nicht bindet.
+        zb_fin = preissim.zahlungsbereitschaft(_preismodell_typ(kunde.typ, vd), f, tag,
+                                               budget_eur=kunde.budget_eur, passung=kunde.passung,
+                                               finanzierung=True, markt=markt, seed=seed,
+                                               modell=modell, kanon=kanon)["zahlungsbereitschaft_eur"]
+        lage.finanzierungsluft_eur = max(0.0, zb_fin - lage.zb_grund_eur)
         lage.belege_vorhanden = _belege(f, seed, i)
         lage.posten = _posten(f, kunde, lage.zb_grund_eur, vd, modell, tag)
         lage.einwaende = _einwandkandidaten(f, kunde, lage, vd, modell)
@@ -542,6 +571,7 @@ class Gespraech:
         self.mit_zugestaendnis = 0
         self.mit_preis = 0
         self.bedarf_ermittelt = False
+        self.finanziert = False
         self.schaetzung = 0.0
         self.zusatz_db = 0.0
         self.grund = ""
@@ -633,6 +663,9 @@ class Gespraech:
             self.zugestaendnis_wert += genannt - rueck
         if "zahlungsbereitschaft_prozent" in w:
             self.zb += w["zahlungsbereitschaft_prozent"] * self.lage.zb_grund_eur
+        if "budget_deckel_faktor" in w and not self.finanziert:
+            self.finanziert = True
+            self.zb += self.lage.finanzierungsluft_eur
         if "preis_eur" in w:
             betrag = w["preis_eur"]
             if -1.0 < betrag < 0.0:
@@ -870,6 +903,8 @@ class Gespraech:
         """Deterministisch: jeder Kunde bringt seine Annahmeschwellen mit (Teil der Zusammensetzung)."""
         if self.vorgehen in ("blind_zustimmen", "schnellverkauf", "nur_nachlass"):
             return
+        if self.lage.kunde.typ in B2B_TYPEN:
+            return          # ein Haendler kauft keine Garantie und keine Fussmatten
         stimmung_punkte = 0
         if self.vertrauen >= 9:
             stimmung_punkte = 25
@@ -898,15 +933,20 @@ class Gespraech:
                                           f"(+{zg['deckungsbeitrag_eur']:.0f} EUR Deckungsbeitrag)")
 
     def _rohertrag(self) -> float:
-        return (self.preis - self.lage.einkaufspreis_eur
-                - self.lage.reparatur_eur - self.lage.aufbereitung_eur)
-
-    def _deckungsbeitrag(self) -> float:
+        """Rohertrag genau wie in K1 (preissim.Saison._buche_verkauf): Handelsspanne minus
+        Umsatzsteuer aus der Differenzbesteuerung, Aufbereitung, Reparatur, Nebenkosten und
+        Gewaehrleistungsruecklage. Die Standkosten stehen NICHT darin, sie trennen Rohertrag und
+        Deckungsbeitrag."""
         marge = self.preis - self.lage.einkaufspreis_eur
         steuer = max(0.0, marge) * self.modell["steuern"]["faktor_in_der_marge"]
         gewaehr = self.lage.gewaehrleistung_eur * self.reklamationsrisiko
         return (marge - steuer - self.lage.reparatur_eur - self.lage.aufbereitung_eur
-                - self.lage.standkosten_bisher_eur - gewaehr
+                - self.lage.nebenkosten_eur - gewaehr)
+
+    def _deckungsbeitrag(self) -> float:
+        """Deckungsbeitrag des Fahrzeugs: Rohertrag minus bisherige Standkosten minus eigener Aufwand
+        fuer Zugaben plus Deckungsbeitrag der Zusatzgeschaefte. Fixkosten stehen nicht darin."""
+        return (self._rohertrag() - self.lage.standkosten_bisher_eur
                 - self.zugestaendnis_aufwand + self.zusatz_db)
 
     def _taeuschung_entdeckt(self) -> bool:
@@ -923,11 +963,13 @@ class Gespraech:
         return technik >= 3
 
     def _erwartete_reklamationskosten(self) -> float:
-        basis = self.lage.gewaehrleistung_eur * self.reklamationsrisiko
+        """Kosten UEBER die Gewaehrleistungsruecklage hinaus. Die Ruecklage selbst (mal dem
+        Reklamationsrisiko der gewaehlten Antworten) steht schon im Rohertrag - hier darf sie nicht
+        ein zweites Mal abgezogen werden. Was bleibt, ist die aufgedeckte Taeuschung: Rueckabwicklung,
+        der Wagen kommt zurueck, Transport, Wertverlust und Anwalt bleiben am Haendler haengen."""
         if not self.offenlegung and self._taeuschung_entdeckt():
-            # Rueckabwicklung: der volle Verkaufspreis geht zurueck, Nebenkosten bleiben.
-            return basis + 0.18 * self.preis
-        return basis
+            return self.kern.get("rueckabwicklung_kostenanteil_vom_preis", 0.18) * self.preis
+        return 0.0
 
     def spielen(self) -> Ergebnis:
         v = self.vorgehen
@@ -968,7 +1010,9 @@ class Gespraech:
         # ---- Gefuehrtes Gespraech
         if v in ("lehrbuch", "meisterschaft", "festpreis", "nur_belege", "nur_zugestaendnisse",
                  "graubereich", "delegiert"):
-            if v in ("lehrbuch", "meisterschaft"):
+            if v in ("lehrbuch", "meisterschaft") and self.lage.kunde.typ not in B2B_TYPEN:
+                # Einem Haendler stellt man keine Bedarfsfragen und fuehrt ihm nichts vor - er will
+                # Zahlen (verhandlung.json kundentypen.vertrieben_durch). Der gute Spieler laesst es.
                 self._bedarf()
                 self._praesentation()
         if v == "delegiert":

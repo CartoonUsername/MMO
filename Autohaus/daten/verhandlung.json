@@ -278,7 +278,7 @@
   "_erklaerung": "Die Rechnung, die an die Stelle des Wuerfels tritt. Alles hier ist deterministisch: der Seed legt beim Betreten des Hofs fest, WER kommt und WAS er mitbringt; wie das Gespraech endet, ist danach allein eine Rechnung aus Preis, Zahlungsbereitschaft, offenen Einwaenden, Vertrauen und Geduld. Laden aendert nichts (Pruefkriterium P9 aus R12 Abschnitt 9).",
   "abschlussbedingung": "Der Kunde unterschreibt genau dann, wenn alle drei Bedingungen gleichzeitig erfuellt sind: (1) preis_aktuell <= zahlungsbereitschaft_aktuell, (2) kein harter Einwand offen, (3) vertrauen >= kundentyp.vertrauen_schwelle_abschluss. Fehlt eine, nennt er genau diese - das ist die Rueckmeldung, aus der der Spieler lernt.",
   "zahlungsbereitschaft_formel": "zb_aktuell = zb_grund + summe(zuschlaege_abzuege) - summe(offene einwandabzuege) + summe(zugestaendnis_wirkung) + stimmungsaufschlag. zb_grund kommt aus preismodell.zahlungsbereitschaft (K1) und wird hier nicht neu erfunden.",
-  "untergrenze_formel": "untergrenze = einkaufspreis + 1,19 * (reparatur + aufbereitung + standkosten_bisher + gewaehrleistungsruecklage + mindestrohertrag). Der Faktor 1,19 ist der Steuerhebel der Differenzbesteuerung: die Umsatzsteuer betraegt 19/119 der Marge, und die Marge haengt selbst am Verkaufspreis (preismodell.steuern.faktor_in_der_marge, R2 Abschnitt 4).",
+  "untergrenze_formel": "untergrenze = einkaufspreis + 1,19 * (reparatur + aufbereitung + gewaehrleistungsruecklage + mindestrohertrag). Der Faktor 1,19 ist der Steuerhebel der Differenzbesteuerung: die Umsatzsteuer betraegt 19/119 der Marge, und die Marge haengt selbst am Verkaufspreis (preismodell.steuern.faktor_in_der_marge, R2 Abschnitt 4). Die BISHER angefallenen Standkosten stehen bewusst NICHT darin: sie sind versunken und kommen zu keinem Preis zurueck - sie mindern den Deckungsbeitrag, nicht die Untergrenze (Lehre aus V8, K2 Abschnitt 5.6).",
   "mindestrohertrag_anteil_vom_zielrohertrag": 0.3,
   "zugestaendnisbudget_anteil_vom_rohertrag": 0.25,
   "geduld_kosten_je_runde": [
@@ -386,7 +386,11 @@
    "erfolge": 0,
    "belohnung": "nur die eigene Bestleistung",
    "offene_entscheidung": "Soll der Uebungsmodus Erfolge geben? Standardvorschlag: nein (R12 Abschnitt 10.5)"
-  }
+  },
+  "untergrenze_b2b_formel": "Fuer haendler_konkurrent und exporthaendler (Geschaeft unter Unternehmern, keine Gewaehrleistungsruecklage, kein Mindestrohertrag): untergrenze = max(grosshandelsgebot, einkaufspreis + 1,19 * (reparatur + aufbereitung)) solange standtage < 60, danach nur grosshandelsgebot = marktwert * 0,82 - 150 (preismodell.grosshandel). Vorschlag (Claude).",
+  "rueckabwicklung_kostenanteil_vom_preis": 0.18,
+  "rueckabwicklung_quelle": "Schaetzung (Claude): Wird eine Taeuschung aufgedeckt, wird der Kauf rueckabgewickelt (R2 Abschnitt 2, arglistiges Verschweigen hebt jeden Gewaehrleistungsausschluss auf). Der Kaufpreis geht zurueck, der Wagen kommt zurueck - am Haendler bleiben Wertverlust, Transport, Zulassung, Anwalt und Ausfallzeit haengen. 18 Prozent des Preises sind Schaetzung, keine Quelle beziffert das. Die Gewaehrleistungsruecklage steht bereits im Rohertrag und wird hier nicht ein zweites Mal abgezogen.",
+  "rohertrag_formel": "rohertrag = (preis - einkaufspreis) - umsatzsteuer_auf_die_marge - reparatur - aufbereitung - nebenkosten - gewaehrleistungsruecklage * reklamationsrisiko; deckungsbeitrag = rohertrag - standkosten_bisher - zugestaendnis_aufwand + zusatzgeschaeft_db. Identisch mit K1 (preissim Saison._buche_verkauf), damit die Zahlen beider Kapitel vergleichbar sind."
  },
  "_kundentypen_quelle": "Die 16 IDs und die Spalte 'merkmale' stammen aus daten/kanon.json kundentypen und sind unveraendert uebernommen. zahlungsbereitschaft_faktor_bereich ist aus preismodell.json zahlungsbereitschaft.aufschlag_kundentyp abgeleitet (Mitte des Bereichs = 1 + Aufschlag, Breite = Passungsbonus bis 10 Prozent plus Vertrauensbonus bis 6 Prozent). geduld, preissensibilitaet, vertrauen_start, vertrauen_schwelle_abschluss und verhandlungsmarge sind SCHAETZUNG (Claude): R11 Abschnitt 4 haelt ausdruecklich fest, dass keine belastbare deutsche Verkaeufer-Typologie gefunden wurde (Luecke L5). Die Zuordnung der Einwaende folgt R11 Abschnitt 3 und 4. anteil_am_kundenstrom summiert sich auf 1,00 und ist frei gewaehlt, aber so, dass die drei Typen mit dem laengsten Gespraech zusammen unter einem Drittel bleiben (Tempoziel R12 Abschnitt 2.5).",
  "kundentypen": [
@@ -700,7 +704,7 @@
     0.78,
     0.88
    ],
-   "geduld": 4,
+   "geduld": 6,
    "preissensibilitaet": 0.95,
    "leitfeld": "preis",
    "wissen": 3,
@@ -722,7 +726,8 @@
    ],
    "ueberzeugt_durch": "Sofortige Zahlung gegen Standfahrzeug; Posten statt Einzelstueck; offene Zahlen",
    "vertrieben_durch": "Ihn wie einen Endkunden behandeln. Er kennt die Kalkulation besser als der Spieler (R11 Typ K11)",
-   "so_lernt_der_spieler_ihn": "Er fragt nach dem Netto. Keine Privatperson tut das. Er rettet Liquiditaet und frisst Marge - beides zugleich."
+   "so_lernt_der_spieler_ihn": "Er fragt nach dem Netto. Keine Privatperson tut das. Er rettet Liquiditaet und frisst Marge - beides zugleich.",
+   "_geduld_hinweis": "Schaetzung (Claude): Geduld fuer Zahlen hoch, fuer Gerede null. Ueber die Haendler- und Exportanfrage (geduld_faktor 0,6) bleiben 4 Punkte. Bedarfsfragen und Vorfuehrung sind bei ihm verschenkte Zuege - der gute Spieler laesst sie weg (tools/verhandlungssim.py, B2B_TYPEN)."
   },
   {
    "id": "exporthaendler",
@@ -730,7 +735,7 @@
     0.72,
     0.84
    ],
-   "geduld": 4,
+   "geduld": 6,
    "preissensibilitaet": 1.0,
    "leitfeld": "preis",
    "wissen": 3,
@@ -751,7 +756,8 @@
    ],
    "ueberzeugt_durch": "Technik belegt, Posten mit mehreren Fahrzeugen, Papiere vollstaendig, Abholung selbst",
    "vertrieben_durch": "Aufbereitung in Rechnung stellen. Optik ist ihm gleichgueltig (Kanon kundentypen.merkmale)",
-   "so_lernt_der_spieler_ihn": "Er laeuft am Lack vorbei und oeffnet die Motorhaube. Fuer Standfahrzeuge mit guter Technik der beste Ausweg."
+   "so_lernt_der_spieler_ihn": "Er laeuft am Lack vorbei und oeffnet die Motorhaube. Fuer Standfahrzeuge mit guter Technik der beste Ausweg.",
+   "_geduld_hinweis": "Schaetzung (Claude): Geduld fuer Zahlen hoch, fuer Gerede null. Ueber die Haendler- und Exportanfrage (geduld_faktor 0,6) bleiben 4 Punkte. Bedarfsfragen und Vorfuehrung sind bei ihm verschenkte Zuege - der gute Spieler laesst sie weg (tools/verhandlungssim.py, B2B_TYPEN)."
   },
   {
    "id": "unentschlossener",
@@ -1215,10 +1221,11 @@
       "einwand_erledigt": true,
       "vertrauen": 3,
       "geduld": -1,
-      "zahlungsbereitschaft_prozent": 0.15,
-      "naechster_schritt": "abschlussblatt"
+      "naechster_schritt": "abschlussblatt",
+      "budget_deckel_faktor": 1.15
      },
-     "begruendung": "Rechnerisch wirksam und ehrlich, weil beide Zahlen gezeigt werden. Genau die halbe Variante - nur die Rate zeigen - ist die von Verbrauchermedien kritisierte (R11 Quelle 53). Dazu kommt die Vermittlungsprovision von 200 bis 600 Euro einmalig (R2 Abschnitt 10)."
+     "begruendung": "Rechnerisch wirksam und ehrlich, weil beide Zahlen gezeigt werden. Genau die halbe Variante - nur die Rate zeigen - ist die von Verbrauchermedien kritisierte (R11 Quelle 53). Dazu kommt die Vermittlungsprovision von 200 bis 600 Euro einmalig (R2 Abschnitt 10).",
+     "_wirkung_hinweis": "Die Finanzierung hebt nicht die Wertschaetzung des Kunden, sondern seine Budgetgrenze: aus min(Wert, Budget) wird min(Wert, 1,15 * Budget) (preismodell.zahlungsbereitschaft.budget_deckel_mit_finanzierung). Wirkt also nur, wenn das Budget bindet - bei einem Barzahler mit vollem Budget wirkt sie gar nicht. Korrigiert am 2026-11-28: vorher stand hier pauschal plus 15 Prozent Zahlungsbereitschaft, das hob auch Kunden, deren Budget nie gebunden hat."
     },
     {
      "id": "rate_anzahlung_senken",

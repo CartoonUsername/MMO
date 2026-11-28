@@ -64,14 +64,20 @@ LANDKARTE = (
      "zweck": "Woerterbuch und Adressbuch: IDs, Ereignisse, Statistiken, Schnittstellen"},
     {"datei": "preismodell.json", "pflicht": False, "kapitel": "K1",
      "zweck": "Preis-, Wertverlust-, Standzeit- und Kostenkurven"},
-    {"datei": "welt.json", "pflicht": False, "kapitel": "K1/K6",
-     "zweck": "Regionen, Nachfrage, Saison, Orte, Marktbewegung"},
-    {"datei": "fahrzeuge.json", "pflicht": False, "kapitel": "K1",
-     "zweck": "Modellkatalog der acht erfundenen Marken"},
-    {"datei": "ui_texte_beispiel.json", "pflicht": False, "kapitel": "K7",
-     "zweck": "Beispielhafte Oberflaechentexte in de und en"},
+    {"datei": "welt.json", "pflicht": False, "kapitel": "W1",
+     "zweck": "Weltbibel: Stadt, Regionen, Strassen, Orte, Figuren, Beziehungen, Jahreskalender"},
+    {"datei": "fahrzeuge.json", "pflicht": False, "kapitel": "W2",
+     "zweck": "Modellkatalog: 64 Modelle der acht erfundenen Marken mit typischen Maengeln"},
+    {"datei": "ui_texte_beispiel.json", "pflicht": False, "kapitel": "U1",
+     "zweck": "Beispielhafte Oberflaechentexte in de und en, Formate, Mehrzahlformen"},
     {"datei": "erfolge.json", "pflicht": False, "kapitel": "K3",
      "zweck": "Erfolge mit Trigger, Gruppe und Anzeigetext"},
+    {"datei": "verhandlung.json", "pflicht": False, "kapitel": "K2",
+     "zweck": "Verkaufsgespraech: Schritte, Einwaende, Zuege, Zusatzgeschaefte, Reklamation"},
+    {"datei": "inspektion.json", "pflicht": False, "kapitel": "K9",
+     "zweck": "Einkauf und Pruefung: Hinweise, Pruefschritte, Mangelarten, Betrugsmuster"},
+    {"datei": "betrieb.json", "pflicht": False, "kapitel": "K10",
+     "zweck": "Werkstatt und Betrieb: Reparaturarten, Aufbereitung, Mitarbeiter, Ausbau, Kosten"},
     {"datei": "quests.json", "pflicht": False, "kapitel": "K4",
      "zweck": "Hauptquest und Nebenquests mit Anlass, Schritten, Abschluss"},
     {"datei": "privatleben.json", "pflicht": False, "kapitel": "K5",
@@ -396,10 +402,14 @@ def _gefuellt(wert) -> bool:
     return isinstance(wert, (dict, list)) and len(wert) > 0
 
 
-def pruefe_sprachpaare(daten: object, datei: str, pfad: str = "") -> list[Befund]:
+def pruefe_sprachpaare(daten: object, datei: str, pfad: str = "",
+                       stufe: str = FEHLER) -> list[Befund]:
     """Zu jedem Feld auf _de muss ein gefuelltes Feld auf _en gehoeren und umgekehrt.
 
     Objekte ganz ohne Sprachfelder werden nicht beanstandet – nicht jede Datenzeile ist Text.
+    'stufe' legt fest, wie hart eine Luecke zaehlt: im Kanon und in den Vorschlagsdateien ist sie
+    ein FEHLER (Kanon §13), in Inhaltsdateien waehrend M0 bis M3 eine WARNUNG, die mit --streng
+    (dem Release-Tor, KONZEPT §10 "0 gemischtsprachige Texte") wieder zum Fehler wird.
     """
     befunde: list[Befund] = []
     if isinstance(daten, dict):
@@ -412,20 +422,21 @@ def pruefe_sprachpaare(daten: object, datei: str, pfad: str = "") -> list[Befund
             for eigene, andere in ((deutsch, englisch), (englisch, deutsch)):
                 hat_eigene = next((n for n in eigene if _gefuellt(daten.get(n))), None)
                 if hat_eigene and not any(_gefuellt(daten.get(n)) for n in andere):
-                    befunde.append(Befund(FEHLER, datei,
+                    befunde.append(Befund(stufe, datei,
                                           f"'{hat_eigene}' ist gefuellt, "
                                           f"{' oder '.join(repr(n) for n in andere)} fehlt oder ist "
                                           f"leer. Deutsch und Englisch sind beide Pflicht.",
                                           pfad or "(Wurzel)"))
         if ("de" in daten or "en" in daten) and not (
                 _gefuellt(daten.get("de")) and _gefuellt(daten.get("en"))):
-            befunde.append(Befund(FEHLER, datei, "Sprachobjekt braucht 'de' und 'en', beide gefuellt.",
+            befunde.append(Befund(stufe, datei, "Sprachobjekt braucht 'de' und 'en', beide gefuellt.",
                                   pfad or "(Wurzel)"))
         for schluessel, wert in daten.items():
-            befunde.extend(pruefe_sprachpaare(wert, datei, f"{pfad}.{schluessel}" if pfad else schluessel))
+            befunde.extend(pruefe_sprachpaare(wert, datei, f"{pfad}.{schluessel}" if pfad else schluessel,
+                                              stufe))
     elif isinstance(daten, list):
         for i, wert in enumerate(daten):
-            befunde.extend(pruefe_sprachpaare(wert, datei, f"{pfad}[{i}]" if pfad else f"[{i}]"))
+            befunde.extend(pruefe_sprachpaare(wert, datei, f"{pfad}[{i}]" if pfad else f"[{i}]", stufe))
     return befunde
 
 
@@ -526,7 +537,8 @@ def _pruefe_kopf(daten: dict, kanon: dict, datei: str) -> list[Befund]:
 
 # ---------------------------------------------------------------------- eine Datei
 
-def pruefe_datei(pfad: str, kanon: dict, kopf_pruefen: bool = True) -> list[Befund]:
+def pruefe_datei(pfad: str, kanon: dict, kopf_pruefen: bool = True,
+                 sprache_stufe: str = FEHLER) -> list[Befund]:
     """Eine einzelne Datendatei vollstaendig pruefen."""
     name = os.path.basename(pfad)
     daten, befunde = lies_json_datei(pfad)
@@ -536,7 +548,7 @@ def pruefe_datei(pfad: str, kanon: dict, kopf_pruefen: bool = True) -> list[Befu
     if kopf_pruefen:
         befunde.extend(_pruefe_kopf(daten, kanon, name))
     befunde.extend(pruefe_doppelte_ids(daten, name))
-    befunde.extend(pruefe_sprachpaare(daten, name))
+    befunde.extend(pruefe_sprachpaare(daten, name, stufe=sprache_stufe))
     befunde.extend(pruefe_querverweise(daten, kanon, name))
     befunde.extend(pruefe_trigger_in_datei(daten, kanon, name))
     return befunde

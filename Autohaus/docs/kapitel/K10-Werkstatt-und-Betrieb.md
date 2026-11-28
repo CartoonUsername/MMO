@@ -880,7 +880,7 @@ Sieben Inhalte, die danach tragen:
 **Befund an `tools/kanon_lib.py`:**
 
 10. `lade_kanon` verlangt auf **jedem** ergänzten Eintrag ein Feld `id`, während die eigene ID-Prüfung `_pruefe_ids` für `schnittstellen` das Feld `name` auswertet. K10 setzt deshalb beide Felder. Das ist eine Unstimmigkeit in kanon_lib und dort zu beheben.
-11. `daten/kanon_vorschlaege/u1_bedienkonzept.json` enthält eine doppelte Ereignis-ID (`schnellverkauf_genutzt`), wodurch `tools/kanon_check.py` abbricht. `validate_betrieb.py` führt den Kanon in diesem Fall nachsichtig zusammen und meldet eine Warnung; der Fehler gehört zu U1.
+11. `daten/kanon_vorschlaege/u1_bedienkonzept.json` enthielt am 2026-11-27 eine doppelte Ereignis-ID (`schnellverkauf_genutzt`), wodurch `tools/kanon_check.py` abbrach. **Stand 2026-11-28 behoben** (von U1, nicht von K10): `kanon_check.py` läuft fehlerfrei. `validate_betrieb.py` behält den nachsichtigen Lader für den Fall, dass eine fremde Vorschlagsdatei wieder bricht.
 
 **Schätzungen ohne jede Quelle**, die vor dem Bau zu ersetzen sind:
 
@@ -901,9 +901,9 @@ Sieben Inhalte, die danach tragen:
 
 Alle Angaben sind echte Ergebnisse vom 2026-11-28, nicht Absichten.
 
-**`python3 tools/validate_betrieb.py`** → **0 Fehler, 3 Warnungen, 15 Hinweise.**
+**`python3 tools/validate_betrieb.py`** (aus dem Projektordner `Autohaus/`) → **0 Fehler, 2 Warnungen, 15 Hinweise**, Rückgabewert 0.
 
-Die drei Warnungen sind die Befunde aus Abschnitt 14: zweimal „trägt sich nicht" (Punkte 1 und 2) und einmal der Abbruch von `kanon_lib.lade_kanon` wegen der fremden Datei `u1_bedienkonzept.json` (Punkt 11). Keine davon betrifft einen Fehler in `betrieb.json`.
+Die zwei Warnungen sind Befund 1 aus Abschnitt 14: „trägt sich nicht" für `hinterhof` und `fachhaendler`. Die frühere dritte Warnung (Abbruch von `kanon_lib.lade_kanon` an `u1_bedienkonzept.json`, Punkt 11) ist entfallen, weil U1 die Datei korrigiert hat. Keine Warnung betrifft einen Fehler in `betrieb.json`. Aus einem anderen Arbeitsordner gestartet findet das Skript die Daten nicht und meldet drei Fehler „Datei fehlt" – es ist vom Projektordner aus aufzurufen.
 
 **`python3 tools/test_validate_betrieb.py`** → **143 Tests, alle grün**, Laufzeit 0,29 s.
 
@@ -917,7 +917,7 @@ Die Tests prüfen in vier Gruppen:
 
 **`tools/preissim.py --stufen --jahre 3`** → gelaufen, Ergebnis in Abschnitt 2 und 13. Werkstattanteil 37 bis 57 Prozent, Rang 7 bei 0,02 Prozent Rendite.
 
-**`tools/kanon_check.py`** → bricht am fremden Fehler in `u1_bedienkonzept.json` ab. Die eigene Vorschlagsdatei wurde deshalb separat gegen `pruefe_kanon` geprüft: **0 Fehler**, und ein Test hält das fest.
+**`tools/kanon_check.py`** → **IN ORDNUNG: keine Fehler gefunden** (Lauf 2026-11-28, alle acht Vorschlagsdateien einschließlich `k10_werkstatt_betrieb.json`). Zusätzlich prüft ein Test die eigene Vorschlagsdatei separat gegen `pruefe_kanon`: **0 Fehler**.
 
 ---
 

@@ -785,7 +785,7 @@ Die Kurve fällt gleichmäßig von 74,5 % im Einstieg auf 8,5 % im Spätspiel. D
 
 ## 15. Prüfung: was wirklich gelaufen ist
 
-**Nicht behauptet, sondern ausgeführt am 2026-11-27.**
+**Nicht behauptet, sondern ausgeführt am 2026-11-27, erneut am 2026-11-28 nach dem Neustart der Arbeit.**
 
 ```
 cd /home/user/MMO/Autohaus
@@ -821,24 +821,14 @@ Erfolge ab 50 Prozent: 19 · Erfolge unter 5 Prozent: 4
 Leiterstufen: 12 (12.5 Prozent) · Grauzonen-Erfolge: 3 · verborgene Erfolge: 11
 Sammelachsen: 9 · Einlagestellen: 76 · Meisterschaftsbereiche: 7 · Meisterschaftsstufen: 28
 Bestleistungen: 14 · Serien: 13 · Tagesziele: 12 · Wochenziele: 8
-IN ORDNUNG: 0 Fehler, 1 Warnungen, 2 Hinweise.
+IN ORDNUNG: 0 Fehler, 0 Warnungen, 2 Hinweise.   # auch mit --streng, Exit 0
 ```
 
-### 15.3 Die Warnung und die zwei Hinweise – ehrlich benannt
+### 15.3 Keine Warnung mehr, zwei Hinweise – ehrlich benannt
 
-**Eine Warnung, und sie gehört nicht diesem Kapitel.** `kanon_lib.lade_kanon` bricht derzeit ab, weil eine Vorschlagsdatei eines parallel entstehenden Kapitels gegen die Ladeeregeln verstößt (zum Zeitpunkt der Prüfung: `k10_werkstatt_betrieb.json` mit einem Eintrag in `schnittstellen` ohne Feld `id`; vorher `K1.json` mit der doppelten Ereignis-ID `hu_ergebnis` und `u1_bedienkonzept.json` mit dem nicht erlaubten Schlüssel `kennung`). **Folge: `python3 tools/kanon_check.py` läuft momentan nicht durch, und zwar aus Gründen, die außerhalb dieses Kapitels liegen.** Darum zwei Dinge:
+**Stand 2026-11-28: keine Warnung.** Am 2026-11-27 brach `kanon_lib.lade_kanon` wegen fehlerhafter Vorschlagsdateien paralleler Kapitel ab (zuletzt `k10_werkstatt_betrieb.json`, vorher `K1.json` und `u1_bedienkonzept.json`); `validate_erfolge.py` hat den Kanon damals **nachsichtig** zusammengeführt und das als Warnung gemeldet. Diese Kapitel sind inzwischen bereinigt: `python3 tools/kanon_check.py` läuft mit allen acht Vorschlagsdateien durch (`IN ORDNUNG: keine Fehler gefunden.`), und die Erfolge werden gegen den **vollständig** geladenen Kanon geprüft. Die nachsichtige Zusammenführung bleibt als Rückfall im Skript, falls eine fremde Datei wieder bricht. Seit dem Neustart findet das Skript seinen Projektordner selbst (über den Ort von `tools/`), läuft also auch aus `tools/` oder einem fremden Ordner heraus.
 
-1. `validate_erfolge.py` führt den Kanon **nachsichtig** zusammen, wenn `lade_kanon` abbricht, und meldet den Grund als Warnung. Eine fremde, fehlerhafte Datei darf die Prüfung der Erfolge nicht verhindern – dasselbe Verfahren benutzt `validate_welt.py` schon.
-2. Gegenprobe mit **nur** `kanon.json`, `k3_erfolge.json` und `w2_fahrzeugkatalog.json` (die drei Dateien, von denen dieses Kapitel abhängt):
-
-```
-python3 tools/kanon_check.py --basis <nur diese drei Dateien> --trigger daten/erfolge.json
-IN ORDNUNG: keine Fehler gefunden.   # Exit 0
-```
-
-Damit ist belegt: **alle 265 Bedingungen dieses Kapitels sind mit dem Prüfer des Kanons selbst geprüft**, nicht nur mit dem eigenen Skript.
-
-**Zwei Hinweise** melden, dass andere Kapitel inzwischen eigene `maximum`- und `serie`-Statistiken ergänzt haben (fünf und fünf). Die sind hier absichtlich nicht geführt: K3 deckt die Bestleistungen und Serien **des Kanons** ab, und jede spätere Ergänzung gehört in das Kapitel, das sie eingebracht hat. Wenn der Inhaber will, dass die Rekordtafel sie mitführt, ist das eine Zeile Arbeit je Eintrag – aber es ist eine Entscheidung und kein Versehen.
+**Zwei Hinweise** melden, dass andere Kapitel eigene `maximum`- und `serie`-Statistiken ergänzt haben (sechs Bestwerte, acht Serien, u. a. aus K9, K10 und K2). Sie sind hier absichtlich nicht geführt: K3 deckt die Bestleistungen und Serien **des Kanons** ab, jede spätere Ergänzung gehört in das Kapitel, das sie eingebracht hat. Soll die Rekordtafel sie mitführen, ist das eine Zeile Arbeit je Eintrag – aber eine Entscheidung des Inhabers, kein Versehen.
 
 ### 15.4 Was die Tests prüfen
 
