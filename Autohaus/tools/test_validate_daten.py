@@ -803,6 +803,20 @@ class TestGraubox(unittest.TestCase):
         befunde = vd.pruefe_graubox(mini_hof(), g, graubox_kanon())
         self.assertEqual(stufen(befunde), [vd.WARNUNG], texte(befunde))
 
+    def test_mehrdeutige_standtage_und_zustand_ausser_skala(self):
+        g = mini_graubox()
+        g["bestand"][0].update({"standtage": 35, "zustand": 6})
+        befunde = vd.pruefe_graubox(mini_hof(), g, graubox_kanon())
+        self.assertEqual(stufen(befunde), [vd.FEHLER, vd.FEHLER], texte(befunde))
+        self.assertIn("standzeit_markttage", texte(befunde))
+
+    def test_echte_graubox_folgt_dem_kanon(self):
+        wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        lies = lambda *p: json.load(open(os.path.join(wurzel, *p), encoding="utf-8"))  # noqa: E731
+        befunde = vd.pruefe_graubox(lies("godot", "daten", "hof.json"),
+                                    lies("godot", "daten", "fahrzeuge_graubox.json"), lies("daten", "kanon.json"))
+        self.assertEqual([b for b in befunde if b.stufe in (vd.FEHLER, vd.WARNUNG)], [], texte(befunde))
+
     def test_typ_ausserhalb_des_kanons_mit_vorschlag(self):
         g = mini_graubox()
         g["typen"]["suv"] = g["typen"].pop("kleinwagen")

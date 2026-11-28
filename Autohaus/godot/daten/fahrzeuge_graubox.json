@@ -1,12 +1,12 @@
 {
   "_hinweis": "Graubox-Fahrzeuge: aus diesen Daten baut skripte/fahrzeug_bauer.gd das Modell zur Laufzeit zusammen (keine 3D-Dateien noetig). Alle Masse in METERN. PLATZHALTER (Vorschlag Claude), an typische Fahrzeugmasse der jeweiligen Klasse angelehnt. Die Segment-IDs entsprechen Autohaus/daten/kanon.json.",
-  "version": 1,
+  "version": 2,
   "bauteile_erklaerung": {
     "unterbau": "Hauptkoerper von der Front bis zum Heck, Oberkante = hoehe_unterbau",
     "kabine": "Dachaufbau mit Fenstern, sitzt auf dem Unterbau, kuerzer und schmaler",
     "raeder": "vier Zylinder, Position aus radstand und spurweite",
     "ueberhang": "Abstand von der Vorderachse zur Front bzw. von der Hinterachse zum Heck",
-    "bauform": "Steuert das Laengsprofil der Karosserie: limousine, fliessheck, kombi, suv, kasten, coupe, cabrio"
+    "bauform": "Steuert das Laengsprofil der Karosserie, IDs aus Kanon karosserieformen: schraegheck, limousine, kombi, suv, kastenwagen, coupe, cabrio"
   },
   "typen": {
     "kleinstwagen": {
@@ -24,7 +24,7 @@
       "kabine_versatz": 0.1,
       "bodenfreiheit": 0.14,
       "leergewicht_kg": 940,
-      "bauform": "fliessheck"
+      "bauform": "schraegheck"
     },
     "kleinwagen": {
       "name_de": "Kleinwagen",
@@ -41,7 +41,7 @@
       "kabine_versatz": 0.08,
       "bodenfreiheit": 0.14,
       "leergewicht_kg": 1150,
-      "bauform": "fliessheck"
+      "bauform": "schraegheck"
     },
     "kompaktklasse": {
       "name_de": "Kompaktklasse",
@@ -58,7 +58,7 @@
       "kabine_versatz": 0.06,
       "bodenfreiheit": 0.14,
       "leergewicht_kg": 1320,
-      "bauform": "fliessheck"
+      "bauform": "schraegheck"
     },
     "mittelklasse": {
       "name_de": "Mittelklasse",
@@ -94,7 +94,7 @@
       "leergewicht_kg": 1690,
       "bauform": "limousine"
     },
-    "suv": {
+    "suv_gelaendewagen": {
       "name_de": "SUV",
       "name_en": "SUV",
       "laenge": 4.6,
@@ -126,9 +126,9 @@
       "kabine_versatz": -0.3,
       "bodenfreiheit": 0.17,
       "leergewicht_kg": 2050,
-      "bauform": "kasten"
+      "bauform": "kastenwagen"
     },
-    "sportwagen": {
+    "sportwagen_coupe": {
       "name_de": "Sportwagen",
       "name_en": "Sports car",
       "laenge": 4.5,
@@ -145,7 +145,7 @@
       "leergewicht_kg": 1480,
       "bauform": "coupe"
     },
-    "cabrio": {
+    "cabrio_roadster": {
       "name_de": "Cabrio",
       "name_en": "Convertible",
       "laenge": 4.3,
@@ -194,30 +194,30 @@
   },
   "zustand_optik": {
     "1": {
-      "name": "mangelhaft",
-      "schmutz": 0.85,
-      "glanz": 0.05,
-      "bemerkung": "stumpf, verdreckt, sichtbar vernachlaessigt"
+      "name": "Neuwertig",
+      "schmutz": 0.02,
+      "glanz": 0.85
     },
     "2": {
-      "name": "maessig",
-      "schmutz": 0.55,
-      "glanz": 0.15
+      "name": "Gut",
+      "schmutz": 0.1,
+      "glanz": 0.6
     },
     "3": {
-      "name": "gebraucht",
+      "name": "Gebraucht",
       "schmutz": 0.3,
       "glanz": 0.35
     },
     "4": {
-      "name": "gepflegt",
-      "schmutz": 0.1,
-      "glanz": 0.6
+      "name": "Mangelhaft",
+      "schmutz": 0.55,
+      "glanz": 0.15
     },
     "5": {
-      "name": "wie neu",
-      "schmutz": 0.02,
-      "glanz": 0.85
+      "name": "Nicht fahrbereit",
+      "schmutz": 0.85,
+      "glanz": 0.05,
+      "bemerkung": "stumpf, verdreckt, sichtbar vernachlaessigt"
     }
   },
   "bestand": [
@@ -226,13 +226,13 @@
       "platz": "ausstellung_vorn:0",
       "typ": "mittelklasse",
       "farbe": "dunkelblau",
-      "zustand": 5,
+      "zustand": 1,
       "modell": "Vorlander Arvent",
       "baujahr": 2021,
       "km": 48000,
       "preis_eur": 18900,
       "einkauf_eur": 16570,
-      "standtage": 35,
+      "standzeit_markttage": 35,
       "reparatur_eur": 0,
       "aufbereitung_eur": 183,
       "eingekauft_bei": "Inzahlungnahme"
@@ -240,15 +240,15 @@
     {
       "id": "f02",
       "platz": "ausstellung_vorn:1",
-      "typ": "suv",
+      "typ": "suv_gelaendewagen",
       "farbe": "weiss",
-      "zustand": 5,
+      "zustand": 1,
       "modell": "Berghauer Kolm",
       "baujahr": 2020,
       "km": 62000,
       "preis_eur": 24500,
       "einkauf_eur": 20950,
-      "standtage": 55,
+      "standzeit_markttage": 55,
       "reparatur_eur": 0,
       "aufbereitung_eur": 174,
       "eingekauft_bei": "Inzahlungnahme"
@@ -258,13 +258,13 @@
       "platz": "ausstellung_vorn:2",
       "typ": "kompaktklasse",
       "farbe": "rot",
-      "zustand": 4,
+      "zustand": 2,
       "modell": "Mirell Tavio",
       "baujahr": 2019,
       "km": 71000,
       "preis_eur": 12750,
       "einkauf_eur": 10310,
-      "standtage": 74,
+      "standzeit_markttage": 74,
       "reparatur_eur": 0,
       "aufbereitung_eur": 254,
       "eingekauft_bei": "Haendlerboerse"
@@ -272,15 +272,15 @@
     {
       "id": "f04",
       "platz": "ausstellung_vorn:3",
-      "typ": "sportwagen",
+      "typ": "sportwagen_coupe",
       "farbe": "gelb",
-      "zustand": 5,
+      "zustand": 1,
       "modell": "Valtor Scapa",
       "baujahr": 2018,
       "km": 39000,
       "preis_eur": 31900,
       "einkauf_eur": 27920,
-      "standtage": 9,
+      "standzeit_markttage": 9,
       "reparatur_eur": 0,
       "aufbereitung_eur": 160,
       "eingekauft_bei": "Privat"
@@ -290,13 +290,13 @@
       "platz": "ausstellung_vorn:4",
       "typ": "oberklasse",
       "farbe": "schwarz",
-      "zustand": 4,
+      "zustand": 2,
       "modell": "Torrek Senator",
       "baujahr": 2017,
       "km": 128000,
       "preis_eur": 16400,
       "einkauf_eur": 14350,
-      "standtage": 62,
+      "standzeit_markttage": 62,
       "reparatur_eur": 0,
       "aufbereitung_eur": 328,
       "eingekauft_bei": "Privat"
@@ -304,15 +304,15 @@
     {
       "id": "f06",
       "platz": "ausstellung_vorn:5",
-      "typ": "cabrio",
+      "typ": "cabrio_roadster",
       "farbe": "bordeaux",
-      "zustand": 4,
+      "zustand": 2,
       "modell": "Kaldra Lumen",
       "baujahr": 2016,
       "km": 94000,
       "preis_eur": 11200,
       "einkauf_eur": 8510,
-      "standtage": 17,
+      "standzeit_markttage": 17,
       "reparatur_eur": 0,
       "aufbereitung_eur": 287,
       "eingekauft_bei": "Privat"
@@ -322,13 +322,13 @@
       "platz": "ausstellung_vorn:6",
       "typ": "kleinwagen",
       "farbe": "silber",
-      "zustand": 4,
+      "zustand": 2,
       "modell": "Nirako Pico",
       "baujahr": 2020,
       "km": 35000,
       "preis_eur": 9800,
       "einkauf_eur": 7800,
-      "standtage": 63,
+      "standzeit_markttage": 63,
       "reparatur_eur": 0,
       "aufbereitung_eur": 174,
       "eingekauft_bei": "Auktion"
@@ -338,13 +338,13 @@
       "platz": "ausstellung_vorn:7",
       "typ": "obere_mittelklasse",
       "farbe": "grau",
-      "zustand": 4,
+      "zustand": 2,
       "modell": "Vorlander Kontor",
       "baujahr": 2019,
       "km": 88000,
       "preis_eur": 19600,
       "einkauf_eur": 16880,
-      "standtage": 32,
+      "standzeit_markttage": 32,
       "reparatur_eur": 0,
       "aufbereitung_eur": 110,
       "eingekauft_bei": "Inzahlungnahme"
@@ -360,7 +360,7 @@
       "km": 142000,
       "preis_eur": 6400,
       "einkauf_eur": 3460,
-      "standtage": 38,
+      "standzeit_markttage": 38,
       "reparatur_eur": 738,
       "aufbereitung_eur": 310,
       "eingekauft_bei": "Auktion"
@@ -376,7 +376,7 @@
       "km": 158000,
       "preis_eur": 4200,
       "einkauf_eur": 2570,
-      "standtage": 57,
+      "standzeit_markttage": 57,
       "reparatur_eur": 145,
       "aufbereitung_eur": 250,
       "eingekauft_bei": "Privat"
@@ -392,7 +392,7 @@
       "km": 196000,
       "preis_eur": 5600,
       "einkauf_eur": 3380,
-      "standtage": 56,
+      "standzeit_markttage": 56,
       "reparatur_eur": 328,
       "aufbereitung_eur": 296,
       "eingekauft_bei": "Haendlerboerse"
@@ -402,13 +402,13 @@
       "platz": "bestand_mitte:3",
       "typ": "kleinstwagen",
       "farbe": "rot",
-      "zustand": 2,
+      "zustand": 4,
       "modell": "Nirako Zip",
       "baujahr": 2012,
       "km": 134000,
       "preis_eur": 2900,
       "einkauf_eur": 590,
-      "standtage": 54,
+      "standzeit_markttage": 54,
       "reparatur_eur": 680,
       "aufbereitung_eur": 141,
       "eingekauft_bei": "Haendlerboerse"
@@ -416,7 +416,7 @@
     {
       "id": "f13",
       "platz": "bestand_mitte:4",
-      "typ": "suv",
+      "typ": "suv_gelaendewagen",
       "farbe": "dunkelgruen",
       "zustand": 3,
       "modell": "Berghauer Kolm",
@@ -424,7 +424,7 @@
       "km": 171000,
       "preis_eur": 9300,
       "einkauf_eur": 6970,
-      "standtage": 28,
+      "standzeit_markttage": 28,
       "reparatur_eur": 187,
       "aufbereitung_eur": 129,
       "eingekauft_bei": "Konkursverwertung"
@@ -434,13 +434,13 @@
       "platz": "bestand_mitte:5",
       "typ": "kompaktklasse",
       "farbe": "weiss",
-      "zustand": 4,
+      "zustand": 2,
       "modell": "Kaldra Vint",
       "baujahr": 2018,
       "km": 79000,
       "preis_eur": 10900,
       "einkauf_eur": 8230,
-      "standtage": 31,
+      "standzeit_markttage": 31,
       "reparatur_eur": 0,
       "aufbereitung_eur": 328,
       "eingekauft_bei": "Inzahlungnahme"
@@ -456,7 +456,7 @@
       "km": 118000,
       "preis_eur": 8700,
       "einkauf_eur": 6080,
-      "standtage": 4,
+      "standzeit_markttage": 4,
       "reparatur_eur": 352,
       "aufbereitung_eur": 356,
       "eingekauft_bei": "Privat"
@@ -466,13 +466,13 @@
       "platz": "bestand_mitte:7",
       "typ": "kleinwagen",
       "farbe": "dunkelblau",
-      "zustand": 2,
+      "zustand": 4,
       "modell": "Mirell Fio",
       "baujahr": 2011,
       "km": 187000,
       "preis_eur": 2400,
       "einkauf_eur": 590,
-      "standtage": 111,
+      "standzeit_markttage": 111,
       "reparatur_eur": 218,
       "aufbereitung_eur": 353,
       "eingekauft_bei": "Auktion"
@@ -482,13 +482,13 @@
       "platz": "bestand_hinten:0",
       "typ": "kleinstwagen",
       "farbe": "weiss",
-      "zustand": 1,
+      "zustand": 5,
       "modell": "Nirako Zip",
       "baujahr": 2009,
       "km": 212000,
       "preis_eur": 1100,
       "einkauf_eur": 200,
-      "standtage": 95,
+      "standzeit_markttage": 95,
       "reparatur_eur": 256,
       "aufbereitung_eur": 275,
       "eingekauft_bei": "Inzahlungnahme"
@@ -498,13 +498,13 @@
       "platz": "bestand_hinten:1",
       "typ": "kompaktklasse",
       "farbe": "beige",
-      "zustand": 2,
+      "zustand": 4,
       "modell": "Kaldra Vint",
       "baujahr": 2010,
       "km": 224000,
       "preis_eur": 1900,
       "einkauf_eur": 200,
-      "standtage": 48,
+      "standzeit_markttage": 48,
       "reparatur_eur": 925,
       "aufbereitung_eur": 219,
       "eingekauft_bei": "Inzahlungnahme"
@@ -514,13 +514,13 @@
       "platz": "bestand_hinten:2",
       "typ": "mittelklasse",
       "farbe": "dunkelgruen",
-      "zustand": 1,
+      "zustand": 5,
       "modell": "Torrek Linea",
       "baujahr": 2008,
       "km": 261000,
       "preis_eur": 1400,
       "einkauf_eur": 200,
-      "standtage": 88,
+      "standzeit_markttage": 88,
       "reparatur_eur": 1270,
       "aufbereitung_eur": 255,
       "eingekauft_bei": "Auktion"
@@ -530,13 +530,13 @@
       "platz": "bestand_hinten:3",
       "typ": "obere_mittelklasse",
       "farbe": "bordeaux",
-      "zustand": 2,
+      "zustand": 4,
       "modell": "Vorlander Kontor",
       "baujahr": 2011,
       "km": 203000,
       "preis_eur": 3200,
       "einkauf_eur": 1190,
-      "standtage": 62,
+      "standzeit_markttage": 62,
       "reparatur_eur": 875,
       "aufbereitung_eur": 94,
       "eingekauft_bei": "Privat"
@@ -552,7 +552,7 @@
       "km": 164000,
       "preis_eur": 13400,
       "einkauf_eur": 10260,
-      "standtage": 25,
+      "standzeit_markttage": 25,
       "reparatur_eur": 828,
       "aufbereitung_eur": 275,
       "eingekauft_bei": "Privat"
@@ -562,13 +562,13 @@
       "platz": "transporter:1",
       "typ": "transporter",
       "farbe": "grau",
-      "zustand": 2,
+      "zustand": 4,
       "modell": "Berghauer Fracht",
       "baujahr": 2013,
       "km": 248000,
       "preis_eur": 6900,
       "einkauf_eur": 3260,
-      "standtage": 61,
+      "standzeit_markttage": 61,
       "reparatur_eur": 960,
       "aufbereitung_eur": 333,
       "eingekauft_bei": "Privat"
@@ -578,13 +578,13 @@
       "platz": "kundenparkplatz:0",
       "typ": "kompaktklasse",
       "farbe": "silber",
-      "zustand": 4,
+      "zustand": 2,
       "modell": "Kundenfahrzeug",
       "baujahr": 2019,
       "km": 0,
       "preis_eur": 0,
       "einkauf_eur": 0,
-      "standtage": 0,
+      "standzeit_markttage": 0,
       "reparatur_eur": 0,
       "aufbereitung_eur": 0
     },
@@ -599,7 +599,7 @@
       "km": 0,
       "preis_eur": 0,
       "einkauf_eur": 0,
-      "standtage": 0,
+      "standzeit_markttage": 0,
       "reparatur_eur": 0,
       "aufbereitung_eur": 0
     },
@@ -608,14 +608,14 @@
       "platz": "werkstatt:hebebuehne_1",
       "typ": "mittelklasse",
       "farbe": "dunkelblau",
-      "zustand": 2,
+      "zustand": 4,
       "modell": "Vorlander Arvent",
       "baujahr": 2014,
       "km": 183000,
       "preis_eur": 0,
       "angehoben": 1.7,
       "einkauf_eur": 0,
-      "standtage": 0,
+      "standzeit_markttage": 0,
       "reparatur_eur": 0,
       "aufbereitung_eur": 0
     }
@@ -684,5 +684,7 @@
     "tag": 1,
     "datum": "Montag, 1. Oktober, Jahr 1",
     "phase": "Morgen"
-  }
+  },
+  "_hinweis_zustand": "Zustandsstufen wie Kanon zustandsstufen: 1 = neuwertig ... 5 = nicht fahrbereit (bis M1 war die Graubox-Skala umgekehrt, Kapitel 04 G1).",
+  "_hinweis_zeit": "standzeit_markttage und alle Standzeit-Schwellen in kaufmaennisch zaehlen in MARKTtagen (Kanon welt.marktzeit, Faktor 7 je Spieltag). Angezeigt wird beides: 'Tag 6 · 42 Markttage' (Kapitel 04 G7)."
 }

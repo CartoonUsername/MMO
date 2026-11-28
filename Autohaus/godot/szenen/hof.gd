@@ -304,7 +304,8 @@ func _klick_auf_fahrzeug(bildschirm: Vector2) -> void:
 
 
 func _zustandsfarben(an: bool) -> void:
-	var skala := {1: Color(0.75, 0.15, 0.15), 2: Color(0.85, 0.45, 0.12), 3: Color(0.85, 0.78, 0.18), 4: Color(0.45, 0.72, 0.25), 5: Color(0.20, 0.70, 0.45)}
+	# Kanon zustandsstufen: 1 = neuwertig (gruen) bis 5 = nicht fahrbereit (rot)
+	var skala := {1: Color(0.20, 0.70, 0.45), 2: Color(0.45, 0.72, 0.25), 3: Color(0.85, 0.78, 0.18), 4: Color(0.85, 0.45, 0.12), 5: Color(0.75, 0.15, 0.15)}
 	for kind in hof.get_children():
 		if not kind.name.begins_with("Fahrzeug_"):
 			continue
@@ -355,8 +356,8 @@ func _mache_bilder(verzeichnis: String) -> void:
 			var laengster := ""
 			var max_tage := -1.0
 			for f in Daten.fahrzeuge.get("bestand", []):
-				if float(f.get("preis_eur", 0)) > 0 and float(f.get("standtage", 0)) > max_tage:
-					max_tage = float(f.get("standtage", 0))
+				if float(f.get("preis_eur", 0)) > 0 and float(f.get("standzeit_markttage", 0)) > max_tage:
+					max_tage = float(f.get("standzeit_markttage", 0))
 					laengster = String(f.get("id", ""))
 			if laengster != "":
 				ui.waehle(laengster)

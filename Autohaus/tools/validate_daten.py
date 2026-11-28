@@ -785,6 +785,15 @@ def pruefe_graubox(hof: dict, fahrzeuge: dict, kanon: dict) -> list[Befund]:
                                            "Stufe 1 'neuwertig', hier ist Stufe 1 die schmutzigste. "
                                            "Gegen Kanon abzugleichen (Kapitel 04 Abschnitt 2.3).",
                               "zustand_optik"))
+    # G7: Standzeit nur in Markttagen und unter eindeutigem Namen (Kapitel 04 Abschnitt 2.3).
+    for f in bestand:
+        if "standtage" in f:
+            befunde.append(Befund(FEHLER, fd, "Feld 'standtage' ist mehrdeutig (Spiel- oder Markttage?). "
+                                              "Richtig: 'standzeit_markttage'.", f"bestand[{f.get('id', '?')}]"))
+        z = f.get("zustand")
+        if z is not None and (not isinstance(z, int) or not 1 <= z <= 5):
+            befunde.append(Befund(FEHLER, fd, f"Zustand {z!r} liegt nicht auf der Kanon-Skala 1 bis 5.",
+                                  f"bestand[{f.get('id', '?')}]"))
     return befunde
 
 

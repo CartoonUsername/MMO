@@ -16,7 +16,7 @@ static func fuer_fahrzeug(f: Dictionary) -> Dictionary:
 	var ek := float(f.get("einkauf_eur", 0))
 	var reparatur := float(f.get("reparatur_eur", 0))
 	var aufbereitung := float(f.get("aufbereitung_eur", 0))
-	var standtage := float(f.get("standtage", 0))
+	var standtage := float(f.get("standzeit_markttage", 0))  # Markttage (Kanon welt.marktzeit)
 	var standkosten_tag := standkosten_je_tag(ek)
 
 	var standkosten := standtage * standkosten_tag
@@ -31,7 +31,7 @@ static func fuer_fahrzeug(f: Dictionary) -> Dictionary:
 		"einkauf": ek,
 		"reparatur": reparatur,
 		"aufbereitung": aufbereitung,
-		"standtage": standtage,
+		"standzeit_markttage": standtage,
 		"standkosten": standkosten,
 		"standkosten_tag": standkosten_tag,
 		"steuer": steuer,
@@ -76,9 +76,9 @@ static func betrieb() -> Dictionary:
 		standkosten_tag += standkosten_je_tag(r["einkauf"])
 		erwarteter_rohertrag += r["rohertrag"]
 		erwarteter_deckungsbeitrag += r["deckungsbeitrag"]
-		if r["standtage"] >= risiko:
+		if r["standzeit_markttage"] >= risiko:
 			ueber_risiko += 1
-		elif r["standtage"] >= warnung:
+		elif r["standzeit_markttage"] >= warnung:
 			ueber_warnung += 1
 
 	# Wie viele Fahrzeuge muss man im Monat verkaufen, um die Fixkosten zu decken?
@@ -123,6 +123,13 @@ static func euro(betrag: float) -> String:
 		if zaehler % 3 == 0 and i > 0:
 			mit_punkt = "." + mit_punkt
 	return ("-" if negativ else "") + mit_punkt + " €"
+
+
+## Standzeit immer mit beiden Uhren (Kapitel 04 G7): "Tag 6 · 42 Markttage".
+## Ein Spieltag umfasst 7 Markttage (Kanon welt.marktzeit); angebrochene Spieltage zaehlen mit.
+static func standzeit_text(markttage: float) -> String:
+	var m := int(markttage)
+	return "Tag %d · %d Markttage" % [(m + 6) / 7, m]
 
 
 static func standzeit_farbe(tage: float) -> Color:

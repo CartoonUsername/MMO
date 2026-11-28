@@ -81,7 +81,7 @@ static func _deckel(st: SurfaceTool, ring: Array, vorne: bool) -> void:
 
 
 ## Baut aus den Masswerten eines Fahrzeugtyps ein Standardprofil (Stufenheck, Fliessheck, Kasten).
-## bauform: "limousine", "fliessheck", "kombi", "suv", "kasten", "coupe", "cabrio"
+## bauform (Kanon karosserieformen): "limousine", "schraegheck", "kombi", "suv", "kastenwagen", "coupe", "cabrio"
 static func profil_aus_massen(typ: Dictionary, bauform: String) -> Array:
 	var L := float(typ["laenge"])
 	var B := float(typ["breite"])
@@ -96,14 +96,14 @@ static func profil_aus_massen(typ: Dictionary, bauform: String) -> Array:
 	var heck_oben := hu
 	var dach := H
 	match bauform:
-		"kasten":
+		"kastenwagen":
 			a_saeule = -0.5 + 0.22
 			c_saeule = 0.46
 			heck_oben = H - 0.05
 		"kombi":
 			c_saeule = 0.40
 			heck_oben = H - 0.18
-		"fliessheck":
+		"schraegheck":
 			c_saeule = rs * 0.5 + 0.04
 			heck_oben = hu + (H - hu) * 0.35
 		"suv":

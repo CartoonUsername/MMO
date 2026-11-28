@@ -180,7 +180,7 @@ func aktualisiere_kopf(blick: String, abstand: float) -> void:
 		Kalkulation.euro(w["kontostand"]), int(w["bestand"]),
 		Kalkulation.euro(w["bestandswert"]), Kalkulation.euro(w["gebundenes_kapital"])
 	]
-	kopf_rechts.text = "Kosten heute %s  ·  Langsteher: %d ueber 56 Tagen, %d ueber 90\n%s  ·  %.0f m" % [
+	kopf_rechts.text = "Kosten heute %s  ·  Langsteher: %d ueber Tag 8, %d ueber Tag 13\n%s  ·  %.0f m" % [
 		Kalkulation.euro(w["kosten_tag"]), int(w["ueber_warnung"]), int(w["ueber_risiko"]), blick, abstand
 	]
 
@@ -201,7 +201,7 @@ func fuelle_liste() -> void:
 		"ertrag":
 			eintraege.sort_custom(func(a, b): return a["r"]["deckungsbeitrag"] > b["r"]["deckungsbeitrag"])
 		_:
-			eintraege.sort_custom(func(a, b): return a["r"]["standtage"] > b["r"]["standtage"])
+			eintraege.sort_custom(func(a, b): return a["r"]["standzeit_markttage"] > b["r"]["standzeit_markttage"])
 
 	for e in eintraege:
 		var f: Dictionary = e["f"]
@@ -222,7 +222,7 @@ func fuelle_liste() -> void:
 
 		var balken := ColorRect.new()
 		balken.custom_minimum_size = Vector2(5, 0)
-		balken.color = Kalkulation.standzeit_farbe(r["standtage"])
+		balken.color = Kalkulation.standzeit_farbe(r["standzeit_markttage"])
 		inhalt.add_child(balken)
 
 		var links := VBoxContainer.new()
@@ -230,7 +230,7 @@ func fuelle_liste() -> void:
 		links.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		inhalt.add_child(links)
 		links.add_child(_label(String(f.get("modell", "?")), 14))
-		links.add_child(_label("%d · %s km · Zustand %d" % [int(f.get("baujahr", 0)), _tausender(int(f.get("km", 0))), int(f.get("zustand", 3))], 11, TEXT_LEISE))
+		links.add_child(_label("%d · %s km · %s" % [int(f.get("baujahr", 0)), _tausender(int(f.get("km", 0))), String(Daten.zustand_optik(int(f.get("zustand", 3))).get("name", "?"))], 11, TEXT_LEISE))
 
 		var rechts := VBoxContainer.new()
 		rechts.add_theme_constant_override("separation", 0)
@@ -239,7 +239,7 @@ func fuelle_liste() -> void:
 		var preis := _label(Kalkulation.euro(r["verkaufspreis"]), 14)
 		preis.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		rechts.add_child(preis)
-		var tage := _label("%d Tage" % int(r["standtage"]), 11, Kalkulation.standzeit_farbe(r["standtage"]))
+		var tage := _label(Kalkulation.standzeit_text(r["standzeit_markttage"]), 11, Kalkulation.standzeit_farbe(r["standzeit_markttage"]))
 		tage.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		rechts.add_child(tage)
 
@@ -288,7 +288,7 @@ func _zeichne_karte(id: String) -> void:
 	_zeile("Rohertrag  (%.1f %%)" % r["rohertrag_prozent"], r["rohertrag"], true, GUT if r["rohertrag"] > 0 else SCHLECHT)
 	karte.add_child(HSeparator.new())
 	_zeile("Differenzbesteuerung (19/119 der Marge)", -r["steuer"])
-	_zeile("Standkosten (%d Tage x %.0f EUR)" % [int(r["standtage"]), r["standkosten_tag"]], -r["standkosten"])
+	_zeile("Standkosten (%d Markttage x %.0f EUR)" % [int(r["standzeit_markttage"]), r["standkosten_tag"]], -r["standkosten"])
 	_zeile("Gewaehrleistungsruecklage", -r["gewaehrleistung"])
 	var db_farbe := GUT if r["deckungsbeitrag"] > 0 else SCHLECHT
 	_zeile("Bleibt uebrig  (%.1f %%)" % r["deckungsbeitrag_prozent"], r["deckungsbeitrag"], true, db_farbe)
@@ -296,8 +296,8 @@ func _zeichne_karte(id: String) -> void:
 	var hinweis_text := ""
 	if r["deckungsbeitrag"] < 0:
 		hinweis_text = "Dieses Fahrzeug steht zu lange: die Standkosten haben die Marge aufgefressen. Preis senken oder abstossen."
-	elif r["standtage"] >= 56:
-		hinweis_text = "Ueber der mittleren Standzeit von 56 Tagen. Jeder weitere Tag kostet 25 Euro."
+	elif r["standzeit_markttage"] >= 56:
+		hinweis_text = "Ueber der mittleren Standzeit von 56 Markttagen (Tag 8). Jeder weitere Markttag kostet rund 25 Euro."
 	elif r["rohertrag_prozent"] > 14:
 		hinweis_text = "Gute Spanne. Wenn es schnell weggeht, ist das ein Fahrzeug nach Plan."
 	if hinweis_text != "":
@@ -336,8 +336,8 @@ func zeige_bilanz(an: bool) -> void:
 	_bilanzzeile("Fahrzeuge im Bestand", "%d" % int(w["bestand"]))
 	_bilanzzeile("Verkaufswert des Bestands", Kalkulation.euro(w["bestandswert"]))
 	_bilanzzeile("gebundenes Kapital (Einkauf, Reparatur, Aufbereitung)", Kalkulation.euro(w["gebundenes_kapital"]))
-	_bilanzzeile("laenger als 56 Tage auf dem Hof", "%d Fahrzeuge" % int(w["ueber_warnung"]), Color(0.98, 0.70, 0.28))
-	_bilanzzeile("laenger als 90 Tage (Risikobestand)", "%d Fahrzeuge" % int(w["ueber_risiko"]), SCHLECHT)
+	_bilanzzeile("laenger als 56 Markttage (Tag 8) auf dem Hof", "%d Fahrzeuge" % int(w["ueber_warnung"]), Color(0.98, 0.70, 0.28))
+	_bilanzzeile("laenger als 90 Markttage (Tag 13, Risikobestand)", "%d Fahrzeuge" % int(w["ueber_risiko"]), SCHLECHT)
 	bilanz.add_child(HSeparator.new())
 
 	bilanz.add_child(_label("WAS DER TAG KOSTET", 12, TEXT_LEISE))
@@ -353,7 +353,7 @@ func zeige_bilanz(an: bool) -> void:
 	_bilanzzeile("im Schnitt je Fahrzeug", Kalkulation.euro(w["db_schnitt"]))
 	_bilanzzeile("noetige Verkaeufe im Monat, nur fuer die Fixkosten", "%.1f Fahrzeuge" % w["noetige_verkaeufe_monat"], Color(0.95, 0.82, 0.45))
 	bilanz.add_child(HSeparator.new())
-	var schluss := _label("Deshalb entscheidet die Standzeit, nicht der Aufschlag: bei einem Fahrzeug fuer 18.000 Euro kosten 56 Tage auf dem Hof rund 1.350 Euro und damit die halbe Marge. Je guenstiger das Auto, desto hoeher muss die prozentuale Spanne sein.", 13, Color(0.95, 0.82, 0.45))
+	var schluss := _label("Deshalb entscheidet die Standzeit, nicht der Aufschlag: bei einem Fahrzeug fuer 18.000 Euro kosten 56 Markttage (Tag 8) auf dem Hof rund 1.350 Euro und damit die halbe Marge. Je guenstiger das Auto, desto hoeher muss die prozentuale Spanne sein.", 13, Color(0.95, 0.82, 0.45))
 	schluss.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	schluss.custom_minimum_size = Vector2(580, 0)
 	bilanz.add_child(schluss)
