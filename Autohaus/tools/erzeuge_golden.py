@@ -261,7 +261,57 @@ def wirtschaft() -> dict:
     }
 
 
-ERZEUGER = {"kern_basis.json": kern_basis, "wirtschaft.json": wirtschaft}
+def handel() -> dict:
+    """Angebotserzeugung, Verkaufswahrscheinlichkeit, Nachlass und ein Bot-Replay der Handelskette."""
+    import spiel_ref as S
+    modell, kanon = P.lade_modell(), P.lade_kanon_daten()
+    kanon_roh = _lade("kanon.json")
+    angebote = []
+    for nr in range(1, 61):
+        tag = P.tag_aus_spieltag(1 + (nr * 37) % 900, modell)
+        region = list(kanon["regionen"])[nr % len(kanon["regionen"])]
+        f = P.erzeuge_angebot("golden", nr, tag, region, modell, kanon)
+        f.kanaele, f.fotos = (["hof", "onlineboerse"], 12) if nr % 2 else (["hof"], 3)
+        f.historie_offengelegt, f.beschreibung_vollstaendig = nr % 3 != 0, nr % 4 != 0
+        m = P.Markt("golden", modell, kanon)
+        mw = P.marktwert(f, tag, m, modell=modell, kanon=kanon)
+        # ganze Cent wie im Spiel: Kommazahlen kommen durch Godots JSON-Leser nicht bitgenau zurueck
+        preis = cent(mw["inseratsniveau_eur"] * (0.85 + (nr % 7) * 0.05)) / 100.0
+        vw = P.verkaufswahrscheinlichkeit(f, preis, tag, m, modell=modell, kanon=kanon)
+        zb = P.zahlungsbereitschaft(["familie", "berufspendler", "schnaeppchenjaeger"][nr % 3], f, tag,
+                                    None if nr % 5 else 9000.0, (nr % 10) / 10.0, nr % 2 == 0, m,
+                                    modell=modell, kanon=kanon)
+        angebote.append({"nummer": nr, "spieltag": tag.spieltag, "region": region, "fahrzeug": vars(f),
+                         "preis_cent": cent(preis), "p": vw["p"], "label": vw["label"],
+                         "zahlungsbereitschaft_cent": cent(zb["zahlungsbereitschaft_eur"]),
+                         "kundentyp": ["familie", "berufspendler", "schnaeppchenjaeger"][nr % 3],
+                         "budget_eur": None if nr % 5 else 9000.0, "passung": (nr % 10) / 10.0,
+                         "finanzierung": nr % 2 == 0})
+    nachlass = [{"u": u, "standtage": t, "kundentyp": k, "wert": P.verhandlungsnachlass(u, t, k, modell)}
+                for u in (0.0, 0.1, 0.5, 0.93, 0.999) for t in (0, 30, 70, 120) for k in ("familie", "haendlerkollege")]
+    spiel, aufzeichnung = S.spiele_bot("replay-1", 7 * 40, modell, kanon_roh)
+    knapp = S.Spiel("knapp", modell, kanon_roh, {"startkasse_cent": 0})
+    erstes = knapp.angebote[0]
+    knapp.kasse_cent = erstes["forderung_cent"]
+    knapp.befehl({"art": "kaufen", "angebot": erstes["id"], "preis_cent": erstes["forderung_cent"]})
+    for _ in range(14):
+        knapp.schritt()
+    return {
+        "_hinweis": "ERZEUGT von tools/erzeuge_golden.py aus tools/preissim.py und tools/spiel_ref.py. "
+                    "Nicht von Hand aendern.",
+        "angebote": angebote,
+        "nachlass": nachlass,
+        "replay": {"seed": "replay-1", "markttage": 7 * 40, "befehle": aufzeichnung,
+                   "kasse_cent": spiel.kasse_cent, "ereignisse": len(spiel.protokoll.ereignisse),
+                   "pruefsumme": spiel.protokoll.pruefsumme(),
+                   "verkauft": spiel.verkauft, "bestand": sorted(p["id"] for p in spiel.bestand)},
+        "knapp": {"kasse_cent": knapp.kasse_cent, "pruefsumme": knapp.protokoll.pruefsumme(),
+                  "warnungen": [e["parameter"] for e in knapp.protokoll.ereignisse
+                                if e["id"] == "liquiditaetswarnung"]},
+    }
+
+
+ERZEUGER = {"kern_basis.json": kern_basis, "wirtschaft.json": wirtschaft, "handel.json": handel}
 
 
 def erzeuge() -> dict[str, bytes]:

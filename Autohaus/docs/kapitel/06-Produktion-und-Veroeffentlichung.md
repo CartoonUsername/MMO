@@ -126,7 +126,7 @@ Abnahme: `kanon_check.py` 0 Fehler, `validate_daten.py` 0 Fehler (beides am 2026
 | `ak_m1_t1` | Tester, die nach 20 Minuten Textmodus Rohertrag und „Bleibt übrig“ richtig erklären | ≥ 4 von 5 |
 
 **Stand M1 (2026-11-28, gebaut und getestet):**
-- **Erledigt:** `ap_godot_47`, `ap_datenkopie`, `ap_testlaeufer`, `ap_kern_basis`, `ap_v8_kalibrierung`, `ap_golden_wirtschaft` und `ap_graubox_kanon`.
+- **Erledigt:** `ap_godot_47`, `ap_datenkopie`, `ap_testlaeufer`, `ap_kern_basis`, `ap_v8_kalibrierung`, `ap_golden_wirtschaft`, `ap_graubox_kanon` und `ap_handel_kern`.
 - **`ap_graubox_kanon`:**
   - Zustandsskala gedreht (1 = neuwertig … 5 = nicht fahrbereit, G1).
   - Typen und Bauformen folgen dem Kanon (G2, G3).
@@ -138,7 +138,21 @@ Abnahme: `kanon_check.py` 0 Fehler, `validate_daten.py` 0 Fehler (beides am 2026
   - je Fahrzeug Marktwert, alle Teilfaktoren, Einkaufsgrenze, Standkosten, Gewährleistung, HU und Steuer;
   - dazu die V8-Musterrechnung (VK 18.000 €, EK 15.300 € → USt 431,09 €).
 - **Ergebnis:** Godot trifft alles auf 0 Cent (`ak_m1_golden` erfüllt), und eine Gegenprobe mit einem verfälschten Cent wird erkannt.
-- **Noch offen:** `kalkulation.gd` als reine Anzeige sowie `ap_handel_kern` bis `ap_replays_bots`.
+- **`ap_handel_kern`:**
+  - `tools/spiel_ref.py` (Python-Referenz) und `godot/kern/spiel.gd` mit `befehl()` und `schritt()` in der Reihenfolge aus 04 §6.3.
+  - Die Kette: drei Angebote je Spieltag, Sichtprüfung, Kauf, Reparatur in der eigenen Werkstatt, Inserat, Kunde, Abrechnung mit 19/119 auf die Marge, Gewährleistungsrücklage, Tagesabschluss, `liquiditaetswarnung`.
+  - Golden-Datei `handel.json`:
+    - 60 Angebote mit Verkaufschance und Zahlungsbereitschaft;
+    - 40 Nachlassfälle;
+    - ein Bot-Replay über 40 Spieltage (280 Markttage, 698 Ereignisse, 23 Verkäufe).
+  - Ergebnis: Godot trifft das Replay mit derselben SHA-256-Prüfsumme und Kasse auf den Cent; ein um 1 Cent verfälschter Kauf wird erkannt.
+  - *Vorschlag (Claude), in `KONFIG` änderbar:*
+    - Kauf zum geforderten Preis (Feilschen folgt mit `ap_verhandlung_kern`);
+    - der Kunde zahlt den Inseratspreis minus den K1-Nachlass;
+    - die Kasse darf ins Minus (Kontokorrent);
+    - die Warnung kommt unter 14 Markttagen laufender Kosten.
+  - **Noch nicht in der Kette:** Fixkosten, Löhne, Aufbereitung, Zinsen (K10). Darum liegt der Rohertrag des Bots mit rund 25 % über V8 – das ist kein Kalibrierfehler von K1, die Abnahme `ak_m1_rohertrag` gilt erst mit der vollen Kette.
+- **Noch offen:** `kalkulation.gd` als reine Anzeige sowie `ap_verhandlung_kern` bis `ap_replays_bots`.
 
 **Risiken:** Python und GDScript runden verschieden (hoch; Gegenmittel Cent-Ganzzahlen, ein Rundungsort, SHA-256 beidseitig, 04 §6.4/§7.3). V8-Kalibrierung macht das Spiel vergeblich (mittel; Gegenmittel: Standzeit als sichtbarer Hebel, Schwierigkeit als Regelsatz).
 

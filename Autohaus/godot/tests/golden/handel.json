@@ -1,0 +1,6621 @@
+{
+ "_hinweis": "ERZEUGT von tools/erzeuge_golden.py aus tools/preissim.py und tools/spiel_ref.py. Nicht von Hand aendern.",
+ "angebote": [
+  {
+   "nummer": 1,
+   "spieltag": 38,
+   "region": "walbek",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "vorlander",
+    "antrieb": "benzin",
+    "alter_jahre": 16.49,
+    "km": 160450,
+    "zustand": {
+     "motor": 4,
+     "getriebe": 4,
+     "karosserie": 3,
+     "fahrwerk": 3,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 3,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "optik"
+    ],
+    "region": "walbek",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 656,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 161652,
+   "p": 0.04034086832526388,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 176192,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.1,
+   "finanzierung": false
+  },
+  {
+   "nummer": 2,
+   "spieltag": 75,
+   "region": "seegrund",
+   "fahrzeug": {
+    "segment": "suv_gelaendewagen",
+    "marke": "berghauer",
+    "antrieb": "benzin",
+    "alter_jahre": 1.01,
+    "km": 17913,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 3,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit",
+     "infotainment",
+     "zugkraft"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 4,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 455,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "import",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 4904228,
+   "p": 0.0031972615974221958,
+   "label": "guter_preis",
+   "zahlungsbereitschaft_cent": 4719858,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.2,
+   "finanzierung": true
+  },
+  {
+   "nummer": 3,
+   "spieltag": 112,
+   "region": "oberdorne",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "vorlander",
+    "antrieb": "mild_hybrid",
+    "alter_jahre": 8.08,
+    "km": 114426,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "infotainment",
+     "winter"
+    ],
+    "region": "oberdorne",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 1800.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 183,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "haendlerauktion",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1123120,
+   "p": 0.01173697806949277,
+   "label": "fairer_preis",
+   "zahlungsbereitschaft_cent": 1112423,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.3,
+   "finanzierung": false
+  },
+  {
+   "nummer": 4,
+   "spieltag": 149,
+   "region": "grauthal_mitte",
+   "fahrzeug": {
+    "segment": "mittelklasse",
+    "marke": "nuvolt",
+    "antrieb": "diesel",
+    "alter_jahre": 1.28,
+    "km": 15395,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "winter"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 1800.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 233,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": false,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "inzahlungnahme",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 2877829,
+   "p": 0.0019259862665317684,
+   "label": "fairer_preis",
+   "zahlungsbereitschaft_cent": 2766892,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.4,
+   "finanzierung": true
+  },
+  {
+   "nummer": 5,
+   "spieltag": 186,
+   "region": "walbek",
+   "fahrzeug": {
+    "segment": "suv_gelaendewagen",
+    "marke": "nuvolt",
+    "antrieb": "diesel",
+    "alter_jahre": 20.11,
+    "km": 164526,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 3,
+     "karosserie": 3,
+     "fahrwerk": 3,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 4,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "optik",
+     "zugkraft"
+    ],
+    "region": "walbek",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 31,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 731896,
+   "p": 0.0055118135085651465,
+   "label": "erhoeht",
+   "zahlungsbereitschaft_cent": 633676,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": 9000.0,
+   "passung": 0.5,
+   "finanzierung": false
+  },
+  {
+   "nummer": 6,
+   "spieltag": 223,
+   "region": "seegrund",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "kaldra",
+    "antrieb": "benzin",
+    "alter_jahre": 5.06,
+    "km": 45228,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 4,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": true,
+    "tacho_nachgewiesen": false,
+    "km_echt": 94870,
+    "historienluecken": 1,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 204,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "inzahlungnahme",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1364948,
+   "p": 0.0009,
+   "label": "hoch",
+   "zahlungsbereitschaft_cent": 1209519,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.6,
+   "finanzierung": true
+  },
+  {
+   "nummer": 7,
+   "spieltag": 260,
+   "region": "oberdorne",
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "nirako",
+    "antrieb": "elektro",
+    "alter_jahre": 9.97,
+    "km": 78081,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 4,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "optik"
+    ],
+    "region": "oberdorne",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 1800.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 302,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "import",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 667367,
+   "p": 0.06551302006859488,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 815048,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.7,
+   "finanzierung": false
+  },
+  {
+   "nummer": 8,
+   "spieltag": 297,
+   "region": "grauthal_mitte",
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "kaldra",
+    "antrieb": "benzin",
+    "alter_jahre": 8.27,
+    "km": 152137,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 3,
+     "karosserie": 3,
+     "fahrwerk": 2,
+     "bremsen": 4,
+     "reifen": 3,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "winter",
+     "optik"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 1800.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 455,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": false,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 462119,
+   "p": 0.009740042607092865,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 498796,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.8,
+   "finanzierung": true
+  },
+  {
+   "nummer": 9,
+   "spieltag": 334,
+   "region": "walbek",
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "nirako",
+    "antrieb": "benzin",
+    "alter_jahre": 9.78,
+    "km": 164009,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 4,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit",
+     "winter",
+     "optik",
+     "zugkraft"
+    ],
+    "region": "walbek",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 465,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 872761,
+   "p": 0.021432576417679407,
+   "label": "guter_preis",
+   "zahlungsbereitschaft_cent": 962443,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.9,
+   "finanzierung": false
+  },
+  {
+   "nummer": 10,
+   "spieltag": 371,
+   "region": "seegrund",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "kaldra",
+    "antrieb": "elektro",
+    "alter_jahre": 19.19,
+    "km": 344922,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 3,
+     "karosserie": 4,
+     "fahrwerk": 3,
+     "bremsen": 2,
+     "reifen": 4,
+     "elektrik": 3,
+     "innenraum": 3,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit",
+     "infotainment",
+     "winter"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 3,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 568,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "behoerdenverkauf",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 86712,
+   "p": 0.00323268512071765,
+   "label": "fairer_preis",
+   "zahlungsbereitschaft_cent": 84234,
+   "kundentyp": "berufspendler",
+   "budget_eur": 9000.0,
+   "passung": 0.0,
+   "finanzierung": true
+  },
+  {
+   "nummer": 11,
+   "spieltag": 408,
+   "region": "oberdorne",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "kaldra",
+    "antrieb": "benzin",
+    "alter_jahre": 11.65,
+    "km": 92804,
+    "zustand": {
+     "motor": 3,
+     "getriebe": 3,
+     "karosserie": 3,
+     "fahrwerk": 2,
+     "bremsen": 3,
+     "reifen": 3,
+     "elektrik": 3,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "winter",
+     "optik",
+     "zugkraft"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": true,
+    "tacho_nachgewiesen": false,
+    "km_echt": 136185,
+    "historienluecken": 1,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 160,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 479420,
+   "p": 0.009202348294074137,
+   "label": "fairer_preis",
+   "zahlungsbereitschaft_cent": 413105,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.1,
+   "finanzierung": false
+  },
+  {
+   "nummer": 12,
+   "spieltag": 445,
+   "region": "grauthal_mitte",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "nirako",
+    "antrieb": "benzin",
+    "alter_jahre": 12.74,
+    "km": 132992,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 3,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 3,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "winter",
+     "optik",
+     "zugkraft"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 239,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": false,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1182315,
+   "p": 0.0016195000382811496,
+   "label": "erhoeht",
+   "zahlungsbereitschaft_cent": 1054359,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.2,
+   "finanzierung": true
+  },
+  {
+   "nummer": 13,
+   "spieltag": 482,
+   "region": "walbek",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "vorlander",
+    "antrieb": "benzin",
+    "alter_jahre": 10.35,
+    "km": 103468,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 3,
+     "karosserie": 3,
+     "fahrwerk": 2,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "infotainment"
+    ],
+    "region": "walbek",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 491,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "haendlerauktion",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1077910,
+   "p": 0.005655068637315535,
+   "label": "hoch",
+   "zahlungsbereitschaft_cent": 937313,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.3,
+   "finanzierung": false
+  },
+  {
+   "nummer": 14,
+   "spieltag": 519,
+   "region": "seegrund",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "berghauer",
+    "antrieb": "diesel",
+    "alter_jahre": 6.17,
+    "km": 87661,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 3,
+     "elektrik": 3,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 91,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1219732,
+   "p": 0.015308282771305092,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 1339313,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.4,
+   "finanzierung": true
+  },
+  {
+   "nummer": 15,
+   "spieltag": 556,
+   "region": "oberdorne",
+   "fahrzeug": {
+    "segment": "mittelklasse",
+    "marke": "vorlander",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 15.65,
+    "km": 124852,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 4,
+     "karosserie": 4,
+     "fahrwerk": 4,
+     "bremsen": 3,
+     "reifen": 3,
+     "elektrik": 3,
+     "innenraum": 2,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "infotainment",
+     "winter",
+     "optik"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 115,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "inzahlungnahme",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 771248,
+   "p": 0.026415219838467997,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 865104,
+   "kundentyp": "familie",
+   "budget_eur": 9000.0,
+   "passung": 0.5,
+   "finanzierung": false
+  },
+  {
+   "nummer": 16,
+   "spieltag": 593,
+   "region": "grauthal_mitte",
+   "fahrzeug": {
+    "segment": "suv_gelaendewagen",
+    "marke": "nirako",
+    "antrieb": "benzin",
+    "alter_jahre": 2.48,
+    "km": 20384,
+    "zustand": {
+     "motor": 3,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "infotainment",
+     "zugkraft"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 1800.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 404,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": false,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "haendlerauktion",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 3285067,
+   "p": 0.0036799496537728454,
+   "label": "guter_preis",
+   "zahlungsbereitschaft_cent": 3556765,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.6,
+   "finanzierung": true
+  },
+  {
+   "nummer": 17,
+   "spieltag": 630,
+   "region": "walbek",
+   "fahrzeug": {
+    "segment": "suv_gelaendewagen",
+    "marke": "nirako",
+    "antrieb": "plugin_hybrid",
+    "alter_jahre": 1.27,
+    "km": 25590,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "infotainment"
+    ],
+    "region": "walbek",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 357,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 3497051,
+   "p": 0.008942196681569215,
+   "label": "fairer_preis",
+   "zahlungsbereitschaft_cent": 3363830,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.7,
+   "finanzierung": false
+  },
+  {
+   "nummer": 18,
+   "spieltag": 667,
+   "region": "seegrund",
+   "fahrzeug": {
+    "segment": "suv_gelaendewagen",
+    "marke": "berghauer",
+    "antrieb": "benzin",
+    "alter_jahre": 7.09,
+    "km": 55005,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 3,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit",
+     "infotainment",
+     "winter",
+     "zugkraft"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 694,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 2965296,
+   "p": 0.0010085139956917144,
+   "label": "erhoeht",
+   "zahlungsbereitschaft_cent": 2931676,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.8,
+   "finanzierung": true
+  },
+  {
+   "nummer": 19,
+   "spieltag": 704,
+   "region": "oberdorne",
+   "fahrzeug": {
+    "segment": "sportwagen_coupe",
+    "marke": "torrek",
+    "antrieb": "elektro",
+    "alter_jahre": 4.68,
+    "km": 43574,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit",
+     "infotainment"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 3,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 241,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "import",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 4003339,
+   "p": 0.003335587588901231,
+   "label": "erhoeht",
+   "zahlungsbereitschaft_cent": 3847365,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.9,
+   "finanzierung": false
+  },
+  {
+   "nummer": 20,
+   "spieltag": 741,
+   "region": "grauthal_mitte",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "nirako",
+    "antrieb": "diesel",
+    "alter_jahre": 1.74,
+    "km": 22454,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "infotainment",
+     "winter",
+     "optik",
+     "zugkraft"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 357,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": false,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 3014386,
+   "p": 0.0009,
+   "label": "hoch",
+   "zahlungsbereitschaft_cent": 1035000,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": 9000.0,
+   "passung": 0.0,
+   "finanzierung": true
+  },
+  {
+   "nummer": 21,
+   "spieltag": 778,
+   "region": "walbek",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "vorlander",
+    "antrieb": "elektro",
+    "alter_jahre": 16.12,
+    "km": 144309,
+    "zustand": {
+     "motor": 4,
+     "getriebe": 3,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 3,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit"
+    ],
+    "region": "walbek",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 1800.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 219,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "haendlerauktion",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 257376,
+   "p": 0.06341661405620516,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 294143,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.1,
+   "finanzierung": false
+  },
+  {
+   "nummer": 22,
+   "spieltag": 815,
+   "region": "seegrund",
+   "fahrzeug": {
+    "segment": "sportwagen_coupe",
+    "marke": "torrek",
+    "antrieb": "elektro",
+    "alter_jahre": 1.99,
+    "km": 37631,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 1,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "infotainment"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 0,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 5433357,
+   "p": 0.006201290271340863,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 6037064,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.2,
+   "finanzierung": true
+  },
+  {
+   "nummer": 23,
+   "spieltag": 852,
+   "region": "oberdorne",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "nuvolt",
+    "antrieb": "diesel",
+    "alter_jahre": 8.83,
+    "km": 146169,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 3,
+     "fahrwerk": 3,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "infotainment",
+     "zugkraft"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 143,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "insolvenzposten",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 735086,
+   "p": 0.02506021299245754,
+   "label": "guter_preis",
+   "zahlungsbereitschaft_cent": 714821,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.3,
+   "finanzierung": false
+  },
+  {
+   "nummer": 24,
+   "spieltag": 889,
+   "region": "grauthal_mitte",
+   "fahrzeug": {
+    "segment": "mittelklasse",
+    "marke": "mirell",
+    "antrieb": "elektro",
+    "alter_jahre": 13.4,
+    "km": 168920,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 3,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 3,
+     "innenraum": 3,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "infotainment",
+     "zugkraft"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 1800.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 613,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": false,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "inzahlungnahme",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 715330,
+   "p": 0.004464722930827175,
+   "label": "fairer_preis",
+   "zahlungsbereitschaft_cent": 715330,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.4,
+   "finanzierung": true
+  },
+  {
+   "nummer": 25,
+   "spieltag": 26,
+   "region": "walbek",
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "nuvolt",
+    "antrieb": "benzin",
+    "alter_jahre": 4.03,
+    "km": 84518,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "zugkraft"
+    ],
+    "region": "walbek",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 1800.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 66,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1242634,
+   "p": 0.016794329749030626,
+   "label": "fairer_preis",
+   "zahlungsbereitschaft_cent": 900000,
+   "kundentyp": "berufspendler",
+   "budget_eur": 9000.0,
+   "passung": 0.5,
+   "finanzierung": false
+  },
+  {
+   "nummer": 26,
+   "spieltag": 63,
+   "region": "seegrund",
+   "fahrzeug": {
+    "segment": "obere_mittelklasse",
+    "marke": "valtor",
+    "antrieb": "benzin",
+    "alter_jahre": 3.78,
+    "km": 71140,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "infotainment"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 70,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 2988704,
+   "p": 0.0010424107058921845,
+   "label": "erhoeht",
+   "zahlungsbereitschaft_cent": 2613499,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.6,
+   "finanzierung": true
+  },
+  {
+   "nummer": 27,
+   "spieltag": 100,
+   "region": "oberdorne",
+   "fahrzeug": {
+    "segment": "kleinstwagen",
+    "marke": "kaldra",
+    "antrieb": "benzin",
+    "alter_jahre": 8.69,
+    "km": 98101,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "winter"
+    ],
+    "region": "oberdorne",
+    "unfall": "mittel",
+    "unfall_reparaturkosten_eur": 4600.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 225,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 462435,
+   "p": 0.0030078661278917277,
+   "label": "hoch",
+   "zahlungsbereitschaft_cent": 413606,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.7,
+   "finanzierung": false
+  },
+  {
+   "nummer": 28,
+   "spieltag": 137,
+   "region": "grauthal_mitte",
+   "fahrzeug": {
+    "segment": "mittelklasse",
+    "marke": "nirako",
+    "antrieb": "benzin",
+    "alter_jahre": 1.03,
+    "km": 17176,
+    "zustand": {
+     "motor": 3,
+     "getriebe": 2,
+     "karosserie": 1,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "winter",
+     "optik"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 391,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": false,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "inzahlungnahme",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 3356912,
+   "p": 0.010971247047352828,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 4137371,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.8,
+   "finanzierung": true
+  },
+  {
+   "nummer": 29,
+   "spieltag": 174,
+   "region": "walbek",
+   "fahrzeug": {
+    "segment": "suv_gelaendewagen",
+    "marke": "nuvolt",
+    "antrieb": "elektro",
+    "alter_jahre": 7.08,
+    "km": 134512,
+    "zustand": {
+     "motor": 3,
+     "getriebe": 2,
+     "karosserie": 4,
+     "fahrwerk": 3,
+     "bremsen": 4,
+     "reifen": 2,
+     "elektrik": 4,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis"
+    ],
+    "region": "walbek",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 4,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 13,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 686031,
+   "p": 0.043687919379635544,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 747737,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.9,
+   "finanzierung": false
+  },
+  {
+   "nummer": 30,
+   "spieltag": 211,
+   "region": "seegrund",
+   "fahrzeug": {
+    "segment": "cabrio_roadster",
+    "marke": "torrek",
+    "antrieb": "diesel",
+    "alter_jahre": 12.15,
+    "km": 136186,
+    "zustand": {
+     "motor": 3,
+     "getriebe": 3,
+     "karosserie": 2,
+     "fahrwerk": 3,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "winter",
+     "zugkraft"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 495,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "inzahlungnahme",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1320311,
+   "p": 0.005201687623444708,
+   "label": "guter_preis",
+   "zahlungsbereitschaft_cent": 1035000,
+   "kundentyp": "familie",
+   "budget_eur": 9000.0,
+   "passung": 0.0,
+   "finanzierung": true
+  },
+  {
+   "nummer": 31,
+   "spieltag": 248,
+   "region": "oberdorne",
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "nuvolt",
+    "antrieb": "benzin",
+    "alter_jahre": 6.67,
+    "km": 72501,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 3,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 3,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "winter",
+     "optik"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 309,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "leasingrueckgabe",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 993444,
+   "p": 0.017420574960974194,
+   "label": "fairer_preis",
+   "zahlungsbereitschaft_cent": 974522,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.1,
+   "finanzierung": false
+  },
+  {
+   "nummer": 32,
+   "spieltag": 285,
+   "region": "grauthal_mitte",
+   "fahrzeug": {
+    "segment": "kleinstwagen",
+    "marke": "kaldra",
+    "antrieb": "diesel",
+    "alter_jahre": 17.64,
+    "km": 187344,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 3,
+     "karosserie": 2,
+     "fahrwerk": 3,
+     "bremsen": 2,
+     "reifen": 3,
+     "elektrik": 3,
+     "innenraum": 3,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "winter"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 1800.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 50,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": false,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "inzahlungnahme",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 81111,
+   "p": 0.0029221196044427323,
+   "label": "fairer_preis",
+   "zahlungsbereitschaft_cent": 71363,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.2,
+   "finanzierung": true
+  },
+  {
+   "nummer": 33,
+   "spieltag": 322,
+   "region": "walbek",
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "kaldra",
+    "antrieb": "benzin",
+    "alter_jahre": 4.9,
+    "km": 100672,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "winter",
+     "zugkraft"
+    ],
+    "region": "walbek",
+    "unfall": "bagatelle",
+    "unfall_reparaturkosten_eur": 450.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 276,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1141527,
+   "p": 0.006188063484924391,
+   "label": "erhoeht",
+   "zahlungsbereitschaft_cent": 1027869,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.3,
+   "finanzierung": false
+  },
+  {
+   "nummer": 34,
+   "spieltag": 359,
+   "region": "seegrund",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "nuvolt",
+    "antrieb": "benzin",
+    "alter_jahre": 14.09,
+    "km": 232055,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 3,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "optik"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 4,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 219,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "leasingrueckgabe",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 655955,
+   "p": 0.0009,
+   "label": "hoch",
+   "zahlungsbereitschaft_cent": 575828,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.4,
+   "finanzierung": true
+  },
+  {
+   "nummer": 35,
+   "spieltag": 396,
+   "region": "oberdorne",
+   "fahrzeug": {
+    "segment": "mittelklasse",
+    "marke": "mirell",
+    "antrieb": "benzin",
+    "alter_jahre": 7.24,
+    "km": 102013,
+    "zustand": {
+     "motor": 4,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 3,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis"
+    ],
+    "region": "oberdorne",
+    "unfall": "mittel",
+    "unfall_reparaturkosten_eur": 4600.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 670,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 739261,
+   "p": 0.04664040674236901,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 820020,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": 9000.0,
+   "passung": 0.5,
+   "finanzierung": false
+  },
+  {
+   "nummer": 36,
+   "spieltag": 433,
+   "region": "grauthal_mitte",
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "nuvolt",
+    "antrieb": "mild_hybrid",
+    "alter_jahre": 1.33,
+    "km": 27065,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "optik",
+     "zugkraft"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "mittel",
+    "unfall_reparaturkosten_eur": 4600.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 273,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": false,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "leasingrueckgabe",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1387201,
+   "p": 0.010938498481962778,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 1570693,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.6,
+   "finanzierung": true
+  },
+  {
+   "nummer": 37,
+   "spieltag": 470,
+   "region": "walbek",
+   "fahrzeug": {
+    "segment": "mittelklasse",
+    "marke": "vorlander",
+    "antrieb": "diesel",
+    "alter_jahre": 11.73,
+    "km": 134784,
+    "zustand": {
+     "motor": 3,
+     "getriebe": 4,
+     "karosserie": 2,
+     "fahrwerk": 3,
+     "bremsen": 4,
+     "reifen": 3,
+     "elektrik": 3,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "winter",
+     "optik"
+    ],
+    "region": "walbek",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 1800.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 184,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "haendlerkollege",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 488251,
+   "p": 0.024053908622198878,
+   "label": "guter_preis",
+   "zahlungsbereitschaft_cent": 533528,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.7,
+   "finanzierung": false
+  },
+  {
+   "nummer": 38,
+   "spieltag": 507,
+   "region": "seegrund",
+   "fahrzeug": {
+    "segment": "transporter",
+    "marke": "berghauer",
+    "antrieb": "benzin",
+    "alter_jahre": 8.72,
+    "km": 105339,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 3,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "zugkraft"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 259,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "import",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1981699,
+   "p": 0.0037066783814330767,
+   "label": "fairer_preis",
+   "zahlungsbereitschaft_cent": 1925079,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.8,
+   "finanzierung": true
+  },
+  {
+   "nummer": 39,
+   "spieltag": 544,
+   "region": "oberdorne",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "nirako",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 18.51,
+    "km": 366371,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 3,
+     "fahrwerk": 2,
+     "bremsen": 3,
+     "reifen": 4,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit",
+     "winter",
+     "zugkraft"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 3,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 206,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 569828,
+   "p": 0.006066179089959017,
+   "label": "erhoeht",
+   "zahlungsbereitschaft_cent": 568536,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.9,
+   "finanzierung": false
+  },
+  {
+   "nummer": 40,
+   "spieltag": 581,
+   "region": "grauthal_mitte",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "berghauer",
+    "antrieb": "benzin",
+    "alter_jahre": 19.52,
+    "km": 342237,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 4,
+     "fahrwerk": 3,
+     "bremsen": 3,
+     "reifen": 3,
+     "elektrik": 4,
+     "innenraum": 3,
+     "lack": 4
+    },
+    "ausstattung": [
+     "basis",
+     "winter"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 298,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": false,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "insolvenzposten",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 224596,
+   "p": 0.0014435476386716213,
+   "label": "erhoeht",
+   "zahlungsbereitschaft_cent": 198345,
+   "kundentyp": "berufspendler",
+   "budget_eur": 9000.0,
+   "passung": 0.0,
+   "finanzierung": true
+  },
+  {
+   "nummer": 41,
+   "spieltag": 618,
+   "region": "walbek",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "nuvolt",
+    "antrieb": "mild_hybrid",
+    "alter_jahre": 4.17,
+    "km": 60383,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "infotainment",
+     "winter"
+    ],
+    "region": "walbek",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 308,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 2049284,
+   "p": 0.005356947813484171,
+   "label": "hoch",
+   "zahlungsbereitschaft_cent": 1612273,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.1,
+   "finanzierung": false
+  },
+  {
+   "nummer": 42,
+   "spieltag": 655,
+   "region": "seegrund",
+   "fahrzeug": {
+    "segment": "kleinstwagen",
+    "marke": "kaldra",
+    "antrieb": "benzin",
+    "alter_jahre": 2.11,
+    "km": 32649,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "infotainment"
+    ],
+    "region": "seegrund",
+    "unfall": "bagatelle",
+    "unfall_reparaturkosten_eur": 450.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 596,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "haendlerauktion",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 901588,
+   "p": 0.014362820995660296,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 1040488,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.2,
+   "finanzierung": true
+  },
+  {
+   "nummer": 43,
+   "spieltag": 692,
+   "region": "oberdorne",
+   "fahrzeug": {
+    "segment": "transporter",
+    "marke": "vorlander",
+    "antrieb": "diesel",
+    "alter_jahre": 3.23,
+    "km": 45361,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 3,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "winter"
+    ],
+    "region": "oberdorne",
+    "unfall": "schwer",
+    "unfall_reparaturkosten_eur": 9000.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 120,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "haendlerkollege",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1757003,
+   "p": 0.036151368334701124,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 1952225,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.3,
+   "finanzierung": false
+  },
+  {
+   "nummer": 44,
+   "spieltag": 729,
+   "region": "grauthal_mitte",
+   "fahrzeug": {
+    "segment": "transporter",
+    "marke": "vorlander",
+    "antrieb": "diesel",
+    "alter_jahre": 2.51,
+    "km": 46385,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "infotainment",
+     "optik"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "bagatelle",
+    "unfall_reparaturkosten_eur": 450.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 468,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": false,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 2688218,
+   "p": 0.006221039129623614,
+   "label": "guter_preis",
+   "zahlungsbereitschaft_cent": 2641056,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.4,
+   "finanzierung": true
+  },
+  {
+   "nummer": 45,
+   "spieltag": 766,
+   "region": "walbek",
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "nuvolt",
+    "antrieb": "benzin",
+    "alter_jahre": 19.4,
+    "km": 151035,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 3,
+     "fahrwerk": 2,
+     "bremsen": 3,
+     "reifen": 3,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "infotainment",
+     "zugkraft"
+    ],
+    "region": "walbek",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 1800.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 38,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 404334,
+   "p": 0.020827399112948845,
+   "label": "fairer_preis",
+   "zahlungsbereitschaft_cent": 412036,
+   "kundentyp": "familie",
+   "budget_eur": 9000.0,
+   "passung": 0.5,
+   "finanzierung": false
+  },
+  {
+   "nummer": 46,
+   "spieltag": 803,
+   "region": "seegrund",
+   "fahrzeug": {
+    "segment": "suv_gelaendewagen",
+    "marke": "nuvolt",
+    "antrieb": "diesel",
+    "alter_jahre": 4.81,
+    "km": 37262,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 3,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "infotainment",
+     "optik",
+     "zugkraft"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 516,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "leasingrueckgabe",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 2928630,
+   "p": 0.0013034807181776526,
+   "label": "fairer_preis",
+   "zahlungsbereitschaft_cent": 2868862,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.6,
+   "finanzierung": true
+  },
+  {
+   "nummer": 47,
+   "spieltag": 840,
+   "region": "oberdorne",
+   "fahrzeug": {
+    "segment": "suv_gelaendewagen",
+    "marke": "nuvolt",
+    "antrieb": "benzin",
+    "alter_jahre": 14.28,
+    "km": 230374,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 3,
+     "karosserie": 3,
+     "fahrwerk": 2,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "infotainment",
+     "winter"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 543,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "insolvenzposten",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1073991,
+   "p": 0.006112458483027825,
+   "label": "erhoeht",
+   "zahlungsbereitschaft_cent": 939161,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.7,
+   "finanzierung": false
+  },
+  {
+   "nummer": 48,
+   "spieltag": 877,
+   "region": "grauthal_mitte",
+   "fahrzeug": {
+    "segment": "oberklasse",
+    "marke": "valtor",
+    "antrieb": "benzin",
+    "alter_jahre": 5.68,
+    "km": 113657,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 3,
+     "karosserie": 3,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "winter",
+     "optik",
+     "zugkraft"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 4,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 176,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": false,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "haendlerauktion",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 3276397,
+   "p": 0.0009,
+   "label": "hoch",
+   "zahlungsbereitschaft_cent": 2957576,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.8,
+   "finanzierung": true
+  },
+  {
+   "nummer": 49,
+   "spieltag": 14,
+   "region": "walbek",
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "kaldra",
+    "antrieb": "mild_hybrid",
+    "alter_jahre": 3.93,
+    "km": 66928,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit",
+     "optik"
+    ],
+    "region": "walbek",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 681,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1056789,
+   "p": 0.11009328359852512,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 1314325,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.9,
+   "finanzierung": false
+  },
+  {
+   "nummer": 50,
+   "spieltag": 51,
+   "region": "seegrund",
+   "fahrzeug": {
+    "segment": "obere_mittelklasse",
+    "marke": "valtor",
+    "antrieb": "diesel",
+    "alter_jahre": 3.98,
+    "km": 35645,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 1,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "zugkraft"
+    ],
+    "region": "seegrund",
+    "unfall": "schwer",
+    "unfall_reparaturkosten_eur": 9000.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 641,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1662442,
+   "p": 0.008748249444921306,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 1035000,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": 9000.0,
+   "passung": 0.0,
+   "finanzierung": true
+  },
+  {
+   "nummer": 51,
+   "spieltag": 88,
+   "region": "oberdorne",
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "nuvolt",
+    "antrieb": "benzin",
+    "alter_jahre": 1.54,
+    "km": 28927,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 3,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "infotainment",
+     "zugkraft"
+    ],
+    "region": "oberdorne",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 1800.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 489,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "inzahlungnahme",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1540706,
+   "p": 0.021090875641889596,
+   "label": "guter_preis",
+   "zahlungsbereitschaft_cent": 1575458,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.1,
+   "finanzierung": false
+  },
+  {
+   "nummer": 52,
+   "spieltag": 125,
+   "region": "grauthal_mitte",
+   "fahrzeug": {
+    "segment": "mittelklasse",
+    "marke": "nirako",
+    "antrieb": "diesel",
+    "alter_jahre": 6.54,
+    "km": 110422,
+    "zustand": {
+     "motor": 3,
+     "getriebe": 3,
+     "karosserie": 2,
+     "fahrwerk": 4,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 4,
+     "innenraum": 3,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "optik"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 483,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": false,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "haendlerauktion",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1225451,
+   "p": 0.0030867558982495256,
+   "label": "fairer_preis",
+   "zahlungsbereitschaft_cent": 1213780,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.2,
+   "finanzierung": true
+  },
+  {
+   "nummer": 53,
+   "spieltag": 162,
+   "region": "walbek",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "nuvolt",
+    "antrieb": "diesel",
+    "alter_jahre": 10.36,
+    "km": 127876,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 3,
+     "karosserie": 3,
+     "fahrwerk": 3,
+     "bremsen": 3,
+     "reifen": 3,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "optik"
+    ],
+    "region": "walbek",
+    "unfall": "bagatelle",
+    "unfall_reparaturkosten_eur": 450.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 205,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "inzahlungnahme",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 629591,
+   "p": 0.012818939249664216,
+   "label": "fairer_preis",
+   "zahlungsbereitschaft_cent": 553926,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.3,
+   "finanzierung": false
+  },
+  {
+   "nummer": 54,
+   "spieltag": 199,
+   "region": "seegrund",
+   "fahrzeug": {
+    "segment": "obere_mittelklasse",
+    "marke": "valtor",
+    "antrieb": "benzin",
+    "alter_jahre": 8.57,
+    "km": 124431,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 3,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "optik"
+    ],
+    "region": "seegrund",
+    "unfall": "bagatelle",
+    "unfall_reparaturkosten_eur": 450.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 457,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "inzahlungnahme",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1624453,
+   "p": 0.0010523449236637312,
+   "label": "erhoeht",
+   "zahlungsbereitschaft_cent": 1476775,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.4,
+   "finanzierung": true
+  },
+  {
+   "nummer": 55,
+   "spieltag": 236,
+   "region": "oberdorne",
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "kaldra",
+    "antrieb": "diesel",
+    "alter_jahre": 6.48,
+    "km": 108991,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 3,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 3,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "winter"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 256,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "haendlerauktion",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1071153,
+   "p": 0.003406639003194664,
+   "label": "hoch",
+   "zahlungsbereitschaft_cent": 900000,
+   "kundentyp": "berufspendler",
+   "budget_eur": 9000.0,
+   "passung": 0.5,
+   "finanzierung": false
+  },
+  {
+   "nummer": 56,
+   "spieltag": 273,
+   "region": "grauthal_mitte",
+   "fahrzeug": {
+    "segment": "mittelklasse",
+    "marke": "vorlander",
+    "antrieb": "diesel",
+    "alter_jahre": 19.31,
+    "km": 169229,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 3,
+     "fahrwerk": 3,
+     "bremsen": 3,
+     "reifen": 3,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "schwer",
+    "unfall_reparaturkosten_eur": 9000.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 303,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": false,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "haendlerkollege",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 346202,
+   "p": 0.019515978108049333,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 387902,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.6,
+   "finanzierung": true
+  },
+  {
+   "nummer": 57,
+   "spieltag": 310,
+   "region": "walbek",
+   "fahrzeug": {
+    "segment": "suv_gelaendewagen",
+    "marke": "berghauer",
+    "antrieb": "benzin",
+    "alter_jahre": 3.64,
+    "km": 74102,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 3,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 4,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit",
+     "infotainment",
+     "optik",
+     "zugkraft"
+    ],
+    "region": "walbek",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 195,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "inzahlungnahme",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 2659308,
+   "p": 0.02439421623059599,
+   "label": "toppreis",
+   "zahlungsbereitschaft_cent": 3039209,
+   "kundentyp": "familie",
+   "budget_eur": null,
+   "passung": 0.7,
+   "finanzierung": false
+  },
+  {
+   "nummer": 58,
+   "spieltag": 347,
+   "region": "seegrund",
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "nirako",
+    "antrieb": "benzin",
+    "alter_jahre": 1.5,
+    "km": 16749,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "zugkraft"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 4,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 272,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1868346,
+   "p": 0.00621221415583629,
+   "label": "guter_preis",
+   "zahlungsbereitschaft_cent": 2060331,
+   "kundentyp": "berufspendler",
+   "budget_eur": null,
+   "passung": 0.8,
+   "finanzierung": true
+  },
+  {
+   "nummer": 59,
+   "spieltag": 384,
+   "region": "oberdorne",
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "nirako",
+    "antrieb": "benzin",
+    "alter_jahre": 4.92,
+    "km": 102072,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 3,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit",
+     "infotainment",
+     "winter",
+     "zugkraft"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 1,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 184,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 12,
+    "historie_offengelegt": true,
+    "beschreibung_vollstaendig": true,
+    "kanaele": [
+     "hof",
+     "onlineboerse"
+    ],
+    "einkaufsquelle": "privatinserat",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1287528,
+   "p": 0.016128288759339058,
+   "label": "fairer_preis",
+   "zahlungsbereitschaft_cent": 1263004,
+   "kundentyp": "schnaeppchenjaeger",
+   "budget_eur": null,
+   "passung": 0.9,
+   "finanzierung": false
+  },
+  {
+   "nummer": 60,
+   "spieltag": 421,
+   "region": "grauthal_mitte",
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "kaldra",
+    "antrieb": "benzin",
+    "alter_jahre": 1.62,
+    "km": 25015,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 0.0,
+    "unfall_offengelegt": true,
+    "tacho_manipuliert": false,
+    "tacho_nachgewiesen": false,
+    "km_echt": null,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 445,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "aufbereitung": "keine",
+    "fotos": 3,
+    "historie_offengelegt": false,
+    "beschreibung_vollstaendig": false,
+    "kanaele": [
+     "hof"
+    ],
+    "einkaufsquelle": "haendlerkollege",
+    "einkaufspreis_eur": 0.0,
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false,
+    "garantie_enthalten": false,
+    "gutachten_vorhanden": false
+   },
+   "preis_cent": 1735187,
+   "p": 0.002276221840419482,
+   "label": "erhoeht",
+   "zahlungsbereitschaft_cent": 1035000,
+   "kundentyp": "familie",
+   "budget_eur": 9000.0,
+   "passung": 0.0,
+   "finanzierung": true
+  }
+ ],
+ "nachlass": [
+  {
+   "u": 0.0,
+   "standtage": 0,
+   "kundentyp": "familie",
+   "wert": 0.0
+  },
+  {
+   "u": 0.0,
+   "standtage": 0,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.04
+  },
+  {
+   "u": 0.0,
+   "standtage": 30,
+   "kundentyp": "familie",
+   "wert": 0.015
+  },
+  {
+   "u": 0.0,
+   "standtage": 30,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.055
+  },
+  {
+   "u": 0.0,
+   "standtage": 70,
+   "kundentyp": "familie",
+   "wert": 0.045
+  },
+  {
+   "u": 0.0,
+   "standtage": 70,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.08499999999999999
+  },
+  {
+   "u": 0.0,
+   "standtage": 120,
+   "kundentyp": "familie",
+   "wert": 0.095
+  },
+  {
+   "u": 0.0,
+   "standtage": 120,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.12
+  },
+  {
+   "u": 0.1,
+   "standtage": 0,
+   "kundentyp": "familie",
+   "wert": 0.01870828693386971
+  },
+  {
+   "u": 0.1,
+   "standtage": 0,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.05870828693386971
+  },
+  {
+   "u": 0.1,
+   "standtage": 30,
+   "kundentyp": "familie",
+   "wert": 0.03370828693386971
+  },
+  {
+   "u": 0.1,
+   "standtage": 30,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.07370828693386972
+  },
+  {
+   "u": 0.1,
+   "standtage": 70,
+   "kundentyp": "familie",
+   "wert": 0.0637082869338697
+  },
+  {
+   "u": 0.1,
+   "standtage": 70,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.10370828693386971
+  },
+  {
+   "u": 0.1,
+   "standtage": 120,
+   "kundentyp": "familie",
+   "wert": 0.11370828693386971
+  },
+  {
+   "u": 0.1,
+   "standtage": 120,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.12
+  },
+  {
+   "u": 0.5,
+   "standtage": 0,
+   "kundentyp": "familie",
+   "wert": 0.0429912287450431
+  },
+  {
+   "u": 0.5,
+   "standtage": 0,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.08299122874504311
+  },
+  {
+   "u": 0.5,
+   "standtage": 30,
+   "kundentyp": "familie",
+   "wert": 0.0579912287450431
+  },
+  {
+   "u": 0.5,
+   "standtage": 30,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.0979912287450431
+  },
+  {
+   "u": 0.5,
+   "standtage": 70,
+   "kundentyp": "familie",
+   "wert": 0.0879912287450431
+  },
+  {
+   "u": 0.5,
+   "standtage": 70,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.12
+  },
+  {
+   "u": 0.5,
+   "standtage": 120,
+   "kundentyp": "familie",
+   "wert": 0.12
+  },
+  {
+   "u": 0.5,
+   "standtage": 120,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.12
+  },
+  {
+   "u": 0.93,
+   "standtage": 0,
+   "kundentyp": "familie",
+   "wert": 0.07866927099229847
+  },
+  {
+   "u": 0.93,
+   "standtage": 0,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.11866927099229846
+  },
+  {
+   "u": 0.93,
+   "standtage": 30,
+   "kundentyp": "familie",
+   "wert": 0.09366927099229846
+  },
+  {
+   "u": 0.93,
+   "standtage": 30,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.12
+  },
+  {
+   "u": 0.93,
+   "standtage": 70,
+   "kundentyp": "familie",
+   "wert": 0.12
+  },
+  {
+   "u": 0.93,
+   "standtage": 70,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.12
+  },
+  {
+   "u": 0.93,
+   "standtage": 120,
+   "kundentyp": "familie",
+   "wert": 0.12
+  },
+  {
+   "u": 0.93,
+   "standtage": 120,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.12
+  },
+  {
+   "u": 0.999,
+   "standtage": 0,
+   "kundentyp": "familie",
+   "wert": 0.09745049024320361
+  },
+  {
+   "u": 0.999,
+   "standtage": 0,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.12
+  },
+  {
+   "u": 0.999,
+   "standtage": 30,
+   "kundentyp": "familie",
+   "wert": 0.11245049024320361
+  },
+  {
+   "u": 0.999,
+   "standtage": 30,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.12
+  },
+  {
+   "u": 0.999,
+   "standtage": 70,
+   "kundentyp": "familie",
+   "wert": 0.12
+  },
+  {
+   "u": 0.999,
+   "standtage": 70,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.12
+  },
+  {
+   "u": 0.999,
+   "standtage": 120,
+   "kundentyp": "familie",
+   "wert": 0.12
+  },
+  {
+   "u": 0.999,
+   "standtage": 120,
+   "kundentyp": "haendlerkollege",
+   "wert": 0.12
+  }
+ ],
+ "replay": {
+  "seed": "replay-1",
+  "markttage": 280,
+  "befehle": [
+   {
+    "markttag": 0,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a1"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 0,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a1",
+     "preis_cent": 1620616
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 0,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a2"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 0,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a3"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 0,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f1",
+     "preis_cent": 2156299
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 7,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a4"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 7,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a4",
+     "preis_cent": 1088523
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 7,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a5"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 7,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a5",
+     "preis_cent": 519280
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 7,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a6"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 7,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a6",
+     "preis_cent": 267689
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 7,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f2",
+     "preis_cent": 1576043
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 7,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f3",
+     "bauteil": "getriebe"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 7,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f3",
+     "bauteil": "karosserie"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 7,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f4",
+     "bauteil": "getriebe"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 7,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f4",
+     "bauteil": "elektrik"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 10,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f3",
+     "preis_cent": 1205087
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 10,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f4",
+     "preis_cent": 717359
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 14,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a7"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 14,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a8"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 14,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a9"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 21,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a10"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 21,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a11"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 21,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a12"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 28,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a13"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 28,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a13",
+     "preis_cent": 1648333
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 28,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a14"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 28,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a14",
+     "preis_cent": 1240075
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 28,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a15"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 28,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f5",
+     "bauteil": "elektrik"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 28,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f6",
+     "preis_cent": 1785425
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 30,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f5",
+     "preis_cent": 2433287
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 35,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a16"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 35,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a17"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 35,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a18"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 42,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a19"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 42,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a20"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 42,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a21"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 42,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a21",
+     "preis_cent": 822696
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 42,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f7",
+     "bauteil": "karosserie"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 44,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f7",
+     "preis_cent": 1231690
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 49,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a22"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 49,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a23"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 49,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a24"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 56,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a25"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 56,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a25",
+     "preis_cent": 816707
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 56,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a26"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 56,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a27"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 56,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f8",
+     "bauteil": "getriebe"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 56,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f8",
+     "bauteil": "bremsen"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 58,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f8",
+     "preis_cent": 1205109
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 63,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a28"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 63,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a29"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 63,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a30"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 70,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a31"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 70,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a31",
+     "preis_cent": 311209
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 70,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a32"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 70,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a33"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 70,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a33",
+     "preis_cent": 1030053
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 70,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f9",
+     "bauteil": "fahrwerk"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 70,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f9",
+     "bauteil": "elektrik"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 70,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f10",
+     "bauteil": "elektrik"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 71,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f9",
+     "preis_cent": 570735
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 71,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f10",
+     "preis_cent": 1390088
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 77,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a34"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 77,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a35"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 77,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a36"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 77,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a36",
+     "preis_cent": 202878
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 77,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f11",
+     "bauteil": "fahrwerk"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 77,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f11",
+     "bauteil": "elektrik"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 77,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f11",
+     "bauteil": "karosserie"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 79,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f11",
+     "preis_cent": 673469
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 84,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a37"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 84,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a38"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 84,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a39"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 91,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a40"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 91,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a41"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 91,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a42"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 98,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a43"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 98,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a44"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 98,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a45"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 105,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a46"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 105,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a47"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 105,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a48"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 112,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a49"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 112,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a50"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 112,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a51"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 119,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a52"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 119,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a53"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 119,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a54"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 126,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a55"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 126,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a56"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 126,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a56",
+     "preis_cent": 444543
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 126,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a57"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 126,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f12",
+     "bauteil": "fahrwerk"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 128,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f12",
+     "preis_cent": 865057
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 133,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a58"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 133,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a59"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 133,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a60"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 140,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a61"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 140,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a61",
+     "preis_cent": 961990
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 140,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a62"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 140,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a62",
+     "preis_cent": 526145
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 140,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a63"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 140,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a63",
+     "preis_cent": 441236
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 140,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f13",
+     "preis_cent": 1365592
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 140,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f14",
+     "preis_cent": 738045
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 140,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f15",
+     "bauteil": "elektrik"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 142,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f15",
+     "preis_cent": 806915
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 147,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a64"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 147,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a65"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 147,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a65",
+     "preis_cent": 233150
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 147,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a66"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 147,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a66",
+     "preis_cent": 259797
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 147,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f16",
+     "bauteil": "motor"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 147,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f16",
+     "bauteil": "getriebe"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 147,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f16",
+     "bauteil": "fahrwerk"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 147,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f16",
+     "bauteil": "karosserie"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 147,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f17",
+     "bauteil": "motor"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 147,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f17",
+     "bauteil": "karosserie"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 149,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f16",
+     "preis_cent": 703297
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 151,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f17",
+     "preis_cent": 751470
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 154,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a67"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 154,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a68"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 154,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a69"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 161,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a70"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 161,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a71"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 161,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a72"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 168,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a73"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 168,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a73",
+     "preis_cent": 915478
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 168,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a74"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 168,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a75"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 168,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f18",
+     "bauteil": "getriebe"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 170,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f18",
+     "preis_cent": 1377267
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 175,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a76"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 175,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a77"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 175,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a78"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 182,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a79"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 182,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a79",
+     "preis_cent": 443498
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 182,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a80"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 182,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a80",
+     "preis_cent": 246200
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 182,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a81"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 182,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a81",
+     "preis_cent": 1388220
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 182,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f19",
+     "bauteil": "fahrwerk"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 182,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f19",
+     "bauteil": "bremsen"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 182,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f19",
+     "bauteil": "karosserie"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 182,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f20",
+     "bauteil": "elektrik"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 182,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f21",
+     "bauteil": "bremsen"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 182,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f21",
+     "bauteil": "elektrik"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 184,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f19",
+     "preis_cent": 1003359
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 184,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f20",
+     "preis_cent": 576215
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 184,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f21",
+     "preis_cent": 1953822
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 189,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a82"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 189,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a83"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 189,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a84"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 196,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a85"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 196,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a85",
+     "preis_cent": 1183837
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 196,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a86"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 196,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a86",
+     "preis_cent": 931332
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 196,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a87"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 196,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f22",
+     "preis_cent": 1626801
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 196,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f23",
+     "bauteil": "motor"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 196,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f23",
+     "bauteil": "getriebe"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 196,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f23",
+     "bauteil": "bremsen"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 198,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f23",
+     "preis_cent": 1513648
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 203,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a88"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 203,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a89"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 203,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a90"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 210,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a91"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 210,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a92"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 210,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a93"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 217,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a94"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 217,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a95"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 217,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a96"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 224,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a97"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 224,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a98"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 224,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a99"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 231,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a100"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 231,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a100",
+     "preis_cent": 633356
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 231,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a101"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 231,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a101",
+     "preis_cent": 831956
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 231,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a102"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 231,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a102",
+     "preis_cent": 592296
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 231,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f24",
+     "preis_cent": 898866
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 231,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f25",
+     "bauteil": "getriebe"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 231,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f26",
+     "bauteil": "getriebe"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 231,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f26",
+     "bauteil": "fahrwerk"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 231,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f26",
+     "bauteil": "bremsen"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 231,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f26",
+     "bauteil": "elektrik"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 231,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f26",
+     "bauteil": "karosserie"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 233,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f25",
+     "preis_cent": 1277168
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 233,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f26",
+     "preis_cent": 1119828
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 238,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a103"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 238,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a104"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 238,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a105"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 245,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a106"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 245,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a107"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 245,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a108"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 252,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a109"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 252,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a110"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 252,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a110",
+     "preis_cent": 125010
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 252,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a111"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 252,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f27",
+     "bauteil": "fahrwerk"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 252,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f27",
+     "bauteil": "bremsen"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 252,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f27",
+     "bauteil": "karosserie"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 254,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f27",
+     "preis_cent": 402130
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 259,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a112"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 259,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a113"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 259,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a113",
+     "preis_cent": 605296
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 259,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a114"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 259,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a114",
+     "preis_cent": 1177815
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 259,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f28",
+     "bauteil": "motor"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 259,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f29",
+     "bauteil": "bremsen"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 260,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f29",
+     "preis_cent": 1450074
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 261,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f28",
+     "preis_cent": 924345
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 266,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a115"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 266,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a116"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 266,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a117"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 266,
+    "befehl": {
+     "art": "kaufen",
+     "angebot": "a117",
+     "preis_cent": 997104
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 266,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f30",
+     "bauteil": "getriebe"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 266,
+    "befehl": {
+     "art": "reparieren",
+     "fahrzeug": "f30",
+     "bauteil": "karosserie"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 268,
+    "befehl": {
+     "art": "inserieren",
+     "fahrzeug": "f30",
+     "preis_cent": 1606983
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 273,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a118"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 273,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a119"
+    },
+    "ok": true,
+    "grund": null
+   },
+   {
+    "markttag": 273,
+    "befehl": {
+     "art": "pruefen",
+     "angebot": "a120"
+    },
+    "ok": true,
+    "grund": null
+   }
+  ],
+  "kasse_cent": 827263,
+  "ereignisse": 698,
+  "pruefsumme": "74ae17119e9833a82e5197ce55b107facd29a9691cdfdae5093e6c3f2dee8626",
+  "verkauft": [
+   {
+    "id": "f3",
+    "kunde": "k1",
+    "vk_cent": 1122121,
+    "ek_cent": 519280,
+    "reparatur_cent": 306475,
+    "standkosten_cent": 17834,
+    "steuer_cent": 96252,
+    "ruecklage_cent": 17193,
+    "rohertrag_cent": 296366,
+    "bleibt_uebrig_cent": 165087,
+    "markttage": 12
+   },
+   {
+    "id": "f1",
+    "kunde": "k2",
+    "vk_cent": 2103297,
+    "ek_cent": 1620616,
+    "reparatur_cent": 0,
+    "standkosten_cent": 43826,
+    "steuer_cent": 77067,
+    "ruecklage_cent": 23662,
+    "rohertrag_cent": 482681,
+    "bleibt_uebrig_cent": 338126,
+    "markttage": 20
+   },
+   {
+    "id": "f2",
+    "kunde": "k3",
+    "vk_cent": 1489596,
+    "ek_cent": 1088523,
+    "reparatur_cent": 0,
+    "standkosten_cent": 32148,
+    "steuer_cent": 64037,
+    "ruecklage_cent": 16758,
+    "rohertrag_cent": 401073,
+    "bleibt_uebrig_cent": 288130,
+    "markttage": 19
+   },
+   {
+    "id": "f6",
+    "kunde": "k4",
+    "vk_cent": 1655585,
+    "ek_cent": 1240075,
+    "reparatur_cent": 0,
+    "standkosten_cent": 45511,
+    "steuer_cent": 66342,
+    "ruecklage_cent": 18625,
+    "rohertrag_cent": 415510,
+    "bleibt_uebrig_cent": 285032,
+    "markttage": 24
+   },
+   {
+    "id": "f8",
+    "kunde": "k5",
+    "vk_cent": 1098962,
+    "ek_cent": 816707,
+    "reparatur_cent": 91980,
+    "standkosten_cent": 16718,
+    "steuer_cent": 45066,
+    "ruecklage_cent": 17450,
+    "rohertrag_cent": 190275,
+    "bleibt_uebrig_cent": 111041,
+    "markttage": 11
+   },
+   {
+    "id": "f4",
+    "kunde": "k6",
+    "vk_cent": 631276,
+    "ek_cent": 267689,
+    "reparatur_cent": 205237,
+    "standkosten_cent": 133847,
+    "steuer_cent": 58052,
+    "ruecklage_cent": 25687,
+    "rohertrag_cent": 158350,
+    "bleibt_uebrig_cent": -59236,
+    "markttage": 107
+   },
+   {
+    "id": "f11",
+    "kunde": "k7",
+    "vk_cent": 633753,
+    "ek_cent": 202878,
+    "reparatur_cent": 206227,
+    "standkosten_cent": 45031,
+    "steuer_cent": 68795,
+    "ruecklage_cent": 41250,
+    "rohertrag_cent": 224648,
+    "bleibt_uebrig_cent": 69572,
+    "markttage": 37
+   },
+   {
+    "id": "f10",
+    "kunde": "k8",
+    "vk_cent": 1304309,
+    "ek_cent": 1030053,
+    "reparatur_cent": 26075,
+    "standkosten_cent": 89883,
+    "steuer_cent": 43789,
+    "ruecklage_cent": 16500,
+    "rohertrag_cent": 248181,
+    "bleibt_uebrig_cent": 98009,
+    "markttage": 56
+   },
+   {
+    "id": "f14",
+    "kunde": "k9",
+    "vk_cent": 683228,
+    "ek_cent": 526145,
+    "reparatur_cent": 0,
+    "standkosten_cent": 3897,
+    "steuer_cent": 25080,
+    "ruecklage_cent": 16500,
+    "rohertrag_cent": 157083,
+    "bleibt_uebrig_cent": 111606,
+    "markttage": 3
+   },
+   {
+    "id": "f15",
+    "kunde": "k10",
+    "vk_cent": 753981,
+    "ek_cent": 441236,
+    "reparatur_cent": 88313,
+    "standkosten_cent": 3881,
+    "steuer_cent": 49934,
+    "ruecklage_cent": 19688,
+    "rohertrag_cent": 224432,
+    "bleibt_uebrig_cent": 150929,
+    "markttage": 3
+   },
+   {
+    "id": "f5",
+    "kunde": "k11",
+    "vk_cent": 2161646,
+    "ek_cent": 1648333,
+    "reparatur_cent": 74500,
+    "standkosten_cent": 320175,
+    "steuer_cent": 81958,
+    "ruecklage_cent": 24319,
+    "rohertrag_cent": 438813,
+    "bleibt_uebrig_cent": 12361,
+    "markttage": 137
+   },
+   {
+    "id": "f13",
+    "kunde": "k12",
+    "vk_cent": 1312275,
+    "ek_cent": 961990,
+    "reparatur_cent": 0,
+    "standkosten_cent": 53906,
+    "steuer_cent": 55928,
+    "ruecklage_cent": 16500,
+    "rohertrag_cent": 350285,
+    "bleibt_uebrig_cent": 223951,
+    "markttage": 32
+   },
+   {
+    "id": "f17",
+    "kunde": "k13",
+    "vk_cent": 713359,
+    "ek_cent": 259797,
+    "reparatur_cent": 194730,
+    "standkosten_cent": 36130,
+    "steuer_cent": 72417,
+    "ruecklage_cent": 20183,
+    "rohertrag_cent": 258832,
+    "bleibt_uebrig_cent": 130102,
+    "markttage": 28
+   },
+   {
+    "id": "f16",
+    "kunde": "k14",
+    "vk_cent": 660809,
+    "ek_cent": 233150,
+    "reparatur_cent": 205363,
+    "standkosten_cent": 37273,
+    "steuer_cent": 68282,
+    "ruecklage_cent": 38755,
+    "rohertrag_cent": 222296,
+    "bleibt_uebrig_cent": 77986,
+    "markttage": 30
+   },
+   {
+    "id": "f9",
+    "kunde": "k15",
+    "vk_cent": 502247,
+    "ek_cent": 311209,
+    "reparatur_cent": 50711,
+    "standkosten_cent": 133299,
+    "steuer_cent": 30502,
+    "ruecklage_cent": 32300,
+    "rohertrag_cent": 140327,
+    "bleibt_uebrig_cent": -55774,
+    "markttage": 111
+   },
+   {
+    "id": "f18",
+    "kunde": "k16",
+    "vk_cent": 1317678,
+    "ek_cent": 915478,
+    "reparatur_cent": 61513,
+    "standkosten_cent": 41669,
+    "steuer_cent": 64217,
+    "ruecklage_cent": 18935,
+    "rohertrag_cent": 340687,
+    "bleibt_uebrig_cent": 215866,
+    "markttage": 26
+   },
+   {
+    "id": "f20",
+    "kunde": "k17",
+    "vk_cent": 556824,
+    "ek_cent": 246200,
+    "reparatur_cent": 64538,
+    "standkosten_cent": 39463,
+    "steuer_cent": 49595,
+    "ruecklage_cent": 16500,
+    "rohertrag_cent": 246086,
+    "bleibt_uebrig_cent": 140528,
+    "markttage": 30
+   },
+   {
+    "id": "f23",
+    "kunde": "k18",
+    "vk_cent": 1448982,
+    "ek_cent": 931332,
+    "reparatur_cent": 201320,
+    "standkosten_cent": 43468,
+    "steuer_cent": 82650,
+    "ruecklage_cent": 36023,
+    "rohertrag_cent": 316330,
+    "bleibt_uebrig_cent": 154189,
+    "markttage": 29
+   },
+   {
+    "id": "f19",
+    "kunde": "k19",
+    "vk_cent": 969667,
+    "ek_cent": 443498,
+    "reparatur_cent": 157813,
+    "standkosten_cent": 70473,
+    "steuer_cent": 84010,
+    "ruecklage_cent": 21113,
+    "rohertrag_cent": 368356,
+    "bleibt_uebrig_cent": 192760,
+    "markttage": 49
+   },
+   {
+    "id": "f22",
+    "kunde": "k20",
+    "vk_cent": 1539303,
+    "ek_cent": 1183837,
+    "reparatur_cent": 0,
+    "standkosten_cent": 106683,
+    "steuer_cent": 56755,
+    "ruecklage_cent": 17317,
+    "rohertrag_cent": 355466,
+    "bleibt_uebrig_cent": 174711,
+    "markttage": 56
+   },
+   {
+    "id": "f25",
+    "kunde": "k21",
+    "vk_cent": 1209219,
+    "ek_cent": 831956,
+    "reparatur_cent": 64575,
+    "standkosten_cent": 44224,
+    "steuer_cent": 60235,
+    "ruecklage_cent": 16500,
+    "rohertrag_cent": 312688,
+    "bleibt_uebrig_cent": 191729,
+    "markttage": 27
+   },
+   {
+    "id": "f12",
+    "kunde": "k22",
+    "vk_cent": 761250,
+    "ek_cent": 444543,
+    "reparatur_cent": 79500,
+    "standkosten_cent": 173784,
+    "steuer_cent": 50567,
+    "ruecklage_cent": 27192,
+    "rohertrag_cent": 237207,
+    "bleibt_uebrig_cent": -14336,
+    "markttage": 133
+   },
+   {
+    "id": "f24",
+    "kunde": "k23",
+    "vk_cent": 877253,
+    "ek_cent": 633356,
+    "reparatur_cent": 0,
+    "standkosten_cent": 40934,
+    "steuer_cent": 38942,
+    "ruecklage_cent": 16500,
+    "rohertrag_cent": 243897,
+    "bleibt_uebrig_cent": 147521,
+    "markttage": 30
+   }
+  ],
+  "bestand": [
+   "f21",
+   "f26",
+   "f27",
+   "f28",
+   "f29",
+   "f30",
+   "f7"
+  ]
+ },
+ "knapp": {
+  "kasse_cent": -17730,
+  "pruefsumme": "1e636fb36ba5a57e42739bdd08fe4a4163372cc4c8226e24bc0eacd2794a2d05",
+  "warnungen": [
+   {
+    "liquiditaet_eur": -89,
+    "schwelle_eur": 177,
+    "tage_bis_zahlungsunfaehigkeit": 0,
+    "vorschlaege": [
+     "preise_senken",
+     "an_grosshandel_abgeben",
+     "einkauf_pausieren"
+    ]
+   },
+   {
+    "liquiditaet_eur": -177,
+    "schwelle_eur": 177,
+    "tage_bis_zahlungsunfaehigkeit": 0,
+    "vorschlaege": [
+     "preise_senken",
+     "an_grosshandel_abgeben",
+     "einkauf_pausieren"
+    ]
+   }
+  ]
+ }
+}

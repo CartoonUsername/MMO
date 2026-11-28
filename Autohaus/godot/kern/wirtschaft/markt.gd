@@ -120,6 +120,50 @@ func index_antrieb(antrieb: String, markttag: int) -> float:
 	return minf(float(g[1]), maxf(float(g[0]), wert))
 
 
+## Eigene Verkaeufe und Kaeufe (Saettigung, Einkaufsaufschlag), wie preissim.Markt.
+var eigene_verkaeufe: Dictionary = {}
+var eigene_kaeufe: Dictionary = {}
+var saettigungsmeldungen := 0
+
+
+func melde_verkauf(segment: String, region: String, markttag: int) -> void:
+	var schluessel := segment + "|" + region
+	if not eigene_verkaeufe.has(schluessel):
+		eigene_verkaeufe[schluessel] = []
+	eigene_verkaeufe[schluessel].append(markttag)
+
+
+func melde_kauf(segment: String, markttag: int) -> void:
+	if not eigene_kaeufe.has(segment):
+		eigene_kaeufe[segment] = []
+	eigene_kaeufe[segment].append(markttag)
+
+
+func saettigung(segment: String, region: String, markttag: int) -> float:
+	var cfg: Dictionary = modell["exploitschutz"]
+	var fenster := int(cfg["marktsaettigung_fenster_markttage"])
+	var verkaeufe := 0
+	for t in eigene_verkaeufe.get(segment + "|" + region, []):
+		if markttag - fenster < t and t <= markttag:
+			verkaeufe += 1
+	var tiefe := float(modell["nachfrage"]["markttiefe_je_marktmonat"].get(segment, 20))
+	var regionsanteil := float(modell["region"]["nachfrage_grundfaktor"].get(region, 1.0)) / 4.0
+	var tiefe_region := maxf(1.0, tiefe * regionsanteil)
+	var faktor := 1.0 / (1.0 + float(cfg["marktsaettigung_k"]) * verkaeufe / tiefe_region)
+	if faktor < 0.9:
+		saettigungsmeldungen += 1
+	return maxf(float(cfg["marktsaettigung_untergrenze"]), faktor)
+
+
+func einkaufsaufschlag(segment: String, markttag: int) -> float:
+	var cfg: Dictionary = modell["einkauf"]["einkaufsaufschlag_bei_eigener_nachfrage"]
+	var kaeufe := 0
+	for t in eigene_kaeufe.get(segment, []):
+		if markttag - 28 < t and t <= markttag:
+			kaeufe += 1
+	return minf(float(cfg["deckel"]), float(cfg["je_eigener_kauf_28_markttage"]) * kaeufe)
+
+
 func trend(segment: String, spieljahr: int) -> float:
 	var cfg: Dictionary = modell["nachfrage"]
 	var jahres: float = float(cfg["segmenttrend_je_spieljahr"].get(segment, 0.0))
