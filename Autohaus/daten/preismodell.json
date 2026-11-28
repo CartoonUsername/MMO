@@ -1473,8 +1473,8 @@
         ],
         "eigenkapital_start_eur": 18000,
         "eigenkapital_ziel_eur": 55000,
-        "tagesgewinn_eur": 308,
-        "wochengewinn_eur": 2159,
+        "tagesgewinn_eur": 260,
+        "wochengewinn_eur": 1822,
         "verkaeufe_je_spielwoche": 6.7,
         "aufstieg_bei_eigenkapital_eur": 55000,
         "standorte": 1,
@@ -1664,7 +1664,7 @@
       "quartalsziel": 0.4
     },
     "quest_harte_obergrenze_eur_je_stufe": {
-      "hinterhof": 750,
+      "hinterhof": 650,
       "kleinhaendler": 1600,
       "fachhaendler": 2400,
       "vertragspartner": 3100,
