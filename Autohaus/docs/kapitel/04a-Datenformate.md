@@ -50,10 +50,17 @@ Ergebnis am 2026-11-28 (letzter Lauf): `IN ORDNUNG: 0 Fehler, 52 Warnungen, 7 Hi
 | `daten/verhandlung.json` | K2 | 196 KB | 9 Gesprächsschritte, 35 Einwände, 38 Züge, 16 Kundentypen | `verhandlungssim.py` |
 | `daten/inspektion.json` | K9 | 165 KB | 15 Prüfschritte, 42 Mangelarten, 6 Betrugsmuster, 12 Einkaufsquellen | `validate_inspektion.py` |
 | `daten/betrieb.json` | K10 | 230 KB | 41 Reparaturarten, 15 Aufbereitungsschritte, 40 Ausbaustufen | `validate_betrieb.py` |
+| `daten/quests.json` | K4 | 240 KB | Hauptquest in 6 Akten, 36 Nebenquests, 4 geerbte Fahrzeuge | `validate_quests.py` |
+| `daten/privatleben.json` | K5 | 79 KB | 4 Wohnstufen, 6 Beziehungen, 6 Hobbys, 10 Privatausgaben, 24 Erfolge | `validate_privatleben.py` |
+| `daten/pacing.json` | K6 | 115 KB | 3 Tagesphasen, 66 Freischaltungen, 12 Haltekurven, 9 Leerlaufregeln, 4 Härtegrade | `validate_pacing.py` |
+| `daten/sog.json` | K8 | 116 KB | 14 Antriebe, 26 Mechanismen mit Ethik, 30 Chronik-Typen, 12 Herausforderungen, 9 Szenarien | `validate_sog.py` |
+| `daten/funktionen.json` | K7 | 142 KB | 188 Funktionen, 28 Widersprüche, 33 Entscheidungen, 28 Vorbild-Vergleiche | `validate_funktionen.py` |
+| `daten/assets.json` | 05 | 30 KB | 53 Assets mit Herkunft, Lizenz, Aufwand, Kosten | `validate_assets.py` |
+| `daten/meilensteine.json` | 06 | 61 KB | 7 Meilensteine, 13 Kostenposten, 3 Einnahmeszenarien, 7 Risiken | `validate_meilensteine.py` |
 | `godot/daten/hof.json` | Graubox | 5 KB | 5 Reihen, 5 Stellplatztypen, 3 Gebäude, 2 Werkstattplätze | `daten.gd`, `validate_daten.py` (Spiegel) |
 | `godot/daten/fahrzeuge_graubox.json` | Graubox | 17 KB | 10 Typen, 10 Farben, 25 Fahrzeuge im Bestand | `daten.gd`, `validate_daten.py` (Spiegel) |
 
-Geplant, noch nicht vorhanden (nur Hinweis, kein Fehler): `quests.json` (K4), `privatleben.json` (K5), `kunden.json` (K2/K6), `pacing.json` (K6), `funktionen.json` (K7).
+Geplant, noch nicht vorhanden (nur Hinweis, kein Fehler): `kunden.json` (K2/K6). Die Kundentypen stehen bis dahin in `verhandlung.json`.
 
 ---
 
@@ -78,6 +85,10 @@ Geplant, noch nicht vorhanden (nur Hinweis, kein Fehler): `quests.json` (K4), `p
 | `k9_einkauf_inspektion.json` | K9 Einkauf | 11 Ereignisse, 18 Statistiken, 3 Einkaufsquellen, 1 Einheit |
 | `k10_werkstatt_betrieb.json` | K10 Betrieb | 21 Ereignisse, 31 Statistiken, 8 Schnittstellen, 2 Orte, 2 Einheiten, 1 Qualitätsstufe |
 | `u1_bedienkonzept.json` | 03 Bedienkonzept | 10 Ereignisse, 8 Statistiken |
+| `k4_kampagne_quests.json` | K4 Quests | 4 Ereignisse, 3 Statistiken |
+| `k5_privatleben.json` | K5 Privatleben | 12 Ereignisse, 9 Statistiken, 2 Orte |
+| `k6_spielschleifen.json` | K6 Spielschleifen | 5 Ereignisse, 4 Statistiken |
+| `k8_sog.json` | K8 Sog | 5 Ereignisse, 3 Statistiken |
 | `w1_weltbibel.json` | W1 Welt | 4 Ereignisse, 3 Statistiken, 2 Personen, 13 Orte |
 | `w2_fahrzeugkatalog.json` | W2 Katalog | 4 Ereignisse, 7 Statistiken, 3 Albumachsen |
 
@@ -163,11 +174,7 @@ Geplant, noch nicht vorhanden (nur Hinweis, kein Fehler): `quests.json` (K4), `p
 
 | Datei | Kapitel / Stufe | Zweck | Prüfung |
 |---|---|---|---|
-| `daten/quests.json` | K4 | Haupt- und Nebenquests mit Anlass (Trigger), Schritten, Abschluss | `validate_daten.py` (Trigger) |
-| `daten/privatleben.json` | K5 | Abendentscheidungen, Beziehungsstufen, Erholung | dito; Leitplanke: keine Wirkung auf Geld |
-| `daten/kunden.json` | K2/K6 | Kundentypen mit Budget, Wissen, Geduld | dito |
-| `daten/pacing.json` | K6 | Tagesablauf, Zielstapel, Haltekurven | dito |
-| `daten/funktionen.json` | K7 | Funktionsliste mit Meilenstein | dito |
+| `daten/kunden.json` | K2/K6 | Kundentypen mit Budget, Wissen, Geduld (bis dahin in `verhandlung.json`) | `validate_daten.py` |
 | `daten/szenarien/start_dornegg.json` | M1, *Vorschlag* | Startbestand und Startkasse statt `bestand` in der Graubox | `validate_daten.py` |
 | `godot/daten/kern/*.json` + `manifest.json` | M1, erzeugt | geprüfte Kopie aus `daten/` mit SHA-256 je Datei | `baue_godot_daten.py`, Autoload `Daten` |
 | `godot/tests/golden/*.json` | M1, erzeugt | Golden-Vektoren aus Python | Python und Godot |

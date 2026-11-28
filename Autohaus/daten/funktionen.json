@@ -1,0 +1,4741 @@
+{
+ "kapitel": "K7",
+ "version": 1,
+ "regelversion": "autohaus_regeln_v1",
+ "stand": "2026-11-28",
+ "_hinweis": "Funktionskatalog: fasst alle Kapitel zu baubaren Funktionen zusammen. Arbeitsdokument, nur Deutsch und Funktionsnamen auf Englisch. Meilensteine aus daten/meilensteine.json (06). Geprueft mit tools/validate_funktionen.py.",
+ "_status": "VORSCHLAG (Claude). Alle Zahlen in Abnahmekriterien sind PLATZHALTER aus den genannten Kapiteln. Bestaetigt sind nur V1 bis V9; Entscheidungen F1 bis F17 bleiben beim Inhaber.",
+ "meilenstein_reihenfolge": [
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5",
+  "M6",
+  "nach_1_0"
+ ],
+ "prioritaeten": [
+  "muss",
+  "soll",
+  "kann"
+ ],
+ "katalogbereiche": {
+  "technik": "Technik und Regelkern",
+  "wirtschaft": "Preise, Kosten, Steuern",
+  "zeit": "Zeit und Tagesablauf",
+  "einkauf": "Einkauf und Inspektion",
+  "werkstatt": "Werkstatt und Aufbereitung",
+  "verkauf": "Verkauf und Verhandlung",
+  "betrieb": "Personal und Ausbau",
+  "fortschritt": "Erfolge, Sammlung, Meisterschaft",
+  "kampagne": "Kampagne und Quests",
+  "privat": "Privatleben",
+  "oberflaeche": "Oberfläche und Bedienung",
+  "welt": "Welt und Fahrzeuge",
+  "kunst": "Kunst und Ton",
+  "steam": "Steam und Veröffentlichung",
+  "qualitaet": "Tests und Qualität"
+ },
+ "staende": [
+  "nur_spezifiziert",
+  "python_referenz",
+  "graubox_vorhanden"
+ ],
+ "funktionen": [
+  {
+   "id": "fn_godot_47",
+   "name_de": "Projekt auf Godot 4.7.2",
+   "name_en": "Project on Godot 4.7.2",
+   "kapitel": [
+    "04",
+    "06"
+   ],
+   "katalogbereich": "technik",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [],
+   "stand": "graubox_vorhanden",
+   "arbeitspaket": "ap_godot_47",
+   "beschreibung": "Graubox auf 4.7.2 heben, README angleichen (G11).",
+   "abnahmekriterium": "Bildmodus --screenshots druckt unter 4.7.2 die FERTIG-Zeile mit Datenfehler=0 und 22 Fahrzeugen."
+  },
+  {
+   "id": "fn_datenkopie",
+   "name_de": "Datenkopie mit Manifest",
+   "name_en": "Data copy with manifest",
+   "kapitel": [
+    "04",
+    "04a"
+   ],
+   "katalogbereich": "technik",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_godot_47"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_datenkopie",
+   "beschreibung": "tools/baue_godot_daten.py kopiert daten/ nach godot/daten/kern/ mit SHA-256 je Datei; eine Wahrheit (G8).",
+   "abnahmekriterium": "Zwei Läufe ergeben dasselbe Manifest; eine geänderte Quelldatei ergibt eine andere Prüfsumme (Test)."
+  },
+  {
+   "id": "fn_datenlader",
+   "name_de": "Datenlader ohne Ersatzwerte",
+   "name_en": "Strict data loader",
+   "kapitel": [
+    "04",
+    "04a"
+   ],
+   "katalogbereich": "technik",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_datenkopie"
+   ],
+   "stand": "graubox_vorhanden",
+   "arbeitspaket": "ap_datenkopie",
+   "beschreibung": "daten.gd liest nur die Kopie, wandelt Zahlen nach Schema (G12), setzt keine stillen Ersatzwerte (G5).",
+   "abnahmekriterium": "Ein entfernter Pflichtwert erzeugt im Test einen sichtbaren Fehler mit Datei und Pfad statt einer Annahme."
+  },
+  {
+   "id": "fn_testlaeufer",
+   "name_de": "Godot-Testläufer",
+   "name_en": "Godot test runner",
+   "kapitel": [
+    "04"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_godot_47"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_testlaeufer",
+   "beschreibung": "Eigener Läufer für tests/test_*.gd, headless, Exit-Code 0 oder 1.",
+   "abnahmekriterium": "godot --headless -s tests/laeufer.gd endet von selbst; ein absichtlich falscher Test ergibt Exit-Code 1."
+  },
+  {
+   "id": "fn_kernreinheit",
+   "name_de": "Kernreinheitsprüfung",
+   "name_en": "Core purity check",
+   "kapitel": [
+    "04"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_testlaeufer"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_testlaeufer",
+   "beschreibung": "tools/pruefe_kernreinheit.py sucht in godot/kern/ nach randi, Time, Autoload- und Knotenzugriffen.",
+   "abnahmekriterium": "Ein eingebautes randi() wird gefunden; im echten Kern meldet das Skript 0 verbotene Aufrufe."
+  },
+  {
+   "id": "fn_kalender",
+   "name_de": "Kalender und Marktzeit",
+   "name_en": "Calendar and market time",
+   "kapitel": [
+    "K1",
+    "K6",
+    "04"
+   ],
+   "katalogbereich": "zeit",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_kernreinheit",
+    "fn_datenlader"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_kern_basis",
+   "beschreibung": "Spieltag, Phase (Morgen, Tag, Abend), Markttag mit Faktor 7, 28-Markttage-Monat, Sonntag als Kurztag.",
+   "abnahmekriterium": "Test: Tag 1 Morgen bis Abend bis Tag 2; 56 Markttage ergeben 8 Spieltage; Python und Godot gleich."
+  },
+  {
+   "id": "fn_zufallsstrom",
+   "name_de": "Zufallsströme mit Seed",
+   "name_en": "Seeded random streams",
+   "kapitel": [
+    "04"
+   ],
+   "katalogbereich": "technik",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_kernreinheit"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_kern_basis",
+   "beschreibung": "hash(seed, strom, objekt, tag, zaehler) mit SHA-256, getrennte Ströme je System.",
+   "abnahmekriterium": "1.000 gezogene Werte sind in Python und Godot identisch."
+  },
+  {
+   "id": "fn_ereignisprotokoll",
+   "name_de": "Ereignisprotokoll nach Kanon",
+   "name_en": "Canon event log",
+   "kapitel": [
+    "00",
+    "04"
+   ],
+   "katalogbereich": "technik",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_kalender"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_kern_basis",
+   "beschreibung": "Jede Zustandsänderung schreibt ein Kanon-Ereignis; nur der Kern schreibt.",
+   "abnahmekriterium": "Test: eine unbekannte Ereignis-ID wird abgewiesen; 100 Prozent der Ereignis-IDs aus kanon.json samt Vorschlägen sind ladbar."
+  },
+  {
+   "id": "fn_statistik",
+   "name_de": "Statistiken aus Ereignissen",
+   "name_en": "Statistics from events",
+   "kapitel": [
+    "00",
+    "04"
+   ],
+   "katalogbereich": "technik",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_ereignisprotokoll"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_kern_basis",
+   "beschreibung": "Die Kanon-Statistiken werden nur aus dem Protokoll abgeleitet, nie direkt gesetzt.",
+   "abnahmekriterium": "Nach einem Pflicht-Replay stimmen alle Statistiken in Python und Godot überein (0 Abweichungen)."
+  },
+  {
+   "id": "fn_trigger",
+   "name_de": "Auswertung der Bedingungssprache",
+   "name_en": "Trigger evaluation",
+   "kapitel": [
+    "00",
+    "04"
+   ],
+   "katalogbereich": "technik",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_statistik"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_kern_basis",
+   "beschreibung": "Bedingungen nach trigger_schema für Erfolge, Quests, Ziele, Haken und Herausforderungen.",
+   "abnahmekriterium": "Test: 100 Prozent der Trigger-Beispiele des Kanons werten in Godot gleich aus, wie kanon_lib.pruefe_trigger sie zulässt."
+  },
+  {
+   "id": "fn_fahrzeugkatalog",
+   "name_de": "Fahrzeugkatalog mit Gattung",
+   "name_en": "Vehicle catalogue with genus",
+   "kapitel": [
+    "02",
+    "K1"
+   ],
+   "katalogbereich": "welt",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_datenlader"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_datenkopie",
+   "beschreibung": "64 Modelle der acht erfundenen Marken mit Mängelformel; Datenfeld Gattung ab M1, Inhalt nur Pkw (F9).",
+   "abnahmekriterium": "validate_fahrzeuge.py meldet 0 Fehler; der Kern erzeugt aus jedem der 64 Modelle ein gültiges Fahrzeug."
+  },
+  {
+   "id": "fn_graubox_kanon",
+   "name_de": "Graubox an den Kanon angleichen",
+   "name_en": "Align greybox to canon",
+   "kapitel": [
+    "04",
+    "05"
+   ],
+   "katalogbereich": "technik",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_datenlader"
+   ],
+   "stand": "graubox_vorhanden",
+   "arbeitspaket": "ap_graubox_kanon",
+   "beschreibung": "Zustandsskala (1 = neuwertig), Typ-IDs und Bauformen nach Kanon, Anzeige Tag und Markttage (G1 bis G3, G7).",
+   "abnahmekriterium": "validate_daten.py meldet die drei Graubox-Abgleichwarnungen (Bauformen, Zustandsskala) nicht mehr."
+  },
+  {
+   "id": "fn_v8_kalibrierung",
+   "name_de": "Preismodell auf V8 kalibrieren",
+   "name_en": "Calibrate price model to V8",
+   "kapitel": [
+    "K1",
+    "VORGABEN"
+   ],
+   "katalogbereich": "wirtschaft",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_v8_kalibrierung",
+   "beschreibung": "Befund 1: Simulation liegt über V8. Zielrohertrag, Einkaufsabschläge und Kosten so setzen, dass V8 gilt.",
+   "abnahmekriterium": "preissim.py: ehrlicher Bot-Händler erzielt im Mittel 10 bis 18 Prozent Rohertrag je Fahrzeug und 0,5 bis 2,0 Prozent Umsatzrendite über 100 Markttage."
+  },
+  {
+   "id": "fn_winterlager_regel",
+   "name_de": "Saison- und Winterlager-Regel",
+   "name_en": "Season and winter storage rule",
+   "kapitel": [
+    "K1",
+    "K6"
+   ],
+   "katalogbereich": "wirtschaft",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_v8_kalibrierung",
+   "beschreibung": "Befund 2: Saison im Kalender, Standkosten in Marktzeit. K1-Vorschlag winterlager() bestätigen oder ersetzen.",
+   "abnahmekriterium": "Golden-Vektor Cabrio November bis Mai liefert in Python und Godot dieselbe Summe; Lager bleibt lernbar, aber nie dominant (Test aus K1)."
+  },
+  {
+   "id": "fn_wertformel",
+   "name_de": "Marktwertformel V",
+   "name_en": "Market value formula",
+   "kapitel": [
+    "K1"
+   ],
+   "katalogbereich": "wirtschaft",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_kalender",
+    "fn_fahrzeugkatalog",
+    "fn_v8_kalibrierung"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_golden_wirtschaft",
+   "beschreibung": "Segment, Alter mit Bodenwert, Kilometer, Ausstattung, Antrieb, Marke, Saison, Region, Nachfrage, Historie.",
+   "abnahmekriterium": "Die zwölf Beispiele B1 bis B12 aus K1 Abschnitt 15 stimmen als Golden-Vektoren auf den Cent."
+  },
+  {
+   "id": "fn_zustand_bauteile",
+   "name_de": "Zustand je Bauteil",
+   "name_en": "Condition per component",
+   "kapitel": [
+    "K1",
+    "00"
+   ],
+   "katalogbereich": "wirtschaft",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_datenlader"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_golden_wirtschaft",
+   "beschreibung": "Fünf Zustandsstufen je Baugruppe; Optik als Faktor, Technik als Euro-Abzug, getrennt.",
+   "abnahmekriterium": "Golden-Vektor: derselbe Wagen mit Optik schlecht und Technik gut ergibt den in K1 5.4 berechneten Wert."
+  },
+  {
+   "id": "fn_steuer",
+   "name_de": "Differenzbesteuerung sichtbar",
+   "name_en": "Margin taxation",
+   "kapitel": [
+    "K1",
+    "VORGABEN"
+   ],
+   "katalogbereich": "wirtschaft",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_kalender"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_golden_wirtschaft",
+   "beschreibung": "19/119 der Marge nach Paragraf 25a UStG, Regelbesteuerung als Ausnahme; Gewerbesteuer im Monatsabschluss.",
+   "abnahmekriterium": "V8-Musterrechnung: Marge 2.700 Euro ergibt 431 Euro Differenzsteuer, in Python und Godot gleich."
+  },
+  {
+   "id": "fn_standkosten",
+   "name_de": "Standkosten je Markttag",
+   "name_en": "Holding cost per market day",
+   "kapitel": [
+    "K1",
+    "VORGABEN"
+   ],
+   "katalogbereich": "wirtschaft",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_kalender",
+    "fn_v8_kalibrierung"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_golden_wirtschaft",
+   "beschreibung": "Der wichtigste Hebel nach V8 Regel 1, laufend sichtbar am Fahrzeug.",
+   "abnahmekriterium": "V8-Musterrechnung: 56 Markttage zu 25 Euro ergeben 1.400 Euro (Platzhalter), Golden-Vektor grün."
+  },
+  {
+   "id": "fn_kostenmodell",
+   "name_de": "Kostenmodell des Betriebs",
+   "name_en": "Business cost model",
+   "kapitel": [
+    "K1",
+    "K10"
+   ],
+   "katalogbereich": "wirtschaft",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_standkosten",
+    "fn_steuer"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_golden_wirtschaft",
+   "beschreibung": "Aufbereitung, Reparatur mit Stundensatz, HU, Gewährleistungsrücklage, Nebenkosten, Fixkosten, Kredit mit Zinsen.",
+   "abnahmekriterium": "Die V8-Musterrechnung endet in Python und Godot bei rund 180 Euro Gewinn je Fahrzeug (1,0 Prozent vom Umsatz)."
+  },
+  {
+   "id": "fn_golden_wirtschaft",
+   "name_de": "Golden-Vektoren der Wirtschaft",
+   "name_en": "Economy golden vectors",
+   "kapitel": [
+    "04",
+    "06"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_wertformel",
+    "fn_zustand_bauteile",
+    "fn_steuer",
+    "fn_kostenmodell",
+    "fn_zufallsstrom",
+    "fn_winterlager_regel"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_golden_wirtschaft",
+   "beschreibung": "tools/erzeuge_golden.py schreibt die Fälle, kalkulation.gd wird reine Anzeige (G4 bis G6).",
+   "abnahmekriterium": "Alle Golden-Vektoren einschließlich der V8-Musterrechnung stimmen in Python und Godot auf den Cent."
+  },
+  {
+   "id": "fn_verkaufswahrscheinlichkeit",
+   "name_de": "Verkaufswahrscheinlichkeit und Standzeit",
+   "name_en": "Sale probability and days on lot",
+   "kapitel": [
+    "K1"
+   ],
+   "katalogbereich": "wirtschaft",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_wertformel"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_handel_kern",
+   "beschreibung": "Preis gegen Marktwert, Nachfrage, Sichtbarkeit und Inseratsqualität bestimmen den Kundenstrom je Fahrzeug.",
+   "abnahmekriterium": "Bot mit Lehrbuchpreis erreicht im Mittel 40 bis 80 Standtage (Platzhalter, K1 Abschnitt 11); Preis über Markt verlängert, unter Markt verkürzt sie."
+  },
+  {
+   "id": "fn_marktreaktionen",
+   "name_de": "Grundwelle und benannte Marktursachen",
+   "name_en": "Market wave and named causes",
+   "kapitel": [
+    "K1",
+    "K8"
+   ],
+   "katalogbereich": "wirtschaft",
+   "meilenstein": "M1",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_verkaufswahrscheinlichkeit",
+    "fn_zufallsstrom"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_handel_kern",
+   "beschreibung": "Nachfrage schwankt mit Grundwelle und benannten Ursachen (etwa Umweltzone), immer mit Vorankündigung.",
+   "abnahmekriterium": "Jede Marktursache schreibt marktursache_begonnen mindestens einen Spieltag vor ihrer Wirkung (Replay-Test)."
+  },
+  {
+   "id": "fn_exploitschutz",
+   "name_de": "Schutz vor Exploits und Inflation",
+   "name_en": "Exploit and inflation guard",
+   "kapitel": [
+    "K1"
+   ],
+   "katalogbereich": "wirtschaft",
+   "meilenstein": "M1",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_golden_wirtschaft"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_replays_bots",
+   "beschreibung": "Kein Gewinn aus Sofort-Rückkauf, Kreislauf zwischen Quellen oder Quest-Belohnungen (K1 Abschnitt 14).",
+   "abnahmekriterium": "Ein Bot, der kauft und sofort an den Großhandel abgibt, verliert in 100 Markttagen in jedem Seed Geld."
+  },
+  {
+   "id": "fn_liquiditaet",
+   "name_de": "Liquidität, Zahltag und Zahlungsunfähigkeit",
+   "name_en": "Liquidity and payday",
+   "kapitel": [
+    "K6",
+    "K1"
+   ],
+   "katalogbereich": "wirtschaft",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_kostenmodell"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_handel_kern",
+   "beschreibung": "Zahltag alle vier Spieltage, Vorschau Kasse in sieben Tagen, Warnung je Härtegrad, Sanierung statt Abbruch im Standard.",
+   "abnahmekriterium": "Replay Pleite mit Vorwarnung: liquiditaetswarnung erscheint mindestens 5 Spieltage vor der Zahlungsunfähigkeit (Standard)."
+  },
+  {
+   "id": "fn_angebote",
+   "name_de": "Angebote aus Einkaufsquellen",
+   "name_en": "Offers from sourcing channels",
+   "kapitel": [
+    "K9",
+    "K1"
+   ],
+   "katalogbereich": "einkauf",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_wertformel",
+    "fn_zufallsstrom"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_handel_kern",
+   "beschreibung": "Im Regelkern zunächst drei Quellen (Privatinserat, Händlerkollege, Inzahlungnahme) mit Preislabel und Grenzpreis.",
+   "abnahmekriterium": "Derselbe Seed erzeugt in Python und Godot dieselben drei Angebote am Morgen von Tag 1."
+  },
+  {
+   "id": "fn_sichtpruefung",
+   "name_de": "Sichtprüfung mit Hinweiskette",
+   "name_en": "Visual inspection with clue chain",
+   "kapitel": [
+    "K9"
+   ],
+   "katalogbereich": "einkauf",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_angebote",
+    "fn_zustand_bauteile"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_handel_kern",
+   "beschreibung": "Kostenlose Sichtprüfung liefert Befunde je Baugruppe; ein verborgener Mangel hat mindestens zwei erkennbare Hinweise.",
+   "abnahmekriterium": "validate_inspektion.py meldet 0 Fehler; jeder in M1 aktive Mangel hat in den Daten mindestens zwei Hinweise."
+  },
+  {
+   "id": "fn_einkaufsgespraech",
+   "name_de": "Einkaufsgespräch mit dem Verkäufer",
+   "name_en": "Purchase talk with seller",
+   "kapitel": [
+    "K9",
+    "03"
+   ],
+   "katalogbereich": "einkauf",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_sichtpruefung",
+    "fn_zahlungsbereitschaft"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_handel_kern",
+   "beschreibung": "Zwei Hebel: Mangel mit Beleg ansprechen oder Preis drücken; Verkäufertypen reagieren verschieden.",
+   "abnahmekriterium": "Im Replay senkt ein belegter Mangel den Preis stärker als bloßes Drücken bei gleichem Seed."
+  },
+  {
+   "id": "fn_werkstattauftrag",
+   "name_de": "Werkstattauftrag mit Teilequalität",
+   "name_en": "Repair order with part quality",
+   "kapitel": [
+    "K10",
+    "K1"
+   ],
+   "katalogbereich": "werkstatt",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_kostenmodell",
+    "fn_zustand_bauteile"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_handel_kern",
+   "beschreibung": "Eine Reparatur mit Notlösung, Standard oder Neuteil; Kosten und Dauer stehen vorher fest.",
+   "abnahmekriterium": "Golden-Test: Kosten und Dauer vor dem Auftrag gleichen nach Abschluss den gebuchten Werten auf den Cent und Markttag."
+  },
+  {
+   "id": "fn_auszeichnen",
+   "name_de": "Auszeichnen mit zwei Ebenen",
+   "name_en": "Pricing with two levels",
+   "kapitel": [
+    "K1",
+    "VORGABEN",
+    "03"
+   ],
+   "katalogbereich": "verkauf",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_golden_wirtschaft"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_handel_kern",
+   "beschreibung": "Preis setzen; Kern liefert Handelsspanne je Fahrzeug und Bleibt-übrig nach Steuer und Kosten getrennt.",
+   "abnahmekriterium": "Für die V8-Musterrechnung liefert der Kern beide Ebenen (2.700 Euro und rund 180 Euro) als getrennte Werte."
+  },
+  {
+   "id": "fn_kundentypen",
+   "name_de": "Sechzehn Kundentypen",
+   "name_en": "Sixteen customer types",
+   "kapitel": [
+    "K2"
+   ],
+   "katalogbereich": "verkauf",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_zufallsstrom",
+    "fn_datenlader"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_verhandlung_kern",
+   "beschreibung": "Werte, Bedarf, Geduld und Einwände je Typ aus verhandlung.json.",
+   "abnahmekriterium": "Der Kern erzeugt jeden der 16 Typen aus den Daten; Verteilung in 1.000 Kunden weicht höchstens 3 Prozentpunkte von den Gewichten ab."
+  },
+  {
+   "id": "fn_zahlungsbereitschaft",
+   "name_de": "Zahlungsbereitschaft als offene Rechnung",
+   "name_en": "Willingness to pay",
+   "kapitel": [
+    "K2",
+    "K1"
+   ],
+   "katalogbereich": "verkauf",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_wertformel",
+    "fn_kundentypen"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_verhandlung_kern",
+   "beschreibung": "Benannte Posten statt verdeckter Zufallszahl; Untergrenze und Spanne, nachher erklärt.",
+   "abnahmekriterium": "Spiegeltest gegen verhandlungssim.py: gleiche Seeds ergeben dieselbe Zahlungsbereitschaft auf den Euro."
+  },
+  {
+   "id": "fn_kundenstrom",
+   "name_de": "Kundenstrom und Anzeige",
+   "name_en": "Customer flow and listing",
+   "kapitel": [
+    "K2",
+    "K6",
+    "K1"
+   ],
+   "katalogbereich": "verkauf",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_verkaufswahrscheinlichkeit",
+    "fn_kundentypen"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_handel_kern",
+   "beschreibung": "Neun Anfragequellen; Preisschild, Preislabel, Fotos und Beschreibung wirken auf Anfragen.",
+   "abnahmekriterium": "Replay erste Woche: bei Lehrbuchpreis erscheint der erste Kunde vor Ende von Spieltag 1 (Minutenplan 03, Minute 9)."
+  },
+  {
+   "id": "fn_grosshandel_abgabe",
+   "name_de": "Abgabe an den Großhandel",
+   "name_en": "Wholesale disposal",
+   "kapitel": [
+    "K1"
+   ],
+   "katalogbereich": "verkauf",
+   "meilenstein": "M1",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_auszeichnen"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_handel_kern",
+   "beschreibung": "Notausgang für Standwagen zum Großhandelspreis, sichtbar teurer als ein Verkauf.",
+   "abnahmekriterium": "Golden-Vektor: Großhandelsabgabe eines Lehrbuchwagens ergibt weniger Bleibt-übrig als der Verkauf nach 56 Standtagen."
+  },
+  {
+   "id": "fn_verhandlung_kern",
+   "name_de": "Verkaufsgespräch im Kern",
+   "name_en": "Sales conversation core",
+   "kapitel": [
+    "K2",
+    "VORGABEN"
+   ],
+   "katalogbereich": "verkauf",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_zahlungsbereitschaft",
+    "fn_kundenstrom",
+    "fn_handel_kern"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_verhandlung_kern",
+   "beschreibung": "Neun Schritte mit Bedarf, Einwand, Beleg, Zugabe statt Nachlass, Treppe der Kundenforderung, Abschluss (V9).",
+   "abnahmekriterium": "Spiegeltest: 1.000 Gespräche mit denselben Seeds ergeben in Godot dieselben Abschlüsse wie verhandlungssim.py; ehrliche Vorgehen gehen nie unter die Untergrenze."
+  },
+  {
+   "id": "fn_inzahlungnahme",
+   "name_de": "Inzahlungnahme",
+   "name_en": "Trade-in",
+   "kapitel": [
+    "K2",
+    "K9",
+    "03"
+   ],
+   "katalogbereich": "verkauf",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_verhandlung_kern",
+    "fn_sichtpruefung"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_verhandlung_kern",
+   "beschreibung": "Zweite Bewertung im Gespräch; der eingetauschte Wagen kommt mit Historie und Lücke in den Bestand.",
+   "abnahmekriterium": "Im Replay erste Woche erscheint der eingetauschte Wagen mit eigener Historie im Bestand; Wert und Abrechnung stimmen auf den Cent."
+  },
+  {
+   "id": "fn_grauzone_kern",
+   "name_de": "Ehrlichkeit und Grauzone im Kern",
+   "name_en": "Honesty and grey zone core",
+   "kapitel": [
+    "K2",
+    "K9",
+    "K1"
+   ],
+   "katalogbereich": "verkauf",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_verhandlung_kern"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_replays_bots",
+   "beschreibung": "Drei Stufen (offen, schweigen, täuschen); Entdeckung als Rechnung, nie als Würfel; Schalter Grauzone aus (F6).",
+   "abnahmekriterium": "Der Betrugs-Bot schneidet nach 100 Markttagen im Median mindestens 5 Prozent schlechter ab als der ehrliche Bot."
+  },
+  {
+   "id": "fn_abrechnung",
+   "name_de": "Tagesabrechnung im Kern",
+   "name_en": "Daily settlement core",
+   "kapitel": [
+    "K3",
+    "03",
+    "K1"
+   ],
+   "katalogbereich": "wirtschaft",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_auszeichnen",
+    "fn_liquiditaet"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_handel_kern",
+   "beschreibung": "Abend rechnet fünf Zahlen mit Ursache und beide Ebenen; tag_abgeschlossen schreibt Invarianten.",
+   "abnahmekriterium": "Summe aller Buchungen eines Tages gleich Kassenänderung (Invariante), in 100 Bot-Tagen 0 Verstöße."
+  },
+  {
+   "id": "fn_handel_kern",
+   "name_de": "Handelskette im Kern",
+   "name_en": "Trade chain core",
+   "kapitel": [
+    "04",
+    "06"
+   ],
+   "katalogbereich": "technik",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_angebote",
+    "fn_sichtpruefung",
+    "fn_einkaufsgespraech",
+    "fn_werkstattauftrag",
+    "fn_auszeichnen",
+    "fn_abrechnung",
+    "fn_graubox_kanon"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_handel_kern",
+   "beschreibung": "kern/spiel.gd mit befehl() und schritt(): ein Tag vom Angebot bis zur Abrechnung ohne Grafik.",
+   "abnahmekriterium": "Ein Tag aus Befehlen ergibt in Python und Godot dieselbe SHA-256-Prüfsumme des Protokolls."
+  },
+  {
+   "id": "fn_serialisierung",
+   "name_de": "Kernzustand speichern und laden",
+   "name_en": "Core state serialisation",
+   "kapitel": [
+    "04"
+   ],
+   "katalogbereich": "technik",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_handel_kern"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_replays_bots",
+   "beschreibung": "Schnappschuss plus Protokoll; Zustand und Abgeleitetes getrennt (04 Abschnitt 4).",
+   "abnahmekriterium": "Speichern an Tag 50, Laden und Weiterspielen bis Tag 100 ergibt dieselbe Prüfsumme wie ohne Unterbrechung."
+  },
+  {
+   "id": "fn_replays",
+   "name_de": "Drei Pflicht-Replays",
+   "name_en": "Three mandatory replays",
+   "kapitel": [
+    "04",
+    "06"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_verhandlung_kern",
+    "fn_inzahlungnahme",
+    "fn_serialisierung",
+    "fn_liquiditaet"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_replays_bots",
+   "beschreibung": "Erste Woche nach Onboarding, Pleite mit Vorwarnung, 100 Tage Bot-Händler.",
+   "abnahmekriterium": "Die drei Replays ergeben in Python und Godot dieselbe SHA-256-Prüfsumme."
+  },
+  {
+   "id": "fn_bots",
+   "name_de": "Balance-Bots",
+   "name_en": "Balance bots",
+   "kapitel": [
+    "06",
+    "K1",
+    "K2"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_grauzone_kern",
+    "fn_replays"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_replays_bots",
+   "beschreibung": "Ehrlich, Betrüger, Schnellverkäufer, Lagerhalter, untätig; 100 Markttage, viele Seeds.",
+   "abnahmekriterium": "Untätiger Bot verliert Geld, ehrlicher Bot liegt in den V8-Bändern, Betrugs-Bot mindestens 5 Prozent darunter (je 50 Seeds)."
+  },
+  {
+   "id": "fn_textmodus",
+   "name_de": "Textmodus für Tester",
+   "name_en": "Text mode for testers",
+   "kapitel": [
+    "06",
+    "K6"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_verhandlung_kern"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_textmodus",
+   "beschreibung": "tools/spiele_text.py: ein Spieltag im Terminal auf der Python-Referenz, Wochen vor den Bildschirmen.",
+   "abnahmekriterium": "Ein Tester spielt Tag 1 im Terminal ohne Absturz durch; jede Eingabe erzeugt eine sichtbare Folge."
+  },
+  {
+   "id": "fn_spieltest_t1",
+   "name_de": "Spieltest T1 im Textmodus",
+   "name_en": "Playtest T1 text mode",
+   "kapitel": [
+    "06",
+    "VORGABEN"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M1",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_textmodus"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_textmodus",
+   "beschreibung": "Fünf Tester, 20 Minuten Textmodus, Frage nach den zwei Ebenen.",
+   "abnahmekriterium": "Mindestens 4 von 5 Testern erklären nach 20 Minuten Rohertrag und Bleibt-übrig richtig."
+  },
+  {
+   "id": "fn_spielstand",
+   "name_de": "Spielstand mit Generationen",
+   "name_en": "Save game with generations",
+   "kapitel": [
+    "04"
+   ],
+   "katalogbereich": "technik",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_serialisierung"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_spielstand",
+   "beschreibung": "Acht Plätze, Generationen statt Überschreiben, atomar, SHA-256, Autospeichern am Abend, freies Speichern.",
+   "abnahmekriterium": "Abbruch während des Speicherns in 100 Versuchen verliert 0 Spielstände."
+  },
+  {
+   "id": "fn_texte_tr",
+   "name_de": "Texte über Schlüssel, Deutsch und Englisch",
+   "name_en": "Keyed texts de and en",
+   "kapitel": [
+    "03",
+    "04"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_handel_kern"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_texte_tr",
+   "beschreibung": "Alle Texte über tr() aus ui_texte.json; Oberfläche liest nur den Kern.",
+   "abnahmekriterium": "validate_ui_texte.py: kein sichtbarer Text ohne Schlüssel und 0 fehlende englische Schlüssel."
+  },
+  {
+   "id": "fn_hof_ansicht",
+   "name_de": "Hofansicht mit Kopfleiste",
+   "name_en": "Lot view with top bar",
+   "kapitel": [
+    "03",
+    "05",
+    "ENTSCHEIDUNGEN"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_graubox_kanon",
+    "fn_texte_tr"
+   ],
+   "stand": "graubox_vorhanden",
+   "arbeitspaket": "ap_bildschirme_handel",
+   "beschreibung": "Verwaltungsansicht A mit Kamera, die B später erlaubt (F2); Kopfleiste füllt sich schrittweise.",
+   "abnahmekriterium": "Zeit vom Spielstart bis zur ersten Handlung beträgt im Median höchstens 30 Sekunden (T2)."
+  },
+  {
+   "id": "fn_fahrzeugakte",
+   "name_de": "Fahrzeugakte mit Historie",
+   "name_en": "Vehicle file with history",
+   "kapitel": [
+    "03",
+    "K9"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_hof_ansicht"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_bildschirme_handel",
+   "beschreibung": "Kontextkarte und große Akte: Befunde, Historie, Standtage, beide Ebenen.",
+   "abnahmekriterium": "Jeder Historieneintrag des Protokolls erscheint in der Akte; Test vergleicht Anzahl 1:1."
+  },
+  {
+   "id": "fn_boerse_ui",
+   "name_de": "Einkaufsbörse und Anzeigenliste",
+   "name_en": "Sourcing board",
+   "kapitel": [
+    "03",
+    "K9"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_texte_tr",
+    "fn_angebote"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_bildschirme_handel",
+   "beschreibung": "Liste mit Preislabel, Grenzpreis und Quelle; drei Angebote am ersten Morgen.",
+   "abnahmekriterium": "Im Spieltest öffnen mindestens 4 von 5 Testern ohne Hilfe ein Angebot vor Minute 1:30."
+  },
+  {
+   "id": "fn_besichtigung_ui",
+   "name_de": "Besichtigung und Prüfung",
+   "name_en": "Inspection screen",
+   "kapitel": [
+    "03",
+    "K9"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_boerse_ui",
+    "fn_sichtpruefung"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_bildschirme_handel",
+   "beschreibung": "Baugruppenliste mit Befund, Hinweis an den Reifen im Einstieg.",
+   "abnahmekriterium": "Im Spieltest finden mindestens 4 von 5 Testern den Reifenhinweis ohne Hilfe."
+  },
+  {
+   "id": "fn_werkstattzettel_ui",
+   "name_de": "Werkstattzettel",
+   "name_en": "Repair slip",
+   "kapitel": [
+    "03",
+    "K10"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_werkstattauftrag",
+    "fn_texte_tr"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_bildschirme_handel",
+   "beschreibung": "Auftrag mit Teilequalität, Kosten und Dauer vorher, ein Klick.",
+   "abnahmekriterium": "Kosten und Dauer stehen vor dem Bestätigen im Bild; Test: angezeigte gleich gebuchte Werte."
+  },
+  {
+   "id": "fn_auszeichnen_ui",
+   "name_de": "Auszeichnen mit zwei Ebenen",
+   "name_en": "Pricing screen two levels",
+   "kapitel": [
+    "03",
+    "VORGABEN"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_auszeichnen",
+    "fn_texte_tr"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_bildschirme_handel",
+   "beschreibung": "Handelsspanne und Bleibt-übrig nebeneinander, Marktspanne als Band (V8).",
+   "abnahmekriterium": "Beide Zahlen stehen gleichzeitig im Bild; Test: angezeigte Werte gleich den Kernwerten der Musterrechnung (2.700 und rund 180 Euro)."
+  },
+  {
+   "id": "fn_verhandlung_ui",
+   "name_de": "Verhandlungsbildschirm",
+   "name_en": "Negotiation screen",
+   "kapitel": [
+    "03",
+    "K2"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_verhandlung_kern",
+    "fn_inzahlungnahme",
+    "fn_texte_tr"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_bildschirm_verhandlung",
+   "beschreibung": "Stimmung als Wort, Belege als Argumente, Zugaben, Inzahlungnahme, Zurücklesen; kein Schieberegler.",
+   "abnahmekriterium": "Die Inzahlungnahme als neue Entscheidungsart erscheint im Median vor Spielminute 12 (T2)."
+  },
+  {
+   "id": "fn_zeitraffer",
+   "name_de": "Zeitraffer und Pause",
+   "name_en": "Fast forward and pause",
+   "kapitel": [
+    "K6",
+    "03"
+   ],
+   "katalogbereich": "zeit",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_kalender",
+    "fn_hof_ansicht"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_bildschirme_handel",
+   "beschreibung": "Stufen 2, 4, 8; hält bei jeder offenen Entscheidung; Pause in jeder Ansicht.",
+   "abnahmekriterium": "Replay: der Zeitraffer hält bei jedem der zwölf Halteereignisse aus pacing.json (12 von 12)."
+  },
+  {
+   "id": "fn_abendabschluss_ui",
+   "name_de": "Abendabschluss",
+   "name_en": "Evening summary",
+   "kapitel": [
+    "03",
+    "K3",
+    "VORGABEN"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_abrechnung",
+    "fn_texte_tr"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_abendabschluss",
+   "beschreibung": "Fünf Zahlen mit Ursache, Betriebsbilanz nach allen Kosten, Kasse in sieben Tagen.",
+   "abnahmekriterium": "Jede der 5 Zahlen hat eine anklickbare Ursache; Test: Summen gleich den Kernwerten."
+  },
+  {
+   "id": "fn_abendvorschau",
+   "name_de": "Abendvorschau ohne Drohung",
+   "name_en": "Evening preview",
+   "kapitel": [
+    "K8",
+    "03"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_abendabschluss_ui",
+    "fn_trigger"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_abendabschluss",
+   "beschreibung": "Mindestens die Haken werkstatt_fertig, wiedersehen und post; nichts verfällt bei Pause.",
+   "abnahmekriterium": "validate_sog.py meldet 0 Fehler; im Replay erste Woche zeigt jeder Abend mindestens einen Haken."
+  },
+  {
+   "id": "fn_zielstapel",
+   "name_de": "Zielstapel mit drei Zielen",
+   "name_en": "Goal stack",
+   "kapitel": [
+    "K6",
+    "03"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_trigger",
+    "fn_texte_tr"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_abendabschluss",
+   "beschreibung": "Kurz, mittel, lang; eines über 50 Prozent; aus endlichen Katalogen, abwählbar.",
+   "abnahmekriterium": "Ab Minute 12:30 steht ein Ziel mit Restweg im Bild; Balken nicht bei null (Spieltest T2)."
+  },
+  {
+   "id": "fn_abendentscheidung",
+   "name_de": "Abendentscheidung (einfach)",
+   "name_en": "Evening choice (basic)",
+   "kapitel": [
+    "K5",
+    "03"
+   ],
+   "katalogbereich": "privat",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_abendabschluss_ui"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_abendabschluss",
+   "beschreibung": "Arbeiten, ausruhen oder jemanden treffen; Wirkung nur auf Erholung, nie als Verbot.",
+   "abnahmekriterium": "Alle drei Wahlen sind am Abend von Tag 1 wählbar und schreiben abend_entschieden im Protokoll."
+  },
+  {
+   "id": "fn_onboarding",
+   "name_de": "Geführter Einstieg 15 Minuten",
+   "name_en": "Guided start 15 minutes",
+   "kapitel": [
+    "03",
+    "K6"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_boerse_ui",
+    "fn_besichtigung_ui",
+    "fn_werkstattzettel_ui",
+    "fn_auszeichnen_ui",
+    "fn_verhandlung_ui",
+    "fn_zeitraffer",
+    "fn_abendvorschau",
+    "fn_zielstapel",
+    "fn_abendentscheidung",
+    "fn_fahrzeugakte"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_onboarding",
+   "beschreibung": "Minutenplan 03 Abschnitt 12: Gretas Zettel, drei Angebote, Reifen, Gespräch, Kauf, Reparatur, zwei Ebenen, Kunde, Inzahlungnahme in Minute 11, Abend.",
+   "abnahmekriterium": "Mindestens 4 von 5 Fremden schließen den ersten Spieltag ohne Hilfe ab; neue Entscheidungsart im Median vor Minute 12."
+  },
+  {
+   "id": "fn_hauptmenue",
+   "name_de": "Hauptmenü und Spielstandauswahl",
+   "name_en": "Main menu",
+   "kapitel": [
+    "03",
+    "04"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_spielstand",
+    "fn_texte_tr"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_hauptmenue",
+   "beschreibung": "Neues Spiel, Fortsetzen, Laden, Einstellungen; kein Logo-Zwang.",
+   "abnahmekriterium": "Vom Programmstart bis Hof beim Fortsetzen höchstens 2 Klicks und 15 Sekunden auf dem Referenzrechner."
+  },
+  {
+   "id": "fn_einstellungen",
+   "name_de": "Einstellungen und Komfort",
+   "name_en": "Settings and comfort",
+   "kapitel": [
+    "03",
+    "05"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_hauptmenue"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_hauptmenue",
+   "beschreibung": "Bewegungsunschärfe aus (Standard), Lautstärken getrennt, Tageslänge, Schriftgröße, Tasten frei belegbar.",
+   "abnahmekriterium": "Jede Einstellung überlebt einen Neustart (Test); Bewegungsunschärfe ist bei Erststart aus."
+  },
+  {
+   "id": "fn_wiedereinstieg",
+   "name_de": "Morgenbrief und Wiedereinstiegskarte",
+   "name_en": "Morning brief and resume card",
+   "kapitel": [
+    "03",
+    "K8"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_spielstand",
+    "fn_abendvorschau"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_hauptmenue",
+   "beschreibung": "Beim Laden: was zuletzt geschah, was heute ansteht; Tag 2 beginnt mit anderer Lage.",
+   "abnahmekriterium": "Beim Laden erscheint die Karte mit mindestens drei Zeilen aus dem Protokoll des Vortags (Test)."
+  },
+  {
+   "id": "fn_hilfe",
+   "name_de": "Hilfe an jeder Zahl",
+   "name_en": "Help on every number",
+   "kapitel": [
+    "03"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_texte_tr"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_texte_tr",
+   "beschreibung": "F1 und Fragezeichen erklären jede Zahl und jede Vereinfachung (F7).",
+   "abnahmekriterium": "Jede Zahl der Kopfleiste und des Abendabschlusses hat einen Hilfeschlüssel (validate_ui_texte, 0 Lücken)."
+  },
+  {
+   "id": "fn_rueckmeldung",
+   "name_de": "Rückmeldung und Spielgefühl",
+   "name_en": "Feedback and juice",
+   "kapitel": [
+    "03",
+    "05"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_hof_ansicht"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_bildschirme_handel",
+   "beschreibung": "Kauf rollt auf den Platz, Handschlag, Geräusch zur Handlung; jede Handlung mit sichtbarer Folge.",
+   "abnahmekriterium": "Im Spieltest T2 vergeht im Mittel keine Spanne über 30 Sekunden ohne Entscheidung (Messdatei)."
+  },
+  {
+   "id": "fn_ausbau_erster_schritt",
+   "name_de": "Erster Ausbauschritt an Tag 2",
+   "name_en": "First expansion on day 2",
+   "kapitel": [
+    "03",
+    "K10",
+    "K6"
+   ],
+   "katalogbereich": "betrieb",
+   "meilenstein": "M2",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_hof_ansicht",
+    "fn_abrechnung"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_onboarding",
+   "beschreibung": "Genau ein fester Schritt (Schild oder zweite Reihe), an Tag 2 bezahlbar, ohne Bauzeit; voller Ausbau in M3.",
+   "abnahmekriterium": "Im Replay erste Woche ist der Schritt an Tag 2 mit der Kasse des Lehrbuchspielers bezahlbar."
+  },
+  {
+   "id": "fn_fahrzeug_backen",
+   "name_de": "Fahrzeuge zu einem Mesh backen",
+   "name_en": "Bake vehicle meshes",
+   "kapitel": [
+    "04",
+    "05"
+   ],
+   "katalogbereich": "kunst",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_graubox_kanon"
+   ],
+   "stand": "graubox_vorhanden",
+   "arbeitspaket": "ap_fahrzeug_backen",
+   "beschreibung": "Loft-Karosserie zu einem Mesh, gemeinsame Materialien, Messmodus.",
+   "abnahmekriterium": "Die Hofübersicht mit 25 Fahrzeugen braucht höchstens 600 Draw Calls."
+  },
+  {
+   "id": "fn_stil_platzhalter",
+   "name_de": "Platzhalter-Stil Modellhof",
+   "name_en": "Placeholder style",
+   "kapitel": [
+    "05",
+    "ENTSCHEIDUNGEN"
+   ],
+   "katalogbereich": "kunst",
+   "meilenstein": "M2",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_hof_ansicht"
+   ],
+   "stand": "graubox_vorhanden",
+   "arbeitspaket": "ap_fahrzeug_backen",
+   "beschreibung": "Richtung A aus 05 als Graubox-Stil: Palette, Licht, lesbare Silhouetten (F13).",
+   "abnahmekriterium": "Kontrastprüfung aus 05 Abschnitt 13 meldet 0 Paare unter 4,5 zu 1 für Text auf Flächen."
+  },
+  {
+   "id": "fn_barrierefreiheit_basis",
+   "name_de": "Barrierefreiheit Grundstufe",
+   "name_en": "Accessibility basics",
+   "kapitel": [
+    "03",
+    "05"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_einstellungen"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_hauptmenue",
+   "beschreibung": "Schriftgröße, keine Information nur über Farbe, Bewegungsreduktion.",
+   "abnahmekriterium": "Farbsehschwäche-Prüfung aus 05 meldet 0 Zustände, die nur über Farbe unterscheidbar sind."
+  },
+  {
+   "id": "fn_steuerung_maus",
+   "name_de": "Maus und Tastatur",
+   "name_en": "Mouse and keyboard",
+   "kapitel": [
+    "03"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_hof_ansicht"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_hauptmenue",
+   "beschreibung": "Ansichten auf 1 bis 8, Kamerablicke auf Umschalt, alles frei belegbar (03 O2).",
+   "abnahmekriterium": "Jede der 19 Ansichten der Bildschirmlandkarte ist mit einer Taste erreichbar; Belegung überlebt Neustart (Test)."
+  },
+  {
+   "id": "fn_spieltest_t2",
+   "name_de": "Spieltests T2 und T3",
+   "name_en": "Playtests T2 and T3",
+   "kapitel": [
+    "06"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_onboarding",
+    "fn_hauptmenue",
+    "fn_fahrzeug_backen",
+    "fn_einstellungen",
+    "fn_steuerung_maus"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_spieltest_t2",
+   "beschreibung": "Je fünf Fremde, Änderungen nach RITE, nervt-Marker (F1).",
+   "abnahmekriterium": "In den ersten 30 Minuten setzen Tester im Mittel höchstens 2 nervt-Marker."
+  },
+  {
+   "id": "fn_kern_spielbar",
+   "name_de": "Spielbarer Kern abgenommen",
+   "name_en": "Playable core accepted",
+   "kapitel": [
+    "06",
+    "KONZEPT"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M2",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_spieltest_t2"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_spieltest_t2",
+   "beschreibung": "Abnahme von M2: ein Spieltag mit Kaufen, Reparieren, Verhandeln, Verkaufen, Abend; die genaue Einleitung.",
+   "abnahmekriterium": "Alle sieben Abnahmekriterien von M2 in meilensteine.json sind erfüllt und im Testbericht belegt."
+  },
+  {
+   "id": "fn_quellen_alle",
+   "name_de": "Zwölf Einkaufsquellen",
+   "name_en": "Twelve sourcing channels",
+   "kapitel": [
+    "K9"
+   ],
+   "katalogbereich": "einkauf",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_angebote",
+    "fn_kern_spielbar"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_inspektion_betrug",
+   "beschreibung": "Privat, Zeitung, Auktionen, Insolvenz, Behörde, Leasing, Kollege, Import, Inzahlungnahme, Nachlass, Bekanntenkreis.",
+   "abnahmekriterium": "Jede der zwölf Quellen liefert im Bot-Lauf über 100 Markttage mindestens ein Angebot im erwarteten Abschlagsband aus K1 6.1."
+  },
+  {
+   "id": "fn_anzeigenfloskeln",
+   "name_de": "Anzeigen lesen: zwanzig Floskeln",
+   "name_en": "Reading listings",
+   "kapitel": [
+    "K9"
+   ],
+   "katalogbereich": "einkauf",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_quellen_alle"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_inspektion_betrug",
+   "beschreibung": "Floskeln als Informationsquelle mit Bedeutung und Trefferquote.",
+   "abnahmekriterium": "Jede der 20 Floskeln ist in inspektion.json an mindestens einen Befund gebunden (validate_inspektion)."
+  },
+  {
+   "id": "fn_pruefstufen",
+   "name_de": "Prüfstufen und Besichtigungsablauf",
+   "name_en": "Inspection levels",
+   "kapitel": [
+    "K9",
+    "K1"
+   ],
+   "katalogbereich": "einkauf",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_sichtpruefung",
+    "fn_kern_spielbar"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_inspektion_betrug",
+   "beschreibung": "Sicht, Technik, Vollcheck, Gutachten mit Kosten und Schätzfehler; wie viel Prüfung lohnt sich.",
+   "abnahmekriterium": "Die drei Rechenbeispiele aus K9 9.1 stimmen als Golden-Vektoren."
+  },
+  {
+   "id": "fn_maengeldiagnose",
+   "name_de": "Mängeldiagnose als Können",
+   "name_en": "Diagnosis as skill",
+   "kapitel": [
+    "K9",
+    "K8"
+   ],
+   "katalogbereich": "einkauf",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_pruefstufen"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_inspektion_betrug",
+   "beschreibung": "Hinweisketten, Vorhersage vor dem Werkstattauftrag, eigene Diagnosequote.",
+   "abnahmekriterium": "diagnose_bestaetigt und diagnose_widerlegt werden geschrieben; Diagnosequote ist nach 10 Diagnosen im Werdegang ablesbar."
+  },
+  {
+   "id": "fn_fairnessregel",
+   "name_de": "Fairnessregel für unauffindbare Mängel",
+   "name_en": "Fairness rule",
+   "kapitel": [
+    "K9"
+   ],
+   "katalogbereich": "einkauf",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_maengeldiagnose"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_inspektion_betrug",
+   "beschreibung": "Was keine Prüfstufe finden kann, trägt der Verkäufer oder eine Rücklage, nie der Spieler allein.",
+   "abnahmekriterium": "Kein Mangel in inspektion.json ohne Hinweis auf irgendeiner Stufe ist ohne Ausgleichsregel (Prüfskript, 0 Treffer)."
+  },
+  {
+   "id": "fn_betrugsmuster",
+   "name_de": "Betrugserkennung",
+   "name_en": "Fraud detection",
+   "kapitel": [
+    "K9",
+    "K1"
+   ],
+   "katalogbereich": "einkauf",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_maengeldiagnose"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_inspektion_betrug",
+   "beschreibung": "Tacho, Unfall, Hochwasser, Papiere, Strohmann, Vorkasse, je zwei erkennbare Hinweise.",
+   "abnahmekriterium": "Jedes der sechs Muster hat mindestens zwei Hinweise; ein Bot mit voller Prüfung erkennt im Lauf mindestens 80 Prozent."
+  },
+  {
+   "id": "fn_historie_beweis",
+   "name_de": "Fahrzeughistorie als Beweismittel",
+   "name_en": "History as evidence",
+   "kapitel": [
+    "K9",
+    "K1",
+    "K2"
+   ],
+   "katalogbereich": "einkauf",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_maengeldiagnose"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_inspektion_betrug",
+   "beschreibung": "Drei Analysen, Historie schließen; Historie dient im Verkauf als Beleg.",
+   "abnahmekriterium": "Ein geschlossener Historienfall erhöht im Golden-Vektor den Marktwert um den in K1 4.11 genannten Betrag."
+  },
+  {
+   "id": "fn_gutachten",
+   "name_de": "Gutachten beauftragen",
+   "name_en": "Commission an appraisal",
+   "kapitel": [
+    "K9",
+    "01"
+   ],
+   "katalogbereich": "einkauf",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_pruefstufen"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_inspektion_betrug",
+   "beschreibung": "Ilka Marosch, Ergebnis am nächsten Morgen, prüft die eigene Diagnose.",
+   "abnahmekriterium": "gutachten_erhalten folgt gutachten_beauftragt nach festen Markttagen; Kosten stehen vorher fest."
+  },
+  {
+   "id": "fn_pruefroutinen",
+   "name_de": "Routineprüfung in einem Klick",
+   "name_en": "One-click routine inspection",
+   "kapitel": [
+    "K9",
+    "03"
+   ],
+   "katalogbereich": "einkauf",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_pruefstufen"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_inspektion_betrug",
+   "beschreibung": "Ab zehn Besichtigungen drei Routinen; Handarbeit nur, wo sie eine Entscheidung ist.",
+   "abnahmekriterium": "Eine Routinebesichtigung braucht im Spieltest im Median höchstens 3 Klicks und 20 Sekunden."
+  },
+  {
+   "id": "fn_auktion",
+   "name_de": "Auktion mit KI-Händlern und Limit",
+   "name_en": "Auction with AI dealers",
+   "kapitel": [
+    "K9",
+    "03"
+   ],
+   "katalogbereich": "einkauf",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_quellen_alle"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_inspektion_betrug",
+   "beschreibung": "Behördenversteigerung früh, Händlerauktion ab Kleinhändler; Limit aus der Einkaufsgrenze, Blindgebot ohne Glück.",
+   "abnahmekriterium": "Im Bot-Lauf kauft ein Limit-Bot nie über seinem Limit; KI-Händler bieten nach festen Regeln (Replay gleich)."
+  },
+  {
+   "id": "fn_werkstatt_planung",
+   "name_de": "Werkstattplätze und Auftragsplanung",
+   "name_en": "Workshop bays and scheduling",
+   "kapitel": [
+    "K10",
+    "03"
+   ],
+   "katalogbereich": "werkstatt",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_werkstattauftrag",
+    "fn_kern_spielbar"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_werkstatt_personal",
+   "beschreibung": "Arbeitsplätze, Planung über Tage, paralleler Ablauf in Marktzeit, nie Warten ohne Entscheidung.",
+   "abnahmekriterium": "validate_betrieb.py meldet 0 Fehler; zwei Aufträge auf zwei Bühnen laufen im Replay parallel."
+  },
+  {
+   "id": "fn_teilequalitaet",
+   "name_de": "Teilequalität, Pfusch und Spätfolgen",
+   "name_en": "Part quality and late effects",
+   "kapitel": [
+    "K10",
+    "K2"
+   ],
+   "katalogbereich": "werkstatt",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_werkstatt_planung"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_werkstatt_personal",
+   "beschreibung": "Vier Qualitätsstufen; Notlösung führt erkennbar zu Reklamationen.",
+   "abnahmekriterium": "preissim-Lauf: über 50 Verkäufe schneidet Standardqualität besser ab als Notlösung (offen laut K10 14.16)."
+  },
+  {
+   "id": "fn_reparaturkatalog",
+   "name_de": "Reparaturkatalog",
+   "name_en": "Repair catalogue",
+   "kapitel": [
+    "K10"
+   ],
+   "katalogbereich": "werkstatt",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_werkstatt_planung"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_werkstatt_personal",
+   "beschreibung": "41 Reparaturarten, 164 Kombinationen mit Stunden und Teilen.",
+   "abnahmekriterium": "Jede Reparaturart ist im Kern ausführbar; validate_betrieb prüft 41 von 41."
+  },
+  {
+   "id": "fn_smart_repair_hu",
+   "name_de": "Smart Repair und HU-Vorbereitung",
+   "name_en": "Smart repair and inspection prep",
+   "kapitel": [
+    "K10",
+    "K1"
+   ],
+   "katalogbereich": "werkstatt",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_reparaturkatalog"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_werkstatt_personal",
+   "beschreibung": "Kleine Schäden günstig, HU-Vorbereitung mit Ergebnis.",
+   "abnahmekriterium": "hu_ergebnis wird geschrieben; Kosten und Wirkung stimmen mit K1 8.4 (Golden-Vektor)."
+  },
+  {
+   "id": "fn_teilelager",
+   "name_de": "Teilebeschaffung und Lager",
+   "name_en": "Parts supply and stock",
+   "kapitel": [
+    "K10"
+   ],
+   "katalogbereich": "werkstatt",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_reparaturkatalog"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_werkstatt_personal",
+   "beschreibung": "Lieferzeiten, Lagerbestand, Kapitalbindung.",
+   "abnahmekriterium": "Ein nicht lieferbares Teil hält den Zeitraffer an und bietet mindestens zwei Alternativen."
+  },
+  {
+   "id": "fn_aufbereitung",
+   "name_de": "Aufbereitung als Paketentscheidung",
+   "name_en": "Reconditioning packages",
+   "kapitel": [
+    "K10",
+    "K1"
+   ],
+   "katalogbereich": "werkstatt",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_werkstatt_planung"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_werkstatt_personal",
+   "beschreibung": "Vier Pakete statt Klickarbeit; Wirkung auf Eindruck, nicht auf Technik.",
+   "abnahmekriterium": "Die vier Pakete treffen die Werte aus K1 8.2 (Golden-Vektor); keine Aufbereitung verlangt mehr als einen Klick."
+  },
+  {
+   "id": "fn_mitarbeiter",
+   "name_de": "Mitarbeiter einstellen",
+   "name_en": "Hiring staff",
+   "kapitel": [
+    "K10",
+    "03"
+   ],
+   "katalogbereich": "betrieb",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_werkstatt_planung"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_werkstatt_personal",
+   "beschreibung": "Rollen, Vollkosten, Bewerbungsgespräch; Festanstellung ab Kleinhändler.",
+   "abnahmekriterium": "Vollkosten je Rolle entsprechen betrieb.json; im Bot-Lauf trägt ein Mechaniker sich ab der in K10 9.1 genannten Auslastung."
+  },
+  {
+   "id": "fn_fertigkeiten",
+   "name_de": "Fertigkeiten aus der Arbeitshistorie",
+   "name_en": "Skills from work history",
+   "kapitel": [
+    "K10",
+    "K8"
+   ],
+   "katalogbereich": "betrieb",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_mitarbeiter"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_werkstatt_personal",
+   "beschreibung": "Wachstum nur durch erledigte Arbeit, sichtbar mit Ursache.",
+   "abnahmekriterium": "fertigkeit_gewachsen wird nur nach passender Arbeit geschrieben (Replay); kein Kauf von Fertigkeiten möglich."
+  },
+  {
+   "id": "fn_delegation",
+   "name_de": "Delegationsstufen",
+   "name_en": "Delegation levels",
+   "kapitel": [
+    "K10",
+    "K2"
+   ],
+   "katalogbereich": "betrieb",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_fertigkeiten"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_werkstatt_personal",
+   "beschreibung": "Was Mitarbeiter selbst entscheiden dürfen; Delegation als Fortschrittsgefühl, nicht als Wand.",
+   "abnahmekriterium": "Im Spieltest T4 delegieren mindestens 6 von 10 Testern in 2 Stunden mindestens eine Aufgabe."
+  },
+  {
+   "id": "fn_mitarbeiteralltag",
+   "name_de": "Fehler, Urlaub, Krankheit, Zufriedenheit",
+   "name_en": "Staff life",
+   "kapitel": [
+    "K10"
+   ],
+   "katalogbereich": "betrieb",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_mitarbeiter"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_werkstatt_personal",
+   "beschreibung": "Fehler mit Ursache, Abwesenheiten mit Vorlauf, Konflikte als Entscheidung.",
+   "abnahmekriterium": "Jede Krankmeldung hält den Zeitraffer an und bietet mindestens eine Umplanung an."
+  },
+  {
+   "id": "fn_ausbau",
+   "name_de": "Ausbau des Autohauses",
+   "name_en": "Dealership expansion",
+   "kapitel": [
+    "K10",
+    "K6",
+    "05"
+   ],
+   "katalogbereich": "betrieb",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_werkstatt_planung",
+    "fn_abrechnung"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_ausbau_hof",
+   "beschreibung": "Vierzig Stufen, Fläche als harte Grenze, sofort fertig, keine Bauzeit gegen Geld.",
+   "abnahmekriterium": "Keine Ausbaustufe hat eine Wartezeit in Echtzeit; validate_betrieb meldet 0 Fehler für 40 Stufen."
+  },
+  {
+   "id": "fn_deckungsrechnung",
+   "name_de": "Deckungsrechnung je Ausbaustufe",
+   "name_en": "Break-even per stage",
+   "kapitel": [
+    "K10",
+    "K1"
+   ],
+   "katalogbereich": "betrieb",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_ausbau",
+    "fn_mitarbeiter",
+    "fn_v8_kalibrierung"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_ausbau_hof",
+   "beschreibung": "Wie viele Autos trägt jede Stufe; im Ausbaubildschirm vor dem Kauf sichtbar.",
+   "abnahmekriterium": "Für jede Stufe zeigt der Bildschirm die nötigen Verkäufe je Monat; Wert gleich betrieb.json nach V8-Kalibrierung."
+  },
+  {
+   "id": "fn_ueberwachsen",
+   "name_de": "Schutz vor Überwachsen",
+   "name_en": "Over-expansion guard",
+   "kapitel": [
+    "K10"
+   ],
+   "katalogbereich": "betrieb",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_deckungsrechnung"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_lasttest_balance",
+   "beschreibung": "Warnung und Rückbau, wenn Fixkosten den Umschlag übersteigen.",
+   "abnahmekriterium": "Ein Bot, der jede Stufe sofort kauft, erhält vor der Zahlungsunfähigkeit mindestens eine Überwachsen-Warnung."
+  },
+  {
+   "id": "fn_haendlerraenge",
+   "name_de": "Sieben Händlerränge",
+   "name_en": "Seven dealer ranks",
+   "kapitel": [
+    "K3",
+    "K10",
+    "K6"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_trigger",
+    "fn_kern_spielbar"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_erfolgsbuch",
+   "beschreibung": "Aufstieg über Nachweise (Verkäufe, Reklamationsquote, Albumset), nicht über Eigenkapital allein.",
+   "abnahmekriterium": "Bot Lehrbuch erreicht Kleinhändler zwischen Spieltag 25 und 40 (Plan K6: 30)."
+  },
+  {
+   "id": "fn_zertifikate",
+   "name_de": "Sechs Zertifikate",
+   "name_en": "Six certificates",
+   "kapitel": [
+    "K3",
+    "K10"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_haendlerraenge"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_erfolgsbuch",
+   "beschreibung": "Prüfung statt Zähler, etwa Geprüftes Haus.",
+   "abnahmekriterium": "Jedes Zertifikat hat eine Prüfbedingung mit Qualitätsanteil (validate_erfolge, 0 reine Zähler)."
+  },
+  {
+   "id": "fn_reputation",
+   "name_de": "Ruf auf vier Achsen",
+   "name_en": "Reputation on four axes",
+   "kapitel": [
+    "K6",
+    "K3",
+    "K2"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_grauzone_kern",
+    "fn_kern_spielbar"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_inspektion_betrug",
+   "beschreibung": "Ehrlichkeit, Qualität, Service, Bekanntheit; Rang ersetzt den Ruf nicht.",
+   "abnahmekriterium": "Jede Rufänderung hat ein Ereignis mit Ursache; im Werdegang sind alle Änderungen der letzten 28 Tage ablesbar."
+  },
+  {
+   "id": "fn_reklamation",
+   "name_de": "Reklamation und Gewährleistung",
+   "name_en": "Complaints and warranty",
+   "kapitel": [
+    "K2",
+    "K1"
+   ],
+   "katalogbereich": "verkauf",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_teilequalitaet",
+    "fn_reputation"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_inspektion_betrug",
+   "beschreibung": "Gründe, Lösungen, Ablauf; Rücklage aus V8 wird verbraucht oder bleibt.",
+   "abnahmekriterium": "Reklamationsquote des ehrlichen Bots liegt unter 20 Prozent; Kosten belasten die Rücklage sichtbar im Abend."
+  },
+  {
+   "id": "fn_zusatzgeschaefte",
+   "name_de": "Finanzierung, Garantie, Zusatzgeschäfte",
+   "name_en": "Finance and add-ons",
+   "kapitel": [
+    "K2",
+    "K1"
+   ],
+   "katalogbereich": "verkauf",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_verhandlung_kern",
+    "fn_kern_spielbar"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_inspektion_betrug",
+   "beschreibung": "Finanzierung vermitteln, Garantie, Zubehör; nie versteckt, Abschlussblatt ehrlich.",
+   "abnahmekriterium": "Jedes Zusatzgeschäft erscheint als eigene Zeile in der Abrechnung; keine Rate ohne Gesamtbetrag (K2-1 Standard)."
+  },
+  {
+   "id": "fn_gespraechsstufen",
+   "name_de": "Vier Gesprächsstufen",
+   "name_en": "Four conversation depths",
+   "kapitel": [
+    "K2"
+   ],
+   "katalogbereich": "verkauf",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_verhandlung_kern",
+    "fn_kern_spielbar"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_inspektion_betrug",
+   "beschreibung": "Voll, kurz, delegiert, Schnellverkauf: Tempo ohne Entwertung des Könnens.",
+   "abnahmekriterium": "Kurz- und Delegiertgespräch liegen in der Ausschöpfung höchstens beim Wert aus gespraechsstufen (Obergrenze, K2 14.2)."
+  },
+  {
+   "id": "fn_einwaende_voll",
+   "name_de": "Vollständiger Einwandkatalog",
+   "name_en": "Full objection catalogue",
+   "kapitel": [
+    "K2"
+   ],
+   "katalogbereich": "verkauf",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_gespraechsstufen"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_inspektion_betrug",
+   "beschreibung": "35 Einwände öffnen sich in Stufen; im Prototyp drei (K2-3).",
+   "abnahmekriterium": "Alle 35 Einwände haben mindestens eine ehrliche Antwort mit Beleg (validate in verhandlungssim-Tests)."
+  },
+  {
+   "id": "fn_marktschocks",
+   "name_de": "Marktschocks und Trends",
+   "name_en": "Market shocks and trends",
+   "kapitel": [
+    "K1"
+   ],
+   "katalogbereich": "wirtschaft",
+   "meilenstein": "M3",
+   "prioritaet": "kann",
+   "abhaengigkeiten": [
+    "fn_marktreaktionen",
+    "fn_kern_spielbar"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_lasttest_balance",
+   "beschreibung": "Seltene Schocks mit Vorlauf, Trends über Spieljahre.",
+   "abnahmekriterium": "Kein Schock ohne Ankündigung am Vortag; Bot-Verlust durch einen Schock höchstens 10 Prozent der Monatsmarge."
+  },
+  {
+   "id": "fn_nordkranz",
+   "name_de": "Rivale Nordkranz im Markt",
+   "name_en": "Rival Nordkranz",
+   "kapitel": [
+    "01",
+    "K4"
+   ],
+   "katalogbereich": "kampagne",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_kundenstrom",
+    "fn_kern_spielbar"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_quests_akte",
+   "beschreibung": "Preiskampf, Inserate, Abwerbeversuche; jede Schwäche bespielbar.",
+   "abnahmekriterium": "Ab Tag 20 (Plan K6) erscheint im Bot-Lauf mindestens ein Preiskampf; Gegenmittel aus 01 5.2 wirken im Replay."
+  },
+  {
+   "id": "fn_freischaltungen",
+   "name_de": "Freischaltreihenfolge der ersten zwei Stunden",
+   "name_en": "Unlock order first two hours",
+   "kapitel": [
+    "K6"
+   ],
+   "katalogbereich": "zeit",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_kern_spielbar"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_lasttest_balance",
+   "beschreibung": "46 Freischaltungen, jede Viertelstunde mindestens eine neue Entscheidung je Härtegrad.",
+   "abnahmekriterium": "validate_pacing.py meldet 0 Fehler; im Spieltest T4 bringt jeder 15-Minuten-Abschnitt im Mittel mindestens 2 neue Entscheidungen."
+  },
+  {
+   "id": "fn_leerlauf",
+   "name_de": "Leerlaufregeln",
+   "name_en": "Idle rules",
+   "kapitel": [
+    "K6"
+   ],
+   "katalogbereich": "zeit",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_freischaltungen",
+    "fn_zeitraffer"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_lasttest_balance",
+   "beschreibung": "Neun Lagen ohne Entscheidung, jede mit mindestens einem Angebot.",
+   "abnahmekriterium": "Replay: in keiner der neun Lagen läuft der Zeitraffer länger als 60 Sekunden ohne Halt oder Angebot."
+  },
+  {
+   "id": "fn_abschluesse",
+   "name_de": "Wochen-, Monats-, Quartals- und Jahresabschluss",
+   "name_en": "Period closings",
+   "kapitel": [
+    "K6",
+    "K3"
+   ],
+   "katalogbereich": "zeit",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_abrechnung",
+    "fn_kern_spielbar"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_lasttest_balance",
+   "beschreibung": "Sonntag als Kurztag mit Wochenabschluss, Monatsabschluss mit Gewerbesteuer und Fixkosten.",
+   "abnahmekriterium": "monat_abgeschlossen wird im Replay an Spieltag 28 geschrieben; Summen gleich den Tagesabrechnungen."
+  },
+  {
+   "id": "fn_haertegrade",
+   "name_de": "Härtegrade als Regelsätze",
+   "name_en": "Difficulty rule sets",
+   "kapitel": [
+    "K6",
+    "ENTSCHEIDUNGEN"
+   ],
+   "katalogbereich": "zeit",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_liquiditaet",
+    "fn_kern_spielbar"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_lasttest_balance",
+   "beschreibung": "Ruhig, Standard, Händler, Jahr eins; ändern Fristen und Folgen, nie die Preisformel (F10).",
+   "abnahmekriterium": "Golden-Vektoren der Wirtschaft sind in allen vier Härtegraden identisch; nur die Felder aus pacing.json unterscheiden sich."
+  },
+  {
+   "id": "fn_hilfen_abschaltbar",
+   "name_de": "Hilfen einzeln abschaltbar",
+   "name_en": "Toggleable assists",
+   "kapitel": [
+    "K6",
+    "K8",
+    "ENTSCHEIDUNGEN"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_einstellungen",
+    "fn_kern_spielbar"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_lasttest_balance",
+   "beschreibung": "Marktwertanzeige, Preisvorschlag und weitere Hilfen einzeln aus (F10).",
+   "abnahmekriterium": "Jede Hilfe aus pacing.json hat einen eigenen Schalter; Abschalten ändert keine Golden-Vektoren."
+  },
+  {
+   "id": "fn_tagesziele",
+   "name_de": "Tages- und Wochenziele ohne Pflicht",
+   "name_en": "Daily and weekly goals",
+   "kapitel": [
+    "K3",
+    "K8"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_zielstapel"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_erfolgsbuch",
+   "beschreibung": "Zwölf Tages- und acht Wochenziele; verfallen nicht, keine Kalendertage.",
+   "abnahmekriterium": "Kein Ziel nutzt eine Bedingung aus verbotene_bedingungen (validate_sog und validate_erfolge, 0 Treffer)."
+  },
+  {
+   "id": "fn_erfolgsbuch",
+   "name_de": "Erfolgsbuch im Spiel",
+   "name_en": "In-game achievement book",
+   "kapitel": [
+    "K3",
+    "03"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_trigger",
+    "fn_kern_spielbar"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_erfolgsbuch",
+   "beschreibung": "Zwölf Gruppen mit Leiste, Fortschritt am Erfolg, Nachtragen beim Laden, keine Gesamtprozentzahl.",
+   "abnahmekriterium": "Ein Spielstand, in dem ein Erfolg verpasst wäre, trägt ihn beim Laden nach (Replay-Test je Kernauswahl-Erfolg)."
+  },
+  {
+   "id": "fn_erfolge_kern",
+   "name_de": "Erfolge der Kernauswahl",
+   "name_en": "Core achievement set",
+   "kapitel": [
+    "K3",
+    "K5"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_erfolgsbuch"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_erfolgsbuch",
+   "beschreibung": "Die 54 Erfolge mit kernauswahl aus K3 und die acht aus K5 sind aktiv.",
+   "abnahmekriterium": "validate_erfolge.py meldet 0 Fehler; jeder aktive Erfolg wird in einem Bot- oder Replay-Lauf mindestens einmal erreicht."
+  },
+  {
+   "id": "fn_meisterschaft",
+   "name_de": "Meisterschaft ohne Erfahrungspunkte",
+   "name_en": "Mastery without XP",
+   "kapitel": [
+    "K3",
+    "K8"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_trigger",
+    "fn_kern_spielbar"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_erfolgsbuch",
+   "beschreibung": "Sieben Bereiche mit je vier Stufen aus gemessener Güte; Deckel gegen Nutzungs-Grind.",
+   "abnahmekriterium": "Keine Stufe steigt durch bloße Wiederholung: Bot mit 500 schlechten Verhandlungen bleibt auf Stufe 1."
+  },
+  {
+   "id": "fn_meisterschaft_sichtbar",
+   "name_de": "Damals und heute",
+   "name_en": "Then and now",
+   "kapitel": [
+    "K8",
+    "K9",
+    "K2"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_meisterschaft",
+    "fn_maengeldiagnose"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_erfolgsbuch",
+   "beschreibung": "Diagnosequote, Verhandlungsgüte und Mitarbeiterfertigkeit im Vergleich zu früher.",
+   "abnahmekriterium": "Nach 20 Diagnosen zeigt der Werdegang die eigene Quote der ersten 10 gegen die letzten 10."
+  },
+  {
+   "id": "fn_bestleistungen",
+   "name_de": "Bestleistungen und Serien",
+   "name_en": "Personal bests and streaks",
+   "kapitel": [
+    "K3",
+    "K8"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_erfolgsbuch"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_erfolgsbuch",
+   "beschreibung": "14 Bestleistungen, 13 Serien über Spielvorgänge; Abbruch nimmt nichts weg.",
+   "abnahmekriterium": "Keine Serie zählt Kalendertage oder Anmeldungen (validate_erfolge, 0 Treffer)."
+  },
+  {
+   "id": "fn_album",
+   "name_de": "Sammlungsalbum",
+   "name_en": "Collection album",
+   "kapitel": [
+    "K3",
+    "02",
+    "K8"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_erfolgsbuch",
+    "fn_fahrzeugkatalog"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_erfolgsbuch",
+   "beschreibung": "Neun Achsen, vier Zustandsstufen je Einlage, Fundliste mit Hinweisen statt Würfel.",
+   "abnahmekriterium": "Jede Einlage ist über einen Hinweis erreichbar; keine Einlage hängt an einer Zufallsziehung ohne Hinweis."
+  },
+  {
+   "id": "fn_enzyklopaedie",
+   "name_de": "Nachschlagewerk der Modelle",
+   "name_en": "Model encyclopedia",
+   "kapitel": [
+    "02",
+    "K3"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_fahrzeugkatalog",
+    "fn_fahrzeugakte"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_erfolgsbuch",
+   "beschreibung": "Einträge entstehen durch Handel und Prüfung; nützliches Wissen, keine Pflicht.",
+   "abnahmekriterium": "Ein Eintrag entsteht nach dem ersten Kauf eines Modells (Replay); 64 Einträge in den Daten."
+  },
+  {
+   "id": "fn_werdegang",
+   "name_de": "Werdegang, Statistik und Tagebuch",
+   "name_en": "Career page and diary",
+   "kapitel": [
+    "K3",
+    "03"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_erfolgsbuch"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_erfolgsbuch",
+   "beschreibung": "Eine Seite in vier Spalten, zwei getrennte Bücher (Geschäft, Lebenshistorie).",
+   "abnahmekriterium": "Die Lebenshistorie enthält auch negative Einträge, aber kein Eintrag dort ist ein Steam-Erfolg (validate_erfolge)."
+  },
+  {
+   "id": "fn_chronik",
+   "name_de": "Chronik und Rekordmoment",
+   "name_en": "Chronicle and record moment",
+   "kapitel": [
+    "K8"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_werdegang"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_erfolgsbuch",
+   "beschreibung": "Dreißig Eintragstypen, Rekordmoment, später Vorjahresvergleich.",
+   "abnahmekriterium": "Jeder der 30 Eintragstypen hat ein auslösendes Kanon-Ereignis (validate_sog, 0 Fehler)."
+  },
+  {
+   "id": "fn_auftragsbuch",
+   "name_de": "Auftragsbuch (Quest-Log)",
+   "name_en": "Quest log",
+   "kapitel": [
+    "03",
+    "K4"
+   ],
+   "katalogbereich": "kampagne",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_trigger",
+    "fn_kern_spielbar"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_quests_akte",
+   "beschreibung": "Hauptgeschichte über Post am Morgen, Nebenaufträge mit Restweg, nichts verfällt.",
+   "abnahmekriterium": "Jeder aktive Auftrag zeigt Restweg und nächsten Schritt; 0 Aufträge mit Echtzeitfrist (validate_quests)."
+  },
+  {
+   "id": "fn_quests_akt_1_3",
+   "name_de": "Hauptquest Akte 1 bis 3",
+   "name_en": "Main quest acts 1 to 3",
+   "kapitel": [
+    "K4",
+    "01"
+   ],
+   "katalogbereich": "kampagne",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_auftragsbuch",
+    "fn_figurenbeziehungen"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_quests_akte",
+   "beschreibung": "Der Stapel auf dem Schreibtisch, Die Lücke in den Papieren, Der Kunde, der wiederkommt.",
+   "abnahmekriterium": "validate_quests.py meldet 0 Fehler; ein Bot-Lauf schließt Akt 1 in der ersten Spielwoche ab."
+  },
+  {
+   "id": "fn_figurenbeziehungen",
+   "name_de": "Figurenbeziehungen als System",
+   "name_en": "Character relations",
+   "kapitel": [
+    "K4",
+    "01"
+   ],
+   "katalogbereich": "kampagne",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_trigger",
+    "fn_kern_spielbar"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_quests_akte",
+   "beschreibung": "Achsen statt Herzchen für 18 Figuren; Wirkung auf Angebote und Gespräche.",
+   "abnahmekriterium": "Replay-Test: jede Achsenänderung schreibt figurenachse_geaendert mit Ursache; 0 Achsen lassen sich mit Geld kaufen."
+  },
+  {
+   "id": "fn_nebenquests",
+   "name_de": "Erste Nebenquests",
+   "name_en": "First side quests",
+   "kapitel": [
+    "K4"
+   ],
+   "katalogbereich": "kampagne",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_auftragsbuch"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_quests_akte",
+   "beschreibung": "Ein Teil der 36 Nebenquests aus zehn Arten, zuerst Beschaffung, Rettung, Anfänger.",
+   "abnahmekriterium": "Mindestens 12 Nebenquests sind in M3 spielbar und bestehen die Prüfliste aus K4 4.1."
+  },
+  {
+   "id": "fn_questdeckel",
+   "name_de": "Belohnungsdeckel der Quests",
+   "name_en": "Quest reward caps",
+   "kapitel": [
+    "K4",
+    "K1"
+   ],
+   "katalogbereich": "kampagne",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_auftragsbuch",
+    "fn_v8_kalibrierung"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_quests_akte",
+   "beschreibung": "Quests erzeugen Anlässe für Handel, keinen Ersatz; Deckel nach K1 17.2.",
+   "abnahmekriterium": "validate_quests.py: kein Knoten über seinem Deckel; Summe aller Belohnungen unter dem in K4 7.3 genannten Wert."
+  },
+  {
+   "id": "fn_entscheidungen_folgen",
+   "name_de": "Entscheidungen mit Folgen",
+   "name_en": "Choices with consequences",
+   "kapitel": [
+    "K4"
+   ],
+   "katalogbereich": "kampagne",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_quests_akt_1_3"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_quests_akte",
+   "beschreibung": "Nicht rückholbare Entscheidungen, vorher angekündigt.",
+   "abnahmekriterium": "Jede nicht rückholbare Entscheidung zeigt vorher einen Hinweis; im Replay ist die Folge im Protokoll nachweisbar."
+  },
+  {
+   "id": "fn_spielfigur",
+   "name_de": "Spielfigur mit Herkunft",
+   "name_en": "Player character with origin",
+   "kapitel": [
+    "K5",
+    "01"
+   ],
+   "katalogbereich": "privat",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_kern_spielbar"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_privatleben",
+   "beschreibung": "Herkunft wählbar, wählbare Anrede; wächst aus Taten, ohne Werteblock.",
+   "abnahmekriterium": "Die drei Herkünfte ändern nur Texte und Einführung; Golden-Vektoren gleich für alle drei."
+  },
+  {
+   "id": "fn_wohnen",
+   "name_de": "Privatkasse und Wohnen",
+   "name_en": "Private budget and home",
+   "kapitel": [
+    "K5"
+   ],
+   "katalogbereich": "privat",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_spielfigur",
+    "fn_abschluesse"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_privatleben",
+   "beschreibung": "Privatentnahme, vier Wohnstufen, kein Upgrade-Pfad mit Spielstärke.",
+   "abnahmekriterium": "validate_privatleben.py meldet 0 Fehler; keine Wohnstufe ändert eine Zahl der Geschäftsrechnung."
+  },
+  {
+   "id": "fn_erholung",
+   "name_de": "Erholung statt Bedürfnissen",
+   "name_en": "Rest instead of needs",
+   "kapitel": [
+    "K5",
+    "K2"
+   ],
+   "katalogbereich": "privat",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_abendentscheidung",
+    "fn_spielfigur"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_privatleben",
+   "beschreibung": "Vier Zustände, Wirkung auf Verhandlungsspielraum und Fehlerrisiko, nie Verbot (F12).",
+   "abnahmekriterium": "Kein Zustand sperrt eine Handlung (Test über alle Befehle); Wirkung gleich gespraechskern.erholungswirkung."
+  },
+  {
+   "id": "fn_beziehungen_privat",
+   "name_de": "Drei Personen, Stufen als Szenen",
+   "name_en": "Three people, scenes as levels",
+   "kapitel": [
+    "K5",
+    "01"
+   ],
+   "katalogbereich": "privat",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_erholung"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_privatleben",
+   "beschreibung": "Greta, Lena, Tarek mit je drei Stufen; Figuren fangen selbst an; Vernachlässigung ist Folge, nicht Strafe.",
+   "abnahmekriterium": "Jede Stufe ist eine geschriebene Szene in de und en; keine Stufe hängt an einem Zähler über 3."
+  },
+  {
+   "id": "fn_privat_schalter",
+   "name_de": "Schalter Privatleben und Inhaltshinweise",
+   "name_en": "Private life toggle",
+   "kapitel": [
+    "K5",
+    "ENTSCHEIDUNGEN"
+   ],
+   "katalogbereich": "privat",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_spielfigur"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_privatleben",
+   "beschreibung": "Voll, leicht, aus; sensible Themen mit Hinweis und abwählbar.",
+   "abnahmekriterium": "Mit Privatleben aus ist der Abendabschluss ohne Privatentscheidung spielbar; Geschäftszahlen bleiben gleich (Replay)."
+  },
+  {
+   "id": "fn_eigenes_auto",
+   "name_de": "Das eigene Auto",
+   "name_en": "Own car",
+   "kapitel": [
+    "K5"
+   ],
+   "katalogbereich": "privat",
+   "meilenstein": "M3",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_wohnen"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_privatleben",
+   "beschreibung": "Zielkonflikt zwischen Fahren und Verkaufen; sagt etwas, ohne Spielstärke.",
+   "abnahmekriterium": "Das eigene Auto ändert keine Golden-Vektoren; jeder Wechsel steht in der Lebenshistorie."
+  },
+  {
+   "id": "fn_privat_ui",
+   "name_de": "Privatleben-Bildschirm",
+   "name_en": "Private life screen",
+   "kapitel": [
+    "03",
+    "K5"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_beziehungen_privat",
+    "fn_wohnen"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_privatleben",
+   "beschreibung": "Taste 8, abends Teil des Abschlusses.",
+   "abnahmekriterium": "Alle Privatlebenstexte über Schlüssel; validate_ui_texte meldet 0 Lücken."
+  },
+  {
+   "id": "fn_migration",
+   "name_de": "Spielstand-Migration und Invarianten",
+   "name_en": "Save migration",
+   "kapitel": [
+    "04"
+   ],
+   "katalogbereich": "technik",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_spielstand",
+    "fn_kern_spielbar"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_migration",
+   "beschreibung": "Eingefrorener Stand je Version, Kopie vor Migration, Invariantenprüfung im Tagesabschluss.",
+   "abnahmekriterium": "Ein eingefrorener Spielstand der Version 1 lädt nach Migration mit 0 Invariantenfehlern."
+  },
+  {
+   "id": "fn_lasttest",
+   "name_de": "Lasttest drei Spieljahre",
+   "name_en": "Load test three years",
+   "kapitel": [
+    "04"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_migration",
+    "fn_abschluesse"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_lasttest_balance",
+   "beschreibung": "200 Fahrzeuge, Protokollgröße, Tagesabschlussdauer.",
+   "abnahmekriterium": "Ein Tagesabschluss im Lasttest mit 200 Fahrzeugen dauert höchstens 50 Millisekunden."
+  },
+  {
+   "id": "fn_balance_alle",
+   "name_de": "Balance-Bots über alle Systeme",
+   "name_en": "Balance bots all systems",
+   "kapitel": [
+    "06",
+    "K6"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_bots",
+    "fn_deckungsrechnung",
+    "fn_reklamation",
+    "fn_quests_akt_1_3",
+    "fn_erholung"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_lasttest_balance",
+   "beschreibung": "Bots mit Personal, Ausbau, Quests und Privatleben.",
+   "abnahmekriterium": "Ein Bot ohne Handlung verliert über 100 Markttage Geld; ehrlicher Bot bleibt in allen Rängen in den V8-Bändern."
+  },
+  {
+   "id": "fn_spieltest_t4",
+   "name_de": "Spieltest T4",
+   "name_en": "Playtest T4",
+   "kapitel": [
+    "06"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M3",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_balance_alle",
+    "fn_freischaltungen",
+    "fn_erfolge_kern",
+    "fn_privat_ui",
+    "fn_delegation",
+    "fn_auktion"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_spieltest_t4",
+   "beschreibung": "Acht bis zehn Fremde je zwei Stunden.",
+   "abnahmekriterium": "Mindestens 7 von 10 Testern erreichen in 2 Stunden alle vier Punkte aus R5 Abschnitt 3.2; mindestens 69 Prozent erreichen den ersten Tagesabschluss."
+  },
+  {
+   "id": "fn_spielname",
+   "name_de": "Spielname festlegen",
+   "name_en": "Final game name",
+   "kapitel": [
+    "06",
+    "01a",
+    "ENTSCHEIDUNGEN"
+   ],
+   "katalogbereich": "steam",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_spieltest_t4"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_name_marken",
+   "beschreibung": "Drei Vorschläge mit Prüfung bei DPMA, EUIPO und Steam-Suche (F14).",
+   "abnahmekriterium": "Der gewählte Name hat in der dokumentierten Suche 0 identische Treffer in Klasse 9 und 41 und auf Steam."
+  },
+  {
+   "id": "fn_markennamen",
+   "name_de": "Offene Markennamen klären",
+   "name_en": "Resolve vehicle brand names",
+   "kapitel": [
+    "02a",
+    "02"
+   ],
+   "katalogbereich": "welt",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_spieltest_t4"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_name_marken",
+   "beschreibung": "Valtor (Risiko hoch) und Nuvolt (mittel) umbenennen oder bestätigen.",
+   "abnahmekriterium": "02a führt für alle acht Marken das Risiko niedrig oder eine bestätigte Ausnahme; fahrzeuge.json und Kanon nutzen die neuen Namen."
+  },
+  {
+   "id": "fn_optik_slice",
+   "name_de": "Vertical-Slice-Optik",
+   "name_en": "Vertical slice visuals",
+   "kapitel": [
+    "05",
+    "ENTSCHEIDUNGEN"
+   ],
+   "katalogbereich": "kunst",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_spieltest_t4",
+    "fn_fahrzeug_backen"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_optik_slice",
+   "beschreibung": "Stil Modellhof endgültig (F13): Karosserien Loft plus Teile, Hof, Licht, Oberflächen-Theme.",
+   "abnahmekriterium": "Alle Assets der Asset-Liste M1 bis M4 aus 05 Abschnitt 16 haben Herkunft und Lizenz (validate_assets, 0 Fehler)."
+  },
+  {
+   "id": "fn_fahrzeug_hybrid",
+   "name_de": "Karosserien Loft plus Teile",
+   "name_en": "Loft plus parts bodies",
+   "kapitel": [
+    "05"
+   ],
+   "katalogbereich": "kunst",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_optik_slice"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_optik_slice",
+   "beschreibung": "Detailstufen, Lackfarben, modulare Teile je Bauform.",
+   "abnahmekriterium": "Jede Bauform des Kanons hat ein Modell in drei Detailstufen; 25 Fahrzeuge bleiben unter 600 Draw Calls."
+  },
+  {
+   "id": "fn_abnutzung",
+   "name_de": "Abnutzung sichtbar",
+   "name_en": "Visible wear",
+   "kapitel": [
+    "05",
+    "K1"
+   ],
+   "katalogbereich": "kunst",
+   "meilenstein": "M4",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_fahrzeug_hybrid"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_optik_slice",
+   "beschreibung": "Schichten für Schmutz, Rost, Kratzer je Zustandsstufe, lesbar.",
+   "abnahmekriterium": "Im Spieltest T5 ordnen mindestens 8 von 10 Testern fünf Fahrzeuge nach Optikzustand richtig."
+  },
+  {
+   "id": "fn_hof_baukasten",
+   "name_de": "Hof als Modulbaukasten",
+   "name_en": "Lot module kit",
+   "kapitel": [
+    "05",
+    "K10"
+   ],
+   "katalogbereich": "kunst",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_optik_slice",
+    "fn_ausbau"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_optik_slice",
+   "beschreibung": "Jede Ausbaustufe verändert den Hof sichtbar; Gebäude aus Wand- und Dachbaukasten.",
+   "abnahmekriterium": "Jede der 40 Ausbaustufen hat eine sichtbare Änderung (Bildmodus-Vergleich, 40 von 40)."
+  },
+  {
+   "id": "fn_figuren",
+   "name_de": "Figuren und Kunden",
+   "name_en": "Characters and customers",
+   "kapitel": [
+    "05",
+    "01"
+   ],
+   "katalogbereich": "kunst",
+   "meilenstein": "M4",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_optik_slice"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_optik_slice",
+   "beschreibung": "Brustbilder mit Haltung je Stimmung; Grundkörper mit geprüfter Lizenz.",
+   "abnahmekriterium": "Jeder der 16 Kundentypen hat ein Brustbild mit mindestens drei Haltungen."
+  },
+  {
+   "id": "fn_licht_jahreszeit",
+   "name_de": "Licht und Jahreszeiten",
+   "name_en": "Light and seasons",
+   "kapitel": [
+    "05",
+    "K1"
+   ],
+   "katalogbereich": "kunst",
+   "meilenstein": "M4",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_optik_slice",
+    "fn_winterlager_regel"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_optik_slice",
+   "beschreibung": "Licht je Tageszeit, Jahreszeit folgt dem Kalender ohne Regelwirkung.",
+   "abnahmekriterium": "Vier Lichtzustände je Tag und vier Jahreszeiten sind im Bildmodus abrufbar; 60 Bilder je Sekunde bleiben."
+  },
+  {
+   "id": "fn_oberflaeche_theme",
+   "name_de": "Oberflächen-Theme",
+   "name_en": "UI theme",
+   "kapitel": [
+    "05",
+    "03"
+   ],
+   "katalogbereich": "kunst",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_optik_slice"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_optik_slice",
+   "beschreibung": "Einheitliches Theme für alle Bildschirme der Landkarte.",
+   "abnahmekriterium": "Alle 19 Ansichten der Bildschirmlandkarte nutzen das Theme; Kontrastprüfung 0 Befunde."
+  },
+  {
+   "id": "fn_ton",
+   "name_de": "Ton und Rückmeldegeräusche",
+   "name_en": "Sound and feedback",
+   "kapitel": [
+    "05"
+   ],
+   "katalogbereich": "kunst",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_optik_slice"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_ton",
+   "beschreibung": "Umgebung je Tages- und Jahreszeit, Rückmeldegeräusche, Werkstatt, wortlose Kundenlaute; keine Vertonung.",
+   "abnahmekriterium": "Jede Ton-Datei steht in der Lizenzliste mit Herkunft; 0 Dateien ohne Lizenz (validate_assets)."
+  },
+  {
+   "id": "fn_musik",
+   "name_de": "Musik",
+   "name_en": "Music",
+   "kapitel": [
+    "05",
+    "ENTSCHEIDUNGEN"
+   ],
+   "katalogbereich": "kunst",
+   "meilenstein": "M4",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_ton"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_ton",
+   "beschreibung": "Eigene, Stock- oder Auftragsmusik nach Lizenzweg (05 O3).",
+   "abnahmekriterium": "Jedes Musikstück hat einen schriftlichen Lizenznachweis für kommerzielle Nutzung und Steam."
+  },
+  {
+   "id": "fn_lokalisierung_en",
+   "name_de": "Englisch vollständig",
+   "name_en": "Complete English",
+   "kapitel": [
+    "03",
+    "06"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_spieltest_t4",
+    "fn_texte_tr"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_lokalisierung_en",
+   "beschreibung": "Alle Texte in Englisch, gegengelesen.",
+   "abnahmekriterium": "tools/validate_daten.py --streng meldet 0 Fehler und 0 Warnungen."
+  },
+  {
+   "id": "fn_controller_deck",
+   "name_de": "Controller und Steam Deck",
+   "name_en": "Controller and Steam Deck",
+   "kapitel": [
+    "03",
+    "04"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M4",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_oberflaeche_theme"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_leistung_messung",
+   "beschreibung": "Volle Controllerunterstützung, Deck-Bedienung, Bildschirmtastatur.",
+   "abnahmekriterium": "Der erste Spieltag ist nur mit Controller spielbar; auf dem Steam Deck mindestens 30 Bilder je Sekunde."
+  },
+  {
+   "id": "fn_barrierefreiheit_voll",
+   "name_de": "Barrierefreiheit vollständig",
+   "name_en": "Full accessibility",
+   "kapitel": [
+    "03",
+    "05"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "M4",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_barrierefreiheit_basis",
+    "fn_oberflaeche_theme"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_optik_slice",
+   "beschreibung": "Kontrast, Farbsehschwäche, Bewegung, Bildschirmleser soweit Godot es trägt.",
+   "abnahmekriterium": "Maschinelle Kontrast- und Farbsehprüfung aus 05 meldet für alle 19 Ansichten 0 Befunde."
+  },
+  {
+   "id": "fn_leistung",
+   "name_de": "Leistungsmessung",
+   "name_en": "Performance measurement",
+   "kapitel": [
+    "04",
+    "06"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_optik_slice"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_leistung_messung",
+   "beschreibung": "Referenzrechner GTX 1060 und Steam Deck, Messmodus.",
+   "abnahmekriterium": "Die Hofübersicht läuft auf GTX 1060 bei 1080p mit mindestens 60 Bildern je Sekunde."
+  },
+  {
+   "id": "fn_steam_erfolge",
+   "name_de": "Steam-Erfolge anbinden",
+   "name_en": "Steam achievements",
+   "kapitel": [
+    "K3",
+    "04",
+    "06"
+   ],
+   "katalogbereich": "steam",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_erfolge_kern",
+    "fn_steamworks"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_steam_einrichtung",
+   "beschreibung": "Erfolge aus dem Erfolgsbuch spiegeln, Nachtragen beim Laden, Fortschritt nur bei Stufenwechsel.",
+   "abnahmekriterium": "Beim Laden fehlende Steam-Erfolge werden zu 100 Prozent nachgetragen."
+  },
+  {
+   "id": "fn_steam_cloud",
+   "name_de": "Steam Cloud",
+   "name_en": "Steam Cloud",
+   "kapitel": [
+    "04",
+    "06"
+   ],
+   "katalogbereich": "steam",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_spielstand",
+    "fn_steamworks"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_steam_einrichtung",
+   "beschreibung": "Auto-Cloud auf den stabilen Spielstandordner.",
+   "abnahmekriterium": "Ein Spielstand von Rechner A lädt auf Rechner B mit gleicher Prüfsumme (Test mit Testkonto)."
+  },
+  {
+   "id": "fn_steamworks",
+   "name_de": "Steamworks einrichten",
+   "name_en": "Steamworks setup",
+   "kapitel": [
+    "06"
+   ],
+   "katalogbereich": "steam",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_spielname"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_steam_einrichtung",
+   "beschreibung": "Konto, Steuer- und Bankangaben, App-Gebühr [KOSTENPFLICHTIG, 100 US-Dollar laut 06], Inhaltsfragebogen, GodotSteam.",
+   "abnahmekriterium": "Die App-ID existiert, ein Testbuild lädt über Steam auf einem Testkonto."
+  },
+  {
+   "id": "fn_recht",
+   "name_de": "Impressum, Datenschutz, KI-Angabe",
+   "name_en": "Legal pages",
+   "kapitel": [
+    "06",
+    "05"
+   ],
+   "katalogbereich": "steam",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_steamworks"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_store_seite",
+   "beschreibung": "Impressum, Datenschutzhinweis, KI-Kennzeichnung nach Steam-Fragebogen; kein Rechtsrat, fachlich prüfen lassen.",
+   "abnahmekriterium": "Alle Punkte aus 06 Abschnitt 10 sind als erledigt oder als bewusst offen mit Grund dokumentiert."
+  },
+  {
+   "id": "fn_kapselbilder",
+   "name_de": "Kapselbilder und Store-Material",
+   "name_en": "Capsule art",
+   "kapitel": [
+    "05",
+    "06"
+   ],
+   "katalogbereich": "kunst",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_optik_slice"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_store_seite",
+   "beschreibung": "Kapselbilder in allen Pflichtmaßen, 5 Screenshots, Trailer.",
+   "abnahmekriterium": "Steamworks meldet 0 fehlende Pflichtbilder für die Store-Seite."
+  },
+  {
+   "id": "fn_store_seite",
+   "name_de": "Store-Seite de und en",
+   "name_en": "Store page",
+   "kapitel": [
+    "06"
+   ],
+   "katalogbereich": "steam",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_kapselbilder",
+    "fn_recht",
+    "fn_steamworks"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_store_seite",
+   "beschreibung": "Beschreibung, Bilder, Trailer, KI-Angabe; Wunschlisten-Test.",
+   "abnahmekriterium": "Nach mindestens 6 Wochen öffentlicher Store-Seite stehen mindestens 1.500 Wunschlisten."
+  },
+  {
+   "id": "fn_marketing",
+   "name_de": "Marketing ohne Budget",
+   "name_en": "Zero-budget marketing",
+   "kapitel": [
+    "06"
+   ],
+   "katalogbereich": "steam",
+   "meilenstein": "M4",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_store_seite"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_marketing_start",
+   "beschreibung": "Entwicklertagebuch, Kurzvideos, Community-Konten, Presseliste.",
+   "abnahmekriterium": "Bis Ende M4 sind mindestens 6 Entwicklertagebuch-Einträge veröffentlicht (Platzhalter aus 06 Abschnitt 8)."
+  },
+  {
+   "id": "fn_spieltest_t5",
+   "name_de": "Spieltest T5 Mehrtagestest",
+   "name_en": "Playtest T5 multi-day",
+   "kapitel": [
+    "06"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M4",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_optik_slice",
+    "fn_lokalisierung_en"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_spieltest_t5",
+   "beschreibung": "Zehn Fremde, mehrere Tage.",
+   "abnahmekriterium": "Mindestens 6 von 10 Testern spielen an einem zweiten Tag freiwillig weiter."
+  },
+  {
+   "id": "fn_probefahrt_strecke",
+   "name_de": "Probefahrt-Strecke",
+   "name_en": "Test drive route",
+   "kapitel": [
+    "K9",
+    "ENTSCHEIDUNGEN"
+   ],
+   "katalogbereich": "einkauf",
+   "meilenstein": "M4",
+   "prioritaet": "kann",
+   "abhaengigkeiten": [
+    "fn_optik_slice",
+    "fn_pruefstufen"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_optik_slice",
+   "beschreibung": "Kurze fahrbare Strecke, überspringbar; Befunde auch ohne Fahren (F3).",
+   "abnahmekriterium": "Wer die Fahrt überspringt, erhält dieselben 13 Fahrverhaltens-Hinweise als Text (Test über alle Hinweise)."
+  },
+  {
+   "id": "fn_demo",
+   "name_de": "Demo als eigene App",
+   "name_en": "Demo app",
+   "kapitel": [
+    "06",
+    "ENTSCHEIDUNGEN"
+   ],
+   "katalogbereich": "steam",
+   "meilenstein": "M5",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_store_seite",
+    "fn_kern_spielbar",
+    "fn_steam_cloud"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_demo_build",
+   "beschreibung": "Erster Spieltag plus Tag 2 bis 3, Spielstand ins Vollspiel übernehmbar (F16: Demo statt Early Access).",
+   "abnahmekriterium": "Die Demo wird im Median mindestens 25 Minuten gespielt; ein Demo-Spielstand lädt im Vollspiel mit 0 Fehlern."
+  },
+  {
+   "id": "fn_nextfest",
+   "name_de": "Steam Next Fest",
+   "name_en": "Steam Next Fest",
+   "kapitel": [
+    "06"
+   ],
+   "katalogbereich": "steam",
+   "meilenstein": "M5",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_demo"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_nextfest",
+   "beschreibung": "Anmeldung, Livestream, Demo-Update, Ankündigungen.",
+   "abnahmekriterium": "Während des Next Fest kommen mindestens 3.000 Wunschlisten hinzu."
+  },
+  {
+   "id": "fn_absturzmeldung",
+   "name_de": "Absturzmeldung beim Neustart",
+   "name_en": "Crash report on restart",
+   "kapitel": [
+    "04",
+    "06"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M5",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_demo"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_telemetrie_absturz",
+   "beschreibung": "Lokaler Bericht, Versand nur nach Rückfrage.",
+   "abnahmekriterium": "Die gemessene Absturzrate liegt unter 1 Absturz je 20 Spielstunden."
+  },
+  {
+   "id": "fn_telemetrie_lokal",
+   "name_de": "Lokale Messdatei mit Opt-in",
+   "name_en": "Local metrics with opt-in",
+   "kapitel": [
+    "06",
+    "K8",
+    "ENTSCHEIDUNGEN"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M5",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_demo"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_telemetrie_absturz",
+   "beschreibung": "Nichts verlässt den Rechner ohne getrenntes Opt-in (F17); kein Fremd-SDK.",
+   "abnahmekriterium": "Ohne Opt-in öffnet das Spiel 0 Netzverbindungen außer Steam (Netzprotokoll im Test)."
+  },
+  {
+   "id": "fn_feedback",
+   "name_de": "Rückmeldungen einarbeiten",
+   "name_en": "Process feedback",
+   "kapitel": [
+    "06"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M5",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_demo"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_feedback_fehler",
+   "beschreibung": "Demo und Next Fest auswerten, Fehler beheben.",
+   "abnahmekriterium": "Es gibt 0 offene Fehler der Schwere Absturz oder Spielstandverlust."
+  },
+  {
+   "id": "fn_balance_runde",
+   "name_de": "Balance-Runde mit Demo-Daten",
+   "name_en": "Balance pass",
+   "kapitel": [
+    "06",
+    "K1"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M5",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_feedback",
+    "fn_balance_alle"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_balance_runde",
+   "beschreibung": "Bots und Demo-Daten gegen V8 und Haltekurven.",
+   "abnahmekriterium": "Ehrlicher Bot bleibt in den V8-Bändern; Quoten der ersten zehn Erfolge mit derselben Methode wie R7 nachgerechnet."
+  },
+  {
+   "id": "fn_akte_4_6",
+   "name_de": "Hauptquest Akte 4 bis 6",
+   "name_en": "Main quest acts 4 to 6",
+   "kapitel": [
+    "K4",
+    "ENTSCHEIDUNGEN"
+   ],
+   "katalogbereich": "kampagne",
+   "meilenstein": "M5",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_quests_akt_1_3",
+    "fn_auktion",
+    "fn_haendlerraenge"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_akte_4_6",
+   "beschreibung": "Der Rivale, Das Angebot, Abrechnung (F11: sechs Akte).",
+   "abnahmekriterium": "validate_quests.py meldet 0 Fehler; ein Bot schließt Akt 6 vor Spielstunde 20 ab (Plan K6: rund 13)."
+  },
+  {
+   "id": "fn_wegwahl",
+   "name_de": "Wegwahl Franchise oder unabhängig",
+   "name_en": "Path choice",
+   "kapitel": [
+    "K4",
+    "K1"
+   ],
+   "katalogbereich": "kampagne",
+   "meilenstein": "M5",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_akte_4_6",
+    "fn_deckungsrechnung"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_akte_4_6",
+   "beschreibung": "Keine gute und keine böse Seite; Wirkungen als Regelsatz gerechnet.",
+   "abnahmekriterium": "preissim: Wochengewinn beider Wege liegt höchstens 5 Prozent auseinander (K4 13.1)."
+  },
+  {
+   "id": "fn_enden_epilog",
+   "name_de": "Zwei Enden und Epilog",
+   "name_en": "Two endings and epilogue",
+   "kapitel": [
+    "K4"
+   ],
+   "katalogbereich": "kampagne",
+   "meilenstein": "M5",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_wegwahl"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_akte_4_6",
+   "beschreibung": "Ende ist nicht Spielende; danach Quartalsziele.",
+   "abnahmekriterium": "Nach beiden Enden läuft das Spiel mit identischem Betriebszustand weiter (Replay, 0 Verluste)."
+  },
+  {
+   "id": "fn_nebenquests_voll",
+   "name_de": "Alle Nebenquests",
+   "name_en": "All side quests",
+   "kapitel": [
+    "K4"
+   ],
+   "katalogbereich": "kampagne",
+   "meilenstein": "M5",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_nebenquests",
+    "fn_akte_4_6"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_akte_4_6",
+   "beschreibung": "Die 36 Nebenquests aus zehn Arten.",
+   "abnahmekriterium": "36 von 36 Nebenquests bestehen die Prüfliste aus K4 4.1 und validate_quests."
+  },
+  {
+   "id": "fn_erfolge_voll",
+   "name_de": "Alle Erfolge im Erfolgsbuch",
+   "name_en": "All achievements in book",
+   "kapitel": [
+    "K3",
+    "K5"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M5",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_erfolge_kern",
+    "fn_akte_4_6"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_akte_4_6",
+   "beschreibung": "96 aus K3 und 24 aus K5 im Spiel; Steam-Hauptset höchstens 100.",
+   "abnahmekriterium": "validate_erfolge meldet 0 Fehler; das Steam-Hauptset enthält höchstens 100 Erfolge."
+  },
+  {
+   "id": "fn_herausforderungen",
+   "name_de": "Optionale Herausforderungen",
+   "name_en": "Optional challenges",
+   "kapitel": [
+    "K8"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M5",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_erfolgsbuch",
+    "fn_hilfen_abschaltbar"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_balance_runde",
+   "beschreibung": "Zwölf Proben, freiwillig, folgenlos abbrechbar, ohne Echtzeit, ohne Spielstärke.",
+   "abnahmekriterium": "validate_sog.py meldet 0 Fehler; jede Herausforderung ist im Bot-Lauf erreichbar."
+  },
+  {
+   "id": "fn_hall_of_fame",
+   "name_de": "Hall of Fame verkaufter Fahrzeuge",
+   "name_en": "Hall of fame",
+   "kapitel": [
+    "K8"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M5",
+   "prioritaet": "kann",
+   "abhaengigkeiten": [
+    "fn_chronik"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_balance_runde",
+   "beschreibung": "Kuratierte Erinnerung an besondere Verkäufe.",
+   "abnahmekriterium": "hall_of_fame_eintrag wird geschrieben; die Seite zeigt höchstens die vom Spieler gewählten Einträge."
+  },
+  {
+   "id": "fn_hobbys",
+   "name_de": "Hobbys und Nebeninteressen",
+   "name_en": "Hobbies",
+   "kapitel": [
+    "K5"
+   ],
+   "katalogbereich": "privat",
+   "meilenstein": "M5",
+   "prioritaet": "kann",
+   "abhaengigkeiten": [
+    "fn_beziehungen_privat"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_balance_runde",
+   "beschreibung": "Kleine Abendinhalte ohne Pflicht.",
+   "abnahmekriterium": "Kein Hobby ändert eine Geschäftszahl; jedes ist abwählbar."
+  },
+  {
+   "id": "fn_uebungsmodus",
+   "name_de": "Übungsmodus Verhandlung",
+   "name_en": "Negotiation practice mode",
+   "kapitel": [
+    "K2"
+   ],
+   "katalogbereich": "verkauf",
+   "meilenstein": "M5",
+   "prioritaet": "kann",
+   "abhaengigkeiten": [
+    "fn_gespraechsstufen"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_balance_runde",
+   "beschreibung": "Gespräche gegen festgelegte Kundentypen, nur Bestleistungen, keine Erfolge (K2-2).",
+   "abnahmekriterium": "Der Übungsmodus schreibt 0 Erfolgs-Ereignisse und ändert den Hauptspielstand nicht."
+  },
+  {
+   "id": "fn_quartalsziele",
+   "name_de": "Quartalsziele nach der Kampagne",
+   "name_en": "Quarter goals after campaign",
+   "kapitel": [
+    "K4",
+    "K3",
+    "K6"
+   ],
+   "katalogbereich": "kampagne",
+   "meilenstein": "M6",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_enden_epilog",
+    "fn_abschluesse"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_inhaltsabschluss",
+   "beschreibung": "Jedes Quartal ein Ziel mit einer neuen Regel, ohne Neuanfang von null.",
+   "abnahmekriterium": "Mindestens 8 Quartalsziele mit je einer neuen Regel in den Daten; jedes im Bot-Lauf erreichbar."
+  },
+  {
+   "id": "fn_zweigbetrieb",
+   "name_de": "Zweigbetriebe",
+   "name_en": "Branch locations",
+   "kapitel": [
+    "K10",
+    "K3"
+   ],
+   "katalogbereich": "betrieb",
+   "meilenstein": "M6",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_deckungsrechnung",
+    "fn_haendlerraenge"
+   ],
+   "stand": "python_referenz",
+   "arbeitspaket": "ap_inhaltsabschluss",
+   "beschreibung": "Bis drei Standorte, nur kostendeckend; Hofleitung ohne Ertrag ohne Aufsicht.",
+   "abnahmekriterium": "Ein Zweigbetrieb ohne Handlung trägt sich im Bot-Lauf höchstens selbst (Gewinn 0 bis 0,5 Prozent), nie als Geldquelle."
+  },
+  {
+   "id": "fn_szenarien",
+   "name_de": "Szenarien mit festem Startwert",
+   "name_en": "Fixed-seed scenarios",
+   "kapitel": [
+    "K8"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M6",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_herausforderungen",
+    "fn_haertegrade",
+    "fn_winterlager_regel"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_inhaltsabschluss",
+   "beschreibung": "Neun Szenarien mit je einer neuen Regel, eigener Spielstand.",
+   "abnahmekriterium": "validate_sog.py meldet 0 Fehler; jedes Szenario ist im Bot-Lauf mit seinem Seed lösbar."
+  },
+  {
+   "id": "fn_wiederspielwert",
+   "name_de": "Startregion, Herkunft, Startwert",
+   "name_en": "Replay settings",
+   "kapitel": [
+    "K8",
+    "K5",
+    "01"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M6",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_spielfigur",
+    "fn_haertegrade"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_inhaltsabschluss",
+   "beschreibung": "Freies Spiel in vier Regionen, Startwert als teilbarer Code.",
+   "abnahmekriterium": "Derselbe Startwert-Code erzeugt auf zwei Rechnern denselben Hof (Prüfsumme gleich)."
+  },
+  {
+   "id": "fn_wochenlage",
+   "name_de": "Wochenlage als freiwilliger Vergleich",
+   "name_en": "Weekly scenario",
+   "kapitel": [
+    "K3",
+    "K8"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "M6",
+   "prioritaet": "kann",
+   "abhaengigkeiten": [
+    "fn_szenarien",
+    "fn_steam_erfolge"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_inhaltsabschluss",
+   "beschreibung": "Alle Lagen wählbar, Kalenderwoche nur Vorschlag, Anzeige als Perzentil.",
+   "abnahmekriterium": "Keine Lage verfällt; jede ist nach Ablauf ihrer Woche weiter spielbar (Test)."
+  },
+  {
+   "id": "fn_endgame_betrieb",
+   "name_de": "Spätspiel des Betriebs",
+   "name_en": "Business late game",
+   "kapitel": [
+    "K10",
+    "K8",
+    "K3"
+   ],
+   "katalogbereich": "betrieb",
+   "meilenstein": "M6",
+   "prioritaet": "soll",
+   "abhaengigkeiten": [
+    "fn_zweigbetrieb",
+    "fn_quartalsziele"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_inhaltsabschluss",
+   "beschreibung": "Spezialisierung, Hofleitung, eigene Regeln nach 30, 60 und 100 Stunden.",
+   "abnahmekriterium": "Jede der drei Spätspielstufen aus K8 9 nennt mindestens zwei neue Entscheidungen, die im Lasttest erreichbar sind."
+  },
+  {
+   "id": "fn_release_tor",
+   "name_de": "Release-Tor",
+   "name_en": "Release gate",
+   "kapitel": [
+    "06",
+    "04"
+   ],
+   "katalogbereich": "qualitaet",
+   "meilenstein": "M6",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_balance_runde",
+    "fn_quartalsziele",
+    "fn_erfolge_kern"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_qualitaetstor",
+   "beschreibung": "Alle Tests, Migration über Demo- und Beta-Stände, Lokalisierung streng.",
+   "abnahmekriterium": "Alle automatischen Tests in Python und Godot laufen mit 0 Fehlschlägen; jeder eingefrorene Demo- und Beta-Stand lädt mit 0 Fehlern."
+  },
+  {
+   "id": "fn_release_review",
+   "name_de": "Build-Review und Preis",
+   "name_en": "Build review and price",
+   "kapitel": [
+    "06",
+    "ENTSCHEIDUNGEN"
+   ],
+   "katalogbereich": "steam",
+   "meilenstein": "M6",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_release_tor"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_release_review",
+   "beschreibung": "Review bei Valve, Preis (F15 Platzhalter 19,99 Euro), Launch-Rabatt, Pressekeys.",
+   "abnahmekriterium": "Valve gibt den Build frei; der Preis ist in Steamworks gesetzt und in 06 dokumentiert."
+  },
+  {
+   "id": "fn_launchwoche",
+   "name_de": "Launchwoche und Korrekturen",
+   "name_en": "Launch week",
+   "kapitel": [
+    "06"
+   ],
+   "katalogbereich": "steam",
+   "meilenstein": "M6",
+   "prioritaet": "muss",
+   "abhaengigkeiten": [
+    "fn_release_review"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "ap_launchwoche",
+   "beschreibung": "Zwei Wochen Korrekturen, Antworten auf Rezensionen.",
+   "abnahmekriterium": "Nach 30 Tagen sind mindestens 80 Prozent der Steam-Rezensionen positiv; Rückerstattungsquote höchstens 10 Prozent."
+  },
+  {
+   "id": "fn_workshop",
+   "name_de": "Mods und Workshop",
+   "name_en": "Mods and Workshop",
+   "kapitel": [
+    "02",
+    "K8"
+   ],
+   "katalogbereich": "welt",
+   "meilenstein": "nach_1_0",
+   "prioritaet": "kann",
+   "abhaengigkeiten": [
+    "fn_release_tor"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "",
+   "beschreibung": "Offene Datendateien, Modelle nachliefern, später Workshop.",
+   "abnahmekriterium": "Ein Mod mit einem neuen Modell lädt ohne Codeänderung und besteht validate_fahrzeuge (0 Fehler)."
+  },
+  {
+   "id": "fn_szenario_editor",
+   "name_de": "Szenario-Editor",
+   "name_en": "Scenario editor",
+   "kapitel": [
+    "K8"
+   ],
+   "katalogbereich": "fortschritt",
+   "meilenstein": "nach_1_0",
+   "prioritaet": "kann",
+   "abhaengigkeiten": [
+    "fn_szenarien",
+    "fn_release_tor"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "",
+   "beschreibung": "Eigene Szenarien aus denselben Regeln.",
+   "abnahmekriterium": "Ein im Editor gebautes Szenario besteht validate_sog mit 0 Fehlern und ist im Bot-Lauf lösbar."
+  },
+  {
+   "id": "fn_mehrspieler",
+   "name_de": "Mehrspieler oder Koop",
+   "name_en": "Multiplayer or co-op",
+   "kapitel": [
+    "KONZEPT",
+    "ENTSCHEIDUNGEN"
+   ],
+   "katalogbereich": "technik",
+   "meilenstein": "nach_1_0",
+   "prioritaet": "kann",
+   "abhaengigkeiten": [
+    "fn_release_tor"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "",
+   "beschreibung": "Entscheidung nach dem Wunschlisten-Test (F8); deterministischer Kern hält den Weg offen.",
+   "abnahmekriterium": "Erst nach Entscheidung F8 festzulegen; Vorbedingung: 0 Abweichungen der Replays zwischen zwei Rechnern."
+  },
+  {
+   "id": "fn_lebensweg",
+   "name_de": "Lebensweg als Spätspiel",
+   "name_en": "Life path late game",
+   "kapitel": [
+    "K5"
+   ],
+   "katalogbereich": "privat",
+   "meilenstein": "nach_1_0",
+   "prioritaet": "kann",
+   "abhaengigkeiten": [
+    "fn_beziehungen_privat",
+    "fn_release_tor"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "",
+   "beschreibung": "Vier Wege nach 100 Stunden, klein und spät (K5 Nr. 5).",
+   "abnahmekriterium": "Jeder der 4 Wege ändert keine Golden-Vektoren der Wirtschaft; validate_privatleben 0 Fehler."
+  },
+  {
+   "id": "fn_hof_zu_fuss",
+   "name_de": "Hof zu Fuß (Perspektive B)",
+   "name_en": "Lot on foot",
+   "kapitel": [
+    "ENTSCHEIDUNGEN",
+    "05"
+   ],
+   "katalogbereich": "oberflaeche",
+   "meilenstein": "nach_1_0",
+   "prioritaet": "kann",
+   "abhaengigkeiten": [
+    "fn_optik_slice",
+    "fn_release_tor"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "",
+   "beschreibung": "Nur wenn F2 es verlangt; Kamera und Modelle sind dafür vorbereitet.",
+   "abnahmekriterium": "Erst nach Entscheidung F2 festzulegen; Vorbedingung: Hofansicht zu Fuß mit mindestens 60 Bildern je Sekunde auf GTX 1060."
+  },
+  {
+   "id": "fn_weitere_gattungen",
+   "name_de": "Weitere Fahrzeuggattungen",
+   "name_en": "More vehicle genera",
+   "kapitel": [
+    "02",
+    "ENTSCHEIDUNGEN"
+   ],
+   "katalogbereich": "welt",
+   "meilenstein": "nach_1_0",
+   "prioritaet": "kann",
+   "abhaengigkeiten": [
+    "fn_fahrzeugkatalog",
+    "fn_release_tor"
+   ],
+   "stand": "nur_spezifiziert",
+   "arbeitspaket": "",
+   "beschreibung": "Motorräder, Transporterflotten, Oldtimer als eigene Gattung (F9); Datenfeld existiert ab M1.",
+   "abnahmekriterium": "Eine zweite Gattung lädt mit 0 Fehlern in validate_fahrzeuge, alte Spielstände laden mit 0 Migrationsfehlern."
+  }
+ ],
+ "kritischer_pfad": {
+  "ziel": "fn_kern_spielbar",
+  "kette": [
+   "fn_godot_47",
+   "fn_testlaeufer",
+   "fn_kernreinheit",
+   "fn_kalender",
+   "fn_standkosten",
+   "fn_kostenmodell",
+   "fn_golden_wirtschaft",
+   "fn_auszeichnen",
+   "fn_abrechnung",
+   "fn_handel_kern",
+   "fn_texte_tr",
+   "fn_boerse_ui",
+   "fn_besichtigung_ui",
+   "fn_onboarding",
+   "fn_spieltest_t2",
+   "fn_kern_spielbar"
+  ]
+ },
+ "widersprueche": [
+  {
+   "id": "wsp_margen_v8",
+   "kapitel_a": "K1",
+   "kapitel_b": "VORGABEN",
+   "beschreibung": "Die Simulation ergibt 29,5 Prozent Handelsspanne, 14,1 Prozent Rohertrag und 3,32 Prozent Umsatzrendite; V8 verlangt rund 10 Prozent Spanne (10 bis 18) und rund 1 Prozent Rendite.",
+   "vorschlag": "V8 gilt. Kalibrierung als erstes M1-Paket vor allen Golden-Vektoren; K2, K6, K8, K10 rechnen bis dahin mit V8 statt mit fortschritt_referenz.",
+   "blockiert_meilenstein": "M1",
+   "funktionen": [
+    "fn_v8_kalibrierung",
+    "fn_golden_wirtschaft"
+   ]
+  },
+  {
+   "id": "wsp_winterlager",
+   "kapitel_a": "K1",
+   "kapitel_b": "K6",
+   "beschreibung": "Die Saison läuft im Kalender, Standkosten laufen in Marktzeit; Saisonarbitrage trägt ohne Sonderregel nicht. K1 schlägt winterlager() vor, K6 und K8 sparen Saisonszenarien aus.",
+   "vorschlag": "K1-Regel winterlager() (Kosten in Spielzeit, Mindestdauer, knappe Plätze) als Standard übernehmen und im Paket ap_v8_kalibrierung mit einem Golden-Vektor festschreiben; Saisonszenarien danach.",
+   "blockiert_meilenstein": "M1",
+   "funktionen": [
+    "fn_winterlager_regel",
+    "fn_szenarien"
+   ]
+  },
+  {
+   "id": "wsp_erstes_kapitel",
+   "kapitel_a": "K4",
+   "kapitel_b": "K3",
+   "beschreibung": "K3 beschreibt Kapitel 1 als den ersten Monat überstehen, K4 schließt Akt 1 nach der ersten Spielwoche ab.",
+   "vorschlag": "K4 gilt (erste Woche); K3-Text von kapitel_eins anpassen; Zeitpunktklasse Stunde 1 bis 3 bleibt passend.",
+   "blockiert_meilenstein": "M3",
+   "funktionen": [
+    "fn_quests_akt_1_3",
+    "fn_erfolge_kern"
+   ]
+  },
+  {
+   "id": "wsp_kasse_weltbibel",
+   "kapitel_a": "01",
+   "kapitel_b": "K1",
+   "beschreibung": "Die Weltbibel nennt 9.500 Euro Kasse und 38.000 Euro Kredit; K1 rechnet auf dem Hinterhof mit 18.000 Euro Eigenkapital; 03 zeigt im Entwurf 8.400 Euro.",
+   "vorschlag": "K1 ist verbindlich; Startwerte nur in preismodell.json; die Erzählung nennt keine Kassenzahl (K4 so aufgelöst), Weltbibel-Zahl als veraltet kennzeichnen.",
+   "blockiert_meilenstein": "M1",
+   "funktionen": [
+    "fn_liquiditaet",
+    "fn_onboarding"
+   ]
+  },
+  {
+   "id": "wsp_steam_grenze",
+   "kapitel_a": "K3",
+   "kapitel_b": "K5",
+   "beschreibung": "K3 hat 96 Erfolge im Steam-Hauptset, K5 bringt 24 weitere; zusammen 120 über der Grenze von 100 vor der Valve-Prüfung. Zwölf Meta-Erfolge statt einem ergäben 108 allein in K3.",
+   "vorschlag": "Alle 120 im Erfolgsbuch; vier K5-Erfolge ins Steam-Hauptset (genau 100), die übrigen 20 nur im Spiel oder nach Valve-Prüfung; ein Meta-Erfolg. Prüfskript zählt das Hauptset über alle Dateien.",
+   "blockiert_meilenstein": "M4",
+   "funktionen": [
+    "fn_erfolge_voll",
+    "fn_steam_erfolge"
+   ]
+  },
+  {
+   "id": "wsp_erster_aufstieg",
+   "kapitel_a": "K1",
+   "kapitel_b": "K6",
+   "beschreibung": "K1 17.1 braucht 174 Spieltage bis Kleinhändler (Eigenkapitalziel, zu hohe Margen), K3 und K6 planen 30 Spieltage über drei Nachweise.",
+   "vorschlag": "Aufstieg über Nachweise wie K3 9.1; K1 fortschritt_referenz nach der V8-Kalibrierung neu rechnen; Abnahme im Bot-Lauf Spieltag 25 bis 40.",
+   "blockiert_meilenstein": "M3",
+   "funktionen": [
+    "fn_haendlerraenge",
+    "fn_v8_kalibrierung"
+   ]
+  },
+  {
+   "id": "wsp_zeitpunktklassen",
+   "kapitel_a": "K3",
+   "kapitel_b": "K6",
+   "beschreibung": "Die Zeitpunktklassen in erfolge.json setzen den ersten Spielmonat auf Stunde 1 bis 3 und das erste Jahr auf Stunde 10 bis 30; nach K6 endet der Monat bei 4,3 und das Jahr bei 51 Stunden.",
+   "vorschlag": "Zeitpunktklassen aus pacing.json ableiten statt sie fest zu schreiben; validate_erfolge rechnet gegen die K6-Uhr.",
+   "blockiert_meilenstein": "M3",
+   "funktionen": [
+    "fn_erfolge_kern"
+   ]
+  },
+  {
+   "id": "wsp_nicht_mehr_allein",
+   "kapitel_a": "K3",
+   "kapitel_b": "K10",
+   "beschreibung": "Erfolg nicht_mehr_allein liegt in Stunde 1 bis 3, Festanstellung gibt es erst ab Kleinhändler (Stunde 4,7).",
+   "vorschlag": "Zeitklasse auf Stunde 3 bis 10 setzen; Aushilfe zählt nicht.",
+   "blockiert_meilenstein": "M3",
+   "funktionen": [
+    "fn_erfolge_kern",
+    "fn_mitarbeiter"
+   ]
+  },
+  {
+   "id": "wsp_zweites_geschaeftsjahr",
+   "kapitel_a": "K3",
+   "kapitel_b": "K6",
+   "beschreibung": "zweites_geschaeftsjahr steht bei Stunde 30 bis 60, ist nach der K6-Uhr frühestens bei Stunde 102 erreichbar.",
+   "vorschlag": "Zeitklasse Spätspiel (ab 100 Stunden) oder Bedingung auf erstes Geschäftsjahr ändern; Entscheidung in K3.",
+   "blockiert_meilenstein": "M5",
+   "funktionen": [
+    "fn_erfolge_voll"
+   ]
+  },
+  {
+   "id": "wsp_zweigbetrieb_rang",
+   "kapitel_a": "K10",
+   "kapitel_b": "K3",
+   "beschreibung": "Zweigbetrieb ab Spezialist (K10, K1) gegen ab Haus mit Namen (K3 9.1).",
+   "vorschlag": "Ab Spezialist wie K6 plant; K3 9.1 nachziehen.",
+   "blockiert_meilenstein": "M6",
+   "funktionen": [
+    "fn_zweigbetrieb"
+   ]
+  },
+  {
+   "id": "wsp_erste_auktion",
+   "kapitel_a": "03",
+   "kapitel_b": "K9",
+   "beschreibung": "Der Minutenplan kündigt für Tag 2 die Händlerauktion an; K9 öffnet die Händlerauktion erst ab Kleinhändler.",
+   "vorschlag": "An Tag 2 die Behördenversteigerung (K6); Schlüssel und Text in 03 anpassen.",
+   "blockiert_meilenstein": "M2",
+   "funktionen": [
+    "fn_onboarding",
+    "fn_auktion"
+   ]
+  },
+  {
+   "id": "wsp_akt4_rang",
+   "kapitel_a": "K4",
+   "kapitel_b": "K9",
+   "beschreibung": "Akt 4 hat rang_min hinterhof, braucht aber die Händlerauktion (K9: ab Kleinhändler).",
+   "vorschlag": "Im Plan kommt der Rang vor Akt 4; fehlt er, öffnet Matthias Küll eine Gastkarte nur für diesen Termin.",
+   "blockiert_meilenstein": "M5",
+   "funktionen": [
+    "fn_akte_4_6"
+   ]
+  },
+  {
+   "id": "wsp_tageslaenge",
+   "kapitel_a": "03",
+   "kapitel_b": "ENTSCHEIDUNGEN",
+   "beschreibung": "F4 nennt einen Regler von 5 bis 20 Minuten je Spieltag, Kanon und 03 nennen 3 bis 30.",
+   "vorschlag": "Regler 3 bis 30, Standard 10 wie 03; endgültig mit F4 beim Inhaber.",
+   "blockiert_meilenstein": "M1",
+   "funktionen": [
+    "fn_kalender",
+    "fn_einstellungen"
+   ]
+  },
+  {
+   "id": "wsp_ausbau_m2",
+   "kapitel_a": "03",
+   "kapitel_b": "06",
+   "beschreibung": "03 und K6 verlangen einen bezahlbaren ersten Ausbauschritt an Tag 2; 06 schiebt Ausbau ganz nach M3.",
+   "vorschlag": "M2 enthält genau einen festen Ausbauschritt (fn_ausbau_erster_schritt, Soll); der volle Ausbau bleibt in M3.",
+   "blockiert_meilenstein": "M2",
+   "funktionen": [
+    "fn_ausbau_erster_schritt",
+    "fn_ausbau"
+   ]
+  },
+  {
+   "id": "wsp_privat_m2",
+   "kapitel_a": "03",
+   "kapitel_b": "06",
+   "beschreibung": "Der Minutenplan enthält in Minute 13 eine Privatentscheidung am Abend; 06 nimmt Privatleben aus dem spielbaren Kern.",
+   "vorschlag": "M2 baut nur die einfache Abendentscheidung ohne Personen und Wohnung; das Minimalmodell folgt in M3.",
+   "blockiert_meilenstein": "M2",
+   "funktionen": [
+    "fn_abendentscheidung",
+    "fn_erholung"
+   ]
+  },
+  {
+   "id": "wsp_deckungsbeitrag",
+   "kapitel_a": "K10",
+   "kapitel_b": "K1",
+   "beschreibung": "Mit dem oberen Rand von 4,0 Prozent Deckungsbeitrag tragen sich Hinterhof und Fachhändler nicht, obwohl fortschritt_referenz Gewinn zeigt; das Grundgerüst rechnet 671 Euro (6,6 Prozent), V8 rund 320 Euro (1,8 Prozent).",
+   "vorschlag": "Nach der V8-Kalibrierung genau eine Quelle (preismodell.json kennzahlen); fortschritt_referenz und die Graubox lesen sie.",
+   "blockiert_meilenstein": "M1",
+   "funktionen": [
+    "fn_v8_kalibrierung",
+    "fn_deckungsrechnung"
+   ]
+  },
+  {
+   "id": "wsp_begriffe_ebenen",
+   "kapitel_a": "03",
+   "kapitel_b": "VORGABEN",
+   "beschreibung": "V8 schreibt Rohertrag (Handelsspanne); Kanon und K1 trennen beide Begriffe; das Grundgerüst nennt 17,8 Prozent Rohertrag und 6,6 Prozent Deckungsbeitrag.",
+   "vorschlag": "In der Oberfläche genau zwei Wörter: Handelsspanne (Ebene 1) und Bleibt übrig (Ebene 2); Rohertrag nur im Hilfetext; Graubox umbenennen.",
+   "blockiert_meilenstein": "M2",
+   "funktionen": [
+    "fn_auszeichnen_ui",
+    "fn_abendabschluss_ui"
+   ]
+  },
+  {
+   "id": "wsp_mechanikerlohn",
+   "kapitel_a": "K10",
+   "kapitel_b": "K1",
+   "beschreibung": "K1 setzt 3.100 Euro je Marktmonat, der Tarif aus R2 ergäbe 3.340 bis 4.008 Euro; die Stufe nachbau fehlt in K1, vier Kostenposten (UVV, Entsorgung, Wasser, Teilelager) ebenso.",
+   "vorschlag": "In der V8-Kalibrierung nachtragen; bis dahin unterer Tarifrand 3.340 Euro als Platzhalter.",
+   "blockiert_meilenstein": "M1",
+   "funktionen": [
+    "fn_kostenmodell"
+   ]
+  },
+  {
+   "id": "wsp_zweite_buehne",
+   "kapitel_a": "K10",
+   "kapitel_b": "K1",
+   "beschreibung": "In fortschritt_referenz hat Rang 3 zwei Bühnen und einen Mechaniker; nach K10 bringt die unbesetzte zweite Bühne fast nichts.",
+   "vorschlag": "Zweite Bühne erst mit zweitem Mechaniker in fortschritt_referenz; Wert 20 Prozent bleibt.",
+   "blockiert_meilenstein": "M3",
+   "funktionen": [
+    "fn_deckungsrechnung",
+    "fn_werkstatt_planung"
+   ]
+  },
+  {
+   "id": "wsp_sammlung_kosten",
+   "kapitel_a": "K8",
+   "kapitel_b": "K3",
+   "beschreibung": "Mit V8-Zahlen kostet ein Schaustück 5,5 statt 2,6 Verkäufe Deckungsbeitrag je Spielmonat.",
+   "vorschlag": "Sockelsatz bleibt, die Anzeige zeigt den echten Preis; Sammeln ist Spätspielthema (K8-Standard).",
+   "blockiert_meilenstein": "M3",
+   "funktionen": [
+    "fn_album"
+   ]
+  },
+  {
+   "id": "wsp_figurenachse",
+   "kapitel_a": "K4",
+   "kapitel_b": "K5",
+   "beschreibung": "K4 führt Figurenachsen als Zahlen (von, nach), K5 Beziehungsstufen als Szenen; bei denselben Personen zwei Quellen.",
+   "vorschlag": "Getrennt halten: K4-Achse ist Vertrauen in der Kampagne, K5-Stufe das Private; gemeinsame Personen bekommen eine gemeinsame Quelle im Kanon, wenn beides dieselbe Beziehung sein soll.",
+   "blockiert_meilenstein": "M3",
+   "funktionen": [
+    "fn_figurenbeziehungen",
+    "fn_beziehungen_privat"
+   ]
+  },
+  {
+   "id": "wsp_tarek_fernkauf",
+   "kapitel_a": "01",
+   "kapitel_b": "K4",
+   "beschreibung": "Die Weltbibel lässt Tarek den günstigsten Fernkauf bringen; das verletzt die Leitplanke, dass Privatleben keinen Preisvorteil gibt.",
+   "vorschlag": "Wie K4: Tarek bringt Erreichbarkeit zum normalen Tarif; Weltbibel-Text anpassen.",
+   "blockiert_meilenstein": "M3",
+   "funktionen": [
+    "fn_beziehungen_privat"
+   ]
+  },
+  {
+   "id": "wsp_hof_flaeche",
+   "kapitel_a": "K10",
+   "kapitel_b": "04",
+   "beschreibung": "In godot/daten/hof.json ragen drei Gebäude 1,5 Meter über die Grundstückstiefe, Werkstattplätze beginnen vor der Halle; 31 statt 44 Verkaufsplätze.",
+   "vorschlag": "Beim Angleichen der Graubox (ap_graubox_kanon) Maße korrigieren und das Nachbargrundstück als Ausbaustufe anlegen.",
+   "blockiert_meilenstein": "M1",
+   "funktionen": [
+    "fn_graubox_kanon",
+    "fn_ausbau"
+   ]
+  },
+  {
+   "id": "wsp_landkarte_04a",
+   "kapitel_a": "K8",
+   "kapitel_b": "04a",
+   "beschreibung": "sog.json steht in der LANDKARTE von validate_daten.py, aber nicht in 04a (K8 17.1); der Test test_jede_landkartendatei_steht_in_04a schlägt deshalb fehl. funktionen.json ist in beiden schon als geplant geführt.",
+   "vorschlag": "04a um eine Zeile für daten/sog.json ergänzen und funktionen.json von geplant auf vorhanden setzen (Aufgabe für 04a, nicht K7).",
+   "blockiert_meilenstein": "M1",
+   "funktionen": [
+    "fn_datenkopie"
+   ]
+  },
+  {
+   "id": "wsp_godot_version",
+   "kapitel_a": "05",
+   "kapitel_b": "04",
+   "beschreibung": "README des Grundgerüsts nennt Godot 4.5, geprüft wurde mit 4.7.2.",
+   "vorschlag": "README im Paket ap_godot_47 angleichen.",
+   "blockiert_meilenstein": "M1",
+   "funktionen": [
+    "fn_godot_47"
+   ]
+  },
+  {
+   "id": "wsp_sonntag",
+   "kapitel_a": "K6",
+   "kapitel_b": "00",
+   "beschreibung": "K6 macht den Kanon-Ruhetag zum Vier-Minuten-Tag mit Wochenabschluss; im Kanon ist der Sonntag nur Ruhetag.",
+   "vorschlag": "K6-Festlegung als Standard, abschaltbar; Kanon-Beschreibung ergänzen.",
+   "blockiert_meilenstein": "M3",
+   "funktionen": [
+    "fn_abschluesse"
+   ]
+  },
+  {
+   "id": "wsp_wochenlage",
+   "kapitel_a": "K8",
+   "kapitel_b": "K3",
+   "beschreibung": "K3 11.2 hebt die Wochenlage nach Kalenderwoche hervor, K8 bewertet das als Grenzfall (Echtzeitbezug).",
+   "vorschlag": "Alle Lagen von Anfang an wählbar, Kalenderwoche nur Vorschlag, nichts verfällt; ohne Zustimmung des Inhabers entfällt die Hervorhebung.",
+   "blockiert_meilenstein": "M6",
+   "funktionen": [
+    "fn_wochenlage"
+   ]
+  },
+  {
+   "id": "wsp_probefahrt",
+   "kapitel_a": "ENTSCHEIDUNGEN",
+   "kapitel_b": "K9",
+   "beschreibung": "F3-Standard nennt eine Probefahrt-Strecke, K9 baut die Probefahrt als Hinweisquelle ohne eigenes Fahren.",
+   "vorschlag": "Beides: Hinweise immer als Text (K9), Strecke als Kann-Funktion in M4 nach F2 und F3.",
+   "blockiert_meilenstein": "M4",
+   "funktionen": [
+    "fn_probefahrt_strecke",
+    "fn_pruefstufen"
+   ]
+  }
+ ],
+ "entscheidungen": [
+  {
+   "id": "ent_f1_nervt",
+   "frage": "Die zehn nervt-Marker erklären",
+   "quelle": "F1",
+   "blockiert_meilenstein": "M1",
+   "standard": "Wiederholung und Verzögerung als Hauptursache, Maßnahmen gelten unabhängig",
+   "funktionen": [
+    "fn_onboarding",
+    "fn_spieltest_t2"
+   ]
+  },
+  {
+   "id": "ent_f2_perspektive",
+   "frage": "Perspektive: Verwaltungsansicht, Hof zu Fuß, offene Welt",
+   "quelle": "F2",
+   "blockiert_meilenstein": "M1",
+   "standard": "A mit Kamera, die B später erlaubt",
+   "funktionen": [
+    "fn_hof_ansicht",
+    "fn_fahrzeug_backen",
+    "fn_hof_zu_fuss"
+   ]
+  },
+  {
+   "id": "ent_f3_fahren",
+   "frage": "Wie wichtig ist freies Fahren",
+   "quelle": "F3",
+   "blockiert_meilenstein": "M1",
+   "standard": "Strecke überspringbar, Befund auch ohne Fahren",
+   "funktionen": [
+    "fn_pruefstufen",
+    "fn_probefahrt_strecke"
+   ]
+  },
+  {
+   "id": "ent_f4_zeitskala",
+   "frage": "Zeitskala eines Spieltags",
+   "quelle": "F4",
+   "blockiert_meilenstein": "M1",
+   "standard": "10 Minuten je Tag; Reglerbereich siehe wsp_tageslaenge",
+   "funktionen": [
+    "fn_kalender",
+    "fn_standkosten"
+   ]
+  },
+  {
+   "id": "ent_f5_realismus",
+   "frage": "Realismusgrad der Wirtschaft",
+   "quelle": "F5",
+   "blockiert_meilenstein": "M1",
+   "standard": "Mittel, alle Parameter in JSON",
+   "funktionen": [
+    "fn_wertformel",
+    "fn_v8_kalibrierung"
+   ]
+  },
+  {
+   "id": "ent_f6_grauzone",
+   "frage": "Betrug und Grauzone als Spielstil",
+   "quelle": "F6",
+   "blockiert_meilenstein": "M1",
+   "standard": "Möglich, lohnt sich nie, Schalter Grauzone aus",
+   "funktionen": [
+    "fn_grauzone_kern",
+    "fn_reputation"
+   ]
+  },
+  {
+   "id": "ent_f7_recht",
+   "frage": "Echte Rechtsthemen als Vereinfachung",
+   "quelle": "F7",
+   "blockiert_meilenstein": "M1",
+   "standard": "Wirkung nachbauen, jede Vereinfachung im Hilfetext",
+   "funktionen": [
+    "fn_steuer",
+    "fn_reklamation",
+    "fn_hilfe"
+   ]
+  },
+  {
+   "id": "ent_f8_mehrspieler",
+   "frage": "Mehrspieler zum Start oder später",
+   "quelle": "F8",
+   "blockiert_meilenstein": "M1",
+   "standard": "Einzelspieler zuerst, Koop-Entscheidung nach M4",
+   "funktionen": [
+    "fn_mehrspieler"
+   ]
+  },
+  {
+   "id": "ent_f9_gattungen",
+   "frage": "Weitere Fahrzeugarten",
+   "quelle": "F9",
+   "blockiert_meilenstein": "M1",
+   "standard": "Gattung als Datenfeld ab M1, nur Pkw im MVP",
+   "funktionen": [
+    "fn_fahrzeugkatalog",
+    "fn_weitere_gattungen"
+   ]
+  },
+  {
+   "id": "ent_k1_winterlager",
+   "frage": "Winterlager-Regel bestätigen",
+   "quelle": "K1 12.4",
+   "blockiert_meilenstein": "M1",
+   "standard": "winterlager() in Spielzeit, lernbar, nie dominant",
+   "funktionen": [
+    "fn_winterlager_regel"
+   ]
+  },
+  {
+   "id": "ent_f10_hilfen",
+   "frage": "Schwierigkeitsgrade und Hilfen",
+   "quelle": "F10",
+   "blockiert_meilenstein": "M2",
+   "standard": "Hilfen an, einzeln abschaltbar; Härtegrade in M3",
+   "funktionen": [
+    "fn_einstellungen",
+    "fn_hilfen_abschaltbar",
+    "fn_haertegrade"
+   ]
+  },
+  {
+   "id": "ent_f13_stil",
+   "frage": "Optikstil (Platzhalter)",
+   "quelle": "F13, 05 O1",
+   "blockiert_meilenstein": "M2",
+   "standard": "Stilisiert, Richtung A Modellhof",
+   "funktionen": [
+    "fn_stil_platzhalter",
+    "fn_optik_slice"
+   ]
+  },
+  {
+   "id": "ent_k2_einwaende",
+   "frage": "Einwände im Prototyp",
+   "quelle": "K2-3",
+   "blockiert_meilenstein": "M2",
+   "standard": "Drei, Katalog öffnet in Stufen",
+   "funktionen": [
+    "fn_verhandlung_kern",
+    "fn_einwaende_voll"
+   ]
+  },
+  {
+   "id": "ent_o4_hausfarbe",
+   "frage": "Hausfarbe des Hofs fest oder wählbar",
+   "quelle": "05 O4",
+   "blockiert_meilenstein": "M2",
+   "standard": "Rot (akzent_hof) wie in 05; fest oder wählbar bleibt offen",
+   "funktionen": [
+    "fn_stil_platzhalter"
+   ]
+  },
+  {
+   "id": "ent_f11_hauptquest",
+   "frage": "Länge der Hauptquest",
+   "quelle": "F11",
+   "blockiert_meilenstein": "M3",
+   "standard": "Sechs Akte, Wegwahl in Akt 5, Zinsdruck statt Frist",
+   "funktionen": [
+    "fn_quests_akt_1_3",
+    "fn_akte_4_6"
+   ]
+  },
+  {
+   "id": "ent_f12_privatleben",
+   "frage": "Umfang des Privatlebens",
+   "quelle": "F12",
+   "blockiert_meilenstein": "M3",
+   "standard": "Minimalmodell, Schalter voll leicht aus, keine Romantik im MVP",
+   "funktionen": [
+    "fn_wohnen",
+    "fn_beziehungen_privat",
+    "fn_privat_schalter"
+   ]
+  },
+  {
+   "id": "ent_k3_grauzone_erfolge",
+   "frage": "Grauzonen-Erfolge und Steam-100-Prozent",
+   "quelle": "K3 16.2",
+   "blockiert_meilenstein": "M3",
+   "standard": "So lassen und offen sagen",
+   "funktionen": [
+    "fn_erfolge_kern"
+   ]
+  },
+  {
+   "id": "ent_k5_testleser",
+   "frage": "Testleser für belastende Szenen",
+   "quelle": "K5 14.6, K4 13.7",
+   "blockiert_meilenstein": "M3",
+   "standard": "offen, kann Claude nicht entscheiden",
+   "funktionen": [
+    "fn_privat_schalter"
+   ]
+  },
+  {
+   "id": "ent_k5_anrede",
+   "frage": "Wählbare Anrede statt fester Bruder",
+   "quelle": "K5 14.2",
+   "blockiert_meilenstein": "M3",
+   "standard": "Wählbar, drei Textvarianten",
+   "funktionen": [
+    "fn_spielfigur"
+   ]
+  },
+  {
+   "id": "ent_k9_zeitung_bekannte",
+   "frage": "Zeitungsanzeige und Bekanntenkreis als Quellen",
+   "quelle": "K9 18.4, K5 14.3",
+   "blockiert_meilenstein": "M3",
+   "standard": "Behalten",
+   "funktionen": [
+    "fn_quellen_alle"
+   ]
+  },
+  {
+   "id": "ent_k2_abschlussblatt",
+   "frage": "Zug Abschlussblatt falten",
+   "quelle": "K2-1",
+   "blockiert_meilenstein": "M3",
+   "standard": "Ja, mit Ruf minus 3 und höherem Rückgaberisiko",
+   "funktionen": [
+    "fn_zusatzgeschaefte"
+   ]
+  },
+  {
+   "id": "ent_f14_name",
+   "frage": "Spielname",
+   "quelle": "F14",
+   "blockiert_meilenstein": "M4",
+   "standard": "Drei Vorschläge zur Store-Seite",
+   "funktionen": [
+    "fn_spielname",
+    "fn_store_seite"
+   ]
+  },
+  {
+   "id": "ent_f15_preis",
+   "frage": "Preis und DLC-Politik",
+   "quelle": "F15",
+   "blockiert_meilenstein": "M4",
+   "standard": "Einmalkauf, Platzhalter 19,99 Euro, keine Mikrotransaktionen",
+   "funktionen": [
+    "fn_store_seite",
+    "fn_release_review"
+   ]
+  },
+  {
+   "id": "ent_f16_early_access",
+   "frage": "Early Access oder fertiges Spiel",
+   "quelle": "F16",
+   "blockiert_meilenstein": "M4",
+   "standard": "Demo in M5, Verkauf zu 1.0",
+   "funktionen": [
+    "fn_demo"
+   ]
+  },
+  {
+   "id": "ent_k3_erfolgsanzahl",
+   "frage": "96 oder 54 Erfolge, Steam-Hauptset",
+   "quelle": "K3 16.1, K5 14.1",
+   "blockiert_meilenstein": "M4",
+   "standard": "96 plus vier aus K5 im Hauptset",
+   "funktionen": [
+    "fn_steam_erfolge",
+    "fn_erfolge_voll"
+   ]
+  },
+  {
+   "id": "ent_o3_musik",
+   "frage": "Musikweg",
+   "quelle": "05 O3",
+   "blockiert_meilenstein": "M4",
+   "standard": "Stock oder Auftrag, falls keine eigene Musik",
+   "funktionen": [
+    "fn_musik"
+   ]
+  },
+  {
+   "id": "ent_o7_anschrift",
+   "frage": "Öffentliche Anschrift auf Steam",
+   "quelle": "06 O7",
+   "blockiert_meilenstein": "M4",
+   "standard": "Ja, sonst Geschäftsadresse [KOSTENPFLICHTIG]",
+   "funktionen": [
+    "fn_recht"
+   ]
+  },
+  {
+   "id": "ent_o8_steuer",
+   "frage": "Gewerbe, Kleinunternehmerregelung",
+   "quelle": "06 O8",
+   "blockiert_meilenstein": "M4",
+   "standard": "Steuerberatung vor erster Auszahlung [KOSTENPFLICHTIG]",
+   "funktionen": [
+    "fn_steamworks"
+   ]
+  },
+  {
+   "id": "ent_marken_valtor_nuvolt",
+   "frage": "Valtor und Nuvolt umbenennen",
+   "quelle": "02a 6",
+   "blockiert_meilenstein": "M4",
+   "standard": "Umbenennen",
+   "funktionen": [
+    "fn_markennamen"
+   ]
+  },
+  {
+   "id": "ent_f17_telemetrie",
+   "frage": "Telemetrie",
+   "quelle": "F17",
+   "blockiert_meilenstein": "M5",
+   "standard": "Lokal, Opt-in getrennt",
+   "funktionen": [
+    "fn_telemetrie_lokal"
+   ]
+  },
+  {
+   "id": "ent_k5_lebensweg",
+   "frage": "Lebensweg bauen",
+   "quelle": "K5 14.5",
+   "blockiert_meilenstein": "M6",
+   "standard": "Klein und spät, nicht im MVP",
+   "funktionen": [
+    "fn_lebensweg"
+   ]
+  },
+  {
+   "id": "ent_k8_wochenlage",
+   "frage": "Hervorhebung der Wochenlage nach Kalenderwoche",
+   "quelle": "K8 17.6",
+   "blockiert_meilenstein": "M6",
+   "standard": "Hervorheben, aber nichts verfällt",
+   "funktionen": [
+    "fn_wochenlage"
+   ]
+  },
+  {
+   "id": "ent_k4_hofverkauf",
+   "frage": "Hofverkauf an Nordkranz als Ende",
+   "quelle": "K4 13.3",
+   "blockiert_meilenstein": "M5",
+   "standard": "Nicht im MVP",
+   "funktionen": [
+    "fn_enden_epilog"
+   ]
+  }
+ ],
+ "vorbilder": [
+  {
+   "id": "vbf_cloud",
+   "vorbild": "alle Titel über 85 Prozent",
+   "funktion": "Steam Cloud",
+   "urteil": "haben",
+   "funktionen": [
+    "fn_steam_cloud"
+   ],
+   "beleg": "R6 6.1 Befund 1",
+   "begruendung": "Notwendig, nicht hinreichend."
+  },
+  {
+   "id": "vbf_speichern",
+   "vorbild": "TCG Card Shop Simulator, House Flipper 2",
+   "funktion": "Jederzeit speichern",
+   "urteil": "haben",
+   "funktionen": [
+    "fn_spielstand"
+   ],
+   "beleg": "R6 6.1, 8",
+   "begruendung": "Generationen und Autospeichern am Abend."
+  },
+  {
+   "id": "vbf_zeitdruck",
+   "vorbild": "TCG Card Shop Simulator",
+   "funktion": "Ohne Zeitdruck spielbar",
+   "urteil": "besser",
+   "funktionen": [
+    "fn_zeitraffer",
+    "fn_haertegrade"
+   ],
+   "beleg": "R6 6.1, 7 Befund 7",
+   "begruendung": "Pause überall, Zeitraffer hält bei Entscheidungen, Härtegrad ruhig."
+  },
+  {
+   "id": "vbf_kamera",
+   "vorbild": "TCG Card Shop Simulator",
+   "funktion": "Kamerakomfort, Unschärfe aus",
+   "urteil": "haben",
+   "funktionen": [
+    "fn_einstellungen"
+   ],
+   "beleg": "R6 8",
+   "begruendung": "Bewegungsunschärfe standardmäßig aus."
+  },
+  {
+   "id": "vbf_controller",
+   "vorbild": "PowerWash, Supermarket Simulator",
+   "funktion": "Volle Controllerunterstützung",
+   "urteil": "haben",
+   "funktionen": [
+    "fn_controller_deck"
+   ],
+   "beleg": "R6 6.1",
+   "begruendung": "Soll in M4, Steam Deck mit 30 Bildern je Sekunde."
+  },
+  {
+   "id": "vbf_workshop",
+   "vorbild": "Car Mechanic Simulator 2018/2021, House Flipper",
+   "funktion": "Workshop und Mods",
+   "urteil": "bewusst_nicht",
+   "funktionen": [
+    "fn_workshop"
+   ],
+   "beleg": "R6 6.1 Befund 5",
+   "begruendung": "Erst nach 1.0; Datenformat offen gehalten."
+  },
+  {
+   "id": "vbf_schwierigkeit",
+   "vorbild": "Metawork",
+   "funktion": "Schwierigkeit einstellbar",
+   "urteil": "besser",
+   "funktionen": [
+    "fn_haertegrade",
+    "fn_hilfen_abschaltbar"
+   ],
+   "beleg": "R6 8",
+   "begruendung": "Regelsätze statt Zahlendreher, Hilfen einzeln."
+  },
+  {
+   "id": "vbf_feilschen",
+   "vorbild": "Car For Sale Simulator",
+   "funktion": "Feilschen über Preisangebot",
+   "urteil": "besser",
+   "funktionen": [
+    "fn_verhandlung_kern",
+    "fn_verhandlung_ui"
+   ],
+   "beleg": "V9, R12",
+   "begruendung": "Gespräch mit Einwand, Beleg, Zugabe, Inzahlungnahme."
+  },
+  {
+   "id": "vbf_betrug",
+   "vorbild": "Car For Sale Simulator",
+   "funktion": "Betrug als bequemster Weg (88,4 Prozent)",
+   "urteil": "besser",
+   "funktionen": [
+    "fn_grauzone_kern",
+    "fn_betrugsmuster"
+   ],
+   "beleg": "R6 7 Befund 6",
+   "begruendung": "Entdeckung als Rechnung, Ehrlichkeit nie schwerer."
+  },
+  {
+   "id": "vbf_auktion",
+   "vorbild": "Car For Sale Simulator, Car Dealership Simulator 2",
+   "funktion": "Auktion",
+   "urteil": "besser",
+   "funktionen": [
+    "fn_auktion"
+   ],
+   "beleg": "R6 8",
+   "begruendung": "Limit aus Einkaufsgrenze, KI-Händler nach Regeln."
+  },
+  {
+   "id": "vbf_haus",
+   "vorbild": "Car For Sale Simulator",
+   "funktion": "Haus kaufen (buyahouse)",
+   "urteil": "besser",
+   "funktionen": [
+    "fn_wohnen",
+    "fn_beziehungen_privat"
+   ],
+   "beleg": "R6 8, F12",
+   "begruendung": "Wohnen mit Szenen, ohne Spielstärke."
+  },
+  {
+   "id": "vbf_erfolge",
+   "vorbild": "Car For Sale Simulator",
+   "funktion": "57 Erfolge, 89 Prozent Zählserien",
+   "urteil": "besser",
+   "funktionen": [
+    "fn_erfolge_kern",
+    "fn_meisterschaft"
+   ],
+   "beleg": "K3 1",
+   "begruendung": "Qualitätsbedingung, keine Zählleiter."
+  },
+  {
+   "id": "vbf_dlc",
+   "vorbild": "Car For Sale Simulator",
+   "funktion": "Fahrzeug-DLC-Pakete",
+   "urteil": "bewusst_nicht",
+   "funktionen": [
+    "fn_release_review"
+   ],
+   "beleg": "R6 4.6, F15",
+   "begruendung": "Große Updates kostenlos."
+  },
+  {
+   "id": "vbf_uhr",
+   "vorbild": "Car For Sale Simulator",
+   "funktion": "Spieltag mit 1 Spielminute je Sekunde",
+   "urteil": "besser",
+   "funktionen": [
+    "fn_kalender",
+    "fn_zeitraffer"
+   ],
+   "beleg": "R6 6.1 Befund 3",
+   "begruendung": "10-Minuten-Tag, Marktzeit getrennt."
+  },
+  {
+   "id": "vbf_schrauben",
+   "vorbild": "Car Mechanic Simulator 2021",
+   "funktion": "Teile einzeln ausbauen",
+   "urteil": "bewusst_nicht",
+   "funktionen": [
+    "fn_werkstattauftrag",
+    "fn_reparaturkatalog"
+   ],
+   "beleg": "K10 Befund 1",
+   "begruendung": "Handarbeit hält 1,8 Prozent; Auftrag als Entscheidung."
+  },
+  {
+   "id": "vbf_waschen",
+   "vorbild": "PowerWash Simulator, Car Detailing Simulator",
+   "funktion": "Waschen als Handarbeit",
+   "urteil": "bewusst_nicht",
+   "funktionen": [
+    "fn_aufbereitung"
+   ],
+   "beleg": "K10 4.1",
+   "begruendung": "Pakete statt Klickarbeit."
+  },
+  {
+   "id": "vbf_koop",
+   "vorbild": "Supermarket Together, Car For Sale Together",
+   "funktion": "Koop",
+   "urteil": "bewusst_nicht",
+   "funktionen": [
+    "fn_mehrspieler"
+   ],
+   "beleg": "R6 8, F8",
+   "begruendung": "Vor 1.0 nicht; Entscheidung nach M4."
+  },
+  {
+   "id": "vbf_ausbau",
+   "vorbild": "Gas Station Simulator",
+   "funktion": "Aufbaukette",
+   "urteil": "haben",
+   "funktionen": [
+    "fn_ausbau",
+    "fn_hof_baukasten"
+   ],
+   "beleg": "R9 1.3",
+   "begruendung": "Ohne Bauzeit und ohne Wartezeit."
+  },
+  {
+   "id": "vbf_flip",
+   "vorbild": "House Flipper",
+   "funktion": "Kaufen, aufwerten, verkaufen",
+   "urteil": "besser",
+   "funktionen": [
+    "fn_handel_kern",
+    "fn_auszeichnen_ui"
+   ],
+   "beleg": "V8",
+   "begruendung": "Steuer und Standkosten sichtbar, zwei Ebenen."
+  },
+  {
+   "id": "vbf_rangliste",
+   "vorbild": "Motorcycle For Sale Simulator",
+   "funktion": "Bestenlisten",
+   "urteil": "bewusst_nicht",
+   "funktionen": [
+    "fn_wochenlage"
+   ],
+   "beleg": "K8 13",
+   "begruendung": "Nur freiwillige Wochenlage als Perzentil."
+  },
+  {
+   "id": "vbf_personal",
+   "vorbild": "Car Dealership Simulator 2, Supermarket Simulator",
+   "funktion": "Personal einstellen",
+   "urteil": "besser",
+   "funktionen": [
+    "fn_fertigkeiten",
+    "fn_delegation"
+   ],
+   "beleg": "K10 Befund 2",
+   "begruendung": "Fertigkeit aus Arbeitshistorie, Delegation als Fortschritt."
+  },
+  {
+   "id": "vbf_fahren",
+   "vorbild": "My Summer Car, Motor Town",
+   "funktion": "Freies Fahren",
+   "urteil": "bewusst_nicht",
+   "funktionen": [
+    "fn_probefahrt_strecke"
+   ],
+   "beleg": "F3",
+   "begruendung": "Höchstens kurze Strecke als Kann."
+  },
+  {
+   "id": "vbf_sprache",
+   "vorbild": "Car For Sale Simulator, Car Dealership Simulator",
+   "funktion": "Lokalisierung gemischt oder fehlend",
+   "urteil": "besser",
+   "funktionen": [
+    "fn_texte_tr",
+    "fn_lokalisierung_en"
+   ],
+   "beleg": "R6 7 Befund 10",
+   "begruendung": "Deutsch und Englisch vollständig, streng geprüft."
+  },
+  {
+   "id": "vbf_tutorial",
+   "vorbild": "Car For Sale Simulator",
+   "funktion": "Hinweis-Pop-ups statt Tutorial",
+   "urteil": "besser",
+   "funktionen": [
+    "fn_onboarding"
+   ],
+   "beleg": "R6 7 Befund 14",
+   "begruendung": "Minutenplan, jede Stufe eine Entscheidung."
+  },
+  {
+   "id": "vbf_stabil",
+   "vorbild": "Genre allgemein",
+   "funktion": "Abstürze und Leistung",
+   "urteil": "besser",
+   "funktionen": [
+    "fn_release_tor",
+    "fn_leistung",
+    "fn_absturzmeldung"
+   ],
+   "beleg": "R6 7 Befund 1",
+   "begruendung": "Messbare Tore je Meilenstein."
+  },
+  {
+   "id": "vbf_early_access",
+   "vorbild": "Car For Sale Simulator",
+   "funktion": "Early Access mit 1.0-Bruch",
+   "urteil": "bewusst_nicht",
+   "funktionen": [
+    "fn_demo"
+   ],
+   "beleg": "R6 4.2, F16",
+   "begruendung": "Demo statt Early Access."
+  },
+  {
+   "id": "vbf_werbung",
+   "vorbild": "Car Trader Simulator, Car For Sale Simulator",
+   "funktion": "Querbewerbung im Spielkanal",
+   "urteil": "bewusst_nicht",
+   "funktionen": [
+    "fn_marketing"
+   ],
+   "beleg": "R6 7 Befund 11",
+   "begruendung": "Kanäle nur für dieses Spiel."
+  },
+  {
+   "id": "vbf_preise",
+   "vorbild": "Car For Sale Simulator, Car Dealership Simulator 2",
+   "funktion": "Willkürlich wirkende Preise",
+   "urteil": "besser",
+   "funktionen": [
+    "fn_wertformel",
+    "fn_zahlungsbereitschaft",
+    "fn_hilfe"
+   ],
+   "beleg": "R6 7 Befund 12",
+   "begruendung": "Benannte Posten, Hilfe an jeder Zahl."
+  }
+ ]
+}

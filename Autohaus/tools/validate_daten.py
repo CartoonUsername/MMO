@@ -102,6 +102,10 @@ LANDKARTE = (
      "zweck": "Liste der Spielfunktionen mit Meilenstein und Abhaengigkeiten"},
     {"datei": "sog.json", "pflicht": False, "kapitel": "K8",
      "zweck": "Sog und Meisterschaft: Antriebe, Mechanismen mit Ethik, Chronik, Herausforderungen, Szenarien"},
+    {"datei": "assets.json", "pflicht": False, "kapitel": "05",
+     "zweck": "Asset-Liste mit Meilenstein, Herkunft, Lizenz, Aufwand und Kosten"},
+    {"datei": "meilensteine.json", "pflicht": False, "kapitel": "06",
+     "zweck": "Meilensteine M0 bis M6 mit Abnahmekriterien, Kosten, Einnahmeszenarien, Risiken"},
 )
 
 
