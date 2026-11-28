@@ -3,7 +3,7 @@
  "regelversion": "autohaus_regeln_v1",
  "kapitel": "K2",
  "titel": "Verhandlung und Kunden: Zahlungsbereitschaft, Einwaende, Zuege, Zusatzgeschaeft",
- "stand": "2026-11-27",
+ "stand": "2026-11-28",
  "_hinweis": "STATUS: Vorschlag (Claude). Alle Zahlen sind PLATZHALTER mit Herkunftsangabe im Feld 'herkunft' oder im Schluessel '_quelle'. Grundlage: Vorgabe V9 (INHABER-VORGABEN.md), R11 (Verkaufsgespraech in der Praxis), R12 (Verhandlungssysteme in Spielen), R2 (Haendlerpraxis und Recht), R3 (Erfolge), R8 (Psychologie), R10 (Tagesstruktur). Bezugsgroessen kommen aus daten/preismodell.json (K1); diese Datei aendert dort nichts. Kundentyp-IDs sind die 16 Kanon-IDs. Kein Wuerfel: jeder Ausgang ist eine Rechnung aus den hier genannten Werten. Der Seed legt nur die Zusammensetzung des Kunden fest, nie den Ausgang eines Arguments (R12 Abschnitt 3).",
  "_bezug": {
   "kanon_benutzt": [
@@ -4643,6 +4643,21 @@
    "was": "Anteile der Anfragequellen",
    "warum": "Keine Quelle nennt eine Kanalverteilung. Belegt ist nur, dass die Portalanfrage der Massenkanal ist",
    "wie_pruefen": "Markerverfahren an M2; bis dahin so gewaehlt, dass der Laufkunde haeufig genug bleibt, um das volle Gespraech zu tragen"
+  },
+  {
+   "was": "Entdeckungsverhaeltnis der Grauzone",
+   "warum": "Botsimulation 2026-11-28: 75 Taeuschungen, 56 entdeckt, Verhaeltnis 2,9 zu 1 - knapp unter dem Zielwert 3 zu 1 aus P12. Die Entdeckung haengt bisher nur an Kundenwissen, Kundentyp und Bauteilzustand, nicht an der Haeufigkeit der Taeuschungen",
+   "wie_pruefen": "Saisonsimulation ueber viele Gespraeche mit steigender Entdeckung je wiederholter Taeuschung (R12 Abschnitt 3); Ziel mindestens 3 zu 1"
+  },
+  {
+   "was": "gespraechsstufen.kurzgespraech und .delegiert (ergebnis_anteil_der_spanne 0,55 und 0,45)",
+   "warum": "Feste Vorschlagswerte aus R12 Abschnitt 4. Die Simulation spielt beide Stufen nach den Regeln aus und erreicht 83,6 und 105,8 Prozent Ausschoepfung",
+   "wie_pruefen": "Entscheidung, ob die Stufen echte Gespraeche bleiben (dann gelten die gemessenen Werte) oder als feste Formel wie der Schnellverkauf gebaut werden"
+  },
+  {
+   "was": "Deckungsbeitrag je Verkauf gegen V8",
+   "warum": "Lehrbuch 1.630 EUR (10,9 Prozent vom Preis) gegen rund 320 EUR in der V8-Musterrechnung und 671 EUR im Godot-Grundgeruest. Ursache ist der Einkaufspreis aus K1 (max_einkaufspreis, Top-down mit Zielrohertrag und kuenftigen Standkosten); die K1-Saison zeigt selbst 14,1 Prozent Rohertrag",
+   "wie_pruefen": "Abgleich K1 mit dem Inhaber; K2 uebernimmt K1 unveraendert"
   }
  ],
  "offene_entscheidungen_inhaber": [

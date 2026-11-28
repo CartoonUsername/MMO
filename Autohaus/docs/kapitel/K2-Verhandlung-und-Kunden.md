@@ -25,7 +25,7 @@ Daraus folgen die Leitsätze dieses Kapitels:
 
 1. **Die Zahlungsbereitschaft ist eine offene Rechnung**, keine verborgene Zufallszahl. Nach dem Abschluss sieht der Spieler jeden Posten, vorher kann er die meisten erraten (Abschnitt 2).
 2. **Der Kunde unterschreibt genau dann, wenn drei Bedingungen gleichzeitig erfüllt sind:** Preis höchstens Zahlungsbereitschaft, kein harter Einwand offen, Vertrauen mindestens auf seiner Schwelle. Fehlt eine, nennt er genau diese (Abschnitt 3.2).
-3. **Jeder Einwand hat mindestens drei Antwortwege** – Beleg, Zugeständnis, Preis – und mindestens zwei gute und eine schlechte Antwort (Abschnitt 3.4).
+3. **Jeder Einwand hat mindestens drei Antworten**, darunter mindestens zwei gute und eine schlechte – meist aus verschiedenen Wegen: Beleg, Zugeständnis, Bedingung, Frage oder Preis (Abschnitt 3.4).
 4. **Ein Euro Nachlass ist ein Euro weg, ein Euro Zugabe ist 1,4 bis 1,8 Euro wert.** Darum steht der Nachlass am Rand, nicht in der Mitte (Abschnitt 6.3).
 5. **Nicht-Verkaufen ist ein Zug**, kein Scheitern – unter der Untergrenze ist ein Verkauf eine Spende (Abschnitt 6.4).
 6. **Kein Betrugsweg ist früher oder leichter als sein ehrlicher Gegenpart** (R3 Abschnitt 7 Nr. 11), und die Grauzone kostet im Mittel mehr, als sie bringt (Abschnitt 7).

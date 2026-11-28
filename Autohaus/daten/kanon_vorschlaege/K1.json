@@ -228,12 +228,12 @@
     {
       "id": "belegung_mittel",
       "beschreibung": "Mittlere Auslastung der Stellplaetze.",
-      "bereich": "geschaeft",
+      "bereich": "verkauf",
       "einheit": "prozent",
       "art": "verhaeltnis",
       "aus_ereignissen": [
-        "fahrzeug_gekauft",
-        "fahrzeug_verkauft"
+        "fahrzeug_verkauft",
+        "fahrzeug_gekauft"
       ],
       "_begruendung": "Ein leerer Hof traegt die Fixkosten nicht, ein voller bindet das Kapital. Ohne diese Zahl ist in der Simulation nicht zu unterscheiden, ob eine Strategie am Fahrzeug oder am Durchsatz scheitert - genau diese Verwechslung hat beim ersten Entwurf vier von sieben Stufen falsch aussehen lassen."
     },
@@ -298,7 +298,7 @@
         }
       ],
       "rueckgabe": "Preisniveau, auf dem vergleichbare Fahrzeuge ausgeschrieben sind. Bezugsgroesse fuer Preislabel und Standzeit.",
-      "hinweis": "Zweite Haelfte des belegten Widerspruchs aus R1 Abschnitt 1.1: der Marktwert ist, was gezahlt wird, das Inseratsniveau ist, was auf dem Schild steht. Beide Zahlen stehen im Marktbericht.",
+      "hinweis": "Zweite Haelfte des belegten Widerspruchs aus R1 §1.1: der Marktwert ist, was gezahlt wird, das Inseratsniveau ist, was auf dem Schild steht. Beide Zahlen stehen im Marktbericht.",
       "_begruendung": "Der Kanon nennt 'marktwert' und 'preislabel', aber nicht die Bezugsgroesse des Labels. Ohne eigene Schnittstelle muessten K2 und K6 den Puffer selbst nachrechnen."
     },
     {
@@ -312,8 +312,8 @@
         }
       ],
       "rueckgabe": "Beitrag, den dieses Fahrzeug zu Gemeinkosten und Gewinn leisten soll - Grundbetrag plus Anteil am Marktwert.",
-      "hinweis": "Bei billigen Fahrzeugen prozentual viel, absolut wenig. Genau das erklaert, warum der Haendler fuer ein 3.000-EUR-Auto nur die Haelfte bietet (R1 Q31).",
-      "_begruendung": "Die Groesse steht in der Top-down-Rechnung aus R1 Abschnitt 5.3 und wird von K2 (Verhandlungsspielraum) und K6 (Betriebsplanung) gebraucht."
+      "hinweis": "Bei billigen Fahrzeugen prozentual viel, absolut wenig. Genau das erklaert, warum der Haendler fuer ein billiges Auto nur rund die Haelfte bietet (R1 §3.7).",
+      "_begruendung": "Die Groesse steht in der Top-down-Rechnung aus R1 Abschnitt 5.3 und wird von K2 (Verhandlungsspielraum) und K6 (Betriebsplanung) gebraucht. Belegter Punkt: bei Fahrzeugen um 3.000 EUR bietet der Haendler oft nur die Haelfte (R1 Q31)."
     },
     {
       "id": "maengelabzug",
@@ -340,8 +340,8 @@
         }
       ],
       "rueckgabe": "Nutzwert eines fahrbereiten Fahrzeugs und sein Schrottwert.",
-      "hinweis": "Ein fahrendes Auto faellt nicht unter seinen Nutzwert; ein nicht fahrbereites schon. Belegt durch die Plausibilitaetskontrolle in R1 Abschnitt 4 (15 Jahre, 157.000 km, rund 8.600 EUR).",
-      "_begruendung": "Ohne Bodenwert faellt die Alterskurve bei alten Fahrzeugen zu steil - das war der einzige echte Treffer der Ankerkontrolle in R1."
+      "hinweis": "Ein fahrendes Auto faellt nicht unter seinen Nutzwert; ein nicht fahrbereites schon. Belegt durch die Plausibilitaetskontrolle in R1 §4.",
+      "_begruendung": "Ohne Bodenwert faellt die Alterskurve bei alten Fahrzeugen zu steil - das war der einzige echte Treffer der Ankerkontrolle in R1. Anker: privater Golf, 15 Jahre, 157.000 km, rund 8.600 EUR (R1 Q37)."
     },
     {
       "id": "hu_erwartungskosten",
@@ -376,8 +376,8 @@
         }
       ],
       "rueckgabe": "Nachlass auf den Inseratspreis als Anteil, mit harter Obergrenze.",
-      "hinweis": "2 bis 6 Prozent sind der Normalfall, 8 bis 10 Prozent die Ausnahme (R1 Abschnitt 3.6). Die Behauptung 'bis 30 Prozent' ist mit der Branchenrendite unvereinbar und bewusst verworfen.",
-      "_begruendung": "K1 liefert die Verteilung, K2 baut darauf das Verhandlungsspiel. Ohne gemeinsame Quelle wuerden beide Kapitel verschiedene Nachlaesse verwenden."
+      "hinweis": "Ein kleiner Nachlass ist der Normalfall, ein grosser die Ausnahme (R1 §3.6). Die Werbebehauptung riesiger Nachlaesse ist mit der Branchenrendite unvereinbar und bewusst verworfen.",
+      "_begruendung": "K1 liefert die Verteilung, K2 baut darauf das Verhandlungsspiel. Ohne gemeinsame Quelle wuerden beide Kapitel verschiedene Nachlaesse verwenden. Zahlen aus R1 Abschnitt 3.6: 2 bis 6 Prozent normal, 8 bis 10 Prozent Ausnahme, 'bis 30 Prozent' verworfen."
     },
     {
       "id": "standortgroesse",
@@ -416,7 +416,7 @@
         }
       ],
       "rueckgabe": "Kosten der Lagerung ausserhalb des Marktes (Lagerplatz, Zins auf das gebundene Kapital, Ein- und Auslagern) und die Zahl der Lagerplaetze des Rangs.",
-      "hinweis": "Lager ist kein Versteck vor den Standkosten: Mindestdauer 28 Spieltage, wenige Plaetze, kein Verkauf aus dem Lager.",
+      "hinweis": "Lager ist kein Versteck vor den Standkosten: Mindestdauer, wenige Plaetze je Rang, kein Verkauf aus dem Lager.",
       "_begruendung": "Macht die vom Kanon verlangte Saisonstrategie moeglich, ohne die Zeitkompression aufzuweichen (K1 Abschnitt 12.4)."
     }
   ],
