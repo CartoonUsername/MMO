@@ -125,6 +125,16 @@ Abnahme: `kanon_check.py` 0 Fehler, `validate_daten.py` 0 Fehler (beides am 2026
 | `ak_m1_reinheit` | verbotene Aufrufe in `godot/kern/` | = 0 |
 | `ak_m1_t1` | Tester, die nach 20 Minuten Textmodus Rohertrag und „Bleibt übrig“ richtig erklären | ≥ 4 von 5 |
 
+**Stand M1 (2026-11-28, gebaut und getestet):**
+- **Erledigt:** `ap_godot_47`, `ap_datenkopie`, `ap_testlaeufer`, `ap_kern_basis`, `ap_v8_kalibrierung` und `ap_golden_wirtschaft`.
+- **`ap_golden_wirtschaft`:** `godot/kern/wirtschaft/` (`markt.gd`, `bewertung.gd`, `kalkulation.gd`) spiegelt `tools/preissim.py`; dafür nutzt `preissim._samen` jetzt SHA-256 statt BLAKE2b, weil Godot BLAKE2b nicht kennt.
+- **Golden-Datei `godot/tests/golden/wirtschaft.json`:**
+  - 388 Marktursachen, 64 Indexfälle und 60 gestreute Fahrzeuge;
+  - je Fahrzeug Marktwert, alle Teilfaktoren, Einkaufsgrenze, Standkosten, Gewährleistung, HU und Steuer;
+  - dazu die V8-Musterrechnung (VK 18.000 €, EK 15.300 € → USt 431,09 €).
+- **Ergebnis:** Godot trifft alles auf 0 Cent (`ak_m1_golden` erfüllt), und eine Gegenprobe mit einem verfälschten Cent wird erkannt.
+- **Noch offen:** `kalkulation.gd` als reine Anzeige sowie `ap_graubox_kanon` bis `ap_replays_bots`.
+
 **Risiken:** Python und GDScript runden verschieden (hoch; Gegenmittel Cent-Ganzzahlen, ein Rundungsort, SHA-256 beidseitig, 04 §6.4/§7.3). V8-Kalibrierung macht das Spiel vergeblich (mittel; Gegenmittel: Standzeit als sichtbarer Hebel, Schwierigkeit als Regelsatz).
 
 **Entscheidungsstelle 1:** Der Inhaber spielt Textmodus und Graubox: weitermachen, ändern oder stoppen (KONZEPT §15). Spätestens hier sollte F2 (Perspektive) beantwortet sein – sonst bleibt es bei A mit einer Kamera, die B später erlaubt.

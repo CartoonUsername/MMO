@@ -1,0 +1,9374 @@
+{
+ "_hinweis": "ERZEUGT von tools/erzeuge_golden.py aus tools/preissim.py. Nicht von Hand aendern.",
+ "samen": [
+  {
+   "teile": [
+    "autohaus",
+    "welle",
+    "kleinwagen",
+    1
+   ],
+   "wert": "32911440645159053"
+  },
+  {
+   "teile": [
+    "golden",
+    "ursache",
+    "x",
+    0,
+    "start"
+   ],
+   "wert": "63860829590773184"
+  },
+  {
+   "teile": [
+    "ä|ß",
+    7
+   ],
+   "wert": "42084522282013077"
+  }
+ ],
+ "ursachen": {
+  "autohaus": [
+   [
+    "messe_in_lindhafen",
+    29,
+    43,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    113,
+    134,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    131,
+    191,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    265,
+    393,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    291,
+    372,
+    null
+   ],
+   [
+    "konjunkturdelle",
+    327,
+    765,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    391,
+    418,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    429,
+    592,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    451,
+    568,
+    null
+   ],
+   [
+    "rueckruf",
+    486,
+    525,
+    "valtor"
+   ],
+   [
+    "zinsanstieg",
+    505,
+    698,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    613,
+    646,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    665,
+    822,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    687,
+    830,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    702,
+    734,
+    null
+   ],
+   [
+    "pendlerwelle",
+    857,
+    902,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    1020,
+    1108,
+    null
+   ],
+   [
+    "zinsanstieg",
+    1145,
+    1327,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    1171,
+    1226,
+    null
+   ],
+   [
+    "zinsanstieg",
+    1172,
+    1368,
+    null
+   ],
+   [
+    "pendlerwelle",
+    1200,
+    1239,
+    null
+   ],
+   [
+    "umweltzone_verschaerft",
+    1298,
+    1665,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    1313,
+    1466,
+    null
+   ],
+   [
+    "konjunkturdelle",
+    1404,
+    1652,
+    null
+   ],
+   [
+    "zinsanstieg",
+    1414,
+    1507,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    1444,
+    1464,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    1501,
+    1809,
+    null
+   ],
+   [
+    "pendlerwelle",
+    1530,
+    1567,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    1537,
+    1616,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    1550,
+    1668,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    1597,
+    1919,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    1657,
+    1678,
+    null
+   ],
+   [
+    "rueckruf",
+    1753,
+    1818,
+    "nirako"
+   ],
+   [
+    "neuwagenfoerderung",
+    1880,
+    2104,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    1943,
+    1958,
+    null
+   ],
+   [
+    "rueckruf",
+    2047,
+    2119,
+    "nuvolt"
+   ],
+   [
+    "spritpreis_hoch",
+    2054,
+    2167,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    2072,
+    2350,
+    null
+   ],
+   [
+    "rueckruf",
+    2079,
+    2117,
+    "berghauer"
+   ],
+   [
+    "spritpreis_hoch",
+    2147,
+    2216,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    2154,
+    2449,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    2195,
+    2343,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    2240,
+    2362,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    2358,
+    2499,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    2514,
+    2581,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    2517,
+    2564,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    2613,
+    2710,
+    null
+   ],
+   [
+    "pendlerwelle",
+    2622,
+    2671,
+    null
+   ],
+   [
+    "pendlerwelle",
+    2686,
+    2742,
+    null
+   ],
+   [
+    "zinsanstieg",
+    2741,
+    2977,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    2782,
+    2926,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    2800,
+    2866,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    2809,
+    3003,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    2863,
+    2918,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    2899,
+    3071,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    2910,
+    2932,
+    null
+   ],
+   [
+    "konjunkturdelle",
+    2912,
+    3297,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    3013,
+    3086,
+    null
+   ],
+   [
+    "rueckruf",
+    3095,
+    3127,
+    "mirell"
+   ],
+   [
+    "zinsanstieg",
+    3159,
+    3258,
+    null
+   ],
+   [
+    "pendlerwelle",
+    3187,
+    3242,
+    null
+   ],
+   [
+    "konjunkturdelle",
+    3262,
+    3649,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    3382,
+    3397,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    3444,
+    3519,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    3461,
+    3506,
+    null
+   ],
+   [
+    "pendlerwelle",
+    3481,
+    3543,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    3490,
+    3589,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    3491,
+    3658,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    3534,
+    3557,
+    null
+   ],
+   [
+    "pendlerwelle",
+    3583,
+    3655,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    3595,
+    3669,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    3606,
+    3629,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    3646,
+    3835,
+    null
+   ],
+   [
+    "rueckruf",
+    3688,
+    3752,
+    "nuvolt"
+   ],
+   [
+    "rueckruf",
+    3886,
+    3927,
+    "nirako"
+   ],
+   [
+    "konjunkturdelle",
+    3948,
+    4274,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    3969,
+    4005,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    4020,
+    4045,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    4031,
+    4082,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    4071,
+    4214,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    4073,
+    4240,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    4090,
+    4107,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    4117,
+    4165,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    4133,
+    4147,
+    null
+   ],
+   [
+    "pendlerwelle",
+    4220,
+    4294,
+    null
+   ],
+   [
+    "rueckruf",
+    4230,
+    4292,
+    "nuvolt"
+   ],
+   [
+    "winterandrang_allrad",
+    4271,
+    4324,
+    null
+   ],
+   [
+    "rueckruf",
+    4348,
+    4420,
+    "mirell"
+   ],
+   [
+    "pendlerwelle",
+    4349,
+    4431,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    4397,
+    4518,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    4406,
+    4542,
+    null
+   ],
+   [
+    "pendlerwelle",
+    4566,
+    4623,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    4609,
+    4730,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    4620,
+    4680,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    4669,
+    4726,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    4671,
+    4809,
+    null
+   ],
+   [
+    "umweltzone_verschaerft",
+    4706,
+    5062,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    4721,
+    4944,
+    null
+   ],
+   [
+    "zinsanstieg",
+    4820,
+    4921,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    4886,
+    4993,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    4990,
+    5167,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    5088,
+    5273,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    5106,
+    5261,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    5143,
+    5332,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    5327,
+    5351,
+    null
+   ],
+   [
+    "umweltzone_verschaerft",
+    5331,
+    5949,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    5337,
+    5466,
+    null
+   ],
+   [
+    "zinsanstieg",
+    5380,
+    5478,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    5392,
+    5449,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    5434,
+    5572,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    5515,
+    5702,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    5525,
+    5666,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    5565,
+    5712,
+    null
+   ],
+   [
+    "rueckruf",
+    5625,
+    5697,
+    "valtor"
+   ],
+   [
+    "spritpreis_hoch",
+    5700,
+    5817,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    5817,
+    5852,
+    null
+   ],
+   [
+    "pendlerwelle",
+    5850,
+    5915,
+    null
+   ],
+   [
+    "zinsanstieg",
+    5910,
+    6144,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    5943,
+    5959,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    6023,
+    6133,
+    null
+   ],
+   [
+    "pendlerwelle",
+    6026,
+    6086,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    6033,
+    6100,
+    null
+   ],
+   [
+    "pendlerwelle",
+    6056,
+    6084,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    6069,
+    6254,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    6071,
+    6085,
+    null
+   ],
+   [
+    "rueckruf",
+    6207,
+    6244,
+    "berghauer"
+   ],
+   [
+    "winterandrang_allrad",
+    6211,
+    6277,
+    null
+   ],
+   [
+    "rueckruf",
+    6302,
+    6341,
+    "vorlander"
+   ],
+   [
+    "konjunkturdelle",
+    6343,
+    6587,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    6366,
+    6615,
+    null
+   ],
+   [
+    "rueckruf",
+    6375,
+    6453,
+    "mirell"
+   ],
+   [
+    "zinsanstieg",
+    6529,
+    6725,
+    null
+   ],
+   [
+    "zinsanstieg",
+    6755,
+    7003,
+    null
+   ],
+   [
+    "umweltzone_verschaerft",
+    6944,
+    7306,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    6953,
+    6972,
+    null
+   ],
+   [
+    "pendlerwelle",
+    6982,
+    7037,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    6996,
+    7168,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    7183,
+    7303,
+    null
+   ],
+   [
+    "zinsanstieg",
+    7208,
+    7402,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    7233,
+    7247,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    7337,
+    7352,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    7413,
+    7434,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    7454,
+    7600,
+    null
+   ],
+   [
+    "pendlerwelle",
+    7563,
+    7623,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    7564,
+    7621,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    7633,
+    7747,
+    null
+   ],
+   [
+    "rueckruf",
+    7678,
+    7708,
+    "nirako"
+   ],
+   [
+    "messe_in_lindhafen",
+    7682,
+    7700,
+    null
+   ],
+   [
+    "pendlerwelle",
+    7710,
+    7744,
+    null
+   ],
+   [
+    "pendlerwelle",
+    7727,
+    7766,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    7742,
+    7880,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    7745,
+    7765,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    7751,
+    7818,
+    null
+   ],
+   [
+    "rueckruf",
+    7792,
+    7851,
+    "vorlander"
+   ],
+   [
+    "zinsanstieg",
+    7810,
+    7952,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    7814,
+    7952,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    7847,
+    7916,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    7892,
+    8017,
+    null
+   ],
+   [
+    "umweltzone_verschaerft",
+    7981,
+    8595,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    8003,
+    8020,
+    null
+   ],
+   [
+    "pendlerwelle",
+    8088,
+    8169,
+    null
+   ],
+   [
+    "konjunkturdelle",
+    8094,
+    8365,
+    null
+   ],
+   [
+    "rueckruf",
+    8112,
+    8153,
+    "nirako"
+   ],
+   [
+    "rueckruf",
+    8124,
+    8180,
+    "vorlander"
+   ],
+   [
+    "rueckruf",
+    8154,
+    8210,
+    "vorlander"
+   ],
+   [
+    "winterandrang_allrad",
+    8275,
+    8342,
+    null
+   ],
+   [
+    "zinsanstieg",
+    8302,
+    8449,
+    null
+   ],
+   [
+    "pendlerwelle",
+    8329,
+    8395,
+    null
+   ],
+   [
+    "pendlerwelle",
+    8392,
+    8459,
+    null
+   ],
+   [
+    "umweltzone_verschaerft",
+    8525,
+    8732,
+    null
+   ],
+   [
+    "zinsanstieg",
+    8526,
+    8702,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    8571,
+    8672,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    8600,
+    8629,
+    null
+   ],
+   [
+    "zinsanstieg",
+    8601,
+    8712,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    8627,
+    8783,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    8659,
+    8674,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    8690,
+    8707,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    8711,
+    8743,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    8716,
+    8739,
+    null
+   ],
+   [
+    "rueckruf",
+    8757,
+    8836,
+    "kaldra"
+   ],
+   [
+    "pendlerwelle",
+    8870,
+    8906,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    8931,
+    9030,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    8961,
+    9045,
+    null
+   ],
+   [
+    "umweltzone_verschaerft",
+    8974,
+    9194,
+    null
+   ],
+   [
+    "rueckruf",
+    9005,
+    9045,
+    "mirell"
+   ],
+   [
+    "messe_in_lindhafen",
+    9056,
+    9075,
+    null
+   ],
+   [
+    "rueckruf",
+    9061,
+    9136,
+    "valtor"
+   ],
+   [
+    "winterandrang_allrad",
+    9063,
+    9094,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    9066,
+    9099,
+    null
+   ],
+   [
+    "rueckruf",
+    9148,
+    9181,
+    "valtor"
+   ],
+   [
+    "konjunkturdelle",
+    9160,
+    9616,
+    null
+   ],
+   [
+    "zinsanstieg",
+    9281,
+    9521,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    9290,
+    9308,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    9312,
+    9430,
+    null
+   ]
+  ],
+  "golden": [
+   [
+    "zinsanstieg",
+    35,
+    132,
+    null
+   ],
+   [
+    "pendlerwelle",
+    72,
+    139,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    125,
+    315,
+    null
+   ],
+   [
+    "rueckruf",
+    131,
+    185,
+    "berghauer"
+   ],
+   [
+    "pendlerwelle",
+    133,
+    216,
+    null
+   ],
+   [
+    "rueckruf",
+    194,
+    230,
+    "nirako"
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    196,
+    390,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    240,
+    435,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    363,
+    401,
+    null
+   ],
+   [
+    "pendlerwelle",
+    398,
+    447,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    499,
+    526,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    502,
+    516,
+    null
+   ],
+   [
+    "konjunkturdelle",
+    503,
+    984,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    554,
+    713,
+    null
+   ],
+   [
+    "pendlerwelle",
+    562,
+    615,
+    null
+   ],
+   [
+    "pendlerwelle",
+    597,
+    675,
+    null
+   ],
+   [
+    "umweltzone_verschaerft",
+    598,
+    945,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    673,
+    742,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    680,
+    991,
+    null
+   ],
+   [
+    "pendlerwelle",
+    724,
+    753,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    726,
+    825,
+    null
+   ],
+   [
+    "zinsanstieg",
+    728,
+    853,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    838,
+    878,
+    null
+   ],
+   [
+    "konjunkturdelle",
+    847,
+    1328,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    1051,
+    1078,
+    null
+   ],
+   [
+    "pendlerwelle",
+    1189,
+    1222,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    1360,
+    1505,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    1370,
+    1507,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    1424,
+    1586,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    1450,
+    1523,
+    null
+   ],
+   [
+    "umweltzone_verschaerft",
+    1451,
+    1662,
+    null
+   ],
+   [
+    "pendlerwelle",
+    1567,
+    1595,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    1606,
+    1680,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    1629,
+    1682,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    1633,
+    1699,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    1665,
+    1685,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    1699,
+    1797,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    1773,
+    2072,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    1806,
+    1953,
+    null
+   ],
+   [
+    "zinsanstieg",
+    1870,
+    2011,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    2054,
+    2123,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    2115,
+    2202,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    2125,
+    2146,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    2132,
+    2190,
+    null
+   ],
+   [
+    "konjunkturdelle",
+    2154,
+    2567,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    2164,
+    2185,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    2226,
+    2372,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    2271,
+    2386,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    2342,
+    2404,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    2369,
+    2389,
+    null
+   ],
+   [
+    "pendlerwelle",
+    2370,
+    2406,
+    null
+   ],
+   [
+    "rueckruf",
+    2564,
+    2624,
+    "mirell"
+   ],
+   [
+    "messe_in_lindhafen",
+    2567,
+    2584,
+    null
+   ],
+   [
+    "konjunkturdelle",
+    2670,
+    2966,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    2829,
+    2936,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    2876,
+    2911,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    2923,
+    3065,
+    null
+   ],
+   [
+    "umweltzone_verschaerft",
+    3032,
+    3669,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    3050,
+    3157,
+    null
+   ],
+   [
+    "pendlerwelle",
+    3106,
+    3145,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    3108,
+    3228,
+    null
+   ],
+   [
+    "rueckruf",
+    3180,
+    3251,
+    "nuvolt"
+   ],
+   [
+    "rueckruf",
+    3320,
+    3390,
+    "torrek"
+   ],
+   [
+    "spritpreis_hoch",
+    3441,
+    3533,
+    null
+   ],
+   [
+    "zinsanstieg",
+    3572,
+    3718,
+    null
+   ],
+   [
+    "rueckruf",
+    3623,
+    3652,
+    "valtor"
+   ],
+   [
+    "pendlerwelle",
+    3640,
+    3721,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    3662,
+    3677,
+    null
+   ],
+   [
+    "umweltzone_verschaerft",
+    3665,
+    4212,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    3724,
+    3886,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    3899,
+    4138,
+    null
+   ],
+   [
+    "konjunkturdelle",
+    3937,
+    4245,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    3943,
+    4075,
+    null
+   ],
+   [
+    "pendlerwelle",
+    3972,
+    4003,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    4035,
+    4183,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    4037,
+    4139,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    4048,
+    4103,
+    null
+   ],
+   [
+    "rueckruf",
+    4068,
+    4137,
+    "nuvolt"
+   ],
+   [
+    "spritpreis_hoch",
+    4115,
+    4252,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    4122,
+    4440,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    4157,
+    4180,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    4307,
+    4321,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    4375,
+    4530,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    4415,
+    4482,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    4437,
+    4601,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    4440,
+    4556,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    4543,
+    4570,
+    null
+   ],
+   [
+    "pendlerwelle",
+    4563,
+    4602,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    4584,
+    4710,
+    null
+   ],
+   [
+    "zinsanstieg",
+    4603,
+    4699,
+    null
+   ],
+   [
+    "zinsanstieg",
+    4607,
+    4733,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    4646,
+    4760,
+    null
+   ],
+   [
+    "zinsanstieg",
+    4758,
+    4884,
+    null
+   ],
+   [
+    "pendlerwelle",
+    4811,
+    4844,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    4818,
+    4977,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    4932,
+    4967,
+    null
+   ],
+   [
+    "rueckruf",
+    5150,
+    5202,
+    "kaldra"
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    5203,
+    5308,
+    null
+   ],
+   [
+    "rueckruf",
+    5233,
+    5275,
+    "nirako"
+   ],
+   [
+    "konjunkturdelle",
+    5319,
+    5813,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    5412,
+    5460,
+    null
+   ],
+   [
+    "zinsanstieg",
+    5420,
+    5610,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    5426,
+    5535,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    5455,
+    5549,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    5481,
+    5540,
+    null
+   ],
+   [
+    "rueckruf",
+    5492,
+    5543,
+    "vorlander"
+   ],
+   [
+    "zinsanstieg",
+    5506,
+    5680,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    5536,
+    5593,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    5540,
+    5614,
+    null
+   ],
+   [
+    "rueckruf",
+    5602,
+    5641,
+    "nirako"
+   ],
+   [
+    "spritpreis_hoch",
+    5766,
+    5824,
+    null
+   ],
+   [
+    "pendlerwelle",
+    5822,
+    5855,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    5891,
+    6012,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    5892,
+    5919,
+    null
+   ],
+   [
+    "pendlerwelle",
+    5963,
+    6034,
+    null
+   ],
+   [
+    "rueckruf",
+    5979,
+    6010,
+    "vorlander"
+   ],
+   [
+    "winterandrang_allrad",
+    6037,
+    6092,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    6150,
+    6322,
+    null
+   ],
+   [
+    "pendlerwelle",
+    6181,
+    6226,
+    null
+   ],
+   [
+    "rueckruf",
+    6288,
+    6320,
+    "vorlander"
+   ],
+   [
+    "winterandrang_allrad",
+    6324,
+    6384,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    6528,
+    6640,
+    null
+   ],
+   [
+    "rueckruf",
+    6628,
+    6665,
+    "mirell"
+   ],
+   [
+    "rueckruf",
+    6649,
+    6683,
+    "berghauer"
+   ],
+   [
+    "winterandrang_allrad",
+    6650,
+    6687,
+    null
+   ],
+   [
+    "zinsanstieg",
+    6810,
+    6913,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    6926,
+    7047,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    6957,
+    7012,
+    null
+   ],
+   [
+    "rueckruf",
+    7006,
+    7070,
+    "torrek"
+   ],
+   [
+    "neuwagenfoerderung",
+    7046,
+    7313,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    7066,
+    7228,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    7104,
+    7122,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    7105,
+    7126,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    7189,
+    7499,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    7231,
+    7285,
+    null
+   ],
+   [
+    "umweltzone_verschaerft",
+    7257,
+    7661,
+    null
+   ],
+   [
+    "zinsanstieg",
+    7296,
+    7511,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    7300,
+    7572,
+    null
+   ],
+   [
+    "rueckruf",
+    7305,
+    7381,
+    "kaldra"
+   ],
+   [
+    "spritpreis_hoch",
+    7308,
+    7431,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    7373,
+    7395,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    7476,
+    7679,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    7557,
+    7645,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    7578,
+    7624,
+    null
+   ],
+   [
+    "konjunkturdelle",
+    7579,
+    7780,
+    null
+   ],
+   [
+    "zinsanstieg",
+    7590,
+    7804,
+    null
+   ],
+   [
+    "zinsanstieg",
+    7668,
+    7792,
+    null
+   ],
+   [
+    "umweltzone_verschaerft",
+    7690,
+    7943,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    7728,
+    7801,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    7804,
+    7842,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    7828,
+    7933,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    7835,
+    7934,
+    null
+   ],
+   [
+    "pendlerwelle",
+    7849,
+    7886,
+    null
+   ],
+   [
+    "pendlerwelle",
+    7898,
+    7975,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    7907,
+    7929,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    7911,
+    7937,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    7917,
+    7966,
+    null
+   ],
+   [
+    "zinsanstieg",
+    7922,
+    8046,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    7940,
+    7955,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    7963,
+    7988,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    8029,
+    8050,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    8054,
+    8107,
+    null
+   ],
+   [
+    "zinsanstieg",
+    8058,
+    8255,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    8122,
+    8140,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    8185,
+    8220,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    8207,
+    8322,
+    null
+   ],
+   [
+    "rueckruf",
+    8230,
+    8296,
+    "nirako"
+   ],
+   [
+    "zinsanstieg",
+    8231,
+    8416,
+    null
+   ],
+   [
+    "rueckruf",
+    8283,
+    8355,
+    "nirako"
+   ],
+   [
+    "messe_in_lindhafen",
+    8442,
+    8464,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    8480,
+    8497,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    8514,
+    8605,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    8518,
+    8710,
+    null
+   ],
+   [
+    "pendlerwelle",
+    8552,
+    8599,
+    null
+   ],
+   [
+    "konjunkturdelle",
+    8618,
+    8976,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    8629,
+    8654,
+    null
+   ],
+   [
+    "umweltzone_verschaerft",
+    8703,
+    8939,
+    null
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    8721,
+    8831,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    8812,
+    8878,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    8939,
+    8966,
+    null
+   ],
+   [
+    "rueckruf",
+    8943,
+    9007,
+    "torrek"
+   ],
+   [
+    "spritpreis_hoch",
+    9023,
+    9132,
+    null
+   ],
+   [
+    "pendlerwelle",
+    9037,
+    9094,
+    null
+   ],
+   [
+    "spritpreis_hoch",
+    9062,
+    9198,
+    null
+   ],
+   [
+    "rueckruf",
+    9086,
+    9142,
+    "mirell"
+   ],
+   [
+    "bestandsaufbau_im_handel",
+    9141,
+    9253,
+    null
+   ],
+   [
+    "zinsanstieg",
+    9156,
+    9402,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    9176,
+    9200,
+    null
+   ],
+   [
+    "pendlerwelle",
+    9189,
+    9240,
+    null
+   ],
+   [
+    "winterandrang_allrad",
+    9207,
+    9275,
+    null
+   ],
+   [
+    "neuwagenfoerderung",
+    9265,
+    9501,
+    null
+   ],
+   [
+    "messe_in_lindhafen",
+    9316,
+    9330,
+    null
+   ],
+   [
+    "rueckruf",
+    9331,
+    9392,
+    "valtor"
+   ],
+   [
+    "spritpreis_hoch",
+    9403,
+    9525,
+    null
+   ]
+  ]
+ },
+ "markt": [
+  {
+   "seed": "autohaus",
+   "markttag": 0,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 0,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 0,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 0,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 6,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 6,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 6,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 6,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 7,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 1.000159053,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 7,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 0.995765581,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 7,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 1.004920426,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 7,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 1.001367973,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 300,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 1.0652257609990432,
+   "ursachen": [
+    "spritpreis_hoch",
+    "spritpreis_hoch"
+   ],
+   "antrieb_elektro": 1.1,
+   "antrieb_diesel": 0.96
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 300,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 0.9967233979036952,
+   "ursachen": [],
+   "antrieb_elektro": 1.1,
+   "antrieb_diesel": 0.96
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 300,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 0.9289128813913807,
+   "ursachen": [
+    "spritpreis_hoch",
+    "spritpreis_hoch"
+   ],
+   "antrieb_elektro": 1.1,
+   "antrieb_diesel": 0.96
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 300,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 1.0026609185363071,
+   "ursachen": [],
+   "antrieb_elektro": 1.1,
+   "antrieb_diesel": 0.96
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 777,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 1.0590850379340382,
+   "ursachen": [
+    "spritpreis_hoch",
+    "spritpreis_hoch"
+   ],
+   "antrieb_elektro": 1.1,
+   "antrieb_diesel": 0.96
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 777,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 0.9974025030156334,
+   "ursachen": [],
+   "antrieb_elektro": 1.1,
+   "antrieb_diesel": 0.96
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 777,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 0.9313739991135133,
+   "ursachen": [
+    "spritpreis_hoch",
+    "spritpreis_hoch"
+   ],
+   "antrieb_elektro": 1.1,
+   "antrieb_diesel": 0.96
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 777,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 0.9896355804477092,
+   "ursachen": [],
+   "antrieb_elektro": 1.1,
+   "antrieb_diesel": 0.96
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 2351,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 0.9744090793556116,
+   "ursachen": [
+    "bestandsaufbau_im_handel"
+   ],
+   "antrieb_elektro": 0.94,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 2351,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 0.9730066618006974,
+   "ursachen": [
+    "bestandsaufbau_im_handel"
+   ],
+   "antrieb_elektro": 0.94,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 2351,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 0.9754477872070325,
+   "ursachen": [
+    "bestandsaufbau_im_handel"
+   ],
+   "antrieb_elektro": 0.94,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 2351,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 0.9788628266630018,
+   "ursachen": [
+    "bestandsaufbau_im_handel"
+   ],
+   "antrieb_elektro": 0.94,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 4000,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 0.9710793333477824,
+   "ursachen": [
+    "konjunkturdelle"
+   ],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 4000,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 0.9618113643569677,
+   "ursachen": [
+    "konjunkturdelle"
+   ],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 4000,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 1.0098715439612618,
+   "ursachen": [
+    "konjunkturdelle",
+    "winterandrang_allrad"
+   ],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 4000,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 0.9799088326582581,
+   "ursachen": [
+    "konjunkturdelle",
+    "winterandrang_allrad"
+   ],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 9000,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 1.0093666210990497,
+   "ursachen": [
+    "bestandsaufbau_im_handel",
+    "spritpreis_hoch"
+   ],
+   "antrieb_elektro": 1.05,
+   "antrieb_diesel": 0.9
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 9000,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 0.9624766906890848,
+   "ursachen": [
+    "bestandsaufbau_im_handel"
+   ],
+   "antrieb_elektro": 1.05,
+   "antrieb_diesel": 0.9
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 9000,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 0.946980874045385,
+   "ursachen": [
+    "bestandsaufbau_im_handel",
+    "spritpreis_hoch"
+   ],
+   "antrieb_elektro": 1.05,
+   "antrieb_diesel": 0.9
+  },
+  {
+   "seed": "autohaus",
+   "markttag": 9000,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 0.9769473071097045,
+   "ursachen": [
+    "bestandsaufbau_im_handel"
+   ],
+   "antrieb_elektro": 1.05,
+   "antrieb_diesel": 0.9
+  },
+  {
+   "seed": "golden",
+   "markttag": 0,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 0,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 0,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 0,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 6,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 6,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 6,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 6,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 1.0,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 7,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 0.995549156,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 7,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 0.996987025,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 7,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 1.004182776,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 7,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 1.004523486,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 300,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 0.9233319729646418,
+   "ursachen": [
+    "bestandsaufbau_im_handel",
+    "bestandsaufbau_im_handel",
+    "bestandsaufbau_im_handel"
+   ],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 300,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 0.9380954394269939,
+   "ursachen": [
+    "bestandsaufbau_im_handel",
+    "bestandsaufbau_im_handel",
+    "bestandsaufbau_im_handel"
+   ],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 300,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 0.9118475336866855,
+   "ursachen": [
+    "bestandsaufbau_im_handel",
+    "bestandsaufbau_im_handel",
+    "bestandsaufbau_im_handel"
+   ],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 300,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 0.9226026348901065,
+   "ursachen": [
+    "bestandsaufbau_im_handel",
+    "bestandsaufbau_im_handel",
+    "bestandsaufbau_im_handel"
+   ],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 777,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 0.9807735765142416,
+   "ursachen": [
+    "konjunkturdelle"
+   ],
+   "antrieb_elektro": 0.94,
+   "antrieb_diesel": 0.92
+  },
+  {
+   "seed": "golden",
+   "markttag": 777,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 0.9563705949338883,
+   "ursachen": [
+    "konjunkturdelle"
+   ],
+   "antrieb_elektro": 0.94,
+   "antrieb_diesel": 0.92
+  },
+  {
+   "seed": "golden",
+   "markttag": 777,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 0.9577705283003628,
+   "ursachen": [
+    "konjunkturdelle"
+   ],
+   "antrieb_elektro": 0.94,
+   "antrieb_diesel": 0.92
+  },
+  {
+   "seed": "golden",
+   "markttag": 777,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 0.9710353308342818,
+   "ursachen": [
+    "konjunkturdelle"
+   ],
+   "antrieb_elektro": 0.94,
+   "antrieb_diesel": 0.92
+  },
+  {
+   "seed": "golden",
+   "markttag": 2351,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 0.9967114894770118,
+   "ursachen": [
+    "konjunkturdelle",
+    "bestandsaufbau_im_handel",
+    "spritpreis_hoch"
+   ],
+   "antrieb_elektro": 1.05,
+   "antrieb_diesel": 0.98
+  },
+  {
+   "seed": "golden",
+   "markttag": 2351,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 0.9383457837288377,
+   "ursachen": [
+    "konjunkturdelle",
+    "bestandsaufbau_im_handel"
+   ],
+   "antrieb_elektro": 1.05,
+   "antrieb_diesel": 0.98
+  },
+  {
+   "seed": "golden",
+   "markttag": 2351,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 0.8864280255239513,
+   "ursachen": [
+    "konjunkturdelle",
+    "bestandsaufbau_im_handel",
+    "spritpreis_hoch"
+   ],
+   "antrieb_elektro": 1.05,
+   "antrieb_diesel": 0.98
+  },
+  {
+   "seed": "golden",
+   "markttag": 2351,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 0.9337172621663165,
+   "ursachen": [
+    "konjunkturdelle",
+    "bestandsaufbau_im_handel"
+   ],
+   "antrieb_elektro": 1.05,
+   "antrieb_diesel": 0.98
+  },
+  {
+   "seed": "golden",
+   "markttag": 4000,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 0.9711285399088209,
+   "ursachen": [
+    "konjunkturdelle"
+   ],
+   "antrieb_elektro": 0.94,
+   "antrieb_diesel": 0.92
+  },
+  {
+   "seed": "golden",
+   "markttag": 4000,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 0.9662805144187241,
+   "ursachen": [
+    "konjunkturdelle"
+   ],
+   "antrieb_elektro": 0.94,
+   "antrieb_diesel": 0.92
+  },
+  {
+   "seed": "golden",
+   "markttag": 4000,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 0.9604163720736105,
+   "ursachen": [
+    "konjunkturdelle"
+   ],
+   "antrieb_elektro": 0.94,
+   "antrieb_diesel": 0.92
+  },
+  {
+   "seed": "golden",
+   "markttag": 4000,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 0.9595948172102515,
+   "ursachen": [
+    "konjunkturdelle"
+   ],
+   "antrieb_elektro": 0.94,
+   "antrieb_diesel": 0.92
+  },
+  {
+   "seed": "golden",
+   "markttag": 9000,
+   "segment": "kleinwagen",
+   "marke": "mirell",
+   "wert": 0.999771189342078,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 9000,
+   "segment": "kompaktklasse",
+   "marke": "mirell",
+   "wert": 0.9844862775971391,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 9000,
+   "segment": "suv_gelaendewagen",
+   "marke": "mirell",
+   "wert": 0.9936321143866614,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  },
+  {
+   "seed": "golden",
+   "markttag": 9000,
+   "segment": "transporter",
+   "marke": "mirell",
+   "wert": 0.9963048710132728,
+   "ursachen": [],
+   "antrieb_elektro": 1.0,
+   "antrieb_diesel": 1.0
+  }
+ ],
+ "saison": [
+  {
+   "segment": "cabrio_roadster",
+   "monat": 1,
+   "faktor": 0.9500000000000001
+  },
+  {
+   "segment": "cabrio_roadster",
+   "monat": 2,
+   "faktor": 1.0
+  },
+  {
+   "segment": "cabrio_roadster",
+   "monat": 3,
+   "faktor": 1.05
+  },
+  {
+   "segment": "cabrio_roadster",
+   "monat": 4,
+   "faktor": 1.0866025403784438
+  },
+  {
+   "segment": "cabrio_roadster",
+   "monat": 5,
+   "faktor": 1.1
+  },
+  {
+   "segment": "cabrio_roadster",
+   "monat": 6,
+   "faktor": 1.0866025403784438
+  },
+  {
+   "segment": "cabrio_roadster",
+   "monat": 7,
+   "faktor": 1.05
+  },
+  {
+   "segment": "cabrio_roadster",
+   "monat": 8,
+   "faktor": 1.0
+  },
+  {
+   "segment": "cabrio_roadster",
+   "monat": 9,
+   "faktor": 0.9500000000000001
+  },
+  {
+   "segment": "cabrio_roadster",
+   "monat": 10,
+   "faktor": 0.9133974596215562
+  },
+  {
+   "segment": "cabrio_roadster",
+   "monat": 11,
+   "faktor": 0.9
+  },
+  {
+   "segment": "cabrio_roadster",
+   "monat": 12,
+   "faktor": 0.9133974596215562
+  },
+  {
+   "segment": "kompaktklasse",
+   "monat": 1,
+   "faktor": 1.0
+  },
+  {
+   "segment": "kompaktklasse",
+   "monat": 2,
+   "faktor": 1.0125
+  },
+  {
+   "segment": "kompaktklasse",
+   "monat": 3,
+   "faktor": 1.021650635094611
+  },
+  {
+   "segment": "kompaktklasse",
+   "monat": 4,
+   "faktor": 1.025
+  },
+  {
+   "segment": "kompaktklasse",
+   "monat": 5,
+   "faktor": 1.021650635094611
+  },
+  {
+   "segment": "kompaktklasse",
+   "monat": 6,
+   "faktor": 1.0125
+  },
+  {
+   "segment": "kompaktklasse",
+   "monat": 7,
+   "faktor": 1.0
+  },
+  {
+   "segment": "kompaktklasse",
+   "monat": 8,
+   "faktor": 0.9875
+  },
+  {
+   "segment": "kompaktklasse",
+   "monat": 9,
+   "faktor": 0.978349364905389
+  },
+  {
+   "segment": "kompaktklasse",
+   "monat": 10,
+   "faktor": 0.975
+  },
+  {
+   "segment": "kompaktklasse",
+   "monat": 11,
+   "faktor": 0.978349364905389
+  },
+  {
+   "segment": "kompaktklasse",
+   "monat": 12,
+   "faktor": 0.9875
+  },
+  {
+   "segment": "suv_gelaendewagen",
+   "monat": 1,
+   "faktor": 1.043301270189222
+  },
+  {
+   "segment": "suv_gelaendewagen",
+   "monat": 2,
+   "faktor": 1.025
+  },
+  {
+   "segment": "suv_gelaendewagen",
+   "monat": 3,
+   "faktor": 1.0
+  },
+  {
+   "segment": "suv_gelaendewagen",
+   "monat": 4,
+   "faktor": 0.975
+  },
+  {
+   "segment": "suv_gelaendewagen",
+   "monat": 5,
+   "faktor": 0.9566987298107781
+  },
+  {
+   "segment": "suv_gelaendewagen",
+   "monat": 6,
+   "faktor": 0.95
+  },
+  {
+   "segment": "suv_gelaendewagen",
+   "monat": 7,
+   "faktor": 0.9566987298107781
+  },
+  {
+   "segment": "suv_gelaendewagen",
+   "monat": 8,
+   "faktor": 0.975
+  },
+  {
+   "segment": "suv_gelaendewagen",
+   "monat": 9,
+   "faktor": 1.0
+  },
+  {
+   "segment": "suv_gelaendewagen",
+   "monat": 10,
+   "faktor": 1.025
+  },
+  {
+   "segment": "suv_gelaendewagen",
+   "monat": 11,
+   "faktor": 1.043301270189222
+  },
+  {
+   "segment": "suv_gelaendewagen",
+   "monat": 12,
+   "faktor": 1.05
+  }
+ ],
+ "zielrohertrag": [
+  {
+   "marktwert_eur": 800.0,
+   "betrag_cent": 4800
+  },
+  {
+   "marktwert_eur": 2500.0,
+   "betrag_cent": 15000
+  },
+  {
+   "marktwert_eur": 9999.99,
+   "betrag_cent": 25000
+  },
+  {
+   "marktwert_eur": 18000.0,
+   "betrag_cent": 33000
+  },
+  {
+   "marktwert_eur": 45000.0,
+   "betrag_cent": 60000
+  },
+  {
+   "marktwert_eur": 120000.0,
+   "betrag_cent": 135000
+  }
+ ],
+ "v8_beispiel": {
+  "einkauf_eur": 15300,
+  "verkauf_eur": 18000,
+  "marge_cent": 270000,
+  "umsatzsteuer_cent": 43109
+ },
+ "fahrzeuge": [
+  {
+   "fahrzeug": {
+    "segment": "sportwagen_coupe",
+    "marke": "valtor",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 8.05,
+    "km": 262760,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "infotainment"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 273.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 1318,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 15,
+   "tag": {
+    "markttag": 98,
+    "monat": 10,
+    "spieljahr": 1
+   },
+   "marktwert_cent": 2142162,
+   "inseratsniveau_cent": 2249270,
+   "grundwert_cent": 1942925,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.4366397121167069,
+    "kilometer": 0.6232102828,
+    "optik": 1.0,
+    "ausstattung": 1.01034,
+    "antrieb": 1.029,
+    "marke": 1.01,
+    "saison": 0.96,
+    "region": 1.07,
+    "historie": 1.02,
+    "nachfrage": 1.0021591112942418
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "keine",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": false,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 1896815,
+    "marktwert_nach_arbeit_eur": 2142162,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 0,
+    "standkosten_eur": 118255,
+    "gewaehrleistungsruecklage_eur": 37097,
+    "nebenkosten_eur": 14400,
+    "zielrohertrag_eur": 36422
+   },
+   "standkosten": {
+    "markttage": 21,
+    "satz_cent": 2112,
+    "gesamt_cent": 44346
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 37097,
+    "risikofaktor": 1.1545
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 18968.152285458506,
+    "verkauf_eur": 22278,
+    "umsatzsteuer_cent": 52846
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "sportwagen_coupe",
+    "marke": "mirell",
+    "antrieb": "autogas",
+    "alter_jahre": 12.37,
+    "km": 313392,
+    "zustand": {
+     "motor": 1,
+     "getriebe": 1,
+     "karosserie": 2,
+     "fahrwerk": 4,
+     "bremsen": 2,
+     "reifen": 5,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit",
+     "infotainment",
+     "winter",
+     "optik",
+     "sonderaufbau"
+    ],
+    "region": "walbek",
+    "unfall": "mittel",
+    "unfall_reparaturkosten_eur": 2765.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 649,
+    "hu_ueberfaellig": true,
+    "scheckheft": true,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 855,
+   "tag": {
+    "markttag": 5978,
+    "monat": 4,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 748650,
+   "inseratsniveau_cent": 786082,
+   "grundwert_cent": 1103330,
+   "maengelabzug_cent": 147487,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.2527957684041381,
+    "kilometer": 0.61127596824,
+    "optik": 0.95025,
+    "ausstattung": 1.020624,
+    "antrieb": 0.93,
+    "marke": 0.99,
+    "saison": 1.04,
+    "region": 0.9409,
+    "historie": 0.930036,
+    "nachfrage": 0.9994725130602741
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "basis",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": true
+    },
+    "max_einkaufspreis_eur": 551420,
+    "marktwert_nach_arbeit_eur": 927965,
+    "reparatur_eur": 128250,
+    "aufbereitung_eur": 8505,
+    "standkosten_eur": 90496,
+    "gewaehrleistungsruecklage_eur": 25153,
+    "nebenkosten_eur": 39742,
+    "zielrohertrag_eur": 24280
+   },
+   "standkosten": {
+    "markttage": 22,
+    "satz_cent": 1262,
+    "gesamt_cent": 27760
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 38353,
+    "risikofaktor": 1.7433
+   },
+   "hu_cent": 81338,
+   "steuer": {
+    "einkauf_eur": 5514.201414445955,
+    "verkauf_eur": 7786,
+    "umsatzsteuer_cent": 36272
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "cabrio_roadster",
+    "marke": "valtor",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 12.64,
+    "km": 302794,
+    "zustand": {
+     "motor": 4,
+     "getriebe": 2,
+     "karosserie": 1,
+     "fahrwerk": 4,
+     "bremsen": 3,
+     "reifen": 5,
+     "elektrik": 4,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis"
+    ],
+    "region": "oberdorne",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 901.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 3,
+    "vorbesitzer": 6,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 488,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 446,
+   "tag": {
+    "markttag": 3115,
+    "monat": 1,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 183596,
+   "inseratsniveau_cent": 192776,
+   "grundwert_cent": 893027,
+   "maengelabzug_cent": 550789,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.2643827940778825,
+    "kilometer": 0.6451071146799998,
+    "optik": 0.99,
+    "ausstattung": 1.0,
+    "antrieb": 1.1025,
+    "marke": 1.01,
+    "saison": 0.9500000000000001,
+    "region": 0.9506,
+    "historie": 0.83965916,
+    "nachfrage": 0.9837832353733844
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "standard",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": -478911,
+    "marktwert_nach_arbeit_eur": 734385,
+    "reparatur_eur": 787741,
+    "aufbereitung_eur": 56250,
+    "standkosten_eur": 102773,
+    "gewaehrleistungsruecklage_eur": 30087,
+    "nebenkosten_eur": 20381,
+    "zielrohertrag_eur": 22344
+   },
+   "standkosten": {
+    "markttage": 23,
+    "satz_cent": 968,
+    "gesamt_cent": 22271
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 55387,
+    "risikofaktor": 2.5176000000000003
+   },
+   "hu_cent": 276120,
+   "steuer": {
+    "einkauf_eur": 0,
+    "verkauf_eur": 1909,
+    "umsatzsteuer_cent": 30480
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "cabrio_roadster",
+    "marke": "torrek",
+    "antrieb": "plugin_hybrid",
+    "alter_jahre": 0.69,
+    "km": 295895,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "sicherheit",
+     "optik"
+    ],
+    "region": "walbek",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 2940.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 5,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 1148,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_schwach",
+    "wasserschaden": true,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "golden",
+   "spieltag": 1194,
+   "tag": {
+    "markttag": 8351,
+    "monat": 4,
+    "spieljahr": 4
+   },
+   "marktwert_cent": 1099837,
+   "inseratsniveau_cent": 1154829,
+   "grundwert_cent": 1961331,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.8324128000000001,
+    "kilometer": 0.45,
+    "optik": 1.0,
+    "ausstattung": 1.038344,
+    "antrieb": 0.741,
+    "marke": 1.06,
+    "saison": 1.0866025403784438,
+    "region": 0.9409,
+    "historie": 0.6789999999999999,
+    "nachfrage": 0.9904401423190702
+   },
+   "marktursachen": [
+    "zinsanstieg"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "premium",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 816424,
+    "marktwert_nach_arbeit_eur": 1143831,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 102500,
+    "standkosten_eur": 113140,
+    "gewaehrleistungsruecklage_eur": 17710,
+    "nebenkosten_eur": 15343,
+    "zielrohertrag_eur": 26438
+   },
+   "standkosten": {
+    "markttage": 24,
+    "satz_cent": 1638,
+    "gesamt_cent": 39319
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 21560,
+    "risikofaktor": 1.4
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 8164.241043487086,
+    "verkauf_eur": 11438,
+    "umsatzsteuer_cent": 52270
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "transporter",
+    "marke": "torrek",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 8.83,
+    "km": 130913,
+    "zustand": {
+     "motor": 5,
+     "getriebe": 2,
+     "karosserie": 3,
+     "fahrwerk": 3,
+     "bremsen": 1,
+     "reifen": 3,
+     "elektrik": 4,
+     "innenraum": 3,
+     "lack": 1
+    },
+    "ausstattung": [
+     "basis"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 2035.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 3,
+    "vorbesitzer": 5,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 161,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 658,
+   "tag": {
+    "markttag": 4599,
+    "monat": 9,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 827884,
+   "inseratsniveau_cent": 869279,
+   "grundwert_cent": 2097443,
+   "maengelabzug_cent": 1201437,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.5051167911828875,
+    "kilometer": 0.96927929,
+    "optik": 0.989,
+    "ausstattung": 1.0,
+    "antrieb": 1.1025,
+    "marke": 1.06,
+    "saison": 0.97,
+    "region": 0.9991,
+    "historie": 0.8564523432,
+    "nachfrage": 1.008546737779572
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "keine",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 603425,
+    "marktwert_nach_arbeit_eur": 2043172,
+    "reparatur_eur": 942008,
+    "aufbereitung_eur": 0,
+    "standkosten_eur": 167000,
+    "gewaehrleistungsruecklage_eur": 25275,
+    "nebenkosten_eur": 40157,
+    "zielrohertrag_eur": 35432
+   },
+   "standkosten": {
+    "markttage": 25,
+    "satz_cent": 1752,
+    "gesamt_cent": 43809
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 37943,
+    "risikofaktor": 1.7247000000000003
+   },
+   "hu_cent": 674840,
+   "steuer": {
+    "einkauf_eur": 6034.251934822123,
+    "verkauf_eur": 8610,
+    "umsatzsteuer_cent": 41125
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "obere_mittelklasse",
+    "marke": "valtor",
+    "antrieb": "plugin_hybrid",
+    "alter_jahre": 15.83,
+    "km": 187477,
+    "zustand": {
+     "motor": 3,
+     "getriebe": 3,
+     "karosserie": 1,
+     "fahrwerk": 5,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 4,
+     "innenraum": 1,
+     "lack": 1
+    },
+    "ausstattung": [
+     "sicherheit"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 2751.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 3,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 698,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 413,
+   "tag": {
+    "markttag": 2884,
+    "monat": 12,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 102787,
+   "inseratsniveau_cent": 107927,
+   "grundwert_cent": 531989,
+   "maengelabzug_cent": 308362,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.09074893211050823,
+    "kilometer": 0.9931909372000001,
+    "optik": 1.036,
+    "ausstattung": 1.00625,
+    "antrieb": 0.836,
+    "marke": 1.01,
+    "saison": 0.9875,
+    "region": 0.9991,
+    "historie": 0.912673,
+    "nachfrage": 0.9750849882004647
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "basis",
+     "werkstatt": "fremd_frei",
+     "reparieren": false,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": true
+    },
+    "max_einkaufspreis_eur": -130287,
+    "marktwert_nach_arbeit_eur": 99811,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 7560,
+    "standkosten_eur": 99672,
+    "gewaehrleistungsruecklage_eur": 60603,
+    "nebenkosten_eur": 19536,
+    "zielrohertrag_eur": 5989
+   },
+   "standkosten": {
+    "markttage": 26,
+    "satz_cent": 1241,
+    "gesamt_cent": 32254
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 66000,
+    "risikofaktor": 3.0
+   },
+   "hu_cent": 218680,
+   "steuer": {
+    "einkauf_eur": 0,
+    "verkauf_eur": 1069,
+    "umsatzsteuer_cent": 17068
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "sportwagen_coupe",
+    "marke": "valtor",
+    "antrieb": "autogas",
+    "alter_jahre": 7.73,
+    "km": 237859,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "optik",
+     "sonderaufbau"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 533.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 3,
+    "vorbesitzer": 5,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 1021,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 874,
+   "tag": {
+    "markttag": 6111,
+    "monat": 5,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 1420939,
+   "inseratsniveau_cent": 1491986,
+   "grundwert_cent": 1661799,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.34456374153939795,
+    "kilometer": 0.6754770275399999,
+    "optik": 1.0,
+    "ausstattung": 1.008043,
+    "antrieb": 0.93,
+    "marke": 1.01,
+    "saison": 1.069282032302755,
+    "region": 0.9506,
+    "historie": 0.912673,
+    "nachfrage": 0.9734384389842053
+   },
+   "marktursachen": [
+    "zinsanstieg",
+    "bestandsaufbau_im_handel",
+    "bestandsaufbau_im_handel"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "standard",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 1158415,
+    "marktwert_nach_arbeit_eur": 1420939,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 60750,
+    "standkosten_eur": 94799,
+    "gewaehrleistungsruecklage_eur": 20900,
+    "nebenkosten_eur": 14950,
+    "zielrohertrag_eur": 29209
+   },
+   "standkosten": {
+    "markttage": 27,
+    "satz_cent": 1505,
+    "gesamt_cent": 40628
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 20900,
+    "risikofaktor": 0.95
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 11584.15383690985,
+    "verkauf_eur": 14778,
+    "umsatzsteuer_cent": 50994
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kleinstwagen",
+    "marke": "mirell",
+    "antrieb": "mild_hybrid",
+    "alter_jahre": 21.17,
+    "km": 270638,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 3,
+     "fahrwerk": 5,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 2
+    },
+    "ausstattung": [
+     "winter"
+    ],
+    "region": "oberdorne",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 2940.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": true,
+    "historienluecken": 1,
+    "vorbesitzer": 5,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 524,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 277,
+   "tag": {
+    "markttag": 1932,
+    "monat": 7,
+    "spieljahr": 1
+   },
+   "marktwert_cent": 44425,
+   "inseratsniveau_cent": 46646,
+   "grundwert_cent": 243571,
+   "maengelabzug_cent": 133274,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.14723110054008362,
+    "kilometer": 0.965420164464,
+    "optik": 0.9775,
+    "ausstattung": 1.005,
+    "antrieb": 1.01,
+    "marke": 0.99,
+    "saison": 1.0,
+    "region": 0.9506,
+    "historie": 0.79152,
+    "nachfrage": 0.9870987904466666
+   },
+   "marktursachen": [
+    "zinsanstieg"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "premium",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": -293100,
+    "marktwert_nach_arbeit_eur": 189061,
+    "reparatur_eur": 189896,
+    "aufbereitung_eur": 65600,
+    "standkosten_eur": 80140,
+    "gewaehrleistungsruecklage_eur": 42577,
+    "nebenkosten_eur": 15620,
+    "zielrohertrag_eur": 11344
+   },
+   "standkosten": {
+    "markttage": 28,
+    "satz_cent": 917,
+    "gesamt_cent": 25663
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 57977,
+    "risikofaktor": 2.6353
+   },
+   "hu_cent": 119389,
+   "steuer": {
+    "einkauf_eur": 0,
+    "verkauf_eur": 462,
+    "umsatzsteuer_cent": 7376
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "cabrio_roadster",
+    "marke": "berghauer",
+    "antrieb": "diesel",
+    "alter_jahre": 15.0,
+    "km": 108344,
+    "zustand": {
+     "motor": 5,
+     "getriebe": 2,
+     "karosserie": 4,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 5,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 2
+    },
+    "ausstattung": [
+     "winter",
+     "sonderaufbau"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 1940.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 427,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_schwach",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "autohaus",
+   "spieltag": 488,
+   "tag": {
+    "markttag": 3409,
+    "monat": 3,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 382397,
+   "inseratsniveau_cent": 401517,
+   "grundwert_cent": 1297572,
+   "maengelabzug_cent": 924140,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.2295407190110868,
+    "kilometer": 1.0796228799999998,
+    "optik": 0.95325,
+    "ausstattung": 1.005,
+    "antrieb": 0.96,
+    "marke": 1.02,
+    "saison": 1.05,
+    "region": 1.07,
+    "historie": 0.97,
+    "nachfrage": 0.9849202273077976
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "keine",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 222453,
+    "marktwert_nach_arbeit_eur": 1327096,
+    "reparatur_eur": 718000,
+    "aufbereitung_eur": 0,
+    "standkosten_eur": 140692,
+    "gewaehrleistungsruecklage_eur": 21252,
+    "nebenkosten_eur": 20057,
+    "zielrohertrag_eur": 28271
+   },
+   "standkosten": {
+    "markttage": 29,
+    "satz_cent": 1342,
+    "gesamt_cent": 38926
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 32032,
+    "risikofaktor": 2.08
+   },
+   "hu_cent": 539750,
+   "steuer": {
+    "einkauf_eur": 2224.529308158595,
+    "verkauf_eur": 3977,
+    "umsatzsteuer_cent": 27981
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "berghauer",
+    "antrieb": "mild_hybrid",
+    "alter_jahre": 20.36,
+    "km": 176393,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit",
+     "optik",
+     "sonderaufbau"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 967.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 261,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "golden",
+   "spieltag": 707,
+   "tag": {
+    "markttag": 4942,
+    "monat": 11,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 602373,
+   "inseratsniveau_cent": 632491,
+   "grundwert_cent": 606194,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.2491826798745758,
+    "kilometer": 1.0647445788,
+    "optik": 1.0,
+    "ausstattung": 1.01,
+    "antrieb": 1.01,
+    "marke": 1.02,
+    "saison": 0.978349364905389,
+    "region": 0.9991,
+    "historie": 0.96,
+    "nachfrage": 1.017739829543472
+   },
+   "marktursachen": [
+    "spritpreis_hoch"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "basis",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": true
+    },
+    "max_einkaufspreis_eur": 399211,
+    "marktwert_nach_arbeit_eur": 602373,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 5355,
+    "standkosten_eur": 83228,
+    "gewaehrleistungsruecklage_eur": 28681,
+    "nebenkosten_eur": 32436,
+    "zielrohertrag_eur": 21024
+   },
+   "standkosten": {
+    "markttage": 30,
+    "satz_cent": 1411,
+    "gesamt_cent": 42320
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 32531,
+    "risikofaktor": 2.1124
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 3992.1141895712854,
+    "verkauf_eur": 6265,
+    "umsatzsteuer_cent": 36290
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "sportwagen_coupe",
+    "marke": "nuvolt",
+    "antrieb": "plugin_hybrid",
+    "alter_jahre": 3.93,
+    "km": 138201,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 5,
+     "fahrwerk": 3,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 1,
+     "innenraum": 1,
+     "lack": 1
+    },
+    "ausstattung": [
+     "sonderaufbau"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "mittel",
+    "unfall_reparaturkosten_eur": 571.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 2,
+    "vorbesitzer": 5,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 937,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_schwach",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "autohaus",
+   "spieltag": 335,
+   "tag": {
+    "markttag": 2338,
+    "monat": 9,
+    "spieljahr": 1
+   },
+   "marktwert_cent": 1044457,
+   "inseratsniveau_cent": 1096680,
+   "grundwert_cent": 3118308,
+   "maengelabzug_cent": 695212,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.5091822050760533,
+    "kilometer": 0.8577239299999999,
+    "optik": 1.006,
+    "ausstattung": 1.0,
+    "antrieb": 0.741,
+    "marke": 0.97,
+    "saison": 1.0,
+    "region": 0.9991,
+    "historie": 0.799765,
+    "nachfrage": 0.9655803415700013
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "standard",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": false,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 955185,
+    "marktwert_nach_arbeit_eur": 1278208,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 60750,
+    "standkosten_eur": 147946,
+    "gewaehrleistungsruecklage_eur": 20020,
+    "nebenkosten_eur": 14950,
+    "zielrohertrag_eur": 27782
+   },
+   "standkosten": {
+    "markttage": 31,
+    "satz_cent": 1950,
+    "gesamt_cent": 60456
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 20020,
+    "risikofaktor": 1.3000000000000003
+   },
+   "hu_cent": 462715,
+   "steuer": {
+    "einkauf_eur": 9551.84926158072,
+    "verkauf_eur": 10862,
+    "umsatzsteuer_cent": 20918
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "cabrio_roadster",
+    "marke": "vorlander",
+    "antrieb": "elektro",
+    "alter_jahre": 2.05,
+    "km": 208998,
+    "zustand": {
+     "motor": 1,
+     "getriebe": 2,
+     "karosserie": 3,
+     "fahrwerk": 1,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 3,
+     "innenraum": 1,
+     "lack": 5
+    },
+    "ausstattung": [
+     "basis",
+     "winter",
+     "optik",
+     "sonderaufbau"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 2959.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 5,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 305,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_schwach",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 701,
+   "tag": {
+    "markttag": 4900,
+    "monat": 11,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 1152667,
+   "inseratsniveau_cent": 1210301,
+   "grundwert_cent": 1902656,
+   "maengelabzug_cent": 125072,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.5757686405690283,
+    "kilometer": 0.6311210015599998,
+    "optik": 0.94325,
+    "ausstattung": 1.030695,
+    "antrieb": 0.78,
+    "marke": 1.0,
+    "saison": 0.9,
+    "region": 0.9506,
+    "historie": 1.02,
+    "nachfrage": 1.0148218364039416
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "premium",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 828157,
+    "marktwert_nach_arbeit_eur": 1362741,
+    "reparatur_eur": 108758,
+    "aufbereitung_eur": 102500,
+    "standkosten_eur": 138672,
+    "gewaehrleistungsruecklage_eur": 25300,
+    "nebenkosten_eur": 45373,
+    "zielrohertrag_eur": 28627
+   },
+   "standkosten": {
+    "markttage": 32,
+    "satz_cent": 1569,
+    "gesamt_cent": 50207
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 35200,
+    "risikofaktor": 1.6
+   },
+   "hu_cent": 27699,
+   "steuer": {
+    "einkauf_eur": 8281.568998649287,
+    "verkauf_eur": 11988,
+    "umsatzsteuer_cent": 59178
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "cabrio_roadster",
+    "marke": "vorlander",
+    "antrieb": "elektro",
+    "alter_jahre": 12.03,
+    "km": 230638,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "zugkraft"
+    ],
+    "region": "walbek",
+    "unfall": "schwer",
+    "unfall_reparaturkosten_eur": 1730.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 5,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 1247,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 1,
+   "tag": {
+    "markttag": 0,
+    "monat": 10,
+    "spieljahr": 1
+   },
+   "marktwert_cent": 622212,
+   "inseratsniveau_cent": 653323,
+   "grundwert_cent": 978223,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.2350624653487025,
+    "kilometer": 0.7947942903599999,
+    "optik": 1.0,
+    "ausstattung": 1.006955,
+    "antrieb": 0.98,
+    "marke": 1.0,
+    "saison": 0.9133974596215562,
+    "region": 0.9409,
+    "historie": 0.75,
+    "nachfrage": 1.0
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "keine",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 458153,
+    "marktwert_nach_arbeit_eur": 622212,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 0,
+    "standkosten_eur": 68963,
+    "gewaehrleistungsruecklage_eur": 33279,
+    "nebenkosten_eur": 14400,
+    "zielrohertrag_eur": 21222
+   },
+   "standkosten": {
+    "markttage": 33,
+    "satz_cent": 1231,
+    "gesamt_cent": 40639
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 33279,
+    "risikofaktor": 1.5126999999999997
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 4581.5345004139435,
+    "verkauf_eur": 6471,
+    "umsatzsteuer_cent": 30168
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "transporter",
+    "marke": "valtor",
+    "antrieb": "diesel",
+    "alter_jahre": 7.03,
+    "km": 151710,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 4,
+     "bremsen": 3,
+     "reifen": 3,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "komfort",
+     "sicherheit",
+     "infotainment"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "bagatelle",
+    "unfall_reparaturkosten_eur": 2287.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 3,
+    "vorbesitzer": 5,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 941,
+    "hu_ueberfaellig": true,
+    "scheckheft": false,
+    "batteriezustand": "belegt_schwach",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 462,
+   "tag": {
+    "markttag": 3227,
+    "monat": 2,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 1023142,
+   "inseratsniveau_cent": 1074299,
+   "grundwert_cent": 1483515,
+   "maengelabzug_cent": 148119,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.3926264904021923,
+    "kilometer": 0.8819881420000001,
+    "optik": 0.9955,
+    "ausstattung": 1.043365,
+    "antrieb": 0.8832,
+    "marke": 1.01,
+    "saison": 1.025980762113533,
+    "region": 0.9991,
+    "historie": 0.8579126199999999,
+    "nachfrage": 0.9689755505128483
+   },
+   "marktursachen": [
+    "bestandsaufbau_im_handel"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "basis",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": true
+    },
+    "max_einkaufspreis_eur": 778067,
+    "marktwert_nach_arbeit_eur": 1171261,
+    "reparatur_eur": 128799,
+    "aufbereitung_eur": 7560,
+    "standkosten_eur": 131683,
+    "gewaehrleistungsruecklage_eur": 20900,
+    "nebenkosten_eur": 14760,
+    "zielrohertrag_eur": 26713
+   },
+   "standkosten": {
+    "markttage": 34,
+    "satz_cent": 1835,
+    "gesamt_cent": 62405
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 36300,
+    "risikofaktor": 1.65
+   },
+   "hu_cent": 68979,
+   "steuer": {
+    "einkauf_eur": 7780.667346108365,
+    "verkauf_eur": 10641,
+    "umsatzsteuer_cent": 45669
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "cabrio_roadster",
+    "marke": "kaldra",
+    "antrieb": "diesel",
+    "alter_jahre": 16.85,
+    "km": 86955,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 4,
+     "fahrwerk": 4,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 2
+    },
+    "ausstattung": [
+     "sicherheit",
+     "winter",
+     "optik"
+    ],
+    "region": "seegrund",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 2302.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 6,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 158,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "autohaus",
+   "spieltag": 1249,
+   "tag": {
+    "markttag": 8736,
+    "monat": 6,
+    "spieljahr": 4
+   },
+   "marktwert_cent": 473145,
+   "inseratsniveau_cent": 496803,
+   "grundwert_cent": 889395,
+   "maengelabzug_cent": 315969,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.15166209265702552,
+    "kilometer": 1.12,
+    "optik": 0.96925,
+    "ausstattung": 1.015,
+    "antrieb": 0.96,
+    "marke": 0.94,
+    "saison": 1.0866025403784438,
+    "region": 1.07,
+    "historie": 0.8567039999999999,
+    "nachfrage": 1.0033656413643732
+   },
+   "marktursachen": [
+    "messe_in_lindhafen"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "standard",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 208146,
+    "marktwert_nach_arbeit_eur": 814150,
+    "reparatur_eur": 232656,
+    "aufbereitung_eur": 56250,
+    "standkosten_eur": 132281,
+    "gewaehrleistungsruecklage_eur": 26896,
+    "nebenkosten_eur": 38022,
+    "zielrohertrag_eur": 23141
+   },
+   "standkosten": {
+    "markttage": 35,
+    "satz_cent": 1376,
+    "gesamt_cent": 48161
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 39216,
+    "risikofaktor": 2.5465
+   },
+   "hu_cent": 99584,
+   "steuer": {
+    "einkauf_eur": 2081.46262423385,
+    "verkauf_eur": 4921,
+    "umsatzsteuer_cent": 45337
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "suv_gelaendewagen",
+    "marke": "nuvolt",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 5.05,
+    "km": 3969,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "zugkraft"
+    ],
+    "region": "oberdorne",
+    "unfall": "bagatelle",
+    "unfall_reparaturkosten_eur": 930.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 6,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 879,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_schwach",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 892,
+   "tag": {
+    "markttag": 6237,
+    "monat": 5,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 2412031,
+   "inseratsniveau_cent": 2532633,
+   "grundwert_cent": 3090345,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.553289489066568,
+    "kilometer": 1.066731,
+    "optik": 1.0,
+    "ausstattung": 1.05576,
+    "antrieb": 0.8190000000000001,
+    "marke": 0.97,
+    "saison": 0.9566987298107781,
+    "region": 1.0192,
+    "historie": 0.9894,
+    "nachfrage": 0.964602980961376
+   },
+   "marktursachen": [
+    "bestandsaufbau_im_handel"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "premium",
+     "werkstatt": "fremd_frei",
+     "reparieren": false,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 2128579,
+    "marktwert_nach_arbeit_eur": 2508513,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 94300,
+    "standkosten_eur": 133798,
+    "gewaehrleistungsruecklage_eur": 35746,
+    "nebenkosten_eur": 15343,
+    "zielrohertrag_eur": 40085
+   },
+   "standkosten": {
+    "markttage": 36,
+    "satz_cent": 1927,
+    "gesamt_cent": 69356
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 43417,
+    "risikofaktor": 1.2
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 21285.790292888796,
+    "verkauf_eur": 25085,
+    "umsatzsteuer_cent": 60660
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "nirako",
+    "antrieb": "mild_hybrid",
+    "alter_jahre": 0.88,
+    "km": 144337,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 3,
+     "karosserie": 3,
+     "fahrwerk": 4,
+     "bremsen": 1,
+     "reifen": 3,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 5
+    },
+    "ausstattung": [
+     "infotainment",
+     "optik"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 816.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 123,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 633,
+   "tag": {
+    "markttag": 4424,
+    "monat": 8,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 1780575,
+   "inseratsniveau_cent": 1869603,
+   "grundwert_cent": 2202955,
+   "maengelabzug_cent": 242150,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.81786112,
+    "kilometer": 0.78593501,
+    "optik": 0.92475,
+    "ausstattung": 1.033152,
+    "antrieb": 1.01,
+    "marke": 1.04,
+    "saison": 0.9875,
+    "region": 0.9506,
+    "historie": 0.97,
+    "nachfrage": 1.0048035196296556
+   },
+   "marktursachen": [
+    "pendlerwelle",
+    "bestandsaufbau_im_handel"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "keine",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 1541903,
+    "marktwert_nach_arbeit_eur": 2037489,
+    "reparatur_eur": 173485,
+    "aufbereitung_eur": 0,
+    "standkosten_eur": 132779,
+    "gewaehrleistungsruecklage_eur": 35147,
+    "nebenkosten_eur": 39673,
+    "zielrohertrag_eur": 35375
+   },
+   "standkosten": {
+    "markttage": 37,
+    "satz_cent": 1933,
+    "gesamt_cent": 71535
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 45405,
+    "risikofaktor": 1.7000000000000002
+   },
+   "hu_cent": 52608,
+   "steuer": {
+    "einkauf_eur": 15419.02953463087,
+    "verkauf_eur": 18518,
+    "umsatzsteuer_cent": 49479
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "mittelklasse",
+    "marke": "mirell",
+    "antrieb": "mild_hybrid",
+    "alter_jahre": 8.87,
+    "km": 234952,
+    "zustand": {
+     "motor": 1,
+     "getriebe": 5,
+     "karosserie": 2,
+     "fahrwerk": 3,
+     "bremsen": 2,
+     "reifen": 1,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 3
+    },
+    "ausstattung": [
+     "komfort",
+     "optik",
+     "sonderaufbau"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 146.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 3,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 113,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 446,
+   "tag": {
+    "markttag": 3115,
+    "monat": 1,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 301973,
+   "inseratsniveau_cent": 317071,
+   "grundwert_cent": 1014677,
+   "maengelabzug_cent": 627210,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.3150309427181873,
+    "kilometer": 0.7048492768799999,
+    "optik": 0.986,
+    "ausstattung": 1.021051,
+    "antrieb": 1.01,
+    "marke": 0.99,
+    "saison": 1.0,
+    "region": 0.9506,
+    "historie": 0.96,
+    "nachfrage": 0.9968354336153266
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "basis",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": true
+    },
+    "max_einkaufspreis_eur": 61807,
+    "marktwert_nach_arbeit_eur": 946145,
+    "reparatur_eur": 545400,
+    "aufbereitung_eur": 6930,
+    "standkosten_eur": 105941,
+    "gewaehrleistungsruecklage_eur": 22623,
+    "nebenkosten_eur": 37787,
+    "zielrohertrag_eur": 24461
+   },
+   "standkosten": {
+    "markttage": 38,
+    "satz_cent": 1039,
+    "gesamt_cent": 39494
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 38023,
+    "risikofaktor": 1.7283
+   },
+   "hu_cent": 450659,
+   "steuer": {
+    "einkauf_eur": 618.0727670230171,
+    "verkauf_eur": 3141,
+    "umsatzsteuer_cent": 40282
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kleinstwagen",
+    "marke": "nuvolt",
+    "antrieb": "plugin_hybrid",
+    "alter_jahre": 18.44,
+    "km": 44147,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 397.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 1360,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 274,
+   "tag": {
+    "markttag": 1911,
+    "monat": 7,
+    "spieljahr": 1
+   },
+   "marktwert_cent": 223570,
+   "inseratsniveau_cent": 234748,
+   "grundwert_cent": 234562,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.12221650945885454,
+    "kilometer": 1.12,
+    "optik": 1.0,
+    "ausstattung": 1.0075,
+    "antrieb": 0.9974999999999999,
+    "marke": 0.97,
+    "saison": 1.0,
+    "region": 0.9991,
+    "historie": 1.0,
+    "nachfrage": 0.9786274048018391
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "standard",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": -48673,
+    "marktwert_nach_arbeit_eur": 223570,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 36000,
+    "standkosten_eur": 93440,
+    "gewaehrleistungsruecklage_eur": 45971,
+    "nebenkosten_eur": 39950,
+    "zielrohertrag_eur": 13414
+   },
+   "standkosten": {
+    "markttage": 39,
+    "satz_cent": 1483,
+    "gesamt_cent": 57844
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 45971,
+    "risikofaktor": 2.0896
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 0,
+    "verkauf_eur": 2325,
+    "umsatzsteuer_cent": 37122
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kleinstwagen",
+    "marke": "kaldra",
+    "antrieb": "elektro",
+    "alter_jahre": 20.34,
+    "km": 82466,
+    "zustand": {
+     "motor": 1,
+     "getriebe": 3,
+     "karosserie": 1,
+     "fahrwerk": 5,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 5,
+     "innenraum": 2,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit",
+     "winter"
+    ],
+    "region": "walbek",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 2881.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 136,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 1205,
+   "tag": {
+    "markttag": 8428,
+    "monat": 5,
+    "spieljahr": 4
+   },
+   "marktwert_cent": 62147,
+   "inseratsniveau_cent": 65254,
+   "grundwert_cent": 253915,
+   "maengelabzug_cent": 186441,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.1323001503534281,
+    "kilometer": 1.12,
+    "optik": 0.988,
+    "ausstattung": 1.01125,
+    "antrieb": 1.05,
+    "marke": 0.94,
+    "saison": 1.021650635094611,
+    "region": 0.9409,
+    "historie": 1.02,
+    "nachfrage": 1.0125441125460268
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "premium",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": -417731,
+    "marktwert_nach_arbeit_eur": 261672,
+    "reparatur_eur": 313335,
+    "aufbereitung_eur": 65600,
+    "standkosten_eur": 94521,
+    "gewaehrleistungsruecklage_eur": 40933,
+    "nebenkosten_eur": 40837,
+    "zielrohertrag_eur": 15700
+   },
+   "standkosten": {
+    "markttage": 40,
+    "satz_cent": 1023,
+    "gesamt_cent": 40925
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 64033,
+    "risikofaktor": 2.9106
+   },
+   "hu_cent": 128559,
+   "steuer": {
+    "einkauf_eur": 0,
+    "verkauf_eur": 646,
+    "umsatzsteuer_cent": 10314
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "mittelklasse",
+    "marke": "torrek",
+    "antrieb": "elektro",
+    "alter_jahre": 16.31,
+    "km": 82551,
+    "zustand": {
+     "motor": 3,
+     "getriebe": 1,
+     "karosserie": 2,
+     "fahrwerk": 3,
+     "bremsen": 4,
+     "reifen": 3,
+     "elektrik": 3,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "zugkraft",
+     "winter",
+     "optik"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "bagatelle",
+    "unfall_reparaturkosten_eur": 3985.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 3,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 989,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 918,
+   "tag": {
+    "markttag": 6419,
+    "monat": 6,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 794795,
+   "inseratsniveau_cent": 834535,
+   "grundwert_cent": 1246445,
+   "maengelabzug_cent": 369816,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.24354371687464071,
+    "kilometer": 1.12,
+    "optik": 0.9955,
+    "ausstattung": 1.015,
+    "antrieb": 0.98,
+    "marke": 1.06,
+    "saison": 1.0125,
+    "region": 0.9991,
+    "historie": 0.912673,
+    "nachfrage": 0.9641603266170307
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "keine",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": false,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 533400,
+    "marktwert_nach_arbeit_eur": 794795,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 0,
+    "standkosten_eur": 125758,
+    "gewaehrleistungsruecklage_eur": 51654,
+    "nebenkosten_eur": 19300,
+    "zielrohertrag_eur": 22948
+   },
+   "standkosten": {
+    "markttage": 41,
+    "satz_cent": 1696,
+    "gesamt_cent": 69523
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 51654,
+    "risikofaktor": 2.3479
+   },
+   "hu_cent": 94092,
+   "steuer": {
+    "einkauf_eur": 5333.996369482903,
+    "verkauf_eur": 8266,
+    "umsatzsteuer_cent": 46814
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "transporter",
+    "marke": "mirell",
+    "antrieb": "mild_hybrid",
+    "alter_jahre": 6.23,
+    "km": 35588,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 2500.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 6,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 1381,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "golden",
+   "spieltag": 1190,
+   "tag": {
+    "markttag": 8323,
+    "monat": 4,
+    "spieljahr": 4
+   },
+   "marktwert_cent": 2115334,
+   "inseratsniveau_cent": 2221100,
+   "grundwert_cent": 2072936,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.4601216035630271,
+    "kilometer": 1.051632,
+    "optik": 1.0,
+    "ausstattung": 1.0,
+    "antrieb": 1.01,
+    "marke": 0.99,
+    "saison": 1.025980762113533,
+    "region": 0.9991,
+    "historie": 1.0,
+    "nachfrage": 0.9956076655673247
+   },
+   "marktursachen": [
+    "zinsanstieg"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "basis",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": true
+    },
+    "max_einkaufspreis_eur": 1878614,
+    "marktwert_nach_arbeit_eur": 2115334,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 7560,
+    "standkosten_eur": 123916,
+    "gewaehrleistungsruecklage_eur": 16658,
+    "nebenkosten_eur": 14636,
+    "zielrohertrag_eur": 36153
+   },
+   "standkosten": {
+    "markttage": 42,
+    "satz_cent": 2100,
+    "gesamt_cent": 88212
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 22211,
+    "risikofaktor": 1.0
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 18786.144850839257,
+    "verkauf_eur": 21999,
+    "umsatzsteuer_cent": 51298
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "transporter",
+    "marke": "vorlander",
+    "antrieb": "elektro",
+    "alter_jahre": 13.41,
+    "km": 195895,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 1,
+     "fahrwerk": 2,
+     "bremsen": 3,
+     "reifen": 3,
+     "elektrik": 2,
+     "innenraum": 4,
+     "lack": 1
+    },
+    "ausstattung": [
+     "winter",
+     "optik"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "schwer",
+    "unfall_reparaturkosten_eur": 748.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 2,
+    "vorbesitzer": 6,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 25,
+    "hu_ueberfaellig": true,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "autohaus",
+   "spieltag": 563,
+   "tag": {
+    "markttag": 3934,
+    "monat": 6,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 719686,
+   "inseratsniveau_cent": 755670,
+   "grundwert_cent": 1142839,
+   "maengelabzug_cent": 17899,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.28354975027314455,
+    "kilometer": 0.940819845,
+    "optik": 0.9825,
+    "ausstattung": 1.00875,
+    "antrieb": 0.98,
+    "marke": 1.0,
+    "saison": 1.0,
+    "region": 0.9991,
+    "historie": 0.6633344999999999,
+    "nachfrage": 1.0026359939502025
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "standard",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 439173,
+    "marktwert_nach_arbeit_eur": 738899,
+    "reparatur_eur": 13045,
+    "aufbereitung_eur": 54000,
+    "standkosten_eur": 122261,
+    "gewaehrleistungsruecklage_eur": 25208,
+    "nebenkosten_eur": 14969,
+    "zielrohertrag_eur": 22389
+   },
+   "standkosten": {
+    "markttage": 43,
+    "satz_cent": 1652,
+    "gesamt_cent": 71022
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 26748,
+    "risikofaktor": 1.7368999999999999
+   },
+   "hu_cent": 22300,
+   "steuer": {
+    "einkauf_eur": 4391.725826545586,
+    "verkauf_eur": 7485,
+    "umsatzsteuer_cent": 49388
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "mittelklasse",
+    "marke": "vorlander",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 11.06,
+    "km": 129503,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 3,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 3,
+     "innenraum": 1,
+     "lack": 3
+    },
+    "ausstattung": [
+     "sicherheit",
+     "zugkraft",
+     "sonderaufbau"
+    ],
+    "region": "walbek",
+    "unfall": "mittel",
+    "unfall_reparaturkosten_eur": 2940.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 3,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 980,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 652,
+   "tag": {
+    "markttag": 4557,
+    "monat": 9,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 932466,
+   "inseratsniveau_cent": 979089,
+   "grundwert_cent": 1551135,
+   "maengelabzug_cent": 92132,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.3378149328175146,
+    "kilometer": 1.0048302599999999,
+    "optik": 0.996,
+    "ausstattung": 1.01682,
+    "antrieb": 0.924,
+    "marke": 1.0,
+    "saison": 0.978349364905389,
+    "region": 0.9409,
+    "historie": 0.7757720499999999,
+    "nachfrage": 0.9884551669945663
+   },
+   "marktursachen": [
+    "bestandsaufbau_im_handel"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "premium",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 623139,
+    "marktwert_nach_arbeit_eur": 1069862,
+    "reparatur_eur": 80115,
+    "aufbereitung_eur": 90200,
+    "standkosten_eur": 127683,
+    "gewaehrleistungsruecklage_eur": 31359,
+    "nebenkosten_eur": 20342,
+    "zielrohertrag_eur": 25699
+   },
+   "standkosten": {
+    "markttage": 44,
+    "satz_cent": 1430,
+    "gesamt_cent": 62927
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 43459,
+    "risikofaktor": 1.9754000000000005
+   },
+   "hu_cent": 22958,
+   "steuer": {
+    "einkauf_eur": 6231.385254458912,
+    "verkauf_eur": 9698,
+    "umsatzsteuer_cent": 55349
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "torrek",
+    "antrieb": "benzin",
+    "alter_jahre": 18.63,
+    "km": 139306,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "komfort",
+     "zugkraft"
+    ],
+    "region": "walbek",
+    "unfall": "bagatelle",
+    "unfall_reparaturkosten_eur": 2976.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 2,
+    "vorbesitzer": 5,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 230,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 871,
+   "tag": {
+    "markttag": 6090,
+    "monat": 5,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 704562,
+   "inseratsniveau_cent": 739790,
+   "grundwert_cent": 712266,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.28402076147265315,
+    "kilometer": 1.0976000000000001,
+    "optik": 1.0,
+    "ausstattung": 1.01375,
+    "antrieb": 1.0,
+    "marke": 1.06,
+    "saison": 1.021650635094611,
+    "region": 1.0088,
+    "historie": 0.903264,
+    "nachfrage": 0.988821102538755
+   },
+   "marktursachen": [
+    "zinsanstieg",
+    "bestandsaufbau_im_handel"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "keine",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 477283,
+    "marktwert_nach_arbeit_eur": 704562,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 0,
+    "standkosten_eur": 69798,
+    "gewaehrleistungsruecklage_eur": 41947,
+    "nebenkosten_eur": 57200,
+    "zielrohertrag_eur": 22046
+   },
+   "standkosten": {
+    "markttage": 45,
+    "satz_cent": 1246,
+    "gesamt_cent": 56087
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 41947,
+    "risikofaktor": 1.9066999999999998
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 4772.827673772973,
+    "verkauf_eur": 7327,
+    "umsatzsteuer_cent": 40781
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "sportwagen_coupe",
+    "marke": "berghauer",
+    "antrieb": "diesel",
+    "alter_jahre": 20.84,
+    "km": 145081,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 3,
+     "fahrwerk": 5,
+     "bremsen": 5,
+     "reifen": 3,
+     "elektrik": 5,
+     "innenraum": 3,
+     "lack": 2
+    },
+    "ausstattung": [
+     "zugkraft"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 784.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 2,
+    "vorbesitzer": 6,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 1137,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 803,
+   "tag": {
+    "markttag": 5614,
+    "monat": 2,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 482760,
+   "inseratsniveau_cent": 506898,
+   "grundwert_cent": 1776593,
+   "maengelabzug_cent": 783869,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.22669686850141632,
+    "kilometer": 1.0976000000000001,
+    "optik": 0.973,
+    "ausstattung": 1.00625,
+    "antrieb": 0.8832,
+    "marke": 1.02,
+    "saison": 0.96,
+    "region": 0.9991,
+    "historie": 0.865628,
+    "nachfrage": 0.973580938997701
+   },
+   "marktursachen": [
+    "konjunkturdelle",
+    "zinsanstieg"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "basis",
+     "werkstatt": "fremd_frei",
+     "reparieren": false,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": true
+    },
+    "max_einkaufspreis_eur": 243389,
+    "marktwert_nach_arbeit_eur": 503263,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 8505,
+    "standkosten_eur": 109209,
+    "gewaehrleistungsruecklage_eur": 66000,
+    "nebenkosten_eur": 14636,
+    "zielrohertrag_eur": 20033
+   },
+   "standkosten": {
+    "markttage": 46,
+    "satz_cent": 1569,
+    "gesamt_cent": 72166
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 66000,
+    "risikofaktor": 3.0
+   },
+   "hu_cent": 262303,
+   "steuer": {
+    "einkauf_eur": 2433.885540658876,
+    "verkauf_eur": 5021,
+    "umsatzsteuer_cent": 41307
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "suv_gelaendewagen",
+    "marke": "nirako",
+    "antrieb": "mild_hybrid",
+    "alter_jahre": 11.84,
+    "km": 71597,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 5,
+     "karosserie": 4,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 3,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit"
+    ],
+    "region": "walbek",
+    "unfall": "schwer",
+    "unfall_reparaturkosten_eur": 293.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": true,
+    "historienluecken": 0,
+    "vorbesitzer": 5,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 973,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "autohaus",
+   "spieltag": 817,
+   "tag": {
+    "markttag": 5712,
+    "monat": 3,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 382776,
+   "inseratsniveau_cent": 401915,
+   "grundwert_cent": 2160586,
+   "maengelabzug_cent": 848464,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.3771289591807881,
+    "kilometer": 1.094163,
+    "optik": 0.985,
+    "ausstattung": 1.015928,
+    "antrieb": 1.01,
+    "marke": 1.04,
+    "saison": 1.0,
+    "region": 0.9409,
+    "historie": 0.6000000000000001,
+    "nachfrage": 0.9603347541121429
+   },
+   "marktursachen": [
+    "spritpreis_hoch"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "standard",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 156057,
+    "marktwert_nach_arbeit_eur": 1249990,
+    "reparatur_eur": 642155,
+    "aufbereitung_eur": 51750,
+    "standkosten_eur": 135440,
+    "gewaehrleistungsruecklage_eur": 16872,
+    "nebenkosten_eur": 45554,
+    "zielrohertrag_eur": 27500
+   },
+   "standkosten": {
+    "markttage": 47,
+    "satz_cent": 1163,
+    "gesamt_cent": 54657
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 29192,
+    "risikofaktor": 1.8956
+   },
+   "hu_cent": 426719,
+   "steuer": {
+    "einkauf_eur": 1560.570990840426,
+    "verkauf_eur": 3981,
+    "umsatzsteuer_cent": 38646
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "oberklasse",
+    "marke": "torrek",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 16.92,
+    "km": 45411,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "infotainment",
+     "zugkraft"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 3144.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 435,
+    "hu_ueberfaellig": true,
+    "scheckheft": true,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 143,
+   "tag": {
+    "markttag": 994,
+    "monat": 3,
+    "spieljahr": 1
+   },
+   "marktwert_cent": 2607133,
+   "inseratsniveau_cent": 2737489,
+   "grundwert_cent": 2540363,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.207177646855415,
+    "kilometer": 1.12,
+    "optik": 1.0,
+    "ausstattung": 1.01125,
+    "antrieb": 0.924,
+    "marke": 1.06,
+    "saison": 1.021650635094611,
+    "region": 1.07,
+    "historie": 0.9588,
+    "nachfrage": 0.9885914053352515
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "premium",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 2202332,
+    "marktwert_nach_arbeit_eur": 2711418,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 118900,
+    "standkosten_eur": 172024,
+    "gewaehrleistungsruecklage_eur": 79423,
+    "nebenkosten_eur": 15343,
+    "zielrohertrag_eur": 42114
+   },
+   "standkosten": {
+    "markttage": 48,
+    "satz_cent": 2486,
+    "gesamt_cent": 119343
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 86145,
+    "risikofaktor": 2.2028
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 22023.318686320956,
+    "verkauf_eur": 27114,
+    "umsatzsteuer_cent": 81280
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kleinstwagen",
+    "marke": "nirako",
+    "antrieb": "autogas",
+    "alter_jahre": 3.7,
+    "km": 141849,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 4,
+     "karosserie": 1,
+     "fahrwerk": 2,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 3,
+     "innenraum": 3,
+     "lack": 4
+    },
+    "ausstattung": [
+     "komfort",
+     "sicherheit",
+     "infotainment",
+     "optik"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 2216.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 1347,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "autohaus",
+   "spieltag": 467,
+   "tag": {
+    "markttag": 3262,
+    "monat": 2,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 503637,
+   "inseratsniveau_cent": 528819,
+   "grundwert_cent": 798921,
+   "maengelabzug_cent": 238956,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.5500334329208739,
+    "kilometer": 0.84762797,
+    "optik": 0.95025,
+    "ausstattung": 1.07002,
+    "antrieb": 0.93,
+    "marke": 1.04,
+    "saison": 1.0125,
+    "region": 0.9991,
+    "historie": 0.9384,
+    "nachfrage": 0.995654509108859
+   },
+   "marktursachen": [
+    "konjunkturdelle",
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "keine",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 289955,
+    "marktwert_nach_arbeit_eur": 742592,
+    "reparatur_eur": 174788,
+    "aufbereitung_eur": 0,
+    "standkosten_eur": 125753,
+    "gewaehrleistungsruecklage_eur": 17710,
+    "nebenkosten_eur": 39692,
+    "zielrohertrag_eur": 22426
+   },
+   "standkosten": {
+    "markttage": 49,
+    "satz_cent": 1692,
+    "gesamt_cent": 82922
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 26180,
+    "risikofaktor": 1.7000000000000002
+   },
+   "hu_cent": 94813,
+   "steuer": {
+    "einkauf_eur": 2899.547984523734,
+    "verkauf_eur": 5238,
+    "umsatzsteuer_cent": 37337
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "mirell",
+    "antrieb": "diesel",
+    "alter_jahre": 18.38,
+    "km": 306493,
+    "zustand": {
+     "motor": 5,
+     "getriebe": 2,
+     "karosserie": 1,
+     "fahrwerk": 5,
+     "bremsen": 5,
+     "reifen": 3,
+     "elektrik": 1,
+     "innenraum": 3,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "sicherheit",
+     "infotainment",
+     "optik"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 1364.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 5,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 63,
+    "hu_ueberfaellig": true,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "golden",
+   "spieltag": 766,
+   "tag": {
+    "markttag": 5355,
+    "monat": 1,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 99797,
+   "inseratsniveau_cent": 104787,
+   "grundwert_cent": 438876,
+   "maengelabzug_cent": 299390,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.15512838349689428,
+    "kilometer": 0.82548891446,
+    "optik": 0.98575,
+    "ausstattung": 1.0225,
+    "antrieb": 0.96,
+    "marke": 0.99,
+    "saison": 1.0,
+    "region": 0.9991,
+    "historie": 0.96,
+    "nachfrage": 0.9899605961989028
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "basis",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": true
+    },
+    "max_einkaufspreis_eur": -780055,
+    "marktwert_nach_arbeit_eur": 405565,
+    "reparatur_eur": 776250,
+    "aufbereitung_eur": 6300,
+    "standkosten_eur": 124486,
+    "gewaehrleistungsruecklage_eur": 32097,
+    "nebenkosten_eur": 38131,
+    "zielrohertrag_eur": 19056
+   },
+   "standkosten": {
+    "markttage": 50,
+    "satz_cent": 1237,
+    "gesamt_cent": 61856
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 46200,
+    "risikofaktor": 3.0
+   },
+   "hu_cent": 478190,
+   "steuer": {
+    "einkauf_eur": 0,
+    "verkauf_eur": 1038,
+    "umsatzsteuer_cent": 16573
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "transporter",
+    "marke": "torrek",
+    "antrieb": "elektro",
+    "alter_jahre": 13.33,
+    "km": 157699,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "komfort",
+     "infotainment",
+     "winter"
+    ],
+    "region": "walbek",
+    "unfall": "mittel",
+    "unfall_reparaturkosten_eur": 13.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 3,
+    "vorbesitzer": 1,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 1131,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 710,
+   "tag": {
+    "markttag": 4963,
+    "monat": 11,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 1296982,
+   "inseratsniveau_cent": 1361831,
+   "grundwert_cent": 1414385,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.3341058078834669,
+    "kilometer": 0.9881757283999999,
+    "optik": 1.0,
+    "ausstattung": 1.0175,
+    "antrieb": 0.98,
+    "marke": 1.06,
+    "saison": 0.985,
+    "region": 1.0088,
+    "historie": 0.87616608,
+    "nachfrage": 0.9964881341986481
+   },
+   "marktursachen": [
+    "bestandsaufbau_im_handel"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "standard",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": false,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 1019299,
+    "marktwert_nach_arbeit_eur": 1296982,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 54000,
+    "standkosten_eur": 91574,
+    "gewaehrleistungsruecklage_eur": 27053,
+    "nebenkosten_eur": 32750,
+    "zielrohertrag_eur": 27970
+   },
+   "standkosten": {
+    "markttage": 51,
+    "satz_cent": 1454,
+    "gesamt_cent": 74131
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 27053,
+    "risikofaktor": 1.2297
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 10192.98508541111,
+    "verkauf_eur": 13489,
+    "umsatzsteuer_cent": 52625
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kleinstwagen",
+    "marke": "valtor",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 8.23,
+    "km": 286500,
+    "zustand": {
+     "motor": 4,
+     "getriebe": 2,
+     "karosserie": 3,
+     "fahrwerk": 3,
+     "bremsen": 5,
+     "reifen": 4,
+     "elektrik": 5,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "winter"
+    ],
+    "region": "oberdorne",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 3420.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 604,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_schwach",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 857,
+   "tag": {
+    "markttag": 5992,
+    "monat": 4,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 74842,
+   "inseratsniveau_cent": 78584,
+   "grundwert_cent": 359720,
+   "maengelabzug_cent": 224525,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.3676960691073844,
+    "kilometer": 0.5709082433599998,
+    "optik": 0.98325,
+    "ausstattung": 1.010124,
+    "antrieb": 0.8190000000000001,
+    "marke": 1.01,
+    "saison": 1.025,
+    "region": 0.9506,
+    "historie": 1.02,
+    "nachfrage": 1.01923108696284
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "premium",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": -778802,
+    "marktwert_nach_arbeit_eur": 315427,
+    "reparatur_eur": 706020,
+    "aufbereitung_eur": 65600,
+    "standkosten_eur": 92323,
+    "gewaehrleistungsruecklage_eur": 21355,
+    "nebenkosten_eur": 16068,
+    "zielrohertrag_eur": 18154
+   },
+   "standkosten": {
+    "markttage": 52,
+    "satz_cent": 935,
+    "gesamt_cent": 48595
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 54355,
+    "risikofaktor": 2.4707000000000003
+   },
+   "hu_cent": 273560,
+   "steuer": {
+    "einkauf_eur": 0,
+    "verkauf_eur": 778,
+    "umsatzsteuer_cent": 12422
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "transporter",
+    "marke": "berghauer",
+    "antrieb": "plugin_hybrid",
+    "alter_jahre": 13.22,
+    "km": 155728,
+    "zustand": {
+     "motor": 3,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 1,
+     "bremsen": 2,
+     "reifen": 3,
+     "elektrik": 5,
+     "innenraum": 4,
+     "lack": 5
+    },
+    "ausstattung": [
+     "basis"
+    ],
+    "region": "walbek",
+    "unfall": "schwer",
+    "unfall_reparaturkosten_eur": 1601.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 1190,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 1172,
+   "tag": {
+    "markttag": 8197,
+    "monat": 3,
+    "spieljahr": 4
+   },
+   "marktwert_cent": 428256,
+   "inseratsniveau_cent": 449669,
+   "grundwert_cent": 1144694,
+   "maengelabzug_cent": 357351,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.2702862617593591,
+    "kilometer": 0.9885896607999999,
+    "optik": 0.8965,
+    "ausstattung": 1.0,
+    "antrieb": 0.9974999999999999,
+    "marke": 1.02,
+    "saison": 1.03,
+    "region": 1.0088,
+    "historie": 0.7275,
+    "nachfrage": 0.9953528377691342
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "keine",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 258661,
+    "marktwert_nach_arbeit_eur": 785607,
+    "reparatur_eur": 267060,
+    "aufbereitung_eur": 0,
+    "standkosten_eur": 97638,
+    "gewaehrleistungsruecklage_eur": 35636,
+    "nebenkosten_eur": 19622,
+    "zielrohertrag_eur": 22856
+   },
+   "standkosten": {
+    "markttage": 53,
+    "satz_cent": 1150,
+    "gesamt_cent": 60937
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 45536,
+    "risikofaktor": 2.0698000000000003
+   },
+   "hu_cent": 185523,
+   "steuer": {
+    "einkauf_eur": 2586.611179601895,
+    "verkauf_eur": 4454,
+    "umsatzsteuer_cent": 29815
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "cabrio_roadster",
+    "marke": "nirako",
+    "antrieb": "mild_hybrid",
+    "alter_jahre": 21.72,
+    "km": 209366,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "infotainment",
+     "optik"
+    ],
+    "region": "seegrund",
+    "unfall": "bagatelle",
+    "unfall_reparaturkosten_eur": 2869.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 946,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_schwach",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 42,
+   "tag": {
+    "markttag": 287,
+    "monat": 11,
+    "spieljahr": 1
+   },
+   "marktwert_cent": 1105860,
+   "inseratsniveau_cent": 1161153,
+   "grundwert_cent": 1091686,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.20235751103078078,
+    "kilometer": 1.0303360590880002,
+    "optik": 1.0,
+    "ausstattung": 1.00875,
+    "antrieb": 1.01,
+    "marke": 1.04,
+    "saison": 0.9,
+    "region": 1.07,
+    "historie": 1.02,
+    "nachfrage": 0.9732793490069602
+   },
+   "marktursachen": [
+    "bestandsaufbau_im_handel",
+    "bestandsaufbau_im_handel",
+    "bestandsaufbau_im_handel"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "basis",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": true
+    },
+    "max_einkaufspreis_eur": 872491,
+    "marktwert_nach_arbeit_eur": 1105860,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 7875,
+    "standkosten_eur": 95073,
+    "gewaehrleistungsruecklage_eur": 52466,
+    "nebenkosten_eur": 14636,
+    "zielrohertrag_eur": 26059
+   },
+   "standkosten": {
+    "markttage": 54,
+    "satz_cent": 1611,
+    "gesamt_cent": 87016
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 57966,
+    "risikofaktor": 2.6348
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 8724.91484429931,
+    "verkauf_eur": 11501,
+    "umsatzsteuer_cent": 44324
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "berghauer",
+    "antrieb": "autogas",
+    "alter_jahre": 19.84,
+    "km": 116070,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 5,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 4
+    },
+    "ausstattung": [
+     "komfort",
+     "sicherheit",
+     "infotainment",
+     "zugkraft",
+     "optik"
+    ],
+    "region": "oberdorne",
+    "unfall": "mittel",
+    "unfall_reparaturkosten_eur": 2179.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 134,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 60,
+   "tag": {
+    "markttag": 413,
+    "monat": 12,
+    "spieljahr": 1
+   },
+   "marktwert_cent": 257677,
+   "inseratsniveau_cent": 270561,
+   "grundwert_cent": 534730,
+   "maengelabzug_cent": 148209,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.21322694673143694,
+    "kilometer": 1.0976000000000001,
+    "optik": 0.94425,
+    "ausstattung": 1.02875,
+    "antrieb": 0.93,
+    "marke": 1.02,
+    "saison": 0.9875,
+    "region": 1.0192,
+    "historie": 0.8245,
+    "nachfrage": 0.9926658661401645
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "standard",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 69404,
+    "marktwert_nach_arbeit_eur": 422113,
+    "reparatur_eur": 105178,
+    "aufbereitung_eur": 38250,
+    "standkosten_eur": 78643,
+    "gewaehrleistungsruecklage_eur": 39943,
+    "nebenkosten_eur": 15159,
+    "zielrohertrag_eur": 19221
+   },
+   "standkosten": {
+    "markttage": 55,
+    "satz_cent": 990,
+    "gesamt_cent": 54456
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 49843,
+    "risikofaktor": 2.2656
+   },
+   "hu_cent": 107462,
+   "steuer": {
+    "einkauf_eur": 694.0432634921881,
+    "verkauf_eur": 2680,
+    "umsatzsteuer_cent": 31709
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "valtor",
+    "antrieb": "plugin_hybrid",
+    "alter_jahre": 7.97,
+    "km": 71794,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 4,
+     "karosserie": 1,
+     "fahrwerk": 3,
+     "bremsen": 5,
+     "reifen": 3,
+     "elektrik": 5,
+     "innenraum": 3,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "zugkraft",
+     "sonderaufbau"
+    ],
+    "region": "walbek",
+    "unfall": "schwer",
+    "unfall_reparaturkosten_eur": 3721.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 5,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 316,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 116,
+   "tag": {
+    "markttag": 805,
+    "monat": 2,
+    "spieljahr": 1
+   },
+   "marktwert_cent": 168507,
+   "inseratsniveau_cent": 176932,
+   "grundwert_cent": 910654,
+   "maengelabzug_cent": 505521,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.25554643282091294,
+    "kilometer": 1.039786,
+    "optik": 0.96775,
+    "ausstattung": 1.013045,
+    "antrieb": 0.9974999999999999,
+    "marke": 1.01,
+    "saison": 1.0125,
+    "region": 1.0088,
+    "historie": 0.75,
+    "nachfrage": 0.9782217050434342
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "premium",
+     "werkstatt": "fremd_frei",
+     "reparieren": false,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": -124491,
+    "marktwert_nach_arbeit_eur": 181087,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 82000,
+    "standkosten_eur": 97481,
+    "gewaehrleistungsruecklage_eur": 46200,
+    "nebenkosten_eur": 20243,
+    "zielrohertrag_eur": 10865
+   },
+   "standkosten": {
+    "markttage": 56,
+    "satz_cent": 1078,
+    "gesamt_cent": 60353
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 51700,
+    "risikofaktor": 2.35
+   },
+   "hu_cent": 271755,
+   "steuer": {
+    "einkauf_eur": 0,
+    "verkauf_eur": 1752,
+    "umsatzsteuer_cent": 27973
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kleinstwagen",
+    "marke": "torrek",
+    "antrieb": "mild_hybrid",
+    "alter_jahre": 20.05,
+    "km": 194867,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "optik",
+     "sonderaufbau"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 387.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 5,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 524,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 106,
+   "tag": {
+    "markttag": 735,
+    "monat": 1,
+    "spieljahr": 1
+   },
+   "marktwert_cent": 423438,
+   "inseratsniveau_cent": 444610,
+   "grundwert_cent": 389235,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.21781477797695098,
+    "kilometer": 1.0428340132,
+    "optik": 1.0,
+    "ausstattung": 1.00375,
+    "antrieb": 1.01,
+    "marke": 1.06,
+    "saison": 1.0,
+    "region": 0.9991,
+    "historie": 1.02,
+    "nachfrage": 0.993380955361909
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "keine",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 231592,
+    "marktwert_nach_arbeit_eur": 423438,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 0,
+    "standkosten_eur": 87222,
+    "gewaehrleistungsruecklage_eur": 40359,
+    "nebenkosten_eur": 14400,
+    "zielrohertrag_eur": 19234
+   },
+   "standkosten": {
+    "markttage": 57,
+    "satz_cent": 1558,
+    "gesamt_cent": 88779
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 40359,
+    "risikofaktor": 1.8345000000000002
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 2315.920604715752,
+    "verkauf_eur": 4404,
+    "umsatzsteuer_cent": 33339
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "valtor",
+    "antrieb": "autogas",
+    "alter_jahre": 17.81,
+    "km": 281974,
+    "zustand": {
+     "motor": 5,
+     "getriebe": 3,
+     "karosserie": 1,
+     "fahrwerk": 5,
+     "bremsen": 2,
+     "reifen": 3,
+     "elektrik": 1,
+     "innenraum": 2,
+     "lack": 3
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit",
+     "optik"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 2841.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 5,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 371,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "golden",
+   "spieltag": 917,
+   "tag": {
+    "markttag": 6412,
+    "monat": 6,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 81197,
+   "inseratsniveau_cent": 85257,
+   "grundwert_cent": 367827,
+   "maengelabzug_cent": 243591,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.12416141457199219,
+    "kilometer": 0.8644048506799998,
+    "optik": 0.9835,
+    "ausstattung": 1.01,
+    "antrieb": 0.93,
+    "marke": 1.01,
+    "saison": 1.0125,
+    "region": 0.9991,
+    "historie": 0.9311999999999999,
+    "nachfrage": 1.004638618428897
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "basis",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": true
+    },
+    "max_einkaufspreis_eur": -1002347,
+    "marktwert_nach_arbeit_eur": 330732,
+    "reparatur_eur": 927473,
+    "aufbereitung_eur": 6300,
+    "standkosten_eur": 106712,
+    "gewaehrleistungsruecklage_eur": 28227,
+    "nebenkosten_eur": 33216,
+    "zielrohertrag_eur": 18307
+   },
+   "standkosten": {
+    "markttage": 58,
+    "satz_cent": 1230,
+    "gesamt_cent": 71352
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 44397,
+    "risikofaktor": 2.8829000000000002
+   },
+   "hu_cent": 585920,
+   "steuer": {
+    "einkauf_eur": 0,
+    "verkauf_eur": 844,
+    "umsatzsteuer_cent": 13476
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "suv_gelaendewagen",
+    "marke": "nuvolt",
+    "antrieb": "diesel",
+    "alter_jahre": 3.17,
+    "km": 30960,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 5,
+     "fahrwerk": 2,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 4
+    },
+    "ausstattung": [
+     "infotainment"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 3148.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 2,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 336,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 1164,
+   "tag": {
+    "markttag": 8141,
+    "monat": 3,
+    "spieljahr": 4
+   },
+   "marktwert_cent": 1994094,
+   "inseratsniveau_cent": 2093798,
+   "grundwert_cent": 3192228,
+   "maengelabzug_cent": 489138,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.6015957567078991,
+    "kilometer": 1.01342,
+    "optik": 0.92025,
+    "ausstattung": 1.016196,
+    "antrieb": 0.96,
+    "marke": 0.97,
+    "saison": 1.0,
+    "region": 1.0192,
+    "historie": 0.9409,
+    "nachfrage": 0.9315243945177918
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "standard",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 1774038,
+    "marktwert_nach_arbeit_eur": 2649860,
+    "reparatur_eur": 372838,
+    "aufbereitung_eur": 51750,
+    "standkosten_eur": 178874,
+    "gewaehrleistungsruecklage_eur": 45710,
+    "nebenkosten_eur": 45314,
+    "zielrohertrag_eur": 41499
+   },
+   "standkosten": {
+    "markttage": 59,
+    "satz_cent": 1950,
+    "gesamt_cent": 115077
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 47858,
+    "risikofaktor": 1.6
+   },
+   "hu_cent": 353360,
+   "steuer": {
+    "einkauf_eur": 17740.383504365505,
+    "verkauf_eur": 20739,
+    "umsatzsteuer_cent": 47877
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "berghauer",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 5.61,
+    "km": 292702,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "sonderaufbau"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 3947.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 265,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "golden",
+   "spieltag": 989,
+   "tag": {
+    "markttag": 6916,
+    "monat": 9,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 847678,
+   "inseratsniveau_cent": 890062,
+   "grundwert_cent": 896959,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.5187350038929575,
+    "kilometer": 0.5045306775599998,
+    "optik": 1.0,
+    "ausstattung": 1.0,
+    "antrieb": 0.924,
+    "marke": 1.02,
+    "saison": 0.978349364905389,
+    "region": 0.9991,
+    "historie": 1.02,
+    "nachfrage": 1.0057343340483758
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "premium",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 563899,
+    "marktwert_nach_arbeit_eur": 881586,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 82000,
+    "standkosten_eur": 109254,
+    "gewaehrleistungsruecklage_eur": 11550,
+    "nebenkosten_eur": 40343,
+    "zielrohertrag_eur": 23816
+   },
+   "standkosten": {
+    "markttage": 60,
+    "satz_cent": 1591,
+    "gesamt_cent": 95463
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 15400,
+    "risikofaktor": 1.0
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 5638.992819577008,
+    "verkauf_eur": 8816,
+    "umsatzsteuer_cent": 50725
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "mittelklasse",
+    "marke": "kaldra",
+    "antrieb": "diesel",
+    "alter_jahre": 7.11,
+    "km": 286197,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 5,
+     "bremsen": 2,
+     "reifen": 3,
+     "elektrik": 3,
+     "innenraum": 3,
+     "lack": 3
+    },
+    "ausstattung": [
+     "sicherheit",
+     "infotainment",
+     "zugkraft"
+    ],
+    "region": "seegrund",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 3427.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 2,
+    "vorbesitzer": 6,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 1124,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 251,
+   "tag": {
+    "markttag": 1750,
+    "monat": 6,
+    "spieljahr": 1
+   },
+   "marktwert_cent": 486116,
+   "inseratsniveau_cent": 510422,
+   "grundwert_cent": 815609,
+   "maengelabzug_cent": 187743,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.32482441551630553,
+    "kilometer": 0.5494843604599999,
+    "optik": 0.96175,
+    "ausstattung": 1.040138,
+    "antrieb": 0.96,
+    "marke": 0.94,
+    "saison": 1.0125,
+    "region": 0.9991,
+    "historie": 0.903264,
+    "nachfrage": 1.0016496711209675
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "keine",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": false,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 151142,
+    "marktwert_nach_arbeit_eur": 486116,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 0,
+    "standkosten_eur": 92358,
+    "gewaehrleistungsruecklage_eur": 35200,
+    "nebenkosten_eur": 134071,
+    "zielrohertrag_eur": 19861
+   },
+   "standkosten": {
+    "markttage": 61,
+    "satz_cent": 1424,
+    "gesamt_cent": 86879
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 35200,
+    "risikofaktor": 1.6
+   },
+   "hu_cent": 119671,
+   "steuer": {
+    "einkauf_eur": 1511.424656129061,
+    "verkauf_eur": 5056,
+    "umsatzsteuer_cent": 56594
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "suv_gelaendewagen",
+    "marke": "torrek",
+    "antrieb": "diesel",
+    "alter_jahre": 13.42,
+    "km": 166064,
+    "zustand": {
+     "motor": 1,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 3,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 3,
+     "innenraum": 5,
+     "lack": 4
+    },
+    "ausstattung": [
+     "basis",
+     "sicherheit",
+     "winter",
+     "optik"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 1330.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": true,
+    "historienluecken": 2,
+    "vorbesitzer": 1,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 447,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "golden",
+   "spieltag": 721,
+   "tag": {
+    "markttag": 5040,
+    "monat": 11,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 1074949,
+   "inseratsniveau_cent": 1128697,
+   "grundwert_cent": 1721413,
+   "maengelabzug_cent": 152306,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.3350122056520799,
+    "kilometer": 0.9813520864,
+    "optik": 0.904,
+    "ausstattung": 1.015,
+    "antrieb": 0.96,
+    "marke": 1.06,
+    "saison": 1.043301270189222,
+    "region": 1.0192,
+    "historie": 0.737063424,
+    "nachfrage": 0.9742362092014196
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "basis",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": true
+    },
+    "max_einkaufspreis_eur": 897070,
+    "marktwert_nach_arbeit_eur": 1285632,
+    "reparatur_eur": 132440,
+    "aufbereitung_eur": 7245,
+    "standkosten_eur": 99404,
+    "gewaehrleistungsruecklage_eur": 22142,
+    "nebenkosten_eur": 37435,
+    "zielrohertrag_eur": 27856
+   },
+   "standkosten": {
+    "markttage": 62,
+    "satz_cent": 1276,
+    "gesamt_cent": 79107
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 30612,
+    "risikofaktor": 1.9878000000000002
+   },
+   "hu_cent": 28240,
+   "steuer": {
+    "einkauf_eur": 8970.699402769947,
+    "verkauf_eur": 11179,
+    "umsatzsteuer_cent": 35259
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kleinstwagen",
+    "marke": "valtor",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 20.72,
+    "km": 62340,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "sicherheit"
+    ],
+    "region": "walbek",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 2852.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 3,
+    "vorbesitzer": 1,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 475,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_schwach",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 24,
+   "tag": {
+    "markttag": 161,
+    "monat": 10,
+    "spieljahr": 1
+   },
+   "marktwert_cent": 209466,
+   "inseratsniveau_cent": 219939,
+   "grundwert_cent": 342154,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.1782763906381852,
+    "kilometer": 1.12,
+    "optik": 1.0,
+    "ausstattung": 1.00625,
+    "antrieb": 0.8190000000000001,
+    "marke": 1.01,
+    "saison": 0.975,
+    "region": 0.9409,
+    "historie": 0.8060727936,
+    "nachfrage": 0.9946233915301641
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "standard",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": -17720,
+    "marktwert_nach_arbeit_eur": 209466,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 36000,
+    "standkosten_eur": 67909,
+    "gewaehrleistungsruecklage_eur": 41686,
+    "nebenkosten_eur": 32750,
+    "zielrohertrag_eur": 12568
+   },
+   "standkosten": {
+    "markttage": 63,
+    "satz_cent": 1078,
+    "gesamt_cent": 67909
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 41686,
+    "risikofaktor": 1.8948
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 0,
+    "verkauf_eur": 2178,
+    "umsatzsteuer_cent": 34775
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "mirell",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 11.99,
+    "km": 167427,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 5,
+     "bremsen": 2,
+     "reifen": 5,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 1
+    },
+    "ausstattung": [
+     "basis",
+     "winter",
+     "optik",
+     "sonderaufbau"
+    ],
+    "region": "oberdorne",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 3665.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 721,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "golden",
+   "spieltag": 638,
+   "tag": {
+    "markttag": 4459,
+    "monat": 8,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 645591,
+   "inseratsniveau_cent": 677871,
+   "grundwert_cent": 968026,
+   "maengelabzug_cent": 179469,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.2939729959309,
+    "kilometer": 0.9608158531999998,
+    "optik": 1.0,
+    "ausstattung": 1.009821,
+    "antrieb": 0.924,
+    "marke": 0.99,
+    "saison": 0.9875,
+    "region": 0.9506,
+    "historie": 0.97,
+    "nachfrage": 1.0133055452849598
+   },
+   "marktursachen": [
+    "bestandsaufbau_im_handel"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "premium",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 376398,
+    "marktwert_nach_arbeit_eur": 851050,
+    "reparatur_eur": 156060,
+    "aufbereitung_eur": 82000,
+    "standkosten_eur": 101602,
+    "gewaehrleistungsruecklage_eur": 20160,
+    "nebenkosten_eur": 15534,
+    "zielrohertrag_eur": 23510
+   },
+   "standkosten": {
+    "markttage": 64,
+    "satz_cent": 1198,
+    "gesamt_cent": 76660
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 29400,
+    "risikofaktor": 1.9091
+   },
+   "hu_cent": 141833,
+   "steuer": {
+    "einkauf_eur": 3763.9848111449937,
+    "verkauf_eur": 6714,
+    "umsatzsteuer_cent": 47101
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "vorlander",
+    "antrieb": "benzin",
+    "alter_jahre": 12.56,
+    "km": 185966,
+    "zustand": {
+     "motor": 3,
+     "getriebe": 3,
+     "karosserie": 5,
+     "fahrwerk": 2,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 3,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "infotainment",
+     "zugkraft",
+     "optik"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "schwer",
+    "unfall_reparaturkosten_eur": 1166.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 3,
+    "vorbesitzer": 6,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 306,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 490,
+   "tag": {
+    "markttag": 3423,
+    "monat": 3,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 115987,
+   "inseratsniveau_cent": 121787,
+   "grundwert_cent": 659982,
+   "maengelabzug_cent": 347962,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.3085798184299223,
+    "kilometer": 0.9360874739999999,
+    "optik": 0.976,
+    "ausstattung": 1.015,
+    "antrieb": 1.0,
+    "marke": 1.0,
+    "saison": 1.021650635094611,
+    "region": 0.9991,
+    "historie": 0.698194845,
+    "nachfrage": 0.995714929327983
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "keine",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": -156052,
+    "marktwert_nach_arbeit_eur": 475358,
+    "reparatur_eur": 328320,
+    "aufbereitung_eur": 0,
+    "standkosten_eur": 137008,
+    "gewaehrleistungsruecklage_eur": 25529,
+    "nebenkosten_eur": 19987,
+    "zielrohertrag_eur": 19754
+   },
+   "standkosten": {
+    "markttage": 65,
+    "satz_cent": 1441,
+    "gesamt_cent": 93636
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 42029,
+    "risikofaktor": 1.9104000000000005
+   },
+   "hu_cent": 195228,
+   "steuer": {
+    "einkauf_eur": 0,
+    "verkauf_eur": 1206,
+    "umsatzsteuer_cent": 19255
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "cabrio_roadster",
+    "marke": "nirako",
+    "antrieb": "mild_hybrid",
+    "alter_jahre": 14.88,
+    "km": 16855,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "infotainment",
+     "optik"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 54.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 2,
+    "vorbesitzer": 4,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 864,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_schwach",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "golden",
+   "spieltag": 642,
+   "tag": {
+    "markttag": 4487,
+    "monat": 8,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 1584807,
+   "inseratsniveau_cent": 1664047,
+   "grundwert_cent": 1604249,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.27356100072168427,
+    "kilometer": 1.12,
+    "optik": 1.0,
+    "ausstattung": 1.00875,
+    "antrieb": 1.01,
+    "marke": 1.04,
+    "saison": 1.0,
+    "region": 0.9991,
+    "historie": 0.9409,
+    "nachfrage": 0.9917764484362985
+   },
+   "marktursachen": [
+    "bestandsaufbau_im_handel"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "basis",
+     "werkstatt": "fremd_frei",
+     "reparieren": false,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": true
+    },
+    "max_einkaufspreis_eur": 1320797,
+    "marktwert_nach_arbeit_eur": 1584807,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 7875,
+    "standkosten_eur": 117386,
+    "gewaehrleistungsruecklage_eur": 26112,
+    "nebenkosten_eur": 39636,
+    "zielrohertrag_eur": 30848
+   },
+   "standkosten": {
+    "markttage": 66,
+    "satz_cent": 1990,
+    "gesamt_cent": 131313
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 30272,
+    "risikofaktor": 1.8192000000000002
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 13207.974664112979,
+    "verkauf_eur": 16482,
+    "umsatzsteuer_cent": 52274
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "kaldra",
+    "antrieb": "diesel",
+    "alter_jahre": 14.14,
+    "km": 24803,
+    "zustand": {
+     "motor": 3,
+     "getriebe": 5,
+     "karosserie": 5,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 4,
+     "elektrik": 4,
+     "innenraum": 3,
+     "lack": 5
+    },
+    "ausstattung": [
+     "basis",
+     "infotainment",
+     "optik"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 175.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 994,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 107,
+   "tag": {
+    "markttag": 742,
+    "monat": 1,
+    "spieljahr": 1
+   },
+   "marktwert_cent": 128167,
+   "inseratsniveau_cent": 134576,
+   "grundwert_cent": 683844,
+   "maengelabzug_cent": 384502,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.1781555500396404,
+    "kilometer": 1.12,
+    "optik": 0.88625,
+    "ausstattung": 1.00875,
+    "antrieb": 0.8832,
+    "marke": 0.94,
+    "saison": 1.0,
+    "region": 1.07,
+    "historie": 0.97,
+    "nachfrage": 0.9731914707031021
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "standard",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": -498746,
+    "marktwert_nach_arbeit_eur": 552728,
+    "reparatur_eur": 629000,
+    "aufbereitung_eur": 45000,
+    "standkosten_eur": 144376,
+    "gewaehrleistungsruecklage_eur": 28657,
+    "nebenkosten_eur": 16032,
+    "zielrohertrag_eur": 20527
+   },
+   "standkosten": {
+    "markttage": 67,
+    "satz_cent": 1448,
+    "gesamt_cent": 96995
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 53957,
+    "risikofaktor": 2.4526000000000003
+   },
+   "hu_cent": 282823,
+   "steuer": {
+    "einkauf_eur": 0,
+    "verkauf_eur": 1333,
+    "umsatzsteuer_cent": 21283
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "oberklasse",
+    "marke": "vorlander",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 4.76,
+    "km": 294893,
+    "zustand": {
+     "motor": 4,
+     "getriebe": 2,
+     "karosserie": 4,
+     "fahrwerk": 3,
+     "bremsen": 5,
+     "reifen": 5,
+     "elektrik": 3,
+     "innenraum": 4,
+     "lack": 2
+    },
+    "ausstattung": [
+     "komfort",
+     "infotainment",
+     "winter",
+     "sonderaufbau"
+    ],
+    "region": "walbek",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 2121.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 1282,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 410,
+   "tag": {
+    "markttag": 2863,
+    "monat": 12,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 712846,
+   "inseratsniveau_cent": 748488,
+   "grundwert_cent": 2273913,
+   "maengelabzug_cent": 961469,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.4304018789537448,
+    "kilometer": 0.48257502118000006,
+    "optik": 0.9339999999999999,
+    "ausstattung": 1.050008,
+    "antrieb": 0.924,
+    "marke": 1.0,
+    "saison": 0.9875,
+    "region": 0.9409,
+    "historie": 0.8924,
+    "nachfrage": 0.979967700115195
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "premium",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 353612,
+    "marktwert_nach_arbeit_eur": 1823999,
+    "reparatur_eur": 836060,
+    "aufbereitung_eur": 118900,
+    "standkosten_eur": 200479,
+    "gewaehrleistungsruecklage_eur": 25992,
+    "nebenkosten_eur": 20949,
+    "zielrohertrag_eur": 33240
+   },
+   "standkosten": {
+    "markttage": 68,
+    "satz_cent": 1490,
+    "gesamt_cent": 101326
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 53900,
+    "risikofaktor": 2.45
+   },
+   "hu_cent": 359060,
+   "steuer": {
+    "einkauf_eur": 3536.1182099598864,
+    "verkauf_eur": 7414,
+    "umsatzsteuer_cent": 61916
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "transporter",
+    "marke": "torrek",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 0.0,
+    "km": 278179,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "sicherheit",
+     "sonderaufbau"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 1186.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 3,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 432,
+    "hu_ueberfaellig": true,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 35,
+   "tag": {
+    "markttag": 238,
+    "monat": 11,
+    "spieljahr": 1
+   },
+   "marktwert_cent": 1729803,
+   "inseratsniveau_cent": 1816293,
+   "grundwert_cent": 1927800,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 1.0,
+    "kilometer": 0.45,
+    "optik": 1.0,
+    "ausstattung": 1.06,
+    "antrieb": 1.029,
+    "marke": 1.06,
+    "saison": 0.985,
+    "region": 0.9991,
+    "historie": 0.7892796103999999,
+    "nachfrage": 0.9991515806483201
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "keine",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 1490878,
+    "marktwert_nach_arbeit_eur": 1729803,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 0,
+    "standkosten_eur": 129429,
+    "gewaehrleistungsruecklage_eur": 24650,
+    "nebenkosten_eur": 14400,
+    "zielrohertrag_eur": 32298
+   },
+   "standkosten": {
+    "markttage": 69,
+    "satz_cent": 2311,
+    "gesamt_cent": 159475
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 24650,
+    "risikofaktor": 0.95
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 14908.78058916307,
+    "verkauf_eur": 17990,
+    "umsatzsteuer_cent": 49196
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "cabrio_roadster",
+    "marke": "kaldra",
+    "antrieb": "plugin_hybrid",
+    "alter_jahre": 21.41,
+    "km": 179621,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 3,
+     "fahrwerk": 2,
+     "bremsen": 3,
+     "reifen": 5,
+     "elektrik": 5,
+     "innenraum": 2,
+     "lack": 4
+    },
+    "ausstattung": [
+     "basis",
+     "komfort",
+     "infotainment"
+    ],
+    "region": "seegrund",
+    "unfall": "mittel",
+    "unfall_reparaturkosten_eur": 1495.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 3,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 546,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "golden",
+   "spieltag": 1054,
+   "tag": {
+    "markttag": 7371,
+    "monat": 11,
+    "spieljahr": 4
+   },
+   "marktwert_cent": 81002,
+   "inseratsniveau_cent": 85053,
+   "grundwert_cent": 496334,
+   "maengelabzug_cent": 243007,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.08812603390623447,
+    "kilometer": 1.0756480000000002,
+    "optik": 0.93725,
+    "ausstattung": 1.0125,
+    "antrieb": 0.836,
+    "marke": 0.94,
+    "saison": 0.9,
+    "region": 1.07,
+    "historie": 0.93092646,
+    "nachfrage": 0.9764680537579511
+   },
+   "marktursachen": [
+    "zinsanstieg"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "basis",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": true
+    },
+    "max_einkaufspreis_eur": -262462,
+    "marktwert_nach_arbeit_eur": 333949,
+    "reparatur_eur": 300840,
+    "aufbereitung_eur": 7875,
+    "standkosten_eur": 97871,
+    "gewaehrleistungsruecklage_eur": 36296,
+    "nebenkosten_eur": 39964,
+    "zielrohertrag_eur": 18339
+   },
+   "standkosten": {
+    "markttage": 70,
+    "satz_cent": 1230,
+    "gesamt_cent": 86109
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 46200,
+    "risikofaktor": 3.0
+   },
+   "hu_cent": 194693,
+   "steuer": {
+    "einkauf_eur": 0,
+    "verkauf_eur": 842,
+    "umsatzsteuer_cent": 13444
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "oberklasse",
+    "marke": "nuvolt",
+    "antrieb": "mild_hybrid",
+    "alter_jahre": 7.6,
+    "km": 106214,
+    "zustand": {
+     "motor": 4,
+     "getriebe": 3,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 3,
+     "reifen": 2,
+     "elektrik": 3,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "infotainment"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 1680.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 979,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 1007,
+   "tag": {
+    "markttag": 7042,
+    "monat": 9,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 1735423,
+   "inseratsniveau_cent": 1822194,
+   "grundwert_cent": 2656386,
+   "maengelabzug_cent": 909604,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.24754235945459252,
+    "kilometer": 0.98018228,
+    "optik": 1.0,
+    "ausstattung": 1.01088,
+    "antrieb": 1.01,
+    "marke": 0.97,
+    "saison": 0.978349364905389,
+    "region": 1.07,
+    "historie": 0.9894,
+    "nachfrage": 0.9707257963499609
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "standard",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": false,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 1300835,
+    "marktwert_nach_arbeit_eur": 1735423,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 65250,
+    "standkosten_eur": 181095,
+    "gewaehrleistungsruecklage_eur": 41650,
+    "nebenkosten_eur": 44850,
+    "zielrohertrag_eur": 32354
+   },
+   "standkosten": {
+    "markttage": 71,
+    "satz_cent": 2325,
+    "gesamt_cent": 165041
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 41650,
+    "risikofaktor": 1.6
+   },
+   "hu_cent": 293940,
+   "steuer": {
+    "einkauf_eur": 13008.354995977264,
+    "verkauf_eur": 18048,
+    "umsatzsteuer_cent": 80465
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "mittelklasse",
+    "marke": "vorlander",
+    "antrieb": "benzin",
+    "alter_jahre": 1.81,
+    "km": 264464,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "komfort",
+     "winter",
+     "optik"
+    ],
+    "region": "walbek",
+    "unfall": "leicht",
+    "unfall_reparaturkosten_eur": 1379.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 3,
+    "vorbesitzer": 4,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 1261,
+    "hu_ueberfaellig": true,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 910,
+   "tag": {
+    "markttag": 6363,
+    "monat": 6,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 1256715,
+   "inseratsniveau_cent": 1319551,
+   "grundwert_cent": 1552701,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.6852429194678898,
+    "kilometer": 0.4958670052,
+    "optik": 1.0,
+    "ausstattung": 1.057941,
+    "antrieb": 1.0,
+    "marke": 1.0,
+    "saison": 1.0125,
+    "region": 0.9409,
+    "historie": 0.8060727936,
+    "nachfrage": 0.9962644065264047
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "premium",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 959632,
+    "marktwert_nach_arbeit_eur": 1306984,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 90200,
+    "standkosten_eur": 119579,
+    "gewaehrleistungsruecklage_eur": 20900,
+    "nebenkosten_eur": 33143,
+    "zielrohertrag_eur": 28070
+   },
+   "standkosten": {
+    "markttage": 72,
+    "satz_cent": 1729,
+    "gesamt_cent": 124513
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 26400,
+    "risikofaktor": 1.2
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 9596.322259268265,
+    "verkauf_eur": 13070,
+    "umsatzsteuer_cent": 55462
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kompaktklasse",
+    "marke": "torrek",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 8.42,
+    "km": 7500,
+    "zustand": {
+     "motor": 3,
+     "getriebe": 5,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 5,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "sicherheit",
+     "zugkraft"
+    ],
+    "region": "grauthal_mitte",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 1612.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 260,
+    "hu_ueberfaellig": true,
+    "scheckheft": false,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "autohaus",
+   "spieltag": 765,
+   "tag": {
+    "markttag": 5348,
+    "monat": 1,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 1121061,
+   "inseratsniveau_cent": 1177114,
+   "grundwert_cent": 1735613,
+   "maengelabzug_cent": 897828,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.4560807240805837,
+    "kilometer": 1.11038,
+    "optik": 1.0,
+    "ausstattung": 1.02474,
+    "antrieb": 1.1025,
+    "marke": 1.06,
+    "saison": 1.0,
+    "region": 1.07,
+    "historie": 0.9117999999999999,
+    "nachfrage": 0.9955843539709067
+   },
+   "marktursachen": [
+    "bestandsaufbau_im_handel"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "keine",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 905734,
+    "marktwert_nach_arbeit_eur": 2018889,
+    "reparatur_eur": 698160,
+    "aufbereitung_eur": 0,
+    "standkosten_eur": 166128,
+    "gewaehrleistungsruecklage_eur": 20940,
+    "nebenkosten_eur": 15008,
+    "zielrohertrag_eur": 35189
+   },
+   "standkosten": {
+    "markttage": 73,
+    "satz_cent": 1917,
+    "gesamt_cent": 139952
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 27532,
+    "risikofaktor": 1.7878000000000003
+   },
+   "hu_cent": 474599,
+   "steuer": {
+    "einkauf_eur": 9057.33691018862,
+    "verkauf_eur": 11659,
+    "umsatzsteuer_cent": 41539
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kleinwagen",
+    "marke": "vorlander",
+    "antrieb": "autogas",
+    "alter_jahre": 4.54,
+    "km": 25977,
+    "zustand": {
+     "motor": 3,
+     "getriebe": 3,
+     "karosserie": 2,
+     "fahrwerk": 4,
+     "bremsen": 1,
+     "reifen": 4,
+     "elektrik": 2,
+     "innenraum": 3,
+     "lack": 3
+    },
+    "ausstattung": [
+     "komfort",
+     "sicherheit",
+     "zugkraft",
+     "winter",
+     "sonderaufbau"
+    ],
+    "region": "walbek",
+    "unfall": "schwer",
+    "unfall_reparaturkosten_eur": 667.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 1288,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "golden",
+   "spieltag": 681,
+   "tag": {
+    "markttag": 4760,
+    "monat": 10,
+    "spieljahr": 3
+   },
+   "marktwert_cent": 607913,
+   "inseratsniveau_cent": 638309,
+   "grundwert_cent": 1206548,
+   "maengelabzug_cent": 216174,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.5089479840373426,
+    "kilometer": 1.037583,
+    "optik": 0.95625,
+    "ausstattung": 1.07276,
+    "antrieb": 0.93,
+    "marke": 1.0,
+    "saison": 0.975,
+    "region": 1.0088,
+    "historie": 0.7275,
+    "nachfrage": 1.0005279684832002
+   },
+   "marktursachen": [
+    "zinsanstieg"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "basis",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": true
+    },
+    "max_einkaufspreis_eur": 423653,
+    "marktwert_nach_arbeit_eur": 853173,
+    "reparatur_eur": 187978,
+    "aufbereitung_eur": 5355,
+    "standkosten_eur": 112706,
+    "gewaehrleistungsruecklage_eur": 11550,
+    "nebenkosten_eur": 19821,
+    "zielrohertrag_eur": 23532
+   },
+   "standkosten": {
+    "markttage": 74,
+    "satz_cent": 1320,
+    "gesamt_cent": 97698
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 23870,
+    "risikofaktor": 1.5500000000000003
+   },
+   "hu_cent": 50905,
+   "steuer": {
+    "einkauf_eur": 4236.530462451673,
+    "verkauf_eur": 6322,
+    "umsatzsteuer_cent": 33297
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "sportwagen_coupe",
+    "marke": "mirell",
+    "antrieb": "diesel",
+    "alter_jahre": 20.56,
+    "km": 186278,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "optik",
+     "sonderaufbau"
+    ],
+    "region": "seegrund",
+    "unfall": "mittel",
+    "unfall_reparaturkosten_eur": 1869.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 2,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 815,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "autohaus",
+   "spieltag": 1082,
+   "tag": {
+    "markttag": 7567,
+    "monat": 12,
+    "spieljahr": 4
+   },
+   "marktwert_cent": 1116809,
+   "inseratsniveau_cent": 1172650,
+   "grundwert_cent": 1420625,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.1880702295668116,
+    "kilometer": 1.0579401447999999,
+    "optik": 1.0,
+    "ausstattung": 1.00375,
+    "antrieb": 0.96,
+    "marke": 0.99,
+    "saison": 0.92,
+    "region": 1.07,
+    "historie": 0.84099,
+    "nachfrage": 0.9954172341473492
+   },
+   "marktursachen": [
+    "bestandsaufbau_im_handel"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "standard",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 841882,
+    "marktwert_nach_arbeit_eur": 1116809,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 60750,
+    "standkosten_eur": 100205,
+    "gewaehrleistungsruecklage_eur": 28958,
+    "nebenkosten_eur": 14950,
+    "zielrohertrag_eur": 26168
+   },
+   "standkosten": {
+    "markttage": 75,
+    "satz_cent": 1591,
+    "gesamt_cent": 119291
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 28958,
+    "risikofaktor": 1.8803999999999998
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 8418.822628501515,
+    "verkauf_eur": 11615,
+    "umsatzsteuer_cent": 51031
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "oberklasse",
+    "marke": "nuvolt",
+    "antrieb": "benzin",
+    "alter_jahre": 17.94,
+    "km": 89800,
+    "zustand": {
+     "motor": 4,
+     "getriebe": 2,
+     "karosserie": 4,
+     "fahrwerk": 2,
+     "bremsen": 5,
+     "reifen": 3,
+     "elektrik": 2,
+     "innenraum": 1,
+     "lack": 1
+    },
+    "ausstattung": [
+     "basis"
+    ],
+    "region": "oberdorne",
+    "unfall": "bagatelle",
+    "unfall_reparaturkosten_eur": 3770.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 6,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 721,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "inzahlungnahme",
+    "notloesungen": 0,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 576,
+   "tag": {
+    "markttag": 4025,
+    "monat": 6,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 251153,
+   "inseratsniveau_cent": 263711,
+   "grundwert_cent": 1150551,
+   "maengelabzug_cent": 753459,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.09383242690130447,
+    "kilometer": 1.12,
+    "optik": 1.0105,
+    "ausstattung": 1.0,
+    "antrieb": 1.0,
+    "marke": 0.97,
+    "saison": 1.0125,
+    "region": 0.9506,
+    "historie": 0.9498239999999999,
+    "nachfrage": 0.9744257738203559
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "premium",
+     "werkstatt": "fremd_frei",
+     "reparieren": false,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": -656242,
+    "marktwert_nach_arbeit_eur": 256994,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 118900,
+    "standkosten_eur": 78681,
+    "gewaehrleistungsruecklage_eur": 51581,
+    "nebenkosten_eur": 502843,
+    "zielrohertrag_eur": 15420
+   },
+   "standkosten": {
+    "markttage": 76,
+    "satz_cent": 1005,
+    "gesamt_cent": 76353
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 64781,
+    "risikofaktor": 2.9446000000000003
+   },
+   "hu_cent": 487500,
+   "steuer": {
+    "einkauf_eur": 0,
+    "verkauf_eur": 2612,
+    "umsatzsteuer_cent": 41704
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "sportwagen_coupe",
+    "marke": "vorlander",
+    "antrieb": "vollhybrid",
+    "alter_jahre": 4.19,
+    "km": 46713,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 5,
+     "karosserie": 3,
+     "fahrwerk": 4,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 1
+    },
+    "ausstattung": [
+     "komfort",
+     "winter",
+     "optik"
+    ],
+    "region": "walbek",
+    "unfall": "bagatelle",
+    "unfall_reparaturkosten_eur": 2174.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 1,
+    "vorbesitzer": 6,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 621,
+    "hu_ueberfaellig": false,
+    "scheckheft": true,
+    "batteriezustand": "belegt_gut",
+    "wasserschaden": false,
+    "einkaufsquelle": "privatinserat",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "autohaus",
+   "spieltag": 1179,
+   "tag": {
+    "markttag": 8246,
+    "monat": 4,
+    "spieljahr": 4
+   },
+   "marktwert_cent": 3965775,
+   "inseratsniveau_cent": 4164064,
+   "grundwert_cent": 4472067,
+   "maengelabzug_cent": 829371,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.6189453875041444,
+    "kilometer": 1.011947,
+    "optik": 1.00925,
+    "ausstattung": 1.048659,
+    "antrieb": 1.1025,
+    "marke": 1.0,
+    "saison": 1.04,
+    "region": 0.9409,
+    "historie": 0.9498239999999999,
+    "nachfrage": 0.9886941563050891
+   },
+   "marktursachen": [
+    "konjunkturdelle"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "keine",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 3569509,
+    "marktwert_nach_arbeit_eur": 4827217,
+    "reparatur_eur": 638873,
+    "aufbereitung_eur": 0,
+    "standkosten_eur": 248046,
+    "gewaehrleistungsruecklage_eur": 69000,
+    "nebenkosten_eur": 37706,
+    "zielrohertrag_eur": 63272
+   },
+   "standkosten": {
+    "markttage": 77,
+    "satz_cent": 3089,
+    "gesamt_cent": 237862
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 115999,
+    "risikofaktor": 1.9500000000000002
+   },
+   "hu_cent": 478190,
+   "steuer": {
+    "einkauf_eur": 35695.08970062402,
+    "verkauf_eur": 41244,
+    "umsatzsteuer_cent": 88596
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "transporter",
+    "marke": "vorlander",
+    "antrieb": "benzin",
+    "alter_jahre": 2.58,
+    "km": 260728,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 2,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 2,
+     "elektrik": 2,
+     "innenraum": 2,
+     "lack": 2
+    },
+    "ausstattung": [
+     "sicherheit",
+     "winter",
+     "optik"
+    ],
+    "region": "seegrund",
+    "unfall": "keine",
+    "unfall_reparaturkosten_eur": 3664.0,
+    "unfall_offengelegt": false,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 0,
+    "vorbesitzer": 1,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 716,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_schwach",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 633,
+   "tag": {
+    "markttag": 4424,
+    "monat": 8,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 1526153,
+   "inseratsniveau_cent": 1602460,
+   "grundwert_cent": 1495683,
+   "maengelabzug_cent": 0,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.6715675139938297,
+    "kilometer": 0.5198768131199999,
+    "optik": 1.0,
+    "ausstattung": 1.050712,
+    "antrieb": 1.0,
+    "marke": 1.0,
+    "saison": 0.9740192378864668,
+    "region": 0.9991,
+    "historie": 1.0,
+    "nachfrage": 0.9979257193370321
+   },
+   "marktursachen": [],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "basis",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "sichtpruefung",
+     "flaechenfaktor": 1.0,
+     "eigener_aufbereiter": true
+    },
+    "max_einkaufspreis_eur": 1261953,
+    "marktwert_nach_arbeit_eur": 1526153,
+    "reparatur_eur": 0,
+    "aufbereitung_eur": 7560,
+    "standkosten_eur": 118233,
+    "gewaehrleistungsruecklage_eur": 26326,
+    "nebenkosten_eur": 39636,
+    "zielrohertrag_eur": 30262
+   },
+   "standkosten": {
+    "markttage": 78,
+    "satz_cent": 2004,
+    "gesamt_cent": 156309
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 32049,
+    "risikofaktor": 1.4
+   },
+   "hu_cent": 17800,
+   "steuer": {
+    "einkauf_eur": 12619.52779189654,
+    "verkauf_eur": 15872,
+    "umsatzsteuer_cent": 51930
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "suv_gelaendewagen",
+    "marke": "mirell",
+    "antrieb": "autogas",
+    "alter_jahre": 3.21,
+    "km": 218108,
+    "zustand": {
+     "motor": 1,
+     "getriebe": 3,
+     "karosserie": 4,
+     "fahrwerk": 3,
+     "bremsen": 4,
+     "reifen": 4,
+     "elektrik": 1,
+     "innenraum": 2,
+     "lack": 3
+    },
+    "ausstattung": [
+     "komfort",
+     "infotainment",
+     "zugkraft"
+    ],
+    "region": "seegrund",
+    "unfall": "mittel",
+    "unfall_reparaturkosten_eur": 2985.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": true,
+    "historienluecken": 0,
+    "vorbesitzer": 3,
+    "hu_gueltig": true,
+    "hu_markttage_seit": 797,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "unbelegt",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 2,
+    "gewaehrleistung_verkuerzt": true
+   },
+   "seed": "autohaus",
+   "spieltag": 402,
+   "tag": {
+    "markttag": 2807,
+    "monat": 12,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 804015,
+   "inseratsniveau_cent": 844216,
+   "grundwert_cent": 1908275,
+   "maengelabzug_cent": 494859,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.5761072126942584,
+    "kilometer": 0.6326127908799999,
+    "optik": 0.957,
+    "ausstattung": 1.060555,
+    "antrieb": 0.93,
+    "marke": 0.99,
+    "saison": 1.05,
+    "region": 1.07,
+    "historie": 0.68,
+    "nachfrage": 0.9534126928885405
+   },
+   "marktursachen": [
+    "zinsanstieg",
+    "bestandsaufbau_im_handel",
+    "spritpreis_hoch"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "standard",
+     "werkstatt": "eigene_werkstatt",
+     "reparieren": true,
+     "pruefstufe": "probefahrt",
+     "flaechenfaktor": 1.25,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": 556996,
+    "marktwert_nach_arbeit_eur": 1351128,
+    "reparatur_eur": 383013,
+    "aufbereitung_eur": 51750,
+    "standkosten_eur": 145986,
+    "gewaehrleistungsruecklage_eur": 17710,
+    "nebenkosten_eur": 40368,
+    "zielrohertrag_eur": 28511
+   },
+   "standkosten": {
+    "markttage": 79,
+    "satz_cent": 1624,
+    "gesamt_cent": 128260
+   },
+   "gewaehrleistung": {
+    "offengelegt": true,
+    "ruecklage_cent": 31570,
+    "risikofaktor": 2.0500000000000003
+   },
+   "hu_cent": 125200,
+   "steuer": {
+    "einkauf_eur": 5569.960460359191,
+    "verkauf_eur": 8362,
+    "umsatzsteuer_cent": 44579
+   }
+  },
+  {
+   "fahrzeug": {
+    "segment": "kleinstwagen",
+    "marke": "nirako",
+    "antrieb": "autogas",
+    "alter_jahre": 18.74,
+    "km": 8259,
+    "zustand": {
+     "motor": 2,
+     "getriebe": 2,
+     "karosserie": 3,
+     "fahrwerk": 2,
+     "bremsen": 2,
+     "reifen": 3,
+     "elektrik": 2,
+     "innenraum": 1,
+     "lack": 2
+    },
+    "ausstattung": [
+     "basis",
+     "optik",
+     "sonderaufbau"
+    ],
+    "region": "seegrund",
+    "unfall": "schwer",
+    "unfall_reparaturkosten_eur": 1786.0,
+    "unfall_offengelegt": true,
+    "tacho_nachgewiesen": false,
+    "historienluecken": 3,
+    "vorbesitzer": 2,
+    "hu_gueltig": false,
+    "hu_markttage_seit": 1350,
+    "hu_ueberfaellig": false,
+    "scheckheft": false,
+    "batteriezustand": "belegt_mittel",
+    "wasserschaden": false,
+    "einkaufsquelle": "haendlerauktion",
+    "notloesungen": 1,
+    "gewaehrleistung_verkuerzt": false
+   },
+   "seed": "golden",
+   "spieltag": 551,
+   "tag": {
+    "markttag": 3850,
+    "monat": 5,
+    "spieljahr": 2
+   },
+   "marktwert_cent": 183540,
+   "inseratsniveau_cent": 192717,
+   "grundwert_cent": 366056,
+   "maengelabzug_cent": 53935,
+   "faktoren": {
+    "niveau": 0.952,
+    "alter": 0.19073046271225938,
+    "kilometer": 1.12,
+    "optik": 1.00275,
+    "ausstattung": 1.00375,
+    "antrieb": 0.93,
+    "marke": 1.04,
+    "saison": 1.021650635094611,
+    "region": 0.9991,
+    "historie": 0.65712456,
+    "nachfrage": 0.993520984499515
+   },
+   "marktursachen": [
+    "bestandsaufbau_im_handel"
+   ],
+   "max_einkauf": {
+    "optionen": {
+     "aufbereitung": "premium",
+     "werkstatt": "fremd_frei",
+     "reparieren": true,
+     "pruefstufe": "technikpruefung",
+     "flaechenfaktor": 1.5,
+     "eigener_aufbereiter": false
+    },
+    "max_einkaufspreis_eur": -173682,
+    "marktwert_nach_arbeit_eur": 246297,
+    "reparatur_eur": 46900,
+    "aufbereitung_eur": 65600,
+    "standkosten_eur": 120351,
+    "gewaehrleistungsruecklage_eur": 42165,
+    "nebenkosten_eur": 63129,
+    "zielrohertrag_eur": 14778
+   },
+   "standkosten": {
+    "markttage": 80,
+    "satz_cent": 1268,
+    "gesamt_cent": 101463
+   },
+   "gewaehrleistung": {
+    "offengelegt": false,
+    "ruecklage_cent": 49865,
+    "risikofaktor": 2.2666
+   },
+   "hu_cent": 24120,
+   "steuer": {
+    "einkauf_eur": 0,
+    "verkauf_eur": 1909,
+    "umsatzsteuer_cent": 30480
+   }
+  }
+ ]
+}

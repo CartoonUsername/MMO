@@ -13,12 +13,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 import kern_ref as K  # noqa: E402
+import preissim as P  # noqa: E402
 
 PROJEKT = os.path.dirname(HIER)
 ZIEL = os.path.join(PROJEKT, "godot", "tests", "golden")
@@ -135,7 +137,131 @@ def _summe(kanon: dict, ereignisse: list[dict]) -> str:
     return p.pruefsumme()
 
 
-ERZEUGER = {"kern_basis.json": kern_basis}
+def cent(eur: float) -> int:
+    """Geld auf Cent, halb weg von null (wie KernKalkulation.cent)."""
+    betrag = int(math.floor(abs(eur) * 100.0 + 0.5))
+    return -betrag if eur < 0 else betrag
+
+
+def _golden_fahrzeug(i: int, kanon: dict, modell: dict) -> dict:
+    """Ein deterministisch gestreutes Fahrzeug als Wortverzeichnis (Felder wie preissim.Fahrzeug)."""
+    def u(name: str) -> float:
+        return K.zufall("golden", "fahrzeug", name, i, 0)
+
+    def eins(name: str, liste: list):
+        return liste[int(u(name) * len(liste)) % len(liste)]
+
+    stufen = [1, 2, 2, 2, 3, 3, 4, 5]
+    zustand = {b: (eins("z_" + b, stufen) if i % 3 else 2) for b in P.STANDARDZUSTAND}
+    if i % 7 == 0:
+        zustand["motor"] = 2  # einige sicher fahrbereit
+    alter = round(u("alter") * 22, 2)
+    ausstattung = [g for g in modell["ausstattung"]["zuschlag"] if u("a_" + g) < 0.3] or ["basis"]
+    return {
+        "segment": eins("segment", list(kanon["segmente"])),
+        "marke": eins("marke", list(kanon["marken"])),
+        "antrieb": eins("antrieb", [a for a in modell["antrieb"]["preisfaktor"]]),
+        "alter_jahre": alter,
+        "km": int(u("km") * 320000),
+        "zustand": zustand,
+        "ausstattung": ausstattung,
+        "region": eins("region", list(kanon["regionen"])),
+        "unfall": eins("unfall", ["keine", "keine", "bagatelle", "leicht", "mittel", "schwer"]),
+        "unfall_reparaturkosten_eur": float(int(u("ur") * 4000)),
+        "unfall_offengelegt": u("uo") < 0.7,
+        "tacho_nachgewiesen": u("tacho") < 0.1,
+        "historienluecken": int(u("luecken") * 4),
+        "vorbesitzer": 1 + int(u("vb") * 6),
+        "hu_gueltig": u("hu") < 0.8,
+        "hu_markttage_seit": int(u("hus") * 1400),
+        "hu_ueberfaellig": u("hue") < 0.15,
+        "scheckheft": u("sh") < 0.4,
+        "batteriezustand": eins("bat", ["belegt_gut", "belegt_mittel", "unbelegt", "belegt_schwach"]),
+        "wasserschaden": u("ws") < 0.05,
+        "einkaufsquelle": eins("quelle", ["privatinserat", "haendlerauktion", "inzahlungnahme"]),
+        "notloesungen": int(u("nl") * 3),
+        "gewaehrleistung_verkuerzt": u("gv") < 0.3,
+    }
+
+
+def wirtschaft() -> dict:
+    """Wirtschaftskern: Markt, Marktwert mit Teilfaktoren, Kalkulation - auf den Cent."""
+    modell, kanon = P.lade_modell(), P.lade_kanon_daten()
+    markte = {s: P.Markt(s, modell, kanon) for s in ("autohaus", "golden")}
+    markt_faelle = []
+    for seed, m in markte.items():
+        for markttag in (0, 6, 7, 300, 777, 2351, 4000, 9000):
+            for segment in ("kleinwagen", "kompaktklasse", "suv_gelaendewagen", "transporter"):
+                idx = m.index(segment, markttag, "mirell")
+                markt_faelle.append({"seed": seed, "markttag": markttag, "segment": segment, "marke": "mirell",
+                                     "wert": idx["wert"], "ursachen": idx["ursachen"],
+                                     "antrieb_elektro": m.index_antrieb("elektro", markttag),
+                                     "antrieb_diesel": m.index_antrieb("diesel", markttag)})
+    ursachen = {seed: [[u["id"], u["start"], u["ende"], u["marke"]] for u in m._ursachen]
+                for seed, m in markte.items()}
+    faelle = []
+    for i in range(60):
+        fz = _golden_fahrzeug(i, kanon, modell)
+        fahrzeug = P.Fahrzeug(**fz)
+        seed = "golden" if i % 2 else "autohaus"
+        spieltag = 1 + int(K.zufall("golden", "fahrzeug", "tag", i, 0) * 1300)
+        tag = P.tag_aus_spieltag(spieltag, modell)
+        mw = P.marktwert(fahrzeug, tag, markte[seed], modell=modell, kanon=kanon)
+        v = mw["marktwert_eur"]
+        ek = P.max_einkaufspreis(fahrzeug, tag, None, ["keine", "basis", "standard", "premium"][i % 4],
+                                 None, ["eigene_werkstatt", "fremd_frei"][i % 2], i % 5 != 0,
+                                 markte[seed], seed, modell, kanon,
+                                 ["sichtpruefung", "probefahrt", "technikpruefung"][i % 3],
+                                 1.0 + (i % 3) * 0.25, i % 4 == 1)
+        sk = P.standkosten(21 + i, fahrzeug, tag, markte[seed], seed, modell, kanon, wert_eur=v)
+        gw = P.gewaehrleistungsrisiko(fahrzeug, v, i % 2 == 0, modell)
+        hu = P.hu_erwartungskosten(fahrzeug, modell, kanon)
+        verkauf = round(v * 1.04)
+        einkauf = max(0, ek["max_einkaufspreis_eur"])
+        st = P.differenzbesteuerung(einkauf, verkauf, modell)
+        faelle.append({
+            "fahrzeug": fz, "seed": seed, "spieltag": spieltag,
+            "tag": {"markttag": tag.markttag, "monat": tag.monat, "spieljahr": tag.spieljahr},
+            "marktwert_cent": cent(v), "inseratsniveau_cent": cent(mw["inseratsniveau_eur"]),
+            "grundwert_cent": cent(mw["grundwert_eur"]), "maengelabzug_cent": cent(mw["maengelabzug_eur"]),
+            "faktoren": mw["faktoren"], "marktursachen": mw["marktursachen"],
+            "max_einkauf": {"optionen": {"aufbereitung": ["keine", "basis", "standard", "premium"][i % 4],
+                                         "werkstatt": ["eigene_werkstatt", "fremd_frei"][i % 2],
+                                         "reparieren": i % 5 != 0,
+                                         "pruefstufe": ["sichtpruefung", "probefahrt", "technikpruefung"][i % 3],
+                                         "flaechenfaktor": 1.0 + (i % 3) * 0.25,
+                                         "eigener_aufbereiter": i % 4 == 1},
+                            **{k: cent(ek[k]) for k in ("max_einkaufspreis_eur", "marktwert_nach_arbeit_eur",
+                                                        "reparatur_eur", "aufbereitung_eur", "standkosten_eur",
+                                                        "gewaehrleistungsruecklage_eur", "nebenkosten_eur",
+                                                        "zielrohertrag_eur")}},
+            "standkosten": {"markttage": 21 + i, "satz_cent": cent(sk["satz_eur_je_markttag"]),
+                            "gesamt_cent": cent(sk["gesamt_eur"])},
+            "gewaehrleistung": {"offengelegt": i % 2 == 0, "ruecklage_cent": cent(gw["ruecklage_eur"]),
+                                "risikofaktor": gw["risikofaktor"]},
+            "hu_cent": cent(hu["gesamt_eur"]),
+            "steuer": {"einkauf_eur": einkauf, "verkauf_eur": verkauf,
+                       "umsatzsteuer_cent": cent(st["umsatzsteuer_eur"])},
+        })
+    beispiel = P.differenzbesteuerung(15300, 18000, modell)
+    return {
+        "_hinweis": "ERZEUGT von tools/erzeuge_golden.py aus tools/preissim.py. Nicht von Hand aendern.",
+        "samen": [{"teile": t, "wert": str(P._samen(*t))} for t in
+                  (["autohaus", "welle", "kleinwagen", 1], ["golden", "ursache", "x", 0, "start"], ["ä|ß", 7])],
+        "ursachen": ursachen,
+        "markt": markt_faelle,
+        "saison": [{"segment": s, "monat": mo, "faktor": P.saisonfaktor(s, mo, modell)}
+                   for s in ("cabrio_roadster", "kompaktklasse", "suv_gelaendewagen") for mo in range(1, 13)],
+        "zielrohertrag": [{"marktwert_eur": w, "betrag_cent": cent(P.zielrohertrag(w, modell)["betrag_eur"])}
+                          for w in (800.0, 2500.0, 9999.99, 18000.0, 45000.0, 120000.0)],
+        "v8_beispiel": {"einkauf_eur": 15300, "verkauf_eur": 18000,
+                        "marge_cent": cent(beispiel["marge_eur"]),
+                        "umsatzsteuer_cent": cent(beispiel["umsatzsteuer_eur"])},
+        "fahrzeuge": faelle,
+    }
+
+
+ERZEUGER = {"kern_basis.json": kern_basis, "wirtschaft.json": wirtschaft}
 
 
 def erzeuge() -> dict[str, bytes]:

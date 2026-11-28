@@ -133,9 +133,14 @@ def tag_aus_markttag(markttag: int, modell: dict | None = None) -> Tag:
 # --------------------------------------------------------------------------- Zufall
 
 def _samen(*teile) -> int:
-    """Stabiler Ganzzahl-Samen aus beliebigen Teilen (ueber alle Laeufe und Rechner gleich)."""
+    """Stabiler Ganzzahl-Samen aus beliebigen Teilen (ueber alle Laeufe und Rechner gleich).
+
+    SHA-256, erste 7 Bytes gross-endian - genau wie der Godot-Kern (godot/kern/zufall/strom.gd,
+    tools/kern_ref.zufall). Bis M1 stand hier BLAKE2b; Godot bietet BLAKE2b nicht an, und ohne
+    denselben Zufall koennen Python und Godot nicht auf den Cent gleich rechnen (Kapitel 04, 8.3).
+    """
     text = "|".join(str(t) for t in teile)
-    return int.from_bytes(hashlib.blake2b(text.encode("utf-8"), digest_size=8).digest(), "big")
+    return int.from_bytes(hashlib.sha256(text.encode("utf-8")).digest()[:7], "big")
 
 
 def _gleichverteilt(*teile) -> float:
@@ -233,7 +238,9 @@ class Markt:
         marktjahre = self.markttage / self.modell["zeit"]["markttage_je_marktjahr"]
         plan: list[dict] = []
         for ursache in cfg["ursachen"]:
-            anzahl = max(0, int(round(ursache["haeufigkeit_je_marktjahr"] * marktjahre)))
+            # floor(x + 0,5) statt round(): Python rundet .5 auf die gerade Zahl, GDScript weg
+            # von null - der Kern muss dieselbe Zahl von Ursachen erzeugen.
+            anzahl = max(0, int(math.floor(ursache["haeufigkeit_je_marktjahr"] * marktjahre + 0.5)))
             for i in range(anzahl):
                 u1 = _gleichverteilt(self.seed, "ursache", ursache["id"], i, "start")
                 u2 = _gleichverteilt(self.seed, "ursache", ursache["id"], i, "dauer")
