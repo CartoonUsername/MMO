@@ -1014,7 +1014,8 @@ def max_einkaufspreis(fahrzeug: Fahrzeug, tag: Tag, zielrohertrag_prozent: float
                       werkstatt: str = "eigene_werkstatt", reparieren: bool = True,
                       markt: Markt | None = None, seed: str = "autohaus",
                       modell: dict | None = None, kanon: dict | None = None,
-                      pruefstufe: str = "sichtpruefung", flaechenfaktor: float = 1.0) -> dict:
+                      pruefstufe: str = "sichtpruefung", flaechenfaktor: float = 1.0,
+                      eigener_aufbereiter: bool = False) -> dict:
     """Kanon-Schnittstelle max_einkaufspreis(fahrzeug, zielrohertrag_prozent).
 
     Top-down-Rechnung der Branche. Mit Differenzbesteuerung gilt exakt:
@@ -1038,6 +1039,10 @@ def max_einkaufspreis(fahrzeug: Fahrzeug, tag: Tag, zielrohertrag_prozent: float
         nach.zustand[bauteil] = stufe
     nach.aufbereitung = aufbereitung
     aufbereitung_eur = wirkung["kosten_eur"]
+    # Eigener Aufbereiter: sein Lohn steht schon in den Fixkosten, je Fahrzeug faellt nur noch
+    # das Material an - dasselbe Prinzip wie der niedrige Satz der eigenen Werkstatt.
+    if eigener_aufbereiter:
+        aufbereitung_eur *= modell["aufbereitung"]["kostenanteil_mit_eigenem_aufbereiter"]
     aufbereitung_markttage = wirkung["dauer_markttage"]
 
     bewertung = marktwert(nach, tag, markt, seed, modell, kanon)
@@ -1391,6 +1396,11 @@ class Betrieb:
         self.zinsen_gesamt = 0.0
         self.ertragsteuer_gesamt = 0.0
         self.service_db_gesamt = 0.0
+        # Umsatz der Werkstatt mit fremden Kunden. Er gehoert in den Nenner der Umsatzrendite:
+        # die belegte Branchenrendite von 1,0 bis 1,4 Prozent (V8, R1 Abschnitt 3.3) bezieht
+        # sich auf den Gesamtumsatz, nicht auf den Fahrzeugumsatz allein. Ohne ihn erschien ein
+        # kleiner Hof mit Werkstatt bis zu einem Fuenftel rentabler, als er ist.
+        self.umsatz_service = 0.0
         self.zusatz_db_gesamt = 0.0
         self.grosshandelsverluste = 0.0
 
@@ -1530,7 +1540,7 @@ class Betrieb:
             grenze = max_einkaufspreis(fahrzeug, tag, s["zielrohertrag"], s["aufbereitung"],
                                        None, werkstatt, s["reparieren"], self.markt, self.seed,
                                        self.modell, self.kanon, s["pruefstufe"],
-                                       self.flaechenfaktor())
+                                       self.flaechenfaktor(), "aufbereiter" in self.mitarbeiter)
             preis = self._einkaufspreis(fahrzeug, roh["marktwert_eur"], tag)
             # Der Haendler kennt den Marktwert nicht genau. Er entscheidet mit seiner
             # Schaetzung, bezahlt aber den echten Preis und verkauft zum echten Wert.
@@ -1737,6 +1747,8 @@ class Betrieb:
             self._ergebnis_quartal -= self._tagesburn + fix_je_tag
             self.liquiditaet += service_je_tag
             self.service_db_gesamt += service_je_tag
+            self.umsatz_service += service_je_tag / self.modell["servicegeschaeft"][
+                "deckungsbeitrag_anteil_am_werkstattumsatz"]
             self._ergebnis_jahr += service_je_tag
             self._ergebnis_quartal += service_je_tag
             for posten in self.bestand:
@@ -1865,7 +1877,10 @@ class Betrieb:
             "zinsen_eur": self.zinsen_gesamt,
             "ertragsteuer_eur": self.ertragsteuer_gesamt,
             "ergebnis_eur": ergebnis,
-            "umsatzrendite": ergebnis / self.umsatz if self.umsatz else 0.0,
+            "umsatz_service_eur": self.umsatz_service,
+            "gesamtumsatz_eur": self.umsatz + self.umsatz_service,
+            "umsatzrendite": (ergebnis / (self.umsatz + self.umsatz_service)
+                              if self.umsatz + self.umsatz_service else 0.0),
             "umsatzrendite_fahrzeuggeschaeft": (ergebnis - self.service_db_gesamt - self.zusatz_db_gesamt)
                                                / self.umsatz if self.umsatz else 0.0,
             "mittlere_standtage": statistics.fmean(standtage) if standtage else 0.0,
@@ -1971,7 +1986,8 @@ def _fasse_standorte(seed: str, strategie: str, stufe: str, jahre: int, orte: li
                        "deckungsbeitrag_eur", "standkosten_eur", "fixkosten_eur",
                        "service_db_eur", "zusatz_db_eur", "zinsen_eur", "ertragsteuer_eur",
                        "ergebnis_eur", "eigenkapital_start_eur", "eigenkapital_ende_eur",
-                       "liquiditaetswarnungen", "saettigungsmeldungen"):
+                       "liquiditaetswarnungen", "saettigungsmeldungen",
+                       "umsatz_service_eur", "gesamtumsatz_eur"):
         gesamt[schluessel] = sum(t[schluessel] for t in teile)
     gewichte = [t["geschaefte"] for t in teile]
     gewicht_summe = sum(gewichte) or 1
@@ -1983,7 +1999,7 @@ def _fasse_standorte(seed: str, strategie: str, stufe: str, jahre: int, orte: li
     gesamt["handelsspanne_prozent"] = gesamt["handelsspanne_eur"] / u
     gesamt["rohertrag_prozent"] = gesamt["rohertrag_eur"] / u
     gesamt["deckungsbeitrag_prozent"] = gesamt["deckungsbeitrag_eur"] / u
-    gesamt["umsatzrendite"] = gesamt["ergebnis_eur"] / u
+    gesamt["umsatzrendite"] = gesamt["ergebnis_eur"] / (gesamt["gesamtumsatz_eur"] or 1.0)
     gesamt["umsatzrendite_fahrzeuggeschaeft"] = (gesamt["ergebnis_eur"] - gesamt["service_db_eur"]
                                                  - gesamt["zusatz_db_eur"]) / u
     db = gesamt["deckungsbeitrag_eur"] + gesamt["service_db_eur"] + gesamt["zusatz_db_eur"]
@@ -2317,6 +2333,38 @@ def preisfenster(offsets: tuple[float, ...] = (-0.12, -0.08, -0.04, 0.0, 0.04, 0
 
 # --------------------------------------------------------------------------- Pruefungen
 
+def v8_preisbaender(seeds: list[str], jahre: int = 3, stufe: str = "fachhaendler",
+                    modell: dict | None = None, kanon: dict | None = None,
+                    strategie: str = "lehrbuch") -> list[dict]:
+    """Spanne je Preisband gegen die Staffel aus kennzahlen.rohertrag_staffel_nach_preis.
+
+    Spanne = (Verkaufspreis - Einkaufspreis - Reparatur) / Verkaufspreis. Die Instandsetzung
+    gehoert zum Einstandspreis; Aufbereitung, Steuer, Standkosten und Gewaehrleistung stehen
+    wie in der V8-Musterrechnung unter der Spanne. Abgaben an den Grosshandel zaehlen nicht,
+    sie sind kein Verkauf an Kunden.
+    """
+    modell = modell or lade_modell()
+    kanon = kanon or lade_kanon_daten()
+    verkaeufe: list[dict] = []
+    for s in seeds:
+        b = Betrieb(s, strategie, stufe, jahre, "walbek", modell, kanon)
+        b.laufe()
+        verkaeufe += [v for v in b.verkaeufe if not v["grosshandel"]]
+    ergebnis, unten = [], 0.0
+    for band in modell["kennzahlen"]["rohertrag_staffel_nach_preis"]:
+        oben = band["bis_eur"]
+        g = [v for v in verkaeufe if unten <= v["verkauf_eur"] < oben]
+        umsatz = sum(v["verkauf_eur"] for v in g)
+        spanne = (sum(v["verkauf_eur"] - v["einkauf_eur"] - v["reparatur_eur"] for v in g) / umsatz
+                  if umsatz else None)
+        ergebnis.append({"von_eur": unten, "bis_eur": oben, "verkaeufe": len(g), "spanne": spanne,
+                         "ziel": tuple(band["spanne"]),
+                         "deckungsbeitrag_je_fahrzeug_eur": (sum(v["deckungsbeitrag_eur"] for v in g)
+                                                            / len(g) if g else None)})
+        unten = oben
+    return ergebnis
+
+
 def pruefe_alles(seeds: list[str] | None = None, jahre: int = 3, stufe: str = "fachhaendler",
                  modell: dict | None = None, kanon: dict | None = None,
                  mindest_geschaefte: int = 20000) -> dict:
@@ -2346,7 +2394,12 @@ def pruefe_alles(seeds: list[str] | None = None, jahre: int = 3, stufe: str = "f
         if e["rohertrag_je_fahrzeug_eur"] > 3500:
             fehler.append(f"{name}: Rohertrag je Fahrzeug {e['rohertrag_je_fahrzeug_eur']:.0f} EUR "
                           f"ist unrealistisch hoch (US-Referenz 1.409 bis 1.634 USD)")
-        if e["wachstumsverhaeltnis"] > 2.5:
+        # Wachstum vergleicht die beiden LETZTEN Jahre. Bei nur zwei Jahren ist das erste das
+        # Anlaufjahr (Hof wird gefuellt); dort misst das Verhaeltnis den Anlauf, nicht das
+        # Wachstum. Bei duennen V8-Margen liegt das Anlaufjahr nahe null, und das Verhaeltnis
+        # wurde zum Artefakt (saat-1, reparatur_flip: 15.776 -> 174.516 EUR, Faktor 11; mit
+        # drei Jahren 0,84). Deshalb erst ab drei Jahren pruefen.
+        if jahre >= 3 and e["wachstumsverhaeltnis"] > 2.5:
             fehler.append(f"{name}: Jahresergebnis waechst um Faktor {e['wachstumsverhaeltnis']:.2f} "
                           f"- Hinweis auf unbegrenztes Wachstum")
         if e["mittlere_standtage"] > 0 and not (20 <= e["mittlere_standtage"] <= 110):
@@ -2361,10 +2414,37 @@ def pruefe_alles(seeds: list[str] | None = None, jahre: int = 3, stufe: str = "f
     if not (unten - 15 <= lehrbuch["mittlere_standtage"] <= oben + 25):
         warnungen.append(f"lehrbuch: mittlere Standzeit {lehrbuch['mittlere_standtage']:.0f} "
                          f"verfehlt den Zielbereich {unten} bis {oben} Markttage")
+    # Inhaber-Vorgabe V8: Umsatzrendite 1,0 bis 1,4 Prozent nach allen Kosten. Knapp daneben
+    # ist eine Warnung; mehr als das 1,6-Fache oder weniger als die Haelfte ist ein Fehler,
+    # damit die Wirtschaft nicht unbemerkt wieder zu grosszuegig wird (vor der Kalibrierung
+    # am 2026-11-28 lag der Lehrbuch-Haendler bei 3,2 Prozent).
     unten, oben = kz["umsatzrendite_betrieb_ziel"]
-    if not (unten * 0.5 <= lehrbuch["umsatzrendite"] <= oben * 1.6):
-        warnungen.append(f"lehrbuch: Umsatzrendite {lehrbuch['umsatzrendite']:.2%} verfehlt den "
-                         f"Zielbereich {unten:.0%} bis {oben:.0%}")
+    r = lehrbuch["umsatzrendite"]
+    if not (unten * 0.5 <= r <= oben * 1.6):
+        fehler.append(f"lehrbuch: Umsatzrendite {r:.2%} weit ausserhalb von V8 "
+                      f"({unten:.1%} bis {oben:.1%})")
+    elif not (unten <= r <= oben):
+        warnungen.append(f"lehrbuch: Umsatzrendite {r:.2%} knapp ausserhalb von V8 "
+                         f"({unten:.1%} bis {oben:.1%})")
+    # V8: Spanne je Preisband. Das Referenzband (das 18.000-EUR-Auto der Musterrechnung) ist
+    # hart, die uebrigen Baender sind Warnungen, weil dort weniger Fahrzeuge gehandelt werden.
+    ref_unten, ref_oben = kz["v8_referenzband_eur"]
+    toleranz = kz["v8_referenzband_toleranz"]
+    for band in v8_preisbaender(seeds, jahre, stufe, modell, kanon):
+        if band["spanne"] is None or band["verkaeufe"] < 30:
+            continue
+        lo, hi = band["ziel"]
+        von = f"{band['von_eur']:,.0f}".replace(",", ".")
+        bis = "unbegrenzt" if band["bis_eur"] >= 10 ** 8 else f"{band['bis_eur']:,.0f}".replace(",", ".")
+        text = (f"lehrbuch: Spanne {band['spanne']:.1%} im Preisband {von} bis {bis} EUR "
+                f"({band['verkaeufe']} Verkaeufe), Staffel {lo:.0%} bis {hi:.0%}")
+        if band["von_eur"] == ref_unten and band["bis_eur"] == ref_oben:
+            if not (lo - toleranz <= band["spanne"] <= hi + toleranz):
+                fehler.append(text + " - V8-Referenzband verfehlt")
+            elif not (lo <= band["spanne"] <= hi):
+                warnungen.append(text + " - innerhalb der Toleranz, aber am Rand")
+        elif not (lo <= band["spanne"] <= hi):
+            warnungen.append(text)
     if lehrbuch["rohertrag_prozent"] > kz["rohertrag_prozent_obergrenze_belegt"] * 2.2:
         fehler.append(f"lehrbuch: Rohertrag {lehrbuch['rohertrag_prozent']:.1%} vom Umsatz liegt mehr "
                       f"als doppelt ueber der belegten Obergrenze von 7 Prozent")

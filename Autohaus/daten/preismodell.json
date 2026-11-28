@@ -932,8 +932,10 @@
       "hebel_ein_umschlag_je_markttage": "belegt: je 2,5 Tage kuerzere Durchlaufzeit ein Lagerumschlag mehr im Jahr (R2 Quelle 55)",
       "stufen_hebung": "frei: Spielregel, wie stark eine Aufbereitungsstufe die Optikstufen hebt",
       "beste_erreichbare_stufe": "frei: Aufbereitung veraendert nie die Technik (Kanon-Schnittstelle aufbereitungswirkung)",
-      "segment_kostenfaktor": "schaetzung: groessere Fahrzeuge kosten mehr Aufbereitung; keine Quelle"
-    }
+      "segment_kostenfaktor": "schaetzung: groessere Fahrzeuge kosten mehr Aufbereitung; keine Quelle",
+      "kostenanteil_mit_eigenem_aufbereiter": "V8-Kalibrierung 2026-11-28: Schaetzung. Mit eigenem Aufbereiter faellt je Fahrzeug nur das Material an (Politur, Reinigungsmittel, Kleinteile), rund ein Drittel des Fremdpreises; der Lohn steht in fixkosten.loehne. Vorher kostete der Aufbereiter rund 3.500 EUR im Monat, ohne je Fahrzeug etwas zu sparen - dadurch verdiente der Fachhaendler mit V8-Margen weniger als der Kleinhaendler. Gleiches Prinzip wie reparatur.stundensatz_eur.eigene_werkstatt."
+    },
+    "kostenanteil_mit_eigenem_aufbereiter": 0.35
   },
   "hu": {
     "_quelle": "R2 Abschnitt 6: Intervall 2 Jahre, Kosten rund 143 bis 170 EUR mit zitiertem Bundesdurchschnitt 163 EUR, Nachpruefung rund 20 EUR, Dauer rund 30 Minuten, rund 20 Prozent erhebliche Maengel (Quelle 28 bis 33)",
@@ -1051,11 +1053,11 @@
   },
   "einkauf": {
     "_quelle": "R1 Abschnitt 3.1, 3.4, 3.7 und R2 Abschnitt 9, 11: Haendlermarge 10 bis 20 Prozent (C), Inzahlungnahme bei 3.000-EUR-Fahrzeugen oft nur rund 50 Prozent, Top-down-Kalkulation als Branchenlogik; ein methodisch dokumentierter Durchschnittsabschlag fehlt",
-    "zielrohertrag_grundbetrag_eur": 300,
-    "zielrohertrag_anteil_vom_marktwert": 0.055,
+    "zielrohertrag_grundbetrag_eur": 200,
+    "zielrohertrag_anteil_vom_marktwert": 0.015,
     "zielrohertrag_grenzen_prozent": [
-      0.03,
-      0.13
+      0.01,
+      0.06
     ],
     "pruefwert_rohertrag_je_fahrzeug_usd": [
       1409,
@@ -1063,20 +1065,21 @@
     ],
     "abschlag_erwartet": {
       "_quelle": "R1 Abschnitt 5.3 und R2 Abschnitt 9: privat 15 bis 35 Prozent unter Haendlerverkauf, bis 50 Prozent unter 4.000 EUR; die Werte je Quelle sind Schaetzung. Der Mittelwert 0,25 mit Streuung 0,10 bildet die belegte Bandbreite 15 bis 35 Prozent genau ab - nicht nur ihre untere Haelfte. Das ist der Grund, warum der Spieler suchen muss: nur das obere Drittel der Angebote liegt unter dem Top-down-Grenzpreis",
-      "privatinserat": 0.25,
-      "haendlerauktion": 0.24,
-      "inzahlungnahme": 0.32,
-      "insolvenzposten": 0.36,
-      "behoerdenverkauf": 0.32,
-      "leasingrueckgabe": 0.2,
-      "haendlerkollege": 0.12,
-      "import": 0.22,
-      "nachlass": 0.3,
+      "privatinserat": 0.225,
+      "haendlerauktion": 0.216,
+      "inzahlungnahme": 0.288,
+      "insolvenzposten": 0.324,
+      "behoerdenverkauf": 0.288,
+      "leasingrueckgabe": 0.18,
+      "haendlerkollege": 0.108,
+      "import": 0.198,
+      "nachlass": 0.27,
       "streuung": 0.1,
       "kleinbetrag_grenze_eur": 9000,
       "kleinbetrag_abschlag_max": 0.58,
       "_kleinbetrag": "Belegt ist ein Punkt: bei Fahrzeugen um 3.000 EUR bietet der Haendler oft nur rund die Haelfte des Werts (R1 Q31, R2 Abschnitt 9). Die Gerade durch diesen Punkt: Abschlag = grund + (max - grund) * (1 - Marktwert/9000); bei 3.000 EUR ergibt das 49,7 Prozent, bei 9.000 EUR und darueber gilt der normale Abschlag. Grund dafuer ist nicht Willkuer, sondern Rechnen: Pruefung, Transport, Gewaehrleistungsruecklage und Flaeche kosten bei einem 3.000-EUR-Auto fast dasselbe wie bei einem 30.000-EUR-Auto.",
-      "_haendlerauktion": "Die Haendlerauktion ist der Ort, an dem Haendler zum Haendlereinkaufspreis kaufen; die Schwacke-Liste nennt genau diesen Preis neben dem Haendlerverkaufspreis (R2 Abschnitt 9, Quelle 61). Veroeffentlicht ist der Abstand nicht. 24 Prozent liegen in der belegten Bandbreite 15 bis 35 Prozent (R2 Abschnitt 9) und sind so gewaehlt, dass ein Auktionsfahrzeug nach der Kommission von 250 EUR plus 1 Prozent (R2 Quelle 66) den Top-down-Grenzpreis ueberhaupt erreichen kann. Mit 18 Prozent war die Strategie 'Auktions-Arbitrage' in der Simulation nicht spielbar."
+      "_haendlerauktion": "Die Haendlerauktion ist der Ort, an dem Haendler zum Haendlereinkaufspreis kaufen; die Schwacke-Liste nennt genau diesen Preis neben dem Haendlerverkaufspreis (R2 Abschnitt 9, Quelle 61). Veroeffentlicht ist der Abstand nicht. 24 Prozent liegen in der belegten Bandbreite 15 bis 35 Prozent (R2 Abschnitt 9) und sind so gewaehlt, dass ein Auktionsfahrzeug nach der Kommission von 250 EUR plus 1 Prozent (R2 Quelle 66) den Top-down-Grenzpreis ueberhaupt erreichen kann. Mit 18 Prozent war die Strategie 'Auktions-Arbitrage' in der Simulation nicht spielbar.",
+      "_v8_kalibrierung": "V8-Kalibrierung 2026-11-28 (Inhaber-Vorgabe V8, docs/INHABER-VORGABEN.md): alle Quellenabschlaege mit 0,9 multipliziert (privatinserat 0,25 -> 0,225). Die belegte Bandbreite 15 bis 35 Prozent beschreibt den Abstand privater Angebote zum Haendlerverkaufspreis; der Haendler erzielt davon im Schnitt nur 10 bis 20 Prozent (R1 Abschnitt 3.1, V8), weil das echte Schnaeppchen meist schon weg ist. Vorher: {\"privatinserat\": 0.25, \"haendlerauktion\": 0.24, \"inzahlungnahme\": 0.32, \"insolvenzposten\": 0.36, \"behoerdenverkauf\": 0.32, \"leasingrueckgabe\": 0.2, \"haendlerkollege\": 0.12, \"import\": 0.22, \"nachlass\": 0.3}"
     },
     "einkaufsaufschlag_bei_eigener_nachfrage": {
       "_quelle": "frei: Exploitschutz. Keine Quelle; verhindert, dass ein Spieler ein Segment unbegrenzt leerkauft",
@@ -1137,6 +1140,9 @@
       "spezialist": 30,
       "haus_mit_namen": 38,
       "institution": 46
+    },
+    "_quellen": {
+      "zielrohertrag": "V8-Kalibrierung 2026-11-28 (Inhaber-Vorgabe V8, docs/INHABER-VORGABEN.md): Der Zielrohertrag ist der Deckungsbeitrag, den der Haendler je Fahrzeug einplant. V8 rechnet 320 EUR bei 18.000 EUR, die einen Fixkostenanteil von 140 EUR und 180 EUR Gewinn decken. Beim Fachhaendler der Simulation liegt der Fixkostenanteil nach Werkstatt bei rund 300 EUR je Fahrzeug, also gilt 300 + 180 = rund 480 EUR; 200 EUR + 1,5 Prozent ergibt bei 18.000 EUR genau 470 EUR. Vorher 300 EUR + 5.5 Prozent (rund 1.290 EUR), Grenzen [0.03, 0.13]: das ergab 3,2 Prozent Umsatzrendite statt 1,0 bis 1,4."
     }
   },
   "grosshandel": {
@@ -1279,7 +1285,7 @@
   },
   "servicegeschaeft": {
     "_quelle": "R1 Q42 (ZDK): das Servicegeschaeft traegt ueber 60 Prozent des Deckungsbeitrags III eines Autohauses. K1 rechnet damit, weil das Fahrzeuggeschaeft allein die belegte Zielrendite von 3 Prozent nicht erreichen kann (Begruendung in K1 Abschnitt 11)",
-    "deckungsbeitrag_je_hebebuehne_je_markttag_eur": 250,
+    "deckungsbeitrag_je_hebebuehne_je_markttag_eur": 390,
     "anteil_am_gesamtdeckungsbeitrag_ziel": 0.45,
     "anteil_am_gesamtdeckungsbeitrag_grenze": [
       0.25,
@@ -1287,18 +1293,20 @@
     ],
     "gehoert_zu_kapitel": "K6",
     "_quellen": {
-      "deckungsbeitrag_je_hebebuehne_je_markttag_eur": "schaetzung, aber gerechnet statt geraten: ein freier Betrieb verrechnet rund 95 EUR je Stunde (R2 Abschnitt 13, Quelle 79; GDV-Gutachtensatz 202 EUR, R1 Q27). Ein Mechaniker schreibt an einem Tag rund sechs produktive Stunden, das sind rund 570 EUR Umsatz; nach Lohn und Teileeinsatz bleiben davon knapp 45 Prozent, also rund 250 EUR Deckungsbeitrag je besetzter Hebebuehne und Markttag. Eine Hebebuehne ohne Mechaniker bringt nur einen Bruchteil davon.",
+      "deckungsbeitrag_je_hebebuehne_je_markttag_eur": "V8-Kalibrierung 2026-11-28, VORSCHLAG (Claude), bewusst grosszuegig. Ein freier Betrieb verrechnet rund 95 EUR je Stunde (R2 Abschnitt 13, Quelle 79); sechs produktive Stunden ergeben rund 570 EUR Werkstattumsatz je Markttag. Der alte Wert 250 EUR zog davon den Mechanikerlohn ab, der aber schon in fixkosten.loehne_eur_je_marktmonat steht (Doppelzaehlung). Ohne Lohn bleibt nach rund 31 Prozent Teileeinsatz rund 390 EUR. BEKANNTE SCHWAECHE: Gemeinkosten der Werkstatt (Energie, Werkzeug, Wartung, Entsorgung, Annahme) stehen in keinem Posten; damit bringt ein Mechaniker rund 45 Prozent Marge auf seinen Umsatz, mehr als eine echte freie Werkstatt. Mit 250 EUR gehen aber Fachhaendler und Vertragspartner bei V8-Margen pleite, weil die Ausbaustufen (fortschritt_referenz, K10) auf die alten, zu hohen Fahrzeugmargen ausgelegt sind. Der Wert bleibt deshalb vorlaeufig bei 390 EUR, bis die Stufen neu ausgelegt sind (offener Punkt V8-2 in K1 Abschnitt 22). Eigene Reparaturen kosten 55 EUR je Stunde, das entspricht dem entgangenen Fremdumsatz dieser Stunde (390 / 6 = 65 EUR).",
       "anteil_am_gesamtdeckungsbeitrag_ziel": "schaetzung: unter den belegten ueber 60 Prozent (R1 Q42), weil der Hof kleiner ist als ein Markenbetrieb",
       "deckungsbeitrag_ohne_werkstattpersonal_anteil": "schaetzung: Wer keinen Mechaniker hat, schraubt selbst und schafft neben Einkauf und Verkauf hoechstens rund eine produktive Stunde am Tag, also ein Fuenftel.",
-      "anteil_am_gesamtdeckungsbeitrag_grenze": "belegt als Obergrenze: R1 Q42 (ZDK) nennt ueber 60 Prozent des Deckungsbeitrags III fuer ein Autohaus. Der geerbte Hinterhof liegt darunter, die oberste Stufe erreicht mit 62 Prozent genau den belegten Wert - und das nicht durch eine gesetzte Zahl, sondern weil vier besetzte Hebebuehnen mehr verdienen als 44 Stellplaetze."
+      "anteil_am_gesamtdeckungsbeitrag_grenze": "belegt als Obergrenze: R1 Q42 (ZDK) nennt ueber 60 Prozent des Deckungsbeitrags III fuer ein Autohaus. Der geerbte Hinterhof liegt darunter, die oberste Stufe erreicht mit 62 Prozent genau den belegten Wert - und das nicht durch eine gesetzte Zahl, sondern weil vier besetzte Hebebuehnen mehr verdienen als 44 Stellplaetze.",
+      "deckungsbeitrag_anteil_am_werkstattumsatz": "V8-Kalibrierung 2026-11-28: 390 / 570 EUR. Daraus rechnet preissim.py den Werkstattumsatz, der in den Nenner der Umsatzrendite gehoert (die Branchenrendite bezieht sich auf den Gesamtumsatz)."
     },
-    "deckungsbeitrag_ohne_werkstattpersonal_anteil": 0.2
+    "deckungsbeitrag_ohne_werkstattpersonal_anteil": 0.2,
+    "deckungsbeitrag_anteil_am_werkstattumsatz": 0.684
   },
   "kennzahlen": {
     "_quelle": "R1 Abschnitt 3.1 bis 3.3 und 5.3, R2 Abschnitt 16: Umsatzrendite real 1,1 Prozent und Branchenziel 3 Prozent; Rohertrag je Gebrauchtwagen unter 7 Prozent vom Verkaufspreis; Handelsspanne 5 bis 15 Prozent bzw. Rohmarge 10 bis 20 Prozent; Standzeit 55 bis 56 Inseratstage; Lagerumschlag Deutschland abgeleitet 3,7 bis 6,6, international 7 bis 12",
     "handelsspanne_prozent_ziel": [
       0.1,
-      0.2
+      0.18
     ],
     "rohertrag_prozent_ziel": [
       0.04,
@@ -1314,8 +1322,8 @@
       0.025
     ],
     "umsatzrendite_betrieb_ziel": [
-      0.02,
-      0.04
+      0.01,
+      0.014
     ],
     "umsatzrendite_betrieb_warnung_ab": 0.06,
     "umsatzrendite_betrieb_fehler_ab": 0.08,
@@ -1339,8 +1347,51 @@
       "anteil_ueber_90_markttage_ziel_max": "belegt: Risikobestand von 38 auf 18 Prozent gesunken (R1 Q13)",
       "lagerumschlag_meisterschaft": "belegt: NADA 12 Umschlaege je Jahr (R2 Quelle 54), ausdruecklich als Meisterschaftsziel und nicht als Startzustand",
       "standzeit_markttage_meisterschaft": "belegt: NADA 30 Tage, Spitzenbetriebe 20 Tage (R2 Quelle 54, 55)",
-      "standzeit_markttage_ziel": "belegt: Inseratsdauer 55 bis 56 Tage (R1 Q11), Bestandsdauer 72 bis 98 Tage (R2 Quelle 49, 50), NADA-Zielwert 30 Tage und Spitzenbetriebe 20 Tage (R2 Quelle 54, 55). Der untere Rand von 30 Tagen gilt fuer das Billigsegment: drei Viertel aller Anfragen liegen unter 25.000 EUR (R1 Q36), billige Fahrzeuge stehen deshalb kuerzer."
-    }
+      "standzeit_markttage_ziel": "belegt: Inseratsdauer 55 bis 56 Tage (R1 Q11), Bestandsdauer 72 bis 98 Tage (R2 Quelle 49, 50), NADA-Zielwert 30 Tage und Spitzenbetriebe 20 Tage (R2 Quelle 54, 55). Der untere Rand von 30 Tagen gilt fuer das Billigsegment: drei Viertel aller Anfragen liegen unter 25.000 EUR (R1 Q36), billige Fahrzeuge stehen deshalb kuerzer.",
+      "v8": "V8-Kalibrierung 2026-11-28 (Inhaber-Vorgabe V8, docs/INHABER-VORGABEN.md): umsatzrendite_betrieb_ziel war [0,02; 0,04] (Branchenziel 3 Prozent), V8 legt 1,0 bis 1,4 Prozent als realistischen Normalfall fest; das Branchenziel von rund 3 Prozent bleibt fuer Meisterschaft erreichbar. handelsspanne_prozent_ziel war [0.1, 0.2]. Die Spanne wird je Preisband gegen die Staffel geprueft, weil billige Fahrzeuge prozentual mehr Spanne tragen (gleiche Staffel wie godot/daten/fahrzeuge_graubox.json); V8 mit 18.000 EUR liegt im Band 15.000 bis 25.000 EUR. Spanne hier = Verkaufspreis minus Einkaufspreis minus Reparatur, weil die Instandsetzung zum Einstandspreis gehoert."
+    },
+    "rohertrag_staffel_nach_preis": [
+      {
+        "bis_eur": 3000,
+        "spanne": [
+          0.4,
+          0.6
+        ]
+      },
+      {
+        "bis_eur": 8000,
+        "spanne": [
+          0.22,
+          0.35
+        ]
+      },
+      {
+        "bis_eur": 15000,
+        "spanne": [
+          0.14,
+          0.22
+        ]
+      },
+      {
+        "bis_eur": 25000,
+        "spanne": [
+          0.1,
+          0.18
+        ]
+      },
+      {
+        "bis_eur": 999999999,
+        "spanne": [
+          0.08,
+          0.12
+        ]
+      }
+    ],
+    "v8_referenzband_eur": [
+      15000,
+      25000
+    ],
+    "v8_referenzband_toleranz": 0.01
   },
   "exploitschutz": {
     "_quelle": "Kanon-Leitplanken (keine unendliche passive Geldquelle, kein sinnloses Wiederholen) und R1 Abschnitt 5.7; die Zahlen sind frei gewaehlt und per Simulation kalibriert",
@@ -1398,9 +1449,9 @@
         ],
         "eigenkapital_start_eur": 18000,
         "eigenkapital_ziel_eur": 55000,
-        "tagesgewinn_eur": 213,
-        "wochengewinn_eur": 1493,
-        "verkaeufe_je_spielwoche": 3.7,
+        "tagesgewinn_eur": 236,
+        "wochengewinn_eur": 1653,
+        "verkaeufe_je_spielwoche": 5.8,
         "aufstieg_bei_eigenkapital_eur": 55000,
         "standorte": 1,
         "regionen": [
@@ -1421,9 +1472,9 @@
         ],
         "eigenkapital_start_eur": 55000,
         "eigenkapital_ziel_eur": 130000,
-        "tagesgewinn_eur": 866,
-        "wochengewinn_eur": 6063,
-        "verkaeufe_je_spielwoche": 9.8,
+        "tagesgewinn_eur": 1022,
+        "wochengewinn_eur": 7151,
+        "verkaeufe_je_spielwoche": 11.4,
         "aufstieg_bei_eigenkapital_eur": 130000,
         "standorte": 1,
         "regionen": [
@@ -1445,9 +1496,9 @@
         ],
         "eigenkapital_start_eur": 130000,
         "eigenkapital_ziel_eur": 280000,
-        "tagesgewinn_eur": 1417,
-        "wochengewinn_eur": 9918,
-        "verkaeufe_je_spielwoche": 18.2,
+        "tagesgewinn_eur": 695,
+        "wochengewinn_eur": 4863,
+        "verkaeufe_je_spielwoche": 20.5,
         "aufstieg_bei_eigenkapital_eur": 280000,
         "standorte": 1,
         "regionen": [
@@ -1471,9 +1522,9 @@
         ],
         "eigenkapital_start_eur": 280000,
         "eigenkapital_ziel_eur": 640000,
-        "tagesgewinn_eur": 2002,
-        "wochengewinn_eur": 14011,
-        "verkaeufe_je_spielwoche": 27.4,
+        "tagesgewinn_eur": 1132,
+        "wochengewinn_eur": 7927,
+        "verkaeufe_je_spielwoche": 29.7,
         "aufstieg_bei_eigenkapital_eur": 640000,
         "standorte": 1,
         "regionen": [
@@ -1497,9 +1548,9 @@
         ],
         "eigenkapital_start_eur": 640000,
         "eigenkapital_ziel_eur": 1140000,
-        "tagesgewinn_eur": 4250,
-        "wochengewinn_eur": 29750,
-        "verkaeufe_je_spielwoche": 58.6,
+        "tagesgewinn_eur": 1828,
+        "wochengewinn_eur": 12797,
+        "verkaeufe_je_spielwoche": 62.8,
         "aufstieg_bei_eigenkapital_eur": 1140000,
         "standorte": 2,
         "regionen": [
@@ -1525,9 +1576,9 @@
         ],
         "eigenkapital_start_eur": 1140000,
         "eigenkapital_ziel_eur": 1760000,
-        "tagesgewinn_eur": 5591,
-        "wochengewinn_eur": 39135,
-        "verkaeufe_je_spielwoche": 86.8,
+        "tagesgewinn_eur": 4272,
+        "wochengewinn_eur": 29906,
+        "verkaeufe_je_spielwoche": 91.2,
         "aufstieg_bei_eigenkapital_eur": 1760000,
         "standorte": 3,
         "regionen": [
@@ -1555,9 +1606,9 @@
         ],
         "eigenkapital_start_eur": 1760000,
         "eigenkapital_ziel_eur": null,
-        "tagesgewinn_eur": 6070,
-        "wochengewinn_eur": 42487,
-        "verkaeufe_je_spielwoche": 97.4,
+        "tagesgewinn_eur": 5826,
+        "wochengewinn_eur": 40779,
+        "verkaeufe_je_spielwoche": 101.8,
         "aufstieg_bei_eigenkapital_eur": null,
         "standorte": 3,
         "regionen": [
@@ -1587,13 +1638,13 @@
       "quartalsziel": 0.4
     },
     "quest_harte_obergrenze_eur_je_stufe": {
-      "hinterhof": 500,
-      "kleinhaendler": 2100,
-      "fachhaendler": 3450,
-      "vertragspartner": 4900,
-      "spezialist": 10400,
-      "haus_mit_namen": 13700,
-      "institution": 14850
+      "hinterhof": 600,
+      "kleinhaendler": 2500,
+      "fachhaendler": 1700,
+      "vertragspartner": 2750,
+      "spezialist": 4500,
+      "haus_mit_namen": 10450,
+      "institution": 14250
     },
     "sachbelohnung_statt_geld_bevorzugt": true,
     "hinweis": "Die harten Obergrenzen je Stufe werden aus fortschritt_referenz.wochengewinn_eur mal quest_anteil_am_wochengewinn.nebenquest_gross berechnet und von tools/preissim.py eingetragen"
@@ -1667,9 +1718,12 @@
   ],
   "wettbewerb": {
     "_quelle": "R2 Abschnitt 11 belegt rund 30.000 registrierte Haendler auf den B2B-Boersen und die Konkurrenz freier Handelsgruppen; R1 Q37 belegt, dass guenstige Privatangebote ein Mehrfaches an Anfragen erhalten. Daraus folgt: das echte Schnaeppchen ist meistens schon weg. Die Staerke des Abgriffs ist frei gewaehlt und per Simulation kalibriert - ohne sie kauft ein disziplinierter Spieler nur noch das beste Zehntel des Marktes und erzielt 16 Prozent Rohertrag statt der belegten unter 7 Prozent.",
-    "abgriff_je_prozentpunkt_unter_grenze": 0.04,
+    "abgriff_je_prozentpunkt_unter_grenze": 0.06,
     "abgriff_deckel": 0.88,
     "vorsprung_je_rang": 0.04,
-    "hinweis": "Das ist kein Wuerfel gegen den Spieler: der Abgriff haengt allein daran, WIE weit ein Angebot unter dem eigenen Grenzpreis liegt. Wer schneller ist (Einkaeufer, Kontakte, hoeherer Rang), verliert weniger. Die Entscheidung bleibt lesbar: 'Das Auto war schon verkauft, als du angerufen hast.'"
+    "hinweis": "Das ist kein Wuerfel gegen den Spieler: der Abgriff haengt allein daran, WIE weit ein Angebot unter dem eigenen Grenzpreis liegt. Wer schneller ist (Einkaeufer, Kontakte, hoeherer Rang), verliert weniger. Die Entscheidung bleibt lesbar: 'Das Auto war schon verkauft, als du angerufen hast.'",
+    "_quellen": {
+      "abgriff_je_prozentpunkt_unter_grenze": "V8-Kalibrierung 2026-11-28 (Inhaber-Vorgabe V8, docs/INHABER-VORGABEN.md): von 0.04 auf 0,06 erhoeht; zusammen mit den Angebotsabschlaegen bringt das die Spanne im V8-Referenzband (15.000 bis 25.000 EUR) von 24,4 auf rund 18,6 Prozent."
+    }
   }
 }
