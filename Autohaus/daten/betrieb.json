@@ -3300,12 +3300,18 @@
    "geprueft_werden": [
     "bremsen_belaege_duenn",
     "bremsen_leitung_korrodiert",
+    "bremsen_scheiben_riefen",
     "bremsen_ungleich_bremsend",
-    "reifen_profil_gering",
-    "reifen_alter_ueberschritten",
-    "fahrwerk_stossdaempfer_muede",
+    "elektrik_fehlerspeicher_eintraege",
+    "elektrik_sensorfehler",
     "fahrwerk_querlenker_spiel",
-    "elektrik_fehlerspeicher_eintraege"
+    "fahrwerk_stossdaempfer_muede",
+    "getriebe_oelverlust",
+    "motor_kuehlwasserverlust",
+    "motor_oelverlust",
+    "reifen_einseitiger_verschleiss",
+    "reifen_profil_gering",
+    "reifen_ungleiche_paarung"
    ],
    "nicht_vermeidbar": [
     "karosserie_rost_unterboden"
