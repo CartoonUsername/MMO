@@ -1053,8 +1053,8 @@
   },
   "einkauf": {
     "_quelle": "R1 Abschnitt 3.1, 3.4, 3.7 und R2 Abschnitt 9, 11: Haendlermarge 10 bis 20 Prozent (C), Inzahlungnahme bei 3.000-EUR-Fahrzeugen oft nur rund 50 Prozent, Top-down-Kalkulation als Branchenlogik; ein methodisch dokumentierter Durchschnittsabschlag fehlt",
-    "zielrohertrag_grundbetrag_eur": 175,
-    "zielrohertrag_anteil_vom_marktwert": 0.0125,
+    "zielrohertrag_grundbetrag_eur": 200,
+    "zielrohertrag_anteil_vom_marktwert": 0.015,
     "zielrohertrag_grenzen_prozent": [
       0.01,
       0.06
@@ -1142,7 +1142,7 @@
       "institution": 46
     },
     "_quellen": {
-      "zielrohertrag": "V8-Kalibrierung 2026-11-28 (Inhaber-Vorgabe V8, docs/INHABER-VORGABEN.md): Der Zielrohertrag ist der Deckungsbeitrag, den der Haendler je Fahrzeug einplant. V8 rechnet 320 EUR bei 18.000 EUR, die einen Fixkostenanteil von 140 EUR und 180 EUR Gewinn decken. Beim Fachhaendler der Simulation liegt der Fixkostenanteil nach Werkstatt bei rund 300 EUR je Fahrzeug, also gilt 300 + 180 = rund 480 EUR; Gewaehlt 175 EUR + 1,25 Prozent (rund 400 EUR bei 18.000 EUR): mit 200 EUR + 1,5 Prozent lag der Lehrbuch-Haendler bei 1,59 Prozent Umsatzrendite, knapp ueber V8, weil der eigene Aufbereiter den Fixkostenanteil senkt. Vorher 300 EUR + 5.5 Prozent (rund 1.290 EUR), Grenzen [0.03, 0.13]: das ergab 3,2 Prozent Umsatzrendite statt 1,0 bis 1,4."
+      "zielrohertrag": "V8-Kalibrierung 2026-11-28 (Inhaber-Vorgabe V8, docs/INHABER-VORGABEN.md): Der Zielrohertrag ist der Deckungsbeitrag, den der Haendler je Fahrzeug einplant. V8 rechnet 320 EUR bei 18.000 EUR, die einen Fixkostenanteil von 140 EUR und 180 EUR Gewinn decken. Beim Fachhaendler der Simulation liegt der Fixkostenanteil nach Werkstatt bei rund 300 EUR je Fahrzeug, also gilt 300 + 180 = rund 480 EUR; Gewaehlt 200 EUR + 1,5 Prozent (rund 470 EUR bei 18.000 EUR), abgestimmt mit dem Werkstattbeitrag von 350 EUR."
     }
   },
   "grosshandel": {
@@ -1285,7 +1285,7 @@
   },
   "servicegeschaeft": {
     "_quelle": "R1 Q42 (ZDK): das Servicegeschaeft traegt ueber 60 Prozent des Deckungsbeitrags III eines Autohauses. K1 rechnet damit, weil das Fahrzeuggeschaeft allein die belegte Zielrendite von 3 Prozent nicht erreichen kann (Begruendung in K1 Abschnitt 11)",
-    "deckungsbeitrag_je_hebebuehne_je_markttag_eur": 390,
+    "deckungsbeitrag_je_hebebuehne_je_markttag_eur": 350,
     "anteil_am_gesamtdeckungsbeitrag_ziel": 0.45,
     "anteil_am_gesamtdeckungsbeitrag_grenze": [
       0.25,
@@ -1293,14 +1293,14 @@
     ],
     "gehoert_zu_kapitel": "K6",
     "_quellen": {
-      "deckungsbeitrag_je_hebebuehne_je_markttag_eur": "V8-Kalibrierung 2026-11-28, VORSCHLAG (Claude), bewusst grosszuegig. Ein freier Betrieb verrechnet rund 95 EUR je Stunde (R2 Abschnitt 13, Quelle 79); sechs produktive Stunden ergeben rund 570 EUR Werkstattumsatz je Markttag. Der alte Wert 250 EUR zog davon den Mechanikerlohn ab, der aber schon in fixkosten.loehne_eur_je_marktmonat steht (Doppelzaehlung). Ohne Lohn bleibt nach rund 31 Prozent Teileeinsatz rund 390 EUR. BEKANNTE SCHWAECHE: Gemeinkosten der Werkstatt (Energie, Werkzeug, Wartung, Entsorgung, Annahme) stehen in keinem Posten; damit bringt ein Mechaniker rund 45 Prozent Marge auf seinen Umsatz, mehr als eine echte freie Werkstatt. Mit 250 EUR gehen aber Fachhaendler und Vertragspartner bei V8-Margen pleite, weil die Ausbaustufen (fortschritt_referenz, K10) auf die alten, zu hohen Fahrzeugmargen ausgelegt sind. Der Wert bleibt deshalb vorlaeufig bei 390 EUR, bis die Stufen neu ausgelegt sind (offener Punkt V8-2 in K1 Abschnitt 22). Eigene Reparaturen kosten 55 EUR je Stunde, das entspricht dem entgangenen Fremdumsatz dieser Stunde (390 / 6 = 65 EUR).",
+      "deckungsbeitrag_je_hebebuehne_je_markttag_eur": "V8-Kalibrierung 2026-11-28, VORSCHLAG (Claude), bewusst grosszuegig. Ein freier Betrieb verrechnet rund 95 EUR je Stunde (R2 Abschnitt 13, Quelle 79); sechs produktive Stunden ergeben rund 570 EUR Werkstattumsatz je Markttag. Der alte Wert 250 EUR zog davon den Mechanikerlohn ab, der aber schon in fixkosten.loehne_eur_je_marktmonat steht (Doppelzaehlung). Ohne Lohn bleibt nach rund 31 Prozent Teileeinsatz rund 390 EUR. BEKANNTE SCHWAECHE: Gemeinkosten der Werkstatt (Energie, Werkzeug, Wartung, Entsorgung, Annahme) stehen in keinem Posten; damit bringt ein Mechaniker rund 45 Prozent Marge auf seinen Umsatz, mehr als eine echte freie Werkstatt. Mit 250 EUR gehen aber Fachhaendler und Vertragspartner bei V8-Margen pleite, weil die Ausbaustufen (fortschritt_referenz, K10) auf die alten, zu hohen Fahrzeugmargen ausgelegt sind. Gewaehlt sind 350 EUR: rund 40 EUR je Tag Werkstatt-Gemeinkosten (Schaetzung) werden abgezogen; damit haelt der Werkstattanteil am Gesamtdeckungsbeitrag die belegte Obergrenze von 68 Prozent ein (mit 390 EUR waren es 69,4 Prozent). Der Wert bleibt vorlaeufig bei 350 EUR, bis die Stufen neu ausgelegt sind (offener Punkt V8-2 in K1 Abschnitt 22). Eigene Reparaturen kosten 55 EUR je Stunde, das entspricht dem entgangenen Fremdumsatz dieser Stunde (390 / 6 = 65 EUR).",
       "anteil_am_gesamtdeckungsbeitrag_ziel": "schaetzung: unter den belegten ueber 60 Prozent (R1 Q42), weil der Hof kleiner ist als ein Markenbetrieb",
       "deckungsbeitrag_ohne_werkstattpersonal_anteil": "schaetzung: Wer keinen Mechaniker hat, schraubt selbst und schafft neben Einkauf und Verkauf hoechstens rund eine produktive Stunde am Tag, also ein Fuenftel.",
       "anteil_am_gesamtdeckungsbeitrag_grenze": "belegt als Obergrenze: R1 Q42 (ZDK) nennt ueber 60 Prozent des Deckungsbeitrags III fuer ein Autohaus. Der geerbte Hinterhof liegt darunter, die oberste Stufe erreicht mit 62 Prozent genau den belegten Wert - und das nicht durch eine gesetzte Zahl, sondern weil vier besetzte Hebebuehnen mehr verdienen als 44 Stellplaetze.",
-      "deckungsbeitrag_anteil_am_werkstattumsatz": "V8-Kalibrierung 2026-11-28: 390 / 570 EUR. Daraus rechnet preissim.py den Werkstattumsatz, der in den Nenner der Umsatzrendite gehoert (die Branchenrendite bezieht sich auf den Gesamtumsatz)."
+      "deckungsbeitrag_anteil_am_werkstattumsatz": "V8-Kalibrierung 2026-11-28: 350 / 570 EUR. Daraus rechnet preissim.py den Werkstattumsatz, der in den Nenner der Umsatzrendite gehoert (die Branchenrendite bezieht sich auf den Gesamtumsatz)."
     },
     "deckungsbeitrag_ohne_werkstattpersonal_anteil": 0.2,
-    "deckungsbeitrag_anteil_am_werkstattumsatz": 0.684
+    "deckungsbeitrag_anteil_am_werkstattumsatz": 0.614
   },
   "kennzahlen": {
     "_quelle": "R1 Abschnitt 3.1 bis 3.3 und 5.3, R2 Abschnitt 16: Umsatzrendite real 1,1 Prozent und Branchenziel 3 Prozent; Rohertrag je Gebrauchtwagen unter 7 Prozent vom Verkaufspreis; Handelsspanne 5 bis 15 Prozent bzw. Rohmarge 10 bis 20 Prozent; Standzeit 55 bis 56 Inseratstage; Lagerumschlag Deutschland abgeleitet 3,7 bis 6,6, international 7 bis 12",
@@ -1449,8 +1449,8 @@
         ],
         "eigenkapital_start_eur": 18000,
         "eigenkapital_ziel_eur": 55000,
-        "tagesgewinn_eur": 236,
-        "wochengewinn_eur": 1653,
+        "tagesgewinn_eur": 217,
+        "wochengewinn_eur": 1520,
         "verkaeufe_je_spielwoche": 5.8,
         "aufstieg_bei_eigenkapital_eur": 55000,
         "standorte": 1,
@@ -1472,8 +1472,8 @@
         ],
         "eigenkapital_start_eur": 55000,
         "eigenkapital_ziel_eur": 130000,
-        "tagesgewinn_eur": 1022,
-        "wochengewinn_eur": 7151,
+        "tagesgewinn_eur": 826,
+        "wochengewinn_eur": 5784,
         "verkaeufe_je_spielwoche": 11.4,
         "aufstieg_bei_eigenkapital_eur": 130000,
         "standorte": 1,
@@ -1496,9 +1496,9 @@
         ],
         "eigenkapital_start_eur": 130000,
         "eigenkapital_ziel_eur": 280000,
-        "tagesgewinn_eur": 695,
-        "wochengewinn_eur": 4863,
-        "verkaeufe_je_spielwoche": 20.5,
+        "tagesgewinn_eur": 395,
+        "wochengewinn_eur": 2768,
+        "verkaeufe_je_spielwoche": 20.2,
         "aufstieg_bei_eigenkapital_eur": 280000,
         "standorte": 1,
         "regionen": [
@@ -1522,8 +1522,8 @@
         ],
         "eigenkapital_start_eur": 280000,
         "eigenkapital_ziel_eur": 640000,
-        "tagesgewinn_eur": 1132,
-        "wochengewinn_eur": 7927,
+        "tagesgewinn_eur": 731,
+        "wochengewinn_eur": 5116,
         "verkaeufe_je_spielwoche": 29.7,
         "aufstieg_bei_eigenkapital_eur": 640000,
         "standorte": 1,
@@ -1548,9 +1548,9 @@
         ],
         "eigenkapital_start_eur": 640000,
         "eigenkapital_ziel_eur": 1140000,
-        "tagesgewinn_eur": 1828,
-        "wochengewinn_eur": 12797,
-        "verkaeufe_je_spielwoche": 62.8,
+        "tagesgewinn_eur": 881,
+        "wochengewinn_eur": 6168,
+        "verkaeufe_je_spielwoche": 62.7,
         "aufstieg_bei_eigenkapital_eur": 1140000,
         "standorte": 2,
         "regionen": [
@@ -1576,8 +1576,8 @@
         ],
         "eigenkapital_start_eur": 1140000,
         "eigenkapital_ziel_eur": 1760000,
-        "tagesgewinn_eur": 4272,
-        "wochengewinn_eur": 29906,
+        "tagesgewinn_eur": 2465,
+        "wochengewinn_eur": 17253,
         "verkaeufe_je_spielwoche": 91.2,
         "aufstieg_bei_eigenkapital_eur": 1760000,
         "standorte": 3,
@@ -1606,8 +1606,8 @@
         ],
         "eigenkapital_start_eur": 1760000,
         "eigenkapital_ziel_eur": null,
-        "tagesgewinn_eur": 5826,
-        "wochengewinn_eur": 40779,
+        "tagesgewinn_eur": 3453,
+        "wochengewinn_eur": 24172,
         "verkaeufe_je_spielwoche": 101.8,
         "aufstieg_bei_eigenkapital_eur": null,
         "standorte": 3,
@@ -1638,13 +1638,13 @@
       "quartalsziel": 0.4
     },
     "quest_harte_obergrenze_eur_je_stufe": {
-      "hinterhof": 600,
-      "kleinhaendler": 2500,
-      "fachhaendler": 1700,
-      "vertragspartner": 2750,
-      "spezialist": 4500,
-      "haus_mit_namen": 10450,
-      "institution": 14250
+      "hinterhof": 550,
+      "kleinhaendler": 2000,
+      "fachhaendler": 950,
+      "vertragspartner": 1800,
+      "spezialist": 2150,
+      "haus_mit_namen": 6050,
+      "institution": 8450
     },
     "sachbelohnung_statt_geld_bevorzugt": true,
     "hinweis": "Die harten Obergrenzen je Stufe werden aus fortschritt_referenz.wochengewinn_eur mal quest_anteil_am_wochengewinn.nebenquest_gross berechnet und von tools/preissim.py eingetragen"
