@@ -29,6 +29,10 @@ import preissim as P  # noqa: E402
 MODELL = P.lade_modell()
 KANON = P.lade_kanon_daten()
 TAG = P.tag_aus_spieltag(1)
+# Die Eichung aus R1 (Standzeit, Elastizitaet) beschreibt den Markt ohne die Vertrauenswirkung
+# der Stufen-Neuauslegung; Tests dieser Eichung rechnen deshalb mit ausgeschalteter Wirkung.
+MARKT_OHNE_VERTRAUEN = copy.deepcopy(MODELL)
+MARKT_OHNE_VERTRAUEN["verkaufswahrscheinlichkeit"]["vertrauen_hebt_inseratsniveau"] = False
 
 
 def fahrzeug(**kw) -> P.Fahrzeug:
@@ -134,14 +138,14 @@ class Monotonie(unittest.TestCase):
         """
         f = fahrzeug(fotos=12, kanaele=["hof", "onlineboerse"], historie_offengelegt=True,
                      beschreibung_vollstaendig=True)
-        niveau = P.marktwert(f, TAG, None, "test", MODELL, KANON)["inseratsniveau_eur"]
+        niveau = P.marktwert(f, TAG, None, "test", MARKT_OHNE_VERTRAUEN, KANON)["inseratsniveau_eur"]
         k = MODELL["verkaufswahrscheinlichkeit"]["k"]
-        p0 = (P.verkaufswahrscheinlichkeit(f, niveau, TAG, None, "test", MODELL, KANON)["p"]
-              / P._preisklassenfaktor(niveau, MODELL))
+        p0 = (P.verkaufswahrscheinlichkeit(f, niveau, TAG, None, "test", MARKT_OHNE_VERTRAUEN, KANON)["p"]
+              / P._preisklassenfaktor(niveau, MARKT_OHNE_VERTRAUEN))
         for offset in (-0.05, -0.02, 0.02, 0.05):
             preis = niveau * (1 + offset)
-            p = (P.verkaufswahrscheinlichkeit(f, preis, TAG, None, "test", MODELL, KANON)["p"]
-                 / P._preisklassenfaktor(preis, MODELL))
+            p = (P.verkaufswahrscheinlichkeit(f, preis, TAG, None, "test", MARKT_OHNE_VERTRAUEN, KANON)["p"]
+                 / P._preisklassenfaktor(preis, MARKT_OHNE_VERTRAUEN))
             self.assertAlmostEqual(p / p0, pow(2.718281828459045, -k * offset), places=5)
 
     def test_preisklasse_verstaerkt_die_elastizitaet_leicht(self):
@@ -491,14 +495,14 @@ class Zielbereiche(unittest.TestCase):
         self.assertAlmostEqual(teile["wertanteil_eur"], erwartet, places=6)
 
     def test_standzeit_zum_inseratsniveau_liegt_bei_56_markttagen(self):
-        """R1 Q11: 55 bis 56 Tage. Bereinigt um Nachfrage und Preisklasse muss p0 herauskommen."""
+        """R1 Q11: 55 bis 56 Tage im Marktdurchschnitt, also ohne Vertrauenswirkung. Bereinigt um Nachfrage und Preisklasse muss p0 herauskommen."""
         f = fahrzeug(alter_jahre=5.0, km=70000, fotos=12, kanaele=["hof", "onlineboerse"],
                      historie_offengelegt=True, beschreibung_vollstaendig=True)
-        niveau = P.marktwert(f, TAG, None, "anker", MODELL, KANON)["inseratsniveau_eur"]
-        p = P.verkaufswahrscheinlichkeit(f, niveau, TAG, None, "anker", MODELL, KANON)["p"]
+        niveau = P.marktwert(f, TAG, None, "anker", MARKT_OHNE_VERTRAUEN, KANON)["inseratsniveau_eur"]
+        p = P.verkaufswahrscheinlichkeit(f, niveau, TAG, None, "anker", MARKT_OHNE_VERTRAUEN, KANON)["p"]
         nf = P.nachfrage_index("kompaktklasse", "walbek", TAG, None, "anker",
-                               MODELL, KANON)["wert"]
-        pk = P._preisklassenfaktor(niveau, MODELL)
+                               MARKT_OHNE_VERTRAUEN, KANON)["wert"]
+        pk = P._preisklassenfaktor(niveau, MARKT_OHNE_VERTRAUEN)
         bereinigt = 1.0 / (p / nf / pk)
         self.assertAlmostEqual(bereinigt, MODELL["verkaufswahrscheinlichkeit"]
                                ["zielstandzeit_markttage"], delta=3.0)
@@ -769,6 +773,14 @@ class StufenNeuauslegung(unittest.TestCase):
         mit = P.verkaufswahrscheinlichkeit(fahrzeug(gutachten_vorhanden=True), preis, TAG, None, "test",
                                            MODELL, KANON)["p"]
         self.assertGreater(mit, ohne, "Ein gepruefter Wagen muss sich zum selben Preis schneller verkaufen.")
+
+    def test_offenlegung_verkauft_schneller_als_der_marktdurchschnitt(self):
+        f = fahrzeug(fotos=12, kanaele=["hof", "onlineboerse"], historie_offengelegt=True,
+                     beschreibung_vollstaendig=True)
+        niveau = P.marktwert(f, TAG, None, "test", MODELL, KANON)["inseratsniveau_eur"]
+        mit = P.verkaufswahrscheinlichkeit(f, niveau, TAG, None, "test", MODELL, KANON)["p"]
+        ohne = P.verkaufswahrscheinlichkeit(f, niveau, TAG, None, "test", MARKT_OHNE_VERTRAUEN, KANON)["p"]
+        self.assertGreater(mit, ohne)
 
     def test_vertrauensbonus_ist_gedeckelt(self):
         alles = fahrzeug(gutachten_vorhanden=True, garantie_enthalten=True, historie_offengelegt=True,

@@ -1253,14 +1253,14 @@
     },
     "inhaberentnahme_eur_je_marktmonat": {
       "_quelle": "Festlegung K1. Keine Quelle nennt die Privatentnahme eines selbststaendigen Haendlers; R2 Abschnitt 15 belegt nur Angestelltengehaelter (Verkaeufer rund 48.700 EUR, Kfz-Meister rund 42.700 EUR im Jahr). Ohne diesen Posten rechnet sich der Betrieb falsch: die Arbeit des Inhabers waere gratis, und der geerbte Hinterhof erzielte 9,4 Prozent Umsatzrendite - mehr als das Dreifache der Branchen-Zielgroesse. Die Entnahme steigt mit der Stufe, weil der Inhaber groesser wohnt und mehr abgibt; das ist die Verbindung zu K5 (Wohnung, Privatleben).",
-      "hinterhof": 1600,
+      "hinterhof": 1000,
       "kleinhaendler": 2200,
       "fachhaendler": 2800,
       "vertragspartner": 3400,
       "spezialist": 4000,
       "haus_mit_namen": 4600,
       "institution": 5200,
-      "_stufen_neuauslegung": "Stufen-Neuauslegung 2026-11-28, VORSCHLAG (Claude): Entnahme steigt mit jeder Stufe um 600 EUR. Vorher entnahm der Inhaber des Kleinhaendlers (3.000 EUR) mehr als der des Fachhaendlers (2.800 EUR). Vorher: {\"hinterhof\": 1600, \"kleinhaendler\": 3000, \"fachhaendler\": 2800, \"vertragspartner\": 3200, \"spezialist\": 3600, \"haus_mit_namen\": 4000, \"institution\": 4400}"
+      "_stufen_neuauslegung": "Stufen-Neuauslegung 2026-11-28, VORSCHLAG (Claude): Entnahme steigt ab dem Kleinhaendler mit jeder Stufe um 600 EUR; auf dem Hinterhof 1.000 EUR, weil der Erbe ueber der Werkstatt wohnt (Weltbibel) und der Hof sonst in zwei von sechs Startvarianten im ersten Jahr pleiteging (Startkapital 18.000 EUR reicht nicht, um sieben Plaetze zu fuellen). Vorher entnahm der Inhaber des Kleinhaendlers (3.000 EUR) mehr als der des Fachhaendlers (2.800 EUR). Vorher: {\"hinterhof\": 1600, \"kleinhaendler\": 3000, \"fachhaendler\": 2800, \"vertragspartner\": 3200, \"spezialist\": 3600, \"haus_mit_namen\": 4000, \"institution\": 4400}"
     },
     "_quellen": {
       "verkaeufer": "Stufen-Neuauslegung 2026-11-28, VORSCHLAG (Claude): Ein Verkaeufer hebt die Verkaufswahrscheinlichkeit um 25 Prozent (bis hoechstens 50 Prozent bei mehreren) und kostet je Verkauf die Provision verkaeufer_provision_anteil_rohertrag (10 Prozent, mindestens 100 EUR, plus Arbeitgeberaufschlag). Vorher war er reine Kosten ohne Wirkung, die Provision wurde nie gebucht. Hoehe der Wirkung Schaetzung. Mit V8-Margen traegt sich ein angestellter Verkaeufer erst bei mehr Menge; die Referenzstufen haben deshalb keinen, im Spiel bleibt er eine Einstellungsoption.",
@@ -1291,8 +1291,10 @@
       "kreditlinie_anteil_bestandswert": "schaetzung: R2 Quelle 111 beschreibt den Briefeinbehalt der Bank als Sicherheit, nennt keine Quote",
       "auslastung_deckel": "frei: Rechenschutz. Die Kreditlinie schrumpft mit dem Bestand, der Kredit kann sie ueberschreiten; ohne Deckel waechst der Zinsaufschlag ins Unendliche",
       "zinssatz_deckel_jahr": "frei: harte Obergrenze des Zinssatzes, damit eine Schieflage nicht rechnerisch explodiert",
-      "vermittlungsprovision_eur": "schaetzung (R2 Abschnitt 10, Luecke): 200 bis 600 EUR, kleiner als der Fahrzeug-Rohertrag, nie laufend"
-    }
+      "vermittlungsprovision_eur": "schaetzung (R2 Abschnitt 10, Luecke): 200 bis 600 EUR, kleiner als der Fahrzeug-Rohertrag, nie laufend",
+      "notverkauf_an_grosshandel": "Stufen-Neuauslegung 2026-11-28, VORSCHLAG (Claude): Ist das Konto leer und die Kreditlinie ausgeschoepft, verkauft der Betrieb das am laengsten stehende Fahrzeug an den Grosshandel (Gebot nach grosshandel), bis das Konto wieder im Plus ist. So handelt ein echter Haendler in der Geldklemme; im Spiel ist es eine Warnung mit Vorschlag, keine Automatik ohne Zustimmung."
+    },
+    "notverkauf_an_grosshandel": true
   },
   "servicegeschaeft": {
     "_quelle": "R1 Q42 (ZDK): das Servicegeschaeft traegt ueber 60 Prozent des Deckungsbeitrags III eines Autohauses. K1 rechnet damit, weil das Fahrzeuggeschaeft allein die belegte Zielrendite von 3 Prozent nicht erreichen kann (Begruendung in K1 Abschnitt 11)",

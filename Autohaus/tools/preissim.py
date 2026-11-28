@@ -834,13 +834,14 @@ def verkaufswahrscheinlichkeit(fahrzeug: Fahrzeug, preis_eur: float, tag: Tag,
     # hoeheren Preis ohne laengere Standzeit akzeptieren - dieselben Bonusse und derselbe Deckel
     # wie in zahlungsbereitschaft(). Vorher wirkten sie nur auf die Zahlungsbereitschaft, nicht
     # auf die Verkaufsgeschwindigkeit; ein geprueftes Auto stand so lange wie ein ungeprueftes.
-    # Nur Vertrauen UEBER dem Referenzinserat zaehlt: die Standzeit-Eichung (R1 Q11, 55 bis 56
-    # Tage beim Inseratsniveau) gilt fuer ein Inserat mit offengelegter Historie. Fehlende
-    # Offenlegung bestraft schon die Sichtbarkeit (faktor_historie_nicht_offengelegt).
+    # Die Standzeit-Eichung (R1 Q11, 55 bis 56 Tage beim Inseratsniveau) beschreibt den Markt im
+    # Durchschnitt aller Inserate, ohne diese Vertrauenswirkung. Ein Haendler, der vollstaendig
+    # offenlegt, darf schneller verkaufen; das deckt K1s Standzeitziel von 30 bis 70 Markttagen.
+    # Ein Versuch am 2026-11-28, nur Vertrauen ueber der Offenlegung zaehlen zu lassen, liess die
+    # Stufenleiter einbrechen (Spezialist mit Verlust) - die schnellere Standzeit ehrlicher
+    # Haendler traegt das Geschaeft mit V8-Margen.
     if cfg.get("vertrauen_hebt_inseratsniveau", False):
-        referenz = modell["zahlungsbereitschaft"]["vertrauensbonus"]["vollstaendige_offenlegung"]
-        niveau *= 1.0 + max(0.0, vertrauensbonus(fahrzeug, modell)
-                            - (referenz if fahrzeug.historie_offengelegt else 0.0))
+        niveau *= 1.0 + vertrauensbonus(fahrzeug, modell)
     abweichung = (preis_eur - niveau) / niveau if niveau > 0 else 0.0
     p_basis = _p_ohne_abweichung(fahrzeug, preis_eur, tag, markt, seed, modell, kanon, reputation)
     p = p_basis * math.exp(-cfg["k"] * abweichung)
@@ -1424,6 +1425,7 @@ class Betrieb:
         self.ertragsteuer_gesamt = 0.0
         self.service_db_gesamt = 0.0
         self.provision_gesamt = 0.0
+        self.notverkaeufe = 0
         # Umsatz der Werkstatt mit fremden Kunden. Er gehoert in den Nenner der Umsatzrendite:
         # die belegte Branchenrendite von 1,0 bis 1,4 Prozent (V8, R1 Abschnitt 3.3) bezieht
         # sich auf den Gesamtumsatz, nicht auf den Fahrzeugumsatz allein. Ohne ihn erschien ein
@@ -1848,6 +1850,19 @@ class Betrieb:
                 rueckzahlung = min(self.kredit, self.liquiditaet - schwelle)
                 self.kredit -= rueckzahlung
                 self.liquiditaet -= rueckzahlung
+            # Notverkauf: Konto leer und Kreditlinie ausgeschoepft - dann geht das am laengsten
+            # stehende inserierte Fahrzeug an den Grosshandel, bis das Konto wieder im Plus ist.
+            # Das kostet Marge, rettet aber den Betrieb, solange Bestand da ist. Bis zur
+            # Stufen-Neuauslegung (2026-11-28) fehlte diese Regel (K1 Abschnitt 22, offener Punkt):
+            # der Hinterhof ging in zwei von sechs Saaten im ersten Jahr pleite, mit vollem Hof.
+            if self.liquiditaet < 0 and self.modell["finanzierung"].get("notverkauf_an_grosshandel", False):
+                while self.liquiditaet < 0:
+                    inseriert = [p for p in self.bestand if p.inseratspreis_eur > 0.0]
+                    if not inseriert:
+                        break
+                    aeltester = max(inseriert, key=lambda p: markttag - p.bereit_ab)
+                    self._grosshandel(aeltester, tag)
+                    self.notverkaeufe += 1
             if self.liquiditaet < schwelle:
                 self.liquiditaetswarnungen += 1
             if self.liquiditaet < self.modell["finanzierung"]["zahlungsunfaehig_wenn_liquiditaet_unter"]:
@@ -1974,6 +1989,7 @@ class Betrieb:
             "verkaeufe_je_spielwoche": len(self.verkaeufe) / max(1.0, spieltage / 7.0),
             "zahlungsunfaehig_am": self.zahlungsunfaehig_am,
             "liquiditaetswarnungen": self.liquiditaetswarnungen,
+            "notverkaeufe": self.notverkaeufe,
             "saettigungsmeldungen": self.markt.saettigungsmeldungen,
             "kapitalkurve": self.kapitalkurve,
         }
