@@ -115,7 +115,7 @@ Die folgenden Blöcke sind aus `daten/quests.json` erzeugt (Freischaltung und Ab
 - **hoeflich_ablehnen**: Vera Halm merkt sich den Ton; spaeter beginnt das Gespraech eine Stufe hoeher.
 - **nicht_antworten**: Keine Folge fuer das Geschaeft. Der Brief bleibt in der Schublade liegen.
 
-**Belohnung:** 0 € Geld; Die Abendansicht zeigt ab jetzt beide Zahlen: Rohertrag je Verkauf und Betriebsergebnis; Lena richtet die Buchhaltung ein (Stufe 1). **Deckel: 912 €.**  
+**Belohnung:** 0 € Geld; Die Abendansicht zeigt ab jetzt beide Zahlen: Rohertrag je Verkauf und Betriebsergebnis; Lena richtet die Buchhaltung ein (Stufe 1). **Deckel: 764 €.**  
 **Dauerhafte Weltveränderung:** Ueber dem Hoftor haengt ein Pappschild 'Unter neuer Leitung'. Elfi kommentiert es jeden Morgen.  
 **Funktion und ihr Weg ohne Geschichte:** Betriebsbilanz am Abend – auch über `woche_abgeschlossen`
 
@@ -144,7 +144,7 @@ Die folgenden Blöcke sind aus `daten/quests.json` erzeugt (Freischaltung und Ab
 - **grosshandel**: Kein Risiko, Verlust nach K1-Grosshandelsabschlag. Niemand im Viertel erfaehrt davon.
 - **verschweigen**: Eigene Taeuschung im Spielstand. Faellt sie auf, verliert der Hof Ilka Marosch dauerhaft (Gutachten doppelt so teuer bei schlechteren Leuten). Greta zieht sich zurueck: ihre dritte Stufe (der Schluessel) kommt erst nach einer spaeteren Offenlegung.
 
-**Belohnung:** 0 € Geld; Ilka berechnet das erste Gutachten zum halben Preis (Sachwert 150 €, einmalig); Mila Brehm: Termin donnerstags um sieben ohne Wartebereich. **Deckel: 912 €.**  
+**Belohnung:** 0 € Geld; Ilka berechnet das erste Gutachten zum halben Preis (Sachwert 150 €, einmalig); Mila Brehm: Termin donnerstags um sieben ohne Wartebereich. **Deckel: 764 €.**  
 **Dauerhafte Weltveränderung:** Im Buero liegt eine Akte mit der Aufschrift 'T. 2008'. Sie verschwindet nicht mehr.  
 **Funktion und ihr Weg ohne Geschichte:** Historienakte je Fahrzeug – auch über `papiere_geprueft` x3
 
@@ -172,7 +172,7 @@ Die folgenden Blöcke sind aus `daten/quests.json` erzeugt (Freischaltung und Ab
 - **anerkennen** (Kosten 299 €): Teichmann erzaehlt es im Viertel; Kundenstrom in Walbek steigt fuer 28 Spieltage (innerhalb des K1-Deckels). Die Folgequest 'Die Kette der Vorbesitzer' wird angeboten.
 - **wegschicken**: Elfi erzaehlt es woertlich weiter; Teichmanns Kollegen kaufen nie mehr am Hof. Greta erreicht ihre dritte Stufe in diesem Spielstand nicht mehr.
 
-**Belohnung:** 0 € Geld; Eintrag in der Hofchronik mit dem gewaehlten Weg. **Deckel: 912 €.**  
+**Belohnung:** 0 € Geld; Eintrag in der Hofchronik mit dem gewaehlten Weg. **Deckel: 764 €.**  
 **Dauerhafte Weltveränderung:** Der dritte Aktenschrank steht offen. Je nach Weg haengt Walters Leitsatz weiter im Buero oder liegt in der Schublade. Nordkranz steht im Inserateportal dauerhaft eine Zeile ueber dem Hof.  
 **Funktion und ihr Weg ohne Geschichte:** Nachverkaufskartei – auch über `reklamation_eingegangen`
 
@@ -201,7 +201,7 @@ Die folgenden Blöcke sind aus `daten/quests.json` erzeugt (Freischaltung und Ab
 - **offen_ansprechen**: Kuell gibt es zu und verlangt danach weniger Kommission von dir; Vera Halm erfaehrt davon.
 - **fallen_lassen**: Kein Zugang mehr ueber Kuell; Auktionen nur noch selbst und mit halbem Tag Fahrzeit.
 
-**Belohnung:** 0 € Geld; Kuell erlaesst die Kommission fuer das erste Los (Sachwert 250 €, einmalig). **Deckel: 912 €.**  
+**Belohnung:** 0 € Geld; Kuell erlaesst die Kommission fuer das erste Los (Sachwert 250 €, einmalig). **Deckel: 764 €.**  
 **Dauerhafte Weltveränderung:** Vera Halm gruesst in der Halle. Im Imbiss Zum Hebebock reden Nordkranz-Leute ueber den Hof.  
 **Funktion und ihr Weg ohne Geschichte:** Auktionshalle Lindhafen – auch über `fahrzeuge_verkauft` >= 12
 
@@ -228,7 +228,7 @@ Die folgenden Blöcke sind aus `daten/quests.json` erzeugt (Freischaltung und Ab
 - **franchise**: Schild und Hausfarbe Nordkranz; Finanzierung im Haus, Einkauf in Posten, Werbung zentral. Franchisegebuehr auf den Rohertrag, Standzeitvorgabe 45 Markttage, nichts unter 3.000 Euro im Bestand. Norbert Sahm gibt keine Fundhinweise mehr, bis der Hof das Klassikerzertifikat traegt. Vera Halm wird Vorgesetzte und Verbuendete gegen ihre eigene Zentrale.
 - **unabhaengig**: Eigenes Schild 'Autohaus Dornegg - geprueftes Haus'; Ruf bei Kaeufern und Branche steigt. Der Preiskampf geht weiter; keine eigene Finanzierung, nur vermittelt ueber die Regionalbank. Vera Halm bleibt Gegenspielerin mit Respekt; sie ruft an, wenn ihre Zentrale ihr in den Ruecken faellt.
 
-**Belohnung:** 0 € Geld; Franchise: Nordkranz zahlt Schild und Kassensystem. Unabhaengig: die Innung erlaesst die Pruefgebuehr. Es gilt der hoehere Wert (Sachwert 850 €, einmalig). **Deckel: 912 €.**  
+**Belohnung:** 0 € Geld; Franchise: Nordkranz zahlt Schild und Kassensystem. Unabhaengig: die Innung erlaesst die Pruefgebuehr. Es gilt der hoehere Wert (Sachwert 750 €, einmalig; vor der Stufen-Neuauslegung von K1 850 €). **Deckel: 764 €.**  
 **Dauerhafte Weltveränderung:** Das Hofschild wechselt dauerhaft: Nordkranz-Blau oder 'geprueftes Haus'. Die Kundenmischung folgt dem Schild.  
 **Funktion und ihr Weg ohne Geschichte:** Wegwahl auch ohne Geschichte – auch über (`hoechster_haendlerrang` >= 2 UND `rivalenangebot_erhalten`)
 
@@ -256,7 +256,7 @@ Die folgenden Blöcke sind aus `daten/quests.json` erzeugt (Freischaltung und Ab
 - **nur_erfolge**: Derya prueft gegen; der Artikel nennt die Luecke. Kundenstrom unveraendert, Rufachse Branche sinkt.
 - **ablehnen**: 'Wollte sich nicht aeussern' steht im Artikel. Keine weitere Folge.
 
-**Belohnung:** 0 € Geld; Epilog mit Bausteinen je Weg, Teichmann-Loesung, Ehrlichkeitsquote, Tarek und Jonas; Hofbild auf der letzten Seite von Gretas Album. **Deckel: 912 €.**  
+**Belohnung:** 0 € Geld; Epilog mit Bausteinen je Weg, Teichmann-Loesung, Ehrlichkeitsquote, Tarek und Jonas; Hofbild auf der letzten Seite von Gretas Album. **Deckel: 764 €.**  
 **Dauerhafte Weltveränderung:** Die Hauptgeschichte ist abgeschlossen; Quartalsziele mit je einer neuen Regel uebernehmen den Rahmen. Nordkranz bleibt Marktkraft.  
 **Funktion und ihr Weg ohne Geschichte:** Quartalsziele – auch über `quartal_abgeschlossen`
 
@@ -324,7 +324,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Ablauf:* Den Wunsch aufnehmen: Cabrio, hell, unter 8.500 Euro, zuverlaessig. [beratung] → Ein passendes Cabrio finden und pruefen. [einkauf] → Das Cabrio an das Paar verkaufen, mit Offenlegung. [verkauf]
 - *Entscheidung:* Wann kaufst du ein? – **winter**: Niedriger Einkauf, aber Standkosten ueber rund 20 Spieltage nach K1.; **fruehjahr**: Hoeherer Einkauf in der Cabriosaison, kaum Standkosten.
 - *Entscheidung:* Ein glaenzender Serafel ist billiger als der Grevin. Der Serafel ist eine bekannte Falle (Verdeckmechanik). – **grevin**: Elfi erzaehlt im Viertel, dass der Hof abraet, wenn es sein muss.; **serafel**: Geht das Verdeck im ersten Sommer kaputt, ist der Hof entlastet, weil es im Vertrag steht.; **serafel_still**: Faellt das Verdeck aus, erfaehrt es das ganze Viertel woertlich ueber Elfi; sie empfiehlt den Hof nie mehr.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Hochzeitsfoto mit dem Wagen in der Hofchronik. **Deckel: 532 €** (gross).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Hochzeitsfoto mit dem Wagen in der Hofchronik. **Deckel: 446 €** (gross).
 - *Freischaltung:* (`jahresereignis_begonnen`(kennung=einkaufsfenster_winter) UND `fahrzeuge_verkauft` >= 3)
 
 **`nq_hanne_billig` – Das billige Auto** · Auftraggeber: Hanne Pries · Rang ab hinterhof · 35 min Spielzeit, etwa 6 Spieltage
@@ -332,7 +332,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Eine neue Pflegekraft faengt am Montag an und hat kein Auto. Hanne hat 3.500 Euro und eine Bedingung: im Januar um sechs muss er anspringen.
 - *Ablauf:* Bedarf ermitteln: Wege, Kilometer, Parkplatz. [beratung] → Batterie, Anlasser und Kaltstart pruefen. [pruefung] → Mit Hanne verhandeln; sie will 200 runter und erzaehlt es weiter. [verhandlung]
 - *Entscheidung:* Hanne bietet 'zweihundert runter und ich erzaehl es weiter'. – **annehmen**: Hanne bringt beim naechsten Mal eine Kollegin mit.; **winterraeder**: Zugestaendnis statt Preisnachlass (V9); Hanne nickt und rechnet nach.; **hart_bleiben**: Sie kauft, aber die zweite Stufe der Kette verschiebt sich um einen Monat.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* (`kapitel_abgeschlossen`(kapitel=2) ODER `fahrzeuge_verkauft` >= 6)
 
 **`nq_hanne_zuverlaessig` – Das zuverlaessige Auto** · Auftraggeber: Hanne Pries · Rang ab hinterhof · 40 min Spielzeit, etwa 10 Spieltage
@@ -340,7 +340,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Zwei Dienstwagen des Pflegedienstes sind nicht mehr zu retten. Hanne kommt wieder und bringt eine Kollegin mit.
 - *Ablauf:* Einen der alten Dienstwagen in Zahlung nehmen. [einkauf] → Zwei zuverlaessige Kleinwagen liefern. [verkauf]
 - *Entscheidung:* Der zweite Altwagen ist Schrott. Was sagst du Hanne? – **ehrlich**: Hanne erzaehlt dir, wie es um den Dienst wirklich steht.; **schoenrechnen**: Sie merkt es beim Nachrechnen; der Rahmenvertrag wird nie angeboten.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* (`auftrag_erfuellt`(auftrag=nq_hanne_billig) UND `fahrzeuge_verkauft` >= 15)
 
 **`nq_hanne_rahmenvertrag` – Der Rahmenvertrag** · Auftraggeber: Hanne Pries (mit Sibel Arlan) · Rang ab kleinhaendler · 50 min Spielzeit, etwa 28 Spieltage
@@ -348,7 +348,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Hanne will drei Fahrzeuge mit fester Wartung bei einem Haendler, dem sie traut. Kleine Marge, sichere Auslastung.
 - *Ablauf:* Ein Angebot fuer drei Fahrzeuge plus Wartung rechnen. [verhandlung] → Drei Fahrzeuge liefern. [verkauf] → Die erste Wartungsrunde fuer alle drei. [werkstatt]
 - *Entscheidung:* Hanne bittet um 30 Tage Zahlungsziel. – **gewaehren**: Kapital gebunden; Sibel Arlan sieht es in der Liquiditaetskurve.; **ueber_bank**: Provision nach K1, Hanne zahlt Zinsen und ist etwas kuehler.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Pflegekraefte des Dienstes kommen als Privatkunden (innerhalb des K1-Kundenstromdeckels). **Deckel: 2.000 €** (gross).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Pflegekraefte des Dienstes kommen als Privatkunden (innerhalb des K1-Kundenstromdeckels). **Deckel: 1.600 €** (gross).
 - *Freischaltung:* (`auftrag_erfuellt`(auftrag=nq_hanne_zuverlaessig) UND `hoechster_haendlerrang` >= 2)
 
 **`nq_paula_flotte` – Flotte Paula Renk** · Auftraggeber: Paula Renk (mit Sibel Arlan) · Rang ab kleinhaendler · 70 min Spielzeit, etwa 14 Spieltage
@@ -357,7 +357,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Ablauf:* Kapitalbindung fuer 60 Tage gegen die Marge rechnen. [buchhaltung] → Vier gleiche Transporter einkaufen, am besten als Posten. [einkauf] → Alle vier zur HU vorbereiten. [werkstatt] → Liefern und abrechnen. [verkauf]
 - *Entscheidung:* Die 60 Tage reissen ein Loch in die Kasse. – **rahmen**: Zinsen nach K1; Sibel warnt einmal, nicht zweimal.; **absagen**: Paula nimmt zwei, die Terminpraemie entfaellt, der Rahmenvertrag bleibt moeglich.
 - *Entscheidung:* Paula bietet danach einen Rahmenvertrag fuer ihre ganze Flotte. – **annehmen**: Dauerkundin mit sechzig Tagen Zahlungsziel; bricht ihr Bau ein, kommt die Absage ohne Vorwarnung von ihr, aber mit Vorwarnung von Sibel.; **ablehnen**: Paula fragt nie wieder nach einem Rahmenvertrag, kauft aber einzeln.
-- *Belohnung:* 600 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 2.000 €** (gross).
+- *Belohnung:* 600 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 1.600 €** (gross).
 - *Freischaltung:* (`hoechster_haendlerrang` >= 2 UND `fahrzeuge_verkauft` >= 25)
 
 ### Rettung (3)
@@ -367,7 +367,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Der Kleinwagen von Jonas' Mutter ist durch die HU gefallen und steht schon bei Immen. Sie braucht ihn fuer die Nachtschicht.
 - *Ablauf:* Den Wagen bei Immen pruefen: Rost oder Totalschaden? [pruefung] → Reparatur planen, Jonas arbeitet mit. [werkstatt] → Durch die Nachpruefung bringen. [werkstatt]
 - *Entscheidung:* Der Schweller ist durch. Richtig machen kostet 900 Euro, flicken 350. – **richtig**: Jonas arbeitet ab jetzt sorgfaeltiger; seine Fehlerquote sinkt messbar (K10 Arbeitshistorie).; **flicken**: Notloesung mit Offenlegung; in zwei Spieljahren kommt der Wagen zurueck.; **ablehnen**: Der Wagen wird verwertet. Jonas sagt nichts und kommt am naechsten Tag zu spaet.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Jonas' Mutter bringt Kuchen; Jonas fragt zum ersten Mal von sich aus nach der Theorie. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Jonas' Mutter bringt Kuchen; Jonas fragt zum ersten Mal von sich aus nach der Theorie. **Deckel: 191 €** (klein).
 - *Freischaltung:* (`auftrag_erfuellt`(auftrag=nq_jonas_kratzer) ODER `werkstattauftraege` >= 8)
 
 **`nq_scheune_schartenhof` – Die Scheune am Schartenhof** · Auftraggeber: Norbert Sahm · Rang ab hinterhof · 80 min Spielzeit, etwa 21 Spieltage
@@ -375,7 +375,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* '1994 abgemeldet, seitdem nichts. Der Sohn will ihn weghaben.' Ein Trutz der letzten Serie, und am Freitag kommt der Verwerter.
 - *Ablauf:* Hinfahren, Kaffee trinken, nicht nach dem Preis fragen. [einkauf] → Rahmen, Hohlraum und Papiere pruefen. [pruefung] → Mit dem Sohn einig werden. [verhandlung]
 - *Entscheidung:* Was wird aus dem Trutz? – **erhalten_verkaufen**: Norbert gibt den Ordner frei: voller Zugang zur Fundliste.; **museum**: Kapital gebunden (K3 Sammlerfahrzeug), Albumfeld, Besucher am Samstag.; **teile**: Norbert gibt dir nie wieder einen Hinweis. Er sagt nicht, warum.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Albumfeld Fundliste. **Deckel: 532 €** (gross).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Albumfeld Fundliste. **Deckel: 446 €** (gross).
 - *Freischaltung:* ((`jahresereignis_begonnen`(kennung=scheunenfundtag) UND `beziehungsstufe_erreicht`(person=norbert_sahm, stufe=1)) ODER `fundliste_hinweis_erhalten`(quelle=norbert_sahm))
 
 **`nq_bruno_werkstattwagen` – Brunos erster Werkstattwagen** · Auftraggeber: Bruno Kessel · Rang ab hinterhof · 50 min Spielzeit, etwa 10 Spieltage
@@ -383,7 +383,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Brunos Lastwang von 1989 kommt nicht mehr durch die HU, und Bruno will nicht dafuer zahlen. Er sagt, er braucht ihn nicht. Er wischt trotzdem jeden Morgen die Scheibe.
 - *Ablauf:* Den Wagen mit Bruno durchgehen: er erklaert jedes Geraeusch. [pruefung] → Ein nicht lieferbares Teil ersetzen (Teilehof oder Nachfertigung). [werkstatt] → Durch die HU bringen. [werkstatt]
 - *Entscheidung:* Wem gehoert der Wagen danach? – **bruno_behaelt**: Bruno bietet von sich aus den Lehrgang an (dritte Stufe frueher).; **hofwagen**: Ein Transporter fuer Ueberfuehrungen; Bruno kommt ihn jede Woche besuchen.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* `beziehungsstufe_erreicht`(person=bruno_kessel, stufe=2)
 
 ### Erbschaft und Nachlass (3)
@@ -393,7 +393,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Eine Nachbarin aus Gretas Chor hat ihren Mann verloren. In der Garage stehen sein Kombi und dreissig Jahre Werkzeug. Greta bittet dich, ihr einen fairen Preis zu nennen.
 - *Ablauf:* Den Kombi pruefen und schaetzen. [pruefung] → Ein Angebot machen. [verhandlung]
 - *Entscheidung:* Die Witwe kennt den Wert nicht. Greta sitzt daneben. – **fair**: Greta erzaehlt es im Chor; zwei weitere Nachlaesse kommen im Jahr zu dir.; **niedrig**: Mehr Rohertrag. Greta steht auf und geht. Ihre Kuechentischszenen fallen fuer ein Quartal aus.; **vermitteln**: Kein Kapital gebunden; die Witwe bekommt mehr, du weniger.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* (`beziehungsstufe_erreicht`(person=greta_dornegg, stufe=1) UND `fahrzeuge_verkauft` >= 5)
 
 **`nq_walters_privatwagen` – Walters Wagen** · Auftraggeber: Lena Dornegg (mit Greta Dornegg) · Rang ab hinterhof · 30 min Spielzeit, etwa 5 Spieltage
@@ -401,7 +401,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Wagen 1 war Walters eigener. Lena will ihn verkaufen, weil die Kasse knapp ist. Greta will, dass er bleibt.
 - *Ablauf:* Den Wagen pruefen und den Marktwert ermitteln. [pruefung] → Mit Lena die Kasse der naechsten vier Wochen ansehen. [buchhaltung]
 - *Entscheidung:* Was geschieht mit Walters Wagen? – **verkaufen**: Kasse plus Rohertrag nach K1. Greta schaut eine Woche nicht aus dem Fenster.; **privatwagen**: Kein Erloes; der Wagen steht in der Hofansicht und Greta faehrt sonntags mit.; **greta**: Kein Erloes; Lena haelt es fuer Unsinn und sagt es einmal.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* (`kapitel_abgeschlossen`(kapitel=1) ODER `spieltage` >= 10)
 
 **`nq_lenkeit_zwoelf_plaetze` – Die zwoelf Plaetze** · Auftraggeber: Udo Lenkeit (mit Vera Halm, Sibel Arlan) · Rang ab vertragspartner · 90 min Spielzeit, etwa 28 Spieltage
@@ -409,7 +409,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Udo will aufhoeren. Nordkranz hat ein Angebot gemacht, seine Rente haengt daran. Er fragt dich zuerst.
 - *Ablauf:* Udos Bestand von zwoelf Fahrzeugen bewerten. [pruefung] → Mit Sibel einen Standort in Grauthal-Mitte durchrechnen. [buchhaltung] → Mit Udo verhandeln: Preis, Kundenkartei, Uebergang. [verhandlung]
 - *Entscheidung:* Uebernimmst du Lenkeits zwoelf Plaetze? – **uebernehmen**: Zweiter Standort, nur kostendeckend unter Verwaltung (Leitplanke); Udos Stammkunden bleiben, wenn du sie gut behandelst.; **absagen**: Nordkranz hat ab dann zwei Standorte in der Stadt. Udo bleibt dein Freund.; **druecken**: Udo verkauft an Nordkranz und spricht nie wieder mit dir.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Udos Kundenkartei von dreissig Jahren. **Deckel: 1.791 €** (gross).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Udos Kundenkartei von dreissig Jahren. **Deckel: 3.097 €** (gross).
 - *Freischaltung:* (`hoechster_haendlerrang` >= 4 UND `person_getroffen`(person=udo_lenkeit) x3)
 
 ### Betrugsfall aufdecken (4)
@@ -419,7 +419,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Ilka hat drei Gutachten mit demselben Muster: Privatverkaeufer aus Walbek, Kilometerstand zu glatt. Eines der Autos steht vielleicht auf deinem Hof.
 - *Ablauf:* Die Historie des verdaechtigen Wagens mit Werkstattbelegen vergleichen. [pruefung] → Gegenprobe ueber Steuergeraetespeicher. [pruefung] → Die Manipulation nachweisen. [pruefung]
 - *Entscheidung:* Der Nachweis steht. Was tust du? – **anzeige**: Ilka bietet den Rabatt auf die naechsten Gutachten an; Mila Brehm merkt sich den Hof positiv.; **zurueck_still**: Geld zurueck, aber der Verkaeufer macht weiter; Ilka sagt dazu nichts.; **weiterverkaufen**: Eigene Taeuschung. Ilka hat das Gutachten und bricht den Kontakt dauerhaft ab.
-- *Belohnung:* 0 € Geld, 300 € Sachwert; Zwei Gutachten zum halben Preis (nur bei Anzeige). **Deckel: 532 €** (gross).
+- *Belohnung:* 0 € Geld, 300 € Sachwert; Zwei Gutachten zum halben Preis (nur bei Anzeige). **Deckel: 446 €** (gross).
 - *Freischaltung:* `gutachten_erhalten` x3
 
 **`nq_fake_inserate` – Die Vorkasse-Inserate** · Auftraggeber: Mila Brehm · Rang ab hinterhof · 30 min Spielzeit, etwa 7 Spieltage
@@ -427,7 +427,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Am Schalter haengt ein Zettel: Inserate mit Vorkasse, Fahrzeuge, die es nicht gibt. Mila fragt, ob Haendler ihr verdaechtige Anzeigen nennen.
 - *Ablauf:* Zwei Fake-Inserate erkennen. [einkauf] → Sie mit Indizien melden. [pruefung]
 - *Entscheidung:* Melden kostet eine Stunde Papier. – **melden**: Mila: Haendlerschalter frueher (dritte Stufe).; **ignorieren**: Keine Folge.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* (`fake_inserat_erkannt` ODER `vorkasse_verloren`)
 
 **`nq_teichmann_kette` – Die Kette der Vorbesitzer** · Auftraggeber: Rolf Teichmann (mit Ilka Marosch, Mila Brehm) · Rang ab hinterhof · 75 min Spielzeit, etwa 14 Spieltage
@@ -435,7 +435,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Teichmann gesteht: Er hat den Kombi damals weiterverkauft, ohne den Schaden zu nennen, an einen Kollegen. Faehrt der Wagen noch?
 - *Ablauf:* Die Halterkette ueber die Zulassungsstelle nachvollziehen. [pruefung] → Den heutigen Halter finden und den Wagen ansehen. [einkauf] → Ein Gutachten ueber die alte Reparatur. [pruefung] → Den Fall schliessen. [beratung]
 - *Entscheidung:* Der heutige Halter ist ein Rentner, der Wagen ist verkehrsunsicher. – **tausch**: Die Kette ist geschlossen. Teichmann gibt dir die Hand; Derya will darueber schreiben.; **informieren**: Er laesst reparieren; ob er es tut, siehst du nie.; **ruhen**: Teichmann kommt nicht mehr. Der Fall bleibt in der Akte offen.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 532 €** (gross).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 446 €** (gross).
 - *Freischaltung:* `quest_entscheidung_getroffen`(auftrag=akt_3, entscheidung=teichmann, wahl=anerkennen)
 
 **`nq_kuell_papiere` – Das falsche Serviceheft** · Auftraggeber: Matthias Kuell · Rang ab hinterhof · 35 min Spielzeit, etwa 5 Spieltage
@@ -443,7 +443,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* In einem Los, das Kuell vermittelt hat, ist das Serviceheft gefaelscht. Er will es leise regeln und bietet 200 Euro Ausgleich.
 - *Ablauf:* Die Stempel gegen die Werkstattdaten pruefen. [pruefung] → Mit Kuell sprechen. [verhandlung]
 - *Entscheidung:* Leise regeln oder melden? – **leise**: Kuell schuldet dir einen Gefallen; der Einlieferer macht weiter.; **melden**: Kuell verliert seine Kommission und respektiert dich danach mehr, nicht weniger.
-- *Belohnung:* 200 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 180 € Geld (vorher 200 €), 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* `auktion_gewonnen` x2
 
 ### Gefallen fuer Nachbarn (3)
@@ -453,7 +453,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Erster Frost, Elfis Lieferwagen springt nicht an, und um fuenf muessen die Broetchen ins Pflegeheim.
 - *Ablauf:* Den Lieferwagen pruefen. [pruefung] → Reparieren oder Ersatz finden. [werkstatt]
 - *Entscheidung:* Bis zur Loesung braucht Elfi einen Wagen. – **bestand**: Kilometer und Standtage auf dem Bestandswagen (K1); Elfi erzaehlt es jedem, der Broetchen kauft.; **tarek**: Zaehlt bei Tarek als Gefallen, nicht als Auftrag.; **nein**: Elfi faehrt mit dem Fahrrad. Ihr Morgensatz wird eine Woche kuerzer.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* `jahresereignis_begonnen`(kennung=allradwochen_oberdorne)
 
 **`nq_tarek_eigener_wagen` – Tareks Auto** · Auftraggeber: Tarek Sonnberg · Rang ab hinterhof · 35 min Spielzeit, etwa 5 Spieltage
@@ -461,7 +461,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Tarek will sein Auto verkaufen, schnell, und sagt nicht warum. Wer zweimal nachfragt, ohne etwas zu wollen, erfaehrt es: Schulden.
 - *Ablauf:* Den Wagen ehrlich bewerten. [pruefung] → Einen Weg waehlen. [verhandlung]
 - *Entscheidung:* Wie hilfst du Tarek? – **ankauf_fair**: Tarek hat Geld, du ein Auto mit normaler Marge.; **kommission**: Stellplatz belegt, kein Kapital gebunden; Tarek bleibt zwei Wochen in der Stadt.; **ausnutzen**: Tarek nimmt das Geld und meldet sich nicht mehr. Die Figur ist fuer diesen Spielstand verloren.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* `person_getroffen`(person=tarek_sonnberg) x2
 
 **`nq_hafenfest_hof` – Parkplatz zum Hafenfest** · Auftraggeber: Elfi Trommer · Rang ab hinterhof · 15 min Spielzeit, etwa 2 Spieltage · **wiederholbar (ohne Geld)**
@@ -469,7 +469,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Zum Hafenfest fehlen Parkplaetze. Elfi fragt, ob der Hof am Samstag fuer die Nachbarn offen sein kann - dann ruht der Verkauf.
 - *Ablauf:* Den Bestand umstellen, damit Platz wird. [verkauf]
 - *Entscheidung:* Verkaufstag oder Nachbarschaft? – **oeffnen**: Kein Verkauf an diesem Samstag; Elfis Fuersprache und ein Abend mit Menschen.; **verkaufen**: Normaler Umsatz; im naechsten Jahr fragt Elfi trotzdem wieder.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* `jahresereignis_begonnen`(kennung=hafenfest_walbek)
 
 ### Wettbewerb gegen Nordkranz (5)
@@ -479,7 +479,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Nordkranz verkauft Kleinwagen und Kompakte unter Marge. Vera sagt offen: vier Monate. Der Hof haelt das nicht so lange.
 - *Ablauf:* Den Marktbericht lesen: welche Segmente sind betroffen? [einkauf] → Den Einkauf anpassen. [einkauf] → Vier Wochen ohne Liquiditaetswarnung ueberstehen. [verkauf]
 - *Entscheidung:* Wie antwortest du? – **nische**: Der Hof wird fuer Nischen bekannt; Vera zieht den Preiskampf nach vier Monaten zurueck.; **zugestaendnisse**: Kleinere Marge, gleiche Kunden; die Verhandlungsmeisterschaft waechst schneller.; **mitgehen**: Der Hof verliert jeden Monat Geld; Sibel kuendigt die Warnung an. Das ist erlaubt, nur teuer.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 532 €** (gross).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 446 €** (gross).
 - *Freischaltung:* `rivale_aufgetreten`(anlass=preiskampf)
 
 **`nq_geteilte_auktion` – Die geteilte Auktion** · Auftraggeber: Vera Halm (mit Matthias Kuell) · Rang ab hinterhof · 50 min Spielzeit, etwa 7 Spieltage
@@ -487,7 +487,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Ein Leasingruecklauf von acht Fahrzeugen, nur als Paket. Vera schlaegt vor, es zu teilen: sie nimmt fuenf, du drei.
 - *Ablauf:* Den eigenen Anteil bewerten und ein Limit setzen. [auktion] → Veras Angebot beantworten. [verhandlung]
 - *Entscheidung:* Teilen mit der Kette? – **annehmen**: Weniger Risiko; Vera traegt den Transport fuer alle acht und weiss danach genau, was du kaufst.; **nachverhandeln**: Vera lacht und gibt dir zwei der besten. Respekt auf beiden Seiten.; **ablehnen**: Du bietest gegen Nordkranz; wer Kuell vorher etwas gesagt hat, bietet gegen jemanden, der es weiss.
-- *Belohnung:* 0 € Geld, 320 € Sachwert; Bei Annahme: Nordkranz traegt den Transport deiner drei Fahrzeuge. **Deckel: 532 €** (gross).
+- *Belohnung:* 0 € Geld, 320 € Sachwert; Bei Annahme: Nordkranz traegt den Transport deiner drei Fahrzeuge. **Deckel: 446 €** (gross).
 - *Freischaltung:* (`auktion_betreten` x2 UND `rivale_aufgetreten`(anlass=auktion))
 
 **`nq_jonas_abwerbung` – Das Angebot an Jonas** · Auftraggeber: Jonas Wiegand (mit Vera Halm) · Rang ab kleinhaendler · 30 min Spielzeit, etwa 7 Spieltage
@@ -495,7 +495,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Nordkranz bietet Jonas mehr Geld und geregelte Zeiten. Er zeigt dir den Brief und fragt, was du an seiner Stelle tun wuerdest.
 - *Ablauf:* Mit Jonas ueber Lohn und Aufgaben verhandeln. [verhandlung]
 - *Entscheidung:* Was bietest du? – **verantwortung**: Jonas bleibt und widerspricht dir zum ersten Mal fachlich. Standzeit sinkt (K10).; **geld**: Jonas bleibt; Personalkosten steigen nach K1.; **ziehen_lassen**: Jonas geht zu Nordkranz und gruesst weiter. Der Hof sucht einen Aufbereiter (K10).
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 2.000 €** (gross).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 1.600 €** (gross).
 - *Freischaltung:* (`auftrag_erfuellt`(auftrag=nq_jonas_pruefung) UND `hoechster_haendlerrang` >= 2)
 
 **`nq_kuell_blindgebot` – Der Blindgebot-Posten** · Auftraggeber: Matthias Kuell · Rang ab hinterhof · 40 min Spielzeit, etwa 5 Spieltage
@@ -503,7 +503,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Kuell hat einen Posten im Blindgebot, 'lief vorne gut'. Nordkranz bietet auch. Kuell fragt, wie hoch du gehst.
 - *Ablauf:* Ein Limit aus der Einkaufsgrenze setzen. [auktion] → Bieten. [auktion]
 - *Entscheidung:* Was sagst du Kuell? – **wahr_knapp**: Kuell gibt beim naechsten Mal einen besseren Tipp.; **falsch**: Klappt einmal. Kuell merkt es und gibt dir nur noch Lose, die er sonst nicht loswird.; **nichts**: Keine Information fliesst; du traegst den halben Tag Fahrt.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* (`kapitel_abgeschlossen`(kapitel=4) ODER `auktion_betreten` x3)
 
 **`nq_sibel_andeutung` – Zwei Filialen, nicht eine** · Auftraggeber: Sibel Arlan (mit Vera Halm) · Rang ab fachhaendler · 45 min Spielzeit, etwa 28 Spieltage
@@ -511,7 +511,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Vor der naechsten Rahmenerhoehung will Sibel einen Liquiditaetsplan. Beim Durchsehen faellt ein Satz: 'Seegrund wird interessant, fuer mehrere.'
 - *Ablauf:* Einen Liquiditaetsplan ueber zwoelf Wochen vorlegen. [buchhaltung] → Einen Standort Seegrund durchrechnen. [buchhaltung]
 - *Entscheidung:* Kommst du Nordkranz in Seegrund zuvor? – **zuvorkommen**: Zweiter Standort, nur kostendeckend unter Verwaltung; Nordkranz baut dort nicht.; **abwarten**: Nordkranz eroeffnet in Seegrund; die Cabriosaison am See wird enger.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Sibel erhoeht den Rahmen einmal ohne Buergschaft (Kredit, kein Ertrag). **Deckel: 950 €** (gross).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Sibel erhoeht den Rahmen einmal ohne Buergschaft (Kredit, kein Ertrag). **Deckel: 2.400 €** (gross).
 - *Freischaltung:* `hoechster_haendlerrang` >= 3
 
 ### Behoerdenaerger (3)
@@ -521,7 +521,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Jonas ist mit einem Kurzzeitkennzeichen zum Einkaufen gefahren. Das war nicht erlaubt. Ein Bussgeldbescheid liegt in der Post.
 - *Ablauf:* Den Bescheid lesen und das Fahrtenbuch pruefen. [buchhaltung] → Eine Regel fuer Ueberfuehrungen festlegen. [beratung]
 - *Entscheidung:* Wer zahlt, und was aendert sich? – **hof_zahlt**: Jonas wird zuverlaessiger; Mila sieht ein sauberes Fahrtenbuch.; **jonas_zahlt**: Jonas zahlt in Raten und erzaehlt es seiner Mutter. Keine weitere Folge.; **einspruch**: Mila setzt den Hof auf ihre kleine Liste; der naechste Vorgang wird geprueft.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* `uebergabe_durchgefuehrt` x8
 
 **`nq_umweltzone_tausch` – Diesel vor dem Stichtag** · Auftraggeber: Udo Lenkeit · Rang ab hinterhof · 40 min Spielzeit, etwa 14 Spieltage
@@ -529,7 +529,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Die Umweltzonenpruefung kommt in 28 Tagen. Udo hat fuenf Diesel in Mitte stehen, die dort keiner mehr will, und schlaegt einen Tausch vor.
 - *Ablauf:* Udos Diesel bewerten. [pruefung] → Tauschen: Diesel nach Walbek, Benziner nach Mitte. [verhandlung]
 - *Entscheidung:* Wie fair tauschst du? – **fair**: Udo zahlt einen kleinen Ausgleich und gibt dir seine Vergleichspreise fuer ein Jahr.; **ausnutzen**: Mehr Rohertrag; Udo kommt nicht mehr zum Stammtisch, wenn du dort bist.
-- *Belohnung:* 180 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 180 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* `jahresereignis_begonnen`(kennung=umweltzonenpruefung)
 
 **`nq_betriebspruefung` – Die Betriebspruefung** · Auftraggeber: Mila Brehm (mit Lena Dornegg) · Rang ab hinterhof · 45 min Spielzeit, etwa 10 Spieltage
@@ -537,7 +537,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Wer dreimal auffaellt, wird geprueft. Mila hat es nicht angekuendigt. Lena kommt am Abend mit einem Ordner.
 - *Ablauf:* Belege der letzten drei Monate zusammenstellen. [buchhaltung] → Die Pruefung durchstehen. [buchhaltung]
 - *Entscheidung:* Wie gehst du in die Pruefung? – **offen**: Kleines Bussgeld; Mila streicht den Hof von ihrer Liste.; **lena**: Lena regelt es sachlich und erinnert dich ein Quartal lang daran.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 532 €** (gross).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 446 €** (gross).
 - *Freischaltung:* (`buchungsfehler` >= 3 ODER `eigene_taeuschungen` >= 2 ODER `bussgelder` >= 1)
 
 ### Pressetermin (3)
@@ -547,7 +547,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* 'Ich habe mit vier Haendlern gesprochen. Drei sagen, Historie sei Nebensache. Was sagen Sie?'
 - *Ablauf:* Einen Fall mit geschlossener Historie als Beleg zeigen. [pruefung] → Den Satz sagen. [beratung]
 - *Entscheidung:* Was sagst du? – **mit_beleg**: Derya zitiert woertlich; sie kommt fuer die Gegenprobe wieder.; **werbung**: Derya schreibt ihn, mit dem Zusatz 'ohne Beleg'.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* (`kapitel_abgeschlossen`(kapitel=2) ODER `fahrzeuge_verkauft` >= 8)
 
 **`nq_leserbrief` – Der Leserbrief** · Auftraggeber: Derya Kolbe · Rang ab hinterhof · 30 min Spielzeit, etwa 5 Spieltage
@@ -555,7 +555,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Ein Kunde hat nach einer Reklamation einen wuetenden Leserbrief geschrieben. Derya will eine Stellungnahme vor Druck.
 - *Ablauf:* Den Fall nachlesen: Vertrag, Offenlegung, Gewaehrleistung. [pruefung] → Antworten. [beratung]
 - *Entscheidung:* Wie antwortest du? – **fakten**: Der Brief erscheint mit deiner Antwort; die Beschwerde wirkt halb so stark (K6).; **schweigen**: 'Wollte sich nicht aeussern.' Die Beschwerde wirkt voll.; **angreifen**: Derya druckt es woertlich. Im Viertel spricht man darueber, nicht ueber den Mangel.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* (`auftrag_erfuellt`(auftrag=nq_serie_ein_satz) UND `beschwerde_oeffentlich`)
 
 **`nq_offene_hebebuehne` – Tag der offenen Hebebuehne** · Auftraggeber: Udo Lenkeit (mit Derya Kolbe, Bruno Kessel) · Rang ab hinterhof · 25 min Spielzeit, etwa 1 Spieltage · **wiederholbar (ohne Geld)**
@@ -563,7 +563,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Die Innung laedt Buerger in die Werkstaetten, Derya berichtet. Udo fragt, ob dein Hof mitmacht und was du zeigst.
 - *Ablauf:* Ein Fahrzeug auf der Buehne vorbereiten. [werkstatt] → Den Besuchern etwas zeigen. [beratung]
 - *Entscheidung:* Was zeigst du? – **mangel**: Besucher lernen etwas; zwei Bewerbungen und ein Absatz im Anzeiger.; **glanz**: Viel Kaffee, wenige Fragen.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* `jahresereignis_begonnen`(kennung=hebebuehnentag)
 
 ### Hilfe fuer einen Anfaenger (3)
@@ -573,7 +573,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Beim Nachpruefen findest du eine wegpolierte Stelle, die Jonas nicht gemeldet hat. Der kleinste Betrug im Spiel.
 - *Ablauf:* Die Aufbereitung nachpruefen. [pruefung] → Mit Jonas reden. [beratung]
 - *Entscheidung:* Wie reagierst du? – **erklaeren**: Jonas meldet ab jetzt alles, auch das Peinliche.; **abmahnen**: Jonas meldet ab jetzt nichts mehr, was er selbst verursacht hat.; **uebergehen**: Jonas lernt, dass es egal ist.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* `aufbereitung_abgeschlossen` x3
 
 **`nq_jonas_pruefung` – Die Pruefung** · Auftraggeber: Jonas Wiegand (mit Bruno Kessel, Ilka Marosch) · Rang ab hinterhof · 40 min Spielzeit, etwa 21 Spieltage
@@ -581,7 +581,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* 'Wenn ich am Donnerstag frei bekomme, schaff ich die Pruefung. Wenn nicht, dann halt nicht.' Er versteht die Theorie nicht und traut sich nicht zu fragen.
 - *Ablauf:* Drei Donnerstage freistellen. [buchhaltung] → Mit Jonas drei Auftraege gemeinsam machen. [werkstatt] → Die Pruefung. [werkstatt]
 - *Entscheidung:* Wer erklaert Jonas die Theorie? – **bruno**: Jonas diagnostiziert spaeter nach Gehoer.; **ilka**: Jonas fotografiert ab jetzt alles.; **selbst**: Drei Abende gehen an die Arbeit; Jonas bleibt laenger auf dem Hof.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* `auftrag_erfuellt`(auftrag=nq_jonas_kratzer)
 
 **`nq_tarek_lehrzeit` – Tarek bleibt** · Auftraggeber: Tarek Sonnberg · Rang ab hinterhof · 45 min Spielzeit, etwa 14 Spieltage
@@ -589,7 +589,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Tarek fragt, ob er bleiben und auf dem Hof arbeiten kann. Er kennt Fahrer und Hoefe, aber keinen Pruefschritt.
 - *Ablauf:* Tarek bei drei Besichtigungen mitnehmen. [pruefung] → Ihn einen Einkauf selbst machen lassen. [einkauf]
 - *Entscheidung:* Soll Tarek bleiben? – **einstellen**: Ein Mitarbeiter mit Kontakten und ohne Erfahrung; seine Fehler sind deine Lehrstunden. Lohn nach K1.; **abraten**: Tarek faehrt weiter und ruft oefter an.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* (`auftrag_erfuellt`(auftrag=nq_tarek_eigener_wagen) UND `beziehungsstufe_erreicht`(person=tarek_sonnberg, stufe=2))
 
 ### Reihe um ein Fahrzeug (Wagen 3) (4)
@@ -598,7 +598,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 
 - *Anlass:* Walter hat das Orventa-Coupe von 1991 zwanzig Jahre nie verkauft. In seiner Mappe steht nur ein Name aus Oberdorne.
 - *Ablauf:* Die Papiere gegen Walters Notiz pruefen. [pruefung] → In Gretas Kundenkartei nachsehen. [pruefung]
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Albumfeld Baujahrzehnte (1990er). **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Albumfeld Baujahrzehnte (1990er). **Deckel: 191 €** (klein).
 - *Freischaltung:* (`kapitel_abgeschlossen`(kapitel=2) ODER `papierpruefungen` >= 4)
 
 **`nq_coupe_erstbesitzer` – Wagen 3 (2): Der erste Besitzer** · Auftraggeber: Norbert Sahm · Rang ab hinterhof · 40 min Spielzeit, etwa 7 Spieltage
@@ -606,7 +606,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Norbert kennt den Namen: ein Landarzt, der den Wagen neu kaufte und 2004 an Walter gab - gegen einen Gefallen, den keiner aufschrieb.
 - *Ablauf:* Die Historie schliessen. [pruefung] → Den Zustand im Vollcheck festhalten. [pruefung]
 - *Entscheidung:* Der Wagen ist ehrlich, aber muede. Was tust du? – **restaurieren**: Die Reihe geht weiter; Kapital und Hebebuehne gebunden.; **so_verkaufen**: Die Reihe endet hier mit einer kurzen Szene; ein Sammler zahlt fuer die Geschichte (K1-Historienzuschlag).
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 228 €** (klein).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 191 €** (klein).
 - *Freischaltung:* `auftrag_erfuellt`(auftrag=nq_coupe_herkunft)
 
 **`nq_coupe_restaurierung` – Wagen 3 (3): Das Teil, das es nicht mehr gibt** · Auftraggeber: Bruno Kessel · Rang ab hinterhof · 70 min Spielzeit, etwa 21 Spieltage
@@ -614,7 +614,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Die Zylinderkopfdichtung ist neu lieferbar, die Innenverkleidung nicht. Bruno kennt die Sattlerei Pahl. Und den Teilehof.
 - *Ablauf:* Die Mechanik mit Bruno machen. [werkstatt] → Fuer die Innenverkleidung eine Loesung finden. [werkstatt] → Abnahme im Vollcheck. [pruefung]
 - *Entscheidung:* Woher kommt die Verkleidung? – **pahl**: Albumfeld in Bestzustand; 21 Markttage Standkosten mehr (K1).; **teilehof**: Offenlegungspflichtig; Sammler zahlen weniger.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 532 €** (gross).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Spur in Chronik und Beziehung. **Deckel: 446 €** (gross).
 - *Freischaltung:* `quest_entscheidung_getroffen`(auftrag=nq_coupe_erstbesitzer, entscheidung=zustand, wahl=restaurieren)
 
 **`nq_coupe_heimkehr` – Wagen 3 (4): Heimkehr** · Auftraggeber: Derya Kolbe (mit Norbert Sahm, Greta Dornegg) · Rang ab hinterhof · 40 min Spielzeit, etwa 7 Spieltage
@@ -622,7 +622,7 @@ Erzeugt aus `daten/quests.json`. „Deckel" ist der Höchstwert aus Geld und Sac
 - *Anlass:* Derya schreibt ueber den Wagen. Danach melden sich zwei: die Enkelin des Landarztes und ein Sammler von den Fahrzeugtagen Lindhafen.
 - *Ablauf:* Beide Interessenten empfangen. [beratung] → Entscheiden und abschliessen. [verkauf]
 - *Entscheidung:* Wer bekommt den Wagen? – **enkelin**: Hall-of-Fame-Eintrag; Norbert erzaehlt es im ganzen Becken.; **sammler**: Mehr Rohertrag; der Wagen verlaesst das Becken.; **behalten**: Museumsstueck; entgangener Erloes steht in der Chronik.
-- *Belohnung:* 0 € Geld, 0 € Sachwert; Hall-of-Fame-Eintrag 'Wagen 3'. **Deckel: 532 €** (gross).
+- *Belohnung:* 0 € Geld, 0 € Sachwert; Hall-of-Fame-Eintrag 'Wagen 3'. **Deckel: 446 €** (gross).
 - *Freischaltung:* `auftrag_erfuellt`(auftrag=nq_coupe_restaurierung)
 
 
@@ -753,14 +753,14 @@ Dazu: wiederholbare Quests haben 0 € Geld und 0 € Sachwert; Preisvorteile ha
 
 ### 7.2 Die Deckel (aus K1, nachgerechnet)
 
-> **V8-Kalibrierung 2026-11-28:** K1 rechnet seit der Margen-Korrektur mit dünneren Margen und einer stärkeren Werkstatt. Die Deckel und Wochengewinne unten sind neu nachgerechnet, ebenso die Deckel an jeder Quest in Abschnitt 3 und 4. Auffällig: Der Fachhändler hat jetzt einen kleineren Wochengewinn als der Kleinhändler; das ist der offene Punkt V8-2 in K1 Abschnitt 22 (Ausbaustufen neu auslegen), nicht ein Fehler in K4.
+> **Stand nach V8-Kalibrierung und Stufen-Neuauslegung von K1 (2026-11-28):** Die Deckel und Wochengewinne unten sind neu nachgerechnet, ebenso die Deckel an jeder Quest in Abschnitt 3 und 4. Der Gewinn steigt jetzt mit jeder Stufe, damit wachsen auch die Deckel von Rang zu Rang. Zwei Belohnungen lagen danach über ihrem Deckel und sind gesenkt: Akt 5 auf 750 € Sachwert (vorher 850 €), die stille Option in `nq_kuell_papiere` auf 180 € (vorher 200 €).
 
 | Rang | Wochengewinn | kleine Quest | große Quest | Akt |
 |---|---|---|---|---|
-| Hinterhof | 1.520 € | 228 € | 532 € | 912 € |
-| Kleinhändler | 5.784 € | 868 € | 2.000 € | 3.470 € |
-| Fachhändler | 2.768 € | 415 € | 950 € | 1.661 € |
-| Vertragspartner | 5.116 € | 767 € | 1.791 € | 3.070 € |
+| Hinterhof | 1.273 € | 191 € | 446 € | 764 € |
+| Kleinhändler | 4.593 € | 689 € | 1.600 € | 2.756 € |
+| Fachhändler | 6.905 € | 1.036 € | 2.400 € | 4.143 € |
+| Vertragspartner | 8.849 € | 1.327 € | 3.097 € | 5.309 € |
 
 Die Werte stimmen mit der Tabelle in K1 §17 überein (Test `test_deckel_wie_k1`).
 
@@ -769,25 +769,25 @@ Die Werte stimmen mit der Tabelle in K1 §17 überein (Test `test_deckel_wie_k1`
 ```
 Questbelohnungen (Geld + Sachwert, Maximum je Option) gegen ehrliche Arbeit je Rangphase:
   Rang             Quests EUR  ehrlich EUR  Wochen  Anteil
-  hinterhof             2.250       37.000    24.3    6.1%
-  kleinhaendler           600       75.000    13.0    0.8%
-  fachhaendler              0      150.000    54.2    0.0%
-  vertragspartner           0      360.000    70.4    0.0%
-  Summe                 2.850      622.000            0.5%
+  hinterhof             2.130       37.000    29.1    5.8%
+  kleinhaendler           600       75.000    16.3    0.8%
+  fachhaendler              0      150.000    21.7    0.0%
+  vertragspartner           0      360.000    40.7    0.0%
+  Summe                 2.730      622.000            0.4%
 Groesste Einzelbelohnungen im Verhaeltnis zu einer Woche ehrlicher Arbeit:
-  akt_5                          850 EUR = 56% einer Woche (1520 EUR, hinterhof), Deckel 912 EUR
-  nq_geteilte_auktion            320 EUR = 21% einer Woche (1520 EUR, hinterhof), Deckel 532 EUR
-  nq_tacho_serie                 300 EUR = 20% einer Woche (1520 EUR, hinterhof), Deckel 532 EUR
-  akt_4                          250 EUR = 16% einer Woche (1520 EUR, hinterhof), Deckel 912 EUR
-  nq_kuell_papiere               200 EUR = 13% einer Woche (1520 EUR, hinterhof), Deckel 228 EUR
+  akt_5                          750 EUR = 59% einer Woche (1273 EUR, hinterhof), Deckel 764 EUR
+  nq_geteilte_auktion            320 EUR = 25% einer Woche (1273 EUR, hinterhof), Deckel 446 EUR
+  nq_tacho_serie                 300 EUR = 24% einer Woche (1273 EUR, hinterhof), Deckel 446 EUR
+  akt_4                          250 EUR = 20% einer Woche (1273 EUR, hinterhof), Deckel 764 EUR
+  nq_kuell_papiere               180 EUR = 14% einer Woche (1273 EUR, hinterhof), Deckel 191 EUR
 ------------------------------------------------------------------------
 ```
 
-**Lesart:** Alle 42 Knoten zusammen bringen höchstens 2.850 € – weniger als zwei Wochen ehrlicher Arbeit auf dem Hinterhof und 0,5 % des ehrlichen Gewinns bis zum Ende des Vertragspartner-Rangs. Die größte Einzelbelohnung (Schild und Kassensystem in Akt 5) ist 56 % einer Woche. **Nur eine Nebenquest zahlt Geld auf Rang 2** (Paulas Terminprämie 600 €), auf den Rängen 3 und 4 zahlt keine – dort bringen Quests Standorte, Kundenkarteien und Entscheidungen. Das ist gewollt: Quests erzeugen Anlässe für Handel, nicht Ersatz für Handel.
+**Lesart:** Alle 42 Knoten zusammen bringen höchstens 2.730 € – weniger als zwei Wochen ehrlicher Arbeit auf dem Hinterhof und 0,5 % des ehrlichen Gewinns bis zum Ende des Vertragspartner-Rangs. Die größte Einzelbelohnung (Schild und Kassensystem in Akt 5) ist 59 % einer Woche. **Nur eine Nebenquest zahlt Geld auf Rang 2** (Paulas Terminprämie 600 €), auf den Rängen 3 und 4 zahlt keine – dort bringen Quests Standorte, Kundenkarteien und Entscheidungen. Das ist gewollt: Quests erzeugen Anlässe für Handel, nicht Ersatz für Handel.
 
 **Gegenprobe mit dem Grafik-Grundgerüst** (`godot/skripte/kalkulation.gd`: 12.600 € Fixkosten im Monat, 671 € Deckungsbeitrag je Fahrzeug, 18,8 nötige Verkäufe): Bei 25 Verkäufen im Monat bleiben (25 − 18,8) × 671 € ≈ 4.160 € im Monat, rund 1.040 € je Woche. Auch an diesem Maßstab liegt jede Quest unter einer Woche (größte 850 € = 82 %). Das Grundgerüst rechnet allerdings einen anderen Betrieb als K1-Hinterhof (höhere Fixkosten); verbindlich ist K1.
 
-**Was die Quest-Minute wert ist:** Ehrlicher Handel bringt auf dem Hinterhof 1.520 € / 70 Minuten ≈ 22 € je Spielminute. Das Skript warnt, wenn eine Quest mehr als das 1,5-Fache je Questminute bringt; keine tut es.
+**Was die Quest-Minute wert ist:** Ehrlicher Handel bringt auf dem Hinterhof 1.273 € / 70 Minuten ≈ 18 € je Spielminute. Das Skript warnt, wenn eine Quest mehr als das 1,5-Fache je Questminute bringt; keine tut es.
 
 ---
 

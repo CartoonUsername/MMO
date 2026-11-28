@@ -1359,7 +1359,8 @@
       "lagerumschlag_meisterschaft": "belegt: NADA 12 Umschlaege je Jahr (R2 Quelle 54), ausdruecklich als Meisterschaftsziel und nicht als Startzustand",
       "standzeit_markttage_meisterschaft": "belegt: NADA 30 Tage, Spitzenbetriebe 20 Tage (R2 Quelle 54, 55)",
       "standzeit_markttage_ziel": "belegt: Inseratsdauer 55 bis 56 Tage (R1 Q11), Bestandsdauer 72 bis 98 Tage (R2 Quelle 49, 50), NADA-Zielwert 30 Tage und Spitzenbetriebe 20 Tage (R2 Quelle 54, 55). Der untere Rand von 30 Tagen gilt fuer das Billigsegment: drei Viertel aller Anfragen liegen unter 25.000 EUR (R1 Q36), billige Fahrzeuge stehen deshalb kuerzer.",
-      "v8": "V8-Kalibrierung 2026-11-28 (Inhaber-Vorgabe V8, docs/INHABER-VORGABEN.md): umsatzrendite_betrieb_ziel war [0,02; 0,04] (Branchenziel 3 Prozent), V8 legt 1,0 bis 1,4 Prozent als realistischen Normalfall fest; das Branchenziel von rund 3 Prozent bleibt fuer Meisterschaft erreichbar. handelsspanne_prozent_ziel war [0.1, 0.2]. Die Spanne wird je Preisband gegen die Staffel geprueft, weil billige Fahrzeuge prozentual mehr Spanne tragen (gleiche Staffel wie godot/daten/fahrzeuge_graubox.json); V8 mit 18.000 EUR liegt im Band 15.000 bis 25.000 EUR. Spanne hier = Verkaufspreis minus Einkaufspreis minus Reparatur, weil die Instandsetzung zum Einstandspreis gehoert."
+      "v8": "V8-Kalibrierung 2026-11-28 (Inhaber-Vorgabe V8, docs/INHABER-VORGABEN.md): umsatzrendite_betrieb_ziel war [0,02; 0,04] (Branchenziel 3 Prozent), V8 legt 1,0 bis 1,4 Prozent als realistischen Normalfall fest; das Branchenziel von rund 3 Prozent bleibt fuer Meisterschaft erreichbar. handelsspanne_prozent_ziel war [0.1, 0.2]. Die Spanne wird je Preisband gegen die Staffel geprueft, weil billige Fahrzeuge prozentual mehr Spanne tragen (gleiche Staffel wie godot/daten/fahrzeuge_graubox.json); V8 mit 18.000 EUR liegt im Band 15.000 bis 25.000 EUR. Spanne hier = Verkaufspreis minus Einkaufspreis minus Reparatur, weil die Instandsetzung zum Einstandspreis gehoert.",
+      "spielbare_strategien": "Stufen-Neuauslegung 2026-11-28: Diese Strategien muessen tragfaehig bleiben (keine Pleite in der Pruefung), sonst gibt es im Spiel nur noch einen Weg. billigkauf_flipper und inserat_spam sind absichtliche Fallen und fehlen hier."
     },
     "rohertrag_staffel_nach_preis": [
       {
@@ -1402,7 +1403,15 @@
       15000,
       25000
     ],
-    "v8_referenzband_toleranz": 0.01
+    "v8_referenzband_toleranz": 0.01,
+    "spielbare_strategien": [
+      "lehrbuch",
+      "qualitaetsfokus",
+      "reparatur_flip",
+      "preisdruecker",
+      "auktions_arbitrage",
+      "kredithebel"
+    ]
   },
   "exploitschutz": {
     "_quelle": "Kanon-Leitplanken (keine unendliche passive Geldquelle, kein sinnloses Wiederholen) und R1 Abschnitt 5.7; die Zahlen sind frei gewaehlt und per Simulation kalibriert",
@@ -1588,9 +1597,9 @@
         ],
         "eigenkapital_start_eur": 1140000,
         "eigenkapital_ziel_eur": 1760000,
-        "tagesgewinn_eur": 2149,
-        "wochengewinn_eur": 15041,
-        "verkaeufe_je_spielwoche": 90.5,
+        "tagesgewinn_eur": 2953,
+        "wochengewinn_eur": 20674,
+        "verkaeufe_je_spielwoche": 99.4,
         "aufstieg_bei_eigenkapital_eur": 1760000,
         "standorte": 3,
         "regionen": [
@@ -1618,8 +1627,8 @@
         ],
         "eigenkapital_start_eur": 1760000,
         "eigenkapital_ziel_eur": null,
-        "tagesgewinn_eur": 3156,
-        "wochengewinn_eur": 22091,
+        "tagesgewinn_eur": 4157,
+        "wochengewinn_eur": 29099,
         "verkaeufe_je_spielwoche": 112.2,
         "aufstieg_bei_eigenkapital_eur": null,
         "standorte": 3,
@@ -1656,8 +1665,8 @@
       "fachhaendler": 2400,
       "vertragspartner": 3100,
       "spezialist": 5350,
-      "haus_mit_namen": 5250,
-      "institution": 7750
+      "haus_mit_namen": 7250,
+      "institution": 10200
     },
     "sachbelohnung_statt_geld_bevorzugt": true,
     "hinweis": "Die harten Obergrenzen je Stufe werden aus fortschritt_referenz.wochengewinn_eur mal quest_anteil_am_wochengewinn.nebenquest_gross berechnet und von tools/preissim.py eingetragen"

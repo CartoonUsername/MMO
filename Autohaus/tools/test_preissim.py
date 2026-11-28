@@ -757,5 +757,52 @@ class Exploitschutz(unittest.TestCase):
         self.assertEqual(ohne, [], f"Gruppen ohne eigenes Feld '_quelle': {ohne}")
 
 
+
+# --------------------------------------------------------------------------- 6. Stufen-Neuauslegung
+
+class StufenNeuauslegung(unittest.TestCase):
+    """Mechanismen der Stufen-Neuauslegung vom 2026-11-28 (K1 Abschnitt 23)."""
+
+    def test_gutachten_hebt_die_verkaufswahrscheinlichkeit(self):
+        preis = 0.97 * wert(fahrzeug())
+        ohne = P.verkaufswahrscheinlichkeit(fahrzeug(), preis, TAG, None, "test", MODELL, KANON)["p"]
+        mit = P.verkaufswahrscheinlichkeit(fahrzeug(gutachten_vorhanden=True), preis, TAG, None, "test",
+                                           MODELL, KANON)["p"]
+        self.assertGreater(mit, ohne, "Ein gepruefter Wagen muss sich zum selben Preis schneller verkaufen.")
+
+    def test_vertrauensbonus_ist_gedeckelt(self):
+        alles = fahrzeug(gutachten_vorhanden=True, garantie_enthalten=True, historie_offengelegt=True,
+                         hu_gueltig=True, hu_markttage_seit=0)
+        deckel = MODELL["zahlungsbereitschaft"]["vertrauensbonus"]["deckel"]
+        self.assertLessEqual(P.vertrauensbonus(alles, MODELL), deckel)
+        self.assertGreater(P.vertrauensbonus(alles, MODELL), 0.0)
+
+    def test_verkaeufer_wirkt_und_kostet(self):
+        m = copy.deepcopy(MODELL)
+        stufe = next(s for s in m["fortschritt_referenz"]["stufen"] if s["id"] == "fachhaendler")
+        ohne = P.Betrieb("t", "lehrbuch", "fachhaendler", 1, "walbek", m, KANON)
+        self.assertEqual(ohne._verkaeuferfaktor(), 1.0)
+        self.assertEqual(ohne._provision(3000.0, 400.0), 0.0)
+        stufe["mitarbeiter"] = list(stufe["mitarbeiter"]) + ["verkaeufer"]
+        mit = P.Betrieb("t", "lehrbuch", "fachhaendler", 1, "walbek", m, KANON)
+        self.assertGreater(mit._verkaeuferfaktor(), 1.0, "Ein Verkaeufer darf nicht reine Kosten sein.")
+        self.assertGreater(mit._provision(3000.0, 400.0), 0.0, "Die Provision muss gebucht werden.")
+
+    def test_zweigbetrieb_in_kleiner_region_hat_kleinere_betriebskosten(self):
+        gross = P.Betrieb("t", "lehrbuch", "haus_mit_namen", 1, "walbek", MODELL, KANON, standorte=3)
+        klein = P.Betrieb("t", "lehrbuch", "haus_mit_namen", 1, "oberdorne", MODELL, KANON, standorte=3)
+        self.assertLess(klein.fixkosten_je_markttag(), gross.fixkosten_je_markttag())
+
+    def test_jede_hebebuehne_ist_besetzt(self):
+        for s in MODELL["fortschritt_referenz"]["stufen"]:
+            mech = sum(1 for r in s["mitarbeiter"] if r in ("mechaniker", "werkstattmeister"))
+            if mech:
+                self.assertEqual(mech, s["hebebuehnen"], f"{s['id']}: leere Hebebuehne in der Referenz")
+
+    def test_jede_stufe_verdient_mehr_als_die_davor(self):
+        gewinne = [s["tagesgewinn_eur"] for s in MODELL["fortschritt_referenz"]["stufen"]]
+        for a, b in zip(gewinne, gewinne[1:]):
+            self.assertGreater(b, a, f"Aufstieg lohnt sich nicht: {gewinne}")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

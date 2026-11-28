@@ -834,8 +834,13 @@ def verkaufswahrscheinlichkeit(fahrzeug: Fahrzeug, preis_eur: float, tag: Tag,
     # hoeheren Preis ohne laengere Standzeit akzeptieren - dieselben Bonusse und derselbe Deckel
     # wie in zahlungsbereitschaft(). Vorher wirkten sie nur auf die Zahlungsbereitschaft, nicht
     # auf die Verkaufsgeschwindigkeit; ein geprueftes Auto stand so lange wie ein ungeprueftes.
+    # Nur Vertrauen UEBER dem Referenzinserat zaehlt: die Standzeit-Eichung (R1 Q11, 55 bis 56
+    # Tage beim Inseratsniveau) gilt fuer ein Inserat mit offengelegter Historie. Fehlende
+    # Offenlegung bestraft schon die Sichtbarkeit (faktor_historie_nicht_offengelegt).
     if cfg.get("vertrauen_hebt_inseratsniveau", False):
-        niveau *= 1.0 + vertrauensbonus(fahrzeug, modell)
+        referenz = modell["zahlungsbereitschaft"]["vertrauensbonus"]["vollstaendige_offenlegung"]
+        niveau *= 1.0 + max(0.0, vertrauensbonus(fahrzeug, modell)
+                            - (referenz if fahrzeug.historie_offengelegt else 0.0))
     abweichung = (preis_eur - niveau) / niveau if niveau > 0 else 0.0
     p_basis = _p_ohne_abweichung(fahrzeug, preis_eur, tag, markt, seed, modell, kanon, reputation)
     p = p_basis * math.exp(-cfg["k"] * abweichung)
@@ -2461,6 +2466,13 @@ def pruefe_alles(seeds: list[str] | None = None, jahre: int = 3, stufe: str = "f
         if e["eigenkapital_faktor"] > 30:
             fehler.append(f"{name}: Eigenkapital waechst in {jahre} Spieljahren um Faktor "
                           f"{e['eigenkapital_faktor']:.1f} - zu schnell")
+
+    # Strategievielfalt: jede als spielbar markierte Strategie muss tragfaehig sein.
+    for name in kz.get("spielbare_strategien", []):
+        e = ergebnisse.get(name)
+        if e is not None and e.get("pleiten", 0) > 0:
+            fehler.append(f"{name}: {e['pleiten']} Pleite(n) - die Strategie ist als spielbar markiert "
+                          f"(kennzahlen.spielbare_strategien) und muss sich tragen")
 
     lehrbuch = ergebnisse["lehrbuch"]
     unten, oben = kz["standzeit_markttage_ziel"]

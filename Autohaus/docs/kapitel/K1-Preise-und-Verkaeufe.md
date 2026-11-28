@@ -1576,7 +1576,58 @@ Jede geänderte Zahl trägt ihre Begründung und den alten Wert in `preismodell.
 ### 22.3 Offene Punkte
 
 * **V8-1 Spanne der teuren Fahrzeuge.** Über 25.000 € liegt die Spanne bei rund 21 statt 8 bis 12 Prozent (85 Verkäufe, Warnung). Die Kosten je Fahrzeug steigen dort mit dem Wert (Standkosten, Teile), der Zielrohertrag ist auf 6 Prozent gedeckelt; zu klären mit mehr Fahrzeugen dieser Klasse ab Vertragspartner.
-* **V8-2 Ausbaustufen neu auslegen.** Die Stufen (`fortschritt_referenz`, K10 Ausbaustände) sind auf die alten Margen ausgelegt. Mit V8-Margen verdient der **Kleinhändler mehr als der Fachhändler** (Tagesgewinn 826 € gegen 395 €), weil der Fachhändler höhere Fixkosten, aber dieselbe Werkstatt mit einem Mechaniker hat; beim Kleinhändler deckt die Werkstatt die Fixkosten schon allein. Vorschlag: zweite Bühne nur mit zweitem Mechaniker, Werkstatt-Gemeinkosten als eigener Posten je Bühne, Personal je Stufe neu ausrichten. Das ist eine Entscheidung über das Fortschrittsgefühl und gehört mit K10 zusammen.
-* **V8-3 Spielbare Strategien.** Qualitätsfokus und Auktions-Arbitrage tragen sich nicht mehr. Beide haben höhere Kosten je Fahrzeug (Gutachten 299 €, Premiumaufbereitung 820 €, Auktionskommission) und weniger Stückzahl; mit dünnen Margen reicht das nicht. Ohne Gegenmaßnahme bleibt im Spiel praktisch ein Weg (Lehrbuch und seine Abwandlungen). Vorschlag: strategieabhängiger Zielrohertrag (wer teurer prüft, plant mehr Marge ein) und ein Preisaufschlag für nachweislich geprüfte Fahrzeuge.
-* **V8-4 Werkstattbeitrag 350 €** ist eine Schätzung mit einem bewusst kleinen Abschlag für Gemeinkosten; mit 250 € gingen Fachhändler und Vertragspartner pleite, mit 390 € lag der Werkstattanteil über der belegten Obergrenze von 68 Prozent. Der richtige Wert hängt an V8-2.
+* ~~**V8-2 Ausbaustufen neu auslegen.**~~ **Erledigt in Abschnitt 23.** Die Stufen (`fortschritt_referenz`, K10 Ausbaustände) sind auf die alten Margen ausgelegt. Mit V8-Margen verdient der **Kleinhändler mehr als der Fachhändler** (Tagesgewinn 826 € gegen 395 €), weil der Fachhändler höhere Fixkosten, aber dieselbe Werkstatt mit einem Mechaniker hat; beim Kleinhändler deckt die Werkstatt die Fixkosten schon allein. Vorschlag: zweite Bühne nur mit zweitem Mechaniker, Werkstatt-Gemeinkosten als eigener Posten je Bühne, Personal je Stufe neu ausrichten. Das ist eine Entscheidung über das Fortschrittsgefühl und gehört mit K10 zusammen.
+* ~~**V8-3 Spielbare Strategien.**~~ **Erledigt in Abschnitt 23.** Qualitätsfokus und Auktions-Arbitrage tragen sich nicht mehr. Beide haben höhere Kosten je Fahrzeug (Gutachten 299 €, Premiumaufbereitung 820 €, Auktionskommission) und weniger Stückzahl; mit dünnen Margen reicht das nicht. Ohne Gegenmaßnahme bleibt im Spiel praktisch ein Weg (Lehrbuch und seine Abwandlungen). Vorschlag: strategieabhängiger Zielrohertrag (wer teurer prüft, plant mehr Marge ein) und ein Preisaufschlag für nachweislich geprüfte Fahrzeuge.
+* ~~**V8-4 Werkstattbeitrag 350 €**~~ **Erledigt in Abschnitt 23 (wieder 250 €).** ist eine Schätzung mit einem bewusst kleinen Abschlag für Gemeinkosten; mit 250 € gingen Fachhändler und Vertragspartner pleite, mit 390 € lag der Werkstattanteil über der belegten Obergrenze von 68 Prozent. Der richtige Wert hängt an V8-2.
 * **Folgen in anderen Kapiteln, schon nachgezogen:** K9 Preisfaktoren der Einkaufsquellen, K10 Deckungstabelle (jetzt tragen sich alle Stufen), K4 Questdeckel (alle 42 Knoten, keine Belohnung über dem Deckel), K2 Verhandlung (P10-Grenze 15 → 20 Prozent, begründet in `verhandlungssim.py`).
+
+---
+
+## 23. Stufen und Strategien neu ausgelegt (2026-11-28)
+
+**Anlass.** Nach der V8-Kalibrierung (Abschnitt 22) verdiente der Kleinhändler mehr als der Fachhändler, die beiden obersten Stufen gingen pleite, und Qualitätsfokus und Auktionshandel trugen sich nicht mehr. Die Ursachen waren überwiegend Modellfehler, die die alten, zu hohen Margen verdeckt hatten. Alles hier ist **Vorschlag (Claude)** im Rahmen der Entscheidungsbefugnis; jede Zahl trägt Begründung und alten Wert in `preismodell.json`.
+
+### 23.1 Was falsch war
+
+| Nr. | Befund | Änderung |
+|---|---|---|
+| 1 | **Gutachten wurde nie vermerkt.** Qualitätsfokus zahlte 299 € je Fahrzeug, der Vertrauensbonus beim Kunden kam nie an. | `gutachten_vorhanden` wird beim Kauf gesetzt |
+| 2 | **Vertrauen wirkte nicht auf den Verkauf.** Offene Historie, Gutachten, frische HU und Garantie hoben nur die Zahlungsbereitschaft, ein geprüfter Wagen stand so lange wie ein ungeprüfter. | `vertrauensbonus()` hebt auch das Inseratsniveau, an dem die Preisabweichung gemessen wird (gleiche Werte, gleicher Deckel 6 Prozent) |
+| 3 | **Der Verkäufer war reine Kosten.** Er verkaufte kein Auto schneller, die Provision aus den Daten wurde nie gebucht. | +25 Prozent Verkaufswahrscheinlichkeit je Verkäufer (Deckel +50), Provision 10 Prozent des Rohertrags je Verkauf |
+| 4 | **Zweigbetriebe zahlten volle Betriebskosten.** Der Hof in Oberdorne trug Gebäude, Werbung und Versicherung eines Haupthauses und ging als einziger Standort pleite. | Betriebskosten skalieren mit der Regionsgröße wie Stellplätze und Personal |
+| 5 | **Leere Hebebühnen** in fünf von sieben Referenzstufen. | Je Hebebühne ein Mechaniker |
+| 6 | **Pflicht-Verkäufer**, der sich mit V8-Margen nicht trägt. | Nicht mehr in der Referenzbesetzung, im Spiel weiter einstellbar |
+| 7 | **Inhaberentnahme fiel** vom Kleinhändler (3.000 €) zum Fachhändler (2.800 €). | Steigt je Stufe um 600 € (1.600 bis 5.200 €) |
+| 8 | **Betriebskosten** von Haus mit Namen und Institution wuchsen um je rund 33 Prozent, die Stellplätze um 10. | Wachsen jetzt ungefähr wie die Stellplätze (Schätzung) |
+
+Dadurch kann der Werkstattbeitrag wieder auf **250 €** je besetzter Bühne und Markttag (mit berichtigter Begründung: Lohn nicht abgezogen, dafür rund 140 € Werkstatt-Gemeinkosten), und der Zielrohertrag auf **150 € + 1 Prozent** – praktisch die V8-Musterrechnung (rund 330 € bei 18.000 €).
+
+### 23.2 Ergebnis (echter Lauf, `preissim.py --pruefe`, 4 Seeds, 3 Spieljahre, 76.712 Geschäfte)
+
+**0 Fehler.** Tagesgewinn je Stufe (`fortschritt_referenz`, neu geschrieben):
+
+| Hinterhof | Kleinhändler | Fachhändler | Vertragspartner | Spezialist | Haus mit Namen | Institution |
+|---|---|---|---|---|---|---|
+| 182 € | 656 € | 986 € | 1.264 € | 2.185 € | 2.953 € | 4.157 € |
+
+Jede Stufe verdient mehr als die davor, keine geht pleite (Test `test_jede_stufe_verdient_mehr_als_die_davor`).
+
+| Strategie | Umsatzrendite | Pleiten (von 4) | vor 23 |
+|---|---|---|---|
+| lehrbuch | 1,90 % | 0 | 0,92 % |
+| qualitaetsfokus | 2,86 % | 0 | −50,4 %, 4 Pleiten |
+| reparatur_flip | 1,78 % | 0 | 0,94 % |
+| preisdruecker | 3,27 % | 0 | 2,97 % |
+| auktions_arbitrage | 1,02 % | 0 | −0,49 %, 2 Pleiten |
+| kredithebel | 1,31 % | 0 | 0,14 %, 1 Pleite |
+| billigkauf_flipper, inserat_spam | negativ | 4 | absichtliche Fallen |
+
+Spanne im V8-Referenzband (15.000 bis 25.000 €): **17,4 Prozent** (Staffel 10 bis 18). Neue Prüfregel: jede Strategie in `kennzahlen.spielbare_strategien` darf in keinem Lauf pleitegehen.
+
+### 23.3 Offene Punkte
+
+* **Lehrbuch-Rendite 1,90 Prozent** liegt über V8 (1,0 bis 1,4); Warnung, kein Fehler. Grund ist gewollt: Der ehrliche, offenlegende Händler verkauft jetzt schneller. Weiter senken ließe sie sich nur mit einem Zielrohertrag unter der V8-Musterrechnung. Im Spieltest prüfen, ob der Normalfall eines echten Spielers eher beim Lehrbuch oder darunter liegt.
+* **Meisterschaft in der Verhandlung** liegt 19,1 Prozent vor dem Lehrbuch (K2-Grenze 20 Prozent) – knapp; im Spieltest beobachten.
+* **Wirkung von Vertrauen und Verkäufer** (6 Prozent Deckel, +25 Prozent je Verkäufer) ist Schätzung; die Richtung ist belegt (R2 Abschnitt 14), die Höhe nicht.
+* **V8-1** (Spanne über 25.000 €) bleibt offen.
+* **Folgen in anderen Kapiteln, schon nachgezogen:** K10 Ausbaustände, laufende Kosten und Deckungstabelle (alle Stände tragen sich); K4 Questdeckel (Akt 5 auf 750 € Sachwert gesenkt, `nq_kuell_papiere` auf 180 €); K2 Kennzahlen im Text.

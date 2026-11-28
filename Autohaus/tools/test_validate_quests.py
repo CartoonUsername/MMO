@@ -83,13 +83,13 @@ class Wirtschaft(Grundlage):
     def test_deckel_wie_k1(self):
         wi = vq.wirtschaft(self.kontext)
         h = wi["rang"]["hinterhof"]
-        # Werte aus K1 belohnungsdeckel nach der V8-Kalibrierung vom 2026-11-28 (vorher 224,
-        # 500, 896 und 3450). Sie folgen aus fortschritt_referenz; wer K1 neu kalibriert,
+        # Werte aus K1 belohnungsdeckel nach V8-Kalibrierung und Stufen-Neuauslegung vom
+        # 2026-11-28 (urspruenglich 224, 500, 896 und 3450). Sie folgen aus fortschritt_referenz; wer K1 neu kalibriert,
         # rechnet sie mit preissim.py --schreibe-referenz neu und traegt sie hier nach.
-        self.assertEqual(h["deckel_klein"], 228)
-        self.assertEqual(h["deckel_gross"], 532)
-        self.assertEqual(h["deckel_akt"], 912)
-        self.assertEqual(wi["rang"]["fachhaendler"]["deckel_gross"], 950)
+        self.assertEqual(h["deckel_klein"], 191)
+        self.assertEqual(h["deckel_gross"], 446)
+        self.assertEqual(h["deckel_akt"], 764)
+        self.assertEqual(wi["rang"]["fachhaendler"]["deckel_gross"], 2400)
 
     def test_phasengewinn_ist_eigenkapitalzuwachs(self):
         wi = vq.wirtschaft(self.kontext)

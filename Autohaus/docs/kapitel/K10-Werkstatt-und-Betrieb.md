@@ -710,21 +710,22 @@ Abgerechnet wird je **Marktmonat** = 28 Markttage = 4 Spieltage (K1 `zeit`). Ein
 
 | Ausbaustand | Pl | Büh | MA | Betrieb | Löhne | Entnahme | **Fixkosten** | Werkstatt | **Rest** | nötig (DB 671) | nötig (DB 4 %) | **möglich** | trägt sich |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 hinterhof | 7 | 1 | 0 | 860 | 0 | 1.600 | **2.460 €** | 1.960 € | 500 € | 0,7 | 1,7 | 3,3 | ja |
-| 2 kleinhaendler | 14 | 1 | 1 | 1.850 | 3.782 | 3.000 | **8.632 €** | 9.800 € | -1.168 € | 0,0 | 0,0 | 6,5 | ja |
-| 3 fachhaendler | 24 | 2 | 2 | 3.950 | 7.320 | 2.800 | **14.070 €** | 9.800 € | 4.270 € | 6,4 | 7,5 | 11,5 | ja |
-| 4 vertragspartner | 36 | 3 | 4 | 6.110 | 13.664 | 3.200 | **22.974 €** | 19.600 € | 3.374 € | 5,0 | 4,3 | 17,0 | ja |
-| 5 spezialist | 36 | 3 | 4 | 8.440 | 13.664 | 3.600 | **25.704 €** | 19.600 € | 6.104 € | 9,1 | 5,5 | 35,8 | ja |
-| 6 haus_mit_namen | 40 | 4 | 5 | 11.190 | 17.446 | 4.000 | **32.636 €** | 29.400 € | 3.236 € | 4,8 | 2,1 | 52,1 | ja |
-| 7 institution | 44 | 5 | 6 | 14.890 | 21.228 | 4.400 | **40.518 €** | 39.200 € | 1.318 € | 2,0 | 0,9 | 58,2 | ja |
+| 1 hinterhof | 7 | 1 | 0 | 860 | 0 | 1.600 | **2.460 €** | 1.400 € | 1.060 € | 1,6 | 3,7 | 3,7 | ja |
+| 2 kleinhaendler | 14 | 1 | 1 | 1.850 | 3.782 | 2.200 | **7.832 €** | 7.000 € | 832 € | 1,2 | 2,2 | 7,3 | ja |
+| 3 fachhaendler | 24 | 2 | 3 | 3.950 | 11.102 | 2.800 | **17.852 €** | 14.000 € | 3.852 € | 5,7 | 6,8 | 13,0 | ja |
+| 4 vertragspartner | 36 | 3 | 4 | 6.110 | 14.884 | 3.400 | **24.394 €** | 21.000 € | 3.394 € | 5,1 | 4,4 | 18,5 | ja |
+| 5 spezialist | 36 | 3 | 4 | 8.440 | 14.884 | 4.000 | **27.324 €** | 21.000 € | 6.324 € | 9,4 | 5,6 | 39,5 | ja |
+| 6 haus_mit_namen | 40 | 4 | 5 | 9.450 | 18.666 | 4.600 | **32.716 €** | 28.000 € | 4.716 € | 7,0 | 3,1 | 56,8 | ja |
+| 7 institution | 44 | 5 | 6 | 10.400 | 22.448 | 5.200 | **38.048 €** | 35.000 € | 3.048 € | 4,5 | 2,0 | 64,1 | ja |
 
-„Werkstatt" ist der Deckungsbeitrag der **besetzten** Bühnen: 350 Euro je Bühne und Markttag (K1 `servicegeschaeft` nach der V8-Kalibrierung vom 2026-11-28: 95 Euro Stundensatz × 6 produktive Stunden, abzüglich Teileeinsatz und rund 40 Euro Werkstatt-Gemeinkosten; der Mechanikerlohn steht in den Fixkosten und wird nicht noch einmal abgezogen). Ohne Mechaniker bringt eine Bühne nur 20 Prozent davon. „Rest" ist, was die Fahrzeugmarge noch tragen muss. „Möglich" sind die Verkäufe, die K1 `fortschritt_referenz` für diesen Rang ausweist, umgerechnet auf den Marktmonat.
+„Werkstatt" ist der Deckungsbeitrag der **besetzten** Bühnen: 250 Euro je Bühne und Markttag (K1 `servicegeschaeft`: 95 Euro Stundensatz × 6 produktive Stunden, abzüglich rund 31 Prozent Teileeinsatz und rund 140 Euro Werkstatt-Gemeinkosten; der Mechanikerlohn steht in den Fixkosten und wird nicht noch einmal abgezogen). Ohne Mechaniker bringt eine Bühne nur 20 Prozent davon. „Rest" ist, was die Fahrzeugmarge noch tragen muss. „Möglich" sind die Verkäufe, die K1 `fortschritt_referenz` für diesen Rang ausweist, umgerechnet auf den Marktmonat.
 
 
-> **Stand nach der V8-Kalibrierung (2026-11-28):** Die Tabelle oben ist neu gerechnet (`validate_betrieb.py --deckung`). Abschnitt 9.2 beschreibt noch den Stand davor. Was sich geändert hat:
-> - **Alle sieben Ausbaustände tragen sich jetzt** mit K1s eigenen Zahlen. Der Befund „Viertens" (Hinterhof und Fachhändler tragen sich nicht) ist damit aufgelöst. Ursache war ein Rechenfehler in K1: Der Werkstattbeitrag zog den Mechanikerlohn ab, der schon in den Fixkosten steht.
-> - **Neuer Befund:** Beim Kleinhändler deckt die Werkstatt die Fixkosten schon allein (Rest negativ, nötig 0,0). Der Kleinhändler ist damit die lukrativste Stufe im Verhältnis zum Aufwand, und der Schritt zum Fachhändler fühlt sich finanziell nicht als Aufstieg an. Das ist der offene Punkt V8-2 in K1 Abschnitt 22: Die Ausbaustufen müssen auf die dünnen V8-Margen neu ausgelegt werden (Personal je Stufe, zweite Bühne nur mit zweitem Mechaniker, Werkstatt-Gemeinkosten als eigener Posten).
-> - Die Aussagen über den Wert des ersten Mechanikers (Zweitens) gelten in der Richtung weiter, die Beträge sind größer: Er hebt den Werkstattbeitrag von 1.960 auf 9.800 Euro.
+> **Stand nach der Stufen-Neuauslegung (2026-11-28):** Die Tabelle oben ist neu gerechnet (`validate_betrieb.py --deckung`); Abschnitt 9.2 beschreibt noch den ursprünglichen Stand. Geändert in K1 und hier in den Ausbauständen:
+> - **Je Hebebühne ein Mechaniker.** Eine leere Bühne kostet Platz und bringt nichts; der Befund „Drittens" unten (zweite Bühne ohne zweiten Mechaniker) ist damit in die Referenzbesetzung übernommen.
+> - **Kein Pflicht-Verkäufer** in den Referenzstufen. Der Verkäufer wirkt jetzt im Modell (+25 Prozent Verkaufswahrscheinlichkeit, Provision je Verkauf), trägt sich mit V8-Margen aber erst bei mehr Menge; im Spiel bleibt er eine Einstellungsoption.
+> - **Werkstatt 250 Euro** je besetzter Bühne und Markttag (Begründung berichtigt, siehe oben), **Inhaberentnahme steigt** je Stufe um 600 Euro, **Betriebskosten** von Haus mit Namen und Institution wachsen ungefähr wie die Stellplätze, und Zweigbetriebe tragen Betriebskosten nach ihrer Regionsgröße.
+> - **Ergebnis:** Alle Ausbaustände tragen sich, und der Gewinn steigt mit jeder Stufe: Tagesgewinn laut K1 `fortschritt_referenz` 182 € → 656 € → 986 € → 1.264 € → 2.185 € → 2.953 € → 4.157 € (Hinterhof bis Institution). Vorher verdiente der Kleinhändler mehr als der Fachhändler.
 
 ### 9.2 Was die Tabelle lehrt
 
