@@ -606,5 +606,274 @@ class TestLandkarte(unittest.TestCase):
             self.assertIn(liste, index, f"Verweisfeld '{feld}' zeigt auf unbekannte Liste '{liste}'")
 
 
+# --------------------------------------------------------------------------- Sprachstufe
+
+class TestSprachstufe(unittest.TestCase):
+
+    def test_stufe_ist_einstellbar(self):
+        befunde = vd.pruefe_sprachpaare({"a": [{"name_de": "Motor"}]}, "x.json", stufe=vd.WARNUNG)
+        self.assertEqual(stufen(befunde), [vd.WARNUNG])
+
+    def test_inhaltsdatei_mit_luecke_ist_nur_warnung(self):
+        dateien = {"kanon.json": mini_kanon(),
+                   "betrieb.json": {"version": 1, "regelversion": "autohaus_regeln_v1",
+                                    "stand": "2026-11-27", "liste": [{"id": "a", "name_de": "Eins"}]}}
+        with TempProjekt(dateien) as wurzel:
+            befunde, _, _, _ = vd.pruefe_ordner(wurzel)
+        eigene = [b for b in befunde if b.datei == "betrieb.json" and "name_en" in b.text]
+        self.assertEqual(stufen(eigene), [vd.WARNUNG], texte(eigene))
+
+    def test_vorschlagsdatei_mit_luecke_ist_fehler(self):
+        with TempProjekt({"kanon.json": mini_kanon()},
+                         vorschlaege={"k3.json": {"orte": [{"id": "neuer_ort", "name_de": "Neu"}]}}) as wurzel:
+            befunde, _, _, _ = vd.pruefe_ordner(wurzel)
+        eigene = [b for b in befunde if b.datei == "kanon_vorschlaege/k3.json" and "name_en" in b.text]
+        self.assertEqual(stufen(eigene), [vd.FEHLER], texte(eigene))
+
+    def test_streng_macht_sprachluecke_zum_fehler(self):
+        with open(os.path.join(PROJEKT, "daten", "kanon.json"), encoding="utf-8") as f:
+            echter_kanon = json.load(f)
+        dateien = {"kanon.json": echter_kanon,
+                   "betrieb.json": {"version": 1, "regelversion": "autohaus_regeln_v1",
+                                    "stand": "2026-11-27", "liste": [{"id": "a", "name_de": "Eins"}]}}
+        with TempProjekt(dateien, vorschlaege={}) as wurzel:
+            puffer = io.StringIO()
+            with redirect_stdout(puffer):
+                normal = vd.main(["--basis", wurzel])
+                streng = vd.main(["--basis", wurzel, "--streng"])
+        self.assertEqual((normal, streng), (0, 1), puffer.getvalue())
+
+
+# --------------------------------------------------------------------------- Verdichtung
+
+class TestVerdichtung(unittest.TestCase):
+
+    def _viele(self, n):
+        return [vd.Befund(vd.WARNUNG, "x.json", "fehlt", f"liste[{i}]") for i in range(n)]
+
+    def test_viele_gleiche_werden_eine_zeile(self):
+        ergebnis = vd.verdichte(self._viele(41))
+        self.assertEqual(len(ergebnis), 1)
+        self.assertIn("41 Stellen", ergebnis[0].text)
+        self.assertEqual(ergebnis[0].pfad, "liste[*]")
+
+    def test_zaehlung_bleibt_vollstaendig(self):
+        ergebnis = vd.verdichte(self._viele(41) + [vd.Befund(vd.FEHLER, "y.json", "kaputt")])
+        self.assertEqual(vd.zaehle(ergebnis, vd.WARNUNG), 41)
+        self.assertEqual(vd.zaehle(ergebnis, vd.FEHLER), 1)
+
+    def test_wenige_bleiben_einzeln(self):
+        self.assertEqual(len(vd.verdichte(self._viele(3))), 3)
+
+    def test_verschiedene_texte_werden_nicht_vermischt(self):
+        befunde = self._viele(5) + [vd.Befund(vd.WARNUNG, "x.json", "anders", f"liste[{i}]")
+                                    for i in range(5)]
+        self.assertEqual(len(vd.verdichte(befunde)), 2)
+
+    def test_alle_schaltet_verdichtung_ab(self):
+        with TempProjekt({"kanon.json": mini_kanon(),
+                          "betrieb.json": {"liste": [{"id": f"a{i}", "name_de": "x"} for i in range(6)]}}) as wurzel:
+            puffer = io.StringIO()
+            with redirect_stdout(puffer):
+                vd.main(["--basis", wurzel, "--alle"])
+            einzeln = puffer.getvalue()
+            puffer = io.StringIO()
+            with redirect_stdout(puffer):
+                vd.main(["--basis", wurzel])
+            verdichtet = puffer.getvalue()
+        self.assertIn("liste[5]", einzeln)
+        self.assertIn("6 Stellen", verdichtet)
+
+
+# --------------------------------------------------------------------------- Vorschlagsschluessel
+
+class TestVorschlagSchluessel(unittest.TestCase):
+
+    def test_kennung_ist_fehler_mit_dateiname(self):
+        befunde = vd.pruefe_vorschlag_schluessel({"kapitel": "U1", "kennung": "u1"}, "kanon_vorschlaege/u1.json")
+        self.assertEqual(stufen(befunde), [vd.FEHLER])
+        self.assertIn("kennung", befunde[0].text)
+        self.assertIn("_kennung", befunde[0].text)
+
+    def test_unterstrich_ist_kommentar(self):
+        self.assertEqual(vd.pruefe_vorschlag_schluessel({"_kennung": "u1", "version": 1}, "v.json"), [])
+
+    def test_erlaubte_liste_ist_in_ordnung(self):
+        self.assertEqual(vd.pruefe_vorschlag_schluessel({"ereignisse": [], "orte": []}, "v.json"), [])
+
+    def test_erlaubter_schluessel_ohne_liste_ist_fehler(self):
+        befunde = vd.pruefe_vorschlag_schluessel({"ereignisse": {"id": "x"}}, "v.json")
+        self.assertEqual(stufen(befunde), [vd.FEHLER])
+
+    def test_im_ordner_wird_der_verursacher_genannt(self):
+        with TempProjekt({"kanon.json": mini_kanon()},
+                         vorschlaege={"u1.json": {"kennung": "u1", "ereignisse": []}}) as wurzel:
+            befunde, _, _, _ = vd.pruefe_ordner(wurzel)
+        self.assertTrue(any(b.datei == "kanon_vorschlaege/u1.json" and "'kennung'" in b.text
+                            for b in befunde), texte(befunde))
+
+    def test_echte_vorschlagsdateien_sind_sauber(self):
+        ordner = os.path.join(PROJEKT, "daten", "kanon_vorschlaege")
+        for name in sorted(os.listdir(ordner)):
+            if name.endswith(".json"):
+                with open(os.path.join(ordner, name), encoding="utf-8") as f:
+                    daten = json.load(f)
+                self.assertEqual(vd.pruefe_vorschlag_schluessel(daten, name), [], name)
+
+
+# --------------------------------------------------------------------------- Godot-Graubox
+
+def mini_hof() -> dict:
+    return {"stellplatz_typen": {"standard": {"breite": 2.5, "laenge": 5.0}},
+            "reihen": [{"id": "vorn", "typ": "standard", "anzahl": 2}],
+            "werkstattplaetze": [{"id": "hebebuehne_1"}]}
+
+
+def mini_graubox() -> dict:
+    typ = {"laenge": 4.3, "breite": 1.8, "hoehe": 1.45, "radstand": 2.65, "spurweite": 1.55,
+           "raddurchmesser": 0.64, "radbreite": 0.2, "hoehe_unterbau": 0.95, "bauform": "limousine"}
+    return {"typen": {"kleinwagen": typ}, "lackfarben": {"rot": "#aa0000"},
+            "zustand_optik": {"1": {"schmutz": 0.02}, "5": {"schmutz": 0.85}},
+            "kaufmaennisch": {f: 1 for f in vd.GRAUBOX_KAUFMAENNISCH},
+            "bestand": [{"id": "f01", "typ": "kleinwagen", "farbe": "rot", "platz": "vorn:0"}]}
+
+
+def graubox_kanon() -> dict:
+    k = mini_kanon()
+    k["karosserieformen"] = [{"id": "limousine"}, {"id": "schraegheck"}]
+    k["zustandsstufen"] = [{"id": "neuwertig", "stufe": 1}, {"id": "nicht_fahrbereit", "stufe": 5}]
+    return k
+
+
+class TestGraubox(unittest.TestCase):
+
+    def test_saubere_graubox_ist_in_ordnung(self):
+        befunde = vd.pruefe_graubox(mini_hof(), mini_graubox(), graubox_kanon())
+        self.assertEqual(befunde, [], texte(befunde))
+
+    def test_unbekannter_typ_und_farbe(self):
+        g = mini_graubox()
+        g["bestand"][0].update({"typ": "luftschiff", "farbe": "lila"})
+        befunde = vd.pruefe_graubox(mini_hof(), g, graubox_kanon())
+        self.assertEqual(stufen(befunde), [vd.FEHLER, vd.FEHLER], texte(befunde))
+
+    def test_doppelt_belegter_platz(self):
+        g = mini_graubox()
+        g["bestand"].append(dict(g["bestand"][0], id="f02"))
+        befunde = vd.pruefe_graubox(mini_hof(), g, graubox_kanon())
+        self.assertTrue(any("doppelt" in b.text for b in befunde), texte(befunde))
+
+    def test_platz_ausserhalb_der_reihe(self):
+        g = mini_graubox()
+        g["bestand"][0]["platz"] = "vorn:2"
+        befunde = vd.pruefe_graubox(mini_hof(), g, graubox_kanon())
+        self.assertTrue(any("0 bis 1" in b.text for b in befunde), texte(befunde))
+
+    def test_falsche_platzform_und_werkstatt(self):
+        g = mini_graubox()
+        g["bestand"][0]["platz"] = "vorn"
+        g["bestand"].append(dict(g["bestand"][0], id="f02", platz="werkstatt:grube_9"))
+        befunde = vd.pruefe_graubox(mini_hof(), g, graubox_kanon())
+        t = texte(befunde)
+        self.assertIn("reihe:nummer", t)
+        self.assertIn("grube_9", t)
+
+    def test_zu_langes_und_zu_breites_fahrzeug(self):
+        # Gleiche Toleranzen wie daten.gd: Laenge + 0,6 m, Breite - 0,10 m.
+        g = mini_graubox()
+        g["typen"]["kleinwagen"].update({"laenge": 5.61, "breite": 2.41, "radstand": 3.0})
+        befunde = vd.pruefe_graubox(mini_hof(), g, graubox_kanon())
+        self.assertEqual(len([b for b in befunde if b.stufe == vd.FEHLER]), 2, texte(befunde))
+
+    def test_grenzwerte_passen_noch(self):
+        g = mini_graubox()
+        g["typen"]["kleinwagen"].update({"laenge": 5.6, "breite": 2.4})
+        befunde = vd.pruefe_graubox(mini_hof(), g, graubox_kanon())
+        self.assertEqual([b for b in befunde if b.stufe == vd.FEHLER], [], texte(befunde))
+
+    def test_fehlendes_pflichtmass(self):
+        g = mini_graubox()
+        del g["typen"]["kleinwagen"]["radstand"]
+        befunde = vd.pruefe_graubox(mini_hof(), g, graubox_kanon())
+        self.assertTrue(any("radstand" in b.text and b.stufe == vd.FEHLER for b in befunde), texte(befunde))
+
+    def test_fehlender_rechenwert_ist_warnung(self):
+        g = mini_graubox()
+        del g["kaufmaennisch"]["standzeit_risiko_tage"]
+        befunde = vd.pruefe_graubox(mini_hof(), g, graubox_kanon())
+        self.assertEqual(stufen(befunde), [vd.WARNUNG], texte(befunde))
+
+    def test_typ_ausserhalb_des_kanons_mit_vorschlag(self):
+        g = mini_graubox()
+        g["typen"]["suv"] = g["typen"].pop("kleinwagen")
+        g["bestand"][0]["typ"] = "suv"
+        befunde = vd.pruefe_graubox(mini_hof(), g, graubox_kanon())
+        self.assertTrue(any("suv_gelaendewagen" in b.text for b in befunde), texte(befunde))
+
+    def test_bauform_ausserhalb_des_kanons(self):
+        g = mini_graubox()
+        g["typen"]["kleinwagen"]["bauform"] = "fliessheck"
+        befunde = vd.pruefe_graubox(mini_hof(), g, graubox_kanon())
+        self.assertTrue(any("schraegheck" in b.text for b in befunde), texte(befunde))
+
+    def test_umgekehrte_zustandsskala(self):
+        g = mini_graubox()
+        g["zustand_optik"] = {"1": {"schmutz": 0.85}, "5": {"schmutz": 0.02}}
+        befunde = vd.pruefe_graubox(mini_hof(), g, graubox_kanon())
+        self.assertTrue(any("umgekehrt" in b.text for b in befunde), texte(befunde))
+
+    def test_echte_graubox_hat_keine_fehler(self):
+        # Spiegeltest: daten.gd meldet fuer diese Dateien "Datenfehler=0" (README); Python auch.
+        befunde, vorhanden = vd.pruefe_godot_daten(PROJEKT, vd.lade_kanon(PROJEKT))
+        self.assertEqual(sorted(vorhanden), ["godot/fahrzeuge_graubox.json", "godot/hof.json"])
+        self.assertEqual([b for b in befunde if b.stufe == vd.FEHLER], [], texte(befunde))
+
+    def test_fehlender_godot_ordner_ist_nur_hinweis(self):
+        with tempfile.TemporaryDirectory() as wurzel:
+            befunde, vorhanden = vd.pruefe_godot_daten(wurzel, {})
+        self.assertEqual(stufen(befunde), [vd.HINWEIS])
+        self.assertEqual(vorhanden, [])
+
+    def test_kaputtes_godot_json_ist_fehler(self):
+        with tempfile.TemporaryDirectory() as wurzel:
+            ordner = os.path.join(wurzel, "godot", "daten")
+            os.makedirs(ordner)
+            with open(os.path.join(ordner, "hof.json"), "w", encoding="utf-8") as f:
+                f.write("{kaputt")
+            befunde, vorhanden = vd.pruefe_godot_daten(wurzel, {})
+        self.assertTrue(any(b.stufe == vd.FEHLER and b.datei == "godot/hof.json" for b in befunde),
+                        texte(befunde))
+        self.assertTrue(any(b.datei == "godot/fahrzeuge_graubox.json" and b.stufe == vd.HINWEIS
+                            for b in befunde), texte(befunde))
+
+    def test_landkarte_nennt_godot_dateien(self):
+        puffer = io.StringIO()
+        with redirect_stdout(puffer):
+            vd.main(["--landkarte"])
+        self.assertIn("fahrzeuge_graubox.json", puffer.getvalue())
+
+
+class TestLandkarteNeu(unittest.TestCase):
+
+    def test_unbekannte_datei_ist_nur_hinweis_kein_fehler(self):
+        # Andere Kapitel legen parallel neue Dateien an (2026-11-28: ui_texte.json). Das darf die
+        # Pruefung nicht rot machen; die Datei wird gemeldet und trotzdem vollstaendig geprueft.
+        with TempProjekt({"kanon.json": mini_kanon(), "neu.json": {"liste": [{"id": "a"}]}}) as wurzel:
+            befunde, vorhanden, _, _ = vd.pruefe_ordner(wurzel)
+        eigene = [b for b in befunde if b.datei == "neu.json"]
+        self.assertIn("neu.json", vorhanden)
+        self.assertIn(vd.HINWEIS, stufen(eigene))
+        self.assertNotIn(vd.FEHLER, stufen(eigene), texte(eigene))
+
+    def test_jede_landkartendatei_steht_in_04a(self):
+        pfad = os.path.join(PROJEKT, "docs", "kapitel", "04a-Datenformate.md")
+        if not os.path.isfile(pfad):
+            self.skipTest("04a-Datenformate.md fehlt")
+        with open(pfad, encoding="utf-8") as f:
+            text = f.read()
+        for e in list(vd.LANDKARTE) + list(vd.GODOT_LANDKARTE):
+            self.assertIn(e["datei"], text)
+
+
 if __name__ == "__main__":
     unittest.main()

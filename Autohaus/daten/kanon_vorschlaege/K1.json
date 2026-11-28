@@ -156,6 +156,28 @@
         "investition_eur": "betrag_eur"
       },
       "_begruendung": "Die Simulation zeigt: ein einzelner Hof saettigt den Markt einer Stadt mit 182.000 Einwohnern. Ab Stufe 5 waechst der Betrieb nur noch ueber weitere Regionen, und bei vier Standorten verhungert einer. Das ist die eingebaute Wachstumsgrenze und braucht ein eigenes Ereignis."
+    },
+    {
+      "id": "fahrzeug_eingelagert",
+      "bereich": "geschaeft",
+      "beschreibung": "Ein abgemeldetes Fahrzeug kommt ins Winterlager. Es ist nicht inseriert; seine Kosten laufen in Spielzeit, nicht in Marktzeit.",
+      "parameter": {
+        "fahrzeug": "objekt",
+        "einkaufspreis_eur": "betrag_eur",
+        "geplante_spieltage": "ganzzahl"
+      },
+      "_begruendung": "Kanon-Hinweis zu saisonfaktor: 'Cabrio im Winter kaufen und im Mai verkaufen muss eine lernbare Strategie sein'. Mit Standkosten in Marktzeit kostet ein halbes Spieljahr auf dem Hof rund 21.000 EUR (K1 Abschnitt 12.4); nur ein Lager ausserhalb des Marktes macht die Saisonstrategie moeglich."
+    },
+    {
+      "id": "fahrzeug_ausgelagert",
+      "bereich": "geschaeft",
+      "beschreibung": "Ein Fahrzeug verlaesst das Winterlager; danach wird es aufbereitet und inseriert wie jedes andere.",
+      "parameter": {
+        "fahrzeug": "objekt",
+        "spieltage_im_lager": "ganzzahl",
+        "lagerkosten_eur": "betrag_eur"
+      },
+      "_begruendung": "Gegenstueck zu fahrzeug_eingelagert; liefert die Lagerdauer und die Lagerkosten fuer den Monatsbericht und fuer Erfolge zur Saisonplanung (K3)."
     }
   ],
   "statistiken": [
@@ -374,6 +396,28 @@
       "rueckgabe": "Stellplaetze, Hebebuehnen und Personal, die ein Standort in dieser Region traegt.",
       "hinweis": "Ein Hof im Dorf ist kleiner als einer in der Innenstadt. Wer die Groesse der Innenstadt ins Umland kopiert, verhungert an der Marktsaettigung.",
       "_begruendung": "In der Simulation ging ein 44-Platz-Hof in Oberdorne regelmaessig in die Zahlungsunfaehigkeit, obwohl dieselbe Groesse in Grauthal-Mitte Gewinn machte. Die Regionsgroesse muss deshalb eine Regel sein und keine Spielerentscheidung ins Leere."
+    },
+    {
+      "id": "winterlager",
+      "name": "winterlager",
+      "kapitel": "K1",
+      "parameter": [
+        {
+          "name": "fahrzeug",
+          "typ": "objekt"
+        },
+        {
+          "name": "einkaufspreis_eur",
+          "typ": "betrag_eur"
+        },
+        {
+          "name": "spieltage",
+          "typ": "ganzzahl"
+        }
+      ],
+      "rueckgabe": "Kosten der Lagerung ausserhalb des Marktes (Lagerplatz, Zins auf das gebundene Kapital, Ein- und Auslagern) und die Zahl der Lagerplaetze des Rangs.",
+      "hinweis": "Lager ist kein Versteck vor den Standkosten: Mindestdauer 28 Spieltage, wenige Plaetze, kein Verkauf aus dem Lager.",
+      "_begruendung": "Macht die vom Kanon verlangte Saisonstrategie moeglich, ohne die Zeitkompression aufzuweichen (K1 Abschnitt 12.4)."
     }
   ],
   "orte": [

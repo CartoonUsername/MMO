@@ -679,6 +679,38 @@ class Exploitschutz(unittest.TestCase):
         self.assertTrue(befund["fehler"] or befund["warnungen"],
                         "Eine Wirtschaft ohne Standkosten muss auffallen")
 
+    def test_winterlager_laeuft_in_spielzeit_mit_mindestdauer_und_knappen_plaetzen(self):
+        """Das Lager ist kein Versteck vor den Standkosten: Mindestdauer, wenige Plaetze,
+        kein Verkauf aus dem Lager, Kosten wachsen mit jedem Spieltag."""
+        cfg = MODELL["winterlager"]
+        self.assertEqual(cfg["laeuft_in"], "spielzeit")
+        self.assertFalse(cfg["verkauf_aus_dem_lager"])
+        self.assertLessEqual(max(cfg["plaetze_je_rang"].values()), 12)
+        f = fahrzeug()
+        kurz = P.winterlager(f, 9000, 1, modell=MODELL)
+        self.assertEqual(kurz["spieltage"], cfg["mindestdauer_spieltage"])
+        a = P.winterlager(f, 9000, 60, modell=MODELL)["kosten_eur"]
+        b = P.winterlager(f, 9000, 120, modell=MODELL)["kosten_eur"]
+        self.assertGreater(b, a)
+        self.assertGreater(P.winterlager(f, 18000, 60, modell=MODELL)["kosten_eur"], a)
+
+    def test_cabrio_im_winter_lagern_ist_lernbar_aber_nicht_dominant(self):
+        """Kanon-Hinweis saisonfaktor: 'Cabrio im Winter kaufen und im Mai verkaufen muss eine
+        lernbare Strategie sein'. Lohnend fuer das Cabrio, aber weniger als ein einziger
+        normaler Verkauf - und fuer einen Kompaktwagen ein Verlust."""
+        beispiele = P.beispiel_fahrzeuge(KANON)
+        cabrio, november, mai = beispiele[3][1], beispiele[3][2], beispiele[4][2]
+        markt = P._markt("beispiel", MODELL, KANON)
+        r = P.saisonlager_rechnung(cabrio, 9990, november, mai, "standard", markt, "beispiel",
+                                   MODELL, KANON)
+        self.assertGreater(r["vorteil_lager_eur"], 0)
+        self.assertLess(r["vorteil_lager_eur"], r["sofort"]["deckungsbeitrag_eur"])
+        kompakt = beispiele[0][1]
+        april = P.tag_aus_spieltag(1 + 6 * 28)
+        r2 = P.saisonlager_rechnung(kompakt, 9078, november, april, "standard", markt,
+                                    "beispiel", MODELL, KANON)
+        self.assertLess(r2["vorteil_lager_eur"], 0)
+
     def test_unterbieten_ist_nicht_geschenkt_und_ueberbieten_tut_weh(self):
         """Kalibrierprobe fuer k: flaches Optimum nahe dem Inseratsniveau."""
         reihen = P.preisfenster((-0.12, 0.0, 0.08), ["saat-1"], 1, "fachhaendler", MODELL, KANON)

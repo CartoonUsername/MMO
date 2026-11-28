@@ -3,12 +3,19 @@
 """Gemeinsamer Pruefer fuer alle Datendateien des Spiels "Autohaus" (Arbeitstitel).
 
 Was dieses Skript tut:
-  1. Es sucht alle Dateien in daten/ und daten/kanon_vorschlaege/ (Landkarte siehe LANDKARTE).
+  1. Es sucht alle Dateien in daten/, daten/kanon_vorschlaege/ und godot/daten/
+     (Landkarte siehe LANDKARTE und GODOT_LANDKARTE, Beschreibung in docs/kapitel/04a-Datenformate.md).
   2. Jede vorhandene Datei wird geprueft: echtes UTF-8, gueltiges JSON, oberste Ebene ein Objekt,
      keine doppelten IDs in derselben Liste, vollstaendige Sprachpaare (_de und _en),
      Trigger nach dem Schema aus dem Kanon, Querverweise auf Kanon-IDs.
   3. Fehlende Dateien sind KEIN Fehler. Sie werden gemeldet, weil sie noch geschrieben werden.
   4. Der Kanon selbst wird zusaetzlich mit tools/kanon_lib.pruefe_kanon geprueft.
+  5. Vorschlagsdateien: oberste Schluessel nur aus kanon_lib.ZUSAMMENFUEHRBARE_SCHLUESSEL.
+  6. godot/daten: Spiegel der Pruefung aus godot/skripte/daten.gd plus Abgleich mit dem Kanon.
+  7. Sprachluecken (_de ohne _en): im Kanon und in Vorschlagsdateien FEHLER, in Inhaltsdateien
+     WARNUNG. --streng ist das Release-Tor und macht sie wieder zu Fehlern.
+  8. Gleichartige Befunde an vielen Listenpositionen werden zu einer Zeile verdichtet (--alle
+     schaltet das ab); die Zaehlung bleibt vollstaendig.
 
 Drei Stufen von Befunden:
   FEHLER   – die Datei ist unbrauchbar oder zeigt ins Leere. Exit-Code 1.
@@ -21,6 +28,7 @@ Aufruf:
     python3 tools/validate_daten.py --kurz          # nur die Ergebniszeilen
     python3 tools/validate_daten.py --streng        # Warnungen zaehlen wie Fehler
     python3 tools/validate_daten.py --landkarte     # nur die Landkarte der Dateien zeigen
+    python3 tools/validate_daten.py --alle          # jede Fundstelle einzeln zeigen
     python3 tools/validate_daten.py --basis /pfad   # anderer Projektordner
 
 Exit-Code: 0 = in Ordnung, 1 = Fehler gefunden.
@@ -32,12 +40,14 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from kanon_lib import (  # noqa: E402
-    ID_MUSTER, TRIGGER_FORMEN, KanonFehler, lade_kanon, pruefe_kanon, pruefe_trigger,
+    ID_MUSTER, TRIGGER_FORMEN, ZUSAMMENFUEHRBARE_SCHLUESSEL, KanonFehler, lade_kanon,
+    pruefe_kanon, pruefe_trigger,
 )
 
 __all__ = [
@@ -46,6 +56,8 @@ __all__ = [
     "TRIGGER_SCHLUESSEL",
     "pruefe_doppelte_ids", "pruefe_sprachpaare", "pruefe_querverweise", "pruefe_trigger_in_datei",
     "pruefe_datei", "pruefe_ordner", "main",
+    "pruefe_vorschlag_schluessel", "verdichte", "zaehle",
+    "GODOT_LANDKARTE", "pruefe_graubox", "pruefe_godot_daten",
 ]
 
 FEHLER = "FEHLER"
@@ -68,8 +80,8 @@ LANDKARTE = (
      "zweck": "Weltbibel: Stadt, Regionen, Strassen, Orte, Figuren, Beziehungen, Jahreskalender"},
     {"datei": "fahrzeuge.json", "pflicht": False, "kapitel": "W2",
      "zweck": "Modellkatalog: 64 Modelle der acht erfundenen Marken mit typischen Maengeln"},
-    {"datei": "ui_texte_beispiel.json", "pflicht": False, "kapitel": "U1",
-     "zweck": "Beispielhafte Oberflaechentexte in de und en, Formate, Mehrzahlformen"},
+    {"datei": "ui_texte.json", "pflicht": False, "kapitel": "U1/03",
+     "zweck": "Sprachdatei der Oberflaeche: Schluessel <bereich>.<id>.<feld> in de und en, Formate"},
     {"datei": "erfolge.json", "pflicht": False, "kapitel": "K3",
      "zweck": "Erfolge mit Trigger, Gruppe und Anzeigetext"},
     {"datei": "verhandlung.json", "pflicht": False, "kapitel": "K2",
@@ -194,9 +206,10 @@ def _sieht_wie_id_aus(wert: str) -> bool:
 class Befund:
     """Ein einzelner Pruefbefund: Stufe, Datei, Pfad in der Datei, Text."""
 
-    __slots__ = ("stufe", "datei", "pfad", "text")
+    __slots__ = ("stufe", "datei", "pfad", "text", "anzahl")
 
     def __init__(self, stufe: str, datei: str, text: str, pfad: str = "") -> None:
+        self.anzahl = 1
         self.stufe = stufe
         self.datei = datei
         self.text = text
@@ -554,6 +567,248 @@ def pruefe_datei(pfad: str, kanon: dict, kopf_pruefen: bool = True,
     return befunde
 
 
+# ------------------------------------------------------------- Vorschlagsdateien
+
+# Kopf- und Kommentarschluessel, die lade_kanon ueberspringt. Alles mit "_" am Anfang zaehlt
+# ebenfalls als Kommentar (zum Beispiel "_kennung", "_hinweis").
+VORSCHLAG_KOPF = ("version", "regelversion", "stand", "kapitel")
+
+
+def pruefe_vorschlag_schluessel(daten: dict, datei: str) -> list[Befund]:
+    """Oberste Schluessel einer Vorschlagsdatei gegen kanon_lib.ZUSAMMENFUEHRBARE_SCHLUESSEL.
+
+    lade_kanon bricht beim ersten fremden Schluessel fuer ALLE Dateien ab; dann fehlen jeder
+    Pruefung die Kanon-IDs. Diese Vorpruefung nennt deshalb Datei und Schluessel genau, damit
+    der Verursacher sofort zu finden ist (Beispiel 2026-11-27: "kennung" in u1_bedienkonzept).
+    """
+    befunde: list[Befund] = []
+    for schluessel, wert in daten.items():
+        if schluessel.startswith("_") or schluessel in VORSCHLAG_KOPF:
+            continue
+        if schluessel not in ZUSAMMENFUEHRBARE_SCHLUESSEL:
+            befunde.append(Befund(FEHLER, datei, f"oberster Schluessel '{schluessel}' ist in einer "
+                                                 f"Vorschlagsdatei nicht erlaubt und bricht "
+                                                 f"kanon_lib.lade_kanon. Kommentare mit '_' "
+                                                 f"beginnen lassen (zum Beispiel '_{schluessel}')."))
+        elif not isinstance(wert, list):
+            befunde.append(Befund(FEHLER, datei, f"'{schluessel}' muss eine Liste sein, ist "
+                                                 f"{type(wert).__name__}."))
+    return befunde
+
+
+# ------------------------------------------------------------------ Verdichtung
+
+_INDEX = re.compile(r"\[\d+\]")
+
+
+def verdichte(befunde: list[Befund], ab: int = 4) -> list[Befund]:
+    """Gleiche Befunde an vielen Listenpositionen zu einer Zeile zusammenfassen.
+
+    41 Zeilen "name_en fehlt" in reparaturarten[0] bis [40] verstecken jeden anderen Befund.
+    Gleich ist ein Befund, wenn Stufe, Datei, Text und der Pfad ohne Listenindex uebereinstimmen.
+    Ab 'ab' Treffern entsteht eine Zeile mit Anzahl und erstem Beispielpfad. Die Zaehlung im
+    Ergebnis (Fehler, Warnungen) bleibt dabei ehrlich: die Sammelzeile traegt die Anzahl im Text,
+    und zaehle() rechnet sie wieder auf.
+    """
+    gruppen: dict[tuple, list[Befund]] = {}
+    reihenfolge: list[tuple] = []
+    for b in befunde:
+        schluessel = (b.stufe, b.datei, b.text, _INDEX.sub("[*]", b.pfad))
+        if schluessel not in gruppen:
+            gruppen[schluessel] = []
+            reihenfolge.append(schluessel)
+        gruppen[schluessel].append(b)
+    ergebnis: list[Befund] = []
+    for schluessel in reihenfolge:
+        liste = gruppen[schluessel]
+        if len(liste) < ab:
+            ergebnis.extend(liste)
+            continue
+        stufe, datei, text, muster = schluessel
+        sammel = Befund(stufe, datei, f"{text} [{len(liste)} Stellen, erste: {liste[0].pfad}]", muster)
+        sammel.anzahl = len(liste)
+        ergebnis.append(sammel)
+    return ergebnis
+
+
+def zaehle(befunde: list[Befund], stufe: str) -> int:
+    """Anzahl der Befunde einer Stufe, Sammelzeilen mit ihrer vollen Anzahl."""
+    return sum(getattr(b, "anzahl", 1) for b in befunde if b.stufe == stufe)
+
+
+# ------------------------------------------------------------- Godot-Daten (Graubox)
+
+GODOT_DATEN_ORDNER = os.path.join("godot", "daten")
+
+GODOT_LANDKARTE = (
+    {"datei": "hof.json", "kapitel": "Graubox",
+     "zweck": "Hof mit echten Massen: Grundstueck, Stellplatztypen, Reihen, Gebaeude, Kamera"},
+    {"datei": "fahrzeuge_graubox.json", "kapitel": "Graubox",
+     "zweck": "Fahrzeugtypen mit Massen, Lackfarben, Zustandsoptik, Beispielbestand, Rechenmodell"},
+)
+
+# Pflichtfelder, ohne die skripte/karosserie.gd und fahrzeug_bauer.gd mit einem Laufzeitfehler
+# abbrechen (sie lesen typ["..."] ohne Ersatzwert).
+GRAUBOX_TYP_PFLICHT = ("laenge", "breite", "hoehe", "radstand", "spurweite", "raddurchmesser",
+                       "radbreite", "hoehe_unterbau")
+# Rechenwerte, die skripte/kalkulation.gd liest. Fehlen sie, rechnet das Skript still mit einem
+# eingebauten Ersatzwert weiter - das ist genau die stille Annahme, die daten.gd verbieten will.
+GRAUBOX_KAUFMAENNISCH = ("differenzbesteuerung_anteil", "gewaehrleistungsruecklage_prozent_vk",
+                         "standzeit_warnung_tage", "standzeit_risiko_tage",
+                         "standkosten_fix_eur_pro_tag", "standkosten_anteil_prozent_pro_tag",
+                         "fixkosten_eur_pro_monat")
+# Graubox-Typ -> Kanon-Segment, wo die Namen (noch) abweichen. Gegen Kanon abzugleichen.
+GRAUBOX_SEGMENT_ABGLEICH = {"suv": "suv_gelaendewagen", "sportwagen": "sportwagen_coupe",
+                            "cabrio": "cabrio_roadster"}
+# Graubox-Bauform -> Kanon-Karosserieform, wo die Namen abweichen.
+GRAUBOX_BAUFORM_ABGLEICH = {"fliessheck": "schraegheck", "kasten": "kastenwagen"}
+
+
+def pruefe_graubox(hof: dict, fahrzeuge: dict, kanon: dict) -> list[Befund]:
+    """Spiegel von godot/skripte/daten.gd::_pruefe plus Abgleich mit dem Kanon.
+
+    Die ersten Regeln (Typ, Farbe, Platzform, doppelte Belegung, Laenge, Tuerbreite) sind
+    bewusst Zeile fuer Zeile dieselben wie im GDScript - samt Toleranzen 0,6 m und 0,10 m.
+    Das ist ein Spiegeltest: meldet Python etwas, das Godot nicht meldet (oder umgekehrt),
+    ist eine der beiden Seiten falsch. Danach folgen Pruefungen, die daten.gd nicht kennt.
+    """
+    befunde: list[Befund] = []
+    hd, fd = "godot/hof.json", "godot/fahrzeuge_graubox.json"
+    typen = fahrzeuge.get("typen") if isinstance(fahrzeuge.get("typen"), dict) else {}
+    farben = fahrzeuge.get("lackfarben") if isinstance(fahrzeuge.get("lackfarben"), dict) else {}
+    reihen = {r.get("id"): int(r.get("anzahl", 0)) for r in hof.get("reihen", []) if isinstance(r, dict)}
+    werkstatt = {w.get("id") for w in hof.get("werkstattplaetze", []) if isinstance(w, dict)}
+    platz_typen = hof.get("stellplatz_typen") if isinstance(hof.get("stellplatz_typen"), dict) else {}
+
+    # --- Spiegel daten.gd
+    belegt: dict[str, str] = {}
+    bestand = [f for f in fahrzeuge.get("bestand", []) if isinstance(f, dict)]
+    for f in bestand:
+        fid = f.get("id", "?")
+        pfad = f"bestand[{fid}]"
+        if f.get("typ", "") not in typen:
+            befunde.append(Befund(FEHLER, fd, f"unbekannter Typ '{f.get('typ', '')}'.", pfad))
+        if f.get("farbe", "") not in farben:
+            befunde.append(Befund(FEHLER, fd, f"unbekannte Farbe '{f.get('farbe', '')}'.", pfad))
+        platz = str(f.get("platz", ""))
+        if platz in belegt:
+            befunde.append(Befund(FEHLER, fd, f"Platz doppelt belegt: {platz} ({belegt[platz]} und {fid}).", pfad))
+        belegt[platz] = fid
+        teile = platz.split(":")
+        if len(teile) != 2:
+            befunde.append(Befund(FEHLER, fd, f"Platz '{platz}' hat nicht die Form reihe:nummer.", pfad))
+            continue
+        if teile[0] == "werkstatt":
+            if teile[1] not in werkstatt:
+                befunde.append(Befund(FEHLER, fd, f"unbekannter Werkstattplatz '{teile[1]}'.", pfad))
+        elif teile[0] in reihen:
+            try:
+                nr = int(teile[1])
+            except ValueError:
+                nr = -1
+            if nr < 0 or nr >= reihen[teile[0]]:
+                befunde.append(Befund(FEHLER, fd, f"Platz {teile[1]} gibt es in Reihe '{teile[0]}' "
+                                                  f"nicht (0 bis {reihen[teile[0]] - 1}).", pfad))
+        else:
+            befunde.append(Befund(FEHLER, fd, f"unbekannte Reihe '{teile[0]}'.", pfad))
+    for r in hof.get("reihen", []):
+        if not isinstance(r, dict):
+            continue
+        pt = platz_typen.get(r.get("typ", ""), {})
+        if not pt:
+            befunde.append(Befund(FEHLER, hd, f"Reihe {r.get('id', '?')}: unbekannter Stellplatztyp "
+                                              f"'{r.get('typ', '')}'.", "reihen"))
+            continue
+        for f in bestand:
+            if not str(f.get("platz", "")).startswith(str(r.get("id")) + ":"):
+                continue
+            t = typen.get(f.get("typ", ""), {})
+            if not t:
+                continue
+            if float(t.get("laenge", 0)) > float(pt.get("laenge", 0)) + 0.6:
+                befunde.append(Befund(FEHLER, fd, f"Fahrzeug {f.get('id')} ({t['laenge']:.2f} m) ist zu "
+                                                  f"lang fuer Platztyp '{r['typ']}' ({pt['laenge']:.2f} m)."))
+            if float(t.get("breite", 0)) > float(pt.get("breite", 0)) - 0.10:
+                befunde.append(Befund(FEHLER, fd, f"Fahrzeug {f.get('id')} ({t['breite']:.2f} m breit) passt "
+                                                  f"nicht auf Platztyp '{r['typ']}' ({pt['breite']:.2f} m)."))
+
+    # --- ueber daten.gd hinaus
+    for tid, t in typen.items():
+        if not isinstance(t, dict):
+            continue
+        for feld in GRAUBOX_TYP_PFLICHT:
+            if not isinstance(t.get(feld), (int, float)) or t.get(feld) <= 0:
+                befunde.append(Befund(FEHLER, fd, f"Pflichtmass '{feld}' fehlt oder ist nicht positiv "
+                                                  f"(karosserie.gd bricht sonst ab).", f"typen.{tid}"))
+        if isinstance(t.get("radstand"), (int, float)) and isinstance(t.get("laenge"), (int, float)) \
+                and t["radstand"] >= t["laenge"]:
+            befunde.append(Befund(FEHLER, fd, "Radstand ist nicht kleiner als die Laenge.", f"typen.{tid}"))
+    k = fahrzeuge.get("kaufmaennisch") if isinstance(fahrzeuge.get("kaufmaennisch"), dict) else {}
+    for feld in GRAUBOX_KAUFMAENNISCH:
+        if feld not in k:
+            befunde.append(Befund(WARNUNG, fd, f"Rechenwert '{feld}' fehlt; kalkulation.gd rechnet dann "
+                                               f"still mit einem eingebauten Ersatzwert.", "kaufmaennisch"))
+
+    # --- Abgleich mit dem Kanon (der Kanon ist die Wahrheit, die Graubox folgt ihm)
+    index = kanon_index(kanon) if kanon else {}
+    segmente = index.get("segmente", set())
+    if segmente:
+        for tid in typen:
+            if tid not in segmente:
+                ziel = GRAUBOX_SEGMENT_ABGLEICH.get(tid)
+                zusatz = f" Vorschlag: '{ziel}'." if ziel else ""
+                befunde.append(Befund(WARNUNG, fd, f"Typ '{tid}' ist kein Kanon-Segment, obwohl die "
+                                                   f"Datei das behauptet.{zusatz} Gegen Kanon abzugleichen.",
+                                      f"typen.{tid}"))
+    formen = index.get("karosserieformen", set())
+    if formen:
+        for tid, t in typen.items():
+            bauform = t.get("bauform") if isinstance(t, dict) else None
+            if isinstance(bauform, str) and bauform not in formen:
+                ziel = GRAUBOX_BAUFORM_ABGLEICH.get(bauform)
+                zusatz = f" Vorschlag: '{ziel}'." if ziel else ""
+                befunde.append(Befund(WARNUNG, fd, f"Bauform '{bauform}' ist keine Kanon-Karosserieform."
+                                                   f"{zusatz} Gegen Kanon abzugleichen.", f"typen.{tid}"))
+    stufen_kanon = {e.get("stufe"): e.get("id") for e in kanon.get("zustandsstufen", [])
+                    if isinstance(e, dict)} if kanon else {}
+    optik = fahrzeuge.get("zustand_optik") if isinstance(fahrzeuge.get("zustand_optik"), dict) else {}
+    if stufen_kanon.get(1) == "neuwertig" and isinstance(optik.get("1"), dict) \
+            and isinstance(optik.get("5"), dict) \
+            and float(optik["1"].get("schmutz", 0)) > float(optik["5"].get("schmutz", 0)):
+        befunde.append(Befund(WARNUNG, fd, "Zustandsskala ist gegenueber dem Kanon umgekehrt: im Kanon ist "
+                                           "Stufe 1 'neuwertig', hier ist Stufe 1 die schmutzigste. "
+                                           "Gegen Kanon abzugleichen (Kapitel 04 Abschnitt 2.3).",
+                              "zustand_optik"))
+    return befunde
+
+
+def pruefe_godot_daten(wurzel: str, kanon: dict) -> tuple[list[Befund], list[str]]:
+    """Die Datendateien des Godot-Grundgeruests pruefen (UTF-8, JSON, Spiegel von daten.gd)."""
+    ordner = os.path.join(wurzel, GODOT_DATEN_ORDNER)
+    befunde: list[Befund] = []
+    vorhanden: list[str] = []
+    if not os.path.isdir(ordner):
+        return [Befund(HINWEIS, "godot/daten", "Ordner fehlt – Graubox-Pruefung entfaellt.")], vorhanden
+    geladen: dict[str, dict] = {}
+    for eintrag in GODOT_LANDKARTE:
+        name = eintrag["datei"]
+        pfad = os.path.join(ordner, name)
+        kurz = f"godot/{name}"
+        if not os.path.isfile(pfad):
+            befunde.append(Befund(HINWEIS, kurz, f"fehlt: {eintrag['zweck']}."))
+            continue
+        vorhanden.append(kurz)
+        daten, eigene = lies_json_datei(pfad)
+        befunde.extend(_umbenennen(eigene, kurz))
+        if daten is None:
+            continue
+        geladen[name] = daten
+        befunde.extend(_umbenennen(pruefe_sprachpaare(daten, kurz, stufe=WARNUNG), kurz))
+    if "hof.json" in geladen and "fahrzeuge_graubox.json" in geladen:
+        befunde.extend(pruefe_graubox(geladen["hof.json"], geladen["fahrzeuge_graubox.json"], kanon))
+    return befunde, vorhanden
+
+
 # ---------------------------------------------------------------------- ganzer Ordner
 
 def pruefe_ordner(basis: str | None = None) -> tuple[list[Befund], list[str], list[str], dict]:
@@ -591,7 +846,9 @@ def pruefe_ordner(basis: str | None = None) -> tuple[list[Befund], list[str], li
         pfad = os.path.join(ordner, name)
         if os.path.isfile(pfad):
             vorhanden.append(name)
-            befunde.extend(pruefe_datei(pfad, kanon, kopf_pruefen=(name != "kanon.json")))
+            ist_kanon = name == "kanon.json"
+            befunde.extend(pruefe_datei(pfad, kanon, kopf_pruefen=not ist_kanon,
+                                        sprache_stufe=FEHLER if ist_kanon else WARNUNG))
         else:
             fehlend.append(name)
             stufe = FEHLER if eintrag["pflicht"] else HINWEIS
@@ -612,7 +869,7 @@ def pruefe_ordner(basis: str | None = None) -> tuple[list[Befund], list[str], li
         befunde.append(Befund(HINWEIS, name, "steht nicht in der Landkarte (LANDKARTE in "
                                              "tools/validate_daten.py und docs/kapitel/"
                                              "04a-Datenformate.md ergaenzen)."))
-        befunde.extend(pruefe_datei(pfad, kanon))
+        befunde.extend(pruefe_datei(pfad, kanon, sprache_stufe=WARNUNG))
 
     # 3. Vorschlagsdateien
     vorschlaege = os.path.join(ordner, VORSCHLAGS_UNTERORDNER)
@@ -622,10 +879,20 @@ def pruefe_ordner(basis: str | None = None) -> tuple[list[Befund], list[str], li
                 continue
             kurz = f"{VORSCHLAGS_UNTERORDNER}/{name}"
             vorhanden.append(kurz)
-            befunde.extend(_umbenennen(pruefe_datei(os.path.join(vorschlaege, name), kanon), kurz))
+            pfad = os.path.join(vorschlaege, name)
+            befunde.extend(_umbenennen(pruefe_datei(pfad, kanon), kurz))
+            daten, _ = lies_json_datei(pfad)
+            if isinstance(daten, dict):
+                befunde.extend(pruefe_vorschlag_schluessel(daten, kurz))
     else:
         befunde.append(Befund(HINWEIS, VORSCHLAGS_UNTERORDNER, "Ordner fehlt – spaetere Kapitel legen "
                                                                "ihre Ergaenzungen hier ab."))
+
+    # 4. Daten des Godot-Grundgeruests (nur wenn der Ordner godot/ ueberhaupt existiert)
+    if os.path.isdir(os.path.join(wurzel, "godot")):
+        godot_befunde, godot_vorhanden = pruefe_godot_daten(wurzel, kanon)
+        befunde.extend(godot_befunde)
+        vorhanden.extend(godot_vorhanden)
     return befunde, vorhanden, fehlend, kanon
 
 
@@ -644,6 +911,9 @@ def _landkarte_zeigen() -> None:
     for eintrag in LANDKARTE:
         print(f"  {eintrag['datei']:26s} {'ja' if eintrag['pflicht'] else 'nein':8s} "
               f"{eintrag['kapitel']:9s} {eintrag['zweck']}")
+    print("Godot-Grundgeruest (godot/daten/):")
+    for eintrag in GODOT_LANDKARTE:
+        print(f"  {eintrag['datei']:26s} {'nein':8s} {eintrag['kapitel']:9s} {eintrag['zweck']}")
     print("-" * 100)
     print(f"  {len(REFERENZ_FELDER)} Verweisfelder werden gegen den Kanon geprueft.")
 
@@ -654,6 +924,7 @@ def main(argv=None) -> int:
     p.add_argument("--kurz", action="store_true", help="nur die Ergebniszeilen ausgeben")
     p.add_argument("--streng", action="store_true", help="Warnungen zaehlen wie Fehler")
     p.add_argument("--landkarte", action="store_true", help="nur die Landkarte der Dateien zeigen")
+    p.add_argument("--alle", action="store_true", help="gleichartige Befunde nicht zusammenfassen")
     args = p.parse_args(argv)
 
     if args.landkarte:
@@ -661,10 +932,13 @@ def main(argv=None) -> int:
         return 0
 
     befunde, vorhanden, fehlend, kanon = pruefe_ordner(args.basis)
+    if not args.alle:
+        befunde = verdichte(befunde)
 
     fehler = [b for b in befunde if b.stufe == FEHLER]
     warnungen = [b for b in befunde if b.stufe == WARNUNG]
     hinweise = [b for b in befunde if b.stufe == HINWEIS]
+    n_fehler, n_warn, n_hinw = zaehle(befunde, FEHLER), zaehle(befunde, WARNUNG), zaehle(befunde, HINWEIS)
 
     if not args.kurz:
         print("Pruefung der Datendateien –", "Kanon:", kanon.get("regelversion", "nicht geladen"),
@@ -679,17 +953,16 @@ def main(argv=None) -> int:
             continue
         if args.kurz and titel == HINWEIS:
             continue
-        print(f"{titel} ({len(liste)}):")
+        print(f"{titel} ({zaehle(liste, titel)}):")
         for b in liste:
             print(b.zeile())
 
     print("-" * 100)
-    schlecht = len(fehler) + (len(warnungen) if args.streng else 0)
+    schlecht = n_fehler + (n_warn if args.streng else 0)
     if schlecht:
-        print(f"NICHT IN ORDNUNG: {len(fehler)} Fehler, {len(warnungen)} Warnungen, "
-              f"{len(hinweise)} Hinweise.")
+        print(f"NICHT IN ORDNUNG: {n_fehler} Fehler, {n_warn} Warnungen, {n_hinw} Hinweise.")
         return 1
-    print(f"IN ORDNUNG: 0 Fehler, {len(warnungen)} Warnungen, {len(hinweise)} Hinweise "
+    print(f"IN ORDNUNG: 0 Fehler, {n_warn} Warnungen, {n_hinw} Hinweise "
           f"({len(vorhanden)} Dateien geprueft, {len(fehlend)} geplante Dateien fehlen noch).")
     return 0
 

@@ -390,7 +390,28 @@
   "untergrenze_b2b_formel": "Fuer haendler_konkurrent und exporthaendler (Geschaeft unter Unternehmern, keine Gewaehrleistungsruecklage, kein Mindestrohertrag): untergrenze = max(grosshandelsgebot, einkaufspreis + 1,19 * (reparatur + aufbereitung)) solange standtage < 60, danach nur grosshandelsgebot = marktwert * 0,82 - 150 (preismodell.grosshandel). Vorschlag (Claude).",
   "rueckabwicklung_kostenanteil_vom_preis": 0.18,
   "rueckabwicklung_quelle": "Schaetzung (Claude): Wird eine Taeuschung aufgedeckt, wird der Kauf rueckabgewickelt (R2 Abschnitt 2, arglistiges Verschweigen hebt jeden Gewaehrleistungsausschluss auf). Der Kaufpreis geht zurueck, der Wagen kommt zurueck - am Haendler bleiben Wertverlust, Transport, Zulassung, Anwalt und Ausfallzeit haengen. 18 Prozent des Preises sind Schaetzung, keine Quelle beziffert das. Die Gewaehrleistungsruecklage steht bereits im Rohertrag und wird hier nicht ein zweites Mal abgezogen.",
-  "rohertrag_formel": "rohertrag = (preis - einkaufspreis) - umsatzsteuer_auf_die_marge - reparatur - aufbereitung - nebenkosten - gewaehrleistungsruecklage * reklamationsrisiko; deckungsbeitrag = rohertrag - standkosten_bisher - zugestaendnis_aufwand + zusatzgeschaeft_db. Identisch mit K1 (preissim Saison._buche_verkauf), damit die Zahlen beider Kapitel vergleichbar sind."
+  "rohertrag_formel": "rohertrag = (preis - einkaufspreis) - umsatzsteuer_auf_die_marge - reparatur - aufbereitung - nebenkosten - gewaehrleistungsruecklage * reklamationsrisiko; deckungsbeitrag = rohertrag - standkosten_bisher - zugestaendnis_aufwand + zusatzgeschaeft_db. Identisch mit K1 (preissim Saison._buche_verkauf), damit die Zahlen beider Kapitel vergleichbar sind.",
+  "nur_wenn_bedingungen": {
+   "_erklaerung": "Eine Antwort mit wirkung.nur_wenn ist nur waehlbar, wenn die Bedingung am Fahrzeug erfuellt ist. Ehrlichkeit ist damit eine Eigenschaft der Lage, nicht des Wortlauts: 'Nein, unfallfrei' ist beim unfallfreien Wagen die Wahrheit und beim Unfallwagen die Luege.",
+   "unfallfrei": "fahrzeug.unfall == keine und Zustand lack unter Stufe 3",
+   "unfall_oder_nachlackierung": "fahrzeug.unfall ungleich keine oder Zustand lack ab Stufe 3"
+  },
+  "preisfrage_immer": {
+   "einwand": "geht_da_noch_was",
+   "ausser_kundentypen": [
+    "haendler_konkurrent",
+    "exporthaendler"
+   ],
+   "herkunft": "R11 Abschnitt 2.4 (ADAC-Stufenbefund, Stufe A/B): in fast 90 Prozent der Gespraeche ging es um einen Nachlass. Darum stellt jeder Endkunde die Preisfrage im Schritt 'Preis' - zusaetzlich zu seinen bis zu vier Einwaenden, nicht an ihrer Stelle. Haendler fragen stattdessen nach Netto und letztem Preis. Vorschlag (Claude), ergaenzt am 2026-11-28."
+  },
+  "betragsskalierung": {
+   "referenzwert_eur": 12000,
+   "faktor_min": 0.25,
+   "faktor_max": 1.6,
+   "_erklaerung": "Alle festen Euro-Betraege der Zuschlaege und Abzuege (zuschlaege_abzuege.betrag_eur) und der Einwandabzuege (einwaende.abzug_zahlungsbereitschaft_eur) gelten fuer ein Fahrzeug mit 12.000 Euro Zahlungsbereitschaft. Sonst werden sie mit dem Faktor zb_grund / 12.000 skaliert, begrenzt auf 0,25 bis 1,6. Grund: ein fehlendes Scheckheft kostet beim 1.700-Euro-Kleinwagen nicht 480 Euro - sonst faellt die Zahlungsbereitschaft unter null. Eigener Aufwand fuer Zugaben wird NICHT skaliert, er ist ein echter Preis (HU 163 Euro kostet bei jedem Auto 163 Euro). Referenzwert und Grenzen sind Schaetzung (Claude); der Referenzwert liegt nahe am Median der simulierten Verkaufspreise (12.700 Euro). Ergaenzt am 2026-11-28.",
+   "beispiel": "Serviceheft lueckenlos: 600 Euro bei 12.000 Euro, 150 Euro bei 3.000 Euro (Faktor 0,25 als Untergrenze), 960 Euro ab 19.200 Euro (Faktor 1,6 als Obergrenze)."
+  },
+  "abzug_semantik": "Ein offener Einwand zieht seinen vollen Abzug ab. Eine Antwort mit abzug_entfaellt_anteil a laesst den Anteil a entfallen; der Rest (1 - a) bleibt nach dem Schliessen des Einwands DAUERHAFT in der Rechnung. Ein fallen gelassener Einwand behaelt seinen ganzen Rest. Korrigiert am 2026-11-28: vorher wurde der entfallene Anteil zusaetzlich gutgeschrieben, ein ehrlich offengelegter Unfall hob die Zahlungsbereitschaft dadurch ueber den Ausgangswert."
  },
  "_kundentypen_quelle": "Die 16 IDs und die Spalte 'merkmale' stammen aus daten/kanon.json kundentypen und sind unveraendert uebernommen. zahlungsbereitschaft_faktor_bereich ist aus preismodell.json zahlungsbereitschaft.aufschlag_kundentyp abgeleitet (Mitte des Bereichs = 1 + Aufschlag, Breite = Passungsbonus bis 10 Prozent plus Vertrauensbonus bis 6 Prozent). geduld, preissensibilitaet, vertrauen_start, vertrauen_schwelle_abschluss und verhandlungsmarge sind SCHAETZUNG (Claude): R11 Abschnitt 4 haelt ausdruecklich fest, dass keine belastbare deutsche Verkaeufer-Typologie gefunden wurde (Luecke L5). Die Zuordnung der Einwaende folgt R11 Abschnitt 3 und 4. anteil_am_kundenstrom summiert sich auf 1,00 und ist frei gewaehlt, aber so, dass die drei Typen mit dem laengsten Gespraech zusammen unter einem Drittel bleiben (Tempoziel R12 Abschnitt 2.5).",
  "kundentypen": [
@@ -1472,9 +1493,45 @@
       "geduld": -1,
       "offenlegung": true,
       "reklamationsrisiko_faktor": 0.75,
-      "braucht_beleg": "gutachten"
+      "braucht_beleg": "gutachten",
+      "nur_wenn": "unfall_oder_nachlackierung"
      },
      "begruendung": "Der Abzug bleibt teilweise - ein Unfallwagen ist weniger wert, das ist richtig so. Aber er bleibt kalkulierbar. Ein Pauschalhinweis genuegt nicht; er muss konkret und gesondert vereinbart sein (R2 Abschnitt 2, LG Koeln)."
+    },
+    {
+     "id": "unfall_offen_mit_messung",
+     "art": "beleg",
+     "guete": "gut",
+     "text_de": "Ja: hinten links nachlackiert, hier die Messwerte. Kein Gutachten, aber es steht so im Vertrag.",
+     "text_en": "Yes: rear left was resprayed, here are the readings. No appraisal, but it goes into the contract like that.",
+     "wirkung": {
+      "einwand_erledigt": true,
+      "abzug_entfaellt_anteil": 0.35,
+      "vertrauen": 3,
+      "geduld": -1,
+      "offenlegung": true,
+      "reklamationsrisiko_faktor": 0.85,
+      "braucht_beleg": "lackmessung",
+      "nur_wenn": "unfall_oder_nachlackierung"
+     },
+     "begruendung": "Die ehrliche Antwort ohne Gutachten: schwaecher als das Gutachten (nur 35 statt 55 Prozent des Abzugs kommen zurueck), aber offen und vertraglich festgehalten. Die Schichtdickenmessung gehoert zur Sichtpruefung (K9 Abschnitt 5). Ergaenzt am 2026-11-28 (Vorschlag Claude), weil ohne diese Antwort ein ehrlicher Spieler mit Unfallwagen ohne Gutachten nur die Wahl zwischen Garantie und Luege hatte."
+    },
+    {
+     "id": "unfall_frei_mit_messung",
+     "art": "beleg",
+     "guete": "gut",
+     "text_de": "Unfallfrei. Hier die Lackmessung, ueberall Werkslack - und das schreibe ich Ihnen in den Vertrag.",
+     "text_en": "Accident-free. Here are the paint readings, factory paint everywhere - and I'll put that in the contract.",
+     "wirkung": {
+      "einwand_erledigt": true,
+      "abzug_entfaellt_anteil": 1.0,
+      "vertrauen": 3,
+      "geduld": -1,
+      "offenlegung": true,
+      "braucht_beleg": "lackmessung",
+      "nur_wenn": "unfallfrei"
+     },
+     "begruendung": "Wer nichts zu verschweigen hat, belegt es und schreibt es hinein. Die Frage nach dem Unfall stellt fast jeder Kaeufer (R11 Abschnitt 3.2); beim unfallfreien Wagen ist sie eine Gelegenheit, keine Gefahr. Ergaenzt am 2026-11-28 (Vorschlag Claude): vorher war 'Nein, unfallfrei' als Luege eingestuft, auch wenn der Wagen tatsaechlich unfallfrei war."
     },
     {
      "id": "unfall_garantie_dazu",
@@ -1505,7 +1562,8 @@
       "zahlungsbereitschaft_eur": 900,
       "offenlegung": false,
       "reklamationsrisiko_faktor": 2.4,
-      "ruf_kaeufer": -6
+      "ruf_kaeufer": -6,
+      "nur_wenn": "unfall_oder_nachlackierung"
      },
      "begruendung": "Heute 900 Euro mehr, spaeter die Rueckabwicklung. Verschwiegener Unfallschaden ist der zweithaeufigste Reklamationsgrund (243 von 1.755 Faellen, R2 Abschnitt 18), und ein Haftungsausschluss schuetzt bei arglistigem Verschweigen nicht (R11 Quelle 29). Beim Enthusiasten und beim misstrauischen Pruefer wird es sofort entdeckt."
     }

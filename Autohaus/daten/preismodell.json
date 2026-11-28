@@ -46,7 +46,8 @@
       "saisonfaktor",
       "fahrzeugalter",
       "quartalsabschluss",
-      "steuerperiode"
+      "steuerperiode",
+      "winterlager"
     ],
     "_quellen": {
       "markttage_je_jahr": "belegt (abgeleitet): 336 Spieltage x Faktor 7 (Kanon). ACHTUNG: Das sind die Markttage eines SPIELjahres, nicht eines Marktjahres",
@@ -1147,6 +1148,33 @@
     "angebot_ab_markttage": 60,
     "hinweis": "Der Grosshandel ist der garantierte Ausgang nach unten. Er ist nie der beste Weg, aber er verhindert, dass ein Fehlkauf den Spielstand blockiert"
   },
+  "winterlager": {
+    "_quelle": "Festlegung K1 (Vorschlag Claude). Anlass: Kanon-Hinweis zur Schnittstelle saisonfaktor ('Cabrio im Winter kaufen und im Mai verkaufen muss eine lernbare Strategie sein', R1 Abschnitt 5.7) und der Simulationsbefund aus K1 Abschnitt 12.4: Mit Standkosten in Marktzeit kostet ein halbes Spieljahr Lagerung rund 21.000 EUR und keine Saisonstrategie traegt. Ein abgemeldetes, nicht inseriertes Fahrzeug nimmt nicht am Markt teil; seine Kosten laufen deshalb in Spielzeit (Kalender). Die Kostenhoehen sind Schaetzung",
+    "laeuft_in": "spielzeit",
+    "lagerplatz_eur_je_spieltag": 3.0,
+    "zins_jahr_auf_einkaufspreis": 0.075,
+    "ein_und_auslagern_eur": 150,
+    "mindestdauer_spieltage": 28,
+    "plaetze_je_rang": {
+      "hinterhof": 2,
+      "kleinhaendler": 3,
+      "fachhaendler": 4,
+      "vertragspartner": 6,
+      "spezialist": 8,
+      "haus_mit_namen": 10,
+      "institution": 12
+    },
+    "verkauf_aus_dem_lager": false,
+    "wertverlust": "nur ueber die Alterskurve (Fahrzeugalter laeuft im Kalender), nicht zusaetzlich",
+    "_quellen": {
+      "lagerplatz_eur_je_spieltag": "schaetzung: Garagen- oder Hallenstellplatz rund 90 EUR im Monat; keine Quelle in R1/R2",
+      "zins_jahr_auf_einkaufspreis": "schaetzung: identisch mit standkosten.finanzierungszins_jahr, aber auf das gebundene Kapital (Einkaufspreis) und je Kalenderjahr",
+      "ein_und_auslagern_eur": "schaetzung: Abmelden und Wiederanmelden (Zulassung als Dienstleistung 110 EUR, R2 Abschnitt 5 Luecke) plus Batteriepflege und Reinigung",
+      "mindestdauer_spieltage": "frei: verhindert, dass das Lager als kurzfristiges Versteck vor den Standkosten dient",
+      "plaetze_je_rang": "frei: Exploitschutz, der Platz ist knapp (Scheune hinter dem geerbten Hof, spaeter Halle)",
+      "verkauf_aus_dem_lager": "frei: wer verkaufen will, muss einlagern beenden, aufbereiten und inserieren - dann laufen die normalen Standkosten"
+    }
+  },
   "fixkosten": {
     "_quelle": "R2 Abschnitt 15: Personalkosten rund 55.000 EUR je Mitarbeiter und Jahr, Anteil am Rohertrag 57 Prozent (Quelle 90); Loehne je Rolle aus R2 Abschnitt 20.3; die uebrigen Posten sind Schaetzung, weil eine deutsche Kennzahl 'Kosten je Verkauf' nicht existiert (R2 Abschnitt 16, Luecke)",
     "abrechnung": "je Marktmonat, verbucht je Markttag",
@@ -1608,8 +1636,8 @@
     },
     {
       "was": "Saisonamplituden",
-      "warum": "Keine Quelle liefert eine Preiskurve nach Monat",
-      "wie_pruefen": "Playtest: ist 'Cabrio im Winter kaufen' eine lohnende, aber nicht dominante Strategie?"
+      "warum": "Keine Quelle liefert eine Preiskurve nach Monat. Befund der Simulation (K1 Abschnitt 12.4): Saison laeuft im Kalender, Standkosten in Marktzeit - ein halbes Spieljahr auf dem Hof kostet ein Cabrio rund 21.000 EUR. Saisonarbitrage traegt deshalb nur ueber das Winterlager (Kosten in Spielzeit, Vorschlag K1)",
+      "wie_pruefen": "Playtest: Ist 'Cabrio im Winter einlagern, im Mai verkaufen' (Vorteil im Beispiel rund 440 EUR bei 10.000 EUR gebundenem Kapital) lohnend genug, um gelernt zu werden, aber schwaecher als aktiver Handel? Entscheidung des Projektinhabers, ob das Winterlager so bleibt"
     },
     {
       "was": "Hoehe der Inseratsgebuehren",
@@ -1620,6 +1648,21 @@
       "was": "Tachomanipulationsquote",
       "warum": "Quellen zwischen 1,99 und 30 Prozent, keine belastbar",
       "wie_pruefen": "Bleibt bewusst offener Designparameter; Playtest auf Lesbarkeit der Hinweise"
+    },
+    {
+      "was": "Marge je Fahrzeug gegen Fixkosten",
+      "warum": "Die Lehrbuchstrategie trifft die Zielrendite des Betriebs (3,3 Prozent), aber mit zu hoher Marge je Fahrzeug (Handelsspanne 29,5 statt 10 bis 20 Prozent, Rohertrag 14,1 statt unter 7 Prozent, rund 2.300 EUR je Fahrzeug gegen US 1.409 bis 1.634 USD) und einem allein negativen Fahrzeuggeschaeft (minus 1,7 Prozent); die Fixkosten einschliesslich Inhaberentnahme fressen die Differenz. Teilursache: der simulierte Bestand ist billiger als der Marktdurchschnitt (mittlerer Verkaufspreis rund 16.300 EUR); fuer ein 22.000-EUR-Fahrzeug liefert die Top-down-Rechnung 20,6 Prozent Spanne",
+      "wie_pruefen": "Gemeinsam mit K9 und K10 kalibrieren: Einkaufsabschlaege und Zielertrag senken, Fixkosten des Fachhaendlers senken, bis Spanne und Rohertrag in den belegten Baendern liegen und die Rendite bei 2 bis 4 Prozent bleibt. Nicht allein in K1 aendern, weil validate_inspektion und validate_betrieb diese Werte vergleichen"
+    },
+    {
+      "was": "Liquiditaet auf Stufe 1 (Hinterhof)",
+      "warum": "Auf dem Hinterhof geht die Lehrbuchstrategie in einem von vier Seeds (saat-2) am Spieltag 130 in die Zahlungsunfaehigkeit, obwohl das Eigenkapital noch positiv ist: das Geld steckt in Fahrzeugen. Der Simulationsbot hat keinen Notverkauf an den Grosshandel; ein Spieler haette ihn",
+      "wie_pruefen": "Bot um den Notverkauf erweitern und erneut simulieren; im Spiel Liquiditaetswarnung und Notverkauf im Tutorial der ersten Spielwochen zeigen (Minute-12-Befund)"
+    },
+    {
+      "was": "Aufdeckungsquote bei Betrug",
+      "warum": "K1 rechnet die Gewinnschwelle: Verschweigen eines Unfalls lohnt sich nicht mehr, wenn mehr als rund 32 Prozent der Faelle auffliegen (Beispiel B8). Das Vorbild liegt bei 10,5 Prozent",
+      "wie_pruefen": "K2 und K9 muessen ihre Hinweise und Pruefstufen so setzen, dass die Aufdeckungsquote deutlich ueber 32 Prozent liegt; gemeinsame Simulation"
     }
   ],
   "wettbewerb": {

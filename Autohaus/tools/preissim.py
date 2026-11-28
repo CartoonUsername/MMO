@@ -43,6 +43,7 @@ __all__ = [
     "max_einkaufspreis", "zahlungsbereitschaft", "reparaturkosten", "aufbereitungswirkung",
     "gewaehrleistungsrisiko", "differenzbesteuerung", "saisonfaktor", "regionsfaktor", "marktindex",
     "zielrohertrag", "verhandlungsnachlass", "simuliere_strategie", "simuliere_stufen", "pruefe_alles",
+    "winterlager", "saisonlager_rechnung",
 ]
 
 # --------------------------------------------------------------------------- Dateien
@@ -891,6 +892,64 @@ def standkosten(markttage: float, fahrzeug: Fahrzeug, tag: Tag | None = None,
     return {"satz_eur_je_markttag": satz, "gesamt_eur": satz * max(0.0, markttage),
             "stellplatz_eur": stellplatz, "pflege_eur": pflege, "wertanteil_eur": wertanteil,
             "wertverlustrate_jahr": rate, "zinsrate_jahr": zins}
+
+
+def winterlager(fahrzeug: Fahrzeug, einkaufspreis_eur: float, spieltage: int,
+                rang: str = "fachhaendler", modell: dict | None = None) -> dict:
+    """Kosten, ein abgemeldetes Fahrzeug ausserhalb des Marktes zu lagern (K1 Abschnitt 12.4).
+
+    Ein eingelagertes Fahrzeug ist nicht inseriert und nimmt nicht am Markt teil. Seine Kosten
+    laufen deshalb in SPIELzeit (Kalender), nicht in Marktzeit: Lagerplatz je Spieltag, Zins auf
+    das gebundene Kapital je Kalenderjahr und einmal Ein- und Auslagern. Der Wertverlust steckt
+    allein in der Alterskurve, weil das Fahrzeugalter im Kalender laeuft.
+    """
+    modell = modell or lade_modell()
+    cfg = modell["winterlager"]
+    tage = max(int(spieltage), int(cfg["mindestdauer_spieltage"]))
+    lager = cfg["lagerplatz_eur_je_spieltag"] * tage
+    zins = (cfg["zins_jahr_auf_einkaufspreis"] * max(0.0, einkaufspreis_eur)
+            * tage / modell["zeit"]["spieltage_je_jahr"])
+    return {"kosten_eur": lager + zins + cfg["ein_und_auslagern_eur"], "lager_eur": lager,
+            "zins_eur": zins, "ein_und_auslagern_eur": cfg["ein_und_auslagern_eur"],
+            "spieltage": tage, "plaetze": cfg["plaetze_je_rang"].get(rang, 0),
+            "verkauf_aus_dem_lager": cfg["verkauf_aus_dem_lager"]}
+
+
+def saisonlager_rechnung(fahrzeug: Fahrzeug, einkaufspreis_eur: float, kauftag: Tag,
+                         verkaufstag: Tag, aufbereitung: str = "standard",
+                         markt: Markt | None = None, seed: str = "autohaus",
+                         modell: dict | None = None, kanon: dict | None = None) -> dict:
+    """Deckungsbeitrag zweier Wege fuer dasselbe Fahrzeug zum selben Einkaufspreis:
+    sofort aufbereiten und verkaufen, oder einlagern und in der Saison verkaufen.
+
+    Beide Wege tragen dieselben Verkaufskosten (Aufbereitung, Standkosten der Zielstandzeit,
+    Gewaehrleistung, Nebenkosten, Umsatzsteuer auf die Marge); der Lagerweg zusaetzlich die
+    Lagerkosten. Das Alter waechst um die Lagerdauer.
+    """
+    modell = modell or lade_modell()
+    kanon = kanon or lade_kanon_daten()
+    m = markt or _markt(seed, modell, kanon)
+
+    def weg(f: Fahrzeug, tag: Tag) -> dict:
+        g = max_einkaufspreis(f, tag, None, aufbereitung, None, "eigene_werkstatt", True, m, seed,
+                              modell, kanon)
+        v = g["marktwert_nach_arbeit_eur"]
+        steuer = differenzbesteuerung(einkaufspreis_eur, v, modell)["umsatzsteuer_eur"]
+        db = (v - einkaufspreis_eur - steuer - g["reparatur_eur"] - g["aufbereitung_eur"]
+              - g["standkosten_eur"] - g["gewaehrleistungsruecklage_eur"] - g["nebenkosten_eur"])
+        return {"marktwert_eur": v, "umsatzsteuer_eur": steuer, "deckungsbeitrag_eur": db}
+
+    sofort = weg(fahrzeug, kauftag)
+    lagertage = max(0, verkaufstag.spieltag - kauftag.spieltag)
+    spaeter_fz = copy.deepcopy(fahrzeug)
+    spaeter_fz.alter_jahre = fahrzeug.alter_jahre + lagertage / modell["zeit"]["spieltage_je_jahr"]
+    spaeter = weg(spaeter_fz, verkaufstag)
+    lager = winterlager(fahrzeug, einkaufspreis_eur, lagertage, modell=modell)
+    spaeter["lagerkosten_eur"] = lager["kosten_eur"]
+    spaeter["deckungsbeitrag_eur"] -= lager["kosten_eur"]
+    return {"sofort": sofort, "nach_lager": spaeter, "lagertage": lager["spieltage"],
+            "vorteil_lager_eur": spaeter["deckungsbeitrag_eur"] - sofort["deckungsbeitrag_eur"],
+            "lager": lager}
 
 
 def gewaehrleistungsrisiko(fahrzeug: Fahrzeug, verkaufspreis_eur: float,

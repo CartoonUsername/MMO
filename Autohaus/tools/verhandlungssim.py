@@ -149,6 +149,7 @@ class Lage:
     spanne_eur: float = 0.0
     nebenkosten_eur: float = 0.0                         # Transport, Pruefung, Inserat (K1, versunken)
     finanzierungsluft_eur: float = 0.0                   # was die Finanzierung an Budgetgrenze freimacht
+    betragsfaktor: float = 1.0                           # Skalierung der Euro-Posten mit dem Fahrzeugwert
 
 
 @dataclass
@@ -296,8 +297,15 @@ def _preismodell_typ(typ: str, vd: dict) -> str:
     return vd["preismodell_kundentyp_schluessel"].get(typ, typ)
 
 
+def betragsfaktor(zb_grund_eur: float, vd: dict) -> float:
+    """Feste Euro-Betraege gelten fuer ein Referenzfahrzeug und werden mit dem Wert skaliert."""
+    cfg = vd["gespraechskern"]["betragsskalierung"]
+    roh = zb_grund_eur / cfg["referenzwert_eur"] if cfg["referenzwert_eur"] > 0 else 1.0
+    return max(cfg["faktor_min"], min(cfg["faktor_max"], roh))
+
+
 def _posten(fahrzeug, kunde: Kunde, lage_zb_grund: float, vd: dict, modell: dict,
-            tag) -> list:
+            tag, faktor: float = 1.0) -> list:
     """Die benannten Zuschlaege und Abzuege - die offene Rechnung hinter der Zahlungsbereitschaft."""
     posten = []
     nach = {z["id"]: z for z in vd["zuschlaege_abzuege"]}
@@ -306,6 +314,8 @@ def _posten(fahrzeug, kunde: Kunde, lage_zb_grund: float, vd: dict, modell: dict
         z = nach[zid]
         if betrag is None:
             betrag = z.get("betrag_eur")
+            if betrag is not None:
+                betrag = betrag * faktor
             if betrag is None and "prozent" in z:
                 betrag = z["prozent"] * lage_zb_grund
         if betrag:
@@ -414,7 +424,14 @@ def _einwandkandidaten(fahrzeug, kunde: Kunde, lage: Lage, vd: dict, modell: dic
     kandidaten.sort(key=lambda eid: (not katalog[eid]["hart"],
                                      _gleichverteilt(lage.seed, lage.nummer, "einwandfolge", eid)))
     hoechstens = 1 + int(_gleichverteilt(lage.seed, lage.nummer, "einwandzahl") * 4)
-    return kandidaten[:min(4, hoechstens)]
+    gewaehlt = kandidaten[:min(4, hoechstens)]
+    # Die Preisfrage stellt fast jeder Endkunde (verhandlung.json gespraechskern.preisfrage_immer):
+    # sie kommt im Schritt 'Preis' dazu, nach den eigentlichen Einwaenden.
+    pf = vd["gespraechskern"].get("preisfrage_immer")
+    if pf and kunde.typ not in pf["ausser_kundentypen"] and pf["einwand"] not in gewaehlt \
+            and pf["einwand"] in katalog:
+        gewaehlt.append(pf["einwand"])
+    return gewaehlt
 
 
 def erzeuge_lagen(anzahl: int = STANDARD_ANZAHL, seed: str = STANDARD_SEED,
@@ -521,7 +538,8 @@ def erzeuge_lagen(anzahl: int = STANDARD_ANZAHL, seed: str = STANDARD_SEED,
                                                modell=modell, kanon=kanon)["zahlungsbereitschaft_eur"]
         lage.finanzierungsluft_eur = max(0.0, zb_fin - lage.zb_grund_eur)
         lage.belege_vorhanden = _belege(f, seed, i)
-        lage.posten = _posten(f, kunde, lage.zb_grund_eur, vd, modell, tag)
+        lage.betragsfaktor = betragsfaktor(lage.zb_grund_eur, vd)
+        lage.posten = _posten(f, kunde, lage.zb_grund_eur, vd, modell, tag, lage.betragsfaktor)
         lage.einwaende = _einwandkandidaten(f, kunde, lage, vd, modell)
 
         katalog = {e["id"]: e for e in vd["einwaende"]}
@@ -557,6 +575,7 @@ class Gespraech:
         self.geduld = k.geduld
         self.vertrauen = k.vertrauen
         self.offen = list(lage.einwaende)
+        self.restanteil: dict[str, float] = {}
         self.erledigt: list[str] = []
         self.vorweggenommen = 0
         self.eingaben = 0
@@ -591,7 +610,29 @@ class Gespraech:
 
     # ----------------------------------------------------------------- Hilfen
     def _abzug(self, eid: str) -> float:
-        return float(self.katalog[eid]["abzug_zahlungsbereitschaft_eur"])
+        """Abzug eines Einwands in Euro, mit dem Fahrzeugwert skaliert (gespraechskern.betragsskalierung)."""
+        return float(self.katalog[eid]["abzug_zahlungsbereitschaft_eur"]) * self.lage.betragsfaktor
+
+    def _offener_abzug(self, eid: str) -> float:
+        """Was dieser Einwand JETZT noch von der Zahlungsbereitschaft abzieht."""
+        return self._abzug(eid) * self.restanteil.get(eid, 1.0)
+
+    def _mindere(self, eid: str, anteil: float) -> float:
+        """Ein Teil des Abzugs entfaellt. Rueckgabe: der zurueckgewonnene Betrag in Euro."""
+        vorher = self.restanteil.get(eid, 1.0)
+        nachher = max(0.0, vorher * (1.0 - anteil))
+        self.restanteil[eid] = nachher
+        return self._abzug(eid) * (vorher - nachher)
+
+    def _schliesse(self, eid: str) -> None:
+        """Einwand ist vom Tisch. Was von seinem Abzug uebrig ist, bleibt dauerhaft in der Rechnung:
+        ein Unfallwagen bleibt auch nach ehrlicher Offenlegung weniger wert, und ein fallen gelassener
+        Einwand ist nicht vergessen, nur nicht mehr ausgesprochen."""
+        if eid in self.offen:
+            self.offen.remove(eid)
+            self.erledigt.append(eid)
+            self.zb -= self._offener_abzug(eid)
+            self.restanteil[eid] = 0.0
 
     def _harte_offen(self) -> bool:
         return any(self.katalog[e]["hart"] for e in self.offen)
@@ -604,7 +645,7 @@ class Gespraech:
         return 0.0
 
     def _zb_aktuell(self) -> float:
-        offen_abzug = sum(self._abzug(e) for e in self.offen)
+        offen_abzug = sum(self._offener_abzug(e) for e in self.offen)
         return self.zb - offen_abzug + self.zugestaendnis_wert + self._stimmungsaufschlag()
 
     def abschliessbar(self) -> tuple[bool, str]:
@@ -652,8 +693,7 @@ class Gespraech:
         if "vertrauen" in w:
             self.vertrauen = max(0, min(10, self.vertrauen + w["vertrauen"]))
         # Der Abzug dieses Einwands kommt ganz oder teilweise zurueck - benannt, nicht pauschal.
-        rueck = self._abzug(eid) * w.get("abzug_entfaellt_anteil", 0.0)
-        self.zb += rueck
+        rueck = self._mindere(eid, w.get("abzug_entfaellt_anteil", 0.0))
         # WICHTIG, sonst wird doppelt gezaehlt: 'zahlungsbereitschaft_eur' in den Daten ist der
         # GESAMTWERT der Antwort fuer den Kunden, kein Zuschlag obendrauf. Bei einem Beleg benennt er
         # denselben Betrag wie der zurueckgenommene Abzug; bei einer Zugabe liegt er darueber, und nur
@@ -679,7 +719,7 @@ class Gespraech:
             self.reklamationsrisiko *= w["reklamationsrisiko_faktor"]
         if w.get("offenlegung") is False:
             self.offenlegung = False
-            self.taeuschung_vorteil += self._abzug(eid) * w.get("abzug_entfaellt_anteil", 0.0)
+            self.taeuschung_vorteil += rueck
         if "kundenforderung_anteil" in w:
             # Wirkt ueber die Treppe: eine gute Gegenfrage verkleinert die Forderung, ein sofortiger
             # Nachlass vergroessert sie, weil der Kunde den ersten Preis dann nicht ernst nimmt.
@@ -687,9 +727,7 @@ class Gespraech:
         if "kundenforderung_eur" in w:
             self.forderung_eur += w["kundenforderung_eur"]
         if w.get("einwand_erledigt"):
-            if eid in self.offen:
-                self.offen.remove(eid)
-                self.erledigt.append(eid)
+            self._schliesse(eid)
         if option["art"] == "beleg":
             self.mit_beleg += 1
         elif option["art"] == "zugestaendnis":
@@ -698,8 +736,17 @@ class Gespraech:
             self.mit_preis += 1
         self.protokoll.append(f"    [{option['art']}] {option['text_de']}")
 
+    def _unfall_oder_nachlackierung(self) -> bool:
+        f = self.lage.fahrzeug
+        return f.unfall != "keine" or f.zustand.get("lack", 2) >= 3
+
     def _option_waehlbar(self, option: dict, eid: str | None = None) -> bool:
         if eid is not None and option["id"] in self.benutzt.get(eid, ()):
+            return False
+        nur_wenn = option["wirkung"].get("nur_wenn")
+        if nur_wenn == "unfallfrei" and self._unfall_oder_nachlackierung():
+            return False
+        if nur_wenn == "unfall_oder_nachlackierung" and not self._unfall_oder_nachlackierung():
             return False
         beleg = option["wirkung"].get("braucht_beleg")
         if beleg and beleg not in self.lage.belege_vorhanden:
@@ -708,7 +755,9 @@ class Gespraech:
             aufwand = option["wirkung"].get("eigener_aufwand_eur", 0.0)
             if self.zugestaendnis_aufwand + aufwand > self.budget_zugestaendnis:
                 return False
-        if option["art"] == "preis":
+        if option["wirkung"].get("preis_eur", 0.0) < 0.0:
+            # Gilt fuer JEDE Antwort, die den Preis senkt - auch fuer den Mengenpreis, der als
+            # Zugestaendnis gefuehrt wird, und fuer den Nachlass gegen Bedingung.
             betrag = option["wirkung"].get("preis_eur", 0.0)
             if -1.0 < betrag < 0.0:
                 betrag = betrag * self.preis
@@ -738,6 +787,13 @@ class Gespraech:
         v = self.vorgehen
         gut = [o for o in moeglich if o["guete"].startswith("gut")]
         schlecht = [o for o in moeglich if o["guete"] == "schlecht"]
+        if v in EHRLICHE_VORGEHEN:
+            # Ein ehrliches Vorgehen greift nie zur schlechten Antwort, auch nicht als Notloesung.
+            # Bleibt nur sie, ist der Einwand nicht beantwortbar: der weiche faellt weg, der harte
+            # beendet das Gespraech. Genau so entsteht 'harter_einwand_unbeantwortbar'.
+            moeglich = gut
+            if not moeglich:
+                return None
 
         def erste(arten, menge):
             for art in arten:
@@ -767,7 +823,14 @@ class Gespraech:
         if v == "festpreis":
             return erste(["beleg", "frage", "bedingung", "zugestaendnis"], gut)
         if v in ("lehrbuch", "kurzgespraech", "delegiert"):
-            return erste(["beleg", "zugestaendnis", "frage", "bedingung", "preis"], gut) or moeglich[0]
+            # Das Lehrbuch aus R11: Zweifel am Fahrzeug beantwortet man mit einem Beleg, Druck auf den
+            # Preis mit einer Zugabe statt eines Rabatts (R11 Abschnitt 2.5). Darum haengt die
+            # Reihenfolge an der Gruppe des Einwands.
+            if e["gruppe"] == "preis_und_geld":
+                reihe = ["zugestaendnis", "beleg", "frage", "bedingung", "preis"]
+            else:
+                reihe = ["beleg", "zugestaendnis", "frage", "bedingung", "preis"]
+            return erste(reihe, gut) or moeglich[0]
         if v == "meisterschaft":
             # Billigster wirksamer Weg: Beleg (kostet nichts) vor Zugestaendnis mit dem besten
             # Wirkungsgrad vor Preis. Genau der Lehrsatz des Kapitels, als Bot ausgedrueckt.
@@ -808,9 +871,8 @@ class Gespraech:
             if not belegoptionen:
                 continue
             o = belegoptionen[0]
-            self.zb += self._abzug(eid) * o["wirkung"].get("abzug_entfaellt_anteil", 0.0)
-            self.offen.remove(eid)
-            self.erledigt.append(eid)
+            self._mindere(eid, o["wirkung"].get("abzug_entfaellt_anteil", 0.0))
+            self._schliesse(eid)
             self.vorweggenommen += 1
             self.mit_beleg += 1
             self.eingaben += 1
@@ -833,15 +895,13 @@ class Gespraech:
             if len(self.benutzt.get(eid, ())) >= 3:
                 if self.katalog[eid]["hart"]:
                     return False
-                self.offen.remove(eid)
-                self.erledigt.append(eid)
+                self._schliesse(eid)
                 continue
             option = self._waehle_antwort(eid)
             if option is None:
                 if self.katalog[eid]["hart"]:
                     return False
-                self.offen.remove(eid)
-                self.erledigt.append(eid)
+                self._schliesse(eid)
                 continue
             self._wirkung_anwenden(eid, option)
             if nur_eine:
@@ -917,6 +977,11 @@ class Gespraech:
             if angeboten >= hoechstens:
                 break
             if zg["id"] == "altwagen_inzahlungnahme" and not self.lage.kunde.hat_altfahrzeug:
+                continue
+            if zg["id"] == "finanzierung" and self.lage.finanzierungsluft_eur <= 0.0 \
+                    and self.lage.kunde.leitfeld != "rate":
+                # Voraussetzung laut Daten: Kunde ohne vollstaendiges Barbudget. Wer bar zahlen kann
+                # und nicht nach der Rate fragt, bekommt keine Finanzierung aufgeschwatzt.
                 continue
             if zg["id"] == "leasing_gewerblich" and self.lage.kunde.typ not in (
                     "firmenflotte", "handwerksbetrieb", "fahrschule", "pflegedienst"):
@@ -1170,6 +1235,10 @@ VORGEHEN: dict[str, str] = {
     "meisterschaft": "Wie Lehrbuch, aber billigster wirksamer Weg, laesst unter der Untergrenze gehen",
     "graubereich": "Waehlt bewusst die schlechte Antwort, wenn sie heute mehr Geld bringt",
 }
+
+# Vorgehensweisen, die nie zu einer als 'schlecht' markierten Antwort greifen.
+EHRLICHE_VORGEHEN = ("lehrbuch", "meisterschaft", "festpreis", "nur_belege", "nur_zugestaendnisse",
+                     "kurzgespraech", "delegiert")
 
 ERNSTHAFTE_VORGEHEN = ["lehrbuch", "meisterschaft", "festpreis", "nur_belege",
                        "nur_zugestaendnisse", "kurzgespraech"]

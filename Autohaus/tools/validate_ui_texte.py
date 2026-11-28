@@ -3,8 +3,8 @@
 """Pruefskript fuer die Oberflaechentexte des Spiels "Autohaus" (Arbeitstitel).
 
 Prueft eine Lokalisierungsdatei im Format autohaus_ui_texte_v1 (Standard:
-daten/ui_texte_beispiel.json) gegen die Regeln aus Kapitel K3 Bedienkonzept
-(docs/kapitel/03-Bedienkonzept.md, Abschnitt "Lokalisierung von Anfang an")
+daten/ui_texte.json) gegen die Regeln aus Kapitel 03 Bedienkonzept
+(docs/kapitel/03-Bedienkonzept.md, Abschnitt 11 "Lokalisierung von Anfang an")
 und aus dem Kanon (docs/kapitel/00-Kanon.md, Abschnitt 13).
 
 Geprueft wird:
@@ -20,8 +20,17 @@ Geprueft wird:
   P7  Keine Satzfragmente: kein Rand-Leerzeichen, kein Bindewort am Anfang
       oder Ende, kein Wert, der nur aus einem Platzhalter besteht,
       keine Fragment-Schluesselnamen (teil1, praefix, satzanfang ...).
-  P8  Keine Waehrungs-, Tausender- oder Dezimalzeichen im Text: Betraege und
-      Zahlen kommen ueber Platzhalter und den Formatblock.
+  P8  Keine Waehrungs-, Prozent-, Tausender- oder Dezimalzeichen im Text:
+      Betraege und Zahlen kommen ueber Platzhalter und den Formatblock.
+  P9  Jeder Bildschirm aus 'pflichtbildschirme' hat mindestens einen Schluessel.
+  P10 Kein Umlaut-Ersatz in deutschen Texten ("Bleibt uebrig" statt
+      "Bleibt übrig") - genau der Fehler, den das Grundgeruest heute zeigt.
+  P11 Eigennamen aus 'eigennamen' stehen im englischen Text genauso wie im
+      deutschen (Kanon lokalisierung.namen).
+  P12 Verwendete Schluessel existieren: Aufrufe T.t("..."), T.tn("..."),
+      tr("...") und tr_n("...") in Godot-Skripten sowie Schluessel in
+      Backticks im Kapiteltext. Ein fehlender Schluessel ist ein Fehler,
+      kein Schoenheitsfehler (Kanon Abschnitt 13).
 
 Warnungen (kein Fehler, Exit bleibt 0):
   W1  Deutsch und Englisch sind gleich, ohne "gleich_ok": true.
@@ -30,10 +39,13 @@ Warnungen (kein Fehler, Exit bleibt 0):
       der Zusammenhang.
   W4  Text endet auf ein Verhaeltniswort (im Englischen oft richtig, im
       Deutschen meist ein Fragment).
+  W5  Knopftext laenger als 40 Zeichen (passt nicht auf einen Knopf bei 1280x800).
 
 Aufruf:
-    python3 tools/validate_ui_texte.py                     # prueft die Beispieldatei
+    python3 tools/validate_ui_texte.py                     # prueft daten/ui_texte.json samt Verwendung
     python3 tools/validate_ui_texte.py --datei pfad.json   # andere Datei (mehrfach moeglich)
+    python3 tools/validate_ui_texte.py --quelle pfad       # weitere Datei auf verwendete Schluessel pruefen
+    python3 tools/validate_ui_texte.py --ohne-verwendung   # P12 auslassen
     python3 tools/validate_ui_texte.py --basis /pfad       # anderer Projektordner
     python3 tools/validate_ui_texte.py --kurz              # nur die Ergebniszeile
     python3 tools/validate_ui_texte.py --keine-warnungen   # Warnungen nicht ausgeben
@@ -53,10 +65,17 @@ import sys
 __all__ = [
     "UiTexteFehler", "lade_ui_texte", "pruefe_ui_texte", "platzhalter",
     "STANDARD_DATEI", "FORMAT_NAME", "PLURAL_PFLICHT", "PLURAL_ERLAUBT",
-    "BINDEWOERTER", "FRAGMENT_NAMENSTEILE", "VERBOTENE_ZEICHEN",
+    "BINDEWOERTER", "FRAGMENT_NAMENSTEILE", "VERBOTENE_ZEICHEN", "UMLAUT_ERSATZ",
+    "verwendete_schluessel", "pruefe_verwendung", "STANDARD_QUELLEN",
 ]
 
-STANDARD_DATEI = os.path.join("daten", "ui_texte_beispiel.json")
+STANDARD_DATEI = os.path.join("daten", "ui_texte.json")
+# Dateien, deren Schluesselverwendung standardmaessig geprueft wird (P12).
+STANDARD_QUELLEN = (
+    os.path.join("docs", "kapitel", "03-Bedienkonzept.md"),
+    os.path.join("godot", "skripte"),
+    os.path.join("godot", "szenen"),
+)
 FORMAT_NAME = "autohaus_ui_texte_v1"
 
 # Pflichtfelder der Datei und des Formatblocks je Sprache.
@@ -99,7 +118,26 @@ FRAGMENT_NAMENSTEILE = (
 
 # Zeichen, die im Text nichts zu suchen haben: Waehrungssymbole gehoeren in
 # formate.waehrungsformat, nicht in die Uebersetzung.
-VERBOTENE_ZEICHEN = ("€", "$", "£", "¥", "₽", "₹")
+VERBOTENE_ZEICHEN = ("€", "$", "£", "¥", "₽", "₹", "%")
+
+# Wortstaemme, an denen ein Umlaut-Ersatz (ae, oe, ue) im deutschen Text sicher
+# erkennbar ist. Bewusst eine Liste statt einer Regel "kein ue": echte Woerter
+# wie "neue", "Steuer", "aktuell" oder "Quelle" enthalten die Buchstabenfolge.
+UMLAUT_ERSATZ = (
+    "fuer", "ueber", "uebrig", "zurueck", "waehl", "pruef", "moeglich", "groess",
+    "koenn", "muess", "aender", "naechst", "hoech", "hoeh", "frueh", "spaet",
+    "zaehl", "laeng", "schaetz", "gewaehr", "haendl", "loesung", "oeffn", "moecht",
+    "wuerd", "rueck", "buehne", "staerk", "schoen", "gruen", "kuerz", "erklaer",
+    "eintraeg", "auftraeg", "zusaetz", "maengel", "flaech", "gebuehr", "verfueg",
+    "buero", "schluess", "geraet", "gespraech", "stueck", "waehr", "faehig",
+    "uebernehm", "ausgewaehl", "maenner", "tuer", "fuehr", "gehoer", "koerper",
+)
+UMLAUT_ERSATZ_MUSTER = re.compile("|".join(UMLAUT_ERSATZ))
+
+# P12: Aufrufe im Godot-Code und Schluessel in Backticks im Kapiteltext.
+AUFRUF_MUSTER = re.compile(r"""(?:\bT\.tn?|\btr_n|\btr)\(\s*["']([^"']+)["']""")
+BACKTICK_MUSTER = re.compile(r"`([a-z][a-z0-9_]*\.[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*)`")
+KNOPF_GRENZE = 40
 
 WARNGRENZE_LAENGE = 200
 
@@ -198,8 +236,12 @@ def _pruefe_text(bezeichnung: str, text, fehler: list[str], warnungen: list[str]
                       f"Satzfragment. Wert: {text!r}")
     for zeichen in VERBOTENE_ZEICHEN:
         if zeichen in text:
-            fehler.append(f"{bezeichnung}: Waehrungszeichen {zeichen!r} im Text. "
-                          f"Betraege kommen ueber einen Platzhalter und formate.waehrungsformat.")
+            if zeichen == "%":
+                fehler.append(f"{bezeichnung}: Prozentzeichen im Text. Prozentwerte kommen ueber "
+                              f"einen Platzhalter und formate.prozentformat ('{{wert}} %' gegen '{{wert}}%').")
+            else:
+                fehler.append(f"{bezeichnung}: Waehrungszeichen {zeichen!r} im Text. "
+                              f"Betraege kommen ueber einen Platzhalter und formate.waehrungsformat.")
     for zeichen in formate_zeichen:
         if zeichen and zeichen in text:
             fehler.append(f"{bezeichnung}: Zahlformatzeichen {zeichen!r} im Text. "
@@ -322,6 +364,12 @@ def pruefe_ui_texte(daten: dict, quelle: str = "ui_texte") -> tuple[list[str], l
 
     zeichen_je_sprache = {s: _formate_zeichen(formate, s) for s in sprachen}
 
+    eigennamen_liste = daten.get("eigennamen", [])
+    if not isinstance(eigennamen_liste, list) or not all(isinstance(n, str) and n for n in eigennamen_liste):
+        fehler.append(f"{quelle}: 'eigennamen' muss eine Liste nicht leerer Zeichenketten sein.")
+        eigennamen_liste = []
+    eigennamen = tuple(eigennamen_liste)
+
     # --- P3 bis P8 je Schluessel ------------------------------------------
     for schluessel in sorted(schluessel_block):
         eintrag = schluessel_block[schluessel]
@@ -389,6 +437,16 @@ def pruefe_ui_texte(daten: dict, quelle: str = "ui_texte") -> tuple[list[str], l
                              zeichen_je_sprache.get(sprache, ()))
                 if not isinstance(text, str):
                     continue
+                # P10: Umlaut-Ersatz im deutschen Text.
+                if sprache == "de":
+                    treffer = UMLAUT_ERSATZ_MUSTER.search(PLATZHALTER_MUSTER.sub("", text).lower())
+                    if treffer:
+                        fehler.append(f"{bezeichnung}: Umlaut-Ersatz {treffer.group(0)!r} im deutschen "
+                                      f"Text. Spielertexte tragen echte Umlaute (ä, ö, ü, ß). Wert: {text!r}")
+                # W5: Knopftexte muessen auf einen Knopf passen.
+                if schluessel.endswith(".knopf") and len(text) > KNOPF_GRENZE:
+                    warnungen.append(f"{bezeichnung}: Knopftext hat {len(text)} Zeichen "
+                                     f"(Richtwert {KNOPF_GRENZE}).")
                 namen = platzhalter(text)
                 for name in sorted(namen):
                     if not PLATZHALTER_NAME_MUSTER.match(name):
@@ -441,6 +499,15 @@ def pruefe_ui_texte(daten: dict, quelle: str = "ui_texte") -> tuple[list[str], l
                 fehler.append(f"Schluessel {schluessel!r}: 'zaehlt' nennt {zaehlt!r}, "
                               f"aber kein Text enthaelt diesen Platzhalter.")
 
+        # P11: Eigennamen bleiben in allen Sprachen gleich.
+        if "de" in texte_je_sprache and "en" in texte_je_sprache:
+            de_alle = " ".join(t for t in texte_je_sprache["de"].values() if isinstance(t, str))
+            en_alle = " ".join(t for t in texte_je_sprache["en"].values() if isinstance(t, str))
+            for name in eigennamen:
+                if re.search(rf"\b{re.escape(name)}\b", de_alle) and not re.search(rf"\b{re.escape(name)}\b", en_alle):
+                    fehler.append(f"Schluessel {schluessel!r}: Eigenname {name!r} steht im deutschen, "
+                                  f"aber nicht im englischen Text. Eigennamen werden nicht uebersetzt.")
+
         # W1: Deutsch und Englisch gleich.
         if "de" in texte_je_sprache and "en" in texte_je_sprache and not eintrag.get("gleich_ok"):
             if texte_je_sprache["de"] == texte_je_sprache["en"]:
@@ -452,7 +519,84 @@ def pruefe_ui_texte(daten: dict, quelle: str = "ui_texte") -> tuple[list[str], l
             warnungen.append(f"Schluessel {schluessel!r}: weder 'bildschirm' noch 'kommentar'. "
                              f"Ohne Zusammenhang uebersetzt niemand verlaesslich.")
 
+    # --- P9 Pflichtbildschirme ----------------------------------------------
+    pflicht = daten.get("pflichtbildschirme")
+    if pflicht is not None:
+        if not isinstance(pflicht, list):
+            fehler.append(f"{quelle}: 'pflichtbildschirme' muss eine Liste sein.")
+        else:
+            belegt = {e.get("bildschirm") for e in schluessel_block.values() if isinstance(e, dict)}
+            for bildschirm in pflicht:
+                if _bildschirm_bekannt(bildschirm, bildschirme) is False:
+                    fehler.append(f"{quelle}: Pflichtbildschirm {bildschirm!r} steht nicht in 'bildschirme'.")
+                if bildschirm not in belegt:
+                    fehler.append(f"{quelle}: Pflichtbildschirm {bildschirm!r} hat keinen einzigen Schluessel.")
+
     return fehler, warnungen
+
+
+def _bildschirm_bekannt(bildschirm, bildschirme) -> bool | None:
+    """True/False, wenn eine Bildschirmliste erklaert ist, sonst None."""
+    if bildschirme is None:
+        return None
+    return bildschirm in bildschirme
+
+
+def verwendete_schluessel(text: str, markdown: bool) -> set[str]:
+    """Schluessel, die ein Quelltext verwendet (P12).
+
+    Godot-Skripte: Aufrufe T.t("..."), T.tn("..."), tr("...") und tr_n("...").
+    Markdown: Schluessel in Backticks, also `hof.kasse.beschriftung`.
+    """
+    gefunden = set(AUFRUF_MUSTER.findall(text))
+    if markdown:
+        gefunden |= set(BACKTICK_MUSTER.findall(text))
+    return gefunden
+
+
+def _quelldateien(pfad: str) -> list[str]:
+    if os.path.isdir(pfad):
+        dateien = []
+        for wurzel, _ordner, namen in os.walk(pfad):
+            for name in sorted(namen):
+                if name.endswith((".gd", ".md", ".tscn")):
+                    dateien.append(os.path.join(wurzel, name))
+        return sorted(dateien)
+    return [pfad] if os.path.exists(pfad) else []
+
+
+def pruefe_verwendung(daten: dict, quellen: list[str]) -> tuple[list[str], list[str], int]:
+    """P12: jeder verwendete Schluessel muss in der Datei stehen.
+
+    Im Markdown zaehlen nur Backtick-Schluessel, deren Bereich und Feld die Datei
+    erklaert - so bleiben Kanon-Beispiele wie `ereignis.fahrzeug_verkauft.text`
+    unberuehrt. Rueckgabe: (Fehler, Hinweise, Anzahl gepruefter Verwendungen).
+    """
+    fehler: list[str] = []
+    hinweise: list[str] = []
+    bekannt = set((daten.get("schluessel") or {}).keys())
+    bereiche = set(daten.get("bereiche") or [])
+    felder = set(daten.get("felder") or [])
+    anzahl = 0
+    for quelle in quellen:
+        dateien = _quelldateien(quelle)
+        if not dateien:
+            hinweise.append(f"Quelle {quelle!r} nicht gefunden, P12 dafuer uebersprungen.")
+            continue
+        for datei in dateien:
+            with open(datei, "r", encoding="utf-8") as f:
+                inhalt = f.read()
+            markdown = datei.endswith(".md")
+            for schluessel in sorted(verwendete_schluessel(inhalt, markdown)):
+                teile = schluessel.split(".")
+                aus_aufruf = schluessel in AUFRUF_MUSTER.findall(inhalt)
+                if not aus_aufruf and (len(teile) != 3 or teile[0] not in bereiche or teile[2] not in felder):
+                    continue
+                anzahl += 1
+                if schluessel not in bekannt:
+                    fehler.append(f"{os.path.basename(datei)}: verwendet den Schluessel {schluessel!r}, "
+                                  f"den die Sprachdatei nicht kennt.")
+    return fehler, hinweise, anzahl
 
 
 def _zusammenfassung(daten: dict) -> str:
@@ -483,7 +627,11 @@ def main(argv=None) -> int:
     p.add_argument("--basis", default=None,
                    help="Projektordner Autohaus/ (Standard: Ordner ueber tools/)")
     p.add_argument("--datei", action="append", default=[],
-                   help="zu pruefende JSON-Datei (mehrfach moeglich; Standard: daten/ui_texte_beispiel.json)")
+                   help="zu pruefende JSON-Datei (mehrfach moeglich; Standard: daten/ui_texte.json)")
+    p.add_argument("--quelle", action="append", default=[],
+                   help="Datei oder Ordner, deren Schluesselverwendung geprueft wird (P12; mehrfach moeglich)")
+    p.add_argument("--ohne-verwendung", action="store_true", dest="ohne_verwendung",
+                   help="P12 (verwendete Schluessel) nicht pruefen")
     p.add_argument("--kurz", action="store_true", help="nur die Ergebniszeile ausgeben")
     p.add_argument("--keine-warnungen", action="store_true", dest="keine_warnungen",
                    help="Warnungen nicht ausgeben")
@@ -504,12 +652,22 @@ def main(argv=None) -> int:
             print(f"FEHLER: {e}", file=sys.stderr)
             return 2
         fehler, warnungen = pruefe_ui_texte(daten, quelle=os.path.basename(pfad))
+        verwendung_text = ""
+        if not args.ohne_verwendung:
+            quellen = [q if os.path.isabs(q) else os.path.join(basis, q)
+                       for q in (args.quelle or list(STANDARD_QUELLEN))]
+            v_fehler, v_hinweise, v_anzahl = pruefe_verwendung(daten, quellen)
+            fehler = fehler + v_fehler
+            warnungen = warnungen + v_hinweise
+            verwendung_text = f"  P12: {v_anzahl} Schluesselverwendung(en) in {len(quellen)} Quelle(n) geprueft"
         fehler_gesamt += len(fehler)
         warnungen_gesamt += len(warnungen)
 
         if not args.kurz:
             print(f"Datei: {pfad}")
             print(f"  {_zusammenfassung(daten)}")
+            if verwendung_text:
+                print(verwendung_text)
             if warnungen and not args.keine_warnungen:
                 print(f"  {len(warnungen)} Warnung(en):")
                 for w in warnungen:

@@ -1,0 +1,1884 @@
+{
+  "format": "autohaus_ui_texte_v1",
+  "version": 1,
+  "stand": "2026-11-28",
+  "regelversion": "autohaus_regeln_v1",
+  "kapitel": "03 Bedienkonzept (docs/kapitel/03-Bedienkonzept.md)",
+  "status": "Vorschlag (Claude). Erste echte Sprachdatei der Oberflaeche, ersetzt daten/ui_texte_beispiel.json. Alle Texte und Zahlen sind Platzhalter.",
+  "_hinweis": "Schluessel: <bereich>.<id>.<feld>, genau drei Teile, nur a-z 0-9 _ und Punkt. Umlaute stehen in den Texten, nie in den Schluesseln. Platzhalter sind benannt ({anzahl}), nie nummeriert, und stehen nur fuer Namen, Zahlen und Betraege, nie fuer Satzteile. Waehrungs-, Prozent-, Zahl- und Datumszeichen stehen ausschliesslich in 'formate'. Eigennamen aus 'eigennamen' bleiben in allen Sprachen gleich. Geprueft mit tools/validate_ui_texte.py.",
+  "sprachen": [
+    "de",
+    "en"
+  ],
+  "bereiche": [
+    "allgemein",
+    "kopf",
+    "zeit",
+    "hof",
+    "fahrzeug",
+    "boerse",
+    "besichtigung",
+    "auktion",
+    "verhandlung",
+    "werkstatt",
+    "mitarbeiter",
+    "ausbau",
+    "erfolg",
+    "sammlung",
+    "statistik",
+    "tagebuch",
+    "privat",
+    "quest",
+    "morgen",
+    "abschluss",
+    "wiedereinstieg",
+    "hilfe",
+    "einstellung",
+    "steuerung",
+    "einstieg",
+    "hauptmenue"
+  ],
+  "bildschirme": [
+    "alle",
+    "hauptmenue",
+    "wiedereinstieg",
+    "morgen",
+    "hof",
+    "fahrzeug",
+    "boerse",
+    "besichtigung",
+    "auktion",
+    "verhandlung",
+    "werkstatt",
+    "mitarbeiter",
+    "ausbau",
+    "erfolg",
+    "statistik",
+    "privat",
+    "quest",
+    "abschluss",
+    "einstellung",
+    "hilfe",
+    "einstieg"
+  ],
+  "pflichtbildschirme": [
+    "hauptmenue",
+    "wiedereinstieg",
+    "morgen",
+    "hof",
+    "fahrzeug",
+    "boerse",
+    "besichtigung",
+    "auktion",
+    "verhandlung",
+    "werkstatt",
+    "mitarbeiter",
+    "ausbau",
+    "erfolg",
+    "statistik",
+    "privat",
+    "quest",
+    "abschluss",
+    "einstellung",
+    "hilfe",
+    "einstieg"
+  ],
+  "felder": [
+    "titel",
+    "knopf",
+    "beschriftung",
+    "zeile",
+    "hinweis",
+    "warnung",
+    "meldung",
+    "option",
+    "erklaerung",
+    "feld",
+    "frage",
+    "spalte"
+  ],
+  "pluralformen_erlaubt": [
+    "zero",
+    "one",
+    "two",
+    "few",
+    "many",
+    "other"
+  ],
+  "eigennamen": [
+    "Grauthal",
+    "Dornegg",
+    "Nordkranz",
+    "Lindhafen",
+    "Greta"
+  ],
+  "formate": {
+    "de": {
+      "dezimaltrennzeichen": ",",
+      "tausendertrennzeichen": ".",
+      "waehrungsformat": "{betrag} €",
+      "prozentformat": "{wert} %",
+      "datumsformat": "{tag}.{monat}.{jahr}",
+      "kilometerformat": "{wert} km",
+      "pluralformen": [
+        "one",
+        "other"
+      ]
+    },
+    "en": {
+      "dezimaltrennzeichen": ".",
+      "tausendertrennzeichen": ",",
+      "waehrungsformat": "€{betrag}",
+      "prozentformat": "{wert}%",
+      "datumsformat": "{jahr}-{monat}-{tag}",
+      "kilometerformat": "{wert} km",
+      "pluralformen": [
+        "one",
+        "other"
+      ]
+    }
+  },
+  "schluessel": {
+    "abschluss.bestandsbewertung.knopf": {
+      "de": "Bestandsbewertung öffnen",
+      "en": "Open stock valuation",
+      "bildschirm": "abschluss",
+      "kommentar": "Die heutige Ansicht des Grundgeruests wandert hierher."
+    },
+    "abschluss.betriebsergebnis.beschriftung": {
+      "de": "Betriebsergebnis nach allen Kosten",
+      "en": "Operating result after all costs",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.bilanz.titel": {
+      "de": "Tagesabschluss",
+      "en": "End of day",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.deckungsbeitrag.beschriftung": {
+      "de": "Nach Standkosten und Steuer",
+      "en": "After holding cost and tax",
+      "bildschirm": "abschluss",
+      "kommentar": "Zahl 2 von 5: die ehrliche Wahrheit (V8 Ebene 2)."
+    },
+    "abschluss.guter_ausstieg.hinweis": {
+      "de": "Guter Moment zum Aufhören. Der Spielstand ist gesichert.",
+      "en": "Good moment to stop. Your game is saved.",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.handelsspanne.beschriftung": {
+      "de": "Handelsspanne aus Verkäufen",
+      "en": "Trade margin from sales",
+      "bildschirm": "abschluss",
+      "kommentar": "Zahl 1 von 5: die Freude (V8 Ebene 1)."
+    },
+    "abschluss.liquiditaet.beschriftung": {
+      "de": "Kasse in sieben Tagen",
+      "en": "Cash in seven days",
+      "bildschirm": "abschluss",
+      "kommentar": "Zahl 3 von 5: Liquiditaet und Vorschau (R2 §19)."
+    },
+    "abschluss.naechster_tag.knopf": {
+      "de": "Nächster Tag",
+      "en": "Next day",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.naechstes_ziel.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "Noch {anzahl} Verkauf bis {ziel}",
+        "other": "Noch {anzahl} Verkäufe bis {ziel}"
+      },
+      "en": {
+        "one": "{anzahl} more sale to {ziel}",
+        "other": "{anzahl} more sales to {ziel}"
+      },
+      "bildschirm": "abschluss"
+    },
+    "abschluss.rueckschlag.hinweis": {
+      "de": "Kein guter Tag. Das nächste Ziel ist trotzdem nah: {ziel}.",
+      "en": "Not a good day. The next goal is still close: {ziel}.",
+      "bildschirm": "abschluss",
+      "kommentar": "Ein Rueckschlag steht nie allein (R10 Regel 6)."
+    },
+    "abschluss.schaetzung.beschriftung": {
+      "de": "Deine letzte Schätzung",
+      "en": "Your last estimate",
+      "bildschirm": "abschluss",
+      "kommentar": "Zahl 5 von 5: die einzige ueber das Koennen (K3 §10.4)."
+    },
+    "abschluss.standzeit.beschriftung": {
+      "de": "Markttage im Bestand",
+      "en": "Market days in stock",
+      "bildschirm": "abschluss",
+      "kommentar": "Zahl 4 von 5."
+    },
+    "abschluss.tag.beschriftung": {
+      "de": "Tag {tag}",
+      "en": "Day {tag}",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.ursache_standkosten.zeile": {
+      "de": "Drei Langsteher haben heute zusammen {betrag} Standkosten verursacht.",
+      "en": "Three slow movers ran up {betrag} in holding costs today.",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.ursache_zugabe.zeile": {
+      "de": "Die Winterreifen als Zugabe haben {betrag} gekostet und den Abschluss gesichert.",
+      "en": "The winter tyres thrown in cost {betrag} and secured the deal.",
+      "bildschirm": "abschluss",
+      "kommentar": "Ursachensaetze sind ganze Saetze, je Ursache ein Schluessel (kein 'weil {ursache}')."
+    },
+    "abschluss.vergleich_vortag.zeile": {
+      "de": "{differenz} gegenüber gestern",
+      "en": "{differenz} compared with yesterday",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.vergleich_woche.zeile": {
+      "de": "{differenz} gegenüber dem Wochenmittel",
+      "en": "{differenz} compared with the weekly average",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.verkaeufe_heute.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Fahrzeug verkauft",
+        "other": "{anzahl} Fahrzeuge verkauft"
+      },
+      "en": {
+        "one": "{anzahl} vehicle sold",
+        "other": "{anzahl} vehicles sold"
+      },
+      "bildschirm": "abschluss"
+    },
+    "abschluss.vorschau.titel": {
+      "de": "Morgen",
+      "en": "Tomorrow",
+      "bildschirm": "abschluss",
+      "kommentar": "Genau eine Vorschau (R10 Regel 3)."
+    },
+    "allgemein.abbrechen.knopf": {
+      "de": "Abbrechen",
+      "en": "Cancel",
+      "bildschirm": "alle",
+      "kommentar": "Gleich gross wie 'Weiter', nie versteckt."
+    },
+    "allgemein.alles_auswaehlen.knopf": {
+      "de": "Alles auswählen",
+      "en": "Select all",
+      "bildschirm": "hof"
+    },
+    "allgemein.auswahl.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Fahrzeug ausgewählt",
+        "other": "{anzahl} Fahrzeuge ausgewählt"
+      },
+      "en": {
+        "one": "{anzahl} vehicle selected",
+        "other": "{anzahl} vehicles selected"
+      },
+      "bildschirm": "hof",
+      "kommentar": "Mehrfachauswahl fuer Sammelaktionen."
+    },
+    "allgemein.auswahl_aufheben.knopf": {
+      "de": "Auswahl aufheben",
+      "en": "Clear selection",
+      "bildschirm": "hof"
+    },
+    "allgemein.bestaetigen.frage": {
+      "de": "Wirklich ausführen? Das lässt sich nicht rückgängig machen.",
+      "en": "Really go ahead? This cannot be undone.",
+      "bildschirm": "alle",
+      "kommentar": "Nur bei Ausgaben ueber der Bestaetigungsgrenze und bei Verkaeufen unter Selbstkosten."
+    },
+    "allgemein.details.knopf": {
+      "de": "Details zeigen",
+      "en": "Show details",
+      "bildschirm": "alle"
+    },
+    "allgemein.fortsetzen.knopf": {
+      "de": "Fortsetzen",
+      "en": "Resume",
+      "bildschirm": "alle"
+    },
+    "allgemein.herkunft.hinweis": {
+      "de": "Platzhalterwert. Herkunft: {quelle}.",
+      "en": "Placeholder value. Source: {quelle}.",
+      "bildschirm": "hilfe",
+      "kommentar": "Nur im Pruefmodus sichtbar. {quelle} ist eine Quellenkennung wie R1 §3.3."
+    },
+    "allgemein.pause.hinweis": {
+      "de": "Pause. Das Spiel wartet auf dich.",
+      "en": "Paused. The game is waiting for you.",
+      "bildschirm": "alle",
+      "kommentar": "Auch im Kundengespraech sichtbar (R10 §N.3, Kanon §6)."
+    },
+    "allgemein.rueckgaengig.knopf": {
+      "de": "Rückgängig",
+      "en": "Undo",
+      "bildschirm": "alle",
+      "kommentar": "Nur fuer unverbindliche Schritte (Preis, Planung) innerhalb der laufenden Phase."
+    },
+    "allgemein.speichern_beenden.knopf": {
+      "de": "Speichern und beenden",
+      "en": "Save and quit",
+      "bildschirm": "alle",
+      "kommentar": "Gleichwertig neben 'Weiter' an jedem Tagesende (R5 §9.3)."
+    },
+    "allgemein.suche.feld": {
+      "de": "Suchen",
+      "en": "Search",
+      "bildschirm": "hof"
+    },
+    "allgemein.ueberspringen.knopf": {
+      "de": "Überspringen",
+      "en": "Skip",
+      "bildschirm": "alle",
+      "kommentar": "Jede Animation ueber einer Sekunde ist ueberspringbar."
+    },
+    "allgemein.weiter.knopf": {
+      "de": "Weiter",
+      "en": "Continue",
+      "bildschirm": "alle",
+      "kommentar": "Hauptknopf. Nie kleiner als der Abbruchknopf (R5 §9.4 Punkt 9)."
+    },
+    "allgemein.wiederholen.knopf": {
+      "de": "Letzten Vorgang wiederholen",
+      "en": "Repeat last action",
+      "bildschirm": "alle",
+      "kommentar": "Erscheint ab dem dritten gleichen Vorgang (R10 Regel 12)."
+    },
+    "allgemein.wiederholen_vorschau.hinweis": {
+      "de": "Wiederholt: {vorgang} für {fahrzeug}.",
+      "en": "Repeats: {vorgang} for {fahrzeug}.",
+      "bildschirm": "alle",
+      "kommentar": "{vorgang} ist der Name eines Vorgangs aus einer eigenen Liste, kein Satzteil."
+    },
+    "allgemein.zurueck.knopf": {
+      "de": "Zurück",
+      "en": "Back",
+      "bildschirm": "alle",
+      "kommentar": "Esc oder Controller B. Fuehrt immer eine Ebene zurueck, nie ins Hauptmenue."
+    },
+    "auktion.aussteigen.knopf": {
+      "de": "Aussteigen",
+      "en": "Drop out",
+      "bildschirm": "auktion"
+    },
+    "auktion.blindgebot.beschriftung": {
+      "de": "Verdecktes Gebot",
+      "en": "Sealed bid",
+      "bildschirm": "auktion"
+    },
+    "auktion.gebot_abgeben.knopf": {
+      "de": "Gebot abgeben",
+      "en": "Place bid",
+      "bildschirm": "auktion"
+    },
+    "auktion.hoechstgebot.beschriftung": {
+      "de": "Höchstgebot",
+      "en": "Highest bid",
+      "bildschirm": "auktion"
+    },
+    "auktion.kommission.zeile": {
+      "de": "Kommission {fest} plus {anteil} vom Zuschlag",
+      "en": "Commission {fest} plus {anteil} of the hammer price",
+      "bildschirm": "auktion",
+      "kommentar": "R2 §11: 250 Euro plus 1 Prozent (Platzhalter)."
+    },
+    "auktion.limit_erreicht.hinweis": {
+      "de": "Dein Limit von {betrag} ist erreicht. {bieter} bietet weiter.",
+      "en": "Your limit of {betrag} has been reached. {bieter} keeps bidding.",
+      "bildschirm": "auktion"
+    },
+    "auktion.limit_setzen.frage": {
+      "de": "Bis zu welchem Betrag bietest du? Vorgeschlagen: {vorschlag}.",
+      "en": "How far will you bid? Suggested: {vorschlag}.",
+      "bildschirm": "auktion",
+      "kommentar": "Pflicht vor dem ersten Gebot, vorbelegt (K9 §10.3). Ueberschreiten erlaubt, wird gezaehlt."
+    },
+    "auktion.lose_offen.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Los noch offen",
+        "other": "{anzahl} Lose noch offen"
+      },
+      "en": {
+        "one": "{anzahl} lot still open",
+        "other": "{anzahl} lots still open"
+      },
+      "bildschirm": "auktion"
+    },
+    "auktion.mein_limit.beschriftung": {
+      "de": "Mein Limit",
+      "en": "My limit",
+      "bildschirm": "auktion"
+    },
+    "auktion.uebersicht.titel": {
+      "de": "Händlerauktion",
+      "en": "Dealer auction",
+      "bildschirm": "auktion"
+    },
+    "auktion.verloren.meldung": {
+      "de": "{bieter} hat {fahrzeug} für {betrag} bekommen. Der Preis steht jetzt in deiner Zuschlagsliste.",
+      "en": "{bieter} got {fahrzeug} for {betrag}. The price is now in your list of hammer prices.",
+      "bildschirm": "auktion",
+      "kommentar": "Jeder verlorene Zuschlag ist ein Marktdatum (K9 §10.3)."
+    },
+    "auktion.zuschlag.meldung": {
+      "de": "Zuschlag für dich: {fahrzeug} für {betrag}.",
+      "en": "Sold to you: {fahrzeug} for {betrag}.",
+      "bildschirm": "auktion"
+    },
+    "ausbau.bauen.knopf": {
+      "de": "Bauen lassen",
+      "en": "Have it built",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.flaeche.zeile": {
+      "de": "Freie Fläche {frei} von {gesamt} Quadratmetern",
+      "en": "Free area {frei} of {gesamt} square metres",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.kosten.zeile": {
+      "de": "Einmalig {betrag}, danach {betrag_monat} im Monat",
+      "en": "One-off {betrag}, then {betrag_monat} per month",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.ruf.zeile": {
+      "de": "Ruf des Autohauses: Stufe {stufe} von {gesamt}, {rang}",
+      "en": "Dealership reputation: level {stufe} of {gesamt}, {rang}",
+      "bildschirm": "ausbau",
+      "kommentar": "{rang} ist ein Rangname aus kanon.haendlerraenge."
+    },
+    "ausbau.stellplaetze_neu.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} neuer Stellplatz",
+        "other": "{anzahl} neue Stellplätze"
+      },
+      "en": {
+        "one": "{anzahl} new parking space",
+        "other": "{anzahl} new parking spaces"
+      },
+      "bildschirm": "ausbau"
+    },
+    "ausbau.stufe.beschriftung": {
+      "de": "Ausbaustufe",
+      "en": "Expansion step",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.traegt_sich.zeile": {
+      "de": "Trägt sich ab {anzahl} zusätzlichen Verkäufen im Monat.",
+      "en": "Pays for itself from {anzahl} extra sales a month.",
+      "bildschirm": "ausbau",
+      "kommentar": "Deckungsrechnung K10 §9."
+    },
+    "ausbau.uebersicht.titel": {
+      "de": "Autohaus ausbauen",
+      "en": "Expand the dealership",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.vorher_nachher.knopf": {
+      "de": "Vorher und nachher ansehen",
+      "en": "View before and after",
+      "bildschirm": "ausbau"
+    },
+    "besichtigung.aufloesung.zeile": {
+      "de": "Gefunden: {gefunden} von {sichtbar} sichtbaren Hinweisen.",
+      "en": "Found: {gefunden} of {sichtbar} visible clues.",
+      "bildschirm": "besichtigung",
+      "kommentar": "Aufloesung nach der Besichtigung (K9 §14 Punkt 3)."
+    },
+    "besichtigung.baugruppe_befund.zeile": {
+      "de": "Geprüft, mit Befund",
+      "en": "Checked, finding",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.baugruppe_offen.zeile": {
+      "de": "Nicht geprüft",
+      "en": "Not checked",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.baugruppe_ohne_befund.zeile": {
+      "de": "Geprüft, ohne Befund",
+      "en": "Checked, nothing found",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.befund_ohne_fahren.knopf": {
+      "de": "Befund ohne Fahren übernehmen",
+      "en": "Take the result without driving",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.gehen.knopf": {
+      "de": "Höflich gehen",
+      "en": "Leave politely",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.hinweise_gefunden.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Hinweis gefunden",
+        "other": "{anzahl} Hinweise gefunden"
+      },
+      "en": {
+        "one": "{anzahl} clue found",
+        "other": "{anzahl} clues found"
+      },
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.naechste_stufe.zeile": {
+      "de": "Nächste Stufe {pruefstufe}: {kosten}, lohnt ab {schwelle}. Dieses Fahrzeug: {wert}.",
+      "en": "Next level {pruefstufe}: {kosten}, worth it from {schwelle}. This vehicle: {wert}.",
+      "bildschirm": "besichtigung",
+      "kommentar": "Der eine Satz aus K9 §9.3, immer an derselben Stelle."
+    },
+    "besichtigung.probefahrt.knopf": {
+      "de": "Probefahrt",
+      "en": "Test drive",
+      "bildschirm": "besichtigung",
+      "kommentar": "F3 Standard: Probefahrt-Strecke, ueberspringbar, Befund auch ohne Fahren abrufbar."
+    },
+    "besichtigung.pruefschritt.zeile": {
+      "de": "{pruefschritt}: {kosten}, {minuten} Minuten",
+      "en": "{pruefschritt}: {kosten}, {minuten} minutes",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.routine.knopf": {
+      "de": "Prüfroutine anwenden",
+      "en": "Run inspection routine",
+      "bildschirm": "besichtigung",
+      "kommentar": "Ein Schritt statt vieler Klicks (K9 §13)."
+    },
+    "besichtigung.schaetzung.frage": {
+      "de": "Was ist das Fahrzeug deiner Meinung nach wert?",
+      "en": "What do you think the vehicle is worth?",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.uebersicht.titel": {
+      "de": "Besichtigung",
+      "en": "Viewing",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.verhandeln.knopf": {
+      "de": "Mit dem Verkäufer sprechen",
+      "en": "Talk to the seller",
+      "bildschirm": "besichtigung"
+    },
+    "boerse.ablehnen.knopf": {
+      "de": "Nicht interessant",
+      "en": "Not interested",
+      "bildschirm": "boerse"
+    },
+    "boerse.angebote_heute.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Angebot heute",
+        "other": "{anzahl} Angebote heute"
+      },
+      "en": {
+        "one": "{anzahl} offer today",
+        "other": "{anzahl} offers today"
+      },
+      "bildschirm": "boerse",
+      "kommentar": "Fuenf bis acht, nie vierzig (R10 §H.2)."
+    },
+    "boerse.besichtigen.knopf": {
+      "de": "Termin zur Besichtigung",
+      "en": "Arrange a viewing",
+      "bildschirm": "boerse"
+    },
+    "boerse.entfernung.zeile": {
+      "de": "Hin und zurück etwa {minuten} Minuten Spielzeit",
+      "en": "About {minuten} minutes of game time there and back",
+      "bildschirm": "boerse"
+    },
+    "boerse.floskel.hinweis": {
+      "de": "Diese Formulierung hat in Anzeigen oft eine zweite Bedeutung. Erklärung öffnen?",
+      "en": "This wording often has a second meaning in ads. Open the explanation?",
+      "bildschirm": "boerse",
+      "kommentar": "K9 §3: zwanzig Floskeln."
+    },
+    "boerse.leer.hinweis": {
+      "de": "Heute keine passenden Angebote. Morgen kommen neue, die Vorschau steht im Abendabschluss.",
+      "en": "No matching offers today. New ones arrive tomorrow; the preview is in the evening summary.",
+      "bildschirm": "boerse"
+    },
+    "boerse.max_einkaufspreis.beschriftung": {
+      "de": "Höchster sinnvoller Einkaufspreis",
+      "en": "Highest sensible purchase price",
+      "bildschirm": "boerse",
+      "kommentar": "K1 max_einkaufspreis, Top-down-Rechnung."
+    },
+    "boerse.merken.knopf": {
+      "de": "Merken",
+      "en": "Keep in mind",
+      "bildschirm": "boerse"
+    },
+    "boerse.quelle.beschriftung": {
+      "de": "Quelle",
+      "en": "Source",
+      "bildschirm": "boerse"
+    },
+    "boerse.risiko.beschriftung": {
+      "de": "Sichtbares Risiko",
+      "en": "Visible risk",
+      "bildschirm": "boerse",
+      "kommentar": "Der Wert ist ein ganzer Satz aus der Risikoliste, kein Satzteil."
+    },
+    "boerse.risiko_fern.zeile": {
+      "de": "Das Fahrzeug steht angeblich nicht am Anzeigenort.",
+      "en": "The vehicle is said not to be where the ad is.",
+      "bildschirm": "boerse"
+    },
+    "boerse.risiko_hu.zeile": {
+      "de": "Die Hauptuntersuchung ist in {monate} Monaten fällig.",
+      "en": "The roadworthiness test is due in {monate} months.",
+      "bildschirm": "boerse"
+    },
+    "boerse.risiko_preis.zeile": {
+      "de": "Der Preis liegt weit unter vergleichbaren Angeboten.",
+      "en": "The price is far below comparable offers.",
+      "bildschirm": "boerse"
+    },
+    "boerse.tagesbudget.beschriftung": {
+      "de": "Tagesbudget",
+      "en": "Daily budget",
+      "bildschirm": "boerse"
+    },
+    "boerse.uebersicht.titel": {
+      "de": "Einkaufsbörse",
+      "en": "Purchase board",
+      "bildschirm": "boerse"
+    },
+    "einstellung.an.option": {
+      "de": "An",
+      "en": "On",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.aus.option": {
+      "de": "Aus",
+      "en": "Off",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.bewegung_reduzieren.beschriftung": {
+      "de": "Bewegung reduzieren",
+      "en": "Reduce motion",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.bewegungsunschaerfe.beschriftung": {
+      "de": "Bewegungsunschärfe",
+      "en": "Motion blur",
+      "bildschirm": "einstellung",
+      "kommentar": "Standard aus."
+    },
+    "einstellung.farbmodus.beschriftung": {
+      "de": "Farbmodus",
+      "en": "Colour mode",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.grauzone.beschriftung": {
+      "de": "Grauzone im Handel",
+      "en": "Grey area in trading",
+      "bildschirm": "einstellung",
+      "kommentar": "F6 Standard: an, mit Schalter aus."
+    },
+    "einstellung.halten_umschalten.beschriftung": {
+      "de": "Halten statt gedrückt halten",
+      "en": "Toggle instead of hold",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.hilfen.beschriftung": {
+      "de": "Hilfen",
+      "en": "Assists",
+      "bildschirm": "einstellung",
+      "kommentar": "Jede Hilfe einzeln abschaltbar (F10 Standard)."
+    },
+    "einstellung.marktzeit.beschriftung": {
+      "de": "Tempo der Marktuhr",
+      "en": "Market clock speed",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.meldungen.beschriftung": {
+      "de": "Erfolgsmeldungen",
+      "en": "Achievement notices",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.meldungen_alle.option": {
+      "de": "Alle",
+      "en": "All",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.meldungen_freischaltung.option": {
+      "de": "Nur Freischaltungen",
+      "en": "Unlocks only",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.sprache.beschriftung": {
+      "de": "Sprache",
+      "en": "Language",
+      "bildschirm": "einstellung",
+      "kommentar": "Wechsel jederzeit, ohne Neustart."
+    },
+    "einstellung.tageslaenge.beschriftung": {
+      "de": "Länge eines Spieltags",
+      "en": "Length of a game day",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.tageslaenge.zeile": {
+      "zaehlt": "minuten",
+      "de": {
+        "one": "{minuten} Minute je Spieltag",
+        "other": "{minuten} Minuten je Spieltag"
+      },
+      "en": {
+        "one": "{minuten} minute per game day",
+        "other": "{minuten} minutes per game day"
+      },
+      "bildschirm": "einstellung",
+      "kommentar": "Kanon §6: 3 bis 30, Standard 10."
+    },
+    "einstellung.tastenbelegung.beschriftung": {
+      "de": "Tastenbelegung",
+      "en": "Key bindings",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.telemetrie.frage": {
+      "de": "Darf das Spiel anonyme Messwerte an die Entwickler senden? Ohne Zustimmung bleibt alles auf deinem Rechner.",
+      "en": "May the game send anonymous measurements to the developers? Without consent everything stays on your computer.",
+      "bildschirm": "einstellung",
+      "kommentar": "F17 Standard: aus, getrennt abgefragt, erst wenn gebraucht."
+    },
+    "einstellung.textgroesse.beschriftung": {
+      "de": "Textgröße",
+      "en": "Text size",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.uebersicht.titel": {
+      "de": "Einstellungen",
+      "en": "Settings",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.zahlenformat.beschriftung": {
+      "de": "Zahlen- und Datumsformat",
+      "en": "Number and date format",
+      "bildschirm": "einstellung",
+      "kommentar": "Getrennt von der Sprache waehlbar."
+    },
+    "einstellung.zeitdruck_aus.option": {
+      "de": "Ohne Zeitdruck",
+      "en": "No time pressure",
+      "bildschirm": "einstellung"
+    },
+    "einstieg.erster_mangel.hinweis": {
+      "de": "Sieh dir die Reifen genau an. Dort stimmt etwas nicht.",
+      "en": "Take a close look at the tyres. Something is not right there.",
+      "bildschirm": "einstieg",
+      "kommentar": "Minute 2. Nur beim allerersten Fahrzeug, danach nie wieder."
+    },
+    "einstieg.erstes_angebot.hinweis": {
+      "de": "Drei Angebote liegen heute vor. Wähle eines zum Ansehen.",
+      "en": "Three offers are on the table today. Pick one to look at.",
+      "bildschirm": "einstieg",
+      "kommentar": "Minute 1. Eine Entscheidung, kein Textfenster."
+    },
+    "einstieg.greta_notiz.zeile": {
+      "de": "Greta hat dir einen Zettel an die Tür geklebt: Der Hof gehört jetzt dir. Fang klein an.",
+      "en": "Greta has taped a note to the door: the yard is yours now. Start small.",
+      "bildschirm": "einstieg",
+      "kommentar": "Minute 0. Eigenname Greta bleibt unveraendert."
+    },
+    "einstieg.inzahlungnahme_neu.hinweis": {
+      "de": "Neu: Der Kunde will seinen alten Wagen in Zahlung geben. Du entscheidest, ob und zu welchem Preis.",
+      "en": "New: the customer wants to trade in their old car. You decide whether and at what price.",
+      "bildschirm": "einstieg",
+      "kommentar": "Minute 11: neue Entscheidungsart vor dem Kipppunkt nach Minute 12 (R10 §O.2)."
+    },
+    "einstieg.ueberspringen.frage": {
+      "de": "Den geführten Einstieg überspringen? Du kannst jeden Hinweis später in der Hilfe nachlesen.",
+      "en": "Skip the guided start? You can read every hint later in the help.",
+      "bildschirm": "einstieg"
+    },
+    "einstieg.zwei_ebenen.hinweis": {
+      "de": "Oben siehst du die Handelsspanne, darunter, was nach allen Kosten bleibt. Beides zählt.",
+      "en": "The trade margin is at the top, below it what is left after all costs. Both matter.",
+      "bildschirm": "einstieg",
+      "kommentar": "Minute 7. Der einzige erklaerende Satz zu V8 im Einstieg."
+    },
+    "erfolg.ausblenden.knopf": {
+      "de": "Diesen Erfolg ausblenden",
+      "en": "Hide this achievement",
+      "bildschirm": "erfolg"
+    },
+    "erfolg.bedingung.beschriftung": {
+      "de": "Bedingung",
+      "en": "Condition",
+      "bildschirm": "erfolg"
+    },
+    "erfolg.geschafft.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} von {gesamt} geschafft",
+        "other": "{anzahl} von {gesamt} geschafft"
+      },
+      "en": {
+        "one": "{anzahl} of {gesamt} done",
+        "other": "{anzahl} of {gesamt} done"
+      },
+      "bildschirm": "erfolg",
+      "kommentar": "Unter 50 Prozent Fortschritt (R10 Regel 8)."
+    },
+    "erfolg.gruppe_stand.zeile": {
+      "de": "{anzahl} von {gesamt} in dieser Gruppe",
+      "en": "{anzahl} of {gesamt} in this group",
+      "bildschirm": "erfolg",
+      "kommentar": "Nur je Gruppe, nie eine Gesamtprozentzahl (K3 L13)."
+    },
+    "erfolg.neu.meldung": {
+      "de": "Erfolg erreicht: {erfolg}",
+      "en": "Achievement unlocked: {erfolg}",
+      "bildschirm": "erfolg",
+      "kommentar": "Einblendung ohne Unterbrechung, waehrend eines Gespraechs zurueckgehalten."
+    },
+    "erfolg.noch_uebrig.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "Noch {anzahl} bis {ziel}",
+        "other": "Noch {anzahl} bis {ziel}"
+      },
+      "en": {
+        "one": "{anzahl} more to {ziel}",
+        "other": "{anzahl} more to {ziel}"
+      },
+      "bildschirm": "erfolg",
+      "kommentar": "Ab 50 Prozent Fortschritt. {ziel} ist ein Erfolgsname."
+    },
+    "erfolg.sammlung.titel": {
+      "de": "Erfolge und Sammlung",
+      "en": "Achievements and collection",
+      "bildschirm": "erfolg"
+    },
+    "erfolg.verborgen.hinweis": {
+      "de": "Dieser Erfolg zeigt sich, sobald du ihm nahe kommst.",
+      "en": "This achievement reveals itself once you get close.",
+      "bildschirm": "erfolg"
+    },
+    "erfolg.weltquote.zeile": {
+      "de": "Diesen Erfolg haben {anteil} aller Spieler.",
+      "en": "{anteil} of all players have this achievement.",
+      "bildschirm": "erfolg",
+      "kommentar": "Steam-Quote, Kompetenzrueckmeldung (K3 §10.2)."
+    },
+    "fahrzeug.abweichung.zeile": {
+      "de": "Du hast {schaetzung} geschätzt, der Marktwert liegt bei {marktwert}.",
+      "en": "You estimated {schaetzung}, market value is {marktwert}.",
+      "bildschirm": "fahrzeug",
+      "kommentar": "Sofortige Abweichungsanzeige (K9 §11, R9 M10)."
+    },
+    "fahrzeug.akte.titel": {
+      "de": "Fahrzeugakte",
+      "en": "Vehicle file",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.aufbereitung.beschriftung": {
+      "de": "Aufbereitung",
+      "en": "Reconditioning",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.auszeichnen.knopf": {
+      "de": "Auszeichnen und auf den Hof stellen",
+      "en": "Price it and put it on the lot",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.bleibt_uebrig.beschriftung": {
+      "de": "Bleibt übrig",
+      "en": "Left over",
+      "bildschirm": "fahrzeug",
+      "kommentar": "Ebene 2 je Fahrzeug nach V8: nach Steuer, Standkosten und Ruecklage."
+    },
+    "fahrzeug.differenzbesteuerung.zeile": {
+      "de": "Differenzbesteuerung auf die Marge",
+      "en": "Margin scheme VAT",
+      "bildschirm": "fahrzeug",
+      "kommentar": "Eine Zeile, 19/119 der Marge (R2 §4). Reparaturen mindern die Bemessungsgrundlage nicht."
+    },
+    "fahrzeug.eigene_schaetzung.beschriftung": {
+      "de": "Deine Schätzung",
+      "en": "Your estimate",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.einkauf.beschriftung": {
+      "de": "Einkauf",
+      "en": "Purchase price",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.gewaehrleistung.beschriftung": {
+      "de": "Gewährleistungsrücklage",
+      "en": "Warranty reserve",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.handelsspanne.beschriftung": {
+      "de": "Handelsspanne",
+      "en": "Trade margin",
+      "bildschirm": "fahrzeug",
+      "kommentar": "Ebene 1 nach V8: Verkaufspreis minus Einkaufspreis. Die Zahl, die Freude macht."
+    },
+    "fahrzeug.handelsspanne_anteil.zeile": {
+      "de": "Handelsspanne {spanne}, das sind {anteil} vom Verkaufspreis",
+      "en": "Trade margin {spanne}, which is {anteil} of the sale price",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.historie.titel": {
+      "de": "Historie",
+      "en": "History",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.historie_eintraege.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Eintrag in der Historie",
+        "other": "{anzahl} Einträge in der Historie"
+      },
+      "en": {
+        "one": "{anzahl} entry in the history",
+        "other": "{anzahl} entries in the history"
+      },
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.historie_luecke.warnung": {
+      "de": "Zwischen Tag {tag_von} und Tag {tag_bis} fehlt ein Eintrag.",
+      "en": "An entry is missing between day {tag_von} and day {tag_bis}.",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.in_werkstatt.knopf": {
+      "de": "In die Werkstatt",
+      "en": "Send to workshop",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.kalkulation.titel": {
+      "de": "Kalkulation",
+      "en": "Costing",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.kopfzeile.zeile": {
+      "de": "{marke} {modell}, Baujahr {jahr}",
+      "en": "{marke} {modell}, built {jahr}",
+      "bildschirm": "fahrzeug",
+      "kommentar": "Markennamen bleiben in allen Sprachen gleich."
+    },
+    "fahrzeug.langsteher.hinweis": {
+      "de": "Die Standkosten haben die Spanne aufgefressen. Jeder weitere Markttag kostet {satz}.",
+      "en": "Holding costs have eaten the margin. Every further market day costs {satz}.",
+      "bildschirm": "fahrzeug",
+      "kommentar": "Ersetzt den festen Text '25 Euro' im Grundgeruest: der Satz kommt aus der Rechnung."
+    },
+    "fahrzeug.laufleistung.zeile": {
+      "de": "Laufleistung {km}",
+      "en": "Mileage {km}",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.mangel_offen.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} offener Mangel",
+        "other": "{anzahl} offene Mängel"
+      },
+      "en": {
+        "one": "{anzahl} open defect",
+        "other": "{anzahl} open defects"
+      },
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.mangel_verdacht.hinweis": {
+      "de": "Verdacht in der Baugruppe {bauteil}. Klären lässt sich das mit der Prüfstufe {pruefstufe}.",
+      "en": "Suspected fault in the {bauteil} group. Inspection level {pruefstufe} would settle it.",
+      "bildschirm": "fahrzeug",
+      "kommentar": "Platzhalter stehen als Namen in Apposition, nie mit Artikel davor (Geschlecht der Pruefstufe ist unbekannt)."
+    },
+    "fahrzeug.marktspanne.zeile": {
+      "de": "Vergleichbare Fahrzeuge stehen zwischen {von} und {bis}.",
+      "en": "Comparable vehicles are listed between {von} and {bis}.",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.preislage.beschriftung": {
+      "de": "Preislage",
+      "en": "Price position",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.reparatur.beschriftung": {
+      "de": "Reparatur",
+      "en": "Repairs",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.standkosten.zeile": {
+      "de": "Standkosten: {markttage} Markttage zu je {satz}",
+      "en": "Holding cost: {markttage} market days at {satz} each",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.standzeit.zeile": {
+      "de": "Seit Spieltag {tag} im Bestand, {markttage} Markttage, Standkosten bisher {betrag}",
+      "en": "In stock since game day {tag}, {markttage} market days, holding cost so far {betrag}",
+      "bildschirm": "fahrzeug",
+      "kommentar": "Kanon §6: beides am Fahrzeug, keine versteckte Umrechnung."
+    },
+    "fahrzeug.verkaufspreis.beschriftung": {
+      "de": "Verkaufspreis",
+      "en": "Sale price",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.zustand.beschriftung": {
+      "de": "Zustand",
+      "en": "Condition",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.zustand_stufe.zeile": {
+      "de": "Stufe {stufe}: {stufenname}",
+      "en": "Grade {stufe}: {stufenname}",
+      "bildschirm": "fahrzeug",
+      "kommentar": "{stufenname} aus kanon.zustandsstufen, nie die nackte Zahl."
+    },
+    "hauptmenue.beenden.knopf": {
+      "de": "Beenden",
+      "en": "Quit",
+      "bildschirm": "hauptmenue"
+    },
+    "hauptmenue.fortsetzen.knopf": {
+      "de": "Weiterspielen: Tag {tag}",
+      "en": "Continue: day {tag}",
+      "bildschirm": "hauptmenue"
+    },
+    "hauptmenue.neues_spiel.knopf": {
+      "de": "Neues Spiel",
+      "en": "New game",
+      "bildschirm": "hauptmenue"
+    },
+    "hauptmenue.spielstand_laden.knopf": {
+      "de": "Spielstand laden",
+      "en": "Load game",
+      "bildschirm": "hauptmenue"
+    },
+    "hilfe.betriebsergebnis.erklaerung": {
+      "de": "Das Betriebsergebnis zieht zusätzlich Löhne, Miete, Versicherung und Werbung ab. Diese Zahl entscheidet, ob der Betrieb lebt.",
+      "en": "The operating result also deducts wages, rent, insurance and advertising. This figure decides whether the business survives.",
+      "bildschirm": "hilfe"
+    },
+    "hilfe.differenzbesteuerung.erklaerung": {
+      "de": "Beim Gebrauchtwagen zahlst du Umsatzsteuer nur auf die Marge. Reparaturkosten senken diese Marge für die Steuer nicht.",
+      "en": "On used cars you pay VAT on the margin only. Repair costs do not reduce that margin for tax purposes.",
+      "bildschirm": "hilfe",
+      "kommentar": "Vereinfachung von R2 §4, kein Steuerrat."
+    },
+    "hilfe.handelsspanne.erklaerung": {
+      "de": "Die Handelsspanne ist Verkaufspreis minus Einkaufspreis. Sie ist die Zahl je Verkauf, aber noch nicht dein Gewinn.",
+      "en": "The trade margin is sale price minus purchase price. It is the figure per sale, but not yet your profit.",
+      "bildschirm": "hilfe"
+    },
+    "hilfe.markttage.erklaerung": {
+      "de": "Die Marktuhr läuft schneller als die Spieltage. Standzeit, Standkosten und Preise werden in Markttagen gerechnet.",
+      "en": "The market clock runs faster than game days. Time in stock, holding cost and prices are counted in market days.",
+      "bildschirm": "hilfe"
+    },
+    "hilfe.rohertrag.erklaerung": {
+      "de": "Der Rohertrag ist die Handelsspanne abzüglich Aufbereitung, Transport, Gewährleistung und Nebenkosten.",
+      "en": "Gross profit is the trade margin less reconditioning, transport, warranty and other costs.",
+      "bildschirm": "hilfe",
+      "kommentar": "Begriff wie im Kanon-Glossar. In der Hauptansicht nicht verwendet, um Verwechslung zu vermeiden."
+    },
+    "hilfe.standkosten.erklaerung": {
+      "de": "Jeder Markttag im Bestand kostet Geld: Wertverlust, Zins, Fläche und Standschäden. Schneller verkaufen schlägt teurer verkaufen.",
+      "en": "Every market day in stock costs money: depreciation, interest, space and lot damage. Selling faster beats selling dearer.",
+      "bildschirm": "hilfe"
+    },
+    "hilfe.uebersicht.titel": {
+      "de": "Hilfe",
+      "en": "Help",
+      "bildschirm": "hilfe"
+    },
+    "hof.ampel_gelb.beschriftung": {
+      "de": "Beobachten",
+      "en": "Watch",
+      "bildschirm": "hof"
+    },
+    "hof.ampel_gruen.beschriftung": {
+      "de": "Frisch",
+      "en": "Fresh",
+      "bildschirm": "hof",
+      "kommentar": "Ampel nie nur als Farbe: Wort plus Form (Kreis, Dreieck, Raute, Quadrat)."
+    },
+    "hof.ampel_orange.beschriftung": {
+      "de": "Über der mittleren Standzeit",
+      "en": "Above average time in stock",
+      "bildschirm": "hof"
+    },
+    "hof.ampel_rot.beschriftung": {
+      "de": "Risikobestand",
+      "en": "At-risk stock",
+      "bildschirm": "hof"
+    },
+    "hof.bestand.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Fahrzeug im Bestand",
+        "other": "{anzahl} Fahrzeuge im Bestand"
+      },
+      "en": {
+        "one": "{anzahl} vehicle in stock",
+        "other": "{anzahl} vehicles in stock"
+      },
+      "bildschirm": "hof"
+    },
+    "hof.filter_segment.beschriftung": {
+      "de": "Segment",
+      "en": "Segment",
+      "bildschirm": "hof",
+      "gleich_ok": true
+    },
+    "hof.freie_stellplaetze.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "Noch {anzahl} freier Stellplatz",
+        "other": "Noch {anzahl} freie Stellplätze"
+      },
+      "en": {
+        "one": "{anzahl} free space left",
+        "other": "{anzahl} free spaces left"
+      },
+      "bildschirm": "hof"
+    },
+    "hof.kasse.beschriftung": {
+      "de": "Kasse",
+      "en": "Cash",
+      "bildschirm": "hof",
+      "kommentar": "Wert kommt ueber formate.waehrungsformat, nicht ueber den Text."
+    },
+    "hof.kein_bestand.meldung": {
+      "de": "Das ist kein Fahrzeug aus deinem Bestand.",
+      "en": "That vehicle is not part of your stock.",
+      "bildschirm": "hof"
+    },
+    "hof.leer.hinweis": {
+      "de": "Der Hof ist leer. Kaufe dein erstes Fahrzeug in der Einkaufsbörse.",
+      "en": "The lot is empty. Buy your first vehicle on the purchase board.",
+      "bildschirm": "hof"
+    },
+    "hof.preis_gesenkt.meldung": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "Preis für {anzahl} Fahrzeug gesenkt",
+        "other": "Preis für {anzahl} Fahrzeuge gesenkt"
+      },
+      "en": {
+        "one": "Price lowered for {anzahl} vehicle",
+        "other": "Price lowered for {anzahl} vehicles"
+      },
+      "bildschirm": "hof"
+    },
+    "hof.preis_senken.knopf": {
+      "de": "Preis senken",
+      "en": "Lower price",
+      "bildschirm": "hof"
+    },
+    "hof.schnellverkauf.hinweis": {
+      "de": "Der Großhandel zahlt {betrag}. Das sind {abschlag} unter dem Marktwert, dafür ohne Gewährleistung.",
+      "en": "Wholesale pays {betrag}. That is {abschlag} below market value, but with no warranty.",
+      "bildschirm": "hof"
+    },
+    "hof.schnellverkauf.knopf": {
+      "de": "An den Großhandel abgeben",
+      "en": "Sell to wholesale",
+      "bildschirm": "hof",
+      "kommentar": "Garantierter Ausgang nach unten (K1 grosshandel). Abschlag steht vorher im Knopfhinweis."
+    },
+    "hof.sortierung.beschriftung": {
+      "de": "Sortieren",
+      "en": "Sort",
+      "bildschirm": "hof"
+    },
+    "hof.sortierung_preis.option": {
+      "de": "Nach Preis",
+      "en": "By price",
+      "bildschirm": "hof"
+    },
+    "hof.sortierung_rest.option": {
+      "de": "Nach dem, was übrig bleibt",
+      "en": "By what is left over",
+      "bildschirm": "hof"
+    },
+    "hof.sortierung_spanne.option": {
+      "de": "Nach Handelsspanne",
+      "en": "By trade margin",
+      "bildschirm": "hof"
+    },
+    "hof.sortierung_standzeit.option": {
+      "de": "Nach Standzeit",
+      "en": "By time in stock",
+      "bildschirm": "hof"
+    },
+    "hof.standzeit.warnung": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Fahrzeug steht länger als {tage} Markttage",
+        "other": "{anzahl} Fahrzeuge stehen länger als {tage} Markttage"
+      },
+      "en": {
+        "one": "{anzahl} vehicle has been in stock for more than {tage} market days",
+        "other": "{anzahl} vehicles have been in stock for more than {tage} market days"
+      },
+      "bildschirm": "hof"
+    },
+    "hof.uebersicht.titel": {
+      "de": "Hof und Bestand",
+      "en": "Lot and stock",
+      "bildschirm": "hof"
+    },
+    "kopf.gebunden.beschriftung": {
+      "de": "Gebundenes Kapital",
+      "en": "Capital tied up",
+      "bildschirm": "alle",
+      "kommentar": "Einkauf plus Reparatur plus Aufbereitung aller Fahrzeuge im Bestand."
+    },
+    "kopf.kasse.beschriftung": {
+      "de": "Kasse",
+      "en": "Cash",
+      "bildschirm": "alle",
+      "kommentar": "Wert ueber formate.waehrungsformat."
+    },
+    "kopf.langsteher.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Langsteher",
+        "other": "{anzahl} Langsteher"
+      },
+      "en": {
+        "one": "{anzahl} slow mover",
+        "other": "{anzahl} slow movers"
+      },
+      "bildschirm": "alle",
+      "kommentar": "Fahrzeuge ab der Warnschwelle der Standzeit."
+    },
+    "kopf.naechste_phase.knopf": {
+      "de": "Phase beenden",
+      "en": "End phase",
+      "bildschirm": "alle",
+      "kommentar": "Phasenwechsel nur auf Bestaetigung (Kanon §6)."
+    },
+    "kopf.naechstes_ziel.beschriftung": {
+      "de": "Nächstes Ziel",
+      "en": "Next goal",
+      "bildschirm": "alle"
+    },
+    "kopf.phase_abend.beschriftung": {
+      "de": "Abend",
+      "en": "Evening",
+      "bildschirm": "alle"
+    },
+    "kopf.phase_morgen.beschriftung": {
+      "de": "Morgen",
+      "en": "Morning",
+      "bildschirm": "alle"
+    },
+    "kopf.phase_tag.beschriftung": {
+      "de": "Tag",
+      "en": "Day",
+      "bildschirm": "alle"
+    },
+    "kopf.standkosten_heute.beschriftung": {
+      "de": "Standkosten heute",
+      "en": "Holding cost today",
+      "bildschirm": "alle",
+      "kommentar": "Die wichtigste Zahl des Spiels steht dauerhaft oben (V8 Regel 1)."
+    },
+    "kopf.tag.zeile": {
+      "de": "Tag {tag}, {wochentag}",
+      "en": "Day {tag}, {wochentag}",
+      "bildschirm": "alle",
+      "kommentar": "{wochentag} kommt aus einer eigenen Namensliste."
+    },
+    "mitarbeiter.delegation.beschriftung": {
+      "de": "Darf selbst entscheiden",
+      "en": "May decide alone",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.delegation_grenze.zeile": {
+      "de": "Bis {betrag} je Vorgang",
+      "en": "Up to {betrag} per transaction",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.einstellen.knopf": {
+      "de": "Zum Gespräch einladen",
+      "en": "Invite to interview",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.krank.meldung": {
+      "de": "{person} hat sich heute krankgemeldet.",
+      "en": "{person} called in sick today.",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.lebenslauf.zeile": {
+      "de": "{anzahl_gesamt} Fahrzeuge bewertet, davon {anzahl_fehler} Fehlkäufe",
+      "en": "{anzahl_gesamt} vehicles appraised, {anzahl_fehler} of them bad buys",
+      "bildschirm": "mitarbeiter",
+      "kommentar": "Lebenslauf statt Stufenzahl (K10 §5.3, R9 M08)."
+    },
+    "mitarbeiter.rolle.beschriftung": {
+      "de": "Rolle",
+      "en": "Role",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.stimmung.beschriftung": {
+      "de": "Zufriedenheit",
+      "en": "Satisfaction",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.uebersicht.titel": {
+      "de": "Mitarbeiter",
+      "en": "Staff",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.vollkosten.zeile": {
+      "de": "Vollkosten {betrag} im Monat",
+      "en": "Full cost {betrag} per month",
+      "bildschirm": "mitarbeiter",
+      "kommentar": "Gehalt plus Nebenkosten (K10 §5.1)."
+    },
+    "morgen.brief.titel": {
+      "de": "Guten Morgen",
+      "en": "Good morning",
+      "bildschirm": "morgen"
+    },
+    "morgen.heute_fertig.zeile": {
+      "de": "Heute fertig: {fahrzeug}",
+      "en": "Ready today: {fahrzeug}",
+      "bildschirm": "morgen"
+    },
+    "morgen.marktbericht.beschriftung": {
+      "de": "Marktbericht",
+      "en": "Market report",
+      "bildschirm": "morgen"
+    },
+    "morgen.post.beschriftung": {
+      "de": "Post",
+      "en": "Mail",
+      "bildschirm": "morgen"
+    },
+    "morgen.tag_beginnen.knopf": {
+      "de": "Tag beginnen",
+      "en": "Start the day",
+      "bildschirm": "morgen"
+    },
+    "privat.abend.frage": {
+      "de": "Wie verbringst du den Abend?",
+      "en": "How will you spend the evening?",
+      "bildschirm": "privat",
+      "kommentar": "Genau eine Entscheidung je Abend (F12 Standard)."
+    },
+    "privat.arbeiten.knopf": {
+      "de": "Arbeiten",
+      "en": "Work",
+      "bildschirm": "privat"
+    },
+    "privat.ausruhen.knopf": {
+      "de": "Ausruhen",
+      "en": "Rest",
+      "bildschirm": "privat"
+    },
+    "privat.beziehung.zeile": {
+      "de": "{person}: Stufe {stufe} von {gesamt}",
+      "en": "{person}: level {stufe} of {gesamt}",
+      "bildschirm": "privat"
+    },
+    "privat.erholung.beschriftung": {
+      "de": "Erholung",
+      "en": "Recovery",
+      "bildschirm": "privat",
+      "kommentar": "Wert ist ein Zustandsname aus kanon.erholungszustaende, kein Balken."
+    },
+    "privat.modus_leicht.option": {
+      "de": "Leicht",
+      "en": "Light",
+      "bildschirm": "einstellung"
+    },
+    "privat.modus_voll.option": {
+      "de": "Voll",
+      "en": "Full",
+      "bildschirm": "einstellung"
+    },
+    "privat.treffen.knopf": {
+      "de": "{person} treffen",
+      "en": "Meet {person}",
+      "bildschirm": "privat"
+    },
+    "privat.uebersicht.titel": {
+      "de": "Privatleben",
+      "en": "Private life",
+      "bildschirm": "privat"
+    },
+    "privat.wirkung.hinweis": {
+      "de": "Wirkt nur auf deinen Verhandlungsspielraum und dein Fehlerrisiko, nie auf Geld.",
+      "en": "Affects only your negotiating room and your risk of mistakes, never money.",
+      "bildschirm": "privat",
+      "kommentar": "Kanon §12 privatleben_wirkung."
+    },
+    "quest.anlass.beschriftung": {
+      "de": "Wie es dazu kam",
+      "en": "How it started",
+      "bildschirm": "quest"
+    },
+    "quest.auftragsbuch.titel": {
+      "de": "Auftragsbuch",
+      "en": "Job book",
+      "bildschirm": "quest",
+      "kommentar": "Quest-Log. Jeder Eintrag in einem Satz zusammenfassbar (R10 §R 38:00)."
+    },
+    "quest.hauptgeschichte.beschriftung": {
+      "de": "Hauptgeschichte",
+      "en": "Main story",
+      "bildschirm": "quest"
+    },
+    "quest.kapitel.zeile": {
+      "de": "Kapitel {kapitel} von {gesamt}",
+      "en": "Chapter {kapitel} of {gesamt}",
+      "bildschirm": "quest"
+    },
+    "quest.naechster_schritt.beschriftung": {
+      "de": "Nächster Schritt",
+      "en": "Next step",
+      "bildschirm": "quest"
+    },
+    "quest.nebenauftraege.beschriftung": {
+      "de": "Nebenaufträge",
+      "en": "Side jobs",
+      "bildschirm": "quest"
+    },
+    "quest.ohne_frist.hinweis": {
+      "de": "Dieser Auftrag läuft nicht ab.",
+      "en": "This job does not expire.",
+      "bildschirm": "quest",
+      "kommentar": "Keine ablaufenden Pflichten (R10 Regel 28)."
+    },
+    "quest.verfolgen.knopf": {
+      "de": "Im Zielstapel zeigen",
+      "en": "Show in goal stack",
+      "bildschirm": "quest"
+    },
+    "sammlung.album.titel": {
+      "de": "Album",
+      "en": "Album",
+      "bildschirm": "erfolg",
+      "gleich_ok": true
+    },
+    "sammlung.album_luecke.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Fahrzeug fehlt noch bei {achse}",
+        "other": "{anzahl} Fahrzeuge fehlen noch bei {achse}"
+      },
+      "en": {
+        "one": "{anzahl} vehicle still missing in {achse}",
+        "other": "{anzahl} vehicles still missing in {achse}"
+      },
+      "bildschirm": "erfolg"
+    },
+    "sammlung.fundhinweis.zeile": {
+      "de": "Ein Hinweis auf {fahrzeug} steht in deiner Fundliste.",
+      "en": "A lead on {fahrzeug} is on your finds list.",
+      "bildschirm": "erfolg",
+      "kommentar": "Hinweise statt Wuerfel (K3 §5.5)."
+    },
+    "statistik.geschichte.spalte": {
+      "de": "Geschichte",
+      "en": "Story",
+      "bildschirm": "statistik"
+    },
+    "statistik.herkunft.hinweis": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "Diese Zahl stammt aus {anzahl} Ereignis.",
+        "other": "Diese Zahl stammt aus {anzahl} Ereignissen."
+      },
+      "en": {
+        "one": "This figure comes from {anzahl} event.",
+        "other": "This figure comes from {anzahl} events."
+      },
+      "bildschirm": "statistik"
+    },
+    "statistik.koennen.spalte": {
+      "de": "Können",
+      "en": "Skill",
+      "bildschirm": "statistik"
+    },
+    "statistik.mittlere_standtage.beschriftung": {
+      "de": "Mittlere Standzeit",
+      "en": "Average time in stock",
+      "bildschirm": "statistik"
+    },
+    "statistik.offenlegungsquote.beschriftung": {
+      "de": "Offenlegungsquote",
+      "en": "Disclosure rate",
+      "bildschirm": "statistik"
+    },
+    "statistik.sammlung.spalte": {
+      "de": "Sammlung",
+      "en": "Collection",
+      "bildschirm": "statistik"
+    },
+    "statistik.schaetzgenauigkeit.beschriftung": {
+      "de": "Treffergenauigkeit beim Schätzen",
+      "en": "Appraisal accuracy",
+      "bildschirm": "statistik"
+    },
+    "statistik.umsatzrendite.beschriftung": {
+      "de": "Umsatzrendite des Betriebs",
+      "en": "Operating margin of the business",
+      "bildschirm": "statistik",
+      "kommentar": "Ebene 2 nach V8 auf Betriebsebene, real 1,0 bis 1,4 Prozent (R1 §3.3)."
+    },
+    "statistik.werdegang.titel": {
+      "de": "Werdegang",
+      "en": "Career",
+      "bildschirm": "statistik",
+      "kommentar": "Eine Seite, vier Spalten (K3 §10.1)."
+    },
+    "statistik.zeitraum.beschriftung": {
+      "de": "Zeitraum",
+      "en": "Period",
+      "bildschirm": "statistik"
+    },
+    "statistik.ziele.spalte": {
+      "de": "Ziele",
+      "en": "Goals",
+      "bildschirm": "statistik"
+    },
+    "steuerung.bestand_umschalten.beschriftung": {
+      "de": "Bestandsliste",
+      "en": "Stock list",
+      "bildschirm": "hof"
+    },
+    "steuerung.kamera_drehen.beschriftung": {
+      "de": "Kamera drehen",
+      "en": "Rotate camera",
+      "bildschirm": "hof"
+    },
+    "steuerung.pause.beschriftung": {
+      "de": "Pause",
+      "en": "Pause",
+      "bildschirm": "alle",
+      "gleich_ok": true
+    },
+    "tagebuch.chronik.titel": {
+      "de": "Chronik des Hofs",
+      "en": "Chronicle of the yard",
+      "bildschirm": "statistik"
+    },
+    "tagebuch.eintraege.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Eintrag",
+        "other": "{anzahl} Einträge"
+      },
+      "en": {
+        "one": "{anzahl} entry",
+        "other": "{anzahl} entries"
+      },
+      "bildschirm": "statistik"
+    },
+    "tagebuch.leben.titel": {
+      "de": "Lebensgeschichte",
+      "en": "Life story",
+      "bildschirm": "statistik",
+      "kommentar": "Erzaehltes, auch Negatives. Nie ein Steam-Erfolg (K3 L9)."
+    },
+    "tagebuch.verkauf.zeile": {
+      "de": "Tag {tag}: {fahrzeug} an {kunde} verkauft.",
+      "en": "Day {tag}: sold {fahrzeug} to {kunde}.",
+      "bildschirm": "statistik"
+    },
+    "tagebuch.wiedersehen.zeile": {
+      "de": "Tag {tag}: {fahrzeug} kommt zur Inzahlungnahme zurück.",
+      "en": "Day {tag}: {fahrzeug} is back as a trade-in.",
+      "bildschirm": "statistik",
+      "kommentar": "Wiedersehen mit verkauften Autos (R10 Regel 25)."
+    },
+    "verhandlung.abschliessen.knopf": {
+      "de": "Handschlag",
+      "en": "Shake on it",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.abschluss_vorschau.zeile": {
+      "de": "Bei {preis}: Handelsspanne {spanne}, nach allen Kosten bleiben {rest}.",
+      "en": "At {preis}: trade margin {spanne}, after all costs {rest} is left.",
+      "bildschirm": "verhandlung",
+      "kommentar": "Beide Ebenen nach V8 live waehrend des Gespraechs."
+    },
+    "verhandlung.argument_gewirkt.meldung": {
+      "de": "Das Argument hat gewirkt: {beleg}.",
+      "en": "That argument worked: {beleg}.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.argument_verpufft.meldung": {
+      "de": "Das hat den Kunden nicht überzeugt: {beleg}.",
+      "en": "That did not convince the customer: {beleg}.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.beleg_vorlegen.knopf": {
+      "de": "Beleg vorlegen",
+      "en": "Present evidence",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.belege.titel": {
+      "de": "Fahrzeugordner",
+      "en": "Vehicle folder",
+      "bildschirm": "verhandlung",
+      "kommentar": "Die 'Hand' des Spielers sind die Belege am Fahrzeug, kein Kartenstapel (R12 §1.1)."
+    },
+    "verhandlung.budget.beschriftung": {
+      "de": "Geschätztes Budget",
+      "en": "Estimated budget",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.budget_spanne.zeile": {
+      "de": "Zwischen {von} und {bis}",
+      "en": "Between {von} and {bis}",
+      "bildschirm": "verhandlung",
+      "kommentar": "Ohne Bedarfsfragen bleibt die Zahlungsbereitschaft eine Spanne (verhandlung.json, Schritt bedarf_erkennen)."
+    },
+    "verhandlung.einwaende_offen.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Einwand noch offen",
+        "other": "{anzahl} Einwände noch offen"
+      },
+      "en": {
+        "one": "{anzahl} objection still open",
+        "other": "{anzahl} objections still open"
+      },
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.einwand.beschriftung": {
+      "de": "Einwand des Kunden",
+      "en": "Customer objection",
+      "bildschirm": "verhandlung",
+      "kommentar": "Der Einwand selbst ist ein ganzer Satz aus verhandlung.json einwaende."
+    },
+    "verhandlung.finanzierung.knopf": {
+      "de": "Finanzierung anbieten",
+      "en": "Offer financing",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.geduld.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "Noch {anzahl} Geduldspunkt",
+        "other": "Noch {anzahl} Geduldspunkte"
+      },
+      "en": {
+        "one": "{anzahl} point of patience left",
+        "other": "{anzahl} points of patience left"
+      },
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.gespraech.titel": {
+      "de": "Gespräch",
+      "en": "Conversation",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.inzahlungnahme.knopf": {
+      "de": "Inzahlungnahme prüfen",
+      "en": "Assess trade-in",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.kundenwunsch.beschriftung": {
+      "de": "Was der Kunde sucht",
+      "en": "What the customer wants",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.offenlegung.knopf": {
+      "de": "Mangel offenlegen",
+      "en": "Disclose defect",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.preis_halten.knopf": {
+      "de": "Preis halten und begründen",
+      "en": "Hold the price and explain",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.stimmung.beschriftung": {
+      "de": "Stimmung",
+      "en": "Mood",
+      "bildschirm": "verhandlung",
+      "kommentar": "Wert ist ein Stufenname aus verhandlung.json stimmungsstufen, als Wort, nie nur als Gesicht."
+    },
+    "verhandlung.untergrenze.beschriftung": {
+      "de": "Deine Untergrenze",
+      "en": "Your floor price",
+      "bildschirm": "verhandlung",
+      "kommentar": "Aus dem Kalkulationsblatt. Nur fuer den Spieler sichtbar."
+    },
+    "verhandlung.zugabe_kosten.zeile": {
+      "de": "Diese Zugabe kostet dich {kosten}.",
+      "en": "This extra costs you {kosten}.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zugestaendnis.knopf": {
+      "de": "Zugabe statt Rabatt anbieten",
+      "en": "Offer an extra instead of a discount",
+      "bildschirm": "verhandlung"
+    },
+    "werkstatt.aufbereitung.hinweis": {
+      "de": "Aufbereitung für {kosten} hebt den erwarteten Preis um {gewinn}.",
+      "en": "Reconditioning for {kosten} raises the expected price by {gewinn}.",
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.auftraege.titel": {
+      "de": "Werkstatt und Auftragsplanung",
+      "en": "Workshop and job planning",
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.auftraege_offen.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Auftrag in Arbeit",
+        "other": "{anzahl} Aufträge in Arbeit"
+      },
+      "en": {
+        "one": "{anzahl} job in progress",
+        "other": "{anzahl} jobs in progress"
+      },
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.auftrag_erteilen.knopf": {
+      "de": "Auftrag erteilen",
+      "en": "Place job",
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.fertig.meldung": {
+      "de": "{fahrzeug} ist aus der Werkstatt zurück.",
+      "en": "{fahrzeug} is back from the workshop.",
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.fertig_in.zeile": {
+      "zaehlt": "tage",
+      "de": {
+        "one": "Fertig in {tage} Markttag",
+        "other": "Fertig in {tage} Markttagen"
+      },
+      "en": {
+        "one": "Ready in {tage} market day",
+        "other": "Ready in {tage} market days"
+      },
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.hebebuehnen_frei.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Hebebühne frei",
+        "other": "{anzahl} Hebebühnen frei"
+      },
+      "en": {
+        "one": "{anzahl} lift free",
+        "other": "{anzahl} lifts free"
+      },
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.kapazitaet.warnung": {
+      "de": "Alle Hebebühnen sind belegt. Der Auftrag beginnt morgen früh.",
+      "en": "All lifts are taken. The job starts tomorrow morning.",
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.kosten_dauer.zeile": {
+      "de": "{stunden} Arbeitsstunden zu je {stundensatz}, Teile {teile}",
+      "en": "{stunden} labour hours at {stundensatz} each, parts {teile}",
+      "bildschirm": "werkstatt",
+      "kommentar": "Kosten und Dauer vor der Entscheidung sichtbar (R10 §R 7:00)."
+    },
+    "werkstatt.paket_alle.knopf": {
+      "de": "Paket auf alle ausgewählten anwenden",
+      "en": "Apply package to all selected",
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.pfusch.warnung": {
+      "de": "Die Notlösung hält, aber nicht lange. Der Mangel kann beim Kunden wiederkommen.",
+      "en": "The quick fix holds, but not for long. The defect may come back at the customer's.",
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.qualitaetsstufe.beschriftung": {
+      "de": "Teilequalität",
+      "en": "Parts quality",
+      "bildschirm": "werkstatt"
+    },
+    "wiedereinstieg.karte.titel": {
+      "de": "Letztes Mal",
+      "en": "Last time",
+      "bildschirm": "wiedereinstieg"
+    },
+    "wiedereinstieg.offen.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Sache ist noch offen",
+        "other": "{anzahl} Sachen sind noch offen"
+      },
+      "en": {
+        "one": "{anzahl} thing is still open",
+        "other": "{anzahl} things are still open"
+      },
+      "bildschirm": "wiedereinstieg"
+    },
+    "wiedereinstieg.rueckblick.zeile": {
+      "de": "Letzter Tag: {differenz}",
+      "en": "Last day: {differenz}",
+      "bildschirm": "wiedereinstieg"
+    },
+    "wiedereinstieg.stand.zeile": {
+      "de": "Tag {tag}, {kasse} in der Kasse",
+      "en": "Day {tag}, {kasse} in cash",
+      "bildschirm": "wiedereinstieg"
+    },
+    "wiedereinstieg.wartet.zeile": {
+      "de": "{person} wartet auf eine Antwort.",
+      "en": "{person} is waiting for an answer.",
+      "bildschirm": "wiedereinstieg"
+    },
+    "wiedereinstieg.weiterspielen.knopf": {
+      "de": "Weiterspielen",
+      "en": "Keep playing",
+      "bildschirm": "wiedereinstieg"
+    },
+    "zeit.markttage.zeile": {
+      "zaehlt": "markttage",
+      "de": {
+        "one": "{markttage} Markttag",
+        "other": "{markttage} Markttage"
+      },
+      "en": {
+        "one": "{markttage} market day",
+        "other": "{markttage} market days"
+      },
+      "bildschirm": "alle",
+      "kommentar": "Markttage stehen immer ausgeschrieben neben Spieltagen (Kanon §6)."
+    },
+    "zeit.offene_punkte.frage": {
+      "de": "Vor dem Phasenwechsel ist noch etwas offen. Trotzdem beenden?",
+      "en": "There is still something open before the phase ends. End it anyway?",
+      "bildschirm": "alle",
+      "kommentar": "Zeigt darunter die offenen Punkte als Liste, nie als Sperre."
+    },
+    "zeit.spieltag_markttage.zeile": {
+      "de": "Spieltag {tag}, Markttag {markttag}",
+      "en": "Game day {tag}, market day {markttag}",
+      "bildschirm": "alle"
+    },
+    "zeit.zeitraffer.knopf": {
+      "de": "Zeitraffer",
+      "en": "Fast forward",
+      "bildschirm": "alle",
+      "kommentar": "Haelt bei jedem Ereignis an, das eine Entscheidung verlangt."
+    },
+    "zeit.zeitraffer_halt.meldung": {
+      "de": "Zeitraffer angehalten: {ereignis}.",
+      "en": "Fast forward stopped: {ereignis}.",
+      "bildschirm": "alle",
+      "kommentar": "{ereignis} ist der Kurztext eines Kanon-Ereignisses."
+    }
+  }
+}
