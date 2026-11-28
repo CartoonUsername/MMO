@@ -109,7 +109,7 @@
 
 **Neue Regel:** kaufen, prüfen, verkaufen, abrechnen – und die zwei Zahlen.
 
-### 1.1 Die vier Mappen (`s1_uebergabe`, zweiter Teil)
+### 1.1 Die vier Mappen (`s1_mappen`, Fortsetzung von `s1_uebergabe`)
 
 *Wird beim Öffnen der ersten Fahrzeugmappe gezeigt, einmal je Wagen. Es ist Walters Handschrift, immer in Großbuchstaben.*
 
@@ -292,13 +292,13 @@
 **Mila Brehm** *(sieht das Formular an, dann über die Brille):* Das Formular ist richtig ausgefüllt. Nur unterschrieben hat es jemand, der nicht eingetragen ist. Also noch einmal.
 ▸ „Das hat mein Großvater unterschrieben."
 **Mila:** Eben. Der ist nicht mehr eingetragen. Mein Beileid. Haben Sie einen Hund?
-▸ „Nein."
+*Der Spieler schüttelt den Kopf.*
 **Mila:** Schade. Hunde machen Wartezeiten kürzer, für die Leute hinter Ihnen.
 **Mila:** Ich kann Ihnen keinen Termin zaubern. Aber donnerstags um sieben ist hier noch niemand.
 
 *Ab jetzt steht im Kalender jeden Donnerstag: 7:00 Zulassungsstelle, kein Wartebereich (Belohnung `akt_2`).*
 
-### 2.5 Was mit Wagen 4 geschieht (Entscheidung `wagen_vier`)
+### 2.5 Was mit Wagen 4 geschieht (`s2_wagen_vier`, Entscheidung `wagen_vier`)
 
 *Ausgelöst, wenn Gutachten und Historienlücke vorliegen und der Spieler Wagen 4 zum Verkauf auswählt oder die Mappe schließt.*
 
@@ -322,7 +322,7 @@
 *Kein Kommentar des Spiels. Am nächsten Morgen steht Greta im Büro, sieht die Schublade an, sagt nichts und geht wieder hinauf.*
 *[Folge laut `quests.json`: eigene Täuschung im Spielstand; fällt sie auf, ist Ilka dauerhaft weg. Gretas dritte Stufe wartet auf eine spätere Offenlegung.]*
 
-### 2.6 Die Altlast (`altlast_entdeckt`)
+### 2.6 Die Altlast (`s2_altlast`, Ereignis `altlast_entdeckt`)
 
 *Ausgelöst, wenn die Akte „T. 2008" geöffnet und Ilkas Bemerkung „Werkstatt vermutlich regional" gelesen wurde.*
 
@@ -369,7 +369,16 @@
 
 *Glas, blaue Fahnen, ein Kaffeeautomat, der Cappuccino sagt. An der Wand die Standzeit der Woche als große Zahl: 31.*
 
-**Vera Halm** *(kommt aus dem Glasbüro, legt das Telefon weg, bevor sie die Hand gibt):* Sie haben nicht geantwortet. Oder Sie haben höflich geantwortet. *[wenn `nordkranz_brief = hoeflich_ablehnen`: „Sie haben höflich abgelehnt. Das merke ich mir."]*
+`[wenn akt_1.nordkranz_brief = hoeflich_ablehnen]`
+
+**Vera Halm** *(kommt aus dem Glasbüro, legt das Telefon weg, bevor sie die Hand gibt):* Sie haben höflich abgelehnt. Das merke ich mir.
+
+`[sonst]`
+
+**Vera Halm** *(kommt aus dem Glasbüro, legt das Telefon weg, bevor sie die Hand gibt):* Sie haben nicht geantwortet. Das ist auch eine Antwort.
+
+`[ende]`
+
 **Vera:** Ich sage Ihnen, was ab Montag passiert, damit Sie es nicht von Ihrer Bäckerin hören. Kleinwagen und Kompakte, minus sechs Prozent. Bei uns, nicht bei Ihnen.
 ▸ „Warum erzählen Sie mir das?"
 **Vera:** Weil es ohnehin im Portal steht. Und weil ich nicht lüge, wenn es nichts bringt.
@@ -452,7 +461,7 @@
 
 **Bruno:** Ich kann dir sagen, was ich gesehen hab. Was du draus machst, ist dein Hof.
 
-### 3.6 Die Lösung mit Teichmann (Entscheidung `teichmann`)
+### 3.6 Die Lösung mit Teichmann (`s3_teichmann_loesung`, Entscheidung `teichmann`)
 
 *Ausgelöst, wenn Brief und Geständnis vorliegen und der Spieler die Dachdeckerei im Kranweg besucht (oder Teichmann auf den Hof bittet).*
 
@@ -579,7 +588,7 @@
 ▸ „Ich schaff das."
 **Sibel:** Das sagen alle. Vier von denen hab ich scheitern sehen. Zwei davon hab ich gerettet. *(Sie dreht den Bildschirm zurück.)*
 
-### 4.5 Küll und das Telefon (Entscheidung `kuell_doppelrolle`)
+### 4.5 Küll und das Telefon (`s4_kuell`, Entscheidung `kuell_doppelrolle`)
 
 *Ausgelöst im Imbiss Zum Hebebock, nach der zweiten Auktion.*
 
@@ -631,7 +640,7 @@
 
 **Lena** *(steht auf, legt Geld für beide Kaffees hin):* Wenn sie dir Zahlen zeigt, ruf mich an. Bevor du nickst.
 
-*Weltveränderung `akt_4`: Vera Halm grüßt in der Halle. Im Hebebock reden Nordkranz-Leute über den Hof.*
+*Ab jetzt grüßt Vera Halm in der Halle. Im Hebebock reden Nordkranz-Leute über den Hof.*
 
 ---
 
@@ -643,7 +652,13 @@
 
 **Café Dorneblick · Vormittag.** *Vera Halm ist zehn Minuten zu früh. Zwei Kaffees stehen schon da. Das Telefon liegt mit dem Display nach unten.*
 
-**Vera:** Ich will den Hof nicht mehr kaufen. *[wenn `nordkranz_brief = hoeflich_ablehnen`: „Sie haben mir damals zwei Sätze geschrieben. Ich fange deshalb eine Stufe höher an."]*
+`[wenn akt_1.nordkranz_brief = hoeflich_ablehnen]`
+
+**Vera:** Sie haben mir damals zwei Sätze geschrieben. Ich fange deshalb eine Stufe höher an.
+
+`[ende]`
+
+**Vera:** Ich will den Hof nicht mehr kaufen.
 **Vera:** Ich biete Ihnen, dass er Ihr Hof bleibt und unser Schild trägt.
 *Eine Mappe, blau, zwölf Seiten. Sie schlägt Seite drei auf, nicht Seite eins.*
 **Vera:** Finanzierung im Haus, Ihre Kunden kriegen null Prozent. Einkauf in Posten, Werbung zentral. Dafür: Gebühr auf den Rohertrag, Standzeit höchstens fünfundvierzig Markttage, nichts unter dreitausend im Bestand. Und ein Audit vorher: mittlere Standzeit unter siebzig.
@@ -712,9 +727,11 @@
 
 *Kein Kommentar des Spiels. Unter dem Brief, im Umschlag, liegt ein Foto: das Schild von 1994, schief, und darunter ein Mann auf einem Stapel Winterräder.*
 
-`[wenn akt_3.teichmann = anerkennen]` *Auf der Rückseite des Fotos hat jemand später etwas ergänzt, mit Bleistift, in Gretas Schrift:* „Teichmann ist geklärt. Am {datum_anerkennung}."
+`[wenn akt_3.teichmann = anerkennen]`
 
-### 5.5 Die Wahl (Entscheidung `wegwahl`)
+*Auf der Rückseite des Fotos hat jemand später etwas ergänzt, mit Bleistift, in Gretas Schrift:* „Teichmann ist geklärt. Am {datum_anerkennung}."
+
+### 5.5 Die Wahl (`s5_wegwahl`, Entscheidung `wegwahl`)
 
 *Wird angeboten, sobald Angebot, Rechnung und Brief gesehen sind – oder, ohne Geschichte, ab Rang 2 mit einem Nordkranz-Angebot (`ohne_geschichte_ueber`).*
 
@@ -779,7 +796,11 @@
 **Derya:** Ich habe mit vier Händlern gesprochen. Drei sagen, Historie sei Nebensache. Was sagen Sie?
 **Derya:** Und dann habe ich das hier. *(Sie legt einen Ausdruck hin: die Standzeiten aus dem Inserateportal, der Hof gegen Nordkranz, zwölf Wochen.)* Sie stehen bei {mittlere_standtage} Tagen, die Kette bei einunddreißig. Wie erklären Sie das Ihren Lesern? Also: meinen.
 
-*`[wenn akt_3.teichmann = anerkennen]`* **Derya:** Und ein Dachdecker aus dem Kranweg hat mir eine Geschichte erzählt, die ich nicht schreibe, wenn Sie es nicht wollen. Er wollte, dass ich sie kenne.
+`[wenn akt_3.teichmann = anerkennen]`
+
+**Derya:** Und ein Dachdecker aus dem Kranweg hat mir eine Geschichte erzählt, die ich nicht schreibe, wenn Sie es nicht wollen. Er wollte, dass ich sie kenne.
+
+`[ende]`
 
 ▸ **Bücher offen.** *Der Spieler zeigt die zwei Zahlen, Rohertrag und Betriebsergebnis, zwölf Wochen, auch die schlechten.*
 **Derya** *(schreibt schnell, dann langsam):* Ein Prozent vom Umsatz. Das schreibt keiner. *(Pause.)* Ich schreib's.
@@ -824,7 +845,9 @@
 **Greta:** Die erste Seite ist von 1974. Ein Stellplatz und ein Opel, den wir uns nicht leisten konnten.
 **Greta:** Die letzte war leer. Ich hab die für den aufgehoben, der den Hof nimmt. Ich hab nicht gewusst, ob einer kommt.
 
-*Sie klebt das Foto ein. Vier Ecken, sorgfältig. Darunter schreibt sie mit Füller, in kleiner Buchhalterschrift, eine Zeile. Was dort steht, ist der Epilogbaustein `eb_greta` (unten).*
+*Sie klebt das Foto ein. Vier Ecken, sorgfältig. Darunter schreibt sie mit Füller, in kleiner Buchhalterschrift, eine Zeile.*
+
+*[Was dort steht, ist der Epilogbaustein `eb_greta` (unten).]*
 
 **Greta:** So. *(Sie klappt das Album nicht zu.)* Jetzt musst du ein neues anfangen. Die sind bei Elfi im Laden, dritte Schublade, zwischen den Kerzen. Ich weiß nicht, warum sie die da hat.
 
@@ -832,7 +855,7 @@
 
 ---
 
-## Die zwei Enden
+## Die zwei Enden (`enden`)
 
 *Der Epilog wird nach `s6_chronik` gezeigt: ein Text, auf dem Hof, über ein Standbild. Er setzt sich zusammen aus dem Endtext des Weges und den sechs Bausteinen, in dieser Reihenfolge: Weg · Teichmann · Ilka · Jonas · Tarek · Ehrlichkeit · Greta. Keine Zahl darin ist geschätzt; jede kommt aus dem Spielstand.*
 
@@ -905,7 +928,7 @@
 | 2 | „Der Hof. Weiter." |
 | 1 oder 0 | *Nichts. Das Foto ist eingeklebt, die Zeile darunter ist leer. Greta hat den Füller daneben gelegt.* |
 
-### Nach der Geschichte (`nach_der_kampagne_de`)
+### Nach der Geschichte (`nach_der_kampagne`)
 
 *Am Morgen nach dem Epilog. Das Spiel kehrt in den normalen Tag zurück.*
 
@@ -932,7 +955,7 @@
 
 | Regel | Wo eingehalten |
 |---|---|
-| Jede Szene aus `quests.json` hat einen Text mit derselben ID | 25 Szenen in Akt 1 bis 6, dazu 4 Prologszenen und 5 Zusatzszenen (`p_*`, `s1_hebebuehne`, `s3_reklamation`) |
+| Jede Szene aus `quests.json` hat einen Text mit derselben ID | 25 Szenen in Akt 1 bis 6 (Teil 2 der Übergabe als `s1_mappen`), dazu Prolog (`p_*`), Entscheidungsszenen (`s2_wagen_vier`, `s3_teichmann_loesung`, `s4_kuell`, `s5_wegwahl`) und Zusatzszenen (`s1_hebebuehne`, `s2_altlast`, `s3_reklamation`) |
 | Jede Entscheidung aus `quests.json` hat alle Optionen mit Reaktion | `nordkranz_brief`, `wagen_vier`, `teichmann`, `kuell_doppelrolle`, `wegwahl`, `derya_portrait` |
 | Keine gute und keine böse Seite | Wegwahl: beide Reaktionen von Vera, Greta und Elfi sind freundlich; die Rechnung steht vor der Wahl |
 | Kein Auftrag läuft ab | Veras Monatsende ist ihr Druck, nicht der des Spielers (5.1) |
@@ -941,8 +964,13 @@
 | Zahlen aus dem Spielstand | alle `{…}`-Platzhalter; die Musterwerte 2.700/320 stammen aus K4 |
 | Ton | keine Gefühlsbehauptung, keine Moral; jede Szene endet mit Zahl, Entscheidung oder Name |
 
+**Erledigt (2026-11-28):**
+- Die englische Fassung steht in `docs/kapitel/en/K4a-Script-Main-Story.md`.
+- Die Texte stehen in `daten/drehbuch.json`, erzeugt mit `tools/baue_drehbuch.py`, und das Spiel zeigt sie an (Prolog, Taste G).
+
 **Offen:**
-- englische Fassung;
 - die Platzhalter `{…}` als Kanon-Statistiken benennen (`verkaeufe`, `offengelegt` → `ehrlichkeitsquote`);
-- die Szenentexte nach `daten/` übernehmen (Feld `drehbuch_de` je Szene), damit das Spiel sie lädt;
+- Freitext-Bedingungen der Varianten als Trigger fassen;
 - Sprecherbedarf (K4 §9.3).
+
+**Änderungsregel:** Erst den deutschen Text ändern, dann den englischen an derselben Stelle, dann `python3 tools/baue_drehbuch.py` und `python3 tools/baue_godot_daten.py` ausführen.

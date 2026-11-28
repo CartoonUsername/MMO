@@ -165,7 +165,7 @@ func _fusszeile() -> void:
 	add_child(rahmen)
 	var reihe := HBoxContainer.new()
 	rahmen.add_child(reihe)
-	hinweis = _label("Klick: Fahrzeug waehlen  ·  Maus ziehen: drehen  ·  Rad: Abstand  ·  WASD: verschieben  ·  1-5: Blicke  ·  T: Tagesabschluss  ·  B: Liste  ·  M R Z: Messleiste, Raster, Zustand     ", 13, TEXT_LEISE)
+	hinweis = _label("Klick: Fahrzeug waehlen  ·  Maus ziehen: drehen  ·  Rad: Abstand  ·  WASD: verschieben  ·  1-5: Blicke  ·  T: Tagesabschluss  ·  B: Liste  ·  M R Z: Messleiste, Raster, Zustand  ·  G: Geschichte     ", 13, TEXT_LEISE)
 	reihe.add_child(hinweis)
 	meldung = _label("", 13, GUT)
 	reihe.add_child(meldung)

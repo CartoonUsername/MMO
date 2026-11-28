@@ -821,7 +821,14 @@ Was beim zweiten Durchgang anders ist:
 - beide Enden;
 - alle Epilogbausteine im Wortlaut.
 
-Damit sind die ersten zwei Zeilen der Tabelle in 9.2 erledigt. Offen bleiben Englisch, die Übernahme der Texte nach `daten/` und die Nebenquest-Texte.
+Damit sind die ersten zwei Zeilen der Tabelle in 9.2 erledigt.
+
+**Nachtrag 2 (2026-11-28):**
+- **Nebenquests:** Sie stehen in `docs/kapitel/K4b-Drehbuch-Nebenquests.md`, alle 36 mit allen Entscheidungen, rund 6.400 Wörter.
+- **Englisch:** Beide Drehbücher gibt es auf Englisch (`docs/kapitel/en/`), Zeile für Zeile gleich aufgebaut.
+- **Daten:** `tools/baue_drehbuch.py` erzeugt daraus `daten/drehbuch.json` (40 + 36 Szenen, DE und EN) und lehnt ab, wenn eine Sprache eine Zeile mehr oder weniger hat. Entwicklernotizen trennt es vom Spielertext; Tests stehen in `tools/test_baue_drehbuch.py`.
+- **Im Spiel:** `DrehbuchLeser` (Logik, Godot-Tests `test_drehbuch.gd`) und `DrehbuchFenster` zeigen den Prolog beim ersten Start; die Taste G öffnet die ganze Geschichte, L wechselt die Sprache.
+- **Offen:** Varianten mit freiem Text als Bedingung („wenn der Spieler gewinnt …") brauchen noch eine Kanon-Bedingung. Entscheidungen im Lesefenster wirken noch nicht auf den Spielstand; das kommt mit dem Anschluss an `KernSpiel`.
 
 ### 9.2 Was noch geschrieben werden muss (Schätzung Claude)
 

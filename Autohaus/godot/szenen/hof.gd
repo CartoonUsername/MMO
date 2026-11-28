@@ -28,6 +28,7 @@ var messleiste: Node3D
 var raster: Node3D
 var markierung: Node3D
 var maus_bewegt := 0.0
+var drehbuch_fenster: DrehbuchFenster
 
 
 func _ready() -> void:
@@ -45,7 +46,30 @@ func _ready() -> void:
 	add_child(ui)
 	ui.fahrzeug_gewaehlt.connect(_auf_fahrzeug_gewaehlt)
 	_setze_blick(BLICKE[KEY_1])
+	drehbuch_fenster = DrehbuchFenster.new()
+	drehbuch_fenster.name = "Drehbuch"
+	add_child(drehbuch_fenster)
+	if not OS.get_cmdline_user_args().has("--screenshots"):
+		_zeige_prolog_beim_ersten_start()
 	_verarbeite_kommandozeile()
+
+
+## Der Prolog (K4a) ist die Einleitung: einmal beim ersten Start, danach mit G.
+func _zeige_prolog_beim_ersten_start() -> void:
+	const MERKER := "user://prolog_gesehen"
+	if FileAccess.file_exists(MERKER) or Daten.k("drehbuch").is_empty():
+		return
+	var leser := DrehbuchLeser.new(Daten.k("drehbuch"))
+	drehbuch_fenster.oeffne(Daten.k("drehbuch"), leser.szenen("hauptgeschichte", "prolog"))
+	var datei := FileAccess.open(MERKER, FileAccess.WRITE)
+	if datei:
+		datei.store_string("1")
+
+
+## G: die ganze Hauptgeschichte zum Lesen, Szene fuer Szene (N springt weiter).
+func _zeige_geschichte() -> void:
+	var leser := DrehbuchLeser.new(Daten.k("drehbuch"))
+	drehbuch_fenster.oeffne(Daten.k("drehbuch"), leser.szenen("hauptgeschichte"))
 
 
 # ---------------------------------------------------------------- Umgebung ----
@@ -274,6 +298,8 @@ func _unhandled_input(ereignis: InputEvent) -> void:
 			ui.zeige_bilanz(not ui.bilanz_rahmen.visible)
 		elif ereignis.keycode == KEY_B:
 			ui.schalte_liste()
+		elif ereignis.keycode == KEY_G:
+			_zeige_geschichte()
 		elif ereignis.keycode == KEY_F1:
 			ui.setze_sortierung("standtage")
 		elif ereignis.keycode == KEY_F2:
@@ -344,6 +370,7 @@ func _mache_bilder(verzeichnis: String) -> void:
 		{"datei": "5-tagesabschluss", "blick": KEY_1, "bilanz": true},
 		{"datei": "6-werkstatt", "blick": KEY_4},
 		{"datei": "7-vogelperspektive", "blick": KEY_5, "zustand": true},
+		{"datei": "8-drehbuch", "blick": KEY_1, "drehbuch": "s1_uebergabe"},
 	]
 	for s in schritte:
 		_setze_blick(BLICKE[s["blick"]])
@@ -363,6 +390,11 @@ func _mache_bilder(verzeichnis: String) -> void:
 				ui.waehle(laengster)
 		if s.get("zustand", false):
 			_zustandsfarben(true)
+		if s.has("drehbuch"):
+			_zustandsfarben(false)
+			drehbuch_fenster.oeffne(Daten.k("drehbuch"), [s["drehbuch"]])
+			for _i in 9:
+				drehbuch_fenster.weiter()
 		for _f in 14:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw

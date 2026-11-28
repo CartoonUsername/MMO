@@ -1,0 +1,96 @@
+extends Testfall
+## Drehbuch im Spiel: Daten laden und Szenen lesen (K4a/K4b, DrehbuchLeser).
+
+var drehbuch: Dictionary = {}
+var quests: Dictionary = {}
+
+
+func _init() -> void:
+	drehbuch = lade_json("res://daten/kern/drehbuch.json")
+	quests = lade_json("res://daten/kern/quests.json")
+
+
+func _lies_bis_ende(leser: DrehbuchLeser, wahl: int = 0) -> Array:
+	var schritte: Array = []
+	for i in 500:
+		var s := leser.naechstes()
+		if s.is_empty():
+			break
+		schritte.append(s)
+		if s["art"] == "wahl":
+			leser.waehle(mini(wahl, s["optionen"].size() - 1))
+	return schritte
+
+
+func test_alle_szenen_der_hauptquest_sind_da() -> void:
+	var leser := DrehbuchLeser.new(drehbuch)
+	for akt in quests["hauptquest"]["akte"]:
+		for s in akt["szenen"]:
+			pruefe_wahr(leser.starte(s["id"]), "Szene fehlt: " + s["id"])
+	pruefe_gleich(leser.szenen("nebenquests").size(), quests["nebenquests"].size(), "Nebenquests")
+	pruefe_gleich(leser.szenen("hauptgeschichte", "prolog"), ["p_tor", "s1_uebergabe", "p_jonas", "p_buero"], "Prolog")
+
+
+func test_jede_szene_ist_in_beiden_sprachen_lesbar() -> void:
+	for sprache in ["de", "en"]:
+		# Vera ruft in Akt 6 nur nach der Wegwahl an; ohne Wahl ist die Szene zu Recht leer.
+		var leser := DrehbuchLeser.new(drehbuch, sprache, {"wegwahl": "franchise"})
+		for teil in ["hauptgeschichte", "nebenquests"]:
+			for id in leser.szenen(teil):
+				leser.starte(id)
+				var schritte := _lies_bis_ende(leser)
+				pruefe_wahr(not schritte.is_empty(), "%s/%s ist leer" % [sprache, id])
+				for s in schritte:
+					if s.has("text"):
+						pruefe_wahr(not str(s["text"]).contains("`"), "%s/%s zeigt eine Entwicklernotiz: %s" % [sprache, id, s["text"]])
+
+
+func test_prolog_beginnt_am_tor_mit_elfi() -> void:
+	var leser := DrehbuchLeser.new(drehbuch)
+	leser.starte("p_tor")
+	var ort := leser.naechstes()
+	pruefe_gleich(ort["art"], "ort")
+	pruefe_wahr(str(ort["ort"]).begins_with("Hof Dornegg"), "Ort")
+	var schritte := _lies_bis_ende(leser)
+	var wahl: Array = schritte.filter(func(s): return s["art"] == "wahl")
+	pruefe_gleich(wahl.size(), 1, "eine Wahl am Tor")
+	pruefe_gleich(wahl[0]["optionen"].size(), 2, "zwei Antworten")
+	pruefe_gleich(schritte[-1]["sprecher"], "Elfi", "Elfi hat das letzte Wort")
+
+
+func test_wahl_fuehrt_in_ihren_zweig() -> void:
+	var leser := DrehbuchLeser.new(drehbuch)
+	leser.starte("s3_schluessel")
+	# ohne Entscheidung zu Wagen 4 gilt der Fall "sonst": die drei Fragen
+	var gesehen: Array = []
+	for i in 50:
+		var s := leser.naechstes()
+		if s.is_empty():
+			break
+		if s["art"] == "wahl":
+			pruefe_gleich(s["optionen"].size(), 3, "drei Fragen")
+			leser.waehle(2)  # "Hast du es gewusst?"
+			continue
+		if s["art"] == "rede":
+			gesehen.append(s["text"])
+	pruefe_wahr(gesehen.has("Ja."), "Greta antwortet auf die richtige Frage")
+
+
+func test_varianten_folgen_den_entscheidungen() -> void:
+	var hoeflich := DrehbuchLeser.new(drehbuch, "de", {"akt_1.nordkranz_brief": "hoeflich_ablehnen"})
+	hoeflich.starte("s3_preiskampf")
+	var a := _lies_bis_ende(hoeflich).filter(func(s): return s["art"] == "rede").map(func(s): return s["text"])
+	pruefe_wahr(a.has("Sie haben höflich abgelehnt. Das merke ich mir."), "höflich")
+	var still := DrehbuchLeser.new(drehbuch, "de", {"akt_1.nordkranz_brief": "nicht_antworten"})
+	still.starte("s3_preiskampf")
+	var b := _lies_bis_ende(still).filter(func(s): return s["art"] == "rede").map(func(s): return s["text"])
+	pruefe_wahr(b.has("Sie haben nicht geantwortet. Das ist auch eine Antwort."), "sonst-Fall")
+	pruefe_wahr(not b.has("Sie haben höflich abgelehnt. Das merke ich mir."), "nicht beides")
+
+
+func test_englisch_ist_englisch() -> void:
+	var leser := DrehbuchLeser.new(drehbuch, "en")
+	leser.starte("p_tor")
+	var ort := leser.naechstes()
+	pruefe_wahr(str(ort["ort"]).begins_with("Dornegg Yard"), "englischer Ort")
+	pruefe_gleich(DrehbuchLeser.als_bbcode("**fett** und *kursiv*"), "[b]fett[/b] und [i]kursiv[/i]")

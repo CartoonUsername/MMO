@@ -92,6 +92,8 @@ LANDKARTE = (
      "zweck": "Werkstatt und Betrieb: Reparaturarten, Aufbereitung, Mitarbeiter, Ausbau, Kosten"},
     {"datei": "quests.json", "pflicht": False, "kapitel": "K4",
      "zweck": "Hauptquest und Nebenquests mit Anlass, Schritten, Abschluss"},
+    {"datei": "drehbuch.json", "pflicht": False, "kapitel": "K4a/K4b",
+     "zweck": "Szenentexte Deutsch und Englisch, ERZEUGT von tools/baue_drehbuch.py"},
     {"datei": "privatleben.json", "pflicht": False, "kapitel": "K5",
      "zweck": "Abendentscheidungen, Beziehungsstufen, Erholung, Wohnung"},
     {"datei": "kunden.json", "pflicht": False, "kapitel": "K2/K6",

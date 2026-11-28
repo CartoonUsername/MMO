@@ -51,6 +51,7 @@ Ergebnis am 2026-11-28 (letzter Lauf): `IN ORDNUNG: 0 Fehler, 52 Warnungen, 7 Hi
 | `daten/inspektion.json` | K9 | 165 KB | 15 Prüfschritte, 42 Mangelarten, 6 Betrugsmuster, 12 Einkaufsquellen | `validate_inspektion.py` |
 | `daten/betrieb.json` | K10 | 230 KB | 41 Reparaturarten, 15 Aufbereitungsschritte, 40 Ausbaustufen | `validate_betrieb.py` |
 | `daten/quests.json` | K4 | 240 KB | Hauptquest in 6 Akten, 36 Nebenquests, 4 geerbte Fahrzeuge | `validate_quests.py` |
+| `daten/drehbuch.json` | K4a/K4b | rund 280 KB | Szenentexte der Hauptgeschichte (40 Szenen) und der 36 Nebenquests, Deutsch und Englisch; erzeugt aus den Drehbuch-Kapiteln | `baue_drehbuch.py --pruefe`, `test_baue_drehbuch.py` |
 | `daten/privatleben.json` | K5 | 79 KB | 4 Wohnstufen, 6 Beziehungen, 6 Hobbys, 10 Privatausgaben, 24 Erfolge | `validate_privatleben.py` |
 | `daten/pacing.json` | K6 | 115 KB | 3 Tagesphasen, 66 Freischaltungen, 12 Haltekurven, 9 Leerlaufregeln, 4 Härtegrade | `validate_pacing.py` |
 | `daten/sog.json` | K8 | 116 KB | 14 Antriebe, 26 Mechanismen mit Ethik, 30 Chronik-Typen, 12 Herausforderungen, 9 Szenarien | `validate_sog.py` |
