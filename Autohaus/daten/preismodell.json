@@ -1053,8 +1053,8 @@
   },
   "einkauf": {
     "_quelle": "R1 Abschnitt 3.1, 3.4, 3.7 und R2 Abschnitt 9, 11: Haendlermarge 10 bis 20 Prozent (C), Inzahlungnahme bei 3.000-EUR-Fahrzeugen oft nur rund 50 Prozent, Top-down-Kalkulation als Branchenlogik; ein methodisch dokumentierter Durchschnittsabschlag fehlt",
-    "zielrohertrag_grundbetrag_eur": 200,
-    "zielrohertrag_anteil_vom_marktwert": 0.015,
+    "zielrohertrag_grundbetrag_eur": 175,
+    "zielrohertrag_anteil_vom_marktwert": 0.0125,
     "zielrohertrag_grenzen_prozent": [
       0.01,
       0.06
@@ -1142,7 +1142,7 @@
       "institution": 46
     },
     "_quellen": {
-      "zielrohertrag": "V8-Kalibrierung 2026-11-28 (Inhaber-Vorgabe V8, docs/INHABER-VORGABEN.md): Der Zielrohertrag ist der Deckungsbeitrag, den der Haendler je Fahrzeug einplant. V8 rechnet 320 EUR bei 18.000 EUR, die einen Fixkostenanteil von 140 EUR und 180 EUR Gewinn decken. Beim Fachhaendler der Simulation liegt der Fixkostenanteil nach Werkstatt bei rund 300 EUR je Fahrzeug, also gilt 300 + 180 = rund 480 EUR; 200 EUR + 1,5 Prozent ergibt bei 18.000 EUR genau 470 EUR. Vorher 300 EUR + 5.5 Prozent (rund 1.290 EUR), Grenzen [0.03, 0.13]: das ergab 3,2 Prozent Umsatzrendite statt 1,0 bis 1,4."
+      "zielrohertrag": "V8-Kalibrierung 2026-11-28 (Inhaber-Vorgabe V8, docs/INHABER-VORGABEN.md): Der Zielrohertrag ist der Deckungsbeitrag, den der Haendler je Fahrzeug einplant. V8 rechnet 320 EUR bei 18.000 EUR, die einen Fixkostenanteil von 140 EUR und 180 EUR Gewinn decken. Beim Fachhaendler der Simulation liegt der Fixkostenanteil nach Werkstatt bei rund 300 EUR je Fahrzeug, also gilt 300 + 180 = rund 480 EUR; Gewaehlt 175 EUR + 1,25 Prozent (rund 400 EUR bei 18.000 EUR): mit 200 EUR + 1,5 Prozent lag der Lehrbuch-Haendler bei 1,59 Prozent Umsatzrendite, knapp ueber V8, weil der eigene Aufbereiter den Fixkostenanteil senkt. Vorher 300 EUR + 5.5 Prozent (rund 1.290 EUR), Grenzen [0.03, 0.13]: das ergab 3,2 Prozent Umsatzrendite statt 1,0 bis 1,4."
     }
   },
   "grosshandel": {
