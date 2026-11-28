@@ -813,6 +813,16 @@ Was beim zweiten Durchgang anders ist:
 
 `quests.json` enthält heute rund **5.300 deutsche Wörter** (Hauptquest 1.480, Nebenquests 3.050, Figuren 760, gezählt am 2026-11-28) und dieselbe Menge Englisch. Das sind **Bauplantexte**: Anlass, Schritte, Optionen und Folgen. Die Szenen der Akte sind als ein Satz zusammengefasst, nicht als Dialog ausgeschrieben.
 
+**Nachtrag 2026-11-28 – Drehbuch:** Die Hauptgeschichte ist in `docs/kapitel/K4a-Drehbuch-Hauptgeschichte.md` jetzt vollständig als Dialog ausgeschrieben, mit rund 8.700 Wörtern Deutsch, Stand *Vorschlag (Claude)*. Enthalten sind:
+- der Prolog als Einleitung;
+- alle 25 Szenen mit denselben IDs, dazu Zusatzszenen;
+- alle 6 Entscheidungen mit Reaktionen;
+- Walters zwei Briefe;
+- beide Enden;
+- alle Epilogbausteine im Wortlaut.
+
+Damit sind die ersten zwei Zeilen der Tabelle in 9.2 erledigt. Offen bleiben Englisch, die Übernahme der Texte nach `daten/` und die Nebenquest-Texte.
+
 ### 9.2 Was noch geschrieben werden muss (Schätzung Claude)
 
 | Teil | Umfang | Wörter DE |
