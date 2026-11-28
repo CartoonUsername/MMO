@@ -117,7 +117,9 @@ class TestLaden(unittest.TestCase):
         Verweise auf Quellen und Kapitel wie '(R1 §3.8)', '§ 25a UStG' oder 'K5' sind erlaubt und werden
         vorher entfernt; danach darf keine Ziffer uebrig bleiben.
         """
-        verweis = re.compile(r"R\d+ ?§[\d.]+|§ ?\d+[a-z]*|\bR\d\b|\bK\d\b")
+        # Kapitelverweise sind auch zweistellig ('K10' Werkstatt und Betrieb); '\bK\d\b' allein
+        # hielt 'K10' faelschlich fuer einen Zahlenwert.
+        verweis = re.compile(r"R\d+ ?§[\d.]+|§ ?\d+[a-z]*|\bR\d+\b|\bK\d+\b")
         for sch in KANON["schnittstellen"]:
             text = sch["rueckgabe"] + " " + sch.get("hinweis", "")
             rest = verweis.sub("", text)
