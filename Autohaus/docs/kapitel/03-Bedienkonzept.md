@@ -776,6 +776,6 @@ Ausgeführt am 2026-11-28 im Projektordner `Autohaus/`:
 - `python3 -m unittest discover -s tools -t tools -p "test_validate_ui_texte.py"` – **86 Tests, alle grün**, darunter 54 mit absichtlich beschädigten Dateien und 9 Tests zur Schlüsselverwendung.
 - `python3 tools/kanon_check.py` – **IN ORDNUNG**, Kanon mit allen acht Vorschlagsdateien einschließlich `u1_bedienkonzept.json`.
 - `python3 tools/validate_daten.py` – 0 Fehler; `ui_texte.json` wird erkannt, ohne Warnung.
-- `python3 -m unittest test_kanon` – zwei Fehlschläge, beide aus `kanon_vorschlaege/K1.json` (Ziffern in der Schnittstelle `inseratsniveau`, Bereich der Statistik `belegung_mittel`), nicht aus diesem Kapitel; K1 zu melden. Die ganze Werkzeug-Testsammlung (`python3 -m unittest discover -s tools -t tools`): 947 Tests, genau diese zwei Fehlschläge.
+- `python3 -m unittest test_kanon` – zwei Fehlschläge, beide aus `kanon_vorschlaege/k1_preismodell.json` (Ziffern in der Schnittstelle `inseratsniveau`, Bereich der Statistik `belegung_mittel`), nicht aus diesem Kapitel; K1 zu melden. Die ganze Werkzeug-Testsammlung (`python3 -m unittest discover -s tools -t tools`): 947 Tests, genau diese zwei Fehlschläge.
 
 Nicht geprüft: das Gebaute in Godot selbst (kein Godot im Prüflauf dieses Kapitels; Bewertung aus dem Quelltext), Lesbarkeit am echten Steam Deck, alle Zeitangaben des Einstiegs (Platzhalter bis zum ersten Test).

@@ -763,7 +763,7 @@ Dazu: Finanzierung als Zusatzgeschäft nur, wenn das Budget bindet oder der Kund
 6. **Nicht simuliert:** die Probefahrt als eigener Schritt (ihre Wirkung steckt in den Antworten auf `nur_fahren_nicht_kaufen` und `wochenende_mitnehmen`), Inzahlungnahme als zweite Verhandlung, die Wahl „Zusatzgeschäft vor oder nach der Unterschrift“, Mehrfachinteresse, die Reklamationsschleife über die Zeit und der Wiederbesuch nach `gehen_lassen`. Sie sind beschrieben, aber nicht gerechnet.
 7. **Schätzgenauigkeit ist im Bot nur nachgebildet** (3 % Fehler mit Bedarf, 12 % ohne, halbiert bei Meisterschaft). Ob echte Spieler so lernen, misst erst das Markerverfahren am spielbaren Kern.
 8. Aus der Recherche übernommen und weiter offen: Die Verhandlungsmechanik des Hauptvorbilds ist unbeschrieben (R12 Grenze 0.3 Nr. 6); kein Steam-Rezensionstext wurde ausgewertet; der durchschnittliche Nachlass im deutschen Gebrauchtwagenhandel ist nicht belegt; die Einwandwortlaute sind Formulierung nach belegtem Muster; wie deutsche Händler ablehnen, ist nicht dokumentiert (`_offen_und_fehlend`).
-9. **Kanon-Tests außerhalb von K2:** `test_kanon.py` meldet zwei Fehler, die aus anderen Vorschlagsdateien stammen (Statistik `belegung_mittel` aus `K1.json` mit falschem Bereich, Zahlen in Schnittstellenbeschreibungen). K2 hat sie nicht verursacht und nicht angefasst.
+9. **Kanon-Tests außerhalb von K2:** `test_kanon.py` meldet zwei Fehler, die aus anderen Vorschlagsdateien stammen (Statistik `belegung_mittel` aus `k1_preismodell.json` mit falschem Bereich, Zahlen in Schnittstellenbeschreibungen). K2 hat sie nicht verursacht und nicht angefasst.
 
 ### 14.3 Offene Entscheidungen für den Projektinhaber
 
@@ -811,7 +811,7 @@ Alle Befehle wurden in diesem Lauf ausgeführt (Python 3.13, nur Standardbibliot
 | Simulation mit allen Prüfungen | `python3 tools/verhandlungssim.py` | 1.000 Gespräche, 11 Vorgehen, **„IN ORDNUNG: keine Fehler gefunden“** |
 | Tests K2 | `cd tools && python3 -m unittest test_verhandlungssim` | **39 Tests, OK** (rund 8 Sekunden) |
 | Kanon samt Vorschlägen und Triggern aus `verhandlung.json` | `python3 tools/kanon_check.py --trigger daten/verhandlung.json` | **IN ORDNUNG** |
-| Kanon-Tests | `python3 -m unittest test_kanon` | 2 Fehler aus `K1.json` bzw. Schnittstellenbeschreibungen anderer Kapitel (Abschnitt 14.2 Nr. 9), keiner aus K2 |
+| Kanon-Tests | `python3 -m unittest test_kanon` | 2 Fehler aus `k1_preismodell.json` bzw. Schnittstellenbeschreibungen anderer Kapitel (Abschnitt 14.2 Nr. 9), keiner aus K2 |
 | Vergleich mit K1 | `python3 tools/preissim.py --strategien --jahre 1 --geschaefte 2000` | Lehrbuch-Rohertrag 2.312 € je Fahrzeug (14,1 %) |
 | Robustheit | `beweis_koennen` mit Seeds `grauthal` und `dornegg` | gleiches Bild, Abstand bestes zu zweitbestem 5,5 % und 2,3 % |
 

@@ -10,7 +10,7 @@
 | `daten/preismodell.json` | alle Parameter, maschinenlesbar, je Gruppe `_quelle`, je Einzelwert `_quellen` |
 | `tools/preissim.py` | Formeln als importierbare Funktionen, Betriebssimulation, Prüfungen, Kommandozeile |
 | `tools/test_preissim.py` | 80 Tests (Monotonie, Randfälle, Determinismus, Zielbereiche, Exploitschutz) |
-| `daten/kanon_vorschlaege/K1.json` | 14 Ereignisse, 9 Statistiken, 8 Schnittstellen, 1 Ort als Kanon-Ergänzung |
+| `daten/kanon_vorschlaege/k1_preismodell.json` | 14 Ereignisse, 9 Statistiken, 8 Schnittstellen, 1 Ort als Kanon-Ergänzung |
 
 **Wie man die Zahlen dieses Kapitels selbst nachprüft** (Python 3.13, nur Standardbibliothek):
 
@@ -1283,7 +1283,7 @@ Ran 80 tests in 154.399s
 OK
 ```
 
-**Andere Prüfer, die `preismodell.json` oder `preissim.py` lesen** (alle aus dem Ordner `Autohaus` gestartet, Lauf 2026-11-28 nach den Änderungen dieses Kapitels): `validate_betrieb.py` (K10) in Ordnung, 0 Fehler · `validate_inspektion.py` (K9) in Ordnung · `validate_daten.py` 0 Fehler · `test_verhandlungssim` (K2), `test_validate_betrieb`, `test_validate_inspektion`, `test_validate_daten`, `test_kanon`: 451 Tests, **1 Fehlschlag**, und der liegt nicht in K1: `test_kanon.test_schnittstellen_ohne_zahlen` beanstandet die Schnittstelle `reparaturplan` in `kanon_vorschlaege/k10_werkstatt_betrieb.json` (der Kapitelverweis „K10“ wird von der Verweisregel des Tests nicht erkannt). Zwei Beanstandungen desselben Tests in `K1.json` (Zahlen in den Hinweisen von `inseratsniveau`, `zielrohertrag`, `bodenwert`, `verhandlungsnachlass`; falscher Bereich der Statistik `belegung_mittel`) wurden in diesem Durchgang behoben.
+**Andere Prüfer, die `preismodell.json` oder `preissim.py` lesen** (alle aus dem Ordner `Autohaus` gestartet, Lauf 2026-11-28 nach den Änderungen dieses Kapitels): `validate_betrieb.py` (K10) in Ordnung, 0 Fehler · `validate_inspektion.py` (K9) in Ordnung · `validate_daten.py` 0 Fehler · `test_verhandlungssim` (K2), `test_validate_betrieb`, `test_validate_inspektion`, `test_validate_daten`, `test_kanon`: 451 Tests, **1 Fehlschlag**, und der liegt nicht in K1: `test_kanon.test_schnittstellen_ohne_zahlen` beanstandet die Schnittstelle `reparaturplan` in `kanon_vorschlaege/k10_werkstatt_betrieb.json` (der Kapitelverweis „K10“ wird von der Verweisregel des Tests nicht erkannt). Zwei Beanstandungen desselben Tests in `k1_preismodell.json` (Zahlen in den Hinweisen von `inseratsniveau`, `zielrohertrag`, `bodenwert`, `verhandlungsnachlass`; falscher Bereich der Statistik `belegung_mittel`) wurden in diesem Durchgang behoben.
 
 ---
 
@@ -1350,7 +1350,7 @@ Rechenweg: Wochengewinn × Anteil, z. B. Fachhändler 9.918 € × 35 % = 3.471 
 
 ## 18. Schnittstellen
 
-Was andere Kapitel bei K1 fragen dürfen. Die Namen der linken Spalte sind die Kanon-Schnittstellen (`daten/kanon.json` → `schnittstellen`) bzw. die Ergänzungen in `daten/kanon_vorschlaege/K1.json`; rechts steht die Python-Funktion in `tools/preissim.py`, die die Antwort heute rechnet. Jede Funktion gibt neben dem Ergebnis alle Teilfaktoren zurück, damit das Spiel jede Zahl erklären kann.
+Was andere Kapitel bei K1 fragen dürfen. Die Namen der linken Spalte sind die Kanon-Schnittstellen (`daten/kanon.json` → `schnittstellen`) bzw. die Ergänzungen in `daten/kanon_vorschlaege/k1_preismodell.json`; rechts steht die Python-Funktion in `tools/preissim.py`, die die Antwort heute rechnet. Jede Funktion gibt neben dem Ergebnis alle Teilfaktoren zurück, damit das Spiel jede Zahl erklären kann.
 
 | Schnittstelle | Funktion | Rückgabe | Wer fragt |
 |---|---|---|---|
@@ -1502,7 +1502,7 @@ Was erst Playtest, gekaufte Daten oder die gemeinsame Kalibrierung mit anderen K
 
 ## 21. Kanon-Ergänzungen und Abgleich mit anderen Kapiteln
 
-### 21.1 Ergänzungen in `daten/kanon_vorschlaege/K1.json`
+### 21.1 Ergänzungen in `daten/kanon_vorschlaege/k1_preismodell.json`
 
 Der Kanon selbst wurde **nicht** geändert. `python3 tools/kanon_check.py` meldet nach den Ergänzungen: keine Fehler.
 
@@ -1530,4 +1530,4 @@ K9 wurde gegen `preismodell.json` abgeglichen, bevor dieses Dokument vorlag. Bes
 
 ### 21.5 Was in diesem Durchgang geändert wurde
 
-Gegenüber dem Stand vom 2026-11-27 (vor dem Abbruch der Sitzung) sind hinzugekommen: dieses Dokument; die Regel **Winterlager** (`preismodell.json` → `winterlager`, `zeit.in_spielzeit`, Funktionen `winterlager` und `saisonlager_rechnung`, zwei Tests); drei neue Einträge in `offene_kalibrierung` (Marge gegen Fixkosten, Liquidität Stufe 1, Aufdeckungsquote) und die Überarbeitung des Eintrags „Saisonamplituden“; in `K1.json` zwei Ereignisse und eine Schnittstelle. Alle übrigen Zahlen sind unverändert; `fortschritt_referenz` und `belohnungsdeckel` wurden neu nachgerechnet und stimmen mit der Datei überein.
+Gegenüber dem Stand vom 2026-11-27 (vor dem Abbruch der Sitzung) sind hinzugekommen: dieses Dokument; die Regel **Winterlager** (`preismodell.json` → `winterlager`, `zeit.in_spielzeit`, Funktionen `winterlager` und `saisonlager_rechnung`, zwei Tests); drei neue Einträge in `offene_kalibrierung` (Marge gegen Fixkosten, Liquidität Stufe 1, Aufdeckungsquote) und die Überarbeitung des Eintrags „Saisonamplituden“; in `k1_preismodell.json` zwei Ereignisse und eine Schnittstelle. Alle übrigen Zahlen sind unverändert; `fortschritt_referenz` und `belohnungsdeckel` wurden neu nachgerechnet und stimmen mit der Datei überein.

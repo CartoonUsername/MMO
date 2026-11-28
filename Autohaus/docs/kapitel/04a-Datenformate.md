@@ -72,7 +72,7 @@ Geplant, noch nicht vorhanden (nur Hinweis, kein Fehler): `quests.json` (K4), `p
 
 | Datei | Kapitel | ergänzt |
 |---|---|---|
-| `K1.json` | K1 Preise | 12 Ereignisse, 9 Statistiken, 7 Schnittstellen, 1 Ort, 1 Einheit |
+| `k1_preismodell.json` | K1 Preise | 12 Ereignisse, 9 Statistiken, 7 Schnittstellen, 1 Ort, 1 Einheit |
 | `k2_verhandlung_kunden.json` | K2 Verhandlung | 26 Ereignisse, 36 Statistiken |
 | `k3_erfolge.json` | K3 Erfolge | 6 Ereignisse, 6 Statistiken |
 | `k9_einkauf_inspektion.json` | K9 Einkauf | 11 Ereignisse, 18 Statistiken, 3 Einkaufsquellen, 1 Einheit |

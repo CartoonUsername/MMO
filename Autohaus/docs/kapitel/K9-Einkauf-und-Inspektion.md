@@ -756,17 +756,17 @@ Keine davon blockiert den Bau; überall gilt der Standardvorschlag, und alles is
 ```
 $ python3 tools/validate_inspektion.py               → 0 Fehler, 1 Warnung, 2 Hinweise · IN ORDNUNG (Exit 0)
 $ python3 -m unittest tools.test_validate_inspektion → Ran 93 tests – OK
-$ python3 tools/kanon_check.py                       → FEHLER beim Laden: K1.json: doppelte ID 'hu_ergebnis'
+$ python3 tools/kanon_check.py                       → FEHLER beim Laden: k1_preismodell.json: doppelte ID 'hu_ergebnis'
 ```
 
 **Ehrlich zur einen Warnung und zum gescheiterten Kanon-Lauf:** Beides kommt **nicht** aus diesem
 Kapitel. Während dieser Arbeit hat ein parallel laufendes Kapitel die Datei
-`daten/kanon_vorschlaege/K1.json` abgelegt, die das Kanon-Ereignis `hu_ergebnis` ein zweites Mal
+`daten/kanon_vorschlaege/k1_preismodell.json` abgelegt, die das Kanon-Ereignis `hu_ergebnis` ein zweites Mal
 vergibt; `kanon_lib` lehnt doppelte IDs zu Recht ab, und deshalb scheitert `kanon_check.py`, bis K1
 seine Datei bereinigt hat. `validate_inspektion.py` fällt dann absichtlich auf „`kanon.json` plus die
 eigene K9-Ergänzung" zurück, meldet den Grund als Warnung und prüft weiter – K9 darf nicht an der
 Baustelle eines anderen Kapitels hängen. Mit `--streng` zählt diese Warnung wie ein Fehler und der Lauf
-endet mit Exit 1; vor dem Auftauchen von `K1.json` meldete derselbe Lauf `0 Fehler, 0 Warnungen`
+endet mit Exit 1; vor dem Auftauchen von `k1_preismodell.json` meldete derselbe Lauf `0 Fehler, 0 Warnungen`
 (Exit 0 auch mit `--streng`). Die eigenen Daten sind in beiden Fällen unverändert fehlerfrei, und die
 zwei Hinweise sind Absicht (Abschnitt 9).
 

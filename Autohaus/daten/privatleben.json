@@ -1,0 +1,458 @@
+{
+  "kapitel": "K5",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-28",
+  "_hinweis": "Daten zu Kapitel K5 (docs/kapitel/K5-Privatleben.md): Spielfigur, Privatkasse, Wohnstufen, Erholung, Beziehungen, Hobbys, Privatausgaben, eigenes Fahrzeug, Lebensweg und die Privatleben-Erfolge. Geprueft mit tools/validate_privatleben.py. Neue Ereignisse, Statistiken und Orte stehen in daten/kanon_vorschlaege/k5_privatleben.json.",
+  "_status": "Vorschlag (Claude, autorisiert nach CLAUDE.md). Folgt dem Standardvorschlag F12 aus docs/ENTSCHEIDUNGEN-OFFEN.md (Minimalmodell, keine Beduerfnisbalken, keine Romantik im MVP, Schalter voll/leicht/aus). Alle Betraege sind PLATZHALTER mit Herkunft im Feld 'herkunft' oder '_quelle'; SCHAETZUNG heisst: keine Quelle, begruendete Annahme.",
+  "_verbindlich": "Leitplanke 6 des Kanons: Erfolge und Privatleben veraendern nie Geld, Preise, Marktwerte, Kundenverhalten oder Fertigkeiten. Privatleben wirkt nur ueber den Erholungszustand auf genau zwei Stellen: Verhandlungsspielraum (K2) und Fehlerrisiko bei der Inspektion (K9). Privatausgaben kosten, sie bringen nie etwas ein.",
+  "_zeitregel": "Privates Geld laeuft in Marktzeit wie alle laufenden Kosten (K1 zeit.in_marktzeit enthaelt 'miete'; K10 rechnet je Marktmonat = 28 Markttage = 4 Spieltage). Private Zeit - Abende, Szenen, Stufen, Urlaub - laeuft in Spieltagen. Eine Woche im Kalender sind 7 Spieltage mit dem Sonntag als Ruhetag (Kanon welt.kalender).",
+
+  "spielfigur": {
+    "ereignis": "spielfigur_angelegt",
+    "grundsatz": "Die Spielfigur ist ein Mensch mit Geschichte, kein Werteblock. Sie hat keine Attribute, keine Fertigkeitspunkte und keinen Charakterbogen. Ihr einziger veraenderlicher Zustand ist die Erholung (ein Wort) - alles andere ist Chronik.",
+    "fest": [
+      {"id": "enkelkind", "text": "Enkelkind von Walter und Greta Dornegg, juengeres Geschwister von Lena (38). Etwa Anfang dreissig, Jugendfreund von Tarek Sonnberg (29). Hat den Hof im Fruehjahr nach Walters Tod uebernommen.", "quelle": "daten/welt.json spielerstart, figuren lena_dornegg und tarek_sonnberg"},
+      {"id": "wohnt_ueber_dem_hof", "text": "Wohnt am Anfang in der Wohnung ueber dem Hof, eine Tuer neben Greta.", "quelle": "Kanon orte wohnung_ueber_dem_hof"},
+      {"id": "kein_profi", "text": "Kein gelernter Gebrauchtwagenhaendler. Alles, was man kann, lernt man im Spiel - das ist die Meisterschaftsbehauptung (K3, R9).", "quelle": "KONZEPT, K3"}
+    ],
+    "waehlbar": [
+      {"id": "name", "art": "frei", "werte": [], "wirkung": "Steht auf dem Hofschild, im Vertrag und in der Chronik. Der Familienname bleibt Dornegg."},
+      {"id": "anrede", "art": "auswahl", "werte": ["er", "sie", "neutral"], "wirkung": "Grammatik und Anrede in allen Texten (Lenas 'mein Bruder' wird 'meine Schwester' oder 'du'). Keine Figur reagiert mechanisch anders.", "offen": "Die Weltbibel schreibt 'Bruder'. Die Wahl braucht drei Textvarianten fuer alle Saetze mit Anrede - Aufwand in K4/U1, siehe offene_punkte."},
+      {"id": "herkunft", "art": "auswahl", "werte": ["aus_der_werkstatt", "aus_dem_verkauf", "von_woanders"], "wirkung": "Aendert Worte, nicht Zahlen: Bruno redet mit 'aus_der_werkstatt' sofort Fachsprache, Vera Halm erkennt 'aus_dem_verkauf' als Kettenkollegen, bei 'von_woanders' erklaeren alle mehr. Die Einfuehrung ueberspringt je Herkunft zwei Hinweise, die man schon kennt. Keine Herkunft gibt einen Fertigkeitsbonus (Leitplanke 6)."},
+      {"id": "ankunftswagen", "art": "auswahl", "werte": ["kleinwagen_alt", "kombi_alt", "kein_wagen"], "wirkung": "Mit welchem Auto die Figur am ersten Tag auf den Hof faehrt. Privatvermoegen, nicht Bestand. Siehe eigenes_fahrzeug."},
+      {"id": "gesicht", "art": "auswahl", "werte": ["platzhalter_1", "platzhalter_2", "platzhalter_3", "platzhalter_4", "platzhalter_5", "platzhalter_6"], "wirkung": "Nur Darstellung (Platzhalter-Optik, V2)."}
+    ],
+    "welt_weiss": [
+      {"person": "greta_dornegg", "wissen": "Alles aus der Kindheit, nichts ueber das Leben in Lindhafen. Fragt nie direkt."},
+      {"person": "lena_dornegg", "wissen": "Die alten Streitpunkte, die eigenen Zahlen, warum sie verkaufen wollte."},
+      {"person": "tarek_sonnberg", "wissen": "Wer man mit siebzehn war. Erwartet, dass man es noch ist."},
+      {"person": "elfi_trommer", "wissen": "Das Kind, das fruehmorgens Broetchen holte. Ihr Morgensatz misst den Abstand zwischen damals und heute."},
+      {"person": "rolf_teichmann", "wissen": "Den Familiennamen - und was er ihm angetan hat."},
+      {"person": "vera_halm", "wissen": "Die Zahlen des Hofs, so weit sie oeffentlich sind. Nichts ueber die Person."}
+    ],
+    "veraenderung": [
+      {"id": "chronik", "wie": "Jede private Entscheidung mit Gewicht schreibt einen Satz in die Lebenshistorie (Ereignis chronikeintrag_privat). Die Chronik ist getrennt von der Geschaeftsrekordtafel (K3 Abschnitt Bestleistungen)."},
+      {"id": "ruf_im_viertel", "wie": "Was das Viertel ueber die Figur sagt, steht als Satz in Elfis Morgensatz und in Gretas Tischgespraechen - gespeist aus den Reputationsachsen des Kanons, nie als eigene Zahl."},
+      {"id": "wortwahl", "wie": "Nach 50 offengelegten Verkaeufen sagt die Figur in Gespraechen 'ich zeige Ihnen das' statt 'das ist normal'. Nur Text, gekoppelt an Statistiken, keine Wirkung."},
+      {"id": "erscheinung", "wie": "Kleidung und Hofwagen aendern sich mit Rang und Wohnstufe (Platzhalter-Optik). Kein Rang ist an Kleidung gebunden."},
+      {"id": "kein_werteblock", "wie": "Es gibt bewusst keine Werte wie Charisma, Ausdauer oder Gesundheit. Was die Figur kann, steht in den Meisterschaftsbereichen (K3) und ist Koennen des Spielers."}
+    ]
+  },
+
+  "privatkasse": {
+    "grundsatz": "Betriebskasse und Privatkasse sind getrennt wie im echten Einzelunternehmen. Die Privatkasse wird ausschliesslich aus der Entnahme des Inhabers gefuellt (K1 fixkosten.inhaberentnahme_eur_je_marktmonat, K10 Posten 'inhaberentnahme'). Privatleben kann damit nie Geld erzeugen, nur ausgeben, was der Betrieb vorher als Kosten getragen hat.",
+    "entnahme_quelle": "daten/betrieb.json fixkosten_posten 'inhaberentnahme' (1.600 bis 4.400 EUR je Marktmonat nach Haendlerrang, Festlegung K1)",
+    "entnahmestufen": [
+      {"id": "knapp", "faktor": 0.75, "wirkung": "Betriebsbilanz um ein Viertel der Entnahme besser, Privatkasse waechst langsam oder gar nicht. Die Massnahme, die K10 bei Liquiditaetsnot als 'ehrlichste und unangenehmste' nennt."},
+      {"id": "ueblich", "faktor": 1.0, "wirkung": "Der Wert aus K1. Standard."},
+      {"id": "grosszuegig", "faktor": 1.25, "wirkung": "Mehr privat, weniger Puffer im Betrieb. Die Betriebsbilanz zeigt die Differenz als eigene Zeile."}
+    ],
+    "aenderung": "Hoechstens einmal je Marktmonat, im Monatsabschluss. Erzeugt Ereignis inhaberentnahme_geaendert.",
+    "lebenshaltung_eur_je_marktmonat": 1050,
+    "lebenshaltung_herkunft": "SCHAETZUNG nach der Groessenordnung der Konsumausgaben Alleinlebender ohne Wohnen (Destatis, Laufende Wirtschaftsrechnungen; Zahl in dieser Sitzung nicht neu abgerufen - vor Umsetzung pruefen). Wird pauschal abgebucht: kein Einkaufen, kein Kochen, keine Rechnung zum Anklicken.",
+    "privateinlage": "Erspartes kann jederzeit als Einlage in die Betriebskasse fliessen (Ereignis privateinlage_geleistet). Nullsumme: Geld, das der Betrieb vorher als Entnahme abgegeben hat, kommt zurueck. Keine Verzinsung, kein Aufschlag.",
+    "untergrenze": "Die Privatkasse kann nicht unter null fallen. Reicht sie fuer eine laufende Wohnstufe nicht, schlaegt Lena (oder das Monatsblatt bei 'leicht'/'aus') eine kleinere Wohnstufe oder eine hoehere Entnahme vor - mit Vorlauf von einem Marktmonat, nie als ploetzliche Raeumung."
+  },
+
+  "wohnstufen": [
+    {
+      "id": "hofwohnung",
+      "stufe_nr": 1,
+      "name_de": "Zwei Zimmer ueber dem Hof",
+      "name_en": "Two rooms above the yard",
+      "ort": "wohnung_ueber_dem_hof",
+      "kosten": 0,
+      "laufende_kosten": 380,
+      "rueckfluss_bei_auszug": 0,
+      "mindestrang": "hinterhof",
+      "herkunft": "SCHAETZUNG: warm, an die Erbengemeinschaft; 48 qm Gewerbelage Walbek. Die Wohnung am Seeweg kostet laut Weltbibel 'das Doppelte' - daran ist diese Zahl ausgerichtet.",
+      "wirkung": {"arbeitsabende_bis_angespannt": 3, "arbeitsabende_bis_erschoepft": 5, "ruheabende_fuer_ausgeruht": 2, "zuschlag_pp": 0, "text": "Kurzer Weg, laute Naechte: ein einzelner freier Abend bringt die Figur hoechstens auf 'normal', erst zwei freie Abende in Folge (oder Samstag und Sonntag) auf 'ausgeruht'."},
+      "voraussetzung": {"form": "ereignis", "ereignis": "hof_uebernommen"},
+      "voraussetzung_text": "Startwohnung.",
+      "sichtbare_veraenderung": "Matratze auf dem Boden, Umzugskartons, ein Fenster auf den Hof. Nachts das Licht der Nordkranz-Werbung an der Decke."
+    },
+    {
+      "id": "hofwohnung_ausgebaut",
+      "stufe_nr": 2,
+      "name_de": "Die Wohnung ueber dem Hof, ausgebaut",
+      "name_en": "The flat above the yard, renovated",
+      "ort": "wohnung_ueber_dem_hof",
+      "kosten": 14500,
+      "laufende_kosten": 380,
+      "rueckfluss_bei_auszug": 0,
+      "mindestrang": "hinterhof",
+      "herkunft": "SCHAETZUNG: Schallschutzfenster zum Hof (vier Fenster), neues Bad, Boden und Kueche in einfacher Ausfuehrung. Einbauten bleiben im Haus, beim Auszug kommt nichts zurueck.",
+      "wirkung": {"arbeitsabende_bis_angespannt": 3, "arbeitsabende_bis_erschoepft": 5, "ruheabende_fuer_ausgeruht": 1, "zuschlag_pp": 0, "text": "Die Fenster halten den Hof draussen: ein freier Abend reicht fuer 'ausgeruht'. Arbeitsabende kosten so wenig wie vorher, der Weg bleibt vierzehn Stufen."},
+      "voraussetzung": {"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "greta_dornegg", "stufe": 1}},
+      "voraussetzung_text": "Greta muss zustimmen - es ist auch ihr Haus. Ihre erste Stufe ist der Kuechentisch.",
+      "sichtbare_veraenderung": "Neue Fenster, ein richtiges Bett, Walters alter Schreibtisch am Fenster. Gretas Kaffeeduft kommt weiter durch die Tuer."
+    },
+    {
+      "id": "wohnung_seeweg",
+      "stufe_nr": 3,
+      "name_de": "Wohnung am Seeweg",
+      "name_en": "Flat on Seeweg",
+      "ort": "wohnung_seeweg",
+      "kosten": 3360,
+      "laufende_kosten": 960,
+      "rueckfluss_bei_auszug": 2160,
+      "mindestrang": "kleinhaendler",
+      "herkunft": "SCHAETZUNG: 70 qm in Seegrund, warm das Doppelte der Hofwohnung (Weltbibel). Einmalig: Umzug 1.200 EUR und Kaution 2.160 EUR (drei Kaltmieten); die Kaution kommt beim Auszug zurueck und ist kein Ertrag.",
+      "wirkung": {"arbeitsabende_bis_angespannt": 3, "arbeitsabende_bis_erschoepft": 4, "ruheabende_fuer_ausgeruht": 1, "zuschlag_pp": 0, "text": "Zum ersten Mal hoert man abends nichts von der Arbeit: ein freier Abend reicht fuer 'ausgeruht'. Aber vierzig Minuten Fahrt machen lange Wochen teurer - schon der vierte Arbeitsabend in Folge fuehrt zu 'erschoepft'."},
+      "voraussetzung": {"form": "ereignis", "ereignis": "haendlerrang_erreicht", "filter": {"rang": "kleinhaendler"}},
+      "voraussetzung_text": "Der Vermieter will eine Selbstauskunft mit Einkommen. Ab Kleinhaendler reicht die Entnahme fuer Miete und Lebenshaltung.",
+      "sichtbare_veraenderung": "Balkon zum Wasser, Parkett, kein Hofgeraeusch. Im Flur steht ein Paar Arbeitsschuhe, das man nicht mehr reinnimmt."
+    },
+    {
+      "id": "haus_birkenhang",
+      "stufe_nr": 4,
+      "name_de": "Haus am Birkenhang",
+      "name_en": "House on Birkenhang",
+      "ort": "haus_birkenhang",
+      "kosten": 102000,
+      "laufende_kosten": 1649,
+      "rueckfluss_bei_auszug": 68000,
+      "mindestrang": "fachhaendler",
+      "herkunft": "SCHAETZUNG: Reihenendhaus Seegrund, Kaufpreis 340.000 EUR. Eigenkapital 20 Prozent (68.000) plus Kaufnebenkosten rund 10 Prozent (34.000: Grunderwerbsteuer je Bundesland 3,5 bis 6,5 Prozent, Notar und Grundbuch rund 2 Prozent, Makler bis 3,57 Prozent - Groessenordnungen, kein Rechtsrat). Darlehen 272.000 EUR zu 3,6 Prozent Zins und 2 Prozent Tilgung ergibt 1.269 EUR Rate, dazu 380 EUR Nebenkosten und Ruecklage. Beim Auszug kommt hoechstens das Eigenkapital zurueck - keine Wertsteigerung, kein Immobilienhandel.",
+      "wirkung": {"arbeitsabende_bis_angespannt": 3, "arbeitsabende_bis_erschoepft": 5, "ruheabende_fuer_ausgeruht": 1, "zuschlag_pp": 0, "text": "Erholt wie am Seeweg, ohne dessen Preis fuer lange Wochen. Die Doppelgarage nimmt einen Projektwagen auf. Mehr bringt es nicht - und genau das ist Absicht."},
+      "voraussetzung": {"form": "und", "bedingungen": [{"form": "ereignis", "ereignis": "haendlerrang_erreicht", "filter": {"rang": "fachhaendler"}}, {"form": "statistik", "statistik": "serie_tage_ohne_liquiditaetswarnung", "min": 84}]},
+      "voraussetzung_text": "Sibel Arlan finanziert privat nur bei stabilen Zahlen: Fachhaendler und ein Quartal ohne Liquiditaetswarnung. Selbststaendige brauchen auch in Wirklichkeit mehrere stabile Abschluesse fuer eine Baufinanzierung.",
+      "sichtbare_veraenderung": "Ein Garten, der nicht gepflegt werden muss, eine Garage mit Werkbank, ein Zimmer, in dem Greta uebernachten kann. Der Hof ist von hier aus nicht zu sehen."
+    }
+  ],
+  "wohnregeln": [
+    "Wohnen ist nie Pflicht: mit der Startwohnung erreicht man jeden Erfolg ausser denen, die ausdruecklich einen Umzug oder Ausbau verlangen (vier in diesem Kapitel, 'zuhause' in K3), und keine Wohnstufe hebt die Wirkung des Erholungszustands - sie aendert nur, wie viele freie Abende man dafuer braucht.",
+    "Keine Einrichtungsarbeit: kein Moebelschieben, keine Deko-Punkte, kein Putzen. Der Ausbau ist eine Entscheidung mit einem Betrag und einer Bauzeit von 2 Spieltagen.",
+    "Zurueck geht immer: wer am Seeweg wohnt, kann in die Hofwohnung zurueck (Greta hat das Zimmer nie vermietet). Ein Rueckzug ist kein Scheitern, die Chronik schreibt 'zurueck nach Walbek'.",
+    "Keine Verlustbedingung im Privaten: Reicht die Privatkasse nicht, gibt es eine Vorwarnung mit einem Marktmonat Vorlauf und zwei Wege (Entnahme hoch oder kleiner wohnen)."
+  ],
+
+  "erholung": {
+    "grundsatz": "Vier Zustaende statt Balken (Kanon erholungszustaende). Nichts sinkt von allein, nichts sinkt in der Pause, keine Handlung wird verboten. Der Zustand wirkt auf genau zwei Stellen und hat eine ausdrueckliche Obergrenze.",
+    "zustaende": [
+      {"id": "ausgeruht", "rang": 1, "wirkung": {"verhandlung_zugestaendnisbudget_pp": 10, "inspektion_erkennbarkeit_pp": 0, "falsche_antwort_markiert": true}, "obergrenze_betrag_pp": 10, "text": "Zehn Prozent mehr Spielraum fuer Zugestaendnisse; die Gespraechshilfe markiert eine schwache Antwort, bevor man sie gibt."},
+      {"id": "normal", "rang": 0, "wirkung": {"verhandlung_zugestaendnisbudget_pp": 0, "inspektion_erkennbarkeit_pp": 0, "falsche_antwort_markiert": true}, "obergrenze_betrag_pp": 0, "text": "Der Bezugspunkt. Alle Zahlen in K2 und K9 gelten ohne Abzug."},
+      {"id": "angespannt", "rang": -1, "wirkung": {"verhandlung_zugestaendnisbudget_pp": -10, "inspektion_erkennbarkeit_pp": -10, "falsche_antwort_markiert": false}, "obergrenze_betrag_pp": 20, "text": "Zehn Prozent weniger Spielraum, zehn Punkte weniger Erkennbarkeit bei Hinweisen. Die Gespraechshilfe schweigt."},
+      {"id": "erschoepft", "rang": -2, "wirkung": {"verhandlung_zugestaendnisbudget_pp": -25, "inspektion_erkennbarkeit_pp": -20, "falsche_antwort_markiert": false}, "obergrenze_betrag_pp": 45, "text": "Ein Viertel weniger Spielraum, zwanzig Punkte weniger Erkennbarkeit. Man kann alles weiter tun - man tut es schlechter."}
+    ],
+    "_quelle_wirkung": "Verhandlung: daten/verhandlung.json gespraechskern.erholungswirkung (Zugestaendnisbudget-Faktor 1,10 / 1,00 / 0,90 / 0,75), hier als Prozentpunkte. Inspektion: K9 (Erschoepfung kostet 10 bis 20 Punkte Erkennbarkeit, daten/inspektion.json lesarten.bedingungsbonus); 'angespannt' -10 und 'erschoepft' -20 ist die Festlegung K5 innerhalb dieser Spanne.",
+    "uebergaenge": {
+      "takt": "Einmal je Spieltag, nach der Abendentscheidung. Der neue Zustand gilt fuer den naechsten Spieltag.",
+      "arbeitsabend": "Die Kette der Arbeitsabende in Folge waechst um eins. Bei Kettenlaenge 2 faellt 'ausgeruht' auf 'normal' (Erholung verbraucht sich). Bei Erreichen von wohnstufe.arbeitsabende_bis_angespannt und von wohnstufe.arbeitsabende_bis_erschoepft faellt der Zustand je eine Stufe, nie unter 'erschoepft'.",
+      "ruheabend": "Ausruhen, jemanden treffen, ein Hobby, ein Fest oder der Sonntag. Die Kette der Arbeitsabende beginnt neu, der Zustand steigt eine Stufe - bis 'normal', und bis 'ausgeruht' erst, wenn so viele Ruheabende in Folge erreicht sind, wie wohnstufe.ruheabende_fuer_ausgeruht verlangt.",
+      "belastende_szene": "Ein Streit am Kuechentisch (Lena, Stufe 2) ist ein Ruheabend ohne Stufengewinn: die Kette der Arbeitsabende beginnt neu, der Zustand bleibt.",
+      "sonntag": "Der Sonntag ist Ruhetag (Kanon welt.kalender.ruhetag) und zaehlt automatisch als Ruheabend. Wer will, kann auch sonntags arbeiten ('Sonntag im Buero') - dann zaehlt er als Arbeitsabend.",
+      "pause": "Waehrend das Spiel aus ist, passiert nichts. Kein Zustand verfaellt, keine Kette laeuft weiter.",
+      "was_ein_arbeitsabend_bringt": "Eine zusaetzliche Bueroaufgabe am Abend (Inserate, Rueckrufe, Kalkulation) - die Abwaegung ist echt, weil der Abend einen Gegenwert hat. Was genau, legt 03/K10 fest; K5 bewertet ihn nicht."
+    },
+    "auffuellen_durch": [
+      {"id": "ausruhen", "dauer": "1 Abend", "dauer_abende": 1, "kosten_eur": 0, "wirkung": "Ruheabend.", "ereignis": "abend_entschieden"},
+      {"id": "jemanden_treffen", "dauer": "1 Abend", "dauer_abende": 1, "kosten_eur": 0, "wirkung": "Ruheabend und, wenn die Figur Zeit hat, eine Szene. Kosten nur, wenn eine Privatausgabe gewaehlt wird (Essen mit Lena).", "ereignis": "person_getroffen"},
+      {"id": "hobby", "dauer": "1 Abend", "dauer_abende": 1, "kosten_eur": 0, "wirkung": "Ruheabend; Kosten je Hobby siehe hobbys.", "ereignis": "hobby_ausgeuebt"},
+      {"id": "sonntag", "dauer": "automatisch", "dauer_abende": 1, "kosten_eur": 0, "wirkung": "Ruheabend ohne Entscheidung.", "ereignis": "abend_entschieden"},
+      {"id": "freies_wochenende", "dauer": "Samstag und Sonntag", "dauer_abende": 2, "kosten_eur": 0, "wirkung": "Zwei Ruheabende in Folge - in der Hofwohnung der kuerzeste Weg zu 'ausgeruht'. Kostet die Samstagskunden.", "ereignis": "wochenende_freigenommen"},
+      {"id": "kurzurlaub", "dauer": "1 Spieltag weg", "dauer_abende": 1, "kosten_eur": 450, "wirkung": "Danach 'ausgeruht', gleich in welcher Wohnung. Der Hof bleibt einen Spieltag zu oder laeuft mit Vertretung; Standkosten laufen 7 Markttage weiter.", "ereignis": "eigener_urlaub_genommen"},
+      {"id": "urlaub", "dauer": "3 Spieltage weg", "dauer_abende": 3, "kosten_eur": 1900, "wirkung": "Danach 'ausgeruht' und eine Chronikseite. Drei Spieltage sind 21 Markttage Standkosten - Urlaub ist ein Luxus, nie eine Notwendigkeit.", "ereignis": "eigener_urlaub_genommen"}
+    ],
+    "obergrenzen": {
+      "spitzenwirkung_pp": 10,
+      "spitzenwirkung_text": "Der beste Zustand bringt zusammen ueber beide Kanaele hoechstens 10 Prozentpunkte gegenueber 'normal'. Wohnstufen, Hobbys und Privatausgaben duerfen keinen eigenen Zuschlag haben (zuschlag_pp = 0).",
+      "freizeitvorsprung_pp": 10,
+      "freizeitvorsprung_text": "Wer jeden Abend frei nimmt, steht im Mittel der Werktage hoechstens 10 Prozentpunkte besser da als jemand auf dem Mindestweg (ein freier Abend unter der Woche plus Sonntag).",
+      "pflicht_ruheabende_je_woche": 1,
+      "pflicht_text": "Ein freier Abend unter der Woche (plus Sonntag) reicht in JEDER Wohnstufe, damit die Figur im Mittel ohne Abzug arbeitet. Mehr ist nie noetig.",
+      "dauerarbeit_nachteil_pp": 45,
+      "dauerarbeit_text": "Wer nie aufhoert, auch sonntags nicht, landet bei 'erschoepft' - hoechstens 45 Prozentpunkte zusammen. Das ist eine spuerbare Folge, kein Verbot: jede Handlung bleibt moeglich.",
+      "mindestweg_strategie": "mindestweg",
+      "bestweg_strategie": "jeden_abend_frei",
+      "dauerarbeit_strategie": "durcharbeiten"
+    },
+    "strategien_zur_pruefung": [
+      {"id": "durcharbeiten", "woche": "AAAAAAA", "text": "Jeden Abend arbeiten, auch sonntags."},
+      {"id": "nur_ruhetag", "woche": "AAAAAAR", "text": "Montag bis Samstag arbeiten, Sonntag frei."},
+      {"id": "mindestweg", "woche": "AARAAAR", "text": "Mittwoch und Sonntag frei."},
+      {"id": "wochenende_frei", "woche": "AAAAARR", "text": "Samstag und Sonntag frei."},
+      {"id": "ausgewogen", "woche": "AARAARR", "text": "Mittwoch, Samstag und Sonntag frei."},
+      {"id": "jeden_abend_frei", "woche": "RRRRRRR", "text": "Nie abends arbeiten."}
+    ],
+    "strategien_lesart": "Woche von Montag bis Sonntag, A = Arbeitsabend, R = Ruheabend. Gemittelt werden die Werktage Montag bis Samstag ueber acht Wochen nach vier Wochen Einschwingen, Start 'normal'. tools/validate_privatleben.py rechnet das fuer jede Wohnstufe und jeden Modus nach.",
+    "modi": [
+      {"id": "voll", "untergrenze_rang": -2, "personen": "kern und erweitert", "text": "Alle vier Zustaende, sechs Figuren, alle Szenen, sensible Straenge mit Inhaltshinweis."},
+      {"id": "leicht", "untergrenze_rang": -1, "personen": "kern", "text": "Tiefster Zustand ist 'angespannt'. Drei Figuren, keine sensiblen Straenge, Abend als eine Zeile."},
+      {"id": "aus", "untergrenze_rang": 0, "personen": "keine", "text": "Immer 'normal', keine Abendentscheidung, keine Szenen. Die Figuren bleiben als Kontakte und in der Hauptquest; Elfis Morgensatz bleibt (Weltbibel 13.4). Die Privatleben-Erfolge sind dann nicht erreichbar und werden im Erfolgsbuch als 'Privatleben aus' gekennzeichnet, nicht versteckt."}
+    ]
+  },
+
+  "beziehungen": [
+    {
+      "figur": "greta_dornegg",
+      "art": "familie",
+      "kreis": "kern",
+      "anliegen": "Dass der Hof weitergeht und dabei niemand belogen wird - und dass jemand am Tisch sitzt, wenn sie kocht.",
+      "entwicklung": [
+        {"stufe": 1, "szene": "greta_kuechentisch", "inhalt": "Sie erzaehlt vom Hof und nennt zwei Altkunden mit Namen.", "ausloeser": {"form": "ereignis", "ereignis": "person_getroffen", "filter": {"person": "greta_dornegg"}}},
+        {"stufe": 2, "szene": "greta_fotoalbum", "inhalt": "Sie oeffnet das Fotoalbum und die Kundenkartei 1998 bis 2012 - und erwaehnt nebenbei ihre Knie und die vierzehn Stufen.", "ausloeser": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "greta_dornegg", "stufe": 1}}, {"form": "ereignis", "ereignis": "offenlegung_vollstaendig"}, {"form": "ereignis", "ereignis": "person_getroffen", "filter": {"person": "greta_dornegg"}}]}},
+        {"stufe": 3, "szene": "greta_der_brief", "inhalt": "Sie gibt den Schluessel zum Aktenschrank und erzaehlt, warum sie geschwiegen hat - aber nur, wenn die Spielfigur von selbst die richtige Frage stellt. Inhalt der Szene gehoert K4 (Historienfall Teichmann).", "ausloeser": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "greta_dornegg", "stufe": 2}}, {"form": "ereignis", "ereignis": "historienluecke_gefunden"}, {"form": "ereignis", "ereignis": "person_getroffen", "filter": {"person": "greta_dornegg"}}]}}
+      ],
+      "wirkung_im_spiel": "Hinweise auf Altkunden und Vorbesitzer in Gespraechen (Weltbibel). Ab Stufe 2 oeffnet sie die Quelle 'Tipp aus dem Bekanntenkreis' (K9 Abschnitt 2.12) und das Hofalbum. Keine Preiswirkung.",
+      "vernachlaessigung_folge": "Greta kuehlt nicht durch Zeit ab, sondern durch Werte: wer dreimal einen Mangel verschweigt, findet die Tuer angelehnt statt offen. Stufe sinkt um eins, die Bekanntenkreis-Tipps bleiben aus, bis eine Wiedergutmachungsszene gespielt ist. Sie bleibt Familie - sie hoert nur auf zu erzaehlen.",
+      "abkuehlen_durch": "werte_verletzt",
+      "abkuehl_schwelle": 3,
+      "wiederannaeherung": "Ein Abend, an dem die Spielfigur den verschwiegenen Mangel selbst anspricht (Szene greta_offenes_wort)."
+    },
+    {
+      "figur": "tarek_sonnberg",
+      "art": "freundschaft",
+      "kreis": "kern",
+      "anliegen": "Einen Abend, an dem es nicht um Autos geht.",
+      "entwicklung": [
+        {"stufe": 1, "szene": "tarek_wiedersehen", "inhalt": "Er kommt unangemeldet auf den Hof und will nur ein Bier.", "ausloeser": {"form": "ereignis", "ereignis": "person_hat_angerufen", "filter": {"person": "tarek_sonnberg"}}},
+        {"stufe": 2, "szene": "tarek_nachtfahrt", "inhalt": "Eine Nachtfahrt nach Lindhafen im Fuehrerhaus. Kein Geschaeft, nur Strasse und Radio.", "ausloeser": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "tarek_sonnberg", "stufe": 1}}, {"form": "ereignis", "ereignis": "person_getroffen", "anzahl": 2, "filter": {"person": "tarek_sonnberg", "thema": "privat"}}]}},
+        {"stufe": 3, "szene": "tarek_bleiben", "inhalt": "Er fragt, ob er auf dem Hof arbeiten soll. Es gibt keine richtige Antwort; beide Antworten halten die Stufe.", "ausloeser": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "tarek_sonnberg", "stufe": 2}}, {"form": "ereignis", "ereignis": "termin_abgesagt", "filter": {"zugunsten_von": "tarek_sonnberg"}}]}}
+      ],
+      "wirkung_im_spiel": "Transporte und Fernkauf ueber den Speditionshof (Weltbibel, K9 Fernkauf). Ab Stufe 2 der Bekanntenkreis-Tipp aus dem Fahrermilieu. Keine Preiswirkung durch die Beziehung selbst.",
+      "vernachlaessigung_folge": "Die Figur, die man verlieren kann: wer dreimal in Folge absagt oder ihn nur fuer Auftraege anruft, bekommt beim dritten Mal eine Absage und danach keinen Anruf mehr. Stufe sinkt um eins, Fernkaeufe laufen ueber fremde Fahrer zum normalen Preis. Kein Geldabzug - eine Tuer, die zu ist.",
+      "abkuehlen_durch": "abgelehnt",
+      "abkuehl_schwelle": 3,
+      "wiederannaeherung": "Selbst anrufen, ohne Auftrag (Szene tarek_ohne_grund). Er geht beim zweiten Mal ran."
+    },
+    {
+      "figur": "bruno_kessel",
+      "art": "mentor",
+      "kreis": "kern",
+      "anliegen": "Dass das Handwerk bleibt und der Enkel seines Freundes nicht untergeht.",
+      "entwicklung": [
+        {"stufe": 1, "szene": "bruno_geraeusch", "inhalt": "Er zeigt ein Geraeusch und benennt es.", "ausloeser": {"form": "ereignis", "ereignis": "person_getroffen", "filter": {"person": "bruno_kessel"}}},
+        {"stufe": 2, "szene": "bruno_kartenabend", "inhalt": "Der Donnerstag bei Greta: Karten, Kaffee, zwei Geschichten ueber Walter, eine davon wahr.", "ausloeser": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "bruno_kessel", "stufe": 1}}, {"form": "ereignis", "ereignis": "person_getroffen", "filter": {"person": "bruno_kessel", "thema": "kartenabend"}}]}},
+        {"stufe": 3, "szene": "bruno_gestaendnis", "inhalt": "Er erzaehlt vom Teichmann-Wagen und ueberlaesst der Spielfigur, was daraus wird. Inhalt gehoert K4.", "ausloeser": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "bruno_kessel", "stufe": 2}}, {"form": "ereignis", "ereignis": "notloesung_eingebaut"}, {"form": "ereignis", "ereignis": "mangel_offengelegt"}]}}
+      ],
+      "wirkung_im_spiel": "Fremdwerkstatt und Lehrer (Weltbibel, K10). Der Lehrgang ist eine Fachszene der Weltbibel und gehoert der Meisterschaftsschiene, nicht dem Privatleben - der Kartenabend ist das Private.",
+      "vernachlaessigung_folge": "Bruno kuehlt ab, wenn man ihm zweimal eine verschwiegene Notloesung unterschiebt. Er arbeitet weiter fuer den Hof, aber er erklaert nichts mehr und kommt nicht mehr zum Kartenabend.",
+      "abkuehlen_durch": "werte_verletzt",
+      "abkuehl_schwelle": 2,
+      "wiederannaeherung": "Mit dem Wagen zu ihm fahren und die Notloesung selbst zeigen."
+    },
+    {
+      "figur": "lena_dornegg",
+      "art": "familie",
+      "kreis": "erweitert",
+      "anliegen": "Dass ihr Geschwister nicht denselben Fehler macht wie der Vater - und ein Abend, an dem nicht ueber Zahlen geredet wird.",
+      "entwicklung": [
+        {"stufe": 1, "szene": "lena_cafe", "inhalt": "Im Cafe Dorneblick: sie fragt nach dem Hof und meint die Person.", "ausloeser": {"form": "ereignis", "ereignis": "person_getroffen", "filter": {"person": "lena_dornegg"}}},
+        {"stufe": 2, "szene": "lena_streit", "inhalt": "Streit am Kuechentisch ueber Walter. Belastende Szene: Ruheabend ohne Stufengewinn. Danach ist es besser, nicht vorher.", "ausloeser": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "lena_dornegg", "stufe": 1}}, {"form": "ereignis", "ereignis": "liquiditaetswarnung"}]}},
+        {"stufe": 3, "szene": "lena_hafen", "inhalt": "Sie bleibt ueber Nacht, sie gehen morgens am Hafenbecken entlang, und sie sagt, warum sie damals verkaufen wollte.", "ausloeser": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "lena_dornegg", "stufe": 2}}, {"form": "ereignis", "ereignis": "person_getroffen", "filter": {"person": "lena_dornegg", "thema": "familie"}}]}}
+      ],
+      "wirkung_im_spiel": "Lena traegt die Kampagne (Buchhaltung, Quartalsgespraech, Nordkranz-Schreiben - K4). Privat ist nur der Abend ohne Zahlen. Ihre Kampagnenrolle laeuft auch, wenn die private Stufe 0 bleibt.",
+      "vernachlaessigung_folge": "Wer zweimal ihre Einladung nach Lindhafen ausschlaegt, bekommt die Auswertung kuenftig per Post statt am Tisch. Die Zahlen sind dieselben, das Gespraech fehlt.",
+      "abkuehlen_durch": "abgelehnt",
+      "abkuehl_schwelle": 2,
+      "wiederannaeherung": "Nach Lindhafen fahren, ohne Mappe (Szene lena_ohne_mappe)."
+    },
+    {
+      "figur": "norbert_sahm",
+      "art": "mentor",
+      "kreis": "erweitert",
+      "anliegen": "Dass die Fahrzeuge im Becken bleiben und ordentlich behandelt werden - und dass jemand zuhoert.",
+      "entwicklung": [
+        {"stufe": 1, "szene": "norbert_thermoskanne", "inhalt": "Kaffee aus der Thermoskanne in der Klassikerhalle. Er prueft, ob man zuhoert.", "ausloeser": {"form": "ereignis", "ereignis": "hobby_ausgeuebt", "filter": {"hobby": "oldtimertreffen"}}},
+        {"stufe": 2, "szene": "norbert_fundliste", "inhalt": "Die erste Fundliste: drei Hinweise, zwei nutzlos, einer sehr gut.", "ausloeser": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "norbert_sahm", "stufe": 1}}, {"form": "ereignis", "ereignis": "hobby_ausgeuebt", "anzahl": 2, "filter": {"hobby": "oldtimertreffen"}}]}},
+        {"stufe": 3, "szene": "norbert_ordner", "inhalt": "Zugang zum vollstaendigen Verzeichnis und seine Fuersprache im Becken.", "ausloeser": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "norbert_sahm", "stufe": 2}}, {"form": "ereignis", "ereignis": "museumsstueck_aufgenommen"}]}}
+      ],
+      "wirkung_im_spiel": "Die Klassikerschiene und die Albumachse 'fundliste' (Weltbibel, K3). Der Weg dorthin fuehrt ueber das Hobby Oldtimertreffen, nicht ueber Geld.",
+      "vernachlaessigung_folge": "Wer einen Klassiker aus dem Becken zerlegt oder ohne Erhalt weiterverkauft, verliert ihn still: keine Fundlisten mehr, die Halle bleibt offen, aber niemand redet.",
+      "abkuehlen_durch": "werte_verletzt",
+      "abkuehl_schwelle": 1,
+      "wiederannaeherung": "Keine. Norbert verzeiht nicht - das ist die eine Figur, bei der eine Entscheidung endgueltig ist, und das Spiel sagt es vorher."
+    },
+    {
+      "figur": "elfi_trommer",
+      "art": "nachbarschaft",
+      "kreis": "erweitert",
+      "anliegen": "Dass das Viertel bleibt, wie es war, und dass endlich jemand das Hoftor streicht.",
+      "entwicklung": [
+        {"stufe": 1, "szene": "elfi_morgensatz", "inhalt": "Sie kommentiert den Hof.", "ausloeser": {"form": "ereignis", "ereignis": "hof_uebernommen"}},
+        {"stufe": 2, "szene": "elfi_warnung", "inhalt": "Sie erzaehlt, was Nordkranz im Viertel fragt.", "ausloeser": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "elfi_trommer", "stufe": 1}}, {"form": "ereignis", "ereignis": "privatausgabe_getaetigt", "filter": {"ausgabe": "hoftor_streichen"}}]}},
+        {"stufe": 3, "szene": "elfi_fuersprache", "inhalt": "Sie empfiehlt den Hof unaufgefordert weiter - oder warnt vor ihm. Die Empfehlung ist die normale Empfehlungsquelle aus K2, keine Sonderwirkung.", "ausloeser": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "elfi_trommer", "stufe": 2}}, {"form": "ereignis", "ereignis": "stadtfest_besucht", "filter": {"kennung": "hafenfest_walbek"}}]}}
+      ],
+      "wirkung_im_spiel": "Wiedereinstieg nach der Pause (Morgensatz, R10). Keine Mechanik ausser der Zeile - und die Zeile bleibt auch bei 'Privatleben: aus'.",
+      "vernachlaessigung_folge": "Elfi kuehlt nicht ab. Ihr Satz wird nur kuerzer, wenn man ein halbes Jahr nicht zum Hafenfest kommt.",
+      "abkuehlen_durch": "keines",
+      "abkuehl_schwelle": 0,
+      "wiederannaeherung": "Nicht noetig."
+    }
+  ],
+  "abkuehlung": {"ereignis_entscheidung": "einladung_abgelehnt", "ereignis_folge": "beziehung_abgekuehlt", "statistik": "einladungen_abgelehnt", "stufe_sinkt_um": 1, "stufe_nie_unter": 1, "einladung_hoechstens_alle_spieltage": 7, "verfall_durch_zeit": false},
+  "beziehungsregeln": [
+    "Fortschritt aus Zeit und Entscheidungen, nie aus Geschenken: Keine Privatausgabe hebt eine Stufe. Ein Geschenk kann eine Szene einfaerben, nicht ausloesen.",
+    "Figuren fangen selbst an: jede Kernfigur meldet sich hoechstens alle 7 Spieltage von sich aus (Ereignis person_hat_angerufen), mit Anliegen oder Einladung. Nie mehr als eine Einladung je Abend.",
+    "Abkuehlen nur durch Entscheidungen: abgesagte Einladungen (einladung_abgelehnt) oder verletzte Werte. Zeit allein kuehlt nie ab, die Pause schon gar nicht.",
+    "Abkuehlen ist eine Folge, keine Strafe: die Stufe sinkt um eins und nie unter 1, gespielte Szenen bleiben in der Chronik, kein Geld geht verloren - nur ein Zugang oder ein Gespraech.",
+    "Jede Kernfigur ist mit der Startwohnung, ohne Privatausgabe und mit einem freien Abend je Woche auf Stufe 3 erreichbar.",
+    "Figuren koennen ablehnen: wer gegen ihre Werte handelt, bekommt eine Absage - auch auf Stufe 3."
+  ],
+  "partnerschaft": {
+    "status": "nicht_im_mvp",
+    "begruendung": "F12-Standard und welt.json nicht_enthalten 'romantik': teuerster und heikelster Teil, traegt fuer ein Haendlerspiel am wenigsten (R4 Abschnitt 6.4). Das Figurenbudget von 18 ist voll; eine Partnerfigur braeuchte eine neue Person.",
+    "regeln_falls_spaeter": [
+      "Eine Figur mit eigenem Beruf ausserhalb des Autohandels und eigenem Kalender; sie sagt auch ab.",
+      "Undurchsichtig statt Zaehler: der Spieler soll nicht wissen, welche Handlung welche Wirkung hatte (R4: Nivalis Nights).",
+      "Keine Arbeitsuebernahme: die Partnerschaft automatisiert nichts im Betrieb (R4: Kritik an der 'Fantasie unsichtbarer Arbeit').",
+      "Keine Bindung an Geschlecht oder Anrede der Spielfigur.",
+      "Trennung ist moeglich und kein Spielende; Kinder sind nicht vorgesehen.",
+      "Eigene Pruefung mit Testlesern vor Veroeffentlichung (XAG 123, R4 Abschnitt 5)."
+    ]
+  },
+
+  "hobbys": [
+    {"id": "oldtimertreffen", "name_de": "Oldtimertreffen in der Klassikerhalle", "name_en": "Classic car meet", "ort": "klassikerhalle_oberdorne", "person": "norbert_sahm", "kosten": 15, "kosten_herkunft": "SCHAETZUNG: Kaffeekasse und Spende", "zeit": "1 Abend, Samstag oder Sonntag", "zeit_abende": 1, "wirkung": "Ruheabend. Erste Begegnung mit Norbert, spaeter Fundlisten nach seinen Regeln. Modelle, die man dort sieht, bekommen im Nachschlagewerk den Haken 'gesehen' - ohne Diagnosewissen.", "verbindung_zum_handel": "Klassikerschiene und Albumachse 'fundliste' (K3); Scheunenfundtag im September (welt.json jahreskalender)."},
+    {"id": "rennstreckentag", "name_de": "Freier Fahrtag am Flugfeld", "name_en": "Track day at the old airfield", "ort": "uebungsplatz_flugfeld", "person": null, "kosten": 190, "kosten_herkunft": "SCHAETZUNG nach der Groessenordnung eines Fahrsicherheitstrainings auf einem Verkehrsuebungsplatz (rund 100 bis 250 EUR); nicht abgerufen", "zeit": "1 Abend", "zeit_abende": 1, "wirkung": "Ruheabend. Der eigene Wagen faehrt 120 km und verliert entsprechend an Wert. Die Probefahrt-Texte bekommen eine Zeile ueber Bremsweg und Grenzbereich - nur Wortwahl.", "verbindung_zum_handel": "Sportliche Fahrzeuge (Fahrzeugrolle 'Traumauto', 02) fahren, statt sie nur zu verkaufen. Kein Einfluss auf Preise oder Kunden."},
+    {"id": "schrauben_projektwagen", "name_de": "Schrauben am Projektwagen", "name_en": "Wrenching on a project car", "ort": "werkstatt_dornegg", "person": "bruno_kessel", "kosten": 60, "kosten_herkunft": "SCHAETZUNG: Teile je Abend im Mittel; ein Projekt braucht 12 Abende und rund 720 EUR Teile", "zeit": "12 Abende je Projekt, in beliebigen Abstaenden", "zeit_abende": 1, "wirkung": "Ruheabend, solange es ein privates Projekt ist. Nach 12 Abenden ist der Wagen fertig (projektwagen_fertiggestellt). Er bleibt privat; ein Verkauf geht nur ueber den Betrieb zum Buchwert (Einkauf plus Teile) - Freizeitarbeit erzeugt keinen Gewinn.", "verbindung_zum_handel": "Die eigene Hebebuehne nach Feierabend, Bruno als Helfer. Ab der Wohnstufe haus_birkenhang steht der Wagen in der eigenen Garage statt auf einem Stellplatz."},
+    {"id": "hofalbum_fotografieren", "name_de": "Fotos fuer das Hofalbum", "name_en": "Photos for the yard album", "ort": "hof_dornegg", "person": "greta_dornegg", "kosten": 0, "kosten_herkunft": "Kamera optional (privatausgaben 'kamera'), sonst Telefon", "zeit": "0 Abende: ein Klick bei der Uebergabe", "zeit_abende": 0, "wirkung": "Ein Foto von Kaeufer und Wagen bei der Uebergabe kommt ins Album, das Greta seit 1998 fuehrt (hofalbumfoto_eingeklebt). Kein Inseratefoto, keine Verkaufswirkung. Das Album liegt im Buero und laesst sich durchblaettern.", "verbindung_zum_handel": "Macht aus Verkaeufen Erinnerungen; Gretas Stufe 2 oeffnet das alte Album, die Spielfigur fuehrt es weiter."},
+    {"id": "kartenabend", "name_de": "Kartenabend bei Greta", "name_en": "Card night at Greta's", "ort": "wohnung_ueber_dem_hof", "person": "bruno_kessel", "kosten": 0, "kosten_herkunft": "kostenlos", "zeit": "1 Abend, donnerstags", "zeit_abende": 1, "wirkung": "Ruheabend und Treffen mit Greta und Bruno zugleich (person_getroffen thema 'kartenabend'). Vierzig Jahre Kartenabende; man ist jetzt der Dritte am Tisch.", "verbindung_zum_handel": "Branchengeruechte, die man im Tagesgeschaeft nicht hoert - als Text, nie als Marktinformation mit Zahl."},
+    {"id": "feste_der_stadt", "name_de": "Feste der Stadt", "name_en": "Town festivals", "ort": "hof_dornegg", "person": null, "kosten": 25, "kosten_herkunft": "SCHAETZUNG: Bratwurst, Getraenke, Lose ausgeschlossen (keine Gluecksspielmechanik)", "zeit": "1 Abend je Fest", "zeit_abende": 1, "wirkung": "Ruheabend, Begegnungen, Chronik (stadtfest_besucht). Hafenfest, Herbstmarkt, Scheunenfundtag, Seegrunder Cabriotag aus welt.json jahreskalender.", "verbindung_zum_handel": "Die klarste Abendentscheidung des Jahres: zwei Samstagskunden oder das halbe Viertel (Weltbibel). Keine Kundenwirkung durch den Besuch."}
+  ],
+
+  "privatausgaben": [
+    {"id": "hoftor_streichen", "name_de": "Das Hoftor streichen", "name_en": "Paint the yard gate", "kosten": 180, "laufend_eur_je_marktmonat": 0, "einmalig_oder_laufend": "einmalig", "geld_rueckfluss_eur": 0, "person": "elfi_trommer", "herkunft": "SCHAETZUNG: Metallschutzlack, Pinsel, ein Sonntag", "wirkung": "Elfis Morgensatz aendert sich. Das Tor sieht in der Hofansicht frisch aus. Kein Einfluss auf Kundenstrom - das waere Werbung und gehoert zu K10.", "voraussetzung": null},
+    {"id": "treppenlift_greta", "name_de": "Ein Treppenlift fuer Greta", "name_en": "A stairlift for Greta", "kosten": 5620, "laufend_eur_je_marktmonat": 0, "einmalig_oder_laufend": "einmalig", "geld_rueckfluss_eur": 0, "person": "greta_dornegg", "herkunft": "SCHAETZUNG: gerader Sitzlift fuer vierzehn Stufen um 9.800 EUR, abzueglich des Zuschusses der Pflegekasse fuer wohnumfeldverbessernde Massnahmen (bis 4.180 EUR je Massnahme, Paragraf 40 Absatz 4 SGB XI, Stand 2025 - vor Umsetzung pruefen). Der Zuschuss senkt den Preis, er ist kein Ertrag.", "wirkung": "Eine Szene und eine Zeile in jedem spaeteren Kuechentischgespraech. Hebt Gretas Stufe NICHT - die Ausgabe ist eine Antwort auf ihr Anliegen, kein Zaehlerfueller.", "voraussetzung": {"form": "ereignis", "ereignis": "szene_gespielt", "filter": {"szene": "greta_fotoalbum"}}},
+    {"id": "uhr_walter", "name_de": "Walters Uhr reparieren lassen", "name_en": "Have Walter's watch repaired", "kosten": 260, "laufend_eur_je_marktmonat": 0, "einmalig_oder_laufend": "einmalig", "geld_rueckfluss_eur": 0, "person": "greta_dornegg", "herkunft": "SCHAETZUNG: Revision einer alten mechanischen Armbanduhr", "wirkung": "Die Uhr liegt auf dem Schreibtisch im Buero und zeigt die Spielzeit, wenn man sie anklickt. Greta erzaehlt, woher sie ist.", "voraussetzung": null},
+    {"id": "essen_mit_lena", "name_de": "Essen mit Lena in Lindhafen", "name_en": "Dinner with Lena in Lindhafen", "kosten": 85, "laufend_eur_je_marktmonat": 0, "einmalig_oder_laufend": "je_anlass", "geld_rueckfluss_eur": 0, "person": "lena_dornegg", "herkunft": "SCHAETZUNG: zwei Personen, einfaches Restaurant", "wirkung": "Faerbt die Szene mit Lena ein (anderer Ort, anderer Ton). Loest keine Stufe aus.", "voraussetzung": null},
+    {"id": "kamera", "name_de": "Eine richtige Kamera", "name_en": "A proper camera", "kosten": 850, "laufend_eur_je_marktmonat": 0, "einmalig_oder_laufend": "einmalig", "geld_rueckfluss_eur": 0, "person": null, "herkunft": "SCHAETZUNG: gebrauchte Systemkamera mit Objektiv", "wirkung": "Hofalbum-Fotos in besserer Darstellung. Ausdruecklich NICHT fuer Inserate: Inseratefotos sind Arbeit und gehoeren zu K1/03 (Ereignis fotos_erstellt).", "voraussetzung": null},
+    {"id": "mitgliedschaft_klassikerkreis", "name_de": "Mitgliedschaft im Klassikerkreis", "name_en": "Classic club membership", "kosten": 0, "laufend_eur_je_marktmonat": 5, "einmalig_oder_laufend": "laufend", "geld_rueckfluss_eur": 0, "person": "norbert_sahm", "herkunft": "SCHAETZUNG: 60 EUR im Jahr, Groessenordnung regionaler Oldtimervereine", "wirkung": "Name auf der Mitgliederliste in der Halle, Einladung zum Jahrestreffen. Norberts Stufen haengen an Zuhoeren und Verhalten, nicht an der Mitgliedschaft.", "voraussetzung": {"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "norbert_sahm", "stufe": 1}}},
+    {"id": "trikotsatz_jugend", "name_de": "Trikotsatz fuer die Jugendmannschaft Walbek", "name_en": "Kit for the Walbek youth team", "kosten": 420, "laufend_eur_je_marktmonat": 0, "einmalig_oder_laufend": "einmalig", "geld_rueckfluss_eur": 0, "person": "jonas_wiegand", "herkunft": "SCHAETZUNG: 15 Trikots einfacher Qualitaet", "wirkung": "Ohne Logo - eine private Spende, Jonas trainiert die Mannschaft. Eine Chronikzeile und ein Foto im Buero. Mit Logo waere es Werbung und gehoerte als Betriebsausgabe zu K10.", "voraussetzung": null},
+    {"id": "geburtstagsgeschenk", "name_de": "Ein Geburtstagsgeschenk", "name_en": "A birthday present", "kosten": 80, "laufend_eur_je_marktmonat": 0, "einmalig_oder_laufend": "je_anlass", "geld_rueckfluss_eur": 0, "person": null, "herkunft": "SCHAETZUNG", "wirkung": "Einmal im Spieljahr je Kernfigur moeglich. Die Figur bedankt sich mit einer Zeile. Geschenke fuellen keinen Zaehler (R4 Abschnitt 3.3, Warenautomat).", "voraussetzung": null},
+    {"id": "kurzurlaub", "name_de": "Kurzurlaub", "name_en": "Short break", "kosten": 450, "laufend_eur_je_marktmonat": 0, "einmalig_oder_laufend": "je_anlass", "geld_rueckfluss_eur": 0, "person": null, "herkunft": "SCHAETZUNG: zwei Naechte an der See", "wirkung": "Siehe erholung.auffuellen_durch 'kurzurlaub'.", "voraussetzung": null},
+    {"id": "urlaub", "name_de": "Urlaub", "name_en": "Holiday", "kosten": 1900, "laufend_eur_je_marktmonat": 0, "einmalig_oder_laufend": "je_anlass", "geld_rueckfluss_eur": 0, "person": null, "herkunft": "SCHAETZUNG: eine Woche Pauschalreise fuer eine Person", "wirkung": "Siehe erholung.auffuellen_durch 'urlaub'.", "voraussetzung": null}
+  ],
+  "ausgaberegeln": [
+    "Jede Privatausgabe ist eine Entscheidung mit sichtbarem Betrag und sichtbarer Wirkung. Keine ist noetig, um einen Erfolg ausserhalb der Gruppe Privatleben, eine Stufe oder ein Kapitel zu erreichen.",
+    "Keine Privatausgabe bringt Geld, Preise, Kunden, Fertigkeiten oder Erholungszuschlaege (Leitplanke 6). Was geschaeftlich wirkt, ist eine Betriebsausgabe und gehoert in K10.",
+    "Keine Privatausgabe ist zeitlich begrenzt, keine wird 'nur heute' angeboten, nichts wird teurer, wenn man wartet.",
+    "Kein Status-Laden: Es gibt keine Uhren, Anzuege oder Luxusgueter, die nur Status zeigen. Was man kauft, hat eine Geschichte mit einer Figur."
+  ],
+
+  "eigenes_fahrzeug": {
+    "grundsatz": "Jedes Auto, das man selbst faehrt, ist ein Auto, das nicht verkauft wird. Das Spiel zeigt deshalb immer zwei Zahlen: gebundenes Kapital und entgangener Erloes.",
+    "regeln": [
+      "Hoechstens ein Privat- oder Dienstwagen und ein Projektwagen gleichzeitig. Wer mehr behalten will, nimmt sie als Museumsstueck in den Schauraum (K3 Sammlung) - dort binden sie sichtbar Kapital.",
+      "Das eigene Auto veraendert nie Kundenverhalten, Preise oder Verhandlung. Es veraendert Worte: Elfi kommentiert es, Greta erinnert sich, Kunden fragen manchmal danach.",
+      "Kein Privatverkauf mit Gewinn: ein behaltener Wagen geht nur ueber den Betrieb zurueck, zum Buchwert abzueglich Wertverlust. Damit ist der Privatwagen keine Geldquelle am Betrieb vorbei.",
+      "Kein Pflichtauto: Wer ohne Wagen ankommt, faehrt Bus und Bahn. Seeweg und Haus sind dann eine Zeile laenger im Morgenbrief, sonst aendert sich nichts.",
+      "Rote Kennzeichen und Kurzzeitkennzeichen gelten fuer Ueberfuehrungs- und Probefahrten, nicht fuer private Fahrten - das Spiel bietet sie dafuer nicht an."
+    ],
+    "varianten": [
+      {"id": "ankunftswagen", "eigentum": "privat", "beschreibung": "Das Auto, mit dem die Figur ankommt (kleinwagen_alt rund 2.400 EUR Wert, kombi_alt rund 3.100 EUR, oder kein Wagen). Bindet kein Betriebskapital. Kann jederzeit an den eigenen Betrieb zum Marktwert abgegeben werden - dann ist es Bestand wie jedes andere.", "kosten_eur_je_marktmonat": 95, "kosten_herkunft": "SCHAETZUNG: Versicherung, Steuer, Wartung eines alten Kleinwagens; Kraftstoff pauschal in der Lebenshaltung"},
+      {"id": "privatwagen", "eigentum": "privat", "ereignis": "privatwagen_behalten", "rueckgabe_ereignis": "privatwagen_abgegeben", "beschreibung": "Ein Fahrzeug aus dem Bestand wird privat uebernommen (Kanon-Ereignis privatwagen_behalten). Die Privatkasse zahlt dem Betrieb den Buchwert (Einkauf plus Aufbereitung und Reparatur). Der Betrieb macht darauf keinen Rohertrag; das Spiel zeigt den entgangenen Erloes als Differenz zum Marktwert.", "uebernahme": "buchwert", "rueckgabe": "buchwert_minus_wertverlust", "kosten_eur_je_marktmonat": 140, "kosten_herkunft": "SCHAETZUNG: Versicherung, Steuer, Wartung eines Mittelklassewagens", "steuerhinweis": "Vereinfacht. Die Entnahme eines Wirtschaftsguts ist umsatzsteuerlich eine unentgeltliche Wertabgabe mit dem Einkaufspreis als Bemessungsgrundlage (Paragraf 3 Absatz 1b, Paragraf 10 Absatz 4 UStG); wie das mit der Differenzbesteuerung (Paragraf 25a UStG) zusammenspielt, ist hier ungeprueft. Kein Rechtsrat."},
+      {"id": "dienstwagen", "eigentum": "betrieb", "ereignis": "dienstwagen_festgelegt", "beschreibung": "Ein Fahrzeug bleibt Betriebsvermoegen und wird privat mitgefahren (dienstwagen_festgelegt). Es steht nicht zum Verkauf, belegt aber keinen Verkaufsplatz. Das Kapital bleibt im Betrieb gebunden, die Kilometer senken den Wert, und die Privatnutzung kostet die Privatkasse Steuer nach der Ein-Prozent-Regel.", "uebernahme": "keine", "rueckgabe": "jederzeit_in_den_bestand", "kosten_eur_je_marktmonat": 0, "kosten_herkunft": "Betriebskosten des Wagens traegt der Betrieb wie bei jedem Bestandsfahrzeug; die Standkostenuhr laeuft nicht, die Kapitalbindung schon.", "steuerhinweis": "Ein-Prozent-Regel: monatlich 1 Prozent des inlaendischen Bruttolistenneupreises als geldwerter Vorteil, auch beim Gebrauchtwagen (Paragraf 6 Absatz 1 Nummer 4 EStG); fuer Elektrofahrzeuge gelten geringere Saetze. Grenzsteuersatz 30 Prozent ist PLATZHALTER. Kein Rechtsrat."}
+    ],
+    "kapitalbindung": {
+      "zins_jahr": 0.075,
+      "zins_herkunft": "K1 daten/preismodell.json standkosten.finanzierungszins_jahr (dort SCHAETZUNG)",
+      "formel": "kapitalkosten_je_marktmonat = buchwert_eur * zins_jahr / 12",
+      "wertverlust_eur_je_km": 0.1,
+      "wertverlust_herkunft": "SCHAETZUNG fuer einen mittleren Gebrauchten; ersetzt durch K1 Wertkurve, sobald sie km-genau vorliegt",
+      "ein_prozent_regel_satz": 0.01,
+      "grenzsteuersatz_platzhalter": 0.3,
+      "beispiel": {"buchwert_eur": 12000, "listenneupreis_eur": 28000, "km_je_marktmonat": 900, "kapitalkosten_eur_je_marktmonat": 75, "wertverlust_eur_je_marktmonat": 90, "steuer_privatnutzung_eur_je_marktmonat": 84, "summe_eur_je_marktmonat": 249, "lesart": "Ein Dienstwagen fuer 12.000 EUR kostet rund 249 EUR je Marktmonat - etwa ein Drittel eines Deckungsbeitrags (671 EUR, godot/skripte/kalkulation.gd). Das ist der Preis dafuer, nicht im Kleinwagen vorzufahren."}
+    },
+    "was_das_auto_ueber_mich_sagt": [
+      {"wahl": "kleinwagen_alt", "zeile": "Elfi: 'Den fahren Sie immer noch? Das gefaellt den Leuten hier.'"},
+      {"wahl": "privatwagen_klassiker", "zeile": "Norbert: 'Den haben Sie nicht verkauft. Gut.'"},
+      {"wahl": "dienstwagen_oberklasse", "zeile": "Vera Halm: 'Schoener Wagen. Steht der bei Ihnen auch so lange?'"},
+      {"wahl": "kein_wagen", "zeile": "Tarek: 'Ein Autohaendler mit Busfahrkarte. Das erzaehle ich keinem.'"}
+    ]
+  },
+
+  "lebensweg": {
+    "frage": "Was bedeutet Erfolg nach 100 Stunden?",
+    "zeitrahmen": "100 Spielstunden sind bei 10 Minuten je Spieltag rund 600 Spieltage - knapp zwei Spieljahre im Kalender (K1 zeit.spieltage_je_jahr 336). In zwei Jahren uebergibt niemand an die naechste Generation. Ein echtes Generationenspiel ist mit diesem Zeitmass nicht erzaehlbar, ohne die Zeitrechnung zu brechen.",
+    "wege": [
+      {"id": "weitermachen", "beschreibung": "Der Standard. Quartalsziele mit je einer neuen Regel (F11), kein Ende.", "nachfolger": null},
+      {"id": "uebergabe", "beschreibung": "Die Spielfigur gibt die Hofleitung ab und bleibt Inhaberin im Hintergrund. Nachfolger kann Jonas sein (wenn er seinen eigenen Bereich hat) oder Tarek (wenn er geblieben ist). Der Spieler fuehrt danach den Zweigbetrieb oder die Klassikerschiene.", "nachfolger": ["jonas_wiegand", "tarek_sonnberg"]},
+      {"id": "verkauf", "beschreibung": "Der Hof wird verkauft - an Nordkranz oder an niemanden. Ende mit Epilog, Spielstand bleibt erhalten.", "nachfolger": ["vera_halm"]},
+      {"id": "rueckzug_klassiker", "beschreibung": "Der Hof bleibt, die Spielfigur zieht sich in die Klassikerhalle zurueck - der Weg, den Udo Lenkeit sich fuer sich selbst wuenscht.", "nachfolger": ["jonas_wiegand"]}
+    ],
+    "voraussetzung": {"form": "und", "bedingungen": [{"form": "ereignis", "ereignis": "epilog_erreicht"}, {"form": "ereignis", "ereignis": "haendlerrang_erreicht", "filter": {"rang": "haus_mit_namen"}}]},
+    "zeitsprung": "Jeder Weg endet mit einem geschriebenen Zeitsprung ('Zehn Jahre spaeter'): eine Seite Text aus Chronik und Statistiken, kein simuliertes Jahrzehnt. Danach kann man weiterspielen.",
+    "bewertung": "Bauen, aber klein und spaet: eine Entscheidung, vier Wege, je ein Epilogtext aus vorhandenen Daten. Nicht bauen: Altern, Kinder, Erben spielen, Ruhestandssimulation. Empfehlung: nach Version 1.0 oder als Teil des Spaetspiels in M5; nicht im MVP.",
+    "baustatus": "spaeter"
+  },
+
+  "aufzaehlungen": {
+    "_hinweis": "Werte fuer Ereignisparameter vom Typ 'aufzaehlung', die im Privatleben gefiltert werden. Der Kanon nennt nur den Typ; die Werte stehen hier und werden von tools/validate_privatleben.py gegen jede Bedingung geprueft.",
+    "abend_entschieden.wahl": ["arbeiten", "ausruhen", "treffen"],
+    "erholung_veraendert.von": ["ausgeruht", "normal", "angespannt", "erschoepft"],
+    "erholung_veraendert.nach": ["ausgeruht", "normal", "angespannt", "erschoepft"],
+    "erholung_veraendert.ursache": ["abendwahl", "sonntag", "urlaub", "arbeitsserie", "szene"],
+    "person_getroffen.thema": ["privat", "familie", "kartenabend", "branche", "rat", "streit"],
+    "person_hat_angerufen.anliegen": ["einladung", "bitte", "panne", "rat", "nachricht"],
+    "termin_abgesagt.art": ["geschaeft", "privat"],
+    "beziehung_abgekuehlt.grund": ["abgelehnt", "werte_verletzt"],
+    "szene_gespielt.entscheidung": ["zugestimmt", "abgelehnt", "offen_gelassen", "keine"],
+    "hobby_ausgeuebt.hobby": ["oldtimertreffen", "rennstreckentag", "schrauben_projektwagen", "hofalbum_fotografieren", "kartenabend", "feste_der_stadt"],
+    "hobby_ausgeuebt.wirkung": ["erholung", "szene", "chronik"],
+    "privatwagen_genutzt.anlass": ["alltag", "klassikerausfahrt", "urlaubsfahrt", "rennstreckentag", "besuch"],
+    "privatwagen_abgegeben.grund": ["kapital", "wechsel", "projekt_fertig"],
+    "inhaberentnahme_geaendert.richtung": ["gesenkt", "erhoeht"],
+    "inhaberentnahme_geaendert.anlass": ["liquiditaet", "wohnung", "freiwillig"],
+    "privateinlage_geleistet.anlass": ["liquiditaetswarnung", "ausbau", "freiwillig"],
+    "eigener_urlaub_genommen.ziel": ["see", "berge", "stadt", "zuhause"],
+    "einladung_abgelehnt.anlass": ["abend", "fest", "bitte", "besuch"],
+    "einladung_abgelehnt.zugunsten_von": ["arbeit", "anderer_mensch", "ruhe"],
+    "hofalbumfoto_eingeklebt.anlass": ["uebergabe", "ankunft", "abschied", "fund", "jubilaeum"],
+    "lebensweg_entschieden.weg": ["weitermachen", "uebergabe", "verkauf", "rueckzug_klassiker"],
+    "spielfigur_angelegt.anrede": ["er", "sie", "neutral"],
+    "spielfigur_angelegt.herkunft": ["aus_der_werkstatt", "aus_dem_verkauf", "von_woanders"],
+    "spielfigur_angelegt.ankunftswagen": ["kleinwagen_alt", "kombi_alt", "kein_wagen"]
+  },
+
+  "erfolge_privat": [
+    {"id": "geblieben", "gruppe": "privatleben", "name_de": "Geblieben", "name_en": "Stayed", "beschreibung_de": "Die Wohnung ueber dem Hof ausbauen, statt wegzuziehen.", "beschreibung_en": "Renovate the flat above the yard instead of moving away.", "bedingung": {"form": "ereignis", "ereignis": "wohnstufe_erreicht", "filter": {"stufe": "hofwohnung_ausgebaut"}}, "erwartete_quote_prozent": 14, "zeitpunkt": "stunde_10_30", "verborgen": false, "steam_icon_hinweis": "Neues Fenster in einer alten Backsteinwand, dahinter Licht.", "begruendung": "Das Gegenstueck zu K3 'zuhause': wer bleibt, statt zu gehen, hat sich ebenfalls entschieden - fuer Gretas Kaffee durch die Tuer und gegen den Balkon am See. Er bindet, weil er einen zweiten gleichwertigen Weg sichtbar macht und Wohnen damit eine Abwaegung bleibt statt einer Treppe nach oben.", "kernauswahl": true, "steam_hauptset_vorschlag": false},
+    {"id": "eigene_vier_waende", "gruppe": "privatleben", "name_de": "Eigene vier Waende", "name_en": "Four Walls of Your Own", "beschreibung_de": "In das Haus am Birkenhang ziehen.", "beschreibung_en": "Move into the house on Birkenhang.", "bedingung": {"form": "ereignis", "ereignis": "wohnstufe_erreicht", "filter": {"stufe": "haus_birkenhang"}}, "erwartete_quote_prozent": 6, "zeitpunkt": "stunde_30_60", "verborgen": false, "steam_icon_hinweis": "Haustuerschluessel neben einem Garagentoroeffner.", "begruendung": "Die lange Linie des Privatlebens: Fachhaendler, ein Quartal ohne Liquiditaetswarnung und gut hunderttausend Euro Erspartes aus der eigenen Entnahme. Er bindet, weil das Haus nichts besser macht als die ausgebaute Hofwohnung - man kauft es, weil man es will, und genau das erzaehlt er.", "kernauswahl": false, "steam_hauptset_vorschlag": false},
+    {"id": "abstand", "gruppe": "privatleben", "name_de": "Abstand", "name_en": "Distance", "beschreibung_de": "Nach dem Umzug an den Seeweg eine ganze Woche lang abends nicht arbeiten.", "beschreibung_en": "After moving to Seeweg, spend a whole week without working a single evening.", "bedingung": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "wohnung_gewechselt", "filter": {"nach_ort": "wohnung_seeweg"}}, {"form": "zeitfenster", "tage": 7, "bedingung": {"form": "nicht", "bedingung": {"form": "ereignis", "ereignis": "abend_entschieden", "filter": {"wahl": "arbeiten"}}}}]}, "erwartete_quote_prozent": 11, "zeitpunkt": "stunde_10_30", "verborgen": false, "steam_icon_hinweis": "Balkonstuhl, See, ein ausgeschaltetes Telefon auf dem Gelaender.", "begruendung": "Vierzig Minuten Fahrt machen lange Wochen am Seeweg teurer; dieser Erfolg fragt, ob man den Abstand auch nutzt, fuer den man umgezogen ist. Er bindet, weil er Selbstbegrenzung belohnt und dem Umzug eine Bedeutung gibt, die ueber die Miete hinausgeht.", "kernauswahl": false, "steam_hauptset_vorschlag": false},
+    {"id": "noch_immer_zum_kaffee", "gruppe": "privatleben", "name_de": "Noch immer zum Kaffee", "name_en": "Still Coming for Coffee", "beschreibung_de": "Nach einem Umzug wieder bei Greta am Kuechentisch sitzen.", "beschreibung_en": "After moving out, sit at Greta's kitchen table again.", "bedingung": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "wohnung_gewechselt"}, {"form": "ereignis", "ereignis": "person_getroffen", "filter": {"person": "greta_dornegg"}}]}, "erwartete_quote_prozent": 16, "zeitpunkt": "stunde_10_30", "verborgen": false, "steam_icon_hinweis": "Zwei Kaffeetassen, eine Autoschluessel daneben.", "begruendung": "Wegziehen heisst nicht weggehen: wer umzieht, hat vierzehn Stufen weniger und eine Fahrt mehr bis zu Greta. Er bindet, weil er die eine Frage stellt, die ein Umzug in jedem echten Leben aufwirft, und sie mit einem Abend beantworten laesst statt mit einem Zaehler.", "kernauswahl": false, "steam_hauptset_vorschlag": false},
+    {"id": "erst_schlafen", "gruppe": "privatleben", "name_de": "Erst schlafen, dann verhandeln", "name_en": "Sleep on It", "beschreibung_de": "Angespannt einen Abend ausruhen und danach ein Gespraech ohne Nachlass gewinnen.", "beschreibung_en": "Rest for an evening while tense, then win a negotiation without a discount.", "bedingung": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "erholung_veraendert", "filter": {"nach": "angespannt"}}, {"form": "ereignis", "ereignis": "abend_entschieden", "filter": {"wahl": "ausruhen"}}, {"form": "ereignis", "ereignis": "verhandlung_ohne_nachlass_gewonnen"}]}, "erwartete_quote_prozent": 22, "zeitpunkt": "stunde_3_10", "verborgen": false, "steam_icon_hinweis": "Kopfkissen, darauf ein Kaufvertrag mit Unterschrift.", "begruendung": "Der Erfolg, der die eine Bruecke zwischen Privatleben und Geschaeft erklaert: angespannt hat man zehn Prozent weniger Spielraum, ausgeruht zehn mehr. Er bindet, weil der Spieler den Unterschied am eigenen Abschluss sieht und lernt, dass Aufhoeren eine Verhandlungstechnik ist.", "kernauswahl": true, "steam_hauptset_vorschlag": false},
+    {"id": "jonas_hat_den_laden", "gruppe": "privatleben", "name_de": "Jonas hat den Laden", "name_en": "Jonas Is Minding the Shop", "beschreibung_de": "In den Urlaub fahren und Jonas die Vertretung uebergeben.", "beschreibung_en": "Go on holiday and leave Jonas in charge.", "bedingung": {"form": "ereignis", "ereignis": "eigener_urlaub_genommen", "filter": {"vertretung": "jonas_wiegand"}}, "erwartete_quote_prozent": 9, "zeitpunkt": "stunde_10_30", "verborgen": false, "steam_icon_hinweis": "Zettel am Bueroschluessel: 'Bin drei Tage weg. Du machst das.'", "begruendung": "Urlaub ist teuer, weil die Standkosten weiterlaufen; Vertrauen ist teurer, weil man es nicht kontrollieren kann. Er bindet, weil er zwei Straenge verknuepft, die beide lange dauern - die Erholung der Spielfigur und Jonas' Weg vom Azubi zum eigenen Bereich.", "kernauswahl": false, "steam_hauptset_vorschlag": false},
+    {"id": "wieder_bei_kraeften", "gruppe": "privatleben", "name_de": "Wieder bei Kraeften", "name_en": "Back on Your Feet", "beschreibung_de": "Aus dem Zustand erschoepft wieder bis ausgeruht kommen.", "beschreibung_en": "Get from exhausted all the way back to rested.", "bedingung": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "erholung_veraendert", "filter": {"nach": "erschoepft"}}, {"form": "ereignis", "ereignis": "erholung_veraendert", "filter": {"nach": "ausgeruht"}}]}, "erwartete_quote_prozent": 24, "zeitpunkt": "stunde_3_10", "verborgen": false, "steam_icon_hinweis": "Kalenderblatt mit drei Kreuzen und einem Kreis.", "begruendung": "Kein Vorwurf fuer die Erschoepfung, sondern Anerkennung fuer den Weg zurueck - das Gegenteil einer Strafe. Er bindet, weil er Rueckschlaege als Teil der Geschichte behandelt und dem Spieler zeigt, dass jede schlechte Woche zu reparieren ist.", "kernauswahl": true, "steam_hauptset_vorschlag": false},
+    {"id": "die_richtige_frage", "gruppe": "privatleben", "name_de": "Die richtige Frage", "name_en": "The Right Question", "beschreibung_de": "Mit Greta die dritte Stufe erreichen.", "beschreibung_en": "Reach the third stage with Greta.", "bedingung": {"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "greta_dornegg", "stufe": 3}}, "erwartete_quote_prozent": 15, "zeitpunkt": "stunde_10_30", "verborgen": false, "steam_icon_hinweis": "Kleiner Messingschluessel auf einem Brief mit altem Datum.", "begruendung": "Greta erzaehlt nur, wenn man von selbst die richtige Frage stellt - nie auf Druck. Er bindet, weil der Weg dorthin ueber eine Historienluecke im Geschaeft fuehrt: der Erfolg ist die Stelle, an der Privatleben und Hauptquest dieselbe Geschichte erzaehlen.", "kernauswahl": true, "steam_hauptset_vorschlag": false},
+    {"id": "versoehnt", "gruppe": "privatleben", "name_de": "Versoehnt", "name_en": "Reconciled", "beschreibung_de": "Nachdem Lena sich zurueckgezogen hat, wieder eine Stufe mit ihr erreichen.", "beschreibung_en": "After Lena has pulled away, reach a stage with her again.", "bedingung": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "beziehung_abgekuehlt", "filter": {"person": "lena_dornegg"}}, {"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "lena_dornegg"}}]}, "erwartete_quote_prozent": 7, "zeitpunkt": "stunde_10_30", "verborgen": false, "steam_icon_hinweis": "Zwei Kaffeebecher am Hafenbecken, einer mit Lippenstift.", "begruendung": "Abkuehlen ist hier eine Folge und keine Strafe, und dieser Erfolg beweist es: er ist nur erreichbar, wenn man einmal etwas falsch gemacht hat. Er bindet, weil er die Versoehnung wertvoller macht als die ungestoerte Beziehung und damit genau das belohnt, was ein Zuneigungszaehler nicht kann.", "kernauswahl": true, "steam_hauptset_vorschlag": true},
+    {"id": "dritter_am_kartentisch", "gruppe": "privatleben", "name_de": "Dritter am Kartentisch", "name_en": "Third at the Card Table", "beschreibung_de": "Donnerstags mit Greta und Bruno Karten spielen.", "beschreibung_en": "Play cards with Greta and Bruno on a Thursday.", "bedingung": {"form": "ereignis", "ereignis": "person_getroffen", "filter": {"person": "bruno_kessel", "thema": "kartenabend"}}, "erwartete_quote_prozent": 26, "zeitpunkt": "stunde_3_10", "verborgen": false, "steam_icon_hinweis": "Drei Kartenblaetter, ein Aschenbecher voller Kronkorken.", "begruendung": "Vierzig Jahre Kartenabende zwischen Greta, Bruno und Walter - der Stuhl ist frei. Anders als K3 'zwei_zucker' zaehlt hier kein Besuch, sondern der eine Abend, an dem man Walters Platz einnimmt. Er bindet, weil er die Spielfigur in eine Geschichte setzt, die laenger ist als das Spiel.", "kernauswahl": false, "steam_hauptset_vorschlag": false},
+    {"id": "drei_menschen", "gruppe": "privatleben", "name_de": "Drei Menschen", "name_en": "Three People", "beschreibung_de": "Mit Greta, Tarek und Bruno jeweils die dritte Stufe erreichen.", "beschreibung_en": "Reach the third stage with Greta, Tarek and Bruno.", "bedingung": {"form": "und", "bedingungen": [{"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "greta_dornegg", "stufe": 3}}, {"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "tarek_sonnberg", "stufe": 3}}, {"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "bruno_kessel", "stufe": 3}}]}, "erwartete_quote_prozent": 5, "zeitpunkt": "stunde_30_60", "verborgen": false, "steam_icon_hinweis": "Drei Stuehle um einen Tisch, auf jedem eine andere Jacke.", "begruendung": "R4 schlaegt ihn woertlich vor: Stufe 3 bei allen drei Personen in einem Durchgang. Er verlangt rund dreissig Abende ohne Arbeit, ueber das ganze Spiel verteilt - eine Haltung, keine Fleissarbeit. Er bindet, weil er der einzige Privatleben-Erfolg ist, der das ganze Minimalmodell abschliesst.", "kernauswahl": true, "steam_hauptset_vorschlag": true},
+    {"id": "liegengeblieben", "gruppe": "privatleben", "name_de": "Liegengeblieben", "name_en": "Broken Down", "beschreibung_de": "Tarek ruft mit einer Panne an, und du sagst dafuer einen Termin ab.", "beschreibung_en": "Tarek calls with a breakdown, and you cancel an appointment for him.", "bedingung": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "person_hat_angerufen", "filter": {"person": "tarek_sonnberg", "anliegen": "panne"}}, {"form": "ereignis", "ereignis": "termin_abgesagt", "filter": {"zugunsten_von": "tarek_sonnberg"}}]}, "erwartete_quote_prozent": 18, "zeitpunkt": "stunde_3_10", "verborgen": false, "steam_icon_hinweis": "Warndreieck auf nasser Strasse, Abschleppseil im Kofferraum.", "begruendung": "K3 'menschen_vor_geschaeft' zaehlt jede Absage fuer einen Menschen; dieser erzaehlt die eine, die Tarek nie vergisst. Die Figur meldet sich selbst, mit eigenem Anliegen, zu einem Zeitpunkt, der nicht passt. Er bindet, weil er zeigt, dass Figuren hier etwas wollen, statt auf den Spieler zu warten.", "kernauswahl": false, "steam_hauptset_vorschlag": false},
+    {"id": "hafenfest", "gruppe": "privatleben", "name_de": "Lampions am Hafenbecken", "name_en": "Lanterns at the Docks", "beschreibung_de": "Mit Tarek zum Hafenfest gehen statt Samstagskunden zu bedienen.", "beschreibung_en": "Go to the docks festival with Tarek instead of serving Saturday customers.", "bedingung": {"form": "ereignis", "ereignis": "stadtfest_besucht", "filter": {"kennung": "hafenfest_walbek", "begleitung": "tarek_sonnberg"}}, "erwartete_quote_prozent": 12, "zeitpunkt": "stunde_30_60", "verborgen": false, "steam_icon_hinweis": "Lampionkette ueber einem Autotransporter.", "begruendung": "Die klarste Abendentscheidung des Jahres aus der Weltbibel: zwei Kunden am Samstag oder das halbe Viertel am Sonntag. Das Hafenfest liegt im Juni, acht Monate nach Spielbeginn. Er bindet, weil er einmal im Jahr wiederkommt und man ihn verpassen kann, ohne etwas zu verlieren - im naechsten Juni ist wieder Fest.", "kernauswahl": false, "steam_hauptset_vorschlag": false},
+    {"id": "endlich_gestrichen", "gruppe": "privatleben", "name_de": "Endlich gestrichen", "name_en": "Finally Painted", "beschreibung_de": "Das Hoftor streichen, um das Elfi seit Jahren bittet.", "beschreibung_en": "Paint the yard gate Elfi has been asking about for years.", "bedingung": {"form": "ereignis", "ereignis": "privatausgabe_getaetigt", "filter": {"ausgabe": "hoftor_streichen"}}, "erwartete_quote_prozent": 38, "zeitpunkt": "stunde_1_3", "verborgen": false, "steam_icon_hinweis": "Farbeimer und Pinsel vor einem halb gestrichenen Tor.", "begruendung": "Der frueheste und billigste Privatleben-Erfolg dieses Kapitels: 180 Euro und ein Sonntag. Elfis Morgensatz aendert sich am naechsten Tag. Er bindet, weil die Nachbarschaft sofort und sichtbar antwortet, ohne dass sich ein Kunde mehr auf den Hof verirrt.", "kernauswahl": true, "steam_hauptset_vorschlag": true},
+    {"id": "vierzehn_stufen", "gruppe": "privatleben", "name_de": "Vierzehn Stufen", "name_en": "Fourteen Steps", "beschreibung_de": "Greta einen Treppenlift einbauen lassen.", "beschreibung_en": "Have a stairlift installed for Greta.", "bedingung": {"form": "ereignis", "ereignis": "privatausgabe_getaetigt", "filter": {"ausgabe": "treppenlift_greta"}}, "erwartete_quote_prozent": 13, "zeitpunkt": "stunde_10_30", "verborgen": false, "steam_icon_hinweis": "Schiene an einem Treppengelaender, oben eine offene Tuer.", "begruendung": "Die erste Zeile der Wohnung lautet 'Der Weg zur Arbeit ist vierzehn Stufen lang' - fuer Greta ist er der Weg nach Hause. Gut 5.600 Euro aus der eigenen Entnahme, nachdem sie einmal nebenbei ihre Knie erwaehnt hat. Er bindet, weil Geld ausgeben hier eine Antwort auf ein Anliegen ist und keinen Zaehler fuellt.", "kernauswahl": true, "steam_hauptset_vorschlag": true},
+    {"id": "wieder_auf_den_hof", "gruppe": "privatleben", "name_de": "Wieder auf den Hof", "name_en": "Back on the Lot", "beschreibung_de": "Einen behaltenen Privatwagen zurueck in den Bestand geben, weil der Betrieb das Kapital braucht.", "beschreibung_en": "Put a car you kept back into stock because the business needs the capital.", "bedingung": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "privatwagen_behalten"}, {"form": "ereignis", "ereignis": "privatwagen_abgegeben", "filter": {"grund": "kapital"}}]}, "erwartete_quote_prozent": 12, "zeitpunkt": "stunde_10_30", "verborgen": false, "steam_icon_hinweis": "Preisschild an einem Rueckspiegel, an dem noch ein Duftbaum haengt.", "begruendung": "Die andere Seite von K3 'der_bleibt': jedes selbst gefahrene Auto bindet Kapital, und manchmal ist es der Hof, der es zurueckfordert. Er bindet, weil er den Zielkonflikt des eigenen Autos als Geschichte mit Anfang und Ende erzaehlt.", "kernauswahl": false, "steam_hauptset_vorschlag": false},
+    {"id": "ausfahrt", "gruppe": "privatleben", "name_de": "Ausfahrt", "name_en": "Club Run", "beschreibung_de": "Mit dem eigenen Wagen bei einer Ausfahrt des Klassikerkreises mitfahren.", "beschreibung_en": "Join a classic club run in your own car.", "bedingung": {"form": "ereignis", "ereignis": "privatwagen_genutzt", "filter": {"anlass": "klassikerausfahrt"}}, "erwartete_quote_prozent": 10, "zeitpunkt": "stunde_10_30", "verborgen": false, "steam_icon_hinweis": "Kolonne alter Wagen auf einer Landstrasse, der letzte mit offenem Verdeck.", "begruendung": "Ein Auto zu fahren, statt es zu verkaufen, ist im Haendlerspiel die seltenste Handlung. Die Kilometer kosten Wert, und das Spiel schreibt es hin. Er bindet, weil er das Hobby, den eigenen Wagen und Norberts Kreis in einem Bild zusammenbringt.", "kernauswahl": false, "steam_hauptset_vorschlag": false},
+    {"id": "feierabendprojekt", "gruppe": "privatleben", "name_de": "Feierabendprojekt", "name_en": "Evening Project", "beschreibung_de": "Einen privaten Projektwagen nach Feierabend fertig machen.", "beschreibung_en": "Finish a private project car after hours.", "bedingung": {"form": "ereignis", "ereignis": "projektwagen_fertiggestellt"}, "erwartete_quote_prozent": 8, "zeitpunkt": "stunde_30_60", "verborgen": false, "steam_icon_hinweis": "Werkbank unter einer Neonroehre, eine Thermoskanne, ein fertiger Kotfluegel.", "begruendung": "Zwoelf Abende an einem Wagen, der nicht verkauft werden muss - der Gegenentwurf zur Standzeituhr. Er erzeugt keinen Gewinn, weil ein Verkauf nur zum Buchwert geht. Er bindet, weil er Schrauben als Freude zeigt und nicht als Ware.", "kernauswahl": false, "steam_hauptset_vorschlag": false},
+    {"id": "grenzbereich", "gruppe": "privatleben", "name_de": "Grenzbereich", "name_en": "At the Limit", "beschreibung_de": "Einen freien Fahrtag am alten Flugfeld fahren.", "beschreibung_en": "Drive a track day at the old airfield.", "bedingung": {"form": "ereignis", "ereignis": "hobby_ausgeuebt", "filter": {"hobby": "rennstreckentag"}}, "erwartete_quote_prozent": 17, "zeitpunkt": "stunde_3_10", "verborgen": false, "steam_icon_hinweis": "Pylonen auf Beton, Bremsspuren im Bogen.", "begruendung": "190 Euro und ein Abend, um einmal zu spueren, was die Autos koennen, die man jeden Tag bewertet. Er bindet, weil er ein Hobby mit eigenem Ort ist und sonst nichts verspricht - keine Verkaufswirkung, nur Wortwahl in der naechsten Probefahrt.", "kernauswahl": false, "steam_hauptset_vorschlag": false},
+    {"id": "das_album_geht_weiter", "gruppe": "privatleben", "name_de": "Das Album geht weiter", "name_en": "The Album Continues", "beschreibung_de": "Nachdem Greta ihr Fotoalbum gezeigt hat, das erste eigene Uebergabefoto einkleben.", "beschreibung_en": "After Greta shows you her photo album, add your own first handover photo.", "bedingung": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "beziehungsstufe_erreicht", "filter": {"person": "greta_dornegg", "stufe": 2}}, {"form": "ereignis", "ereignis": "hofalbumfoto_eingeklebt", "filter": {"anlass": "uebergabe"}}]}, "erwartete_quote_prozent": 20, "zeitpunkt": "stunde_3_10", "verborgen": false, "steam_icon_hinweis": "Fotoalbum, links ein vergilbtes Bild, rechts ein neues.", "begruendung": "Greta fuehrt das Album seit 1998, und die Spielfigur fuehrt es weiter - ein Klick bei der Uebergabe, kein Zusatzabend. Er bindet, weil er Verkaeufe in Erinnerungen verwandelt und den Hof als Familiengeschichte zeigt, nicht als Kasse.", "kernauswahl": false, "steam_hauptset_vorschlag": false},
+    {"id": "kaffee_aus_der_thermoskanne", "gruppe": "privatleben", "name_de": "Kaffee aus der Thermoskanne", "name_en": "Coffee from the Flask", "beschreibung_de": "Zum Oldtimertreffen in die Klassikerhalle gehen und Norbert zuhoeren.", "beschreibung_en": "Go to the classic car meet and listen to Norbert.", "bedingung": {"form": "ereignis", "ereignis": "hobby_ausgeuebt", "filter": {"hobby": "oldtimertreffen", "person": "norbert_sahm"}}, "erwartete_quote_prozent": 23, "zeitpunkt": "stunde_3_10", "verborgen": false, "steam_icon_hinweis": "Thermoskanne auf einer Motorhaube unter einer Plane.", "begruendung": "Der Zugang zur Klassikerschiene fuehrt hier ueber ein Hobby und nicht ueber Geld: Norbert prueft beim ersten Kaffee nur, ob man zuhoert. Er bindet, weil er dem Spieler zeigt, dass Freizeit Tueren oeffnet, die kein Kontostand oeffnet.", "kernauswahl": false, "steam_hauptset_vorschlag": false},
+    {"id": "das_eigene_geld", "gruppe": "privatleben", "name_de": "Das eigene Geld", "name_en": "Your Own Money", "beschreibung_de": "Nach einer Liquiditaetswarnung Erspartes aus der Privatkasse in den Betrieb einlegen.", "beschreibung_en": "After a liquidity warning, put private savings back into the business.", "bedingung": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "liquiditaetswarnung"}, {"form": "ereignis", "ereignis": "privateinlage_geleistet"}]}, "erwartete_quote_prozent": 9, "zeitpunkt": "stunde_3_10", "verborgen": false, "steam_icon_hinweis": "Sparbuch auf einem Stapel Rechnungen.", "begruendung": "Was jeder kleine Inhaber kennt: in der Not geht das Ersparte in den Betrieb. Nullsumme, kein Trick - es ist Geld, das der Betrieb vorher als Entnahme abgegeben hat. Er bindet, weil er der Privatkasse eine Bedeutung gibt, die ueber Wohnen und Urlaub hinausgeht.", "kernauswahl": false, "steam_hauptset_vorschlag": false},
+    {"id": "den_guertel_enger", "gruppe": "privatleben", "name_de": "Den Guertel enger", "name_en": "Tightening the Belt", "beschreibung_de": "Nach einer Liquiditaetswarnung die eigene Entnahme senken.", "beschreibung_en": "After a liquidity warning, cut your own draw.", "bedingung": {"form": "folge", "bedingungen": [{"form": "ereignis", "ereignis": "liquiditaetswarnung"}, {"form": "ereignis", "ereignis": "inhaberentnahme_geaendert", "filter": {"richtung": "gesenkt"}}]}, "erwartete_quote_prozent": 25, "zeitpunkt": "stunde_1_3", "verborgen": false, "steam_icon_hinweis": "Guertel mit einem neu gestochenen Loch.", "begruendung": "K10 nennt die gekuerzte Entnahme die ehrlichste und unangenehmste Massnahme - hier wird sie als Entscheidung gewuerdigt, nicht als Niederlage. Er bindet, weil er die zweite Zahl aus V8 persoenlich macht: der Gewinn nach allen Kosten ist auch das, wovon man selbst lebt.", "kernauswahl": false, "steam_hauptset_vorschlag": false},
+    {"id": "den_schluessel_weitergeben", "gruppe": "privatleben", "name_de": "Den Schluessel weitergeben", "name_en": "Handing Over the Keys", "beschreibung_de": "Die Hofleitung an einen Nachfolger uebergeben.", "beschreibung_en": "Hand over the running of the yard to a successor.", "bedingung": {"form": "ereignis", "ereignis": "lebensweg_entschieden", "filter": {"weg": "uebergabe"}}, "erwartete_quote_prozent": 3, "zeitpunkt": "stunde_60_plus", "verborgen": false, "steam_icon_hinweis": "Schluesselbrett mit sieben Haken, alle voll, ein Name darunter, der nicht der eigene ist.", "begruendung": "Das Gegenstueck zum allerersten Erfolg 'Das Erbe', bei dem ein Haken leer war. Nur erreichbar, wenn der Lebensweg gebaut wird (lebensweg.baustatus 'spaeter'). Er bindet, weil er dem ganzen Spiel ein Ende gibt, das der Spieler selbst waehlt.", "kernauswahl": false, "steam_hauptset_vorschlag": false, "abhaengig_von": "lebensweg"}
+  ],
+
+  "nicht_gebaut": [
+    {"id": "beduerfnisbalken", "text": "Kein Hunger, Durst, Schlaf, keine Hygiene, kein Putzen, kein Kochen, kein Einkaufen.", "grund": "R4 Abschnitt 3.2 und 6.4: Sims- und Cosy-Kritik ('fuehlt sich an wie Arbeit')."},
+    {"id": "zuneigungszaehler", "text": "Keine Herzen, keine Zuneigungspunkte, keine Geschenke als Stufenfueller.", "grund": "R4 Abschnitt 3.3: Warenautomat-Effekt."},
+    {"id": "romantik", "text": "Keine Romantik, keine Heirat, keine Kinder im MVP.", "grund": "F12-Standard, welt.json nicht_enthalten."},
+    {"id": "verfall_in_der_pause", "text": "Kein Zustand, keine Beziehung, keine Wohnung verfaellt, waehrend das Spiel aus ist.", "grund": "Kanon-Leitplanke 7, R8 Abschnitt G.6."},
+    {"id": "tagesaufgaben", "text": "Keine privaten Tagesaufgaben, keine Anwesenheitsserien, keine Belohnung fuer Spielzeit.", "grund": "R4 Abschnitt 6.6, R5 Abschnitt 9.4."},
+    {"id": "statusladen", "text": "Kein Laden fuer Luxusgueter, die nur Status zeigen; keine Kleidung mit Werten.", "grund": "Status ohne Geschichte waere ein Geldgrab ohne Entscheidung."},
+    {"id": "immobilienhandel", "text": "Kein Kaufen und Verkaufen von Wohnungen mit Gewinn, keine Mieteinnahmen.", "grund": "Kanon-Leitplanke 2: keine unendliche passive Geldquelle."},
+    {"id": "gluecksspiel", "text": "Kein Lotto, keine Tombola, keine Wetten am Fahrtag - auch nicht als Dekoration.", "grund": "welt.json nicht_enthalten 'gluecksspiel'."},
+    {"id": "gesundheitssystem", "text": "Keine Krankheiten der Spielfigur, keine Arztbesuche, keine Diagnosen.", "grund": "welt.json nicht_enthalten 'klinische_etiketten'; Erschoepfung ist ein Zustand, keine Krankheit."},
+    {"id": "fahrten_als_handlung", "text": "Kein Pendeln als Spielhandlung, kein Tanken des Privatwagens.", "grund": "R4 Abschnitt 6.4."},
+    {"id": "generationenspiel", "text": "Kein Altern, keine Erben, kein Weiterspielen als eigenes Kind.", "grund": "Zeitmass (rund zwei Spieljahre in 100 Stunden) und Figurenbudget; siehe lebensweg.bewertung."}
+  ],
+
+  "offene_punkte": [
+    {"id": "steam_grenze", "text": "K3 hat 96 Erfolge im Hauptset, die Steam-Grenze vor Pruefung liegt bei 100. Dieses Kapitel liefert 24 weitere. Vorschlag: alle 24 im Erfolgsbuch des Spiels, vier davon (steam_hauptset_vorschlag) ins Steam-Hauptset; die anderen 20 nur im Spiel oder nach Valve-Pruefung. Entscheidung des Inhabers zusammen mit K3 Abschnitt 'offene Entscheidungen' Nr. 1."},
+    {"id": "anrede_weltbibel", "text": "Die Weltbibel schreibt 'Bruder'. Die waehlbare Anrede verlangt drei Textvarianten fuer Lena und alle Saetze mit Anrede. Vorschlag: waehlbar, Kosten in K4/U1 einplanen."},
+    {"id": "bekanntenkreis_tipp", "text": "K9 oeffnet mit Beziehungsstufe 2 die Einkaufsquelle 'Tipp aus dem Bekanntenkreis' mit niedrigerem Preisniveau. Das ist ein Zugang, kein Preiseffekt des Privatlebens - aber es ist die Stelle, an der Leitplanke 6 am engsten wird. Vorschlag: so lassen, weil der Zugang aus Szenen kommt und nicht aus Geld."},
+    {"id": "k4_figurenachsen", "text": "K4 fuehrt ein Ereignis 'figurenachse_geaendert' mit Zahlen von/nach. Abzustimmen, ob das Vertrauensachsen der Kampagne sind (dann getrennt von den K5-Stufen) oder dieselben Beziehungen (dann muessen K5-Stufen und K4-Achsen eine Quelle haben)."},
+    {"id": "testleser", "text": "Treppenlift, Lenas Streit und Brunos Gestaendnis beruehren Alter, Familienkonflikt und Schuld. R4 Abschnitt 5 empfiehlt Pruefung mit Betroffenen; wer das liest, ist offen."}
+  ]
+}
