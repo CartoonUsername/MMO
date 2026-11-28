@@ -126,7 +126,7 @@ Abnahme: `kanon_check.py` 0 Fehler, `validate_daten.py` 0 Fehler (beides am 2026
 | `ak_m1_t1` | Tester, die nach 20 Minuten Textmodus Rohertrag und „Bleibt übrig“ richtig erklären | ≥ 4 von 5 |
 
 **Stand M1 (2026-11-28, gebaut und getestet):**
-- **Erledigt:** `ap_godot_47`, `ap_datenkopie`, `ap_testlaeufer`, `ap_kern_basis`, `ap_v8_kalibrierung`, `ap_golden_wirtschaft`, `ap_graubox_kanon` und `ap_handel_kern`.
+- **Erledigt:** `ap_godot_47`, `ap_datenkopie`, `ap_testlaeufer`, `ap_kern_basis`, `ap_v8_kalibrierung`, `ap_golden_wirtschaft`, `ap_graubox_kanon`, `ap_handel_kern` und `ap_verhandlung_kern`.
 - **`ap_graubox_kanon`:**
   - Zustandsskala gedreht (1 = neuwertig … 5 = nicht fahrbereit, G1).
   - Typen und Bauformen folgen dem Kanon (G2, G3).
@@ -152,7 +152,13 @@ Abnahme: `kanon_check.py` 0 Fehler, `validate_daten.py` 0 Fehler (beides am 2026
     - die Kasse darf ins Minus (Kontokorrent);
     - die Warnung kommt unter 14 Markttagen laufender Kosten.
   - **Noch nicht in der Kette:** Fixkosten, Löhne, Aufbereitung, Zinsen (K10). Darum liegt der Rohertrag des Bots mit rund 25 % über V8 – das ist kein Kalibrierfehler von K1, die Abnahme `ak_m1_rohertrag` gilt erst mit der vollen Kette.
-- **Noch offen:** `kalkulation.gd` als reine Anzeige sowie `ap_verhandlung_kern` bis `ap_replays_bots`.
+- **`ap_verhandlung_kern`:**
+  - `godot/kern/verhandlung/lage.gd` (Kunde, Posten, Einwände, Belege, Untergrenze) und `gespraech.gd` (Einwand, Beleg, Zugabe, Kundenforderung, Zusatzgeschäft samt Inzahlungnahme) spiegeln `tools/verhandlungssim.py`.
+  - Die Züge sind einzeln aufrufbar (so spielt der Spieler); `spielen(vorgehen)` ist der Bot.
+  - `verhandlungssim._samen` nutzt jetzt denselben SHA-256-Zufall; K2 bleibt danach in allen Prüfungen grün (Abstand Meisterschaft zu Lehrbuch 16,3 %, Grenze 20 %).
+  - Golden-Datei `verhandlung.json`: 120 Gesprächslagen mit allen 11 Vorgehen, also 1.320 Gespräche. Godot trifft Preis, Nachlass, Deckungsbeitrag, Gründe und Zugzahlen exakt bzw. auf den Cent; eine Gegenprobe mit drei verfälschten Werten wird erkannt.
+  - **Noch nicht verdrahtet:** Das Gespräch ist noch nicht an `KernSpiel` angeschlossen. Dort zahlt der Kunde weiter den K1-Nachlass; die Kanon-Ereignisse `verhandlung_*` schreibt erst der Anschluss.
+- **Noch offen:** `kalkulation.gd` als reine Anzeige, der Anschluss des Gesprächs an `KernSpiel`, `ap_textmodus` und `ap_replays_bots`.
 
 **Risiken:** Python und GDScript runden verschieden (hoch; Gegenmittel Cent-Ganzzahlen, ein Rundungsort, SHA-256 beidseitig, 04 §6.4/§7.3). V8-Kalibrierung macht das Spiel vergeblich (mittel; Gegenmittel: Standzeit als sichtbarer Hebel, Schwierigkeit als Regelsatz).
 

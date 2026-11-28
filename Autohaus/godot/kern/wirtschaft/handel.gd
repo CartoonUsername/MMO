@@ -255,3 +255,22 @@ static func verkaufswahrscheinlichkeit(f: Dictionary, preis_eur: float, tag: Dic
 	p = maxf(untergrenze, minf(float(cfg["p_deckel"]), p))
 	return {"p": p, "abweichung": abweichung, "inseratsniveau_eur": niveau,
 		"marktwert_eur": bewertung["marktwert_eur"], "label": preislabel(preis_eur, niveau, modell)["label"]}
+
+
+## Inseratspreis, bei dem die erwartete Standzeit dem Ziel entspricht (preissim.inseratspreis_vorschlag,
+## hier nur der Preis; die Prognose rechnet die Darstellung bei Bedarf mit verkaufswahrscheinlichkeit).
+static func inseratspreis_vorschlag(f: Dictionary, tag: Dictionary, m: KernMarkt, modell: Dictionary,
+		kanon: Dictionary, ziel_standzeit_markttage: int = 0) -> Dictionary:
+	var bewertung := KernBewertung.marktwert(f, tag, m, modell, kanon)
+	var niveau: float = bewertung["inseratsniveau_eur"]
+	var cfg: Dictionary = modell["verkaufswahrscheinlichkeit"]
+	var ziel := ziel_standzeit_markttage if ziel_standzeit_markttage != 0 else int(cfg["zielstandzeit_markttage"])
+	var p_ziel := 1.0 / maxi(1, ziel)
+	var p_basis := p_ohne_abweichung(f, niveau, tag, m, modell, kanon)
+	var preis := niveau
+	if p_basis > 0:
+		var abweichung := -log(p_ziel / p_basis) / float(cfg["k"])
+		abweichung = maxf(-0.25, minf(0.25, abweichung))
+		preis = niveau * (1.0 + abweichung)
+	return {"inseratspreis_eur": preis, "inseratsniveau_eur": niveau, "marktwert_eur": bewertung["marktwert_eur"],
+		"label": preislabel(preis, niveau, modell)["label"]}

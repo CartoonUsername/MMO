@@ -32,7 +32,6 @@ Benutzung als Bibliothek:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import os
@@ -80,8 +79,8 @@ def lade_verhandlung(basis: str | None = None) -> dict:
 # --------------------------------------------------------------------------- Determinismus
 
 def _samen(*teile) -> int:
-    text = "|".join(str(t) for t in teile)
-    return int.from_bytes(hashlib.blake2b(text.encode("utf-8"), digest_size=8).digest(), "big")
+    """SHA-256, erste 7 Bytes - derselbe Zufall wie preissim und der Godot-Kern (bis M1 BLAKE2b)."""
+    return preissim._samen(*teile)
 
 
 def _gleichverteilt(*teile) -> float:
@@ -265,7 +264,8 @@ def erzeuge_kunde(seed: str, nummer: int, fahrzeug, vd: dict) -> Kunde:
     typ = _waehle_gewichtet({t: alle[t] for t in erlaubt}, _gleichverteilt(*s, "typ"))
     kt = {k["id"]: k for k in vd["kundentypen"]}[typ]
 
-    geduld = max(1, int(round(kt["geduld"] * qd["geduld_faktor"])))
+    # floor(x + 0,5) statt round(): gleiche Rundung wie GDScript (Python rundet .5 auf gerade).
+    geduld = max(1, int(math.floor(kt["geduld"] * qd["geduld_faktor"] + 0.5)))
     vertrauen = kt["vertrauen_start"]
     besuch = 1
     if quelle in ("empfehlung", "wiederkauf"):

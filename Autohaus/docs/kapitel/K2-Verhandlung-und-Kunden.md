@@ -699,6 +699,12 @@ Lage 20, wieder eine Familie, aber über die Börse (Geduld 7 × 0,9 = 6), Fahrz
 *Preis / ZB* = erzielter Preis als Anteil der Zahlungsbereitschaft vor den Einwänden; *Ausschöpfung* = Anteil der Spanne zwischen Untergrenze und Zahlungsbereitschaft (über 100 % heißt: Belege, Zugaben und Stimmung haben die Zahlungsbereitschaft über den Ausgangswert gehoben; gemessen nur, wo die Spanne mindestens 300 € beträgt); Streuung = Standardabweichung in Prozentpunkten; *DB je Gespräch* = Deckungsbeitrag nach Kosten aufgedeckter Täuschungen, geteilt auf **alle** Gespräche, auch die gescheiterten – die Zahl, die zählt.
 
 > **Stand nach V8-Kalibrierung und Stufen-Neuauslegung von K1 (2026-11-28), echter Lauf mit Seed `autohaus`:** K1 rechnet jetzt mit dünnen Margen nach Inhaber-Vorgabe V8 und einem Zielrohertrag von 150 € + 1 Prozent. Deckungsbeitrag je Gespräch: blind zustimmen −90 €, Lehrbuch 804 €, Meisterschaft 958 €. Der Abstand Meisterschaft zu Lehrbuch ist von 4,7 auf 19,1 Prozent gewachsen, weil das bewusste Gehenlassen schlechter Geschäfte bei dünnen Margen mehr wert ist; die P10-Grenze steht deshalb bei 20 statt 15 Prozent (Vorschlag Claude). **Achtung:** 19,1 Prozent liegt knapp unter dieser Grenze; im Spieltest prüfen, ob sich Meisterschaft wie Können anfühlt oder wie ein Pflichttrick. Neue Lehre aus der Kalibrierung: Wer jedem Kunden einfach zustimmt, macht Verlust. Die Zahlen in den Stichpunkten unten sind der Stand davor.
+>
+> **Stand 2026-11-28 nach der Zufallsumstellung auf SHA-256 (M1, `ap_verhandlung_kern`), echter Lauf `--beweis`, Seed `autohaus`:**
+> - Deckungsbeitrag je Gespräch: blind zustimmen −47 €, Schnellverkauf −221 €, Lehrbuch 855 €, Meisterschaft 995 €.
+> - Abstand Meisterschaft zu Lehrbuch: 16,3 % (P10-Grenze 20 %).
+> - Mittlere Spanne: 2.409 €.
+> - Alle Prüfungen sind grün. Der Godot-Kern rechnet dieselben Gespräche gleich.
 
 **Was die Tabelle zeigt:**
 

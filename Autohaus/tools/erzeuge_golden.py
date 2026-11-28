@@ -311,7 +311,41 @@ def handel() -> dict:
     }
 
 
-ERZEUGER = {"kern_basis.json": kern_basis, "wirtschaft.json": wirtschaft, "handel.json": handel}
+def verhandlung() -> dict:
+    """Gespraechslagen und Ergebnisse aller Vorgehen aus tools/verhandlungssim.py (K2)."""
+    import verhandlungssim as V
+    lagen = V.erzeuge_lagen(120, seed="golden-k2")
+    faelle = []
+    for lage in lagen:
+        k = lage.kunde
+        ergebnisse = {}
+        for v in V.VORGEHEN:
+            e = V.spiele(lage, v)
+            ergebnisse[v] = {
+                "abschluss": e.abschluss, "grund": e.grund, "preis_cent": cent(e.preis_eur),
+                "nachlass_cent": cent(e.nachlass_eur), "deckungsbeitrag_cent": cent(e.deckungsbeitrag_eur),
+                "rohertrag_cent": cent(e.rohertrag_eur), "zusatz_db_cent": cent(e.zusatz_db_eur),
+                "schaetzung_cent": cent(e.schaetzung_eur), "runden": e.runden, "eingaben": e.eingaben,
+                "geduld_rest": e.geduld_rest, "vertrauen_ende": e.vertrauen_ende, "mit_beleg": e.mit_beleg,
+                "mit_zugestaendnis": e.mit_zugestaendnis, "mit_preis": e.mit_preis,
+                "offenlegung": e.offenlegung, "taeuschung_entdeckt": e.taeuschung_entdeckt}
+        faelle.append({
+            "nummer": lage.nummer, "standtage": lage.standtage, "einwaende": lage.einwaende,
+            "belege": sorted(lage.belege_vorhanden),
+            "posten": [[p[0], cent(p[1])] for p in lage.posten],
+            "kunde": {"typ": k.typ, "quelle": k.quelle, "geduld": k.geduld, "vertrauen": k.vertrauen,
+                      "besuch": k.besuch, "hat_altfahrzeug": k.hat_altfahrzeug, "budget_cent": cent(k.budget_eur)},
+            "cent": {"schildpreis_eur": cent(lage.schildpreis_eur), "untergrenze_eur": cent(lage.untergrenze_eur),
+                     "einkaufspreis_eur": cent(lage.einkaufspreis_eur), "zb_grund_eur": cent(lage.zb_grund_eur),
+                     "zb_max_eur": cent(lage.zb_max_eur), "marktwert_eur": cent(lage.marktwert_eur),
+                     "finanzierungsluft_eur": cent(lage.finanzierungsluft_eur)},
+            "ergebnisse": ergebnisse})
+    return {"_hinweis": "ERZEUGT von tools/erzeuge_golden.py aus tools/verhandlungssim.py. Nicht von Hand aendern.",
+            "seed": "golden-k2", "faelle": faelle}
+
+
+ERZEUGER = {"kern_basis.json": kern_basis, "wirtschaft.json": wirtschaft, "handel.json": handel,
+            "verhandlung.json": verhandlung}
 
 
 def erzeuge() -> dict[str, bytes]:

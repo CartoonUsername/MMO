@@ -163,4 +163,4 @@ static func max_einkaufspreis(f: Dictionary, tag: Dictionary, markt: KernMarkt, 
 	return {"max_einkaufspreis_eur": ek, "handelbar": ek > 0, "marktwert_nach_arbeit_eur": v,
 		"reparatur_eur": reparatur_eur, "aufbereitung_eur": aufbereitung_eur, "standkosten_eur": standkosten_eur,
 		"standtage_erwartet": standtage, "gewaehrleistungsruecklage_eur": gewaehr, "nebenkosten_eur": nebenkosten,
-		"zielrohertrag_eur": ziel_eur}
+		"zielrohertrag_eur": ziel_eur, "fahrzeug_nach_arbeit": nach}
