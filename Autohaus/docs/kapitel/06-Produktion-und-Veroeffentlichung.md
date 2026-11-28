@@ -1,0 +1,618 @@
+# Kapitel 06 – Produktion, Meilensteine und Veröffentlichung auf Steam
+
+**Stand:** 2026-11-28 · **Regelversion:** `autohaus_regeln_v1` · **Engine:** Godot 4 (Grundgerüst gebaut mit 4.5.1, Ziel 4.7.2)
+**Status:** *Vorschlag (Claude, autorisiert nach `CLAUDE.md`)*. Bestätigt vom Projektinhaber sind nur V1 bis V9 in `docs/INHABER-VORGABEN.md`. Die Meilensteinnamen M1 bis M6 stammen aus `KONZEPT.md` §15 (Entwurf). F14 (Name), F15 (Preis), F16 (Early Access) und F17 (Telemetrie) aus `ENTSCHEIDUNGEN-OFFEN.md` sind **nicht** umentschieden: Dieses Kapitel plant mit ihren Standardvorschlägen und sagt, wo sie den Plan verändern würden.
+**Zahlen:** Jede Zahl ist **Platzhalter** mit Herkunft (Quelle mit Abrufdatum, Projektdokument oder *Schätzung*). Jeder **kostenpflichtige** Posten trägt das Wort „kostenpflichtig“ in seiner Zeile.
+**Kein Rechts- und kein Steuerrat.** Abschnitte 9 und 10 benennen, was eine Fachperson prüfen muss.
+
+**Zugehörige Dateien:** `daten/meilensteine.json` (Meilensteine, Arbeitspakete, Abnahmekriterien, Steam-Termine, Kosten, Szenarien, Risiken), `tools/validate_meilensteine.py` und `tools/test_validate_meilensteine.py`.
+
+---
+
+## 0. Kurzfassung
+
+1. **Heute** gibt es ein sauberes Konzept mit 17 Kapiteln, einen geprüften Kanon (360 Ereignisse, 333 Statistiken, gezählt am 2026-11-28) und ein Godot-Grundgerüst, das einen Hof mit 22 Autos zeigt und die V8-Rechnung je Fahrzeug anzeigt – aber **nichts spielen lässt**: kein Kaufen, kein Verkaufen, kein Verhandeln, keine Zeit, keine Einleitung. Der Inhaber hat das zu Recht „sehr raw“ genannt.
+2. **Der nächste Schritt ist nicht mehr Konzept, sondern Code.** Die ersten elf Arbeitspakete (M1) bauen den Regelkern, der Kaufen, Reparieren, Verhandeln und Verkaufen deterministisch rechnet. Der erste Spieltag mit Oberfläche und geführtem Einstieg ist M2.
+3. **Aufwand (Schätzung):** 59,5 Personenwochen zu 40 Stunden im Mittel, Spanne 37 bis 91,5. Bei 20 Wochenstunden und 25 % Puffer sind das rund **149 Kalenderwochen (knapp drei Jahre)** bis 1.0, bei 40 Wochenstunden rund 74 Kalenderwochen.
+4. **Erster spielbarer Kern** (Ende M2) liegt bei 20 Wochenstunden nach rund 56 Kalenderwochen, bei 40 Wochenstunden nach rund 28.
+5. **Steam:** Steam-Direct-Gebühr 100 USD je Spiel, rückholbar ab 1.000 USD bereinigtem Umsatz; 30 Tage zwischen Gebühr und Release; Coming-soon-Seite mindestens zwei Wochen sichtbar; Inhaltsfragebogen mit KI-Abschnitt und Altersfreigabe (für Deutschland kostenlos über Steams eigenen Fragebogen) – alles gesucht am 2026-11-28, Quellen in §15.
+6. **Strategie:** Store-Seite zu Beginn von M4 (bei 20 Wochenstunden rund elf Monate vor Release), Wunschlisten-Test als Stoppstelle (Ziel ≥ 1.500 nach sechs Wochen), kostenlose Demo und Next Fest in M5, **kein Early Access** (F16-Standard), Einmalkauf 19,99 € (F15-Standard), Release erst ab 10.000 Wunschlisten.
+7. **Geld, ehrlich:** Je verkauftem Exemplar bleiben nach Umsatzsteuer, Regionalpreisen, Rabatten, Rückerstattungen und Steam-Anteil rund **7,57 €** von 19,99 € (Schätzung, §9.2). Im ersten Jahr ergibt das je nach Szenario 6.900 €, 37.700 € oder 98.100 € nach Steuern – bei rund 3.000 Arbeitsstunden **2,33 €, 12,67 € oder 32,97 € je Stunde**. Pflichtkosten bis Release: rund 120 €; empfohlene Kosten zusammen rund 2.500 €.
+8. **Größte Risiken:** voller Markt, Zeitbedarf, Bewertungseinbruch beim 1.0-Start. Gegenmittel: zwei Entscheidungsstellen mit Messwerten (nach M1 und M4), Demo statt Early Access, Release-Tor mit automatischen Prüfungen.
+
+---
+
+## 1. Ausgangslage heute
+
+### 1.1 Was es gibt (gelesen am 2026-11-28)
+
+| Bereich | Bestand | Zustand |
+|---|---|---|
+| Konzept | `KONZEPT.md`, `INHABER-VORGABEN.md`, `ENTSCHEIDUNGEN-OFFEN.md` (F1–F17), Kapitel 00–04a, K1–K6, K8–K10, Recherche R1–R12 | vollständig als Vorschlag |
+| Daten | 16 JSON-Dateien in `daten/` (einschließlich `meilensteine.json`) und 12 Vorschlagsdateien in `daten/kanon_vorschlaege/` | geprüft: `kanon_check.py` 0 Fehler (§14) |
+| Referenz-Simulationen | `tools/preissim.py` (K1), `tools/verhandlungssim.py` (K2) mit Tests | laufen; **K1 liefert zu hohe Margen** (siehe 1.3) |
+| Godot | `godot/project.godot`, `szenen/hof.tscn` + `hof.gd`, `skripte/daten.gd`, `fahrzeug_bauer.gd`, `hof_bauer.gd`, `karosserie.gd`, `kalkulation.gd`, `oberflaeche.gd`; Daten `godot/daten/hof.json`, `fahrzeuge_graubox.json` | Hof-Modell zum Anschauen; Befunde G1–G12 in 04 §2.3 |
+
+### 1.2 Was fehlt, damit es ein Spiel ist
+
+Aus `godot/README.md` („Es gibt noch keine Spiellogik“) und 04 §2.3:
+
+- keine **Zeit** (kein Tag, keine Phasen, kein Zeitraffer);
+- kein **Einkauf** (keine Angebote, keine Prüfung), keine **Werkstatt-Aufträge**;
+- kein **Kunde**, kein **Verkaufsgespräch** (V9), keine **Abrechnung am Abend** (V8, zweite Ebene);
+- kein **Speichern**, kein **Hauptmenü**, keine **Einleitung** (der Minutenplan in 03 §12 ist nur Papier);
+- Rechnung in der Darstellungsschicht (`kalkulation.gd`, G4), Zustandsskala umgekehrt (G1), Texte fest im Code (G9), 2.428 Draw Calls bei 22 Autos (G10, gemessen in 04 §2.1).
+
+### 1.3 Bekannte offene Befunde, die den Plan bestimmen
+
+| Nr | Befund | Folge für die Produktion |
+|---|---|---|
+| B1 | K1/K2-Simulation ergibt Handelsspanne 29,5 %, Rohertrag 14,1 %, Umsatzrendite 3,32 % – gegen V8 (Spanne um 10 %, Rendite um 1 %) | Arbeitspaket `ap_v8_kalibrierung` steht **vor** den Golden-Vektoren; die Abnahme von M1 misst die V8-Korridore, nicht die heutigen Simulationswerte |
+| B2 | Winterlager-Konflikt in K1 (Saison im Kalender, Standkosten in Marktzeit) | im selben Paket zu klären; ohne Klärung keine Golden-Vektoren für Saisonfälle |
+| B3 | Grundgerüst ist ein Hof-Modell ohne Handel und Einleitung | M1 baut den Handel im Kern, M2 macht ihn spielbar |
+
+### 1.4 Charakter- oder Aufbauspiel? Was das für die Produktion heißt
+
+Antwort an den Inhaber (ausführlich in K6 §2): **Mischung.** Der Charakter wächst aus seinen Taten (Historie, Ruf, Meisterschaft), der Hof wird ausgebaut wie in einem Aufbauspiel – aber **ohne Angreifen und ohne Wartezeiten**. Für die Produktion folgt daraus die Reihenfolge: zuerst der Handel (das, was der Charakter *tut*), dann der Ausbau (wo es *sichtbar* wird). Ein Aufbauspiel ohne guten Handel wäre ein weiterer Klon; ein guter Handel ohne Ausbau verliert nach zwei Stunden den Sog (K6 §9, „Erste Vergrößerung“). Darum liegt der Ausbau in M3, nicht später.
+
+---
+
+## 2. Planungsgrundlagen
+
+### 2.1 Einheiten
+
+- **Personenwoche (PW):** 40 Arbeitsstunden einer Person mit KI-Unterstützung. Darin steckt: Code schreiben lassen und prüfen, Tests ausführen, spielen, Texte lesen, Daten pflegen. *Schätzung.*
+- **Kalenderwoche:** PW × 40 / Wochenstunden × (1 + Puffer). Standard: **20 Wochenstunden** (Nebenprojekt) und **25 % Puffer** – also 2,5 Kalenderwochen je Personenwoche. Beides steht in `meilensteine.json` → `planung` und ist dort änderbar; der Prüfer rechnet den Kalender neu.
+- Die Wochenstunden des Inhabers sind **nicht bekannt** (offener Punkt O1, §13).
+
+### 2.2 Warum diese Größenordnung
+
+Eine KI schreibt Code schnell, aber **Prüfen, Spielen und Entscheiden** bleiben Menschenzeit. Die teuren Stellen sind nicht das Tippen, sondern: Python und GDScript auf den Cent gleich bekommen (04 §19, Wahrscheinlichkeit „hoch“), Oberflächen so lange ändern, bis Fremde sie ohne Hilfe bedienen (RITE-Runden, R5 §4.4), und Optik, die auf einer Store-Seite besteht. Die Spannen in den Arbeitspaketen (min bis max) bilden das ab. *Es gibt in den Quellen R1–R12 keine belastbare Zahl, wie lange ein Ein-Personen-Simulationsspiel braucht; die Werte sind Schätzung und werden nach M1 an der echten Geschwindigkeit nachkalibriert.*
+
+### 2.3 Gesamtbild
+
+| Meilenstein | PW min | PW mittel | PW max | Kalenderwochen (20 h) | Ende (20 h, ab 2026-11-28) | Kalenderwochen (40 h) |
+|---|---|---|---|---|---|---|
+| M0 Konzept | 0 | 0 | 0 | 0 | erledigt | 0 |
+| M1 Regelkern | 7,5 | 11,5 | 18,5 | 28,8 | Mitte Juni 2027 | 14,4 |
+| M2 Spielbarer Kern | 6,5 | 11,0 | 17,0 | 27,5 | Ende Dezember 2027 | 13,8 |
+| M3 Tiefe | 8,5 | 13,0 | 18,5 | 32,5 | August 2028 | 16,3 |
+| M4 Vertical Slice | 6,0 | 10,0 | 17,0 | 25,0 | Anfang Februar 2029 | 12,5 |
+| M5 Demo | 5,0 | 8,0 | 12,0 | 20,0 | Ende Mai 2029 | 10,0 |
+| M6 Release | 3,5 | 6,0 | 8,5 | 15,0 | September 2029 (Release Anfang Sept.) | 7,5 |
+| **Summe** | **37,0** | **59,5** | **91,5** | **148,8** | | **74,4** |
+
+Berechnet von `tools/validate_meilensteine.py` (Ausgabe in §14). Die Daten sind **keine Zusage**; sie zeigen, was die Schätzung bedeutet, wenn man sie ernst nimmt.
+
+---
+
+## 3. Die Meilensteine M0 bis M6
+
+Jeder Meilenstein hat in `meilensteine.json`: Ziel, Abhängigkeiten, Arbeitspakete mit Dateien und Wochen (min/mittel/max), Abnahmekriterien (Messgröße, Vergleich, Zielwert, Einheit, Messmethode), Risiken. Der Prüfer verlangt, dass jedes Kriterium **messbar** ist und kein reines Adjektiv („stabil“, „flüssig“, „intuitiv“) – ein weiches Wort ist nur mit einer Zahl daneben erlaubt.
+
+### 3.1 M0 Konzept – erledigt
+
+Abnahme: `kanon_check.py` 0 Fehler, `validate_daten.py` 0 Fehler (beides am 2026-11-28 erfüllt, §14). **Risiko:** Das Konzept wächst weiter, ohne dass Code entsteht. **Gegenmaßnahme:** Konzeptarbeit ab jetzt nur noch, wenn ein Arbeitspaket sie braucht.
+
+### 3.2 M1 Regelkern (11,5 PW, Spanne 7,5–18,5)
+
+**Ziel:** Deterministischer Regelkern für Einkauf, Reparatur, Verkauf mit Verhandlung und Tagesablauf, ohne Grafik testbar; Python und Godot rechnen gleich.
+
+| Paket | Inhalt | Dateien | PW |
+|---|---|---|---|
+| `ap_godot_47` | auf Godot 4.7.2 heben; Bildmodus liefert dieselbe `FERTIG`-Zeile | `godot/project.godot`, `szenen/hof.gd`, `README.md` (G11) | 0,5 |
+| `ap_datenkopie` | Kopie von `daten/` nach `godot/daten/kern/` mit Manifest und SHA-256; `daten.gd` liest nur die Kopie (G8, G12) | `tools/baue_godot_daten.py` (neu), `skripte/daten.gd` | 1 |
+| `ap_testlaeufer` | eigener Testläufer, Kernreinheitsprüfung (04 §3.1, §12.2) | `godot/tests/laeufer.gd`, `tools/pruefe_kernreinheit.py` (neu) | 0,5 |
+| `ap_kern_basis` | Kalender, Zufallsstrom über SHA-256, Ereignisprotokoll, Statistik, Trigger | `godot/kern/zeit/`, `zufall/`, `ereignisse/` | 1,5 |
+| `ap_v8_kalibrierung` | Preismodell auf V8 kalibrieren (B1), Winterlager (B2) | `daten/preismodell.json`, `tools/preissim.py` | 1 |
+| `ap_golden_wirtschaft` | Golden-Vektoren, V8-Musterrechnung als Fall 1; `kalkulation.gd` wird reine Anzeige | `tools/erzeuge_golden.py`, `godot/kern/wirtschaft/*.gd` | 1,5 |
+| `ap_graubox_kanon` | Zustandsskala drehen, Typ-IDs und Bauformen nach Kanon, „Tag 6 · 42 Markttage“ (G1–G3, G7) | `godot/daten/fahrzeuge_graubox.json`, `karosserie.gd`, `hof.gd`, `oberflaeche.gd` | 0,5 |
+| `ap_handel_kern` | `befehl()` und `schritt()`; drei Angebote, Sichtprüfung, eine Reparatur, Kunde, Abrechnung | `godot/kern/spiel.gd`, `kern/einkauf/`, `kern/werkstatt/`, `kern/verkauf/` | 2 |
+| `ap_verhandlung_kern` | Verkaufsgespräch als Spiegel von `verhandlungssim.py`: Einwand, Beleg, Zugabe, Inzahlungnahme | `godot/kern/verhandlung/`, `daten/verhandlung.json` | 1,5 |
+| `ap_textmodus` | Textmodus auf der Python-Referenz, damit Inhaber und Tester die Regeln ohne Grafik spielen | `tools/spiele_text.py` (neu) | 0,5 |
+| `ap_replays_bots` | drei Pflicht-Replays, Bot-Händler 100 Tage, Speichern-Laden-Gleichheit (04 §12.4) | `godot/tests/replays/`, `tools/bot_haendler.py` (neu) | 1 |
+
+**Abnahmekriterien** (alle in `meilensteine.json`, je mit Messmethode):
+
+| ID | Kriterium | Ziel |
+|---|---|---|
+| `ak_m1_golden` | Abweichung Golden-Vektoren Python ↔ Godot | = 0 Cent |
+| `ak_m1_replay` | Replays mit gleicher SHA-256-Prüfsumme | = 3 |
+| `ak_m1_laden` | Abweichung „Tag 50 speichern, laden, bis 100“ gegen „durchgespielt“ | = 0 |
+| `ak_m1_rohertrag` | Rohertrag je Fahrzeug, ehrlicher Bot, Mittel über 20 Seeds | ≤ 18 % (V8: 10–18 %) |
+| `ak_m1_rendite` | Umsatzrendite nach allen Kosten, Median | ≤ 2 % (V8: 1,0–1,4 %) |
+| `ak_m1_betrug` | Vorsprung des ehrlichen Bots vor dem Betrugs-Bot | ≥ 5 % (F6-Standard) |
+| `ak_m1_reinheit` | verbotene Aufrufe in `godot/kern/` | = 0 |
+| `ak_m1_t1` | Tester, die nach 20 Minuten Textmodus Rohertrag und „Bleibt übrig“ richtig erklären | ≥ 4 von 5 |
+
+**Risiken:** Python und GDScript runden verschieden (hoch; Gegenmittel Cent-Ganzzahlen, ein Rundungsort, SHA-256 beidseitig, 04 §6.4/§7.3). V8-Kalibrierung macht das Spiel vergeblich (mittel; Gegenmittel: Standzeit als sichtbarer Hebel, Schwierigkeit als Regelsatz).
+
+**Entscheidungsstelle 1:** Der Inhaber spielt Textmodus und Graubox: weitermachen, ändern oder stoppen (KONZEPT §15). Spätestens hier sollte F2 (Perspektive) beantwortet sein – sonst bleibt es bei A mit einer Kamera, die B später erlaubt.
+
+### 3.3 M2 Spielbarer Kern (11 PW, Spanne 6,5–17)
+
+**Ziel:** Ein Spieltag mit Kaufen, Reparieren, Verhandeln, Verkaufen und Abendabschluss in Godot; geführter Einstieg; Speichern und Laden. **Das ist der „erste spielbare Kern“.**
+
+| Paket | Inhalt | PW |
+|---|---|---|
+| `ap_spielstand` | Generationen, atomares Schreiben, SHA-256, Autospeichern am Abend (04 §9) | 1 |
+| `ap_texte_tr` | alle Texte über `tr()` aus `daten/ui_texte.json`; `oberflaeche.gd` liest nur noch den Kern (G4, G9) | 1 |
+| `ap_bildschirme_handel` | Einkaufsbörse, Besichtigung, Werkstattzettel, Auszeichnen (03 §4.1, §4.2, §4.5) | 2 |
+| `ap_bildschirm_verhandlung` | Stimmung als Wort, Belege, Zugaben, Inzahlungnahme (03 §4.4, K2) | 1,5 |
+| `ap_abendabschluss` | fünf Zahlen mit Ursache, zwei Ebenen, Vorschau (03 §5.3) | 1 |
+| `ap_onboarding` | Einstieg 15 Minuten nach 03 §12 | 1,5 |
+| `ap_hauptmenue` | Hauptmenü, Einstellungen, Pause, Spielstandauswahl | 1 |
+| `ap_fahrzeug_backen` | ein Mesh je Fahrzeug, geteilte Materialien, Messmodus (G10) | 1 |
+| `ap_spieltest_t2` | T2 und T3 mit je 5 Fremden, Änderungen nach RITE | 1 |
+
+**Abnahmekriterien:** Zeit bis zur ersten Handlung im Median ≤ 30 s; Inzahlungnahme im Median vor Minute 12 (gemessen über `neue_entscheidungsart_eingefuehrt`); ≥ 4 von 5 Fremden schließen Tag 1 ohne Hilfe ab (`tag_abgeschlossen`, Erfolg `erster_tagesabschluss`); ≤ 2 „nervt“-Marker in 30 Minuten im Mittel; Hofübersicht mit 25 Autos ≤ 600 Draw Calls; 0 fehlende Textschlüssel (`validate_ui_texte.py --streng`); 0 verlorene Spielstände in 100 Abbruchversuchen.
+
+**Risiken:** Rechenlogik sickert in die Oberfläche (hoch bei KI-Unterstützung, 04 §19). Stimmung kippt trotz Plan nach Minute 12 (mittel; F1 bleibt offen).
+
+### 3.4 M3 Tiefe (13 PW, Spanne 8,5–18,5)
+
+**Ziel:** Tiefe für die ersten zehn Stunden.
+
+| Paket | Inhalt | Kapitel | PW |
+|---|---|---|---|
+| `ap_inspektion_betrug` | Prüfstufen, Mangelarten, Betrugsmuster mit je zwei Hinweisen | K9, F6 | 2 |
+| `ap_werkstatt_personal` | Kapazität, Mitarbeiter mit Arbeitshistorie, fünf Delegationsstufen | K10 | 2 |
+| `ap_ausbau_hof` | Ausbau in Stufen ohne Wartezeit, achter Stellplatz an Tag 2 bezahlbar | K10, K6 §9 | 1,5 |
+| `ap_erfolgsbuch` | Erfolge aus Triggern, Sammlungen, Nachtragen beim Laden | K3 | 1,5 |
+| `ap_quests_akte` | Hauptquest Akte 1–3, erste Nebenquests | K4, F11 | 2 |
+| `ap_privatleben` | Minimalmodell: Abendentscheidung, Wohnung, drei Personen | K5, F12 | 1 |
+| `ap_migration` | erste Spielstand-Migration, Invarianten im Tagesabschluss | 04 §9.5, §13 | 1 |
+| `ap_lasttest_balance` | drei Spieljahre headless, Balance-Bots über alle Systeme | 04 §12.5 | 1 |
+| `ap_spieltest_t4` | 8–10 Fremde je zwei Stunden | R5 §4.4 | 1 |
+
+**Abnahmekriterien:** ≥ 7 von 10 Testern erreichen in zwei Stunden alle vier Punkte aus R5 §3.2 (voller Spieltag, versteckter Mangel selbst gefunden, Verhandlung gewonnen, Spezialisierung gesehen) – das ist die **Rückerstattungsgrenze** von Steam; 0 Sonderabfragen im Erfolgs-/Quest-/Privatcode; Migration eines eingefrorenen Stands mit 0 Invariantenfehlern; Tagesabschluss bei 200 Fahrzeugen ≤ 50 ms; ein untätiger Bot **verliert** Geld (keine passive Geldquelle, Leitplanke); ≥ 69 % erreichen den ersten Tagesabschluss (Ziel aus K6 §9).
+
+**Risiken:** Umfang wächst schneller als die Zeit (hoch; Gegenmittel: nach Haltekurve kürzen, Rest in Updates). Betrug lohnt sich doch (mittel; Betrugs-Bot in jedem Balancelauf).
+
+### 3.5 M4 Vertical Slice, Store-Seite, Wunschlisten-Test (10 PW, Spanne 6–17)
+
+**Ziel:** Vertical Slice in Zieloptik, öffentliche Steam-Seite, Wunschlisten-Test als Datenbasis.
+
+Pakete: Spielname festlegen und prüfen (`ap_name_marken`, F14; vor der Store-Seite, weil ein späterer Namenswechsel Reichweite kostet), Zieloptik (`ap_optik_slice`, 3 PW, die größte Unsicherheit: Spanne 2–5), Ton (`ap_ton`), Englisch gegengelesen (`ap_lokalisierung_en`), Steamworks-Einrichtung mit Gebühr, Inhaltsfragebogen und GodotSteam-Spiegel (`ap_steam_einrichtung`), Store-Seite mit Kapselbildern, fünf Screenshots, Trailer und KI-Angabe (`ap_store_seite`), Marketingstart (`ap_marketing_start`), Leistungsmessung GTX 1060 und Steam Deck (`ap_leistung_messung`), Mehrtagestest T5 (`ap_spieltest_t5`).
+
+**Abnahmekriterien:** ≥ 1.500 Wunschlisten nach ≥ 6 Wochen öffentlicher Seite; ≥ 60 fps (5-%-Perzentil) in der Hofübersicht auf GTX 1060 bei 1080p (KONZEPT §10); ≥ 30 fps auf dem Steam Deck; 100 % der fehlenden Steam-Erfolge beim Laden nachgetragen (04 §15.3); `validate_daten.py --streng` 0 Befunde; ≥ 6 von 10 Testern spielen an einem zweiten Tag freiwillig weiter.
+
+**Die 1.500 sind eine Schätzung**, keine Branchennorm. Begründung: Die oberen 5 % des Next Fest im Februar 2026 gewannen etwa 7.000 Wunschlisten während des Festivals (GameDiscoverCo, §15 Q9); wer *ohne* Festival in sechs Wochen nicht einmal ein Viertel davon sammelt, hat ein Problem mit Seite, Trailer oder Thema, das ein Festival nicht löst.
+
+**Entscheidungsstelle 2:** Wunschlisten, T5 und Leistung entscheiden: weiter zu M5, ändern (Seite, Trailer, Zielgruppe) oder stoppen. **F16 (Early Access) spätestens hier** – nach diesem Punkt ist die Wahl praktisch nicht umkehrbar.
+
+### 3.6 M5 Demo und Next Fest (8 PW, Spanne 5–12)
+
+**Ziel:** Kostenlose Demo, Next Fest, Rückmeldungen eingearbeitet, Kampagne vollständig.
+
+Pakete: Demo als eigene App, erster Spieltag plus Tag 2–3, Spielstand ins Vollspiel übernehmbar (04 §15.4); Hauptquest Akte 4–6 mit Wegwahl; Rückmeldungen und Fehler; Next Fest (Anmeldung, Livestream, Demo-Update); lokale Messdatei mit getrenntem Opt-in (F17) und Absturzmeldung beim Neustart; Balance-Runde.
+
+**Abnahmekriterien:** < 1 Absturz je 20 Spielstunden (KONZEPT §10); ≥ 3.000 Wunschlisten Zuwachs während des Next Fest; Demo im Median ≥ 25 Minuten gespielt; ≥ 10.000 Wunschlisten vor Festlegung des Release-Termins; 0 offene Fehler der Schwere „Absturz“ oder „Spielstandverlust“.
+
+**Risiken:** Demo verbraucht das Spiel (mittel; Demo endet nach Tag 3 mit offener Vorschau). Next Fest bringt wenig, weil tausende Demos konkurrieren (hoch; eigene Kurzvideos und Streamer-Ansprache *vor* dem Festival; Release erst nach erreichtem Ziel).
+
+### 3.7 M6 Release (6 PW, Spanne 3,5–8,5)
+
+**Ziel:** Version 1.0 als Einmalkauf, stabil, vollständig Deutsch und Englisch.
+
+Pakete: Restinhalte und Steam-Erfolge, Release-Tor (alle Tests, Migration über alle Demo- und Beta-Stände, Lokalisierung streng), Build-Review bei Valve, Preis und Launch-Rabatt, Pressekeys, Launchwoche mit zwei Wochen Korrekturen.
+
+**Abnahmekriterien:** 0 fehlgeschlagene Tests; jeder eingefrorene Demo-/Beta-Stand lädt mit 0 Fehlern; nach 30 Tagen ≥ 80 % positive Rezensionen; Rückerstattungsquote ≤ 10 % (Schätzung, Steamworks-Finanzbericht); ≥ 71 % erreichen den ersten Verkauf (Steam-Erfolgsquote wie in R7, Ziel aus K6 §9).
+
+**Risiken:** Bewertungseinbruch im Release-Monat wie beim Vorbild (−26 Punkte, R6 §4.2); Termin in einer Woche mit großen Genre-Neuheiten.
+
+---
+
+## 4. Der Weg vom heutigen Stand zum ersten spielbaren Kern
+
+Die Reihenfolge folgt den Abhängigkeiten in `meilensteine.json` (zyklenfrei geprüft). Jeder Schritt endet mit etwas, das man **sehen oder ausführen** kann – sonst ist er nicht fertig (Arbeitsregel aus `CLAUDE.md`: Tests zusammen mit der Umsetzung, echtes Ergebnis berichten).
+
+### 4.1 Die ersten vier Wochen, Schritt für Schritt
+
+| Nr | Schritt | Dateien | Fertig, wenn … |
+|---|---|---|---|
+| 1 | Godot 4.7.2 installieren, Projekt öffnen, `config/features` auf 4.7 heben | `godot/project.godot` | Bildmodus `--screenshots` druckt `FERTIG Datenfehler=0 Fahrzeuge=22 …` wie unter 4.5.1 |
+| 2 | README angleichen (sieben Bilder, aktuelle `FERTIG`-Zeile, G11) | `godot/README.md` | Text und Ausgabe stimmen überein |
+| 3 | Datenkopie: Skript kopiert die benötigten Dateien aus `daten/` nach `godot/daten/kern/`, schreibt `manifest.json` mit SHA-256 je Datei | `tools/baue_godot_daten.py`, Test dazu | zweimal laufen ergibt dasselbe Manifest; geänderte Quelle ergibt andere Prüfsumme |
+| 4 | Lader: `daten.gd` liest die Kopie, prüft das Manifest, wandelt Zahlen nach Schema in `int` (G12), keine Ersatzwerte (G5) | `godot/skripte/daten.gd` | fehlender Pflichtwert erzeugt sichtbaren Fehler statt stiller Annahme |
+| 5 | Testläufer: lädt `tests/test_*.gd`, zählt, Exit 0/1 | `godot/tests/laeufer.gd` | `godot --headless -s tests/laeufer.gd` endet von selbst mit Exit-Code |
+| 6 | Kernreinheit: verbotene Wörter in `godot/kern/**` | `tools/pruefe_kernreinheit.py` + Test | ein absichtlich eingebautes `randi()` wird gefunden |
+| 7 | Kalender und Uhr: Spieltag, Phase, Markttag, 28-Tage-Monat (G6) | `godot/kern/zeit/kalender.gd`, `uhr.gd` | Test: Tag 1 Morgen → Abend → Tag 2; 56 Markttage = 8 Spieltage bei Faktor 7 |
+| 8 | Zufallsstrom `hash(seed, strom, objekt, tag, zaehler)` mit SHA-256 auf beiden Seiten | `godot/kern/zufall/strom.gd`, Gegenstück in Python | dieselben 1.000 Werte in Python und Godot |
+| 9 | Ereignisprotokoll, Statistik, Trigger nach `trigger_schema` | `godot/kern/ereignisse/*.gd` | Trigger-Beispiele aus dem Kanon werten in Godot gleich aus wie `kanon_lib.pruefe_trigger` sie zulässt |
+| 10 | V8-Kalibrierung (B1, B2) in K1 – **eigene Aufgabe, nicht in diesem Kapitel gelöst** | `daten/preismodell.json`, `tools/preissim.py` | Bot-Händler im Python-Modell trifft Rohertrag 10–18 % und Rendite um 1 % |
+
+### 4.2 Danach bis Ende M1
+
+11. **Golden-Vektoren** (`tools/erzeuge_golden.py` → `godot/tests/golden/autohaus_regeln_v1.json`): Fall 1 ist die V8-Musterrechnung (Verkauf 18.000 €, Einkauf 15.300 €, Rohertrag 2.700 €, Differenzsteuer 431 €). Godot-Kern `kern/wirtschaft/bewertung.gd`, `steuer.gd`, `standkosten.gd` muss sie auf den Cent treffen. `kalkulation.gd` ruft danach nur noch den Kern auf.
+12. **Graubox an den Kanon:** Zustand 1 = neuwertig (G1), Typ-IDs `suv_gelaendewagen`, `sportwagen_coupe`, `cabrio_roadster` (G2), Bauformen `schraegheck`, `kastenwagen` (G3); Anzeige „Tag 6 · 42 Markttage“ (G7). Prüfung: `validate_daten.py` meldet die Abgleichwarnungen nicht mehr.
+13. **Handel im Kern:** `kern/spiel.gd` mit `befehl()` und `schritt()`; Befehle `angebot_ansehen`, `pruefen` (Sichtprüfung), `fahrzeug_kaufen`, `werkstattauftrag_erstellen`, `preis_setzen`, `kunde_bedienen`. Jeder Befehl schreibt Kanon-Ereignisse (`fahrzeug_gekauft`, `werkstattauftrag_erstellt`, `fahrzeug_verkauft`, `tag_abgeschlossen`).
+14. **Verhandlung im Kern:** Einwand, Beleg, Zugabe, Inzahlungnahme aus `daten/verhandlung.json`; Spiegeltest gegen `tools/verhandlungssim.py` mit denselben Seeds.
+15. **Textmodus** (`tools/spiele_text.py`): ein Tag im Terminal – damit der Inhaber zum ersten Mal **handeln** kann, Wochen bevor es Bildschirme gibt. Das beantwortet seine Frage „wird das ein Charakter- oder ein Aufbauspiel?“ am lebenden Objekt.
+16. **Replays und Bots:** „erste Woche nach Onboarding“, „Pleite mit Vorwarnung“, „100 Tage Bot-Händler“; Bots: ehrlich, Betrüger, Schnellverkäufer, Lagerhalter, untätig.
+
+### 4.3 Danach bis zum ersten spielbaren Kern (M2)
+
+17. Spielstand (Generationen, Prüfsumme) → 18. Texte über `tr()` → 19. Einkaufsbörse und Besichtigung → 20. Werkstattzettel und Auszeichnen mit den zwei Ebenen → 21. Verhandlungsbildschirm → 22. Abendabschluss → 23. Einstieg nach dem Minutenplan 03 §12 → 24. Hauptmenü → 25. Fahrzeug backen und Messmodus → 26. Spieltests T2/T3.
+
+**Was der Inhaber nach Schritt 23 sieht:** Hof in unter 30 Sekunden, Gretas Zettel, drei Angebote, ein Reifenhinweis, ein Gespräch mit Einwand und Beleg, der Kauf rollt auf den Platz, eine Reparatur mit Kosten vorher, die zwei Ebenen beim Auszeichnen, der erste Kunde mit Inzahlungnahme in Minute 11, Abendabschluss in Minute 13. Das ist die „genaue Einleitung“, die heute fehlt.
+
+### 4.4 Was bewusst **nicht** vor dem spielbaren Kern gebaut wird
+
+Mitarbeiter, Ausbau, Privatleben, Hauptquest, Erfolgsbuch, Steam-Anbindung, Zieloptik, Musik. Alles das ist in M3/M4 eingeplant. Begründung: Wenn der Handel in Spieltest T2 nicht trägt, ändert sich alles darüber; vorher gebaut wäre es Wegwerfarbeit.
+
+---
+
+## 5. Testplan
+
+### 5.1 Automatische Tests (laufen bei jeder Änderung)
+
+| Ebene | Werkzeug | Ab | Tor |
+|---|---|---|---|
+| Datenprüfung | `tools/kanon_check.py`, `tools/validate_*.py` (heute 13 Prüfer einschließlich `validate_meilensteine.py`) | heute | 0 Fehler; vor Release `--streng` |
+| Python-Referenz | `unittest` in `tools/` | heute | alle grün |
+| Golden-Vektoren | `erzeuge_golden.py` → Python und Godot | M1 | 0 Cent Abweichung |
+| Spiegeltests Kern | `godot/tests/laeufer.gd` | M1 | alle grün |
+| Replays | gleiche Befehlsliste in Python und Godot | M1 | gleiche SHA-256 |
+| Kernreinheit | `pruefe_kernreinheit.py` | M1 | 0 Fundstellen |
+| Lasttest | drei Spieljahre headless | M3 | ≤ 5 ms je Markttag, ≤ 50 ms je Abschluss (04 §12.5) |
+| Bildvergleich | Bildmodus + Referenzbilder | M2 | ≤ 2 % mittlere Abweichung (04 §12.6) |
+| Leistung | Messmodus auf Referenzrechner und Steam Deck | M4 | 60 fps / 30 fps |
+| Migration | eingefrorene alte Spielstände | M3 | 0 Fehler |
+
+### 5.2 Bot-Simulation (Balance ohne Menschen)
+
+Fünf Bots spielen je 20 Seeds über 100 Markttage, ab M3 über drei Spieljahre:
+
+| Bot | Verhalten | Muss gelten |
+|---|---|---|
+| ehrlich | prüft, legt Mängel offen, preist nach Markt | Rohertrag je Fahrzeug 10–18 %, Umsatzrendite um 1 % (V8) |
+| Betrüger | verschweigt Mängel, kauft ohne Prüfung | mindestens 5 % schlechter als ehrlich (F6) |
+| Schnellverkäufer | verkauft mit Abschlag nach kurzer Standzeit | besser als Lagerhalter (V8 Regel 1: Standzeit ist der wichtigste Hebel) |
+| Lagerhalter | hält auf hohen Preis | Standkosten fressen die Marge sichtbar |
+| untätig | tut nichts | Kasse **sinkt** (keine passive Geldquelle) |
+
+Ausgabe je Lauf: Kennzahlen je Bot als JSON, Abweichung von den Korridoren als Fehler. Das ist zugleich die Prüfung, die Befund B1 schließt.
+
+### 5.3 Spieltests mit Fremden (aus R5 §4.4, ergänzt)
+
+| Runde | Wann | Wer | Dauer | Gemessen |
+|---|---|---|---|---|
+| T1 | Ende M1 | 4–5 Genre-Kenner | 20 min Textmodus | Verständnis der zwei Ebenen, Laut-Denken |
+| T2 | M2 | 5 Personen, davon 2 genre-fremd | 30 min | Minute-für-Minute-Marker (gut/Idee/nervt), Abbruchpunkt, Zeit bis erste Handlung |
+| T3 | M2 | dieselben 5 nach Änderung | 30 min | hat die Behebung gewirkt (RITE) |
+| T4 | Ende M3 | 8–10 Personen | 2 h | vier Punkte aus R5 §3.2 in zwei Stunden |
+| T5 | M4 | 10+ Personen | mehrere Tage | Wiederaufnahme, Abbruchstellen, Tagebuch |
+| Demo | M5 | öffentlich | frei | Spielzeit-Median (Steamworks), Rückmeldungen |
+
+**Wo Tester herkommen (kostenlos):** Bekanntenkreis für T1–T3, Godot- und Simulationsspiel-Communities für T4/T5, Steam-Playtest-Funktion ab M4. *Ob Steam Playtest eine eigene Gebühr kostet, wurde in dieser Sitzung nicht geprüft (offener Punkt O6).*
+
+### 5.4 Messgrößen und wie sie entstehen
+
+| Messgröße | Quelle | Ziel |
+|---|---|---|
+| Abbruchpunkt (Minute, in der ein Tester aufhört oder abschaltet) | Beobachtung T2–T5, lokale Messdatei | Median > 30 min in T2 |
+| Zeit bis zur ersten Handlung | Aufnahme | ≤ 30 s |
+| Minute der ersten neuen Entscheidungsart | Ereignis `neue_entscheidungsart_eingefuehrt` | < 12 |
+| „nervt“-Marker in 30 min | Markerverfahren des Inhabers | ≤ 2 im Mittel |
+| Erfolgsquoten (Haltekurve) | lokal ab M2, Steam-Schnittstelle ab Release | Zielwerte aus K6 §9: `hof_angetreten` 89 %, `erster_verkauf` 71 %, `erster_tagesabschluss` 69 %, `platz_acht` 66 %, `kapitel_eins` 56 % |
+| Zwei-Stunden-Punkte | T4 | ≥ 7 von 10 |
+| Rückerstattungsquote | Steamworks | ≤ 10 % |
+| Absturzrate | Neustartmeldung, Opt-in | < 1 je 20 h |
+
+Die lokale Messdatei verlässt den Rechner nicht; Übermittlung nur mit getrenntem Opt-in (F17-Standard). Nach Release liefern die Steam-Erfolgsquoten die Haltekurve ohne Einwilligungsproblem (R10 §S.3).
+
+---
+
+## 6. Steam-Bedingungen, geprüft am 2026-11-28
+
+`partner.steamgames.com` war aus dieser Umgebung **nicht** direkt abrufbar (Netzwerksperre); die Aussagen stammen aus der Websuche über Valves Seiten und Fachpresse. Vor jedem kostenpflichtigen Schritt erneut auf Steamworks prüfen.
+
+| Punkt | Stand | Quelle | Belegstärke |
+|---|---|---|---|
+| Steam-Direct-Gebühr | 100 USD je Spiel, nicht erstattbar, aber mit der Auszahlung verrechnet, sobald das Spiel 1.000 USD bereinigten Bruttoumsatz erreicht – **kostenpflichtig** | Q1 (Steamworks App-Fee-Seite) | hoch |
+| Wartezeit | 30 Tage zwischen Zahlung der Gebühr und Release, damit Valve die Angaben prüfen kann | Q2 (Steam-Direct-Seite) | hoch |
+| Store-Seite | „Coming soon“ mindestens zwei Wochen öffentlich vor Release | Q2 | hoch |
+| Prüfung der Seite | Spanne 1–5 Werktage in Leitfäden, Empfehlung: mindestens 7 Tage einplanen | Q3 (Sekundärquellen) | mittel |
+| Inhaltsfragebogen | Pflicht vor Prüfung von Seite und Build; Abschnitte allgemeine Inhalte, Inhalte für Erwachsene, KI-Nutzung; erzeugt Altersfreigaben für mehrere Länder | Q4 | hoch |
+| Altersfreigabe Deutschland | seit 15.11.2024 Pflicht, sonst für deutsche Kunden unsichtbar; über Steams Fragebogen **kostenlos**; USK-Siegel nur eintragen, wenn die Fassung wirklich von der USK geprüft wurde | Q5, Q6 | hoch |
+| KI-Angabe | seit Januar 2026 neu gefasst: offenzulegen sind KI-Inhalte, die Spieler sehen (im Spiel, auf der Store-Seite, in Community-Material); interne Werkzeuge wie Code-Assistenten sind ausgenommen; vorab erzeugte Inhalte werden wie andere geprüft, live erzeugte brauchen Schutzmaßnahmen | Q7 | mittel bis hoch (Fachpresse zur Valve-Änderung) |
+| Next Fest | dreimal jährlich; Februar 2027: 22.02.–01.03., Anmeldeschluss 10.01.2027; Juni 2027: 14.–21.06., Anmeldung bis 25.04., Unterlagen bis 31.05.; Oktober 2027 genannt, nicht gesichert | Q8 | hoch |
+| Wunschlisten-Umwandlung | Median erste Woche 0,15 × Wunschlisten (Spiele > 25.000 Wunschlisten, 09/2024–09/2025), bei Preis > 10 USD 0,10 ×; Streuung 0,1- bis 10-fach | Q9 (GameDiscoverCo) | mittel |
+| Next-Fest-Wirkung | obere 5 % gewannen im Februar 2026 rund 7.000 Wunschlisten (Vorjahr rund 10.000); Ertrag je Impression gefallen | Q9b | mittel |
+| Early Access | keine Versprechen über die Zukunft; nicht ohne spielbares Spiel starten; Spielstand-brechende Updates vorher ankündigen | Q10 (Steamworks-EA-Seite, Fachpresse) | hoch, Text teils älter |
+| Rückerstattung | innerhalb 14 Tagen nach Kauf und unter 2 Stunden Spielzeit, aus jedem Grund; bei Early Access zählt Spielzeit vor 1.0 auf die 2 Stunden | R5 §3.2 (Abruf 2026-11-27) | hoch |
+| Umsatzanteil | 30 % bis 10 Mio. USD, 25 % bis 50 Mio., darüber 20 % (Stand der Änderung Dezember 2018; ob stufenweise oder ab Schwelle für alles, sagen Quellen unterschiedlich) | Q11 | mittel (nicht auf 2026 geprüft) |
+| Umsatzsteuer | Steam-Preise in der EU enthalten die Umsatzsteuer; Valve führt sie in der EU ab | Q12 (Tax-FAQ, zweite Hand) | mittel |
+| Demo | eigene App-ID, kostenlos für Spieler; ob eine Demo eine eigene Direct-Gebühr kostet: **nicht geprüft**, nach Wissensstand nein | – | offen (O5) |
+
+**Genrepreise** (R6 §2, Steam-Abruf 2026-11-27): Autohandel 7,79–16,49 € (*Car For Sale Simulator* 16,49 €); bestbewertete Nachbarn höher – *Supermarket Simulator* 19,99 €, *TCG Card Shop Simulator* 20,49 €, *Car Mechanic Simulator 2021* 24,50 €, *PowerWash Simulator* 24,99 €.
+
+---
+
+## 7. Steam-Strategie
+
+### 7.1 Zeitplan relativ zu den Meilensteinen
+
+Termine stehen in `meilensteine.json` → `steam.termine`, Abstandsregeln in `steam.regeln`; der Prüfer rechnet sie im Kalender nach (Pflichtregel verletzt = Fehler, Empfehlung verletzt = Warnung).
+
+| Termin | Bezug | Woche (20 h) | Regel |
+|---|---|---|---|
+| Steamworks-Konto, Steuer- und Bankangaben | M3 Ende − 8 | 80,8 | ≥ 2 Wochen vor Gebühr (Schätzung) |
+| Steam-Direct-Gebühr (kostenpflichtig) | M3 Ende − 4 | 84,8 | ≥ 30 Tage vor Release (Pflicht) |
+| Store-Seite öffentlich | M4 Beginn + 6 | 94,8 | ≥ 2 Wochen vor Release (Pflicht), ≥ 26 Wochen (Empfehlung) |
+| Wunschlisten-Test | M4 Ende | 113,8 | ≥ 6 Wochen nach Seite |
+| Next-Fest-Anmeldung | M5 Beginn | 113,8 | ≥ 6 Wochen vor Festival (Pflicht nach Februar-2027-Fristen) |
+| Demo öffentlich | M5 Beginn + 6 | 119,8 | ≥ 2 Wochen vor Festival |
+| Next Fest | M5 Ende − 4 | 129,8 | ≥ 4 Wochen vor Release |
+| Release-Termin ankündigen | M6 Beginn + 2 | 135,8 | ≥ 4 Wochen vorher |
+| **Release 1.0** | M6 Ende − 4 | 144,8 | – |
+| erstes kostenloses Inhaltsupdate | M6 Ende + 8 | 156,8 | ≥ 4 Wochen nach Release |
+
+**Wichtig bei schnellerer Arbeit:** Mit 40 Wochenstunden schrumpfen die Meilensteine, die festen Versätze nicht. Der Prüfer meldet dann drei Warnungen (geprüft am 2026-11-28): Store-Seite nur 20 statt 26 Wochen vor Release, Demo nicht vor dem Festival, Ankündigung nur 1,5 Wochen vorher. In dem Fall: Store-Seite schon am Ende von M3 öffentlich machen, Demo zu Beginn von M5. Das Next Fest liegt auf festen Daten (Februar, Juni, Oktober); man nimmt die nächste Ausgabe, die die Regeln erfüllt.
+
+### 7.2 Store-Seite früh – aber nicht zu früh
+
+**Vorschlag:** Seite öffentlich, sobald Kapselbild, fünf Screenshots und ein 30–60-Sekunden-Trailer in Zieloptik existieren (M4, nach `ap_optik_slice`). Früher (Graubox) würde Wunschlisten mit schwacher Klickrate kosten; später verschenkt Sammelzeit. Bei 20 Wochenstunden liegen damit rund **50 Kalenderwochen** zwischen Seite und Release.
+
+Inhalt der Seite: Kurzbeschreibung, die V8 und V9 in einem Satz trägt („Jedes Auto hat eine nachprüfbare Geschichte – und am Abend siehst du, was wirklich übrig bleibt.“), Hinweis „Keine Mikrotransaktionen, keine Zufallskisten, große Updates kostenlos“ als nachprüfbare Tatsache (R5 §5.3), Sprachen Deutsch und Englisch vollständig, Steam-Deck-Ziel, KI-Angabe (§10.5).
+
+### 7.3 Wunschlisten-Ziele
+
+| Zeitpunkt | Ziel | Herkunft | Wenn verfehlt |
+|---|---|---|---|
+| 6 Wochen nach Seite (M4-Tor) | ≥ 1.500 | Schätzung (§3.5) | Seite/Trailer ändern, erneut 6 Wochen; zweites Verfehlen = Stopp-Vorschlag an den Inhaber |
+| Zuwachs im Next Fest | ≥ 3.000 | Schätzung, unter den 7.000 der oberen 5 % (Q9b) | Release verschieben, weiter sammeln |
+| vor Festlegung des Release-Termins | ≥ 10.000 | Schätzung; bei 0,10 × Umwandlung rund 1.000 Käufe in Woche 1 | Termin nicht festlegen |
+| Release (Szenario mittel) | 25.000 | §9 | – |
+
+### 7.4 Demo statt Early Access
+
+**Vorschlag: kein Early Access** – das ist der Standard aus F16, hier nur begründet für die Produktion:
+
+1. Der 1.0-Übergang ist im Genre die gefährlichste Stelle: −26 Prozentpunkte beim Vorbild im Release-Monat, zwei Jahre ohne Erholung (R6 §4.2).
+2. In Early Access zählt die Spielzeit vor 1.0 auf das Zwei-Stunden-Fenster der Rückerstattung (R5 §3.2) – frühe Käufer verbrauchen es, bevor das Spiel fertig ist.
+3. Fleißige Updates heben die Bewertung nicht automatisch: *Car Dealership Simulator 2*, 26 Ankündigungen in 14 Monaten, kein Monat über 80 % (R6 §7 Befund 8).
+4. Valves eigene Regel – nicht ohne spielbares Spiel starten, keine Zukunftsversprechen (Q10) – würde ein Ein-Personen-Projekt auf einen festen Plan verpflichten, den es nicht garantieren kann.
+
+**Gegenseite, ehrlich:** Early Access bringt früheres Geld. Wenn dem Inhaber nach M4 die Zeit oder die Motivation ausgeht, kann frühes Geld der Unterschied zwischen Weitermachen und Aufhören sein; *TCG Card Shop Simulator* zeigt, dass ein guter EA-Weg möglich ist (−7 Punkte, volle Erholung, R6 §4.3). **Bedingung, falls doch EA:** Spielstand-Migrationstest grün, Änderungsliste vorab veröffentlicht (F16), mindestens M5-Inhalt.
+
+### 7.5 Preis
+
+**19,99 € als Einmalkauf** (F15-Standard), kein DLC zum Start, keine Mikrotransaktionen. Begründung: Der Genre-Durchschnitt im Autohandel liegt niedriger, aber die bestbewerteten Nachbarn liegen bei 19,99–24,99 € (§6); Qualität trägt mehr als der Durchschnitt (R6 §2.4). Die Umwandlung ist bei Preisen über 10 USD niedriger (Q9: 0,10 statt 0,15) – das ist in den Szenarien eingerechnet. **Launch-Rabatt** 10–15 % in der ersten Woche (Vorschlag), Regionalpreise nach Steams Empfehlung. Der Preis wird zu M4 festgelegt, endgültig vor M5 (F15).
+
+---
+
+## 8. Marketing ohne Budget
+
+**Grundsatz:** Kein bezahltes Werbebudget (`kp_werbung` = 0 €, jede Ausgabe bräuchte Zustimmung des Inhabers). Was Marketing kostet, ist **Zeit**: geplant sind rund 10 % der Arbeitszeit ab M4 (bei 20 Wochenstunden etwa 2 Stunden je Woche) und das Paket `ap_marketing_start` (1 PW). *Schätzung.*
+
+| Kanal | Inhalt | Rhythmus | Kosten |
+|---|---|---|---|
+| Entwicklertagebuch auf der Steam-Seite (Ankündigungen) | ein Thema je Beitrag: „Warum 10 % Spanne realistisch ist“, „Wie ein zurückgedrehter Tacho im Spiel auffliegt“, „Was am Abend übrig bleibt“ | alle 2–4 Wochen ab Seitenstart | 0 € |
+| Kurzvideos (15–45 s) | eine Szene, ein Aha: Mangel entdeckt, Einwand mit Beleg gekontert, Abendabschluss im Minus wegen Standzeit; aufgenommen mit OBS aus dem Bildmodus | wöchentlich ab M4 | 0 € (OBS frei) |
+| Plattformen für Kurzvideos | YouTube Shorts, TikTok, Reddit (Simulations- und Tycoon-Gemeinschaften, Godot), Bluesky/Mastodon | Querverwendung desselben Clips | 0 € |
+| Godot-Gemeinschaft | technische Beiträge (deterministischer Kern, Golden-Vektoren) – dort ist das Projekt selbst interessant | monatlich | 0 € |
+| Streamer und Videomacher im Genre | persönliche Mail mit Schlüssel, nur wer das Genre spielt; Demo als Einstieg | ab Demo | 0 €; Vermittlungsdienste mit Bezahlstufen wären **kostenpflichtig** und sind nicht geplant |
+| Presse | Pressekit (Text, Bilder, Fakten) auf eigener Seite oder als Steam-Ankündigung | zu Seite, Demo, Release | Domain 15 €/Jahr optional, **kostenpflichtig** |
+| Discord oder Steam-Forum | ein Ort für Rückmeldungen; Steam-Forum reicht zum Start | ab Demo | 0 € |
+
+**Was wir nicht tun:** künstliche Knappheit („nur heute“), gekaufte Wunschlisten oder Bewertungen, Gewinnspiele mit Wunschlisten-Pflicht, Versprechen über Funktionen, die nicht gebaut sind. Das folgt aus den Leitplanken und aus der Early-Access-Regel „keine Zukunftsversprechen“ (Q10).
+
+**Messung:** je Beitrag Wunschlisten am Tag danach (Steamworks-Statistik), Klickrate der Store-Seite. Ein Kanal, der in acht Wochen keine messbare Wirkung zeigt, wird eingestellt.
+
+---
+
+## 9. Kosten und Einnahmen
+
+Alle Posten stehen in `meilensteine.json` → `kostenposten` mit Betrag, Art und Herkunft; der Prüfer verlangt, dass jeder Betrag über 0 € als kostenpflichtig markiert ist.
+
+### 9.1 Kosten bis zum Release
+
+| Posten | € | Art | kostenpflichtig | Herkunft |
+|---|---|---|---|---|
+| Steam-Direct-Gebühr (100 USD, rückholbar ab 1.000 USD Umsatz) | 92 | Pflicht | ja | Q1; Kurs 0,92 €/USD Schätzung |
+| Gewerbeanmeldung | 30 | Pflicht | ja | Schätzung, 15–60 € je Gemeinde |
+| Wortmarke DPMA online, bis drei Klassen | 290 | empfohlen | ja | Wissensstand, vor Anmeldung prüfen |
+| Anwaltliche Erstberatung (Name, Impressum, Datenschutz, Steam-Vertrag) | 500 | empfohlen | ja | Schätzung, 250–1.500 € |
+| Steuerberatung erstes Jahr | 600 | empfohlen | ja | Schätzung, 300–1.500 € |
+| Englisch-Lektorat | 800 | empfohlen | ja | Schätzung; volle Übersetzung 1.400–2.800 USD je Sprache bei 20.000 Wörtern (R4 §4.2) |
+| Ton- und Musiklizenzen, falls CC0 nicht reicht | 150 | optional | ja | Schätzung; Asset-Liste in `daten/assets.json` (Kapitel 05) |
+| Domain für Pressekit | 15 | optional | ja | Schätzung |
+| Steam Deck zum Testen | 450 | optional | ja | Schätzung, Preis nicht geprüft; Alternative: Tester mit eigenem Gerät |
+| Zwei weitere Sprachen nach Release | 4.000 | optional | ja | R4 §4.2, gerundet |
+| Godot, GodotSteam, Blender, Krita, OBS, Python | 0 | Pflicht | nein | freie Lizenzen |
+| KI-Abo des Inhabers | 0 angesetzt | vorhanden | **ja** | bereits vorhanden; wird es eigens gebucht, kommt Monatstarif × Projektmonate dazu |
+| Bezahlte Werbung | 0 | nicht geplant | ja | bewusst kein Budget |
+
+**Summe Pflicht:** 122 €. **Pflicht + empfohlen + kleine Optionen** (Szenario-Basis): 2.477 €. Mit Steam Deck 2.927 €, mit zwei weiteren Sprachen 6.927 €.
+
+**Nicht eingerechnet:** eigene Hardware und Strom, Kranken- und Sozialversicherung bei Selbstständigkeit im Haupterwerb, Zeit. Der größte Kostenposten ist **die Arbeitszeit**: rund 3.000 Stunden (59,5 PW × 40 h × 1,25).
+
+### 9.2 Was von einem Verkauf übrig bleibt
+
+| Schritt | Faktor | € je Exemplar | Herkunft |
+|---|---|---|---|
+| Listenpreis Deutschland | – | 19,99 | F15-Standard |
+| ohne Umsatzsteuer (19 % als Näherung für die EU) | ÷ 1,19 | 16,80 | Valve führt EU-Umsatzsteuer ab (Q12) |
+| Regionalpreise, Launch-Rabatt, ein Saisonrabatt im ersten Jahr | × 0,70 | 11,76 | Schätzung |
+| Rückerstattungen | × 0,92 | 10,82 | Schätzung 8 % |
+| Steam-Anteil | × 0,70 | **7,57** | 30 % (Q11) |
+
+### 9.3 Drei Szenarien für das erste Jahr
+
+Einheiten = Wunschlisten zum Release × Umwandlung erste Woche × 3 (erstes Jahr gleich dreimal erste Woche, Schätzung).
+
+| | vorsichtig | mittel | gut |
+|---|---|---|---|
+| Wunschlisten zum Release | 7.000 | 25.000 | 50.000 |
+| Umwandlung erste Woche | 0,07 | 0,10 (Q9, Preis > 10 USD) | 0,15 (Q9, Gesamtmedian) |
+| Verkaufte Exemplare Jahr 1 | 1.470 | 7.500 | 22.500 |
+| Auszahlung von Steam | 11.131,84 € | 56.795,12 € | 170.385,35 € |
+| Kosten | 2.477 € | 2.927 € | 6.927 € |
+| **Gewinn vor Steuern** | **8.654,84 €** | **53.868,12 €** | **163.458,35 €** |
+| Gewerbesteuer (Freibetrag 24.500 €, Messzahl 3,5 %, Hebesatz 400 % Schätzung) | 0 € | 4.102 € | 19.446 € |
+| Einkommensteuer-Durchschnittssatz (Schätzung) | 20 % | 30 % | 40 % |
+| Steuern gesamt (Gewerbesteuer bei Hebesatz 400 % voll angerechnet, § 35 EStG) | 1.730,97 € | 16.160,44 € | 65.383,34 € |
+| **Nach Steuern** | **6.923,87 €** | **37.707,68 €** | **98.075,01 €** |
+| je Arbeitsstunde (2.975 h) | **2,33 €** | **12,67 €** | **32,97 €** |
+
+Nachgerechnet von `tools/validate_meilensteine.py` (Toleranz 2 Cent). **Ohne** Solidaritätszuschlag, Kirchensteuer und Sozialversicherung; die Einkommensteuer ist in Wahrheit progressiv und hängt vom übrigen Einkommen ab.
+
+### 9.4 Ehrliche Einordnung
+
+- **Das vorsichtige Szenario ist nicht das schlechteste.** Die Streuung der Wunschlisten-Umwandlung reicht laut Q9 bis auf ein Zehntel des Medians, und viele Spiele auf Steam erreichen keine 7.000 Wunschlisten. Ein Ergebnis unter 1.000 Exemplaren ist möglich. Darum die Stoppstelle in M4: Bis dahin sind rund 120 € Pflichtkosten ausgegeben, nicht 2.500 €.
+- **Das mittlere Szenario** bezahlt die Arbeitszeit ungefähr wie eine Aushilfe; das „gute“ wie eine Fachkraft. Es ist ein Projekt, das man wegen des Spiels macht, mit der Chance auf mehr – keine sichere Einnahmequelle.
+- **Was nach Jahr 1 kommt,** ist nicht eingerechnet: Rabattaktionen und Updates verkaufen weiter, typischerweise mit fallender Kurve. Bewusst nicht als Zahl angegeben, weil die Quellen dafür fehlen.
+- **Spiegel zu V8:** So wie im Spiel die Handelsspanne nicht der Gewinn ist, ist der Listenpreis nicht die Einnahme. Von 19,99 € bleiben 7,57 € vor Kosten und Steuern – das gehört genauso offen auf den Tisch.
+
+### 9.5 Steuerliche Punkte, die eine Fachperson klären muss (kein Steuerrat)
+
+1. **Umsatzsteuer:** Leistung an Valve – Ort der Leistung und ob Umsatzsteuer anfällt, muss geklärt werden. Kleinunternehmerregelung (§ 19 UStG, seit 2025: Vorjahr ≤ 25.000 €, laufendes Jahr ≤ 100.000 €, Überschreiten beendet sie sofort; Q13) im Blick behalten.
+2. **US-Quellensteuer:** Steams Steuerformular (W-8BEN) und das Doppelbesteuerungsabkommen Deutschland–USA; nach Wissensstand 0 % auf Lizenzzahlungen, **nicht geprüft**.
+3. **Gewerbe:** Spieleverkauf mit Gewinnerzielungsabsicht ist in der Regel gewerblich; Freibetrag 24.500 € für natürliche Personen (§ 11 GewStG, Wissensstand, nicht in dieser Sitzung geprüft).
+4. **Gewinnermittlung:** Einnahmenüberschussrechnung; Abschreibung von Hardware.
+
+---
+
+## 10. Rechtliche Punkte (kein Rechtsrat)
+
+### 10.1 Erfundene Marken und Namensprüfung
+
+V4 verlangt erfundene Marken. Die Prüfungen liegen in `01a-Namenspruefung.md` (Figuren, Orte) und `02a-Markenpruefung.md` (acht Automarken, 64 Modelle). Vor der Store-Seite zusätzlich: **Spielname** (F14) bei DPMA, EUIPO und in der Steam-Suche prüfen, dann als Wortmarke anmelden (kostenpflichtig, 290 €). Formen: keine echten Logos, Kühlergrills oder Karosserielinien (KONZEPT §13); die stilisierten Karosserien aus `karosserie.gd` sind dafür ein Vorteil.
+
+### 10.2 Impressum
+
+Wer geschäftsmäßig Telemedien anbietet (eigene Webseite, Pressekit), braucht ein Impressum nach § 5 DDG (Digitale-Dienste-Gesetz, Nachfolger des § 5 TMG seit Mai 2024; Wissensstand). Auf Steam zeigt der Store den Entwicklernamen; ob Valve für EU-Kunden zusätzlich Händlerangaben (Name, Anschrift) öffentlich anzeigt, wurde in dieser Sitzung **nicht geprüft** (offener Punkt O7). Folge für den Inhaber: Eine ladungsfähige Anschrift kann öffentlich werden. Gegenmittel, falls unerwünscht: Geschäftsadresse (Dienstleister, **kostenpflichtig**) – nicht eingeplant.
+
+### 10.3 Datenschutz
+
+- **Im Spiel:** keine Telemetrie, die den Rechner verlässt, ohne getrenntes Opt-in (F17-Standard; § 25 TDDDG verlangt Einwilligung, Opt-out genügt nicht, R5 §4.5). Lokale Messdatei, Absturzbericht lokal. Kein Fremd-SDK.
+- **Steam:** Kauf- und Kontodaten verarbeitet Valve; das Spiel liest über GodotSteam nur Erfolge und Cloud-Spielstände.
+- **Webseite, Discord:** brauchen eine Datenschutzerklärung; ohne eigene Webseite entfällt das weitgehend.
+
+### 10.4 Lizenzen fremder Inhalte
+
+Jedes fremde Asset steht mit Quelle und Lizenz in `daten/assets.json` (Kapitel 05). Godot (MIT) verlangt den Lizenzhinweis im Spiel (Abspann oder „Über“-Bildschirm); GodotSteam ebenfalls MIT. Schriften nur mit OFL oder gekaufter Lizenz.
+
+### 10.5 KI-Kennzeichnung
+
+Nach der Fassung vom Januar 2026 (Q7) ist im Inhaltsfragebogen anzugeben, was Spieler an KI-erzeugten Inhalten **sehen oder hören**. Für dieses Projekt heißt das (Vorschlag):
+
+| Inhalt | KI beteiligt? | Angabe |
+|---|---|---|
+| Programmcode | ja (Claude) | nicht anzugeben (Werkzeug hinter den Kulissen) |
+| Spieltexte, Dialoge, Quests, Übersetzung | ja, von Menschen gegengelesen | **angeben** als vorab erzeugt |
+| Bilder, Ton, Musik | je nach `daten/assets.json` | angeben, wenn KI-erzeugt |
+| Inhalte, die im laufenden Spiel erzeugt werden | **nein** – alle Texte kommen aus Datendateien, nichts wird zur Laufzeit generiert | „nein“; das vermeidet die Pflicht zu Schutzmaßnahmen für Live-Inhalte |
+
+Formulierung für die Store-Seite (Vorschlag): „Texte und Teile der Inhalte wurden mit KI-Unterstützung erstellt und von Menschen geprüft. Das Spiel erzeugt während des Spielens keine KI-Inhalte.“ Leitplanke aus `CLAUDE.md`: keine frei generierten Inhalte ohne Designerregeln – das deckt sich.
+
+### 10.6 Altersfreigabe
+
+Über Steams Inhaltsfragebogen, kostenlos, auch für Deutschland (Q5, Q6). Erwartet ist eine niedrige Stufe: keine Gewalt, keine Glücksspieldarstellung, keine Käufe im Spiel. Zwei Punkte ehrlich beantworten: Betrug als Spielhandlung (F6) und Auktionen mit Spannungsdarstellung (R5 §5.3, offen, ob das als „Glücksspielthematik“ zählt). Die Stufe ergibt sich aus den Antworten, nicht aus unserem Wunsch.
+
+### 10.7 Verbraucherrecht
+
+Einmalkauf ohne Mikrotransaktionen, ohne Zufallskäufe, ohne Spielwährung mit Echtgeldbezug: Die CPC-Leitprinzipien zu virtuellen Währungen und der Vorschlag zum Digital Fairness Act vom 11.11.2026 treffen uns praktisch nicht (R5 §5.4). Die zehn verbotenen Oberflächenmuster dienen trotzdem als Prüfliste für die eigenen Menüs.
+
+---
+
+## 11. Nach dem Start
+
+### 11.1 Die ersten 30 Tage
+
+- Woche 1–2: Fehler beheben, täglich Rezensionen und Forum lesen, Spielstand-Migration bei jedem Patch testen (`ap_launchwoche`).
+- Woche 3–4: erste Auswertung der Steam-Erfolgsquoten gegen die Haltekurve aus K6 §9; die größte Abweichung wird das erste Update.
+
+### 11.2 Kostenlose Updates (Vorschlag, Reihenfolge nach Daten)
+
+| Update | Inhalt | Herkunft |
+|---|---|---|
+| 1.1 | größte Verluststelle der Haltekurve beheben, Komfort aus Rückmeldungen | K6 §9 |
+| 1.2 | Quartalsziele mit neuer Regel, Wochenherausforderung mit festem Seed (gleiche Lage für alle) | KONZEPT §6.8, K4, K8 |
+| 1.3 | Oldtimer und Youngtimer als Spezialisierung (eigene Preislogik, keine sichere Geldanlage) | F9-Standard |
+| später | weitere Sprachen, Mod-Laden für Daten, Steam Workshop | 04 §14 |
+
+### 11.3 Kostenpflichtige Erweiterungen – nur mit echten neuen Inhalten
+
+Nach F15-Standard: Fahrzeugpakete oder ein großer Standort **nur** gegen echte neue Inhalte und erst lange nach Release; nie ein Vorteil, der das Grundspiel schwerer macht (kein Pay-to-win), nie Zufallsinhalte, nie Zeitersparnis gegen Geld. Mehrspieler/Koop (F8) wird erst nach dem Wunschlisten-Test entschieden; der deterministische Kern hält die Tür offen.
+
+---
+
+## 12. Risiken und Gegenmaßnahmen
+
+| Risiko | Wahrscheinlichkeit | Wirkung | Gegenmaßnahme | ID |
+|---|---|---|---|---|
+| Genre voller Klone | hoch | kaum Verkäufe | V8/V9 in den ersten 10 s des Trailers; Wunschlisten-Test als Stoppstelle | `ri_markt_voll` |
+| Aufwand doppelt so hoch | hoch | Release ein Jahr später | 25 % Puffer, Umfang nach Haltekurve kürzen, nach M4 nur noch Fehlerbehebung | `ri_zeit` |
+| KI-Code oder -Text mit versteckten Fehlern | mittel | Fehler erst bei Spielern | Tests mit jeder Änderung, Golden-Vektoren, menschliches Gegenlesen aller Spielertexte | `ri_ki_qualitaet` |
+| Ausfall der einzigen Person | mittel | Stillstand | kleine Schritte mit `FERTIG`-Zeile, Kapitel als Karte, feste Wochenstunden statt Sprints | `ri_einzelperson` |
+| Name kollidiert mit fremdem Recht | niedrig | Umbenennung nach Wunschlisten-Start | Prüfung vor der Seite, Wortmarke | `ri_recht_name` |
+| Steam ändert Gebühr, Anteil, KI-Regeln | niedrig | Kosten/Kennzeichnung ändern sich | vor M4 und M6 erneut prüfen | `ri_steam_regeln` |
+| Steuer falsch eingeschätzt | mittel | Nachzahlung | Steuerberatung vor der ersten Auszahlung | `ri_steuer` |
+| Python ≠ GDScript | hoch | Golden-Vektoren rot | Cent-Ganzzahlen, SHA-256 | `ri_m1_rundung` |
+| Logik in der Oberfläche | hoch | nicht testbar | Kernreinheitsprüfung | `ri_m2_ui_logik` |
+| Zu wenige Wunschlisten | hoch | Release sinnlos | Entscheidungsstelle 2 | `ri_m4_wunschlisten` |
+| Bewertungseinbruch zu 1.0 | mittel | dauerhaft weniger Sichtbarkeit | Demo statt EA, Migrationstest, Patchplan | `ri_m6_einbruch` |
+
+Weitere je Meilenstein in `meilensteine.json`; technische Risiken in 04 §19.
+
+---
+
+## 13. Offene Punkte für den Projektinhaber
+
+| Nr | Frage | Standard ohne Antwort | Wirkt auf |
+|---|---|---|---|
+| O1 | Wie viele Stunden je Woche stehen zur Verfügung? | 20 | ganzer Kalender (§2.3) |
+| O2 | F16 Early Access oder Demo? | Demo (§7.4) | M5, Geldfluss |
+| O3 | F15 Preis | 19,99 € | Szenarien |
+| O4 | F14 Spielname | Arbeitstitel intern, drei Vorschläge zu M4 | Store-Seite, Marke |
+| O5 | Kostet eine Demo-App eine eigene Gebühr? | nach Wissensstand nein; vor M5 auf Steamworks prüfen | Kosten |
+| O6 | Steam Playtest für T5 nutzen? | ja, falls kostenlos; vor M4 prüfen | Testplan |
+| O7 | Öffentliche Anschrift auf Steam akzeptabel? | ja; sonst Geschäftsadresse (kostenpflichtig) | Recht |
+| O8 | Gewerbe, Kleinunternehmerregelung, Steuerform | Steuerberatung vor erster Auszahlung | §9.5 |
+| O9 | Darf die Store-Seite schon in M3 live gehen, wenn schneller gearbeitet wird? | ja, sobald Zieloptik für Kapselbild und Trailer reicht | §7.1 |
+
+---
+
+## 14. Daten und Prüfung: was wirklich gelaufen ist
+
+### 14.1 `daten/meilensteine.json`
+
+Kopf (`kapitel` 06, `version`, `regelversion`, `stand`, `_hinweis`, `_status`), `planung`, `summe_aufwand_wochen`, `meilensteine` (7, mit 48 Arbeitspaketen und 39 Abnahmekriterien), `steam` (10 Termine, 10 Regeln), `kostenposten` (13), `einnahmen_annahmen` mit Herkunft je Annahme, `einnahmen_szenarien` (3), `risiken` (7 übergreifend, 13 je Meilenstein). Texte nur Deutsch (Arbeitsdokument, kein Spielinhalt; darum keine `_de`/`_en`-Paare). IDs mit Präfixen `m0_`–`m6_`, `ap_`, `ak_`, `ri_`, `st_`, `sr_`, `kp_`, `ez_` – vor dem Anlegen gegen Kanon, Vorschlagsdateien und alle Datendateien geprüft (`sz_` war schon in `sog.json` belegt, darum `ez_`). Keine Kanon-Ergänzung nötig; die Abnahmekriterien verweisen auf vorhandene Ereignisse (`neue_entscheidungsart_eingefuehrt`, `tag_abgeschlossen`, `mangel_verschwiegen` …), Statistiken (`rohertrag_mittel`, `umsatzrendite` …) und Erfolge aus `erfolge.json`.
+
+### 14.2 Was `tools/validate_meilensteine.py` prüft
+
+UTF-8 ohne BOM, LF, JSON, Kopf und Pflichtblöcke; ID-Konvention, Eindeutigkeit, keine Kollision mit Kanon und anderen Datendateien; jede Abhängigkeit existiert, keine Zyklen (Meilensteine und Arbeitspakete), kein Paket hängt an einem späteren Meilenstein; jedes Abnahmekriterium hat Text mit mindestens sechs Wörtern, ist kein reines Adjektiv, nennt ein weiches Wort nur mit Zahl, hat Messgröße, Vergleich, Zahl, Einheit und Messmethode; Kanon-Ereignisse, -Statistiken und Erfolge existieren; Aufwand je Meilenstein = Summe der Pakete (min, mittel, max), Gesamtsumme; Steam-Termine gegen den berechneten Kalender mit Pflicht- und Empfehlungsregeln; Kostenposten mit Herkunft und Kennzeichnung; Szenarien nachgerechnet; Risiken vollständig.
+
+### 14.3 Ergebnisse (2026-11-28, wirklich ausgeführt)
+
+- `python3 tools/validate_meilensteine.py` → `IN ORDNUNG: 0 Fehler, 0 Warnungen, 0 Hinweise.` mit Kalender und Szenarien wie in §2.3 und §9.3.
+- `python3 tools/test_validate_meilensteine.py` → `Ran 58 tests … OK`.
+- Gegenprobe mit 40 Wochenstunden → drei Warnungen (§7.1), wie beabsichtigt.
+- `python3 tools/kanon_check.py` und `python3 tools/validate_daten.py`: Ergebnis im Abschlussbericht dieser Aufgabe; `meilensteine.json` steht noch nicht in der Landkarte von `validate_daten.py` und `04a-Datenformate.md` und erscheint dort als Hinweis (diese Dateien gehören nicht zu dieser Aufgabe; Nachtrag offen).
+
+---
+
+## 15. Quellen (gesucht am 2026-11-28)
+
+| Nr | Inhalt | Fundstelle |
+|---|---|---|
+| Q1 | Steam-Direct-Gebühr 100 USD, rückholbar ab 1.000 USD | https://partner.steamgames.com/doc/gettingstarted/appfee |
+| Q2 | 30 Tage Wartezeit, Coming soon mindestens zwei Wochen | https://partner.steamgames.com/steamdirect |
+| Q3 | Prüfzeit der Store-Seite 1–5 Tage (Sekundärquellen) | https://xsolla.com/blog/self-publish-on-steam-the-ultimate-guide · https://ziva.sh/blogs/publish-game-steam |
+| Q4 | Inhaltsfragebogen mit KI-Abschnitt, Altersfreigaben | https://partner.steamgames.com/doc/gettingstarted/contentsurvey |
+| Q5 | Altersfreigabe Deutschland ab 15.11.2024, Steam-Fragebogen oder USK | https://partner.steamgames.com/doc/gettingstarted/contentsurvey/germany |
+| Q6 | Fragebogen in Minuten, ohne USK-Kosten | https://heise.de/-9964057 |
+| Q7 | KI-Offenlegung, Neufassung Januar 2026 | https://www.pcgamer.com/software/ai/steam-updates-ai-disclosure-form-to-specify-that-its-focused-on-ai-generated-content-that-is-consumed-by-players-not-efficiency-tools-used-behind-the-scenes/ · https://gamingonlinux.com/2026/01/valve-tweak-steam-ai-disclosure-form-for-developers-to-clarify-its-for-content-consumed-by-players |
+| Q8 | Next Fest Februar und Juni 2027 mit Fristen | https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027 · https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027 |
+| Q9 | Wunschlisten-Umwandlung 2024–2025 (0,15 / 0,10) | https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions · https://gamedevreports.substack.com/p/gamediscoverco-the-state-of-steam |
+| Q9b | Next Fest Februar 2026: obere 5 % rund 7.000 Wunschlisten | Suchergebnis zu GameDiscoverCo, Zusammenfassung über https://recognizingpatterns.substack.com/p/steam-next-fest-june-2026-communities |
+| Q10 | Early-Access-Regeln | https://partner.steamgames.com/doc/store/earlyaccess |
+| Q11 | Umsatzanteil 30/25/20 % (Dezember 2018) | https://www.pcgamer.com/valves-new-revenue-sharing-favours-big-budget-games-and-indie-devs-arent-happy |
+| Q12 | Umsatzsteuer in der EU durch Valve (zweite Hand) | https://partner.steamgames.com/doc/finance/taxfaq |
+| Q13 | Kleinunternehmerregelung ab 2025 | https://www.ihk-muenchen.de/ratgeber/steuern/umsatzsteuer/kleinunternehmerregelung/ |
+| – | Projektquellen: KONZEPT §10/§12/§15, ENTSCHEIDUNGEN-OFFEN F1–F17, 03 §12, 04 §2/§12/§18/§19, K6 §9, R4 §4.2, R5 §3.2/§4.4/§5, R6 §2/§4/§7 | Repository |
+
+**Belegstärke:** Q1, Q2, Q4, Q5, Q8, Q10 sind Valve-Seiten (über Suche gelesen, nicht direkt abgerufen, weil `partner.steamgames.com` in dieser Umgebung gesperrt ist). Q7 und Q11 sind Fachpresse über Valve-Änderungen; Q11 ist von 2018 und vor Release erneut zu prüfen. Q9/Q9b sind Branchenauswertungen mit großer Streuung. Gewerbesteuer-Freibetrag, Anrechnung nach § 35 EStG, DPMA-Gebühr, § 5 DDG und Quellensteuer nach DBA sind Wissensstand und **nicht** in dieser Sitzung geprüft.

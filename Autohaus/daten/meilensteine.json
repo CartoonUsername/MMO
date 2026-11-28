@@ -1,0 +1,1907 @@
+{
+  "kapitel": "06",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-28",
+  "_hinweis": "Produktionsplan, kein Spielinhalt. Texte nur Deutsch (Arbeitsdokument). Aufwand in Personenwochen zu 40 Stunden fuer eine Person mit KI-Unterstuetzung, SCHAETZUNG. Alle Geldbetraege PLATZHALTER mit Herkunft. Geprueft mit tools/validate_meilensteine.py.",
+  "_status": "VORSCHLAG (Claude). Bestaetigt sind nur die Meilensteinnamen M1 bis M6 aus KONZEPT.md Abschnitt 15 als Entwurf; F14, F15, F16 und F17 bleiben Entscheidungen des Inhabers.",
+  "planung": {
+    "stunden_je_personenwoche": 40,
+    "wochenstunden": 20,
+    "puffer": 0.25
+  },
+  "summe_aufwand_wochen": {
+    "min": 37.0,
+    "mittel": 59.5,
+    "max": 91.5
+  },
+  "meilensteine": [
+    {
+      "id": "m0_konzept",
+      "kuerzel": "M0",
+      "status": "erledigt",
+      "ziel": "Konzept, Kanon, Datenmodell und Regelentwurf liegen als geprueftes Dokument vor.",
+      "abhaengigkeiten": [],
+      "arbeitspakete": [],
+      "abnahmekriterien": [
+        {
+          "id": "ak_m0_kanon",
+          "text": "tools/kanon_check.py meldet 0 Fehler fuer kanon.json mit allen Vorschlagsdateien",
+          "messgroesse": "kanon_fehler",
+          "vergleich": "==",
+          "zielwert": 0,
+          "einheit": "fehler",
+          "messmethode": "python3 tools/kanon_check.py, Exit-Code und Ergebniszeile"
+        },
+        {
+          "id": "ak_m0_daten",
+          "text": "tools/validate_daten.py meldet 0 Fehler ueber alle Datendateien",
+          "messgroesse": "datenfehler",
+          "vergleich": "==",
+          "zielwert": 0,
+          "einheit": "fehler",
+          "messmethode": "python3 tools/validate_daten.py, Ergebniszeile"
+        }
+      ],
+      "risiken": [
+        {
+          "id": "ri_m0_papier",
+          "text": "Konzept waechst weiter, ohne dass Code entsteht",
+          "wahrscheinlichkeit": "hoch",
+          "wirkung": "Monate ohne spielbaren Stand",
+          "gegenmassnahme": "Konzeptarbeit ab jetzt nur noch, wenn ein Bauschritt sie braucht"
+        }
+      ],
+      "entscheidungsstelle": false,
+      "aufwand_wochen": {
+        "min": 0,
+        "mittel": 0,
+        "max": 0
+      }
+    },
+    {
+      "id": "m1_regelkern",
+      "kuerzel": "M1",
+      "status": "offen",
+      "ziel": "Deterministischer Regelkern fuer Einkauf, Reparatur, Verkauf mit Verhandlung und Tagesablauf, ohne Grafik testbar, Python und Godot rechnen gleich.",
+      "abhaengigkeiten": [
+        "m0_konzept"
+      ],
+      "arbeitspakete": [
+        {
+          "id": "ap_godot_47",
+          "titel": "Projekt auf Godot 4.7.2 heben, Bildmodus liefert dieselbe FERTIG-Zeile",
+          "wochen": {
+            "min": 0.25,
+            "mittel": 0.5,
+            "max": 1
+          },
+          "dateien": [
+            "godot/project.godot",
+            "godot/szenen/hof.gd",
+            "godot/README.md"
+          ],
+          "abhaengigkeiten": [],
+          "ergebnis": "Graubox laeuft unter 4.7.2"
+        },
+        {
+          "id": "ap_datenkopie",
+          "titel": "Datenkopie mit Manifest und Pruefsumme nach godot/daten/kern/, Lader liest nur die Kopie (G8, G12)",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "tools/baue_godot_daten.py",
+            "godot/skripte/daten.gd",
+            "godot/daten/kern/"
+          ],
+          "abhaengigkeiten": [
+            "ap_godot_47"
+          ],
+          "ergebnis": "eine Wahrheit: Autohaus/daten/"
+        },
+        {
+          "id": "ap_testlaeufer",
+          "titel": "Eigener Testlaeufer und Kernreinheitspruefung",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 0.5,
+            "max": 1
+          },
+          "dateien": [
+            "godot/tests/laeufer.gd",
+            "tools/pruefe_kernreinheit.py"
+          ],
+          "abhaengigkeiten": [
+            "ap_godot_47"
+          ],
+          "ergebnis": "Godot-Tests laufen headless mit Exit-Code"
+        },
+        {
+          "id": "ap_kern_basis",
+          "titel": "Kern-Grundgeruest: Kalender, Zufallsstrom SHA-256, Ereignisprotokoll, Statistik, Trigger",
+          "wochen": {
+            "min": 1,
+            "mittel": 1.5,
+            "max": 2.5
+          },
+          "dateien": [
+            "godot/kern/zeit/kalender.gd",
+            "godot/kern/zufall/strom.gd",
+            "godot/kern/ereignisse/protokoll.gd",
+            "godot/kern/ereignisse/statistik.gd",
+            "godot/kern/ereignisse/trigger.gd"
+          ],
+          "abhaengigkeiten": [
+            "ap_datenkopie",
+            "ap_testlaeufer"
+          ],
+          "ergebnis": "deterministischer Unterbau"
+        },
+        {
+          "id": "ap_v8_kalibrierung",
+          "titel": "Preismodell auf V8 kalibrieren (Befund 1) und Winterlager-Regel klaeren (Befund 2)",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 2
+          },
+          "dateien": [
+            "daten/preismodell.json",
+            "tools/preissim.py",
+            "tools/test_preissim.py"
+          ],
+          "abhaengigkeiten": [],
+          "ergebnis": "Bot-Haendler trifft Rohertrag 10-18 Prozent und Umsatzrendite um 1 Prozent"
+        },
+        {
+          "id": "ap_golden_wirtschaft",
+          "titel": "Golden-Vektoren aus Python, Wirtschaft im Kern (bewertung, steuer, standkosten)",
+          "wochen": {
+            "min": 1,
+            "mittel": 1.5,
+            "max": 2
+          },
+          "dateien": [
+            "tools/erzeuge_golden.py",
+            "godot/tests/golden/",
+            "godot/kern/wirtschaft/bewertung.gd",
+            "godot/kern/wirtschaft/steuer.gd",
+            "godot/kern/wirtschaft/standkosten.gd",
+            "godot/skripte/kalkulation.gd"
+          ],
+          "abhaengigkeiten": [
+            "ap_kern_basis",
+            "ap_v8_kalibrierung"
+          ],
+          "ergebnis": "kalkulation.gd wird reine Anzeige (G4, G5, G6)"
+        },
+        {
+          "id": "ap_graubox_kanon",
+          "titel": "Graubox an den Kanon angleichen: Zustandsskala, Typ-IDs, Bauformen, Markttage in der Anzeige",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 0.5,
+            "max": 1
+          },
+          "dateien": [
+            "godot/daten/fahrzeuge_graubox.json",
+            "godot/skripte/karosserie.gd",
+            "godot/szenen/hof.gd",
+            "godot/skripte/oberflaeche.gd"
+          ],
+          "abhaengigkeiten": [
+            "ap_datenkopie"
+          ],
+          "ergebnis": "G1, G2, G3, G7 behoben"
+        },
+        {
+          "id": "ap_handel_kern",
+          "titel": "Handelskette im Kern: befehl() und schritt(), drei Angebote, Sichtpruefung, eine Reparatur, Kunde, Abrechnung",
+          "wochen": {
+            "min": 1.5,
+            "mittel": 2,
+            "max": 3
+          },
+          "dateien": [
+            "godot/kern/spiel.gd",
+            "godot/kern/einkauf/",
+            "godot/kern/werkstatt/",
+            "godot/kern/verkauf/",
+            "daten/inspektion.json",
+            "daten/betrieb.json"
+          ],
+          "abhaengigkeiten": [
+            "ap_golden_wirtschaft",
+            "ap_graubox_kanon"
+          ],
+          "ergebnis": "Kaufen, Reparieren, Verkaufen als Befehle"
+        },
+        {
+          "id": "ap_verhandlung_kern",
+          "titel": "Verkaufsgespraech im Kern als Spiegel von verhandlungssim.py (Einwand, Beleg, Zugabe, Inzahlungnahme)",
+          "wochen": {
+            "min": 1,
+            "mittel": 1.5,
+            "max": 2
+          },
+          "dateien": [
+            "godot/kern/verhandlung/",
+            "tools/verhandlungssim.py",
+            "daten/verhandlung.json"
+          ],
+          "abhaengigkeiten": [
+            "ap_handel_kern"
+          ],
+          "ergebnis": "V9 im Kern pruefbar"
+        },
+        {
+          "id": "ap_textmodus",
+          "titel": "Textmodus auf der Python-Referenz fuer Tester ohne Grafik",
+          "wochen": {
+            "min": 0.25,
+            "mittel": 0.5,
+            "max": 1
+          },
+          "dateien": [
+            "tools/spiele_text.py"
+          ],
+          "abhaengigkeiten": [
+            "ap_verhandlung_kern"
+          ],
+          "ergebnis": "Regeln sind ohne Godot spielbar (Test T1)"
+        },
+        {
+          "id": "ap_replays_bots",
+          "titel": "Drei Pflicht-Replays in Python und Godot, Bot-Simulation 100 Tage, Speichern-Laden-Gleichheit",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "godot/tests/replays/",
+            "tools/bot_haendler.py"
+          ],
+          "abhaengigkeiten": [
+            "ap_verhandlung_kern"
+          ],
+          "ergebnis": "gleiche Pruefsumme in beiden Welten"
+        }
+      ],
+      "abnahmekriterien": [
+        {
+          "id": "ak_m1_golden",
+          "text": "Alle Golden-Vektoren einschliesslich der V8-Musterrechnung stimmen in Python und Godot auf den Cent",
+          "messgroesse": "golden_abweichungen_cent",
+          "vergleich": "==",
+          "zielwert": 0,
+          "einheit": "cent",
+          "messmethode": "godot --headless -s tests/laeufer.gd und python3 -m unittest in tools/"
+        },
+        {
+          "id": "ak_m1_replay",
+          "text": "Die drei Pflicht-Replays ergeben in Python und Godot dieselbe SHA-256-Pruefsumme",
+          "messgroesse": "replays_mit_gleicher_pruefsumme",
+          "vergleich": "==",
+          "zielwert": 3,
+          "einheit": "replays",
+          "messmethode": "Replay-Test nach 04-Architektur Abschnitt 12.4"
+        },
+        {
+          "id": "ak_m1_laden",
+          "text": "Speichern an Tag 50, Laden und Weiterspielen bis Tag 100 ergibt dieselbe Pruefsumme wie ohne Unterbrechung",
+          "messgroesse": "abweichende_pruefsummen",
+          "vergleich": "==",
+          "zielwert": 0,
+          "einheit": "faelle",
+          "messmethode": "Replay 100 Tage Bot-Haendler mit Zwischenstand"
+        },
+        {
+          "id": "ak_m1_rohertrag",
+          "text": "Der ehrliche Bot-Haendler erzielt im Mittel hoechstens 18 Prozent Rohertrag je Fahrzeug",
+          "messgroesse": "rohertrag_mittel_prozent",
+          "vergleich": "<=",
+          "zielwert": 18,
+          "einheit": "prozent",
+          "messmethode": "tools/bot_haendler.py, 20 Seeds je 100 Markttage",
+          "kanon_statistiken": [
+            "rohertrag_mittel",
+            "handelsspanne_mittel"
+          ]
+        },
+        {
+          "id": "ak_m1_rendite",
+          "text": "Die Umsatzrendite des ehrlichen Bot-Haendlers liegt nach allen Kosten bei hoechstens 2 Prozent",
+          "messgroesse": "umsatzrendite_prozent",
+          "vergleich": "<=",
+          "zielwert": 2,
+          "einheit": "prozent",
+          "messmethode": "tools/bot_haendler.py, Median ueber 20 Seeds",
+          "kanon_statistiken": [
+            "umsatzrendite"
+          ]
+        },
+        {
+          "id": "ak_m1_betrug",
+          "text": "Der Betrugs-Bot schneidet nach 100 Markttagen im Median mindestens 5 Prozent schlechter ab als der ehrliche Bot",
+          "messgroesse": "vorsprung_ehrlich_prozent",
+          "vergleich": ">=",
+          "zielwert": 5,
+          "einheit": "prozent",
+          "messmethode": "tools/bot_haendler.py, gleiche 20 Seeds fuer beide Bots",
+          "kanon_ereignisse": [
+            "mangel_verschwiegen",
+            "mangel_offengelegt"
+          ]
+        },
+        {
+          "id": "ak_m1_reinheit",
+          "text": "tools/pruefe_kernreinheit.py findet in godot/kern/ 0 verbotene Aufrufe",
+          "messgroesse": "verbotene_aufrufe",
+          "vergleich": "==",
+          "zielwert": 0,
+          "einheit": "fundstellen",
+          "messmethode": "python3 tools/pruefe_kernreinheit.py"
+        },
+        {
+          "id": "ak_m1_t1",
+          "text": "Mindestens 4 von 5 Testern erklaeren nach 20 Minuten Textmodus die zwei Ebenen Rohertrag und Bleibt-uebrig richtig",
+          "messgroesse": "tester_mit_richtiger_erklaerung",
+          "vergleich": ">=",
+          "zielwert": 4,
+          "einheit": "personen",
+          "messmethode": "Spieltest T1, Laut-Denken, Protokollbogen"
+        }
+      ],
+      "risiken": [
+        {
+          "id": "ri_m1_rundung",
+          "text": "Python und GDScript runden oder hashen verschieden",
+          "wahrscheinlichkeit": "hoch",
+          "wirkung": "Golden-Vektoren rot, Vertrauen in die Wirtschaft sinkt",
+          "gegenmassnahme": "Cent-Ganzzahlen, ein Rundungsort, SHA-256 auf beiden Seiten (04 Abschnitt 6.4, 7.3)"
+        },
+        {
+          "id": "ri_m1_kalibrierung",
+          "text": "V8-Kalibrierung gelingt nicht ohne Spielspass zu verlieren",
+          "wahrscheinlichkeit": "mittel",
+          "wirkung": "Haendlerspanne zu knapp, Spiel fuehlt sich vergeblich an",
+          "gegenmassnahme": "Standzeit als Hebel sichtbar machen, Schwierigkeit als Regelsatz statt Zahlenschraube"
+        }
+      ],
+      "entscheidungsstelle": true,
+      "entscheidung": "Inhaber spielt den Textmodus und den Graubox-Stand: weitermachen, aendern oder stoppen (KONZEPT 15).",
+      "aufwand_wochen": {
+        "min": 7.5,
+        "mittel": 11.5,
+        "max": 18.5
+      }
+    },
+    {
+      "id": "m2_spielbarer_kern",
+      "kuerzel": "M2",
+      "status": "offen",
+      "ziel": "Erster spielbarer Kern in Godot: ein Spieltag mit Kaufen, Reparieren, Verhandeln, Verkaufen und Abendabschluss, gefuehrter Einstieg, Speichern und Laden.",
+      "abhaengigkeiten": [
+        "m1_regelkern"
+      ],
+      "arbeitspakete": [
+        {
+          "id": "ap_spielstand",
+          "titel": "Spielstand mit Generationen, atomarem Schreiben, SHA-256 und Autospeichern am Abend",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "godot/dienste/spielstand.gd"
+          ],
+          "abhaengigkeiten": [
+            "ap_replays_bots"
+          ],
+          "ergebnis": "kein Spielstandverlust"
+        },
+        {
+          "id": "ap_texte_tr",
+          "titel": "Alle Texte ueber tr() aus ui_texte.json, Oberflaeche liest nur noch den Kern",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "daten/ui_texte.json",
+            "godot/texte/",
+            "godot/skripte/oberflaeche.gd",
+            "tools/validate_ui_texte.py"
+          ],
+          "abhaengigkeiten": [
+            "ap_handel_kern"
+          ],
+          "ergebnis": "G9 behoben, Deutsch und Englisch vollstaendig"
+        },
+        {
+          "id": "ap_bildschirme_handel",
+          "titel": "Bildschirme Einkaufsboerse, Besichtigung, Werkstattzettel, Auszeichnen (03 Abschnitt 4)",
+          "wochen": {
+            "min": 1.5,
+            "mittel": 2,
+            "max": 3
+          },
+          "dateien": [
+            "godot/ui/",
+            "godot/szenen/"
+          ],
+          "abhaengigkeiten": [
+            "ap_texte_tr"
+          ],
+          "ergebnis": "Handel ohne Konsole spielbar"
+        },
+        {
+          "id": "ap_bildschirm_verhandlung",
+          "titel": "Verhandlungsbildschirm mit Stimmung als Wort, Belegen, Zugaben und Inzahlungnahme",
+          "wochen": {
+            "min": 1,
+            "mittel": 1.5,
+            "max": 2.5
+          },
+          "dateien": [
+            "godot/ui/verhandlung.gd"
+          ],
+          "abhaengigkeiten": [
+            "ap_texte_tr",
+            "ap_verhandlung_kern"
+          ],
+          "ergebnis": "V9 sichtbar"
+        },
+        {
+          "id": "ap_abendabschluss",
+          "titel": "Abendabschluss mit fuenf Zahlen und Ursache, zwei Ebenen, Vorschau auf morgen",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "godot/ui/tagesabschluss.gd"
+          ],
+          "abhaengigkeiten": [
+            "ap_texte_tr"
+          ],
+          "ergebnis": "V8 am Abend sichtbar"
+        },
+        {
+          "id": "ap_onboarding",
+          "titel": "Gefuehrter Einstieg 15 Minuten nach dem Minutenplan aus 03 Abschnitt 12",
+          "wochen": {
+            "min": 1,
+            "mittel": 1.5,
+            "max": 2
+          },
+          "dateien": [
+            "godot/ui/einstieg.gd",
+            "daten/ui_texte.json"
+          ],
+          "abhaengigkeiten": [
+            "ap_bildschirme_handel",
+            "ap_bildschirm_verhandlung",
+            "ap_abendabschluss"
+          ],
+          "ergebnis": "erste Viertelstunde ohne Textwand"
+        },
+        {
+          "id": "ap_hauptmenue",
+          "titel": "Hauptmenue, Einstellungen, Pause, Spielstandauswahl",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "godot/szenen/hauptmenue.tscn",
+            "godot/dienste/einstellungen.gd"
+          ],
+          "abhaengigkeiten": [
+            "ap_spielstand",
+            "ap_texte_tr"
+          ],
+          "ergebnis": "Start ohne Editor"
+        },
+        {
+          "id": "ap_fahrzeug_backen",
+          "titel": "Fahrzeuge zu einem Mesh backen, Materialien teilen, Messmodus",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 2
+          },
+          "dateien": [
+            "godot/skripte/fahrzeug_bauer.gd",
+            "godot/skripte/karosserie.gd",
+            "godot/szenen/hof.gd"
+          ],
+          "abhaengigkeiten": [
+            "ap_graubox_kanon"
+          ],
+          "ergebnis": "G10 behoben"
+        },
+        {
+          "id": "ap_spieltest_t2",
+          "titel": "Spieltests T2 und T3 mit je 5 Fremden, Aenderungen nach RITE",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "docs/spieltests/"
+          ],
+          "abhaengigkeiten": [
+            "ap_onboarding",
+            "ap_hauptmenue"
+          ],
+          "ergebnis": "Abbruchpunkte bekannt"
+        }
+      ],
+      "abnahmekriterien": [
+        {
+          "id": "ak_m2_erste_handlung",
+          "text": "Zeit vom Spielstart bis zur ersten Handlung betraegt im Median hoechstens 30 Sekunden",
+          "messgroesse": "sekunden_bis_erste_handlung",
+          "vergleich": "<=",
+          "zielwert": 30,
+          "einheit": "sekunden",
+          "messmethode": "Spieltest T2, Bildschirmaufnahme, 5 Personen"
+        },
+        {
+          "id": "ak_m2_inzahlungnahme",
+          "text": "Die Inzahlungnahme als neue Entscheidungsart erscheint im Median vor Spielminute 12",
+          "messgroesse": "minute_inzahlungnahme",
+          "vergleich": "<",
+          "zielwert": 12,
+          "einheit": "minuten",
+          "messmethode": "lokale Messdatei mit neue_entscheidungsart_eingefuehrt, Spieltest T2",
+          "kanon_ereignisse": [
+            "neue_entscheidungsart_eingefuehrt"
+          ]
+        },
+        {
+          "id": "ak_m2_tag1",
+          "text": "Mindestens 4 von 5 Fremden schliessen den ersten Spieltag ohne Hilfe ab",
+          "messgroesse": "tester_mit_tagesabschluss",
+          "vergleich": ">=",
+          "zielwert": 4,
+          "einheit": "personen",
+          "messmethode": "Spieltest T2, stilles Beobachten",
+          "kanon_ereignisse": [
+            "tag_abgeschlossen"
+          ],
+          "erfolge": [
+            "erster_tagesabschluss"
+          ]
+        },
+        {
+          "id": "ak_m2_nervt",
+          "text": "In den ersten 30 Minuten setzen Tester im Mittel hoechstens 2 nervt-Marker",
+          "messgroesse": "nervt_marker_30min",
+          "vergleich": "<=",
+          "zielwert": 2,
+          "einheit": "marker",
+          "messmethode": "Markerverfahren des Inhabers (gut, Idee, nervt) in T2 und T3"
+        },
+        {
+          "id": "ak_m2_drawcalls",
+          "text": "Die Hofuebersicht mit 25 Fahrzeugen braucht hoechstens 600 Draw Calls",
+          "messgroesse": "draw_calls_hofuebersicht",
+          "vergleich": "<=",
+          "zielwert": 600,
+          "einheit": "draw_calls",
+          "messmethode": "Messmodus, Performance-Monitor RENDER_TOTAL_DRAW_CALLS_IN_FRAME"
+        },
+        {
+          "id": "ak_m2_texte",
+          "text": "Kein sichtbarer Text ohne Schluessel und 0 fehlende englische Schluessel",
+          "messgroesse": "fehlende_schluessel",
+          "vergleich": "==",
+          "zielwert": 0,
+          "einheit": "schluessel",
+          "messmethode": "python3 tools/validate_ui_texte.py --streng"
+        },
+        {
+          "id": "ak_m2_spielstand",
+          "text": "Abbruch waehrend des Speicherns in 100 Versuchen verliert 0 Spielstaende",
+          "messgroesse": "verlorene_spielstaende",
+          "vergleich": "==",
+          "zielwert": 0,
+          "einheit": "spielstaende",
+          "messmethode": "automatischer Test mit Abbruch zwischen Schreiben und Umbenennen"
+        }
+      ],
+      "risiken": [
+        {
+          "id": "ri_m2_ui_logik",
+          "text": "Rechenlogik sickert in die Oberflaeche",
+          "wahrscheinlichkeit": "hoch",
+          "wirkung": "nicht testbar, Erfolge nicht nachtragbar",
+          "gegenmassnahme": "Kernreinheitspruefung, Review-Frage: steht das im Kern?"
+        },
+        {
+          "id": "ri_m2_kipppunkt",
+          "text": "Stimmung kippt trotz Plan nach Minute 12",
+          "wahrscheinlichkeit": "mittel",
+          "wirkung": "Rueckerstattungen, schlechte Rezensionen",
+          "gegenmassnahme": "RITE-Runden T2/T3, F1-Marker des Inhabers auswerten"
+        }
+      ],
+      "entscheidungsstelle": false,
+      "aufwand_wochen": {
+        "min": 6.5,
+        "mittel": 11.0,
+        "max": 17.0
+      }
+    },
+    {
+      "id": "m3_tiefe",
+      "kuerzel": "M3",
+      "status": "offen",
+      "ziel": "Tiefe fuer die ersten zehn Stunden: Pruefstufen und Betrug, Werkstatt und Personal, Ausbau, Erfolge, Hauptquest Akt 1 bis 3, Privatleben.",
+      "abhaengigkeiten": [
+        "m2_spielbarer_kern"
+      ],
+      "arbeitspakete": [
+        {
+          "id": "ap_inspektion_betrug",
+          "titel": "Pruefstufen, Mangelarten und Betrugsmuster aus K9 mit je zwei erkennbaren Hinweisen",
+          "wochen": {
+            "min": 1.5,
+            "mittel": 2,
+            "max": 3
+          },
+          "dateien": [
+            "daten/inspektion.json",
+            "godot/kern/einkauf/",
+            "tools/validate_inspektion.py"
+          ],
+          "abhaengigkeiten": [
+            "ap_spieltest_t2"
+          ],
+          "ergebnis": "F6 Standard umgesetzt"
+        },
+        {
+          "id": "ap_werkstatt_personal",
+          "titel": "Werkstattkapazitaet, Mitarbeiter mit Arbeitshistorie, Delegationsstufen (K10)",
+          "wochen": {
+            "min": 1.5,
+            "mittel": 2,
+            "max": 3
+          },
+          "dateien": [
+            "daten/betrieb.json",
+            "godot/kern/werkstatt/",
+            "godot/kern/personal/"
+          ],
+          "abhaengigkeiten": [
+            "ap_spieltest_t2"
+          ],
+          "ergebnis": "Delegationswand entschaerft"
+        },
+        {
+          "id": "ap_ausbau_hof",
+          "titel": "Hof-Ausbau in Stufen ohne Wartezeit, erster Stellplatz an Tag 2 bezahlbar",
+          "wochen": {
+            "min": 1,
+            "mittel": 1.5,
+            "max": 2
+          },
+          "dateien": [
+            "daten/betrieb.json",
+            "godot/daten/hof.json",
+            "godot/skripte/hof_bauer.gd"
+          ],
+          "abhaengigkeiten": [
+            "ap_werkstatt_personal"
+          ],
+          "ergebnis": "Aufbau sichtbar"
+        },
+        {
+          "id": "ap_erfolgsbuch",
+          "titel": "Erfolgsbuch aus Triggern, Sammlungen, Nachtragen beim Laden (K3)",
+          "wochen": {
+            "min": 1,
+            "mittel": 1.5,
+            "max": 2
+          },
+          "dateien": [
+            "daten/erfolge.json",
+            "godot/kern/ereignisse/trigger.gd",
+            "tools/validate_erfolge.py"
+          ],
+          "abhaengigkeiten": [
+            "ap_spieltest_t2"
+          ],
+          "ergebnis": "0 Sonderabfragen"
+        },
+        {
+          "id": "ap_quests_akte",
+          "titel": "Hauptquest Akte 1 bis 3 und erste Nebenquests (K4)",
+          "wochen": {
+            "min": 1.5,
+            "mittel": 2,
+            "max": 3
+          },
+          "dateien": [
+            "daten/quests.json",
+            "godot/kern/quests/"
+          ],
+          "abhaengigkeiten": [
+            "ap_erfolgsbuch"
+          ],
+          "ergebnis": "Rahmen fuer die ersten Stunden"
+        },
+        {
+          "id": "ap_privatleben",
+          "titel": "Privatleben Minimalmodell: Abendentscheidung, Wohnung, drei Personen (K5)",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "daten/privatleben.json",
+            "godot/kern/privat/"
+          ],
+          "abhaengigkeiten": [
+            "ap_erfolgsbuch"
+          ],
+          "ergebnis": "V5 umgesetzt"
+        },
+        {
+          "id": "ap_migration",
+          "titel": "Erste Spielstand-Migration mit eingefrorenem alten Stand, Invariantenpruefung im Tagesabschluss",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "godot/dienste/migration/",
+            "godot/tests/spielstaende/"
+          ],
+          "abhaengigkeiten": [
+            "ap_inspektion_betrug"
+          ],
+          "ergebnis": "Updates brechen keine Spielstaende"
+        },
+        {
+          "id": "ap_lasttest_balance",
+          "titel": "Lasttest drei Spieljahre und Balance-Bots ueber alle Systeme",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "tools/bot_haendler.py",
+            "godot/tests/"
+          ],
+          "abhaengigkeiten": [
+            "ap_quests_akte",
+            "ap_privatleben",
+            "ap_ausbau_hof"
+          ],
+          "ergebnis": "keine Geldquelle ohne Handlung"
+        },
+        {
+          "id": "ap_spieltest_t4",
+          "titel": "Spieltest T4 mit 8 bis 10 Fremden, je 2 Stunden",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1
+          },
+          "dateien": [
+            "docs/spieltests/"
+          ],
+          "abhaengigkeiten": [
+            "ap_lasttest_balance"
+          ],
+          "ergebnis": "Zwei-Stunden-Ziel geprueft"
+        }
+      ],
+      "abnahmekriterien": [
+        {
+          "id": "ak_m3_zwei_stunden",
+          "text": "Mindestens 7 von 10 Testern erreichen in 2 Stunden alle vier Punkte aus R5 Abschnitt 3.2",
+          "messgroesse": "tester_mit_vier_punkten",
+          "vergleich": ">=",
+          "zielwert": 7,
+          "einheit": "personen",
+          "messmethode": "Spieltest T4, Protokoll und lokale Messdatei",
+          "kanon_ereignisse": [
+            "mangel_entdeckt",
+            "verhandlung_geschlossen",
+            "tag_abgeschlossen"
+          ]
+        },
+        {
+          "id": "ak_m3_sonderabfragen",
+          "text": "Die Suche nach Spiel.zustand in Erfolgs-, Quest- und Privatlebencode findet 0 Stellen",
+          "messgroesse": "sonderabfragen",
+          "vergleich": "==",
+          "zielwert": 0,
+          "einheit": "fundstellen",
+          "messmethode": "Suchskript ueber godot/kern/quests, godot/kern/privat und Triggercode"
+        },
+        {
+          "id": "ak_m3_migration",
+          "text": "Ein eingefrorener Spielstand der Version 1 laedt nach Migration mit 0 Invariantenfehlern",
+          "messgroesse": "invariantenfehler",
+          "vergleich": "==",
+          "zielwert": 0,
+          "einheit": "fehler",
+          "messmethode": "Migrationstest in godot/tests/"
+        },
+        {
+          "id": "ak_m3_lasttest",
+          "text": "Ein Tagesabschluss im Lasttest mit 200 Fahrzeugen dauert hoechstens 50 Millisekunden",
+          "messgroesse": "tagesabschluss_ms",
+          "vergleich": "<=",
+          "zielwert": 50,
+          "einheit": "millisekunden",
+          "messmethode": "Lasttest headless, drei Spieljahre, Referenzrechner"
+        },
+        {
+          "id": "ak_m3_geldquelle",
+          "text": "Ein Bot ohne Handlung verliert ueber 100 Markttage Geld statt welches zu gewinnen",
+          "messgroesse": "kassenzuwachs_ohne_handlung_eur",
+          "vergleich": "<",
+          "zielwert": 0,
+          "einheit": "euro",
+          "messmethode": "tools/bot_haendler.py Untaetig-Bot, 20 Seeds"
+        },
+        {
+          "id": "ak_m3_erfolgsquote",
+          "text": "Im Spieltest erreichen mindestens 69 Prozent den ersten Tagesabschluss",
+          "messgroesse": "quote_erster_tagesabschluss",
+          "vergleich": ">=",
+          "zielwert": 69,
+          "einheit": "prozent",
+          "messmethode": "Spieltest T4 und lokale Messdatei, Ziel aus K6 Abschnitt 9",
+          "erfolge": [
+            "erster_tagesabschluss",
+            "kapitel_eins"
+          ]
+        }
+      ],
+      "risiken": [
+        {
+          "id": "ri_m3_umfang",
+          "text": "Jedes Kapitel will mehr, als eine Person bauen kann",
+          "wahrscheinlichkeit": "hoch",
+          "wirkung": "M3 dauert doppelt so lange",
+          "gegenmassnahme": "Funktionen nach Haltekurve priorisieren, Rest in Updates nach Release"
+        },
+        {
+          "id": "ri_m3_balance",
+          "text": "Betrug lohnt sich doch",
+          "wahrscheinlichkeit": "mittel",
+          "wirkung": "Ehrlichkeit wird Selbstbestrafung (F6)",
+          "gegenmassnahme": "Betrugs-Bot als Pflichttest in jedem Balancelauf"
+        }
+      ],
+      "entscheidungsstelle": false,
+      "aufwand_wochen": {
+        "min": 8.5,
+        "mittel": 13.0,
+        "max": 18.5
+      }
+    },
+    {
+      "id": "m4_vertical_slice",
+      "kuerzel": "M4",
+      "status": "offen",
+      "ziel": "Vertical Slice in Zieloptik, oeffentliche Steam-Seite und Wunschlisten-Test als Datenbasis fuer die Weiterbau-Entscheidung.",
+      "abhaengigkeiten": [
+        "m3_tiefe"
+      ],
+      "arbeitspakete": [
+        {
+          "id": "ap_name_marken",
+          "titel": "Spielname festlegen (F14) mit Pruefung bei DPMA, EUIPO und Steam-Suche",
+          "wochen": {
+            "min": 0.25,
+            "mittel": 0.5,
+            "max": 1
+          },
+          "dateien": [
+            "docs/kapitel/01a-Namenspruefung.md",
+            "docs/kapitel/02a-Markenpruefung.md"
+          ],
+          "abhaengigkeiten": [
+            "ap_spieltest_t4"
+          ],
+          "ergebnis": "Name steht vor der Store-Seite"
+        },
+        {
+          "id": "ap_optik_slice",
+          "titel": "Vertical-Slice-Optik: handgebaute Karosserien, Hof, Licht, Oberflaechen-Theme",
+          "wochen": {
+            "min": 2,
+            "mittel": 3,
+            "max": 5
+          },
+          "dateien": [
+            "godot/darstellung/",
+            "daten/assets.json"
+          ],
+          "abhaengigkeiten": [
+            "ap_spieltest_t4"
+          ],
+          "ergebnis": "Bilder fuer die Store-Seite"
+        },
+        {
+          "id": "ap_ton",
+          "titel": "Ton und Musik nach Lizenzliste",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 2
+          },
+          "dateien": [
+            "daten/assets.json"
+          ],
+          "abhaengigkeiten": [
+            "ap_spieltest_t4"
+          ],
+          "ergebnis": "Rueckmeldung hoerbar"
+        },
+        {
+          "id": "ap_lokalisierung_en",
+          "titel": "Englisch vollstaendig und gegengelesen",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "daten/ui_texte.json"
+          ],
+          "abhaengigkeiten": [
+            "ap_spieltest_t4"
+          ],
+          "ergebnis": "0 Mischsprache"
+        },
+        {
+          "id": "ap_steam_einrichtung",
+          "titel": "Steamworks-Konto, Steuer- und Bankangaben, Gebuehr, Inhaltsfragebogen, GodotSteam-Spiegel mit Testkonto",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "godot/dienste/steam_spiegel.gd",
+            "daten/erfolge.json"
+          ],
+          "abhaengigkeiten": [
+            "ap_name_marken"
+          ],
+          "ergebnis": "Steam spiegelt den Kern"
+        },
+        {
+          "id": "ap_store_seite",
+          "titel": "Store-Seite de/en: Kapselbilder, 5 Screenshots, Trailer, Beschreibung, KI-Angabe",
+          "wochen": {
+            "min": 1,
+            "mittel": 1.5,
+            "max": 2.5
+          },
+          "dateien": [
+            "docs/steam/"
+          ],
+          "abhaengigkeiten": [
+            "ap_optik_slice",
+            "ap_steam_einrichtung"
+          ],
+          "ergebnis": "Coming-soon-Seite oeffentlich"
+        },
+        {
+          "id": "ap_marketing_start",
+          "titel": "Entwicklertagebuch, Kurzvideos, Community-Konten, Presseliste",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "docs/marketing/"
+          ],
+          "abhaengigkeiten": [
+            "ap_store_seite"
+          ],
+          "ergebnis": "Wunschlisten fliessen"
+        },
+        {
+          "id": "ap_leistung_messung",
+          "titel": "Messung auf Referenzrechner GTX 1060 und Steam Deck",
+          "wochen": {
+            "min": 0.25,
+            "mittel": 0.5,
+            "max": 1
+          },
+          "dateien": [
+            "godot/szenen/hof.gd"
+          ],
+          "abhaengigkeiten": [
+            "ap_optik_slice"
+          ],
+          "ergebnis": "Leistung belegt"
+        },
+        {
+          "id": "ap_spieltest_t5",
+          "titel": "Spieltest T5 Mehrtagestest mit 10 Fremden",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 0.5,
+            "max": 1
+          },
+          "dateien": [
+            "docs/spieltests/"
+          ],
+          "abhaengigkeiten": [
+            "ap_optik_slice"
+          ],
+          "ergebnis": "Wiederaufnahme nach Pause geprueft"
+        }
+      ],
+      "abnahmekriterien": [
+        {
+          "id": "ak_m4_wunschlisten",
+          "text": "Nach mindestens 6 Wochen oeffentlicher Store-Seite stehen mindestens 1500 Wunschlisten",
+          "messgroesse": "wunschlisten",
+          "vergleich": ">=",
+          "zielwert": 1500,
+          "einheit": "wunschlisten",
+          "messmethode": "Steamworks-Statistik Wunschlisten, Abruf am Ende von M4"
+        },
+        {
+          "id": "ak_m4_fps",
+          "text": "Die Hofuebersicht laeuft auf dem Referenzrechner GTX 1060 bei 1080p mit mindestens 60 Bildern je Sekunde",
+          "messgroesse": "fps_p5_hofuebersicht",
+          "vergleich": ">=",
+          "zielwert": 60,
+          "einheit": "fps",
+          "messmethode": "Messmodus, 5-Prozent-Perzentil ueber 60 Sekunden"
+        },
+        {
+          "id": "ak_m4_deck",
+          "text": "Auf dem Steam Deck laeuft die Hofuebersicht mit mindestens 30 Bildern je Sekunde",
+          "messgroesse": "fps_p5_steam_deck",
+          "vergleich": ">=",
+          "zielwert": 30,
+          "einheit": "fps",
+          "messmethode": "Messmodus auf geliehenem oder eigenem Steam Deck"
+        },
+        {
+          "id": "ak_m4_steam_erfolge",
+          "text": "Beim Laden fehlende Steam-Erfolge werden zu 100 Prozent nachgetragen",
+          "messgroesse": "nachgetragene_erfolge_prozent",
+          "vergleich": "==",
+          "zielwert": 100,
+          "einheit": "prozent",
+          "messmethode": "Testkonto, Spielstand mit 10 Erfolgen, Steam vorher zurueckgesetzt"
+        },
+        {
+          "id": "ak_m4_streng",
+          "text": "tools/validate_daten.py --streng meldet 0 Fehler und 0 Warnungen",
+          "messgroesse": "release_tor_befunde",
+          "vergleich": "==",
+          "zielwert": 0,
+          "einheit": "befunde",
+          "messmethode": "python3 tools/validate_daten.py --streng"
+        },
+        {
+          "id": "ak_m4_rueckkehr",
+          "text": "Mindestens 6 von 10 Testern spielen im Mehrtagestest an einem zweiten Tag freiwillig weiter",
+          "messgroesse": "tester_mit_zweitem_tag",
+          "vergleich": ">=",
+          "zielwert": 6,
+          "einheit": "personen",
+          "messmethode": "Spieltest T5, Tagebuch und lokale Messdatei",
+          "kanon_ereignisse": [
+            "spiel_geladen",
+            "wiedereinstiegskarte_gezeigt"
+          ]
+        }
+      ],
+      "risiken": [
+        {
+          "id": "ri_m4_wunschlisten",
+          "text": "Zu wenige Wunschlisten",
+          "wahrscheinlichkeit": "hoch",
+          "wirkung": "Release wird wirtschaftlich sinnlos",
+          "gegenmassnahme": "Entscheidungsstelle: Seite und Trailer ueberarbeiten, Zielgruppe schaerfen oder stoppen, bevor M5 Geld und Zeit bindet"
+        },
+        {
+          "id": "ri_m4_optik",
+          "text": "Optik bleibt hinter dem Genre zurueck",
+          "wahrscheinlichkeit": "mittel",
+          "wirkung": "geringe Klickrate auf der Store-Seite",
+          "gegenmassnahme": "Kapselbild zuerst bauen und an Fremden testen; stilisiert statt fotorealistisch (F13)"
+        }
+      ],
+      "entscheidungsstelle": true,
+      "entscheidung": "Wunschlisten, Spieltest T5 und Leistung entscheiden: weiter zu M5, aendern oder stoppen. F16 Early Access spaetestens hier.",
+      "aufwand_wochen": {
+        "min": 6.0,
+        "mittel": 10.0,
+        "max": 17.0
+      }
+    },
+    {
+      "id": "m5_demo",
+      "kuerzel": "M5",
+      "status": "offen",
+      "ziel": "Kostenlose Demo auf Steam, Teilnahme am Next Fest, Rueckmeldungen eingearbeitet, Kampagne vollstaendig.",
+      "abhaengigkeiten": [
+        "m4_vertical_slice"
+      ],
+      "arbeitspakete": [
+        {
+          "id": "ap_demo_build",
+          "titel": "Demo als eigene App: erster Spieltag plus Tag 2 bis 3, Spielstand ins Vollspiel uebernehmbar",
+          "wochen": {
+            "min": 1,
+            "mittel": 1.5,
+            "max": 2
+          },
+          "dateien": [
+            "godot/export_presets.cfg",
+            "godot/dienste/spielstand.gd"
+          ],
+          "abhaengigkeiten": [
+            "ap_store_seite"
+          ],
+          "ergebnis": "Demo spielbar"
+        },
+        {
+          "id": "ap_akte_4_6",
+          "titel": "Hauptquest Akte 4 bis 6 mit Wegwahl und zwei Enden",
+          "wochen": {
+            "min": 1.5,
+            "mittel": 2,
+            "max": 3
+          },
+          "dateien": [
+            "daten/quests.json"
+          ],
+          "abhaengigkeiten": [
+            "ap_quests_akte"
+          ],
+          "ergebnis": "Kampagne vollstaendig"
+        },
+        {
+          "id": "ap_feedback_fehler",
+          "titel": "Rueckmeldungen aus Demo und Next Fest einarbeiten, Fehler beheben",
+          "wochen": {
+            "min": 1,
+            "mittel": 2,
+            "max": 3
+          },
+          "dateien": [
+            "docs/spieltests/"
+          ],
+          "abhaengigkeiten": [
+            "ap_demo_build"
+          ],
+          "ergebnis": "offene schwere Fehler 0"
+        },
+        {
+          "id": "ap_nextfest",
+          "titel": "Next Fest: Anmeldung, Livestream, Demo-Update, Ankuendigungen",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "docs/steam/"
+          ],
+          "abhaengigkeiten": [
+            "ap_demo_build"
+          ],
+          "ergebnis": "Wunschlisten-Schub"
+        },
+        {
+          "id": "ap_telemetrie_absturz",
+          "titel": "Lokale Messdatei, Opt-in-Dialog getrennt (F17), Absturzmeldung beim Neustart",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 0.5,
+            "max": 1
+          },
+          "dateien": [
+            "godot/dienste/protokoll_logger.gd"
+          ],
+          "abhaengigkeiten": [
+            "ap_demo_build"
+          ],
+          "ergebnis": "Absturzrate messbar"
+        },
+        {
+          "id": "ap_balance_runde",
+          "titel": "Balance-Runde mit Bots und Demo-Daten",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "tools/bot_haendler.py",
+            "daten/preismodell.json"
+          ],
+          "abhaengigkeiten": [
+            "ap_feedback_fehler"
+          ],
+          "ergebnis": "V8-Korridore halten"
+        }
+      ],
+      "abnahmekriterien": [
+        {
+          "id": "ak_m5_absturz",
+          "text": "Die gemessene Absturzrate liegt unter 1 Absturz je 20 Spielstunden",
+          "messgroesse": "abstuerze_je_20h",
+          "vergleich": "<",
+          "zielwert": 1,
+          "einheit": "abstuerze",
+          "messmethode": "Absturzmeldungen beim Neustart, Opt-in-Berichte und eigene Testlaeufe"
+        },
+        {
+          "id": "ak_m5_nextfest",
+          "text": "Waehrend des Next Fest kommen mindestens 3000 Wunschlisten hinzu",
+          "messgroesse": "wunschlisten_zuwachs_nextfest",
+          "vergleich": ">=",
+          "zielwert": 3000,
+          "einheit": "wunschlisten",
+          "messmethode": "Steamworks-Statistik, Vergleich Beginn und Ende des Festivals"
+        },
+        {
+          "id": "ak_m5_demo_median",
+          "text": "Die Demo wird im Median mindestens 25 Minuten gespielt",
+          "messgroesse": "demo_spielzeit_median_min",
+          "vergleich": ">=",
+          "zielwert": 25,
+          "einheit": "minuten",
+          "messmethode": "Steamworks-Statistik der Demo-App"
+        },
+        {
+          "id": "ak_m5_wunschlisten_gesamt",
+          "text": "Vor der Festlegung des Release-Termins stehen mindestens 10000 Wunschlisten",
+          "messgroesse": "wunschlisten",
+          "vergleich": ">=",
+          "zielwert": 10000,
+          "einheit": "wunschlisten",
+          "messmethode": "Steamworks-Statistik"
+        },
+        {
+          "id": "ak_m5_schwere_fehler",
+          "text": "Es gibt 0 offene Fehler der Schwere Absturz oder Spielstandverlust",
+          "messgroesse": "offene_schwere_fehler",
+          "vergleich": "==",
+          "zielwert": 0,
+          "einheit": "fehler",
+          "messmethode": "Fehlerliste in docs/spieltests/"
+        }
+      ],
+      "risiken": [
+        {
+          "id": "ri_m5_demo_zu_lang",
+          "text": "Demo verbraucht das Spiel",
+          "wahrscheinlichkeit": "mittel",
+          "wirkung": "weniger Kaeufe",
+          "gegenmassnahme": "Demo endet nach Tag 3 mit offener Vorschau"
+        },
+        {
+          "id": "ri_m5_nextfest_flaute",
+          "text": "Next Fest bringt wenig, weil tausende Demos konkurrieren",
+          "wahrscheinlichkeit": "hoch",
+          "wirkung": "Wunschlistenziel verfehlt",
+          "gegenmassnahme": "eigene Kurzvideos und Streamer-Ansprache vor dem Festival; Release erst nach erreichtem Ziel"
+        }
+      ],
+      "entscheidungsstelle": false,
+      "aufwand_wochen": {
+        "min": 5.0,
+        "mittel": 8.0,
+        "max": 12.0
+      }
+    },
+    {
+      "id": "m6_release",
+      "kuerzel": "M6",
+      "status": "offen",
+      "ziel": "Version 1.0 auf Steam als Einmalkauf, stabil, vollstaendig in Deutsch und Englisch.",
+      "abhaengigkeiten": [
+        "m5_demo"
+      ],
+      "arbeitspakete": [
+        {
+          "id": "ap_inhaltsabschluss",
+          "titel": "Restinhalte, Steam-Erfolge, Endspiel-Quartalsziele",
+          "wochen": {
+            "min": 1,
+            "mittel": 2,
+            "max": 3
+          },
+          "dateien": [
+            "daten/erfolge.json",
+            "daten/sog.json"
+          ],
+          "abhaengigkeiten": [
+            "ap_akte_4_6",
+            "ap_balance_runde"
+          ],
+          "ergebnis": "Inhalt eingefroren"
+        },
+        {
+          "id": "ap_qualitaetstor",
+          "titel": "Release-Tor: alle Tests, Migration ueber Demo- und Beta-Staende, Lokalisierung streng",
+          "wochen": {
+            "min": 1,
+            "mittel": 1.5,
+            "max": 2
+          },
+          "dateien": [
+            "tools/validate_daten.py",
+            "godot/tests/"
+          ],
+          "abhaengigkeiten": [
+            "ap_inhaltsabschluss"
+          ],
+          "ergebnis": "alles gruen"
+        },
+        {
+          "id": "ap_release_review",
+          "titel": "Build-Review bei Valve, Preis und Launch-Rabatt, Pressekeys",
+          "wochen": {
+            "min": 0.5,
+            "mittel": 1,
+            "max": 1.5
+          },
+          "dateien": [
+            "docs/steam/"
+          ],
+          "abhaengigkeiten": [
+            "ap_qualitaetstor"
+          ],
+          "ergebnis": "freigegeben"
+        },
+        {
+          "id": "ap_launchwoche",
+          "titel": "Launchwoche und zwei Wochen Korrekturen",
+          "wochen": {
+            "min": 1,
+            "mittel": 1.5,
+            "max": 2
+          },
+          "dateien": [
+            "docs/steam/"
+          ],
+          "abhaengigkeiten": [
+            "ap_release_review"
+          ],
+          "ergebnis": "stabil nach Start"
+        }
+      ],
+      "abnahmekriterien": [
+        {
+          "id": "ak_m6_tests",
+          "text": "Alle automatischen Tests in Python und Godot laufen mit 0 Fehlschlaegen",
+          "messgroesse": "fehlgeschlagene_tests",
+          "vergleich": "==",
+          "zielwert": 0,
+          "einheit": "tests",
+          "messmethode": "python3 -m unittest in tools/ und godot --headless -s tests/laeufer.gd"
+        },
+        {
+          "id": "ak_m6_migration",
+          "text": "Jeder eingefrorene Demo- und Beta-Spielstand laedt mit 0 Fehlern",
+          "messgroesse": "migrationsfehler",
+          "vergleich": "==",
+          "zielwert": 0,
+          "einheit": "fehler",
+          "messmethode": "Migrationstest ueber godot/tests/spielstaende/"
+        },
+        {
+          "id": "ak_m6_rezensionen",
+          "text": "Nach 30 Tagen sind mindestens 80 Prozent der Steam-Rezensionen positiv",
+          "messgroesse": "positive_rezensionen_prozent",
+          "vergleich": ">=",
+          "zielwert": 80,
+          "einheit": "prozent",
+          "messmethode": "Steam-Rezensionsschnittstelle, Abruf Tag 30"
+        },
+        {
+          "id": "ak_m6_rueckerstattung",
+          "text": "Die Rueckerstattungsquote der ersten 30 Tage liegt bei hoechstens 10 Prozent",
+          "messgroesse": "rueckerstattung_prozent",
+          "vergleich": "<=",
+          "zielwert": 10,
+          "einheit": "prozent",
+          "messmethode": "Steamworks-Finanzbericht"
+        },
+        {
+          "id": "ak_m6_quote_verkauf",
+          "text": "Mindestens 71 Prozent der Spieler erreichen den ersten Verkauf",
+          "messgroesse": "quote_erster_verkauf",
+          "vergleich": ">=",
+          "zielwert": 71,
+          "einheit": "prozent",
+          "messmethode": "Steam-Erfolgsquote ueber die Schnittstelle wie in R7",
+          "erfolge": [
+            "erster_verkauf"
+          ]
+        }
+      ],
+      "risiken": [
+        {
+          "id": "ri_m6_einbruch",
+          "text": "Bewertungseinbruch im Release-Monat wie beim Vorbild (minus 26 Punkte)",
+          "wahrscheinlichkeit": "mittel",
+          "wirkung": "dauerhaft schlechtere Sichtbarkeit",
+          "gegenmassnahme": "Demo statt Early Access, Spielstand-Migrationstest, Patchplan fuer 14 Tage"
+        },
+        {
+          "id": "ri_m6_termin",
+          "text": "Release faellt in eine Woche mit grossen Konkurrenztiteln",
+          "wahrscheinlichkeit": "mittel",
+          "wirkung": "untergehen",
+          "gegenmassnahme": "Termin 4 bis 8 Wochen vorher gegen Steam-Kalender und Genre-Neuheiten pruefen"
+        }
+      ],
+      "entscheidungsstelle": false,
+      "aufwand_wochen": {
+        "min": 3.5,
+        "mittel": 6.0,
+        "max": 8.5
+      }
+    }
+  ],
+  "steam": {
+    "_hinweis": "Termine relativ zu Meilensteinen in KALENDERWOCHEN. Meilensteindauer in Kalenderwochen = Personenwochen x stunden_je_personenwoche / wochenstunden x (1 + puffer). Next Fest hat feste Daten (Februar, Juni, Oktober); der Plan nimmt die naechste Ausgabe nach demo_live plus 2 Wochen.",
+    "termine": [
+      {
+        "id": "st_steamworks_konto",
+        "was": "Steamworks-Konto anlegen, Identitaet, Steuerformular und Bankdaten",
+        "bezug": "m3_tiefe",
+        "punkt": "ende",
+        "versatz_wochen": -8
+      },
+      {
+        "id": "st_direct_gebuehr",
+        "was": "Steam-Direct-Gebuehr 100 USD zahlen, startet die 30-Tage-Frist",
+        "bezug": "m3_tiefe",
+        "punkt": "ende",
+        "versatz_wochen": -4
+      },
+      {
+        "id": "st_store_seite_live",
+        "was": "Store-Seite als Coming soon oeffentlich, Wunschlisten moeglich",
+        "bezug": "m4_vertical_slice",
+        "punkt": "beginn",
+        "versatz_wochen": 6
+      },
+      {
+        "id": "st_wunschlisten_tor",
+        "was": "Wunschlisten-Test, Entscheidungsstelle M4",
+        "bezug": "m4_vertical_slice",
+        "punkt": "ende",
+        "versatz_wochen": 0
+      },
+      {
+        "id": "st_nextfest_anmeldung",
+        "was": "Anmeldung zum Next Fest",
+        "bezug": "m5_demo",
+        "punkt": "beginn",
+        "versatz_wochen": 0
+      },
+      {
+        "id": "st_demo_live",
+        "was": "Demo oeffentlich",
+        "bezug": "m5_demo",
+        "punkt": "beginn",
+        "versatz_wochen": 6
+      },
+      {
+        "id": "st_next_fest",
+        "was": "Teilnahme am Next Fest",
+        "bezug": "m5_demo",
+        "punkt": "ende",
+        "versatz_wochen": -4
+      },
+      {
+        "id": "st_release_ankuendigung",
+        "was": "Release-Termin auf der Store-Seite ankuendigen",
+        "bezug": "m6_release",
+        "punkt": "beginn",
+        "versatz_wochen": 2
+      },
+      {
+        "id": "st_release",
+        "was": "Version 1.0 mit Launch-Rabatt",
+        "bezug": "m6_release",
+        "punkt": "ende",
+        "versatz_wochen": -4
+      },
+      {
+        "id": "st_erstes_update",
+        "was": "erstes kostenloses Inhaltsupdate",
+        "bezug": "m6_release",
+        "punkt": "ende",
+        "versatz_wochen": 8
+      }
+    ],
+    "regeln": [
+      {
+        "id": "sr_dreissig_tage",
+        "von": "st_direct_gebuehr",
+        "bis": "st_release",
+        "mindestabstand_wochen": 4.3,
+        "art": "pflicht",
+        "quelle": "Steam Direct: 30 Tage zwischen Gebuehr und Release (partner.steamgames.com/steamdirect, gesucht 2026-11-28)"
+      },
+      {
+        "id": "sr_coming_soon",
+        "von": "st_store_seite_live",
+        "bis": "st_release",
+        "mindestabstand_wochen": 2,
+        "art": "pflicht",
+        "quelle": "Steam Direct: Coming-soon-Seite mindestens zwei Wochen sichtbar (gesucht 2026-11-28)"
+      },
+      {
+        "id": "sr_seite_frueh",
+        "von": "st_store_seite_live",
+        "bis": "st_release",
+        "mindestabstand_wochen": 26,
+        "art": "empfehlung",
+        "quelle": "Vorschlag (Claude): Seite mindestens sechs Monate vor Release, damit Wunschlisten wachsen"
+      },
+      {
+        "id": "sr_test_dauer",
+        "von": "st_store_seite_live",
+        "bis": "st_wunschlisten_tor",
+        "mindestabstand_wochen": 6,
+        "art": "empfehlung",
+        "quelle": "Vorschlag (Claude): sechs Wochen Sichtbarkeit vor dem Wunschlisten-Test"
+      },
+      {
+        "id": "sr_konto_vor_gebuehr",
+        "von": "st_steamworks_konto",
+        "bis": "st_direct_gebuehr",
+        "mindestabstand_wochen": 2,
+        "art": "empfehlung",
+        "quelle": "Schaetzung: Steuer- und Bankpruefung braucht Zeit"
+      },
+      {
+        "id": "sr_demo_vor_fest",
+        "von": "st_demo_live",
+        "bis": "st_next_fest",
+        "mindestabstand_wochen": 2,
+        "art": "empfehlung",
+        "quelle": "Vorschlag (Claude): Demo vor dem Festival mit Fremden pruefen"
+      },
+      {
+        "id": "sr_anmeldung_fest",
+        "von": "st_nextfest_anmeldung",
+        "bis": "st_next_fest",
+        "mindestabstand_wochen": 6,
+        "art": "pflicht",
+        "quelle": "Next Fest Februar 2027: Anmeldeschluss 10.01.2027, Festival 22.02.2027 (Steamworks, gesucht 2026-11-28)"
+      },
+      {
+        "id": "sr_fest_vor_release",
+        "von": "st_next_fest",
+        "bis": "st_release",
+        "mindestabstand_wochen": 4,
+        "art": "empfehlung",
+        "quelle": "Vorschlag (Claude): Rueckmeldungen aus dem Festival vor Release einarbeiten"
+      },
+      {
+        "id": "sr_ankuendigung",
+        "von": "st_release_ankuendigung",
+        "bis": "st_release",
+        "mindestabstand_wochen": 4,
+        "art": "empfehlung",
+        "quelle": "Vorschlag (Claude)"
+      },
+      {
+        "id": "sr_update_nach_release",
+        "von": "st_release",
+        "bis": "st_erstes_update",
+        "mindestabstand_wochen": 4,
+        "art": "empfehlung",
+        "quelle": "Vorschlag (Claude): erst stabilisieren, dann Inhalte"
+      }
+    ]
+  },
+  "kostenposten": [
+    {
+      "id": "kp_steam_direct",
+      "posten": "Steam-Direct-Gebuehr je Spiel (100 USD, rueckholbar ab 1.000 USD bereinigtem Umsatz)",
+      "eur": 92,
+      "art": "pflicht",
+      "kostenpflichtig": true,
+      "herkunft": "Steamworks App-Fee-Seite, gesucht 2026-11-28; Kurs 0,92 EUR je USD ist Schaetzung"
+    },
+    {
+      "id": "kp_gewerbe",
+      "posten": "Gewerbeanmeldung",
+      "eur": 30,
+      "art": "pflicht",
+      "kostenpflichtig": true,
+      "herkunft": "Schaetzung, je Gemeinde etwa 15 bis 60 EUR"
+    },
+    {
+      "id": "kp_marke_dpma",
+      "posten": "Wortmarke beim DPMA, online, bis drei Klassen",
+      "eur": 290,
+      "art": "empfohlen",
+      "kostenpflichtig": true,
+      "herkunft": "DPMA-Gebuehr nach Wissensstand, vor Anmeldung pruefen"
+    },
+    {
+      "id": "kp_rechtsberatung",
+      "posten": "Anwaltliche Erstberatung Name, Impressum, Datenschutz, Steam-Vertrag",
+      "eur": 500,
+      "art": "empfohlen",
+      "kostenpflichtig": true,
+      "herkunft": "Schaetzung, Spanne 250 bis 1.500 EUR"
+    },
+    {
+      "id": "kp_steuerberatung",
+      "posten": "Steuerberatung erstes Jahr (Umsatzsteuer-Ort, Steuerformular, Gewinnermittlung)",
+      "eur": 600,
+      "art": "empfohlen",
+      "kostenpflichtig": true,
+      "herkunft": "Schaetzung, Spanne 300 bis 1.500 EUR"
+    },
+    {
+      "id": "kp_lektorat_en",
+      "posten": "Englisch-Lektorat durch Muttersprachler",
+      "eur": 800,
+      "art": "empfohlen",
+      "kostenpflichtig": true,
+      "herkunft": "Schaetzung; volle Uebersetzung laut R4 4.2 etwa 1.400 bis 2.800 USD je Sprache bei 20.000 Woertern"
+    },
+    {
+      "id": "kp_ton_lizenzen",
+      "posten": "Ton- und Musiklizenzen, falls CC0 nicht reicht",
+      "eur": 150,
+      "art": "optional",
+      "kostenpflichtig": true,
+      "herkunft": "Schaetzung; Details in daten/assets.json (Kapitel 05)"
+    },
+    {
+      "id": "kp_domain",
+      "posten": "Domain fuer Pressekit, ein Jahr",
+      "eur": 15,
+      "art": "optional",
+      "kostenpflichtig": true,
+      "herkunft": "Schaetzung"
+    },
+    {
+      "id": "kp_steam_deck",
+      "posten": "Steam Deck zum Testen (alternativ Tester mit eigenem Geraet)",
+      "eur": 450,
+      "art": "optional",
+      "kostenpflichtig": true,
+      "herkunft": "Schaetzung, Preis nicht in dieser Sitzung geprueft"
+    },
+    {
+      "id": "kp_weitere_sprachen",
+      "posten": "Zwei weitere Sprachen nach Release",
+      "eur": 4000,
+      "art": "optional",
+      "kostenpflichtig": true,
+      "herkunft": "R4 4.2: 1.400 bis 2.800 USD je Sprache, gerundet 2.000 EUR je Sprache"
+    },
+    {
+      "id": "kp_werkzeuge",
+      "posten": "Godot, GodotSteam, Blender, Krita, OBS, Python",
+      "eur": 0,
+      "art": "pflicht",
+      "kostenpflichtig": false,
+      "herkunft": "freie Lizenzen (MIT, GPL)"
+    },
+    {
+      "id": "kp_ki_abo",
+      "posten": "KI-Abo des Inhabers",
+      "eur": 0,
+      "art": "vorhanden",
+      "kostenpflichtig": true,
+      "herkunft": "bereits vorhanden und nicht eingerechnet; wird es eigens fuer das Projekt gebucht, kommt der Monatstarif mal Projektmonate dazu"
+    },
+    {
+      "id": "kp_werbung",
+      "posten": "Bezahlte Werbung",
+      "eur": 0,
+      "art": "nicht_geplant",
+      "kostenpflichtig": true,
+      "herkunft": "bewusst kein Budget; jede Ausgabe hier braucht Zustimmung des Inhabers"
+    }
+  ],
+  "einnahmen_annahmen": {
+    "listenpreis_eur": 19.99,
+    "mwst": 0.19,
+    "realisierungsfaktor": 0.7,
+    "rueckerstattung": 0.08,
+    "steam_anteil": 0.3,
+    "faktor_jahr1": 3.0,
+    "gewst_freibetrag": 24500,
+    "gewst_messzahl": 0.035,
+    "gewst_hebesatz": 4.0,
+    "anrechnungsfaktor": 4.0,
+    "_herkunft": {
+      "listenpreis_eur": "F15 Standard 19,99 EUR",
+      "mwst": "deutscher Satz als Naeherung; Valve fuehrt die Umsatzsteuer in der EU ab (Steam-Tax-FAQ, zweite Hand, gesucht 2026-11-28)",
+      "realisierungsfaktor": "Schaetzung: Regionalpreise, Launch-Rabatt, ein Saisonrabatt im ersten Jahr",
+      "rueckerstattung": "Schaetzung",
+      "steam_anteil": "30 Prozent bis 10 Mio. USD (Valve, Dezember 2018; nicht auf 2026 geprueft)",
+      "konversion_woche1": "GameDiscoverCo: Median 0,15 fuer Spiele ueber 25.000 Wunschlisten, 0,10 fuer Spiele ueber 10 USD (09/2024 bis 09/2025)",
+      "faktor_jahr1": "Schaetzung: erstes Jahr gleich dreimal erste Woche",
+      "gewst": "Paragraf 11 GewStG Freibetrag 24.500 EUR fuer natuerliche Personen, Messzahl 3,5 Prozent; Hebesatz 400 Prozent als Schaetzung",
+      "anrechnungsfaktor": "Paragraf 35 EStG, Faktor 4,0 des Messbetrags",
+      "est_satz": "Schaetzung eines Durchschnittssatzes; tatsaechlich progressiv und abhaengig vom uebrigen Einkommen; ohne Soli, Kirchensteuer, Sozialversicherung"
+    }
+  },
+  "einnahmen_szenarien": [
+    {
+      "id": "ez_vorsichtig",
+      "name": "vorsichtig",
+      "wunschlisten": 7000,
+      "konversion_woche1": 0.07,
+      "est_satz": 0.2,
+      "kostenposten": [
+        "kp_steam_direct",
+        "kp_gewerbe",
+        "kp_marke_dpma",
+        "kp_rechtsberatung",
+        "kp_steuerberatung",
+        "kp_lektorat_en",
+        "kp_ton_lizenzen",
+        "kp_domain",
+        "kp_werkzeuge",
+        "kp_ki_abo"
+      ],
+      "ergebnis": {
+        "netto_je_einheit_eur": 7.57,
+        "einheiten_jahr1": 1470,
+        "auszahlung_eur": 11131.84,
+        "kosten_eur": 2477,
+        "gewinn_vor_steuern_eur": 8654.84,
+        "gewerbesteuer_eur": 0.0,
+        "steuern_gesamt_eur": 1730.97,
+        "nach_steuern_eur": 6923.87,
+        "stundenlohn_eur": 2.33
+      }
+    },
+    {
+      "id": "ez_mittel",
+      "name": "mittel",
+      "wunschlisten": 25000,
+      "konversion_woche1": 0.1,
+      "est_satz": 0.3,
+      "kostenposten": [
+        "kp_steam_direct",
+        "kp_gewerbe",
+        "kp_marke_dpma",
+        "kp_rechtsberatung",
+        "kp_steuerberatung",
+        "kp_lektorat_en",
+        "kp_ton_lizenzen",
+        "kp_domain",
+        "kp_werkzeuge",
+        "kp_ki_abo",
+        "kp_steam_deck"
+      ],
+      "ergebnis": {
+        "netto_je_einheit_eur": 7.57,
+        "einheiten_jahr1": 7500,
+        "auszahlung_eur": 56795.12,
+        "kosten_eur": 2927,
+        "gewinn_vor_steuern_eur": 53868.12,
+        "gewerbesteuer_eur": 4102.0,
+        "steuern_gesamt_eur": 16160.44,
+        "nach_steuern_eur": 37707.68,
+        "stundenlohn_eur": 12.67
+      }
+    },
+    {
+      "id": "ez_gut",
+      "name": "gut",
+      "wunschlisten": 50000,
+      "konversion_woche1": 0.15,
+      "est_satz": 0.4,
+      "kostenposten": [
+        "kp_steam_direct",
+        "kp_gewerbe",
+        "kp_marke_dpma",
+        "kp_rechtsberatung",
+        "kp_steuerberatung",
+        "kp_lektorat_en",
+        "kp_ton_lizenzen",
+        "kp_domain",
+        "kp_werkzeuge",
+        "kp_ki_abo",
+        "kp_steam_deck",
+        "kp_weitere_sprachen"
+      ],
+      "ergebnis": {
+        "netto_je_einheit_eur": 7.57,
+        "einheiten_jahr1": 22500,
+        "auszahlung_eur": 170385.35,
+        "kosten_eur": 6927,
+        "gewinn_vor_steuern_eur": 163458.35,
+        "gewerbesteuer_eur": 19446.0,
+        "steuern_gesamt_eur": 65383.34,
+        "nach_steuern_eur": 98075.01,
+        "stundenlohn_eur": 32.97
+      }
+    }
+  ],
+  "risiken": [
+    {
+      "id": "ri_markt_voll",
+      "text": "Genre voller Klone, Spiel geht unter",
+      "wahrscheinlichkeit": "hoch",
+      "wirkung": "kaum Verkaeufe",
+      "gegenmassnahme": "Alleinstellung V8/V9 im Trailer in den ersten 10 Sekunden; Wunschlisten-Test als Stoppstelle"
+    },
+    {
+      "id": "ri_zeit",
+      "text": "Aufwand ist doppelt so hoch wie geschaetzt",
+      "wahrscheinlichkeit": "hoch",
+      "wirkung": "Release ein Jahr spaeter, Motivation sinkt",
+      "gegenmassnahme": "Puffer 25 Prozent, Umfang nach Haltekurve kuerzen, nichts Neues nach M4 ausser Fehlerbehebung"
+    },
+    {
+      "id": "ri_ki_qualitaet",
+      "text": "KI-erzeugter Code oder Text hat versteckte Fehler",
+      "wahrscheinlichkeit": "mittel",
+      "wirkung": "Fehler erst bei Spielern",
+      "gegenmassnahme": "Tests mit jeder Aenderung, Golden-Vektoren, menschliches Gegenlesen aller Spielertexte"
+    },
+    {
+      "id": "ri_einzelperson",
+      "text": "Ausfall oder Erschoepfung der einzigen Person",
+      "wahrscheinlichkeit": "mittel",
+      "wirkung": "Stillstand",
+      "gegenmassnahme": "kleine Schritte mit FERTIG-Zeile, Kapitel als Karte, feste Wochenstunden statt Sprints"
+    },
+    {
+      "id": "ri_recht_name",
+      "text": "Name oder Marke kollidiert mit fremdem Recht",
+      "wahrscheinlichkeit": "niedrig",
+      "wirkung": "Umbenennung nach Wunschlisten-Start",
+      "gegenmassnahme": "Pruefung vor der Store-Seite, Wortmarke anmelden"
+    },
+    {
+      "id": "ri_steam_regeln",
+      "text": "Steam aendert Gebuehr, Anteil oder KI-Regeln",
+      "wahrscheinlichkeit": "niedrig",
+      "wirkung": "Kosten oder Kennzeichnung aendern sich",
+      "gegenmassnahme": "Bedingungen vor M4 und vor M6 erneut pruefen"
+    },
+    {
+      "id": "ri_steuer",
+      "text": "Umsatzsteuer-Ort oder Steuerformular falsch eingeschaetzt",
+      "wahrscheinlichkeit": "mittel",
+      "wirkung": "Nachzahlung",
+      "gegenmassnahme": "Steuerberatung vor der ersten Auszahlung"
+    }
+  ]
+}
