@@ -1,11 +1,11 @@
 # Autohaus - Grafik-Grundgeruest (Graubox)
 
-Godot 4.5, alle Masse in Metern (1 Einheit = 1 Meter). Platzhalter-Optik, keine Kunst-Assets:
+Godot 4.7, alle Masse in Metern (1 Einheit = 1 Meter). Platzhalter-Optik, keine Kunst-Assets:
 Hof und Fahrzeuge entstehen **zur Laufzeit aus JSON**, damit man an den Zahlen dreht und das
 Ergebnis sofort sieht. Das ist der Zweck dieser Stufe - nicht Schoenheit, sondern Pruefbarkeit.
 
 ## Oeffnen
-Projektordner `Autohaus/godot` in Godot 4.5 oeffnen (Projekt importieren). Beim ersten Start
+Projektordner `Autohaus/godot` in Godot 4.7 oeffnen (Projekt importieren). Beim ersten Start
 importiert Godot das Symbol, danach startet `szenen/hof.tscn`.
 
 ## Bedienoberflaeche

@@ -7,16 +7,50 @@ var hof: Dictionary = {}
 var fahrzeuge: Dictionary = {}
 var fehler: Array[String] = []
 
+## Regelkern-Daten (M1): erzeugte Kopie von Autohaus/daten/, Dateiname -> Inhalt.
+## Nur ueber das Manifest geladen und je Datei per SHA-256 geprueft (Kapitel 04, G8/G12).
+var kern: Dictionary = {}
+var kern_manifest: Dictionary = {}
+
 const PFAD_HOF := "res://daten/hof.json"
 const PFAD_FAHRZEUGE := "res://daten/fahrzeuge_graubox.json"
+const ORDNER_KERN := "res://daten/kern/"
 
 
 func _ready() -> void:
 	hof = _lade(PFAD_HOF)
 	fahrzeuge = _lade(PFAD_FAHRZEUGE)
 	_pruefe()
+	_lade_kern()
 	for f in fehler:
 		push_error("Daten: " + f)
+
+
+## Laedt die Kern-Kopie. Jede Datei muss im Manifest stehen und dessen Pruefsumme haben;
+## sonst wird sie nicht benutzt. Erzeugt wird die Kopie mit tools/baue_godot_daten.py.
+func _lade_kern() -> void:
+	kern_manifest = _lade(ORDNER_KERN + "manifest.json")
+	if kern_manifest.is_empty():
+		return
+	var dateien: Dictionary = kern_manifest.get("dateien", {})
+	for name in dateien:
+		var pfad: String = ORDNER_KERN + name
+		if not FileAccess.file_exists(pfad):
+			fehler.append("Kern-Datei fehlt: " + pfad)
+			continue
+		var soll: String = dateien[name].get("sha256", "")
+		var ist := FileAccess.get_sha256(pfad)
+		if ist != soll:
+			fehler.append("Kern-Datei %s hat die falsche Pruefsumme (veraltet oder von Hand geaendert). Neu erzeugen: python3 tools/baue_godot_daten.py" % name)
+			continue
+		var inhalt := _lade(pfad)
+		if not inhalt.is_empty():
+			kern[name.get_basename()] = inhalt
+
+
+## Kurzform fuer die Kern-Daten, z. B. Daten.k("preismodell").
+func k(name: String) -> Dictionary:
+	return kern.get(name, {})
 
 
 func _lade(pfad: String) -> Dictionary:
