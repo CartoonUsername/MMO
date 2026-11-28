@@ -198,7 +198,7 @@
    }
   },
   {
-   "id": "schnellverkauf_genutzt",
+   "id": "angebot_ohne_verhandlung_angenommen",
    "bereich": "verhandlung",
    "beschreibung": "Der Spieler nimmt das Kundenangebot mit einer Eingabe an, statt zu verhandeln; das Spiel hat vorher angezeigt, was das kostet.",
    "parameter": {
@@ -563,13 +563,13 @@
    ]
   },
   {
-   "id": "schnellverkaeufe",
+   "id": "angebote_ohne_verhandlung",
    "beschreibung": "Mit einer Eingabe angenommene Kundenangebote.",
    "bereich": "verhandlung",
    "einheit": "stueck",
    "art": "zaehler",
    "aus_ereignissen": [
-    "schnellverkauf_genutzt"
+    "angebot_ohne_verhandlung_angenommen"
    ]
   },
   {
@@ -579,7 +579,7 @@
    "einheit": "eur",
    "art": "summe",
    "aus_ereignissen": [
-    "schnellverkauf_genutzt"
+    "angebot_ohne_verhandlung_angenommen"
    ],
    "bezug": "verzicht_eur"
   },
