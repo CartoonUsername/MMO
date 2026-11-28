@@ -72,18 +72,20 @@ den passenden Prüfschritt nicht einmal als Hinweis auftauchen.
 
 | Quelle | Preisfaktor | Risiko | verdeckt | Auswahl/Marktwoche | Zeit | Freischaltung |
 |---|---|---|---|---|---|---|
-| Privatinserat | 0,65–0,85 | 1,00 | 35 % | 6–30 | 60–150 min | von Anfang an |
+| Privatinserat | 0,68–0,88 | 1,00 | 35 % | 6–30 | 60–150 min | von Anfang an |
 | Zeitungsanzeige | 0,55–0,90 | 1,15 | 55 % | 1–5 | 70–170 min | von Anfang an |
-| Händlerauktion | 0,66–0,86 | 1,10 | 45 % | 4–46 | 180–300 min | Rang *Kleinhändler* |
+| Händlerauktion | 0,68–0,88 | 1,10 | 45 % | 4–46 | 180–300 min | Rang *Kleinhändler* |
 | Onlineauktion | 0,62–0,88 | 1,25 | 70 % | 10–60 | 20–40 min | Rang *Kleinhändler* |
-| Insolvenzposten | 0,54–0,74 | 1,30 | 60 % | 0–3 | 120–240 min | Ruf in der Branche |
-| Behördenverkauf | 0,58–0,78 | 0,90 | 30 % | 0–4 | 90–180 min | von Anfang an |
-| Leasingrücklauf | 0,70–0,90 | 0,75 | 20 % | 0–12 | 60–120 min | Rang *Fachhändler* |
-| Händlerkollege | 0,78–0,98 | 0,85 | 25 % | 0–6 | 30–60 min | Ruf in der Branche ab 3 |
-| Import | 0,68–0,88 | 1,35 | 65 % | 2–20 | 120–300 min | Zertifikat *Importhandel* |
-| Inzahlungnahme | 0,58–0,78 | 1,00 | 30 % | 0–5 | 20–45 min | aus Verkaufsgesprächen (K2) |
-| Nachlass | 0,60–0,80 | 1,20 | 40 % | 0–2 | 90–200 min | Ruf in der Nachbarschaft |
+| Insolvenzposten | 0,58–0,78 | 1,30 | 60 % | 0–3 | 120–240 min | Ruf in der Branche |
+| Behördenverkauf | 0,61–0,81 | 0,90 | 30 % | 0–4 | 90–180 min | von Anfang an |
+| Leasingrücklauf | 0,72–0,92 | 0,75 | 20 % | 0–12 | 60–120 min | Rang *Fachhändler* |
+| Händlerkollege | 0,79–0,99 | 0,85 | 25 % | 0–6 | 30–60 min | Ruf in der Branche ab 3 |
+| Import | 0,70–0,90 | 1,35 | 65 % | 2–20 | 120–300 min | Zertifikat *Importhandel* |
+| Inzahlungnahme | 0,61–0,81 | 1,00 | 30 % | 0–5 | 20–45 min | aus Verkaufsgesprächen (K2) |
+| Nachlass | 0,63–0,83 | 1,20 | 40 % | 0–2 | 90–200 min | Ruf in der Nachbarschaft |
 | Tipp aus dem Bekanntenkreis | 0,62–0,82 | 0,80 | 15 % | 0–2 | 40–90 min | Beziehungsstufe 2 (K5) |
+
+> **V8-Kalibrierung 2026-11-28:** Die Preisfaktoren der Quellen mit K1-Bezug sind nachgezogen. K1 hat alle Angebotsabschläge mit 0,9 multipliziert, weil der Händler nach V8 im Schnitt 10 bis 18 Prozent Spanne erzielt und nicht 30 Prozent. Die Mitte jedes Bands ist 1 minus K1-Abschlag, die Breite unverändert. Zeitungsanzeige, Onlineauktion und Bekanntenkreis haben keinen K1-Wert und bleiben, wie sie sind.
 
 ### 2.1 Privatinserat
 
@@ -112,7 +114,7 @@ den passenden Prüfschritt nicht einmal als Hinweis auftauchen.
 ### 2.5 Insolvenzposten (Konkursverwertung)
 
 **Ablauf:** Hinweis über den Ruf in der Branche → Kontakt zum Insolvenzverwalter (Figur aus der Weltbibel) → ein Besichtigungstermin → Angebot auf den **Posten**, nicht auf das Einzelfahrzeug. **Zeit:** 120 bis 240 Minuten. **Freischaltung:** Ruf in der Branche.
-**Preisniveau:** niedrigster Faktor aller Quellen (0,54 bis 0,74; K1-Abschlag 0,36).
+**Preisniveau:** niedrigster Faktor aller Quellen (0,58 bis 0,78; K1-Abschlag 0,324 nach der V8-Kalibrierung vom 2026-11-28, vorher 0,36).
 **Risiko und Fallen:** Faktor 1,30, Verkauf wie besehen, keine Gewährleistung, Historie oft unvollständig. Man kauft auch die zwei Autos mit, die niemand will – Kapitalbindung für Fahrzeuge, die man nie wollte. Und „Fahrzeuge aus Insolvenzmasse" ist eine belegte **Betrugsmasche**, teils mit vorgetäuschten Anwaltskanzleien (R2 §17, Quelle 104): Der echte Posten hat einen namentlich bekannten Verwalter und einen Besichtigungstermin, das Scheinangebot hat beides nicht.
 
 ### 2.6 Behördenverkauf

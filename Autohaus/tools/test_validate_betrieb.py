@@ -721,12 +721,21 @@ class TestKaputteDaten(unittest.TestCase):
 
     def test_traegt_sich_falsch_behauptet(self):
         b = self.kopie()
-        b["deckungsrechnung"]["je_ausbaustand"][0]["traegt_sich_bei_k1_oberem_rand"] = True
+        # Gegenteil des echten Werts eintragen: seit der V8-Kalibrierung (2026-11-28) tragen sich
+        # alle Staende, ein fest eingetragenes True waere also gar keine falsche Behauptung mehr.
+        zeile = b["deckungsrechnung"]["je_ausbaustand"][0]
+        zeile["traegt_sich_bei_k1_oberem_rand"] = not zeile["traegt_sich_bei_k1_oberem_rand"]
         f = fehler(V.pruefe_deckungsrechnung(b, M, K1))
         self.assertTrue(any("traegt_sich_bei_k1_oberem_rand" in x.text for x in f), texte(f))
 
     def test_nicht_tragender_stand_gibt_warnung(self):
-        befunde = V.pruefe_deckungsrechnung(B, M, K1)
+        # Den nicht tragenden Stand selbst herstellen, statt auf die echten Daten zu bauen: bis
+        # zur V8-Kalibrierung trugen sich Hinterhof und Fachhaendler nicht, seitdem alle.
+        b = self.kopie()
+        zeile = b["deckungsrechnung"]["je_ausbaustand"][0]
+        zeile["noetige_verkaeufe_je_marktmonat_mit_werkstatt"]["k1_oberer_rand"] = 999.0
+        zeile["traegt_sich_bei_k1_oberem_rand"] = False
+        befunde = V.pruefe_deckungsrechnung(b, M, K1)
         warnungen = [x for x in befunde if x.stufe == V.WARNUNG]
         self.assertTrue(any("traegt sich nicht" in x.text for x in warnungen),
                         "Die Deckungsrechnung muss melden, welcher Ausbaustand sich nicht traegt.")

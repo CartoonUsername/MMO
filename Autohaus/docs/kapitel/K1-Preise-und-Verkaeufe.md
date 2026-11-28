@@ -1531,3 +1531,52 @@ K9 wurde gegen `preismodell.json` abgeglichen, bevor dieses Dokument vorlag. Bes
 ### 21.5 Was in diesem Durchgang geändert wurde
 
 Gegenüber dem Stand vom 2026-11-27 (vor dem Abbruch der Sitzung) sind hinzugekommen: dieses Dokument; die Regel **Winterlager** (`preismodell.json` → `winterlager`, `zeit.in_spielzeit`, Funktionen `winterlager` und `saisonlager_rechnung`, zwei Tests); drei neue Einträge in `offene_kalibrierung` (Marge gegen Fixkosten, Liquidität Stufe 1, Aufdeckungsquote) und die Überarbeitung des Eintrags „Saisonamplituden“; in `k1_preismodell.json` zwei Ereignisse und eine Schnittstelle. Alle übrigen Zahlen sind unverändert; `fortschritt_referenz` und `belohnungsdeckel` wurden neu nachgerechnet und stimmen mit der Datei überein.
+
+---
+
+## 22. V8-Kalibrierung (2026-11-28)
+
+**Anlass.** Inhaber-Vorgabe V8 (`docs/INHABER-VORGABEN.md`): Rohertrag je Fahrzeug 10 bis 18 Prozent vom Verkaufspreis, Umsatzrendite des Betriebs 1,0 bis 1,4 Prozent nach allen Kosten. Vor der Kalibrierung lag der Lehrbuch-Händler (Fachhändler, 4 Seeds) bei **29,6 Prozent Spanne** und **3,2 Prozent Umsatzrendite**, der Deckungsbeitrag je Fahrzeug bei 1.365 € statt rund 320 € in der V8-Musterrechnung.
+
+### 22.1 Was falsch war und was geändert ist
+
+| Nr. | Befund | Art | Änderung |
+|---|---|---|---|
+| 1 | Der Bot konnte sich die günstigsten Angebote aussuchen und realisierte rund 30 Prozent Abschlag; echte Händler erzielen 10 bis 20 Prozent (R1 3.1). | zu großzügig | Angebotsabschläge × 0,9 (`einkauf.abschlag_erwartet`), Konkurrenz-Abgriff 0,04 → 0,06 (`wettbewerb`) |
+| 2 | Der geplante Zielrohertrag (300 € + 5,5 Prozent ≈ 1.290 €) lag weit über dem V8-Deckungsbeitrag. | zu großzügig | 200 € + 1,5 Prozent (≈ 470 € bei 18.000 €), abgeleitet aus V8: Deckungsbeitrag = Fixkostenanteil + 1 Prozent Gewinn |
+| 3 | Der Werkstattbeitrag zog den Mechanikerlohn ab, der schon in den Fixkosten steht. | Rechenfehler | 250 → 350 € je besetzter Bühne und Markttag; abgezogen werden Teile und rund 40 € Werkstatt-Gemeinkosten |
+| 4 | Die Umsatzrendite bezog sich nur auf den Fahrzeugumsatz, obwohl das Ergebnis die Werkstatt enthält. | Definitionsfehler | Nenner ist jetzt der Gesamtumsatz einschließlich Werkstatt (`gesamtumsatz_eur`), wie in der Branchenstatistik |
+| 5 | Ein eigener Aufbereiter kostete rund 3.500 € im Monat, sparte aber je Fahrzeug nichts. | Modelllücke | Mit eigenem Aufbereiter kostet die Aufbereitung je Fahrzeug nur das Material (35 Prozent), gleiches Prinzip wie der Satz der eigenen Werkstatt |
+| 6 | Die Prüfung erlaubte 2 bis 4 Prozent Rendite; Rückfälle wären nur Warnungen gewesen. | Prüflücke | Ziel 1,0 bis 1,4 Prozent; weit außerhalb ist ein **Fehler**; neue Prüfung der Spanne je Preisband (`v8_preisbaender`), das V8-Referenzband 15.000 bis 25.000 € ist hart |
+| 7 | Die Wachstumsprüfung meldete bei zwei Spieljahren das Anlaufjahr als „unbegrenztes Wachstum" (Faktor 11 statt 0,84 mit drei Jahren). | Messartefakt | Wachstum wird erst ab drei Jahren bewertet |
+
+Jede geänderte Zahl trägt ihre Begründung und den alten Wert in `preismodell.json` am Wert selbst. `fortschritt_referenz` und `belohnungsdeckel` sind mit `--schreibe-referenz` neu gerechnet.
+
+### 22.2 Ergebnis (echter Lauf, 4 Seeds, 3 Spieljahre, 57.669 Geschäfte)
+
+`preissim.py --pruefe`: **0 Fehler**, 3 Warnungen. `test_preissim`: 80 Tests OK.
+
+| Preisband | Verkäufe | Spanne (VK − EK − Reparatur) | Staffel | DB je Fahrzeug |
+|---|---|---|---|---|
+| 3.000 bis 8.000 € | 1.675 | 30,9 % | 22–35 % ✓ | 294 € |
+| 8.000 bis 15.000 € | 5.175 | 21,9 % | 14–22 % ✓ | 496 € |
+| **15.000 bis 25.000 € (V8-Referenz)** | 4.345 | **17,3 %** | **10–18 % ✓** | 935 € |
+| über 25.000 € | 85 | 20,6 % | 8–12 % ✗ (Warnung) | 2.408 € |
+
+| Strategie | Umsatzrendite | Pleiten (von 4) | vorher |
+|---|---|---|---|
+| lehrbuch | **0,92 %** (V8: 1,0–1,4, knapp darunter, Warnung) | 0 | 3,32 % |
+| reparatur_flip | 0,94 % | 0 | |
+| preisdruecker | 2,97 % (Meisterschaft, Branchenziel rund 3 %) | 0 | 4,40 % |
+| kredithebel | 0,14 % | 1 | 2,36 % |
+| auktions_arbitrage | −0,49 % | **2** | 0,61 % |
+| qualitaetsfokus | −50,4 % | **4** | −0,28 % |
+| billigkauf_flipper, inserat_spam | stark negativ | 4 | schon vorher Fallen |
+
+### 22.3 Offene Punkte
+
+* **V8-1 Spanne der teuren Fahrzeuge.** Über 25.000 € liegt die Spanne bei rund 21 statt 8 bis 12 Prozent (85 Verkäufe, Warnung). Die Kosten je Fahrzeug steigen dort mit dem Wert (Standkosten, Teile), der Zielrohertrag ist auf 6 Prozent gedeckelt; zu klären mit mehr Fahrzeugen dieser Klasse ab Vertragspartner.
+* **V8-2 Ausbaustufen neu auslegen.** Die Stufen (`fortschritt_referenz`, K10 Ausbaustände) sind auf die alten Margen ausgelegt. Mit V8-Margen verdient der **Kleinhändler mehr als der Fachhändler** (Tagesgewinn 826 € gegen 395 €), weil der Fachhändler höhere Fixkosten, aber dieselbe Werkstatt mit einem Mechaniker hat; beim Kleinhändler deckt die Werkstatt die Fixkosten schon allein. Vorschlag: zweite Bühne nur mit zweitem Mechaniker, Werkstatt-Gemeinkosten als eigener Posten je Bühne, Personal je Stufe neu ausrichten. Das ist eine Entscheidung über das Fortschrittsgefühl und gehört mit K10 zusammen.
+* **V8-3 Spielbare Strategien.** Qualitätsfokus und Auktions-Arbitrage tragen sich nicht mehr. Beide haben höhere Kosten je Fahrzeug (Gutachten 299 €, Premiumaufbereitung 820 €, Auktionskommission) und weniger Stückzahl; mit dünnen Margen reicht das nicht. Ohne Gegenmaßnahme bleibt im Spiel praktisch ein Weg (Lehrbuch und seine Abwandlungen). Vorschlag: strategieabhängiger Zielrohertrag (wer teurer prüft, plant mehr Marge ein) und ein Preisaufschlag für nachweislich geprüfte Fahrzeuge.
+* **V8-4 Werkstattbeitrag 350 €** ist eine Schätzung mit einem bewusst kleinen Abschlag für Gemeinkosten; mit 250 € gingen Fachhändler und Vertragspartner pleite, mit 390 € lag der Werkstattanteil über der belegten Obergrenze von 68 Prozent. Der richtige Wert hängt an V8-2.
+* **Folgen in anderen Kapiteln, schon nachgezogen:** K9 Preisfaktoren der Einkaufsquellen, K10 Deckungstabelle (jetzt tragen sich alle Stufen), K4 Questdeckel (alle 42 Knoten, keine Belohnung über dem Deckel), K2 Verhandlung (P10-Grenze 15 → 20 Prozent, begründet in `verhandlungssim.py`).

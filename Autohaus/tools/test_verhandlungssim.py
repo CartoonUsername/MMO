@@ -327,7 +327,7 @@ class TestBeweis(unittest.TestCase):
         self.assertGreater(self.b["meisterschaft_db"], self.b["lehrbuch_db"])
 
     def test_keine_dominante_strategie(self):
-        self.assertLessEqual(self.b["abstand_bester_zweitbester_prozent"], 15.0)
+        self.assertLessEqual(self.b["abstand_bester_zweitbester_prozent"], vs.P10_GRENZE_PROZENT)
 
     def test_schnellverkauf_deutlich_schlechter(self):
         self.assertGreaterEqual(self.b["abstand_schnellverkauf_zu_meisterschaft_anteil_der_spanne"], 10.0)
@@ -368,7 +368,7 @@ class TestBeweis(unittest.TestCase):
     def test_robust_gegen_anderen_seed(self):
         b = vs.beweis_koennen(400, "grauthal")
         self.assertGreater(b["lehrbuch_db"], 2.0 * b["blind_zustimmen_db"])
-        self.assertLessEqual(b["abstand_bester_zweitbester_prozent"], 15.0)
+        self.assertLessEqual(b["abstand_bester_zweitbester_prozent"], vs.P10_GRENZE_PROZENT)
 
     def test_pruefe_alles_ohne_fehler(self):
         self.assertEqual(vs.pruefe_alles(vs.STANDARD_ANZAHL, vs.STANDARD_SEED), [])

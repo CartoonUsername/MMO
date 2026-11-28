@@ -83,10 +83,13 @@ class Wirtschaft(Grundlage):
     def test_deckel_wie_k1(self):
         wi = vq.wirtschaft(self.kontext)
         h = wi["rang"]["hinterhof"]
-        self.assertEqual(h["deckel_klein"], 224)   # K1 Tabelle Abschnitt 17
-        self.assertEqual(h["deckel_gross"], 500)
-        self.assertEqual(h["deckel_akt"], 896)
-        self.assertEqual(wi["rang"]["fachhaendler"]["deckel_gross"], 3450)
+        # Werte aus K1 belohnungsdeckel nach der V8-Kalibrierung vom 2026-11-28 (vorher 224,
+        # 500, 896 und 3450). Sie folgen aus fortschritt_referenz; wer K1 neu kalibriert,
+        # rechnet sie mit preissim.py --schreibe-referenz neu und traegt sie hier nach.
+        self.assertEqual(h["deckel_klein"], 228)
+        self.assertEqual(h["deckel_gross"], 532)
+        self.assertEqual(h["deckel_akt"], 912)
+        self.assertEqual(wi["rang"]["fachhaendler"]["deckel_gross"], 950)
 
     def test_phasengewinn_ist_eigenkapitalzuwachs(self):
         wi = vq.wirtschaft(self.kontext)
@@ -105,7 +108,10 @@ class Wirtschaft(Grundlage):
     def test_belohnung_ueber_einer_woche(self):
         d = self.daten()
         q = self.quest(d, "nq_paula_flotte")
-        q["belohnung_eur"] = 7000
+        # Eine Woche plus 1.000 EUR, gerechnet statt fest: ein fester Betrag (frueher 7.000 EUR)
+        # rutscht bei jeder Kalibrierung von K1 mal ueber, mal unter eine Woche.
+        woche = vq.wirtschaft(self.kontext)["rang"][q["rang_min"]]["wochengewinn"]
+        q["belohnung_eur"] = woche + 1000
         self.assertTrue(_fehler(self.pruefe(d)[0], "eine Woche ehrlicher Arbeit"))
 
     def test_phasensumme_zu_hoch(self):

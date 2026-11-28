@@ -3110,8 +3110,8 @@
       "name_de": "Privatinserat",
       "name_en": "Private listing",
       "preisfaktor_bereich": [
-        0.65,
-        0.85
+        0.675,
+        0.875
       ],
       "maengelrisiko": 1.0,
       "verdeckter_anteil_prozent": 35,
@@ -3127,7 +3127,7 @@
       "gewaehrleistung": "keine (Privatverkauf, Ausschluss zulaessig)",
       "besichtigung": "ja, beim Verkaeufer; Weg und Wartezeit zaehlen",
       "typische_falle": "Der sture Verkaeufer mit dem Portalpreis; und der Haendler, der sich als Privatmann ausgibt.",
-      "quelle": "K1 preismodell.json einkauf.abschlag_erwartet.privatinserat 0,25 mit Streuung 0,10 (R1 Abschnitt 5.3, R2 Abschnitt 9: 15 bis 35 Prozent unter Haendlerverkauf)"
+      "quelle": "K1 preismodell.json einkauf.abschlag_erwartet.privatinserat 0,225 mit Streuung 0,10 (R1 Abschnitt 5.3, R2 Abschnitt 9: 15 bis 35 Prozent unter Haendlerverkauf)"
     },
     {
       "id": "zeitungsanzeige",
@@ -3158,8 +3158,8 @@
       "name_de": "Haendlerauktion",
       "name_en": "Dealer auction",
       "preisfaktor_bereich": [
-        0.66,
-        0.86
+        0.684,
+        0.884
       ],
       "maengelrisiko": 1.1,
       "verdeckter_anteil_prozent": 45,
@@ -3175,7 +3175,7 @@
       "gewaehrleistung": "keine (B2B)",
       "besichtigung": "Besichtigungstag vor der Auktion, keine Probefahrt",
       "typische_falle": "Kommission 250 EUR plus 1 Prozent und Transport kommen obendrauf - der Zuschlag ist nicht der Einkaufspreis.",
-      "quelle": "K1 einkauf.abschlag_erwartet.haendlerauktion 0,24 und auktion_je_marktwoche_je_rang (4 bis 46); R2 Abschnitt 11 (Kommission ab 250 EUR, rund 300 EUR bei 10.000 EUR Zuschlag)"
+      "quelle": "K1 einkauf.abschlag_erwartet.haendlerauktion 0,216 und auktion_je_marktwoche_je_rang (4 bis 46); R2 Abschnitt 11 (Kommission ab 250 EUR, rund 300 EUR bei 10.000 EUR Zuschlag)"
     },
     {
       "id": "onlineauktion",
@@ -3206,8 +3206,8 @@
       "name_de": "Insolvenzposten",
       "name_en": "Insolvency lot",
       "preisfaktor_bereich": [
-        0.54,
-        0.74
+        0.576,
+        0.776
       ],
       "maengelrisiko": 1.3,
       "verdeckter_anteil_prozent": 60,
@@ -3223,15 +3223,15 @@
       "gewaehrleistung": "keine, Verkauf wie besehen",
       "besichtigung": "ja, aber nur an einem Termin und ohne Probefahrt",
       "typische_falle": "Posten statt Einzelfahrzeug: man kauft auch die zwei Autos mit, die niemand will. Und die Masche 'Insolvenzmasse' ist ein beliebter Betrugsrahmen.",
-      "quelle": "K1 einkauf.abschlag_erwartet.insolvenzposten 0,36; R2 Abschnitt 17 (angebliche Insolvenzmassen als aktuelle Masche, Quelle 104)"
+      "quelle": "K1 einkauf.abschlag_erwartet.insolvenzposten 0,324; R2 Abschnitt 17 (angebliche Insolvenzmassen als aktuelle Masche, Quelle 104)"
     },
     {
       "id": "behoerdenverkauf",
       "name_de": "Behoerdenverkauf",
       "name_en": "Public authority sale",
       "preisfaktor_bereich": [
-        0.58,
-        0.78
+        0.612,
+        0.812
       ],
       "maengelrisiko": 0.9,
       "verdeckter_anteil_prozent": 30,
@@ -3247,15 +3247,15 @@
       "gewaehrleistung": "keine; dafuer Wartungsunterlagen vollstaendig",
       "besichtigung": "ja, zu festen Zeiten; kein Verhandeln",
       "typische_falle": "Hohe Laufleistung, lueckenlose Historie - die Rechnung geht nur auf, wenn man Standzeit und Zielgruppe kennt.",
-      "quelle": "K1 einkauf.abschlag_erwartet.behoerdenverkauf 0,32; Kanon verkaeufertypen.behoerdenverkauf"
+      "quelle": "K1 einkauf.abschlag_erwartet.behoerdenverkauf 0,288; Kanon verkaeufertypen.behoerdenverkauf"
     },
     {
       "id": "leasingrueckgabe",
       "name_de": "Leasingruecklauf",
       "name_en": "Lease return",
       "preisfaktor_bereich": [
-        0.7,
-        0.9
+        0.72,
+        0.92
       ],
       "maengelrisiko": 0.75,
       "verdeckter_anteil_prozent": 20,
@@ -3271,15 +3271,15 @@
       "gewaehrleistung": "keine; Rueckgabeprotokoll liegt bei",
       "besichtigung": "Posten, Besichtigung am Standort",
       "typische_falle": "Junge Fahrzeuge binden viel Kapital. Drei Leasingruecklaeufer koennen die Liquiditaet reissen, bevor der erste verkauft ist.",
-      "quelle": "K1 einkauf.abschlag_erwartet.leasingrueckgabe 0,20; R2 Abschnitt 10 (Restwert vertraglich fixiert)"
+      "quelle": "K1 einkauf.abschlag_erwartet.leasingrueckgabe 0,18; R2 Abschnitt 10 (Restwert vertraglich fixiert)"
     },
     {
       "id": "haendlerkollege",
       "name_de": "Haendlerkollege",
       "name_en": "Trade purchase",
       "preisfaktor_bereich": [
-        0.78,
-        0.98
+        0.792,
+        0.992
       ],
       "maengelrisiko": 0.85,
       "verdeckter_anteil_prozent": 25,
@@ -3295,15 +3295,15 @@
       "gewaehrleistung": "Regelbesteuerung moeglich, Vorsteuerabzug",
       "besichtigung": "ja, kollegial und schnell",
       "typische_falle": "Der Kollege kennt den Marktwert genauso gut. Spanne klein, Risiko klein - gut fuer Liquiditaet, schlecht fuer Rendite.",
-      "quelle": "K1 einkauf.abschlag_erwartet.haendlerkollege 0,12 und steuern.regelbesteuerung_moeglich_bei"
+      "quelle": "K1 einkauf.abschlag_erwartet.haendlerkollege 0,108 und steuern.regelbesteuerung_moeglich_bei"
     },
     {
       "id": "import",
       "name_de": "Import",
       "name_en": "Import",
       "preisfaktor_bereich": [
-        0.68,
-        0.88
+        0.702,
+        0.902
       ],
       "maengelrisiko": 1.35,
       "verdeckter_anteil_prozent": 65,
@@ -3319,15 +3319,15 @@
       "gewaehrleistung": "keine; COC entscheidet ueber den Aufwand",
       "besichtigung": "selten vor Ort - meist nur Fotos und ein Vermittler",
       "typische_falle": "Keine HU-Staende, keine deutschen Belege: genau die beiden Gegenproben gegen Tachobetrug fehlen. Dazu Transport 100 bis 1.200 EUR und Pruefkosten 150 oder 350 EUR.",
-      "quelle": "K1 einkauf.abschlag_erwartet.import 0,22 und nebenkosten (import_pruefkosten_mit_coc_eur 150, ohne 350); R2 Abschnitt 12"
+      "quelle": "K1 einkauf.abschlag_erwartet.import 0,198 und nebenkosten (import_pruefkosten_mit_coc_eur 150, ohne 350); R2 Abschnitt 12"
     },
     {
       "id": "inzahlungnahme",
       "name_de": "Inzahlungnahme",
       "name_en": "Trade-in",
       "preisfaktor_bereich": [
-        0.58,
-        0.78
+        0.612,
+        0.812
       ],
       "maengelrisiko": 1.0,
       "verdeckter_anteil_prozent": 30,
@@ -3343,15 +3343,15 @@
       "gewaehrleistung": "keine; der Kunde haftet nicht",
       "besichtigung": "ja, auf dem eigenen Hof - der bequemste Pruefort des Spiels",
       "typische_falle": "Die Anrechnung ist Teil des Verkaufspreises: wer zu viel anrechnet, verschenkt die Marge am Neuverkauf. Unter 9.000 EUR Marktwert faellt der Faktor steil (K1 kleinbetrag_abschlag_max).",
-      "quelle": "K1 einkauf.abschlag_erwartet.inzahlungnahme 0,32 und kleinbetrag_grenze_eur 9000; R2 Abschnitt 9 (bei 3.000-EUR-Fahrzeugen oft nur die Haelfte)"
+      "quelle": "K1 einkauf.abschlag_erwartet.inzahlungnahme 0,288 und kleinbetrag_grenze_eur 9000; R2 Abschnitt 9 (bei 3.000-EUR-Fahrzeugen oft nur die Haelfte)"
     },
     {
       "id": "nachlass",
       "name_de": "Nachlass",
       "name_en": "Estate sale",
       "preisfaktor_bereich": [
-        0.6,
-        0.8
+        0.63,
+        0.83
       ],
       "maengelrisiko": 1.2,
       "verdeckter_anteil_prozent": 40,
@@ -3367,7 +3367,7 @@
       "gewaehrleistung": "keine",
       "besichtigung": "ja, meist in einer Garage; Papiere im Karton",
       "typische_falle": "Standschaden: wenig Kilometer, aber Reifen, Bremsen, Dichtungen und Tank sind hin. Und der Erbe weiss nicht, was er hat - das ist Gelegenheit und Verantwortung zugleich.",
-      "quelle": "K1 einkauf.abschlag_erwartet.nachlass 0,30; Kanon verkaeufertypen.unwissender_erbe; WebSearch 2026-11-27 (AutoBild zu Standschaeden: Reifen, Fahrwerk, Rost von innen)"
+      "quelle": "K1 einkauf.abschlag_erwartet.nachlass 0,27; Kanon verkaeufertypen.unwissender_erbe; WebSearch 2026-11-27 (AutoBild zu Standschaeden: Reifen, Fahrwerk, Rost von innen)"
     },
     {
       "id": "bekanntenkreis",

@@ -698,6 +698,8 @@ Lage 20, wieder eine Familie, aber über die Börse (Geduld 7 × 0,9 = 6), Fahrz
 
 *Preis / ZB* = erzielter Preis als Anteil der Zahlungsbereitschaft vor den Einwänden; *Ausschöpfung* = Anteil der Spanne zwischen Untergrenze und Zahlungsbereitschaft (über 100 % heißt: Belege, Zugaben und Stimmung haben die Zahlungsbereitschaft über den Ausgangswert gehoben; gemessen nur, wo die Spanne mindestens 300 € beträgt); Streuung = Standardabweichung in Prozentpunkten; *DB je Gespräch* = Deckungsbeitrag nach Kosten aufgedeckter Täuschungen, geteilt auf **alle** Gespräche, auch die gescheiterten – die Zahl, die zählt.
 
+> **Stand nach der V8-Kalibrierung von K1 (2026-11-28), echter Lauf mit Seed `autohaus`:** K1 rechnet jetzt mit dünnen Margen nach Inhaber-Vorgabe V8. Deckungsbeitrag je Gespräch: blind zustimmen −2 €, Lehrbuch 900 €, Meisterschaft 1.046 €; dahinter Kurzgespräch 826 €, nur Belege 820 €, Festpreis 717 €, nur Zugaben 709 €. Der Abstand Meisterschaft zu Lehrbuch ist von 4,7 auf 16,1 Prozent gewachsen, weil das bewusste Gehenlassen schlechter Geschäfte bei dünnen Margen mehr wert ist; die P10-Grenze steht deshalb bei 20 statt 15 Prozent (Vorschlag Claude, im Spieltest zu prüfen). Neue Lehre aus der Kalibrierung: Wer jedem Kunden einfach zustimmt, verdient praktisch nichts mehr. Die Zahlen in den Stichpunkten unten sind der Stand davor.
+
 **Was die Tabelle zeigt:**
 
 * **Gutes Spiel schlägt blindes Zustimmen deutlich:** Lehrbuch +989 € je Gespräch, Meisterschaft +1.059 € (+215 %). Das ist der Beweis, dass es ein Können ist.
