@@ -1210,8 +1210,8 @@
         "fachhaendler": 2200,
         "vertragspartner": 3600,
         "spezialist": 5200,
-        "haus_mit_namen": 7000,
-        "institution": 7700
+        "haus_mit_namen": 5900,
+        "institution": 6500
       },
       "versicherung": {
         "hinterhof": 150,
@@ -1219,8 +1219,8 @@
         "fachhaendler": 450,
         "vertragspartner": 640,
         "spezialist": 820,
-        "haus_mit_namen": 1050,
-        "institution": 1150
+        "haus_mit_namen": 900,
+        "institution": 1000
       },
       "software_und_telefon": {
         "hinterhof": 110,
@@ -1228,8 +1228,8 @@
         "fachhaendler": 320,
         "vertragspartner": 440,
         "spezialist": 560,
-        "haus_mit_namen": 700,
-        "institution": 770
+        "haus_mit_namen": 630,
+        "institution": 690
       },
       "werbung": {
         "hinterhof": 90,
@@ -1237,8 +1237,8 @@
         "fachhaendler": 600,
         "vertragspartner": 950,
         "spezialist": 1300,
-        "haus_mit_namen": 1800,
-        "institution": 1980
+        "haus_mit_namen": 1400,
+        "institution": 1550
       },
       "buchhaltung_extern": {
         "hinterhof": 160,
@@ -1246,10 +1246,10 @@
         "fachhaendler": 380,
         "vertragspartner": 480,
         "spezialist": 560,
-        "haus_mit_namen": 640,
-        "institution": 700
+        "haus_mit_namen": 620,
+        "institution": 660
       },
-      "_institution": "Stufen-Neuauslegung 2026-11-28, VORSCHLAG (Claude): Betriebskosten der Institution von 14.890 auf 12.300 EUR je Marktmonat (rund 10 Prozent ueber Haus mit Namen statt 33 Prozent); sie wuchsen staerker als die Stellplaetze (+10 Prozent), und die Institution verdiente weniger als die Stufe davor. Weiterhin Schaetzung."
+      "_institution": "Stufen-Neuauslegung 2026-11-28, VORSCHLAG (Claude): Die Betriebskosten von Haus mit Namen (11.190 -> 9.450 EUR) und Institution (14.890 -> 10.400 EUR) wachsen jetzt ungefaehr wie die Stellplaetze, rund 10 bis 12 Prozent je Stufe; vorher je rund 33 Prozent, und beide Stufen verdienten dadurch weniger als die Stufe davor. Weiterhin Schaetzung ohne Quelle (siehe _quelle). Vorher (Haus, Institution): {\"gebaeude_und_buero\": [7000, 7700], \"versicherung\": [1050, 1150], \"software_und_telefon\": [700, 770], \"werbung\": [1800, 1980], \"buchhaltung_extern\": [640, 700]}"
     },
     "inhaberentnahme_eur_je_marktmonat": {
       "_quelle": "Festlegung K1. Keine Quelle nennt die Privatentnahme eines selbststaendigen Haendlers; R2 Abschnitt 15 belegt nur Angestelltengehaelter (Verkaeufer rund 48.700 EUR, Kfz-Meister rund 42.700 EUR im Jahr). Ohne diesen Posten rechnet sich der Betrieb falsch: die Arbeit des Inhabers waere gratis, und der geerbte Hinterhof erzielte 9,4 Prozent Umsatzrendite - mehr als das Dreifache der Branchen-Zielgroesse. Die Entnahme steigt mit der Stufe, weil der Inhaber groesser wohnt und mehr abgibt; das ist die Verbindung zu K5 (Wohnung, Privatleben).",
@@ -1460,9 +1460,9 @@
         ],
         "eigenkapital_start_eur": 18000,
         "eigenkapital_ziel_eur": 55000,
-        "tagesgewinn_eur": 217,
-        "wochengewinn_eur": 1520,
-        "verkaeufe_je_spielwoche": 5.8,
+        "tagesgewinn_eur": 182,
+        "wochengewinn_eur": 1273,
+        "verkaeufe_je_spielwoche": 6.5,
         "aufstieg_bei_eigenkapital_eur": 55000,
         "standorte": 1,
         "regionen": [
@@ -1483,9 +1483,9 @@
         ],
         "eigenkapital_start_eur": 55000,
         "eigenkapital_ziel_eur": 130000,
-        "tagesgewinn_eur": 826,
-        "wochengewinn_eur": 5784,
-        "verkaeufe_je_spielwoche": 11.4,
+        "tagesgewinn_eur": 656,
+        "wochengewinn_eur": 4593,
+        "verkaeufe_je_spielwoche": 12.8,
         "aufstieg_bei_eigenkapital_eur": 130000,
         "standorte": 1,
         "regionen": [
@@ -1508,9 +1508,9 @@
         ],
         "eigenkapital_start_eur": 130000,
         "eigenkapital_ziel_eur": 280000,
-        "tagesgewinn_eur": 395,
-        "wochengewinn_eur": 2768,
-        "verkaeufe_je_spielwoche": 20.2,
+        "tagesgewinn_eur": 986,
+        "wochengewinn_eur": 6905,
+        "verkaeufe_je_spielwoche": 22.8,
         "aufstieg_bei_eigenkapital_eur": 280000,
         "standorte": 1,
         "regionen": [
@@ -1534,9 +1534,9 @@
         ],
         "eigenkapital_start_eur": 280000,
         "eigenkapital_ziel_eur": 640000,
-        "tagesgewinn_eur": 731,
-        "wochengewinn_eur": 5116,
-        "verkaeufe_je_spielwoche": 29.7,
+        "tagesgewinn_eur": 1264,
+        "wochengewinn_eur": 8849,
+        "verkaeufe_je_spielwoche": 32.4,
         "aufstieg_bei_eigenkapital_eur": 640000,
         "standorte": 1,
         "regionen": [
@@ -1560,9 +1560,9 @@
         ],
         "eigenkapital_start_eur": 640000,
         "eigenkapital_ziel_eur": 1140000,
-        "tagesgewinn_eur": 881,
-        "wochengewinn_eur": 6168,
-        "verkaeufe_je_spielwoche": 62.7,
+        "tagesgewinn_eur": 2185,
+        "wochengewinn_eur": 15293,
+        "verkaeufe_je_spielwoche": 69.1,
         "aufstieg_bei_eigenkapital_eur": 1140000,
         "standorte": 2,
         "regionen": [
@@ -1588,9 +1588,9 @@
         ],
         "eigenkapital_start_eur": 1140000,
         "eigenkapital_ziel_eur": 1760000,
-        "tagesgewinn_eur": 2465,
-        "wochengewinn_eur": 17253,
-        "verkaeufe_je_spielwoche": 91.2,
+        "tagesgewinn_eur": 2149,
+        "wochengewinn_eur": 15041,
+        "verkaeufe_je_spielwoche": 90.5,
         "aufstieg_bei_eigenkapital_eur": 1760000,
         "standorte": 3,
         "regionen": [
@@ -1618,9 +1618,9 @@
         ],
         "eigenkapital_start_eur": 1760000,
         "eigenkapital_ziel_eur": null,
-        "tagesgewinn_eur": 3453,
-        "wochengewinn_eur": 24172,
-        "verkaeufe_je_spielwoche": 101.8,
+        "tagesgewinn_eur": 3156,
+        "wochengewinn_eur": 22091,
+        "verkaeufe_je_spielwoche": 112.2,
         "aufstieg_bei_eigenkapital_eur": null,
         "standorte": 3,
         "regionen": [
@@ -1651,13 +1651,13 @@
       "quartalsziel": 0.4
     },
     "quest_harte_obergrenze_eur_je_stufe": {
-      "hinterhof": 550,
-      "kleinhaendler": 2000,
-      "fachhaendler": 950,
-      "vertragspartner": 1800,
-      "spezialist": 2150,
-      "haus_mit_namen": 6050,
-      "institution": 8450
+      "hinterhof": 450,
+      "kleinhaendler": 1600,
+      "fachhaendler": 2400,
+      "vertragspartner": 3100,
+      "spezialist": 5350,
+      "haus_mit_namen": 5250,
+      "institution": 7750
     },
     "sachbelohnung_statt_geld_bevorzugt": true,
     "hinweis": "Die harten Obergrenzen je Stufe werden aus fortschritt_referenz.wochengewinn_eur mal quest_anteil_am_wochengewinn.nebenquest_gross berechnet und von tools/preissim.py eingetragen"
