@@ -1,7 +1,7 @@
 {
   "format": "autohaus_ui_texte_v1",
   "version": 1,
-  "stand": "2026-11-28",
+  "stand": "2026-11-29",
   "regelversion": "autohaus_regeln_v1",
   "kapitel": "03 Bedienkonzept (docs/kapitel/03-Bedienkonzept.md)",
   "status": "Vorschlag (Claude). Erste echte Sprachdatei der Oberflaeche, ersetzt daten/ui_texte_beispiel.json. Alle Texte und Zahlen sind Platzhalter.",
@@ -139,11 +139,21 @@
     }
   },
   "schluessel": {
+    "abschluss.bestand_anzahl.zeile": {
+      "de": "Fahrzeuge im Bestand",
+      "en": "Cars in stock",
+      "bildschirm": "abschluss"
+    },
     "abschluss.bestandsbewertung.knopf": {
       "de": "Bestandsbewertung öffnen",
       "en": "Open stock valuation",
       "bildschirm": "abschluss",
       "kommentar": "Die heutige Ansicht des Grundgeruests wandert hierher."
+    },
+    "abschluss.bestandswert.zeile": {
+      "de": "Verkaufswert des Bestands",
+      "en": "Sales value of the stock",
+      "bildschirm": "abschluss"
     },
     "abschluss.betriebsergebnis.beschriftung": {
       "de": "Betriebsergebnis nach allen Kosten",
@@ -161,6 +171,38 @@
       "bildschirm": "abschluss",
       "kommentar": "Zahl 2 von 5: die ehrliche Wahrheit (V8 Ebene 2)."
     },
+    "abschluss.einleitung.hinweis": {
+      "de": "So sieht der Betrieb aus, wenn man nicht nur auf die Spanne je Auto schaut.",
+      "en": "This is the business when you look beyond the margin per car.",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.fahrzeuge.zeile": {
+      "de": {
+        "one": "{anzahl} Fahrzeug",
+        "other": "{anzahl} Fahrzeuge"
+      },
+      "en": {
+        "one": "{anzahl} car",
+        "other": "{anzahl} cars"
+      },
+      "bildschirm": "abschluss",
+      "zaehlt": "anzahl"
+    },
+    "abschluss.fahrzeuge_dezimal.zeile": {
+      "de": "{wert} Fahrzeuge",
+      "en": "{wert} cars",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.fixkosten_anteilig.zeile": {
+      "de": "Fixkosten anteilig ({betrag} je Marktmonat)",
+      "en": "Fixed costs pro rata ({betrag} per market month)",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.gebunden.zeile": {
+      "de": "Gebundenes Kapital (Einkauf, Reparatur, Aufbereitung)",
+      "en": "Tied-up capital (purchase, repair, preparation)",
+      "bildschirm": "abschluss"
+    },
     "abschluss.guter_ausstieg.hinweis": {
       "de": "Guter Moment zum Aufhören. Der Spielstand ist gesichert.",
       "en": "Good moment to stop. Your game is saved.",
@@ -172,11 +214,21 @@
       "bildschirm": "abschluss",
       "kommentar": "Zahl 1 von 5: die Freude (V8 Ebene 1)."
     },
+    "abschluss.kosten_gesamt.zeile": {
+      "de": "Kosten gesamt je Tag",
+      "en": "Total costs per day",
+      "bildschirm": "abschluss"
+    },
     "abschluss.liquiditaet.beschriftung": {
       "de": "Kasse in sieben Tagen",
       "en": "Cash in seven days",
       "bildschirm": "abschluss",
       "kommentar": "Zahl 3 von 5: Liquiditaet und Vorschau (R2 §19)."
+    },
+    "abschluss.nach_kosten.zeile": {
+      "de": "Davon nach Steuer, Stand- und Garantiekosten",
+      "en": "Of which after tax, holding and warranty costs",
+      "bildschirm": "abschluss"
     },
     "abschluss.naechster_tag.knopf": {
       "de": "Nächster Tag",
@@ -195,6 +247,21 @@
       },
       "bildschirm": "abschluss"
     },
+    "abschluss.neuer_tag.meldung": {
+      "de": "Neuer Tag. Der Spielstand ist gesichert.",
+      "en": "A new day. The game has been saved.",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.noetige_verkaeufe.zeile": {
+      "de": "Nötige Verkäufe je Marktmonat, nur für die Fixkosten",
+      "en": "Sales needed per market month just for fixed costs",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.rohertrag_alle.zeile": {
+      "de": "Rohertrag aller Fahrzeuge",
+      "en": "Gross profit of all cars",
+      "bildschirm": "abschluss"
+    },
     "abschluss.rueckschlag.hinweis": {
       "de": "Kein guter Tag. Das nächste Ziel ist trotzdem nah: {ziel}.",
       "en": "Not a good day. The next goal is still close: {ziel}.",
@@ -207,15 +274,55 @@
       "bildschirm": "abschluss",
       "kommentar": "Zahl 5 von 5: die einzige ueber das Koennen (K3 §10.4)."
     },
+    "abschluss.schliessen.hinweis": {
+      "de": "T schließt dieses Fenster.",
+      "en": "T closes this window.",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.schnitt.zeile": {
+      "de": "Im Schnitt je Fahrzeug",
+      "en": "Average per car",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.spanne_lehre.hinweis": {
+      "de": "Je günstiger das Auto, desto höher muss die prozentuale Spanne sein.",
+      "en": "The cheaper the car, the higher the percentage margin must be.",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.standkosten_alle.zeile": {
+      "de": "Standkosten aller Fahrzeuge",
+      "en": "Holding costs of all cars",
+      "bildschirm": "abschluss"
+    },
     "abschluss.standzeit.beschriftung": {
       "de": "Markttage im Bestand",
       "en": "Market days in stock",
       "bildschirm": "abschluss",
       "kommentar": "Zahl 4 von 5."
     },
+    "abschluss.standzeit_lehre.hinweis": {
+      "de": "Deshalb entscheidet die Standzeit, nicht der Aufschlag: Bei einem Fahrzeug für {wert} kosten {markttage} Markttage (Tag {tag}) auf dem Hof rund {kosten} und damit die halbe Marge.",
+      "en": "That is why stock time decides, not the markup: for a car worth {wert}, {markttage} market days (day {tag}) on the yard cost about {kosten}, half the margin.",
+      "bildschirm": "abschluss"
+    },
     "abschluss.tag.beschriftung": {
       "de": "Tag {tag}",
       "en": "Day {tag}",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.tageskosten.titel": {
+      "de": "Was der Tag kostet",
+      "en": "What the day costs",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.ueber_risiko.zeile": {
+      "de": "Länger als {markttage} Markttage (Tag {tag}, Risikobestand)",
+      "en": "Longer than {markttage} market days (day {tag}, risk stock)",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.ueber_warnung.zeile": {
+      "de": "Länger als {markttage} Markttage (Tag {tag}) auf dem Hof",
+      "en": "On the yard longer than {markttage} market days (day {tag})",
       "bildschirm": "abschluss"
     },
     "abschluss.ursache_standkosten.zeile": {
@@ -256,6 +363,11 @@
       "en": "Tomorrow",
       "bildschirm": "abschluss",
       "kommentar": "Genau eine Vorschau (R10 Regel 3)."
+    },
+    "abschluss.wenn_alles_weggeht.titel": {
+      "de": "Wenn alles zum aktuellen Preis weggeht",
+      "en": "If everything sells at today's price",
+      "bildschirm": "abschluss"
     },
     "allgemein.abbrechen.knopf": {
       "de": "Abbrechen",
@@ -302,6 +414,11 @@
       "en": "Resume",
       "bildschirm": "alle"
     },
+    "allgemein.geht_nicht.meldung": {
+      "de": "Geht nicht: {grund}",
+      "en": "Not possible: {grund}",
+      "bildschirm": "alle"
+    },
     "allgemein.herkunft.hinweis": {
       "de": "Platzhalterwert. Herkunft: {quelle}.",
       "en": "Placeholder value. Source: {quelle}.",
@@ -320,11 +437,21 @@
       "bildschirm": "alle",
       "kommentar": "Nur fuer unverbindliche Schritte (Preis, Planung) innerhalb der laufenden Phase."
     },
+    "allgemein.schliessen.knopf": {
+      "de": "Schließen",
+      "en": "Close",
+      "bildschirm": "alle"
+    },
     "allgemein.speichern_beenden.knopf": {
       "de": "Speichern und beenden",
       "en": "Save and quit",
       "bildschirm": "alle",
       "kommentar": "Gleichwertig neben 'Weiter' an jedem Tagesende (R5 §9.3)."
+    },
+    "allgemein.speichern_fehler.meldung": {
+      "de": "Speichern fehlgeschlagen: {grund}",
+      "en": "Saving failed: {grund}",
+      "bildschirm": "alle"
     },
     "allgemein.suche.feld": {
       "de": "Suchen",
@@ -366,6 +493,16 @@
       "en": "Drop out",
       "bildschirm": "auktion"
     },
+    "auktion.betreten.meldung": {
+      "de": "In der Auktionshalle.",
+      "en": "In the auction hall.",
+      "bildschirm": "auktion"
+    },
+    "auktion.bieten.knopf": {
+      "de": "Bieten",
+      "en": "Bid",
+      "bildschirm": "auktion"
+    },
     "auktion.blindgebot.beschriftung": {
       "de": "Verdecktes Gebot",
       "en": "Sealed bid",
@@ -376,9 +513,19 @@
       "en": "Place bid",
       "bildschirm": "auktion"
     },
+    "auktion.gewonnen.meldung": {
+      "de": "Zuschlag!",
+      "en": "Sold to you!",
+      "bildschirm": "auktion"
+    },
     "auktion.hoechstgebot.beschriftung": {
       "de": "Höchstgebot",
       "en": "Highest bid",
+      "bildschirm": "auktion"
+    },
+    "auktion.im_bestand.zeile": {
+      "de": "Zuschlag. Steht jetzt in Ihrem Bestand.",
+      "en": "Sold to you. It is now in your stock.",
       "bildschirm": "auktion"
     },
     "auktion.kommission.zeile": {
@@ -386,6 +533,16 @@
       "en": "Commission {fest} plus {anteil} of the hammer price",
       "bildschirm": "auktion",
       "kommentar": "R2 §11: 250 Euro plus 1 Prozent (Platzhalter)."
+    },
+    "auktion.kopf.titel": {
+      "de": "Händlerauktion Lindhafen  ·  Woche {woche}",
+      "en": "Lindhafen dealer auction  ·  week {woche}",
+      "bildschirm": "auktion"
+    },
+    "auktion.limit.feld": {
+      "de": "Ihr Limit in Euro",
+      "en": "Your limit in euros",
+      "bildschirm": "auktion"
     },
     "auktion.limit_erreicht.hinweis": {
       "de": "Dein Limit von {betrag} ist erreicht. {bieter} bietet weiter.",
@@ -397,6 +554,16 @@
       "en": "How far will you bid? Suggested: {vorschlag}.",
       "bildschirm": "auktion",
       "kommentar": "Pflicht vor dem ersten Gebot, vorbelegt (K9 §10.3). Ueberschreiten erlaubt, wird gezaehlt."
+    },
+    "auktion.lindhafen.knopf": {
+      "de": "Auktion Lindhafen",
+      "en": "Lindhafen auction",
+      "bildschirm": "hof"
+    },
+    "auktion.los.zeile": {
+      "de": "Los {nummer}: {fahrzeug}",
+      "en": "Lot {nummer}: {fahrzeug}",
+      "bildschirm": "auktion"
     },
     "auktion.lose_offen.zeile": {
       "zaehlt": "anzahl",
@@ -415,9 +582,39 @@
       "en": "My limit",
       "bildschirm": "auktion"
     },
+    "auktion.nichts_uebrig.hinweis": {
+      "de": "Nach Ihrer Rechnung bleibt hier nichts übrig.",
+      "en": "By your calculation nothing is left over here.",
+      "bildschirm": "auktion"
+    },
+    "auktion.regeln.hinweis": {
+      "de": "Sie sehen das Fahrzeug, nicht die Gebote der anderen. Zum Zuschlag kommen Kommission und Transport ({transport}). Kasse: {kasse}",
+      "en": "You see the car, not the other bids. Commission and transport ({transport}) come on top of the hammer price. Cash: {kasse}",
+      "bildschirm": "auktion"
+    },
+    "auktion.ueberboten.meldung": {
+      "de": "Überboten.",
+      "en": "Outbid.",
+      "bildschirm": "auktion"
+    },
+    "auktion.ueberboten.zeile": {
+      "de": "Überboten: Zuschlag bei {betrag}.",
+      "en": "Outbid: sold at {betrag}.",
+      "bildschirm": "auktion"
+    },
+    "auktion.ueberboten_nordkranz.zeile": {
+      "de": "Überboten von Nordkranz: Zuschlag bei {betrag}.",
+      "en": "Outbid by Nordkranz: sold at {betrag}.",
+      "bildschirm": "auktion"
+    },
     "auktion.uebersicht.titel": {
       "de": "Händlerauktion",
       "en": "Dealer auction",
+      "bildschirm": "auktion"
+    },
+    "auktion.verlassen.knopf": {
+      "de": "Halle verlassen",
+      "en": "Leave the hall",
       "bildschirm": "auktion"
     },
     "auktion.verloren.meldung": {
@@ -516,6 +713,11 @@
       "en": "Leave politely",
       "bildschirm": "besichtigung"
     },
+    "besichtigung.geprueft.meldung": {
+      "de": "Geprüft.",
+      "en": "Checked.",
+      "bildschirm": "hof"
+    },
     "besichtigung.hinweise_gefunden.zeile": {
       "zaehlt": "anzahl",
       "de": {
@@ -556,6 +758,11 @@
       "en": "What do you think the vehicle is worth?",
       "bildschirm": "besichtigung"
     },
+    "besichtigung.sichtpruefung.knopf": {
+      "de": "Sichtprüfung",
+      "en": "Visual check",
+      "bildschirm": "hof"
+    },
     "besichtigung.uebersicht.titel": {
       "de": "Besichtigung",
       "en": "Viewing",
@@ -570,6 +777,11 @@
       "de": "Nicht interessant",
       "en": "Not interested",
       "bildschirm": "boerse"
+    },
+    "boerse.angebote_heute.titel": {
+      "de": "Angebote heute",
+      "en": "Today's offers",
+      "bildschirm": "hof"
     },
     "boerse.angebote_heute.zeile": {
       "zaehlt": "anzahl",
@@ -599,6 +811,21 @@
       "en": "This wording often has a second meaning in ads. Open the explanation?",
       "bildschirm": "boerse",
       "kommentar": "K9 §3: zwanzig Floskeln."
+    },
+    "boerse.forderung.zeile": {
+      "de": "Forderung {betrag}",
+      "en": "Asking {betrag}",
+      "bildschirm": "hof"
+    },
+    "boerse.gekauft.meldung": {
+      "de": "Gekauft.",
+      "en": "Bought.",
+      "bildschirm": "hof"
+    },
+    "boerse.kaufen.knopf": {
+      "de": "Kaufen",
+      "en": "Buy",
+      "bildschirm": "hof"
     },
     "boerse.leer.hinweis": {
       "de": "Heute keine passenden Angebote. Morgen kommen neue, die Vorschau steht im Abendabschluss.",
@@ -642,6 +869,11 @@
       "en": "The price is far below comparable offers.",
       "bildschirm": "boerse"
     },
+    "boerse.schon_weg.meldung": {
+      "de": "Schon weg. Ein anderer Händler war schneller.",
+      "en": "Already gone. Another dealer was faster.",
+      "bildschirm": "boerse"
+    },
     "boerse.tagesbudget.beschriftung": {
       "de": "Tagesbudget",
       "en": "Daily budget",
@@ -656,6 +888,12 @@
       "de": "An",
       "en": "On",
       "bildschirm": "einstellung"
+    },
+    "einstellung.andere_sprache.option": {
+      "de": "English",
+      "en": "Deutsch",
+      "bildschirm": "alle",
+      "kommentar": "Name der jeweils ANDEREN Sprache fuer den Umschalter L."
     },
     "einstellung.aus.option": {
       "de": "Aus",
@@ -891,17 +1129,32 @@
       "en": "Price it and put it on the lot",
       "bildschirm": "fahrzeug"
     },
+    "fahrzeug.befunde.zeile": {
+      "de": "Befunde: {liste}",
+      "en": "Findings: {liste}",
+      "bildschirm": "hof"
+    },
     "fahrzeug.bleibt_uebrig.beschriftung": {
       "de": "Bleibt übrig",
       "en": "Left over",
       "bildschirm": "fahrzeug",
       "kommentar": "Ebene 2 je Fahrzeug nach V8: nach Steuer, Standkosten und Ruecklage."
     },
+    "fahrzeug.bleibt_uebrig_anteil.zeile": {
+      "de": "Bleibt übrig ({anteil})",
+      "en": "Left over ({anteil})",
+      "bildschirm": "fahrzeug"
+    },
     "fahrzeug.differenzbesteuerung.zeile": {
       "de": "Differenzbesteuerung auf die Marge",
       "en": "Margin scheme VAT",
       "bildschirm": "fahrzeug",
       "kommentar": "Eine Zeile, 19/119 der Marge (R2 §4). Reparaturen mindern die Bemessungsgrundlage nicht."
+    },
+    "fahrzeug.differenzbesteuerung_marge.zeile": {
+      "de": "Differenzbesteuerung (19/119 der Marge)",
+      "en": "Margin scheme VAT (19/119 of the margin)",
+      "bildschirm": "fahrzeug"
     },
     "fahrzeug.eigene_schaetzung.beschriftung": {
       "de": "Deine Schätzung",
@@ -916,6 +1169,36 @@
     "fahrzeug.gewaehrleistung.beschriftung": {
       "de": "Gewährleistungsrücklage",
       "en": "Warranty reserve",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.gutachten.knopf": {
+      "de": "Gutachten",
+      "en": "Expert report",
+      "bildschirm": "hof"
+    },
+    "fahrzeug.gutachten_beauftragt.meldung": {
+      "de": "Gutachten beauftragt.",
+      "en": "Expert report ordered.",
+      "bildschirm": "hof"
+    },
+    "fahrzeug.gutachten_laeuft.zeile": {
+      "de": "Gutachten läuft",
+      "en": "Expert report pending",
+      "bildschirm": "hof"
+    },
+    "fahrzeug.gutachten_unfall.zeile": {
+      "de": "Gutachten liegt vor: Unfallschaden",
+      "en": "Expert report: accident damage",
+      "bildschirm": "hof"
+    },
+    "fahrzeug.gutachten_vorhanden.zeile": {
+      "de": "Gutachten liegt vor",
+      "en": "Expert report available",
+      "bildschirm": "hof"
+    },
+    "fahrzeug.gute_spanne.hinweis": {
+      "de": "Gute Spanne. Wenn es schnell weggeht, ist das ein Fahrzeug nach Plan.",
+      "en": "Good margin. If it sells quickly, this car goes to plan.",
       "bildschirm": "fahrzeug"
     },
     "fahrzeug.handelsspanne.beschriftung": {
@@ -956,16 +1239,56 @@
       "en": "Send to workshop",
       "bildschirm": "fahrzeug"
     },
+    "fahrzeug.in_werkstatt.zeile": {
+      "de": "in der Werkstatt",
+      "en": "in the workshop",
+      "bildschirm": "hof"
+    },
+    "fahrzeug.inserieren.knopf": {
+      "de": "Inserieren ({betrag})",
+      "en": "List for sale ({betrag})",
+      "bildschirm": "hof"
+    },
+    "fahrzeug.inseriert.meldung": {
+      "de": "Inseriert.",
+      "en": "Listed.",
+      "bildschirm": "hof"
+    },
+    "fahrzeug.inseriert.zeile": {
+      "de": "inseriert für {betrag}",
+      "en": "listed at {betrag}",
+      "bildschirm": "hof"
+    },
     "fahrzeug.kalkulation.titel": {
       "de": "Kalkulation",
       "en": "Costing",
       "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.kartenkopf.zeile": {
+      "de": "{typ} · Baujahr {baujahr} · {km} · {herkunft}",
+      "en": "{typ} · built {baujahr} · {km} · {herkunft}",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.keine_befunde.zeile": {
+      "de": "keine",
+      "en": "none",
+      "bildschirm": "hof"
     },
     "fahrzeug.kopfzeile.zeile": {
       "de": "{marke} {modell}, Baujahr {jahr}",
       "en": "{marke} {modell}, built {jahr}",
       "bildschirm": "fahrzeug",
       "kommentar": "Markennamen bleiben in allen Sprachen gleich."
+    },
+    "fahrzeug.kunde_wartet.zeile": {
+      "de": "Kunde wartet",
+      "en": "Customer waiting",
+      "bildschirm": "hof"
+    },
+    "fahrzeug.kurzzeile.zeile": {
+      "de": "{marke} {segment} · {alter} J · {km}",
+      "en": "{marke} {segment} · {alter} yrs · {km}",
+      "bildschirm": "alle"
     },
     "fahrzeug.langsteher.hinweis": {
       "de": "Die Standkosten haben die Spanne aufgefressen. Jeder weitere Markttag kostet {satz}.",
@@ -1001,6 +1324,36 @@
       "en": "Comparable vehicles are listed between {von} and {bis}.",
       "bildschirm": "fahrzeug"
     },
+    "fahrzeug.masse.titel": {
+      "de": "Maße",
+      "en": "Dimensions",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.masse.zeile": {
+      "de": "{laenge} x {breite} x {hoehe} m  ·  Radstand {radstand} m  ·  {gewicht} kg",
+      "en": "{laenge} x {breite} x {hoehe} m  ·  wheelbase {radstand} m  ·  {gewicht} kg",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.papiere.knopf": {
+      "de": "Papiere",
+      "en": "Papers",
+      "bildschirm": "hof"
+    },
+    "fahrzeug.papiere_gelesen.meldung": {
+      "de": "Papiere gelesen.",
+      "en": "Papers read.",
+      "bildschirm": "hof"
+    },
+    "fahrzeug.papiere_luecke.zeile": {
+      "de": "Papiere: Lücke!",
+      "en": "Papers: gap!",
+      "bildschirm": "hof"
+    },
+    "fahrzeug.papiere_ok.zeile": {
+      "de": "Papiere: in Ordnung",
+      "en": "Papers: in order",
+      "bildschirm": "hof"
+    },
     "fahrzeug.preislage.beschriftung": {
       "de": "Preislage",
       "en": "Price position",
@@ -1011,9 +1364,19 @@
       "en": "Repairs",
       "bildschirm": "fahrzeug"
     },
+    "fahrzeug.rohertrag_anteil.zeile": {
+      "de": "Rohertrag ({anteil})",
+      "en": "Gross profit ({anteil})",
+      "bildschirm": "fahrzeug"
+    },
     "fahrzeug.standkosten.zeile": {
       "de": "Standkosten: {markttage} Markttage zu je {satz}",
       "en": "Holding cost: {markttage} market days at {satz} each",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.standkosten_kurz.zeile": {
+      "de": "Standkosten ({markttage} Markttage zu je {satz})",
+      "en": "Holding costs ({markttage} market days at {satz} each)",
       "bildschirm": "fahrzeug"
     },
     "fahrzeug.standzeit.zeile": {
@@ -1022,9 +1385,24 @@
       "bildschirm": "fahrzeug",
       "kommentar": "Kanon §6: beides am Fahrzeug, keine versteckte Umrechnung."
     },
+    "fahrzeug.ueber_mittel.hinweis": {
+      "de": "Über der mittleren Standzeit von {markttage} Markttagen (Tag {tag}). Jeder weitere Markttag kostet rund {satz}.",
+      "en": "Past the average stock time of {markttage} market days (day {tag}). Each further market day costs about {satz}.",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.ungeprueft.zeile": {
+      "de": "noch nicht geprüft",
+      "en": "not yet checked",
+      "bildschirm": "hof"
+    },
     "fahrzeug.verkaufspreis.beschriftung": {
       "de": "Verkaufspreis",
       "en": "Sale price",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.zu_lange.hinweis": {
+      "de": "Dieses Fahrzeug steht zu lange: Die Standkosten haben die Marge aufgefressen. Preis senken oder abstoßen.",
+      "en": "This car has been standing too long: holding costs have eaten the margin. Lower the price or sell it off.",
       "bildschirm": "fahrzeug"
     },
     "fahrzeug.zustand.beschriftung": {
@@ -1051,6 +1429,11 @@
     "hauptmenue.neues_spiel.knopf": {
       "de": "Neues Spiel",
       "en": "New game",
+      "bildschirm": "hauptmenue"
+    },
+    "hauptmenue.neues_spiel.meldung": {
+      "de": "Neues Spiel begonnen.",
+      "en": "New game started.",
       "bildschirm": "hauptmenue"
     },
     "hauptmenue.spielstand_laden.knopf": {
@@ -1116,6 +1499,11 @@
       "en": "At-risk stock",
       "bildschirm": "hof"
     },
+    "hof.bestand.titel": {
+      "de": "Bestand",
+      "en": "Stock",
+      "bildschirm": "hof"
+    },
     "hof.bestand.zeile": {
       "zaehlt": "anzahl",
       "de": {
@@ -1126,6 +1514,36 @@
         "one": "{anzahl} vehicle in stock",
         "other": "{anzahl} vehicles in stock"
       },
+      "bildschirm": "hof"
+    },
+    "hof.bestand_kopf.titel": {
+      "de": "Bestand  ·  {anzahl} von {plaetze} Stellplätzen  ·  Betrieb {betrag} je Tag",
+      "en": "Stock  ·  {anzahl} of {plaetze} spaces  ·  running costs {betrag} a day",
+      "bildschirm": "hof"
+    },
+    "hof.blick_ausstellung.option": {
+      "de": "Ausstellung",
+      "en": "Showroom row",
+      "bildschirm": "hof"
+    },
+    "hof.blick_einzelfahrzeug.option": {
+      "de": "Einzelfahrzeug",
+      "en": "Single car",
+      "bildschirm": "hof"
+    },
+    "hof.blick_uebersicht.option": {
+      "de": "Übersicht",
+      "en": "Overview",
+      "bildschirm": "hof"
+    },
+    "hof.blick_vogelperspektive.option": {
+      "de": "Vogelperspektive",
+      "en": "Bird's-eye view",
+      "bildschirm": "hof"
+    },
+    "hof.blick_werkstatt.option": {
+      "de": "Werkstatt",
+      "en": "Workshop",
       "bildschirm": "hof"
     },
     "hof.filter_segment.beschriftung": {
@@ -1146,6 +1564,11 @@
       },
       "bildschirm": "hof"
     },
+    "hof.graubox.knopf": {
+      "de": "Hof in 3D",
+      "en": "Yard in 3D",
+      "bildschirm": "hof"
+    },
     "hof.kasse.beschriftung": {
       "de": "Kasse",
       "en": "Cash",
@@ -1161,6 +1584,13 @@
       "de": "Der Hof ist leer. Kaufe dein erstes Fahrzeug in der Einkaufsbörse.",
       "en": "The lot is empty. Buy your first vehicle on the purchase board.",
       "bildschirm": "hof"
+    },
+    "hof.listenzeile.zeile": {
+      "de": "{baujahr} · {km} · {zustand}",
+      "en": "{baujahr} · {km} · {zustand}",
+      "bildschirm": "hof",
+      "kommentar": "Nur Platzhalter; die Reihenfolge darf sich je Sprache aendern.",
+      "gleich_ok": true
     },
     "hof.preis_gesenkt.meldung": {
       "zaehlt": "anzahl",
@@ -1189,6 +1619,31 @@
       "en": "Sell to wholesale",
       "bildschirm": "hof",
       "kommentar": "Garantierter Ausgang nach unten (K1 grosshandel). Abschlag steht vorher im Knopfhinweis."
+    },
+    "hof.sort_ertrag.option": {
+      "de": "Ertrag",
+      "en": "Margin",
+      "bildschirm": "hof"
+    },
+    "hof.sort_preis.option": {
+      "de": "Preis",
+      "en": "Price",
+      "bildschirm": "hof"
+    },
+    "hof.sort_standzeit.option": {
+      "de": "Standzeit",
+      "en": "Time in stock",
+      "bildschirm": "hof"
+    },
+    "hof.sortieren.hinweis": {
+      "de": "Sortieren: F1 Standzeit  F2 Preis  F3 Ertrag",
+      "en": "Sort: F1 time in stock  F2 price  F3 margin",
+      "bildschirm": "hof"
+    },
+    "hof.sortiert.meldung": {
+      "de": "Sortiert nach {art}",
+      "en": "Sorted by {art}",
+      "bildschirm": "hof"
     },
     "hof.sortierung.beschriftung": {
       "de": "Sortieren",
@@ -1232,11 +1687,31 @@
       "en": "Lot and stock",
       "bildschirm": "hof"
     },
+    "hof.zustandsfarben_an.meldung": {
+      "de": "Zustandsfarben an",
+      "en": "Condition colours on",
+      "bildschirm": "hof"
+    },
+    "hof.zustandsfarben_aus.meldung": {
+      "de": "Zustandsfarben aus",
+      "en": "Condition colours off",
+      "bildschirm": "hof"
+    },
     "kopf.gebunden.beschriftung": {
       "de": "Gebundenes Kapital",
       "en": "Capital tied up",
       "bildschirm": "alle",
       "kommentar": "Einkauf plus Reparatur plus Aufbereitung aller Fahrzeuge im Bestand."
+    },
+    "kopf.graubox_links.zeile": {
+      "de": "{datum}  ·  {phase}\nKasse {kasse}  ·  Bestand {anzahl} ({wert})  ·  gebunden {gebunden}",
+      "en": "{datum}  ·  {phase}\nCash {kasse}  ·  stock {anzahl} ({wert})  ·  tied up {gebunden}",
+      "bildschirm": "hof"
+    },
+    "kopf.graubox_rechts.zeile": {
+      "de": "Kosten heute {kosten}  ·  Langsteher: {warnung} über Tag {tag_warnung}, {risiko} über Tag {tag_risiko}\n{blick}  ·  {abstand} m",
+      "en": "Costs today {kosten}  ·  slow sellers: {warnung} past day {tag_warnung}, {risiko} past day {tag_risiko}\n{blick}  ·  {abstand} m",
+      "bildschirm": "hof"
     },
     "kopf.kasse.beschriftung": {
       "de": "Kasse",
@@ -1282,6 +1757,11 @@
       "de": "Tag",
       "en": "Day",
       "bildschirm": "alle"
+    },
+    "kopf.spielkopf.zeile": {
+      "de": "{datum}   ·   Kasse {kasse}   ·   Kapitel {kapitel}: {titel}",
+      "en": "{datum}   ·   Cash {kasse}   ·   Chapter {kapitel}: {titel}",
+      "bildschirm": "hof"
     },
     "kopf.standkosten_heute.beschriftung": {
       "de": "Standkosten heute",
@@ -1425,21 +1905,81 @@
       "en": "How it started",
       "bildschirm": "quest"
     },
+    "quest.antrag_gestellt.meldung": {
+      "de": "Antrag gestellt, die Prüfer kommen.",
+      "en": "Application made, the auditors are coming.",
+      "bildschirm": "quest"
+    },
+    "quest.aufgaben.titel": {
+      "de": "Kapitel und Aufgaben",
+      "en": "Chapter and tasks",
+      "bildschirm": "hof"
+    },
     "quest.auftragsbuch.titel": {
       "de": "Auftragsbuch",
       "en": "Job book",
       "bildschirm": "quest",
       "kommentar": "Quest-Log. Jeder Eintrag in einem Satz zusammenfassbar (R10 §R 38:00)."
     },
+    "quest.bemaengelt.zeile": {
+      "de": "Heute würde bemängelt: {liste}",
+      "en": "Today they would object to: {liste}",
+      "bildschirm": "quest"
+    },
+    "quest.datum_tag.zeile": {
+      "de": "Tag {tag}",
+      "en": "Day {tag}",
+      "bildschirm": "quest"
+    },
+    "quest.entschieden.meldung": {
+      "de": "Entschieden: {wahl}",
+      "en": "Decided: {wahl}",
+      "bildschirm": "quest"
+    },
     "quest.hauptgeschichte.beschriftung": {
       "de": "Hauptgeschichte",
       "en": "Main story",
+      "bildschirm": "quest"
+    },
+    "quest.innung.titel": {
+      "de": "Innung: Prüfung zum Geprüften Haus",
+      "en": "Guild: Certified House audit",
       "bildschirm": "quest"
     },
     "quest.kapitel.zeile": {
       "de": "Kapitel {kapitel} von {gesamt}",
       "en": "Chapter {kapitel} of {gesamt}",
       "bildschirm": "quest"
+    },
+    "quest.mangel_papiere.zeile": {
+      "de": "nicht alle Papiere geprüft",
+      "en": "not all papers checked",
+      "bildschirm": "quest"
+    },
+    "quest.mangel_reklamation.zeile": {
+      "de": "eine Reklamation ist offen",
+      "en": "a complaint is open",
+      "bildschirm": "quest"
+    },
+    "quest.mangel_standzeit.zeile": {
+      "de": "Standzeit im Schnitt über {tage} Markttage",
+      "en": "average stock time above {tage} market days",
+      "bildschirm": "quest"
+    },
+    "quest.mangel_taeuschung.zeile": {
+      "de": "im Verkauf wurde getäuscht",
+      "en": "a sale involved deception",
+      "bildschirm": "quest"
+    },
+    "quest.mangel_verkaeufe.zeile": {
+      "de": "noch kein Verkauf",
+      "en": "no sale yet",
+      "bildschirm": "quest"
+    },
+    "quest.nachlesen.knopf": {
+      "de": "Geschichte nachlesen",
+      "en": "Reread the story",
+      "bildschirm": "hof"
     },
     "quest.naechster_schritt.beschriftung": {
       "de": "Nächster Schritt",
@@ -1451,11 +1991,36 @@
       "en": "Side jobs",
       "bildschirm": "quest"
     },
+    "quest.neue_regel.zeile": {
+      "de": "Neue Regel: {regel}",
+      "en": "New rule: {regel}",
+      "bildschirm": "quest"
+    },
+    "quest.nichts.zeile": {
+      "de": "nichts",
+      "en": "nothing",
+      "bildschirm": "quest"
+    },
     "quest.ohne_frist.hinweis": {
       "de": "Dieser Auftrag läuft nicht ab.",
       "en": "This job does not expire.",
       "bildschirm": "quest",
       "kommentar": "Keine ablaufenden Pflichten (R10 Regel 28)."
+    },
+    "quest.pruefer_im_haus.zeile": {
+      "de": "Die Prüfer sind im Haus (noch {tage} Tage).",
+      "en": "The auditors are on site ({tage} days left).",
+      "bildschirm": "quest"
+    },
+    "quest.pruefung_beantragen.knopf": {
+      "de": "Prüfung beantragen ({betrag})",
+      "en": "Apply for the audit ({betrag})",
+      "bildschirm": "quest"
+    },
+    "quest.szene_wartet.knopf": {
+      "de": "Szene wartet: lesen",
+      "en": "A scene is waiting: read",
+      "bildschirm": "hof"
     },
     "quest.verfolgen.knopf": {
       "de": "Im Zielstapel zeigen",
@@ -1555,6 +2120,26 @@
       "en": "Stock list",
       "bildschirm": "hof"
     },
+    "steuerung.dialog_wahl.zeile": {
+      "de": "1 bis {anzahl}: Antwort wählen  ·  L: {andere}  ·  Esc: schließen",
+      "en": "1 to {anzahl}: choose an answer  ·  L: {andere}  ·  Esc: close",
+      "bildschirm": "alle"
+    },
+    "steuerung.dialog_weiter.zeile": {
+      "de": "Leertaste: weiter  ·  L: {andere}  ·  Esc: schließen",
+      "en": "Space: next  ·  L: {andere}  ·  Esc: close",
+      "bildschirm": "alle"
+    },
+    "steuerung.dialog_weiter_szene.zeile": {
+      "de": "Leertaste: weiter  ·  N: nächste Szene  ·  L: {andere}  ·  Esc: schließen",
+      "en": "Space: next  ·  N: next scene  ·  L: {andere}  ·  Esc: close",
+      "bildschirm": "alle"
+    },
+    "steuerung.graubox.zeile": {
+      "de": "Klick: Fahrzeug wählen  ·  Maus ziehen: drehen  ·  Rad: Abstand  ·  WASD: verschieben  ·  1 bis 5: Blicke  ·  T: Tagesabschluss  ·  B: Liste  ·  M R Z: Messleiste, Raster, Zustand  ·  G: Geschichte",
+      "en": "Click: select car  ·  drag: rotate  ·  wheel: distance  ·  WASD: move  ·  1 to 5: views  ·  T: end of day  ·  B: list  ·  M R Z: ruler, grid, condition  ·  G: story",
+      "bildschirm": "hof"
+    },
     "steuerung.kamera_drehen.beschriftung": {
       "de": "Kamera drehen",
       "en": "Rotate camera",
@@ -1565,6 +2150,26 @@
       "en": "Pause",
       "bildschirm": "alle",
       "gleich_ok": true
+    },
+    "tagebuch.altlast.zeile": {
+      "de": "Akte „T. 2008“ angelegt.",
+      "en": "File “T. 2008” opened.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.altlast_bereinigt.zeile": {
+      "de": "Vorgang Teichmann erledigt.",
+      "en": "The Teichmann matter is settled.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.auktion_gewonnen.zeile": {
+      "de": "Auktion: Zuschlag für {wert}.",
+      "en": "Auction: {wert} is yours.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.auktion_verloren.zeile": {
+      "de": "Auktion: überboten.",
+      "en": "Auction: outbid.",
+      "bildschirm": "hof"
     },
     "tagebuch.chronik.titel": {
       "de": "Chronik des Hofs",
@@ -1583,16 +2188,161 @@
       },
       "bildschirm": "statistik"
     },
+    "tagebuch.entscheidung.zeile": {
+      "de": "Entscheidung: {wert}.",
+      "en": "Decision: {wert}.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.gekauft.zeile": {
+      "de": "Gekauft: {wert}.",
+      "en": "Bought: {wert}.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.grosshandel.zeile": {
+      "de": "An den Großhandel: {wert}.",
+      "en": "Sold to the wholesaler: {wert}.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.gutachten_beauftragt.zeile": {
+      "de": "Gutachten beauftragt: {wert}.",
+      "en": "Expert report ordered: {wert}.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.gutachten_erhalten.zeile": {
+      "de": "Gutachten erhalten: {wert}.",
+      "en": "Expert report received: {wert}.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.handschlag.zeile": {
+      "de": "Handschlag.",
+      "en": "Handshake.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.historienluecke.zeile": {
+      "de": "Lücke in der Historie: {wert}.",
+      "en": "Gap in the history: {wert}.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.hof_uebernommen.zeile": {
+      "de": "Hof übernommen.",
+      "en": "Yard taken over.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.innung.zeile": {
+      "de": "Innungsprüfung abgeschlossen.",
+      "en": "Guild audit completed.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.inseriert.zeile": {
+      "de": "Inseriert: {wert}.",
+      "en": "Listed: {wert}.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.inzahlung.zeile": {
+      "de": "In Zahlung genommen: {wert}.",
+      "en": "Taken in part exchange: {wert}.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.kapitel_beginnt.zeile": {
+      "de": "Kapitel {wert} beginnt.",
+      "en": "Chapter {wert} begins.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.kapitel_fertig.zeile": {
+      "de": "Kapitel {wert} abgeschlossen.",
+      "en": "Chapter {wert} completed.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.kunde.zeile": {
+      "de": "Ein Kunde interessiert sich für {wert}.",
+      "en": "A customer is interested in {wert}.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.kunde_verabschiedet.zeile": {
+      "de": "Kunde verabschiedet.",
+      "en": "Customer seen off.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.kunde_weg.zeile": {
+      "de": "Ein Kunde ist gegangen.",
+      "en": "A customer left.",
+      "bildschirm": "hof"
+    },
     "tagebuch.leben.titel": {
       "de": "Lebensgeschichte",
       "en": "Life story",
       "bildschirm": "statistik",
       "kommentar": "Erzaehltes, auch Negatives. Nie ein Steam-Erfolg (K3 L9)."
     },
+    "tagebuch.liquiditaet.zeile": {
+      "de": "Liquiditätswarnung!",
+      "en": "Liquidity warning!",
+      "bildschirm": "hof"
+    },
+    "tagebuch.papiere.zeile": {
+      "de": "Papiere gelesen: {wert}.",
+      "en": "Papers read: {wert}.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.pleite.zeile": {
+      "de": "Zahlungsunfähig. Der Betrieb ist pleite.",
+      "en": "Insolvent. The business has gone bust.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.protokoll.titel": {
+      "de": "Was passiert ist",
+      "en": "What happened",
+      "bildschirm": "hof"
+    },
+    "tagebuch.reklamation.zeile": {
+      "de": "Reklamation: {wert}.",
+      "en": "Complaint: {wert}.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.reklamation_erledigt.zeile": {
+      "de": "Reklamation erledigt.",
+      "en": "Complaint settled.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.rivale.zeile": {
+      "de": "Nordkranz tritt auf.",
+      "en": "Nordkranz makes a move.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.schon_verkauft.zeile": {
+      "de": "Schon verkauft, bevor Sie anriefen.",
+      "en": "Already sold before you called.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.sichtpruefung.zeile": {
+      "de": "Sichtprüfung: {wert}.",
+      "en": "Visual check: {wert}.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.tag.beschriftung": {
+      "de": "Tag {tag}",
+      "en": "Day {tag}",
+      "bildschirm": "hof"
+    },
+    "tagebuch.tag_vorbei.zeile": {
+      "de": "Tag {wert} vorbei.",
+      "en": "Day {wert} is over.",
+      "bildschirm": "hof"
+    },
     "tagebuch.verkauf.zeile": {
       "de": "Tag {tag}: {fahrzeug} an {kunde} verkauft.",
       "en": "Day {tag}: sold {fahrzeug} to {kunde}.",
       "bildschirm": "statistik"
+    },
+    "tagebuch.verkauft.zeile": {
+      "de": "Verkauft: {wert}.",
+      "en": "Sold: {wert}.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.werkstatt_fertig.zeile": {
+      "de": "Werkstatt fertig: {wert}.",
+      "en": "Workshop done: {wert}.",
+      "bildschirm": "hof"
     },
     "tagebuch.wiedersehen.zeile": {
       "de": "Tag {tag}: {fahrzeug} kommt zur Inzahlungnahme zurück.",
@@ -1600,9 +2350,24 @@
       "bildschirm": "statistik",
       "kommentar": "Wiedersehen mit verkauften Autos (R10 Regel 25)."
     },
+    "tagebuch.woche.zeile": {
+      "de": "Woche abgeschlossen.",
+      "en": "Week closed.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.zertifikat.zeile": {
+      "de": "Geprüftes Haus: bestanden!",
+      "en": "Certified House: passed!",
+      "bildschirm": "hof"
+    },
     "verhandlung.abschliessen.knopf": {
       "de": "Handschlag",
       "en": "Shake on it",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.abschluss_anbieten.knopf": {
+      "de": "Abschluss anbieten",
+      "en": "Propose the deal",
       "bildschirm": "verhandlung"
     },
     "verhandlung.abschluss_vorschau.zeile": {
@@ -1610,6 +2375,46 @@
       "en": "At {preis}: trade margin {spanne}, after all costs {rest} is left.",
       "bildschirm": "verhandlung",
       "kommentar": "Beide Ebenen nach V8 live waehrend des Gespraechs."
+    },
+    "verhandlung.altwagen.zeile": {
+      "de": "Altwagen: {fahrzeug}  ·  Marktwert {marktwert}  ·  Ihre Rechnung: höchstens {grenze}",
+      "en": "Trade-in: {fahrzeug}  ·  market value {marktwert}  ·  your calculation: at most {grenze}",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.altwagen_bewerten.knopf": {
+      "de": "Altwagen ansehen und bewerten",
+      "en": "Inspect and value the trade-in",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.altwagen_mehr.zeile": {
+      "de": "Der Kunde will mehr für seinen Wagen.",
+      "en": "The customer wants more for the car.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.altwagen_vereinbart.zeile": {
+      "de": "Vereinbart: {betrag} werden beim Abschluss angerechnet.",
+      "en": "Agreed: {betrag} will be credited at closing.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.altwagen_vorhanden.zeile": {
+      "de": "Der Kunde hat einen Altwagen, den er loswerden möchte.",
+      "en": "The customer wants to part with an old car.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.anbieten.knopf": {
+      "de": "Anbieten",
+      "en": "Offer",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.annehmen.knopf": {
+      "de": "Angebot annehmen",
+      "en": "Accept offer",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.anrechnung.feld": {
+      "de": "Anrechnung in Euro",
+      "en": "Credit in euros",
+      "bildschirm": "verhandlung"
     },
     "verhandlung.argument_gewirkt.meldung": {
       "de": "Das Argument hat gewirkt: {beleg}.",
@@ -1619,6 +2424,11 @@
     "verhandlung.argument_verpufft.meldung": {
       "de": "Das hat den Kunden nicht überzeugt: {beleg}.",
       "en": "That did not convince the customer: {beleg}.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.bedarf.knopf": {
+      "de": "Bedarf erfragen",
+      "en": "Ask about needs",
       "bildschirm": "verhandlung"
     },
     "verhandlung.beleg_vorlegen.knopf": {
@@ -1661,9 +2471,24 @@
       "bildschirm": "verhandlung",
       "kommentar": "Der Einwand selbst ist ein ganzer Satz aus verhandlung.json einwaende."
     },
+    "verhandlung.einwand.zeile": {
+      "de": "„{text}“",
+      "en": "“{text}”",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.einwand_hart.zeile": {
+      "de": "„{text}“ (muss geklärt werden)",
+      "en": "“{text}” (must be resolved)",
+      "bildschirm": "verhandlung"
+    },
     "verhandlung.finanzierung.knopf": {
       "de": "Finanzierung anbieten",
       "en": "Offer financing",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.forderung.knopf": {
+      "de": "Was bieten Sie?",
+      "en": "What do you offer?",
       "bildschirm": "verhandlung"
     },
     "verhandlung.geduld.zeile": {
@@ -1678,9 +2503,29 @@
       },
       "bildschirm": "verhandlung"
     },
+    "verhandlung.gehen_gelassen.meldung": {
+      "de": "Sie haben den Kunden gehen lassen.",
+      "en": "You let the customer go.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.gehen_lassen.knopf": {
+      "de": "Gehen lassen",
+      "en": "Let them go",
+      "bildschirm": "verhandlung"
+    },
     "verhandlung.gespraech.titel": {
       "de": "Gespräch",
       "en": "Conversation",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.gespraech_fuehren.knopf": {
+      "de": "Gespräch führen",
+      "en": "Talk to customer",
+      "bildschirm": "hof"
+    },
+    "verhandlung.gespraech_kopf.titel": {
+      "de": "Verkaufsgespräch  ·  {fahrzeug}",
+      "en": "Sales talk  ·  {fahrzeug}",
       "bildschirm": "verhandlung"
     },
     "verhandlung.inzahlungnahme.knopf": {
@@ -1688,9 +2533,50 @@
       "en": "Assess trade-in",
       "bildschirm": "verhandlung"
     },
+    "verhandlung.keine_einwaende.zeile": {
+      "de": "Keine offenen Einwände.",
+      "en": "No open objections.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.kunde.zeile": {
+      "de": "Kunde: {typ}",
+      "en": "Customer: {typ}",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.kunde_bietet.zeile": {
+      "de": "Der Kunde bietet {betrag}",
+      "en": "The customer offers {betrag}",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.kunde_gegangen.meldung": {
+      "de": "Der Kunde ist gegangen.",
+      "en": "The customer has left.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.kunde_unbekannt.zeile": {
+      "de": "Kunde: noch unbekannt. {merkmale}",
+      "en": "Customer: not yet known. {merkmale}",
+      "bildschirm": "verhandlung",
+      "kommentar": "Die Erkennungsmerkmale kommen aus verhandlung.json und sind bisher nur deutsch."
+    },
+    "verhandlung.kunde_wartet.zeile": {
+      "de": "Kunde wartet bei {fahrzeug} (noch {tage} Tage)",
+      "en": "Customer waiting at {fahrzeug} ({tage} days left)",
+      "bildschirm": "hof"
+    },
     "verhandlung.kundenwunsch.beschriftung": {
       "de": "Was der Kunde sucht",
       "en": "What the customer wants",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.lage.zeile": {
+      "de": "Stimmung: {stimmung} ({anzeige})   ·   Geduld: {geduld}   ·   wartet noch {tage} Tage",
+      "en": "Mood: {stimmung} ({anzeige})   ·   Patience: {geduld}   ·   waits {tage} more days",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.nachlass.zeile": {
+      "de": "Nachlass {betrag}",
+      "en": "Discount {betrag}",
       "bildschirm": "verhandlung"
     },
     "verhandlung.offenlegung.knopf": {
@@ -1698,9 +2584,19 @@
       "en": "Disclose defect",
       "bildschirm": "verhandlung"
     },
+    "verhandlung.preis.zeile": {
+      "de": "Preis: {betrag}",
+      "en": "Price: {betrag}",
+      "bildschirm": "verhandlung"
+    },
     "verhandlung.preis_halten.knopf": {
       "de": "Preis halten und begründen",
       "en": "Hold the price and explain",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.spaeter.knopf": {
+      "de": "Später weiter",
+      "en": "Continue later",
       "bildschirm": "verhandlung"
     },
     "verhandlung.stimmung.beschriftung": {
@@ -1709,11 +2605,172 @@
       "bildschirm": "verhandlung",
       "kommentar": "Wert ist ein Stufenname aus verhandlung.json stimmungsstufen, als Wort, nie nur als Gesicht."
     },
+    "verhandlung.typ_berufspendler.beschriftung": {
+      "de": "Berufspendler",
+      "en": "Commuter",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.typ_enthusiast.beschriftung": {
+      "de": "Enthusiast",
+      "en": "Enthusiast",
+      "bildschirm": "verhandlung",
+      "gleich_ok": true
+    },
+    "verhandlung.typ_erstkaeufer.beschriftung": {
+      "de": "Erstkäufer",
+      "en": "First-time buyer",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.typ_exporthaendler.beschriftung": {
+      "de": "Exporthändler",
+      "en": "Export dealer",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.typ_fahrschule.beschriftung": {
+      "de": "Fahrschule",
+      "en": "Driving school",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.typ_familie.beschriftung": {
+      "de": "Familie",
+      "en": "Family",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.typ_firmenflotte.beschriftung": {
+      "de": "Firmenflotte",
+      "en": "Company fleet",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.typ_haendler_konkurrent.beschriftung": {
+      "de": "Händler von nebenan",
+      "en": "Rival dealer",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.typ_handwerksbetrieb.beschriftung": {
+      "de": "Handwerksbetrieb",
+      "en": "Trade business",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.typ_misstrauischer_pruefer.beschriftung": {
+      "de": "Misstrauischer Prüfer",
+      "en": "Suspicious inspector",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.typ_oldtimer_sammler.beschriftung": {
+      "de": "Oldtimersammler",
+      "en": "Classic car collector",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.typ_pflegedienst.beschriftung": {
+      "de": "Pflegedienst",
+      "en": "Care service",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.typ_rentnerpaar.beschriftung": {
+      "de": "Rentnerpaar",
+      "en": "Retired couple",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.typ_rueckgabe_trickser.beschriftung": {
+      "de": "Rückgabetrickser",
+      "en": "Return trickster",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.typ_schnaeppchenjaeger.beschriftung": {
+      "de": "Schnäppchenjäger",
+      "en": "Bargain hunter",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.typ_unentschlossener.beschriftung": {
+      "de": "Unentschlossener",
+      "en": "Undecided buyer",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.uebergehen.knopf": {
+      "de": "Darüber hinweggehen",
+      "en": "Move past it",
+      "bildschirm": "verhandlung"
+    },
     "verhandlung.untergrenze.beschriftung": {
       "de": "Deine Untergrenze",
       "en": "Your floor price",
       "bildschirm": "verhandlung",
       "kommentar": "Aus dem Kalkulationsblatt. Nur fuer den Spieler sichtbar."
+    },
+    "verhandlung.verkauft_fuer.meldung": {
+      "de": "Verkauft für {betrag}.",
+      "en": "Sold for {betrag}.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zeigen.knopf": {
+      "de": "Fahrzeug zeigen",
+      "en": "Show the car",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zug_abschliessen.meldung": {
+      "de": "Handschlag!",
+      "en": "Handshake!",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zug_annehmen.meldung": {
+      "de": "Angebot angenommen.",
+      "en": "Offer accepted.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zug_antwort.meldung": {
+      "de": "Geantwortet.",
+      "en": "Answered.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zug_aufgeben.meldung": {
+      "de": "Kunde verabschiedet.",
+      "en": "Customer seen off.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zug_bedarf.meldung": {
+      "de": "Bedarf erfragt.",
+      "en": "Needs asked.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zug_forderung.meldung": {
+      "de": "Der Kunde nennt seinen Preis.",
+      "en": "The customer names a price.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zug_halten.meldung": {
+      "de": "Preis gehalten.",
+      "en": "Price held.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zug_inzahlung_anbieten.meldung": {
+      "de": "Angebot für den Altwagen gemacht.",
+      "en": "Offer made for the trade-in.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zug_inzahlung_bewerten.meldung": {
+      "de": "Altwagen bewertet.",
+      "en": "Trade-in valued.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zug_praesentation.meldung": {
+      "de": "Fahrzeug gezeigt.",
+      "en": "Car shown.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zug_uebergehen.meldung": {
+      "de": "Weiter im Gespräch.",
+      "en": "The conversation goes on.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zug_zugabe.meldung": {
+      "de": "Zugabe angeboten.",
+      "en": "Extra offered.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zugabe.knopf": {
+      "de": "Zugabe",
+      "en": "Extra",
+      "bildschirm": "verhandlung"
     },
     "verhandlung.zugabe_kosten.zeile": {
       "de": "Diese Zugabe kostet dich {kosten}.",
@@ -1724,6 +2781,16 @@
       "de": "Zugabe statt Rabatt anbieten",
       "en": "Offer an extra instead of a discount",
       "bildschirm": "verhandlung"
+    },
+    "werkstatt.abgelehnt.meldung": {
+      "de": "Abgelehnt.",
+      "en": "Refused.",
+      "bildschirm": "hof"
+    },
+    "werkstatt.ablehnen.knopf": {
+      "de": "Ablehnen",
+      "en": "Refuse",
+      "bildschirm": "hof"
     },
     "werkstatt.aufbereitung.hinweis": {
       "de": "Aufbereitung für {kosten} hebt den erwarteten Preis um {gewinn}.",
@@ -1746,6 +2813,11 @@
         "other": "{anzahl} jobs in progress"
       },
       "bildschirm": "werkstatt"
+    },
+    "werkstatt.auftrag_erstellt.meldung": {
+      "de": "Werkstattauftrag erstellt.",
+      "en": "Workshop order created.",
+      "bildschirm": "hof"
     },
     "werkstatt.auftrag_erteilen.knopf": {
       "de": "Auftrag erteilen",
@@ -1792,6 +2864,16 @@
       "bildschirm": "werkstatt",
       "kommentar": "Kosten und Dauer vor der Entscheidung sichtbar (R10 §R 7:00)."
     },
+    "werkstatt.nachbessern.knopf": {
+      "de": "Nachbessern",
+      "en": "Repair it",
+      "bildschirm": "hof"
+    },
+    "werkstatt.nachgebessert.meldung": {
+      "de": "Nachgebessert.",
+      "en": "Repaired.",
+      "bildschirm": "hof"
+    },
     "werkstatt.paket_alle.knopf": {
       "de": "Paket auf alle ausgewählten anwenden",
       "en": "Apply package to all selected",
@@ -1806,6 +2888,16 @@
       "de": "Teilequalität",
       "en": "Parts quality",
       "bildschirm": "werkstatt"
+    },
+    "werkstatt.reklamation.zeile": {
+      "de": "Reklamation zu {fahrzeug}: Forderung {betrag}",
+      "en": "Complaint about {fahrzeug}: claim {betrag}",
+      "bildschirm": "hof"
+    },
+    "werkstatt.reparieren.knopf": {
+      "de": "Reparieren: {bauteil}",
+      "en": "Repair: {bauteil}",
+      "bildschirm": "hof"
     },
     "wiedereinstieg.karte.titel": {
       "de": "Letztes Mal",
@@ -1834,15 +2926,30 @@
       "en": "Day {tag}, {kasse} in cash",
       "bildschirm": "wiedereinstieg"
     },
+    "wiedereinstieg.stand_beschaedigt.meldung": {
+      "de": "Der letzte Stand war beschädigt. Stand von Tag {tag} geladen.",
+      "en": "The last save was damaged. Loaded the save from day {tag}.",
+      "bildschirm": "wiedereinstieg"
+    },
     "wiedereinstieg.wartet.zeile": {
       "de": "{person} wartet auf eine Antwort.",
       "en": "{person} is waiting for an answer.",
+      "bildschirm": "wiedereinstieg"
+    },
+    "wiedereinstieg.weiter_an_tag.meldung": {
+      "de": "Weiter an Tag {tag}.",
+      "en": "Continuing on day {tag}.",
       "bildschirm": "wiedereinstieg"
     },
     "wiedereinstieg.weiterspielen.knopf": {
       "de": "Weiterspielen",
       "en": "Keep playing",
       "bildschirm": "wiedereinstieg"
+    },
+    "zeit.datum.zeile": {
+      "de": "{wochentag}, {tag}. {monat}, Jahr {jahr}",
+      "en": "{wochentag}, {monat} {tag}, year {jahr}",
+      "bildschirm": "alle"
     },
     "zeit.markttage.zeile": {
       "zaehlt": "markttage",
@@ -1857,6 +2964,70 @@
       "bildschirm": "alle",
       "kommentar": "Markttage stehen immer ausgeschrieben neben Spieltagen (Kanon §6)."
     },
+    "zeit.monat_april.beschriftung": {
+      "de": "April",
+      "en": "April",
+      "bildschirm": "alle",
+      "gleich_ok": true
+    },
+    "zeit.monat_august.beschriftung": {
+      "de": "August",
+      "en": "August",
+      "bildschirm": "alle",
+      "gleich_ok": true
+    },
+    "zeit.monat_dezember.beschriftung": {
+      "de": "Dezember",
+      "en": "December",
+      "bildschirm": "alle"
+    },
+    "zeit.monat_februar.beschriftung": {
+      "de": "Februar",
+      "en": "February",
+      "bildschirm": "alle"
+    },
+    "zeit.monat_januar.beschriftung": {
+      "de": "Januar",
+      "en": "January",
+      "bildschirm": "alle"
+    },
+    "zeit.monat_juli.beschriftung": {
+      "de": "Juli",
+      "en": "July",
+      "bildschirm": "alle"
+    },
+    "zeit.monat_juni.beschriftung": {
+      "de": "Juni",
+      "en": "June",
+      "bildschirm": "alle"
+    },
+    "zeit.monat_maerz.beschriftung": {
+      "de": "März",
+      "en": "March",
+      "bildschirm": "alle"
+    },
+    "zeit.monat_mai.beschriftung": {
+      "de": "Mai",
+      "en": "May",
+      "bildschirm": "alle"
+    },
+    "zeit.monat_november.beschriftung": {
+      "de": "November",
+      "en": "November",
+      "bildschirm": "alle",
+      "gleich_ok": true
+    },
+    "zeit.monat_oktober.beschriftung": {
+      "de": "Oktober",
+      "en": "October",
+      "bildschirm": "alle"
+    },
+    "zeit.monat_september.beschriftung": {
+      "de": "September",
+      "en": "September",
+      "bildschirm": "alle",
+      "gleich_ok": true
+    },
     "zeit.offene_punkte.frage": {
       "de": "Vor dem Phasenwechsel ist noch etwas offen. Trotzdem beenden?",
       "en": "There is still something open before the phase ends. End it anyway?",
@@ -1866,6 +3037,51 @@
     "zeit.spieltag_markttage.zeile": {
       "de": "Spieltag {tag}, Markttag {markttag}",
       "en": "Game day {tag}, market day {markttag}",
+      "bildschirm": "alle"
+    },
+    "zeit.standzeit_beide_uhren.zeile": {
+      "de": "Tag {tag} · {markttage} Markttage",
+      "en": "Day {tag} · {markttage} market days",
+      "bildschirm": "alle"
+    },
+    "zeit.tag_beenden.knopf": {
+      "de": "Tag beenden",
+      "en": "End day",
+      "bildschirm": "hof"
+    },
+    "zeit.wochentag_dienstag.beschriftung": {
+      "de": "Dienstag",
+      "en": "Tuesday",
+      "bildschirm": "alle"
+    },
+    "zeit.wochentag_donnerstag.beschriftung": {
+      "de": "Donnerstag",
+      "en": "Thursday",
+      "bildschirm": "alle"
+    },
+    "zeit.wochentag_freitag.beschriftung": {
+      "de": "Freitag",
+      "en": "Friday",
+      "bildschirm": "alle"
+    },
+    "zeit.wochentag_mittwoch.beschriftung": {
+      "de": "Mittwoch",
+      "en": "Wednesday",
+      "bildschirm": "alle"
+    },
+    "zeit.wochentag_montag.beschriftung": {
+      "de": "Montag",
+      "en": "Monday",
+      "bildschirm": "alle"
+    },
+    "zeit.wochentag_samstag.beschriftung": {
+      "de": "Samstag",
+      "en": "Saturday",
+      "bildschirm": "alle"
+    },
+    "zeit.wochentag_sonntag.beschriftung": {
+      "de": "Sonntag",
+      "en": "Sunday",
       "bildschirm": "alle"
     },
     "zeit.zeitraffer.knopf": {

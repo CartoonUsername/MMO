@@ -599,6 +599,45 @@ def pruefe_verwendung(daten: dict, quellen: list[str]) -> tuple[list[str], list[
     return fehler, hinweise, anzahl
 
 
+# --streng (M2, ap_texte_tr): Klartext in Oberflaechenskripten statt eines Schluessels.
+STRENG_QUELLEN = (os.path.join("godot", "szenen"), os.path.join("godot", "skripte"))
+_LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
+_AUSNAHME_AUFRUF = re.compile(r"\b(print|printerr|push_error|push_warning|assert|print_debug)\(|"
+                              r"\.name\s*(=|==|\.begins_with)|\b(get_node|get_node_or_null|has_node|find_child)\(")
+_FORMATTEIL = re.compile(r"%[-+0-9.]*[sdfx]|\{[a-z_0-9]*\}|\[/?[a-z_]+(=[^\]]*)?\]")
+_WORT = re.compile(r"[A-Za-zÄÖÜäöüß]{2,}")
+
+
+def ist_klartext(s: str) -> bool:
+    """Sieht wie sichtbarer Text aus: Wort mit Leerzeichen, Umlaut oder Grossbuchstabe am Anfang."""
+    if s.startswith(("res://", "user://")) or "/" in s and " " not in s:
+        return False
+    rest = _FORMATTEIL.sub("", s)
+    if not _WORT.search(rest):
+        return False
+    return (" " in rest.strip() or bool(re.search("[ÄÖÜäöüß]", rest)) or bool(re.match(r"\s*[A-ZÄÖÜ][a-zäöüß]", rest))
+            or bool(re.fullmatch(r"\s*[A-ZÄÖÜ]{4,}\s*", rest)))
+
+
+def klartexte(quellen: list[str]) -> list[str]:
+    """Liste 'datei:zeile: "text"' aller Klartexte ausserhalb von T.t/T.tn/tr und Entwicklermeldungen.
+    Eine Zeile mit '# text-ok' ist bewusst ausgenommen (z. B. Eigennamen, Tasten)."""
+    funde = []
+    for q in quellen:
+        for datei in _quelldateien(q):
+            if not datei.endswith(".gd"):
+                continue
+            for nr, zeile in enumerate(open(datei, encoding="utf-8"), 1):
+                code = zeile.strip()
+                if code.startswith("#") or "# text-ok" in zeile or _AUSNAHME_AUFRUF.search(zeile):
+                    continue
+                code = AUFRUF_MUSTER.sub("", code)
+                for m in _LITERAL.finditer(code):
+                    if ist_klartext(m.group(1)):
+                        funde.append(f"{os.path.relpath(datei)}:{nr}: \"{m.group(1)[:60]}\"")
+    return funde
+
+
 def _zusammenfassung(daten: dict) -> str:
     schluessel = daten.get("schluessel") or {}
     sprachen = daten.get("sprachen") or []
@@ -633,6 +672,8 @@ def main(argv=None) -> int:
     p.add_argument("--ohne-verwendung", action="store_true", dest="ohne_verwendung",
                    help="P12 (verwendete Schluessel) nicht pruefen")
     p.add_argument("--kurz", action="store_true", help="nur die Ergebniszeile ausgeben")
+    p.add_argument("--streng", action="store_true",
+                   help="zusaetzlich: kein Klartext in godot/szenen und godot/skripte (alles ueber Schluessel)")
     p.add_argument("--keine-warnungen", action="store_true", dest="keine_warnungen",
                    help="Warnungen nicht ausgeben")
     args = p.parse_args(argv)
@@ -660,6 +701,9 @@ def main(argv=None) -> int:
             fehler = fehler + v_fehler
             warnungen = warnungen + v_hinweise
             verwendung_text = f"  P12: {v_anzahl} Schluesselverwendung(en) in {len(quellen)} Quelle(n) geprueft"
+        if args.streng:
+            fehler = fehler + [f"Klartext statt Schluessel: {k}"
+                               for k in klartexte([os.path.join(basis, q) for q in STRENG_QUELLEN])]
         fehler_gesamt += len(fehler)
         warnungen_gesamt += len(warnungen)
 

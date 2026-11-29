@@ -80,27 +80,27 @@ func zeichne() -> void:
 	for k in inhalt.get_children():
 		k.queue_free()
 	limits.clear()
-	inhalt.add_child(_label("HÄNDLERAUKTION LINDHAFEN  ·  Woche %d" % (int(spiel.auktion["woche"]) + 1), 14, AKZENT))
-	inhalt.add_child(_label("Sie sehen das Fahrzeug, nicht die Gebote der anderen. Zum Zuschlag kommen Kommission "
-		+ "und Transport (%s). Kasse: %s" % [SpielAnzeige.eur(int(spiel.konfig["auktion_transport_cent"])),
-		SpielAnzeige.eur(spiel.kasse_cent)], 13, TEXT_LEISE))
+	inhalt.add_child(_label(T.t("auktion.kopf.titel", {"woche": int(spiel.auktion["woche"]) + 1}).to_upper(), 14, AKZENT))
+	inhalt.add_child(_label(T.t("auktion.regeln.hinweis", {"transport": T.eur(int(spiel.konfig["auktion_transport_cent"])),
+		"kasse": T.eur(spiel.kasse_cent)}), 13, TEXT_LEISE))
 	for los in spiel.auktion["lose"]:
 		var f: Dictionary = los["fahrzeug"]
 		var marke: String = kanon["marken"].get(f["marke"], {}).get("name", f["marke"])
 		var segment: String = kanon["segmente"].get(f["segment"], {}).get("name_de", f["segment"])
-		inhalt.add_child(_label("Los %s: %s %s · %d J · %s km" % [str(los["id"]).trim_prefix("l"), marke, segment,
-			int(f["alter_jahre"]), SpielAnzeige.tausender(int(f["km"]))], 16))
+		inhalt.add_child(_label(T.t("auktion.los.zeile", {"nummer": str(los["id"]).trim_prefix("l"), "fahrzeug":
+			T.t("fahrzeug.kurzzeile.zeile", {"marke": marke, "segment": segment, "alter": int(f["alter_jahre"]),
+			"km": T.km(int(f["km"]))})}), 16))
 		var zeile := HBoxContainer.new()
 		zeile.add_theme_constant_override("separation", 8)
 		inhalt.add_child(zeile)
 		match str(los["status"]):
 			"gewonnen":
-				zeile.add_child(_label("Zuschlag – steht jetzt in Ihrem Bestand.", 14, GUT))
+				zeile.add_child(_label(T.t("auktion.im_bestand.zeile"), 14, GUT))
 			"verloren":
-				zeile.add_child(_label("Überboten: Zuschlag bei %s%s." % [SpielAnzeige.eur(int(los["konkurrenz_cent"])),
-					" (Nordkranz)" if los["bieter"] == "nordkranz" else ""], 14, SCHLECHT))
+				zeile.add_child(_label(T.t("auktion.ueberboten_nordkranz.zeile" if los["bieter"] == "nordkranz"
+					else "auktion.ueberboten.zeile", {"betrag": T.eur(int(los["konkurrenz_cent"]))}), 14, SCHLECHT))
 			_:
-				zeile.add_child(_label_kurz("Ihr Limit (€):"))
+				zeile.add_child(_label_kurz(T.t("auktion.limit.feld") + ":"))
 				var feld := SpinBox.new()
 				feld.min_value = 0
 				feld.max_value = 200000
@@ -110,16 +110,16 @@ func zeichne() -> void:
 				zeile.add_child(feld)
 				limits[los["id"]] = feld
 				var k := Button.new()
-				k.text = "  Bieten  "
+				k.text = "  " + T.t("auktion.bieten.knopf") + "  "
 				var id: String = los["id"]
 				k.pressed.connect(func(): befehl.emit({"art": "auktion_bieten", "los": id, "limit_cent": int(limits[id].value) * 100}))
 				zeile.add_child(k)
 				if feld.value <= 0:
-					zeile.add_child(_label_kurz("nach Ihrer Rechnung bleibt hier nichts übrig"))
+					zeile.add_child(_label_kurz(T.t("auktion.nichts_uebrig.hinweis")))
 	var z := HBoxContainer.new()
 	inhalt.add_child(z)
 	var weg := Button.new()
-	weg.text = "  Halle verlassen  "
+	weg.text = "  " + T.t("auktion.verlassen.knopf") + "  "
 	weg.pressed.connect(schliesse)
 	z.add_child(weg)
 

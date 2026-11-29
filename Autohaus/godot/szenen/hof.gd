@@ -5,11 +5,11 @@ extends Node3D
 ## Unterschied zwischen Spanne je Auto und dem, was am Ende uebrig bleibt (Vorgabe V8).
 
 const BLICKE := {
-	KEY_1: {"name": "Uebersicht", "ziel": Vector3(23, 0, 15), "abstand": 46.0, "hoehe": 38.0, "drehung": 35.0},
-	KEY_2: {"name": "Ausstellung", "ziel": Vector3(14, 0, 5), "abstand": 22.0, "hoehe": 16.0, "drehung": 12.0},
-	KEY_3: {"name": "Einzelfahrzeug", "ziel": Vector3(4.4, 0.8, 5.5), "abstand": 8.5, "hoehe": 11.0, "drehung": 42.0},
-	KEY_4: {"name": "Werkstatt", "ziel": Vector3(25, 1, 28), "abstand": 20.0, "hoehe": 14.0, "drehung": 200.0},
-	KEY_5: {"name": "Vogelperspektive", "ziel": Vector3(23, 0, 17), "abstand": 56.0, "hoehe": 72.0, "drehung": 0.0},
+	KEY_1: {"name": "hof.blick_uebersicht.option", "ziel": Vector3(23, 0, 15), "abstand": 46.0, "hoehe": 38.0, "drehung": 35.0},
+	KEY_2: {"name": "hof.blick_ausstellung.option", "ziel": Vector3(14, 0, 5), "abstand": 22.0, "hoehe": 16.0, "drehung": 12.0},
+	KEY_3: {"name": "hof.blick_einzelfahrzeug.option", "ziel": Vector3(4.4, 0.8, 5.5), "abstand": 8.5, "hoehe": 11.0, "drehung": 42.0},
+	KEY_4: {"name": "hof.blick_werkstatt.option", "ziel": Vector3(25, 1, 28), "abstand": 20.0, "hoehe": 14.0, "drehung": 200.0},
+	KEY_5: {"name": "hof.blick_vogelperspektive.option", "ziel": Vector3(23, 0, 17), "abstand": 56.0, "hoehe": 72.0, "drehung": 0.0},
 }
 
 var kamera: Camera3D
@@ -19,7 +19,7 @@ var ziel := Vector3(23, 0, 15)
 var abstand := 46.0
 var hoehe_grad := 38.0
 var drehung_grad := 35.0
-var blick_name := "Uebersicht"
+var blick_name := "hof.blick_uebersicht.option"  ## Schluessel; angezeigt wird T.t(blick_name)
 var dreht_sich := false
 var zeigt_messleiste := true
 var zeigt_raster := false
@@ -215,7 +215,7 @@ func _bewege_kamera() -> void:
 	kamera.position = ziel + Vector3(abstand * cos(h) * sin(d), abstand * sin(h), abstand * cos(h) * cos(d))
 	kamera.look_at(ziel, Vector3.UP)
 	if ui:
-		ui.aktualisiere_kopf(blick_name, abstand)
+		ui.aktualisiere_kopf(T.t(blick_name), abstand)
 
 
 func _auf_fahrzeug_gewaehlt(id: String) -> void:
@@ -289,7 +289,7 @@ func _unhandled_input(ereignis: InputEvent) -> void:
 		elif ereignis.keycode == KEY_Z:
 			zeigt_zustand = not zeigt_zustand
 			_zustandsfarben(zeigt_zustand)
-			ui.zeige_meldung("Zustandsfarben " + ("an" if zeigt_zustand else "aus"))
+			ui.zeige_meldung(T.t("hof.zustandsfarben_an.meldung" if zeigt_zustand else "hof.zustandsfarben_aus.meldung"))
 		elif ereignis.keycode == KEY_SPACE:
 			dreht_sich = not dreht_sich
 		elif ereignis.keycode == KEY_T:
@@ -322,7 +322,7 @@ func _klick_auf_fahrzeug(bildschirm: Vector2) -> void:
 	var f: Dictionary = knoten.get_meta("fahrzeug")
 	var id := String(f.get("id", ""))
 	if float(f.get("preis_eur", 0)) <= 0:
-		ui.zeige_meldung("Das ist kein Fahrzeug aus dem Bestand.")
+		ui.zeige_meldung(T.t("hof.kein_bestand.meldung"))
 		return
 	ui.waehle(id)
 

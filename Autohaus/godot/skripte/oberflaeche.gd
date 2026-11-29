@@ -109,11 +109,11 @@ func _bestandsliste() -> void:
 
 	var kopf := HBoxContainer.new()
 	spalte.add_child(kopf)
-	kopf.add_child(_label("BESTAND", 15, AKZENT))
+	kopf.add_child(_label(T.t("hof.bestand.titel").to_upper(), 15, AKZENT))
 	var fuell := Control.new()
 	fuell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	kopf.add_child(fuell)
-	kopf.add_child(_label("sortieren: F1 Standzeit  F2 Preis  F3 Ertrag", 11, TEXT_LEISE))
+	kopf.add_child(_label(T.t("hof.sortieren.hinweis"), 11, TEXT_LEISE))
 
 	var trenner := HSeparator.new()
 	spalte.add_child(trenner)
@@ -165,7 +165,7 @@ func _fusszeile() -> void:
 	add_child(rahmen)
 	var reihe := HBoxContainer.new()
 	rahmen.add_child(reihe)
-	hinweis = _label("Klick: Fahrzeug waehlen  ·  Maus ziehen: drehen  ·  Rad: Abstand  ·  WASD: verschieben  ·  1-5: Blicke  ·  T: Tagesabschluss  ·  B: Liste  ·  M R Z: Messleiste, Raster, Zustand  ·  G: Geschichte     ", 13, TEXT_LEISE)
+	hinweis = _label(T.t("steuerung.graubox.zeile") + "     ", 13, TEXT_LEISE)
 	reihe.add_child(hinweis)
 	meldung = _label("", 13, GUT)
 	reihe.add_child(meldung)
@@ -175,14 +175,14 @@ func _fusszeile() -> void:
 func aktualisiere_kopf(blick: String, abstand: float) -> void:
 	var b: Dictionary = Daten.fahrzeuge.get("betrieb", {})
 	var w: Dictionary = Kalkulation.betrieb()
-	kopf_links.text = "%s  ·  %s\nKasse %s  ·  Bestand %d (%s)  ·  gebunden %s" % [
-		b.get("datum", "?"), b.get("phase", "?"),
-		Kalkulation.euro(w["kontostand"]), int(w["bestand"]),
-		Kalkulation.euro(w["bestandswert"]), Kalkulation.euro(w["gebundenes_kapital"])
-	]
-	kopf_rechts.text = "Kosten heute %s  ·  Langsteher: %d ueber Tag 8, %d ueber Tag 13\n%s  ·  %.0f m" % [
-		Kalkulation.euro(w["kosten_tag"]), int(w["ueber_warnung"]), int(w["ueber_risiko"]), blick, abstand
-	]
+	var k: Dictionary = Daten.fahrzeuge.get("kaufmaennisch", {})
+	kopf_links.text = T.t("kopf.graubox_links.zeile", {"datum": b.get("datum", "?"), "phase": b.get("phase", "?"),
+		"kasse": Kalkulation.euro(w["kontostand"]), "anzahl": int(w["bestand"]),
+		"wert": Kalkulation.euro(w["bestandswert"]), "gebunden": Kalkulation.euro(w["gebundenes_kapital"])})
+	kopf_rechts.text = T.t("kopf.graubox_rechts.zeile", {"kosten": Kalkulation.euro(w["kosten_tag"]),
+		"warnung": int(w["ueber_warnung"]), "tag_warnung": (int(k.get("standzeit_warnung_tage", 56)) + 6) / 7,
+		"risiko": int(w["ueber_risiko"]), "tag_risiko": (int(k.get("standzeit_risiko_tage", 90)) + 6) / 7,
+		"blick": blick, "abstand": int(round(abstand))})
 
 
 func fuelle_liste() -> void:
@@ -230,7 +230,7 @@ func fuelle_liste() -> void:
 		links.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		inhalt.add_child(links)
 		links.add_child(_label(String(f.get("modell", "?")), 14))
-		links.add_child(_label("%d · %s km · %s" % [int(f.get("baujahr", 0)), _tausender(int(f.get("km", 0))), String(Daten.zustand_optik(int(f.get("zustand", 3))).get("name", "?"))], 11, TEXT_LEISE))
+		links.add_child(_label(T.t("hof.listenzeile.zeile", {"baujahr": int(f.get("baujahr", 0)), "km": T.km(int(f.get("km", 0))), "zustand": String(Daten.zustand_optik(int(f.get("zustand", 3))).get("name", "?"))}), 11, TEXT_LEISE))
 
 		var rechts := VBoxContainer.new()
 		rechts.add_theme_constant_override("separation", 0)
@@ -268,38 +268,39 @@ func _zeichne_karte(id: String) -> void:
 	var typ: Dictionary = alle_typen[String(f["typ"])]
 
 	karte.add_child(_label(String(f.get("modell", "?")), 20, AKZENT))
-	karte.add_child(_label("%s · Baujahr %d · %s km · %s" % [
-		String(typ.get("name_de", "")), int(f.get("baujahr", 0)), _tausender(int(f.get("km", 0))), String(f.get("eingekauft_bei", "?"))
-	], 12, TEXT_LEISE))
+	karte.add_child(_label(T.t("fahrzeug.kartenkopf.zeile", {"typ": String(typ.get("name_" + T.sprache, typ.get("name_de", ""))),
+		"baujahr": int(f.get("baujahr", 0)), "km": T.km(int(f.get("km", 0))), "herkunft": String(f.get("eingekauft_bei", "?"))}),
+		12, TEXT_LEISE))
 	karte.add_child(HSeparator.new())
 
-	karte.add_child(_label("MASSE", 12, TEXT_LEISE))
-	karte.add_child(_label("%.2f x %.2f x %.2f m  ·  Radstand %.2f m  ·  %d kg" % [
-		float(typ["laenge"]), float(typ["breite"]), float(typ["hoehe"]), float(typ["radstand"]), int(typ.get("leergewicht_kg", 0))
-	], 13))
+	karte.add_child(_label(T.t("fahrzeug.masse.titel").to_upper(), 12, TEXT_LEISE))
+	karte.add_child(_label(T.t("fahrzeug.masse.zeile", {"laenge": T.dezimal(float(typ["laenge"]), 2),
+		"breite": T.dezimal(float(typ["breite"]), 2), "hoehe": T.dezimal(float(typ["hoehe"]), 2),
+		"radstand": T.dezimal(float(typ["radstand"]), 2), "gewicht": T.zahl(int(typ.get("leergewicht_kg", 0)))}), 13))
 	karte.add_child(HSeparator.new())
 
-	karte.add_child(_label("KALKULATION", 12, TEXT_LEISE))
-	_zeile("Einkauf", -r["einkauf"])
+	karte.add_child(_label(T.t("fahrzeug.kalkulation.titel").to_upper(), 12, TEXT_LEISE))
+	_zeile(T.t("fahrzeug.einkauf.beschriftung"), -r["einkauf"])
 	if r["reparatur"] > 0:
-		_zeile("Reparatur", -r["reparatur"])
-	_zeile("Aufbereitung", -r["aufbereitung"])
-	_zeile("Verkaufspreis", r["verkaufspreis"], true)
-	_zeile("Rohertrag  (%.1f %%)" % r["rohertrag_prozent"], r["rohertrag"], true, GUT if r["rohertrag"] > 0 else SCHLECHT)
+		_zeile(T.t("fahrzeug.reparatur.beschriftung"), -r["reparatur"])
+	_zeile(T.t("fahrzeug.aufbereitung.beschriftung"), -r["aufbereitung"])
+	_zeile(T.t("fahrzeug.verkaufspreis.beschriftung"), r["verkaufspreis"], true)
+	_zeile(T.t("fahrzeug.rohertrag_anteil.zeile", {"anteil": T.prozent(T.dezimal(r["rohertrag_prozent"]))}), r["rohertrag"], true, GUT if r["rohertrag"] > 0 else SCHLECHT)
 	karte.add_child(HSeparator.new())
-	_zeile("Differenzbesteuerung (19/119 der Marge)", -r["steuer"])
-	_zeile("Standkosten (%d Markttage x %.0f EUR)" % [int(r["standzeit_markttage"]), r["standkosten_tag"]], -r["standkosten"])
-	_zeile("Gewaehrleistungsruecklage", -r["gewaehrleistung"])
+	_zeile(T.t("fahrzeug.differenzbesteuerung_marge.zeile"), -r["steuer"])
+	_zeile(T.t("fahrzeug.standkosten_kurz.zeile", {"markttage": int(r["standzeit_markttage"]), "satz": Kalkulation.euro(r["standkosten_tag"])}), -r["standkosten"])
+	_zeile(T.t("fahrzeug.gewaehrleistung.beschriftung"), -r["gewaehrleistung"])
 	var db_farbe := GUT if r["deckungsbeitrag"] > 0 else SCHLECHT
-	_zeile("Bleibt uebrig  (%.1f %%)" % r["deckungsbeitrag_prozent"], r["deckungsbeitrag"], true, db_farbe)
+	_zeile(T.t("fahrzeug.bleibt_uebrig_anteil.zeile", {"anteil": T.prozent(T.dezimal(r["deckungsbeitrag_prozent"]))}), r["deckungsbeitrag"], true, db_farbe)
 
 	var hinweis_text := ""
 	if r["deckungsbeitrag"] < 0:
-		hinweis_text = "Dieses Fahrzeug steht zu lange: die Standkosten haben die Marge aufgefressen. Preis senken oder abstossen."
-	elif r["standzeit_markttage"] >= 56:
-		hinweis_text = "Ueber der mittleren Standzeit von 56 Markttagen (Tag 8). Jeder weitere Markttag kostet rund 25 Euro."
+		hinweis_text = T.t("fahrzeug.zu_lange.hinweis")
+	elif r["standzeit_markttage"] >= _warnung_markttage():
+		hinweis_text = T.t("fahrzeug.ueber_mittel.hinweis", {"markttage": _warnung_markttage(),
+			"tag": (_warnung_markttage() + 6) / 7, "satz": Kalkulation.euro(r["standkosten_tag"])})
 	elif r["rohertrag_prozent"] > 14:
-		hinweis_text = "Gute Spanne. Wenn es schnell weggeht, ist das ein Fahrzeug nach Plan."
+		hinweis_text = T.t("fahrzeug.gute_spanne.hinweis")
 	if hinweis_text != "":
 		karte.add_child(HSeparator.new())
 		var h := _label(hinweis_text, 12, Color(0.95, 0.82, 0.45))
@@ -330,34 +331,39 @@ func zeige_bilanz(an: bool) -> void:
 	for kind in bilanz.get_children():
 		kind.queue_free()
 	var w: Dictionary = Kalkulation.betrieb()
-	bilanz.add_child(_label("TAGESABSCHLUSS", 19, AKZENT))
-	bilanz.add_child(_label("So sieht der Betrieb aus, wenn man nicht nur auf die Spanne je Auto schaut.", 12, TEXT_LEISE))
+	bilanz.add_child(_label(T.t("abschluss.bilanz.titel").to_upper(), 19, AKZENT))
+	bilanz.add_child(_label(T.t("abschluss.einleitung.hinweis"), 12, TEXT_LEISE))
 	bilanz.add_child(HSeparator.new())
-	_bilanzzeile("Fahrzeuge im Bestand", "%d" % int(w["bestand"]))
-	_bilanzzeile("Verkaufswert des Bestands", Kalkulation.euro(w["bestandswert"]))
-	_bilanzzeile("gebundenes Kapital (Einkauf, Reparatur, Aufbereitung)", Kalkulation.euro(w["gebundenes_kapital"]))
-	_bilanzzeile("laenger als 56 Markttage (Tag 8) auf dem Hof", "%d Fahrzeuge" % int(w["ueber_warnung"]), Color(0.98, 0.70, 0.28))
-	_bilanzzeile("laenger als 90 Markttage (Tag 13, Risikobestand)", "%d Fahrzeuge" % int(w["ueber_risiko"]), SCHLECHT)
-	bilanz.add_child(HSeparator.new())
-
-	bilanz.add_child(_label("WAS DER TAG KOSTET", 12, TEXT_LEISE))
-	_bilanzzeile("Standkosten aller %d Fahrzeuge" % int(w["bestand"]), Kalkulation.euro(-w["standkosten_tag"]), SCHLECHT)
-	_bilanzzeile("Fixkosten anteilig (%s je Marktmonat)" % Kalkulation.euro(w["fixkosten_monat"]), Kalkulation.euro(-w["fixkosten_tag"]), SCHLECHT)
-	_bilanzzeile("Kosten gesamt je Tag", Kalkulation.euro(-w["kosten_tag"]), SCHLECHT)
+	_bilanzzeile(T.t("abschluss.bestand_anzahl.zeile"), T.zahl(int(w["bestand"])))
+	_bilanzzeile(T.t("abschluss.bestandswert.zeile"), Kalkulation.euro(w["bestandswert"]))
+	_bilanzzeile(T.t("abschluss.gebunden.zeile"), Kalkulation.euro(w["gebundenes_kapital"]))
+	_bilanzzeile(T.t("abschluss.ueber_warnung.zeile", {"markttage": _warnung_markttage(), "tag": (_warnung_markttage() + 6) / 7}), T.tn("abschluss.fahrzeuge.zeile", int(w["ueber_warnung"])), Color(0.98, 0.70, 0.28))
+	_bilanzzeile(T.t("abschluss.ueber_risiko.zeile", {"markttage": _risiko_markttage(), "tag": (_risiko_markttage() + 6) / 7}), T.tn("abschluss.fahrzeuge.zeile", int(w["ueber_risiko"])), SCHLECHT)
 	bilanz.add_child(HSeparator.new())
 
-	bilanz.add_child(_label("WENN ALLES ZUM AKTUELLEN PREIS WEGGEHT", 12, TEXT_LEISE))
-	_bilanzzeile("Rohertrag aller Fahrzeuge", Kalkulation.euro(w["erwarteter_rohertrag"]), GUT)
-	_bilanzzeile("davon nach Steuer, Stand- und Garantiekosten", Kalkulation.euro(w["erwarteter_deckungsbeitrag"]),
+	bilanz.add_child(_label(T.t("abschluss.tageskosten.titel").to_upper(), 12, TEXT_LEISE))
+	_bilanzzeile(T.t("abschluss.standkosten_alle.zeile"), Kalkulation.euro(-w["standkosten_tag"]), SCHLECHT)
+	_bilanzzeile(T.t("abschluss.fixkosten_anteilig.zeile", {"betrag": Kalkulation.euro(w["fixkosten_monat"])}), Kalkulation.euro(-w["fixkosten_tag"]), SCHLECHT)
+	_bilanzzeile(T.t("abschluss.kosten_gesamt.zeile"), Kalkulation.euro(-w["kosten_tag"]), SCHLECHT)
+	bilanz.add_child(HSeparator.new())
+
+	bilanz.add_child(_label(T.t("abschluss.wenn_alles_weggeht.titel").to_upper(), 12, TEXT_LEISE))
+	_bilanzzeile(T.t("abschluss.rohertrag_alle.zeile"), Kalkulation.euro(w["erwarteter_rohertrag"]), GUT)
+	_bilanzzeile(T.t("abschluss.nach_kosten.zeile"), Kalkulation.euro(w["erwarteter_deckungsbeitrag"]),
 		GUT if w["erwarteter_deckungsbeitrag"] > 0 else SCHLECHT)
-	_bilanzzeile("im Schnitt je Fahrzeug", Kalkulation.euro(w["db_schnitt"]))
-	_bilanzzeile("noetige Verkaeufe je Marktmonat, nur fuer die Fixkosten", "%.1f Fahrzeuge" % w["noetige_verkaeufe_monat"], Color(0.95, 0.82, 0.45))
+	_bilanzzeile(T.t("abschluss.schnitt.zeile"), Kalkulation.euro(w["db_schnitt"]))
+	_bilanzzeile(T.t("abschluss.noetige_verkaeufe.zeile"), T.t("abschluss.fahrzeuge_dezimal.zeile", {"wert": T.dezimal(w["noetige_verkaeufe_monat"])}), Color(0.95, 0.82, 0.45))
 	bilanz.add_child(HSeparator.new())
-	var schluss := _label("Deshalb entscheidet die Standzeit, nicht der Aufschlag: bei einem Fahrzeug fuer 18.000 Euro kosten 56 Markttage (Tag 8) auf dem Hof rund 1.350 Euro und damit die halbe Marge. Je guenstiger das Auto, desto hoeher muss die prozentuale Spanne sein.", 13, Color(0.95, 0.82, 0.45))
+	# Beispiel aus V8 (INHABER-VORGABEN): 18.000-Euro-Fahrzeug, Standkosten nach K1 fuer die Warnschwelle.
+	var beispiel := Kalkulation.fuer_fahrzeug({"typ": "kompaktklasse", "baujahr": 2020, "km": 60000, "preis_eur": 18000,
+		"einkauf_eur": 15300, "standzeit_markttage": _warnung_markttage()})
+	var schluss := _label(T.t("abschluss.standzeit_lehre.hinweis", {"wert": T.eur(1800000), "markttage": _warnung_markttage(),
+		"tag": (_warnung_markttage() + 6) / 7, "kosten": Kalkulation.euro(beispiel["standkosten"])}) + " "
+		+ T.t("abschluss.spanne_lehre.hinweis"), 13, Color(0.95, 0.82, 0.45))
 	schluss.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	schluss.custom_minimum_size = Vector2(580, 0)
 	bilanz.add_child(schluss)
-	bilanz.add_child(_label("T schliesst dieses Fenster.", 11, TEXT_LEISE))
+	bilanz.add_child(_label(T.t("abschluss.schliessen.hinweis"), 11, TEXT_LEISE))
 	# Erst nach dem Fuellen steht die Groesse fest, dann mittig setzen
 	await get_tree().process_frame
 	var sicht := get_viewport().get_visible_rect().size
@@ -374,12 +380,21 @@ func _bilanzzeile(bezeichnung: String, wert: String, farbe: Color = TEXT) -> voi
 	reihe.add_child(_label(wert, 14, farbe))
 
 
+func _warnung_markttage() -> int:
+	return int(Daten.fahrzeuge.get("kaufmaennisch", {}).get("standzeit_warnung_tage", 56))
+
+
+func _risiko_markttage() -> int:
+	return int(Daten.fahrzeuge.get("kaufmaennisch", {}).get("standzeit_risiko_tage", 90))
+
+
 func setze_sortierung(art: String) -> void:
 	sortierung = art
 	fuelle_liste()
 	if gewaehlt != "":
 		waehle(gewaehlt)
-	zeige_meldung("Sortiert nach %s" % {"standtage": "Standzeit", "preis": "Preis", "ertrag": "Ertrag"}.get(art, art))
+	var namen := {"standtage": "hof.sort_standzeit.option", "preis": "hof.sort_preis.option", "ertrag": "hof.sort_ertrag.option"}
+	zeige_meldung(T.t("hof.sortiert.meldung", {"art": T.t(namen.get(art, "hof.sort_standzeit.option"))}))
 
 
 func schalte_liste() -> void:

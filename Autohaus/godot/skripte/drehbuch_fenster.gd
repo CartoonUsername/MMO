@@ -176,15 +176,12 @@ func _zeile(s: Dictionary) -> String:
 
 func _zeichne() -> void:
 	text.text = "\n".join(verlauf.slice(maxi(0, verlauf.size() - 6)))
-	var en := leser.sprache == "en"
+	var andere := T.t("einstellung.andere_sprache.option")
 	if wahl_offen:
-		fuss.text = "1-%d: choose  ·  L: Deutsch  ·  Esc: close" % antworten.get_child_count() if en \
-			else "1-%d: Antwort wählen  ·  L: English  ·  Esc: schließen" % antworten.get_child_count()
+		fuss.text = T.t("steuerung.dialog_wahl.zeile", {"anzahl": antworten.get_child_count(), "andere": andere})
 	else:
-		var n_en := "" if spielmodus else "  ·  N: next scene"
-		var n_de := "" if spielmodus else "  ·  N: nächste Szene"
-		fuss.text = ("Space: next%s  ·  L: Deutsch  ·  Esc: close" % n_en) if en \
-			else ("Leertaste: weiter%s  ·  L: English  ·  Esc: schließen" % n_de)
+		fuss.text = T.t("steuerung.dialog_weiter.zeile" if spielmodus else "steuerung.dialog_weiter_szene.zeile",
+			{"andere": andere})
 
 
 func _input(ereignis: InputEvent) -> void:
@@ -207,6 +204,7 @@ func _input(ereignis: InputEvent) -> void:
 			KEY_L:
 				leser.sprache = "en" if leser.sprache == "de" else "de"
 				sprache_wunsch = leser.sprache
+				T.setze_sprache(leser.sprache)  # L schaltet die ganze Oberflaeche um
 				titel.text = "%s   (%d/%d)" % [leser.titel(), folge_index + 1, folge.size()]
 				_zeichne()
 			KEY_1, KEY_2, KEY_3, KEY_4:

@@ -611,3 +611,20 @@ class TestHilfsfunktionen(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class Streng(unittest.TestCase):
+    """--streng (ap_texte_tr): kein Klartext in godot/szenen und godot/skripte."""
+
+    def test_klartext_erkennung(self):
+        import validate_ui_texte as vu
+        for s in ("Tag beenden", "Prüfung", "Kaufen", "KALKULATION", "Kasse %s", "[color=#%s]Tag %d[/color]"):
+            self.assertTrue(vu.ist_klartext(s), s)
+        for s in ("kunde_abgesprungen", "res://szenen/hof.tscn", "  ·  ", "%s %d", "{betrag}", "OK", "hof.bestand.zeile"):
+            self.assertFalse(vu.ist_klartext(s), s)
+
+    def test_projekt_hat_keinen_klartext(self):
+        import validate_ui_texte as vu
+        basis = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        funde = vu.klartexte([os.path.join(basis, q) for q in vu.STRENG_QUELLEN])
+        self.assertEqual(funde, [], "Texte gehoeren nach daten/ui_texte.json")

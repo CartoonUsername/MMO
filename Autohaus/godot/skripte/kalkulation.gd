@@ -129,7 +129,7 @@ static func euro(betrag: float) -> String:
 ## Ein Spieltag umfasst 7 Markttage (Kanon welt.marktzeit); angebrochene Spieltage zaehlen mit.
 static func standzeit_text(markttage: float) -> String:
 	var m := int(markttage)
-	return "Tag %d · %d Markttage" % [(m + 6) / 7, m]
+	return T.t("zeit.standzeit_beide_uhren.zeile", {"tag": (m + 6) / 7, "markttage": m})
 
 
 static func standzeit_farbe(tage: float) -> Color:

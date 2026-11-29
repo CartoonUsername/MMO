@@ -1,0 +1,57 @@
+extends Testfall
+## Oberflaechentexte (ap_texte_tr): Uebersetzung ueber den TranslationServer, Platzhalter, Mehrzahl, Zahlenformate,
+## und jeder dynamisch gebaute Schluessel existiert (die Python-Pruefung P12 sieht nur feste Schluessel).
+
+var ui: Dictionary
+
+
+func _init() -> void:
+	ui = lade_json("res://daten/kern/ui_texte.json")
+	T.lade(ui)
+
+
+func _hat(schluessel: String) -> bool:
+	return ui["schluessel"].has(schluessel)
+
+
+func test_uebersetzen_und_umschalten() -> void:
+	T.setze_sprache("de")
+	pruefe_gleich(T.t("hof.bestand.zeile", {"anzahl": 3}), "3 Fahrzeuge im Bestand")
+	pruefe_gleich(T.tn("abschluss.fahrzeuge.zeile", 1), "1 Fahrzeug")
+	pruefe_gleich(T.tn("abschluss.fahrzeuge.zeile", 4), "4 Fahrzeuge")
+	pruefe_gleich(T.eur(123456789), "1.234.568 €")
+	pruefe_gleich(T.eur(-50000), "-500 €")
+	pruefe_gleich(T.dezimal(4.44), "4,4")
+	pruefe_gleich(T.prozent(T.dezimal(12.25)), "12,3 %")
+	T.setze_sprache("en")
+	pruefe_gleich(T.t("hof.bestand.zeile", {"anzahl": 3}), "3 vehicles in stock")
+	pruefe_gleich(T.tn("abschluss.fahrzeuge.zeile", 1), "1 car")
+	pruefe_gleich(T.eur(123456789), "€1,234,568")
+	pruefe_gleich(T.dezimal(4.44), "4.4")
+	pruefe_gleich(T.km(12345), "12,345 km")
+	T.setze_sprache("de")
+	pruefe_gleich(T.t("gibt.es.nicht"), "[gibt.es.nicht]", "fehlender Schluessel ist sichtbar")
+
+
+func test_dynamische_schluessel_existieren() -> void:
+	var vd: Dictionary = lade_json("res://daten/kern/verhandlung.json")
+	var kanon: Dictionary = lade_json("res://daten/kern/kanon.json")
+	for zug in ["bedarf", "praesentation", "antwort", "uebergehen", "zugabe", "forderung", "annehmen", "halten",
+			"abschliessen", "aufgeben", "inzahlung_bewerten", "inzahlung_anbieten"]:
+		pruefe_wahr(_hat("verhandlung.zug_%s.meldung" % zug), "Zug " + zug)
+	for t in vd["kundentypen"]:
+		pruefe_wahr(_hat("verhandlung.typ_%s.beschriftung" % t["id"]), "Kundentyp " + t["id"])
+	for m in kanon["welt"]["kalender"]["monate"]:
+		pruefe_wahr(_hat("zeit.monat_%s.beschriftung" % m), "Monat " + m)
+	for w in kanon["welt"]["kalender"]["wochentage"]:
+		pruefe_wahr(_hat("zeit.wochentag_%s.beschriftung" % w), "Wochentag " + w)
+	var spiel_skript: GDScript = load("res://szenen/spiel.gd")
+	var konstanten := spiel_skript.get_script_constant_map()
+	for eid in konstanten["EREIGNIS_TEXT"]:
+		pruefe_wahr(_hat(konstanten["EREIGNIS_TEXT"][eid]), "Tagebuch " + eid)
+		pruefe_wahr(kanon["ereignisse"].any(func(e): return e["id"] == eid), "Kanon-Ereignis " + eid)
+	for m in konstanten["MAENGEL_TEXT"]:
+		pruefe_wahr(_hat(konstanten["MAENGEL_TEXT"][m]), "Mangel " + m)
+	var hof_skript: GDScript = load("res://szenen/hof.gd")
+	for taste in hof_skript.get_script_constant_map()["BLICKE"]:
+		pruefe_wahr(_hat(hof_skript.get_script_constant_map()["BLICKE"][taste]["name"]), "Blick")
