@@ -26,6 +26,9 @@ var fenster: DrehbuchFenster
 var gespraech_fenster: GespraechFenster
 var auktion_fenster: AuktionFenster
 var auktion_knopf: Button
+var boerse_fenster: BoerseFenster
+var werkstatt_fenster: WerkstattFenster
+var auszeichnen_fenster: AuszeichnenFenster
 
 var kopf: Label
 var regel: Label
@@ -62,6 +65,14 @@ func _ready() -> void:
 	add_child(auktion_fenster)
 	auktion_fenster.befehl.connect(_auf_gebot)
 	auktion_fenster.geschlossen.connect(_nach_fenster)
+	# Handelsbildschirme (ap_bildschirme_handel, 03 Abschnitte 4.1, 4.2, 4.5, 12)
+	boerse_fenster = BoerseFenster.new()
+	werkstatt_fenster = WerkstattFenster.new()
+	auszeichnen_fenster = AuszeichnenFenster.new()
+	for f in [boerse_fenster, werkstatt_fenster, auszeichnen_fenster]:
+		add_child(f)
+		f.befehl.connect(_auf_fenster_befehl.bind(f))
+		f.geschlossen.connect(_nach_fenster)
 	_aktualisiere()
 	if hinweis != "":
 		meldung.text = hinweis
@@ -94,9 +105,11 @@ func _lade_oder_neu() -> String:
 				Spielstand.WURZEL, r["ersatz"])
 			if e["ok"]:
 				spiel = e["spiel"]
+				spiel.inspektion = Daten.k("inspektion")
 				return T.t("wiedereinstieg.stand_beschaedigt.meldung", {"tag": int(e["kopf"]["spieltag"])})
 		if r["ok"]:
 			spiel = r["spiel"]
+			spiel.inspektion = Daten.k("inspektion")
 			return T.t("wiedereinstieg.weiter_an_tag.meldung", {"tag": spiel.spieltag()})
 	_neues_spiel(_seed_aus_argumenten())
 	return ""
@@ -104,6 +117,33 @@ func _lade_oder_neu() -> String:
 
 func _neues_spiel(seed: String) -> void:
 	spiel = KernSpiel.new(seed, Daten.k("preismodell"), kanon_roh, KernSpiel.SPIELMODUS, quests, Daten.k("verhandlung"))
+	spiel.inspektion = Daten.k("inspektion")
+
+
+func _fenster_offen() -> bool:
+	for f in [fenster, gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster]:
+		if f != null and f.visible:
+			return true
+	return false
+
+
+## Befehl aus einem Handelsbildschirm: im Kern ausfuehren, melden, Bildschirm neu zeichnen.
+func _auf_fenster_befehl(b: Dictionary, f: FensterBasis) -> void:
+	var r := spiel.befehl(b)
+	var texte := {"kaufen": T.t("boerse.gekauft.meldung"), "ablehnen": T.t("boerse.abgelehnt.meldung"),
+		"pruefen": T.t("besichtigung.geprueft.meldung"),
+		"schaetzen": T.t("besichtigung.schaetzung_gemerkt.meldung", {"betrag": _eur(int(b.get("wert_cent", 0)))}),
+		"reparieren": T.t("werkstatt.auftrag_erstellt.meldung"),
+		"inserieren": T.t("fahrzeug.ausgezeichnet.meldung", {"betrag": _eur(int(b.get("preis_cent", 0)))})}
+	_melde(r, texte.get(b["art"], ""))
+	if r.get("grund", "") == "schon_verkauft":
+		meldung.text = T.t("boerse.schon_weg.meldung")
+		meldung.add_theme_color_override("font_color", SCHLECHT)
+	_aktualisiere()
+	if b["art"] == "inserieren" and r.get("ok", false):
+		f.schliesse()
+	else:
+		f.zeichne()
 
 
 func _speichern() -> void:
@@ -236,7 +276,7 @@ func _offene_gespraeche() -> Array:
 
 
 func _tag_beenden() -> void:
-	if gespraech_fenster.visible or auktion_fenster.visible:
+	if [gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster].any(func(f): return f.visible):
 		return
 	var ziel := (spiel.markttag / spiel.faktor + 1) * spiel.faktor
 	while spiel.markttag < ziel:
@@ -378,7 +418,7 @@ func _nachlesen() -> void:
 
 func _unhandled_input(ereignis: InputEvent) -> void:
 	if ereignis is InputEventKey and ereignis.pressed and not ereignis.echo and not fenster.visible \
-			and not gespraech_fenster.visible and not auktion_fenster.visible:
+			and not _fenster_offen():
 		if ereignis.keycode == KEY_G:
 			_nachlesen()
 		elif ereignis.keycode == KEY_ENTER:
@@ -501,26 +541,28 @@ func _anzeigename(p: Dictionary) -> String:
 
 func _zeige_angebote() -> void:
 	_leeren(angebote_box)
+	var oeffnen := Button.new()
+	oeffnen.text = T.t("boerse.oeffnen.knopf")
+	oeffnen.pressed.connect(func(): boerse_fenster.oeffne(spiel, kanon))
+	angebote_box.add_child(oeffnen)
 	for a in spiel.angebote:
 		var f: Dictionary = a["fahrzeug"]
-		angebote_box.add_child(_label(_fahrzeug_text(f), 14))
-		var info := T.t("boerse.forderung.zeile", {"betrag": _eur(int(a["forderung_cent"]))})
-		if a["geprueft"]:
-			info += "  ·  " + T.t("fahrzeug.befunde.zeile", {"liste": _befunde(f)})
-		angebote_box.add_child(_label(info, 12, TEXT_LEISE))
-		var zeile := HBoxContainer.new()
-		angebote_box.add_child(zeile)
-		if not a["geprueft"]:
-			_knopf(zeile, T.t("besichtigung.sichtpruefung.knopf"), {"art": "pruefen", "angebot": a["id"]}, T.t("besichtigung.geprueft.meldung"))
-		_knopf(zeile, T.t("boerse.kaufen.knopf"), {"art": "kaufen", "angebot": a["id"], "preis_cent": int(a["forderung_cent"])}, T.t("boerse.gekauft.meldung"))
+		var k := Button.new()
+		k.flat = true
+		k.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		k.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		k.text = _fahrzeug_text(f) + "\n" + T.t("boerse.forderung.zeile", {"betrag": _eur(int(a["forderung_cent"]))})
+		var aid: String = a["id"]
+		k.pressed.connect(func(): boerse_fenster.oeffne(spiel, kanon, aid))
+		angebote_box.add_child(k)
 
 
 func _befunde(f: Dictionary) -> String:
 	var b: Array = []
 	for bt in KernBewertung.STANDARDZUSTAND:
 		if int(f["zustand"].get(bt, 2)) >= 3:
-			b.append(bt)
-	return "keine" if b.is_empty() else ", ".join(b)
+			b.append(FensterBasis.bauteil_name(bt))
+	return T.t("fahrzeug.keine_befunde.zeile") if b.is_empty() else ", ".join(b)
 
 
 func _zeige_bestand() -> void:
@@ -551,6 +593,12 @@ func _zeige_bestand() -> void:
 			status.append(T.t("fahrzeug.kunde_wartet.zeile"))
 		if p["inserat_cent"] != null:
 			status.append(T.t("fahrzeug.inseriert.zeile", {"betrag": _eur(int(p["inserat_cent"]))}))
+		if p.has("schaetzung_cent"):
+			var mw := 0
+			for e in spiel.protokoll.ereignisse:
+				if e["id"] == "wertschaetzung_aufgeloest" and e["parameter"]["fahrzeug"] == p["id"]:
+					mw = int(e["parameter"]["marktwert_eur"]) * 100
+			status.append(T.t("fahrzeug.abweichung.zeile", {"schaetzung": _eur(int(p["schaetzung_cent"])), "marktwert": _eur(mw)}))
 		bestand_box.add_child(_label("  ·  ".join(status), 12, TEXT_LEISE))
 		var zeile := HBoxContainer.new()
 		bestand_box.add_child(zeile)
@@ -560,16 +608,17 @@ func _zeige_bestand() -> void:
 			_knopf(zeile, T.t("fahrzeug.papiere.knopf"), {"art": "papiere_pruefen", "fahrzeug": p["id"]}, T.t("fahrzeug.papiere_gelesen.meldung"))
 		if not p.get("gutachten", false) and not gutachten_laeuft.has(p["id"]):
 			_knopf(zeile, T.t("fahrzeug.gutachten.knopf"), {"art": "gutachten", "fahrzeug": p["id"]}, T.t("fahrzeug.gutachten_beauftragt.meldung"))
-		if not in_werkstatt.has(p["id"]):
-			for bt in Daten.k("preismodell")["zustand"]["technikbauteile"]:
-				if int(f["zustand"].get(bt, 2)) >= 3:
-					_knopf(zeile, T.t("werkstatt.reparieren.knopf", {"bauteil": str(bt)}), {"art": "reparieren", "fahrzeug": p["id"], "bauteil": bt}, T.t("werkstatt.auftrag_erstellt.meldung"))
-					break
-			if p["inserat_cent"] == null:
-				var niveau: float = KernBewertung.marktwert(f, KernBewertung.tag_aus_markttag(spiel.markttag, spiel.modell),
-					spiel.markt, spiel.modell, kanon)["inseratsniveau_eur"]
-				var preis := KernKalkulation.cent(niveau)
-				_knopf(zeile, T.t("fahrzeug.inserieren.knopf", {"betrag": _eur(preis)}), {"art": "inserieren", "fahrzeug": p["id"], "preis_cent": preis}, T.t("fahrzeug.inseriert.meldung"))
+		var fid: String = p["id"]
+		if f["zustand"].values().any(func(s): return int(s) >= 3) or in_werkstatt.has(fid):
+			var w := Button.new()
+			w.text = T.t("werkstatt.oeffnen.knopf")
+			w.pressed.connect(func(): werkstatt_fenster.oeffne(spiel, kanon, fid))
+			zeile.add_child(w)
+		if not in_werkstatt.has(fid) and not p.has("gespraech"):
+			var a := Button.new()
+			a.text = T.t("fahrzeug.auszeichnen_kurz.knopf")
+			a.pressed.connect(func(): auszeichnen_fenster.oeffne(spiel, kanon, fid))
+			zeile.add_child(a)
 
 
 const EREIGNIS_TEXT := {
@@ -686,6 +735,27 @@ func _mache_bilder(ordner: String) -> void:
 		_auf_gebot({"art": "auktion_bieten", "los": los["id"], "limit_cent": auktion_fenster.vorschlag_cent(los)})
 	await _bild(ordner, "spiel-6-auktion")
 	auktion_fenster.schliesse()
+	# Handelsbildschirme (ap_bildschirme_handel)
+	_lies_alles()
+	boerse_fenster.oeffne(spiel, kanon, spiel.angebote[0]["id"] if not spiel.angebote.is_empty() else "")
+	await _bild(ordner, "spiel-7-boerse")
+	if not spiel.angebote.is_empty():
+		_auf_fenster_befehl({"art": "pruefen", "angebot": boerse_fenster.gewaehlt}, boerse_fenster)
+		boerse_fenster.ansicht = "besichtigung"
+		boerse_fenster.zeichne()
+		await _bild(ordner, "spiel-8-besichtigung")
+	boerse_fenster.schliesse()
+	for p in spiel.bestand:
+		if p["fahrzeug"]["zustand"].values().any(func(s): return int(s) >= 3):
+			werkstatt_fenster.oeffne(spiel, kanon, p["id"])
+			werkstatt_fenster.qualitaet = "notloesung"
+			werkstatt_fenster.zeichne()
+			await _bild(ordner, "spiel-9-werkstatt")
+			werkstatt_fenster.schliesse()
+			break
+	auszeichnen_fenster.oeffne(spiel, kanon, spiel.bestand[0]["id"])
+	await _bild(ordner, "spiel-10-auszeichnen")
+	auszeichnen_fenster.schliesse()
 	print("SPIEL-FERTIG Tag=%d Kasse=%d Kapitel=%d Gesehen=%d Ereignisse=%d" % [spiel.spieltag(), spiel.kasse_cent,
 		_laufendes_kapitel(), spiel.gesehen.size(), spiel.protokoll.ereignisse.size()])
 	get_tree().quit()

@@ -45,6 +45,7 @@ var reklamationen: Array = []
 var taeuschungen := 0
 var rivale_preiskampf := false
 var pleite := false
+var inspektion: Dictionary = {}        ## daten/inspektion.json (K9), nur fuer die Anzeige-Hilfen
 var verhandlung: Dictionary = {}
 var standardmarkt: KernMarkt           ## Bezugsmarkt der K1-Rechnungen (preissim-Standard "autohaus")
 var gespraeche: Array = []             ## {id, fahrzeug, status, lage, spiel: KernGespraech, ablauf_markttag, angebot}
@@ -323,6 +324,10 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _auktion_bieten(b)
 		"zertifizierung":
 			ergebnis = _zertifizierung(b)
+		"ablehnen":
+			ergebnis = _ablehnen(b)
+		"schaetzen":
+			ergebnis = _schaetzen(b)
 		_:
 			ergebnis = {"ok": false, "grund": "unbekannter_befehl"}
 	if ergebnis["ok"]:
@@ -423,7 +428,141 @@ func _kaufen(b: Dictionary) -> Dictionary:
 		"kaufpreis_eur": eur(preis), "marktwert_eur": eur(mw),
 		"abschlag_prozent": KernRechnen.teile_gerundet((mw - preis) * 10000, mw) if mw != 0 else 0,
 		"tag": spieltag()})
+	if a.has("schaetzung_cent"):
+		var sch := int(a["schaetzung_cent"])
+		bestand[-1]["schaetzung_cent"] = sch
+		_schreibe("wertschaetzung_aufgeloest", {"fahrzeug": fid, "geschaetzter_wert_eur": eur(sch), "marktwert_eur": eur(mw),
+			"abweichung_prozent": KernRechnen.teile_gerundet((sch - mw) * 100, mw) if mw != 0 else 0})
 	return {"ok": true, "fahrzeug": fid}
+
+
+func _ablehnen(b: Dictionary) -> Dictionary:
+	var a: Variant = _suche(angebote, b.get("angebot"))
+	if a == null:
+		return {"ok": false, "grund": "angebot_unbekannt"}
+	angebote.erase(a)
+	_schreibe("kauf_abgelehnt", {"angebot": a["id"], "grund": "nicht_interessant",
+		"geforderter_preis_eur": eur(int(a["forderung_cent"]))})
+	return {"ok": true}
+
+
+func _schaetzen(b: Dictionary) -> Dictionary:
+	var a: Variant = _suche(angebote, b.get("angebot"))
+	if a == null:
+		return {"ok": false, "grund": "angebot_unbekannt"}
+	var wert := int(b.get("wert_cent", 0))
+	if wert <= 0:
+		return {"ok": false, "grund": "wert_ungueltig"}
+	a["schaetzung_cent"] = wert
+	_schreibe("wertschaetzung_abgegeben", {"fahrzeug": a["id"], "geschaetzter_wert_eur": eur(wert),
+		"pruefstufe": "sichtpruefung" if a["geprueft"] else "keine"})
+	return {"ok": true}
+
+
+# ------------------------------------------------------------------ Anzeige-Hilfen (nur lesen, 03 Abschnitt 4)
+## Spiegel von spiel_ref.Spiel.angebot_info: Grenzpreis, ein Risiko, Anzeigentext, Wegzeit.
+func angebot_info(aid: String) -> Dictionary:
+	var a: Variant = _suche(angebote, aid)
+	if a == null:
+		return {}
+	var f: Dictionary = a["fahrzeug"]
+	var nr := _nummer(a["id"])
+	var grenze: float = KernKalkulation.max_einkaufspreis(f, _tag(), markt, standardmarkt, modell, kanon,
+		{"aufbereitung": "standard"})["max_einkaufspreis_eur"]
+	var mw := int(a["marktwert_cent"])
+	var forderung := int(a["forderung_cent"])
+	var je_monat := int(modell["zeit"]["markttage_je_marktmonat"])
+	var intervall := int(modell["hu"]["intervall_monate"]) * je_monat
+	var hu_monate := maxi(0, intervall - int(f["hu_markttage_seit"])) / je_monat
+	var risiko: Variant = null
+	var hu_weg: bool = not f["hu_gueltig"] or f["hu_ueberfaellig"]
+	if hu_weg or hu_monate <= 3:
+		risiko = {"art": "hu", "monate": 0 if hu_weg else hu_monate}
+	elif mw != 0 and forderung * 100 < mw * 70:
+		risiko = {"art": "preis"}
+	elif f["einkaufsquelle"] == "import":
+		risiko = {"art": "fern"}
+	var kandidaten: Array = []
+	if KernBewertung.zustandsstufe_gesamt(f) >= 4:
+		kandidaten.append("bastlerfahrzeug")
+	if f["scheckheft"]:
+		kandidaten.append("scheckheftgepflegt")
+	if f["unfall"] != "keine" and not f["unfall_offengelegt"]:
+		kandidaten.append("unfallfrei_laut_vorbesitzer")
+	if mw != 0 and forderung * 100 < mw * 70:
+		kandidaten.append("preis_weit_unter_markt")
+	if not f["hu_gueltig"]:
+		kandidaten.append("tuev_kein_problem")
+	if float(f["alter_jahre"]) >= 25:
+		kandidaten.append("liebhaberfahrzeug")
+	var neutral := ["gekauft_wie_gesehen", "vb_festpreis", "laeuft_einwandfrei", "km_laut_tacho"]
+	var fueller: String = neutral[int(KernMarkt.gleichverteilt([seed, "anzeige", nr]) * neutral.size()) % neutral.size()]
+	var floskeln: Array = kandidaten.slice(0, 2)
+	if not fueller in kandidaten:
+		floskeln.append(fueller)
+	var wegzeit := 60
+	for q in inspektion.get("einkaufsquellen", []):
+		if q["id"] == f["einkaufsquelle"] and q.get("zeitaufwand_minuten") != null:
+			var lo := int(q["zeitaufwand_minuten"][0])
+			var hi := int(q["zeitaufwand_minuten"][1])
+			wegzeit = mini(hi, lo + int(KernMarkt.gleichverteilt([seed, "wegzeit", nr]) * (hi - lo + 1)))
+	return {"angebot": a["id"], "grenze_cent": KernKalkulation.cent(grenze), "marktwert_cent": mw, "forderung_cent": forderung,
+		"risiko": risiko, "floskeln": floskeln, "wegzeit_minuten": wegzeit, "quelle": f["einkaufsquelle"]}
+
+
+## Der eine Satz zur naechsten Pruefstufe (K9 Abschnitt 9.3, inspektion.pruefgrenze): die naechste Stufe mit
+## Kosten nach der aktuellen; sie lohnt, wenn (Schaetzfehler vorher - nachher) * Marktwert > Kosten.
+static func naechste_pruefstufe(insp: Dictionary, marktwert_cent: int, aktuelle: String) -> Dictionary:
+	var g: Dictionary = insp.get("pruefgrenze", {})
+	var folge: Array = g.get("stufenfolge", [])
+	var i := folge.find(aktuelle)
+	if i < 0:
+		return {}
+	for st in folge.slice(i + 1):
+		var kosten := float(g["kosten_je_stufe_eur"].get(st, 0))
+		var gewinn := float(g["schaetzfehler_je_stufe"][aktuelle]) - float(g["schaetzfehler_je_stufe"][st])
+		if kosten > 0 and gewinn > 0:
+			return {"stufe": st, "kosten_cent": KernKalkulation.cent(kosten), "schwelle_cent": KernKalkulation.cent(kosten / gewinn),
+				"lohnt": marktwert_cent / 100.0 * gewinn > kosten}
+	return {}
+
+
+## Kosten und Dauer eines Auftrags VOR der Entscheidung (03 Abschnitt 4.5, K10).
+func werkstatt_angebot(fid: String, bauteil: String, qualitaet: String = "standard") -> Dictionary:
+	var p: Variant = _suche(bestand, fid)
+	if p == null or not KernBewertung.STANDARDZUSTAND.has(bauteil) or not modell["reparatur"]["qualitaetsfaktor"].has(qualitaet):
+		return {}
+	var r := KernBewertung.reparaturkosten(p["fahrzeug"], bauteil, qualitaet, "eigene_werkstatt", null, modell, kanon)
+	return {"kosten_cent": KernKalkulation.cent(r["gesamt_eur"]), "stunden": maxi(1, ceili(r["stunden"])),
+		"markttage": maxi(1, ceili(r["dauer_markttage"])), "stufe_nachher": int(r["stufe_nachher"])}
+
+
+## Die zwei Ebenen beim Auszeichnen (V8), Spiegel von spiel_ref.Spiel.auszeichnung.
+func auszeichnung(fid: String, preis_cent: int) -> Dictionary:
+	var p: Variant = _suche(bestand, fid)
+	if p == null or preis_cent <= 0:
+		return {}
+	var f: Dictionary = p["fahrzeug"]
+	var tag := _tag()
+	var bewertung := KernBewertung.marktwert(f, tag, markt, modell, kanon)
+	var niveau: float = bewertung["inseratsniveau_eur"]
+	var vk := preis_cent / 100.0
+	var steuer := KernKalkulation.cent(KernKalkulation.differenzbesteuerung(int(p["ek_cent"]) / 100.0, vk, modell)["umsatzsteuer_eur"])
+	var satz := KernKalkulation.cent(KernKalkulation.standkosten(1, f, bewertung["marktwert_eur"], modell, kanon)["satz_eur_je_markttag"])
+	var ziel := int(modell["verkaufswahrscheinlichkeit"]["zielstandzeit_markttage"])
+	var rest_tage := maxi(0, ziel - (markttag - int(p["eingang_markttag"])))
+	var standkosten := int(p["standkosten_cent"]) + satz * rest_tage
+	var gewaehr := KernKalkulation.cent(KernKalkulation.gewaehrleistungsrisiko(f, vk, true, modell)["ruecklage_eur"])
+	var spanne := preis_cent - int(p["ek_cent"])
+	var schwellen := {}
+	for s in modell["preislabel"]["schwellen"]:
+		schwellen[s["id"]] = s["bis_abweichung"]
+	return {"preis_cent": preis_cent, "spanne_cent": spanne, "reparatur_cent": int(p["reparatur_cent"]),
+		"steuer_cent": steuer, "standkosten_cent": standkosten, "gewaehrleistung_cent": gewaehr,
+		"bleibt_cent": spanne - int(p["reparatur_cent"]) - steuer - standkosten - gewaehr,
+		"label": KernHandel.preislabel(vk, niveau, modell)["label"], "niveau_cent": KernKalkulation.cent(niveau),
+		"markt_von_cent": KernKalkulation.cent(niveau * (1.0 + float(schwellen["guter_preis"]))),
+		"markt_bis_cent": KernKalkulation.cent(niveau * (1.0 + float(schwellen["fairer_preis"]))), "satz_cent": satz}
 
 
 func _reparieren(b: Dictionary) -> Dictionary:
@@ -438,7 +577,10 @@ func _reparieren(b: Dictionary) -> Dictionary:
 	for w in werkstatt:
 		if w["fahrzeug"] == p["id"] and w["bauteil"] == bauteil:
 			return {"ok": false, "grund": "schon_beauftragt"}
-	var r := KernBewertung.reparaturkosten(p["fahrzeug"], bauteil, "standard", "eigene_werkstatt", null, modell, kanon)
+	var qualitaet := str(b.get("qualitaet", "standard"))
+	if not modell["reparatur"]["qualitaetsfaktor"].has(qualitaet):
+		return {"ok": false, "grund": "qualitaet_unbekannt"}
+	var r := KernBewertung.reparaturkosten(p["fahrzeug"], bauteil, qualitaet, "eigene_werkstatt", null, modell, kanon)
 	var kosten := KernKalkulation.cent(r["gesamt_eur"])
 	if kosten > kasse_cent:
 		return {"ok": false, "grund": "liquiditaet"}
@@ -447,10 +589,13 @@ func _reparieren(b: Dictionary) -> Dictionary:
 	zaehler["auftrag"] += 1
 	var wid := "w%d" % zaehler["auftrag"]
 	var stunden := maxi(1, ceili(r["stunden"]))
-	werkstatt.append({"id": wid, "fahrzeug": p["id"], "bauteil": bauteil, "kosten_cent": kosten,
-		"rest_markttage": maxi(1, ceili(r["dauer_markttage"])), "stunden": stunden})
+	var auftrag := {"id": wid, "fahrzeug": p["id"], "bauteil": bauteil, "kosten_cent": kosten,
+		"rest_markttage": maxi(1, ceili(r["dauer_markttage"])), "stunden": stunden}
+	if qualitaet != "standard":
+		auftrag["qualitaet"] = qualitaet
+	werkstatt.append(auftrag)
 	_schreibe("werkstattauftrag_erstellt", {"auftrag": wid, "fahrzeug": p["id"], "bauteil": bauteil,
-		"qualitaetsstufe": "standard", "kosten_geplant_eur": eur(kosten), "dauer_geplant_stunden": stunden})
+		"qualitaetsstufe": qualitaet, "kosten_geplant_eur": eur(kosten), "dauer_geplant_stunden": stunden})
 	return {"ok": true, "auftrag": wid}
 
 
@@ -507,11 +652,15 @@ func schritt() -> Array:
 		if w["rest_markttage"] <= 0:
 			var p: Dictionary = _suche(bestand, w["fahrzeug"])
 			var ziel := int(modell["reparatur"]["zielstufe_nach_reparatur"])
+			var notloesung: bool = w.get("qualitaet", "") == "notloesung"
+			if notloesung:  # K10: haelt, aber nicht lange
+				ziel = 3
+				p["fahrzeug"]["notloesungen"] = int(p["fahrzeug"].get("notloesungen", 0)) + 1
 			p["fahrzeug"]["zustand"][w["bauteil"]] = ziel
 			werkstatt.erase(w)
 			_schreibe("werkstattauftrag_abgeschlossen", {"auftrag": w["id"], "fahrzeug": w["fahrzeug"],
 				"kosten_eur": eur(w["kosten_cent"]), "dauer_stunden": w["stunden"], "zustand_nachher": ziel,
-				"nacharbeit_noetig": false})
+				"nacharbeit_noetig": notloesung})
 	# 4b. gutachten
 	for g in gutachten.duplicate():
 		g["rest"] -= 1

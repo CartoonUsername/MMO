@@ -261,6 +261,13 @@ def wirtschaft() -> dict:
     }
 
 
+def _anzeige(modell, kanon_roh, quests) -> list:
+    import spiel_ref as S
+    s = S.Spiel("anzeige", modell, kanon_roh, dict(S.SPIELMODUS), quests, _lade("verhandlung.json"))
+    s.inspektion = _lade("inspektion.json")
+    return anzeige_szenario(s, s.befehl)
+
+
 def handel() -> dict:
     """Angebotserzeugung, Verkaufswahrscheinlichkeit, Nachlass und ein Bot-Replay der Handelskette."""
     import spiel_ref as S
@@ -322,10 +329,46 @@ def handel() -> dict:
                             "entscheidungen": voll.entscheidungen, "gesehen": voll.gesehen,
                             "kapitel": {str(k): v for k, v in voll.kapitel.items()},
                             "verkauft": len(voll.verkauft), "faellig_am_ende": voll.faellige_szenen()},
+        "anzeige": _anzeige(modell, kanon_roh, quests),
         "knapp": {"kasse_cent": knapp.kasse_cent, "pruefsumme": knapp.protokoll.pruefsumme(),
                   "warnungen": [e["parameter"] for e in knapp.protokoll.ereignisse
                                 if e["id"] == "liquiditaetswarnung"]},
     }
+
+
+def anzeige_szenario(spiel, tu) -> list:
+    """Festes Szenario fuer die Anzeige-Hilfen der Handelsbildschirme (03 Abschnitt 4). Python und Godot
+    fuehren dieselben Schritte aus; 'tu' fuehrt einen Befehl aus und gibt das Ergebnis zurueck."""
+    aus = []
+    for tag in range(6):
+        for a in list(spiel.angebote):
+            aus.append({"art": "info", "wert": spiel.angebot_info(a["id"])})
+        if tag == 1 and spiel.angebote:
+            a = spiel.angebote[0]
+            aus.append({"art": "befehl", "wert": tu({"art": "schaetzen", "angebot": a["id"],
+                                                     "wert_cent": a["marktwert_cent"] * 9 // 10})["ok"]})
+            aus.append({"art": "befehl", "wert": tu({"art": "kaufen", "angebot": a["id"],
+                                                     "preis_cent": a["forderung_cent"]})["ok"]})
+            if len(spiel.angebote) > 1:
+                aus.append({"art": "befehl", "wert": tu({"art": "ablehnen", "angebot": spiel.angebote[-1]["id"]})["ok"]})
+        for p in spiel.bestand:
+            for bt in sorted(p["fahrzeug"]["zustand"]):
+                if p["fahrzeug"]["zustand"][bt] >= 3:
+                    for q in ("notloesung", "standard", "neuteil"):
+                        aus.append({"art": "werkstatt", "wert": spiel.werkstatt_angebot(p["id"], bt, q)})
+            for anteil in (90, 100, 110):
+                aus.append({"art": "auszeichnung", "wert": spiel.auszeichnung(p["id"], 400_000 * anteil // 100 + 12_345)})
+        if tag == 2:
+            for p in spiel.bestand:
+                maengel = [bt for bt in sorted(p["fahrzeug"]["zustand"]) if p["fahrzeug"]["zustand"][bt] >= 3]
+                if maengel:
+                    aus.append({"art": "befehl", "wert": tu({"art": "reparieren", "fahrzeug": p["id"],
+                                                             "bauteil": maengel[0], "qualitaet": "notloesung"})["ok"]})
+                    break
+        for _ in range(spiel.faktor):
+            spiel.schritt()
+    aus.append({"art": "ende", "wert": {"pruefsumme": spiel.protokoll.pruefsumme(), "kasse_cent": spiel.kasse_cent}})
+    return aus
 
 
 def verhandlung() -> dict:

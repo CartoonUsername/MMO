@@ -1,0 +1,69 @@
+class_name AuszeichnenFenster
+extends FensterBasis
+## Auszeichnen (03 Abschnitt 12, 6:30-8:00 "Die zwei Ebenen"): Preis waehlen und sofort sehen, was als
+## Handelsspanne bleibt und was nach Steuer, Standkosten bis zur Zielstandzeit und Gewaehrleistung uebrig bleibt.
+## Alle Zahlen aus KernSpiel.auszeichnung; die Oberflaeche rechnet nichts.
+
+var fahrzeug := ""
+var preis_cent := 0
+
+
+func _init() -> void:
+	breite = 760.0
+	hoehe = 560.0
+
+
+func oeffne(p_spiel: KernSpiel, p_kanon: Dictionary, fid: String) -> void:
+	fahrzeug = fid
+	var p: Dictionary = KernSpiel._suche(p_spiel.bestand, fid)
+	var z := p_spiel.auszeichnung(fid, 100)
+	preis_cent = int(p["inserat_cent"]) if p["inserat_cent"] != null else int(z["niveau_cent"])
+	zeige(p_spiel, p_kanon)
+
+
+func zeichne() -> void:
+	leeren(inhalt)
+	var p: Variant = KernSpiel._suche(spiel.bestand, fahrzeug)
+	if p == null:
+		schliesse()
+		return
+	inhalt.add_child(label(T.t("fahrzeug.auszeichnen.titel", {"fahrzeug": fahrzeug_text(p["fahrzeug"])}), 16, AKZENT))
+	var pz := zeile()
+	pz.add_child(label(T.t("fahrzeug.preis.feld") + ":", 15, TEXT, false))
+	var feld := SpinBox.new()
+	feld.min_value = 100
+	feld.max_value = 500000
+	feld.step = 10
+	feld.value = preis_cent / 100
+	feld.custom_minimum_size.x = 150
+	feld.value_changed.connect(func(v): preis_cent = int(v) * 100; zeichne.call_deferred())
+	pz.add_child(feld)
+	var z := spiel.auszeichnung(fahrzeug, preis_cent)
+	inhalt.add_child(label(T.t("fahrzeug.preislage.zeile", {"label": label_name(z["label"])}), 15,
+		GUT if z["label"] in ["toppreis", "guter_preis", "fairer_preis"] else WARNUNG))
+	inhalt.add_child(label(T.t("fahrzeug.marktspanne.zeile", {"von": T.eur(int(z["markt_von_cent"])),
+		"bis": T.eur(int(z["markt_bis_cent"]))}), 13, TEXT_LEISE))
+	inhalt.add_child(HSeparator.new())
+	# Ebene 1: Handelsspanne
+	var anteil := T.prozent(T.dezimal(float(z["spanne_cent"]) * 100.0 / float(preis_cent)))
+	inhalt.add_child(label(T.t("fahrzeug.handelsspanne_anteil.zeile", {"spanne": T.eur(int(z["spanne_cent"])),
+		"anteil": anteil}), 17, GUT if int(z["spanne_cent"]) > 0 else SCHLECHT))
+	# Ebene 2: was bleibt
+	_posten(T.t("fahrzeug.reparatur.beschriftung"), -int(z["reparatur_cent"]))
+	_posten(T.t("fahrzeug.differenzbesteuerung.zeile"), -int(z["steuer_cent"]))
+	_posten(T.t("fahrzeug.standkosten_ziel.zeile", {"markttage": int(spiel.modell["verkaufswahrscheinlichkeit"]["zielstandzeit_markttage"])}),
+		-int(z["standkosten_cent"]))
+	_posten(T.t("fahrzeug.gewaehrleistung.beschriftung"), -int(z["gewaehrleistung_cent"]))
+	inhalt.add_child(HSeparator.new())
+	_posten(T.t("fahrzeug.bleibt_uebrig.beschriftung"), int(z["bleibt_cent"]), true)
+	inhalt.add_child(label(T.t("einstieg.zwei_ebenen.hinweis"), 13, TEXT_LEISE))
+	var g := zeile()
+	befehl_knopf(g, T.t("fahrzeug.auszeichnen.knopf"), {"art": "inserieren", "fahrzeug": fahrzeug, "preis_cent": preis_cent})
+	knopf(g, T.t("allgemein.abbrechen.knopf"), schliesse)
+
+
+func _posten(text: String, cent: int, fett: bool = false) -> void:
+	var z := zeile()
+	z.add_child(label(text, 16 if fett else 14, TEXT))
+	var w := label(T.eur(cent), 16 if fett else 14, (GUT if cent >= 0 else SCHLECHT) if fett else (SCHLECHT if cent < 0 else TEXT), false)
+	z.add_child(w)

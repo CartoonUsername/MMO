@@ -703,9 +703,24 @@
       "en": "Checked, nothing found",
       "bildschirm": "besichtigung"
     },
+    "besichtigung.baugruppen.titel": {
+      "de": "Baugruppen",
+      "en": "Assemblies",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.befund_hinweis.zeile": {
+      "de": "{bauteil}: Zustandsstufe {stufe}",
+      "en": "{bauteil}: condition level {stufe}",
+      "bildschirm": "besichtigung"
+    },
     "besichtigung.befund_ohne_fahren.knopf": {
       "de": "Befund ohne Fahren übernehmen",
       "en": "Take the result without driving",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.folgt_k9.hinweis": {
+      "de": "Weitere Prüfstufen kommen mit dem Einkaufskapitel K9.",
+      "en": "Further inspection levels arrive with buying chapter K9.",
       "bildschirm": "besichtigung"
     },
     "besichtigung.gehen.knopf": {
@@ -730,6 +745,16 @@
       },
       "bildschirm": "besichtigung"
     },
+    "besichtigung.kaufen.knopf": {
+      "de": "Kaufen für {betrag}",
+      "en": "Buy for {betrag}",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.kopf.titel": {
+      "de": "Besichtigung: {fahrzeug} · Verkäufer: {quelle}",
+      "en": "Viewing: {fahrzeug} · seller: {quelle}",
+      "bildschirm": "besichtigung"
+    },
     "besichtigung.naechste_stufe.zeile": {
       "de": "Nächste Stufe {pruefstufe}: {kosten}, lohnt ab {schwelle}. Dieses Fahrzeug: {wert}.",
       "en": "Next level {pruefstufe}: {kosten}, worth it from {schwelle}. This vehicle: {wert}.",
@@ -747,6 +772,16 @@
       "en": "{pruefschritt}: {kosten}, {minuten} minutes",
       "bildschirm": "besichtigung"
     },
+    "besichtigung.pruefschritt_kurz.zeile": {
+      "de": "{pruefschritt} für {kosten}",
+      "en": "{pruefschritt} for {kosten}",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.pruefschritte.titel": {
+      "de": "Prüfschritte",
+      "en": "Inspection steps",
+      "bildschirm": "besichtigung"
+    },
     "besichtigung.routine.knopf": {
       "de": "Prüfroutine anwenden",
       "en": "Run inspection routine",
@@ -758,10 +793,45 @@
       "en": "What do you think the vehicle is worth?",
       "bildschirm": "besichtigung"
     },
+    "besichtigung.schaetzung_abgeben.knopf": {
+      "de": "Schätzung abgeben",
+      "en": "Submit estimate",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.schaetzung_gemerkt.meldung": {
+      "de": "Schätzung notiert: {betrag}",
+      "en": "Estimate noted: {betrag}",
+      "bildschirm": "besichtigung"
+    },
     "besichtigung.sichtpruefung.knopf": {
       "de": "Sichtprüfung",
       "en": "Visual check",
       "bildschirm": "hof"
+    },
+    "besichtigung.stufe_gutachten.option": {
+      "de": "Gutachten",
+      "en": "Expert report",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.stufe_probefahrt.option": {
+      "de": "Probefahrt",
+      "en": "Test drive",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.stufe_sichtpruefung.option": {
+      "de": "Sichtprüfung",
+      "en": "Visual check",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.stufe_technikpruefung.option": {
+      "de": "Technikprüfung",
+      "en": "Technical check",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.stufe_vollcheck.option": {
+      "de": "Vollcheck",
+      "en": "Full check",
+      "bildschirm": "besichtigung"
     },
     "besichtigung.uebersicht.titel": {
       "de": "Besichtigung",
@@ -772,6 +842,16 @@
       "de": "Mit dem Verkäufer sprechen",
       "en": "Talk to the seller",
       "bildschirm": "besichtigung"
+    },
+    "besichtigung.wissen.titel": {
+      "de": "Was du weißt",
+      "en": "What you know",
+      "bildschirm": "besichtigung"
+    },
+    "boerse.abgelehnt.meldung": {
+      "de": "Angebot verworfen.",
+      "en": "Offer dismissed.",
+      "bildschirm": "boerse"
     },
     "boerse.ablehnen.knopf": {
       "de": "Nicht interessant",
@@ -796,6 +876,11 @@
       "bildschirm": "boerse",
       "kommentar": "Fuenf bis acht, nie vierzig (R10 §H.2)."
     },
+    "boerse.anzeige.titel": {
+      "de": "Anzeige im Wortlaut",
+      "en": "The advert, word for word",
+      "bildschirm": "boerse"
+    },
     "boerse.besichtigen.knopf": {
       "de": "Termin zur Besichtigung",
       "en": "Arrange a viewing",
@@ -812,25 +897,56 @@
       "bildschirm": "boerse",
       "kommentar": "K9 §3: zwanzig Floskeln."
     },
+    "boerse.floskel_bedeutung.zeile": {
+      "de": "„{floskel}“: {bedeutung}",
+      "en": "“{floskel}”: {bedeutung}",
+      "bildschirm": "boerse"
+    },
     "boerse.forderung.zeile": {
       "de": "Forderung {betrag}",
       "en": "Asking {betrag}",
       "bildschirm": "hof"
+    },
+    "boerse.forderung_markt.zeile": {
+      "de": "Forderung {forderung}  ·  Marktwert {marktwert}",
+      "en": "Asking {forderung}  ·  market value {marktwert}",
+      "bildschirm": "boerse"
     },
     "boerse.gekauft.meldung": {
       "de": "Gekauft.",
       "en": "Bought.",
       "bildschirm": "hof"
     },
+    "boerse.gemerkt.zeile": {
+      "de": "Gemerkt",
+      "en": "Noted",
+      "bildschirm": "boerse"
+    },
+    "boerse.grenzpreis.zeile": {
+      "de": "Höchster sinnvoller Einkaufspreis: {betrag}",
+      "en": "Highest sensible purchase price: {betrag}",
+      "bildschirm": "boerse"
+    },
     "boerse.kaufen.knopf": {
       "de": "Kaufen",
       "en": "Buy",
       "bildschirm": "hof"
     },
+    "boerse.keine_auswahl.hinweis": {
+      "de": "Wähle links ein Angebot.",
+      "en": "Choose an offer on the left.",
+      "bildschirm": "boerse"
+    },
     "boerse.leer.hinweis": {
       "de": "Heute keine passenden Angebote. Morgen kommen neue, die Vorschau steht im Abendabschluss.",
       "en": "No matching offers today. New ones arrive tomorrow; the preview is in the evening summary.",
       "bildschirm": "boerse"
+    },
+    "boerse.listenzeile.zeile": {
+      "de": "{quelle} · {fahrzeug} · {preis}",
+      "en": "{quelle} · {fahrzeug} · {preis}",
+      "bildschirm": "boerse",
+      "gleich_ok": true
     },
     "boerse.max_einkaufspreis.beschriftung": {
       "de": "Höchster sinnvoller Einkaufspreis",
@@ -843,9 +959,80 @@
       "en": "Keep in mind",
       "bildschirm": "boerse"
     },
+    "boerse.oeffnen.knopf": {
+      "de": "Einkaufsbörse öffnen",
+      "en": "Open the buying exchange",
+      "bildschirm": "hof"
+    },
+    "boerse.pruefbar.zeile": {
+      "de": "Hier möglich: {stufen}",
+      "en": "Possible here: {stufen}",
+      "bildschirm": "boerse"
+    },
     "boerse.quelle.beschriftung": {
       "de": "Quelle",
       "en": "Source",
+      "bildschirm": "boerse"
+    },
+    "boerse.quelle_behoerdenverkauf.option": {
+      "de": "Behördenverkauf",
+      "en": "Public authority sale",
+      "bildschirm": "boerse"
+    },
+    "boerse.quelle_bekanntenkreis.option": {
+      "de": "Tipp aus dem Bekanntenkreis",
+      "en": "Tip from friends",
+      "bildschirm": "boerse"
+    },
+    "boerse.quelle_haendlerauktion.option": {
+      "de": "Händlerauktion",
+      "en": "Dealer auction",
+      "bildschirm": "boerse"
+    },
+    "boerse.quelle_haendlerkollege.option": {
+      "de": "Händlerkollege",
+      "en": "Fellow dealer",
+      "bildschirm": "boerse"
+    },
+    "boerse.quelle_import.option": {
+      "de": "Import",
+      "en": "Import",
+      "bildschirm": "boerse",
+      "gleich_ok": true
+    },
+    "boerse.quelle_insolvenzposten.option": {
+      "de": "Insolvenzposten",
+      "en": "Insolvency lot",
+      "bildschirm": "boerse"
+    },
+    "boerse.quelle_inzahlungnahme.option": {
+      "de": "Inzahlungnahme",
+      "en": "Trade-in",
+      "bildschirm": "boerse"
+    },
+    "boerse.quelle_leasingrueckgabe.option": {
+      "de": "Leasingrücklauf",
+      "en": "Lease return",
+      "bildschirm": "boerse"
+    },
+    "boerse.quelle_nachlass.option": {
+      "de": "Nachlass",
+      "en": "Estate sale",
+      "bildschirm": "boerse"
+    },
+    "boerse.quelle_onlineauktion.option": {
+      "de": "Onlineauktion",
+      "en": "Online auction",
+      "bildschirm": "boerse"
+    },
+    "boerse.quelle_privatinserat.option": {
+      "de": "Privatinserat",
+      "en": "Private listing",
+      "bildschirm": "boerse"
+    },
+    "boerse.quelle_zeitungsanzeige.option": {
+      "de": "Zeitungsanzeige",
+      "en": "Newspaper advert",
       "bildschirm": "boerse"
     },
     "boerse.risiko.beschriftung": {
@@ -862,6 +1049,11 @@
     "boerse.risiko_hu.zeile": {
       "de": "Die Hauptuntersuchung ist in {monate} Monaten fällig.",
       "en": "The roadworthiness test is due in {monate} months.",
+      "bildschirm": "boerse"
+    },
+    "boerse.risiko_hu_abgelaufen.zeile": {
+      "de": "Die Hauptuntersuchung ist abgelaufen.",
+      "en": "The roadworthiness test has expired.",
       "bildschirm": "boerse"
     },
     "boerse.risiko_preis.zeile": {
@@ -1124,9 +1316,69 @@
       "en": "Reconditioning",
       "bildschirm": "fahrzeug"
     },
+    "fahrzeug.ausgezeichnet.meldung": {
+      "de": "Ausgezeichnet für {betrag}.",
+      "en": "Priced at {betrag}.",
+      "bildschirm": "fahrzeug"
+    },
     "fahrzeug.auszeichnen.knopf": {
       "de": "Auszeichnen und auf den Hof stellen",
       "en": "Price it and put it on the lot",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.auszeichnen.titel": {
+      "de": "Auszeichnen: {fahrzeug}",
+      "en": "Pricing: {fahrzeug}",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.auszeichnen_kurz.knopf": {
+      "de": "Auszeichnen",
+      "en": "Set price",
+      "bildschirm": "hof"
+    },
+    "fahrzeug.bauteil_bremsen.beschriftung": {
+      "de": "Bremsen",
+      "en": "Brakes",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.bauteil_elektrik.beschriftung": {
+      "de": "Elektrik",
+      "en": "Electrics",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.bauteil_fahrwerk.beschriftung": {
+      "de": "Fahrwerk",
+      "en": "Suspension",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.bauteil_getriebe.beschriftung": {
+      "de": "Getriebe",
+      "en": "Gearbox",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.bauteil_innenraum.beschriftung": {
+      "de": "Innenraum",
+      "en": "Interior",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.bauteil_karosserie.beschriftung": {
+      "de": "Karosserie",
+      "en": "Body",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.bauteil_lack.beschriftung": {
+      "de": "Lack",
+      "en": "Paint",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.bauteil_motor.beschriftung": {
+      "de": "Motor",
+      "en": "Engine",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.bauteil_reifen.beschriftung": {
+      "de": "Reifen",
+      "en": "Tyres",
       "bildschirm": "fahrzeug"
     },
     "fahrzeug.befunde.zeile": {
@@ -1290,6 +1542,31 @@
       "en": "{marke} {segment} · {alter} yrs · {km}",
       "bildschirm": "alle"
     },
+    "fahrzeug.label_erhoeht.option": {
+      "de": "Erhöhter Preis",
+      "en": "Raised price",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.label_fairer_preis.option": {
+      "de": "Fairer Preis",
+      "en": "Fair price",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.label_guter_preis.option": {
+      "de": "Guter Preis",
+      "en": "Good price",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.label_hoch.option": {
+      "de": "Hoher Preis",
+      "en": "High price",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.label_toppreis.option": {
+      "de": "Top-Preis",
+      "en": "Top price",
+      "bildschirm": "fahrzeug"
+    },
     "fahrzeug.langsteher.hinweis": {
       "de": "Die Standkosten haben die Spanne aufgefressen. Jeder weitere Markttag kostet {satz}.",
       "en": "Holding costs have eaten the margin. Every further market day costs {satz}.",
@@ -1354,9 +1631,19 @@
       "en": "Papers: in order",
       "bildschirm": "hof"
     },
+    "fahrzeug.preis.feld": {
+      "de": "Preis in Euro",
+      "en": "Price in euros",
+      "bildschirm": "fahrzeug"
+    },
     "fahrzeug.preislage.beschriftung": {
       "de": "Preislage",
       "en": "Price position",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.preislage.zeile": {
+      "de": "Preislage: {label}",
+      "en": "Price position: {label}",
       "bildschirm": "fahrzeug"
     },
     "fahrzeug.reparatur.beschriftung": {
@@ -1377,6 +1664,11 @@
     "fahrzeug.standkosten_kurz.zeile": {
       "de": "Standkosten ({markttage} Markttage zu je {satz})",
       "en": "Holding costs ({markttage} market days at {satz} each)",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.standkosten_ziel.zeile": {
+      "de": "Standkosten bis Markttag {markttage} (Zielstandzeit)",
+      "en": "Holding costs up to market day {markttage} (target stock time)",
       "bildschirm": "fahrzeug"
     },
     "fahrzeug.standzeit.zeile": {
@@ -2824,6 +3116,22 @@
       "en": "Place job",
       "bildschirm": "werkstatt"
     },
+    "werkstatt.brett.titel": {
+      "de": "Werkstattbrett, sieben Markttage",
+      "en": "Workshop board, seven market days",
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.brett.zeile": {
+      "de": "{fahrzeug}: {bauteil} ({qualitaet})",
+      "en": "{fahrzeug}: {bauteil} ({qualitaet})",
+      "bildschirm": "werkstatt",
+      "gleich_ok": true
+    },
+    "werkstatt.brett_leer.zeile": {
+      "de": "Keine Aufträge in Arbeit.",
+      "en": "No jobs in progress.",
+      "bildschirm": "werkstatt"
+    },
     "werkstatt.fertig.meldung": {
       "de": "{fahrzeug} ist aus der Werkstatt zurück.",
       "en": "{fahrzeug} is back from the workshop.",
@@ -2839,6 +3147,11 @@
         "one": "Ready in {tage} market day",
         "other": "Ready in {tage} market days"
       },
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.gesamt.zeile": {
+      "de": "Zusammen {betrag}, danach Stufe {stufe}",
+      "en": "Total {betrag}, afterwards level {stufe}",
       "bildschirm": "werkstatt"
     },
     "werkstatt.hebebuehnen_frei.zeile": {
@@ -2858,11 +3171,26 @@
       "en": "All lifts are taken. The job starts tomorrow morning.",
       "bildschirm": "werkstatt"
     },
+    "werkstatt.kapazitaet_folgt.hinweis": {
+      "de": "Hebebühnen und Mitarbeiter kommen mit dem Betriebskapitel K10.",
+      "en": "Lifts and staff arrive with operations chapter K10.",
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.kein_mangel.zeile": {
+      "de": "Keine Mängel, die eine Reparatur brauchen.",
+      "en": "No defects that need repair.",
+      "bildschirm": "werkstatt"
+    },
     "werkstatt.kosten_dauer.zeile": {
       "de": "{stunden} Arbeitsstunden zu je {stundensatz}, Teile {teile}",
       "en": "{stunden} labour hours at {stundensatz} each, parts {teile}",
       "bildschirm": "werkstatt",
       "kommentar": "Kosten und Dauer vor der Entscheidung sichtbar (R10 §R 7:00)."
+    },
+    "werkstatt.mangel.zeile": {
+      "de": "Mangel: {bauteil} (Stufe {stufe})",
+      "en": "Defect: {bauteil} (level {stufe})",
+      "bildschirm": "werkstatt"
     },
     "werkstatt.nachbessern.knopf": {
       "de": "Nachbessern",
@@ -2874,6 +3202,11 @@
       "en": "Repaired.",
       "bildschirm": "hof"
     },
+    "werkstatt.oeffnen.knopf": {
+      "de": "Werkstatt",
+      "en": "Workshop",
+      "bildschirm": "hof"
+    },
     "werkstatt.paket_alle.knopf": {
       "de": "Paket auf alle ausgewählten anwenden",
       "en": "Apply package to all selected",
@@ -2883,6 +3216,22 @@
       "de": "Die Notlösung hält, aber nicht lange. Der Mangel kann beim Kunden wiederkommen.",
       "en": "The quick fix holds, but not for long. The defect may come back at the customer's.",
       "bildschirm": "werkstatt"
+    },
+    "werkstatt.qualitaet_neuteil.option": {
+      "de": "Neuteil",
+      "en": "New part",
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.qualitaet_notloesung.option": {
+      "de": "Notlösung",
+      "en": "Makeshift",
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.qualitaet_standard.option": {
+      "de": "Standard",
+      "en": "Standard",
+      "bildschirm": "werkstatt",
+      "gleich_ok": true
     },
     "werkstatt.qualitaetsstufe.beschriftung": {
       "de": "Teilequalität",
@@ -2898,6 +3247,16 @@
       "de": "Reparieren: {bauteil}",
       "en": "Repair: {bauteil}",
       "bildschirm": "hof"
+    },
+    "werkstatt.rueckmeldungen.titel": {
+      "de": "Rückmeldungen",
+      "en": "Feedback",
+      "bildschirm": "werkstatt"
+    },
+    "werkstatt.zettel.titel": {
+      "de": "Auftragszettel {fahrzeug}",
+      "en": "Job sheet {fahrzeug}",
+      "bildschirm": "werkstatt"
     },
     "wiedereinstieg.karte.titel": {
       "de": "Letztes Mal",

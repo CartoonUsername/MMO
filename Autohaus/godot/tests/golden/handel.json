@@ -25588,6 +25588,2707 @@
   "verkauft": 94,
   "faellig_am_ende": []
  },
+ "anzeige": [
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a1",
+    "grenze_cent": 591499,
+    "marktwert_cent": 845696,
+    "forderung_cent": 613112,
+    "risiko": {
+     "art": "hu",
+     "monate": 0
+    },
+    "floskeln": [
+     "bastlerfahrzeug",
+     "tuev_kein_problem",
+     "laeuft_einwandfrei"
+    ],
+    "wegzeit_minuten": 258,
+    "quelle": "haendlerauktion"
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a2",
+    "grenze_cent": 4159934,
+    "marktwert_cent": 4623282,
+    "forderung_cent": 3748393,
+    "risiko": null,
+    "floskeln": [
+     "km_laut_tacho"
+    ],
+    "wegzeit_minuten": 37,
+    "quelle": "inzahlungnahme"
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a3",
+    "grenze_cent": 376608,
+    "marktwert_cent": 560922,
+    "forderung_cent": 333857,
+    "risiko": {
+     "art": "hu",
+     "monate": 3
+    },
+    "floskeln": [
+     "bastlerfahrzeug",
+     "scheckheftgepflegt",
+     "km_laut_tacho"
+    ],
+    "wegzeit_minuten": 45,
+    "quelle": "inzahlungnahme"
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 18900,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 32550,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 44100,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -771692,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 87752,
+    "gewaehrleistung_cent": 30360,
+    "bleibt_cent": -889804,
+    "label": "toppreis",
+    "niveau_cent": 1601652,
+    "markt_von_cent": 1537586,
+    "markt_bis_cent": 1665718,
+    "satz_cent": 1567
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -731692,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 87752,
+    "gewaehrleistung_cent": 30360,
+    "bleibt_cent": -849804,
+    "label": "toppreis",
+    "niveau_cent": 1601652,
+    "markt_von_cent": 1537586,
+    "markt_bis_cent": 1665718,
+    "satz_cent": 1567
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": -691692,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 87752,
+    "gewaehrleistung_cent": 30360,
+    "bleibt_cent": -809804,
+    "label": "toppreis",
+    "niveau_cent": 1601652,
+    "markt_von_cent": 1537586,
+    "markt_bis_cent": 1665718,
+    "satz_cent": 1567
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 61259,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 103525,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 139289,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 14050,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 22269,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 29223,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 4903,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 11149,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 16434,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": 203929,
+    "reparatur_cent": 0,
+    "steuer_cent": 32560,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 49125,
+    "label": "hoch",
+    "niveau_cent": 235782,
+    "markt_von_cent": 226351,
+    "markt_bis_cent": 245214,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": 243929,
+    "reparatur_cent": 0,
+    "steuer_cent": 38947,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 82738,
+    "label": "hoch",
+    "niveau_cent": 235782,
+    "markt_von_cent": 226351,
+    "markt_bis_cent": 245214,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": 283929,
+    "reparatur_cent": 0,
+    "steuer_cent": 45333,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 116352,
+    "label": "hoch",
+    "niveau_cent": 235782,
+    "markt_von_cent": 226351,
+    "markt_bis_cent": 245214,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 15022,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 35770,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 53326,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 28245,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 62825,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 92085,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -126241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -261233,
+    "label": "toppreis",
+    "niveau_cent": 698021,
+    "markt_von_cent": 670100,
+    "markt_bis_cent": 725942,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -86241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -221233,
+    "label": "toppreis",
+    "niveau_cent": 698021,
+    "markt_von_cent": 670100,
+    "markt_bis_cent": 725942,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": -46241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -181233,
+    "label": "toppreis",
+    "niveau_cent": 698021,
+    "markt_von_cent": 670100,
+    "markt_bis_cent": 725942,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 34142,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 68950,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 98403,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -76505,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68488,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -179533,
+    "label": "toppreis",
+    "niveau_cent": 628390,
+    "markt_von_cent": 603254,
+    "markt_bis_cent": 653525,
+    "satz_cent": 1223
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -36505,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68488,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -139533,
+    "label": "toppreis",
+    "niveau_cent": 628390,
+    "markt_von_cent": 603254,
+    "markt_bis_cent": 653525,
+    "satz_cent": 1223
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": 3495,
+    "reparatur_cent": 0,
+    "steuer_cent": 558,
+    "standkosten_cent": 68488,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -100091,
+    "label": "toppreis",
+    "niveau_cent": 628390,
+    "markt_von_cent": 603254,
+    "markt_bis_cent": 653525,
+    "satz_cent": 1223
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a4",
+    "grenze_cent": 2096609,
+    "marktwert_cent": 2407102,
+    "forderung_cent": 1590775,
+    "risiko": {
+     "art": "preis"
+    },
+    "floskeln": [
+     "preis_weit_unter_markt",
+     "laeuft_einwandfrei"
+    ],
+    "wegzeit_minuten": 161,
+    "quelle": "insolvenzposten"
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a5",
+    "grenze_cent": 781289,
+    "marktwert_cent": 1028216,
+    "forderung_cent": 757003,
+    "risiko": {
+     "art": "hu",
+     "monate": 0
+    },
+    "floskeln": [
+     "tuev_kein_problem",
+     "gekauft_wie_gesehen"
+    ],
+    "wegzeit_minuten": 197,
+    "quelle": "import"
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a6",
+    "grenze_cent": 1072929,
+    "marktwert_cent": 1357796,
+    "forderung_cent": 1214298,
+    "risiko": {
+     "art": "hu",
+     "monate": 0
+    },
+    "floskeln": [
+     "tuev_kein_problem",
+     "km_laut_tacho"
+    ],
+    "wegzeit_minuten": 273,
+    "quelle": "haendlerauktion"
+   }
+  },
+  {
+   "art": "befehl",
+   "wert": true
+  },
+  {
+   "art": "befehl",
+   "wert": true
+  },
+  {
+   "art": "befehl",
+   "wert": true
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 18900,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 32550,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 44100,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -771692,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 87802,
+    "gewaehrleistung_cent": 30360,
+    "bleibt_cent": -889854,
+    "label": "toppreis",
+    "niveau_cent": 1603169,
+    "markt_von_cent": 1539042,
+    "markt_bis_cent": 1667296,
+    "satz_cent": 1568
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -731692,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 87802,
+    "gewaehrleistung_cent": 30360,
+    "bleibt_cent": -849854,
+    "label": "toppreis",
+    "niveau_cent": 1603169,
+    "markt_von_cent": 1539042,
+    "markt_bis_cent": 1667296,
+    "satz_cent": 1568
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": -691692,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 87802,
+    "gewaehrleistung_cent": 30360,
+    "bleibt_cent": -809854,
+    "label": "toppreis",
+    "niveau_cent": 1603169,
+    "markt_von_cent": 1539042,
+    "markt_bis_cent": 1667296,
+    "satz_cent": 1568
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 61259,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 103525,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 139289,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 14050,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 22269,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 29223,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 4903,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 11149,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 16434,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": 203929,
+    "reparatur_cent": 0,
+    "steuer_cent": 32560,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 49125,
+    "label": "hoch",
+    "niveau_cent": 236053,
+    "markt_von_cent": 226611,
+    "markt_bis_cent": 245495,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": 243929,
+    "reparatur_cent": 0,
+    "steuer_cent": 38947,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 82738,
+    "label": "hoch",
+    "niveau_cent": 236053,
+    "markt_von_cent": 226611,
+    "markt_bis_cent": 245495,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": 283929,
+    "reparatur_cent": 0,
+    "steuer_cent": 45333,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 116352,
+    "label": "hoch",
+    "niveau_cent": 236053,
+    "markt_von_cent": 226611,
+    "markt_bis_cent": 245495,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 15022,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 35770,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 53326,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 28245,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 62825,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 92085,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -126241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -261233,
+    "label": "toppreis",
+    "niveau_cent": 697712,
+    "markt_von_cent": 669804,
+    "markt_bis_cent": 725621,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -86241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -221233,
+    "label": "toppreis",
+    "niveau_cent": 697712,
+    "markt_von_cent": 669804,
+    "markt_bis_cent": 725621,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": -46241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -181233,
+    "label": "toppreis",
+    "niveau_cent": 697712,
+    "markt_von_cent": 669804,
+    "markt_bis_cent": 725621,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 34142,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 68950,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 98403,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -76505,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68488,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -179533,
+    "label": "toppreis",
+    "niveau_cent": 628980,
+    "markt_von_cent": 603820,
+    "markt_bis_cent": 654139,
+    "satz_cent": 1223
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -36505,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68488,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -139533,
+    "label": "toppreis",
+    "niveau_cent": 628980,
+    "markt_von_cent": 603820,
+    "markt_bis_cent": 654139,
+    "satz_cent": 1223
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": 3495,
+    "reparatur_cent": 0,
+    "steuer_cent": 558,
+    "standkosten_cent": 68488,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -100091,
+    "label": "toppreis",
+    "niveau_cent": 628980,
+    "markt_von_cent": 603820,
+    "markt_bis_cent": 654139,
+    "satz_cent": 1223
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a7",
+    "grenze_cent": 1726794,
+    "marktwert_cent": 2019981,
+    "forderung_cent": 1686081,
+    "risiko": null,
+    "floskeln": [
+     "km_laut_tacho"
+    ],
+    "wegzeit_minuten": 77,
+    "quelle": "leasingrueckgabe"
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a8",
+    "grenze_cent": 1401226,
+    "marktwert_cent": 1688542,
+    "forderung_cent": 1207345,
+    "risiko": {
+     "art": "hu",
+     "monate": 2
+    },
+    "floskeln": [
+     "scheckheftgepflegt",
+     "km_laut_tacho"
+    ],
+    "wegzeit_minuten": 61,
+    "quelle": "privatinserat"
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a9",
+    "grenze_cent": 1196895,
+    "marktwert_cent": 1451941,
+    "forderung_cent": 1255894,
+    "risiko": null,
+    "floskeln": [
+     "scheckheftgepflegt",
+     "km_laut_tacho"
+    ],
+    "wegzeit_minuten": 279,
+    "quelle": "haendlerauktion"
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 18900,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 32550,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 44100,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -771692,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 87845,
+    "gewaehrleistung_cent": 30360,
+    "bleibt_cent": -889897,
+    "label": "toppreis",
+    "niveau_cent": 1604552,
+    "markt_von_cent": 1540370,
+    "markt_bis_cent": 1668734,
+    "satz_cent": 1569
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -731692,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 87845,
+    "gewaehrleistung_cent": 30360,
+    "bleibt_cent": -849897,
+    "label": "toppreis",
+    "niveau_cent": 1604552,
+    "markt_von_cent": 1540370,
+    "markt_bis_cent": 1668734,
+    "satz_cent": 1569
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": -691692,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 87845,
+    "gewaehrleistung_cent": 30360,
+    "bleibt_cent": -809897,
+    "label": "toppreis",
+    "niveau_cent": 1604552,
+    "markt_von_cent": 1540370,
+    "markt_bis_cent": 1668734,
+    "satz_cent": 1569
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 61259,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 103525,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 139289,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 14050,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 22269,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 29223,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 4903,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 11149,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 16434,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": 203929,
+    "reparatur_cent": 0,
+    "steuer_cent": 32560,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 49125,
+    "label": "hoch",
+    "niveau_cent": 236625,
+    "markt_von_cent": 227160,
+    "markt_bis_cent": 246090,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": 243929,
+    "reparatur_cent": 0,
+    "steuer_cent": 38947,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 82738,
+    "label": "hoch",
+    "niveau_cent": 236625,
+    "markt_von_cent": 227160,
+    "markt_bis_cent": 246090,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": 283929,
+    "reparatur_cent": 0,
+    "steuer_cent": 45333,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 116352,
+    "label": "hoch",
+    "niveau_cent": 236625,
+    "markt_von_cent": 227160,
+    "markt_bis_cent": 246090,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 15022,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 35770,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 53326,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 28245,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 62825,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 92085,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -126241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -261233,
+    "label": "toppreis",
+    "niveau_cent": 697133,
+    "markt_von_cent": 669248,
+    "markt_bis_cent": 725018,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -86241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -221233,
+    "label": "toppreis",
+    "niveau_cent": 697133,
+    "markt_von_cent": 669248,
+    "markt_bis_cent": 725018,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": -46241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -181233,
+    "label": "toppreis",
+    "niveau_cent": 697133,
+    "markt_von_cent": 669248,
+    "markt_bis_cent": 725018,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 34142,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 68950,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 98403,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -76505,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68445,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -179490,
+    "label": "toppreis",
+    "niveau_cent": 627846,
+    "markt_von_cent": 602732,
+    "markt_bis_cent": 652960,
+    "satz_cent": 1222
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -36505,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68445,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -139490,
+    "label": "toppreis",
+    "niveau_cent": 627846,
+    "markt_von_cent": 602732,
+    "markt_bis_cent": 652960,
+    "satz_cent": 1222
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": 3495,
+    "reparatur_cent": 0,
+    "steuer_cent": 558,
+    "standkosten_cent": 68445,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -100048,
+    "label": "toppreis",
+    "niveau_cent": 627846,
+    "markt_von_cent": 602732,
+    "markt_bis_cent": 652960,
+    "satz_cent": 1222
+   }
+  },
+  {
+   "art": "befehl",
+   "wert": true
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a10",
+    "grenze_cent": 1433739,
+    "marktwert_cent": 1726821,
+    "forderung_cent": 1240496,
+    "risiko": {
+     "art": "hu",
+     "monate": 0
+    },
+    "floskeln": [
+     "scheckheftgepflegt",
+     "tuev_kein_problem",
+     "vb_festpreis"
+    ],
+    "wegzeit_minuten": 228,
+    "quelle": "haendlerauktion"
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a11",
+    "grenze_cent": 1532663,
+    "marktwert_cent": 1872504,
+    "forderung_cent": 1489159,
+    "risiko": null,
+    "floskeln": [
+     "scheckheftgepflegt",
+     "laeuft_einwandfrei"
+    ],
+    "wegzeit_minuten": 221,
+    "quelle": "haendlerauktion"
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a12",
+    "grenze_cent": 1156775,
+    "marktwert_cent": 1413535,
+    "forderung_cent": 1169114,
+    "risiko": {
+     "art": "hu",
+     "monate": 0
+    },
+    "floskeln": [
+     "scheckheftgepflegt",
+     "tuev_kein_problem",
+     "gekauft_wie_gesehen"
+    ],
+    "wegzeit_minuten": 93,
+    "quelle": "leasingrueckgabe"
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 18900,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 32550,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 44100,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -771692,
+    "reparatur_cent": 18900,
+    "steuer_cent": 0,
+    "standkosten_cent": 87845,
+    "gewaehrleistung_cent": 34760,
+    "bleibt_cent": -913197,
+    "label": "toppreis",
+    "niveau_cent": 1604597,
+    "markt_von_cent": 1540414,
+    "markt_bis_cent": 1668781,
+    "satz_cent": 1569
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -731692,
+    "reparatur_cent": 18900,
+    "steuer_cent": 0,
+    "standkosten_cent": 87845,
+    "gewaehrleistung_cent": 34760,
+    "bleibt_cent": -873197,
+    "label": "toppreis",
+    "niveau_cent": 1604597,
+    "markt_von_cent": 1540414,
+    "markt_bis_cent": 1668781,
+    "satz_cent": 1569
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": -691692,
+    "reparatur_cent": 18900,
+    "steuer_cent": 0,
+    "standkosten_cent": 87845,
+    "gewaehrleistung_cent": 34760,
+    "bleibt_cent": -833197,
+    "label": "toppreis",
+    "niveau_cent": 1604597,
+    "markt_von_cent": 1540414,
+    "markt_bis_cent": 1668781,
+    "satz_cent": 1569
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 61259,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 103525,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 139289,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 14050,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 22269,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 29223,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 4903,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 11149,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 16434,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": 203929,
+    "reparatur_cent": 0,
+    "steuer_cent": 32560,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 49125,
+    "label": "hoch",
+    "niveau_cent": 236827,
+    "markt_von_cent": 227354,
+    "markt_bis_cent": 246300,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": 243929,
+    "reparatur_cent": 0,
+    "steuer_cent": 38947,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 82738,
+    "label": "hoch",
+    "niveau_cent": 236827,
+    "markt_von_cent": 227354,
+    "markt_bis_cent": 246300,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": 283929,
+    "reparatur_cent": 0,
+    "steuer_cent": 45333,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 116352,
+    "label": "hoch",
+    "niveau_cent": 236827,
+    "markt_von_cent": 227354,
+    "markt_bis_cent": 246300,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 15022,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 35770,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 53326,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 28245,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 62825,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 92085,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -126241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -261233,
+    "label": "toppreis",
+    "niveau_cent": 696910,
+    "markt_von_cent": 669033,
+    "markt_bis_cent": 724786,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -86241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -221233,
+    "label": "toppreis",
+    "niveau_cent": 696910,
+    "markt_von_cent": 669033,
+    "markt_bis_cent": 724786,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": -46241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -181233,
+    "label": "toppreis",
+    "niveau_cent": 696910,
+    "markt_von_cent": 669033,
+    "markt_bis_cent": 724786,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 34142,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 68950,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 98403,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -76505,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68445,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -179490,
+    "label": "toppreis",
+    "niveau_cent": 627306,
+    "markt_von_cent": 602213,
+    "markt_bis_cent": 652398,
+    "satz_cent": 1222
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -36505,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68445,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -139490,
+    "label": "toppreis",
+    "niveau_cent": 627306,
+    "markt_von_cent": 602213,
+    "markt_bis_cent": 652398,
+    "satz_cent": 1222
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": 3495,
+    "reparatur_cent": 0,
+    "steuer_cent": 558,
+    "standkosten_cent": 68445,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -100048,
+    "label": "toppreis",
+    "niveau_cent": 627306,
+    "markt_von_cent": 602213,
+    "markt_bis_cent": 652398,
+    "satz_cent": 1222
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a13",
+    "grenze_cent": 1391789,
+    "marktwert_cent": 1666658,
+    "forderung_cent": 1185430,
+    "risiko": {
+     "art": "hu",
+     "monate": 0
+    },
+    "floskeln": [
+     "bastlerfahrzeug",
+     "tuev_kein_problem",
+     "km_laut_tacho"
+    ],
+    "wegzeit_minuten": 260,
+    "quelle": "haendlerauktion"
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a14",
+    "grenze_cent": 1475589,
+    "marktwert_cent": 1781898,
+    "forderung_cent": 1458817,
+    "risiko": {
+     "art": "hu",
+     "monate": 0
+    },
+    "floskeln": [
+     "tuev_kein_problem",
+     "gekauft_wie_gesehen"
+    ],
+    "wegzeit_minuten": 133,
+    "quelle": "privatinserat"
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a15",
+    "grenze_cent": 853169,
+    "marktwert_cent": 1040236,
+    "forderung_cent": 781997,
+    "risiko": null,
+    "floskeln": [
+     "bastlerfahrzeug",
+     "gekauft_wie_gesehen"
+    ],
+    "wegzeit_minuten": 141,
+    "quelle": "privatinserat"
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 18900,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 32550,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 44100,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -771692,
+    "reparatur_cent": 18900,
+    "steuer_cent": 0,
+    "standkosten_cent": 87816,
+    "gewaehrleistung_cent": 34760,
+    "bleibt_cent": -913168,
+    "label": "toppreis",
+    "niveau_cent": 1601888,
+    "markt_von_cent": 1537813,
+    "markt_bis_cent": 1665964,
+    "satz_cent": 1568
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -731692,
+    "reparatur_cent": 18900,
+    "steuer_cent": 0,
+    "standkosten_cent": 87816,
+    "gewaehrleistung_cent": 34760,
+    "bleibt_cent": -873168,
+    "label": "toppreis",
+    "niveau_cent": 1601888,
+    "markt_von_cent": 1537813,
+    "markt_bis_cent": 1665964,
+    "satz_cent": 1568
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": -691692,
+    "reparatur_cent": 18900,
+    "steuer_cent": 0,
+    "standkosten_cent": 87816,
+    "gewaehrleistung_cent": 34760,
+    "bleibt_cent": -833168,
+    "label": "toppreis",
+    "niveau_cent": 1601888,
+    "markt_von_cent": 1537813,
+    "markt_bis_cent": 1665964,
+    "satz_cent": 1568
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 61259,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 103525,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 139289,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 14050,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 22269,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 29223,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 4903,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 11149,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 16434,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": 203929,
+    "reparatur_cent": 0,
+    "steuer_cent": 32560,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 49125,
+    "label": "hoch",
+    "niveau_cent": 236592,
+    "markt_von_cent": 227128,
+    "markt_bis_cent": 246056,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": 243929,
+    "reparatur_cent": 0,
+    "steuer_cent": 38947,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 82738,
+    "label": "hoch",
+    "niveau_cent": 236592,
+    "markt_von_cent": 227128,
+    "markt_bis_cent": 246056,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": 283929,
+    "reparatur_cent": 0,
+    "steuer_cent": 45333,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 116352,
+    "label": "hoch",
+    "niveau_cent": 236592,
+    "markt_von_cent": 227128,
+    "markt_bis_cent": 246056,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 15022,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 35770,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 53326,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 28245,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 62825,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 92085,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -126241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -261233,
+    "label": "toppreis",
+    "niveau_cent": 697855,
+    "markt_von_cent": 669941,
+    "markt_bis_cent": 725769,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -86241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -221233,
+    "label": "toppreis",
+    "niveau_cent": 697855,
+    "markt_von_cent": 669941,
+    "markt_bis_cent": 725769,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": -46241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -181233,
+    "label": "toppreis",
+    "niveau_cent": 697855,
+    "markt_von_cent": 669941,
+    "markt_bis_cent": 725769,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 34142,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 68950,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 98403,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -76505,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68445,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -179490,
+    "label": "toppreis",
+    "niveau_cent": 626420,
+    "markt_von_cent": 601363,
+    "markt_bis_cent": 651477,
+    "satz_cent": 1222
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -36505,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68445,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -139490,
+    "label": "toppreis",
+    "niveau_cent": 626420,
+    "markt_von_cent": 601363,
+    "markt_bis_cent": 651477,
+    "satz_cent": 1222
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": 3495,
+    "reparatur_cent": 0,
+    "steuer_cent": 558,
+    "standkosten_cent": 68445,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -100048,
+    "label": "toppreis",
+    "niveau_cent": 626420,
+    "markt_von_cent": 601363,
+    "markt_bis_cent": 651477,
+    "satz_cent": 1222
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a16",
+    "grenze_cent": 1612691,
+    "marktwert_cent": 1913875,
+    "forderung_cent": 1567655,
+    "risiko": null,
+    "floskeln": [
+     "laeuft_einwandfrei"
+    ],
+    "wegzeit_minuten": 37,
+    "quelle": "haendlerkollege"
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a17",
+    "grenze_cent": 2384952,
+    "marktwert_cent": 2693290,
+    "forderung_cent": 2221153,
+    "risiko": null,
+    "floskeln": [
+     "vb_festpreis"
+    ],
+    "wegzeit_minuten": 289,
+    "quelle": "haendlerauktion"
+   }
+  },
+  {
+   "art": "info",
+   "wert": {
+    "angebot": "a18",
+    "grenze_cent": 2391985,
+    "marktwert_cent": 2744656,
+    "forderung_cent": 2145250,
+    "risiko": null,
+    "floskeln": [
+     "scheckheftgepflegt",
+     "vb_festpreis"
+    ],
+    "wegzeit_minuten": 87,
+    "quelle": "privatinserat"
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 18900,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 32550,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 44100,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -771692,
+    "reparatur_cent": 18900,
+    "steuer_cent": 0,
+    "standkosten_cent": 87794,
+    "gewaehrleistung_cent": 34760,
+    "bleibt_cent": -913146,
+    "label": "toppreis",
+    "niveau_cent": 1600597,
+    "markt_von_cent": 1536573,
+    "markt_bis_cent": 1664621,
+    "satz_cent": 1567
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -731692,
+    "reparatur_cent": 18900,
+    "steuer_cent": 0,
+    "standkosten_cent": 87794,
+    "gewaehrleistung_cent": 34760,
+    "bleibt_cent": -873146,
+    "label": "toppreis",
+    "niveau_cent": 1600597,
+    "markt_von_cent": 1536573,
+    "markt_bis_cent": 1664621,
+    "satz_cent": 1567
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": -691692,
+    "reparatur_cent": 18900,
+    "steuer_cent": 0,
+    "standkosten_cent": 87794,
+    "gewaehrleistung_cent": 34760,
+    "bleibt_cent": -833146,
+    "label": "toppreis",
+    "niveau_cent": 1600597,
+    "markt_von_cent": 1536573,
+    "markt_bis_cent": 1664621,
+    "satz_cent": 1567
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 61259,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 103525,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 139289,
+    "stunden": 7,
+    "markttage": 4,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 14050,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 22269,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 29223,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 4903,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 11149,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 16434,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": 203929,
+    "reparatur_cent": 0,
+    "steuer_cent": 32560,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 49125,
+    "label": "hoch",
+    "niveau_cent": 236463,
+    "markt_von_cent": 227004,
+    "markt_bis_cent": 245921,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": 243929,
+    "reparatur_cent": 0,
+    "steuer_cent": 38947,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 82738,
+    "label": "hoch",
+    "niveau_cent": 236463,
+    "markt_von_cent": 227004,
+    "markt_bis_cent": 245921,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": 283929,
+    "reparatur_cent": 0,
+    "steuer_cent": 45333,
+    "standkosten_cent": 60424,
+    "gewaehrleistung_cent": 61820,
+    "bleibt_cent": 116352,
+    "label": "hoch",
+    "niveau_cent": 236463,
+    "markt_von_cent": 227004,
+    "markt_bis_cent": 245921,
+    "satz_cent": 1079
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 15022,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 35770,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 53326,
+    "stunden": 1,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 28245,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 62825,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 92085,
+    "stunden": 2,
+    "markttage": 1,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -126241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -261233,
+    "label": "toppreis",
+    "niveau_cent": 697411,
+    "markt_von_cent": 669515,
+    "markt_bis_cent": 725308,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -86241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -221233,
+    "label": "toppreis",
+    "niveau_cent": 697411,
+    "markt_von_cent": 669515,
+    "markt_bis_cent": 725308,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": -46241,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68992,
+    "gewaehrleistung_cent": 66000,
+    "bleibt_cent": -181233,
+    "label": "toppreis",
+    "niveau_cent": 697411,
+    "markt_von_cent": 669515,
+    "markt_bis_cent": 725308,
+    "satz_cent": 1232
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 34142,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 3
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 68950,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "werkstatt",
+   "wert": {
+    "kosten_cent": 98403,
+    "stunden": 3,
+    "markttage": 2,
+    "stufe_nachher": 2
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 372345,
+    "spanne_cent": -76505,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68445,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -179490,
+    "label": "toppreis",
+    "niveau_cent": 625866,
+    "markt_von_cent": 600831,
+    "markt_bis_cent": 650900,
+    "satz_cent": 1222
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 412345,
+    "spanne_cent": -36505,
+    "reparatur_cent": 0,
+    "steuer_cent": 0,
+    "standkosten_cent": 68445,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -139490,
+    "label": "toppreis",
+    "niveau_cent": 625866,
+    "markt_von_cent": 600831,
+    "markt_bis_cent": 650900,
+    "satz_cent": 1222
+   }
+  },
+  {
+   "art": "auszeichnung",
+   "wert": {
+    "preis_cent": 452345,
+    "spanne_cent": 3495,
+    "reparatur_cent": 0,
+    "steuer_cent": 558,
+    "standkosten_cent": 68445,
+    "gewaehrleistung_cent": 34540,
+    "bleibt_cent": -100048,
+    "label": "toppreis",
+    "niveau_cent": 625866,
+    "markt_von_cent": 600831,
+    "markt_bis_cent": 650900,
+    "satz_cent": 1222
+   }
+  },
+  {
+   "art": "ende",
+   "wert": {
+    "pruefsumme": "5f7fe4c29188c7ef8c115fc0b5022fd1110b126a2828403132f1d458c545e86e",
+    "kasse_cent": 4292856
+   }
+  }
+ ],
  "knapp": {
   "kasse_cent": -17730,
   "pruefsumme": "1e636fb36ba5a57e42739bdd08fe4a4163372cc4c8226e24bc0eacd2794a2d05",

@@ -55,3 +55,21 @@ func test_dynamische_schluessel_existieren() -> void:
 	var hof_skript: GDScript = load("res://szenen/hof.gd")
 	for taste in hof_skript.get_script_constant_map()["BLICKE"]:
 		pruefe_wahr(_hat(hof_skript.get_script_constant_map()["BLICKE"][taste]["name"]), "Blick")
+
+
+func test_schluessel_der_handelsbildschirme() -> void:
+	var modell: Dictionary = lade_json("res://daten/kern/preismodell.json")
+	var insp: Dictionary = lade_json("res://daten/kern/inspektion.json")
+	for bt in KernBewertung.STANDARDZUSTAND:
+		pruefe_wahr(_hat("fahrzeug.bauteil_%s.beschriftung" % bt), "Bauteil " + bt)
+	for q in insp["einkaufsquellen"]:
+		pruefe_wahr(_hat("boerse.quelle_%s.option" % q["id"]), "Quelle " + q["id"])
+	for st in modell["einkauf"]["pruefstufen"]:
+		if not str(st).begins_with("_"):
+			pruefe_wahr(_hat("besichtigung.stufe_%s.option" % st), "Pruefstufe " + st)
+	for s in modell["preislabel"]["schwellen"]:
+		pruefe_wahr(_hat("fahrzeug.label_%s.option" % s["id"]), "Preislabel " + s["id"])
+	for q in modell["reparatur"]["qualitaetsfaktor"]:
+		pruefe_wahr(_hat("werkstatt.qualitaet_%s.option" % q), "Qualitaet " + q)
+	for art in ["hu", "preis", "fern"]:
+		pruefe_wahr(_hat("boerse.risiko_%s.zeile" % art), "Risiko " + art)

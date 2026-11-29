@@ -177,3 +177,52 @@ func test_replay_mit_verkaufsgespraech_und_auktion_wie_python() -> void:
 	pruefe_gleich(spiel.entscheidungen, r["entscheidungen"], "Entscheidungen")
 	pruefe_gleich(spiel.gesehen, r["gesehen"], "gesehene Szenen")
 	pruefe_gleich(spiel.faellige_szenen(), r["faellig_am_ende"], "faellige Szenen am Ende")
+
+
+## Spiegel von tools/erzeuge_golden.anzeige_szenario: Anzeige-Hilfen und neue Befehle der Handelsbildschirme.
+func test_anzeige_hilfen_wie_python() -> void:
+	var soll: Array = golden["anzeige"]
+	var s := KernSpiel.new("anzeige", modell, kanon_roh, KernSpiel.SPIELMODUS, _lies("res://daten/kern/quests.json"),
+		_lies("res://daten/kern/verhandlung.json"))
+	s.inspektion = _lies("res://daten/kern/inspektion.json")
+	var ist: Array = []
+	for tag in 6:
+		for a in s.angebote.duplicate():
+			ist.append({"art": "info", "wert": s.angebot_info(a["id"])})
+		if tag == 1 and not s.angebote.is_empty():
+			var a: Dictionary = s.angebote[0]
+			ist.append({"art": "befehl", "wert": s.befehl({"art": "schaetzen", "angebot": a["id"],
+				"wert_cent": int(a["marktwert_cent"]) * 9 / 10})["ok"]})
+			ist.append({"art": "befehl", "wert": s.befehl({"art": "kaufen", "angebot": a["id"],
+				"preis_cent": int(a["forderung_cent"])})["ok"]})
+			if s.angebote.size() > 1:
+				ist.append({"art": "befehl", "wert": s.befehl({"art": "ablehnen", "angebot": s.angebote[-1]["id"]})["ok"]})
+		for p in s.bestand:
+			var teile: Array = p["fahrzeug"]["zustand"].keys()
+			teile.sort()
+			for bt in teile:
+				if int(p["fahrzeug"]["zustand"][bt]) >= 3:
+					for q in ["notloesung", "standard", "neuteil"]:
+						ist.append({"art": "werkstatt", "wert": s.werkstatt_angebot(p["id"], bt, q)})
+			for anteil in [90, 100, 110]:
+				ist.append({"art": "auszeichnung", "wert": s.auszeichnung(p["id"], 400000 * anteil / 100 + 12345)})
+		if tag == 2:
+			for p in s.bestand:
+				var teile: Array = p["fahrzeug"]["zustand"].keys()
+				teile.sort()
+				var maengel: Array = teile.filter(func(bt): return int(p["fahrzeug"]["zustand"][bt]) >= 3)
+				if not maengel.is_empty():
+					ist.append({"art": "befehl", "wert": s.befehl({"art": "reparieren", "fahrzeug": p["id"],
+						"bauteil": maengel[0], "qualitaet": "notloesung"})["ok"]})
+					break
+		for i in s.faktor:
+			s.schritt()
+	ist.append({"art": "ende", "wert": {"pruefsumme": s.protokoll.pruefsumme(), "kasse_cent": s.kasse_cent}})
+	pruefe_gleich(ist.size(), soll.size(), "Zahl der Eintraege")
+	var abweichungen := 0
+	for i in mini(ist.size(), soll.size()):
+		if KernRechnen.ganzzahlig(ist[i]) != KernRechnen.ganzzahlig(soll[i]):
+			abweichungen += 1
+			if abweichungen <= 3:
+				pruefe_gleich(KernRechnen.ganzzahlig(ist[i]), KernRechnen.ganzzahlig(soll[i]), "Eintrag %d" % i)
+	pruefe_gleich(abweichungen, 0, "Abweichungen")

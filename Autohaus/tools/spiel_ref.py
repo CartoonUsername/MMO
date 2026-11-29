@@ -129,6 +129,7 @@ class Spiel:
         self.zaehler.update({"gespraech": 0, "los": 0})
         self.rivale_preiskampf = False
         self.pleite = False
+        self.inspektion: dict | None = None  # daten/inspektion.json (K9), nur fuer die Anzeige-Hilfen
         self._wochenbuch = {"ergebnis": 0, "verkaeufe": 0, "einkaeufe": 0}
         self._quartalsbuch = {"ergebnis": 0, "umsatz": 0}
         if quests:
@@ -255,6 +256,10 @@ class Spiel:
             ergebnis = self._auktion_bieten(b)
         elif art == "zertifizierung":
             ergebnis = self._zertifizierung(b)
+        elif art == "ablehnen":
+            ergebnis = self._ablehnen(b)
+        elif art == "schaetzen":
+            ergebnis = self._schaetzen(b)
         else:
             ergebnis = {"ok": False, "grund": "unbekannter_befehl"}
         if ergebnis.get("ok"):
@@ -321,7 +326,117 @@ class Spiel:
             "fahrzeug": fid, "verkaeufer": a["id"], "quelle": f["einkaufsquelle"], "kaufpreis_eur": eur(preis),
             "marktwert_eur": eur(mw), "abschlag_prozent": K.teile_gerundet((mw - preis) * 10000, mw) if mw else 0,
             "tag": self.spieltag})
+        if "schaetzung_cent" in a:
+            # K9 Abschnitt 11: die eigene Schaetzung wird nach dem Kauf gegen den Marktwert aufgeloest.
+            self.bestand[-1]["schaetzung_cent"] = a["schaetzung_cent"]
+            self._schreibe("wertschaetzung_aufgeloest", {
+                "fahrzeug": fid, "geschaetzter_wert_eur": eur(a["schaetzung_cent"]), "marktwert_eur": eur(mw),
+                "abweichung_prozent": K.teile_gerundet((a["schaetzung_cent"] - mw) * 100, mw) if mw else 0})
         return {"ok": True, "fahrzeug": fid}
+
+    def _ablehnen(self, b: dict) -> dict:
+        a = self._suche(self.angebote, b.get("angebot"))
+        if a is None:
+            return {"ok": False, "grund": "angebot_unbekannt"}
+        self.angebote.remove(a)
+        self._schreibe("kauf_abgelehnt", {"angebot": a["id"], "grund": "nicht_interessant",
+                                          "geforderter_preis_eur": eur(a["forderung_cent"])})
+        return {"ok": True}
+
+    def _schaetzen(self, b: dict) -> dict:
+        a = self._suche(self.angebote, b.get("angebot"))
+        if a is None:
+            return {"ok": False, "grund": "angebot_unbekannt"}
+        wert = int(b.get("wert_cent", 0))
+        if wert <= 0:
+            return {"ok": False, "grund": "wert_ungueltig"}
+        a["schaetzung_cent"] = wert
+        self._schreibe("wertschaetzung_abgegeben", {"fahrzeug": a["id"], "geschaetzter_wert_eur": eur(wert),
+                                                    "pruefstufe": "sichtpruefung" if a["geprueft"] else "keine"})
+        return {"ok": True}
+
+    # ------------------------------------------------------------------ Anzeige-Hilfen (nur lesen, 03 Abschnitt 4)
+    def angebot_info(self, aid: str) -> dict | None:
+        """Was die Einkaufsboerse zu einem Angebot zeigt: Grenzpreis (K1), genau ein sichtbares Risiko,
+        Anzeigentext aus den Floskeln (K9 Abschnitt 3) und die Wegzeit der Quelle. Aendert nichts."""
+        a = self._suche(self.angebote, aid)
+        if a is None:
+            return None
+        f = self._fahrzeug(a["fahrzeug"])
+        nr = _nummer(a["id"])
+        grenze = P.max_einkaufspreis(f, self._tag(), None, "standard", None, "eigene_werkstatt", True, self.markt,
+                                     self.seed, self.modell, self.kanon)["max_einkaufspreis_eur"]
+        mw, forderung = a["marktwert_cent"], a["forderung_cent"]
+        intervall = int(self.modell["hu"]["intervall_monate"]) * int(self.modell["zeit"]["markttage_je_marktmonat"])
+        hu_monate = max(0, intervall - int(f.hu_markttage_seit)) // int(self.modell["zeit"]["markttage_je_marktmonat"])
+        risiko = None
+        if not f.hu_gueltig or f.hu_ueberfaellig or hu_monate <= 3:
+            risiko = {"art": "hu", "monate": 0 if (not f.hu_gueltig or f.hu_ueberfaellig) else hu_monate}
+        elif mw and forderung * 100 < mw * 70:
+            risiko = {"art": "preis"}
+        elif f.einkaufsquelle == "import":
+            risiko = {"art": "fern"}
+        kandidaten = []
+        if f.zustandsstufe_gesamt() >= 4:
+            kandidaten.append("bastlerfahrzeug")
+        if f.scheckheft:
+            kandidaten.append("scheckheftgepflegt")
+        if f.unfall != "keine" and not f.unfall_offengelegt:
+            kandidaten.append("unfallfrei_laut_vorbesitzer")
+        if mw and forderung * 100 < mw * 70:
+            kandidaten.append("preis_weit_unter_markt")
+        if not f.hu_gueltig:
+            kandidaten.append("tuev_kein_problem")
+        if f.alter_jahre >= 25:
+            kandidaten.append("liebhaberfahrzeug")
+        neutral = ["gekauft_wie_gesehen", "vb_festpreis", "laeuft_einwandfrei", "km_laut_tacho"]
+        fueller = neutral[int(P._gleichverteilt(self.seed, "anzeige", nr) * len(neutral)) % len(neutral)]
+        floskeln = kandidaten[:2] + ([fueller] if fueller not in kandidaten else [])
+        wegzeit = 60
+        for q in (self.inspektion or {}).get("einkaufsquellen", []):
+            if q["id"] == f.einkaufsquelle and q.get("zeitaufwand_minuten"):
+                lo, hi = int(q["zeitaufwand_minuten"][0]), int(q["zeitaufwand_minuten"][1])
+                wegzeit = lo + int(P._gleichverteilt(self.seed, "wegzeit", nr) * (hi - lo + 1))
+                wegzeit = min(hi, wegzeit)
+        return {"angebot": a["id"], "grenze_cent": cent(grenze), "marktwert_cent": mw, "forderung_cent": forderung,
+                "risiko": risiko, "floskeln": floskeln, "wegzeit_minuten": wegzeit, "quelle": f.einkaufsquelle}
+
+    def werkstatt_angebot(self, fid: str, bauteil: str, qualitaet: str = "standard") -> dict | None:
+        """Kosten und Dauer eines Auftrags VOR der Entscheidung (03 Abschnitt 4.5, K10)."""
+        p = self._suche(self.bestand, fid)
+        if p is None or bauteil not in P.STANDARDZUSTAND or qualitaet not in self.modell["reparatur"]["qualitaetsfaktor"]:
+            return None
+        r = P.reparaturkosten(self._fahrzeug(p["fahrzeug"]), bauteil, qualitaet, "eigene_werkstatt", None,
+                              self.modell, self.kanon)
+        return {"kosten_cent": cent(r["gesamt_eur"]), "stunden": max(1, math.ceil(r["stunden"])),
+                "markttage": max(1, math.ceil(r["dauer_markttage"])), "stufe_nachher": int(r["stufe_nachher"])}
+
+    def auszeichnung(self, fid: str, preis_cent: int) -> dict | None:
+        """Die zwei Ebenen beim Auszeichnen (V8): Handelsspanne und was nach Steuer, Standkosten bis zur
+        Zielstandzeit und Gewaehrleistung uebrig bleibt; dazu Preislabel und Marktspanne (faire Preise)."""
+        p = self._suche(self.bestand, fid)
+        if p is None or preis_cent <= 0:
+            return None
+        f = self._fahrzeug(p["fahrzeug"])
+        tag = self._tag()
+        bewertung = P.marktwert(f, tag, self.markt, modell=self.modell, kanon=self.kanon)
+        niveau = bewertung["inseratsniveau_eur"]
+        vk = preis_cent / 100.0
+        steuer = cent(P.differenzbesteuerung(p["ek_cent"] / 100.0, vk, self.modell)["umsatzsteuer_eur"])
+        satz = cent(P.standkosten(1, f, tag, self.markt, modell=self.modell, kanon=self.kanon,
+                                  wert_eur=bewertung["marktwert_eur"])["satz_eur_je_markttag"])
+        ziel = int(self.modell["verkaufswahrscheinlichkeit"]["zielstandzeit_markttage"])
+        rest_tage = max(0, ziel - (self.markttag - p["eingang_markttag"]))
+        standkosten = p["standkosten_cent"] + satz * rest_tage
+        gewaehr = cent(P.gewaehrleistungsrisiko(f, vk, True, self.modell)["ruecklage_eur"])
+        spanne = preis_cent - p["ek_cent"]
+        schwellen = {s["id"]: s["bis_abweichung"] for s in self.modell["preislabel"]["schwellen"]}
+        return {"preis_cent": preis_cent, "spanne_cent": spanne, "reparatur_cent": p["reparatur_cent"],
+                "steuer_cent": steuer, "standkosten_cent": standkosten, "gewaehrleistung_cent": gewaehr,
+                "bleibt_cent": spanne - p["reparatur_cent"] - steuer - standkosten - gewaehr,
+                "label": P.preislabel(vk, niveau, self.modell)["label"], "niveau_cent": cent(niveau),
+                "markt_von_cent": cent(niveau * (1.0 + schwellen["guter_preis"])),
+                "markt_bis_cent": cent(niveau * (1.0 + schwellen["fairer_preis"])), "satz_cent": satz}
 
     def _reparieren(self, b: dict) -> dict:
         p = self._suche(self.bestand, b.get("fahrzeug"))
@@ -334,7 +449,10 @@ class Spiel:
             return {"ok": False, "grund": "nicht_noetig"}
         if any(w["fahrzeug"] == p["id"] and w["bauteil"] == bauteil for w in self.werkstatt):
             return {"ok": False, "grund": "schon_beauftragt"}
-        r = P.reparaturkosten(self._fahrzeug(p["fahrzeug"]), bauteil, "standard", "eigene_werkstatt",
+        qualitaet = b.get("qualitaet", "standard")
+        if qualitaet not in self.modell["reparatur"]["qualitaetsfaktor"]:
+            return {"ok": False, "grund": "qualitaet_unbekannt"}
+        r = P.reparaturkosten(self._fahrzeug(p["fahrzeug"]), bauteil, qualitaet, "eigene_werkstatt",
                               None, self.modell, self.kanon)
         kosten = cent(r["gesamt_eur"])
         if kosten > self.kasse_cent:
@@ -343,11 +461,13 @@ class Spiel:
         p["reparatur_cent"] += kosten
         self.zaehler["auftrag"] += 1
         wid = f"w{self.zaehler['auftrag']}"
-        self.werkstatt.append({"id": wid, "fahrzeug": p["id"], "bauteil": bauteil, "kosten_cent": kosten,
-                               "rest_markttage": max(1, math.ceil(r["dauer_markttage"])),
-                               "stunden": max(1, math.ceil(r["stunden"]))})
+        auftrag = {"id": wid, "fahrzeug": p["id"], "bauteil": bauteil, "kosten_cent": kosten,
+                   "rest_markttage": max(1, math.ceil(r["dauer_markttage"])), "stunden": max(1, math.ceil(r["stunden"]))}
+        if qualitaet != "standard":
+            auftrag["qualitaet"] = qualitaet
+        self.werkstatt.append(auftrag)
         self._schreibe("werkstattauftrag_erstellt", {
-            "auftrag": wid, "fahrzeug": p["id"], "bauteil": bauteil, "qualitaetsstufe": "standard",
+            "auftrag": wid, "fahrzeug": p["id"], "bauteil": bauteil, "qualitaetsstufe": qualitaet,
             "kosten_geplant_eur": eur(kosten), "dauer_geplant_stunden": max(1, math.ceil(r["stunden"]))})
         return {"ok": True, "auftrag": wid}
 
@@ -410,11 +530,15 @@ class Spiel:
             if w["rest_markttage"] <= 0:
                 p = self._suche(self.bestand, w["fahrzeug"])
                 ziel = int(self.modell["reparatur"]["zielstufe_nach_reparatur"])
+                notloesung = w.get("qualitaet") == "notloesung"
+                if notloesung:  # K10: haelt, aber nicht lange - Stufe 3 und eine Notloesung mehr am Fahrzeug
+                    ziel = 3
+                    p["fahrzeug"]["notloesungen"] = int(p["fahrzeug"].get("notloesungen", 0)) + 1
                 p["fahrzeug"]["zustand"][w["bauteil"]] = ziel
                 self.werkstatt.remove(w)
                 self._schreibe("werkstattauftrag_abgeschlossen", {
                     "auftrag": w["id"], "fahrzeug": w["fahrzeug"], "kosten_eur": eur(w["kosten_cent"]),
-                    "dauer_stunden": w["stunden"], "zustand_nachher": ziel, "nacharbeit_noetig": False})
+                    "dauer_stunden": w["stunden"], "zustand_nachher": ziel, "nacharbeit_noetig": notloesung})
         # 4b. gutachten, nach Auftragsreihenfolge
         for g in list(self.gutachten):
             g["rest"] -= 1

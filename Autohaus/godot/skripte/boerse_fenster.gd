@@ -1,0 +1,206 @@
+class_name BoerseFenster
+extends FensterBasis
+## Einkaufsboerse und Besichtigung (03 Abschnitte 4.1 und 4.2). Zwei Ansichten in einem Fenster:
+## "liste" (A Kopf, B Angebote, C Anzeige im Wortlaut, D Grenzpreis, E ein Risiko, F Quelle, G drei Knoepfe) und
+## "besichtigung" (A Fahrzeug, B neun Baugruppen, C Pruefschritte, D Hinweise, E naechste Stufe, F Schaetzung, G Kaufen).
+## Alle Zahlen kommen aus dem Kern (angebot_info, Kalkulation); hier wird nichts gerechnet.
+
+var ansicht := "liste"
+var gewaehlt := ""
+var gemerkt := {}           ## Angebot -> true; nur Merkzettel der Oberflaeche, keine Spielregel
+var floskel_offen := ""     ## Floskel, deren Erklaerung gerade aufgeklappt ist
+
+
+func oeffne(p_spiel: KernSpiel, p_kanon: Dictionary, angebot: String = "") -> void:
+	ansicht = "liste"
+	gewaehlt = angebot
+	floskel_offen = ""
+	zeige(p_spiel, p_kanon)
+
+
+func zeichne() -> void:
+	leeren(inhalt)
+	if gewaehlt != "" and spiel.angebot_info(gewaehlt).is_empty():
+		gewaehlt = ""      # gekauft, verworfen oder schon weg
+		ansicht = "liste"
+	if ansicht == "besichtigung" and gewaehlt != "":
+		_besichtigung()
+	else:
+		_liste()
+
+
+# ------------------------------------------------------------------ Liste (4.1)
+func _liste() -> void:
+	var kopf := zeile()
+	kopf.add_child(label(T.t("boerse.uebersicht.titel").to_upper(), 15, AKZENT, false))
+	kopf.add_child(label(T.tn("boerse.angebote_heute.zeile", spiel.angebote.size()), 14, TEXT_LEISE, false))
+	kopf.add_child(label("%s: %s" % [T.t("boerse.tagesbudget.beschriftung"), T.eur(spiel.kasse_cent)], 14, TEXT_LEISE, false))
+	var schliessen := Control.new()
+	schliessen.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	kopf.add_child(schliessen)
+	knopf(kopf, T.t("allgemein.schliessen.knopf"), schliesse)
+	if spiel.angebote.is_empty():
+		inhalt.add_child(label(T.t("boerse.leer.hinweis"), 15, TEXT_LEISE))
+		return
+	var spalten := HBoxContainer.new()
+	spalten.add_theme_constant_override("separation", 16)
+	inhalt.add_child(spalten)
+	var links := VBoxContainer.new()
+	links.custom_minimum_size.x = 440
+	spalten.add_child(links)
+	for a in spiel.angebote:
+		var info := spiel.angebot_info(a["id"])
+		var k := Button.new()
+		k.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		k.toggle_mode = true
+		k.button_pressed = a["id"] == gewaehlt
+		k.text = ("★ " if gemerkt.has(a["id"]) else "") + T.t("boerse.listenzeile.zeile", {"quelle": quelle_name(info["quelle"]),
+			"fahrzeug": fahrzeug_text(a["fahrzeug"]), "preis": T.eur(int(a["forderung_cent"]))})
+		var aid: String = a["id"]
+		k.pressed.connect(func(): gewaehlt = aid; floskel_offen = ""; zeichne())
+		links.add_child(k)
+	var rechts := VBoxContainer.new()
+	rechts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rechts.add_theme_constant_override("separation", 6)
+	spalten.add_child(rechts)
+	if gewaehlt == "":
+		rechts.add_child(label(T.t("boerse.keine_auswahl.hinweis"), 15, TEXT_LEISE))
+		return
+	_detail(rechts, spiel.angebot_info(gewaehlt))
+
+
+func _floskel(id: String) -> Dictionary:
+	for f in spiel.inspektion.get("anzeigenfloskeln", []):
+		if f["id"] == id:
+			return f
+	return {}
+
+
+func _detail(box: VBoxContainer, info: Dictionary) -> void:
+	var a: Dictionary = KernSpiel._suche(spiel.angebote, gewaehlt)
+	box.add_child(label(fahrzeug_text(a["fahrzeug"]), 17))
+	# C Anzeige im Wortlaut; jede Floskel ist anklickbar und erklaert sich am Ort
+	box.add_child(label(T.t("boerse.anzeige.titel").to_upper(), 12, TEXT_LEISE))
+	var floskeln := HFlowContainer.new()
+	box.add_child(floskeln)
+	for fid in info["floskeln"]:
+		var fl := _floskel(fid)
+		var k := Button.new()
+		k.flat = true
+		k.text = "„%s“" % fl.get("text_" + T.sprache, fl.get("text_de", fid))
+		k.add_theme_color_override("font_color", WARNUNG)
+		var id: String = fid
+		k.pressed.connect(func(): floskel_offen = "" if floskel_offen == id else id; zeichne())
+		floskeln.add_child(k)
+	if floskel_offen != "":
+		var fl := _floskel(floskel_offen)
+		box.add_child(label(T.t("boerse.floskel_bedeutung.zeile", {"floskel": fl.get("text_" + T.sprache, ""),
+			"bedeutung": fl.get("bedeutung_" + T.sprache, fl.get("bedeutung_de", ""))}), 13, TEXT_LEISE))
+	# D Grenzpreis, Forderung, Marktwert
+	box.add_child(label(T.t("boerse.grenzpreis.zeile", {"betrag": T.eur(maxi(0, int(info["grenze_cent"])))}), 16,
+		GUT if int(info["forderung_cent"]) <= int(info["grenze_cent"]) else SCHLECHT))
+	box.add_child(label(T.t("boerse.forderung_markt.zeile", {"forderung": T.eur(int(info["forderung_cent"])),
+		"marktwert": T.eur(int(info["marktwert_cent"]))}), 14, TEXT_LEISE))
+	# E genau ein sichtbares Risiko
+	var r: Variant = info["risiko"]
+	if r != null:
+		var schluessel := "boerse.risiko_%s.zeile" % r["art"]  # hu, preis, fern: test_texte.gd
+		if r["art"] == "hu" and int(r.get("monate", 0)) == 0:
+			schluessel = "boerse.risiko_hu_abgelaufen.zeile"
+		box.add_child(label(T.t(schluessel, {"monate": int(r.get("monate", 0))}), 14, SCHLECHT))
+	# F Quelle, Wegzeit, Pruefmoeglichkeit
+	box.add_child(label("%s  ·  %s" % [quelle_name(info["quelle"]), T.t("boerse.entfernung.zeile",
+		{"minuten": int(info["wegzeit_minuten"])})], 13, TEXT_LEISE))
+	box.add_child(label(T.t("boerse.pruefbar.zeile", {"stufen": stufe_name("sichtpruefung")}), 13, TEXT_LEISE))
+	# G drei Knoepfe, gleich gross
+	var g := zeile(box)
+	var aid := gewaehlt
+	knopf(g, T.t("boerse.gemerkt.zeile") if gemerkt.has(aid) else T.t("boerse.merken.knopf"),
+		func(): gemerkt[aid] = true; zeichne(), not gemerkt.has(aid))
+	knopf(g, T.t("boerse.besichtigen.knopf"), func(): ansicht = "besichtigung"; zeichne())
+	befehl_knopf(g, T.t("boerse.ablehnen.knopf"), {"art": "ablehnen", "angebot": aid})
+
+
+# ------------------------------------------------------------------ Besichtigung (4.2)
+func _besichtigung() -> void:
+	var a: Dictionary = KernSpiel._suche(spiel.angebote, gewaehlt)
+	var info := spiel.angebot_info(gewaehlt)
+	var f: Dictionary = a["fahrzeug"]
+	inhalt.add_child(label(T.t("besichtigung.kopf.titel", {"fahrzeug": fahrzeug_text(f),
+		"quelle": quelle_name(info["quelle"])}), 16, AKZENT))
+	var spalten := HBoxContainer.new()
+	spalten.add_theme_constant_override("separation", 24)
+	inhalt.add_child(spalten)
+	# B neun Baugruppen, drei Zustaende mit eigener Form (nicht nur Farbe)
+	var b := VBoxContainer.new()
+	b.custom_minimum_size.x = 300
+	spalten.add_child(b)
+	b.add_child(label(T.t("besichtigung.baugruppen.titel").to_upper(), 12, TEXT_LEISE))
+	var hinweise: Array = []
+	for bt in KernBewertung.STANDARDZUSTAND:
+		var stufe := int(f["zustand"].get(bt, 2))
+		var text: String
+		var farbe := TEXT_LEISE
+		if not a["geprueft"]:
+			text = "○  %s: %s" % [bauteil_name(bt), T.t("besichtigung.baugruppe_offen.zeile")]
+		elif stufe >= 3:
+			text = "◆  %s: %s" % [bauteil_name(bt), T.t("besichtigung.baugruppe_befund.zeile")]
+			farbe = SCHLECHT
+			hinweise.append(T.t("besichtigung.befund_hinweis.zeile", {"bauteil": bauteil_name(bt), "stufe": stufe}))
+		else:
+			text = "✓  %s: %s" % [bauteil_name(bt), T.t("besichtigung.baugruppe_ohne_befund.zeile")]
+			farbe = GUT
+		b.add_child(label(text, 14, farbe, false))
+	# C Pruefschritte mit Kosten und Zeit
+	var c := VBoxContainer.new()
+	c.custom_minimum_size.x = 300
+	spalten.add_child(c)
+	c.add_child(label(T.t("besichtigung.pruefschritte.titel").to_upper(), 12, TEXT_LEISE))
+	var stufen: Dictionary = spiel.modell["einkauf"]["pruefstufen"]
+	var minuten := {"sichtpruefung": int(spiel.konfig["sichtpruefung_minuten"])}
+	for st in ["sichtpruefung", "probefahrt", "technikpruefung", "vollcheck"]:
+		var kosten := T.eur(KernKalkulation.cent(float(stufen[st]["kosten_eur"])))
+		var txt := T.t("besichtigung.pruefschritt.zeile", {"pruefschritt": stufe_name(st), "kosten": kosten,
+			"minuten": int(minuten[st])}) if minuten.has(st) else T.t("besichtigung.pruefschritt_kurz.zeile",
+			{"pruefschritt": stufe_name(st), "kosten": kosten})
+		if st == "sichtpruefung":
+			befehl_knopf(c, txt, {"art": "pruefen", "angebot": gewaehlt}, not a["geprueft"])
+		else:
+			knopf(c, txt, func(): pass, false)
+	c.add_child(label(T.t("besichtigung.folgt_k9.hinweis"), 12, TEXT_LEISE))
+	# D was du weisst
+	var d := VBoxContainer.new()
+	d.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	d.custom_minimum_size.x = 280
+	spalten.add_child(d)
+	d.add_child(label(T.t("besichtigung.wissen.titel").to_upper(), 12, TEXT_LEISE))
+	if a["geprueft"]:
+		d.add_child(label(T.tn("besichtigung.hinweise_gefunden.zeile", hinweise.size()), 14))
+		for h in hinweise:
+			d.add_child(label(h, 13, TEXT_LEISE))
+	for fid in info["floskeln"]:
+		d.add_child(label("„%s“" % _floskel(fid).get("text_" + T.sprache, fid), 13, WARNUNG))
+	# E der eine Satz zur naechsten Stufe
+	var n := KernSpiel.naechste_pruefstufe(spiel.inspektion, int(info["marktwert_cent"]), "sichtpruefung")
+	if not n.is_empty():
+		inhalt.add_child(label(T.t("besichtigung.naechste_stufe.zeile", {"pruefstufe": stufe_name(n["stufe"]),
+			"kosten": T.eur(int(n["kosten_cent"])), "schwelle": T.eur(int(n["schwelle_cent"])),
+			"wert": T.eur(int(info["marktwert_cent"]))}), 13, TEXT_LEISE))
+	# F eigene Schaetzung, G kaufen oder gehen
+	var fz := zeile()
+	fz.add_child(label(T.t("besichtigung.schaetzung.frage"), 14, TEXT, false))
+	var feld := SpinBox.new()
+	feld.min_value = 0
+	feld.max_value = 500000
+	feld.step = 50
+	feld.value = int(a.get("schaetzung_cent", 0)) / 100
+	feld.custom_minimum_size.x = 130
+	fz.add_child(feld)
+	var aid := gewaehlt
+	knopf(fz, T.t("besichtigung.schaetzung_abgeben.knopf"),
+		func(): befehl.emit({"art": "schaetzen", "angebot": aid, "wert_cent": int(feld.value) * 100}))
+	var g := zeile()
+	befehl_knopf(g, T.t("besichtigung.kaufen.knopf", {"betrag": T.eur(int(a["forderung_cent"]))}),
+		{"art": "kaufen", "angebot": aid, "preis_cent": int(a["forderung_cent"])})
+	knopf(g, T.t("besichtigung.verhandeln.knopf"), func(): pass, false)
+	knopf(g, T.t("besichtigung.gehen.knopf"), func(): ansicht = "liste"; zeichne())

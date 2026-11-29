@@ -455,3 +455,64 @@ class V8Betrieb(unittest.TestCase):
         self.assertTrue(ziel["standzeit_markttage_ziel"][0] <= tage / n <= ziel["standzeit_markttage_ziel"][1], tage / n)
         rendite = (db - fix) / umsatz
         self.assertTrue(-0.02 <= rendite < ziel["umsatzrendite_betrieb_warnung_ab"], rendite)
+
+
+class Handelsbildschirme(unittest.TestCase):
+    """Kern-Seite von ap_bildschirme_handel: ablehnen, schaetzen, Teilequalitaet, Anzeige-Hilfen."""
+
+    def setUp(self):
+        self.s = S.Spiel("bildschirm", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        self.s.inspektion = json.load(open(os.path.join(os.path.dirname(HIER), "daten", "inspektion.json"), encoding="utf-8"))
+
+    def test_ablehnen_entfernt_das_angebot(self):
+        a = self.s.angebote[0]
+        self.assertTrue(self.s.befehl({"art": "ablehnen", "angebot": a["id"]})["ok"])
+        self.assertNotIn(a, self.s.angebote)
+        self.assertEqual(self.s.protokoll.ereignisse[-1]["parameter"]["grund"], "nicht_interessant")
+
+    def test_schaetzung_wird_nach_dem_kauf_aufgeloest(self):
+        self.assertEqual(self.s.befehl({"art": "schaetzen", "angebot": self.s.angebote[0]["id"], "wert_cent": 0})["grund"],
+                         "wert_ungueltig")
+        self.s.konfig["stellplaetze"] = None
+        self.s.kasse_cent = 10 ** 9
+        gekauft = False
+        for _ in range(20):
+            for a in list(self.s.angebote):
+                self.s.befehl({"art": "schaetzen", "angebot": a["id"], "wert_cent": a["marktwert_cent"] + 50_000})
+                if self.s.befehl({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]}).get("fahrzeug"):
+                    gekauft = True
+                    break
+            if gekauft:
+                break
+            for _ in range(self.s.faktor):
+                self.s.schritt()
+        self.assertTrue(gekauft)
+        e = self.s.protokoll.ereignisse[-1]
+        self.assertEqual(e["id"], "wertschaetzung_aufgeloest")
+        self.assertGreater(e["parameter"]["abweichung_prozent"], 0)
+
+    def test_notloesung_ist_billig_und_haelt_nicht(self):
+        p = next(x for x in self.s.bestand if any(v >= 3 for v in x["fahrzeug"]["zustand"].values()))
+        bt = next(b for b, v in sorted(p["fahrzeug"]["zustand"].items()) if v >= 3)
+        not_, std = self.s.werkstatt_angebot(p["id"], bt, "notloesung"), self.s.werkstatt_angebot(p["id"], bt, "standard")
+        self.assertLess(not_["kosten_cent"], std["kosten_cent"])
+        self.assertEqual(self.s.befehl({"art": "reparieren", "fahrzeug": p["id"], "bauteil": bt, "qualitaet": "gold"})["grund"],
+                         "qualitaet_unbekannt")
+        self.assertTrue(self.s.befehl({"art": "reparieren", "fahrzeug": p["id"], "bauteil": bt, "qualitaet": "notloesung"})["ok"])
+        for _ in range(7 * 3):
+            self.s.schritt()
+        self.assertEqual(p["fahrzeug"]["zustand"][bt], 3)
+        self.assertGreaterEqual(p["fahrzeug"]["notloesungen"], 1)
+
+    def test_anzeige_hilfen_aendern_nichts(self):
+        vorher = self.s.protokoll.pruefsumme()
+        for a in self.s.angebote:
+            info = self.s.angebot_info(a["id"])
+            self.assertLessEqual(len(info["floskeln"]), 3)
+            self.assertTrue(all(f in {x["id"] for x in self.s.inspektion["anzeigenfloskeln"]} for f in info["floskeln"]))
+        p = self.s.bestand[0]
+        z = self.s.auszeichnung(p["id"], 1_000_000)
+        self.assertEqual(z["bleibt_cent"], z["spanne_cent"] - z["reparatur_cent"] - z["steuer_cent"]
+                         - z["standkosten_cent"] - z["gewaehrleistung_cent"])
+        self.assertLess(z["markt_von_cent"], z["markt_bis_cent"])
+        self.assertEqual(self.s.protokoll.pruefsumme(), vorher)
