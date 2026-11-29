@@ -346,6 +346,8 @@ Die Python-Prüfung ist gründlich, die Godot-Prüfung ist **schnell und hart**.
 
 Vorbild ist `docs/BACKUP_AND_RESTORE.md` aus dem MMORPG-Projekt (nur gelesen): Generationen statt Überschreiben, Zeiger auf die aktuelle Generation, Prüfsumme und Manifest, Prüfen mit dem **echten Lader**, alter Stand bleibt bei Wiederherstellung erhalten. Übernommen wird das Prinzip, nicht der Serverbetrieb.
 
+*Stand 2026-11-29 (M2, `ap_spielstand`): umgesetzt in `godot/dienste/spielstand.gd` – Ablage, Format, Schreiben ohne Verlust (9.3, Aufräumen 5 + 3 Monate) und Laden mit Prüfsumme und Ersatzangebot (9.4 Schritte 1–3). Abweichung, **Vorschlag (Claude):** `spielstand_gespeichert` und `spiel_geladen` stehen im Laufprotokoll des Manifests, nicht im Spielprotokoll – sonst änderte schon das Speichern die Prüfsumme, und ein geladener Stand wiche vom durchgespielten ab. Offen: Erfolge nachtragen (9.4.4, mit `ap_erfolgsbuch`), Migration (9.5, `ap_migration`), gründliches Laden mit Replay (9.4.6), ein Python-Prüfer für `.json.zst` (Godots Kompression hat einen eigenen Blockcontainer; Python bräuchte dafür eine zusätzliche Bibliothek).*
+
 ### 9.1 Ablage
 
 ```

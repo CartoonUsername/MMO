@@ -46,9 +46,7 @@ func _ready() -> void:
 	drehbuch = Daten.k("drehbuch")
 	kanon_roh = Daten.k("kanon")
 	kanon = KernBewertung.kanon_tabellen(kanon_roh)
-	var seed := _seed_aus_argumenten()
-	spiel = KernSpiel.new(seed, Daten.k("preismodell"), kanon_roh, KernSpiel.SPIELMODUS, quests,
-		Daten.k("verhandlung"))
+	var hinweis := _lade_oder_neu()
 	_baue_oberflaeche()
 	fenster = DrehbuchFenster.new()
 	fenster.spielmodus = true
@@ -65,6 +63,8 @@ func _ready() -> void:
 	auktion_fenster.befehl.connect(_auf_gebot)
 	auktion_fenster.geschlossen.connect(_nach_fenster)
 	_aktualisiere()
+	if hinweis != "":
+		meldung.text = hinweis
 	_zeige_faellige()
 	var bilder := _argument("--spiel-bilder")
 	if bilder != "":
@@ -77,6 +77,51 @@ func _argument(name: String) -> String:
 		if a[i] == name and i + 1 < a.size():
 			return a[i + 1]
 	return ""
+
+
+## Spielstand (ap_spielstand): ohne --seed und --neu geht es mit dem letzten Stand in "platz_1" weiter.
+## Ist er beschaedigt, wird der vorige geladen und das gesagt - nie still (04 Abschnitt 9.4; die Rueckfrage
+## im Hauptmenue folgt mit ap_hauptmenue).
+const PLATZ := "platz_1"
+
+
+func _lade_oder_neu() -> String:
+	var args := OS.get_cmdline_user_args()
+	if _argument("--seed") == "" and not args.has("--neu") and Spielstand.aktuell(PLATZ) != "":
+		var r := Spielstand.laden(PLATZ, Daten.k("preismodell"), kanon_roh, quests, Daten.k("verhandlung"))
+		if not r["ok"] and r.get("ersatz", "") != "":
+			var e := Spielstand.laden(PLATZ, Daten.k("preismodell"), kanon_roh, quests, Daten.k("verhandlung"),
+				Spielstand.WURZEL, r["ersatz"])
+			if e["ok"]:
+				spiel = e["spiel"]
+				return "Der letzte Stand war beschädigt – Stand von Tag %d geladen." % int(e["kopf"]["spieltag"])
+		if r["ok"]:
+			spiel = r["spiel"]
+			return "Weiter an Tag %d." % spiel.spieltag()
+	_neues_spiel(_seed_aus_argumenten())
+	return ""
+
+
+func _neues_spiel(seed: String) -> void:
+	spiel = KernSpiel.new(seed, Daten.k("preismodell"), kanon_roh, KernSpiel.SPIELMODUS, quests, Daten.k("verhandlung"))
+
+
+func _speichern() -> void:
+	if _argument("--spiel-bilder") != "":
+		return  # der Bildmodus ueberschreibt keinen echten Spielstand
+	var r := Spielstand.speichern(spiel, PLATZ, Daten.k("preismodell"), kanon_roh, quests, Daten.k("verhandlung"),
+		Spielstand.WURZEL, FileAccess.get_sha256("res://daten/kern/manifest.json"))
+	if not r["ok"]:
+		meldung.text = "Speichern fehlgeschlagen: " + str(r["grund"]).replace("_", " ")
+		meldung.add_theme_color_override("font_color", SCHLECHT)
+
+
+func _neu_beginnen() -> void:
+	# Der alte Stand bleibt als Generation erhalten; gespeichert wird erst am naechsten Abend.
+	_neues_spiel("spiel-%d" % int(Time.get_unix_time_from_system()))
+	meldung.text = "Neues Spiel."
+	_aktualisiere()
+	_zeige_faellige()
 
 
 func _seed_aus_argumenten() -> String:
@@ -200,7 +245,8 @@ func _tag_beenden() -> void:
 	var ziel := (spiel.markttag / spiel.faktor + 1) * spiel.faktor
 	while spiel.markttag < ziel:
 		spiel.schritt()
-	meldung.text = "Neuer Tag."
+	_speichern()
+	meldung.text = "Neuer Tag. Gespeichert."
 	meldung.add_theme_color_override("font_color", GUT)
 	_aktualisiere()
 	_zeige_faellige()
@@ -309,6 +355,10 @@ func _baue_oberflaeche() -> void:
 	auktion_knopf.text = "  Auktion Lindhafen  "
 	auktion_knopf.pressed.connect(_auktion_oeffnen)
 	fuss.add_child(auktion_knopf)
+	var neu := Button.new()
+	neu.text = "  Neues Spiel  "
+	neu.pressed.connect(_neu_beginnen)
+	fuss.add_child(neu)
 	var hof := Button.new()
 	hof.text = "  Hof in 3D (Graubox)  "
 	hof.pressed.connect(func(): get_tree().change_scene_to_file("res://szenen/hof.tscn"))

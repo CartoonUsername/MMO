@@ -8,6 +8,9 @@ config/description="Grafik-Grundgeruest: Hof mit echten Massen, Fahrzeuge aus JS
 run/main_scene="res://szenen/spiel.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+config/version="0.3.0"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Autohaus"
 boot_splash/show_image=false
 
 [autoload]
