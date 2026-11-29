@@ -1,0 +1,1057 @@
+{
+  "format": "autohaus_weltkarte_v1",
+  "version": 1,
+  "stand": "2026-11-29",
+  "regelversion": "autohaus_regeln_v1",
+  "status": "Vorschlag (Claude) nach Inhaberentscheidung F2/F3 vom 2026-11-29: Region Grauthal als befahrbare Welt. Lage, Masse und Verbindungsstrassen sind frei gesetzt; Inhalte (Regionen, Strassen, Orte) kommen aus daten/welt.json und werden nicht veraendert.",
+  "_hinweis": "Koordinaten in Metern: x nach Osten, z nach Sueden (Godot: -z ist Norden). Die Welt ist verdichtet: Lindhafen liegt 'zwei Fahrstunden' entfernt (welt.json), hier rund 3,5 km - Fahrzeit etwa vier Minuten bei Tempo 70. Jede Kanon-Strasse ist ein Linienzug; unbenannte Verbindungen tragen keinen Namen, damit kein neuer Kanon-Name entsteht.",
+  "massstab": {
+    "welt_min": [
+      -4600,
+      -2300
+    ],
+    "welt_max": [
+      1300,
+      2000
+    ],
+    "verdichtung_hinweis": "Entfernungen etwa 1:3 gegenueber einer echten Mittelstadt"
+  },
+  "flaechen": [
+    {
+      "id": "grauthal_mitte",
+      "art": "region",
+      "polygon": [
+        [
+          -280,
+          -650
+        ],
+        [
+          650,
+          -650
+        ],
+        [
+          650,
+          620
+        ],
+        [
+          -280,
+          620
+        ]
+      ],
+      "farbe": [
+        0.42,
+        0.42,
+        0.44
+      ],
+      "bebauung": {
+        "abstand": 22,
+        "hoehe": [
+          10,
+          26
+        ],
+        "tiefe": [
+          12,
+          20
+        ],
+        "breite": [
+          14,
+          22
+        ]
+      }
+    },
+    {
+      "id": "walbek",
+      "art": "region",
+      "polygon": [
+        [
+          -1900,
+          -650
+        ],
+        [
+          -360,
+          -650
+        ],
+        [
+          -360,
+          620
+        ],
+        [
+          -1900,
+          620
+        ]
+      ],
+      "farbe": [
+        0.4,
+        0.38,
+        0.34
+      ],
+      "bebauung": {
+        "abstand": 30,
+        "hoehe": [
+          6,
+          13
+        ],
+        "tiefe": [
+          16,
+          34
+        ],
+        "breite": [
+          18,
+          40
+        ]
+      }
+    },
+    {
+      "id": "seegrund",
+      "art": "region",
+      "polygon": [
+        [
+          -280,
+          620
+        ],
+        [
+          1100,
+          620
+        ],
+        [
+          1100,
+          1500
+        ],
+        [
+          -280,
+          1500
+        ]
+      ],
+      "farbe": [
+        0.33,
+        0.45,
+        0.3
+      ],
+      "bebauung": {
+        "abstand": 34,
+        "hoehe": [
+          6,
+          9
+        ],
+        "tiefe": [
+          9,
+          12
+        ],
+        "breite": [
+          9,
+          13
+        ]
+      }
+    },
+    {
+      "id": "oberdorne",
+      "art": "region",
+      "polygon": [
+        [
+          -1000,
+          -2200
+        ],
+        [
+          1100,
+          -2200
+        ],
+        [
+          1100,
+          -650
+        ],
+        [
+          -1000,
+          -650
+        ]
+      ],
+      "farbe": [
+        0.45,
+        0.5,
+        0.3
+      ],
+      "bebauung": {
+        "abstand": 70,
+        "hoehe": [
+          5,
+          9
+        ],
+        "tiefe": [
+          10,
+          18
+        ],
+        "breite": [
+          12,
+          22
+        ]
+      }
+    },
+    {
+      "id": "lindhafen",
+      "art": "region",
+      "polygon": [
+        [
+          -4600,
+          -700
+        ],
+        [
+          -3500,
+          -700
+        ],
+        [
+          -3500,
+          500
+        ],
+        [
+          -4600,
+          500
+        ]
+      ],
+      "farbe": [
+        0.38,
+        0.38,
+        0.4
+      ],
+      "bebauung": {
+        "abstand": 40,
+        "hoehe": [
+          10,
+          18
+        ],
+        "tiefe": [
+          30,
+          60
+        ],
+        "breite": [
+          30,
+          70
+        ]
+      }
+    },
+    {
+      "id": "umland",
+      "art": "land",
+      "polygon": [
+        [
+          -4600,
+          -2300
+        ],
+        [
+          1300,
+          -2300
+        ],
+        [
+          1300,
+          2000
+        ],
+        [
+          -4600,
+          2000
+        ]
+      ],
+      "farbe": [
+        0.36,
+        0.44,
+        0.29
+      ]
+    }
+  ],
+  "wasser": [
+    {
+      "id": "dorne",
+      "art": "fluss",
+      "breite": 60,
+      "linie": [
+        [
+          -330,
+          -2300
+        ],
+        [
+          -320,
+          -800
+        ],
+        [
+          -310,
+          0
+        ],
+        [
+          -300,
+          700
+        ],
+        [
+          -150,
+          1500
+        ]
+      ]
+    },
+    {
+      "id": "see",
+      "art": "see",
+      "polygon": [
+        [
+          -500,
+          1500
+        ],
+        [
+          1300,
+          1500
+        ],
+        [
+          1300,
+          2000
+        ],
+        [
+          -500,
+          2000
+        ]
+      ]
+    },
+    {
+      "id": "hafenbecken",
+      "art": "becken",
+      "polygon": [
+        [
+          -1850,
+          -520
+        ],
+        [
+          -1550,
+          -520
+        ],
+        [
+          -1550,
+          -300
+        ],
+        [
+          -1850,
+          -300
+        ]
+      ]
+    }
+  ],
+  "strassen": [
+    {
+      "id": "walbeker_strasse",
+      "breite": 14,
+      "linie": [
+        [
+          -360,
+          0
+        ],
+        [
+          -700,
+          0
+        ],
+        [
+          -1100,
+          0
+        ],
+        [
+          -1600,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "hafenbeckenweg",
+      "breite": 9,
+      "linie": [
+        [
+          -1300,
+          0
+        ],
+        [
+          -1300,
+          -250
+        ],
+        [
+          -1520,
+          -280
+        ]
+      ]
+    },
+    {
+      "id": "drahtzieherweg",
+      "breite": 7,
+      "linie": [
+        [
+          -900,
+          0
+        ],
+        [
+          -900,
+          250
+        ],
+        [
+          -950,
+          450
+        ]
+      ]
+    },
+    {
+      "id": "rangiergasse",
+      "breite": 6,
+      "linie": [
+        [
+          -1100,
+          0
+        ],
+        [
+          -1100,
+          -220
+        ]
+      ]
+    },
+    {
+      "id": "kippenfeld",
+      "breite": 10,
+      "linie": [
+        [
+          -1250,
+          120
+        ],
+        [
+          -1150,
+          120
+        ],
+        [
+          -1150,
+          220
+        ],
+        [
+          -1250,
+          220
+        ],
+        [
+          -1250,
+          120
+        ]
+      ],
+      "platz": true
+    },
+    {
+      "id": "muehlentor",
+      "breite": 12,
+      "linie": [
+        [
+          0,
+          -650
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          620
+        ]
+      ]
+    },
+    {
+      "id": "ratsbogen",
+      "breite": 10,
+      "linie": [
+        [
+          90,
+          -60
+        ],
+        [
+          230,
+          -60
+        ],
+        [
+          230,
+          60
+        ],
+        [
+          90,
+          60
+        ],
+        [
+          90,
+          -60
+        ]
+      ],
+      "platz": true
+    },
+    {
+      "id": "leinengasse",
+      "breite": 6,
+      "linie": [
+        [
+          0,
+          -180
+        ],
+        [
+          150,
+          -180
+        ],
+        [
+          300,
+          -240
+        ]
+      ]
+    },
+    {
+      "id": "dornepromenade",
+      "breite": 8,
+      "linie": [
+        [
+          -250,
+          -600
+        ],
+        [
+          -240,
+          0
+        ],
+        [
+          -230,
+          600
+        ]
+      ]
+    },
+    {
+      "id": "seeweg",
+      "breite": 8,
+      "linie": [
+        [
+          0,
+          620
+        ],
+        [
+          0,
+          1100
+        ],
+        [
+          40,
+          1380
+        ]
+      ]
+    },
+    {
+      "id": "birkenhang",
+      "breite": 6,
+      "linie": [
+        [
+          0,
+          900
+        ],
+        [
+          250,
+          980
+        ],
+        [
+          420,
+          1100
+        ]
+      ]
+    },
+    {
+      "id": "uferschleife",
+      "breite": 7,
+      "linie": [
+        [
+          400,
+          1250
+        ],
+        [
+          560,
+          1180
+        ],
+        [
+          720,
+          1250
+        ],
+        [
+          720,
+          1400
+        ],
+        [
+          560,
+          1440
+        ],
+        [
+          400,
+          1400
+        ],
+        [
+          400,
+          1250
+        ]
+      ]
+    },
+    {
+      "id": "dorfstrasse_oberdorne",
+      "breite": 8,
+      "linie": [
+        [
+          0,
+          -650
+        ],
+        [
+          0,
+          -1300
+        ],
+        [
+          60,
+          -1800
+        ],
+        [
+          0,
+          -2100
+        ]
+      ]
+    },
+    {
+      "id": "bockwiesen",
+      "breite": 6,
+      "linie": [
+        [
+          24,
+          -1500
+        ],
+        [
+          -350,
+          -1550
+        ],
+        [
+          -650,
+          -1700
+        ]
+      ]
+    },
+    {
+      "id": "hohlweg_schartenhof",
+      "breite": 4,
+      "linie": [
+        [
+          0,
+          -1200
+        ],
+        [
+          400,
+          -1350
+        ],
+        [
+          700,
+          -1600
+        ]
+      ],
+      "belag": "feldweg"
+    },
+    {
+      "id": "hallenstrasse_lindhafen",
+      "breite": 12,
+      "linie": [
+        [
+          -3500,
+          -100
+        ],
+        [
+          -3900,
+          -100
+        ],
+        [
+          -4400,
+          -100
+        ]
+      ]
+    },
+    {
+      "id": "verbindung_dornebruecke",
+      "breite": 14,
+      "linie": [
+        [
+          -360,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bruecke": true
+    },
+    {
+      "id": "verbindung_ratsbogen",
+      "breite": 8,
+      "linie": [
+        [
+          0,
+          0
+        ],
+        [
+          90,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "verbindung_seegrund_ufer",
+      "breite": 7,
+      "linie": [
+        [
+          40,
+          1380
+        ],
+        [
+          400,
+          1325
+        ]
+      ]
+    },
+    {
+      "id": "verbindung_landstrasse_lindhafen",
+      "breite": 9,
+      "linie": [
+        [
+          -1600,
+          0
+        ],
+        [
+          -2200,
+          -60
+        ],
+        [
+          -2900,
+          -180
+        ],
+        [
+          -3500,
+          -100
+        ]
+      ],
+      "belag": "landstrasse"
+    },
+    {
+      "id": "verbindung_kippenfeld",
+      "breite": 8,
+      "linie": [
+        [
+          -1200,
+          0
+        ],
+        [
+          -1200,
+          120
+        ]
+      ]
+    }
+  ],
+  "orte": [
+    {
+      "id": "hof_dornegg",
+      "strasse": "walbeker_strasse",
+      "t": 0.18,
+      "seite": 1,
+      "gebaeude": "hof"
+    },
+    {
+      "id": "schauraum_dornegg",
+      "im": "hof_dornegg",
+      "versatz": [
+        -12,
+        0,
+        8
+      ]
+    },
+    {
+      "id": "werkstatt_dornegg",
+      "im": "hof_dornegg",
+      "versatz": [
+        14,
+        0,
+        8
+      ]
+    },
+    {
+      "id": "teilelager_dornegg",
+      "im": "hof_dornegg",
+      "versatz": [
+        18,
+        0,
+        14
+      ]
+    },
+    {
+      "id": "buero_dornegg",
+      "im": "hof_dornegg",
+      "versatz": [
+        -16,
+        0,
+        13
+      ]
+    },
+    {
+      "id": "wohnung_ueber_dem_hof",
+      "im": "hof_dornegg",
+      "versatz": [
+        -14,
+        6,
+        10
+      ]
+    },
+    {
+      "id": "wohnung_seeweg",
+      "strasse": "seeweg",
+      "t": 0.55,
+      "seite": -1,
+      "gebaeude": "wohnhaus"
+    },
+    {
+      "id": "werkstatt_kessel",
+      "strasse": "walbeker_strasse",
+      "t": 0.3,
+      "seite": -1,
+      "gebaeude": "werkstatt"
+    },
+    {
+      "id": "pruefstelle_grauthal",
+      "strasse": "ratsbogen",
+      "t": 0.15,
+      "seite": -1,
+      "gebaeude": "amt"
+    },
+    {
+      "id": "zulassungsstelle",
+      "strasse": "ratsbogen",
+      "t": 0.4,
+      "seite": -1,
+      "gebaeude": "amt"
+    },
+    {
+      "id": "auktionshalle_lindhafen",
+      "strasse": "hallenstrasse_lindhafen",
+      "t": 0.45,
+      "seite": 1,
+      "gebaeude": "halle"
+    },
+    {
+      "id": "regionalbank_grauthal",
+      "strasse": "ratsbogen",
+      "t": 0.65,
+      "seite": -1,
+      "gebaeude": "amt"
+    },
+    {
+      "id": "nordkranz_filiale_walbek",
+      "strasse": "walbeker_strasse",
+      "t": 0.43,
+      "seite": 1,
+      "gebaeude": "autohaus"
+    },
+    {
+      "id": "klassikerhalle_oberdorne",
+      "strasse": "dorfstrasse_oberdorne",
+      "t": 0.62,
+      "seite": 1,
+      "gebaeude": "halle"
+    },
+    {
+      "id": "speditionshof_walbek",
+      "strasse": "hafenbeckenweg",
+      "t": 0.85,
+      "seite": 1,
+      "gebaeude": "halle"
+    },
+    {
+      "id": "cafe_dorneblick",
+      "strasse": "dornepromenade",
+      "t": 0.48,
+      "seite": 1,
+      "gebaeude": "laden"
+    },
+    {
+      "id": "bauhof_renk",
+      "strasse": "bockwiesen",
+      "t": 0.35,
+      "seite": 1,
+      "gebaeude": "halle"
+    },
+    {
+      "id": "redaktion_anzeiger",
+      "strasse": "leinengasse",
+      "t": 0.55,
+      "seite": 1,
+      "gebaeude": "laden"
+    },
+    {
+      "id": "zweigbetrieb_seegrund",
+      "strasse": "uferschleife",
+      "t": 0.1,
+      "seite": -1,
+      "gebaeude": "autohaus"
+    },
+    {
+      "id": "reifenhaus_jandt",
+      "strasse": "drahtzieherweg",
+      "t": 0.3,
+      "seite": 1,
+      "gebaeude": "werkstatt"
+    },
+    {
+      "id": "lackiererei_brauch",
+      "strasse": "rangiergasse",
+      "t": 0.55,
+      "seite": 1,
+      "gebaeude": "werkstatt"
+    },
+    {
+      "id": "teilehof_grasnick",
+      "strasse": "bockwiesen",
+      "t": 0.7,
+      "seite": -1,
+      "gebaeude": "halle"
+    },
+    {
+      "id": "aufbereitung_walbek",
+      "strasse": "hafenbeckenweg",
+      "t": 0.35,
+      "seite": -1,
+      "gebaeude": "werkstatt"
+    },
+    {
+      "id": "sattlerei_pahl",
+      "strasse": "dorfstrasse_oberdorne",
+      "t": 0.4,
+      "seite": -1,
+      "gebaeude": "laden"
+    },
+    {
+      "id": "abschleppdienst_lossau",
+      "strasse": "hafenbeckenweg",
+      "t": 0.6,
+      "seite": 1,
+      "gebaeude": "werkstatt"
+    },
+    {
+      "id": "imbiss_hebebock",
+      "strasse": "walbeker_strasse",
+      "t": 0.24,
+      "seite": -1,
+      "gebaeude": "laden"
+    },
+    {
+      "id": "autohaus_lenkeit",
+      "strasse": "muehlentor",
+      "t": 0.75,
+      "seite": 1,
+      "gebaeude": "autohaus"
+    },
+    {
+      "id": "fahrschule_welp",
+      "strasse": "drahtzieherweg",
+      "t": 0.65,
+      "seite": -1,
+      "gebaeude": "laden"
+    },
+    {
+      "id": "schrottplatz_immen",
+      "strasse": "bockwiesen",
+      "t": 0.95,
+      "seite": 1,
+      "gebaeude": "schrottplatz"
+    },
+    {
+      "id": "versicherungsbuero_dechant",
+      "strasse": "muehlentor",
+      "t": 0.4,
+      "seite": -1,
+      "gebaeude": "laden"
+    },
+    {
+      "id": "baeckerei_trommer",
+      "strasse": "walbeker_strasse",
+      "t": 0.13,
+      "seite": -1,
+      "gebaeude": "laden"
+    },
+    {
+      "id": "kfz_innung_grauthal",
+      "strasse": "ratsbogen",
+      "t": 0.85,
+      "seite": -1,
+      "gebaeude": "amt"
+    }
+  ],
+  "gebaeudearten": {
+    "hof": {
+      "breite": 46,
+      "tiefe": 34,
+      "hoehe": 0
+    },
+    "wohnhaus": {
+      "breite": 11,
+      "tiefe": 10,
+      "hoehe": 8,
+      "farbe": [
+        0.78,
+        0.72,
+        0.62
+      ]
+    },
+    "werkstatt": {
+      "breite": 22,
+      "tiefe": 18,
+      "hoehe": 7,
+      "farbe": [
+        0.6,
+        0.62,
+        0.64
+      ]
+    },
+    "amt": {
+      "breite": 30,
+      "tiefe": 20,
+      "hoehe": 16,
+      "farbe": [
+        0.72,
+        0.7,
+        0.66
+      ]
+    },
+    "halle": {
+      "breite": 60,
+      "tiefe": 40,
+      "hoehe": 12,
+      "farbe": [
+        0.55,
+        0.58,
+        0.62
+      ]
+    },
+    "autohaus": {
+      "breite": 40,
+      "tiefe": 28,
+      "hoehe": 8,
+      "farbe": [
+        0.3,
+        0.45,
+        0.7
+      ]
+    },
+    "laden": {
+      "breite": 14,
+      "tiefe": 12,
+      "hoehe": 9,
+      "farbe": [
+        0.8,
+        0.66,
+        0.52
+      ]
+    },
+    "schrottplatz": {
+      "breite": 50,
+      "tiefe": 40,
+      "hoehe": 3,
+      "farbe": [
+        0.45,
+        0.38,
+        0.32
+      ]
+    }
+  },
+  "startpunkt": {
+    "ort": "hof_dornegg",
+    "hinweis": "Das Spielerauto steht vor dem Hof auf der Walbeker Strasse."
+  }
+}

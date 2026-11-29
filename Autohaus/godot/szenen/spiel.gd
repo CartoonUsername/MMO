@@ -156,6 +156,12 @@ func _speichern() -> void:
 		meldung.add_theme_color_override("font_color", SCHLECHT)
 
 
+## Region Grauthal (F2/F3): vorher speichern, damit der Stand beim Zurueckkommen derselbe ist.
+func _welt_oeffnen() -> void:
+	_speichern()
+	get_tree().change_scene_to_file("res://szenen/welt.tscn")
+
+
 func _neu_beginnen() -> void:
 	# Der alte Stand bleibt als Generation erhalten; gespeichert wird erst am naechsten Abend.
 	_neues_spiel("spiel-%d" % int(Time.get_unix_time_from_system()))
@@ -391,6 +397,10 @@ func _baue_oberflaeche() -> void:
 	auktion_knopf.text = _knopftext("auktion.lindhafen.knopf")
 	auktion_knopf.pressed.connect(_auktion_oeffnen)
 	fuss.add_child(auktion_knopf)
+	var welt := Button.new()
+	welt.text = _knopftext("welt.oeffnen.knopf")
+	welt.pressed.connect(_welt_oeffnen)
+	fuss.add_child(welt)
 	var neu := Button.new()
 	neu.text = _knopftext("hauptmenue.neues_spiel.knopf")
 	neu.pressed.connect(_neu_beginnen)

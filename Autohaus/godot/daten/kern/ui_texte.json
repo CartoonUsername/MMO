@@ -36,7 +36,8 @@
     "einstellung",
     "steuerung",
     "einstieg",
-    "hauptmenue"
+    "hauptmenue",
+    "welt"
   ],
   "bildschirme": [
     "alle",
@@ -59,7 +60,8 @@
     "abschluss",
     "einstellung",
     "hilfe",
-    "einstieg"
+    "einstieg",
+    "welt"
   ],
   "pflichtbildschirme": [
     "hauptmenue",
@@ -3259,6 +3261,83 @@
       "de": "Zugabe statt Rabatt anbieten",
       "en": "Offer an extra instead of a discount",
       "bildschirm": "verhandlung"
+    },
+    "welt.abseits.zeile": {
+      "de": "Abseits der Straße",
+      "en": "Off the road",
+      "bildschirm": "welt"
+    },
+    "welt.fahrzeug.zeile": {
+      "de": "Du fährst: {fahrzeug}",
+      "en": "You are driving: {fahrzeug}",
+      "bildschirm": "welt"
+    },
+    "welt.in_der_naehe.zeile": {
+      "de": "In der Nähe: {ort}",
+      "en": "Nearby: {ort}",
+      "bildschirm": "welt"
+    },
+    "welt.karte.titel": {
+      "de": "Karte der Region Grauthal",
+      "en": "Map of the Grauthal region",
+      "bildschirm": "welt"
+    },
+    "welt.nichts_spuerbar.zeile": {
+      "de": "Bisher fühlt sich alles in Ordnung an.",
+      "en": "So far everything feels fine.",
+      "bildschirm": "welt"
+    },
+    "welt.oeffnen.knopf": {
+      "de": "Grauthal erkunden",
+      "en": "Explore Grauthal",
+      "bildschirm": "hof"
+    },
+    "welt.ort.zeile": {
+      "de": "{region}  ·  {strasse}",
+      "en": "{region}  ·  {strasse}",
+      "bildschirm": "welt",
+      "gleich_ok": true
+    },
+    "welt.spuerbar.titel": {
+      "de": "Was du spürst",
+      "en": "What you feel",
+      "bildschirm": "welt"
+    },
+    "welt.spuerbar_bremsen.hinweis": {
+      "de": "Die Bremsen greifen schwach. Der Bremsweg ist deutlich länger.",
+      "en": "The brakes are weak. Stopping distance is clearly longer.",
+      "bildschirm": "welt"
+    },
+    "welt.spuerbar_fahrwerk.hinweis": {
+      "de": "Das Auto zieht zur Seite und federt schwammig nach.",
+      "en": "The car pulls to one side and the suspension feels spongy.",
+      "bildschirm": "welt"
+    },
+    "welt.spuerbar_getriebe.hinweis": {
+      "de": "Das Getriebe ruckt beim Beschleunigen.",
+      "en": "The gearbox jerks when accelerating.",
+      "bildschirm": "welt"
+    },
+    "welt.spuerbar_motor.hinweis": {
+      "de": "Der Motor zieht schwach, oben heraus fehlt Kraft.",
+      "en": "The engine pulls weakly; it lacks power at the top end.",
+      "bildschirm": "welt"
+    },
+    "welt.spuerbar_reifen.hinweis": {
+      "de": "Die Reifen rutschen in der Kurve früh weg.",
+      "en": "The tyres lose grip early in corners.",
+      "bildschirm": "welt"
+    },
+    "welt.steuerung.zeile": {
+      "de": "W/S: Gas und Bremse  ·  A/D: lenken  ·  Leertaste: Handbremse  ·  Tab: anderes Auto  ·  R: aufrichten  ·  C: Kamera  ·  M: Karte  ·  Esc: zurück zum Hof",
+      "en": "W/S: throttle and brake  ·  A/D: steer  ·  Space: handbrake  ·  Tab: other car  ·  R: reset  ·  C: camera  ·  M: map  ·  Esc: back to the yard",
+      "bildschirm": "welt"
+    },
+    "welt.tempo.zeile": {
+      "de": "{kmh} km/h",
+      "en": "{kmh} km/h",
+      "bildschirm": "welt",
+      "gleich_ok": true
     },
     "werkstatt.abgelehnt.meldung": {
       "de": "Abgelehnt.",

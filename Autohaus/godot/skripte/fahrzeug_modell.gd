@@ -1,0 +1,263 @@
+class_name FahrzeugModell
+extends RefCounted
+## Fahrzeugmodell aus den Massen des Fahrzeugtyps (fahrzeuge_graubox.json), schoener als die Graubox:
+## geglaettete Karosserie (Profil zwischen den Stuetzstellen interpoliert, weiche Normalen), Fensterband,
+## Kuehlergrill, Scheinwerfer mit Rahmen, Rueckleuchten als Band, Stossfaenger, Spiegel, Tuergriffe und -fugen,
+## Kennzeichen vorn und hinten, Raeder mit Speichenfelge und Bremsscheibe.
+## Front zeigt nach -Z (wie die Graubox); fahrbare Autos drehen das Modell um 180 Grad (VehicleBody3D faehrt nach +Z).
+## Keine importierten Modelle: der Fahrzeugkatalog bleibt die einzige Wahrheit.
+
+const GLAS := Color(0.07, 0.09, 0.12)
+const REIFEN := Color(0.055, 0.055, 0.06)
+const FELGE := Color(0.74, 0.76, 0.80)
+const CHROM := Color(0.82, 0.84, 0.88)
+const DUNKEL := Color(0.09, 0.10, 0.11)
+const STUETZSTELLEN := 26
+
+
+static func baue(typ: Dictionary, lack: Color, zustand: Dictionary = {}, bauform: String = "", mit_raedern: bool = true) -> Node3D:
+	var wurzel := Node3D.new()
+	wurzel.name = "Modell"
+	var L := float(typ["laenge"])
+	var B := float(typ["breite"])
+	var radstand := float(typ["radstand"])
+	var spur := float(typ["spurweite"])
+	var rad_d := float(typ["raddurchmesser"])
+	var bf := float(typ.get("bodenfreiheit", 0.14))
+	var hu := float(typ["hoehe_unterbau"])
+	if bauform == "":
+		bauform = String(typ.get("bauform", "limousine"))
+	var schmutz := float(zustand.get("schmutz", 0.2))
+	var glanz := float(zustand.get("glanz", 0.6))
+	var mat_lack := material(lack.lerp(Color(0.34, 0.33, 0.30), schmutz * 0.5), clampf(0.55 - glanz * 0.45, 0.08, 0.9), 0.35 + glanz * 0.4)
+	mat_lack.clearcoat_enabled = glanz > 0.4
+	mat_lack.clearcoat = glanz * 0.6
+	var mat_glas := material(GLAS.lerp(Color(0.36, 0.35, 0.31), schmutz * 0.4), 0.05, 0.3)
+	var mat_dunkel := material(DUNKEL, 0.8, 0.0)
+	var mat_chrom := material(CHROM, 0.18, 0.9)
+
+	var profil := glaetten(Karosserie.profil_aus_massen(typ, bauform))
+	var karosserie := loft(profil, L, mat_lack, 0.0)
+	karosserie.name = "Karosserie"
+	wurzel.add_child(karosserie)
+	var glas_profil := glaetten(Karosserie.glasprofil(typ, bauform), 14)
+	if glas_profil.size() >= 2:
+		var glas := loft(glas_profil, L, mat_glas, 0.03)
+		glas.name = "Fenster"
+		wurzel.add_child(glas)
+
+	# Stossfaenger vorn und hinten als gerundete Leisten
+	for s in [-1, 1]:
+		var st := kapsel(0.13, B * 0.92, mat_dunkel)
+		st.rotation_degrees = Vector3(0, 0, 90)
+		st.position = Vector3(0, bf + 0.20, s * (L * 0.5 - 0.06))
+		wurzel.add_child(st)
+	# Schweller
+	var schweller := box(Vector3(B * 0.93, 0.10, radstand * 0.80), mat_dunkel)
+	schweller.position = Vector3(0, bf + 0.06, 0)
+	wurzel.add_child(schweller)
+	# Kuehlergrill mit Chromleisten
+	var grill_y := hu - 0.30
+	var grill := box(Vector3(B * 0.42, 0.20, 0.04), mat_dunkel)
+	grill.position = Vector3(0, grill_y, -L * 0.5 + 0.02)
+	wurzel.add_child(grill)
+	for i in 3:
+		var leiste := box(Vector3(B * 0.40, 0.018, 0.05), mat_chrom)
+		leiste.position = Vector3(0, grill_y - 0.06 + i * 0.06, -L * 0.5 + 0.015)
+		wurzel.add_child(leiste)
+	# Scheinwerfer mit Rahmen, Rueckleuchten als Band
+	for seite in [-1, 1]:
+		var rahmen := box(Vector3(0.36, 0.16, 0.05), mat_chrom)
+		rahmen.position = Vector3(seite * (B * 0.5 - 0.26), grill_y + 0.04, -L * 0.5 + 0.03)
+		wurzel.add_child(rahmen)
+		var licht := box(Vector3(0.30, 0.11, 0.06), material(Color(0.96, 0.95, 0.86), 0.1, 0.0, Color(0.9, 0.88, 0.75)))
+		licht.position = rahmen.position + Vector3(0, 0, -0.01)
+		wurzel.add_child(licht)
+		var spiegel := box(Vector3(0.16, 0.10, 0.08), mat_lack)
+		spiegel.position = Vector3(seite * (B * 0.5 + 0.06), hu + 0.12, -radstand * 0.5 + 0.55)
+		wurzel.add_child(spiegel)
+		# Tuerfugen und Griffe
+		for z in [-radstand * 0.12, radstand * 0.22]:
+			var fuge := box(Vector3(0.012, (hu - bf) * 0.85, 0.012), mat_dunkel)
+			fuge.position = Vector3(seite * (B * 0.5 + 0.002), bf + (hu - bf) * 0.5, z)
+			wurzel.add_child(fuge)
+			var griff := box(Vector3(0.025, 0.035, 0.14), mat_chrom)
+			griff.position = Vector3(seite * (B * 0.5 + 0.008), hu - 0.08, z + 0.20)
+			wurzel.add_child(griff)
+	var rueck := box(Vector3(B * 0.86, 0.09, 0.05), material(Color(0.70, 0.08, 0.08), 0.2, 0.0, Color(0.45, 0.02, 0.02)))
+	rueck.position = Vector3(0, grill_y + 0.06, L * 0.5 - 0.02)
+	wurzel.add_child(rueck)
+	for s in [-1, 1]:
+		var schild := box(Vector3(0.52, 0.11, 0.02), material(Color(0.92, 0.92, 0.88), 0.5, 0.0))
+		schild.position = Vector3(0, bf + 0.32, s * (L * 0.5 + 0.005))
+		wurzel.add_child(schild)
+
+	if mit_raedern:
+		for seite in [-1, 1]:
+			for achse in [-1, 1]:
+				var r := rad(typ)
+				r.position = Vector3(seite * spur * 0.5, rad_d * 0.5, achse * radstand * 0.5)
+				r.name = "Rad_%d_%d" % [seite, achse]
+				wurzel.add_child(r)
+	# Radkaesten als dunkle Boegen
+	for seite in [-1, 1]:
+		for achse in [-1, 1]:
+			var kasten := zylinder(rad_d * 0.58, 0.04, mat_dunkel)
+			kasten.rotation_degrees = Vector3(0, 0, 90)
+			kasten.position = Vector3(seite * (B * 0.5 - 0.015), rad_d * 0.52, achse * radstand * 0.5)
+			wurzel.add_child(kasten)
+	return wurzel
+
+
+## Ein Rad: Reifen, Speichenfelge mit fuenf Speichen, Nabe, Bremsscheibe. Achse entlang X.
+static func rad(typ: Dictionary) -> Node3D:
+	# Schichten von aussen nach innen, jede etwas breiter als die vorige, damit sie seitlich sichtbar bleibt:
+	# Reifen, metallischer Felgenring, dunkler Innenkreis, fuenf Speichen, Nabe.
+	var r := Node3D.new()
+	var d := float(typ["raddurchmesser"])
+	var b := float(typ["radbreite"])
+	var felge_mat := material(FELGE, 0.3, 0.75)
+	var schichten := [[d * 0.5, b, material(REIFEN, 0.95, 0.0)], [d * 0.33, b + 0.012, felge_mat],
+		[d * 0.27, b + 0.02, material(Color(0.16, 0.16, 0.17), 0.6, 0.3)]]
+	for sch in schichten:
+		var z := zylinder(sch[0], sch[1], sch[2])
+		z.rotation_degrees = Vector3(0, 0, 90)
+		r.add_child(z)
+	for i in 5:
+		var halter := Node3D.new()
+		halter.rotation = Vector3(TAU / 5.0 * i, 0, 0)
+		var sp := box(Vector3(b + 0.04, d * 0.05, d * 0.27), felge_mat)
+		sp.position = Vector3(0, 0, d * 0.14)
+		halter.add_child(sp)
+		r.add_child(halter)
+	var nabe := zylinder(d * 0.07, b + 0.06, material(CHROM, 0.2, 0.9))
+	nabe.rotation_degrees = Vector3(0, 0, 90)
+	r.add_child(nabe)
+	return r
+
+
+## Profil zwischen den Stuetzstellen weich interpolieren (Catmull-Rom je Wert), damit die Silhouette fliesst.
+static func glaetten(profil: Array, anzahl: int = STUETZSTELLEN) -> Array:
+	if profil.size() < 3:
+		return profil
+	var aus: Array = []
+	var schluessel := ["unten", "oben", "breite_unten", "breite_oben", "kante"]
+	for i in anzahl:
+		var t := float(i) / float(anzahl - 1) * float(profil.size() - 1)
+		var k := mini(int(floor(t)), profil.size() - 2)
+		var u := t - k
+		var p0: Dictionary = profil[maxi(0, k - 1)]
+		var p1: Dictionary = profil[k]
+		var p2: Dictionary = profil[k + 1]
+		var p3: Dictionary = profil[mini(profil.size() - 1, k + 2)]
+		var s := {"z": lerpf(float(p1["z"]), float(p2["z"]), u)}
+		for key in schluessel:
+			var v := _catmull(float(p0.get(key, 0.3)), float(p1.get(key, 0.3)), float(p2.get(key, 0.3)), float(p3.get(key, 0.3)), u)
+			s[key] = v
+		s["oben"] = maxf(float(s["oben"]), float(s["unten"]) + 0.02)
+		aus.append(s)
+	return aus
+
+
+static func _catmull(a: float, b: float, c: float, d: float, t: float) -> float:
+	return 0.5 * ((2.0 * b) + (-a + c) * t + (2.0 * a - 5.0 * b + 4.0 * c - d) * t * t + (-a + 3.0 * b - 3.0 * c + d) * t * t * t)
+
+
+## Loft mit gerundetem Querschnitt (zehn Punkte) und weichen Normalen.
+static func loft(profil: Array, laenge: float, mat: Material, aufblasen: float) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(0)
+	var ringe: Array = []
+	for s in profil:
+		ringe.append(_ring(s, laenge, aufblasen))
+	for i in range(ringe.size() - 1):
+		var a: Array = ringe[i]
+		var b: Array = ringe[i + 1]
+		for k in a.size():
+			var k2 := (k + 1) % a.size()
+			st.add_vertex(a[k]); st.add_vertex(a[k2]); st.add_vertex(b[k2])
+			st.add_vertex(a[k]); st.add_vertex(b[k2]); st.add_vertex(b[k])
+	for ende in [0, ringe.size() - 1]:
+		var ring: Array = ringe[ende]
+		var mitte := Vector3.ZERO
+		for p in ring:
+			mitte += p
+		mitte /= ring.size()
+		for k in ring.size():
+			var k2 := (k + 1) % ring.size()
+			if ende == 0:
+				st.add_vertex(mitte); st.add_vertex(ring[k2]); st.add_vertex(ring[k])
+			else:
+				st.add_vertex(mitte); st.add_vertex(ring[k]); st.add_vertex(ring[k2])
+	st.generate_normals()
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = mat
+	return mi
+
+
+static func _ring(s: Dictionary, laenge: float, auf: float) -> Array:
+	var z := float(s["z"]) * laenge
+	var u := float(s["unten"]) - auf
+	var o := float(s["oben"]) + auf
+	var bu := float(s["breite_unten"]) * 0.5 + auf
+	var bo := float(s["breite_oben"]) * 0.5 + auf
+	var kante := clampf(float(s.get("kante", 0.3)), 0.05, 0.9)
+	var h := maxf(o - u, 0.02)
+	var punkte: Array = [Vector3(-bu, u, z)]
+	# linke Flanke mit leichter Bauchung, gerundete Schulter, Dach, rechte Seite gespiegelt
+	var bauch := maxf(bu, bo) + 0.015
+	punkte.append(Vector3(-bauch, u + h * 0.35, z))
+	for i in 4:
+		var w := PI * 0.5 * float(i) / 3.0
+		var rx := bo * kante * 0.55
+		var ry := h * kante * 0.55
+		punkte.append(Vector3(-bo + rx - rx * cos(w), o - ry + ry * sin(w), z))
+	var rechts: Array = []
+	for i in range(punkte.size() - 1, -1, -1):
+		var p: Vector3 = punkte[i]
+		rechts.append(Vector3(-p.x, p.y, p.z))
+	return punkte + rechts
+
+
+static func material(farbe: Color, rauheit: float, metall: float, leuchten: Color = Color.BLACK) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = farbe
+	m.roughness = rauheit
+	m.metallic = metall
+	if leuchten != Color.BLACK:
+		m.emission_enabled = true
+		m.emission = leuchten
+	return m
+
+
+static func box(groesse: Vector3, mat: Material) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var m := BoxMesh.new()
+	m.size = groesse
+	mi.mesh = m
+	mi.material_override = mat
+	return mi
+
+
+static func zylinder(radius: float, hoehe: float, mat: Material) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var m := CylinderMesh.new()
+	m.top_radius = radius
+	m.bottom_radius = radius
+	m.height = hoehe
+	m.radial_segments = 24
+	mi.mesh = m
+	mi.material_override = mat
+	return mi
+
+
+static func kapsel(radius: float, laenge: float, mat: Material) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var m := CapsuleMesh.new()
+	m.radius = radius
+	m.height = laenge
+	mi.mesh = m
+	mi.material_override = mat
+	return mi

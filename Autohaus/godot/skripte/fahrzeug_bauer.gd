@@ -11,86 +11,13 @@ const FELGE := Color(0.70, 0.72, 0.76)
 
 
 static func baue(typ: Dictionary, lack: Color, zustand: Dictionary, bauform: String = "") -> Node3D:
-	var wurzel := Node3D.new()
+	# Seit 2026-11-29 (F2/F3, "schoenere Modelle"): Karosserie, Leuchten und Raeder kommen aus FahrzeugModell;
+	# hier bleiben nur Schmutzschleier und Klickkoerper der Graubox.
+	var wurzel := FahrzeugModell.baue(typ, lack, zustand, bauform, true)
 	wurzel.name = "Fahrzeug"
-
 	var laenge := float(typ["laenge"])
 	var breite := float(typ["breite"])
-	var radstand := float(typ["radstand"])
-	var spurweite := float(typ["spurweite"])
-	var rad_d := float(typ["raddurchmesser"])
-	var rad_b := float(typ["radbreite"])
-	var bf := float(typ.get("bodenfreiheit", 0.14))
-	if bauform == "":
-		bauform = String(typ.get("bauform", "limousine"))
-
 	var schmutz := float(zustand.get("schmutz", 0.3))
-	var glanz := float(zustand.get("glanz", 0.4))
-	# Schmutz zieht den Lack zu einem stumpfen Grau, Glanz steuert Rauheit und Metallanteil.
-	var lack_sichtbar := lack.lerp(Color(0.34, 0.33, 0.30), schmutz * 0.5)
-	var mat_lack := _material(lack_sichtbar, clampf(1.0 - glanz * 0.9, 0.08, 1.0), 0.25 + glanz * 0.45)
-	var mat_glas := _material(GLAS.lerp(Color(0.38, 0.37, 0.33), schmutz * 0.45), 0.10, 0.0)
-	var mat_reifen := _material(REIFEN, 0.96, 0.0)
-	var mat_felge := _material(FELGE.lerp(Color(0.34, 0.32, 0.29), schmutz * 0.65), 0.38, 0.65)
-	var mat_dunkel := _material(Color(0.11, 0.12, 0.13), 0.85, 0.0)
-
-	# Karosserie als Loft aus dem Laengsprofil
-	var karosserie := Karosserie.baue(Karosserie.profil_aus_massen(typ, bauform), laenge, mat_lack)
-	karosserie.name = "Karosserie"
-	wurzel.add_child(karosserie)
-
-	# Fensterband knapp darueber
-	var glas_profil := Karosserie.glasprofil(typ, bauform)
-	if glas_profil.size() >= 2:
-		var glas := Karosserie.baue(glas_profil, laenge, mat_glas)
-		glas.name = "Fenster"
-		wurzel.add_child(glas)
-
-	# Schweller und Stossfaenger als dunkle Baender: geben der Form eine lesbare Linie
-	var schweller := _box(Vector3(breite * 0.94, 0.13, radstand * 0.96), mat_dunkel)
-	schweller.position = Vector3(0, bf + 0.05, 0)
-	wurzel.add_child(schweller)
-	for s in [-1, 1]:
-		var stossfaenger := _box(Vector3(breite * 0.88, 0.22, 0.14), mat_dunkel)
-		stossfaenger.position = Vector3(0, bf + 0.22, s * (laenge * 0.5 - 0.07))
-		wurzel.add_child(stossfaenger)
-
-	# Raeder aus Radstand und Spurweite, mit angedeutetem Radkasten
-	for seite in [-1, 1]:
-		for achse in [-1, 1]:
-			var rad := Node3D.new()
-			rad.position = Vector3(seite * spurweite * 0.5, rad_d * 0.5, achse * radstand * 0.5)
-			var reifen := _zylinder(rad_d * 0.5, rad_b, mat_reifen)
-			reifen.rotation_degrees = Vector3(0, 0, 90)
-			rad.add_child(reifen)
-			var felge := _zylinder(rad_d * 0.31, rad_b + 0.015, mat_felge)
-			felge.rotation_degrees = Vector3(0, 0, 90)
-			rad.add_child(felge)
-			var nabe := _zylinder(rad_d * 0.09, rad_b + 0.025, mat_dunkel)
-			nabe.rotation_degrees = Vector3(0, 0, 90)
-			rad.add_child(nabe)
-			rad.name = "Rad_%d_%d" % [seite, achse]
-			wurzel.add_child(rad)
-			# Radkasten: dunkler Bogen ueber dem Rad
-			var kasten := _zylinder(rad_d * 0.56, 0.03, mat_dunkel)
-			kasten.rotation_degrees = Vector3(0, 0, 90)
-			kasten.position = Vector3(seite * (breite * 0.5 - 0.01), rad_d * 0.52, achse * radstand * 0.5)
-			wurzel.add_child(kasten)
-
-	# Leuchten: vorn hell, hinten rot - die Blickrichtung ist sofort erkennbar
-	var licht_y := float(typ["hoehe_unterbau"]) - 0.26
-	for seite in [-1, 1]:
-		var vorn := _box(Vector3(0.30, 0.12, 0.06), _material(Color(0.94, 0.93, 0.82), 0.22, 0.0, Color(0.55, 0.54, 0.46)))
-		vorn.position = Vector3(seite * (breite * 0.5 - 0.27), licht_y, -laenge * 0.5 + 0.04)
-		wurzel.add_child(vorn)
-		var hinten := _box(Vector3(0.34, 0.12, 0.06), _material(Color(0.66, 0.11, 0.11), 0.28, 0.0, Color(0.34, 0.03, 0.03)))
-		hinten.position = Vector3(seite * (breite * 0.5 - 0.29), licht_y, laenge * 0.5 - 0.04)
-		wurzel.add_child(hinten)
-
-	# Kennzeichen hinten: kleiner weisser Streifen, macht Massstab und Rueckseite klar
-	var schild := _box(Vector3(0.52, 0.11, 0.03), _material(Color(0.90, 0.90, 0.86), 0.5, 0.0))
-	schild.position = Vector3(0, licht_y - 0.12, laenge * 0.5 - 0.02)
-	wurzel.add_child(schild)
 
 	# Schmutzschleier auf Dach und Haube macht schlechte Pflege von oben sichtbar
 	if schmutz > 0.35:

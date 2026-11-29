@@ -24,6 +24,8 @@
 **Ohne Antwort:** Wir behandeln Wiederholung und Verzögerung als wahrscheinlichste Ursachen (so die Einschätzung in R5 §7.3) und sichern die übrigen über die Qualitätsziele ab. **Spätestens:** vor M1. **Blockiert:** Prüfliste der ersten Spielstunde (R10 §R), Onboarding.
 
 ### F2 · Perspektive: Verwaltungsansicht, Hof zu Fuß oder offene Welt mit Fahren
+> **Entschieden am 2026-11-29 (V10):** C – die ganze Region Grauthal als befahrbare Welt, zusätzlich zur Verwaltungsansicht des Handels. Umsetzung siehe 06 (Nachtrag „Region Grauthal“).
+
 **Worum es geht.** Siehst du den Hof von oben wie ein Modell, läufst du selbst darauf herum, oder fährst du wie in den Vorbildern durch eine Stadt? Diese Wahl bestimmt über die Hälfte des Arbeitsaufwands und die Mindestanforderungen.
 
 | Wahl | Spielgefühl | Aufwand | Risiko |
@@ -36,6 +38,8 @@
 **Ohne Antwort:** Wir bauen A und halten die Kamera so, dass B später ohne Umbau dazukommt. **Spätestens:** Ende M1. **Blockiert:** M2 vollständig – Szenenaufbau, Fahrzeugmodelle, Leistungsbudget.
 
 ### F3 · Wie wichtig ist freies Fahren?
+> **Entschieden am 2026-11-29 (V10):** freies Fahren in der ganzen Region, mit Fahrphysik; Mängel sind beim Fahren spürbar. Das Risiko aus R6 (Leistung, Leerlauf) bleibt bestehen und wird über Leistungsmessung und kurze Wege beobachtet.
+
 **Worum es geht.** Unabhängig von F2: Willst du selbst fahren können, und wie viel davon? Das reicht von „gar nicht" über eine Probefahrt-Strecke bis zur Stadt mit Verkehr.
 
 | Wahl | Spielgefühl | Aufwand | Risiko |

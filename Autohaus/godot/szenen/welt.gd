@@ -1,0 +1,345 @@
+extends Node3D
+## Region Grauthal als befahrbare Welt (Inhaberentscheidung F2/F3 vom 2026-11-29).
+## Die Autos kommen aus dem Spielstand (platz_1) mit ihrem Zustand; ohne Spielstand die vier geerbten Wagen.
+## Fahren aendert keinen Spielstand. Esc fuehrt zurueck zur Spielszene.
+## Bildmodus: --welt-bilder <ordner> spielt eine kurze Fahrt und speichert Bilder (Pruefung ohne Mensch).
+
+var bauer: WeltBauer
+var autos: Array = []
+var aktiv: FahrbaresAuto
+var kamera: Camera3D
+var kamera_art := 0            ## 0 hinten, 1 nah, 2 hoch
+var karte_an := false
+var markierung: MeshInstance3D
+var hud_ort: Label
+var hud_tempo: Label
+var hud_auto: Label
+var hud_spuerbar: Label
+var spuerbar: Array = []
+var _hud_takt := 0.0
+var umwelt: Environment
+
+
+func _ready() -> void:
+	_umgebung()
+	bauer = WeltBauer.new()
+	bauer.name = "Welt"
+	add_child(bauer)
+	bauer.baue(Daten.k("weltkarte"), Daten.k("welt"), T.sprache)
+	_autos()
+	kamera = Camera3D.new()
+	kamera.far = 6000.0
+	add_child(kamera)
+	kamera.make_current()
+	markierung = MeshInstance3D.new()
+	var kegel := CylinderMesh.new()
+	kegel.top_radius = 30.0
+	kegel.bottom_radius = 0.0
+	kegel.height = 60.0
+	markierung.mesh = kegel
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(1.0, 0.25, 0.2)
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	markierung.material_override = mat
+	markierung.visible = false
+	add_child(markierung)
+	_hud()
+	_kamera_setzen(true)
+	var bilder := _argument("--welt-bilder")
+	if bilder != "":
+		_mache_bilder.call_deferred(bilder)
+
+
+func _argument(name: String) -> String:
+	var a := OS.get_cmdline_user_args()
+	for i in a.size():
+		if a[i] == name and i + 1 < a.size():
+			return a[i + 1]
+	return ""
+
+
+func _umgebung() -> void:
+	var umgebung := WorldEnvironment.new()
+	var env := Environment.new()
+	var himmel := Sky.new()
+	var hm := ProceduralSkyMaterial.new()
+	hm.sky_top_color = Color(0.36, 0.52, 0.72)
+	hm.sky_horizon_color = Color(0.72, 0.78, 0.84)
+	hm.ground_horizon_color = Color(0.55, 0.58, 0.55)
+	himmel.sky_material = hm
+	env.background_mode = Environment.BG_SKY
+	env.sky = himmel
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR  # neutral: der blaue Himmel faerbte alles mintgruen
+	env.ambient_light_color = Color(0.62, 0.62, 0.60)
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.ambient_light_energy = 0.55
+	env.tonemap_exposure = 0.9
+	env.fog_enabled = true
+	env.fog_density = 0.00025
+	env.fog_light_color = Color(0.72, 0.78, 0.84)
+	umgebung.environment = env
+	umwelt = env
+	add_child(umgebung)
+	var sonne := DirectionalLight3D.new()
+	sonne.rotation_degrees = Vector3(-48, 35, 0)
+	sonne.light_energy = 1.0
+	sonne.shadow_enabled = true
+	sonne.directional_shadow_max_distance = 180.0
+	add_child(sonne)
+
+
+# ------------------------------------------------------------------ Autos
+func _autos() -> void:
+	var quests := Daten.k("quests")
+	var modell := Daten.k("preismodell")
+	var spiel: KernSpiel = null
+	if Spielstand.aktuell("platz_1") != "":
+		var r := Spielstand.laden("platz_1", modell, Daten.k("kanon"), quests, Daten.k("verhandlung"))
+		if r["ok"]:
+			spiel = r["spiel"]
+	if spiel == null:
+		spiel = KernSpiel.new("welt-vorschau", modell, Daten.k("kanon"), KernSpiel.SPIELMODUS, quests, Daten.k("verhandlung"))
+	var typen: Dictionary = Daten.fahrzeuge.get("typen", {})
+	var farben: Array = Daten.fahrzeuge.get("lackfarben", {}).keys()
+	var hof: HofBauer = bauer.get_node("HofDornegg")
+	var plaetze: Array = hof.platz_positionen.keys()
+	plaetze.sort()
+	var i := 0
+	for p in spiel.bestand:
+		var f: Dictionary = p["fahrzeug"]
+		var typ: Dictionary = typen.get(f["segment"], {})
+		if typ.is_empty():
+			continue
+		var farbe: Color = Daten.farbe(str(farben[hash(p["id"]) % farben.size()])) if not farben.is_empty() else Color(0.6, 0.6, 0.62)
+		var name := _fahrzeugname(p, spiel)
+		var auto := FahrbaresAuto.erzeuge(typ, farbe, f["zustand"], name, p["id"])
+		add_child(auto)
+		if i < plaetze.size():
+			var info: Dictionary = hof.platz_positionen[plaetze[i]]
+			var lokal: Vector3 = info["pos"]
+			var drehung := deg_to_rad(float(info["drehung"]) + 180.0)
+			auto.setze(Transform3D(hof.global_transform.basis * Basis(Vector3.UP, drehung),
+				hof.global_transform * lokal + Vector3(0, 0.3, 0)))
+		auto.handbremse = true
+		auto.hinweis.connect(_auf_hinweis)
+		autos.append(auto)
+		i += 1
+	if autos.is_empty():
+		return
+	aktiv = autos[0]
+	# Das erste Auto steht fahrbereit auf der Walbeker Strasse vor dem Hof, Blick nach Osten zur Stadt
+	var start: Vector3 = bauer.ort_positionen["hof_dornegg"]
+	aktiv.setze(Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(start.x, 0.6, 3.5)))
+	aktiv.handbremse = false
+
+
+func _fahrzeugname(p: Dictionary, spiel: KernSpiel) -> String:
+	var f: Dictionary = p["fahrzeug"]
+	var kanon: Dictionary = spiel.kanon
+	var marke: String = kanon["marken"].get(f["marke"], {}).get("name", f["marke"])
+	var segment: String = kanon["segmente"].get(f["segment"], {}).get("name_" + T.sprache, f["segment"])
+	return "%s %s" % [marke, segment]
+
+
+func _wechsle_auto() -> void:
+	if autos.size() < 2:
+		return
+	aktiv.gas = 0.0
+	aktiv.bremse = 0.0
+	aktiv.lenkung = 0.0
+	aktiv.handbremse = true
+	aktiv = autos[(autos.find(aktiv) + 1) % autos.size()]
+	aktiv.handbremse = false
+	spuerbar.clear()
+	_kamera_setzen(true)
+
+
+func _auf_hinweis(schluessel: String) -> void:
+	if not schluessel in spuerbar:
+		spuerbar.append(schluessel)
+
+
+# ------------------------------------------------------------------ Steuerung und Kamera
+func _physics_process(delta: float) -> void:
+	if aktiv == null:
+		return
+	if _argument("--welt-bilder") == "":
+		aktiv.gas = Input.get_action_strength("kamera_vor") if InputMap.has_action("kamera_vor") else 0.0
+		aktiv.gas = maxf(aktiv.gas, 1.0 if Input.is_key_pressed(KEY_UP) else 0.0)
+		aktiv.bremse = 1.0 if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN) else 0.0
+		var l := 0.0
+		if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+			l += 1.0
+		if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+			l -= 1.0
+		aktiv.lenkung = l
+		aktiv.handbremse = Input.is_key_pressed(KEY_SPACE)
+	_kamera_setzen(false, delta)
+
+
+func _kamera_setzen(sofort: bool, delta: float = 0.016) -> void:
+	if aktiv == null:
+		return
+	markierung.visible = karte_an
+	umwelt.fog_enabled = not karte_an  # von 1.500 Metern Hoehe wuerde der Nebel alles bleichen
+	if karte_an:
+		var mn: Array = bauer.karte["massstab"]["welt_min"]
+		var mx: Array = bauer.karte["massstab"]["welt_max"]
+		kamera.projection = Camera3D.PROJECTION_ORTHOGONAL
+		kamera.size = float(mx[0] - mn[0]) * 0.62
+		kamera.global_transform = Transform3D(Basis.from_euler(Vector3(-PI * 0.5, 0, 0)),
+			Vector3((mn[0] + mx[0]) * 0.5, 1500.0, (mn[1] + mx[1]) * 0.5))
+		markierung.global_position = aktiv.global_position + Vector3(0, 120, 0)
+		markierung.rotation_degrees = Vector3(180, 0, 0)
+		return
+	kamera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	kamera.fov = 70.0
+	var abstaende := [Vector3(0, 3.0, -8.5), Vector3(0, 1.9, -5.2), Vector3(0, 22.0, -26.0)]
+	var t := aktiv.global_transform
+	var flach := t.basis.z
+	flach.y = 0.0
+	flach = flach.normalized() if flach.length() > 0.1 else Vector3(0, 0, 1)
+	var b := Basis.looking_at(-flach, Vector3.UP)
+	# b schaut mit -Z nach hinten (+Z ist die Fahrtrichtung); ein negatives z liegt also hinter dem Auto
+	var ziel_pos: Vector3 = aktiv.global_position + b * Vector3(abstaende[kamera_art].x, abstaende[kamera_art].y, abstaende[kamera_art].z)
+	kamera.global_position = ziel_pos if sofort else kamera.global_position.lerp(ziel_pos, clampf(delta * 5.0, 0.0, 1.0))
+	kamera.look_at(aktiv.global_position + flach * 4.0 + Vector3(0, 1.0, 0), Vector3.UP)
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if not (e is InputEventKey and e.pressed and not e.echo):
+		return
+	match e.keycode:
+		KEY_TAB:
+			_wechsle_auto()
+		KEY_R:
+			if aktiv:
+				aktiv.aufrichten()
+		KEY_C:
+			kamera_art = (kamera_art + 1) % 3
+		KEY_M:
+			karte_an = not karte_an
+			_kamera_setzen(true)
+		KEY_ESCAPE:
+			get_tree().change_scene_to_file("res://szenen/spiel.tscn")
+
+
+# ------------------------------------------------------------------ Anzeige
+func _label(groesse: int, farbe: Color = Color(0.92, 0.94, 0.97)) -> Label:
+	var l := Label.new()
+	l.add_theme_font_size_override("font_size", groesse)
+	l.add_theme_color_override("font_color", farbe)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	l.add_theme_constant_override("outline_size", 6)
+	return l
+
+
+func _hud() -> void:
+	var ebene := CanvasLayer.new()
+	add_child(ebene)
+	var oben := VBoxContainer.new()
+	oben.position = Vector2(20, 14)
+	ebene.add_child(oben)
+	hud_ort = _label(22)
+	oben.add_child(hud_ort)
+	hud_auto = _label(16)
+	oben.add_child(hud_auto)
+	hud_spuerbar = _label(15, Color(0.98, 0.84, 0.48))
+	oben.add_child(hud_spuerbar)
+	hud_tempo = _label(40)
+	hud_tempo.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	hud_tempo.position = Vector2(-220, -110)
+	ebene.add_child(hud_tempo)
+	var hilfe := _label(13, Color(0.8, 0.84, 0.88))
+	hilfe.text = T.t("welt.steuerung.zeile")
+	hilfe.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	hilfe.position = Vector2(20, -34)
+	ebene.add_child(hilfe)
+
+
+func _process(delta: float) -> void:
+	if aktiv == null:
+		return
+	hud_tempo.text = T.t("welt.tempo.zeile", {"kmh": int(round(aktiv.tempo_kmh()))})
+	_hud_takt -= delta
+	if _hud_takt > 0.0:
+		return
+	_hud_takt = 0.3
+	var p := Vector2(aktiv.global_position.x, aktiv.global_position.z)
+	var region_id := bauer.region_bei(p)
+	var region := _name_aus("regionen", region_id)
+	if region == "":
+		region = _name_aus("gebiete", region_id)
+	var strasse_id := bauer.strasse_bei(p)
+	var strasse := _name_aus("strassen", strasse_id) if strasse_id != "" and not strasse_id.begins_with("verbindung_") else ""
+	if strasse == "" and strasse_id == "":
+		strasse = T.t("welt.abseits.zeile")
+	var text := T.t("welt.ort.zeile", {"region": region if region != "" else "Grauthal", "strasse": strasse}).trim_suffix("  ·  ")  # text-ok: Eigenname
+	var ort := bauer.ort_bei(p)
+	if ort != "":
+		text += "\n" + T.t("welt.in_der_naehe.zeile", {"ort": _name_aus("orte", ort)})
+	hud_ort.text = text
+	hud_auto.text = T.t("welt.fahrzeug.zeile", {"fahrzeug": aktiv.titel})
+	var zeilen: Array = [T.t("welt.spuerbar.titel") + ":"]
+	if spuerbar.is_empty():
+		zeilen.append(T.t("welt.nichts_spuerbar.zeile"))
+	for s in spuerbar:
+		zeilen.append("· " + T.t(s))
+	hud_spuerbar.text = "\n".join(zeilen)
+
+
+func _name_aus(liste: String, id: String) -> String:
+	for e in Daten.k("welt").get(liste, []):
+		if e["id"] == id:
+			return str(e.get("name_" + T.sprache, e.get("name_de", id)))
+	return ""
+
+
+# ------------------------------------------------------------------ Bildmodus
+func _mache_bilder(ordner: String) -> void:
+	DirAccess.make_dir_recursive_absolute(ordner)
+	for i in 20:
+		await get_tree().physics_frame
+	await _bild(ordner, "welt-1-hof")
+	karte_an = true
+	_kamera_setzen(true)
+	await _bild(ordner, "welt-2-karte")
+	karte_an = false
+	# Probefahrt: zehn Sekunden Gas Richtung Stadt, dann bremsen
+	var start := aktiv.global_position
+	aktiv.gas = 1.0
+	for i in 600:
+		await get_tree().physics_frame
+	var tempo := aktiv.tempo_kmh()
+	aktiv.gas = 0.0
+	aktiv.bremse = 1.0
+	for i in 240:
+		await get_tree().physics_frame
+	aktiv.bremse = 0.0
+	var strecke := start.distance_to(aktiv.global_position)
+	var aufrecht := aktiv.global_transform.basis.y.dot(Vector3.UP) > 0.8
+	await _bild(ordner, "welt-3-fahrt")
+	for ziel in [["ratsbogen", "welt-4-mitte"], ["hallenstrasse_lindhafen", "welt-5-lindhafen"], ["dorfstrasse_oberdorne", "welt-6-oberdorne"], ["uferschleife", "welt-7-seegrund"]]:
+		var s: Dictionary = bauer.karte["strassen"].filter(func(x): return x["id"] == ziel[0])[0]
+		var lage := WeltBauer.punkt_auf_linie(s["linie"], 0.3)
+		var p: Vector2 = lage[0]
+		var r: Vector2 = lage[1]
+		aktiv.setze(Transform3D(Basis(Vector3.UP, atan2(r.x, r.y)), Vector3(p.x, 0.8, p.y)))
+		for i in 30:
+			await get_tree().physics_frame
+		kamera_art = 2
+		_kamera_setzen(true)
+		await _bild(ordner, ziel[1])
+	kamera_art = 0
+	print("WELT-FERTIG Gebaeude=%d Baeume=%d Strassen=%d Orte=%d Autos=%d Strecke=%dm Tempo=%dkmh Aufrecht=%s" % [
+		bauer.statistik["gebaeude"], bauer.statistik["baeume"], bauer.statistik["strassen"], bauer.statistik["orte"],
+		autos.size(), int(strecke), int(tempo), aufrecht])
+	get_tree().quit()
+
+
+func _bild(ordner: String, name: String) -> void:
+	for f in 6:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(ordner.path_join(name + ".png"))
+	print("Bild: " + name)

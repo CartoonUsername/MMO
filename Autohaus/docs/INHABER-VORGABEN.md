@@ -13,6 +13,7 @@ Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt
 | V7 | 2026-11-27 | Realistische Preise und Verkäufe. | bestätigt |
 | V8 | 2026-11-27 | **Handelsspanne: rund 10 Prozent je Fahrzeug ist der realistische Normalfall. Steuern und Abgaben fallen an und gehören ins Modell.** Die niedrige Branchenrendite von 1,0 bis 1,4 Prozent vom Umsatz ist das Ergebnis **nach** allen Kosten, nicht die Spanne je Auto. Beide Ebenen müssen im Spiel getrennt sichtbar sein. | bestätigt |
 | V9 | 2026-11-27 | **Verkaufen und Verhandeln müssen deutlich realistischer sein als in den Vorbildern.** Kein Schieberegler-Feilschen und kein Ja/Nein-Rätsel, sondern ein nachvollziehbares Gespräch: echte Einwände, Argumente mit Belegen (Historie, Gutachten, Vergleichspreise), Zugeständnisse statt nur Preisnachlass, Inzahlungnahme, Finanzierung, Abschluss und Nachbetreuung. Grundlage ist der echte Ablauf im Autohaus (R2), nicht das, was die Konkurrenzspiele daraus gemacht haben. | bestätigt |
+| V10 | 2026-11-29 | **Offene Welt: die ganze Region Grauthal befahrbar, mit selbst fahrbaren Autos und schöneren Fahrzeugmodellen** („wir machen erstmal weiter mit der open world und den autos“; Auswahl: „Ganze Region Grauthal“, „Beides“). Entscheidet F2 (Perspektive) und F3 (freies Fahren) aus `ENTSCHEIDUNGEN-OFFEN.md` zugunsten von Variante C. | bestätigt |
 
 ## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
 

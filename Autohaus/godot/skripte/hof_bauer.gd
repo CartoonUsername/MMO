@@ -4,7 +4,9 @@ extends Node3D
 ## Werkstattplaetze und Einrichtung. Danach setzt er die Fahrzeuge aus fahrzeuge_graubox.json
 ## auf ihre Plaetze. Alles in Metern; nichts ist im Code festverdrahtet.
 
-var platz_positionen: Dictionary = {}   ## "reihe:nr" -> {pos: Vector3, drehung: float}
+var platz_positionen: Dictionary = {}
+var mit_fahrzeugen := true     ## false in der Weltansicht: dort stehen die Autos aus dem Spielstand
+var ohne_umland := false       ## true in der Weltansicht: das Gelaende baut der WeltBauer   ## "reihe:nr" -> {pos: Vector3, drehung: float}
 var statistik: Dictionary = {}
 
 
@@ -23,7 +25,8 @@ func baue() -> void:
 	_gebaeude(hof)
 	_werkstattplaetze(hof)
 	_einrichtung(hof, breite, tiefe)
-	_fahrzeuge()
+	if mit_fahrzeugen:
+		_fahrzeuge()
 
 	statistik = {
 		"grundstueck_qm": breite * tiefe,
@@ -37,9 +40,10 @@ var _gezaehlt := 0
 
 func _grundflaeche(breite: float, tiefe: float) -> void:
 	# Umland: grosse graugruene Flaeche, damit der Hof nicht im Nichts steht
-	var umland := _flaeche(Vector2(breite + 120.0, tiefe + 120.0), Color(0.30, 0.35, 0.28), 0.95)
-	umland.position = Vector3(breite * 0.5, -0.04, tiefe * 0.5)
-	add_child(umland)
+	if not ohne_umland:
+		var umland := _flaeche(Vector2(breite + 120.0, tiefe + 120.0), Color(0.30, 0.35, 0.28), 0.95)
+		umland.position = Vector3(breite * 0.5, -0.04, tiefe * 0.5)
+		add_child(umland)
 
 	var asphalt := _flaeche(Vector2(breite, tiefe), Color(0.235, 0.243, 0.255), 0.92)
 	asphalt.position = Vector3(breite * 0.5, 0.0, tiefe * 0.5)

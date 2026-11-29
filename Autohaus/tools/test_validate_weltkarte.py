@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Tests fuer tools/validate_weltkarte.py (Region Grauthal, Inhaberentscheidung F2/F3)."""
+from __future__ import annotations
+
+import copy
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import validate_weltkarte as V  # noqa: E402
+
+KARTE, WELT = V.lade("weltkarte.json"), V.lade("welt.json")
+
+
+class Weltkarte(unittest.TestCase):
+
+    def test_echte_karte_ist_in_ordnung(self):
+        self.assertEqual(V.pruefe(KARTE, WELT), [])
+
+    def test_alle_kanon_orte_und_strassen_haben_einen_platz(self):
+        self.assertEqual({o["id"] for o in KARTE["orte"]}, {o["id"] for o in WELT["orte"]})
+        self.assertTrue({s["id"] for s in WELT["strassen"]} <= {s["id"] for s in KARTE["strassen"]})
+
+    def test_gegenproben(self):
+        k = copy.deepcopy(KARTE)
+        k["orte"] = [o for o in k["orte"] if o["id"] != "cafe_dorneblick"]
+        self.assertTrue(any("W1" in f for f in V.pruefe(k, WELT)), "fehlender Ort")
+        k = copy.deepcopy(KARTE)
+        k["strassen"].append({"id": "erfundene_allee", "breite": 8, "linie": [[0, 0], [10, 0]]})
+        self.assertTrue(any("erfundene_allee" in f for f in V.pruefe(k, WELT)), "neuer Kanon-Name")
+        k = copy.deepcopy(KARTE)
+        next(s for s in k["strassen"] if s["id"] == "bockwiesen")["linie"][0] = [300, -1500]
+        self.assertTrue(any("W5" in f and "bockwiesen" in f for f in V.pruefe(k, WELT)), "abgehaengte Strasse")
+        k = copy.deepcopy(KARTE)
+        next(o for o in k["orte"] if o["id"] == "cafe_dorneblick")["gebaeude"] = "halle"  # ragt in die Dorne
+        self.assertTrue(any("W4" in f for f in V.pruefe(k, WELT)), "Ort im Fluss")
+
+
+if __name__ == "__main__":
+    unittest.main()
