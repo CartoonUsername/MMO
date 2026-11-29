@@ -1,6 +1,6 @@
 # Autohaus auf dem MacBook spielen und bearbeiten
 
-Stand: 2026-11-28 · Zwei Dateien zum Anklicken, danach nie wieder Terminal.
+Stand: 2026-11-29 · Zwei Dateien zum Anklicken, danach nie wieder Terminal.
 
 ---
 
@@ -45,23 +45,30 @@ immer einen Klick entfernt.
 
 ## Im Spiel (`start.command`)
 
-| Taste | Wirkung |
-|---|---|
-| `1` bis `5` | Fünf feste Blickwinkel über den Hof |
-| `T` | Tagesabschluss: Kosten, Erträge, nötige Verkäufe |
-| `B` | Bestandsliste ein- und ausblenden |
-| `F1` `F2` `F3` | Liste sortieren: Standzeit, Preis, Ertrag |
-| Mausklick | Fahrzeug auswählen, zeigt Maße und Kalkulation |
-| `M` | Messleiste (prüft die Maße im Hof) |
-| `R` | Raster auf dem Boden |
-| `Z` | Zustandsfarben statt Lackfarben |
-| Leertaste | Markierung auf dem gewählten Stellplatz |
-| `Esc` | Beenden |
+Stand 2026-11-29: Das Spiel startet mit dem **Hof Dornegg** und den vier geerbten Wagen; der Prolog
+erscheint sofort. Gespielt wird mit Knöpfen:
 
-Das ist ein **Entwurf**, kein Spiel: Du siehst den Hof mit echten Maßen, 25 Fahrzeuge
-aus einer Datendatei, die Bestandsliste mit Standzeit-Ampel und für jedes Fahrzeug die
-vollständige Rechnung bis zur Zeile „Bleibt übrig“. Kaufen, verkaufen und verhandeln
-gibt es noch nicht — das sind die Kapitel, die gerade entstehen.
+| Bereich | Was geht |
+|---|---|
+| Angebote heute | Sichtprüfung, Kaufen (manchmal war ein anderer Händler schneller) |
+| Bestand | Sichtprüfung, Papiere, Gutachten, Reparieren, Inserieren; oben: belegte Stellplätze (7) und Betriebskosten je Tag |
+| Links | Aufgaben des Kapitels, wartende Kunden („Gespräch führen“), Reklamationen, ab Kapitel 5 die Innungsprüfung |
+| Gespräch | Bedarf, Fahrzeug zeigen, Antworten auf Einwände, Zugabe, Kundenangebot annehmen oder Preis halten, Abschluss, Altwagen in Zahlung nehmen |
+| Unten | Tag beenden (Enter), Geschichte nachlesen (G), Auktion Lindhafen (ab Kapitel 4), Hof in 3D (der alte Entwurf mit echten Maßen) |
+
+Die Geschichte läuft bis zum Epilog; Szenen erscheinen, wenn ihr Auslöser im Spiel eintritt.
+
+### Ohne Grafik: Textmodus
+
+Im Terminal, im Ordner `Autohaus-MMO/Autohaus`:
+
+```bash
+python3 tools/spiele_text.py --seed probe-1
+```
+
+Dieselben Regeln wie im Spiel, nur als Text; `hilfe` zeigt die Befehle (`angebote`, `kaufen a3`,
+`inserieren f2`, `kunde v1`, `szene`, `tag` …). Mit `--aufzeichnung lauf.jsonl` werden alle Befehle
+mitgeschrieben, damit ein Lauf genau nachgespielt werden kann.
 
 ---
 

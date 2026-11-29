@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""Textmodus (M1, ap_textmodus): das Spiel ohne Grafik auf der Python-Referenz spielen.
+
+Fuer Inhaber und Tester: dieselben Regeln wie in Godot (spiel_ref.Spiel, gegen Godot auf den Cent
+geprueft), Szenen aus dem Drehbuch, Verkaufsgespraech, Auktion, Pruefung. Jede Eingabe ist ein
+Befehl an den Kern; der Textmodus rechnet nichts selbst.
+
+    python3 tools/spiele_text.py                 # neues Spiel, Seed aus der Uhrzeit
+    python3 tools/spiele_text.py --seed probe-1  # wiederholbar
+    python3 tools/spiele_text.py --aufzeichnung lauf.jsonl   # Befehle mitschreiben (Replay)
+    python3 tools/spiele_text.py < befehle.txt   # Befehle aus einer Datei
+
+"hilfe" zeigt alle Befehle.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HIER)
+import preissim as P  # noqa: E402
+import spiel_ref as S  # noqa: E402
+from drehbuch_leser import DrehbuchLeser  # noqa: E402
+
+KERN = os.path.join(os.path.dirname(HIER), "godot", "daten", "kern")
+SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7}
+
+HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
+  lage                     Kopf, Kapitelaufgaben, wartende Kunden, faellige Szenen
+  angebote | bestand       Listen
+  pruefen a3|f2            Sichtpruefung          kaufen a3 [euro]       Kaufen (Forderung, wenn ohne Betrag)
+  reparieren f2 motor      Werkstattauftrag       inserieren f2 [euro]   Inserat (Inseratsniveau, wenn ohne Betrag)
+  papiere f2 | gutachten f2                       reklamation r1 nachbessern|ablehnen
+  szene                    faellige Szenen lesen und entscheiden
+  kunde v1                 Verkaufsgespraech fuehren (darin: hilfe)
+  auktion                  Haendlerauktion Lindhafen (ab Kapitel 4)   bieten l3 euro
+  pruefung                 Innungspruefung "Geprueftes Haus" beantragen (ab Kapitel 5)
+  tag [n]                  Tag(e) beenden
+  ende                     Spiel beenden"""
+
+GESPRAECH_HILFE = """Im Gespraech:  bedarf | zeigen | 1..n (Antwort auf den Einwand) | weiter (Einwand uebergehen)
+  zugabe | forderung (Kunde nennt Preis) | annehmen | halten | abschluss | gehen
+  altwagen (bewerten) | anrechnen euro | zurueck"""
+
+
+def eur(cent: int) -> str:
+    s = f"{abs(round(cent / 100)):,}".replace(",", ".")
+    return ("-" if cent < 0 else "") + s + " €"
+
+
+class Textspiel:
+
+    def __init__(self, seed: str, sprache: str = "de", aus=None, aufzeichnung=None):
+        lade = lambda n: json.load(open(os.path.join(KERN, n + ".json"), encoding="utf-8"))  # noqa: E731
+        self.quests, self.drehbuch, self.kanon_roh = lade("quests"), lade("drehbuch"), lade("kanon")
+        self.spiel = S.Spiel(seed, P.lade_modell(), self.kanon_roh, dict(SPIELMODUS), self.quests, lade("verhandlung"))
+        self.kanon = self.spiel.kanon
+        self.sprache = sprache
+        self.aus = aus or sys.stdout
+        self.aufzeichnung = aufzeichnung
+        self.eingaben = None
+
+    # ------------------------------------------------------------- Hilfen
+    def sag(self, text: str = "") -> None:
+        print(text, file=self.aus)
+
+    def befehl(self, b: dict, gut: str = "") -> dict:
+        r = self.spiel.befehl(b)
+        if self.aufzeichnung is not None:
+            self.aufzeichnung.write(json.dumps({"markttag": self.spiel.markttag, "befehl": b, "ok": r["ok"]},
+                                               ensure_ascii=False) + "\n")
+        if not r["ok"]:
+            self.sag("  Geht nicht: " + str(r.get("grund", "?")).replace("_", " "))
+        elif r.get("grund") == "schon_verkauft":
+            self.sag("  Schon weg - ein anderer Haendler war schneller.")
+        elif gut:
+            self.sag("  " + gut)
+        return r
+
+    def name(self, fid: str) -> str:
+        p = self.spiel._suche(self.spiel.bestand, fid)
+        if p and p.get("geerbt"):
+            g = next(x for x in self.quests["geerbte_fahrzeuge"] if x["id"] == p["geerbt"])
+            return f"{fid} {g['name_' + self.sprache]}"
+        return fid
+
+    def fahrzeug(self, f: dict) -> str:
+        marke = self.kanon["marken"].get(f["marke"], {}).get("name", f["marke"])
+        segment = self.kanon["segmente"].get(f["segment"], {}).get("name_de", f["segment"])
+        km = f"{int(f['km']):,}".replace(",", ".")
+        return f"{marke} {segment}, {int(f['alter_jahre'])} J, {km} km"
+
+    def kapitel(self) -> int:
+        return max(self.spiel.kapitel) if self.spiel.kapitel else 0
+
+    # ------------------------------------------------------------- Anzeigen
+    def lage(self) -> None:
+        s = self.spiel
+        nr = self.kapitel()
+        akt = self.quests["hauptquest"]["akte"][nr - 1] if nr else {}
+        self.sag(f"\n== Tag {s.spieltag} · Kasse {eur(s.kasse_cent)} · Kapitel {nr}: {akt.get('titel_de', '')} ==")
+        self.sag(f"   Bestand {len(s.bestand)}/{s.konfig['stellplaetze']} · Betrieb {eur(s.fixkosten_je_markttag_cent() * s.faktor)} je Tag")
+        for a in akt.get("aufgaben", []):
+            fertig = s._erfuellt(a["trigger"])
+            self.sag(("   [x] " if fertig else "   [ ] ") + a["text_de"])
+        for g in s.gespraeche:
+            if g["status"] == "offen":
+                self.sag(f"   Kunde {g['id']} wartet bei {self.name(g['fahrzeug'])} -> 'kunde {g['id']}'")
+        for r in s.reklamationen:
+            if r["status"] == "offen":
+                self.sag(f"   Reklamation {r['id']} zu {self.name(r['fahrzeug'])}: {eur(r['forderung_cent'])}")
+        if s.pruefung is not None:
+            self.sag(f"   Die Innungspruefer sind im Haus (noch {-(-s.pruefung['rest'] // s.faktor)} Tage).")
+        if s.faellige_szenen():
+            self.sag("   Eine Szene wartet -> 'szene'")
+
+    def angebote(self) -> None:
+        for a in self.spiel.angebote:
+            zusatz = ""
+            if a["geprueft"]:
+                befunde = [b for b in P.STANDARDZUSTAND if a["fahrzeug"]["zustand"].get(b, 2) >= 3]
+                zusatz = " · Befunde: " + (", ".join(befunde) or "keine")
+            self.sag(f"  {a['id']}: {self.fahrzeug(a['fahrzeug'])} · Forderung {eur(a['forderung_cent'])}{zusatz}")
+
+    def bestand(self) -> None:
+        s = self.spiel
+        werkstatt = {w["fahrzeug"] for w in s.werkstatt}
+        for p in s.bestand:
+            teile = []
+            if p.get("geprueft"):
+                befunde = [b for b in P.STANDARDZUSTAND if p["fahrzeug"]["zustand"].get(b, 2) >= 3]
+                teile.append("Befunde: " + (", ".join(befunde) or "keine"))
+            if p["id"] in werkstatt:
+                teile.append("in der Werkstatt")
+            if p["inserat_cent"] is not None:
+                teile.append("inseriert " + eur(p["inserat_cent"]))
+            teile.append(f"{s.markttag - p['eingang_markttag']} Markttage")
+            self.sag(f"  {self.name(p['id'])}: {self.fahrzeug(p['fahrzeug'])} · EK {eur(p['ek_cent'])} · " + " · ".join(teile))
+
+    # ------------------------------------------------------------- Szenen
+    def lies(self) -> str:
+        zeile = self.eingaben.readline()
+        if not zeile:
+            raise EOFError
+        if self.eingaben is not sys.stdin or not sys.stdin.isatty():
+            self.sag("> " + zeile.rstrip())
+        return zeile.strip()
+
+    def szenen(self) -> None:
+        for sid in self.spiel.faellige_szenen():
+            leser = DrehbuchLeser(self.drehbuch, self.sprache, self.spiel.entscheidungen)
+            leser.starte(sid)
+            self.sag(f"\n--- {leser.titel()} ---")
+            sprecher = ""
+            while True:
+                schritt = leser.naechstes()
+                if not schritt:
+                    break
+                if schritt["art"] == "wahl":
+                    for i, o in enumerate(schritt["optionen"], 1):
+                        self.sag(f"   {i}) {o}")
+                    wahl = 0
+                    while not 1 <= wahl <= len(schritt["optionen"]):
+                        try:
+                            wahl = int(self.lies() or "0")
+                        except ValueError:
+                            wahl = 0
+                    e = leser.waehle(wahl - 1)
+                    if e:
+                        self.befehl({"art": "entscheiden", **e}, "Entschieden: " + e["wahl"].replace("_", " "))
+                elif schritt["art"] == "rede":
+                    sprecher = sprecher or schritt.get("figur", "")
+                    self.sag(f"{schritt['sprecher']}: {schritt['text']}")
+                elif schritt["art"] == "ort":
+                    self.sag(f"[{schritt['ort']}] {schritt['text']}")
+                elif schritt["art"] == "tabelle":
+                    for z in schritt["zeilen"]:
+                        self.sag("   | " + " | ".join(map(str, z)))
+                elif schritt["art"] == "liste":
+                    for pkt in schritt["punkte"]:
+                        self.sag("   - " + str(pkt))
+                else:
+                    self.sag(schritt.get("text", ""))
+            self.befehl({"art": "szene_gesehen", "szene": sid, "person": sprecher})
+
+    # ------------------------------------------------------------- Gespraech
+    def zeige_gespraech(self, g: dict) -> None:
+        sp, kunde = g["spiel"], g["lage"].kunde
+        stimmung = next((x["name_de"] for x in sp.vd["stimmungsstufen"]
+                         if x["vertrauen_bereich"][0] <= sp.vertrauen <= x["vertrauen_bereich"][1]), "?")
+        typ = kunde.typ.replace("_", " ") if sp.bedarf_ermittelt else "noch unbekannt"
+        self.sag(f"  Kunde ({typ}) · Stimmung {stimmung} · Geduld {sp.geduld} · Preis {eur(S.cent(sp.preis))}"
+                 + (f" · bietet {eur(S.cent(g['angebot']))}" if g["angebot"] is not None else ""))
+        if sp.offen:
+            e = sp.katalog[sp.offen[0]]
+            self.sag(f"  „{e['text_de']}“" + (" (muss geklaert werden)" if e["hart"] else ""))
+            for i, o in enumerate(e["antwortoptionen"], 1):
+                self.sag(f"   {i}) {o['text_de']}" + ("" if sp._option_waehlbar(o, sp.offen[0]) else "  [nicht moeglich]"))
+        else:
+            self.sag("  Keine offenen Einwaende.")
+        a = g.get("altwagen")
+        if a:
+            self.sag(f"  Altwagen: {self.fahrzeug(a['fahrzeug'])} · Marktwert {eur(a['marktwert_cent'])} · "
+                     f"Ihre Rechnung hoechstens {eur(a['vorschlag_cent'])} · {a['status']}")
+        elif kunde.hat_altfahrzeug and sp.bedarf_ermittelt:
+            self.sag("  Der Kunde hat einen Altwagen -> 'altwagen'")
+
+    def gespraech(self, gid: str) -> None:
+        g = self.spiel.gespraech(gid) if hasattr(self.spiel, "gespraech") else \
+            next((x for x in self.spiel.gespraeche if x["id"] == gid), None)
+        if g is None or g["status"] != "offen":
+            self.sag("  Kein wartender Kunde " + gid)
+            return
+        self.sag(GESPRAECH_HILFE)
+        zuege = {"bedarf": "bedarf", "zeigen": "praesentation", "weiter": "uebergehen", "zugabe": "zugabe",
+                 "forderung": "forderung", "annehmen": "annehmen", "halten": "halten", "abschluss": "abschliessen",
+                 "gehen": "aufgeben", "altwagen": "inzahlung_bewerten"}
+        while g["status"] == "offen":
+            self.zeige_gespraech(g)
+            teile = self.lies().split()
+            if not teile or teile[0] == "zurueck":
+                return
+            b = {"art": "gespraech", "verhandlung": gid}
+            if teile[0] == "hilfe":
+                self.sag(GESPRAECH_HILFE)
+                continue
+            if teile[0].isdigit() and g["spiel"].offen:
+                optionen = g["spiel"].katalog[g["spiel"].offen[0]]["antwortoptionen"]
+                i = int(teile[0]) - 1
+                if 0 <= i < len(optionen):
+                    self.befehl(dict(b, zug="antwort", option=optionen[i]["id"]))
+                continue
+            if teile[0] == "anrechnen" and len(teile) > 1:
+                self.befehl(dict(b, zug="inzahlung_anbieten", betrag_cent=int(float(teile[1]) * 100)))
+                continue
+            if teile[0] in zuege:
+                r = self.befehl(dict(b, zug=zuege[teile[0]]))
+                if r["ok"] and teile[0] == "abschluss":
+                    self.sag(f"  Handschlag: verkauft fuer {eur(r['preis_cent'])}.")
+                continue
+            self.sag("  ? (hilfe)")
+        if g["status"] == "kunde_abgesprungen":
+            self.sag("  Der Kunde ist gegangen.")
+
+    # ------------------------------------------------------------- Auktion
+    def auktion(self) -> None:
+        s = self.spiel
+        if s.auktion["woche"] != (s.spieltag - 1) // 7:
+            if not self.befehl({"art": "auktion_betreten"})["ok"]:
+                return
+        self.sag("  Haendlerauktion Lindhafen - Gebote der anderen sind verdeckt; dazu Kommission und Transport.")
+        for los in s.auktion["lose"]:
+            self.sag(f"  {los['id']}: {self.fahrzeug(los['fahrzeug'])} · {los['status']}")
+
+    # ------------------------------------------------------------- Schleife
+    def spiele(self, eingaben=None) -> None:
+        self.eingaben = eingaben or sys.stdin
+        self.sag("Autohaus Dornegg - Textmodus. 'hilfe' zeigt die Befehle.")
+        try:
+            self.szenen()
+        except EOFError:
+            self.sag(f"Ende an Tag {self.spiel.spieltag}, Kasse {eur(self.spiel.kasse_cent)}.")
+            return
+        self.lage()
+        while True:
+            try:
+                teile = self.lies().split()
+            except EOFError:
+                break
+            if not teile:
+                continue
+            c, args = teile[0], teile[1:]
+            if c == "ende":
+                break
+            try:
+                self.ausfuehren(c, args)
+            except EOFError:
+                break
+            if self.spiel.faellige_szenen():
+                self.sag("  (Eine Szene wartet -> 'szene')")
+        self.sag(f"Ende an Tag {self.spiel.spieltag}, Kasse {eur(self.spiel.kasse_cent)}.")
+
+    def ausfuehren(self, c: str, args: list[str]) -> None:
+        s = self.spiel
+        if c == "hilfe":
+            self.sag(HILFE)
+        elif c == "lage":
+            self.lage()
+        elif c == "angebote":
+            self.angebote()
+        elif c == "bestand":
+            self.bestand()
+        elif c == "pruefen" and args:
+            schluessel = "angebot" if args[0].startswith("a") else "fahrzeug"
+            r = self.befehl({"art": "pruefen", schluessel: args[0]})
+            if r["ok"]:
+                self.sag("  Befunde: " + (", ".join(r.get("befunde", [])) or "keine"))
+        elif c == "kaufen" and args:
+            a = s._suche(s.angebote, args[0])
+            preis = int(float(args[1]) * 100) if len(args) > 1 else (a["forderung_cent"] if a else 0)
+            r = self.befehl({"art": "kaufen", "angebot": args[0], "preis_cent": preis})
+            if r["ok"] and r.get("gekauft", True):
+                self.sag(f"  Gekauft fuer {eur(preis)}.")
+        elif c == "reparieren" and len(args) > 1:
+            self.befehl({"art": "reparieren", "fahrzeug": args[0], "bauteil": args[1]}, "Werkstattauftrag erstellt.")
+        elif c == "inserieren" and args:
+            p = s._suche(s.bestand, args[0])
+            if len(args) > 1:
+                preis = int(float(args[1]) * 100)
+            elif p:
+                preis = S.cent(P.marktwert(s._fahrzeug(p["fahrzeug"]), s._tag(), s.markt, modell=s.modell,
+                                           kanon=s.kanon)["inseratsniveau_eur"])
+            else:
+                preis = 0
+            self.befehl({"art": "inserieren", "fahrzeug": args[0], "preis_cent": preis}, f"Inseriert fuer {eur(preis)}.")
+        elif c == "papiere" and args:
+            self.befehl({"art": "papiere_pruefen", "fahrzeug": args[0]}, "Papiere gelesen.")
+        elif c == "gutachten" and args:
+            self.befehl({"art": "gutachten", "fahrzeug": args[0]}, "Gutachten beauftragt.")
+        elif c == "reklamation" and len(args) > 1:
+            loesung = "nacherfuellung" if args[1].startswith("nach") else "ablehnen"
+            self.befehl({"art": "reklamation_bearbeiten", "reklamation": args[0], "loesung": loesung}, "Erledigt.")
+        elif c == "szene":
+            self.szenen()
+        elif c == "kunde" and args:
+            self.gespraech(args[0])
+        elif c == "auktion":
+            self.auktion()
+        elif c == "bieten" and len(args) > 1:
+            r = self.befehl({"art": "auktion_bieten", "los": args[0], "limit_cent": int(float(args[1]) * 100)})
+            if r["ok"]:
+                self.sag("  Zuschlag!" if r["gewonnen"] else "  Ueberboten.")
+        elif c == "pruefung":
+            self.befehl({"art": "zertifizierung", "zertifikat": "geprueftes_haus"}, "Antrag gestellt, die Pruefer kommen.")
+        elif c == "tag":
+            for _ in range(int(args[0]) if args else 1):
+                ziel = (s.markttag // s.faktor + 1) * s.faktor
+                while s.markttag < ziel:
+                    s.schritt()
+            self.lage()
+        else:
+            self.sag("  ? (hilfe)")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--seed", default=f"text-{int(time.time())}")
+    ap.add_argument("--sprache", default="de", choices=["de", "en"])
+    ap.add_argument("--aufzeichnung", help="Befehle als JSON-Zeilen mitschreiben")
+    a = ap.parse_args(argv)
+    datei = open(a.aufzeichnung, "w", encoding="utf-8") if a.aufzeichnung else None
+    try:
+        Textspiel(a.seed, a.sprache, aufzeichnung=datei).spiele()
+    finally:
+        if datei:
+            datei.close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
