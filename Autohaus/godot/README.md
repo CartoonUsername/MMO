@@ -21,7 +21,8 @@ Handel aus dem Regelkern (`kern/spiel.gd`) und Geschichte aus dem Drehbuch (`dat
 * Kunden kaufen nicht mehr von selbst: Sie warten bis zu 14 Markttage auf ein **Verkaufsgespraech** (K2). Links erscheint „Kunde wartet“, der Knopf „Gespraech fuehren“ oeffnet das Fenster mit Stimmung, Geduld, Einwand und Antworten; die Zahlungsbereitschaft bleibt verborgen.
 * Hat der Kunde einen Altwagen, erscheint nach der Bedarfsfrage „Altwagen ansehen und bewerten“: Marktwert und die eigene Hoechstrechnung werden gezeigt, die Anrechnung ist frei waehlbar; der Kunde nimmt an oder will mehr (das erste Angebot kostet keine Geduld). Beim Abschluss wird angerechnet, der Altwagen steht danach im Bestand.
 * Ab Kapitel 4 oeffnet unten „Auktion Lindhafen“ einmal je Woche vier Lose; das Limit ist mit der K1-Einkaufsgrenze minus Kommission und Transport vorbelegt, die Gebote der anderen (Haendler, bei Klein- und Kompaktwagen Nordkranz) bleiben verdeckt.
-* Spielbar ist die Geschichte bis zum Epilog. Franchise-Audit und Zertifikat sind noch keine eigenen Spielhandlungen; ihre Kapitelaufgaben bleiben ohne Haken, das Kapitel endet ueber die Wegwahl.
+* Ab Kapitel 5 kann die Innungspruefung „Geprueftes Haus“ beantragt werden (2.400 €, 14 Tage). Links steht, was die Pruefer heute bemaengeln wuerden; geprueft wird Qualitaet: keine Taeuschung, keine offene Reklamation, Papiere aller Wagen gelesen, die laenger als eine Woche stehen, mittlere Standzeit hoechstens 84 Markttage. Das Nordkranz-Audit ist die Kennzahl „mittlere Standzeit unter 70“ und wird laufend gezaehlt.
+* Spielbar ist die Geschichte bis zum Epilog.
 
 | Eingabe | Wirkung |
 |---|---|

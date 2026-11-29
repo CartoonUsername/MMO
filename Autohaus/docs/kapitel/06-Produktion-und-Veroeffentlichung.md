@@ -173,7 +173,8 @@ Abnahme: `kanon_check.py` 0 Fehler, `validate_daten.py` 0 Fehler (beides am 2026
   - Oberfläche: `GespraechFenster`, `AuktionFenster`; der Bildmodus `--spiel-bilder` zeigt beide.
 - **Inzahlungnahme im Gespräch (2026-11-29, Vorschlag Claude):** Hat der Kunde einen Altwagen, bewertet der Spieler ihn offen (K1-Einkaufsgrenze ohne Aufbereitung) und bietet einen Betrag; der Kunde nimmt an, wenn der Betrag seine verdeckte Erwartung (55–80 % des Marktwerts, Schätzung) erreicht. Beim Abschluss wird angerechnet, der Altwagen kommt mit diesem Einkaufspreis in den Bestand (`inzahlungnahme_angeboten`, `inzahlungnahme_abgeschlossen`). Python und Godot gleich; im Bot-Vergleich über 8 Seeds × 60 Tage bringt sie leicht mehr Abschlüsse (51,9 statt 49,3) und etwas mehr Betriebswert.
 - **Testläufer:** zählt jetzt Skriptfehler während eines Tests als Fehler (Logger), eine Gegenprobe mit absichtlichem Absturz schlägt an.
-- **Noch offen:** `kalkulation.gd` als reine Anzeige, Franchise-Audit und Zertifikat als Spielhandlung, `ap_textmodus`, Speichern und Laden (`ap_replays_bots`).
+- **Prüfung „Geprüftes Haus“ (2026-11-29, Vorschlag Claude):** Befehl `zertifizierung` ab Kapitel 5, Gebühr und Dauer aus `betrieb.json` (2.400 €, 14 Tage), Ergebnis mit benannten Mängeln (`zertifizierung_geprueft`, bei Erfolg `zertifikat_erworben`). Die Ausbau-Voraussetzung (Schauraum, Historienarchiv) wartet auf `ap_ausbau_hof` (M3). Das Franchise-Audit bleibt die laufende Kennzahl `mittlere_standtage` ≤ 70. Python und Godot gleich; der Story-Bot besteht die Prüfung.
+- **Noch offen:** `kalkulation.gd` als reine Anzeige, `ap_textmodus`, Speichern und Laden (`ap_replays_bots`).
 
 **Risiken:** Python und GDScript runden verschieden (hoch; Gegenmittel Cent-Ganzzahlen, ein Rundungsort, SHA-256 beidseitig, 04 §6.4/§7.3). V8-Kalibrierung macht das Spiel vergeblich (mittel; Gegenmittel: Standzeit als sichtbarer Hebel, Schwierigkeit als Regelsatz).
 

@@ -10,7 +10,8 @@ const KONFIG := {
 	"kundentyp": "familie", "sichtpruefung_minuten": 20,
 	"warnschwelle_markttage": 14, "bot_reserve_cent": 500000,
 	"verkaufsgespraech": "automatisch", "kunde_wartet_markttage": 14, "auktion_lose": 4,
-	"auktion_transport_cent": 15000, "auktion_schritt_cent": 10000}
+	"auktion_transport_cent": 15000, "auktion_schritt_cent": 10000,
+	"zertifizierung_kosten_cent": 240000, "zertifizierung_dauer_spieltage": 14, "zertifizierung_max_standtage": 84}
 
 var seed: String
 var modell: Dictionary
@@ -41,6 +42,8 @@ var verhandlung: Dictionary = {}
 var standardmarkt: KernMarkt           ## Bezugsmarkt der K1-Rechnungen (preissim-Standard "autohaus")
 var gespraeche: Array = []             ## {id, fahrzeug, status, lage, spiel: KernGespraech, ablauf_markttag, angebot}
 var auktion := {"woche": -1, "lose": []}
+var zertifikate: Array = []
+var pruefung: Variant = null           ## laufende Zertifizierung {zertifikat, rest, kosten_cent}
 var _wochenbuch := {"ergebnis": 0, "verkaeufe": 0, "einkaeufe": 0}
 var _quartalsbuch := {"ergebnis": 0, "umsatz": 0}
 
@@ -175,6 +178,8 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _auktion_betreten(b)
 		"auktion_bieten":
 			ergebnis = _auktion_bieten(b)
+		"zertifizierung":
+			ergebnis = _zertifizierung(b)
 		_:
 			ergebnis = {"ok": false, "grund": "unbekannter_befehl"}
 	if ergebnis["ok"]:
@@ -335,6 +340,11 @@ func schritt() -> Array:
 		if g["rest"] <= 0:
 			gutachten.erase(g)
 			_gutachten_fertig(g["fahrzeug"])
+	# 4b2. laufende Zertifizierung
+	if pruefung != null:
+		pruefung["rest"] = int(pruefung["rest"]) - 1
+		if int(pruefung["rest"]) <= 0:
+			_zertifizierung_fertig()
 	# 4c. reklamationen, die heute faellig werden
 	for r in reklamationen:
 		if r["status"] == "geplant" and int(r["faellig_markttag"]) <= markttag:
@@ -457,6 +467,60 @@ func _geerbt(wagen: String) -> Variant:
 		if p.get("geerbt", "") == wagen:
 			return p
 	return null
+
+
+## Pruefung zum Geprueften Haus (K4 Akt 5, Vorschlag Claude). Spiegel von spiel_ref.Spiel._zertifizierung.
+func _zertifizierung(b: Dictionary) -> Dictionary:
+	var z: Variant = b.get("zertifikat")
+	if z != "geprueftes_haus":
+		return {"ok": false, "grund": "zertifikat_unbekannt"}
+	if not kapitel.has(5):
+		return {"ok": false, "grund": "noch_nicht_moeglich"}
+	if z in zertifikate:
+		return {"ok": false, "grund": "schon_erworben"}
+	if pruefung != null:
+		return {"ok": false, "grund": "pruefung_laeuft"}
+	var kosten := int(konfig["zertifizierung_kosten_cent"])
+	if kosten > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	_buche(-kosten)
+	pruefung = {"zertifikat": z, "rest": int(konfig["zertifizierung_dauer_spieltage"]) * faktor, "kosten_cent": kosten}
+	return {"ok": true}
+
+
+## Was die Innung heute bemaengeln wuerde - Qualitaet statt Zaehler (K7 zertifikate).
+func pruefungsmaengel() -> Array:
+	var maengel: Array = []
+	if taeuschungen > 0:
+		maengel.append("taeuschung_im_verkauf")
+	for r in reklamationen:
+		if r["status"] == "offen":
+			maengel.append("reklamation_offen")
+			break
+	for p in bestand:
+		if not p.get("papiere_geprueft", false) and markttag - int(p["eingang_markttag"]) >= 7 * faktor:
+			maengel.append("papiere_ungeprueft")
+			break
+	if verkauft.is_empty():
+		maengel.append("keine_verkaeufe")
+	else:
+		var summe := 0
+		for v in verkauft:
+			summe += int(v["markttage"])
+		if summe > int(konfig["zertifizierung_max_standtage"]) * verkauft.size():
+			maengel.append("standzeit_zu_lang")
+	return maengel
+
+
+func _zertifizierung_fertig() -> void:
+	var pr: Dictionary = pruefung
+	pruefung = null
+	var maengel := pruefungsmaengel()
+	_schreibe("zertifizierung_geprueft", {"zertifikat": pr["zertifikat"], "bestanden": maengel.is_empty(), "maengel": maengel})
+	if maengel.is_empty():
+		zertifikate.append(pr["zertifikat"])
+		_schreibe("zertifikat_erworben", {"zertifikat": pr["zertifikat"],
+			"nachweise": ["offenlegung", "reklamationen", "papiere", "standzeit"], "kosten_eur": eur(int(pr["kosten_cent"]))})
 
 
 func _papiere_pruefen(b: Dictionary) -> Dictionary:

@@ -359,3 +359,41 @@ class GanzeGeschichte(unittest.TestCase):
         ids = [e["id"] for e in s.protokoll.ereignisse]
         self.assertIn("auktion_gewonnen", ids)
         self.assertGreater(ids.count("verhandlung_geschlossen"), 50)
+
+
+class Zertifizierung(unittest.TestCase):
+    """K4 Akt 5: Pruefung zum Geprueften Haus - Antrag, 14 Tage, Qualitaet statt Zaehler (Vorschlag Claude)."""
+
+    def _spiel_in_kapitel_5(self):
+        s = S.Spiel("zert", MODELL, KANON_KERN, quests=QUESTS)
+        s.kapitel[5] = {"begonnen": s.spieltag, "abgeschlossen": None}
+        return s
+
+    def test_erst_ab_kapitel_5_und_nur_einmal(self):
+        s = S.Spiel("zert", MODELL, KANON_KERN, quests=QUESTS)
+        b = {"art": "zertifizierung", "zertifikat": "geprueftes_haus"}
+        self.assertEqual(s.befehl(b)["grund"], "noch_nicht_moeglich")
+        s = self._spiel_in_kapitel_5()
+        self.assertEqual(s.befehl({"art": "zertifizierung", "zertifikat": "zaubern"})["grund"], "zertifikat_unbekannt")
+        kasse = s.kasse_cent
+        self.assertTrue(s.befehl(b)["ok"])
+        self.assertEqual(kasse - s.kasse_cent, S.KONFIG["zertifizierung_kosten_cent"])
+        self.assertEqual(s.befehl(b)["grund"], "pruefung_laeuft")
+
+    def test_maengel_werden_benannt(self):
+        s = self._spiel_in_kapitel_5()
+        s.taeuschungen = 1
+        s.befehl({"art": "zertifizierung", "zertifikat": "geprueftes_haus"})
+        for _ in range(S.KONFIG["zertifizierung_dauer_spieltage"] * s.faktor):
+            s.schritt()
+        e = [x for x in s.protokoll.ereignisse if x["id"] == "zertifizierung_geprueft"][-1]["parameter"]
+        self.assertFalse(e["bestanden"])
+        self.assertIn("taeuschung_im_verkauf", e["maengel"])
+        self.assertIn("papiere_ungeprueft", e["maengel"], "die geerbten Wagen stehen laenger als eine Woche")
+        self.assertIn("keine_verkaeufe", e["maengel"])
+        self.assertEqual(s.zertifikate, [])
+
+    def test_bot_besteht_im_story_lauf(self):
+        s, _ = S.spiele_bot("story-2", 7 * 100, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG)
+        self.assertEqual(s.zertifikate, ["geprueftes_haus"])
+        self.assertIn("zertifikat_erworben", [e["id"] for e in s.protokoll.ereignisse])

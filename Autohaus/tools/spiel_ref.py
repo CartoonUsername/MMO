@@ -52,6 +52,11 @@ KONFIG = {
     "auktion_lose": 4,
     "auktion_transport_cent": 15_000,
     "auktion_schritt_cent": 10_000,
+    # Pruefung "Geprueftes Haus" (betrieb.json zertifikate_zugang: 2.400 EUR, 14 Tage; Schaetzung K10).
+    # Die Ausbau-Voraussetzung (Schauraum, Historienarchiv) wartet auf den Ausbau im Kern (M3).
+    "zertifizierung_kosten_cent": 240_000,
+    "zertifizierung_dauer_spieltage": 14,
+    "zertifizierung_max_standtage": 84,
 }
 
 
@@ -102,6 +107,8 @@ class Spiel:
         self.verhandlung = verhandlung
         self.gespraeche: list[dict] = []
         self.auktion: dict = {"woche": -1, "lose": []}
+        self.zertifikate: list[str] = []
+        self.pruefung: dict | None = None  # laufende Zertifizierung {zertifikat, rest}
         self.zaehler.update({"gespraech": 0, "los": 0})
         self.rivale_preiskampf = False
         self._wochenbuch = {"ergebnis": 0, "verkaeufe": 0, "einkaeufe": 0}
@@ -199,6 +206,8 @@ class Spiel:
             ergebnis = self._auktion_betreten(b)
         elif art == "auktion_bieten":
             ergebnis = self._auktion_bieten(b)
+        elif art == "zertifizierung":
+            ergebnis = self._zertifizierung(b)
         else:
             ergebnis = {"ok": False, "grund": "unbekannter_befehl"}
         if ergebnis.get("ok"):
@@ -353,6 +362,11 @@ class Spiel:
             if g["rest"] <= 0:
                 self.gutachten.remove(g)
                 self._gutachten_fertig(g["fahrzeug"])
+        # 4b2. laufende Zertifizierung
+        if self.pruefung is not None:
+            self.pruefung["rest"] -= 1
+            if self.pruefung["rest"] <= 0:
+                self._zertifizierung_fertig()
         # 4c. reklamationen, die heute faellig werden
         for r in self.reklamationen:
             if r["status"] == "geplant" and r["faellig_markttag"] <= self.markttag:
@@ -468,6 +482,53 @@ class Spiel:
 
     def _geerbt(self, wagen: str) -> dict | None:
         return next((p for p in self.bestand if p.get("geerbt") == wagen), None)
+
+    def _zertifizierung(self, b: dict) -> dict:
+        """Pruefung zum Geprueften Haus (K4 Akt 5, Vorschlag Claude): Antrag mit Gebuehr, Ergebnis nach 14 Tagen."""
+        z = b.get("zertifikat")
+        if z != "geprueftes_haus":
+            return {"ok": False, "grund": "zertifikat_unbekannt"}
+        if 5 not in self.kapitel:
+            return {"ok": False, "grund": "noch_nicht_moeglich"}
+        if z in self.zertifikate:
+            return {"ok": False, "grund": "schon_erworben"}
+        if self.pruefung is not None:
+            return {"ok": False, "grund": "pruefung_laeuft"}
+        kosten = int(self.konfig["zertifizierung_kosten_cent"])
+        if kosten > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        self._buche(-kosten)
+        self.pruefung = {"zertifikat": z, "rest": int(self.konfig["zertifizierung_dauer_spieltage"]) * self.faktor,
+                         "kosten_cent": kosten}
+        return {"ok": True}
+
+    def pruefungsmaengel(self) -> list[str]:
+        """Was die Innung heute bemaengeln wuerde - Qualitaet statt Zaehler (K7 zertifikate)."""
+        maengel = []
+        if self.taeuschungen:
+            maengel.append("taeuschung_im_verkauf")
+        if any(r["status"] == "offen" for r in self.reklamationen):
+            maengel.append("reklamation_offen")
+        # Papiere: jedes Fahrzeug, das schon eine Woche auf dem Hof steht (neue Zugaenge haben Schonfrist)
+        if any(not p.get("papiere_geprueft") and self.markttag - p["eingang_markttag"] >= 7 * self.faktor
+               for p in self.bestand):
+            maengel.append("papiere_ungeprueft")
+        if not self.verkauft:
+            maengel.append("keine_verkaeufe")
+        elif sum(v["markttage"] for v in self.verkauft) > self.konfig["zertifizierung_max_standtage"] * len(self.verkauft):
+            maengel.append("standzeit_zu_lang")
+        return maengel
+
+    def _zertifizierung_fertig(self) -> None:
+        pr, self.pruefung = self.pruefung, None
+        maengel = self.pruefungsmaengel()
+        self._schreibe("zertifizierung_geprueft", {"zertifikat": pr["zertifikat"], "bestanden": not maengel,
+                                                   "maengel": maengel})
+        if not maengel:
+            self.zertifikate.append(pr["zertifikat"])
+            self._schreibe("zertifikat_erworben", {
+                "zertifikat": pr["zertifikat"], "nachweise": ["offenlegung", "reklamationen", "papiere", "standzeit"],
+                "kosten_eur": eur(pr["kosten_cent"])})
 
     def _papiere_pruefen(self, b: dict) -> dict:
         p = self._suche(self.bestand, b.get("fahrzeug"))
@@ -1066,6 +1127,15 @@ def bot_geschichte(spiel: Spiel, drehbuch: dict) -> list[dict]:
     for r in spiel.reklamationen:
         if r["status"] == "offen":
             befehle.append({"art": "reklamation_bearbeiten", "reklamation": r["id"], "loesung": "nacherfuellung"})
+    if 5 in spiel.kapitel and BOT_WAHL.get("wegwahl") == "unabhaengig" and not spiel.zertifikate:
+        # Fuer das Gepruefte Haus: Papiere aller Fahrzeuge lesen, dann den Antrag stellen.
+        for p in spiel.bestand:
+            if not p.get("papiere_geprueft"):
+                befehle.append({"art": "papiere_pruefen", "fahrzeug": p["id"]})
+        if spiel.pruefung is None and not any(
+                e["id"] == "zertifizierung_geprueft" and e["markttag"] > spiel.markttag - 7 * spiel.faktor
+                for e in spiel.protokoll.ereignisse[-200:]):
+            befehle.append({"art": "zertifizierung", "zertifikat": "geprueftes_haus"})
     for p in spiel.bestand:
         if p.get("geerbt") and not p.get("geprueft"):
             befehle.append({"art": "pruefen", "fahrzeug": p["id"]})

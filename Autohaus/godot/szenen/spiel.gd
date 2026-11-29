@@ -372,6 +372,9 @@ func _zeige_aufgaben(akt: Dictionary, nr: int) -> void:
 		var fertig := KernTrigger.erfuellt(KernRechnen.ganzzahlig(a["trigger"]), spiel.protokoll.ereignisse,
 			spiel.statistiken, spiel.spieltag())
 		aufgaben.add_child(_label(("✓  " if fertig else "·  ") + str(a["text_de"]), 14, GUT if fertig else TEXT))
+	if spiel.kapitel.has(5) and not "geprueftes_haus" in spiel.zertifikate \
+			and spiel.entscheidungen.get("akt_5.wegwahl", "") != "franchise":
+		_zeige_zertifizierung()
 	for g in _offene_gespraeche():
 		var tage := maxi(0, (int(g["ablauf_markttag"]) - spiel.markttag) / spiel.faktor)
 		aufgaben.add_child(_label("Kunde wartet bei %s (noch %d Tage)" % [_name_von(g["fahrzeug"]), tage], 14, AKZENT))
@@ -392,6 +395,26 @@ func _zeige_aufgaben(akt: Dictionary, nr: int) -> void:
 			aufgaben.add_child(zeile)
 			_knopf(zeile, "Nachbessern", {"art": "reklamation_bearbeiten", "reklamation": r["id"], "loesung": "nacherfuellung"}, "Nachgebessert.")
 			_knopf(zeile, "Ablehnen", {"art": "reklamation_bearbeiten", "reklamation": r["id"], "loesung": "ablehnen"}, "Abgelehnt.")
+
+
+const MAENGEL_TEXT := {"taeuschung_im_verkauf": "im Verkauf wurde getäuscht",
+	"reklamation_offen": "eine Reklamation ist offen", "papiere_ungeprueft": "nicht alle Papiere geprüft",
+	"keine_verkaeufe": "noch kein Verkauf", "standzeit_zu_lang": "Standzeit im Schnitt über 84 Markttage"}
+
+
+func _zeige_zertifizierung() -> void:
+	aufgaben.add_child(_label("Innung: Prüfung „Geprüftes Haus“", 13, AKZENT))
+	if spiel.pruefung != null:
+		aufgaben.add_child(_label("Die Prüfer sind im Haus (noch %d Tage)." % ceili(float(spiel.pruefung["rest"]) / spiel.faktor), 13, TEXT_LEISE))
+		return
+	var maengel := spiel.pruefungsmaengel()
+	var texte: Array = maengel.map(func(m): return MAENGEL_TEXT.get(m, m))
+	aufgaben.add_child(_label("Heute würde bemängelt: " + (", ".join(texte) if not texte.is_empty() else "nichts"), 13,
+		TEXT_LEISE if texte.is_empty() else SCHLECHT))
+	var zeile := HBoxContainer.new()
+	aufgaben.add_child(zeile)
+	_knopf(zeile, "Prüfung beantragen (%s)" % _eur(int(spiel.konfig["zertifizierung_kosten_cent"])),
+		{"art": "zertifizierung", "zertifikat": "geprueftes_haus"}, "Antrag gestellt, die Prüfer kommen.")
 
 
 func _knopf(eltern: Control, text: String, b: Dictionary, gut_text: String) -> void:
@@ -505,7 +528,8 @@ const EREIGNIS_TEXT := {
 	"rivale_aufgetreten": "Nordkranz tritt auf.", "kunde_erschienen": "Ein Kunde interessiert sich für %s.",
 	"verhandlung_geschlossen": "Handschlag.", "kunde_abgesprungen": "Ein Kunde ist gegangen.",
 	"kunde_gehen_gelassen": "Kunde verabschiedet.", "auktion_gewonnen": "Auktion: Zuschlag für %s.",
-	"auktion_verloren": "Auktion: überboten.", "liquiditaetswarnung": "Liquiditätswarnung!",
+	"auktion_verloren": "Auktion: überboten.", "zertifikat_erworben": "Geprüftes Haus – bestanden!",
+	"zertifizierung_geprueft": "Innungsprüfung abgeschlossen.", "liquiditaetswarnung": "Liquiditätswarnung!",
 	"fahrzeug_an_grosshandel_abgegeben": "An den Großhandel: %s.", "tag_abgeschlossen": "Tag %s vorbei.",
 }
 

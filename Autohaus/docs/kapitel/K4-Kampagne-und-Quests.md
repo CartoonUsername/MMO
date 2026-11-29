@@ -843,6 +843,12 @@ Damit sind die ersten zwei Zeilen der Tabelle in 9.2 erledigt.
 - Ein Bot spielt die Geschichte mit Gesprächen und Auktionen in etwa 100 Spieltagen bis zum Epilog (Python und Godot gleich).
 - **Grenze:** Franchise-Audit und Zertifikat sind noch keine eigenen Handlungen; Kapitel 5 endet über die Wegwahl.
 
+**Nachtrag 5 (2026-11-29) – Prüfung „Geprüftes Haus“ (Vorschlag Claude):**
+- Die Aufgabe `a5_pruefung` hat jetzt ihre Handlung: Antrag ab Kapitel 5 (2.400 €, 14 Tage), danach `zertifizierung_geprueft` mit Mängelliste und bei Erfolg `zertifikat_erworben`.
+- Geprüft wird Qualität, kein Zähler: keine Täuschung im Verkauf, keine offene Reklamation, Papiere jedes Wagens gelesen, der länger als eine Woche steht, mittlere Standzeit ≤ 84 Markttage. Nach einem Fehlschlag kann man erneut antragen (neue Gebühr).
+- Die Prüfung ist nicht Bedingung der Wegwahl („oder es lassen“); das Franchise-Audit `a5_kennzahl` bleibt die Kennzahl Standzeit ≤ 70.
+- **Noch offen:** Ausbau-Voraussetzung (Schauraum, Historienarchiv) mit `ap_ausbau_hof`; die Sachleistung „Innung erlässt die Prüfgebühr“ ist noch nicht gebucht.
+
 ### 9.2 Was noch geschrieben werden muss (Schätzung Claude)
 
 | Teil | Umfang | Wörter DE |
