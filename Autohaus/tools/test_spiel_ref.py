@@ -224,14 +224,27 @@ class Verkaufsgespraech(unittest.TestCase):
         self.assertEqual(s.befehl({"art": "gespraech", "verhandlung": g["id"], "zug": "bedarf"})["grund"], "schon_gefragt")
 
     def test_abschluss_verkauft_zum_gespraechspreis(self):
-        s, g = _spiel_mit_kunde()
-        S.bot_gespraech(s, lambda b: s.befehl(b))
-        if g["status"] == "abgeschlossen":
-            v = s.verkauft[-1]
-            self.assertEqual(v["vk_cent"], S.cent(g["spiel"].preis))
-            self.assertIn("verhandlung_geschlossen", [e["id"] for e in s.protokoll.ereignisse])
-        else:
-            self.assertIn(g["status"], ("kunde_abgesprungen", "gehen_gelassen"))
+        """Der Bot fuehrt jedes Gespraech; mindestens eines endet mit Handschlag, und dann gilt der Gespraechspreis."""
+        s = S.Spiel("gespraech", MODELL, KANON_KERN, {"verkaufsgespraech": "spieler"}, QUESTS, VERHANDLUNG)
+        for p in s.bestand:
+            s.befehl({"art": "inserieren", "fahrzeug": p["id"], "preis_cent": S.cent(S.P.marktwert(
+                s._fahrzeug(p["fahrzeug"]), s._tag(), s.markt, modell=s.modell, kanon=s.kanon)["inseratsniveau_eur"])})
+        abschluss = None
+        for _ in range(7 * 40):
+            S.bot_gespraech(s, lambda b: s.befehl(b))
+            fertig = [g for g in s.gespraeche if g["status"] == "abgeschlossen"]
+            if fertig:
+                abschluss = fertig[0]
+                break
+            s.schritt()
+        self.assertIsNotNone(abschluss, "kein Gespraech endete mit Handschlag")
+        v = next(x for x in s.verkauft if x["id"] == abschluss["fahrzeug"])
+        self.assertEqual(v["vk_cent"], S.cent(abschluss["spiel"].preis))
+        self.assertGreaterEqual(abschluss["spiel"].preis, abschluss["lage"].untergrenze_eur - 0.01,
+                                "der Bot verkauft nie unter der Untergrenze")
+        geschlossen = [e for e in s.protokoll.ereignisse if e["id"] == "verhandlung_geschlossen"]
+        self.assertEqual(geschlossen[0]["parameter"]["verhandlung"], abschluss["id"])
+        self.assertEqual(geschlossen[0]["parameter"]["ergebnis_preis_eur"], S.eur(v["vk_cent"]))
 
     def test_kunde_geht_nach_wartezeit(self):
         s, g = _spiel_mit_kunde()

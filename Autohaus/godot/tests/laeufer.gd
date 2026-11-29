@@ -9,12 +9,34 @@ extends SceneTree
 ## Methode test_* auf. Exit-Code 0 bei Erfolg, 1 bei mindestens einem Fehler, damit
 ## tools/test_godot_kern.py den Laeufer in die Python-Testsammlung einbinden kann.
 
+## Zaehlt Skriptfehler (z. B. ungueltiger Aufruf), die eine Testmethode still abbrechen wuerden.
+## Ohne ihn liefe ein abgestuerzter Test als "bestanden" durch.
+class Fehlerzaehler extends Logger:
+	var anzahl := 0
+	var letzte := ""
+	var _sperre := Mutex.new()
+
+	func _log_error(function: String, file: String, line: int, code: String, rationale: String,
+			_editor_notify: bool, error_type: int, _script_backtrace: Array[ScriptBacktrace]) -> void:
+		if error_type != ERROR_TYPE_SCRIPT and error_type != ERROR_TYPE_ERROR:
+			return
+		_sperre.lock()
+		anzahl += 1
+		letzte = "%s (%s:%d %s)" % [rationale if rationale != "" else code, file.get_file(), line, function]
+		_sperre.unlock()
+
+	func _log_message(_message: String, _error: bool) -> void:
+		pass
+
+
+var zaehler := Fehlerzaehler.new()
 var anzahl := 0
 var bestanden := 0
 var alle_fehler: Array[String] = []
 
 
 func _initialize() -> void:
+	OS.add_logger(zaehler)
 	var filter := ""
 	var args := OS.get_cmdline_user_args()
 	var i := args.find("--nur")
@@ -63,7 +85,10 @@ func _fuehre_aus(pfad: String) -> void:
 		anzahl += 1
 		fall.aktueller_test = "%s::%s" % [pfad.get_file().get_basename(), name]
 		var vorher: int = fall.fehler.size()
+		var abstuerze_vorher := zaehler.anzahl
 		fall.call(name)
+		if zaehler.anzahl != abstuerze_vorher:
+			fall.fehler.append("%s: Skriptfehler waehrend des Tests: %s" % [fall.aktueller_test, zaehler.letzte])
 		if fall.fehler.size() == vorher:
 			bestanden += 1
 		else:
