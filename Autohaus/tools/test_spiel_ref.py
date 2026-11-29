@@ -397,3 +397,61 @@ class Zertifizierung(unittest.TestCase):
         s, _ = S.spiele_bot("story-2", 7 * 100, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG)
         self.assertEqual(s.zertifikate, ["geprueftes_haus"])
         self.assertIn("zertifikat_erworben", [e["id"] for e in s.protokoll.ereignisse])
+
+
+SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7}
+
+
+class V8Betrieb(unittest.TestCase):
+    """V8 im Spielkern: Fixkosten, Stellplaetze, Wettbewerb; Kennzahlen im Zielband (Vorschlag Claude)."""
+
+    def test_fixkosten_je_markttag(self):
+        s = S.Spiel("v8", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        self.assertEqual(s.fixkosten_je_markttag_cent(), 7714, "(350+150+110+90+160+1300) / 28 Markttage")
+        ohne = S.Spiel("v8", MODELL, KANON_KERN, {"verkaufsgespraech": "spieler"}, QUESTS, VERHANDLUNG)
+        s.schritt()
+        ohne.schritt()
+        self.assertEqual(ohne.kasse_cent - s.kasse_cent, 7714)
+
+    def test_hof_voll_sperrt_den_kauf(self):
+        s = S.Spiel("v8", MODELL, KANON_KERN, dict(SPIELMODUS, stellplaetze=4), QUESTS, VERHANDLUNG)
+        self.assertTrue(s.hof_voll(), "vier geerbte Wagen")
+        a = s.angebote[0]
+        self.assertEqual(s.befehl({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})["grund"],
+                         "hof_voll")
+
+    def test_schnaeppchen_sind_oft_schon_weg(self):
+        weg = gekauft = 0
+        for i in range(12):
+            s = S.Spiel(f"v8-{i}", MODELL, KANON_KERN, dict(SPIELMODUS, stellplaetze=None), QUESTS, VERHANDLUNG)
+            for _ in range(5):
+                for a in list(s.angebote):
+                    r = s.befehl({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
+                    if r.get("grund") == "schon_verkauft":
+                        weg += 1
+                    elif r["ok"]:
+                        gekauft += 1
+                for _ in range(s.faktor):
+                    s.schritt()
+        self.assertGreater(weg, 0)
+        self.assertGreater(gekauft, weg, "die meisten Angebote sind normal, nicht jedes ist ein Schnaeppchen")
+
+    def test_kennzahlen_im_zielband(self):
+        """Rohertrag nach preissim-Definition 10-18 %, Standzeit 30-70 Markttage, Umsatzrendite unter der
+        Warnschwelle 6 % (preismodell.kennzahlen) - ueber drei Seeds, 100 Spieltage mit Geschichte."""
+        roh = umsatz = db = fix = tage = n = 0
+        for sd in ("v8-1", "v8-2", "v8-3"):
+            s, _ = S.spiele_bot(sd, 7 * 100, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG)
+            for x in s.verkauft:
+                r = x["vk_cent"] - x["ek_cent"] - x["reparatur_cent"] - x["steuer_cent"] - x["ruecklage_cent"]
+                roh += r
+                db += r - x["standkosten_cent"]
+                umsatz += x["vk_cent"]
+                tage += x["markttage"]
+                n += 1
+            fix += s.fixkosten_je_markttag_cent() * s.markttag
+        ziel = MODELL["kennzahlen"]
+        self.assertTrue(0.10 <= roh / umsatz <= 0.18, roh / umsatz)
+        self.assertTrue(ziel["standzeit_markttage_ziel"][0] <= tage / n <= ziel["standzeit_markttage_ziel"][1], tage / n)
+        rendite = (db - fix) / umsatz
+        self.assertTrue(-0.02 <= rendite < ziel["umsatzrendite_betrieb_warnung_ab"], rendite)

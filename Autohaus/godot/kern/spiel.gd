@@ -11,7 +11,8 @@ const KONFIG := {
 	"warnschwelle_markttage": 14, "bot_reserve_cent": 500000,
 	"verkaufsgespraech": "automatisch", "kunde_wartet_markttage": 14, "auktion_lose": 4,
 	"auktion_transport_cent": 15000, "auktion_schritt_cent": 10000,
-	"zertifizierung_kosten_cent": 240000, "zertifizierung_dauer_spieltage": 14, "zertifizierung_max_standtage": 84}
+	"zertifizierung_kosten_cent": 240000, "zertifizierung_dauer_spieltage": 14, "zertifizierung_max_standtage": 84,
+	"fixkosten": false, "haendlerrang": "hinterhof", "wettbewerb": false, "stellplaetze": null}
 
 var seed: String
 var modell: Dictionary
@@ -222,6 +223,35 @@ func _pruefen(b: Dictionary) -> Dictionary:
 	return {"ok": true, "befunde": befunde}
 
 
+## preismodell.fixkosten fuer den Haendlerrang, ohne Angestellte (Spiegel von spiel_ref).
+func fixkosten_je_markttag_cent() -> int:
+	var cfg: Dictionary = modell["fixkosten"]
+	var rang: String = konfig["haendlerrang"]
+	var monat := 0.0
+	for name in cfg["betrieb_eur_je_marktmonat"]:
+		if not str(name).begins_with("_"):
+			monat += float(cfg["betrieb_eur_je_marktmonat"][name][rang])
+	monat += float(cfg["inhaberentnahme_eur_je_marktmonat"][rang])
+	return KernKalkulation.cent(monat / float(modell["zeit"]["markttage_je_marktmonat"]))
+
+
+func hof_voll() -> bool:
+	return konfig["stellplaetze"] != null and bestand.size() >= int(konfig["stellplaetze"])
+
+
+## Hat ein Mitbewerber das Angebot zuerst gehabt? (preismodell.wettbewerb, Spiegel von spiel_ref._schon_weg)
+func _schon_weg(a: Dictionary) -> bool:
+	var cfg: Dictionary = modell["wettbewerb"]
+	var mw := int(a["marktwert_cent"]) / 100.0
+	if mw <= 0.0:
+		return false
+	var grenze: float = KernKalkulation.max_einkaufspreis(a["fahrzeug"], _tag(), markt, standardmarkt, modell, kanon,
+		{"aufbereitung": "standard"})["max_einkaufspreis_eur"]
+	var vorteil := maxf(0.0, (grenze - int(a["forderung_cent"]) / 100.0) / mw)
+	var p_weg := minf(float(cfg["abgriff_deckel"]), float(cfg["abgriff_je_prozentpunkt_unter_grenze"]) * vorteil * 100.0)
+	return KernMarkt.gleichverteilt([seed, "wettbewerb", _nummer(a["id"])]) < p_weg
+
+
 func _kaufen(b: Dictionary) -> Dictionary:
 	var a: Variant = _suche(angebote, b.get("angebot"))
 	if a == null:
@@ -231,6 +261,13 @@ func _kaufen(b: Dictionary) -> Dictionary:
 		return {"ok": false, "grund": "preis_zu_niedrig"}
 	if preis > kasse_cent:
 		return {"ok": false, "grund": "liquiditaet"}
+	if hof_voll():
+		return {"ok": false, "grund": "hof_voll"}
+	if konfig["wettbewerb"] and _schon_weg(a):
+		angebote.erase(a)
+		_schreibe("kauf_abgelehnt", {"angebot": a["id"], "grund": "schon_verkauft",
+			"geforderter_preis_eur": eur(int(a["forderung_cent"]))})
+		return {"ok": true, "gekauft": false, "grund": "schon_verkauft"}
 	angebote.erase(a)
 	_buche(-preis)
 	_wochenbuch["einkaeufe"] += 1
@@ -310,6 +347,9 @@ func schritt() -> Array:
 		_schreibe("marktzeit_fortgeschritten", {"tag": spieltag(), "markttage": faktor, "faktor": faktor})
 	var tag := _tag()
 	var laufend := 0
+	# 2. Fixkosten des Betriebs (V8)
+	if konfig["fixkosten"]:
+		_buche(-fixkosten_je_markttag_cent())
 	# 3. bestand: Standkosten
 	for p in _nach_nummer(bestand):
 		var wert: float = KernBewertung.marktwert(p["fahrzeug"], tag, markt, modell, kanon)["marktwert_eur"]
@@ -825,6 +865,8 @@ func _gespraech_zug(b: Dictionary) -> Dictionary:
 				return {"ok": false, "grund": "betrag_ungueltig"}
 			if betrag > KernKalkulation.cent(s.preis):
 				return {"ok": false, "grund": "anrechnung_ueber_preis"}
+			if konfig["stellplaetze"] != null and bestand.size() > int(konfig["stellplaetze"]):
+				return {"ok": false, "grund": "hof_voll"}
 			var mw_alt: int = a["marktwert_cent"]
 			_schreibe("inzahlungnahme_angeboten", {"fahrzeug": a["id"], "kunde": g["id"], "angebot_eur": eur(betrag),
 				"marktwert_eur": eur(mw_alt),
@@ -943,6 +985,8 @@ func _auktion_betreten(_b: Dictionary) -> Dictionary:
 
 
 func _auktion_bieten(b: Dictionary) -> Dictionary:
+	if hof_voll():
+		return {"ok": false, "grund": "hof_voll"}
 	var los: Variant = null
 	for x in auktion["lose"]:
 		if x["id"] == b.get("los"):

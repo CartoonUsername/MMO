@@ -45,6 +45,15 @@ KONFIG = {
     "sichtpruefung_minuten": 20,
     "warnschwelle_markttage": 14,
     "bot_reserve_cent": 500_000,
+    # V8 zweite Ebene: Betriebskosten und Inhaberentnahme je Markttag (preismodell.fixkosten). Aus, damit die
+    # Replays der reinen Handelskette gueltig bleiben; das Spiel und der Story-Bot schalten sie ein.
+    "fixkosten": False,
+    # Wettbewerb (preismodell.wettbewerb, wie preissim.Betrieb._schon_weg): je weiter eine Forderung unter der
+    # Einkaufsgrenze liegt, desto eher war ein anderer Haendler schneller. Aus fuer die alten Replays.
+    "wettbewerb": False,
+    # Stellplaetze des Hofs (preismodell.fortschritt_referenz, Hinterhof 7). None = ohne Grenze (alte Replays).
+    "stellplaetze": None,
+    "haendlerrang": "hinterhof",
     # "automatisch": der Kunde zahlt Inseratspreis minus K1-Nachlass (bisheriges Verhalten).
     # "spieler": der Kunde wartet, der Spieler fuehrt das Verkaufsgespraech (K2) selbst.
     "verkaufsgespraech": "automatisch",
@@ -133,6 +142,15 @@ class Spiel:
     def _fahrzeug(self, werte: dict) -> P.Fahrzeug:
         return P.Fahrzeug(**copy.deepcopy(werte))
 
+    def fixkosten_je_markttag_cent(self) -> int:
+        """preismodell.fixkosten fuer den Haendlerrang, ohne Angestellte (der Inhaber arbeitet allein)."""
+        cfg = self.modell["fixkosten"]
+        rang = self.konfig["haendlerrang"]
+        monat = sum(posten[rang] for name, posten in cfg["betrieb_eur_je_marktmonat"].items()
+                    if not name.startswith("_"))
+        monat += cfg["inhaberentnahme_eur_je_marktmonat"][rang]
+        return cent(monat / self.modell["zeit"]["markttage_je_marktmonat"])
+
     def _buche(self, betrag_cent: int) -> None:
         self.kasse_cent += betrag_cent
         self._wochenbuch["ergebnis"] += betrag_cent
@@ -160,6 +178,24 @@ class Spiel:
                 "angebot": a["id"], "quelle": f.einkaufsquelle, "fahrzeug": a["id"],
                 "preisforderung_eur": eur(forderung), "verkaeufertyp": f.einkaufsquelle}))
         return neu
+
+    def hof_voll(self) -> bool:
+        grenze = self.konfig["stellplaetze"]
+        return grenze is not None and len(self.bestand) >= int(grenze)
+
+    def _schon_weg(self, a: dict) -> bool:
+        """Hat ein Mitbewerber das Angebot zuerst gehabt? Kein Wuerfel gegen den Spieler: die Chance haengt
+        allein daran, wie weit die Forderung unter der Einkaufsgrenze eines Haendlers liegt (preismodell.wettbewerb)."""
+        cfg = self.modell["wettbewerb"]
+        mw = a["marktwert_cent"] / 100.0
+        if mw <= 0:
+            return False
+        f = self._fahrzeug(a["fahrzeug"])
+        grenze = P.max_einkaufspreis(f, self._tag(), None, "standard", None, "eigene_werkstatt", True, self.markt,
+                                     self.seed, self.modell, self.kanon)["max_einkaufspreis_eur"]
+        vorteil = max(0.0, (grenze - a["forderung_cent"] / 100.0) / mw)
+        p_weg = min(cfg["abgriff_deckel"], cfg["abgriff_je_prozentpunkt_unter_grenze"] * vorteil * 100.0)
+        return P._gleichverteilt(self.seed, "wettbewerb", _nummer(a["id"])) < p_weg
 
     def _forderung(self, f: P.Fahrzeug, marktwert_eur: float, nr: int, tag: P.Tag) -> float:
         """Preisforderung des Verkaeufers, wie preissim.Betrieb._einkaufspreis."""
@@ -251,6 +287,13 @@ class Spiel:
             return {"ok": False, "grund": "preis_zu_niedrig"}
         if preis > self.kasse_cent:
             return {"ok": False, "grund": "liquiditaet"}
+        if self.hof_voll():
+            return {"ok": False, "grund": "hof_voll"}
+        if self.konfig["wettbewerb"] and self._schon_weg(a):
+            self.angebote.remove(a)
+            self._schreibe("kauf_abgelehnt", {"angebot": a["id"], "grund": "schon_verkauft",
+                                              "geforderter_preis_eur": eur(a["forderung_cent"])})
+            return {"ok": True, "gekauft": False, "grund": "schon_verkauft"}
         self.angebote.remove(a)
         self._buche(-preis)
         self._wochenbuch["einkaeufe"] += 1
@@ -329,6 +372,9 @@ class Spiel:
                                                          "faktor": self.faktor})
         tag = self._tag()
         laufend = 0
+        # 2. Fixkosten des Betriebs (V8): Gebaeude, Versicherung, Software, Werbung, Buchhaltung, Inhaberentnahme
+        if self.konfig["fixkosten"]:
+            self._buche(-self.fixkosten_je_markttag_cent())
         # 3. bestand: Standkosten, nach Fahrzeugnummer
         for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
             f = self._fahrzeug(p["fahrzeug"])
@@ -841,6 +887,9 @@ class Spiel:
                 return {"ok": False, "grund": "betrag_ungueltig"}
             if betrag > cent(s.preis):
                 return {"ok": False, "grund": "anrechnung_ueber_preis"}
+            grenze = self.konfig["stellplaetze"]
+            if grenze is not None and len(self.bestand) > int(grenze):
+                return {"ok": False, "grund": "hof_voll"}
             mw = a["marktwert_cent"]
             self._schreibe("inzahlungnahme_angeboten", {
                 "fahrzeug": a["id"], "kunde": g["id"], "angebot_eur": eur(betrag), "marktwert_eur": eur(mw),
@@ -956,6 +1005,8 @@ class Spiel:
         return {"ok": True}
 
     def _auktion_bieten(self, b: dict) -> dict:
+        if self.hof_voll():
+            return {"ok": False, "grund": "hof_voll"}
         los = next((x for x in self.auktion["lose"] if x["id"] == b.get("los")), None)
         if los is None or los["status"] != "offen" or self.auktion["woche"] != (self.spieltag - 1) // 7:
             return {"ok": False, "grund": "los_unbekannt"}
@@ -1082,6 +1133,8 @@ def bot_befehle(spiel: Spiel) -> list[dict]:
         grenze = P.max_einkaufspreis(f, tag, None, "keine", None, "eigene_werkstatt", True, spiel.markt,
                                      spiel.seed, spiel.modell, spiel.kanon)["max_einkaufspreis_eur"]
         frei = spiel.kasse_cent - spiel.konfig["bot_reserve_cent"]
+        if spiel.hof_voll():
+            break
         if a["forderung_cent"] <= cent(grenze) and a["forderung_cent"] <= frei * 0.6:
             befehle.append({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
     return befehle
@@ -1092,6 +1145,17 @@ def bot_nach_kauf(spiel: Spiel) -> list[dict]:
     offen = {(w["fahrzeug"], w["bauteil"]) for w in spiel.werkstatt}
     for p in spiel.bestand:
         if p["inserat_cent"] is not None:
+            # Preis senken an den Standtagsschwellen (Lehrbuch: 4 Prozent je Schwelle, preissim Strategie)
+            if BOT_SENKEN and spiel.konfig["stellplaetze"] is not None and "gespraech" not in p:
+                standtage = spiel.markttag - p["eingang_markttag"]
+                n = sum(1 for s in spiel.modell["verkaufswahrscheinlichkeit"]["standtagsschwellen_markttage"]
+                        if standtage >= s)
+                if n:
+                    niveau = P.marktwert(spiel._fahrzeug(p["fahrzeug"]), spiel._tag(), spiel.markt,
+                                         modell=spiel.modell, kanon=spiel.kanon)["inseratsniveau_eur"]
+                    ziel = cent(niveau * (1.0 - 0.04 * n))
+                    if p["inserat_cent"] > ziel + 10_000:
+                        befehle.append({"art": "inserieren", "fahrzeug": p["id"], "preis_cent": ziel})
             continue
         if p.get("geerbt") == "wagen_4" and spiel.quests and "akt_2.wagen_vier" not in spiel.entscheidungen:
             continue  # erst entscheiden, was mit Wagen 4 geschieht (K4a 2.5)
@@ -1147,6 +1211,7 @@ def bot_geschichte(spiel: Spiel, drehbuch: dict) -> list[dict]:
     return befehle
 
 
+BOT_SENKEN = True  # im Spielmodus (mit Stellplatzgrenze) senkt der Bot Preise an den Standtagsschwellen
 BOT_INZAHLUNG = True  # der Bot nimmt offen bewertete Altwagen; abschaltbar fuer Vergleiche
 
 
@@ -1214,7 +1279,8 @@ def spiele_bot(seed: str, markttage: int, modell: dict, kanon_roh: dict, quests:
                drehbuch: dict | None = None, verhandlung: dict | None = None) -> tuple[Spiel, list[dict]]:
     """Laesst den Bot spielen und zeichnet jeden Befehl mit Markttag und Ergebnis auf (Replay).
     Mit quests und drehbuch spielt er die Geschichte mit: Szenen, Entscheidungen, Geschichtsarbeit."""
-    konfig = {"verkaufsgespraech": "spieler"} if verhandlung else None
+    konfig = ({"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7}
+              if verhandlung else None)
     spiel = Spiel(seed, modell, kanon_roh, konfig, quests=quests, verhandlung=verhandlung)
     aufzeichnung: list[dict] = []
 

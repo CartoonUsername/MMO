@@ -34,6 +34,7 @@ var angebote_box: VBoxContainer
 var bestand_box: VBoxContainer
 var protokoll_text: RichTextLabel
 var meldung: Label
+var bestand_titel: Label
 
 
 func _ready() -> void:
@@ -46,7 +47,8 @@ func _ready() -> void:
 	kanon_roh = Daten.k("kanon")
 	kanon = KernBewertung.kanon_tabellen(kanon_roh)
 	var seed := _seed_aus_argumenten()
-	spiel = KernSpiel.new(seed, Daten.k("preismodell"), kanon_roh, {"verkaufsgespraech": "spieler"}, quests,
+	spiel = KernSpiel.new(seed, Daten.k("preismodell"), kanon_roh, {"verkaufsgespraech": "spieler", "fixkosten": true,
+		"wettbewerb": true, "stellplaetze": Daten.k("preismodell")["fortschritt_referenz"]["stufen"][0]["stellplaetze"]}, quests,
 		Daten.k("verhandlung"))
 	_baue_oberflaeche()
 	fenster = DrehbuchFenster.new()
@@ -141,6 +143,9 @@ func _auf_szene_beendet(szene_id: String) -> void:
 func _tu(b: Dictionary, gut_text: String) -> void:
 	var r := spiel.befehl(b)
 	_melde(r, gut_text)
+	if r.get("grund", "") == "schon_verkauft":
+		meldung.text = "Schon weg – ein anderer Händler war schneller."
+		meldung.add_theme_color_override("font_color", SCHLECHT)
 	_aktualisiere()
 	_zeige_faellige()
 
@@ -281,6 +286,7 @@ func _baue_oberflaeche() -> void:
 	aufgaben = _rahmen("KAPITEL – AUFGABEN", reihe, 2.0)
 	angebote_box = _rahmen("ANGEBOTE HEUTE", reihe, 2.6)
 	bestand_box = _rahmen("BESTAND", reihe, 3.8)
+	bestand_titel = bestand_box.get_parent().get_child(0)
 	var log_inhalt := _rahmen("WAS PASSIERT IST", reihe, 2.2)
 	protokoll_text = RichTextLabel.new()
 	protokoll_text.bbcode_enabled = true
@@ -471,6 +477,9 @@ func _befunde(f: Dictionary) -> String:
 
 func _zeige_bestand() -> void:
 	_leeren(bestand_box)
+	var plaetze: Variant = spiel.konfig["stellplaetze"]
+	bestand_titel.text = "BESTAND  ·  %d von %s Stellplätzen  ·  Betrieb %s je Tag" % [spiel.bestand.size(),
+		str(int(plaetze)) if plaetze != null else "–", _eur(spiel.fixkosten_je_markttag_cent() * spiel.faktor)]
 	var in_werkstatt := {}
 	for w in spiel.werkstatt:
 		in_werkstatt[w["fahrzeug"]] = true
@@ -528,7 +537,7 @@ const EREIGNIS_TEXT := {
 	"rivale_aufgetreten": "Nordkranz tritt auf.", "kunde_erschienen": "Ein Kunde interessiert sich für %s.",
 	"verhandlung_geschlossen": "Handschlag.", "kunde_abgesprungen": "Ein Kunde ist gegangen.",
 	"kunde_gehen_gelassen": "Kunde verabschiedet.", "auktion_gewonnen": "Auktion: Zuschlag für %s.",
-	"auktion_verloren": "Auktion: überboten.", "zertifikat_erworben": "Geprüftes Haus – bestanden!",
+	"auktion_verloren": "Auktion: überboten.", "kauf_abgelehnt": "Schon verkauft, bevor Sie anriefen.", "zertifikat_erworben": "Geprüftes Haus – bestanden!",
 	"zertifizierung_geprueft": "Innungsprüfung abgeschlossen.", "liquiditaetswarnung": "Liquiditätswarnung!",
 	"fahrzeug_an_grosshandel_abgegeben": "An den Großhandel: %s.", "tag_abgeschlossen": "Tag %s vorbei.",
 }
