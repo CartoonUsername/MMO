@@ -59,7 +59,7 @@ func _ready() -> void:
 	fenster.geschlossen.connect(_aktualisiere)
 	gespraech_fenster = GespraechFenster.new()
 	add_child(gespraech_fenster)
-	gespraech_fenster.zug.connect(_auf_gespraechszug)
+	gespraech_fenster.befehl.connect(_auf_gespraechszug)
 	gespraech_fenster.geschlossen.connect(_nach_fenster)
 	auktion_fenster = AuktionFenster.new()
 	add_child(auktion_fenster)

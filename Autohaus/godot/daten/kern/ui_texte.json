@@ -524,7 +524,7 @@
       "bildschirm": "auktion"
     },
     "auktion.im_bestand.zeile": {
-      "de": "Zuschlag. Steht jetzt in Ihrem Bestand.",
+      "de": "Zuschlag. Steht jetzt in deinem Bestand.",
       "en": "Sold to you. It is now in your stock.",
       "bildschirm": "auktion"
     },
@@ -540,7 +540,7 @@
       "bildschirm": "auktion"
     },
     "auktion.limit.feld": {
-      "de": "Ihr Limit in Euro",
+      "de": "Dein Limit in Euro",
       "en": "Your limit in euros",
       "bildschirm": "auktion"
     },
@@ -583,12 +583,12 @@
       "bildschirm": "auktion"
     },
     "auktion.nichts_uebrig.hinweis": {
-      "de": "Nach Ihrer Rechnung bleibt hier nichts übrig.",
+      "de": "Nach deiner Rechnung bleibt hier nichts übrig.",
       "en": "By your calculation nothing is left over here.",
       "bildschirm": "auktion"
     },
     "auktion.regeln.hinweis": {
-      "de": "Sie sehen das Fahrzeug, nicht die Gebote der anderen. Zum Zuschlag kommen Kommission und Transport ({transport}). Kasse: {kasse}",
+      "de": "Du siehst das Fahrzeug, nicht die Gebote der anderen. Zum Zuschlag kommen Kommission und Transport ({transport}). Kasse: {kasse}",
       "en": "You see the car, not the other bids. Commission and transport ({transport}) come on top of the hammer price. Cash: {kasse}",
       "bildschirm": "auktion"
     },
@@ -2602,7 +2602,7 @@
       "bildschirm": "hof"
     },
     "tagebuch.schon_verkauft.zeile": {
-      "de": "Schon verkauft, bevor Sie anriefen.",
+      "de": "Schon verkauft, bevor du angerufen hast.",
       "en": "Already sold before you called.",
       "bildschirm": "hof"
     },
@@ -2669,7 +2669,7 @@
       "kommentar": "Beide Ebenen nach V8 live waehrend des Gespraechs."
     },
     "verhandlung.altwagen.zeile": {
-      "de": "Altwagen: {fahrzeug}  ·  Marktwert {marktwert}  ·  Ihre Rechnung: höchstens {grenze}",
+      "de": "Altwagen: {fahrzeug}  ·  Marktwert {marktwert}  ·  Deine Rechnung: höchstens {grenze}",
       "en": "Trade-in: {fahrzeug}  ·  market value {marktwert}  ·  your calculation: at most {grenze}",
       "bildschirm": "verhandlung"
     },
@@ -2723,9 +2723,75 @@
       "en": "Ask about needs",
       "bildschirm": "verhandlung"
     },
+    "verhandlung.beleg_ausstattungsvergleich.beschriftung": {
+      "de": "Ausstattungsvergleich",
+      "en": "Equipment comparison",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.beleg_bewertungsblatt.beschriftung": {
+      "de": "Bewertungsblatt",
+      "en": "Valuation sheet",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.beleg_fehlt.zeile": {
+      "de": "▢ {beleg} (fehlt)",
+      "en": "▢ {beleg} (missing)",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.beleg_gutachten.beschriftung": {
+      "de": "Gutachten",
+      "en": "Expert report",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.beleg_historie.beschriftung": {
+      "de": "Historie",
+      "en": "History",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.beleg_hu_berichte.beschriftung": {
+      "de": "HU-Bericht",
+      "en": "Inspection report",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.beleg_kalkulationsblatt.beschriftung": {
+      "de": "Kalkulationsblatt",
+      "en": "Costing sheet",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.beleg_lackmessung.beschriftung": {
+      "de": "Lackmessung",
+      "en": "Paint measurement",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.beleg_profilmessung.beschriftung": {
+      "de": "Profilmessung",
+      "en": "Tread measurement",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.beleg_scheckheft.beschriftung": {
+      "de": "Serviceheft",
+      "en": "Service book",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.beleg_standzeitnachweis.beschriftung": {
+      "de": "Standzeitnachweis",
+      "en": "Stock time record",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.beleg_vorhanden.zeile": {
+      "de": "▣ {beleg}",
+      "en": "▣ {beleg}",
+      "bildschirm": "verhandlung",
+      "gleich_ok": true
+    },
     "verhandlung.beleg_vorlegen.knopf": {
       "de": "Beleg vorlegen",
       "en": "Present evidence",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.beleg_werkstattrechnungen.beschriftung": {
+      "de": "Werkstattrechnungen",
+      "en": "Workshop invoices",
       "bildschirm": "verhandlung"
     },
     "verhandlung.belege.titel": {
@@ -2737,6 +2803,11 @@
     "verhandlung.budget.beschriftung": {
       "de": "Geschätztes Budget",
       "en": "Estimated budget",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.budget.zeile": {
+      "de": "Budget: zwischen {von} und {bis}",
+      "en": "Budget: between {von} and {bis}",
       "bildschirm": "verhandlung"
     },
     "verhandlung.budget_spanne.zeile": {
@@ -2778,6 +2849,11 @@
       "en": "Offer financing",
       "bildschirm": "verhandlung"
     },
+    "verhandlung.finanzierung_folgt.hinweis": {
+      "de": "Finanzierung kommt mit dem Verhandlungskapitel K2 in einer späteren Stufe.",
+      "en": "Financing arrives with negotiation chapter K2 in a later stage.",
+      "bildschirm": "verhandlung"
+    },
     "verhandlung.forderung.knopf": {
       "de": "Was bieten Sie?",
       "en": "What do you offer?",
@@ -2795,8 +2871,13 @@
       },
       "bildschirm": "verhandlung"
     },
+    "verhandlung.gegenueber.titel": {
+      "de": "Gegenüber",
+      "en": "Across the table",
+      "bildschirm": "verhandlung"
+    },
     "verhandlung.gehen_gelassen.meldung": {
-      "de": "Sie haben den Kunden gehen lassen.",
+      "de": "Du hast den Kunden gehen lassen.",
       "en": "You let the customer go.",
       "bildschirm": "verhandlung"
     },
@@ -2830,6 +2911,16 @@
       "en": "No open objections.",
       "bildschirm": "verhandlung"
     },
+    "verhandlung.keine_zugabe.knopf": {
+      "de": "Keine Zugabe mehr im Budget",
+      "en": "No extra left in the budget",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.kopf.zeile": {
+      "de": "{kunde}  ·  Stimmung: {stimmung}  ·  {punkte}",
+      "en": "{kunde}  ·  Mood: {stimmung}  ·  {punkte}",
+      "bildschirm": "verhandlung"
+    },
     "verhandlung.kunde.zeile": {
       "de": "Kunde: {typ}",
       "en": "Customer: {typ}",
@@ -2843,6 +2934,11 @@
     "verhandlung.kunde_gegangen.meldung": {
       "de": "Der Kunde ist gegangen.",
       "en": "The customer has left.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.kunde_unbekannt.beschriftung": {
+      "de": "Kunde, noch unbekannt",
+      "en": "Customer, not yet known",
       "bildschirm": "verhandlung"
     },
     "verhandlung.kunde_unbekannt.zeile": {
@@ -2866,6 +2962,26 @@
       "en": "Mood: {stimmung} ({anzeige})   ·   Patience: {geduld}   ·   waits {tage} more days",
       "bildschirm": "verhandlung"
     },
+    "verhandlung.leitfeld_offen.zeile": {
+      "de": "Was er sucht, zeigt die Bedarfsfrage.",
+      "en": "The needs question will show what they are after.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.leitfeld_preis.zeile": {
+      "de": "Achtet vor allem auf den Preis.",
+      "en": "Cares most about the price.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.leitfeld_rate.zeile": {
+      "de": "Rechnet in Monatsraten.",
+      "en": "Thinks in monthly instalments.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.leitfeld_zeitpunkt.zeile": {
+      "de": "Will das Auto bald und ohne Ärger.",
+      "en": "Wants the car soon and without hassle.",
+      "bildschirm": "verhandlung"
+    },
     "verhandlung.nachlass.zeile": {
       "de": "Nachlass {betrag}",
       "en": "Discount {betrag}",
@@ -2884,6 +3000,11 @@
     "verhandlung.preis_halten.knopf": {
       "de": "Preis halten und begründen",
       "en": "Hold the price and explain",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.rechnung.titel": {
+      "de": "Deine Rechnung",
+      "en": "Your calculation",
       "bildschirm": "verhandlung"
     },
     "verhandlung.spaeter.knopf": {
@@ -2989,14 +3110,74 @@
       "bildschirm": "verhandlung",
       "kommentar": "Aus dem Kalkulationsblatt. Nur fuer den Spieler sichtbar."
     },
+    "verhandlung.untergrenze.zeile": {
+      "de": "Deine Untergrenze: {betrag}",
+      "en": "Your lower limit: {betrag}",
+      "bildschirm": "verhandlung"
+    },
     "verhandlung.verkauft_fuer.meldung": {
       "de": "Verkauft für {betrag}.",
       "en": "Sold for {betrag}.",
       "bildschirm": "verhandlung"
     },
+    "verhandlung.verlauf.titel": {
+      "de": "Gesprächsverlauf",
+      "en": "Conversation",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.verlauf_altwagen.zeile": {
+      "de": "Du bietest {betrag} für den Altwagen.",
+      "en": "You offer {betrag} for the trade-in.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.verlauf_du.zeile": {
+      "de": "Du: „{text}“",
+      "en": "You: “{text}”",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.verlauf_gebot.zeile": {
+      "de": "Kunde nennt {betrag}.",
+      "en": "Customer names {betrag}.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.verlauf_gewirkt.zeile": {
+      "de": "Das hat gewirkt.",
+      "en": "That worked.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.verlauf_kunde.zeile": {
+      "de": "Kunde: „{text}“",
+      "en": "Customer: “{text}”",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.verlauf_leer.zeile": {
+      "de": "Noch nichts gesagt.",
+      "en": "Nothing said yet.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.verlauf_offen.zeile": {
+      "de": "Der Einwand ist noch nicht erledigt.",
+      "en": "The objection is not settled yet.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.verlauf_vorweg.zeile": {
+      "de": "Beim Zeigen vorweggenommen: „{text}“",
+      "en": "Dealt with while showing the car: “{text}”",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.verlauf_zugabe.zeile": {
+      "de": "Du gibst etwas dazu, es kostet dich {betrag}.",
+      "en": "You add something extra; it costs you {betrag}.",
+      "bildschirm": "verhandlung"
+    },
     "verhandlung.zeigen.knopf": {
       "de": "Fahrzeug zeigen",
       "en": "Show the car",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zuege.titel": {
+      "de": "Züge",
+      "en": "Moves",
       "bildschirm": "verhandlung"
     },
     "verhandlung.zug_abschliessen.meldung": {
@@ -3067,6 +3248,11 @@
     "verhandlung.zugabe_kosten.zeile": {
       "de": "Diese Zugabe kostet dich {kosten}.",
       "en": "This extra costs you {kosten}.",
+      "bildschirm": "verhandlung"
+    },
+    "verhandlung.zugabe_mit_kosten.knopf": {
+      "de": "Zugabe statt Rabatt ({betrag})",
+      "en": "Extra instead of discount ({betrag})",
       "bildschirm": "verhandlung"
     },
     "verhandlung.zugestaendnis.knopf": {

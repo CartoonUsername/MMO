@@ -201,6 +201,10 @@ _BELEGE_IMMER = {
 }
 
 
+# Alle Belegarten des Fahrzeugordners, auch die fehlenden (03 Abschnitt 4.4: Luecken sichtbar).
+ALLE_BELEGE = sorted(_BELEGE_IMMER) + ["scheckheft", "hu_berichte", "gutachten", "werkstattrechnungen"]
+
+
 def _belege(fahrzeug, seed: str, nummer: int) -> set:
     """Welche Belege liegen am Fahrzeug? Die 'Hand' des Spielers ist der Fahrzeugordner."""
     vorhanden = set(_BELEGE_IMMER)
@@ -922,11 +926,9 @@ class Gespraech:
         ("tankfuellung", 90.0, 90.0),
     ]
 
-    def _freie_zugabe(self) -> bool:
-        """Eine Zugabe anbieten, obwohl kein Einwand sie verlangt - weil der Kunde sonst nicht
-        hinkommt. Der Lehrsatz des Kapitels: ein Euro Zugabe ist 1,4 bis 1,8 Euro wert, ein Euro
-        Nachlass ist ein Euro weg. Rueckgabe False heisst: Budget ist aufgebraucht.
-        """
+    def naechste_zugabe(self):
+        """Welche Zugabe der naechste Zug 'Zugabe' anbieten wuerde, ohne etwas zu aendern: (id, aufwand, wirkung)
+        oder None. Die Oberflaeche zeigt damit die Kosten VOR dem Zug (03 Abschnitt 4.4)."""
         f = self.lage.fahrzeug
         for zid, aufwand, wirkung in self.FREIE_ZUGABEN:
             if zid in self.benutzt.get("_freie_zugaben", set()):
@@ -940,6 +942,17 @@ class Gespraech:
                 continue
             if self.zugestaendnis_aufwand + aufwand > self.budget_zugestaendnis:
                 continue
+            return zid, aufwand, wirkung
+        return None
+
+    def _freie_zugabe(self) -> bool:
+        """Eine Zugabe anbieten, obwohl kein Einwand sie verlangt - weil der Kunde sonst nicht
+        hinkommt. Der Lehrsatz des Kapitels: ein Euro Zugabe ist 1,4 bis 1,8 Euro wert, ein Euro
+        Nachlass ist ein Euro weg. Rueckgabe False heisst: Budget ist aufgebraucht.
+        """
+        naechste = self.naechste_zugabe()
+        if naechste is not None:
+            zid, aufwand, wirkung = naechste
             self.benutzt.setdefault("_freie_zugaben", set()).add(zid)
             self.zugestaendnis_aufwand += aufwand
             self.zugestaendnis_wert += wirkung

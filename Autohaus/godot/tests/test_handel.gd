@@ -186,7 +186,20 @@ func test_anzeige_hilfen_wie_python() -> void:
 		_lies("res://daten/kern/verhandlung.json"))
 	s.inspektion = _lies("res://daten/kern/inspektion.json")
 	var ist: Array = []
+	for p in s.bestand.duplicate():
+		ist.append({"art": "befehl", "wert": s.befehl({"art": "inserieren", "fahrzeug": p["id"],
+			"preis_cent": int(s.auszeichnung(p["id"], 100)["niveau_cent"])})["ok"]})
+	var gefuehrt := {}
 	for tag in 6:
+		for g in s.gespraeche.duplicate():
+			if g["status"] != "offen":
+				continue
+			ist.append({"art": "gespraech", "wert": s.gespraech_ansicht(g["id"])})
+			if not gefuehrt.has(g["id"]):
+				gefuehrt[g["id"]] = true
+				for zug in ["bedarf", "zugabe"]:
+					ist.append({"art": "befehl", "wert": s.befehl({"art": "gespraech", "verhandlung": g["id"], "zug": zug})["ok"]})
+					ist.append({"art": "gespraech", "wert": s.gespraech_ansicht(g["id"])})
 		for a in s.angebote.duplicate():
 			ist.append({"art": "info", "wert": s.angebot_info(a["id"])})
 		if tag == 1 and not s.angebote.is_empty():

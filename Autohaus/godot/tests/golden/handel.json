@@ -25590,6 +25590,22 @@
  },
  "anzeige": [
   {
+   "art": "befehl",
+   "wert": true
+  },
+  {
+   "art": "befehl",
+   "wert": true
+  },
+  {
+   "art": "befehl",
+   "wert": true
+  },
+  {
+   "art": "befehl",
+   "wert": true
+  },
+  {
    "art": "info",
    "wert": {
     "angebot": "a1",
@@ -26499,6 +26515,475 @@
    }
   },
   {
+   "art": "gespraech",
+   "wert": {
+    "verhandlung": "v1",
+    "status": "offen",
+    "typ": "",
+    "leitfeld": "",
+    "stimmung": "sachlich",
+    "geduld": 5,
+    "geduld_start": 5,
+    "vertrauen": 5,
+    "budget_von_cent": 210000,
+    "budget_bis_cent": 340000,
+    "einwaende_offen": [
+     "garantie_frage",
+     "geht_da_noch_was"
+    ],
+    "bedarf_ermittelt": false,
+    "belege": [
+     {
+      "id": "ausstattungsvergleich",
+      "vorhanden": true
+     },
+     {
+      "id": "bewertungsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "historie",
+      "vorhanden": true
+     },
+     {
+      "id": "kalkulationsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "lackmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "profilmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "standzeitnachweis",
+      "vorhanden": true
+     },
+     {
+      "id": "scheckheft",
+      "vorhanden": false
+     },
+     {
+      "id": "hu_berichte",
+      "vorhanden": true
+     },
+     {
+      "id": "gutachten",
+      "vorhanden": false
+     },
+     {
+      "id": "werkstattrechnungen",
+      "vorhanden": false
+     }
+    ],
+    "naechste_zugabe": {
+     "id": "frische_hu_dazu",
+     "aufwand_cent": 16300
+    },
+    "preis_cent": 235782,
+    "angebot_cent": null,
+    "untergrenze_cent": 246797,
+    "spanne_cent": 67366,
+    "bleibt_cent": -65634
+   }
+  },
+  {
+   "art": "befehl",
+   "wert": true
+  },
+  {
+   "art": "gespraech",
+   "wert": {
+    "verhandlung": "v1",
+    "status": "offen",
+    "typ": "berufspendler",
+    "leitfeld": "rate",
+    "stimmung": "sachlich",
+    "geduld": 4,
+    "geduld_start": 5,
+    "vertrauen": 6,
+    "budget_von_cent": 250000,
+    "budget_bis_cent": 300000,
+    "einwaende_offen": [
+     "garantie_frage",
+     "geht_da_noch_was"
+    ],
+    "bedarf_ermittelt": true,
+    "belege": [
+     {
+      "id": "ausstattungsvergleich",
+      "vorhanden": true
+     },
+     {
+      "id": "bewertungsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "historie",
+      "vorhanden": true
+     },
+     {
+      "id": "kalkulationsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "lackmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "profilmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "standzeitnachweis",
+      "vorhanden": true
+     },
+     {
+      "id": "scheckheft",
+      "vorhanden": false
+     },
+     {
+      "id": "hu_berichte",
+      "vorhanden": true
+     },
+     {
+      "id": "gutachten",
+      "vorhanden": false
+     },
+     {
+      "id": "werkstattrechnungen",
+      "vorhanden": false
+     }
+    ],
+    "naechste_zugabe": {
+     "id": "frische_hu_dazu",
+     "aufwand_cent": 16300
+    },
+    "preis_cent": 235782,
+    "angebot_cent": null,
+    "untergrenze_cent": 246797,
+    "spanne_cent": 67366,
+    "bleibt_cent": -65634
+   }
+  },
+  {
+   "art": "befehl",
+   "wert": true
+  },
+  {
+   "art": "gespraech",
+   "wert": {
+    "verhandlung": "v1",
+    "status": "offen",
+    "typ": "berufspendler",
+    "leitfeld": "rate",
+    "stimmung": "zugewandt",
+    "geduld": 3,
+    "geduld_start": 5,
+    "vertrauen": 8,
+    "budget_von_cent": 250000,
+    "budget_bis_cent": 300000,
+    "einwaende_offen": [
+     "garantie_frage",
+     "geht_da_noch_was"
+    ],
+    "bedarf_ermittelt": true,
+    "belege": [
+     {
+      "id": "ausstattungsvergleich",
+      "vorhanden": true
+     },
+     {
+      "id": "bewertungsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "historie",
+      "vorhanden": true
+     },
+     {
+      "id": "kalkulationsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "lackmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "profilmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "standzeitnachweis",
+      "vorhanden": true
+     },
+     {
+      "id": "scheckheft",
+      "vorhanden": false
+     },
+     {
+      "id": "hu_berichte",
+      "vorhanden": true
+     },
+     {
+      "id": "gutachten",
+      "vorhanden": false
+     },
+     {
+      "id": "werkstattrechnungen",
+      "vorhanden": false
+     }
+    ],
+    "naechste_zugabe": null,
+    "preis_cent": 235782,
+    "angebot_cent": null,
+    "untergrenze_cent": 246797,
+    "spanne_cent": 67366,
+    "bleibt_cent": -81934
+   }
+  },
+  {
+   "art": "gespraech",
+   "wert": {
+    "verhandlung": "v2",
+    "status": "offen",
+    "typ": "",
+    "leitfeld": "",
+    "stimmung": "sachlich",
+    "geduld": 7,
+    "geduld_start": 7,
+    "vertrauen": 5,
+    "budget_von_cent": 390000,
+    "budget_bis_cent": 650000,
+    "einwaende_offen": [
+     "rueckgabe_moeglich",
+     "garantie_frage",
+     "nochmal_drueber_schlafen",
+     "geht_da_noch_was"
+    ],
+    "bedarf_ermittelt": false,
+    "belege": [
+     {
+      "id": "ausstattungsvergleich",
+      "vorhanden": true
+     },
+     {
+      "id": "bewertungsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "historie",
+      "vorhanden": true
+     },
+     {
+      "id": "kalkulationsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "lackmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "profilmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "standzeitnachweis",
+      "vorhanden": true
+     },
+     {
+      "id": "scheckheft",
+      "vorhanden": false
+     },
+     {
+      "id": "hu_berichte",
+      "vorhanden": true
+     },
+     {
+      "id": "gutachten",
+      "vorhanden": false
+     },
+     {
+      "id": "werkstattrechnungen",
+      "vorhanden": true
+     }
+    ],
+    "naechste_zugabe": {
+     "id": "frische_hu_dazu",
+     "aufwand_cent": 16300
+    },
+    "preis_cent": 628390,
+    "angebot_cent": null,
+    "untergrenze_cent": 497442,
+    "spanne_cent": 179540,
+    "bleibt_cent": 47889
+   }
+  },
+  {
+   "art": "befehl",
+   "wert": true
+  },
+  {
+   "art": "gespraech",
+   "wert": {
+    "verhandlung": "v2",
+    "status": "offen",
+    "typ": "erstkaeufer",
+    "leitfeld": "preis",
+    "stimmung": "sachlich",
+    "geduld": 6,
+    "geduld_start": 7,
+    "vertrauen": 6,
+    "budget_von_cent": 480000,
+    "budget_bis_cent": 570000,
+    "einwaende_offen": [
+     "rueckgabe_moeglich",
+     "garantie_frage",
+     "nochmal_drueber_schlafen",
+     "geht_da_noch_was"
+    ],
+    "bedarf_ermittelt": true,
+    "belege": [
+     {
+      "id": "ausstattungsvergleich",
+      "vorhanden": true
+     },
+     {
+      "id": "bewertungsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "historie",
+      "vorhanden": true
+     },
+     {
+      "id": "kalkulationsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "lackmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "profilmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "standzeitnachweis",
+      "vorhanden": true
+     },
+     {
+      "id": "scheckheft",
+      "vorhanden": false
+     },
+     {
+      "id": "hu_berichte",
+      "vorhanden": true
+     },
+     {
+      "id": "gutachten",
+      "vorhanden": false
+     },
+     {
+      "id": "werkstattrechnungen",
+      "vorhanden": true
+     }
+    ],
+    "naechste_zugabe": {
+     "id": "frische_hu_dazu",
+     "aufwand_cent": 16300
+    },
+    "preis_cent": 628390,
+    "angebot_cent": null,
+    "untergrenze_cent": 497442,
+    "spanne_cent": 179540,
+    "bleibt_cent": 47889
+   }
+  },
+  {
+   "art": "befehl",
+   "wert": true
+  },
+  {
+   "art": "gespraech",
+   "wert": {
+    "verhandlung": "v2",
+    "status": "offen",
+    "typ": "erstkaeufer",
+    "leitfeld": "preis",
+    "stimmung": "zugewandt",
+    "geduld": 5,
+    "geduld_start": 7,
+    "vertrauen": 8,
+    "budget_von_cent": 480000,
+    "budget_bis_cent": 570000,
+    "einwaende_offen": [
+     "rueckgabe_moeglich",
+     "garantie_frage",
+     "nochmal_drueber_schlafen",
+     "geht_da_noch_was"
+    ],
+    "bedarf_ermittelt": true,
+    "belege": [
+     {
+      "id": "ausstattungsvergleich",
+      "vorhanden": true
+     },
+     {
+      "id": "bewertungsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "historie",
+      "vorhanden": true
+     },
+     {
+      "id": "kalkulationsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "lackmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "profilmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "standzeitnachweis",
+      "vorhanden": true
+     },
+     {
+      "id": "scheckheft",
+      "vorhanden": false
+     },
+     {
+      "id": "hu_berichte",
+      "vorhanden": true
+     },
+     {
+      "id": "gutachten",
+      "vorhanden": false
+     },
+     {
+      "id": "werkstattrechnungen",
+      "vorhanden": true
+     }
+    ],
+    "naechste_zugabe": {
+     "id": "service_neu",
+     "aufwand_cent": 28000
+    },
+    "preis_cent": 628390,
+    "angebot_cent": null,
+    "untergrenze_cent": 497442,
+    "spanne_cent": 179540,
+    "bleibt_cent": 31589
+   }
+  },
+  {
    "art": "info",
    "wert": {
     "angebot": "a7",
@@ -26944,6 +27429,155 @@
   {
    "art": "befehl",
    "wert": true
+  },
+  {
+   "art": "gespraech",
+   "wert": {
+    "verhandlung": "v1",
+    "status": "offen",
+    "typ": "berufspendler",
+    "leitfeld": "rate",
+    "stimmung": "zugewandt",
+    "geduld": 3,
+    "geduld_start": 5,
+    "vertrauen": 8,
+    "budget_von_cent": 250000,
+    "budget_bis_cent": 300000,
+    "einwaende_offen": [
+     "garantie_frage",
+     "geht_da_noch_was"
+    ],
+    "bedarf_ermittelt": true,
+    "belege": [
+     {
+      "id": "ausstattungsvergleich",
+      "vorhanden": true
+     },
+     {
+      "id": "bewertungsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "historie",
+      "vorhanden": true
+     },
+     {
+      "id": "kalkulationsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "lackmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "profilmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "standzeitnachweis",
+      "vorhanden": true
+     },
+     {
+      "id": "scheckheft",
+      "vorhanden": false
+     },
+     {
+      "id": "hu_berichte",
+      "vorhanden": true
+     },
+     {
+      "id": "gutachten",
+      "vorhanden": false
+     },
+     {
+      "id": "werkstattrechnungen",
+      "vorhanden": false
+     }
+    ],
+    "naechste_zugabe": null,
+    "preis_cent": 235782,
+    "angebot_cent": null,
+    "untergrenze_cent": 246797,
+    "spanne_cent": 67366,
+    "bleibt_cent": -81934
+   }
+  },
+  {
+   "art": "gespraech",
+   "wert": {
+    "verhandlung": "v2",
+    "status": "offen",
+    "typ": "erstkaeufer",
+    "leitfeld": "preis",
+    "stimmung": "zugewandt",
+    "geduld": 5,
+    "geduld_start": 7,
+    "vertrauen": 8,
+    "budget_von_cent": 480000,
+    "budget_bis_cent": 570000,
+    "einwaende_offen": [
+     "rueckgabe_moeglich",
+     "garantie_frage",
+     "nochmal_drueber_schlafen",
+     "geht_da_noch_was"
+    ],
+    "bedarf_ermittelt": true,
+    "belege": [
+     {
+      "id": "ausstattungsvergleich",
+      "vorhanden": true
+     },
+     {
+      "id": "bewertungsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "historie",
+      "vorhanden": true
+     },
+     {
+      "id": "kalkulationsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "lackmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "profilmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "standzeitnachweis",
+      "vorhanden": true
+     },
+     {
+      "id": "scheckheft",
+      "vorhanden": false
+     },
+     {
+      "id": "hu_berichte",
+      "vorhanden": true
+     },
+     {
+      "id": "gutachten",
+      "vorhanden": false
+     },
+     {
+      "id": "werkstattrechnungen",
+      "vorhanden": true
+     }
+    ],
+    "naechste_zugabe": {
+     "id": "service_neu",
+     "aufwand_cent": 28000
+    },
+    "preis_cent": 628390,
+    "angebot_cent": null,
+    "untergrenze_cent": 497442,
+    "spanne_cent": 179540,
+    "bleibt_cent": 31589
+   }
   },
   {
    "art": "info",
@@ -27843,6 +28477,475 @@
    }
   },
   {
+   "art": "gespraech",
+   "wert": {
+    "verhandlung": "v3",
+    "status": "offen",
+    "typ": "",
+    "leitfeld": "",
+    "stimmung": "skeptisch",
+    "geduld": 5,
+    "geduld_start": 5,
+    "vertrauen": 4,
+    "budget_von_cent": 400000,
+    "budget_bis_cent": 670000,
+    "einwaende_offen": [
+     "garantie_frage",
+     "termin_zusage",
+     "geht_da_noch_was"
+    ],
+    "bedarf_ermittelt": false,
+    "belege": [
+     {
+      "id": "ausstattungsvergleich",
+      "vorhanden": true
+     },
+     {
+      "id": "bewertungsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "historie",
+      "vorhanden": true
+     },
+     {
+      "id": "kalkulationsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "lackmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "profilmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "standzeitnachweis",
+      "vorhanden": true
+     },
+     {
+      "id": "scheckheft",
+      "vorhanden": false
+     },
+     {
+      "id": "hu_berichte",
+      "vorhanden": true
+     },
+     {
+      "id": "gutachten",
+      "vorhanden": false
+     },
+     {
+      "id": "werkstattrechnungen",
+      "vorhanden": false
+     }
+    ],
+    "naechste_zugabe": {
+     "id": "frische_hu_dazu",
+     "aufwand_cent": 16300
+    },
+    "preis_cent": 628390,
+    "angebot_cent": null,
+    "untergrenze_cent": 497437,
+    "spanne_cent": 179540,
+    "bleibt_cent": 47889
+   }
+  },
+  {
+   "art": "befehl",
+   "wert": true
+  },
+  {
+   "art": "gespraech",
+   "wert": {
+    "verhandlung": "v3",
+    "status": "offen",
+    "typ": "handwerksbetrieb",
+    "leitfeld": "zeitpunkt",
+    "stimmung": "sachlich",
+    "geduld": 4,
+    "geduld_start": 5,
+    "vertrauen": 5,
+    "budget_von_cent": 490000,
+    "budget_bis_cent": 580000,
+    "einwaende_offen": [
+     "garantie_frage",
+     "termin_zusage",
+     "geht_da_noch_was"
+    ],
+    "bedarf_ermittelt": true,
+    "belege": [
+     {
+      "id": "ausstattungsvergleich",
+      "vorhanden": true
+     },
+     {
+      "id": "bewertungsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "historie",
+      "vorhanden": true
+     },
+     {
+      "id": "kalkulationsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "lackmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "profilmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "standzeitnachweis",
+      "vorhanden": true
+     },
+     {
+      "id": "scheckheft",
+      "vorhanden": false
+     },
+     {
+      "id": "hu_berichte",
+      "vorhanden": true
+     },
+     {
+      "id": "gutachten",
+      "vorhanden": false
+     },
+     {
+      "id": "werkstattrechnungen",
+      "vorhanden": false
+     }
+    ],
+    "naechste_zugabe": {
+     "id": "frische_hu_dazu",
+     "aufwand_cent": 16300
+    },
+    "preis_cent": 628390,
+    "angebot_cent": null,
+    "untergrenze_cent": 497437,
+    "spanne_cent": 179540,
+    "bleibt_cent": 47889
+   }
+  },
+  {
+   "art": "befehl",
+   "wert": true
+  },
+  {
+   "art": "gespraech",
+   "wert": {
+    "verhandlung": "v3",
+    "status": "offen",
+    "typ": "handwerksbetrieb",
+    "leitfeld": "zeitpunkt",
+    "stimmung": "zugewandt",
+    "geduld": 3,
+    "geduld_start": 5,
+    "vertrauen": 7,
+    "budget_von_cent": 490000,
+    "budget_bis_cent": 580000,
+    "einwaende_offen": [
+     "garantie_frage",
+     "termin_zusage",
+     "geht_da_noch_was"
+    ],
+    "bedarf_ermittelt": true,
+    "belege": [
+     {
+      "id": "ausstattungsvergleich",
+      "vorhanden": true
+     },
+     {
+      "id": "bewertungsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "historie",
+      "vorhanden": true
+     },
+     {
+      "id": "kalkulationsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "lackmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "profilmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "standzeitnachweis",
+      "vorhanden": true
+     },
+     {
+      "id": "scheckheft",
+      "vorhanden": false
+     },
+     {
+      "id": "hu_berichte",
+      "vorhanden": true
+     },
+     {
+      "id": "gutachten",
+      "vorhanden": false
+     },
+     {
+      "id": "werkstattrechnungen",
+      "vorhanden": false
+     }
+    ],
+    "naechste_zugabe": {
+     "id": "service_neu",
+     "aufwand_cent": 28000
+    },
+    "preis_cent": 628390,
+    "angebot_cent": null,
+    "untergrenze_cent": 497437,
+    "spanne_cent": 179540,
+    "bleibt_cent": 31589
+   }
+  },
+  {
+   "art": "gespraech",
+   "wert": {
+    "verhandlung": "v4",
+    "status": "offen",
+    "typ": "",
+    "leitfeld": "",
+    "stimmung": "skeptisch",
+    "geduld": 4,
+    "geduld_start": 4,
+    "vertrauen": 4,
+    "budget_von_cent": 1460000,
+    "budget_bis_cent": 2440000,
+    "einwaende_offen": [
+     "km_stand_zweifel",
+     "geht_da_noch_was"
+    ],
+    "bedarf_ermittelt": false,
+    "belege": [
+     {
+      "id": "ausstattungsvergleich",
+      "vorhanden": true
+     },
+     {
+      "id": "bewertungsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "historie",
+      "vorhanden": true
+     },
+     {
+      "id": "kalkulationsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "lackmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "profilmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "standzeitnachweis",
+      "vorhanden": true
+     },
+     {
+      "id": "scheckheft",
+      "vorhanden": true
+     },
+     {
+      "id": "hu_berichte",
+      "vorhanden": true
+     },
+     {
+      "id": "gutachten",
+      "vorhanden": false
+     },
+     {
+      "id": "werkstattrechnungen",
+      "vorhanden": false
+     }
+    ],
+    "naechste_zugabe": {
+     "id": "frische_hu_dazu",
+     "aufwand_cent": 16300
+    },
+    "preis_cent": 1601652,
+    "angebot_cent": null,
+    "untergrenze_cent": 1222501,
+    "spanne_cent": 457615,
+    "bleibt_cent": 239897
+   }
+  },
+  {
+   "art": "befehl",
+   "wert": true
+  },
+  {
+   "art": "gespraech",
+   "wert": {
+    "verhandlung": "v4",
+    "status": "offen",
+    "typ": "enthusiast",
+    "leitfeld": "preis",
+    "stimmung": "sachlich",
+    "geduld": 3,
+    "geduld_start": 4,
+    "vertrauen": 5,
+    "budget_von_cent": 1800000,
+    "budget_bis_cent": 2110000,
+    "einwaende_offen": [
+     "km_stand_zweifel",
+     "geht_da_noch_was"
+    ],
+    "bedarf_ermittelt": true,
+    "belege": [
+     {
+      "id": "ausstattungsvergleich",
+      "vorhanden": true
+     },
+     {
+      "id": "bewertungsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "historie",
+      "vorhanden": true
+     },
+     {
+      "id": "kalkulationsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "lackmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "profilmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "standzeitnachweis",
+      "vorhanden": true
+     },
+     {
+      "id": "scheckheft",
+      "vorhanden": true
+     },
+     {
+      "id": "hu_berichte",
+      "vorhanden": true
+     },
+     {
+      "id": "gutachten",
+      "vorhanden": false
+     },
+     {
+      "id": "werkstattrechnungen",
+      "vorhanden": false
+     }
+    ],
+    "naechste_zugabe": {
+     "id": "frische_hu_dazu",
+     "aufwand_cent": 16300
+    },
+    "preis_cent": 1601652,
+    "angebot_cent": null,
+    "untergrenze_cent": 1222501,
+    "spanne_cent": 457615,
+    "bleibt_cent": 239897
+   }
+  },
+  {
+   "art": "befehl",
+   "wert": true
+  },
+  {
+   "art": "gespraech",
+   "wert": {
+    "verhandlung": "v4",
+    "status": "offen",
+    "typ": "enthusiast",
+    "leitfeld": "preis",
+    "stimmung": "zugewandt",
+    "geduld": 2,
+    "geduld_start": 4,
+    "vertrauen": 7,
+    "budget_von_cent": 1800000,
+    "budget_bis_cent": 2110000,
+    "einwaende_offen": [
+     "km_stand_zweifel",
+     "geht_da_noch_was"
+    ],
+    "bedarf_ermittelt": true,
+    "belege": [
+     {
+      "id": "ausstattungsvergleich",
+      "vorhanden": true
+     },
+     {
+      "id": "bewertungsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "historie",
+      "vorhanden": true
+     },
+     {
+      "id": "kalkulationsblatt",
+      "vorhanden": true
+     },
+     {
+      "id": "lackmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "profilmessung",
+      "vorhanden": true
+     },
+     {
+      "id": "standzeitnachweis",
+      "vorhanden": true
+     },
+     {
+      "id": "scheckheft",
+      "vorhanden": true
+     },
+     {
+      "id": "hu_berichte",
+      "vorhanden": true
+     },
+     {
+      "id": "gutachten",
+      "vorhanden": false
+     },
+     {
+      "id": "werkstattrechnungen",
+      "vorhanden": false
+     }
+    ],
+    "naechste_zugabe": {
+     "id": "winterradsatz_dazu",
+     "aufwand_cent": 32000
+    },
+    "preis_cent": 1601652,
+    "angebot_cent": null,
+    "untergrenze_cent": 1222501,
+    "spanne_cent": 457615,
+    "bleibt_cent": 223597
+   }
+  },
+  {
    "art": "info",
    "wert": {
     "angebot": "a16",
@@ -28284,7 +29387,7 @@
   {
    "art": "ende",
    "wert": {
-    "pruefsumme": "5f7fe4c29188c7ef8c115fc0b5022fd1110b126a2828403132f1d458c545e86e",
+    "pruefsumme": "067bc2b0608b9ab52215955f7b33791a2df3baceef7b190da4ce784512730744",
     "kasse_cent": 4292856
    }
   }

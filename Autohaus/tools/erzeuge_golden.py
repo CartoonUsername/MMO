@@ -340,7 +340,20 @@ def anzeige_szenario(spiel, tu) -> list:
     """Festes Szenario fuer die Anzeige-Hilfen der Handelsbildschirme (03 Abschnitt 4). Python und Godot
     fuehren dieselben Schritte aus; 'tu' fuehrt einen Befehl aus und gibt das Ergebnis zurueck."""
     aus = []
+    for p in list(spiel.bestand):  # inserieren, damit Kunden kommen (Gespraechsansicht)
+        aus.append({"art": "befehl", "wert": tu({"art": "inserieren", "fahrzeug": p["id"],
+                                                 "preis_cent": spiel.auszeichnung(p["id"], 100)["niveau_cent"]})["ok"]})
+    gefuehrt = set()
     for tag in range(6):
+        for g in list(spiel.gespraeche):
+            if g["status"] != "offen":
+                continue
+            aus.append({"art": "gespraech", "wert": spiel.gespraech_ansicht(g["id"])})
+            if g["id"] not in gefuehrt:
+                gefuehrt.add(g["id"])
+                for zug in ("bedarf", "zugabe"):
+                    aus.append({"art": "befehl", "wert": tu({"art": "gespraech", "verhandlung": g["id"], "zug": zug})["ok"]})
+                    aus.append({"art": "gespraech", "wert": spiel.gespraech_ansicht(g["id"])})
         for a in list(spiel.angebote):
             aus.append({"art": "info", "wert": spiel.angebot_info(a["id"])})
         if tag == 1 and spiel.angebote:

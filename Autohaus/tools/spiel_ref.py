@@ -401,6 +401,34 @@ class Spiel:
         return {"angebot": a["id"], "grenze_cent": cent(grenze), "marktwert_cent": mw, "forderung_cent": forderung,
                 "risiko": risiko, "floskeln": floskeln, "wegzeit_minuten": wegzeit, "quelle": f.einkaufsquelle}
 
+    def gespraech_ansicht(self, gid: str) -> dict | None:
+        """Was der Gespraechsbildschirm zeigt (03 Abschnitt 4.4), ohne etwas zu aendern: Kopf (Typ erst nach der
+        Bedarfsfrage, Stimmung, Geduld), Budget als Spanne (vor der Bedarfsfrage +-25 Prozent, danach +-8 Prozent,
+        auf 100 Euro gerundet - Vorschlag Claude), offene Einwaende, Fahrzeugordner mit Luecken, die naechste
+        Zugabe mit ihren Kosten und beide Ebenen der Rechnung beim aktuellen Preis samt Untergrenze."""
+        g = next((x for x in self.gespraeche if x["id"] == gid), None)
+        if g is None:
+            return None
+        s, lage, k = g["spiel"], g["lage"], g["lage"].kunde
+        stimmung = next((x["id"] for x in s.vd["stimmungsstufen"]
+                         if x["vertrauen_bereich"][0] <= s.vertrauen <= x["vertrauen_bereich"][1]), "")
+        breite = 0.08 if s.bedarf_ermittelt else 0.25
+        runde = lambda eur_wert: int(math.floor(eur_wert / 100.0 + 0.5)) * 10_000  # noqa: E731
+        zugabe = s.naechste_zugabe()
+        preis = cent(s.preis)
+        z = self.auszeichnung(g["fahrzeug"], preis)
+        return {"verhandlung": gid, "status": g["status"], "typ": k.typ if s.bedarf_ermittelt else "",
+                "leitfeld": k.leitfeld if s.bedarf_ermittelt else "", "stimmung": stimmung, "geduld": s.geduld,
+                "geduld_start": k.geduld, "vertrauen": s.vertrauen,
+                "budget_von_cent": runde(k.budget_eur * (1 - breite)), "budget_bis_cent": runde(k.budget_eur * (1 + breite)),
+                "einwaende_offen": list(s.offen), "bedarf_ermittelt": s.bedarf_ermittelt,
+                "belege": [{"id": b, "vorhanden": b in lage.belege_vorhanden} for b in V.ALLE_BELEGE],
+                "naechste_zugabe": {"id": zugabe[0], "aufwand_cent": cent(zugabe[1])} if zugabe else None,
+                "preis_cent": preis, "angebot_cent": cent(g["angebot"]) if g["angebot"] is not None else None,
+                "untergrenze_cent": cent(lage.untergrenze_eur),
+                "spanne_cent": z["spanne_cent"] if z else 0,
+                "bleibt_cent": (z["bleibt_cent"] - cent(s.zugestaendnis_aufwand)) if z else 0}
+
     def werkstatt_angebot(self, fid: str, bauteil: str, qualitaet: str = "standard") -> dict | None:
         """Kosten und Dauer eines Auftrags VOR der Entscheidung (03 Abschnitt 4.5, K10)."""
         p = self._suche(self.bestand, fid)

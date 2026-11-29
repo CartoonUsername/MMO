@@ -73,3 +73,14 @@ func test_schluessel_der_handelsbildschirme() -> void:
 		pruefe_wahr(_hat("werkstatt.qualitaet_%s.option" % q), "Qualitaet " + q)
 	for art in ["hu", "preis", "fern"]:
 		pruefe_wahr(_hat("boerse.risiko_%s.zeile" % art), "Risiko " + art)
+
+
+func test_schluessel_des_verhandlungsbildschirms() -> void:
+	var vd: Dictionary = lade_json("res://daten/kern/verhandlung.json")
+	for b in KernSpiel.ALLE_BELEGE:
+		pruefe_wahr(_hat("verhandlung.beleg_%s.beschriftung" % b), "Beleg " + b)
+	var felder := {}
+	for t in vd["kundentypen"]:
+		felder[t["leitfeld"]] = true
+	for l in felder:
+		pruefe_wahr(_hat("verhandlung.leitfeld_%s.zeile" % l), "Leitfeld " + l)

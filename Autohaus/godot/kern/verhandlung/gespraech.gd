@@ -338,12 +338,12 @@ func einwaende_bearbeiten(nur_eine: bool = false) -> bool:
 	return true
 
 
-func freie_zugabe() -> bool:
+## Welche Zugabe der naechste Zug anbieten wuerde, ohne etwas zu aendern: [id, aufwand, wirkung] oder [].
+func naechste_zugabe() -> Array:
 	var f: Dictionary = lage["fahrzeug"]
 	for z in FREIE_ZUGABEN:
 		var zid: String = z[0]
 		var aufwand: float = z[1]
-		var wirkung: float = z[2]
 		if benutzt.get("_freie_zugaben", {}).has(zid):
 			continue
 		if zid == "frische_hu_dazu" and f["hu_gueltig"] and int(f["hu_markttage_seit"]) <= 60:
@@ -354,6 +354,16 @@ func freie_zugabe() -> bool:
 			continue
 		if zugestaendnis_aufwand + aufwand > budget_zugestaendnis:
 			continue
+		return z
+	return []
+
+
+func freie_zugabe() -> bool:
+	var z := naechste_zugabe()
+	if not z.is_empty():
+		var zid: String = z[0]
+		var aufwand: float = z[1]
+		var wirkung: float = z[2]
 		_benutzt("_freie_zugaben")[zid] = true
 		zugestaendnis_aufwand += aufwand
 		zugestaendnis_wert += wirkung

@@ -527,6 +527,40 @@ static func naechste_pruefstufe(insp: Dictionary, marktwert_cent: int, aktuelle:
 	return {}
 
 
+## Was der Gespraechsbildschirm zeigt (03 Abschnitt 4.4), Spiegel von spiel_ref.Spiel.gespraech_ansicht.
+const ALLE_BELEGE := ["ausstattungsvergleich", "bewertungsblatt", "historie", "kalkulationsblatt", "lackmessung",
+	"profilmessung", "standzeitnachweis", "scheckheft", "hu_berichte", "gutachten", "werkstattrechnungen"]
+
+
+func gespraech_ansicht(gid: String) -> Dictionary:
+	var g: Variant = gespraech(gid)
+	if g == null:
+		return {}
+	var s: KernGespraech = g["spiel"]
+	var lage: Dictionary = g["lage"]
+	var k: Dictionary = lage["kunde"]
+	var stimmung_id := stimmung(s)
+	var breite := 0.08 if s.bedarf_ermittelt else 0.25
+	var runde := func(eur_wert: float) -> int: return int(floorf(eur_wert / 100.0 + 0.5)) * 10000
+	var zugabe := s.naechste_zugabe()
+	var preis := KernKalkulation.cent(s.preis)
+	var z := auszeichnung(g["fahrzeug"], preis)
+	var belege: Array = []
+	for b in ALLE_BELEGE:
+		belege.append({"id": b, "vorhanden": lage["belege_vorhanden"].has(b)})
+	return {"verhandlung": gid, "status": g["status"], "typ": k["typ"] if s.bedarf_ermittelt else "",
+		"leitfeld": k["leitfeld"] if s.bedarf_ermittelt else "", "stimmung": stimmung_id, "geduld": s.geduld,
+		"geduld_start": int(k["geduld"]), "vertrauen": s.vertrauen,
+		"budget_von_cent": runde.call(float(k["budget_eur"]) * (1.0 - breite)),
+		"budget_bis_cent": runde.call(float(k["budget_eur"]) * (1.0 + breite)),
+		"einwaende_offen": s.offen.duplicate(), "bedarf_ermittelt": s.bedarf_ermittelt, "belege": belege,
+		"naechste_zugabe": {"id": zugabe[0], "aufwand_cent": KernKalkulation.cent(zugabe[1])} if not zugabe.is_empty() else null,
+		"preis_cent": preis, "angebot_cent": KernKalkulation.cent(float(g["angebot"])) if g["angebot"] != null else null,
+		"untergrenze_cent": KernKalkulation.cent(lage["untergrenze_eur"]),
+		"spanne_cent": int(z.get("spanne_cent", 0)),
+		"bleibt_cent": int(z.get("bleibt_cent", 0)) - KernKalkulation.cent(s.zugestaendnis_aufwand) if not z.is_empty() else 0}
+
+
 ## Kosten und Dauer eines Auftrags VOR der Entscheidung (03 Abschnitt 4.5, K10).
 func werkstatt_angebot(fid: String, bauteil: String, qualitaet: String = "standard") -> Dictionary:
 	var p: Variant = _suche(bestand, fid)

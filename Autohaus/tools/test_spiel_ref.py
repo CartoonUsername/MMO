@@ -516,3 +516,28 @@ class Handelsbildschirme(unittest.TestCase):
                          - z["standkosten_cent"] - z["gewaehrleistung_cent"])
         self.assertLess(z["markt_von_cent"], z["markt_bis_cent"])
         self.assertEqual(self.s.protokoll.pruefsumme(), vorher)
+
+
+class Verhandlungsbildschirm(unittest.TestCase):
+    """gespraech_ansicht (03 Abschnitt 4.4): nur lesen, Budget schaerft sich, Zugabe zeigt ihre Kosten vorab."""
+
+    def test_ansicht(self):
+        s, g = _spiel_mit_kunde()
+        vorher = s.protokoll.pruefsumme()
+        a = s.gespraech_ansicht(g["id"])
+        self.assertEqual(s.protokoll.pruefsumme(), vorher, "Ansehen aendert nichts")
+        self.assertEqual(a["typ"], "", "der Typ zeigt sich erst nach der Bedarfsfrage")
+        self.assertEqual(len(a["belege"]), len(S.V.ALLE_BELEGE))
+        weit = a["budget_bis_cent"] - a["budget_von_cent"]
+        s.befehl({"art": "gespraech", "verhandlung": g["id"], "zug": "bedarf"})
+        b = s.gespraech_ansicht(g["id"])
+        self.assertNotEqual(b["typ"], "")
+        self.assertLess(b["budget_bis_cent"] - b["budget_von_cent"], weit, "die Bedarfsfrage schaerft die Spanne")
+        self.assertLessEqual(b["budget_von_cent"], S.cent(g["lage"].kunde.budget_eur))
+        self.assertGreaterEqual(b["budget_bis_cent"], S.cent(g["lage"].kunde.budget_eur))
+        zugabe = b["naechste_zugabe"]
+        if zugabe:
+            aufwand = g["spiel"].zugestaendnis_aufwand
+            s.befehl({"art": "gespraech", "verhandlung": g["id"], "zug": "zugabe"})
+            self.assertEqual(S.cent(g["spiel"].zugestaendnis_aufwand - aufwand), zugabe["aufwand_cent"],
+                             "die angezeigten Kosten sind die tatsaechlichen")
