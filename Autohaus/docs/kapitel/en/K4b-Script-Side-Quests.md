@@ -19,11 +19,11 @@
 
 *First decision `zeitpunkt`, with the search order:*
 
-▸ **Buy in winter and keep it until May.**
+▸ `zeitpunkt=winter` **Buy in winter and keep it until May.**
 *Cheap to buy. The convertible stands under a cover for about twenty game days; storage costs run per K1.*
 **Elfi** *(in February, at the window):* Is that my wedding car over there under the blanket? I'm not saying anything.
 
-▸ **Buy in spring, when there's plenty of choice.**
+▸ `zeitpunkt=fruehjahr` **Buy in spring, when there's plenty of choice.**
 *More expensive to buy, right in convertible season; hardly any storage costs.*
 
 *Second decision `modellwahl`, when two offers are on the table:*
@@ -32,14 +32,14 @@
 
 **Bruno** *(looking at the Serafel):* The roof. Listen to the linkage creak. That series has a mechanism that gives up in the second summer. In the first, if they're unlucky.
 
-▸ **Take the Grevin and explain it to the couple.**
+▸ `modellwahl=grevin` **Take the Grevin and explain it to the couple.**
 **Elfi:** The dearer one? And you tell me why, too? *(Pause.)* I'll pass that on. That the yard talks people out of things when it has to.
 
-▸ **Take the Serafel, disclose the trap, adjust the price.**
+▸ `modellwahl=serafel` **Take the Serafel, disclose the trap, adjust the price.**
 *The contract has a sentence about the roof mechanism. If the roof breaks in the first summer, the yard is covered.*
 **Elfi:** If it's in there, it's in there. Your grandfather used to say that. Sometimes.
 
-▸ **Take the Serafel and say nothing.**
+▸ `modellwahl=serafel_still` **Take the Serafel and say nothing.**
 *Not a word in the contract. If the roof fails, the whole neighbourhood hears it word for word from Elfi, and she never recommends the yard again.*
 
 *After the sale, in June, a photo goes into the yard chronicle: the couple in the convertible outside the hall in Lindhafen, roof down.*
@@ -57,13 +57,13 @@
 
 **Hanne:** Two hundred off and I'll tell the whole district. That's my offer, and it's a good one.
 
-▸ **Accept.**
+▸ `nachlass=annehmen` **Accept.**
 **Hanne:** Thank you. Next time I'll bring a colleague.
 
-▸ **No discount, but winter wheels from Jandt thrown in.** *(€180 outlay.)*
+▸ `nachlass=winterraeder` **No discount, but winter wheels from Jandt thrown in.** *(€180 outlay.)*
 **Hanne** *(does the sums on her note, for a long time):* Winter wheels cost more than two hundred at Jandt's. *(She nods.)* Well worked out. By you, not by me.
 
-▸ **Stand firm.**
+▸ `nachlass=hart_bleiben` **Stand firm.**
 **Hanne:** Fine, then. *(She signs.)* I'll still buy. But I won't tell anyone until next month.
 *The second stage of the chain moves back by a month.*
 
@@ -80,11 +80,11 @@
 
 *The second old car: chassis rail rotten through, gearbox loud. Scrap value.*
 
-▸ **Say honestly that it's only worth scrap.**
+▸ `altwagen=ehrlich` **Say honestly that it's only worth scrap.**
 **Hanne** *(sits on the edge of the desk):* Scrap. *(Pause.)* Then I'll tell you something. We're not doing well. Two insurers pay late, and I've got eleven staff. That's why I haggle like this.
 *Hanne tells how things really stand at the service. That's the door to the framework contract.*
 
-▸ **Credit it at 300 euros and hide it in the price.**
+▸ `altwagen=schoenrechnen` **Credit it at 300 euros and hide it in the price.**
 *The contract looks friendly. A week later Hanne does the sums.*
 **Hanne** *(on the phone, politely):* I've worked it out. Thank you for the cars. *(Hangs up.)*
 *The framework contract is never offered.*
@@ -101,11 +101,11 @@
 
 **Hanne:** One more request. Thirty days to pay. The insurers pay late, I can't do it any other way.
 
-▸ **Grant it.**
+▸ `zahlungsziel=gewaehren` **Grant it.**
 **Hanne:** Thank you. I won't forget that.
 **Sibel** *(at the next appointment, looking at the curve):* You've given thirty days' credit. To a care service. I can see it here, in week three.
 
-▸ **Have it financed through the regional bank.**
+▸ `zahlungsziel=ueber_bank` **Have it financed through the regional bank.**
 **Hanne:** With interest. *(She signs.)* That's all right. That's correct. *(She thanks you anyway, a little shorter than usual.)*
 *The yard gets the commission per K1. Hanne is a little cooler.*
 
@@ -124,21 +124,21 @@
 
 **Lena** *(on the phone):* Four vans, sixty days. That's a hole in the till the size of two monthly instalments. Just saying.
 
-▸ **Ask Sibel for a higher credit line.**
+▸ `finanzierung=rahmen` **Ask Sibel for a higher credit line.**
 **Sibel:** I can raise your credit line. I'm just telling you beforehand that you'll use it up. *(She says it once, not twice.)*
 
-▸ **Deliver only two and say so openly.**
+▸ `finanzierung=absagen` **Deliver only two and say so openly.**
 **Paula:** Two. *(She writes it on the clipboard.)* No bonus, then. But you told me beforehand. I'll remember that.
 
 *Second decision `rahmenvertrag`, after delivery:*
 
 **Paula:** I'm offering you the whole fleet. Servicing, replacements, swaps. Sixty days as always.
 
-▸ **Accept: steady work, tied-up capital.**
+▸ `rahmenvertrag=annehmen` **Accept: steady work, tied-up capital.**
 **Paula:** Good. Thanks. *(An honest thanks, short.)*
 *Paula becomes a regular with sixty days to pay. If her building work collapses, the cancellation comes without warning from her, but with warning from Sibel.*
 
-▸ **Decline: freedom with empty weeks.**
+▸ `rahmenvertrag=ablehnen` **Decline: freedom with empty weeks.**
 **Paula:** Fine too. Then I'll buy one at a time when it suits. *(She never asks about a framework contract again.)*
 
 ---
@@ -159,16 +159,16 @@
 
 **Bruno** *(knocks on the sill underneath):* Rotten through. Doing it properly: nine hundred. Patching: three hundred and fifty, holds two years, then it's back.
 
-▸ **Do it properly: his mother pays for the parts, the yard does the labour.**
+▸ `reparatur=richtig` **Do it properly: his mother pays for the parts, the yard does the labour.**
 **Jonas:** Seriously? *(He is quiet for a while, which he never is otherwise.)* Then I'll do the work properly. Like, really properly.
 *From now on Jonas works more carefully; his error rate drops measurably (K10, work history).*
 **Jonas's mother** *(a week later, in the gateway with a cake):* He explained to me what a sill is. Twice. I understood it the first time, but I let him talk.
 
-▸ **Patch it and say openly that it'll hold for two years.**
+▸ `reparatur=flicken` **Patch it and say openly that it'll hold for two years.**
 **Jonas:** Two years is fine. In two years I'll have passed the exam. *(He says it as if it were certain.)*
 *A stopgap with disclosure; in two game years the car comes back.*
 
-▸ **Decline: not worth it.**
+▸ `reparatur=ablehnen` **Decline: not worth it.**
 *The car is scrapped. Jonas says nothing. The next day he's late.*
 
 ### The Barn at Schartenhof (`nq_scheune_schartenhof`)
@@ -184,14 +184,14 @@
 
 *Decision `zukunft`, once the Trutz is at the yard:*
 
-▸ **Preserve it and sell it to an enthusiast in the basin.**
+▸ `zukunft=erhalten_verkaufen` **Preserve it and sell it to an enthusiast in the basin.**
 **Norbert** *(comes by on handover day, walks once round the car, says nothing, then):* Good. *(He puts a thick folder on the desk.)* That's the register. Everything in the basin that's still standing in barns.
 
-▸ **Keep it and display it in the showroom.**
+▸ `zukunft=museum` **Keep it and display it in the showroom.**
 *The Trutz stands in the showroom, capital tied up (K3, collector's vehicle). On Saturdays people come who buy nothing and stay a long time.*
 **Norbert:** In the showroom. *(Pause.)* Another way of preserving it.
 
-▸ **Sell it in parts – that brings the most.**
+▸ `zukunft=teile` **Sell it in parts – that brings the most.**
 *More revenue. Norbert never gives another tip. He doesn't say why.*
 
 ### Bruno's First Workshop Van (`nq_bruno_werkstattwagen`)
@@ -207,11 +207,11 @@
 
 *Decision `besitz`, after it passes the test:*
 
-▸ **Bruno keeps it, you pay for the parts.**
+▸ `besitz=bruno_behaelt` **Bruno keeps it, you pay for the parts.**
 **Bruno** *(coughs, for a long time):* Then I owe you. *(Pause.)* Three evenings. I'll show you how to listen. Then you can skip half the inspections.
 *Bruno offers the course of his own accord; his third level comes sooner.*
 
-▸ **You buy it as the yard van.**
+▸ `besitz=hofwagen` **You buy it as the yard van.**
 **Bruno:** At least it'll be driven. *(He puts the key on the table and doesn't take his hand away straight off.)*
 *A van for deliveries. Bruno comes round every week to look in on it.*
 
@@ -233,16 +233,16 @@
 
 *Greta is sitting next to her.*
 
-▸ **Offer market value minus reconditioning and storage costs, and show the sums.**
+▸ `preis=fair` **Offer market value minus reconditioning and storage costs, and show the sums.**
 *The player writes three lines on a slip of paper: market value, reconditioning, storage. Below it the offer.*
 **The widow:** Nobody's ever written it down for me that precisely.
 **Greta** *(on Sunday after choir):* I told them. Two of the sopranos have something in the garage too.
 
-▸ **Offer low. She'll take any offer.**
+▸ `preis=niedrig` **Offer low. She'll take any offer.**
 **The widow:** Yes. If you think so.
 *Greta gets up and goes into the kitchen. She doesn't come back while the player is there. Her kitchen-table scenes are off for a quarter.*
 
-▸ **Don't buy it yourself; broker it for a small fee.**
+▸ `preis=vermitteln` **Don't buy it yourself; broker it for a small fee.**
 **The widow:** So I get more?
 *The player nods:* "Yes. I get less."
 **Greta** *(quietly, to the widow):* That's how he used to do it too. Sometimes.
@@ -260,14 +260,14 @@
 
 *Decision `verbleib`:*
 
-▸ **Sell.**
+▸ `verbleib=verkaufen` **Sell.**
 *Cash plus gross profit per K1. Greta doesn't look out of the window for a week. Elfi notices first.*
 **Elfi:** Greta wasn't at the window today. I'm not saying anything.
 
-▸ **Keep it as your own private car.**
+▸ `verbleib=privatwagen` **Keep it as your own private car.**
 *No revenue. The Yurano stands in the yard view. On Sundays Greta comes along, to the lake, and hardly says a word on the way.*
 
-▸ **Give it to Greta.**
+▸ `verbleib=greta` **Give it to Greta.**
 **Greta:** I don't have a licence any more. *(Pause.)* Thank you.
 **Lena:** That's nonsense. *(She says it once and never again.)*
 
@@ -282,15 +282,15 @@
 
 *Decision `uebernahme`:*
 
-▸ **Take it over as the Grauthal branch.**
+▸ `uebernahme=uebernehmen` **Take it over as the Grauthal branch.**
 **Udo:** Then I got it right. *(He pushes a card index box across the desk.)* Thirty years of customers. Half of them are dead, the other half will buy from you if you treat them decently.
 *A second site, only covering its costs under your own management (guardrail: no passive income).*
 
-▸ **Decline and advise Udo to go to Nordkranz.**
+▸ `uebernahme=absagen` **Decline and advise Udo to go to Nordkranz.**
 **Udo:** Honest. *(He cuts the cake.)* Then we stay friends, and I'll go to Vera Halm.
 *From then on Nordkranz has two sites in town. Udo keeps coming to the dealers' table.*
 
-▸ **Push the price down, because he has no choice.**
+▸ `uebernahme=druecken` **Push the price down, because he has no choice.**
 **Udo** *(stands up before the player has finished):* Thank you for coming.
 *Udo sells to Nordkranz and never speaks to the player again.*
 
@@ -309,15 +309,15 @@
 
 *Decision `vorgehen`, once the proof is in:*
 
-▸ **Report the seller to the police, return the car.**
+▸ `vorgehen=anzeige` **Report the seller to the police, return the car.**
 **Ilka:** Good. *(She writes down a number.)* Your next two surveys at half rate. Not as a reward. Because you saved me work.
 **Mila** *(at the next appointment):* I saw your report. Properly filled in. I don't see that often.
 
-▸ **Return it quietly, no report.**
+▸ `vorgehen=zurueck_still` **Return it quietly, no report.**
 *The money comes back. The seller carries on.*
 **Ilka:** *(She says nothing about it. She packs the three surveys together.)*
 
-▸ **Sell it on with the false reading.**
+▸ `vorgehen=weiterverkaufen` **Sell it on with the false reading.**
 *An own deception in the save. Ilka has the survey.*
 **Ilka** *(on the phone, a week later):* I saw the plate on the portal. With the old reading. *(Pause.)* Don't call me again.
 *Ilka breaks off contact for good.*
@@ -334,10 +334,10 @@
 
 *Reporting costs an hour of paperwork.*
 
-▸ **Report.**
+▸ `melden=melden` **Report.**
 **Mila** *(takes the two printouts, stamps them):* Properly done. *(Pause.)* I have a counter just for dealers. From next week it's yours too.
 
-▸ **Ignore.**
+▸ `melden=ignorieren` **Ignore.**
 *No consequence. The notice stays up a week longer.*
 
 ### The Chain of Owners (`nq_teichmann_kette`)
@@ -356,17 +356,17 @@
 
 *Decision `halter`:*
 
-▸ **Offer him a safe car at cost price and scrap the estate car.**
+▸ `halter=tausch` **Offer him a safe car at cost price and scrap the estate car.**
 **The pensioner:** At cost price? Why?
 **Teichmann** *(next to the player):* Because it's a long story. I'll tell you.
 *The chain is closed. Teichmann shakes the player's hand.*
 **Derya** *(a week later, on the phone):* I heard about an estate car that had damage through four keepers. May I write about it?
 
-▸ **Tell him and give him the survey.**
+▸ `halter=informieren` **Tell him and give him the survey.**
 **The pensioner** *(reading, slowly):* Unroadworthy. *(He folds the survey and puts it in his jacket.)* I'll have it done.
 *Whether he does, the player never sees.*
 
-▸ **Let it rest.**
+▸ `halter=ruhen` **Let it rest.**
 *Teichmann doesn't come any more. The case stays open in the file "T. 2008", with a date and no end.*
 
 ### The Fake Service Book (`nq_kuell_papiere`)
@@ -380,11 +380,11 @@
 
 *Decision `loesung`:*
 
-▸ **Take the 200 euros and sell the car with disclosure.**
+▸ `loesung=leise` **Take the 200 euros and sell the car with disclosure.**
 **Küll:** Good. *(He counts out two notes.)* Then I owe you one. I don't forget that sort of thing.
 *Küll owes the yard a favour. The consignor carries on.*
 
-▸ **Report it to the auction hall, unwind the sale.**
+▸ `loesung=melden` **Report it to the auction hall, unwind the sale.**
 **Küll** *(after a long pause):* Then my commission's gone. *(He pockets the phone.)* Respect. Honestly. I wouldn't have.
 *Küll respects the yard more afterwards, not less.*
 
@@ -402,15 +402,15 @@
 
 *Decision `leihwagen`, until it's sorted:*
 
-▸ **Lend a car from stock.**
+▸ `leihwagen=bestand` **Lend a car from stock.**
 *Mileage and days on the lot run on the stock car (K1).*
 **Elfi** *(the next morning, to every customer):* The yard lent me their car. At quarter to five. I'm not saying anything, I'm just saying.
 
-▸ **Ask Tarek whether the haulage firm has a vehicle.**
+▸ `leihwagen=tarek` **Ask Tarek whether the haulage firm has a vehicle.**
 **Tarek** *(half asleep on the phone):* For Elfi? Sure. She gave me cake when I was twelve whenever my mum was on nights.
 *Counts with Tarek as a favour, not a job.*
 
-▸ **No loan car.**
+▸ `leihwagen=nein` **No loan car.**
 *Elfi goes by bicycle, two baskets on the handlebars. Her morning sentence is shorter for a week.*
 
 ### Tarek's Car (`nq_tarek_eigener_wagen`)
@@ -432,15 +432,15 @@
 
 *Decision `weg`:*
 
-▸ **Buy it yourself at a fair trade price.**
+▸ `weg=ankauf_fair` **Buy it yourself at a fair trade price.**
 **Tarek:** Thanks. *(He doesn't count the money.)* I'll be in touch.
 *Tarek has money, the yard has a car with a normal margin.*
 
-▸ **Sell it on commission; takes longer, gets him more.**
+▸ `weg=kommission` **Sell it on commission; takes longer, gets him more.**
 **Tarek:** Longer? *(Pause.)* Then I'll stay two weeks. Haven't done that in ages.
 *A parking space is taken, no capital tied up. Tarek stays in town for two weeks.*
 
-▸ **Buy it cheap, he has no choice.**
+▸ `weg=ausnutzen` **Buy it cheap, he has no choice.**
 **Tarek:** Okay. *(He takes the money and the key off the board.)* Okay.
 *Tarek doesn't get in touch again. The character is lost for this save.*
 
@@ -454,11 +454,11 @@
 
 *Decision `samstag`:*
 
-▸ **Open the yard.**
+▸ `samstag=oeffnen` **Open the yard.**
 *No sales this Saturday. In the evening thirty cars that belong to nobody stand in the yard, and Bruno is grilling.*
 **Elfi** *(on Sunday morning):* Mrs Pries asked if you'll open again next year. I said yes. I'm not saying anything.
 
-▸ **Sell as normal.**
+▸ `samstag=verkaufen` **Sell as normal.**
 *Normal turnover.*
 **Elfi** *(the following June, at the same window):* There's never enough parking for the harbour festival. Same as every year.
 
@@ -476,15 +476,15 @@
 
 *Decision `antwort`:*
 
-▸ **Sidestep: vehicles under 3,000 euros, vans with a history, classics.**
+▸ `antwort=nische` **Sidestep: vehicles under 3,000 euros, vans with a history, classics.**
 *The yard becomes known for niches.*
 **Vera** *(after four months, at the Hebebock, in passing):* I've put the prices back up. You're not selling anything I sell any more.
 
-▸ **Hold with extras instead of discounts: winter wheels, handover, warranty.**
+▸ `antwort=zugestaendnisse` **Hold with extras instead of discounts: winter wheels, handover, warranty.**
 *Smaller margin, same customers; negotiating mastery grows faster.*
 **Hanne** *(when buying):* It's cheaper over there. Here the winter wheels are included. *(She does the sums.)* I'm staying.
 
-▸ **Match them and sell below margin.**
+▸ `antwort=mitgehen` **Match them and sell below margin.**
 *The yard loses money every month. That's allowed, just expensive.*
 **Sibel** *(letter, two weeks later):* I'm hereby letting you know what you'll see in six weeks. Call me before it gets that far.
 
@@ -499,14 +499,14 @@
 
 *Decision `angebot`:*
 
-▸ **Accept.**
+▸ `angebot=annehmen` **Accept.**
 **Vera:** Good. I'll handle transport for all eight.
 *Less risk. Vera covers the transport and knows afterwards exactly what the yard buys.*
 
-▸ **Accept, but demand the three best lots.**
+▸ `angebot=nachverhandeln` **Accept, but demand the three best lots.**
 **Vera** *(laughs, short and genuine):* The three best. *(She marks two on her list.)* Two. No more. Respect.
 
-▸ **Decline and bid alone.**
+▸ `angebot=ablehnen` **Decline and bid alone.**
 **Vera:** Fine too. See you in a minute, then. *(She goes to the other side of the hall.)*
 *The yard bids against Nordkranz. Whoever told Küll something beforehand is bidding against someone who knows.*
 
@@ -520,15 +520,15 @@
 
 *Decision `antwort`:*
 
-▸ **Reconditioning under his own responsibility.**
+▸ `antwort=verantwortung` **Reconditioning under his own responsibility.**
 **Jonas:** So … I decide what gets done? *(Pause.)* Then I'll tell you straight away: the blue one doesn't need polishing, it needs the rims cleaned. And that's not negotiable.
 *Jonas stays and contradicts you on a technical point for the first time. Days on the lot drop (K10).*
 
-▸ **More pay.**
+▸ `antwort=geld` **More pay.**
 **Jonas:** Okay. Yeah. Okay. *(He folds the letter small.)*
 *Jonas stays; staff costs rise per K1.*
 
-▸ **Advise him to go.**
+▸ `antwort=ziehen_lassen` **Advise him to go.**
 **Jonas:** Really? *(He looks at the letter.)* Yeah. That's probably right.
 *Jonas goes to Nordkranz and still waves across the street. The yard looks for a reconditioner (K10).*
 
@@ -542,15 +542,15 @@
 
 *Decision `kuell_info`:*
 
-▸ **A true but vague number.** "Somewhere around my limit. Not over."
+▸ `kuell_info=wahr_knapp` **A true but vague number.** "Somewhere around my limit. Not over."
 **Küll** *(grins):* Honest and says nothing. Good. *(Next lot, he calls before anyone else knows about it.)*
 
-▸ **A false number, to mislead Nordkranz.**
+▸ `kuell_info=falsch` **A false number, to mislead Nordkranz.**
 *It works once. Nordkranz bids too low.*
 **Küll** *(next time, without a grin):* I've got something else here. Nobody else wants it.
 *From now on the yard only gets lots from Küll that he can't shift otherwise.*
 
-▸ **Say nothing and bid yourself.**
+▸ `kuell_info=nichts` **Say nothing and bid yourself.**
 **Küll:** That's an answer too. *(He writes nothing down.)*
 *No information flows; the yard bears the half day's drive.*
 
@@ -566,11 +566,11 @@
 
 *Decision `seegrund`:*
 
-▸ **Open a Seegrund branch.**
+▸ `seegrund=zuvorkommen` **Open a Seegrund branch.**
 **Sibel:** Then I'll raise the credit line once without a guarantee. Once. *(She writes it in her notebook, not on the computer.)*
 *A second site, only covering its costs under your own management. Nordkranz doesn't build there.*
 
-▸ **Wait.**
+▸ `seegrund=abwarten` **Wait.**
 *Half a year later Nordkranz opens in Seegrund. The convertible season at the lake gets tighter.*
 **Elfi:** The blue lot have got something at the lake now too. I'm not saying anything.
 
@@ -591,15 +591,15 @@
 
 *Decision `umgang`:*
 
-▸ **The yard pays, Jonas keeps the logbook from now on.**
+▸ `umgang=hof_zahlt` **The yard pays, Jonas keeps the logbook from now on.**
 **Jonas:** Me? The whole book? *(He takes it as if it were heavy.)* Okay. Then everything goes in there from now on.
 *Jonas becomes more reliable; at the next transaction Mila sees a clean logbook.*
 
-▸ **Jonas pays himself.**
+▸ `umgang=jonas_zahlt` **Jonas pays himself.**
 **Jonas:** Can I pay in instalments? *(He counts something off on his fingers.)* I'll tell my mum. She'll find out anyway.
 *No further consequence.*
 
-▸ **Appeal with an excuse.**
+▸ `umgang=einspruch` **Appeal with an excuse.**
 **Mila** *(at the next appointment, without looking up):* Your appeal has been received. *(She makes a small note on a slip of paper that doesn't belong to the file.)*
 *Mila puts the yard on her little list; the next transaction gets checked.*
 
@@ -614,10 +614,10 @@
 
 *Decision `tausch`:*
 
-▸ **Swap at market value per region.**
+▸ `tausch=fair` **Swap at market value per region.**
 **Udo:** Fair. *(He adds a small envelope.)* The balance. And these. *(A folder.)* My comparison prices, every week, for a year. I've never given them to anyone else.
 
-▸ **Exploit his pressure.**
+▸ `tausch=ausnutzen` **Exploit his pressure.**
 **Udo:** Hm. *(He signs.)* You've learned it. Just not from your grandfather.
 *More gross profit. Udo stops coming to the dealers' table when the player is there.*
 
@@ -633,11 +633,11 @@
 
 *Decision `haltung`:*
 
-▸ **Disclose everything, admit mistakes.**
+▸ `haltung=offen` **Disclose everything, admit mistakes.**
 *A small fine. The inspectors leave at half eleven.*
 **Mila** *(at the next appointment):* I've taken you off my list. *(Pause.)* Don't ask which list.
 
-▸ **Lena does the talking.**
+▸ `haltung=lena` **Lena does the talking.**
 **Lena:** Fine. You make coffee and say nothing. *(She handles it, factually, in two hours.)*
 **Lena** *(for a quarter, on every visit):* Receipts. *(She says only that one word.)*
 
@@ -656,10 +656,10 @@
 
 *Decision `satz`:*
 
-▸ **The sentence with the proof.** *The player puts a vehicle folder on the table: every keeper, every invoice, one gap, closed.*
+▸ `satz=mit_beleg` **The sentence with the proof.** *The player puts a vehicle folder on the table: every keeper, every invoice, one gap, closed.*
 **Derya** *(leafing through, slowly):* May I photograph this? *(She photographs it.)* I'll be back. For the cross-check. That isn't mistrust, that's work.
 
-▸ **An advertising line without proof.** "Every car here is inspected."
+▸ `satz=werbung` **An advertising line without proof.** "Every car here is inspected."
 **Derya:** Noted. *(She writes an addition after it.)* With the note "no proof given". That's how it'll appear.
 
 ### The Letter to the Editor (`nq_leserbrief`)
@@ -673,16 +673,16 @@
 
 *Decision `antwort`:*
 
-▸ **Factually, with facts, and offer the customer a solution.**
+▸ `antwort=fakten` **Factually, with facts, and offer the customer a solution.**
 *Three sentences: what was in the contract, what the warranty covers, what the yard offers anyway.*
 **Derya:** I'll print that right underneath. *(Pause.)* He'll still be angry. But readers read both.
 *The letter appears with the reply; the complaint has half the effect (K6).*
 
-▸ **Don't reply.**
+▸ `antwort=schweigen` **Don't reply.**
 **Derya:** "Declined to comment." *(She types it.)* That's a sentence readers understand.
 *The complaint has its full effect.*
 
-▸ **Attack the customer publicly.**
+▸ `antwort=angreifen` **Attack the customer publicly.**
 **Derya:** You want me to print that? *(She holds out the recorder, without comment.)* Fine.
 *Derya prints it word for word. The neighbourhood talks about that, not about the defect.*
 
@@ -697,12 +697,12 @@
 
 *Decision `vorfuehrung`, on the day itself:*
 
-▸ **A real defect and how to spot it.**
+▸ `vorfuehrung=mangel` **A real defect and how to spot it.**
 *On the lift, a compact with a rotted-through sill. The player knocks, the visitors knock after.*
 **Derya** *(taking notes):* "From above every car lies." May I quote that?
 *The visitors learn something. Two job applications come in, and there's a paragraph in the Anzeiger.*
 
-▸ **The nicest car, freshly polished.**
+▸ `vorfuehrung=glanz` **The nicest car, freshly polished.**
 *Lots of coffee, few questions. Udo nods approvingly.*
 
 ---
@@ -719,15 +719,15 @@
 
 *Decision `reaktion`:*
 
-▸ **Explain why it matters and make reporting mandatory.** "A scratch costs fifty euros. A scratch I don't know about costs a customer."
+▸ `reaktion=erklaeren` **Explain why it matters and make reporting mandatory.** "A scratch costs fifty euros. A scratch I don't know about costs a customer."
 **Jonas:** Okay. *(He writes it on a slip of paper and sticks it to the polishing machine.)*
 *From now on Jonas reports everything, even the embarrassing things.*
 
-▸ **Give him a formal warning.**
+▸ `reaktion=abmahnen` **Give him a formal warning.**
 **Jonas:** Understood. *(He says nothing more for the rest of the evening.)*
 *From now on Jonas no longer reports anything he caused himself.*
 
-▸ **Let it pass.**
+▸ `reaktion=uebergehen` **Let it pass.**
 *The player re-polishes the patch and says nothing.*
 *Jonas learns that it doesn't matter.*
 
@@ -742,15 +742,15 @@
 
 *Decision `lehrer`:*
 
-▸ **Bruno, in noises.**
+▸ `lehrer=bruno` **Bruno, in noises.**
 **Bruno:** Lambda sensor. Listen. When it's playing up, it idles as if it's thinking. *(He lets the engine run.)* Hear that? It's thinking.
 *Later Jonas diagnoses by ear.*
 
-▸ **Ilka, with readings.**
+▸ `lehrer=ilka` **Ilka, with readings.**
 **Ilka:** Voltage between nought point one and nought point nine. If it doesn't jump, it's dead. Write it down. *(Jonas writes it down. Then he photographs the meter.)*
 *From now on Jonas photographs everything.*
 
-▸ **You yourself, in the evenings.**
+▸ `lehrer=selbst` **You yourself, in the evenings.**
 *Three evenings go to work, not to rest. On the third evening Jonas explains it back to the player, almost right.*
 *Jonas stays at the yard longer.*
 
@@ -766,11 +766,11 @@
 
 *Decision `bleiben`:*
 
-▸ **Yes, as a buyer on probation.**
+▸ `bleiben=einstellen` **Yes, as a buyer on probation.**
 **Tarek:** Seriously? *(He takes off his sunglasses.)* Then I need a key. And a locker. And no idea what else.
 *An employee with contacts and no experience; his mistakes are the player's lessons. Wages per K1.*
 
-▸ **Advise against it and help him look.**
+▸ `bleiben=abraten` **Advise against it and help him look.**
 **Tarek:** Okay. *(Pause.)* Okay. Then I'll look for something else. But you help.
 *Tarek keeps driving and calls more often.*
 
@@ -802,11 +802,11 @@
 
 *The car is honest, but tired.*
 
-▸ **Restore it.**
+▸ `zustand=restaurieren` **Restore it.**
 **Norbert:** Then do it properly. Not quickly.
 *The series continues. Capital and the lift are tied up.*
 
-▸ **Sell it as it is, with the complete history.**
+▸ `zustand=so_verkaufen` **Sell it as it is, with the complete history.**
 *A collector pays for the story (K1, history premium). The series ends here.*
 **Norbert** *(on handover day):* With the folder. *(He nods.)* That's more than most people hand over.
 
@@ -820,11 +820,11 @@
 
 *Decision `verkleidung`:*
 
-▸ **Have it remade at Pahl's: three weeks, expensive, original.**
+▸ `verkleidung=pahl` **Have it remade at Pahl's: three weeks, expensive, original.**
 *The album slot in best condition; 21 market days more storage costs (K1).*
 **Bruno** *(fitting it, running his thumb along the seam):* You can't see that. You can feel it.
 
-▸ **Used from the Grasnick parts yard: immediate, cheap, different colour.**
+▸ `verkleidung=teilehof` **Used from the Grasnick parts yard: immediate, cheap, different colour.**
 *Must be disclosed; collectors pay less.*
 **Bruno:** It's honest if it's in the contract. It's just not pretty.
 
@@ -840,15 +840,15 @@
 
 *Decision `kaeufer`:*
 
-▸ **The granddaughter, at a fair market price.**
+▸ `kaeufer=enkelin` **The granddaughter, at a fair market price.**
 **The granddaughter:** I don't know if I can drive it. *(Pause.)* I just want to look at it for now.
 **Norbert** *(a week later, all over the basin):* The Orventa's back in the family. Dornegg's gave it back. At market price.
 *Hall of fame entry: "Car 3".*
 
-▸ **The collector, to the highest bid.**
+▸ `kaeufer=sammler` **The collector, to the highest bid.**
 *More gross profit. The car leaves the basin.*
 **The collector:** Thank you. It's going into a good hall. *(He means it.)*
 
-▸ **Neither. It stays in the showroom.**
+▸ `kaeufer=behalten` **Neither. It stays in the showroom.**
 *A museum piece. The revenue forgone goes into the chronicle, with a date.*
 **Greta:** Then now it's nobody's properly. *(Pause.)* Maybe that's an answer too.

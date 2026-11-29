@@ -528,11 +528,15 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "nordkranz_brief",
+     "wahl": "hoeflich_ablehnen",
      "text_de": "**Höflich ablehnen.** *Der Spieler schreibt zwei Sätze. Das Spiel zeigt sie, bevor sie abgehen:* „Danke für das Angebot und das Beileid. Der Hof bleibt vorerst, wie er ist.\" *(Vera Halm merkt sich den Ton.)*",
      "text_en": "**Decline politely.** *The player writes two sentences. The game shows them before they go:* \"Thank you for the offer and the condolences. The yard stays as it is for now.\" *(Vera Halm remembers the tone.)*"
     },
     {
      "art": "antwort",
+     "entscheidung": "nordkranz_brief",
+     "wahl": "nicht_antworten",
      "text_de": "**Nicht antworten.** *Der Brief wandert in die Schreibtischschublade, zu den Kontoauszügen. Er bleibt dort sichtbar liegen.*",
      "text_en": "**Don't answer.** *The letter goes into the desk drawer with the bank statements. It stays there, in plain sight.*"
     }
@@ -690,7 +694,7 @@
    "id": "s2_notiz",
    "titel_de": "2.1 Die Notiz",
    "titel_en": "2.1 The Note",
-   "abschnitt": "akt_1",
+   "abschnitt": "akt_2",
    "eintraege": [
     {
      "art": "notiz",
@@ -760,7 +764,7 @@
    "id": "s2_kuechentisch",
    "titel_de": "2.2 Der Küchentisch",
    "titel_en": "2.2 The Kitchen Table",
-   "abschnitt": "akt_1",
+   "abschnitt": "akt_2",
    "eintraege": [
     {
      "art": "notiz",
@@ -859,7 +863,7 @@
    "id": "s2_erstes_gutachten",
    "titel_de": "2.3 Das erste Gutachten",
    "titel_en": "2.3 The First Survey",
-   "abschnitt": "akt_1",
+   "abschnitt": "akt_2",
    "eintraege": [
     {
      "art": "notiz",
@@ -965,7 +969,7 @@
    "id": "s2_schalter",
    "titel_de": "2.4 Der Donnerstag um sieben",
    "titel_en": "2.4 Thursdays at Seven",
-   "abschnitt": "akt_1",
+   "abschnitt": "akt_2",
    "eintraege": [
     {
      "art": "notiz",
@@ -1036,7 +1040,7 @@
    "id": "s2_wagen_vier",
    "titel_de": "2.5 Was mit Wagen 4 geschieht",
    "titel_en": "2.5 What Happens to Car 4",
-   "abschnitt": "akt_1",
+   "abschnitt": "akt_2",
    "eintraege": [
     {
      "art": "notiz",
@@ -1104,6 +1108,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "wagen_vier",
+     "wahl": "offenlegen",
      "text_de": "**Offenlegen.** *Der Spieler kreuzt das zweite Feld an und schreibt:* „Heckschaden rechts, fachgerecht instandgesetzt, Gutachten Marosch liegt bei.\"",
      "text_en": "**Disclose.** *The player ticks the second box and writes:* \"Rear damage right, repaired professionally, Marosch survey attached.\"",
      "zweig": [
@@ -1121,6 +1127,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "wagen_vier",
+     "wahl": "grosshandel",
      "text_de": "**An den Großhandel.** *Ein Abholwagen kommt am Morgen. Der Fahrer unterschreibt, ohne hinzusehen.*",
      "text_en": "**Sell to wholesale.** *A collection truck comes in the morning. The driver signs without looking.*",
      "zweig": [
@@ -1136,6 +1144,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "wagen_vier",
+     "wahl": "verschweigen",
      "text_de": "**Verschweigen.** *Der Spieler kreuzt „keine\" an. Das Gutachten wandert in die Schublade, zu Vera Halms Brief.*",
      "text_en": "**Conceal.** *The player ticks \"none\". The survey goes into the drawer, next to Vera Halm's letter.*",
      "zweig": [
@@ -1158,7 +1168,7 @@
    "id": "s2_altlast",
    "titel_de": "2.6 Die Altlast",
    "titel_en": "2.6 The Old Case",
-   "abschnitt": "akt_1",
+   "abschnitt": "akt_2",
    "eintraege": [
     {
      "art": "notiz",
@@ -1754,6 +1764,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "teichmann",
+     "wahl": "bezahlen",
      "text_de": "**Bezahlen.** *(Kosten 2.500 €.)* „Hier ist das Geld. Mehr als auf der Karte steht.\"",
      "text_en": "**Pay.** *(Cost €2,500.)* \"Here's the money. More than the card says.\"",
      "zweig": [
@@ -1776,6 +1788,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "teichmann",
+     "wahl": "anerkennen",
      "text_de": "**Anerkennen.** *(Kosten 299 €: eine Inspektion für Teichmanns Transporter, auf dem Hof, mit Rechnung.)* „Es war so. Mein Großvater hat Ihnen einen Schaden verschwiegen, und Bruno und Greta haben davon gewusst. Ich schreib's Ihnen auf, mit Datum, und unterschreib's.\"",
      "text_en": "**Acknowledge.** *(Cost €299: a service for Teichmann's van, at the yard, with an invoice.)* \"That's how it was. My grandfather kept damage from you, and Bruno and Greta knew about it. I'll write it down for you, with the date, and sign it.\"",
      "zweig": [
@@ -1819,6 +1833,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "teichmann",
+     "wahl": "wegschicken",
      "text_de": "**Wegschicken.** „Das ist achtzehn Jahre her. Ich war da nicht dabei.\"",
      "text_en": "**Send him away.** \"That was eighteen years ago. I wasn't there.\"",
      "zweig": [
@@ -2275,6 +2291,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "kuell_doppelrolle",
+     "wahl": "pruefend_nutzen",
      "text_de": "**Prüfend nutzen.** *Küll weiter beauftragen, ihm aber nur noch sagen, was auch Nordkranz wissen darf.*",
      "text_en": "**Use him, carefully.** *Keep hiring Küll, but only tell him what Nordkranz may know too.*",
      "zweig": [
@@ -2292,6 +2310,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "kuell_doppelrolle",
+     "wahl": "offen_ansprechen",
      "text_de": "**Offen ansprechen.** „Sie arbeiten auch für Nordkranz.\"",
      "text_en": "**Raise it openly.** \"You work for Nordkranz too.\"",
      "zweig": [
@@ -2312,6 +2332,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "kuell_doppelrolle",
+     "wahl": "fallen_lassen",
      "text_de": "**Fallen lassen.** *Kein Anruf mehr bei Küll.*",
      "text_en": "**Drop him.** *No more calls to Küll.*",
      "zweig": [
@@ -2883,6 +2905,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "wegwahl",
+     "wahl": "franchise",
      "text_de": "**Franchise.** *Der Spieler unterschreibt Seite zwölf.*",
      "text_en": "**Franchise.** *The player signs page twelve.*",
      "zweig": [
@@ -2920,6 +2944,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "wegwahl",
+     "wahl": "unabhaengig",
      "text_de": "**Unabhängig.** *Der Spieler füllt das Innungsformular aus und legt Veras Mappe zurück in den blauen Umschlag.*",
      "text_en": "**Independent.** *The player fills in the guild form and puts Vera's folder back in the blue envelope.*",
      "zweig": [
@@ -3144,6 +3170,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "derya_portrait",
+     "wahl": "buecher_offen",
      "text_de": "**Bücher offen.** *Der Spieler zeigt die zwei Zahlen, Rohertrag und Betriebsergebnis, zwölf Wochen, auch die schlechten.*",
      "text_en": "**Open books.** *The player shows the two numbers, gross profit and operating result, twelve weeks, the bad ones too.*",
      "zweig": [
@@ -3166,6 +3194,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "derya_portrait",
+     "wahl": "nur_erfolge",
      "text_de": "**Nur die Erfolge.** *Der Spieler zeigt die besten drei Verkäufe und die Zertifikate.*",
      "text_en": "**Only the successes.** *The player shows the three best sales and the certificates.*",
      "zweig": [
@@ -3186,6 +3216,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "derya_portrait",
+     "wahl": "ablehnen",
      "text_de": "**Ablehnen.** „Ich möchte mich nicht äußern.\"",
      "text_en": "**Decline.** \"I'd rather not comment.\"",
      "zweig": [
@@ -3782,6 +3814,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "zeitpunkt",
+     "wahl": "winter",
      "text_de": "**Im Winter kaufen und bis Mai stehen lassen.**",
      "text_en": "**Buy in winter and keep it until May.**",
      "zweig": [
@@ -3804,6 +3838,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "zeitpunkt",
+     "wahl": "fruehjahr",
      "text_de": "**Im Frühjahr kaufen, wenn die Auswahl groß ist.**",
      "text_en": "**Buy in spring, when there's plenty of choice.**",
      "zweig": [
@@ -3836,6 +3872,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "modellwahl",
+     "wahl": "grevin",
      "text_de": "**Den Grevin nehmen und es dem Paar erklären.**",
      "text_en": "**Take the Grevin and explain it to the couple.**",
      "zweig": [
@@ -3851,6 +3889,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "modellwahl",
+     "wahl": "serafel",
      "text_de": "**Den Serafel nehmen, die Falle offenlegen, Preis anpassen.**",
      "text_en": "**Take the Serafel, disclose the trap, adjust the price.**",
      "zweig": [
@@ -3871,6 +3911,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "modellwahl",
+     "wahl": "serafel_still",
      "text_de": "**Den Serafel nehmen und nichts sagen.**",
      "text_en": "**Take the Serafel and say nothing.**",
      "zweig": [
@@ -3937,6 +3979,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "nachlass",
+     "wahl": "annehmen",
      "text_de": "**Annehmen.**",
      "text_en": "**Accept.**",
      "zweig": [
@@ -3952,6 +3996,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "nachlass",
+     "wahl": "winterraeder",
      "text_de": "**Kein Nachlass, dafür Winterräder von Jandt dazu.** *(180 € Aufwand.)*",
      "text_en": "**No discount, but winter wheels from Jandt thrown in.** *(€180 outlay.)*",
      "zweig": [
@@ -3969,6 +4015,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "nachlass",
+     "wahl": "hart_bleiben",
      "text_de": "**Hart bleiben.**",
      "text_en": "**Stand firm.**",
      "zweig": [
@@ -4036,6 +4084,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "altwagen",
+     "wahl": "ehrlich",
      "text_de": "**Ehrlich sagen, dass er nur noch Schrottwert hat.**",
      "text_en": "**Say honestly that it's only worth scrap.**",
      "zweig": [
@@ -4058,6 +4108,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "altwagen",
+     "wahl": "schoenrechnen",
      "text_de": "**Ihn mit 300 Euro anrechnen und im Preis verstecken.**",
      "text_en": "**Credit it at 300 euros and hide it in the price.**",
      "zweig": [
@@ -4126,6 +4178,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "zahlungsziel",
+     "wahl": "gewaehren",
      "text_de": "**Gewähren.**",
      "text_en": "**Grant it.**",
      "zweig": [
@@ -4151,6 +4205,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "zahlungsziel",
+     "wahl": "ueber_bank",
      "text_de": "**Über die Regionalbank finanzieren lassen.**",
      "text_en": "**Have it financed through the regional bank.**",
      "zweig": [
@@ -4227,6 +4283,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "finanzierung",
+     "wahl": "rahmen",
      "text_de": "**Sibel um eine Rahmenerhöhung bitten.**",
      "text_en": "**Ask Sibel for a higher credit line.**",
      "zweig": [
@@ -4242,6 +4300,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "finanzierung",
+     "wahl": "absagen",
      "text_de": "**Nur zwei liefern und es offen sagen.**",
      "text_en": "**Deliver only two and say so openly.**",
      "zweig": [
@@ -4270,6 +4330,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "rahmenvertrag",
+     "wahl": "annehmen",
      "text_de": "**Annehmen: feste Auslastung, gebundenes Kapital.**",
      "text_en": "**Accept: steady work, tied-up capital.**",
      "zweig": [
@@ -4290,6 +4352,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "rahmenvertrag",
+     "wahl": "ablehnen",
      "text_de": "**Ablehnen: Freiheit mit leeren Wochen.**",
      "text_en": "**Decline: freedom with empty weeks.**",
      "zweig": [
@@ -4353,6 +4417,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "reparatur",
+     "wahl": "richtig",
      "text_de": "**Richtig machen: Teile zahlt die Mutter, Arbeit der Hof.**",
      "text_en": "**Do it properly: his mother pays for the parts, the yard does the labour.**",
      "zweig": [
@@ -4384,6 +4450,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "reparatur",
+     "wahl": "flicken",
      "text_de": "**Flicken und offen sagen, dass es zwei Jahre hält.**",
      "text_en": "**Patch it and say openly that it'll hold for two years.**",
      "zweig": [
@@ -4404,6 +4472,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "reparatur",
+     "wahl": "ablehnen",
      "text_de": "**Ablehnen: lohnt sich nicht.**",
      "text_en": "**Decline: not worth it.**",
      "zweig": [
@@ -4468,6 +4538,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "zukunft",
+     "wahl": "erhalten_verkaufen",
      "text_de": "**Erhalten und an einen Liebhaber im Becken verkaufen.**",
      "text_en": "**Preserve it and sell it to an enthusiast in the basin.**",
      "zweig": [
@@ -4485,6 +4557,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "zukunft",
+     "wahl": "museum",
      "text_de": "**Behalten und im Schauraum ausstellen.**",
      "text_en": "**Keep it and display it in the showroom.**",
      "zweig": [
@@ -4505,6 +4579,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "zukunft",
+     "wahl": "teile",
      "text_de": "**In Teilen verkaufen – das bringt am meisten.**",
      "text_en": "**Sell it in parts – that brings the most.**",
      "zweig": [
@@ -4568,6 +4644,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "besitz",
+     "wahl": "bruno_behaelt",
      "text_de": "**Bruno behält ihn, du zahlst die Teile.**",
      "text_en": "**Bruno keeps it, you pay for the parts.**",
      "zweig": [
@@ -4590,6 +4668,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "besitz",
+     "wahl": "hofwagen",
      "text_de": "**Du kaufst ihn als Hofwagen.**",
      "text_en": "**You buy it as the yard van.**",
      "zweig": [
@@ -4665,6 +4745,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "preis",
+     "wahl": "fair",
      "text_de": "**Den Marktwert minus Aufbereitung und Standkosten bieten und vorrechnen.**",
      "text_en": "**Offer market value minus reconditioning and storage costs, and show the sums.**",
      "zweig": [
@@ -4696,6 +4778,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "preis",
+     "wahl": "niedrig",
      "text_de": "**Niedrig bieten. Sie nimmt jedes Angebot.**",
      "text_en": "**Offer low. She'll take any offer.**",
      "zweig": [
@@ -4717,6 +4801,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "preis",
+     "wahl": "vermitteln",
      "text_de": "**Nicht selbst kaufen, sondern gegen kleine Gebühr vermitteln.**",
      "text_en": "**Don't buy it yourself; broker it for a small fee.**",
      "zweig": [
@@ -4807,6 +4893,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "verbleib",
+     "wahl": "verkaufen",
      "text_de": "**Verkaufen.**",
      "text_en": "**Sell.**",
      "zweig": [
@@ -4827,6 +4915,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "verbleib",
+     "wahl": "privatwagen",
      "text_de": "**Als eigenen Privatwagen behalten.**",
      "text_en": "**Keep it as your own private car.**",
      "zweig": [
@@ -4839,6 +4929,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "verbleib",
+     "wahl": "greta",
      "text_de": "**Greta schenken.**",
      "text_en": "**Give it to Greta.**",
      "zweig": [
@@ -4903,6 +4995,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "uebernahme",
+     "wahl": "uebernehmen",
      "text_de": "**Übernehmen als Zweigbetrieb Grauthal.**",
      "text_en": "**Take it over as the Grauthal branch.**",
      "zweig": [
@@ -4923,6 +5017,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "uebernahme",
+     "wahl": "absagen",
      "text_de": "**Absagen und Udo zu Nordkranz raten.**",
      "text_en": "**Decline and advise Udo to go to Nordkranz.**",
      "zweig": [
@@ -4943,6 +5039,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "uebernahme",
+     "wahl": "druecken",
      "text_de": "**Den Preis drücken, weil er keine Wahl hat.**",
      "text_en": "**Push the price down, because he has no choice.**",
      "zweig": [
@@ -5006,6 +5104,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "vorgehen",
+     "wahl": "anzeige",
      "text_de": "**Anzeige gegen den Verkäufer, Wagen zurückgeben.**",
      "text_en": "**Report the seller to the police, return the car.**",
      "zweig": [
@@ -5031,6 +5131,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "vorgehen",
+     "wahl": "zurueck_still",
      "text_de": "**Still zurückgeben, keine Anzeige.**",
      "text_en": "**Return it quietly, no report.**",
      "zweig": [
@@ -5051,6 +5153,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "vorgehen",
+     "wahl": "weiterverkaufen",
      "text_de": "**Mit dem falschen Stand weiterverkaufen.**",
      "text_en": "**Sell it on with the false reading.**",
      "zweig": [
@@ -5116,6 +5220,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "melden",
+     "wahl": "melden",
      "text_de": "**Melden.**",
      "text_en": "**Report.**",
      "zweig": [
@@ -5133,6 +5239,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "melden",
+     "wahl": "ignorieren",
      "text_de": "**Ignorieren.**",
      "text_en": "**Ignore.**",
      "zweig": [
@@ -5209,6 +5317,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "halter",
+     "wahl": "tausch",
      "text_de": "**Ihm einen sicheren Wagen zum Einkaufspreis anbieten und den Kombi verwerten.**",
      "text_en": "**Offer him a safe car at cost price and scrap the estate car.**",
      "zweig": [
@@ -5250,6 +5360,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "halter",
+     "wahl": "informieren",
      "text_de": "**Ihn informieren und das Gutachten schenken.**",
      "text_en": "**Tell him and give him the survey.**",
      "zweig": [
@@ -5273,6 +5385,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "halter",
+     "wahl": "ruhen",
      "text_de": "**Es ruhen lassen.**",
      "text_en": "**Let it rest.**",
      "zweig": [
@@ -5326,6 +5440,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "loesung",
+     "wahl": "leise",
      "text_de": "**Die 200 Euro nehmen und den Wagen mit Offenlegung verkaufen.**",
      "text_en": "**Take the 200 euros and sell the car with disclosure.**",
      "zweig": [
@@ -5346,6 +5462,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "loesung",
+     "wahl": "melden",
      "text_de": "**Der Auktionshalle melden, Rückabwicklung.**",
      "text_en": "**Report it to the auction hall, unwind the sale.**",
      "zweig": [
@@ -5403,6 +5521,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "leihwagen",
+     "wahl": "bestand",
      "text_de": "**Ein Fahrzeug aus dem Bestand leihen.**",
      "text_en": "**Lend a car from stock.**",
      "zweig": [
@@ -5425,6 +5545,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "leihwagen",
+     "wahl": "tarek",
      "text_de": "**Tarek fragen, ob die Spedition einen Wagen hat.**",
      "text_en": "**Ask Tarek whether the haulage firm has a vehicle.**",
      "zweig": [
@@ -5447,6 +5569,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "leihwagen",
+     "wahl": "nein",
      "text_de": "**Keinen Leihwagen.**",
      "text_en": "**No loan car.**",
      "zweig": [
@@ -5534,6 +5658,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "weg",
+     "wahl": "ankauf_fair",
      "text_de": "**Zum fairen Händlereinkaufspreis selbst kaufen.**",
      "text_en": "**Buy it yourself at a fair trade price.**",
      "zweig": [
@@ -5554,6 +5680,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "weg",
+     "wahl": "kommission",
      "text_de": "**In Kommission verkaufen; dauert länger, bringt ihm mehr.**",
      "text_en": "**Sell it on commission; takes longer, gets him more.**",
      "zweig": [
@@ -5574,6 +5702,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "weg",
+     "wahl": "ausnutzen",
      "text_de": "**Billig kaufen, er hat keine Wahl.**",
      "text_en": "**Buy it cheap, he has no choice.**",
      "zweig": [
@@ -5627,6 +5757,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "samstag",
+     "wahl": "oeffnen",
      "text_de": "**Den Hof öffnen.**",
      "text_en": "**Open the yard.**",
      "zweig": [
@@ -5649,6 +5781,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "samstag",
+     "wahl": "verkaufen",
      "text_de": "**Normal verkaufen.**",
      "text_en": "**Sell as normal.**",
      "zweig": [
@@ -5704,6 +5838,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "antwort",
+     "wahl": "nische",
      "text_de": "**Ausweichen: Fahrzeuge unter 3.000 Euro, Transporter mit Historie, Klassiker.**",
      "text_en": "**Sidestep: vehicles under 3,000 euros, vans with a history, classics.**",
      "zweig": [
@@ -5726,6 +5862,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "antwort",
+     "wahl": "zugestaendnisse",
      "text_de": "**Halten mit Zugeständnissen statt Nachlass: Winterräder, Übergabe, Gewährleistung.**",
      "text_en": "**Hold with extras instead of discounts: winter wheels, handover, warranty.**",
      "zweig": [
@@ -5748,6 +5886,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "antwort",
+     "wahl": "mitgehen",
      "text_de": "**Mitgehen und unter Marge verkaufen.**",
      "text_en": "**Match them and sell below margin.**",
      "zweig": [
@@ -5813,6 +5953,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "angebot",
+     "wahl": "annehmen",
      "text_de": "**Annehmen.**",
      "text_en": "**Accept.**",
      "zweig": [
@@ -5833,6 +5975,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "angebot",
+     "wahl": "nachverhandeln",
      "text_de": "**Annehmen, aber die drei besten Lose fordern.**",
      "text_en": "**Accept, but demand the three best lots.**",
      "zweig": [
@@ -5850,6 +5994,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "angebot",
+     "wahl": "ablehnen",
      "text_de": "**Ablehnen und allein bieten.**",
      "text_en": "**Decline and bid alone.**",
      "zweig": [
@@ -5903,6 +6049,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "antwort",
+     "wahl": "verantwortung",
      "text_de": "**Die Aufbereitung in eigener Verantwortung.**",
      "text_en": "**Reconditioning under his own responsibility.**",
      "zweig": [
@@ -5923,6 +6071,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "antwort",
+     "wahl": "geld",
      "text_de": "**Mehr Gehalt.**",
      "text_en": "**More pay.**",
      "zweig": [
@@ -5943,6 +6093,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "antwort",
+     "wahl": "ziehen_lassen",
      "text_de": "**Ihm raten zu gehen.**",
      "text_en": "**Advise him to go.**",
      "zweig": [
@@ -5996,6 +6148,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "kuell_info",
+     "wahl": "wahr_knapp",
      "text_de": "**Eine wahre, aber ungenaue Zahl.** „Irgendwo um die Grenze. Nicht drüber.\"",
      "text_en": "**A true but vague number.** \"Somewhere around my limit. Not over.\"",
      "zweig": [
@@ -6013,6 +6167,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "kuell_info",
+     "wahl": "falsch",
      "text_de": "**Eine falsche Zahl, um Nordkranz in die Irre zu führen.**",
      "text_en": "**A false number, to mislead Nordkranz.**",
      "zweig": [
@@ -6040,6 +6196,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "kuell_info",
+     "wahl": "nichts",
      "text_de": "**Nichts sagen und selbst bieten.**",
      "text_en": "**Say nothing and bid yourself.**",
      "zweig": [
@@ -6108,6 +6266,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "seegrund",
+     "wahl": "zuvorkommen",
      "text_de": "**Zweigbetrieb Seegrund eröffnen.**",
      "text_en": "**Open a Seegrund branch.**",
      "zweig": [
@@ -6128,6 +6288,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "seegrund",
+     "wahl": "abwarten",
      "text_de": "**Abwarten.**",
      "text_en": "**Wait.**",
      "zweig": [
@@ -6196,6 +6358,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "umgang",
+     "wahl": "hof_zahlt",
      "text_de": "**Der Hof zahlt, Jonas führt ab jetzt das Fahrtenbuch.**",
      "text_en": "**The yard pays, Jonas keeps the logbook from now on.**",
      "zweig": [
@@ -6216,6 +6380,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "umgang",
+     "wahl": "jonas_zahlt",
      "text_de": "**Jonas zahlt selbst.**",
      "text_en": "**Jonas pays himself.**",
      "zweig": [
@@ -6236,6 +6402,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "umgang",
+     "wahl": "einspruch",
      "text_de": "**Einspruch mit einer Ausrede.**",
      "text_en": "**Appeal with an excuse.**",
      "zweig": [
@@ -6299,6 +6467,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "tausch",
+     "wahl": "fair",
      "text_de": "**Zum Marktwert je Region tauschen.**",
      "text_en": "**Swap at market value per region.**",
      "zweig": [
@@ -6314,6 +6484,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "tausch",
+     "wahl": "ausnutzen",
      "text_de": "**Seinen Druck ausnutzen.**",
      "text_en": "**Exploit his pressure.**",
      "zweig": [
@@ -6374,6 +6546,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "haltung",
+     "wahl": "offen",
      "text_de": "**Alles offenlegen, Fehler zugeben.**",
      "text_en": "**Disclose everything, admit mistakes.**",
      "zweig": [
@@ -6396,6 +6570,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "haltung",
+     "wahl": "lena",
      "text_de": "**Lena führt das Gespräch.**",
      "text_en": "**Lena does the talking.**",
      "zweig": [
@@ -6462,6 +6638,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "satz",
+     "wahl": "mit_beleg",
      "text_de": "**Den Satz mit dem Beleg.** *Der Spieler legt eine Fahrzeugmappe auf den Tisch: alle Halter, alle Rechnungen, eine Lücke, geschlossen.*",
      "text_en": "**The sentence with the proof.** *The player puts a vehicle folder on the table: every keeper, every invoice, one gap, closed.*",
      "zweig": [
@@ -6479,6 +6657,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "satz",
+     "wahl": "werbung",
      "text_de": "**Einen Werbesatz ohne Beleg.** „Bei uns ist jedes Auto geprüft.\"",
      "text_en": "**An advertising line without proof.** \"Every car here is inspected.\"",
      "zweig": [
@@ -6538,6 +6718,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "antwort",
+     "wahl": "fakten",
      "text_de": "**Sachlich mit Fakten, und dem Kunden eine Lösung anbieten.**",
      "text_en": "**Factually, with facts, and offer the customer a solution.**",
      "zweig": [
@@ -6563,6 +6745,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "antwort",
+     "wahl": "schweigen",
      "text_de": "**Nicht antworten.**",
      "text_en": "**Don't reply.**",
      "zweig": [
@@ -6583,6 +6767,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "antwort",
+     "wahl": "angreifen",
      "text_de": "**Den Kunden öffentlich angreifen.**",
      "text_en": "**Attack the customer publicly.**",
      "zweig": [
@@ -6646,6 +6832,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "vorfuehrung",
+     "wahl": "mangel",
      "text_de": "**Einen echten Mangel und wie man ihn erkennt.**",
      "text_en": "**A real defect and how to spot it.**",
      "zweig": [
@@ -6673,6 +6861,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "vorfuehrung",
+     "wahl": "glanz",
      "text_de": "**Das schönste Auto, frisch poliert.**",
      "text_en": "**The nicest car, freshly polished.**",
      "zweig": [
@@ -6720,6 +6910,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "reaktion",
+     "wahl": "erklaeren",
      "text_de": "**Erklären, warum es zählt, und die Meldung zur Pflicht machen.** „Ein Kratzer kostet fünfzig Euro. Ein Kratzer, den ich nicht kenne, kostet einen Kunden.\"",
      "text_en": "**Explain why it matters and make reporting mandatory.** \"A scratch costs fifty euros. A scratch I don't know about costs a customer.\"",
      "zweig": [
@@ -6740,6 +6932,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "reaktion",
+     "wahl": "abmahnen",
      "text_de": "**Abmahnen.**",
      "text_en": "**Give him a formal warning.**",
      "zweig": [
@@ -6760,6 +6954,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "reaktion",
+     "wahl": "uebergehen",
      "text_de": "**Übergehen.**",
      "text_en": "**Let it pass.**",
      "zweig": [
@@ -6820,6 +7016,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "lehrer",
+     "wahl": "bruno",
      "text_de": "**Bruno, in Geräuschen.**",
      "text_en": "**Bruno, in noises.**",
      "zweig": [
@@ -6840,6 +7038,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "lehrer",
+     "wahl": "ilka",
      "text_de": "**Ilka, mit Messwerten.**",
      "text_en": "**Ilka, with readings.**",
      "zweig": [
@@ -6860,6 +7060,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "lehrer",
+     "wahl": "selbst",
      "text_de": "**Du selbst, abends.**",
      "text_en": "**You yourself, in the evenings.**",
      "zweig": [
@@ -6920,6 +7122,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "bleiben",
+     "wahl": "einstellen",
      "text_de": "**Ja, als Einkäufer auf Probe.**",
      "text_en": "**Yes, as a buyer on probation.**",
      "zweig": [
@@ -6940,6 +7144,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "bleiben",
+     "wahl": "abraten",
      "text_de": "**Ihm abraten und beim Suchen helfen.**",
      "text_en": "**Advise against it and help him look.**",
      "zweig": [
@@ -7051,6 +7257,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "zustand",
+     "wahl": "restaurieren",
      "text_de": "**Restaurieren.**",
      "text_en": "**Restore it.**",
      "zweig": [
@@ -7071,6 +7279,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "zustand",
+     "wahl": "so_verkaufen",
      "text_de": "**So verkaufen, mit vollständiger Historie.**",
      "text_en": "**Sell it as it is, with the complete history.**",
      "zweig": [
@@ -7126,6 +7336,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "verkleidung",
+     "wahl": "pahl",
      "text_de": "**Nachfertigen bei Pahl: drei Wochen, teuer, original.**",
      "text_en": "**Have it remade at Pahl's: three weeks, expensive, original.**",
      "zweig": [
@@ -7148,6 +7360,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "verkleidung",
+     "wahl": "teilehof",
      "text_de": "**Gebraucht vom Teilehof Grasnick: sofort, billig, andere Farbe.**",
      "text_en": "**Used from the Grasnick parts yard: immediate, cheap, different colour.**",
      "zweig": [
@@ -7223,6 +7437,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "kaeufer",
+     "wahl": "enkelin",
      "text_de": "**Die Enkelin, zum fairen Marktpreis.**",
      "text_en": "**The granddaughter, at a fair market price.**",
      "zweig": [
@@ -7254,6 +7470,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "kaeufer",
+     "wahl": "sammler",
      "text_de": "**Der Sammler, zum Höchstgebot.**",
      "text_en": "**The collector, to the highest bid.**",
      "zweig": [
@@ -7275,6 +7493,8 @@
     },
     {
      "art": "antwort",
+     "entscheidung": "kaeufer",
+     "wahl": "behalten",
      "text_de": "**Keiner. Er bleibt im Schauraum.**",
      "text_en": "**Neither. It stays in the showroom.**",
      "zweig": [

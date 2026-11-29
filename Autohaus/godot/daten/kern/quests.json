@@ -23,7 +23,19 @@
       "name_de": "Walters Limousine",
       "name_en": "Walter's saloon",
       "geheimnis_de": "Walters eigener Wagen; Streit zwischen Lena und Greta.",
-      "geheimnis_en": "Walter's own car; Lena and Greta disagree about it."
+      "geheimnis_en": "Walter's own car; Lena and Greta disagree about it.",
+      "fahrzeug": {
+        "segment": "mittelklasse",
+        "marke": "nirako",
+        "antrieb": "vollhybrid",
+        "km": 148000,
+        "scheckheft": true,
+        "vorbesitzer": 1,
+        "batteriezustand": "belegt_mittel",
+        "zustand": {
+          "lack": 3
+        }
+      }
     },
     {
       "id": "wagen_2",
@@ -32,7 +44,19 @@
       "name_de": "Der Rostfall",
       "name_en": "The rust case",
       "geheimnis_de": "Erste Serie ohne Hohlraumschutz; ehrlicher erster Verkauf mit Offenlegung.",
-      "geheimnis_en": "First series without cavity protection; an honest first sale with disclosure."
+      "geheimnis_en": "First series without cavity protection; an honest first sale with disclosure.",
+      "fahrzeug": {
+        "segment": "kleinwagen",
+        "marke": "vorlander",
+        "antrieb": "benzin",
+        "km": 231000,
+        "vorbesitzer": 3,
+        "zustand": {
+          "karosserie": 4,
+          "lack": 3,
+          "reifen": 3
+        }
+      }
     },
     {
       "id": "wagen_3",
@@ -41,7 +65,18 @@
       "name_de": "Das Coupe",
       "name_en": "The coupe",
       "geheimnis_de": "Walter hat es zwanzig Jahre nicht verkauft; Reihe nq_coupe_*.",
-      "geheimnis_en": "Walter did not sell it for twenty years; series nq_coupe_*."
+      "geheimnis_en": "Walter did not sell it for twenty years; series nq_coupe_*.",
+      "fahrzeug": {
+        "segment": "sportwagen_coupe",
+        "marke": "valtor",
+        "antrieb": "benzin",
+        "km": 96000,
+        "vorbesitzer": 2,
+        "zustand": {
+          "innenraum": 3,
+          "lack": 3
+        }
+      }
     },
     {
       "id": "wagen_4",
@@ -50,7 +85,21 @@
       "name_de": "Wagen 4",
       "name_en": "Car 4",
       "geheimnis_de": "Steuerkettenjahrgang und ein Unfallschaden, der in keinem Papier steht; fuehrt zum Vorgang Teichmann.",
-      "geheimnis_en": "Timing chain vintage and an accident repair in no paper; leads to the Teichmann case."
+      "geheimnis_en": "Timing chain vintage and an accident repair in no paper; leads to the Teichmann case.",
+      "fahrzeug": {
+        "segment": "kompaktklasse",
+        "marke": "vorlander",
+        "antrieb": "benzin",
+        "km": 162000,
+        "vorbesitzer": 2,
+        "historienluecken": 1,
+        "unfall": "leicht",
+        "unfall_reparaturkosten_eur": 2000.0,
+        "unfall_offengelegt": false,
+        "zustand": {
+          "motor": 3
+        }
+      }
     }
   ],
   "hauptquest": {
@@ -1387,7 +1436,322 @@
         ],
         "belohnungsdeckel_eur": 902
       }
-    ]
+    ],
+    "_drehbuch_ausloeser_hinweis": "Wann eine Szene aus docs/kapitel/K4a faellig wird (Trigger nach kanon.trigger_schema). Der Kern meldet faellige Szenen; die Darstellung zeigt sie und meldet sie mit szene_gespielt zurueck. Vorschlag (Claude), 2026-11-29.",
+    "drehbuch_ausloeser": {
+      "p_tor": {
+        "form": "ereignis",
+        "ereignis": "hof_uebernommen"
+      },
+      "s1_uebergabe": {
+        "form": "ereignis",
+        "ereignis": "hof_uebernommen"
+      },
+      "p_jonas": {
+        "form": "ereignis",
+        "ereignis": "hof_uebernommen"
+      },
+      "p_buero": {
+        "form": "ereignis",
+        "ereignis": "hof_uebernommen"
+      },
+      "s1_mappen": {
+        "form": "ereignis",
+        "ereignis": "sichtpruefung_durchgefuehrt",
+        "anzahl": 1
+      },
+      "s1_hebebuehne": {
+        "form": "ereignis",
+        "ereignis": "sichtpruefung_durchgefuehrt",
+        "anzahl": 2
+      },
+      "s1_teichmann": {
+        "form": "ereignis",
+        "ereignis": "tag_abgeschlossen",
+        "anzahl": 1
+      },
+      "s1_visitenkarte": {
+        "form": "ereignis",
+        "ereignis": "tag_abgeschlossen",
+        "anzahl": 2
+      },
+      "s1_kassenpruefung": {
+        "form": "ereignis",
+        "ereignis": "woche_abgeschlossen"
+      },
+      "s2_notiz": {
+        "form": "ereignis",
+        "ereignis": "papiere_geprueft",
+        "filter": {
+          "fahrzeug": "f4"
+        }
+      },
+      "s2_kuechentisch": {
+        "form": "ereignis",
+        "ereignis": "kapitel_begonnen",
+        "filter": {
+          "kapitel": 2
+        }
+      },
+      "s2_erstes_gutachten": {
+        "form": "ereignis",
+        "ereignis": "gutachten_beauftragt"
+      },
+      "s2_schalter": {
+        "form": "folge",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "kapitel_begonnen",
+            "filter": {
+              "kapitel": 2
+            }
+          },
+          {
+            "form": "ereignis",
+            "ereignis": "fahrzeug_verkauft"
+          }
+        ]
+      },
+      "s2_wagen_vier": {
+        "form": "und",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "historienluecke_gefunden",
+            "filter": {
+              "fahrzeug": "f4"
+            }
+          },
+          {
+            "form": "ereignis",
+            "ereignis": "gutachten_erhalten",
+            "filter": {
+              "fahrzeug": "f4"
+            }
+          }
+        ]
+      },
+      "s2_altlast": {
+        "form": "ereignis",
+        "ereignis": "altlast_entdeckt",
+        "filter": {
+          "altlast": "vorgang_teichmann"
+        }
+      },
+      "s3_reklamation": {
+        "form": "folge",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "kapitel_begonnen",
+            "filter": {
+              "kapitel": 3
+            }
+          },
+          {
+            "form": "ereignis",
+            "ereignis": "reklamation_eingegangen"
+          }
+        ]
+      },
+      "s3_preiskampf": {
+        "form": "ereignis",
+        "ereignis": "rivale_aufgetreten",
+        "filter": {
+          "anlass": "preiskampf"
+        }
+      },
+      "s3_schluessel": {
+        "form": "ereignis",
+        "ereignis": "szene_gespielt",
+        "filter": {
+          "szene": "s3_preiskampf"
+        }
+      },
+      "s3_erster_brief": {
+        "form": "ereignis",
+        "ereignis": "szene_gespielt",
+        "filter": {
+          "szene": "s3_schluessel"
+        }
+      },
+      "s3_gestaendnis": {
+        "form": "ereignis",
+        "ereignis": "szene_gespielt",
+        "filter": {
+          "szene": "s3_erster_brief"
+        }
+      },
+      "s3_teichmann_loesung": {
+        "form": "ereignis",
+        "ereignis": "szene_gespielt",
+        "filter": {
+          "szene": "s3_gestaendnis"
+        }
+      },
+      "s4_halle": {
+        "form": "folge",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "kapitel_begonnen",
+            "filter": {
+              "kapitel": 4
+            }
+          },
+          {
+            "form": "ereignis",
+            "ereignis": "auktion_betreten"
+          }
+        ]
+      },
+      "s4_gleiches_los": {
+        "form": "ereignis",
+        "ereignis": "rivale_aufgetreten",
+        "filter": {
+          "anlass": "auktion"
+        }
+      },
+      "s4_mitfahrt": {
+        "form": "ereignis",
+        "ereignis": "auktion_gewonnen"
+      },
+      "s4_kurve": {
+        "form": "folge",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "kapitel_begonnen",
+            "filter": {
+              "kapitel": 4
+            }
+          },
+          {
+            "form": "ereignis",
+            "ereignis": "liquiditaetswarnung"
+          }
+        ]
+      },
+      "s4_kuell": {
+        "form": "folge",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "kapitel_begonnen",
+            "filter": {
+              "kapitel": 4
+            }
+          },
+          {
+            "form": "ereignis",
+            "ereignis": "auktion_betreten",
+            "anzahl": 2
+          }
+        ]
+      },
+      "s4_altes_angebot": {
+        "form": "ereignis",
+        "ereignis": "quest_entscheidung_getroffen",
+        "filter": {
+          "entscheidung": "kuell_doppelrolle"
+        }
+      },
+      "s5_angebot": {
+        "form": "ereignis",
+        "ereignis": "kapitel_begonnen",
+        "filter": {
+          "kapitel": 5
+        }
+      },
+      "s5_zahlen": {
+        "form": "ereignis",
+        "ereignis": "szene_gespielt",
+        "filter": {
+          "szene": "s5_angebot"
+        }
+      },
+      "s5_bank": {
+        "form": "ereignis",
+        "ereignis": "szene_gespielt",
+        "filter": {
+          "szene": "s5_zahlen"
+        }
+      },
+      "s5_zweiter_brief": {
+        "form": "ereignis",
+        "ereignis": "szene_gespielt",
+        "filter": {
+          "szene": "s5_bank"
+        }
+      },
+      "s5_wegwahl": {
+        "form": "ereignis",
+        "ereignis": "szene_gespielt",
+        "filter": {
+          "szene": "s5_zweiter_brief"
+        }
+      },
+      "s6_zentrale": {
+        "form": "ereignis",
+        "ereignis": "kapitel_begonnen",
+        "filter": {
+          "kapitel": 6
+        }
+      },
+      "s6_portrait": {
+        "form": "ereignis",
+        "ereignis": "szene_gespielt",
+        "filter": {
+          "szene": "s6_zentrale"
+        }
+      },
+      "s6_rahmen": {
+        "form": "ereignis",
+        "ereignis": "szene_gespielt",
+        "filter": {
+          "szene": "s6_portrait"
+        }
+      },
+      "s6_chronik": {
+        "form": "folge",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "szene_gespielt",
+            "filter": {
+              "szene": "s6_rahmen"
+            }
+          },
+          {
+            "form": "ereignis",
+            "ereignis": "quartal_abgeschlossen"
+          }
+        ]
+      },
+      "ende_franchise": {
+        "form": "ereignis",
+        "ereignis": "epilog_erreicht",
+        "filter": {
+          "weg": "franchise"
+        }
+      },
+      "ende_unabhaengig": {
+        "form": "ereignis",
+        "ereignis": "epilog_erreicht",
+        "filter": {
+          "weg": "unabhaengig"
+        }
+      },
+      "epilog_bausteine": {
+        "form": "ereignis",
+        "ereignis": "epilog_erreicht"
+      },
+      "nach_der_kampagne": {
+        "form": "ereignis",
+        "ereignis": "epilog_erreicht"
+      }
+    }
   },
   "nebenquests": [
     {
@@ -6855,5 +7219,7 @@
         "privatleben_siehe": "daten/privatleben.json beziehungen (K5: Stufen, Szenen, Abkuehlen)"
       }
     ]
-  }
+  },
+  "_geerbte_fahrzeuge_hinweis": "Feld 'fahrzeug': Werte fuer den Regelkern (Felder wie preissim.Fahrzeug). Alter = Referenzjahr 2026 minus Baujahr; Buchwert beim Erbe = Marktwert x 0,75 (Vorschlag Claude, 2026-11-29). Wagen 4 traegt den nicht offengelegten Unfallschaden, der zum Vorgang Teichmann fuehrt.",
+  "referenzjahr": 2026
 }

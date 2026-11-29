@@ -6,6 +6,8 @@ extends CanvasLayer
 ##   L: Sprache wechseln · Esc: schliessen
 
 signal geschlossen
+signal entschieden(auftrag: String, entscheidung: String, wahl: String)
+signal szene_beendet(szene_id: String)
 
 const HG := Color(0.055, 0.075, 0.105, 1.0)
 const TEXT := Color(0.90, 0.93, 0.97)
@@ -18,6 +20,10 @@ var folge: Array = []         ## Szenen-IDs, die nacheinander gelesen werden
 var folge_index := 0
 var verlauf: Array = []       ## bisher gezeigte Zeilen der aktuellen Szene (BBCode)
 var wahl_offen := false
+## Im Spielmodus gilt eine Szene erst als gesehen, wenn sie zu Ende gelesen ist; N (ueberspringen)
+## ist dann aus, und Esc schliesst nur - die Szene kommt nach der naechsten Handlung wieder.
+var spielmodus := false
+var sprache_wunsch := "de"
 
 var rahmen: PanelContainer
 var titel: Label
@@ -75,8 +81,10 @@ func _ready() -> void:
 
 
 ## Oeffnet das Fenster mit einer Folge von Szenen (z. B. dem Prolog).
-func oeffne(drehbuch: Dictionary, szenen_ids: Array, sprache: String = "de", entscheidungen: Dictionary = {}) -> void:
+func oeffne(drehbuch: Dictionary, szenen_ids: Array, sprache: String = "de", entscheidungen: Dictionary = {},
+		werte: Dictionary = {}) -> void:
 	leser = DrehbuchLeser.new(drehbuch, sprache, entscheidungen)
+	leser.werte = werte
 	folge = szenen_ids
 	folge_index = 0
 	visible = true
@@ -104,6 +112,7 @@ func weiter() -> void:
 		return
 	var s := leser.naechstes()
 	if s.is_empty():
+		szene_beendet.emit(folge[folge_index])
 		folge_index += 1
 		_starte_szene()
 		return
@@ -124,7 +133,9 @@ func waehle(index: int) -> void:
 	wahl_offen = false
 	for k in antworten.get_children():
 		k.queue_free()
-	leser.waehle(index)
+	var e := leser.waehle(index)
+	if not e.is_empty():
+		entschieden.emit(e["auftrag"], e["entscheidung"], e["wahl"])
 	weiter()
 
 
@@ -170,8 +181,10 @@ func _zeichne() -> void:
 		fuss.text = "1-%d: choose  ·  L: Deutsch  ·  Esc: close" % antworten.get_child_count() if en \
 			else "1-%d: Antwort wählen  ·  L: English  ·  Esc: schließen" % antworten.get_child_count()
 	else:
-		fuss.text = "Space: next  ·  N: next scene  ·  L: Deutsch  ·  Esc: close" if en \
-			else "Leertaste: weiter  ·  N: nächste Szene  ·  L: English  ·  Esc: schließen"
+		var n_en := "" if spielmodus else "  ·  N: next scene"
+		var n_de := "" if spielmodus else "  ·  N: nächste Szene"
+		fuss.text = ("Space: next%s  ·  L: Deutsch  ·  Esc: close" % n_en) if en \
+			else ("Leertaste: weiter%s  ·  L: English  ·  Esc: schließen" % n_de)
 
 
 func _input(ereignis: InputEvent) -> void:
@@ -184,6 +197,8 @@ func _input(ereignis: InputEvent) -> void:
 			KEY_SPACE, KEY_ENTER, KEY_KP_ENTER:
 				weiter()
 			KEY_N:
+				if spielmodus:
+					return
 				wahl_offen = false
 				for k in antworten.get_children():
 					k.queue_free()
@@ -191,6 +206,7 @@ func _input(ereignis: InputEvent) -> void:
 				_starte_szene()
 			KEY_L:
 				leser.sprache = "en" if leser.sprache == "de" else "de"
+				sprache_wunsch = leser.sprache
 				titel.text = "%s   (%d/%d)" % [leser.titel(), folge_index + 1, folge.size()]
 				_zeichne()
 			KEY_1, KEY_2, KEY_3, KEY_4:

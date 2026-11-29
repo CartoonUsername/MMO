@@ -290,6 +290,9 @@ def handel() -> dict:
     nachlass = [{"u": u, "standtage": t, "kundentyp": k, "wert": P.verhandlungsnachlass(u, t, k, modell)}
                 for u in (0.0, 0.1, 0.5, 0.93, 0.999) for t in (0, 30, 70, 120) for k in ("familie", "haendlerkollege")]
     spiel, aufzeichnung = S.spiele_bot("replay-1", 7 * 40, modell, kanon_roh)
+    quests = _lade("quests.json")
+    drehbuch = _lade("drehbuch.json")
+    story, story_befehle = S.spiele_bot("story-1", 7 * 45, modell, kanon_roh, quests, drehbuch)
     knapp = S.Spiel("knapp", modell, kanon_roh, {"startkasse_cent": 0})
     erstes = knapp.angebote[0]
     knapp.kasse_cent = erstes["forderung_cent"]
@@ -305,6 +308,12 @@ def handel() -> dict:
                    "kasse_cent": spiel.kasse_cent, "ereignisse": len(spiel.protokoll.ereignisse),
                    "pruefsumme": spiel.protokoll.pruefsumme(),
                    "verkauft": spiel.verkauft, "bestand": sorted(p["id"] for p in spiel.bestand)},
+        "geschichte": {"seed": "story-1", "markttage": 7 * 45, "befehle": story_befehle,
+                       "faellig": story.faellig_verlauf, "kasse_cent": story.kasse_cent,
+                       "ereignisse": len(story.protokoll.ereignisse), "pruefsumme": story.protokoll.pruefsumme(),
+                       "entscheidungen": story.entscheidungen, "gesehen": story.gesehen,
+                       "kapitel": {str(k): v for k, v in story.kapitel.items()},
+                       "faellig_am_ende": story.faellige_szenen()},
         "knapp": {"kasse_cent": knapp.kasse_cent, "pruefsumme": knapp.protokoll.pruefsumme(),
                   "warnungen": [e["parameter"] for e in knapp.protokoll.ereignisse
                                 if e["id"] == "liquiditaetswarnung"]},

@@ -59,6 +59,26 @@ class Drehbuch(unittest.TestCase):
             for e in a["entscheidungen"]:
                 self.assertTrue(e["id"] in szenen or f"`{e['id']}`" in texte, f"Entscheidung {e['id']} fehlt")
 
+    def test_jede_option_steht_genau_einmal_im_drehbuch(self):
+        soll = set()
+        for a in QUESTS["hauptquest"]["akte"]:
+            soll |= {(a["id"], e["id"], o["id"]) for e in a["entscheidungen"] for o in e["optionen"]}
+        for q in QUESTS["nebenquests"]:
+            soll |= {(q["id"], e["id"], o["id"]) for e in q.get("entscheidungen", []) for o in e["optionen"]}
+        ist = []
+        for teil in ("hauptgeschichte", "nebenquests"):
+            for s in self.daten[teil]:
+                auftrag = s["abschnitt"] if teil == "hauptgeschichte" else s["id"]
+                ist += [(auftrag, e["entscheidung"], e["wahl"]) for e in alle_eintraege(s["eintraege"])
+                        if e["art"] == "antwort" and "wahl" in e]
+        self.assertEqual(sorted(set(ist)), sorted(soll))
+        self.assertEqual(len(ist), len(set(ist)), "eine Option doppelt im Drehbuch")
+
+    def test_jede_szene_hat_einen_ausloeser(self):
+        ausloeser = QUESTS["hauptquest"]["drehbuch_ausloeser"]
+        ids = [s["id"] for s in self.daten["hauptgeschichte"]]
+        self.assertEqual(sorted(ausloeser), sorted(ids))
+
     def test_sprecher_sind_figuren_der_welt(self):
         for teil in ("hauptgeschichte", "nebenquests"):
             for s in self.daten[teil]:

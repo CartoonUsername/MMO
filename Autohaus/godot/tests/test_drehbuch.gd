@@ -94,3 +94,23 @@ func test_englisch_ist_englisch() -> void:
 	var ort := leser.naechstes()
 	pruefe_wahr(str(ort["ort"]).begins_with("Dornegg Yard"), "englischer Ort")
 	pruefe_gleich(DrehbuchLeser.als_bbcode("**fett** und *kursiv*"), "[b]fett[/b] und [i]kursiv[/i]")
+
+
+func test_platzhalter_werden_aus_dem_spiel_gefuellt() -> void:
+	var leser := DrehbuchLeser.new(drehbuch)
+	leser.werte = {"rohertrag_woche": "2.700 €"}
+	pruefe_gleich(leser.ersetze("Du hast {rohertrag_woche} Rohertrag, {unbekannt}."), "Du hast 2.700 € Rohertrag, –.")
+
+
+func test_entscheidungsantwort_meldet_ihre_option() -> void:
+	var leser := DrehbuchLeser.new(drehbuch)
+	leser.starte("s2_wagen_vier")
+	for i in 60:
+		var s := leser.naechstes()
+		if s.is_empty():
+			break
+		if s["art"] == "wahl":
+			var e := leser.waehle(0)
+			pruefe_gleich(e, {"auftrag": "akt_2", "entscheidung": "wagen_vier", "wahl": "offenlegen"})
+			return
+	pruefe_wahr(false, "keine Wahl in s2_wagen_vier gefunden")

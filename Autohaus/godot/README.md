@@ -6,7 +6,29 @@ Ergebnis sofort sieht. Das ist der Zweck dieser Stufe - nicht Schoenheit, sonder
 
 ## Oeffnen
 Projektordner `Autohaus/godot` in Godot 4.7 oeffnen (Projekt importieren). Beim ersten Start
-importiert Godot das Symbol, danach startet `szenen/hof.tscn`.
+importiert Godot das Symbol, danach startet **`szenen/spiel.tscn`: das spielbare Spiel mit Geschichte**.
+Der 3D-Hof (`szenen/hof.tscn`, Graubox mit festen Beispieldaten) ist ueber den Knopf
+„Hof in 3D (Graubox)" erreichbar.
+
+## Spielen (szenen/spiel.tscn)
+Handel aus dem Regelkern (`kern/spiel.gd`) und Geschichte aus dem Drehbuch (`daten/kern/drehbuch.json`):
+
+* Der Hof beginnt mit vier geerbten Fahrzeugen; der Prolog erscheint sofort.
+* Szenen erscheinen, sobald ihr Ausloeser im Spiel eintritt (Daten: `quests.json → hauptquest.drehbuch_ausloeser`).
+* Eine Antwort, die eine Entscheidung ist, geht in den Kern und wirkt: Kosten, Preis (Wagen 4), Altlast, Wegwahl.
+* Eine Szene gilt erst als gesehen, wenn sie zu Ende gelesen ist; Esc schliesst, die Szene kommt nach der naechsten Handlung wieder.
+* Kapitel beginnen und enden nach den Triggern in `quests.json`; links stehen die Aufgaben des Kapitels mit Haken.
+* Spielbar sind Prolog und Kapitel 1 bis 3. Ab Kapitel 4 fehlen im Kern noch Auktionen, Franchise-Audit und Zertifikat.
+
+| Eingabe | Wirkung |
+|---|---|
+| Knoepfe an Angeboten und Bestand | Sichtpruefung, Kaufen, Papiere, Gutachten, Reparieren, Inserieren |
+| Tag beenden / Enter | sieben Markttage weiter |
+| G | gesehene Szenen nachlesen |
+| im Textfenster: Leertaste, 1-4, L, Esc | weiter, Antwort, Sprache, schliessen |
+
+Pruefbild: `-- --seed bild-1 --spiel-bilder <ordner>` spielt die erste Woche selbst, speichert vier
+Bilder und druckt `SPIEL-FERTIG …`. Der Bildmodus `--screenshots` des Hofs funktioniert unveraendert.
 
 ## Bedienoberflaeche
 Die Oberflaeche zeigt genau den Unterschied, den die Vorbilder verschweigen (Vorgabe V8):

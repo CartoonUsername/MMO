@@ -26,11 +26,11 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Erste Entscheidung `zeitpunkt`, beim Suchauftrag:*
 
-▸ **Im Winter kaufen und bis Mai stehen lassen.**
+▸ `zeitpunkt=winter` **Im Winter kaufen und bis Mai stehen lassen.**
 *Der Einkauf ist billig. Das Cabrio steht rund zwanzig Spieltage unter einer Plane; die Standkosten laufen nach K1.*
 **Elfi** *(im Februar, am Fenster):* Steht da drüben mein Hochzeitsauto unter der Decke? Ich sag ja nichts.
 
-▸ **Im Frühjahr kaufen, wenn die Auswahl groß ist.**
+▸ `zeitpunkt=fruehjahr` **Im Frühjahr kaufen, wenn die Auswahl groß ist.**
 *Der Einkauf ist teurer, mitten in der Cabriosaison; Standkosten fallen kaum an.*
 
 *Zweite Entscheidung `modellwahl`, wenn zwei Angebote vorliegen:*
@@ -39,14 +39,14 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 **Bruno** *(beim Blick auf den Serafel):* Das Verdeck. Hör mal, wie das Gestänge knackt. Die Serie hat eine Mechanik, die im zweiten Sommer aufgibt. Im ersten, wenn sie Pech haben.
 
-▸ **Den Grevin nehmen und es dem Paar erklären.**
+▸ `modellwahl=grevin` **Den Grevin nehmen und es dem Paar erklären.**
 **Elfi:** Der Teurere? Und du sagst mir auch, warum? *(Pause.)* Das erzähl ich weiter. Dass der Hof abrät, wenn's sein muss.
 
-▸ **Den Serafel nehmen, die Falle offenlegen, Preis anpassen.**
+▸ `modellwahl=serafel` **Den Serafel nehmen, die Falle offenlegen, Preis anpassen.**
 *Im Vertrag steht ein Satz zur Verdeckmechanik. Geht das Verdeck im ersten Sommer kaputt, ist der Hof entlastet.*
 **Elfi:** Steht drin, ist drin. Hat dein Großvater auch gesagt. Manchmal.
 
-▸ **Den Serafel nehmen und nichts sagen.**
+▸ `modellwahl=serafel_still` **Den Serafel nehmen und nichts sagen.**
 *Kein Satz im Vertrag. Fällt das Verdeck aus, erfährt es das ganze Viertel wörtlich über Elfi, und sie empfiehlt den Hof nie mehr.*
 
 *Nach dem Verkauf, im Juni, kommt ein Foto in die Hofchronik: das Paar im Cabrio vor dem Saal in Lindhafen, Verdeck offen.*
@@ -64,13 +64,13 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 **Hanne:** Zweihundert runter und ich erzähl es im Stadtteil weiter. Das ist mein Angebot, und es ist ein gutes.
 
-▸ **Annehmen.**
+▸ `nachlass=annehmen` **Annehmen.**
 **Hanne:** Danke. Beim nächsten Mal bring ich eine Kollegin mit.
 
-▸ **Kein Nachlass, dafür Winterräder von Jandt dazu.** *(180 € Aufwand.)*
+▸ `nachlass=winterraeder` **Kein Nachlass, dafür Winterräder von Jandt dazu.** *(180 € Aufwand.)*
 **Hanne** *(rechnet auf ihrem Zettel nach, lange):* Winterräder kosten bei Jandt mehr als zweihundert. *(Sie nickt.)* Gut gerechnet. Von Ihnen, nicht von mir.
 
-▸ **Hart bleiben.**
+▸ `nachlass=hart_bleiben` **Hart bleiben.**
 **Hanne:** Dann eben so. *(Sie unterschreibt.)* Ich kauf trotzdem. Aber erzählen tu ich's erst nächsten Monat.
 *Die zweite Stufe der Kette verschiebt sich um einen Monat.*
 
@@ -87,11 +87,11 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Der zweite Altwagen: Längsträger durch, Getriebe laut. Schrottwert.*
 
-▸ **Ehrlich sagen, dass er nur noch Schrottwert hat.**
+▸ `altwagen=ehrlich` **Ehrlich sagen, dass er nur noch Schrottwert hat.**
 **Hanne** *(setzt sich auf die Kante des Schreibtischs):* Schrottwert. *(Pause.)* Dann sag ich Ihnen was. Uns geht's nicht gut. Zwei Kassen zahlen zu spät, und ich hab elf Leute. Deswegen verhandle ich so.
 *Hanne erzählt, wie es um den Dienst wirklich steht. Das ist die Tür zum Rahmenvertrag.*
 
-▸ **Ihn mit 300 Euro anrechnen und im Preis verstecken.**
+▸ `altwagen=schoenrechnen` **Ihn mit 300 Euro anrechnen und im Preis verstecken.**
 *Der Vertrag sieht freundlich aus. Eine Woche später rechnet Hanne nach.*
 **Hanne** *(am Telefon, höflich):* Ich hab's nachgerechnet. Danke für die Autos. *(Legt auf.)*
 *Der Rahmenvertrag wird nie angeboten.*
@@ -108,11 +108,11 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 **Hanne:** Eine Bitte noch. Dreißig Tage Zahlungsziel. Die Kassen zahlen spät, ich kann's nicht anders.
 
-▸ **Gewähren.**
+▸ `zahlungsziel=gewaehren` **Gewähren.**
 **Hanne:** Danke. Das vergess ich nicht.
 **Sibel** *(beim nächsten Termin, mit Blick auf die Kurve):* Sie haben dreißig Tage Kredit gegeben. An einen Pflegedienst. Ich sehe es hier, in Woche drei.
 
-▸ **Über die Regionalbank finanzieren lassen.**
+▸ `zahlungsziel=ueber_bank` **Über die Regionalbank finanzieren lassen.**
 **Hanne:** Mit Zinsen. *(Sie unterschreibt.)* Ist in Ordnung. Ist korrekt. *(Sie bedankt sich trotzdem, etwas kürzer als sonst.)*
 *Der Hof bekommt die Provision nach K1. Hanne ist etwas kühler.*
 
@@ -131,21 +131,21 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 **Lena** *(am Telefon):* Vier Transporter, sechzig Tage. Das ist ein Loch in der Kasse, so groß wie zwei Monatsraten. Ich sag's nur.
 
-▸ **Sibel um eine Rahmenerhöhung bitten.**
+▸ `finanzierung=rahmen` **Sibel um eine Rahmenerhöhung bitten.**
 **Sibel:** Ich kann den Rahmen erhöhen. Ich sage Ihnen nur vorher, dass Sie ihn dann auch verbrauchen werden. *(Sie sagt es einmal, nicht zweimal.)*
 
-▸ **Nur zwei liefern und es offen sagen.**
+▸ `finanzierung=absagen` **Nur zwei liefern und es offen sagen.**
 **Paula:** Zwei. *(Sie schreibt es aufs Klemmbrett.)* Dann ohne Prämie. Aber Sie haben's mir vorher gesagt. Das merk ich mir.
 
 *Zweite Entscheidung `rahmenvertrag`, nach der Lieferung:*
 
 **Paula:** Ich biete Ihnen die ganze Flotte an. Wartung, Ersatz, Tausch. Sechzig Tage wie immer.
 
-▸ **Annehmen: feste Auslastung, gebundenes Kapital.**
+▸ `rahmenvertrag=annehmen` **Annehmen: feste Auslastung, gebundenes Kapital.**
 **Paula:** Gut. Danke. *(Ein ehrliches Danke, kurz.)*
 *Paula wird Dauerkundin mit sechzig Tagen Zahlungsziel. Bricht ihr Bau ein, kommt die Absage ohne Vorwarnung von ihr, aber mit Vorwarnung von Sibel.*
 
-▸ **Ablehnen: Freiheit mit leeren Wochen.**
+▸ `rahmenvertrag=ablehnen` **Ablehnen: Freiheit mit leeren Wochen.**
 **Paula:** Auch gut. Dann kauf ich einzeln, wenn's passt. *(Sie fragt nie wieder nach einem Rahmenvertrag.)*
 
 ---
@@ -166,16 +166,16 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 **Bruno** *(klopft unten an den Schweller):* Durch. Richtig machen: neunhundert. Flicken: dreihundertfünfzig, hält zwei Jahre, dann ist er wieder da.
 
-▸ **Richtig machen: Teile zahlt die Mutter, Arbeit der Hof.**
+▸ `reparatur=richtig` **Richtig machen: Teile zahlt die Mutter, Arbeit der Hof.**
 **Jonas:** Echt jetzt? *(Er schweigt eine Weile, was er sonst nie tut.)* Dann mach ich die Arbeit aber ordentlich. Also wirklich ordentlich.
 *Jonas arbeitet ab jetzt sorgfältiger; seine Fehlerquote sinkt messbar (K10, Arbeitshistorie).*
 **Jonas' Mutter** *(eine Woche später, mit Kuchen im Tor):* Er hat mir erklärt, was ein Schweller ist. Zweimal. Ich hab's beim ersten Mal verstanden, aber ich hab ihn reden lassen.
 
-▸ **Flicken und offen sagen, dass es zwei Jahre hält.**
+▸ `reparatur=flicken` **Flicken und offen sagen, dass es zwei Jahre hält.**
 **Jonas:** Zwei Jahre ist gut. In zwei Jahren hab ich die Prüfung. *(Er sagt es, als wäre es sicher.)*
 *Eine Notlösung mit Offenlegung; in zwei Spieljahren kommt der Wagen zurück.*
 
-▸ **Ablehnen: lohnt sich nicht.**
+▸ `reparatur=ablehnen` **Ablehnen: lohnt sich nicht.**
 *Der Wagen wird verwertet. Jonas sagt nichts. Am nächsten Tag kommt er zu spät.*
 
 ### Die Scheune am Schartenhof (`nq_scheune_schartenhof`)
@@ -191,14 +191,14 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `zukunft`, wenn der Trutz auf dem Hof steht:*
 
-▸ **Erhalten und an einen Liebhaber im Becken verkaufen.**
+▸ `zukunft=erhalten_verkaufen` **Erhalten und an einen Liebhaber im Becken verkaufen.**
 **Norbert** *(kommt am Tag der Übergabe vorbei, geht einmal um den Wagen, sagt nichts, dann):* Gut. *(Er legt einen dicken Ordner auf den Schreibtisch.)* Das ist das Verzeichnis. Alles, was im Becken noch in Scheunen steht.
 
-▸ **Behalten und im Schauraum ausstellen.**
+▸ `zukunft=museum` **Behalten und im Schauraum ausstellen.**
 *Der Trutz steht im Schauraum, Kapital gebunden (K3, Sammlerfahrzeug). Samstags kommen Leute, die nichts kaufen und lange bleiben.*
 **Norbert:** Im Schauraum. *(Pause.)* Auch eine Art, ihn zu erhalten.
 
-▸ **In Teilen verkaufen – das bringt am meisten.**
+▸ `zukunft=teile` **In Teilen verkaufen – das bringt am meisten.**
 *Mehr Erlös. Norbert gibt nie wieder einen Hinweis. Er sagt nicht, warum.*
 
 ### Brunos erster Werkstattwagen (`nq_bruno_werkstattwagen`)
@@ -214,11 +214,11 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `besitz`, nach der bestandenen HU:*
 
-▸ **Bruno behält ihn, du zahlst die Teile.**
+▸ `besitz=bruno_behaelt` **Bruno behält ihn, du zahlst die Teile.**
 **Bruno** *(hustet, lange):* Dann schuld ich dir was. *(Pause.)* Drei Abende. Ich zeig dir, wie man hört. Dann sparst du dir die Hälfte der Prüfungen.
 *Bruno bietet den Lehrgang von sich aus an; seine dritte Stufe kommt früher.*
 
-▸ **Du kaufst ihn als Hofwagen.**
+▸ `besitz=hofwagen` **Du kaufst ihn als Hofwagen.**
 **Bruno:** Dann fährt er wenigstens. *(Er legt den Schlüssel auf den Tisch und zieht die Hand nicht gleich weg.)*
 *Ein Transporter für Überführungen. Bruno kommt jede Woche vorbei und sieht nach ihm.*
 
@@ -240,16 +240,16 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Greta sitzt daneben.*
 
-▸ **Den Marktwert minus Aufbereitung und Standkosten bieten und vorrechnen.**
+▸ `preis=fair` **Den Marktwert minus Aufbereitung und Standkosten bieten und vorrechnen.**
 *Der Spieler schreibt drei Zeilen auf einen Zettel: Marktwert, Aufbereitung, Standkosten. Darunter das Angebot.*
 **Die Witwe:** So genau hat mir das noch keiner aufgeschrieben.
 **Greta** *(am Sonntag nach dem Chor):* Ich hab's erzählt. Zwei aus dem Sopran haben auch noch was in der Garage.
 
-▸ **Niedrig bieten. Sie nimmt jedes Angebot.**
+▸ `preis=niedrig` **Niedrig bieten. Sie nimmt jedes Angebot.**
 **Die Witwe:** Ja. Wenn Sie meinen.
 *Greta steht auf und geht in die Küche. Sie kommt nicht wieder, solange der Spieler da ist. Ihre Küchentischszenen fallen für ein Quartal aus.*
 
-▸ **Nicht selbst kaufen, sondern gegen kleine Gebühr vermitteln.**
+▸ `preis=vermitteln` **Nicht selbst kaufen, sondern gegen kleine Gebühr vermitteln.**
 **Die Witwe:** Dann bekomme ich mehr?
 *Der Spieler nickt:* „Ja. Ich bekomme weniger."
 **Greta** *(leise, zur Witwe):* So hat er's früher auch gemacht. Manchmal.
@@ -267,14 +267,14 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `verbleib`:*
 
-▸ **Verkaufen.**
+▸ `verbleib=verkaufen` **Verkaufen.**
 *Kasse plus Rohertrag nach K1. Greta schaut eine Woche nicht aus dem Fenster. Elfi merkt es zuerst.*
 **Elfi:** Greta war heute nicht am Fenster. Ich sag ja nichts.
 
-▸ **Als eigenen Privatwagen behalten.**
+▸ `verbleib=privatwagen` **Als eigenen Privatwagen behalten.**
 *Kein Erlös. Der Yurano steht in der Hofansicht. Sonntags fährt Greta mit, zum See, und sagt unterwegs fast nichts.*
 
-▸ **Greta schenken.**
+▸ `verbleib=greta` **Greta schenken.**
 **Greta:** Ich hab keinen Führerschein mehr. *(Pause.)* Danke.
 **Lena:** Das ist Unsinn. *(Sie sagt es einmal und dann nie wieder.)*
 
@@ -289,15 +289,15 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `uebernahme`:*
 
-▸ **Übernehmen als Zweigbetrieb Grauthal.**
+▸ `uebernahme=uebernehmen` **Übernehmen als Zweigbetrieb Grauthal.**
 **Udo:** Dann hab ich's richtig gemacht. *(Er schiebt einen Karteikasten über den Tisch.)* Dreißig Jahre Kunden. Die Hälfte ist tot, die andere Hälfte kauft bei dir, wenn du sie anständig behandelst.
 *Ein zweiter Standort, nur kostendeckend unter eigener Verwaltung (Leitplanke: keine passive Geldquelle).*
 
-▸ **Absagen und Udo zu Nordkranz raten.**
+▸ `uebernahme=absagen` **Absagen und Udo zu Nordkranz raten.**
 **Udo:** Ehrlich. *(Er schneidet Kuchen.)* Dann bleiben wir Freunde, und ich geh zu Vera Halm.
 *Nordkranz hat ab dann zwei Standorte in der Stadt. Udo kommt weiter zum Stammtisch.*
 
-▸ **Den Preis drücken, weil er keine Wahl hat.**
+▸ `uebernahme=druecken` **Den Preis drücken, weil er keine Wahl hat.**
 **Udo** *(steht auf, bevor der Spieler fertig ist):* Danke für den Besuch.
 *Udo verkauft an Nordkranz und spricht nie wieder mit dem Spieler.*
 
@@ -316,15 +316,15 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `vorgehen`, wenn der Nachweis steht:*
 
-▸ **Anzeige gegen den Verkäufer, Wagen zurückgeben.**
+▸ `vorgehen=anzeige` **Anzeige gegen den Verkäufer, Wagen zurückgeben.**
 **Ilka:** Gut. *(Sie schreibt eine Nummer auf.)* Die nächsten zwei Gutachten zum halben Satz. Nicht als Belohnung. Weil Sie mir Arbeit erspart haben.
 **Mila** *(beim nächsten Termin):* Ich hab Ihre Anzeige gesehen. Ordentlich ausgefüllt. Das sehe ich selten.
 
-▸ **Still zurückgeben, keine Anzeige.**
+▸ `vorgehen=zurueck_still` **Still zurückgeben, keine Anzeige.**
 *Das Geld kommt zurück. Der Verkäufer macht weiter.*
 **Ilka:** *(Sie sagt dazu nichts. Sie packt die drei Gutachten zusammen.)*
 
-▸ **Mit dem falschen Stand weiterverkaufen.**
+▸ `vorgehen=weiterverkaufen` **Mit dem falschen Stand weiterverkaufen.**
 *Eine eigene Täuschung im Spielstand. Ilka hat das Gutachten.*
 **Ilka** *(am Telefon, eine Woche später):* Ich hab das Kennzeichen im Portal gesehen. Mit dem alten Stand. *(Pause.)* Rufen Sie mich nicht mehr an.
 *Ilka bricht den Kontakt dauerhaft ab.*
@@ -341,10 +341,10 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Melden kostet eine Stunde Papier.*
 
-▸ **Melden.**
+▸ `melden=melden` **Melden.**
 **Mila** *(nimmt die zwei Ausdrucke, stempelt sie):* Ordentlich. *(Pause.)* Ich hab für Händler einen eigenen Schalter. Der ist ab nächster Woche auch für Sie.
 
-▸ **Ignorieren.**
+▸ `melden=ignorieren` **Ignorieren.**
 *Keine Folge. Der Zettel hängt eine Woche länger.*
 
 ### Die Kette der Vorbesitzer (`nq_teichmann_kette`)
@@ -363,17 +363,17 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `halter`:*
 
-▸ **Ihm einen sicheren Wagen zum Einkaufspreis anbieten und den Kombi verwerten.**
+▸ `halter=tausch` **Ihm einen sicheren Wagen zum Einkaufspreis anbieten und den Kombi verwerten.**
 **Der Rentner:** Zum Einkaufspreis? Warum?
 **Teichmann** *(neben dem Spieler):* Weil's eine lange Geschichte ist. Ich erzähl sie Ihnen.
 *Die Kette ist geschlossen. Teichmann gibt dem Spieler die Hand.*
 **Derya** *(eine Woche später, am Telefon):* Ich hab von einem Kombi gehört, der vier Halter lang einen Schaden hatte. Darf ich darüber schreiben?
 
-▸ **Ihn informieren und das Gutachten schenken.**
+▸ `halter=informieren` **Ihn informieren und das Gutachten schenken.**
 **Der Rentner** *(liest, langsam):* Verkehrsunsicher. *(Er faltet das Gutachten und steckt es in die Jacke.)* Ich lass das machen.
 *Ob er es tut, sieht der Spieler nie.*
 
-▸ **Es ruhen lassen.**
+▸ `halter=ruhen` **Es ruhen lassen.**
 *Teichmann kommt nicht mehr. Der Fall bleibt in der Akte „T. 2008" offen, mit einem Datum ohne Ende.*
 
 ### Das falsche Serviceheft (`nq_kuell_papiere`)
@@ -387,11 +387,11 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `loesung`:*
 
-▸ **Die 200 Euro nehmen und den Wagen mit Offenlegung verkaufen.**
+▸ `loesung=leise` **Die 200 Euro nehmen und den Wagen mit Offenlegung verkaufen.**
 **Küll:** Gut. *(Er zählt zwei Scheine ab.)* Dann schulde ich Ihnen was. Ich vergesse so was nicht.
 *Küll schuldet dem Hof einen Gefallen. Der Einlieferer macht weiter.*
 
-▸ **Der Auktionshalle melden, Rückabwicklung.**
+▸ `loesung=melden` **Der Auktionshalle melden, Rückabwicklung.**
 **Küll** *(nach einer langen Pause):* Dann ist meine Kommission weg. *(Er steckt das Telefon ein.)* Respekt. Ehrlich. Hätte ich nicht gemacht.
 *Küll respektiert den Hof danach mehr, nicht weniger.*
 
@@ -409,15 +409,15 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `leihwagen`, bis die Lösung steht:*
 
-▸ **Ein Fahrzeug aus dem Bestand leihen.**
+▸ `leihwagen=bestand` **Ein Fahrzeug aus dem Bestand leihen.**
 *Kilometer und Standtage laufen auf dem Bestandswagen (K1).*
 **Elfi** *(am nächsten Morgen, zu jedem Kunden):* Der vom Hof hat mir sein Auto geliehen. Um Viertel vor fünf. Ich sag ja nichts, ich sag's nur.
 
-▸ **Tarek fragen, ob die Spedition einen Wagen hat.**
+▸ `leihwagen=tarek` **Tarek fragen, ob die Spedition einen Wagen hat.**
 **Tarek** *(verschlafen am Telefon):* Für Elfi? Klar. Die hat mir mit zwölf Kuchen geschenkt, wenn meine Mutter Nachtschicht hatte.
 *Zählt bei Tarek als Gefallen, nicht als Auftrag.*
 
-▸ **Keinen Leihwagen.**
+▸ `leihwagen=nein` **Keinen Leihwagen.**
 *Elfi fährt mit dem Fahrrad, zwei Körbe am Lenker. Ihr Morgensatz ist eine Woche lang kürzer.*
 
 ### Tareks Auto (`nq_tarek_eigener_wagen`)
@@ -439,15 +439,15 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `weg`:*
 
-▸ **Zum fairen Händlereinkaufspreis selbst kaufen.**
+▸ `weg=ankauf_fair` **Zum fairen Händlereinkaufspreis selbst kaufen.**
 **Tarek:** Danke. *(Er zählt das Geld nicht.)* Ich meld mich.
 *Tarek hat Geld, der Hof ein Auto mit normaler Marge.*
 
-▸ **In Kommission verkaufen; dauert länger, bringt ihm mehr.**
+▸ `weg=kommission` **In Kommission verkaufen; dauert länger, bringt ihm mehr.**
 **Tarek:** Länger? *(Pause.)* Dann bleib ich halt zwei Wochen. Hab ich lange nicht gemacht.
 *Ein Stellplatz ist belegt, kein Kapital gebunden. Tarek bleibt zwei Wochen in der Stadt.*
 
-▸ **Billig kaufen, er hat keine Wahl.**
+▸ `weg=ausnutzen` **Billig kaufen, er hat keine Wahl.**
 **Tarek:** Okay. *(Er nimmt das Geld und den Schlüssel vom Brett.)* Okay.
 *Tarek meldet sich nicht mehr. Die Figur ist für diesen Spielstand verloren.*
 
@@ -461,11 +461,11 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `samstag`:*
 
-▸ **Den Hof öffnen.**
+▸ `samstag=oeffnen` **Den Hof öffnen.**
 *Kein Verkauf an diesem Samstag. Am Abend stehen dreißig Autos auf dem Hof, die keinem gehören, und Bruno grillt.*
 **Elfi** *(am Sonntagmorgen):* Die Pries hat gefragt, ob du nächstes Jahr wieder aufmachst. Ich hab ja gesagt. Ich sag ja nichts.
 
-▸ **Normal verkaufen.**
+▸ `samstag=verkaufen` **Normal verkaufen.**
 *Normaler Umsatz.*
 **Elfi** *(im nächsten Juni, am selben Fenster):* Zum Hafenfest fehlen Parkplätze. Wie jedes Jahr.
 
@@ -483,15 +483,15 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `antwort`:*
 
-▸ **Ausweichen: Fahrzeuge unter 3.000 Euro, Transporter mit Historie, Klassiker.**
+▸ `antwort=nische` **Ausweichen: Fahrzeuge unter 3.000 Euro, Transporter mit Historie, Klassiker.**
 *Der Hof wird für Nischen bekannt.*
 **Vera** *(nach vier Monaten, im Hebebock, im Vorbeigehen):* Ich hab die Preise wieder hochgesetzt. Sie verkaufen ja nichts mehr, was ich auch verkaufe.
 
-▸ **Halten mit Zugeständnissen statt Nachlass: Winterräder, Übergabe, Gewährleistung.**
+▸ `antwort=zugestaendnisse` **Halten mit Zugeständnissen statt Nachlass: Winterräder, Übergabe, Gewährleistung.**
 *Kleinere Marge, gleiche Kunden; die Verhandlungsmeisterschaft wächst schneller.*
 **Hanne** *(beim Kauf):* Bei denen drüben ist es billiger. Bei Ihnen sind die Winterräder dabei. *(Sie rechnet.)* Ich bleib.
 
-▸ **Mitgehen und unter Marge verkaufen.**
+▸ `antwort=mitgehen` **Mitgehen und unter Marge verkaufen.**
 *Der Hof verliert jeden Monat Geld. Das ist erlaubt, nur teuer.*
 **Sibel** *(Brief, zwei Wochen später):* Ich kündige Ihnen hiermit an, was Sie in sechs Wochen sehen werden. Rufen Sie mich an, bevor es so weit ist.
 
@@ -506,14 +506,14 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `angebot`:*
 
-▸ **Annehmen.**
+▸ `angebot=annehmen` **Annehmen.**
 **Vera:** Gut. Ich übernehme den Transport für alle acht.
 *Weniger Risiko. Vera trägt den Transport und weiß danach genau, was der Hof kauft.*
 
-▸ **Annehmen, aber die drei besten Lose fordern.**
+▸ `angebot=nachverhandeln` **Annehmen, aber die drei besten Lose fordern.**
 **Vera** *(lacht, kurz und echt):* Die drei besten. *(Sie streicht zwei auf ihrer Liste an.)* Zwei. Mehr nicht. Respekt.
 
-▸ **Ablehnen und allein bieten.**
+▸ `angebot=ablehnen` **Ablehnen und allein bieten.**
 **Vera:** Auch gut. Dann sehen wir uns gleich. *(Sie geht auf die andere Seite der Halle.)*
 *Der Hof bietet gegen Nordkranz. Wer Küll vorher etwas gesagt hat, bietet gegen jemanden, der es weiß.*
 
@@ -527,15 +527,15 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `antwort`:*
 
-▸ **Die Aufbereitung in eigener Verantwortung.**
+▸ `antwort=verantwortung` **Die Aufbereitung in eigener Verantwortung.**
 **Jonas:** Also … ich entscheide, was gemacht wird? *(Pause.)* Dann sag ich Ihnen gleich: Der Blaue braucht keine Politur, der braucht eine Felgenreinigung. Und das ist nicht verhandelbar.
 *Jonas bleibt und widerspricht zum ersten Mal fachlich. Die Standzeit sinkt (K10).*
 
-▸ **Mehr Gehalt.**
+▸ `antwort=geld` **Mehr Gehalt.**
 **Jonas:** Okay. Ja. Okay. *(Er faltet den Brief klein.)*
 *Jonas bleibt; die Personalkosten steigen nach K1.*
 
-▸ **Ihm raten zu gehen.**
+▸ `antwort=ziehen_lassen` **Ihm raten zu gehen.**
 **Jonas:** Echt? *(Er sieht auf den Brief.)* Ja. Wahrscheinlich ist das richtig.
 *Jonas geht zu Nordkranz und grüßt weiter über die Straße. Der Hof sucht einen Aufbereiter (K10).*
 
@@ -549,15 +549,15 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `kuell_info`:*
 
-▸ **Eine wahre, aber ungenaue Zahl.** „Irgendwo um die Grenze. Nicht drüber."
+▸ `kuell_info=wahr_knapp` **Eine wahre, aber ungenaue Zahl.** „Irgendwo um die Grenze. Nicht drüber."
 **Küll** *(grinst):* Ehrlich und nichtssagend. Gut. *(Beim nächsten Posten ruft er an, bevor ein anderer davon weiß.)*
 
-▸ **Eine falsche Zahl, um Nordkranz in die Irre zu führen.**
+▸ `kuell_info=falsch` **Eine falsche Zahl, um Nordkranz in die Irre zu führen.**
 *Es klappt einmal. Nordkranz bietet zu niedrig.*
 **Küll** *(beim nächsten Mal, ohne Grinsen):* Ich hab hier noch was. Will sonst keiner.
 *Ab jetzt bekommt der Hof von Küll nur noch Lose, die er sonst nicht loswird.*
 
-▸ **Nichts sagen und selbst bieten.**
+▸ `kuell_info=nichts` **Nichts sagen und selbst bieten.**
 **Küll:** Auch eine Antwort. *(Er notiert nichts.)*
 *Keine Information fließt; der Hof trägt den halben Tag Fahrt.*
 
@@ -573,11 +573,11 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `seegrund`:*
 
-▸ **Zweigbetrieb Seegrund eröffnen.**
+▸ `seegrund=zuvorkommen` **Zweigbetrieb Seegrund eröffnen.**
 **Sibel:** Dann erhöhe ich den Rahmen einmal ohne Bürgschaft. Einmal. *(Sie schreibt es in ihr Notizbuch, nicht in den Rechner.)*
 *Ein zweiter Standort, nur kostendeckend unter eigener Verwaltung. Nordkranz baut dort nicht.*
 
-▸ **Abwarten.**
+▸ `seegrund=abwarten` **Abwarten.**
 *Ein halbes Jahr später eröffnet Nordkranz in Seegrund. Die Cabriosaison am See wird enger.*
 **Elfi:** Die Blauen haben jetzt auch am See was. Ich sag ja nichts.
 
@@ -598,15 +598,15 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `umgang`:*
 
-▸ **Der Hof zahlt, Jonas führt ab jetzt das Fahrtenbuch.**
+▸ `umgang=hof_zahlt` **Der Hof zahlt, Jonas führt ab jetzt das Fahrtenbuch.**
 **Jonas:** Ich? Das ganze Buch? *(Er nimmt es, als wäre es schwer.)* Okay. Dann steht da ab jetzt alles drin.
 *Jonas wird zuverlässiger; Mila sieht beim nächsten Vorgang ein sauberes Fahrtenbuch.*
 
-▸ **Jonas zahlt selbst.**
+▸ `umgang=jonas_zahlt` **Jonas zahlt selbst.**
 **Jonas:** In Raten geht? *(Er zählt etwas an den Fingern ab.)* Ich sag's meiner Mutter. Die erfährt das sowieso.
 *Keine weitere Folge.*
 
-▸ **Einspruch mit einer Ausrede.**
+▸ `umgang=einspruch` **Einspruch mit einer Ausrede.**
 **Mila** *(beim nächsten Termin, ohne aufzusehen):* Ihr Einspruch ist eingegangen. *(Sie macht eine kleine Notiz auf einem Zettel, der nicht zum Vorgang gehört.)*
 *Mila setzt den Hof auf ihre kleine Liste; der nächste Vorgang wird geprüft.*
 
@@ -621,10 +621,10 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `tausch`:*
 
-▸ **Zum Marktwert je Region tauschen.**
+▸ `tausch=fair` **Zum Marktwert je Region tauschen.**
 **Udo:** Fair. *(Er legt einen kleinen Umschlag dazu.)* Der Ausgleich. Und die hier. *(Ein Ordner.)* Meine Vergleichspreise, jede Woche, ein Jahr lang. Ich hab sie sonst keinem gegeben.
 
-▸ **Seinen Druck ausnutzen.**
+▸ `tausch=ausnutzen` **Seinen Druck ausnutzen.**
 **Udo:** Hm. *(Er unterschreibt.)* Du hast es gelernt. Nur nicht von deinem Großvater.
 *Mehr Rohertrag. Udo kommt nicht mehr zum Stammtisch, wenn der Spieler dort ist.*
 
@@ -640,11 +640,11 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `haltung`:*
 
-▸ **Alles offenlegen, Fehler zugeben.**
+▸ `haltung=offen` **Alles offenlegen, Fehler zugeben.**
 *Ein kleines Bußgeld. Die Prüfer gehen um halb zwölf.*
 **Mila** *(beim nächsten Termin):* Ich hab Sie von meiner Liste gestrichen. *(Pause.)* Welche Liste, fragen Sie jetzt nicht.
 
-▸ **Lena führt das Gespräch.**
+▸ `haltung=lena` **Lena führt das Gespräch.**
 **Lena:** Gut. Du kochst Kaffee und sagst nichts. *(Sie regelt es, sachlich, in zwei Stunden.)*
 **Lena** *(ein Quartal lang, bei jedem Besuch):* Belege. *(Sie sagt nur dieses Wort.)*
 
@@ -663,10 +663,10 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `satz`:*
 
-▸ **Den Satz mit dem Beleg.** *Der Spieler legt eine Fahrzeugmappe auf den Tisch: alle Halter, alle Rechnungen, eine Lücke, geschlossen.*
+▸ `satz=mit_beleg` **Den Satz mit dem Beleg.** *Der Spieler legt eine Fahrzeugmappe auf den Tisch: alle Halter, alle Rechnungen, eine Lücke, geschlossen.*
 **Derya** *(blättert, langsam):* Das darf ich fotografieren? *(Sie fotografiert.)* Ich komme wieder. Für die Gegenprobe. Das ist kein Misstrauen, das ist Arbeit.
 
-▸ **Einen Werbesatz ohne Beleg.** „Bei uns ist jedes Auto geprüft."
+▸ `satz=werbung` **Einen Werbesatz ohne Beleg.** „Bei uns ist jedes Auto geprüft."
 **Derya:** Notiert. *(Sie schreibt einen Zusatz dahinter.)* Mit dem Hinweis „ohne Beleg". So steht's dann auch drin.
 
 ### Der Leserbrief (`nq_leserbrief`)
@@ -680,16 +680,16 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `antwort`:*
 
-▸ **Sachlich mit Fakten, und dem Kunden eine Lösung anbieten.**
+▸ `antwort=fakten` **Sachlich mit Fakten, und dem Kunden eine Lösung anbieten.**
 *Drei Sätze: was im Vertrag stand, was die Gewährleistung deckt, was der Hof trotzdem anbietet.*
 **Derya:** Das drucke ich direkt darunter. *(Pause.)* Er wird trotzdem wütend sein. Aber die Leser lesen beides.
 *Der Brief erscheint mit der Antwort; die Beschwerde wirkt halb so stark (K6).*
 
-▸ **Nicht antworten.**
+▸ `antwort=schweigen` **Nicht antworten.**
 **Derya:** „Wollte sich nicht äußern." *(Sie tippt es.)* Ist ein Satz, den Leser verstehen.
 *Die Beschwerde wirkt voll.*
 
-▸ **Den Kunden öffentlich angreifen.**
+▸ `antwort=angreifen` **Den Kunden öffentlich angreifen.**
 **Derya:** Das soll ich so drucken? *(Sie hält das Aufnahmegerät hin, ohne Kommentar.)* Gut.
 *Derya druckt es wörtlich. Im Viertel spricht man darüber, nicht über den Mangel.*
 
@@ -704,12 +704,12 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `vorfuehrung`, am Tag selbst:*
 
-▸ **Einen echten Mangel und wie man ihn erkennt.**
+▸ `vorfuehrung=mangel` **Einen echten Mangel und wie man ihn erkennt.**
 *Auf der Bühne ein Kompakter mit durchgerostetem Schweller. Der Spieler klopft, die Besucher klopfen nach.*
 **Derya** *(schreibt mit):* „Von oben lügt jedes Auto." Darf ich das zitieren?
 *Die Besucher lernen etwas. Zwei Bewerbungen kommen, und im Anzeiger steht ein Absatz.*
 
-▸ **Das schönste Auto, frisch poliert.**
+▸ `vorfuehrung=glanz` **Das schönste Auto, frisch poliert.**
 *Viel Kaffee, wenige Fragen. Udo nickt anerkennend.*
 
 ---
@@ -726,15 +726,15 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `reaktion`:*
 
-▸ **Erklären, warum es zählt, und die Meldung zur Pflicht machen.** „Ein Kratzer kostet fünfzig Euro. Ein Kratzer, den ich nicht kenne, kostet einen Kunden."
+▸ `reaktion=erklaeren` **Erklären, warum es zählt, und die Meldung zur Pflicht machen.** „Ein Kratzer kostet fünfzig Euro. Ein Kratzer, den ich nicht kenne, kostet einen Kunden."
 **Jonas:** Okay. *(Er schreibt es auf einen Zettel und klebt ihn an die Poliermaschine.)*
 *Jonas meldet ab jetzt alles, auch das Peinliche.*
 
-▸ **Abmahnen.**
+▸ `reaktion=abmahnen` **Abmahnen.**
 **Jonas:** Verstanden. *(Er sagt danach den Rest des Abends nichts mehr.)*
 *Jonas meldet ab jetzt nichts mehr, was er selbst verursacht hat.*
 
-▸ **Übergehen.**
+▸ `reaktion=uebergehen` **Übergehen.**
 *Der Spieler poliert die Stelle nach und sagt nichts.*
 *Jonas lernt, dass es egal ist.*
 
@@ -749,15 +749,15 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `lehrer`:*
 
-▸ **Bruno, in Geräuschen.**
+▸ `lehrer=bruno` **Bruno, in Geräuschen.**
 **Bruno:** Lambdasonde. Hör mal. Wenn die spinnt, läuft er im Leerlauf so, als würde er überlegen. *(Er lässt den Motor laufen.)* Hörst du? Der überlegt.
 *Jonas diagnostiziert später nach Gehör.*
 
-▸ **Ilka, mit Messwerten.**
+▸ `lehrer=ilka` **Ilka, mit Messwerten.**
 **Ilka:** Spannung zwischen null Komma eins und null Komma neun. Springt sie nicht, ist sie tot. Schreiben Sie es auf. *(Jonas schreibt es auf. Dann fotografiert er das Messgerät.)*
 *Jonas fotografiert ab jetzt alles.*
 
-▸ **Du selbst, abends.**
+▸ `lehrer=selbst` **Du selbst, abends.**
 *Drei Abende gehen an die Arbeit, nicht an die Erholung. Am dritten Abend erklärt Jonas es dem Spieler zurück, fast richtig.*
 *Jonas bleibt länger auf dem Hof.*
 
@@ -773,11 +773,11 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `bleiben`:*
 
-▸ **Ja, als Einkäufer auf Probe.**
+▸ `bleiben=einstellen` **Ja, als Einkäufer auf Probe.**
 **Tarek:** Echt? *(Er setzt die Sonnenbrille ab.)* Dann brauch ich einen Schlüssel. Und einen Spind. Und keine Ahnung, was noch.
 *Ein Mitarbeiter mit Kontakten und ohne Erfahrung; seine Fehler sind die Lehrstunden des Spielers. Lohn nach K1.*
 
-▸ **Ihm abraten und beim Suchen helfen.**
+▸ `bleiben=abraten` **Ihm abraten und beim Suchen helfen.**
 **Tarek:** Okay. *(Pause.)* Okay. Dann such ich halt was anderes. Aber du hilfst.
 *Tarek fährt weiter und ruft öfter an.*
 
@@ -809,11 +809,11 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Der Wagen ist ehrlich, aber müde.*
 
-▸ **Restaurieren.**
+▸ `zustand=restaurieren` **Restaurieren.**
 **Norbert:** Dann mach's richtig. Nicht schnell.
 *Die Reihe geht weiter. Kapital und Hebebühne sind gebunden.*
 
-▸ **So verkaufen, mit vollständiger Historie.**
+▸ `zustand=so_verkaufen` **So verkaufen, mit vollständiger Historie.**
 *Ein Sammler zahlt für die Geschichte (K1, Historienzuschlag). Die Reihe endet hier.*
 **Norbert** *(am Tag der Übergabe):* Mit Mappe. *(Er nickt.)* Das ist mehr, als die meisten mitgeben.
 
@@ -827,11 +827,11 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `verkleidung`:*
 
-▸ **Nachfertigen bei Pahl: drei Wochen, teuer, original.**
+▸ `verkleidung=pahl` **Nachfertigen bei Pahl: drei Wochen, teuer, original.**
 *Das Albumfeld im Bestzustand; 21 Markttage mehr Standkosten (K1).*
 **Bruno** *(beim Einbau, mit dem Daumen über die Naht):* Das sieht man nicht. Das fühlt man.
 
-▸ **Gebraucht vom Teilehof Grasnick: sofort, billig, andere Farbe.**
+▸ `verkleidung=teilehof` **Gebraucht vom Teilehof Grasnick: sofort, billig, andere Farbe.**
 *Offenlegungspflichtig; Sammler zahlen weniger.*
 **Bruno:** Ist ehrlich, wenn's im Vertrag steht. Ist nur nicht schön.
 
@@ -847,16 +847,16 @@ Format und Regeln wie in K4a; die englische Fassung steht in `docs/kapitel/en/K4
 
 *Entscheidung `kaeufer`:*
 
-▸ **Die Enkelin, zum fairen Marktpreis.**
+▸ `kaeufer=enkelin` **Die Enkelin, zum fairen Marktpreis.**
 **Die Enkelin:** Ich weiß nicht, ob ich ihn fahren kann. *(Pause.)* Ich will ihn erst mal nur angucken.
 **Norbert** *(eine Woche später, im ganzen Becken):* Der Orventa ist wieder in der Familie. Der Dornegg hat ihn zurückgegeben. Zum Marktpreis.
 *Eintrag in der Ruhmeshalle: „Wagen 3".*
 
-▸ **Der Sammler, zum Höchstgebot.**
+▸ `kaeufer=sammler` **Der Sammler, zum Höchstgebot.**
 *Mehr Rohertrag. Der Wagen verlässt das Becken.*
 **Der Sammler:** Danke. Der kommt in eine gute Halle. *(Er meint es so.)*
 
-▸ **Keiner. Er bleibt im Schauraum.**
+▸ `kaeufer=behalten` **Keiner. Er bleibt im Schauraum.**
 *Ein Museumsstück. Der entgangene Erlös steht in der Chronik, mit Datum.*
 **Greta:** Dann gehört er jetzt keinem richtig. *(Pause.)* Vielleicht ist das auch eine Antwort.
 

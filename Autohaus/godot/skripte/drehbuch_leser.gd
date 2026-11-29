@@ -18,6 +18,8 @@ var entscheidungen: Dictionary
 var szene: Dictionary = {}
 var _warteschlange: Array = []
 var _offene_wahl: Array = []
+## Werte fuer Platzhalter wie {kasse} oder {rohertrag_woche}; fehlende werden als "–" gezeigt.
+var werte: Dictionary = {}
 
 
 func _init(p_drehbuch: Dictionary, p_sprache: String = "de", p_entscheidungen: Dictionary = {}) -> void:
@@ -76,13 +78,20 @@ func naechstes() -> Dictionary:
 	return {}
 
 
-## Die gewaehlte Antwort: ihr Zweig wird als Naechstes gelesen.
-func waehle(index: int) -> void:
+## Die gewaehlte Antwort: ihr Zweig wird als Naechstes gelesen. Rueckgabe: ist die Antwort eine
+## Entscheidungsoption aus quests.json, dann {"auftrag", "entscheidung", "wahl"} fuer den Kern, sonst {}.
+func waehle(index: int) -> Dictionary:
 	if index < 0 or index >= _offene_wahl.size():
-		return
-	var zweig: Array = _offene_wahl[index].get("zweig", [])
+		return {}
+	var gewaehlt: Dictionary = _offene_wahl[index]
+	var zweig: Array = gewaehlt.get("zweig", [])
 	_warteschlange = zweig.duplicate() + _warteschlange
 	_offene_wahl = []
+	if not gewaehlt.has("wahl"):
+		return {}
+	# Auftrag: in der Hauptgeschichte der Akt (Abschnitt), bei Nebenquests die Szene selbst
+	var auftrag: String = szene.get("abschnitt", "") if str(szene.get("abschnitt", "")).begins_with("akt_") else szene.get("id", "")
+	return {"auftrag": auftrag, "entscheidung": gewaehlt["entscheidung"], "wahl": gewaehlt["wahl"]}
 
 
 func _als_wahl(gruppe: Array) -> Dictionary:
@@ -114,7 +123,16 @@ func _anzeige(e: Dictionary) -> Dictionary:
 
 
 func _text(e: Dictionary, feld: String) -> String:
-	return str(e.get(feld + "_" + sprache, e.get(feld + "_de", "")))
+	return ersetze(str(e.get(feld + "_" + sprache, e.get(feld + "_de", ""))))
+
+
+func ersetze(text: String) -> String:
+	if not text.contains("{"):
+		return text
+	var t := text
+	for k in werte:
+		t = t.replace("{" + str(k) + "}", str(werte[k]))
+	return RegEx.create_from_string("\\{[a-z_]+\\}").sub(t, "–", true)
 
 
 ## Erster Fall, dessen Bedingung erfuellt ist; "sonst" greift, wenn keiner passt.

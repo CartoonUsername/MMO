@@ -49,8 +49,6 @@ func _ready() -> void:
 	drehbuch_fenster = DrehbuchFenster.new()
 	drehbuch_fenster.name = "Drehbuch"
 	add_child(drehbuch_fenster)
-	if not OS.get_cmdline_user_args().has("--screenshots"):
-		_zeige_prolog_beim_ersten_start()
 	_verarbeite_kommandozeile()
 
 

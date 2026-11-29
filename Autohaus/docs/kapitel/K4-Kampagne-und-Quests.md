@@ -828,7 +828,13 @@ Damit sind die ersten zwei Zeilen der Tabelle in 9.2 erledigt.
 - **Englisch:** Beide Drehbücher gibt es auf Englisch (`docs/kapitel/en/`), Zeile für Zeile gleich aufgebaut.
 - **Daten:** `tools/baue_drehbuch.py` erzeugt daraus `daten/drehbuch.json` (40 + 36 Szenen, DE und EN) und lehnt ab, wenn eine Sprache eine Zeile mehr oder weniger hat. Entwicklernotizen trennt es vom Spielertext; Tests stehen in `tools/test_baue_drehbuch.py`.
 - **Im Spiel:** `DrehbuchLeser` (Logik, Godot-Tests `test_drehbuch.gd`) und `DrehbuchFenster` zeigen den Prolog beim ersten Start; die Taste G öffnet die ganze Geschichte, L wechselt die Sprache.
-- **Offen:** Varianten mit freiem Text als Bedingung („wenn der Spieler gewinnt …") brauchen noch eine Kanon-Bedingung. Entscheidungen im Lesefenster wirken noch nicht auf den Spielstand; das kommt mit dem Anschluss an `KernSpiel`.
+- **Offen:** Varianten mit freiem Text als Bedingung („wenn der Spieler gewinnt …") brauchen noch eine Kanon-Bedingung.
+
+**Nachtrag 3 (2026-11-29) – Geschichte im Spiel:**
+- **Auslöser:** Jede Drehbuchszene hat einen Auslöser in `hauptquest.drehbuch_ausloeser`; die geerbten Fahrzeuge tragen Kernwerte (`geerbte_fahrzeuge[].fahrzeug`, Referenzjahr 2026, Buchwert = Marktwert × 0,75).
+- **Entscheidungen:** Im Drehbuch tragen die Antworten ihre Option als `` `entscheidung=wahl` ``; ein Test prüft, dass jede der 110 Optionen aus `quests.json` genau einmal vorkommt.
+- **Im Kern:** Der Spielkern zeigt Szenen, nimmt Entscheidungen entgegen und schaltet die Kapitel weiter. Kapitel 1 bis 3 sind damit spielbar.
+- **Grenze:** Kapitel 4 braucht die Auktion, Kapitel 5 Audit und Zertifikat (M2).
 
 ### 9.2 Was noch geschrieben werden muss (Schätzung Claude)
 

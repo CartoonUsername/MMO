@@ -173,8 +173,8 @@
 
 **Entscheidung `nordkranz_brief`** (aus `quests.json`):
 
-▸ **Höflich ablehnen.** *Der Spieler schreibt zwei Sätze. Das Spiel zeigt sie, bevor sie abgehen:* „Danke für das Angebot und das Beileid. Der Hof bleibt vorerst, wie er ist." *(Vera Halm merkt sich den Ton.)*
-▸ **Nicht antworten.** *Der Brief wandert in die Schreibtischschublade, zu den Kontoauszügen. Er bleibt dort sichtbar liegen.*
+▸ `nordkranz_brief=hoeflich_ablehnen` **Höflich ablehnen.** *Der Spieler schreibt zwei Sätze. Das Spiel zeigt sie, bevor sie abgehen:* „Danke für das Angebot und das Beileid. Der Hof bleibt vorerst, wie er ist." *(Vera Halm merkt sich den Ton.)*
+▸ `nordkranz_brief=nicht_antworten` **Nicht antworten.** *Der Brief wandert in die Schreibtischschublade, zu den Kontoauszügen. Er bleibt dort sichtbar liegen.*
 
 ### 1.5 Die zwei Zahlen (`s1_kassenpruefung`)
 
@@ -312,13 +312,13 @@
 | Großhandel | Verlust nach K1-Großhandelsabschlag | niemand |
 | verschweigen | nichts heute | vielleicht später alle |
 
-▸ **Offenlegen.** *Der Spieler kreuzt das zweite Feld an und schreibt:* „Heckschaden rechts, fachgerecht instandgesetzt, Gutachten Marosch liegt bei."
+▸ `wagen_vier=offenlegen` **Offenlegen.** *Der Spieler kreuzt das zweite Feld an und schreibt:* „Heckschaden rechts, fachgerecht instandgesetzt, Gutachten Marosch liegt bei."
 **Ilka** *(Anruf, zwei Tage später):* Ich hab gehört, Sie haben mein Gutachten in den Vertrag gelegt. Das machen nicht viele. Nächsten Termin kriegen Sie in zwei Tagen statt in zwei Wochen. *(Legt auf.)*
 
-▸ **An den Großhandel.** *Ein Abholwagen kommt am Morgen. Der Fahrer unterschreibt, ohne hinzusehen.*
+▸ `wagen_vier=grosshandel` **An den Großhandel.** *Ein Abholwagen kommt am Morgen. Der Fahrer unterschreibt, ohne hinzusehen.*
 **Elfi:** Da ist der Graue weg. Hast du gut verkauft? *(Sie wartet nicht auf die Antwort.)*
 
-▸ **Verschweigen.** *Der Spieler kreuzt „keine" an. Das Gutachten wandert in die Schublade, zu Vera Halms Brief.*
+▸ `wagen_vier=verschweigen` **Verschweigen.** *Der Spieler kreuzt „keine" an. Das Gutachten wandert in die Schublade, zu Vera Halms Brief.*
 *Kein Kommentar des Spiels. Am nächsten Morgen steht Greta im Büro, sieht die Schublade an, sagt nichts und geht wieder hinauf.*
 *[Folge laut `quests.json`: eigene Täuschung im Spielstand; fällt sie auf, ist Ilka dauerhaft weg. Gretas dritte Stufe wartet auf eine spätere Offenlegung.]*
 
@@ -477,18 +477,18 @@
 
 *Die Wahl (aus `quests.json`), mit der Rechnung vorher:*
 
-▸ **Bezahlen.** *(Kosten 2.500 €.)* „Hier ist das Geld. Mehr als auf der Karte steht."
+▸ `teichmann=bezahlen` **Bezahlen.** *(Kosten 2.500 €.)* „Hier ist das Geld. Mehr als auf der Karte steht."
 **Teichmann** *(nimmt den Umschlag nach langem Zögern):* Danke. *(Er steckt ihn in die Jacke, nicht in die Hülle.)* Dann ist es ja erledigt.
 *Er sagt das wie eine Frage. Die Folgequest „Die Kette der Vorbesitzer" wird nie angeboten.*
 
-▸ **Anerkennen.** *(Kosten 299 €: eine Inspektion für Teichmanns Transporter, auf dem Hof, mit Rechnung.)* „Es war so. Mein Großvater hat Ihnen einen Schaden verschwiegen, und Bruno und Greta haben davon gewusst. Ich schreib's Ihnen auf, mit Datum, und unterschreib's."
+▸ `teichmann=anerkennen` **Anerkennen.** *(Kosten 299 €: eine Inspektion für Teichmanns Transporter, auf dem Hof, mit Rechnung.)* „Es war so. Mein Großvater hat Ihnen einen Schaden verschwiegen, und Bruno und Greta haben davon gewusst. Ich schreib's Ihnen auf, mit Datum, und unterschreib's."
 *Der Spieler schreibt drei Zeilen auf Hofpapier. Teichmann liest sie zweimal.*
 **Teichmann:** Das leg ich zu den anderen Papieren. *(In die Klarsichthülle.)*
 **Teichmann:** Und den Kollegen ruf ich an. Das bin ich ihm schuldig, seit siebzehn Jahren.
 *Folgequest „Die Kette der Vorbesitzer" wird angeboten. Der Kundenstrom in Walbek steigt für 28 Spieltage.*
 **Elfi** *(am nächsten Morgen):* Der Teichmann war bei mir. Er hat zwei Brötchen gekauft und gesagt, beim Dornegg ist jetzt alles in Ordnung. Wörtlich: in Ordnung. Ich sag ja nichts.
 
-▸ **Wegschicken.** „Das ist achtzehn Jahre her. Ich war da nicht dabei."
+▸ `teichmann=wegschicken` **Wegschicken.** „Das ist achtzehn Jahre her. Ich war da nicht dabei."
 **Teichmann** *(steckt die Verträge zurück in die Hülle):* Stimmt. Waren Sie nicht.
 *Er schraubt die Thermoskanne zu und geht zum Transporter. Am nächsten Morgen steht der Satz wörtlich bei Elfi. Teichmanns Kollegen kaufen nie mehr am Hof. Gretas dritte Stufe ist in diesem Spielstand nicht mehr erreichbar.*
 
@@ -598,14 +598,14 @@
 
 *Der Spieler hat bei der letzten Auktion bei sieben aufgehört. Küll wusste das, weil der Spieler es ihm gesagt hat.*
 
-▸ **Prüfend nutzen.** *Küll weiter beauftragen, ihm aber nur noch sagen, was auch Nordkranz wissen darf.*
+▸ `kuell_doppelrolle=pruefend_nutzen` **Prüfend nutzen.** *Küll weiter beauftragen, ihm aber nur noch sagen, was auch Nordkranz wissen darf.*
 **Küll** *(beim nächsten Mal, nach einer Woche):* Sie fragen mich neuerdings mehr, als Sie mir sagen. *(Er grinst.)* Gut so. Los 233, da sag ich Ihnen was, das sag ich drüben nicht.
 
-▸ **Offen ansprechen.** „Sie arbeiten auch für Nordkranz."
+▸ `kuell_doppelrolle=offen_ansprechen` **Offen ansprechen.** „Sie arbeiten auch für Nordkranz."
 **Küll:** Ich arbeite für alle, die mich bezahlen. Das wissen Sie jetzt, und deswegen lüge ich Sie auch nicht an. *(Pause.)* Halbe Kommission für Sie ab jetzt. Weil Sie gefragt haben, statt zu reden.
 *Am selben Abend weiß Vera Halm, dass der Spieler es weiß.*
 
-▸ **Fallen lassen.** *Kein Anruf mehr bei Küll.*
+▸ `kuell_doppelrolle=fallen_lassen` **Fallen lassen.** *Kein Anruf mehr bei Küll.*
 *Ab jetzt fährt der Spieler selbst zur Halle: ein halber Tag Fahrt je Auktion. Küll grüßt in der Halle mit dem Kinn, wie alle anderen.*
 
 ### 4.6 Das alte Angebot (`s4_altes_angebot`)
@@ -748,12 +748,12 @@
 | Nordkranz | Vorgesetzte und Verbündete | Gegenspielerin mit Respekt |
 | Klassikerkreis | keine Fundhinweise bis zum Klassikerzertifikat | offen |
 
-▸ **Franchise.** *Der Spieler unterschreibt Seite zwölf.*
+▸ `wegwahl=franchise` **Franchise.** *Der Spieler unterschreibt Seite zwölf.*
 **Vera** *(am Telefon, eine Stunde später):* Danke. *(Pause.)* Ich sag Ihnen eins, das sage ich sonst niemandem: Ich hätte an Ihrer Stelle lange überlegt. *(Legt auf.)*
 **Greta** *(am Fenster, als der Spieler hinaufkommt):* Blau. *(Sie nickt.)* Hauptsache, es lügt keiner. Das steht in keinem Vertrag.
 **Elfi** *(am nächsten Morgen, als zwei Leute in Blau das Schild ausmessen):* Na, wenigstens wird das Tor jetzt gestrichen.
 
-▸ **Unabhängig.** *Der Spieler füllt das Innungsformular aus und legt Veras Mappe zurück in den blauen Umschlag.*
+▸ `wegwahl=unabhaengig` **Unabhängig.** *Der Spieler füllt das Innungsformular aus und legt Veras Mappe zurück in den blauen Umschlag.*
 **Vera** *(am Telefon):* Schade. Wirklich. *(Pause.)* Dann sehen wir uns auf der Auktion. Ich biete weiter mit Limit. Sie hoffentlich auch.
 **Greta:** Dein Großvater hätte es genauso gemacht. *(Pause.)* Nicht wegen dem Schild. Aus Trotz. Mach's du nicht aus Trotz.
 **Elfi:** Geprüftes Haus. Muss ich das jetzt auf die Brötchentüten schreiben? Ich mach's. Ich sag ja nichts.
@@ -802,15 +802,15 @@
 
 `[ende]`
 
-▸ **Bücher offen.** *Der Spieler zeigt die zwei Zahlen, Rohertrag und Betriebsergebnis, zwölf Wochen, auch die schlechten.*
+▸ `derya_portrait=buecher_offen` **Bücher offen.** *Der Spieler zeigt die zwei Zahlen, Rohertrag und Betriebsergebnis, zwölf Wochen, auch die schlechten.*
 **Derya** *(schreibt schnell, dann langsam):* Ein Prozent vom Umsatz. Das schreibt keiner. *(Pause.)* Ich schreib's.
 *Der Artikel erscheint drei Tage später mit Vorankündigung am Vorabend (R10 §M.5): „Was vom Auto übrig bleibt – ein Hof in Walbek rechnet vor." Wirkung wie ein Pressebericht nach K6.*
 
-▸ **Nur die Erfolge.** *Der Spieler zeigt die besten drei Verkäufe und die Zertifikate.*
+▸ `derya_portrait=nur_erfolge` **Nur die Erfolge.** *Der Spieler zeigt die besten drei Verkäufe und die Zertifikate.*
 **Derya:** Schön. *(Sie macht das Aufnahmegerät nicht aus.)* Und die anderen achtundvierzig?
 *Sie prüft gegen. Der Artikel nennt die Lücke, sachlich, ohne Häme. Der Kundenstrom bleibt gleich; die Rufachse Branche sinkt.*
 
-▸ **Ablehnen.** „Ich möchte mich nicht äußern."
+▸ `derya_portrait=ablehnen` **Ablehnen.** „Ich möchte mich nicht äußern."
 **Derya:** Wenn Sie nichts sagen, schreibe ich das auch. „Wollte sich nicht äußern" ist ein Satz, den Leser verstehen.
 *Genau dieser Satz steht im Artikel. Keine weitere Folge.*
 

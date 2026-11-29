@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import copy
 import math
+import re
 import os
 import sys
 
@@ -61,7 +62,8 @@ def _nummer(kennung: str) -> int:
 
 
 class Spiel:
-    def __init__(self, seed: str, modell: dict, kanon_roh: dict, konfig: dict | None = None):
+    def __init__(self, seed: str, modell: dict, kanon_roh: dict, konfig: dict | None = None,
+                 quests: dict | None = None):
         self.seed = str(seed)
         self.modell = modell
         self.kanon_roh = kanon_roh
@@ -80,7 +82,23 @@ class Spiel:
         self.verkauft: list[dict] = []
         self.zaehler = {"angebot": 0, "fahrzeug": 0, "auftrag": 0, "kunde": 0}
         self._tagesbuch = {"einnahmen": 0, "ausgaben": 0}
+        # Geschichte (K4): nur mit quests.json; ohne bleibt das Spiel reiner Handel wie bisher.
+        self.quests = quests
+        self.statistiken = {s["id"]: s for s in kanon_roh.get("statistiken", [])}
+        self.entscheidungen: dict[str, str] = {}
+        self.gesehen: list[str] = []
+        self.kapitel: dict[int, dict] = {}          # Nr. -> {"begonnen": spieltag, "abgeschlossen": spieltag|None}
+        self.gutachten: list[dict] = []
+        self.taeuschungen = 0
+        self.reklamationen: list[dict] = []
+        self.rivale_preiskampf = False
+        self._wochenbuch = {"ergebnis": 0, "verkaeufe": 0, "einkaeufe": 0}
+        self._quartalsbuch = {"ergebnis": 0, "umsatz": 0}
+        if quests:
+            self._hof_uebernehmen()
         self._neue_angebote()
+        if quests:
+            self._pruefe_geschichte()
 
     # ------------------------------------------------------------------ Hilfen
     @property
@@ -98,6 +116,8 @@ class Spiel:
 
     def _buche(self, betrag_cent: int) -> None:
         self.kasse_cent += betrag_cent
+        self._wochenbuch["ergebnis"] += betrag_cent
+        self._quartalsbuch["ergebnis"] += betrag_cent
         self._tagesbuch["einnahmen" if betrag_cent > 0 else "ausgaben"] += abs(betrag_cent)
 
     def _suche(self, liste: list[dict], kennung) -> dict | None:
@@ -151,13 +171,36 @@ class Spiel:
             ergebnis = self._reparieren(b)
         elif art == "inserieren":
             ergebnis = self._inserieren(b)
+        elif art == "papiere_pruefen":
+            ergebnis = self._papiere_pruefen(b)
+        elif art == "gutachten":
+            ergebnis = self._gutachten(b)
+        elif art == "entscheiden":
+            ergebnis = self._entscheiden(b)
+        elif art == "szene_gesehen":
+            ergebnis = self._szene_gesehen(b)
+        elif art == "reklamation_bearbeiten":
+            ergebnis = self._reklamation_bearbeiten(b)
         else:
             ergebnis = {"ok": False, "grund": "unbekannter_befehl"}
         if ergebnis.get("ok"):
+            if self.quests:
+                self._pruefe_geschichte()
             ergebnis["ereignisse"] = self.protokoll.ereignisse[vorher:]
         return ergebnis
 
     def _pruefen(self, b: dict) -> dict:
+        if "fahrzeug" in b:
+            p = self._suche(self.bestand, b.get("fahrzeug"))
+            if p is None:
+                return {"ok": False, "grund": "fahrzeug_unbekannt"}
+            if p.get("geprueft"):
+                return {"ok": False, "grund": "schon_geprueft"}
+            p["geprueft"] = True
+            befunde = [bt for bt in P.STANDARDZUSTAND if p["fahrzeug"]["zustand"].get(bt, 2) >= 3]
+            self._schreibe("sichtpruefung_durchgefuehrt", {"fahrzeug": p["id"], "befunde": befunde,
+                                                           "dauer_minuten": self.konfig["sichtpruefung_minuten"]})
+            return {"ok": True, "befunde": befunde}
         a = self._suche(self.angebote, b.get("angebot"))
         if a is None:
             return {"ok": False, "grund": "angebot_unbekannt"}
@@ -183,6 +226,7 @@ class Spiel:
             return {"ok": False, "grund": "liquiditaet"}
         self.angebote.remove(a)
         self._buche(-preis)
+        self._wochenbuch["einkaeufe"] += 1
         self.zaehler["fahrzeug"] += 1
         fid = f"f{self.zaehler['fahrzeug']}"
         f = dict(a["fahrzeug"], einkaufspreis_eur=preis / 100.0, kanaele=list(self.konfig["kanaele"]),
@@ -250,6 +294,10 @@ class Spiel:
         # 1. zeit
         if neuer_spieltag:
             self._tag_abschliessen(self.spieltag - 1)
+            if self.quests and (self.spieltag - 1) % 7 == 0:
+                self._woche_abschliessen((self.spieltag - 1) // 7)
+            if self.quests and (self.spieltag - 1) % 84 == 0:
+                self._quartal_abschliessen((self.spieltag - 1) // 84)
             self._schreibe("marktzeit_fortgeschritten", {"tag": self.spieltag, "markttage": self.faktor,
                                                          "faktor": self.faktor})
         tag = self._tag()
@@ -281,6 +329,20 @@ class Spiel:
                 self._schreibe("werkstattauftrag_abgeschlossen", {
                     "auftrag": w["id"], "fahrzeug": w["fahrzeug"], "kosten_eur": eur(w["kosten_cent"]),
                     "dauer_stunden": w["stunden"], "zustand_nachher": ziel, "nacharbeit_noetig": False})
+        # 4b. gutachten, nach Auftragsreihenfolge
+        for g in list(self.gutachten):
+            g["rest"] -= 1
+            if g["rest"] <= 0:
+                self.gutachten.remove(g)
+                self._gutachten_fertig(g["fahrzeug"])
+        # 4c. reklamationen, die heute faellig werden
+        for r in self.reklamationen:
+            if r["status"] == "geplant" and r["faellig_markttag"] <= self.markttag:
+                r["status"] = "offen"
+                self._schreibe("reklamation_eingegangen", {
+                    "reklamation": r["id"], "fahrzeug": r["fahrzeug"], "kunde": r["kunde"], "grund": "batterie",
+                    "tage_nach_verkauf": (self.markttag - r["verkauf_markttag"]) // self.faktor,
+                    "forderung_eur": eur(r["forderung_cent"])})
         # 5. angebote
         if neuer_spieltag:
             self._neue_angebote()
@@ -303,6 +365,14 @@ class Spiel:
                     "liquiditaet_eur": eur(self.kasse_cent), "schwelle_eur": eur(schwelle),
                     "tage_bis_zahlungsunfaehigkeit": max(0, self.kasse_cent // laufend),
                     "vorschlaege": ["preise_senken", "an_grosshandel_abgeben", "einkauf_pausieren"]})
+        # 9. geschichte
+        if self.quests:
+            k3 = self.kapitel.get(3)
+            if k3 and not self.rivale_preiskampf and self.spieltag >= k3["begonnen"] + 3:
+                self.rivale_preiskampf = True  # K4a 3.2: fruehestens drei Spieltage nach Beginn von Akt 3
+                self._schreibe("rivale_aufgetreten", {"person": "vera_halm", "anlass": "preiskampf", "fahrzeug": "",
+                                                      "wirkung": "kleinwagen_kompakte_minus_6_prozent"})
+            self._pruefe_geschichte()
         return self.protokoll.ereignisse[vorher:]
 
     def _verkaufe(self, p: dict, f: P.Fahrzeug, tag: P.Tag) -> None:
@@ -313,6 +383,8 @@ class Spiel:
         steuer = cent(P.differenzbesteuerung(p["ek_cent"] / 100.0, vk / 100.0, self.modell)["umsatzsteuer_eur"])
         ruecklage = cent(P.gewaehrleistungsrisiko(f, vk / 100.0, True, self.modell)["ruecklage_eur"])
         self._buche(vk)
+        self._quartalsbuch["umsatz"] += vk
+        self._wochenbuch["verkaeufe"] += 1
         self._buche(-steuer)
         self._buche(-ruecklage)
         self.zaehler["kunde"] += 1
@@ -321,6 +393,13 @@ class Spiel:
         bleibt = rohertrag - steuer - p["standkosten_cent"] - ruecklage
         self.bestand.remove(p)
         self.markt.melde_verkauf(f.segment, f.region, self.markttag)
+        if self.quests and 3 in self.kapitel and not self.reklamationen:
+            # Akt 3: der erste Kunde danach kommt nach sieben Spieltagen wieder (K4a 3.1; Umfang Vorschlag Claude,
+            # die volle Gewaehrleistung folgt mit K10). Die Forderung ist die gebildete Ruecklage.
+            self.reklamationen.append({"id": "r1", "fahrzeug": p["id"], "kunde": f"k{self.zaehler['kunde']}",
+                                       "verkauf_markttag": self.markttag,
+                                       "faellig_markttag": self.markttag + 7 * self.faktor,
+                                       "forderung_cent": ruecklage, "status": "geplant"})
         self.verkauft.append({"id": p["id"], "kunde": kid, "vk_cent": vk, "ek_cent": p["ek_cent"],
                               "reparatur_cent": p["reparatur_cent"], "standkosten_cent": p["standkosten_cent"],
                               "steuer_cent": steuer, "ruecklage_cent": ruecklage, "rohertrag_cent": rohertrag,
@@ -337,12 +416,245 @@ class Spiel:
             "liquiditaet_eur": eur(self.kasse_cent)})
         self._tagesbuch = {"einnahmen": 0, "ausgaben": 0}
 
+    # ------------------------------------------------------------------ Geschichte (K4)
+    def _hof_uebernehmen(self) -> None:
+        """Montag, 1. Oktober: der Hof mit vier geerbten Fahrzeugen (quests.json geerbte_fahrzeuge)."""
+        tag = self._tag()
+        ids = []
+        for g in self.quests["geerbte_fahrzeuge"]:
+            werte = dict(g["fahrzeug"])
+            zustand = dict(P.STANDARDZUSTAND, **werte.pop("zustand", {}))
+            werte.update(zustand=zustand, alter_jahre=float(self.quests["referenzjahr"] - g["baujahr"]),
+                         region=self.konfig["region"], einkaufsquelle="nachlass",
+                         kanaele=list(self.konfig["kanaele"]), fotos=self.konfig["fotos"],
+                         historie_offengelegt=True, beschreibung_vollstaendig=True)
+            f = P.Fahrzeug(**werte)
+            mw = P.marktwert(f, tag, self.markt, modell=self.modell, kanon=self.kanon)["marktwert_eur"]
+            buchwert = cent(mw * 0.75)
+            self.zaehler["fahrzeug"] += 1
+            fid = f"f{self.zaehler['fahrzeug']}"
+            ids.append(fid)
+            self.bestand.append({"id": fid, "fahrzeug": vars(f), "ek_cent": buchwert, "reparatur_cent": 0,
+                                 "standkosten_cent": 0, "eingang_markttag": self.markttag, "inserat_cent": None,
+                                 "angebot": "", "_woche": 0, "geerbt": g["id"]})
+        self._schreibe("hof_uebernommen", {"hof": "autohaus_dornegg", "stellplaetze": 7, "hebebuehnen": 1,
+                                           "geerbte_fahrzeuge": ids, "altlasten": ["vorgang_teichmann"]})
+
+    def _geerbt(self, wagen: str) -> dict | None:
+        return next((p for p in self.bestand if p.get("geerbt") == wagen), None)
+
+    def _papiere_pruefen(self, b: dict) -> dict:
+        p = self._suche(self.bestand, b.get("fahrzeug"))
+        if p is None:
+            return {"ok": False, "grund": "fahrzeug_unbekannt"}
+        if p.get("papiere_geprueft"):
+            return {"ok": False, "grund": "schon_geprueft"}
+        p["papiere_geprueft"] = True
+        luecken = int(p["fahrzeug"].get("historienluecken", 0))
+        self._schreibe("papiere_geprueft", {"fahrzeug": p["id"], "dokumente": ["zulassung", "serviceheft", "hu_berichte"],
+                                            "widersprueche": luecken, "dauer_minuten": 30})
+        if luecken:
+            self._schreibe("historienluecke_gefunden", {"fahrzeug": p["id"], "von_datum": 0, "bis_datum": 0,
+                                                        "fehlende_belege": ["serviceheft"]})
+        self._pruefe_altlast()
+        return {"ok": True, "luecken": luecken}
+
+    def _gutachten(self, b: dict) -> dict:
+        p = self._suche(self.bestand, b.get("fahrzeug"))
+        if p is None:
+            return {"ok": False, "grund": "fahrzeug_unbekannt"}
+        if p.get("gutachten") or any(g["fahrzeug"] == p["id"] for g in self.gutachten):
+            return {"ok": False, "grund": "schon_beauftragt"}
+        stufe = self.modell["einkauf"]["pruefstufen"]["gutachten"]
+        kosten = cent(stufe["kosten_eur"])
+        if kosten > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        self._buche(-kosten)
+        p["reparatur_cent"] += kosten
+        dauer = max(1, int(stufe["dauer_markttage"]))
+        self.gutachten.append({"fahrzeug": p["id"], "rest": dauer})
+        self._schreibe("gutachten_beauftragt", {"fahrzeug": p["id"], "gutachter": "ilka_marosch",
+                                                "kosten_eur": eur(kosten), "dauer_tage": dauer})
+        return {"ok": True}
+
+    def _gutachten_fertig(self, fid: str) -> None:
+        p = self._suche(self.bestand, fid)
+        if p is None:
+            return
+        f = p["fahrzeug"]
+        p["gutachten"] = True
+        maengel = [bt for bt in P.STANDARDZUSTAND if f["zustand"].get(bt, 2) >= 3]
+        if f.get("unfall", "keine") != "keine":
+            maengel.append("unfall_" + f["unfall"])
+        self._schreibe("gutachten_erhalten", {"fahrzeug": fid, "zustandsnote": max(f["zustand"].values()),
+                                              "maengel": maengel, "merkantiler_minderwert_eur": 0})
+        self._pruefe_altlast()
+
+    def _pruefe_altlast(self) -> None:
+        """Wagen 4: Papiere gelesen UND Gutachten da -> der Vorgang Teichmann wird sichtbar (K4a 2.6)."""
+        p = self._geerbt("wagen_4")
+        if p is None or not (p.get("papiere_geprueft") and p.get("gutachten")):
+            return
+        if any(e["id"] == "altlast_entdeckt" for e in self.protokoll.ereignisse):
+            return
+        self._schreibe("altlast_entdeckt", {"altlast": "vorgang_teichmann", "art": "verschwiegener_unfall",
+                                            "fahrzeug": p["id"], "person": "rolf_teichmann"})
+
+    def _option(self, auftrag: str, entscheidung: str, wahl: str) -> dict | None:
+        quellen = self.quests["hauptquest"]["akte"] + self.quests["nebenquests"]
+        a = next((x for x in quellen if x["id"] == auftrag), None)
+        e = next((x for x in (a or {}).get("entscheidungen", []) if x["id"] == entscheidung), None)
+        return next((o for o in (e or {}).get("optionen", []) if o["id"] == wahl), None)
+
+    def _entscheiden(self, b: dict) -> dict:
+        if not self.quests:
+            return {"ok": False, "grund": "ohne_geschichte"}
+        auftrag, entscheidung, wahl = b.get("auftrag", ""), b.get("entscheidung", ""), b.get("wahl", "")
+        o = self._option(auftrag, entscheidung, wahl)
+        if o is None:
+            return {"ok": False, "grund": "option_unbekannt"}
+        schluessel = f"{auftrag}.{entscheidung}"
+        if schluessel in self.entscheidungen:
+            return {"ok": False, "grund": "schon_entschieden"}
+        kosten = cent(o.get("kosten_eur", 0))
+        if kosten > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        if kosten:
+            self._buche(-kosten)
+        self.entscheidungen[schluessel] = wahl
+        self.entscheidungen[entscheidung] = wahl
+        rueckholbar = all(f.get("rueckholbar", True) for f in o.get("folgen", []))
+        self._schreibe("quest_entscheidung_getroffen", {"auftrag": auftrag, "entscheidung": entscheidung,
+                                                        "wahl": wahl, "rueckholbar": rueckholbar})
+        # Regelwirkungen, die schon im Kern stehen (die uebrigen Folgen sind Text, K4 Abschnitt 6)
+        if entscheidung == "wagen_vier":
+            p = self._geerbt("wagen_4")
+            if p is not None and wahl == "offenlegen":
+                p["fahrzeug"]["unfall_offengelegt"] = True
+            elif p is not None and wahl == "grosshandel":
+                self._an_grosshandel(p)
+            elif wahl == "verschweigen":
+                self.taeuschungen += 1
+        elif entscheidung == "teichmann":
+            self._schreibe("altlast_bereinigt", {"altlast": "vorgang_teichmann", "weg": wahl, "kosten_eur": eur(kosten)})
+        elif entscheidung == "wegwahl":
+            self._schreibe("wegwahl_getroffen", {"kapitel": 5, "weg": wahl, "folgen": []})
+        return {"ok": True}
+
+    def _an_grosshandel(self, p: dict) -> None:
+        gh = self.modell["grosshandel"]
+        f = self._fahrzeug(p["fahrzeug"])
+        mw = P.marktwert(f, self._tag(), self.markt, modell=self.modell, kanon=self.kanon)["marktwert_eur"]
+        erloes = cent(max(0.0, mw * gh["gebot_anteil_am_marktwert"] - gh["abzug_fix_eur"]))
+        self._buche(erloes)
+        self.bestand.remove(p)
+        self._schreibe("fahrzeug_an_grosshandel_abgegeben", {
+            "fahrzeug": p["id"], "erloes_eur": eur(erloes),
+            "standtage": (self.markttag - p["eingang_markttag"] + self.faktor - 1) // self.faktor,
+            "verlust_eur": eur(p["ek_cent"] + p["reparatur_cent"] - erloes)})
+
+    def _szene_gesehen(self, b: dict) -> dict:
+        szene = b.get("szene", "")
+        if not self.quests or szene not in self.quests["hauptquest"].get("drehbuch_ausloeser", {}):
+            return {"ok": False, "grund": "szene_unbekannt"}
+        if szene in self.gesehen:
+            return {"ok": False, "grund": "schon_gesehen"}
+        self.gesehen.append(szene)
+        self._schreibe("szene_gespielt", {"person": b.get("person", ""), "szene": szene, "stufe": 0,
+                                          "entscheidung": self.entscheidungen.get(b.get("entscheidung", ""), "")})
+        if szene == "s6_chronik":
+            verkaeufe = len(self.verkauft)
+            quote = K.teile_gerundet((verkaeufe - self.taeuschungen) * 100, verkaeufe) if verkaeufe else 100
+            self._schreibe("epilog_erreicht", {"weg": self.entscheidungen.get("wegwahl", ""),
+                                               "jahre": (self.spieltag - 1) // 336 + 1, "haendlerrang": "hinterhof",
+                                               "ehrlichkeitsquote_prozent": quote})
+        return {"ok": True}
+
+    def _reklamation_bearbeiten(self, b: dict) -> dict:
+        r = next((x for x in self.reklamationen if x["id"] == b.get("reklamation")), None)
+        if r is None or r["status"] != "offen":
+            return {"ok": False, "grund": "reklamation_unbekannt"}
+        loesung = b.get("loesung")
+        if loesung not in ("nacherfuellung", "ablehnen"):
+            return {"ok": False, "grund": "loesung_unbekannt"}
+        r["status"] = "erledigt"
+        # Nacherfuellung zahlt die Gewaehrleistungsruecklage, die beim Verkauf schon gebucht wurde.
+        kosten = r["forderung_cent"] if loesung == "nacherfuellung" else 0
+        self._schreibe("reklamation_bearbeitet", {"reklamation": r["id"], "loesung": loesung,
+                                                  "kosten_eur": eur(kosten), "kunde_zufrieden": loesung == "nacherfuellung"})
+        return {"ok": True}
+
+    def _woche_abschliessen(self, woche: int) -> None:
+        w = self._wochenbuch
+        self._schreibe("woche_abgeschlossen", {"woche": woche, "ergebnis_eur": eur(w["ergebnis"]),
+                                               "verkaeufe": w["verkaeufe"], "einkaeufe": w["einkaeufe"]})
+        self._wochenbuch = {"ergebnis": 0, "verkaeufe": 0, "einkaeufe": 0}
+
+    def _quartal_abschliessen(self, quartal: int) -> None:
+        q = self._quartalsbuch
+        rendite = K.teile_gerundet(q["ergebnis"] * 100, q["umsatz"]) if q["umsatz"] else 0
+        self._schreibe("quartal_abgeschlossen", {"quartal": quartal, "jahr": (self.spieltag - 1) // 336 + 1,
+                                                 "umsatzrendite_prozent": rendite, "ziel_erreicht": False})
+        self._quartalsbuch = {"ergebnis": 0, "umsatz": 0}
+
+    def _erfuellt(self, bedingung: dict) -> bool:
+        return K.erfuellt(bedingung, self.protokoll.ereignisse, self.statistiken, self.spieltag)
+
+    def _pruefe_geschichte(self) -> None:
+        """Kapitel beginnen und enden nach den Triggern aus quests.json (K4, Leitregel 10).
+        Geprueft wird nur das laufende Kapitel und, wenn es fertig ist, das naechste."""
+        for nr, akt in enumerate(self.quests["hauptquest"]["akte"], start=1):
+            k = self.kapitel.get(nr)
+            if k is None:
+                if nr > 1 and (self.kapitel.get(nr - 1) or {}).get("abgeschlossen") is None:
+                    return
+                if not self._erfuellt(akt["freischaltung"]):
+                    return
+                self.kapitel[nr] = {"begonnen": self.spieltag, "abgeschlossen": None}
+                self._schreibe("kapitel_begonnen", {"kapitel": nr, "titel": akt["titel_de"],
+                                                    "neue_regel": akt["neue_regel_de"]})
+                k = self.kapitel[nr]
+            if k["abgeschlossen"] is None:
+                if not self._erfuellt(akt["abschluss"]):
+                    return
+                k["abgeschlossen"] = self.spieltag
+                gewaehlt = [self.entscheidungen[f"{akt['id']}.{e['id']}"] for e in akt["entscheidungen"]
+                            if f"{akt['id']}.{e['id']}" in self.entscheidungen]
+                self._schreibe("kapitel_abgeschlossen", {"kapitel": nr, "dauer_tage": self.spieltag - k["begonnen"],
+                                                         "entscheidungen": gewaehlt})
+
+    @staticmethod
+    def _kapitel_der_szene(szene: str) -> int:
+        m = re.match(r"^(p|s(\d))_", szene)
+        if not m:
+            return 7
+        return 1 if m.group(1) == "p" else int(m.group(2))
+
+    def faellige_szenen(self) -> list[str]:
+        """Szenen, deren Ausloeser erfuellt ist und die noch nicht gezeigt wurden - in Drehbuchreihenfolge.
+        Nur aus begonnenen Kapiteln; Enden und Epilog erst nach epilog_erreicht. Liest nur, aendert nichts."""
+        if not self.quests:
+            return []
+        epilog = any(e["id"] == "epilog_erreicht" for e in self.protokoll.ereignisse)
+        aus = []
+        for szene, bedingung in self.quests["hauptquest"]["drehbuch_ausloeser"].items():
+            if szene in self.gesehen:
+                continue
+            k = self._kapitel_der_szene(szene)
+            if (k == 7 and not epilog) or (k < 7 and k not in self.kapitel):
+                continue
+            if self._erfuellt(bedingung):
+                aus.append(szene)
+        return aus
+
     # ------------------------------------------------------------------ Lesen
     def zustand(self) -> dict:
         """Kopie fuer die Darstellung (04 Abschnitt 3.2: nur lesen)."""
         return copy.deepcopy({"markttag": self.markttag, "spieltag": self.spieltag, "kasse_cent": self.kasse_cent,
                               "angebote": self.angebote, "bestand": self.bestand, "werkstatt": self.werkstatt,
-                              "verkauft": self.verkauft})
+                              "verkauft": self.verkauft, "entscheidungen": self.entscheidungen,
+                              "gesehen": self.gesehen, "kapitel": self.kapitel, "gutachten": self.gutachten,
+                              "reklamationen": self.reklamationen})
 
 
 # ---------------------------------------------------------------------- Lehrbuch-Bot
@@ -371,6 +683,8 @@ def bot_nach_kauf(spiel: Spiel) -> list[dict]:
     for p in spiel.bestand:
         if p["inserat_cent"] is not None:
             continue
+        if p.get("geerbt") == "wagen_4" and spiel.quests and "akt_2.wagen_vier" not in spiel.entscheidungen:
+            continue  # erst entscheiden, was mit Wagen 4 geschieht (K4a 2.5)
         maengel = [bt for bt in spiel.modell["zustand"]["technikbauteile"]
                    if p["fahrzeug"]["zustand"].get(bt, 2) >= 3 and (p["id"], bt) not in offen]
         for bt in maengel:
@@ -382,17 +696,56 @@ def bot_nach_kauf(spiel: Spiel) -> list[dict]:
     return befehle
 
 
-def spiele_bot(seed: str, markttage: int, modell: dict, kanon_roh: dict) -> tuple[Spiel, list[dict]]:
-    """Laesst den Bot spielen und zeichnet jeden Befehl mit Markttag und Ergebnis auf (Replay)."""
-    spiel = Spiel(seed, modell, kanon_roh)
+# Ehrliches Vorgehen des Bots in den Entscheidungen der Hauptgeschichte (Vorschlag Claude).
+BOT_WAHL = {"nordkranz_brief": "hoeflich_ablehnen", "wagen_vier": "offenlegen", "teichmann": "anerkennen",
+            "kuell_doppelrolle": "pruefend_nutzen", "wegwahl": "unabhaengig", "derya_portrait": "buecher_offen"}
+
+
+def bot_geschichte(spiel: Spiel, drehbuch: dict) -> list[dict]:
+    """Befehle fuer die Geschichte: faellige Szenen ansehen, darin entscheiden, Geschichtsarbeit tun."""
+    befehle: list[dict] = []
+    szenen = {s["id"]: s for s in drehbuch["hauptgeschichte"]}
+    for sid in spiel.faellige_szenen():
+        s = szenen[sid]
+        sprecher = next((e["figur"] for e in s["eintraege"] if e["art"] == "rede"), "")
+        befehle.append({"art": "szene_gesehen", "szene": sid, "person": sprecher})
+        optionen = [e for e in s["eintraege"] if e["art"] == "antwort" and "wahl" in e]
+        if optionen:
+            eid = optionen[0]["entscheidung"]
+            befehle.append({"art": "entscheiden", "auftrag": s["abschnitt"], "entscheidung": eid,
+                            "wahl": BOT_WAHL.get(eid, optionen[0]["wahl"])})
+    for r in spiel.reklamationen:
+        if r["status"] == "offen":
+            befehle.append({"art": "reklamation_bearbeiten", "reklamation": r["id"], "loesung": "nacherfuellung"})
+    for p in spiel.bestand:
+        if p.get("geerbt") and not p.get("geprueft"):
+            befehle.append({"art": "pruefen", "fahrzeug": p["id"]})
+        if p.get("geerbt") == "wagen_4" and 2 in spiel.kapitel:
+            if not p.get("papiere_geprueft"):
+                befehle.append({"art": "papiere_pruefen", "fahrzeug": p["id"]})
+            if not p.get("gutachten") and not any(g["fahrzeug"] == p["id"] for g in spiel.gutachten):
+                befehle.append({"art": "gutachten", "fahrzeug": p["id"]})
+    return befehle
+
+
+def spiele_bot(seed: str, markttage: int, modell: dict, kanon_roh: dict, quests: dict | None = None,
+               drehbuch: dict | None = None) -> tuple[Spiel, list[dict]]:
+    """Laesst den Bot spielen und zeichnet jeden Befehl mit Markttag und Ergebnis auf (Replay).
+    Mit quests und drehbuch spielt er die Geschichte mit: Szenen, Entscheidungen, Geschichtsarbeit."""
+    spiel = Spiel(seed, modell, kanon_roh, quests=quests)
     aufzeichnung: list[dict] = []
 
     def fuehre(b: dict) -> None:
         r = spiel.befehl(b)
         aufzeichnung.append({"markttag": spiel.markttag, "befehl": b, "ok": r["ok"], "grund": r.get("grund")})
 
+    spiel.faellig_verlauf = []
     for _ in range(markttage):
         if spiel.markttag % spiel.faktor == 0:
+            if quests and drehbuch:
+                spiel.faellig_verlauf.append({"markttag": spiel.markttag, "szenen": spiel.faellige_szenen()})
+                for b in bot_geschichte(spiel, drehbuch):
+                    fuehre(b)
             for b in bot_befehle(spiel):
                 fuehre(b)
         for b in bot_nach_kauf(spiel):

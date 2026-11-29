@@ -85,7 +85,11 @@ def _figur(name: str) -> tuple[str, bool]:
 def _zeile(z: str) -> dict:
     """Eine Textzeile in einen Eintrag verwandeln (ohne Zweige und Varianten)."""
     if z.startswith("▸"):
-        return {"art": "antwort", "text": z[1:].strip()}
+        rest = z[1:].strip()
+        mo = re.match(r"^`([a-z0-9_]+)=([a-z0-9_]+)`\s*(.*)$", rest)
+        if mo:  # Entscheidungsoption: `entscheidung=wahl` (K4b-Format, IDs aus quests.json)
+            return {"art": "antwort", "entscheidung": mo.group(1), "wahl": mo.group(2), "text": mo.group(3)}
+        return {"art": "antwort", "text": rest}
     if z.startswith("⟶"):
         return {"art": "hinweis", "text": z[1:].strip()}
     if z.startswith(">"):
@@ -156,6 +160,13 @@ def lies(pfad: str) -> list[dict]:
             if puffer:
                 absaetze.append(puffer)
                 puffer = []
+            continue
+        if zeile.startswith("#") or zeile.strip() == "---":
+            # Ueberschriften und Trennlinien sind immer ein eigener Absatz
+            if puffer:
+                absaetze.append(puffer)
+            absaetze.append([zeile.rstrip()])
+            puffer = []
             continue
         puffer.append(zeile.rstrip())
     for absatz in absaetze:
@@ -266,7 +277,7 @@ def _verbinde(de, en, pfad: str):
                 if len(de[k]) != len(en[k]):
                     raise Fehler(f"{pfad}.{k}: {len(de[k])} deutsch, {len(en[k])} englisch")
                 aus[k + "_de"], aus[k + "_en"] = de[k], en[k]
-            elif k in ("art", "figur", "id", "ohne_kanonperson", "abschnitt", "entscheidung"):
+            elif k in ("art", "figur", "id", "ohne_kanonperson", "abschnitt", "entscheidung", "wahl"):
                 aus[k] = de[k]
             elif k == "titel":
                 aus["titel_de"], aus["titel_en"] = de[k], en[k]

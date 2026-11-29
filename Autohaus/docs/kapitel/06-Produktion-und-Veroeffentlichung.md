@@ -158,7 +158,15 @@ Abnahme: `kanon_check.py` 0 Fehler, `validate_daten.py` 0 Fehler (beides am 2026
   - `verhandlungssim._samen` nutzt jetzt denselben SHA-256-Zufall; K2 bleibt danach in allen Prüfungen grün (Abstand Meisterschaft zu Lehrbuch 16,3 %, Grenze 20 %).
   - Golden-Datei `verhandlung.json`: 120 Gesprächslagen mit allen 11 Vorgehen, also 1.320 Gespräche. Godot trifft Preis, Nachlass, Deckungsbeitrag, Gründe und Zugzahlen exakt bzw. auf den Cent; eine Gegenprobe mit drei verfälschten Werten wird erkannt.
   - **Noch nicht verdrahtet:** Das Gespräch ist noch nicht an `KernSpiel` angeschlossen. Dort zahlt der Kunde weiter den K1-Nachlass; die Kanon-Ereignisse `verhandlung_*` schreibt erst der Anschluss.
-- **Noch offen:** `kalkulation.gd` als reine Anzeige, der Anschluss des Gesprächs an `KernSpiel`, `ap_textmodus` und `ap_replays_bots`.
+- **Geschichte mit dem Spiel verbunden (2026-11-29, Vorschlag Claude):**
+  - Der Kern (`spiel_ref.py` und `spiel.gd`, gleich gerechnet) übernimmt den Hof mit den vier geerbten Fahrzeugen.
+  - Neue Spielschritte: Papiere prüfen, Gutachten, Altlast, Woche und Quartal, Reklamation, Preiskampf.
+  - Entscheidungen werden geprüft, kosten Geld und wirken.
+  - Kapitel beginnen und enden nach den Triggern aus `quests.json`.
+  - `faellige_szenen()` meldet die Szenen, deren Auslöser eingetreten ist.
+  - Ein Story-Replay über 45 Spieltage ist in Python und Godot gleich: Prüfsumme, Kasse, Entscheidungen, fällige Szenen jeden Tag; eine Gegenprobe mit geänderter Entscheidung wird erkannt.
+  - `szenen/spiel.tscn` ist jetzt die Startszene: spielbar bis Kapitel 3. Ab Kapitel 4 fehlen Auktion, Audit und Zertifikat.
+- **Noch offen:** `kalkulation.gd` als reine Anzeige, Verkaufsgespräch und Auktion im spielbaren Handel, `ap_textmodus`, Speichern und Laden (`ap_replays_bots`).
 
 **Risiken:** Python und GDScript runden verschieden (hoch; Gegenmittel Cent-Ganzzahlen, ein Rundungsort, SHA-256 beidseitig, 04 §6.4/§7.3). V8-Kalibrierung macht das Spiel vergeblich (mittel; Gegenmittel: Standzeit als sichtbarer Hebel, Schwierigkeit als Regelsatz).
 

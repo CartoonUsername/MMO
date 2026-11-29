@@ -153,8 +153,8 @@
 
 **Decision `nordkranz_brief`** (from `quests.json`):
 
-▸ **Decline politely.** *The player writes two sentences. The game shows them before they go:* "Thank you for the offer and the condolences. The yard stays as it is for now." *(Vera Halm remembers the tone.)*
-▸ **Don't answer.** *The letter goes into the desk drawer with the bank statements. It stays there, in plain sight.*
+▸ `nordkranz_brief=hoeflich_ablehnen` **Decline politely.** *The player writes two sentences. The game shows them before they go:* "Thank you for the offer and the condolences. The yard stays as it is for now." *(Vera Halm remembers the tone.)*
+▸ `nordkranz_brief=nicht_antworten` **Don't answer.** *The letter goes into the desk drawer with the bank statements. It stays there, in plain sight.*
 
 ### 1.5 The Two Numbers (`s1_kassenpruefung`)
 
@@ -292,13 +292,13 @@
 | wholesale | loss after K1 wholesale discount | nobody |
 | conceal | nothing today | maybe everyone, later |
 
-▸ **Disclose.** *The player ticks the second box and writes:* "Rear damage right, repaired professionally, Marosch survey attached."
+▸ `wagen_vier=offenlegen` **Disclose.** *The player ticks the second box and writes:* "Rear damage right, repaired professionally, Marosch survey attached."
 **Ilka** *(phone call, two days later):* I hear you put my survey into the contract. Not many people do that. You'll get your next appointment in two days instead of two weeks. *(Hangs up.)*
 
-▸ **Sell to wholesale.** *A collection truck comes in the morning. The driver signs without looking.*
+▸ `wagen_vier=grosshandel` **Sell to wholesale.** *A collection truck comes in the morning. The driver signs without looking.*
 **Elfi:** The grey one's gone. Get a good price? *(She doesn't wait for the answer.)*
 
-▸ **Conceal.** *The player ticks "none". The survey goes into the drawer, next to Vera Halm's letter.*
+▸ `wagen_vier=verschweigen` **Conceal.** *The player ticks "none". The survey goes into the drawer, next to Vera Halm's letter.*
 *No comment from the game. The next morning Greta is standing in the office, looks at the drawer, says nothing and goes back upstairs.*
 *[Consequence per `quests.json`: own deception in the save; if it comes out, Ilka is gone for good. Greta's third level waits for a later disclosure.]*
 
@@ -457,18 +457,18 @@
 
 *The choice (from `quests.json`), with the sums first:*
 
-▸ **Pay.** *(Cost €2,500.)* "Here's the money. More than the card says."
+▸ `teichmann=bezahlen` **Pay.** *(Cost €2,500.)* "Here's the money. More than the card says."
 **Teichmann** *(takes the envelope after a long hesitation):* Thank you. *(He puts it in his jacket, not in the folder.)* So that's settled, then.
 *He says it like a question. The follow-up quest "The Chain of Owners" is never offered.*
 
-▸ **Acknowledge.** *(Cost €299: a service for Teichmann's van, at the yard, with an invoice.)* "That's how it was. My grandfather kept damage from you, and Bruno and Greta knew about it. I'll write it down for you, with the date, and sign it."
+▸ `teichmann=anerkennen` **Acknowledge.** *(Cost €299: a service for Teichmann's van, at the yard, with an invoice.)* "That's how it was. My grandfather kept damage from you, and Bruno and Greta knew about it. I'll write it down for you, with the date, and sign it."
 *The player writes three lines on yard letterhead. Teichmann reads them twice.*
 **Teichmann:** I'll put that with the other papers. *(Into the plastic folder.)*
 **Teichmann:** And I'll call the colleague. I've owed him that for seventeen years.
 *Follow-up quest "The Chain of Owners" is offered. Customer flow in Walbek rises for 28 game days.*
 **Elfi** *(the next morning):* Teichmann was in here. Bought two rolls and said everything's in order at Dornegg's now. Word for word: in order. I'm not saying anything.
 
-▸ **Send him away.** "That was eighteen years ago. I wasn't there."
+▸ `teichmann=wegschicken` **Send him away.** "That was eighteen years ago. I wasn't there."
 **Teichmann** *(puts the contracts back in the folder):* True. You weren't.
 *He screws the thermos shut and walks to the van. The next morning Elfi has the sentence word for word. Teichmann's colleagues never buy at the yard again. Greta's third level can no longer be reached in this save.*
 
@@ -578,14 +578,14 @@
 
 *At the last auction the player stopped at seven. Küll knew because the player told him.*
 
-▸ **Use him, carefully.** *Keep hiring Küll, but only tell him what Nordkranz may know too.*
+▸ `kuell_doppelrolle=pruefend_nutzen` **Use him, carefully.** *Keep hiring Küll, but only tell him what Nordkranz may know too.*
 **Küll** *(next time, a week later):* You've been asking me more than you tell me lately. *(He grins.)* Good. Lot 233, I'll tell you something I won't tell them over there.
 
-▸ **Raise it openly.** "You work for Nordkranz too."
+▸ `kuell_doppelrolle=offen_ansprechen` **Raise it openly.** "You work for Nordkranz too."
 **Küll:** I work for everyone who pays me. Now you know, and that's why I don't lie to you either. *(Pause.)* Half commission for you from now on. Because you asked instead of talking.
 *That same evening Vera Halm knows that the player knows.*
 
-▸ **Drop him.** *No more calls to Küll.*
+▸ `kuell_doppelrolle=fallen_lassen` **Drop him.** *No more calls to Küll.*
 *From now on the player drives to the hall themselves: half a day's drive per auction. Küll greets them in the hall with his chin, like everyone else.*
 
 ### 4.6 The Old Offer (`s4_altes_angebot`)
@@ -728,12 +728,12 @@
 | Nordkranz | superior and ally | rival with respect |
 | Classics circle | no tips until the classics certificate | open |
 
-▸ **Franchise.** *The player signs page twelve.*
+▸ `wegwahl=franchise` **Franchise.** *The player signs page twelve.*
 **Vera** *(on the phone, an hour later):* Thank you. *(Pause.)* I'll tell you one thing I don't tell anyone else: in your place I'd have thought about it for a long time. *(Hangs up.)*
 **Greta** *(at the window as the player comes upstairs):* Blue. *(She nods.)* As long as nobody lies. That isn't in any contract.
 **Elfi** *(the next morning, as two people in blue measure up the sign):* Well, at least the gate's getting painted now.
 
-▸ **Independent.** *The player fills in the guild form and puts Vera's folder back in the blue envelope.*
+▸ `wegwahl=unabhaengig` **Independent.** *The player fills in the guild form and puts Vera's folder back in the blue envelope.*
 **Vera** *(on the phone):* Shame. Really. *(Pause.)* Then I'll see you at the auction. I'll keep bidding with a limit. I hope you will too.
 **Greta:** Your grandfather would have done exactly the same. *(Pause.)* Not because of the sign. Out of spite. Don't you do it out of spite.
 **Elfi:** Certified House. Do I have to write that on the bread bags now? I'll do it. I'm not saying anything.
@@ -782,15 +782,15 @@
 
 `[end]`
 
-▸ **Open books.** *The player shows the two numbers, gross profit and operating result, twelve weeks, the bad ones too.*
+▸ `derya_portrait=buecher_offen` **Open books.** *The player shows the two numbers, gross profit and operating result, twelve weeks, the bad ones too.*
 **Derya** *(writes fast, then slowly):* One percent of turnover. Nobody writes that. *(Pause.)* I'll write it.
 *The article appears three days later, announced the evening before (R10 §M.5): "What's left of a car – a yard in Walbek does the sums." Effect like a press report per K6.*
 
-▸ **Only the successes.** *The player shows the three best sales and the certificates.*
+▸ `derya_portrait=nur_erfolge` **Only the successes.** *The player shows the three best sales and the certificates.*
 **Derya:** Nice. *(She doesn't switch the recorder off.)* And the other forty-eight?
 *She checks. The article names the gap, factually, without malice. Customer flow stays the same; the trade reputation axis drops.*
 
-▸ **Decline.** "I'd rather not comment."
+▸ `derya_portrait=ablehnen` **Decline.** "I'd rather not comment."
 **Derya:** If you say nothing, I'll write that too. "Declined to comment" is a sentence readers understand.
 *That exact sentence appears in the article. No further consequence.*
 

@@ -110,3 +110,34 @@ func test_liquiditaetswarnung_wie_python() -> void:
 	pruefe_wahr(warnungen.size() == 2, "zwei Spieltage, zwei Warnungen")
 	pruefe_gleich(spiel.kasse_cent, int(soll["kasse_cent"]), "Kasse")
 	pruefe_gleich(spiel.protokoll.pruefsumme(), soll["pruefsumme"], "Pruefsumme")
+
+
+func test_replay_geschichte_wie_python() -> void:
+	# Handel und Geschichte zusammen: Szenen faellig, Entscheidungen, Kapitel, Pruefsumme (K4 im Kern).
+	var r: Dictionary = golden["geschichte"]
+	var quests := _lies("res://daten/kern/quests.json")
+	var spiel := KernSpiel.new(r["seed"], modell, kanon_roh, {}, quests)
+	var faellig: Array = r["faellig"]
+	var fi := 0
+	var i := 0
+	for eintrag in r["befehle"]:
+		while spiel.markttag < int(eintrag["markttag"]):
+			spiel.schritt()
+		while fi < faellig.size() and int(faellig[fi]["markttag"]) <= spiel.markttag:
+			if int(faellig[fi]["markttag"]) == spiel.markttag:
+				pruefe_gleich(spiel.faellige_szenen(), faellig[fi]["szenen"], "faellige Szenen am Markttag %d" % spiel.markttag)
+			fi += 1
+		var ergebnis := spiel.befehl(eintrag["befehl"])
+		pruefe_gleich(ergebnis["ok"], eintrag["ok"], "Befehl %d %s" % [i, eintrag["befehl"]])
+		i += 1
+	while spiel.markttag < int(r["markttage"]):
+		spiel.schritt()
+	pruefe_gleich(spiel.kasse_cent, int(r["kasse_cent"]), "Kasse")
+	pruefe_gleich(spiel.protokoll.ereignisse.size(), int(r["ereignisse"]), "Ereignisse")
+	pruefe_gleich(spiel.protokoll.pruefsumme(), r["pruefsumme"], "Pruefsumme")
+	pruefe_gleich(spiel.entscheidungen, r["entscheidungen"], "Entscheidungen")
+	pruefe_gleich(spiel.gesehen, r["gesehen"], "gesehene Szenen")
+	for nr in r["kapitel"]:
+		pruefe_wahr(spiel.kapitel.has(int(nr)), "Kapitel %s" % nr)
+		pruefe_gleich(spiel.kapitel[int(nr)]["begonnen"], int(r["kapitel"][nr]["begonnen"]), "Kapitel %s begonnen" % nr)
+	pruefe_gleich(spiel.faellige_szenen(), r["faellig_am_ende"], "faellige Szenen am Ende")
