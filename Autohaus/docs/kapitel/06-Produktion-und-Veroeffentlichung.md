@@ -171,7 +171,9 @@ Abnahme: `kanon_check.py` 0 Fehler, `validate_daten.py` 0 Fehler (beides am 2026
   - Händlerauktion Lindhafen: einmal je Woche vier Lose, Limit gegen ein verdecktes Feld (Händler, Nordkranz bei Klein- und Kompaktwagen), Zuschlag = Feld + 100 €, dazu Kommission (250 € + 1 %) und Transport (150 €). Die Zahlen für Feld und Schritt sind Schätzung Claude.
   - Python-Referenz und Godot sind gleich: ein Replay über 100 Spieltage mit 116 Gesprächsabschlüssen, 21 Geboten und allen sechs Kapiteln stimmt auf den Cent; eine Gegenprobe mit geänderter Kasse wird erkannt.
   - Oberfläche: `GespraechFenster`, `AuktionFenster`; der Bildmodus `--spiel-bilder` zeigt beide.
-- **Noch offen:** `kalkulation.gd` als reine Anzeige, Franchise-Audit und Zertifikat als Spielhandlung, Inzahlungnahme im Gespräch, `ap_textmodus`, Speichern und Laden (`ap_replays_bots`).
+- **Inzahlungnahme im Gespräch (2026-11-29, Vorschlag Claude):** Hat der Kunde einen Altwagen, bewertet der Spieler ihn offen (K1-Einkaufsgrenze ohne Aufbereitung) und bietet einen Betrag; der Kunde nimmt an, wenn der Betrag seine verdeckte Erwartung (55–80 % des Marktwerts, Schätzung) erreicht. Beim Abschluss wird angerechnet, der Altwagen kommt mit diesem Einkaufspreis in den Bestand (`inzahlungnahme_angeboten`, `inzahlungnahme_abgeschlossen`). Python und Godot gleich; im Bot-Vergleich über 8 Seeds × 60 Tage bringt sie leicht mehr Abschlüsse (51,9 statt 49,3) und etwas mehr Betriebswert.
+- **Testläufer:** zählt jetzt Skriptfehler während eines Tests als Fehler (Logger), eine Gegenprobe mit absichtlichem Absturz schlägt an.
+- **Noch offen:** `kalkulation.gd` als reine Anzeige, Franchise-Audit und Zertifikat als Spielhandlung, `ap_textmodus`, Speichern und Laden (`ap_replays_bots`).
 
 **Risiken:** Python und GDScript runden verschieden (hoch; Gegenmittel Cent-Ganzzahlen, ein Rundungsort, SHA-256 beidseitig, 04 §6.4/§7.3). V8-Kalibrierung macht das Spiel vergeblich (mittel; Gegenmittel: Standzeit als sichtbarer Hebel, Schwierigkeit als Regelsatz).
 

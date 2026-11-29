@@ -38,6 +38,7 @@ var reklamationen: Array = []
 var taeuschungen := 0
 var rivale_preiskampf := false
 var verhandlung: Dictionary = {}
+var standardmarkt: KernMarkt           ## Bezugsmarkt der K1-Rechnungen (preissim-Standard "autohaus")
 var gespraeche: Array = []             ## {id, fahrzeug, status, lage, spiel: KernGespraech, ablauf_markttag, angebot}
 var auktion := {"woche": -1, "lose": []}
 var _wochenbuch := {"ergebnis": 0, "verkaeufe": 0, "einkaeufe": 0}
@@ -54,6 +55,7 @@ func _init(p_seed: String, p_modell: Dictionary, kanon_roh: Dictionary, p_konfig
 	konfig.merge(p_konfig, true)
 	faktor = int(modell["zeit"]["marktzeit_faktor"])
 	markt = KernMarkt.new(seed, modell, kanon)
+	standardmarkt = KernMarkt.new("autohaus", modell, kanon)
 	protokoll = KernProtokoll.new(kanon_roh)
 	kasse_cent = int(konfig["startkasse_cent"])
 	quests = KernRechnen.ganzzahlig(p_quests)
@@ -740,7 +742,36 @@ func _gespraech_zug(b: Dictionary) -> Dictionary:
 			var ab := s.abschliessbar()
 			if not ab[0]:
 				return {"ok": false, "grund": ab[1]}
+			var alt: Variant = g.get("altwagen")
+			if alt != null and alt["status"] == "vereinbart" and int(alt["anrechnung_cent"]) > KernKalkulation.cent(s.preis):
+				return {"ok": false, "grund": "anrechnung_ueber_preis"}
 			return _gespraech_abschluss(g)
+		"inzahlung_bewerten":
+			if not g["lage"]["kunde"]["hat_altfahrzeug"]:
+				return {"ok": false, "grund": "kein_altfahrzeug"}
+			if g.has("altwagen"):
+				return {"ok": false, "grund": "schon_bewertet"}
+			_altwagen_bewerten(g)
+		"inzahlung_anbieten":
+			var a: Variant = g.get("altwagen")
+			if a == null or a["status"] == "vereinbart":
+				return {"ok": false, "grund": "nicht_bewertet" if a == null else "schon_vereinbart"}
+			var betrag := int(b.get("betrag_cent", 0))
+			if betrag <= 0:
+				return {"ok": false, "grund": "betrag_ungueltig"}
+			if betrag > KernKalkulation.cent(s.preis):
+				return {"ok": false, "grund": "anrechnung_ueber_preis"}
+			var mw_alt: int = a["marktwert_cent"]
+			_schreibe("inzahlungnahme_angeboten", {"fahrzeug": a["id"], "kunde": g["id"], "angebot_eur": eur(betrag),
+				"marktwert_eur": eur(mw_alt),
+				"abschlag_prozent": KernRechnen.teile_gerundet((mw_alt - betrag) * 100, mw_alt) if mw_alt != 0 else 0})
+			if betrag >= int(a["erwartung_cent"]):
+				a["status"] = "vereinbart"
+				a["anrechnung_cent"] = betrag
+				s.vertrauen = mini(10, s.vertrauen + 1)
+			elif int(a["angebote"]) > 0:
+				s.geduld -= 1
+			a["angebote"] = int(a["angebote"]) + 1
 		"aufgeben":
 			_gespraech_ende(g, "gehen_gelassen", "spieler")
 			return {"ok": true}
@@ -776,7 +807,46 @@ func _gespraech_abschluss(g: Dictionary) -> Dictionary:
 		_buche(-aufwand)
 		p["reparatur_cent"] += aufwand
 	_verkaufe(p, vk)
+	if g.has("altwagen") and g["altwagen"]["status"] == "vereinbart":
+		_altwagen_uebernehmen(g)
 	return {"ok": true, "preis_cent": vk}
+
+
+## Inzahlungnahme (K2, Vorschlag Claude): Spiegel von spiel_ref.Spiel._altwagen_bewerten.
+func _altwagen_bewerten(g: Dictionary) -> void:
+	var nr := int(str(g["id"]).substr(1))
+	var tag := _tag()
+	var f := KernHandel.erzeuge_angebot(seed + "|altwagen", nr, tag, konfig["region"], modell, kanon)
+	f["einkaufsquelle"] = "inzahlungnahme"
+	var mehr := 2 + int(KernMarkt.gleichverteilt([seed, "altwagen", nr, "alter"]) * 4)
+	f["alter_jahre"] = float(f["alter_jahre"]) + mehr
+	f["km"] = int(f["km"]) + mehr * 15000
+	var mw: float = KernBewertung.marktwert(f, tag, markt, modell, kanon)["marktwert_eur"]
+	var grenze: float = KernKalkulation.max_einkaufspreis(f, tag, markt, standardmarkt, modell, kanon,
+		{"aufbereitung": "keine"})["max_einkaufspreis_eur"]
+	var u := KernMarkt.gleichverteilt([seed, "altwagen", nr, "erwartung"])
+	g["altwagen"] = {"id": str(g["id"]) + "-alt", "fahrzeug": f, "marktwert_cent": KernKalkulation.cent(mw),
+		"vorschlag_cent": maxi(0, KernKalkulation.cent(grenze)), "erwartung_cent": KernKalkulation.cent(mw * (0.55 + 0.25 * u)),
+		"status": "bewertet", "anrechnung_cent": 0, "angebote": 0}
+
+
+func _altwagen_uebernehmen(g: Dictionary) -> void:
+	var a: Dictionary = g["altwagen"]
+	var betrag: int = a["anrechnung_cent"]
+	_buche(-betrag)
+	_wochenbuch["einkaeufe"] += 1
+	zaehler["fahrzeug"] += 1
+	var fid := "f%d" % zaehler["fahrzeug"]
+	var f: Dictionary = a["fahrzeug"].duplicate(true)
+	f["einkaufspreis_eur"] = betrag / 100.0
+	f["kanaele"] = konfig["kanaele"].duplicate()
+	f["fotos"] = int(konfig["fotos"])
+	f["historie_offengelegt"] = true
+	f["beschreibung_vollstaendig"] = true
+	bestand.append({"id": fid, "fahrzeug": f, "ek_cent": betrag, "reparatur_cent": 0, "standkosten_cent": 0,
+		"eingang_markttag": markttag, "inserat_cent": null, "angebot": a["id"], "_woche": 0})
+	markt.melde_kauf(f["segment"], markttag)
+	_schreibe("inzahlungnahme_abgeschlossen", {"fahrzeug": fid, "kunde": g["id"], "anrechnung_eur": eur(betrag)})
 
 
 # ------------------------------------------------------------------ Auktion (K9, Lindhafen)

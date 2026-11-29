@@ -261,6 +261,68 @@ class Verkaufsgespraech(unittest.TestCase):
                          "gespraech_unbekannt")
 
 
+def _spiel_mit_altwagenkunde():
+    s = S.Spiel("inzahlung", MODELL, KANON_KERN, {"verkaufsgespraech": "spieler"}, QUESTS, VERHANDLUNG)
+    for p in s.bestand:
+        s.befehl({"art": "inserieren", "fahrzeug": p["id"], "preis_cent": S.cent(S.P.marktwert(
+            s._fahrzeug(p["fahrzeug"]), s._tag(), s.markt, modell=s.modell, kanon=s.kanon)["inseratsniveau_eur"])})
+    for _ in range(7 * 60):
+        for g in s.gespraeche:
+            if g["status"] == "offen" and g["lage"].kunde.hat_altfahrzeug:
+                return s, g
+        s.schritt()
+    raise AssertionError("kein Kunde mit Altwagen")
+
+
+class Inzahlungnahme(unittest.TestCase):
+    """K2: Altwagen offen bewerten, anbieten, beim Abschluss anrechnen (Vorschlag Claude)."""
+
+    def test_ablauf_und_buchung(self):
+        s, g = _spiel_mit_altwagenkunde()
+        zug = lambda z, **x: s.befehl(dict({"art": "gespraech", "verhandlung": g["id"], "zug": z}, **x))  # noqa: E731
+        self.assertEqual(zug("inzahlung_anbieten", betrag_cent=100)["grund"], "nicht_bewertet")
+        self.assertTrue(zug("inzahlung_bewerten")["ok"])
+        self.assertEqual(zug("inzahlung_bewerten")["grund"], "schon_bewertet")
+        a = g["altwagen"]
+        self.assertLess(a["vorschlag_cent"], a["marktwert_cent"], "der Haendler bietet unter Marktwert")
+        self.assertEqual(zug("inzahlung_anbieten", betrag_cent=S.cent(g["spiel"].preis) + 1)["grund"],
+                         "anrechnung_ueber_preis")
+        geduld = g["spiel"].geduld
+        self.assertTrue(zug("inzahlung_anbieten", betrag_cent=a["erwartung_cent"] - 1)["ok"])
+        self.assertEqual((a["status"], g["spiel"].geduld), ("bewertet", geduld), "erstes Angebot kostet nichts")
+        self.assertTrue(zug("inzahlung_anbieten", betrag_cent=a["erwartung_cent"])["ok"])
+        self.assertEqual(a["status"], "vereinbart")
+        # Abschluss erzwingen: Preis auf die Zahlungsbereitschaft, Einwaende weg, Vertrauen hoch
+        sp = g["spiel"]
+        sp.offen.clear()
+        sp.vertrauen = 10
+        sp.preis = min(sp.preis, sp.zb)
+        if a["anrechnung_cent"] > S.cent(sp.preis):
+            self.skipTest("Altwagen teurer als der Preis nach Zahlungsbereitschaft")
+        kasse, n = s.kasse_cent, len(s.bestand)
+        r = zug("abschliessen")
+        self.assertTrue(r["ok"], r)
+        v = s.verkauft[-1]
+        self.assertEqual(s.kasse_cent - kasse, v["vk_cent"] - v["steuer_cent"] - v["ruecklage_cent"] - a["anrechnung_cent"])
+        self.assertEqual(len(s.bestand), n, "einer raus, der Altwagen rein")
+        neu = s.bestand[-1]
+        self.assertEqual((neu["ek_cent"], neu["fahrzeug"]["einkaufsquelle"]), (a["anrechnung_cent"], "inzahlungnahme"))
+        self.assertEqual(s.protokoll.ereignisse[-1]["id"], "inzahlungnahme_abgeschlossen")
+
+    def test_ohne_altwagen_nicht_moeglich(self):
+        s, g = _spiel_mit_kunde()
+        while g["lage"].kunde.hat_altfahrzeug:
+            s.befehl({"art": "gespraech", "verhandlung": g["id"], "zug": "aufgeben"})
+            for _ in range(60):
+                s.schritt()
+                offen = [x for x in s.gespraeche if x["status"] == "offen"]
+                if offen:
+                    g = offen[0]
+                    break
+        self.assertEqual(s.befehl({"art": "gespraech", "verhandlung": g["id"], "zug": "inzahlung_bewerten"})["grund"],
+                         "kein_altfahrzeug")
+
+
 class Auktion(unittest.TestCase):
     """K9 Lindhafen: einmal je Woche, Limit gegen das Feld, Zuschlag plus Kommission und Transport."""
 

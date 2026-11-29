@@ -69,7 +69,7 @@ func _label(text: String, groesse: int = 15, farbe: Color = TEXT) -> Label:
 ## Vorschlag fuer das Limit: K1-Einkaufsgrenze minus Kommission (geschaetzt) und Transport.
 func vorschlag_cent(los: Dictionary) -> int:
 	var tag := KernBewertung.tag_aus_markttag(spiel.markttag, spiel.modell)
-	var grenze: float = KernKalkulation.max_einkaufspreis(los["fahrzeug"], tag, spiel.markt, spiel.markt,
+	var grenze: float = KernKalkulation.max_einkaufspreis(los["fahrzeug"], tag, spiel.markt, spiel.standardmarkt,
 		spiel.modell, kanon)["max_einkaufspreis_eur"]
 	var nk: Dictionary = spiel.modell["nebenkosten"]
 	var kommission := KernKalkulation.cent(float(nk["auktion_kommission_fix_eur"]) + float(nk["auktion_kommission_anteil"]) * grenze)

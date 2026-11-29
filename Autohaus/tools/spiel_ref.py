@@ -761,7 +761,37 @@ class Spiel:
             moeglich, grund = s.abschliessbar()
             if not moeglich:
                 return {"ok": False, "grund": grund}
+            a = g.get("altwagen")
+            if a and a["status"] == "vereinbart" and a["anrechnung_cent"] > cent(s.preis):
+                return {"ok": False, "grund": "anrechnung_ueber_preis"}
             return self._gespraech_abschluss(g)
+        elif zug == "inzahlung_bewerten":
+            if not g["lage"].kunde.hat_altfahrzeug:
+                return {"ok": False, "grund": "kein_altfahrzeug"}
+            if "altwagen" in g:
+                return {"ok": False, "grund": "schon_bewertet"}
+            self._altwagen_bewerten(g)
+        elif zug == "inzahlung_anbieten":
+            a = g.get("altwagen")
+            if a is None or a["status"] == "vereinbart":
+                return {"ok": False, "grund": "nicht_bewertet" if a is None else "schon_vereinbart"}
+            betrag = int(b.get("betrag_cent", 0))
+            if betrag <= 0:
+                return {"ok": False, "grund": "betrag_ungueltig"}
+            if betrag > cent(s.preis):
+                return {"ok": False, "grund": "anrechnung_ueber_preis"}
+            mw = a["marktwert_cent"]
+            self._schreibe("inzahlungnahme_angeboten", {
+                "fahrzeug": a["id"], "kunde": g["id"], "angebot_eur": eur(betrag), "marktwert_eur": eur(mw),
+                "abschlag_prozent": K.teile_gerundet((mw - betrag) * 100, mw) if mw else 0})
+            if betrag >= a["erwartung_cent"]:
+                a["status"], a["anrechnung_cent"] = "vereinbart", betrag
+                s.vertrauen = min(10, s.vertrauen + 1)
+            else:
+                # offen bewertet: kostet kein Vertrauen; erst jedes weitere Nachbessern kostet Geduld
+                if a["angebote"] > 0:
+                    s.geduld -= 1
+            a["angebote"] += 1
         elif zug == "aufgeben":
             self._gespraech_ende(g, "gehen_gelassen", "spieler")
             return {"ok": True}
@@ -778,6 +808,41 @@ class Spiel:
             if unten <= s.vertrauen <= oben:
                 return stufe["id"]
         return ""
+
+    def _altwagen_bewerten(self, g: dict) -> None:
+        """Inzahlungnahme (K2, Vorschlag Claude): das Altfahrzeug des Kunden entsteht aus dem Seed; der Haendler
+        bewertet es top-down (K1 max_einkaufspreis, ohne Aufbereitung). Der Kunde erwartet 55 bis 80 Prozent des
+        Marktwerts (Schaetzung Claude; dass Kunden ueberschaetzen, ist belegt, R11 E28 - wie stark, nicht)."""
+        nr = int(g["id"][1:])
+        tag = self._tag()
+        f = P.erzeuge_angebot(self.seed + "|altwagen", nr, tag, self.konfig["region"], self.modell, self.kanon)
+        f.einkaufsquelle = "inzahlungnahme"
+        # Der Altwagen ist der Wagen, den der Kunde ersetzen will: zwei bis fuenf Jahre aelter, entsprechend gelaufen.
+        mehr = 2 + int(P._gleichverteilt(self.seed, "altwagen", nr, "alter") * 4)
+        f.alter_jahre += mehr
+        f.km += mehr * 15_000
+        mw = P.marktwert(f, tag, self.markt, modell=self.modell, kanon=self.kanon)["marktwert_eur"]
+        grenze = P.max_einkaufspreis(f, tag, None, "keine", None, "eigene_werkstatt", True, self.markt,
+                                     self.seed, self.modell, self.kanon)["max_einkaufspreis_eur"]
+        u = P._gleichverteilt(self.seed, "altwagen", nr, "erwartung")
+        g["altwagen"] = {"id": g["id"] + "-alt", "fahrzeug": vars(f), "marktwert_cent": cent(mw),
+                         "vorschlag_cent": max(0, cent(grenze)), "erwartung_cent": cent(mw * (0.55 + 0.25 * u)),
+                         "status": "bewertet", "anrechnung_cent": 0, "angebote": 0}
+
+    def _altwagen_uebernehmen(self, g: dict) -> None:
+        a = g["altwagen"]
+        betrag = a["anrechnung_cent"]
+        self._buche(-betrag)
+        self._wochenbuch["einkaeufe"] += 1
+        self.zaehler["fahrzeug"] += 1
+        fid = f"f{self.zaehler['fahrzeug']}"
+        f = dict(a["fahrzeug"], einkaufspreis_eur=betrag / 100.0, kanaele=list(self.konfig["kanaele"]),
+                 fotos=self.konfig["fotos"], historie_offengelegt=True, beschreibung_vollstaendig=True)
+        self.bestand.append({"id": fid, "fahrzeug": f, "ek_cent": betrag, "reparatur_cent": 0, "standkosten_cent": 0,
+                             "eingang_markttag": self.markttag, "inserat_cent": None, "angebot": a["id"], "_woche": 0})
+        self.markt.melde_kauf(f["segment"], self.markttag)
+        self._schreibe("inzahlungnahme_abgeschlossen", {"fahrzeug": fid, "kunde": g["id"],
+                                                        "anrechnung_eur": eur(betrag)})
 
     def _gespraech_abschluss(self, g: dict) -> dict:
         s, lage = g["spiel"], g["lage"]
@@ -796,6 +861,8 @@ class Spiel:
             self._buche(-aufwand)
             p["reparatur_cent"] += aufwand
         self._verkaufe(p, self._fahrzeug(p["fahrzeug"]), self._tag(), vk)
+        if g.get("altwagen", {}).get("status") == "vereinbart":
+            self._altwagen_uebernehmen(g)
         return {"ok": True, "preis_cent": vk}
 
     # ------------------------------------------------------------------ Auktion (K9, Lindhafen)
@@ -1010,6 +1077,9 @@ def bot_geschichte(spiel: Spiel, drehbuch: dict) -> list[dict]:
     return befehle
 
 
+BOT_INZAHLUNG = True  # der Bot nimmt offen bewertete Altwagen; abschaltbar fuer Vergleiche
+
+
 def bot_gespraech(spiel: Spiel, fuehre) -> None:
     """Fuehrt offene Verkaufsgespraeche nach dem Lehrbuch (K2): Bedarf, Praesentation, gute Antworten,
     Forderung anhoeren, oberhalb der Untergrenze annehmen, sonst gehen lassen."""
@@ -1018,6 +1088,12 @@ def bot_gespraech(spiel: Spiel, fuehre) -> None:
         for zug in ("bedarf", "praesentation"):
             if g["status"] == "offen":
                 fuehre({"art": "gespraech", "verhandlung": gid, "zug": zug})
+        if BOT_INZAHLUNG and g["status"] == "offen" and g["lage"].kunde.hat_altfahrzeug:
+            # Offene Bewertung, einmal angeboten; wer mehr erwartet, behaelt seinen Altwagen.
+            fuehre({"art": "gespraech", "verhandlung": gid, "zug": "inzahlung_bewerten"})
+            if g["status"] == "offen" and 0 < g["altwagen"]["vorschlag_cent"] <= g["spiel"].preis * 50:
+                fuehre({"art": "gespraech", "verhandlung": gid, "zug": "inzahlung_anbieten",
+                        "betrag_cent": g["altwagen"]["vorschlag_cent"]})
         for _ in range(12):
             if g["status"] != "offen" or not s.offen:
                 break

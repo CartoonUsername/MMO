@@ -19,6 +19,7 @@ var spiel: KernSpiel
 var gid := ""
 var fahrzeug_name := ""
 var inhalt: VBoxContainer
+var kanon: Dictionary = {}
 
 
 func _ready() -> void:
@@ -139,6 +140,8 @@ func zeichne() -> void:
 			_knopf(inhalt, "Darüber hinweggehen", {"art": "gespraech", "verhandlung": gid, "zug": "uebergehen"})
 	else:
 		inhalt.add_child(_label("Keine offenen Einwände.", 15, GUT))
+	if kunde["hat_altfahrzeug"] and s.bedarf_ermittelt:
+		_zeige_altwagen(g)
 	var zeile := HBoxContainer.new()
 	zeile.add_theme_constant_override("separation", 6)
 	inhalt.add_child(zeile)
@@ -157,3 +160,49 @@ func zeichne() -> void:
 	spaeter.text = "  Später weiter  "
 	spaeter.pressed.connect(schliesse)
 	zeile2.add_child(spaeter)
+
+
+## Inzahlungnahme: erst bewerten (Haendlerrechnung sichtbar), dann einen Betrag anbieten.
+func _zeige_altwagen(g: Dictionary) -> void:
+	var zeile := HBoxContainer.new()
+	zeile.add_theme_constant_override("separation", 6)
+	if not g.has("altwagen"):
+		inhalt.add_child(_label("Der Kunde hat einen Altwagen, den er loswerden möchte.", 14, TEXT_LEISE))
+		inhalt.add_child(zeile)
+		_knopf(zeile, "Altwagen ansehen und bewerten", {"art": "gespraech", "verhandlung": gid, "zug": "inzahlung_bewerten"})
+		return
+	var a: Dictionary = g["altwagen"]
+	var f: Dictionary = a["fahrzeug"]
+	var name: String = str(f["segment"]).capitalize()
+	if not kanon.is_empty():
+		name = "%s %s" % [kanon["marken"].get(f["marke"], {}).get("name", f["marke"]),
+			kanon["segmente"].get(f["segment"], {}).get("name_de", f["segment"])]
+	inhalt.add_child(_label("Altwagen: %s · %d J · %s km  ·  Marktwert %s  ·  Ihre Rechnung: höchstens %s" % [
+		name, int(f["alter_jahre"]), SpielAnzeige.tausender(int(f["km"])), SpielAnzeige.eur(int(a["marktwert_cent"])),
+		SpielAnzeige.eur(int(a["vorschlag_cent"]))], 14))
+	if a["status"] == "vereinbart":
+		inhalt.add_child(_label("Vereinbart: %s werden beim Abschluss angerechnet." % SpielAnzeige.eur(int(a["anrechnung_cent"])), 14, GUT))
+		return
+	if int(a["angebote"]) > 0:
+		inhalt.add_child(_label("Der Kunde will mehr für seinen Wagen.", 14, SCHLECHT))
+	inhalt.add_child(zeile)
+	zeile.add_child(_label_kurz("Anrechnung (€):"))
+	var feld := SpinBox.new()
+	feld.min_value = 0
+	feld.max_value = 100000
+	feld.step = 1
+	feld.value = maxi(int(a["vorschlag_cent"]), 0) / 100
+	feld.custom_minimum_size.x = 130
+	zeile.add_child(feld)
+	var k := Button.new()
+	k.text = "  Anbieten  "
+	k.pressed.connect(func(): zug.emit({"art": "gespraech", "verhandlung": gid, "zug": "inzahlung_anbieten",
+		"betrag_cent": int(feld.value) * 100}))
+	zeile.add_child(k)
+
+
+func _label_kurz(text: String) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_color_override("font_color", TEXT_LEISE)
+	return l

@@ -154,6 +154,7 @@ func _gespraech_oeffnen(gid: String) -> void:
 	var g: Variant = spiel.gespraech(gid)
 	if g == null:
 		return
+	gespraech_fenster.kanon = kanon
 	gespraech_fenster.oeffne(spiel, gid, _name_von(g["fahrzeug"]))
 
 
@@ -162,7 +163,8 @@ func _auf_gespraechszug(b: Dictionary) -> void:
 	var texte := {"bedarf": "Bedarf erfragt.", "praesentation": "Fahrzeug gezeigt.", "antwort": "Geantwortet.",
 		"uebergehen": "Weiter im Gespräch.", "zugabe": "Zugabe angeboten.", "forderung": "Der Kunde nennt seinen Preis.",
 		"annehmen": "Angebot angenommen.", "halten": "Preis gehalten.", "abschliessen": "Handschlag!",
-		"aufgeben": "Kunde verabschiedet."}
+		"aufgeben": "Kunde verabschiedet.", "inzahlung_bewerten": "Altwagen bewertet.",
+		"inzahlung_anbieten": "Angebot für den Altwagen gemacht."}
 	_melde(r, texte.get(b["zug"], "OK"))
 	gespraech_fenster.zeichne()
 	_aktualisiere()
@@ -570,6 +572,8 @@ func _mache_bilder(ordner: String) -> void:
 		_gespraech_oeffnen(gid)
 		_auf_gespraechszug({"art": "gespraech", "verhandlung": gid, "zug": "bedarf"})
 		_auf_gespraechszug({"art": "gespraech", "verhandlung": gid, "zug": "praesentation"})
+		if offen[0]["lage"]["kunde"]["hat_altfahrzeug"]:
+			_auf_gespraechszug({"art": "gespraech", "verhandlung": gid, "zug": "inzahlung_bewerten"})
 		await _bild(ordner, "spiel-5-gespraech")
 		gespraech_fenster.schliesse()
 	_lies_alles()
