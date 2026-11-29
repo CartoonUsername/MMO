@@ -157,7 +157,7 @@ Abnahme: `kanon_check.py` 0 Fehler, `validate_daten.py` 0 Fehler (beides am 2026
   - Die Züge sind einzeln aufrufbar (so spielt der Spieler); `spielen(vorgehen)` ist der Bot.
   - `verhandlungssim._samen` nutzt jetzt denselben SHA-256-Zufall; K2 bleibt danach in allen Prüfungen grün (Abstand Meisterschaft zu Lehrbuch 16,3 %, Grenze 20 %).
   - Golden-Datei `verhandlung.json`: 120 Gesprächslagen mit allen 11 Vorgehen, also 1.320 Gespräche. Godot trifft Preis, Nachlass, Deckungsbeitrag, Gründe und Zugzahlen exakt bzw. auf den Cent; eine Gegenprobe mit drei verfälschten Werten wird erkannt.
-  - **Noch nicht verdrahtet:** Das Gespräch ist noch nicht an `KernSpiel` angeschlossen. Dort zahlt der Kunde weiter den K1-Nachlass; die Kanon-Ereignisse `verhandlung_*` schreibt erst der Anschluss.
+  - **Damals noch nicht verdrahtet (inzwischen erledigt, siehe unten):** Das Gespräch war noch nicht an `KernSpiel` angeschlossen. Dort zahlt der Kunde weiter den K1-Nachlass; die Kanon-Ereignisse `verhandlung_*` schreibt erst der Anschluss.
 - **Geschichte mit dem Spiel verbunden (2026-11-29, Vorschlag Claude):**
   - Der Kern (`spiel_ref.py` und `spiel.gd`, gleich gerechnet) übernimmt den Hof mit den vier geerbten Fahrzeugen.
   - Neue Spielschritte: Papiere prüfen, Gutachten, Altlast, Woche und Quartal, Reklamation, Preiskampf.
@@ -165,8 +165,13 @@ Abnahme: `kanon_check.py` 0 Fehler, `validate_daten.py` 0 Fehler (beides am 2026
   - Kapitel beginnen und enden nach den Triggern aus `quests.json`.
   - `faellige_szenen()` meldet die Szenen, deren Auslöser eingetreten ist.
   - Ein Story-Replay über 45 Spieltage ist in Python und Godot gleich: Prüfsumme, Kasse, Entscheidungen, fällige Szenen jeden Tag; eine Gegenprobe mit geänderter Entscheidung wird erkannt.
-  - `szenen/spiel.tscn` ist jetzt die Startszene: spielbar bis Kapitel 3. Ab Kapitel 4 fehlen Auktion, Audit und Zertifikat.
-- **Noch offen:** `kalkulation.gd` als reine Anzeige, Verkaufsgespräch und Auktion im spielbaren Handel, `ap_textmodus`, Speichern und Laden (`ap_replays_bots`).
+  - `szenen/spiel.tscn` ist jetzt die Startszene (damals spielbar bis Kapitel 3; Nachtrag unten).
+- **Verkaufsgespräch und Auktion im Spiel (2026-11-29, Vorschlag Claude):**
+  - Mit `verkaufsgespraech = "spieler"` wartet ein Kunde bis zu 14 Markttage; der Spieler führt das Gespräch Zug für Zug (`befehl` `gespraech`: bedarf, praesentation, antwort, uebergehen, zugabe, forderung, annehmen, halten, abschliessen, aufgeben). Die Lage entsteht aus dem echten Fahrzeug (Einkauf, Reparatur, Standzeit, Schildpreis); die Kanon-Ereignisse `kunde_erschienen`, `verhandlung_*`, `einwand_*`, `zugestaendnis_gemacht`, `kunde_abgesprungen` werden geschrieben.
+  - Händlerauktion Lindhafen: einmal je Woche vier Lose, Limit gegen ein verdecktes Feld (Händler, Nordkranz bei Klein- und Kompaktwagen), Zuschlag = Feld + 100 €, dazu Kommission (250 € + 1 %) und Transport (150 €). Die Zahlen für Feld und Schritt sind Schätzung Claude.
+  - Python-Referenz und Godot sind gleich: ein Replay über 100 Spieltage mit 116 Gesprächsabschlüssen, 21 Geboten und allen sechs Kapiteln stimmt auf den Cent; eine Gegenprobe mit geänderter Kasse wird erkannt.
+  - Oberfläche: `GespraechFenster`, `AuktionFenster`; der Bildmodus `--spiel-bilder` zeigt beide.
+- **Noch offen:** `kalkulation.gd` als reine Anzeige, Franchise-Audit und Zertifikat als Spielhandlung, Inzahlungnahme im Gespräch, `ap_textmodus`, Speichern und Laden (`ap_replays_bots`).
 
 **Risiken:** Python und GDScript runden verschieden (hoch; Gegenmittel Cent-Ganzzahlen, ein Rundungsort, SHA-256 beidseitig, 04 §6.4/§7.3). V8-Kalibrierung macht das Spiel vergeblich (mittel; Gegenmittel: Standzeit als sichtbarer Hebel, Schwierigkeit als Regelsatz).
 

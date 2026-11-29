@@ -5,6 +5,8 @@ extends Control
 ##   - eine Antwort mit Entscheidung geht als Befehl "entscheiden" in den Kern (Kosten, Folgen);
 ##   - erst wenn eine Szene zu Ende gelesen ist, gilt sie als gesehen ("szene_gesehen");
 ##   - Kapitel beginnen und enden im Kern nach den Triggern aus quests.json.
+##   - Kunden warten auf ein Verkaufsgespraech (K2), das der Spieler Zug fuer Zug fuehrt;
+##   - ab Kapitel 4 oeffnet die Haendlerauktion Lindhafen einmal je Woche (K9).
 ## Darstellung nur lesend (Kapitel 04, 3.2): alle Aenderungen laufen ueber spiel.befehl().
 
 const HG := Color(0.055, 0.075, 0.105, 0.97)
@@ -21,6 +23,9 @@ var drehbuch: Dictionary
 var kanon_roh: Dictionary
 var kanon: Dictionary
 var fenster: DrehbuchFenster
+var gespraech_fenster: GespraechFenster
+var auktion_fenster: AuktionFenster
+var auktion_knopf: Button
 
 var kopf: Label
 var regel: Label
@@ -41,7 +46,8 @@ func _ready() -> void:
 	kanon_roh = Daten.k("kanon")
 	kanon = KernBewertung.kanon_tabellen(kanon_roh)
 	var seed := _seed_aus_argumenten()
-	spiel = KernSpiel.new(seed, Daten.k("preismodell"), kanon_roh, {}, quests)
+	spiel = KernSpiel.new(seed, Daten.k("preismodell"), kanon_roh, {"verkaufsgespraech": "spieler"}, quests,
+		Daten.k("verhandlung"))
 	_baue_oberflaeche()
 	fenster = DrehbuchFenster.new()
 	fenster.spielmodus = true
@@ -49,6 +55,14 @@ func _ready() -> void:
 	fenster.entschieden.connect(_auf_entscheidung)
 	fenster.szene_beendet.connect(_auf_szene_beendet)
 	fenster.geschlossen.connect(_aktualisiere)
+	gespraech_fenster = GespraechFenster.new()
+	add_child(gespraech_fenster)
+	gespraech_fenster.zug.connect(_auf_gespraechszug)
+	gespraech_fenster.geschlossen.connect(_nach_fenster)
+	auktion_fenster = AuktionFenster.new()
+	add_child(auktion_fenster)
+	auktion_fenster.befehl.connect(_auf_gebot)
+	auktion_fenster.geschlossen.connect(_nach_fenster)
 	_aktualisiere()
 	_zeige_faellige()
 	var bilder := _argument("--spiel-bilder")
@@ -131,7 +145,52 @@ func _tu(b: Dictionary, gut_text: String) -> void:
 	_zeige_faellige()
 
 
+func _nach_fenster() -> void:
+	_aktualisiere()
+	_zeige_faellige()
+
+
+func _gespraech_oeffnen(gid: String) -> void:
+	var g: Variant = spiel.gespraech(gid)
+	if g == null:
+		return
+	gespraech_fenster.oeffne(spiel, gid, _name_von(g["fahrzeug"]))
+
+
+func _auf_gespraechszug(b: Dictionary) -> void:
+	var r := spiel.befehl(b)
+	var texte := {"bedarf": "Bedarf erfragt.", "praesentation": "Fahrzeug gezeigt.", "antwort": "Geantwortet.",
+		"uebergehen": "Weiter im Gespräch.", "zugabe": "Zugabe angeboten.", "forderung": "Der Kunde nennt seinen Preis.",
+		"annehmen": "Angebot angenommen.", "halten": "Preis gehalten.", "abschliessen": "Handschlag!",
+		"aufgeben": "Kunde verabschiedet."}
+	_melde(r, texte.get(b["zug"], "OK"))
+	gespraech_fenster.zeichne()
+	_aktualisiere()
+
+
+func _auktion_oeffnen() -> void:
+	if int(spiel.auktion["woche"]) != (spiel.spieltag() - 1) / 7:
+		_melde(spiel.befehl({"art": "auktion_betreten"}), "In der Auktionshalle.")
+	auktion_fenster.oeffne(spiel, kanon)
+
+
+func _auf_gebot(b: Dictionary) -> void:
+	var r := spiel.befehl(b)
+	_melde(r, "Zuschlag!")
+	if r.get("ok", false) and not r.get("gewonnen", false):
+		meldung.text = "Überboten."
+		meldung.add_theme_color_override("font_color", SCHLECHT)
+	auktion_fenster.zeichne()
+	_aktualisiere()
+
+
+func _offene_gespraeche() -> Array:
+	return spiel.gespraeche.filter(func(g): return g["status"] == "offen")
+
+
 func _tag_beenden() -> void:
+	if gespraech_fenster.visible or auktion_fenster.visible:
+		return
 	var ziel := (spiel.markttag / spiel.faktor + 1) * spiel.faktor
 	while spiel.markttag < ziel:
 		spiel.schritt()
@@ -239,6 +298,10 @@ func _baue_oberflaeche() -> void:
 	lesen.text = "  Geschichte nachlesen (G)  "
 	lesen.pressed.connect(_nachlesen)
 	fuss.add_child(lesen)
+	auktion_knopf = Button.new()
+	auktion_knopf.text = "  Auktion Lindhafen  "
+	auktion_knopf.pressed.connect(_auktion_oeffnen)
+	fuss.add_child(auktion_knopf)
 	var hof := Button.new()
 	hof.text = "  Hof in 3D (Graubox)  "
 	hof.pressed.connect(func(): get_tree().change_scene_to_file("res://szenen/hof.tscn"))
@@ -261,7 +324,8 @@ func _nachlesen() -> void:
 
 
 func _unhandled_input(ereignis: InputEvent) -> void:
-	if ereignis is InputEventKey and ereignis.pressed and not ereignis.echo and not fenster.visible:
+	if ereignis is InputEventKey and ereignis.pressed and not ereignis.echo and not fenster.visible \
+			and not gespraech_fenster.visible and not auktion_fenster.visible:
 		if ereignis.keycode == KEY_G:
 			_nachlesen()
 		elif ereignis.keycode == KEY_ENTER:
@@ -279,6 +343,7 @@ func _aktualisiere() -> void:
 		str(d["wochentag"]).capitalize(), int(d["tag_im_monat"]), str(d["monatsname"]).capitalize(), int(d["jahr"]),
 		_eur(spiel.kasse_cent), nr, akt.get("titel_de", "")]
 	regel.text = "Neue Regel: " + str(akt.get("neue_regel_de", "")) if not akt.is_empty() else ""
+	auktion_knopf.visible = nr >= 4
 	_zeige_aufgaben(akt, nr)
 	_zeige_angebote()
 	_zeige_bestand()
@@ -305,9 +370,13 @@ func _zeige_aufgaben(akt: Dictionary, nr: int) -> void:
 		var fertig := KernTrigger.erfuellt(KernRechnen.ganzzahlig(a["trigger"]), spiel.protokoll.ereignisse,
 			spiel.statistiken, spiel.spieltag())
 		aufgaben.add_child(_label(("✓  " if fertig else "·  ") + str(a["text_de"]), 14, GUT if fertig else TEXT))
-	if nr >= 4:
-		aufgaben.add_child(_label("Auktionen, Franchise-Audit und Zertifikat sind im Kern noch nicht gebaut. "
-			+ "Bis dahin geht die Geschichte hier nicht weiter; der Handel schon.", 12, TEXT_LEISE))
+	for g in _offene_gespraeche():
+		var tage := maxi(0, (int(g["ablauf_markttag"]) - spiel.markttag) / spiel.faktor)
+		aufgaben.add_child(_label("Kunde wartet bei %s (noch %d Tage)" % [_name_von(g["fahrzeug"]), tage], 14, AKZENT))
+		var k := Button.new()
+		k.text = "Gespräch führen"
+		k.pressed.connect(_gespraech_oeffnen.bind(g["id"]))
+		aufgaben.add_child(k)
 	var offen := spiel.faellige_szenen()
 	if not offen.is_empty():
 		var b := Button.new()
@@ -396,6 +465,8 @@ func _zeige_bestand() -> void:
 			status.append("Gutachten läuft")
 		if in_werkstatt.has(p["id"]):
 			status.append("in der Werkstatt")
+		if p.has("gespraech"):
+			status.append("Kunde wartet")
 		if p["inserat_cent"] != null:
 			status.append("inseriert für %s" % _eur(int(p["inserat_cent"])))
 		bestand_box.add_child(_label("  ·  ".join(status), 12, TEXT_LEISE))
@@ -429,7 +500,10 @@ const EREIGNIS_TEXT := {
 	"quest_entscheidung_getroffen": "Entscheidung: %s.", "woche_abgeschlossen": "Woche abgeschlossen.",
 	"werkstattauftrag_abgeschlossen": "Werkstatt fertig: %s.", "fahrzeug_inseriert": "Inseriert: %s.",
 	"reklamation_eingegangen": "Reklamation: %s.", "reklamation_bearbeitet": "Reklamation erledigt.",
-	"rivale_aufgetreten": "Nordkranz senkt die Preise.", "liquiditaetswarnung": "Liquiditätswarnung!",
+	"rivale_aufgetreten": "Nordkranz tritt auf.", "kunde_erschienen": "Ein Kunde interessiert sich für %s.",
+	"verhandlung_geschlossen": "Handschlag.", "kunde_abgesprungen": "Ein Kunde ist gegangen.",
+	"kunde_gehen_gelassen": "Kunde verabschiedet.", "auktion_gewonnen": "Auktion: Zuschlag für %s.",
+	"auktion_verloren": "Auktion: überboten.", "liquiditaetswarnung": "Liquiditätswarnung!",
 	"fahrzeug_an_grosshandel_abgegeben": "An den Großhandel: %s.", "tag_abgeschlossen": "Tag %s vorbei.",
 }
 
@@ -443,6 +517,8 @@ func _zeige_protokoll() -> void:
 			continue
 		var p: Dictionary = e["parameter"]
 		var wert: String = str(p.get("kapitel", p.get("wahl", p.get("tag", ""))))
+		if e["id"] == "kunde_erschienen":
+			wert = _name_von(str(p["interesse_fahrzeug"]))
 		if p.has("fahrzeug") and not p.has("wahl"):
 			wert = _name_von(str(p["fahrzeug"]))
 		var text: String = EREIGNIS_TEXT[e["id"]]
@@ -454,16 +530,11 @@ func _zeige_protokoll() -> void:
 
 
 static func _eur(cent: int) -> String:
-	return _tausender(KernRechnen.teile_gerundet(cent, 100)) + " €"
+	return SpielAnzeige.eur(cent)
 
 
 static func _tausender(zahl: int) -> String:
-	var s := str(absi(zahl))
-	var aus := ""
-	while s.length() > 3:
-		aus = "." + s.substr(s.length() - 3) + aus
-		s = s.substr(0, s.length() - 3)
-	return ("-" if zahl < 0 else "") + s + aus
+	return SpielAnzeige.tausender(zahl)
 
 
 # ---------------------------------------------------------------- Bildmodus ----
@@ -487,9 +558,39 @@ func _mache_bilder(ordner: String) -> void:
 		_lies_alles()
 	_aktualisiere()
 	await _bild(ordner, "spiel-4-woche")
+	for t in 30:
+		if not _offene_gespraeche().is_empty():
+			break
+		_inseriere_alles()
+		_tag_beenden()
+		_lies_alles()
+	var offen := _offene_gespraeche()
+	if not offen.is_empty():
+		var gid: String = offen[0]["id"]
+		_gespraech_oeffnen(gid)
+		_auf_gespraechszug({"art": "gespraech", "verhandlung": gid, "zug": "bedarf"})
+		_auf_gespraechszug({"art": "gespraech", "verhandlung": gid, "zug": "praesentation"})
+		await _bild(ordner, "spiel-5-gespraech")
+		gespraech_fenster.schliesse()
+	_lies_alles()
+	auktion_knopf.visible = true
+	_auktion_oeffnen()
+	if not spiel.auktion["lose"].is_empty():
+		var los: Dictionary = spiel.auktion["lose"][0]
+		_auf_gebot({"art": "auktion_bieten", "los": los["id"], "limit_cent": auktion_fenster.vorschlag_cent(los)})
+	await _bild(ordner, "spiel-6-auktion")
+	auktion_fenster.schliesse()
 	print("SPIEL-FERTIG Tag=%d Kasse=%d Kapitel=%d Gesehen=%d Ereignisse=%d" % [spiel.spieltag(), spiel.kasse_cent,
 		_laufendes_kapitel(), spiel.gesehen.size(), spiel.protokoll.ereignisse.size()])
 	get_tree().quit()
+
+
+func _inseriere_alles() -> void:
+	for p in spiel.bestand:
+		if p["inserat_cent"] == null:
+			var niveau: float = KernBewertung.marktwert(p["fahrzeug"], KernBewertung.tag_aus_markttag(spiel.markttag,
+				spiel.modell), spiel.markt, spiel.modell, kanon)["inseratsniveau_eur"]
+			spiel.befehl({"art": "inserieren", "fahrzeug": p["id"], "preis_cent": KernKalkulation.cent(niveau)})
 
 
 func _lies_alles() -> void:

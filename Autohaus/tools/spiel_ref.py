@@ -32,6 +32,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 import kern_ref as K  # noqa: E402
 import preissim as P  # noqa: E402
+import verhandlungssim as V  # noqa: E402
 
 KONFIG = {
     "startkasse_cent": 4_850_000,
@@ -44,6 +45,13 @@ KONFIG = {
     "sichtpruefung_minuten": 20,
     "warnschwelle_markttage": 14,
     "bot_reserve_cent": 500_000,
+    # "automatisch": der Kunde zahlt Inseratspreis minus K1-Nachlass (bisheriges Verhalten).
+    # "spieler": der Kunde wartet, der Spieler fuehrt das Verkaufsgespraech (K2) selbst.
+    "verkaufsgespraech": "automatisch",
+    "kunde_wartet_markttage": 14,
+    "auktion_lose": 4,
+    "auktion_transport_cent": 15_000,
+    "auktion_schritt_cent": 10_000,
 }
 
 
@@ -63,7 +71,7 @@ def _nummer(kennung: str) -> int:
 
 class Spiel:
     def __init__(self, seed: str, modell: dict, kanon_roh: dict, konfig: dict | None = None,
-                 quests: dict | None = None):
+                 quests: dict | None = None, verhandlung: dict | None = None):
         self.seed = str(seed)
         self.modell = modell
         self.kanon_roh = kanon_roh
@@ -91,6 +99,10 @@ class Spiel:
         self.gutachten: list[dict] = []
         self.taeuschungen = 0
         self.reklamationen: list[dict] = []
+        self.verhandlung = verhandlung
+        self.gespraeche: list[dict] = []
+        self.auktion: dict = {"woche": -1, "lose": []}
+        self.zaehler.update({"gespraech": 0, "los": 0})
         self.rivale_preiskampf = False
         self._wochenbuch = {"ergebnis": 0, "verkaeufe": 0, "einkaeufe": 0}
         self._quartalsbuch = {"ergebnis": 0, "umsatz": 0}
@@ -181,6 +193,12 @@ class Spiel:
             ergebnis = self._szene_gesehen(b)
         elif art == "reklamation_bearbeiten":
             ergebnis = self._reklamation_bearbeiten(b)
+        elif art == "gespraech":
+            ergebnis = self._gespraech_zug(b)
+        elif art == "auktion_betreten":
+            ergebnis = self._auktion_betreten(b)
+        elif art == "auktion_bieten":
+            ergebnis = self._auktion_bieten(b)
         else:
             ergebnis = {"ok": False, "grund": "unbekannter_befehl"}
         if ergebnis.get("ok"):
@@ -347,14 +365,20 @@ class Spiel:
         if neuer_spieltag:
             self._neue_angebote()
         # 6. kunden, nach Fahrzeugnummer
+        for g in list(self.gespraeche):
+            if g["status"] == "offen" and self.markttag >= g["ablauf_markttag"]:
+                self._gespraech_ende(g, "kunde_abgesprungen", "keine_zeit")
         in_werkstatt = {w["fahrzeug"] for w in self.werkstatt}
         for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
-            if p["inserat_cent"] is None or p["id"] in in_werkstatt:
+            if p["inserat_cent"] is None or p["id"] in in_werkstatt or p.get("gespraech"):
                 continue
             f = self._fahrzeug(p["fahrzeug"])
             chance = P.verkaufswahrscheinlichkeit(f, p["inserat_cent"] / 100.0, tag, self.markt,
                                                   modell=self.modell, kanon=self.kanon)["p"]
             if K.zufall(self.seed, "kunden", p["id"], self.markttag, 0) >= chance:
+                continue
+            if self.konfig["verkaufsgespraech"] == "spieler" and self.verhandlung:
+                self._gespraech_beginnen(p, f, tag)
                 continue
             self._verkaufe(p, f, tag)
         # 8. finanzen: Fruehwarnung, einmal je Spieltag
@@ -375,11 +399,12 @@ class Spiel:
             self._pruefe_geschichte()
         return self.protokoll.ereignisse[vorher:]
 
-    def _verkaufe(self, p: dict, f: P.Fahrzeug, tag: P.Tag) -> None:
+    def _verkaufe(self, p: dict, f: P.Fahrzeug, tag: P.Tag, vk: int | None = None) -> str:
         markttage = self.markttag - p["eingang_markttag"]
-        nachlass = P.verhandlungsnachlass(K.zufall(self.seed, "kunden", p["id"], self.markttag, 1),
-                                          markttage, self.konfig["kundentyp"], self.modell)
-        vk = cent(p["inserat_cent"] / 100.0 * (1.0 - nachlass))
+        if vk is None:
+            nachlass = P.verhandlungsnachlass(K.zufall(self.seed, "kunden", p["id"], self.markttag, 1),
+                                              markttage, self.konfig["kundentyp"], self.modell)
+            vk = cent(p["inserat_cent"] / 100.0 * (1.0 - nachlass))
         steuer = cent(P.differenzbesteuerung(p["ek_cent"] / 100.0, vk / 100.0, self.modell)["umsatzsteuer_eur"])
         ruecklage = cent(P.gewaehrleistungsrisiko(f, vk / 100.0, True, self.modell)["ruecklage_eur"])
         self._buche(vk)
@@ -408,6 +433,7 @@ class Spiel:
             "fahrzeug": p["id"], "kunde": kid, "verkaufspreis_eur": eur(vk), "einkaufspreis_eur": eur(p["ek_cent"]),
             "standtage": (markttage + self.faktor - 1) // self.faktor, "markttage": markttage,
             "rohertrag_eur": eur(rohertrag), "differenzbesteuerung": True, "kanal": self.konfig["kanal"]})
+        return kid
 
     def _tag_abschliessen(self, spieltag: int) -> None:
         ein, aus = self._tagesbuch["einnahmen"], self._tagesbuch["ausgaben"]
@@ -562,6 +588,9 @@ class Spiel:
         self.gesehen.append(szene)
         self._schreibe("szene_gespielt", {"person": b.get("person", ""), "szene": szene, "stufe": 0,
                                           "entscheidung": self.entscheidungen.get(b.get("entscheidung", ""), "")})
+        if szene == "s4_altes_angebot":
+            self._schreibe("rivalenangebot_erhalten", {"person": "vera_halm", "art": "gespraech", "betrag_eur": 0,
+                                                       "bedingungen": []})
         if szene == "s6_chronik":
             verkaeufe = len(self.verkauft)
             quote = K.teile_gerundet((verkaeufe - self.taeuschungen) * 100, verkaeufe) if verkaeufe else 100
@@ -583,6 +612,259 @@ class Spiel:
         self._schreibe("reklamation_bearbeitet", {"reklamation": r["id"], "loesung": loesung,
                                                   "kosten_eur": eur(kosten), "kunde_zufrieden": loesung == "nacherfuellung"})
         return {"ok": True}
+
+    # ------------------------------------------------------------------ Verkaufsgespraech (K2)
+    def _lage_fuer(self, p: dict, nr: int) -> V.Lage:
+        """Eine Gespraechslage aus dem echten Fahrzeug - dieselben Regeln wie verhandlungssim.erzeuge_lagen,
+        aber mit Einkauf, Reparatur, Standzeit und Inseratspreis aus dem Spiel."""
+        vd, modell = self.verhandlung, self.modell
+        tag = self._tag()
+        lseed = self.seed + "|verkauf"
+        f = self._fahrzeug(p["fahrzeug"])
+        ek = p["ek_cent"] / 100.0
+        f.einkaufspreis_eur = ek
+        bewertung = P.marktwert(f, tag, self.markt, modell=modell, kanon=self.kanon)
+        mw, niveau = bewertung["marktwert_eur"], bewertung["inseratsniveau_eur"]
+        schild = p["inserat_cent"] / 100.0
+        standtage = self.markttag - p["eingang_markttag"]
+        reparatur = p["reparatur_cent"] / 100.0
+        gewaehr = P.gewaehrleistungsrisiko(f, schild, True, modell)["ruecklage_eur"]
+        ziel = P.zielrohertrag(mw, modell)["betrag_eur"]
+        mindest = ziel * vd["gespraechskern"]["mindestrohertrag_anteil_vom_zielrohertrag"]
+        hebel = 1.0 / (1.0 - modell["steuern"]["faktor_in_der_marge"])
+        untergrenze = ek + hebel * (reparatur + gewaehr + mindest)
+        kunde = V.erzeuge_kunde(lseed, nr, f, vd)
+        if kunde.typ in V.B2B_TYPEN:
+            gh = modell["grosshandel"]
+            gebot = max(0.0, mw * gh["gebot_anteil_am_marktwert"] - gh["abzug_fix_eur"])
+            kostendeckung = ek + hebel * reparatur
+            untergrenze = gebot if standtage >= gh["angebot_ab_markttage"] else max(gebot, kostendeckung)
+            gewaehr = 0.0
+        pt = V._preismodell_typ(kunde.typ, vd)
+        ohne = P.zahlungsbereitschaft(pt, f, tag, None, kunde.passung, False, self.markt,
+                                      modell=modell, kanon=self.kanon)["zahlungsbereitschaft_eur"]
+        kunde.budget_eur = ohne * (0.95 + 0.27 * V._gleichverteilt(lseed, nr, "budget2"))
+        zb = P.zahlungsbereitschaft(pt, f, tag, kunde.budget_eur, kunde.passung, False, self.markt,
+                                    modell=modell, kanon=self.kanon)["zahlungsbereitschaft_eur"]
+        lage = V.Lage(nummer=nr, seed=lseed, fahrzeug=f, tag=tag, kunde=kunde, marktwert_eur=mw,
+                      inseratsniveau_eur=niveau, schildpreis_eur=schild, einkaufspreis_eur=ek, reparatur_eur=reparatur,
+                      aufbereitung_eur=0.0, standtage=standtage, standkosten_bisher_eur=p["standkosten_cent"] / 100.0,
+                      gewaehrleistung_eur=gewaehr, untergrenze_eur=untergrenze, zielrohertrag_eur=ziel, zb_grund_eur=zb)
+        zb_fin = P.zahlungsbereitschaft(pt, f, tag, kunde.budget_eur, kunde.passung, True, self.markt,
+                                        modell=modell, kanon=self.kanon)["zahlungsbereitschaft_eur"]
+        lage.finanzierungsluft_eur = max(0.0, zb_fin - zb)
+        lage.belege_vorhanden = V._belege(f, lseed, nr)
+        lage.betragsfaktor = V.betragsfaktor(zb, vd)
+        lage.posten = V._posten(f, kunde, zb, vd, modell, tag, lage.betragsfaktor)
+        lage.einwaende = V._einwandkandidaten(f, kunde, lage, vd, modell)
+        lage.zb_max_eur = zb + sum(x[1] for x in lage.posten)
+        lage.spanne_eur = lage.zb_max_eur - untergrenze
+        return lage
+
+    def _gespraech_beginnen(self, p: dict, f: P.Fahrzeug, tag: P.Tag) -> None:
+        self.zaehler["gespraech"] += 1
+        nr = self.zaehler["gespraech"]
+        lage = self._lage_fuer(p, nr)
+        gid = f"v{nr}"
+        g = {"id": gid, "fahrzeug": p["id"], "status": "offen", "lage": lage,
+             "spiel": V.Gespraech(lage, "spieler", self.verhandlung, self.modell),
+             "ablauf_markttag": self.markttag + int(self.konfig["kunde_wartet_markttage"]), "angebot": None}
+        p["gespraech"] = gid
+        self.gespraeche.append(g)
+        k = lage.kunde
+        self._schreibe("kunde_erschienen", {"kunde": gid, "kundentyp": k.typ, "interesse_fahrzeug": p["id"],
+                                            "budget_eur": eur(cent(k.budget_eur)), "wissen": str(k.wissen),
+                                            "tag": self.spieltag})
+        self._schreibe("verhandlung_begonnen", {"verhandlung": gid, "gegenueber": k.typ, "rolle": "verkauf",
+                                                "fahrzeug": p["id"], "startpreis_eur": eur(p["inserat_cent"]),
+                                                "marktwert_eur": eur(cent(lage.marktwert_eur))})
+
+    def _gespraech_ende(self, g: dict, art: str, grund: str) -> None:
+        g["status"] = art
+        p = self._suche(self.bestand, g["fahrzeug"])
+        if p is not None:
+            p.pop("gespraech", None)
+        if art == "kunde_abgesprungen":
+            self._schreibe("kunde_abgesprungen", {"verhandlung": g["id"], "gegenueber": g["lage"].kunde.typ,
+                                                  "grund": grund})
+        else:
+            self._schreibe("kunde_gehen_gelassen", {
+                "verhandlung": g["id"], "kunde": g["id"], "grund": grund,
+                "letztes_angebot_eur": eur(cent(g["angebot"] or 0.0)),
+                "untergrenze_eur": eur(cent(g["lage"].untergrenze_eur))})
+
+    def _gespraech_zug(self, b: dict) -> dict:
+        g = next((x for x in self.gespraeche if x["id"] == b.get("verhandlung")), None)
+        if g is None or g["status"] != "offen":
+            return {"ok": False, "grund": "gespraech_unbekannt"}
+        s, zug = g["spiel"], b.get("zug")
+        if zug == "bedarf":
+            if s.bedarf_ermittelt:
+                return {"ok": False, "grund": "schon_gefragt"}
+            s._bedarf()
+        elif zug == "praesentation":
+            if g.get("praesentiert"):
+                return {"ok": False, "grund": "schon_praesentiert"}
+            g["praesentiert"] = True
+            vorher = list(s.offen)
+            s._praesentation()
+            for eid in vorher:
+                if eid not in s.offen:
+                    self._schreibe("einwand_vorweggenommen", {"verhandlung": g["id"], "einwand": eid, "beleg": "mappe"})
+        elif zug == "antwort":
+            if not s.offen:
+                return {"ok": False, "grund": "kein_einwand"}
+            eid = s.offen[0]
+            o = next((x for x in s.katalog[eid]["antwortoptionen"] if x["id"] == b.get("option")), None)
+            if o is None or not s._option_waehlbar(o, eid):
+                return {"ok": False, "grund": "antwort_nicht_moeglich"}
+            s._wirkung_anwenden(eid, o)
+            if o["wirkung"].get("offenlegung") is False:
+                self.taeuschungen += 1
+            self._schreibe("einwand_behandelt", {
+                "verhandlung": g["id"], "einwand": eid, "weg": o["art"], "antwort": o["id"], "wirkung": o["guete"],
+                "beleg_vorhanden": bool(o["wirkung"].get("braucht_beleg")),
+                "eigener_aufwand_eur": eur(cent(o["wirkung"].get("eigener_aufwand_eur", 0.0))),
+                "erledigt": eid not in s.offen})
+        elif zug == "uebergehen":
+            if not s.offen or s.katalog[s.offen[0]]["hart"]:
+                return {"ok": False, "grund": "nicht_moeglich"}
+            s._schliesse(s.offen[0])
+        elif zug == "zugabe":
+            vorher = s.zugestaendnis_aufwand
+            if not s._freie_zugabe():
+                return {"ok": False, "grund": "budget_erschoepft"}
+            self._schreibe("zugestaendnis_gemacht", {"verhandlung": g["id"], "zugestaendnis": "zugabe",
+                                                     "eigener_aufwand_eur": eur(cent(s.zugestaendnis_aufwand - vorher)),
+                                                     "wahrgenommener_wert_eur": 0})
+        elif zug == "forderung":
+            s.runden += 1
+            g["angebot"] = s.kundenforderung()
+            kosten = s.kern["geduld_kosten_je_runde"]
+            s.geduld -= kosten[min(s.runden - 1, len(kosten) - 1)]
+            self._schreibe("gegenangebot_erhalten", {"verhandlung": g["id"], "preis_eur": eur(cent(g["angebot"])),
+                                                     "stimmung": self._stimmung(s), "hinweis": ""})
+        elif zug == "annehmen":
+            if g["angebot"] is None:
+                return {"ok": False, "grund": "kein_angebot"}
+            s.nachlass += max(0.0, s.preis - g["angebot"])
+            s.preis = g["angebot"]
+            s.vertrauen = min(10, s.vertrauen + 1)
+            g["angebot"] = None
+        elif zug == "halten":
+            if g["angebot"] is None:
+                return {"ok": False, "grund": "kein_angebot"}
+            s.vertrauen = max(0, s.vertrauen - 1)
+            s.geduld -= 1
+            g["angebot"] = None
+        elif zug == "abschliessen":
+            moeglich, grund = s.abschliessbar()
+            if not moeglich:
+                return {"ok": False, "grund": grund}
+            return self._gespraech_abschluss(g)
+        elif zug == "aufgeben":
+            self._gespraech_ende(g, "gehen_gelassen", "spieler")
+            return {"ok": True}
+        else:
+            return {"ok": False, "grund": "zug_unbekannt"}
+        if s.geduld <= 0:
+            self._gespraech_ende(g, "kunde_abgesprungen", "geduld_erschoepft")
+        return {"ok": True}
+
+    @staticmethod
+    def _stimmung(s) -> str:
+        for stufe in s.vd["stimmungsstufen"]:
+            unten, oben = stufe["vertrauen_bereich"]
+            if unten <= s.vertrauen <= oben:
+                return stufe["id"]
+        return ""
+
+    def _gespraech_abschluss(self, g: dict) -> dict:
+        s, lage = g["spiel"], g["lage"]
+        p = self._suche(self.bestand, g["fahrzeug"])
+        vk = cent(s.preis)
+        g["status"] = "abgeschlossen"
+        p.pop("gespraech", None)
+        zugaben = sorted(s.benutzt.get("_freie_zugaben", set()))
+        mw = cent(lage.marktwert_eur)
+        self._schreibe("verhandlung_geschlossen", {
+            "verhandlung": g["id"], "ergebnis_preis_eur": eur(vk),
+            "abweichung_marktwert_prozent": K.teile_gerundet((vk - mw) * 10000, mw) if mw else 0,
+            "zugestaendnisse": zugaben, "nachlass_eur": eur(cent(s.nachlass)), "runden": s.runden})
+        aufwand = cent(s.zugestaendnis_aufwand)
+        if aufwand:
+            self._buche(-aufwand)
+            p["reparatur_cent"] += aufwand
+        self._verkaufe(p, self._fahrzeug(p["fahrzeug"]), self._tag(), vk)
+        return {"ok": True, "preis_cent": vk}
+
+    # ------------------------------------------------------------------ Auktion (K9, Lindhafen)
+    def _auktion_betreten(self, b: dict) -> dict:
+        woche = (self.spieltag - 1) // 7
+        if self.auktion["woche"] == woche:
+            return {"ok": False, "grund": "diese_woche_schon"}
+        tag = self._tag()
+        lose = []
+        cfg = self.modell["einkauf"]["abschlag_erwartet"]
+        for _ in range(int(self.konfig["auktion_lose"])):
+            self.zaehler["los"] += 1
+            nr = self.zaehler["los"]
+            f = P.erzeuge_angebot(self.seed + "|auktion", nr, tag, self.konfig["region"], self.modell, self.kanon)
+            f.einkaufsquelle = "haendlerauktion"
+            mw = P.marktwert(f, tag, self.markt, modell=self.modell, kanon=self.kanon)["marktwert_eur"]
+            u = P._gleichverteilt(self.seed, "auktion", nr, "haendler")
+            haendler = cent(mw * (1.0 - cfg["haendlerauktion"]) * (0.90 + 0.16 * u))
+            nordkranz = 0
+            if f.segment in ("kleinwagen", "kompaktklasse"):
+                u2 = P._gleichverteilt(self.seed, "auktion", nr, "nordkranz")
+                nordkranz = cent(mw * (1.0 - cfg["haendlerauktion"]) * (0.96 + 0.10 * u2))
+            lose.append({"id": f"l{nr}", "fahrzeug": vars(f), "marktwert_cent": cent(mw),
+                         "konkurrenz_cent": max(haendler, nordkranz),
+                         "bieter": "nordkranz" if nordkranz > haendler else "haendler", "status": "offen"})
+        self.auktion = {"woche": woche, "lose": lose}
+        self._schreibe("auktion_betreten", {"auktion": f"auktion_{woche}", "ort": "auktionshalle_lindhafen",
+                                            "format": "offene_auktion", "lose": len(lose),
+                                            "besichtigung_erlaubt": True})
+        return {"ok": True}
+
+    def _auktion_bieten(self, b: dict) -> dict:
+        los = next((x for x in self.auktion["lose"] if x["id"] == b.get("los")), None)
+        if los is None or los["status"] != "offen" or self.auktion["woche"] != (self.spieltag - 1) // 7:
+            return {"ok": False, "grund": "los_unbekannt"}
+        limit = int(b.get("limit_cent", 0))
+        if limit <= 0:
+            return {"ok": False, "grund": "limit_ungueltig"}
+        konkurrenz = los["konkurrenz_cent"]
+        gewinnt = limit > konkurrenz
+        nk = self.modell["nebenkosten"]
+        zuschlag = min(limit, konkurrenz + int(self.konfig["auktion_schritt_cent"])) if gewinnt else konkurrenz
+        kommission = cent(nk["auktion_kommission_fix_eur"] + nk["auktion_kommission_anteil"] * zuschlag / 100.0)
+        transport = int(self.konfig["auktion_transport_cent"])
+        if gewinnt and zuschlag + kommission + transport > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        los["status"] = "gewonnen" if gewinnt else "verloren"
+        self._schreibe("auktionslimit_gesetzt", {"los": los["id"], "fahrzeug": los["id"], "limit_eur": eur(limit),
+                                                 "grundlage": "eigene_rechnung"})
+        if los["bieter"] == "nordkranz":
+            self._schreibe("rivale_aufgetreten", {"person": "vera_halm", "anlass": "auktion", "fahrzeug": los["id"],
+                                                  "wirkung": "bietet_mit_limit"})
+        if not gewinnt:
+            self._schreibe("auktion_verloren", {"los": los["id"], "eigenes_gebot_eur": eur(limit),
+                                                "zuschlag_eur": eur(konkurrenz), "bieter": los["bieter"]})
+            return {"ok": True, "gewonnen": False}
+        gesamt = zuschlag + kommission + transport
+        self._buche(-gesamt)
+        self._wochenbuch["einkaeufe"] += 1
+        self.zaehler["fahrzeug"] += 1
+        fid = f"f{self.zaehler['fahrzeug']}"
+        f = dict(los["fahrzeug"], einkaufspreis_eur=gesamt / 100.0, kanaele=list(self.konfig["kanaele"]),
+                 fotos=self.konfig["fotos"], historie_offengelegt=True, beschreibung_vollstaendig=True)
+        self.bestand.append({"id": fid, "fahrzeug": f, "ek_cent": gesamt, "reparatur_cent": 0, "standkosten_cent": 0,
+                             "eingang_markttag": self.markttag, "inserat_cent": None, "angebot": los["id"], "_woche": 0})
+        self.markt.melde_kauf(f["segment"], self.markttag)
+        self._schreibe("auktion_gewonnen", {"los": los["id"], "fahrzeug": fid, "zuschlag_eur": eur(zuschlag),
+                                            "kommission_eur": eur(kommission), "transport_eur": eur(transport)})
+        return {"ok": True, "gewonnen": True, "fahrzeug": fid}
 
     def _woche_abschliessen(self, woche: int) -> None:
         w = self._wochenbuch
@@ -728,11 +1010,66 @@ def bot_geschichte(spiel: Spiel, drehbuch: dict) -> list[dict]:
     return befehle
 
 
+def bot_gespraech(spiel: Spiel, fuehre) -> None:
+    """Fuehrt offene Verkaufsgespraeche nach dem Lehrbuch (K2): Bedarf, Praesentation, gute Antworten,
+    Forderung anhoeren, oberhalb der Untergrenze annehmen, sonst gehen lassen."""
+    for g in [x for x in spiel.gespraeche if x["status"] == "offen"]:
+        s, gid = g["spiel"], g["id"]
+        for zug in ("bedarf", "praesentation"):
+            if g["status"] == "offen":
+                fuehre({"art": "gespraech", "verhandlung": gid, "zug": zug})
+        for _ in range(12):
+            if g["status"] != "offen" or not s.offen:
+                break
+            eid = s.offen[0]
+            gut = [o for o in s.katalog[eid]["antwortoptionen"]
+                   if o["guete"].startswith("gut") and s._option_waehlbar(o, eid)]
+            if gut:
+                fuehre({"art": "gespraech", "verhandlung": gid, "zug": "antwort", "option": gut[0]["id"]})
+            elif not s.katalog[eid]["hart"]:
+                fuehre({"art": "gespraech", "verhandlung": gid, "zug": "uebergehen"})
+            else:
+                fuehre({"art": "gespraech", "verhandlung": gid, "zug": "aufgeben"})
+        for _ in range(4):
+            if g["status"] != "offen":
+                break
+            moeglich, grund = s.abschliessbar()
+            if moeglich:
+                fuehre({"art": "gespraech", "verhandlung": gid, "zug": "abschliessen"})
+            elif grund == "preis_ueber_zahlungsbereitschaft":
+                fuehre({"art": "gespraech", "verhandlung": gid, "zug": "forderung"})
+                if g["status"] == "offen":
+                    zug = "annehmen" if (g["angebot"] or 0) >= g["lage"].untergrenze_eur else "aufgeben"
+                    fuehre({"art": "gespraech", "verhandlung": gid, "zug": zug})
+            elif grund == "vertrauen_fehlt":
+                fuehre({"art": "gespraech", "verhandlung": gid, "zug": "zugabe"})
+            else:
+                fuehre({"art": "gespraech", "verhandlung": gid, "zug": "aufgeben"})
+        if g["status"] == "offen":
+            fuehre({"art": "gespraech", "verhandlung": gid, "zug": "aufgeben"})
+
+
+def bot_auktion(spiel: Spiel, fuehre) -> None:
+    """Einmal je Woche zur Auktion (ab Kapitel 4); Limit = K1-Einkaufsgrenze minus Kommission und Transport."""
+    if 4 not in spiel.kapitel or spiel.auktion["woche"] == (spiel.spieltag - 1) // 7:
+        return
+    fuehre({"art": "auktion_betreten"})
+    tag = spiel._tag()
+    for los in [x for x in spiel.auktion["lose"] if x["status"] == "offen"]:
+        f = spiel._fahrzeug(los["fahrzeug"])
+        grenze = P.max_einkaufspreis(f, tag, None, "keine", None, "eigene_werkstatt", True, spiel.markt,
+                                     spiel.seed, spiel.modell, spiel.kanon)["max_einkaufspreis_eur"]
+        limit = cent(grenze) - 25_000 - int(spiel.konfig["auktion_transport_cent"])
+        if limit > 0 and limit <= (spiel.kasse_cent - spiel.konfig["bot_reserve_cent"]) * 0.6:
+            fuehre({"art": "auktion_bieten", "los": los["id"], "limit_cent": limit})
+
+
 def spiele_bot(seed: str, markttage: int, modell: dict, kanon_roh: dict, quests: dict | None = None,
-               drehbuch: dict | None = None) -> tuple[Spiel, list[dict]]:
+               drehbuch: dict | None = None, verhandlung: dict | None = None) -> tuple[Spiel, list[dict]]:
     """Laesst den Bot spielen und zeichnet jeden Befehl mit Markttag und Ergebnis auf (Replay).
     Mit quests und drehbuch spielt er die Geschichte mit: Szenen, Entscheidungen, Geschichtsarbeit."""
-    spiel = Spiel(seed, modell, kanon_roh, quests=quests)
+    konfig = {"verkaufsgespraech": "spieler"} if verhandlung else None
+    spiel = Spiel(seed, modell, kanon_roh, konfig, quests=quests, verhandlung=verhandlung)
     aufzeichnung: list[dict] = []
 
     def fuehre(b: dict) -> None:
@@ -746,8 +1083,12 @@ def spiele_bot(seed: str, markttage: int, modell: dict, kanon_roh: dict, quests:
                 spiel.faellig_verlauf.append({"markttag": spiel.markttag, "szenen": spiel.faellige_szenen()})
                 for b in bot_geschichte(spiel, drehbuch):
                     fuehre(b)
+            if verhandlung:
+                bot_auktion(spiel, fuehre)
             for b in bot_befehle(spiel):
                 fuehre(b)
+        if verhandlung:
+            bot_gespraech(spiel, fuehre)
         for b in bot_nach_kauf(spiel):
             fuehre(b)
         spiel.schritt()

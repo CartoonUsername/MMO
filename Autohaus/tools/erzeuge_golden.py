@@ -293,6 +293,8 @@ def handel() -> dict:
     quests = _lade("quests.json")
     drehbuch = _lade("drehbuch.json")
     story, story_befehle = S.spiele_bot("story-1", 7 * 45, modell, kanon_roh, quests, drehbuch)
+    vd = _lade("verhandlung.json")
+    voll, voll_befehle = S.spiele_bot("story-2", 7 * 100, modell, kanon_roh, quests, drehbuch, vd)
     knapp = S.Spiel("knapp", modell, kanon_roh, {"startkasse_cent": 0})
     erstes = knapp.angebote[0]
     knapp.kasse_cent = erstes["forderung_cent"]
@@ -314,6 +316,12 @@ def handel() -> dict:
                        "entscheidungen": story.entscheidungen, "gesehen": story.gesehen,
                        "kapitel": {str(k): v for k, v in story.kapitel.items()},
                        "faellig_am_ende": story.faellige_szenen()},
+        "mit_verhandlung": {"seed": "story-2", "markttage": 7 * 100, "befehle": voll_befehle,
+                            "faellig": voll.faellig_verlauf, "kasse_cent": voll.kasse_cent,
+                            "ereignisse": len(voll.protokoll.ereignisse), "pruefsumme": voll.protokoll.pruefsumme(),
+                            "entscheidungen": voll.entscheidungen, "gesehen": voll.gesehen,
+                            "kapitel": {str(k): v for k, v in voll.kapitel.items()},
+                            "verkauft": len(voll.verkauft), "faellig_am_ende": voll.faellige_szenen()},
         "knapp": {"kasse_cent": knapp.kasse_cent, "pruefsumme": knapp.protokoll.pruefsumme(),
                   "warnungen": [e["parameter"] for e in knapp.protokoll.ereignisse
                                 if e["id"] == "liquiditaetswarnung"]},

@@ -141,3 +141,38 @@ func test_replay_geschichte_wie_python() -> void:
 		pruefe_wahr(spiel.kapitel.has(int(nr)), "Kapitel %s" % nr)
 		pruefe_gleich(spiel.kapitel[int(nr)]["begonnen"], int(r["kapitel"][nr]["begonnen"]), "Kapitel %s begonnen" % nr)
 	pruefe_gleich(spiel.faellige_szenen(), r["faellig_am_ende"], "faellige Szenen am Ende")
+
+
+func test_replay_mit_verkaufsgespraech_und_auktion_wie_python() -> void:
+	# Spielermodus: Kunden warten auf ein Gespraech, der Bot fuehrt es Zug fuer Zug; ab Kapitel 4 bietet er in Lindhafen.
+	var r: Dictionary = golden["mit_verhandlung"]
+	var quests := _lies("res://daten/kern/quests.json")
+	var vd := _lies("res://daten/kern/verhandlung.json")
+	var spiel := KernSpiel.new(r["seed"], modell, kanon_roh, {"verkaufsgespraech": "spieler"}, quests, vd)
+	var faellig: Array = r["faellig"]
+	var fi := 0
+	var i := 0
+	var fehler := 0
+	for eintrag in r["befehle"]:
+		while spiel.markttag < int(eintrag["markttag"]):
+			spiel.schritt()
+		while fi < faellig.size() and int(faellig[fi]["markttag"]) <= spiel.markttag:
+			if int(faellig[fi]["markttag"]) == spiel.markttag:
+				pruefe_gleich(spiel.faellige_szenen(), faellig[fi]["szenen"], "faellige Szenen am Markttag %d" % spiel.markttag)
+			fi += 1
+		var ergebnis := spiel.befehl(eintrag["befehl"])
+		if ergebnis["ok"] != eintrag["ok"]:
+			fehler += 1
+			if fehler <= 3:
+				pruefe_gleich(ergebnis, eintrag["ok"], "Befehl %d %s" % [i, eintrag["befehl"]])
+		i += 1
+	pruefe_gleich(fehler, 0, "abweichende Befehle")
+	while spiel.markttag < int(r["markttage"]):
+		spiel.schritt()
+	pruefe_gleich(spiel.kasse_cent, int(r["kasse_cent"]), "Kasse")
+	pruefe_gleich(spiel.protokoll.ereignisse.size(), int(r["ereignisse"]), "Ereignisse")
+	pruefe_gleich(spiel.protokoll.pruefsumme(), r["pruefsumme"], "Pruefsumme")
+	pruefe_gleich(spiel.verkauft.size(), int(r["verkauft"]), "Verkaeufe")
+	pruefe_gleich(spiel.entscheidungen, r["entscheidungen"], "Entscheidungen")
+	pruefe_gleich(spiel.gesehen, r["gesehen"], "gesehene Szenen")
+	pruefe_gleich(spiel.faellige_szenen(), r["faellig_am_ende"], "faellige Szenen am Ende")

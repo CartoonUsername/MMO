@@ -1714,20 +1714,11 @@
         }
       },
       "s6_chronik": {
-        "form": "folge",
-        "bedingungen": [
-          {
-            "form": "ereignis",
-            "ereignis": "szene_gespielt",
-            "filter": {
-              "szene": "s6_rahmen"
-            }
-          },
-          {
-            "form": "ereignis",
-            "ereignis": "quartal_abgeschlossen"
-          }
-        ]
+        "form": "ereignis",
+        "ereignis": "szene_gespielt",
+        "filter": {
+          "szene": "s6_rahmen"
+        }
       },
       "ende_franchise": {
         "form": "ereignis",

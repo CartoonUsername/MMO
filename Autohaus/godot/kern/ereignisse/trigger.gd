@@ -39,10 +39,22 @@ static func erfuellt(bed: Dictionary, ereignisse: Array, statistiken: Dictionary
 			var start := 0
 			for b in bed["bedingungen"]:
 				var gefunden := -1
-				for ende in range(start + 1, ereignisse.size() + 1):
-					if erfuellt(b, ereignisse.slice(start, ende), statistiken, heute):
-						gefunden = ende
-						break
+				if b["form"] == "ereignis":
+					# Gleiches Ergebnis wie die Schleife unten, aber in einem Durchgang: das kleinste Ende,
+					# an dem die Anzahl erreicht ist.
+					var n := 0
+					for i in range(start, ereignisse.size()):
+						var e: Dictionary = ereignisse[i]
+						if e["id"] == b["ereignis"] and KernStatistik._passt(e, b.get("filter")):
+							n += 1
+							if n >= int(b.get("anzahl", 1)):
+								gefunden = i + 1
+								break
+				else:
+					for ende in range(start + 1, ereignisse.size() + 1):
+						if erfuellt(b, ereignisse.slice(start, ende), statistiken, heute):
+							gefunden = ende
+							break
 				if gefunden < 0:
 					return false
 				start = gefunden

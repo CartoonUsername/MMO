@@ -182,3 +182,105 @@ class Geschichte(unittest.TestCase):
         self.assertIn(4, s.kapitel)
         self.assertEqual(s.entscheidungen["teichmann"], "anerkennen")
         self.assertEqual(s.befehl({"art": "szene_gesehen", "szene": "p_tor"})["grund"], "schon_gesehen")
+
+
+VERHANDLUNG = json.load(open(os.path.join(os.path.dirname(HIER), "daten", "verhandlung.json"), encoding="utf-8"))
+
+
+def _spiel_mit_kunde(seed="gespraech"):
+    """Ein Spiel im Spielermodus, bis der erste Kunde auf ein Gespraech wartet."""
+    s = S.Spiel(seed, MODELL, KANON_KERN, {"verkaufsgespraech": "spieler"}, QUESTS, VERHANDLUNG)
+    for p in s.bestand:
+        s.befehl({"art": "inserieren", "fahrzeug": p["id"], "preis_cent": S.cent(
+            S.P.marktwert(s._fahrzeug(p["fahrzeug"]), s._tag(), s.markt, modell=s.modell, kanon=s.kanon)["inseratsniveau_eur"])})
+    for _ in range(60):
+        offen = [g for g in s.gespraeche if g["status"] == "offen"]
+        if offen:
+            return s, offen[0]
+        s.schritt()
+    raise AssertionError("kein Kunde erschienen")
+
+
+class Verkaufsgespraech(unittest.TestCase):
+    """K2 im Spiel: der Kunde wartet, der Spieler fuehrt das Gespraech Zug fuer Zug."""
+
+    def test_kunde_wartet_statt_sofort_zu_kaufen(self):
+        s, g = _spiel_mit_kunde()
+        self.assertEqual(s.verkauft, [])
+        ids = [e["id"] for e in s.protokoll.ereignisse]
+        self.assertIn("kunde_erschienen", ids)
+        self.assertIn("verhandlung_begonnen", ids)
+        self.assertEqual(s._suche(s.bestand, g["fahrzeug"])["gespraech"], g["id"])
+
+    def test_ungueltige_zuege_aendern_nichts(self):
+        s, g = _spiel_mit_kunde()
+        vorher = s.protokoll.pruefsumme()
+        for zug, grund in (("zaubern", "zug_unbekannt"), ("annehmen", "kein_angebot"), ("halten", "kein_angebot")):
+            self.assertEqual(s.befehl({"art": "gespraech", "verhandlung": g["id"], "zug": zug})["grund"], grund)
+        self.assertEqual(s.befehl({"art": "gespraech", "verhandlung": "v999", "zug": "bedarf"})["grund"],
+                         "gespraech_unbekannt")
+        self.assertEqual(s.protokoll.pruefsumme(), vorher)
+        self.assertTrue(s.befehl({"art": "gespraech", "verhandlung": g["id"], "zug": "bedarf"})["ok"])
+        self.assertEqual(s.befehl({"art": "gespraech", "verhandlung": g["id"], "zug": "bedarf"})["grund"], "schon_gefragt")
+
+    def test_abschluss_verkauft_zum_gespraechspreis(self):
+        s, g = _spiel_mit_kunde()
+        S.bot_gespraech(s, lambda b: s.befehl(b))
+        if g["status"] == "abgeschlossen":
+            v = s.verkauft[-1]
+            self.assertEqual(v["vk_cent"], S.cent(g["spiel"].preis))
+            self.assertIn("verhandlung_geschlossen", [e["id"] for e in s.protokoll.ereignisse])
+        else:
+            self.assertIn(g["status"], ("kunde_abgesprungen", "gehen_gelassen"))
+
+    def test_kunde_geht_nach_wartezeit(self):
+        s, g = _spiel_mit_kunde()
+        for _ in range(S.KONFIG["kunde_wartet_markttage"] + 1):
+            s.schritt()
+        self.assertEqual(g["status"], "kunde_abgesprungen")
+        self.assertNotIn("gespraech", s._suche(s.bestand, g["fahrzeug"]))
+
+    def test_aufgeben_gibt_das_fahrzeug_frei(self):
+        s, g = _spiel_mit_kunde()
+        self.assertTrue(s.befehl({"art": "gespraech", "verhandlung": g["id"], "zug": "aufgeben"})["ok"])
+        self.assertEqual(g["status"], "gehen_gelassen")
+        self.assertEqual(s.befehl({"art": "gespraech", "verhandlung": g["id"], "zug": "bedarf"})["grund"],
+                         "gespraech_unbekannt")
+
+
+class Auktion(unittest.TestCase):
+    """K9 Lindhafen: einmal je Woche, Limit gegen das Feld, Zuschlag plus Kommission und Transport."""
+
+    def test_einmal_je_woche(self):
+        s = S.Spiel("auktion", MODELL, KANON_KERN, quests=QUESTS)
+        self.assertTrue(s.befehl({"art": "auktion_betreten"})["ok"])
+        self.assertEqual(len(s.auktion["lose"]), S.KONFIG["auktion_lose"])
+        self.assertEqual(s.befehl({"art": "auktion_betreten"})["grund"], "diese_woche_schon")
+
+    def test_gewinnen_und_verlieren(self):
+        s = S.Spiel("auktion", MODELL, KANON_KERN, quests=QUESTS)
+        s.befehl({"art": "auktion_betreten"})
+        a, b = s.auktion["lose"][0], s.auktion["lose"][1]
+        r = s.befehl({"art": "auktion_bieten", "los": a["id"], "limit_cent": a["konkurrenz_cent"]})
+        self.assertEqual((r["ok"], r["gewonnen"]), (True, False), "Gleichstand reicht nicht")
+        kasse = s.kasse_cent
+        limit = b["konkurrenz_cent"] + 50_000
+        r = s.befehl({"art": "auktion_bieten", "los": b["id"], "limit_cent": limit})
+        self.assertTrue(r["gewonnen"])
+        zuschlag = b["konkurrenz_cent"] + S.KONFIG["auktion_schritt_cent"]
+        p = s._suche(s.bestand, r["fahrzeug"])
+        self.assertEqual(kasse - s.kasse_cent, p["ek_cent"])
+        self.assertGreater(p["ek_cent"], zuschlag + S.KONFIG["auktion_transport_cent"], "Kommission kommt dazu")
+        self.assertEqual(s.befehl({"art": "auktion_bieten", "los": b["id"], "limit_cent": limit})["grund"],
+                         "los_unbekannt")
+
+
+class GanzeGeschichte(unittest.TestCase):
+
+    def test_bot_mit_gespraechen_erreicht_den_epilog(self):
+        s, _ = S.spiele_bot("story-2", 7 * 100, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG)
+        self.assertIsNotNone(s.kapitel[6]["abgeschlossen"])
+        self.assertIn("ende_" + s.entscheidungen["wegwahl"], s.gesehen)
+        ids = [e["id"] for e in s.protokoll.ereignisse]
+        self.assertIn("auktion_gewonnen", ids)
+        self.assertGreater(ids.count("verhandlung_geschlossen"), 50)

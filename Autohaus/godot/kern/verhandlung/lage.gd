@@ -297,3 +297,50 @@ static func erzeuge_lage(i: int, seed: String, markt: KernMarkt, standardmarkt: 
 	lage["zb_max_eur"] = zb + summe
 	lage["spanne_eur"] = lage["zb_max_eur"] - untergrenze
 	return lage
+
+
+## Gespraechslage aus einem echten Fahrzeug des Spiels (Spiegel von tools/spiel_ref.Spiel._lage_fuer).
+static func lage_aus_fahrzeug(f_roh: Dictionary, ek_cent: int, reparatur_cent: int, standkosten_cent: int,
+		schild_cent: int, standtage: int, nr: int, lage_seed: String, markt: KernMarkt, tag: Dictionary,
+		modell: Dictionary, kanon: Dictionary, vd: Dictionary) -> Dictionary:
+	var f: Dictionary = f_roh.duplicate(true)
+	var ek := ek_cent / 100.0
+	f["einkaufspreis_eur"] = ek
+	var bewertung := KernBewertung.marktwert(f, tag, markt, modell, kanon)
+	var mw: float = bewertung["marktwert_eur"]
+	var niveau: float = bewertung["inseratsniveau_eur"]
+	var schild := schild_cent / 100.0
+	var reparatur := reparatur_cent / 100.0
+	var gewaehr: float = KernKalkulation.gewaehrleistungsrisiko(f, schild, true, modell)["ruecklage_eur"]
+	var ziel: float = KernKalkulation.zielrohertrag(mw, modell)["betrag_eur"]
+	var mindest := ziel * float(vd["gespraechskern"]["mindestrohertrag_anteil_vom_zielrohertrag"])
+	var hebel := 1.0 / (1.0 - float(modell["steuern"]["faktor_in_der_marge"]))
+	var untergrenze := ek + hebel * (reparatur + gewaehr + mindest)
+	var kunde := erzeuge_kunde(lage_seed, nr, f, vd)
+	if kunde["typ"] in B2B_TYPEN:
+		var gh: Dictionary = modell["grosshandel"]
+		var gebot := maxf(0.0, mw * float(gh["gebot_anteil_am_marktwert"]) - float(gh["abzug_fix_eur"]))
+		var kostendeckung := ek + hebel * reparatur
+		untergrenze = gebot if standtage >= int(gh["angebot_ab_markttage"]) else maxf(gebot, kostendeckung)
+		gewaehr = 0.0
+	var pt := preismodell_typ(kunde["typ"], vd)
+	var ohne: float = KernHandel.zahlungsbereitschaft(pt, f, tag, null, kunde["passung"], false, markt, modell, kanon)["zahlungsbereitschaft_eur"]
+	kunde["budget_eur"] = ohne * (0.95 + 0.27 * _g([lage_seed, nr, "budget2"]))
+	var zb: float = KernHandel.zahlungsbereitschaft(pt, f, tag, kunde["budget_eur"], kunde["passung"], false, markt, modell, kanon)["zahlungsbereitschaft_eur"]
+	var lage := {"nummer": nr, "seed": lage_seed, "fahrzeug": f, "tag": tag, "kunde": kunde, "marktwert_eur": mw,
+		"inseratsniveau_eur": niveau, "schildpreis_eur": schild, "einkaufspreis_eur": ek, "reparatur_eur": reparatur,
+		"aufbereitung_eur": 0.0, "standtage": standtage, "standkosten_bisher_eur": standkosten_cent / 100.0,
+		"gewaehrleistung_eur": gewaehr, "untergrenze_eur": untergrenze, "zielrohertrag_eur": ziel, "zb_grund_eur": zb,
+		"nebenkosten_eur": 0.0}
+	var zb_fin: float = KernHandel.zahlungsbereitschaft(pt, f, tag, kunde["budget_eur"], kunde["passung"], true, markt, modell, kanon)["zahlungsbereitschaft_eur"]
+	lage["finanzierungsluft_eur"] = maxf(0.0, zb_fin - zb)
+	lage["belege_vorhanden"] = belege(f, lage_seed, nr)
+	lage["betragsfaktor"] = betragsfaktor(zb, vd)
+	lage["posten"] = posten(f, kunde, zb, vd, modell, tag, lage["betragsfaktor"])
+	lage["einwaende"] = einwandkandidaten(f, kunde, lage, vd, modell)
+	var summe := 0.0
+	for p in lage["posten"]:
+		summe += p[1]
+	lage["zb_max_eur"] = zb + summe
+	lage["spanne_eur"] = lage["zb_max_eur"] - untergrenze
+	return lage

@@ -219,10 +219,21 @@ def erfuellt(bed: dict, ereignisse: list[dict], kanon_statistiken: dict, heute: 
         start = 0
         for b in bed["bedingungen"]:
             gefunden = None
-            for ende in range(start + 1, len(ereignisse) + 1):
-                if erfuellt(b, ereignisse[start:ende], kanon_statistiken, heute):
-                    gefunden = ende
-                    break
+            if b["form"] == "ereignis":
+                # Gleiches Ergebnis wie die Schleife unten, in einem Durchgang (kleinstes Ende mit erreichter Anzahl).
+                n = 0
+                for i in range(start, len(ereignisse)):
+                    e = ereignisse[i]
+                    if e["id"] == b["ereignis"] and _passt(e, b.get("filter")):
+                        n += 1
+                        if n >= b.get("anzahl", 1):
+                            gefunden = i + 1
+                            break
+            else:
+                for ende in range(start + 1, len(ereignisse) + 1):
+                    if erfuellt(b, ereignisse[start:ende], kanon_statistiken, heute):
+                        gefunden = ende
+                        break
             if gefunden is None:
                 return False
             start = gefunden

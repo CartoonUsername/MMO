@@ -836,6 +836,13 @@ Damit sind die ersten zwei Zeilen der Tabelle in 9.2 erledigt.
 - **Im Kern:** Der Spielkern zeigt Szenen, nimmt Entscheidungen entgegen und schaltet die Kapitel weiter. Kapitel 1 bis 3 sind damit spielbar.
 - **Grenze:** Kapitel 4 braucht die Auktion, Kapitel 5 Audit und Zertifikat (M2).
 
+**Nachtrag 4 (2026-11-29) – Verkaufsgespräch und Auktion im Spiel (Vorschlag Claude):**
+- Das Verkaufsgespräch (K2) und die Händlerauktion Lindhafen (K9) sind Spielhandlungen im Kern; Kapitel 4 schließt damit regulär ab.
+- Wenn der Spieler die Szene `s4_altes_angebot` gelesen hat, schreibt der Kern `rivalenangebot_erhalten` (Vera Halm, Gespräch ohne Betrag).
+- Der Auslöser von `s6_chronik` ist jetzt „`s6_rahmen` gespielt“ statt eines zweiten Quartals, damit der Epilog nicht an einer Wartezeit hängt (keine harten Fristen).
+- Ein Bot spielt die Geschichte mit Gesprächen und Auktionen in etwa 100 Spieltagen bis zum Epilog (Python und Godot gleich).
+- **Grenze:** Franchise-Audit und Zertifikat sind noch keine eigenen Handlungen; Kapitel 5 endet über die Wegwahl.
+
 ### 9.2 Was noch geschrieben werden muss (Schätzung Claude)
 
 | Teil | Umfang | Wörter DE |

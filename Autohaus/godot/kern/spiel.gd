@@ -8,7 +8,9 @@ const KONFIG := {
 	"startkasse_cent": 4850000, "region": "walbek", "angebote_je_spieltag": 3,
 	"kanal": "onlineboerse", "kanaele": ["hof", "onlineboerse"], "fotos": 12,
 	"kundentyp": "familie", "sichtpruefung_minuten": 20,
-	"warnschwelle_markttage": 14, "bot_reserve_cent": 500000}
+	"warnschwelle_markttage": 14, "bot_reserve_cent": 500000,
+	"verkaufsgespraech": "automatisch", "kunde_wartet_markttage": 14, "auktion_lose": 4,
+	"auktion_transport_cent": 15000, "auktion_schritt_cent": 10000}
 
 var seed: String
 var modell: Dictionary
@@ -23,7 +25,7 @@ var angebote: Array = []
 var bestand: Array = []
 var werkstatt: Array = []
 var verkauft: Array = []
-var zaehler := {"angebot": 0, "fahrzeug": 0, "auftrag": 0, "kunde": 0}
+var zaehler := {"angebot": 0, "fahrzeug": 0, "auftrag": 0, "kunde": 0, "gespraech": 0, "los": 0}
 var _tagesbuch := {"einnahmen": 0, "ausgaben": 0}
 # Geschichte (K4), nur mit quests.json; ohne bleibt das Spiel reiner Handel.
 var quests: Dictionary = {}
@@ -35,12 +37,16 @@ var gutachten: Array = []
 var reklamationen: Array = []
 var taeuschungen := 0
 var rivale_preiskampf := false
+var verhandlung: Dictionary = {}
+var gespraeche: Array = []             ## {id, fahrzeug, status, lage, spiel: KernGespraech, ablauf_markttag, angebot}
+var auktion := {"woche": -1, "lose": []}
 var _wochenbuch := {"ergebnis": 0, "verkaeufe": 0, "einkaeufe": 0}
 var _quartalsbuch := {"ergebnis": 0, "umsatz": 0}
 
 
 func _init(p_seed: String, p_modell: Dictionary, kanon_roh: Dictionary, p_konfig: Dictionary = {},
-		p_quests: Dictionary = {}) -> void:
+		p_quests: Dictionary = {}, p_verhandlung: Dictionary = {}) -> void:
+	verhandlung = p_verhandlung
 	seed = p_seed
 	modell = p_modell
 	kanon = KernBewertung.kanon_tabellen(kanon_roh)
@@ -161,6 +167,12 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _szene_gesehen(b)
 		"reklamation_bearbeiten":
 			ergebnis = _reklamation_bearbeiten(b)
+		"gespraech":
+			ergebnis = _gespraech_zug(b)
+		"auktion_betreten":
+			ergebnis = _auktion_betreten(b)
+		"auktion_bieten":
+			ergebnis = _auktion_bieten(b)
 		_:
 			ergebnis = {"ok": false, "grund": "unbekannter_befehl"}
 	if ergebnis["ok"]:
@@ -332,15 +344,21 @@ func schritt() -> Array:
 	if neuer_spieltag:
 		_neue_angebote()
 	# 6. kunden
+	for g in gespraeche.duplicate():
+		if g["status"] == "offen" and markttag >= int(g["ablauf_markttag"]):
+			_gespraech_ende(g, "kunde_abgesprungen", "keine_zeit")
 	var in_werkstatt := {}
 	for w in werkstatt:
 		in_werkstatt[w["fahrzeug"]] = true
 	for p in _nach_nummer(bestand):
-		if p["inserat_cent"] == null or in_werkstatt.has(p["id"]):
+		if p["inserat_cent"] == null or in_werkstatt.has(p["id"]) or p.has("gespraech"):
 			continue
 		var chance: float = KernHandel.verkaufswahrscheinlichkeit(p["fahrzeug"], p["inserat_cent"] / 100.0, tag,
 			markt, modell, kanon)["p"]
 		if KernZufall.zufall(seed, "kunden", p["id"], markttag, 0) >= chance:
+			continue
+		if konfig["verkaufsgespraech"] == "spieler" and not verhandlung.is_empty():
+			_gespraech_beginnen(p)
 			continue
 		_verkaufe(p)
 	# 8. finanzen: Fruehwarnung, einmal je Spieltag
@@ -363,12 +381,13 @@ func schritt() -> Array:
 
 
 
-func _verkaufe(p: Dictionary) -> void:
+func _verkaufe(p: Dictionary, vk: int = -1) -> void:
 	var f: Dictionary = p["fahrzeug"]
 	var markttage := markttag - int(p["eingang_markttag"])
-	var nachlass := KernHandel.verhandlungsnachlass(KernZufall.zufall(seed, "kunden", p["id"], markttag, 1),
-		markttage, konfig["kundentyp"], modell)
-	var vk := KernKalkulation.cent(p["inserat_cent"] / 100.0 * (1.0 - nachlass))
+	if vk < 0:
+		var nachlass := KernHandel.verhandlungsnachlass(KernZufall.zufall(seed, "kunden", p["id"], markttag, 1),
+			markttage, konfig["kundentyp"], modell)
+		vk = KernKalkulation.cent(p["inserat_cent"] / 100.0 * (1.0 - nachlass))
 	var steuer := KernKalkulation.cent(KernKalkulation.differenzbesteuerung(p["ek_cent"] / 100.0, vk / 100.0, modell)["umsatzsteuer_eur"])
 	var ruecklage := KernKalkulation.cent(KernKalkulation.gewaehrleistungsrisiko(f, vk / 100.0, true, modell)["ruecklage_eur"])
 	_buche(vk)
@@ -581,6 +600,8 @@ func _szene_gesehen(b: Dictionary) -> Dictionary:
 	gesehen.append(szene)
 	_schreibe("szene_gespielt", {"person": b.get("person", ""), "szene": szene, "stufe": 0,
 		"entscheidung": entscheidungen.get(b.get("entscheidung", ""), "")})
+	if szene == "s4_altes_angebot":
+		_schreibe("rivalenangebot_erhalten", {"person": "vera_halm", "art": "gespraech", "betrag_eur": 0, "bedingungen": []})
 	if szene == "s6_chronik":
 		var verk := verkauft.size()
 		var quote := KernRechnen.teile_gerundet((verk - taeuschungen) * 100, verk) if verk != 0 else 100
@@ -604,6 +625,234 @@ func _reklamation_bearbeiten(b: Dictionary) -> Dictionary:
 	_schreibe("reklamation_bearbeitet", {"reklamation": r["id"], "loesung": loesung, "kosten_eur": eur(kosten),
 		"kunde_zufrieden": loesung == "nacherfuellung"})
 	return {"ok": true}
+
+
+# ------------------------------------------------------------------ Verkaufsgespraech (K2)
+func _gespraech_beginnen(p: Dictionary) -> void:
+	zaehler["gespraech"] += 1
+	var nr: int = zaehler["gespraech"]
+	var lage := KernVerhandlungLage.lage_aus_fahrzeug(p["fahrzeug"], int(p["ek_cent"]), int(p["reparatur_cent"]),
+		int(p["standkosten_cent"]), int(p["inserat_cent"]), markttag - int(p["eingang_markttag"]), nr, seed + "|verkauf",
+		markt, _tag(), modell, kanon, verhandlung)
+	var gid := "v%d" % nr
+	var g := {"id": gid, "fahrzeug": p["id"], "status": "offen", "lage": lage,
+		"spiel": KernGespraech.new(lage, "spieler", verhandlung, modell),
+		"ablauf_markttag": markttag + int(konfig["kunde_wartet_markttage"]), "angebot": null}
+	p["gespraech"] = gid
+	gespraeche.append(g)
+	var k: Dictionary = lage["kunde"]
+	_schreibe("kunde_erschienen", {"kunde": gid, "kundentyp": k["typ"], "interesse_fahrzeug": p["id"],
+		"budget_eur": eur(KernKalkulation.cent(k["budget_eur"])), "wissen": str(k["wissen"]), "tag": spieltag()})
+	_schreibe("verhandlung_begonnen", {"verhandlung": gid, "gegenueber": k["typ"], "rolle": "verkauf",
+		"fahrzeug": p["id"], "startpreis_eur": eur(int(p["inserat_cent"])),
+		"marktwert_eur": eur(KernKalkulation.cent(lage["marktwert_eur"]))})
+
+
+func _gespraech_ende(g: Dictionary, art: String, grund: String) -> void:
+	g["status"] = art
+	var p: Variant = _suche(bestand, g["fahrzeug"])
+	if p != null:
+		p.erase("gespraech")
+	if art == "kunde_abgesprungen":
+		_schreibe("kunde_abgesprungen", {"verhandlung": g["id"], "gegenueber": g["lage"]["kunde"]["typ"], "grund": grund})
+	else:
+		var angebot: float = 0.0 if g["angebot"] == null else float(g["angebot"])
+		_schreibe("kunde_gehen_gelassen", {"verhandlung": g["id"], "kunde": g["id"], "grund": grund,
+			"letztes_angebot_eur": eur(KernKalkulation.cent(angebot)),
+			"untergrenze_eur": eur(KernKalkulation.cent(g["lage"]["untergrenze_eur"]))})
+
+
+func gespraech(gid: String) -> Variant:
+	for g in gespraeche:
+		if g["id"] == gid:
+			return g
+	return null
+
+
+func _gespraech_zug(b: Dictionary) -> Dictionary:
+	var g: Variant = gespraech(str(b.get("verhandlung", "")))
+	if g == null or g["status"] != "offen":
+		return {"ok": false, "grund": "gespraech_unbekannt"}
+	var s: KernGespraech = g["spiel"]
+	match str(b.get("zug", "")):
+		"bedarf":
+			if s.bedarf_ermittelt:
+				return {"ok": false, "grund": "schon_gefragt"}
+			s.bedarf()
+		"praesentation":
+			if g.get("praesentiert", false):
+				return {"ok": false, "grund": "schon_praesentiert"}
+			g["praesentiert"] = true
+			var vorher: Array = s.offen.duplicate()
+			s.praesentation()
+			for eid in vorher:
+				if not eid in s.offen:
+					_schreibe("einwand_vorweggenommen", {"verhandlung": g["id"], "einwand": eid, "beleg": "mappe"})
+		"antwort":
+			if s.offen.is_empty():
+				return {"ok": false, "grund": "kein_einwand"}
+			var eid: String = s.offen[0]
+			var o: Variant = null
+			for x in s.katalog[eid]["antwortoptionen"]:
+				if x["id"] == b.get("option"):
+					o = x
+			if o == null or not s.option_waehlbar(o, eid):
+				return {"ok": false, "grund": "antwort_nicht_moeglich"}
+			s.wirkung_anwenden(eid, o)
+			if o["wirkung"].has("offenlegung") and o["wirkung"]["offenlegung"] == false:
+				taeuschungen += 1
+			_schreibe("einwand_behandelt", {"verhandlung": g["id"], "einwand": eid, "weg": o["art"], "antwort": o["id"],
+				"wirkung": o["guete"], "beleg_vorhanden": str(o["wirkung"].get("braucht_beleg", "")) != "",
+				"eigener_aufwand_eur": eur(KernKalkulation.cent(float(o["wirkung"].get("eigener_aufwand_eur", 0.0)))),
+				"erledigt": not eid in s.offen})
+		"uebergehen":
+			if s.offen.is_empty() or s.katalog[s.offen[0]]["hart"]:
+				return {"ok": false, "grund": "nicht_moeglich"}
+			s._schliesse(s.offen[0])
+		"zugabe":
+			var vorher_aufwand := s.zugestaendnis_aufwand
+			if not s.freie_zugabe():
+				return {"ok": false, "grund": "budget_erschoepft"}
+			_schreibe("zugestaendnis_gemacht", {"verhandlung": g["id"], "zugestaendnis": "zugabe",
+				"eigener_aufwand_eur": eur(KernKalkulation.cent(s.zugestaendnis_aufwand - vorher_aufwand)),
+				"wahrgenommener_wert_eur": 0})
+		"forderung":
+			s.runden += 1
+			g["angebot"] = s.kundenforderung()
+			var kosten: Array = s.kern["geduld_kosten_je_runde"]
+			s.geduld -= int(kosten[mini(s.runden - 1, kosten.size() - 1)])
+			_schreibe("gegenangebot_erhalten", {"verhandlung": g["id"], "preis_eur": eur(KernKalkulation.cent(g["angebot"])),
+				"stimmung": stimmung(s), "hinweis": ""})
+		"annehmen":
+			if g["angebot"] == null:
+				return {"ok": false, "grund": "kein_angebot"}
+			s.nachlass += maxf(0.0, s.preis - float(g["angebot"]))
+			s.preis = float(g["angebot"])
+			s.vertrauen = mini(10, s.vertrauen + 1)
+			g["angebot"] = null
+		"halten":
+			if g["angebot"] == null:
+				return {"ok": false, "grund": "kein_angebot"}
+			s.vertrauen = maxi(0, s.vertrauen - 1)
+			s.geduld -= 1
+			g["angebot"] = null
+		"abschliessen":
+			var ab := s.abschliessbar()
+			if not ab[0]:
+				return {"ok": false, "grund": ab[1]}
+			return _gespraech_abschluss(g)
+		"aufgeben":
+			_gespraech_ende(g, "gehen_gelassen", "spieler")
+			return {"ok": true}
+		_:
+			return {"ok": false, "grund": "zug_unbekannt"}
+	if s.geduld <= 0:
+		_gespraech_ende(g, "kunde_abgesprungen", "geduld_erschoepft")
+	return {"ok": true}
+
+
+static func stimmung(s: KernGespraech) -> String:
+	for stufe in s.vd["stimmungsstufen"]:
+		if int(stufe["vertrauen_bereich"][0]) <= s.vertrauen and s.vertrauen <= int(stufe["vertrauen_bereich"][1]):
+			return stufe["id"]
+	return ""
+
+
+func _gespraech_abschluss(g: Dictionary) -> Dictionary:
+	var s: KernGespraech = g["spiel"]
+	var lage: Dictionary = g["lage"]
+	var p: Dictionary = _suche(bestand, g["fahrzeug"])
+	var vk := KernKalkulation.cent(s.preis)
+	g["status"] = "abgeschlossen"
+	p.erase("gespraech")
+	var zugaben: Array = s.benutzt.get("_freie_zugaben", {}).keys()
+	zugaben.sort()
+	var mw := KernKalkulation.cent(lage["marktwert_eur"])
+	_schreibe("verhandlung_geschlossen", {"verhandlung": g["id"], "ergebnis_preis_eur": eur(vk),
+		"abweichung_marktwert_prozent": KernRechnen.teile_gerundet((vk - mw) * 10000, mw) if mw != 0 else 0,
+		"zugestaendnisse": zugaben, "nachlass_eur": eur(KernKalkulation.cent(s.nachlass)), "runden": s.runden})
+	var aufwand := KernKalkulation.cent(s.zugestaendnis_aufwand)
+	if aufwand != 0:
+		_buche(-aufwand)
+		p["reparatur_cent"] += aufwand
+	_verkaufe(p, vk)
+	return {"ok": true, "preis_cent": vk}
+
+
+# ------------------------------------------------------------------ Auktion (K9, Lindhafen)
+func _auktion_betreten(_b: Dictionary) -> Dictionary:
+	var woche := (spieltag() - 1) / 7
+	if int(auktion["woche"]) == woche:
+		return {"ok": false, "grund": "diese_woche_schon"}
+	var tag := _tag()
+	var lose: Array = []
+	var cfg: Dictionary = modell["einkauf"]["abschlag_erwartet"]
+	for i in int(konfig["auktion_lose"]):
+		zaehler["los"] += 1
+		var nr: int = zaehler["los"]
+		var f := KernHandel.erzeuge_angebot(seed + "|auktion", nr, tag, konfig["region"], modell, kanon)
+		f["einkaufsquelle"] = "haendlerauktion"
+		var mw: float = KernBewertung.marktwert(f, tag, markt, modell, kanon)["marktwert_eur"]
+		var u := KernMarkt.gleichverteilt([seed, "auktion", nr, "haendler"])
+		var haendler := KernKalkulation.cent(mw * (1.0 - float(cfg["haendlerauktion"])) * (0.90 + 0.16 * u))
+		var nordkranz := 0
+		if f["segment"] in ["kleinwagen", "kompaktklasse"]:
+			var u2 := KernMarkt.gleichverteilt([seed, "auktion", nr, "nordkranz"])
+			nordkranz = KernKalkulation.cent(mw * (1.0 - float(cfg["haendlerauktion"])) * (0.96 + 0.10 * u2))
+		lose.append({"id": "l%d" % nr, "fahrzeug": f, "marktwert_cent": KernKalkulation.cent(mw),
+			"konkurrenz_cent": maxi(haendler, nordkranz), "bieter": "nordkranz" if nordkranz > haendler else "haendler",
+			"status": "offen"})
+	auktion = {"woche": woche, "lose": lose}
+	_schreibe("auktion_betreten", {"auktion": "auktion_%d" % woche, "ort": "auktionshalle_lindhafen",
+		"format": "offene_auktion", "lose": lose.size(), "besichtigung_erlaubt": true})
+	return {"ok": true}
+
+
+func _auktion_bieten(b: Dictionary) -> Dictionary:
+	var los: Variant = null
+	for x in auktion["lose"]:
+		if x["id"] == b.get("los"):
+			los = x
+	if los == null or los["status"] != "offen" or int(auktion["woche"]) != (spieltag() - 1) / 7:
+		return {"ok": false, "grund": "los_unbekannt"}
+	var limit := int(b.get("limit_cent", 0))
+	if limit <= 0:
+		return {"ok": false, "grund": "limit_ungueltig"}
+	var konkurrenz: int = los["konkurrenz_cent"]
+	var gewinnt := limit > konkurrenz
+	var nk: Dictionary = modell["nebenkosten"]
+	var zuschlag: int = mini(limit, konkurrenz + int(konfig["auktion_schritt_cent"])) if gewinnt else konkurrenz
+	var kommission := KernKalkulation.cent(float(nk["auktion_kommission_fix_eur"]) + float(nk["auktion_kommission_anteil"]) * zuschlag / 100.0)
+	var transport := int(konfig["auktion_transport_cent"])
+	if gewinnt and zuschlag + kommission + transport > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	los["status"] = "gewonnen" if gewinnt else "verloren"
+	_schreibe("auktionslimit_gesetzt", {"los": los["id"], "fahrzeug": los["id"], "limit_eur": eur(limit),
+		"grundlage": "eigene_rechnung"})
+	if los["bieter"] == "nordkranz":
+		_schreibe("rivale_aufgetreten", {"person": "vera_halm", "anlass": "auktion", "fahrzeug": los["id"],
+			"wirkung": "bietet_mit_limit"})
+	if not gewinnt:
+		_schreibe("auktion_verloren", {"los": los["id"], "eigenes_gebot_eur": eur(limit), "zuschlag_eur": eur(konkurrenz),
+			"bieter": los["bieter"]})
+		return {"ok": true, "gewonnen": false}
+	var gesamt := zuschlag + kommission + transport
+	_buche(-gesamt)
+	_wochenbuch["einkaeufe"] += 1
+	zaehler["fahrzeug"] += 1
+	var fid := "f%d" % zaehler["fahrzeug"]
+	var f: Dictionary = los["fahrzeug"].duplicate(true)
+	f["einkaufspreis_eur"] = gesamt / 100.0
+	f["kanaele"] = konfig["kanaele"].duplicate()
+	f["fotos"] = int(konfig["fotos"])
+	f["historie_offengelegt"] = true
+	f["beschreibung_vollstaendig"] = true
+	bestand.append({"id": fid, "fahrzeug": f, "ek_cent": gesamt, "reparatur_cent": 0, "standkosten_cent": 0,
+		"eingang_markttag": markttag, "inserat_cent": null, "angebot": los["id"], "_woche": 0})
+	markt.melde_kauf(f["segment"], markttag)
+	_schreibe("auktion_gewonnen", {"los": los["id"], "fahrzeug": fid, "zuschlag_eur": eur(zuschlag),
+		"kommission_eur": eur(kommission), "transport_eur": eur(transport)})
+	return {"ok": true, "gewonnen": true, "fahrzeug": fid}
 
 
 func _woche_abschliessen(woche: int) -> void:
