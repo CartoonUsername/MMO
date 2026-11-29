@@ -12,7 +12,12 @@ const KONFIG := {
 	"verkaufsgespraech": "automatisch", "kunde_wartet_markttage": 14, "auktion_lose": 4,
 	"auktion_transport_cent": 15000, "auktion_schritt_cent": 10000,
 	"zertifizierung_kosten_cent": 240000, "zertifizierung_dauer_spieltage": 14, "zertifizierung_max_standtage": 84,
-	"fixkosten": false, "haendlerrang": "hinterhof", "wettbewerb": false, "stellplaetze": null}
+	"fixkosten": false, "haendlerrang": "hinterhof", "wettbewerb": false, "stellplaetze": null,
+	"zahlungsunfaehigkeit": false}
+
+## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
+const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000}
 
 var seed: String
 var modell: Dictionary
@@ -39,6 +44,7 @@ var gutachten: Array = []
 var reklamationen: Array = []
 var taeuschungen := 0
 var rivale_preiskampf := false
+var pleite := false
 var verhandlung: Dictionary = {}
 var standardmarkt: KernMarkt           ## Bezugsmarkt der K1-Rechnungen (preissim-Standard "autohaus")
 var gespraeche: Array = []             ## {id, fahrzeug, status, lage, spiel: KernGespraech, ablauf_markttag, angebot}
@@ -50,7 +56,7 @@ var _quartalsbuch := {"ergebnis": 0, "umsatz": 0}
 
 
 func _init(p_seed: String, p_modell: Dictionary, kanon_roh: Dictionary, p_konfig: Dictionary = {},
-		p_quests: Dictionary = {}, p_verhandlung: Dictionary = {}) -> void:
+		p_quests: Dictionary = {}, p_verhandlung: Dictionary = {}, p_leer: bool = false) -> void:
 	verhandlung = p_verhandlung
 	seed = p_seed
 	modell = p_modell
@@ -65,11 +71,145 @@ func _init(p_seed: String, p_modell: Dictionary, kanon_roh: Dictionary, p_konfig
 	quests = KernRechnen.ganzzahlig(p_quests)
 	for s in KernRechnen.ganzzahlig(kanon_roh.get("statistiken", [])):
 		statistiken[s["id"]] = s
+	if p_leer:
+		return  # aus_schnappschuss fuellt den Stand
 	if not quests.is_empty():
 		_hof_uebernehmen()
 	_neue_angebote()
 	if not quests.is_empty():
 		_pruefe_geschichte()
+
+
+# ------------------------------------------------------------------ Spielstand (04 Abschnitt 9, 12.4)
+const GESPRAECH_FELDER := ["preis", "zb", "geduld", "vertrauen", "offen", "restanteil", "erledigt", "vorweggenommen",
+	"eingaben", "runden", "nachlass", "zugestaendnis_aufwand", "zugestaendnis_wert", "reklamationsrisiko",
+	"offenlegung", "taeuschung_vorteil", "mit_beleg", "mit_zugestaendnis", "mit_preis", "bedarf_ermittelt",
+	"finanziert", "schaetzung", "zusatz_db", "forderungsfaktor", "forderung_eur", "budget_zugestaendnis"]
+const FAHRZEUG_FLOAT := ["alter_jahre", "unfall_reparaturkosten_eur", "einkaufspreis_eur"]
+const KUNDE_FLOAT := ["preissensibilitaet", "verhandlungsmarge", "budget_eur", "passung"]
+
+
+## Vollstaendiger Stand, gleiches Format wie spiel_ref.Spiel.schnappschuss (Python laedt ihn, Godot laedt Pythons).
+## Laden spielt nichts aus: aller Zufall haengt am Seed und am Anlass (04 Abschnitt 7).
+func schnappschuss() -> Dictionary:
+	var gs: Array = []
+	for g in gespraeche:
+		var lage: Dictionary = g["lage"].duplicate(true)
+		var belege: Array = lage["belege_vorhanden"].keys()
+		belege.sort()
+		lage["belege_vorhanden"] = belege
+		var sp: KernGespraech = g["spiel"]
+		var spiel_d := {}
+		for feld in GESPRAECH_FELDER:
+			spiel_d[feld] = sp.get(feld)
+		var benutzt := {}
+		for k in sp.benutzt:
+			var ids: Array = sp.benutzt[k].keys()
+			ids.sort()
+			benutzt[k] = ids
+		spiel_d["benutzt"] = benutzt
+		var eintrag := {}
+		for k in g:
+			if k != "lage" and k != "spiel":
+				eintrag[k] = g[k]
+		eintrag["lage"] = lage
+		eintrag["spiel"] = spiel_d
+		gs.append(eintrag)
+	var kap := {}
+	for k in kapitel:
+		kap[str(k)] = kapitel[k]
+	return {"seed": seed, "konfig": konfig, "markttag": markttag, "kasse_cent": kasse_cent, "angebote": angebote,
+		"bestand": bestand, "werkstatt": werkstatt, "verkauft": verkauft, "zaehler": zaehler,
+		"ereignisse": protokoll.ereignisse,
+		"markt": {"eigene_verkaeufe": markt.eigene_verkaeufe, "eigene_kaeufe": markt.eigene_kaeufe,
+			"saettigungsmeldungen": markt.saettigungsmeldungen},
+		"entscheidungen": entscheidungen, "gesehen": gesehen, "kapitel": kap, "gutachten": gutachten,
+		"taeuschungen": taeuschungen, "reklamationen": reklamationen, "gespraeche": gs, "auktion": auktion,
+		"zertifikate": zertifikate, "pruefung": pruefung, "rivale_preiskampf": rivale_preiskampf,
+		"pleite": pleite, "buecher": {"tag": _tagesbuch, "woche": _wochenbuch, "quartal": _quartalsbuch}}.duplicate(true)
+
+
+static func _floats(d: Dictionary, felder: Array) -> void:
+	for f in felder:
+		if d.has(f) and d[f] != null:
+			d[f] = float(d[f])
+
+
+static func _fahrzeug_floats(f: Dictionary) -> void:
+	_floats(f, FAHRZEUG_FLOAT)
+
+
+## Laedt einen Stand aus schnappschuss() - auch nach JSON (Zahlen kommen als Kommazahlen zurueck und werden
+## hier auf ihre Typen gebracht).
+static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon_roh: Dictionary,
+		p_quests: Dictionary = {}, p_verhandlung: Dictionary = {}) -> KernSpiel:
+	var stand: Dictionary = KernRechnen.ganzzahlig(stand_roh.duplicate(true))
+	var s := KernSpiel.new(str(stand["seed"]), p_modell, kanon_roh, stand["konfig"], p_quests, p_verhandlung, true)
+	s.markttag = int(stand["markttag"])
+	s.kasse_cent = int(stand["kasse_cent"])
+	for k in ["angebote", "bestand", "werkstatt", "verkauft", "gesehen", "gutachten", "reklamationen", "zertifikate"]:
+		s.set(k, stand[k])
+	for liste in [s.angebote, s.bestand]:
+		for p in liste:
+			_fahrzeug_floats(p["fahrzeug"])
+	for los in stand["auktion"]["lose"]:
+		_fahrzeug_floats(los["fahrzeug"])
+	s.zaehler = stand["zaehler"]
+	s.protokoll.ereignisse = stand["ereignisse"]
+	s.markt.eigene_verkaeufe = stand["markt"]["eigene_verkaeufe"]
+	s.markt.eigene_kaeufe = stand["markt"]["eigene_kaeufe"]
+	s.markt.saettigungsmeldungen = int(stand["markt"]["saettigungsmeldungen"])
+	s.entscheidungen = stand["entscheidungen"]
+	s.kapitel = {}
+	for k in stand["kapitel"]:
+		s.kapitel[int(k)] = stand["kapitel"][k]
+	s.taeuschungen = int(stand["taeuschungen"])
+	s.auktion = stand["auktion"]
+	s.pruefung = stand["pruefung"]
+	s.rivale_preiskampf = bool(stand["rivale_preiskampf"])
+	s.pleite = bool(stand.get("pleite", false))
+	s._tagesbuch = stand["buecher"]["tag"]
+	s._wochenbuch = stand["buecher"]["woche"]
+	s._quartalsbuch = stand["buecher"]["quartal"]
+	for g in stand["gespraeche"]:
+		var lage: Dictionary = g["lage"]
+		for k in lage:
+			if str(k).ends_with("_eur") or k == "betragsfaktor":
+				lage[k] = float(lage[k])
+		_fahrzeug_floats(lage["fahrzeug"])
+		_floats(lage["kunde"], KUNDE_FLOAT)
+		var schwellen: Dictionary = lage["kunde"]["zusatz_schwellen"]
+		for k in schwellen:
+			schwellen[k] = float(schwellen[k])
+		var belege := {}
+		for b in lage["belege_vorhanden"]:
+			belege[b] = true
+		lage["belege_vorhanden"] = belege
+		var posten: Array = []
+		for x in lage["posten"]:
+			posten.append([x[0], float(x[1]), x[2]])
+		lage["posten"] = posten
+		var sp := KernGespraech.new(lage, "spieler", p_verhandlung, p_modell)
+		for feld in GESPRAECH_FELDER:
+			sp.set(feld, g["spiel"][feld])
+		var rest: Dictionary = g["spiel"]["restanteil"]
+		for k in rest:
+			rest[k] = float(rest[k])
+		sp.restanteil = rest
+		sp.benutzt = {}
+		for k in g["spiel"]["benutzt"]:
+			var menge := {}
+			for x in g["spiel"]["benutzt"][k]:
+				menge[x] = true
+			sp.benutzt[k] = menge
+		if g.has("altwagen"):
+			_fahrzeug_floats(g["altwagen"]["fahrzeug"])
+		if g["angebot"] != null:
+			g["angebot"] = float(g["angebot"])
+		g["lage"] = lage
+		g["spiel"] = sp
+		s.gespraeche.append(g)
+	return s
 
 
 # ------------------------------------------------------------------ Hilfen
@@ -153,6 +293,8 @@ func _forderung(f: Dictionary, marktwert_eur: float, nr: int, tag: Dictionary) -
 # ------------------------------------------------------------------ Befehle
 func befehl(b: Dictionary) -> Dictionary:
 	var vorher := protokoll.ereignisse.size()
+	if pleite:
+		return {"ok": false, "grund": "zahlungsunfaehig", "ereignisse": []}
 	var ergebnis: Dictionary
 	match b.get("art", ""):
 		"pruefen":
@@ -343,7 +485,9 @@ func schritt() -> Array:
 	var laufend := 0
 	# 2. Fixkosten des Betriebs (V8)
 	if konfig["fixkosten"]:
-		_buche(-fixkosten_je_markttag_cent())
+		var fix := fixkosten_je_markttag_cent()
+		_buche(-fix)
+		laufend += fix
 	# 3. bestand: Standkosten
 	for p in _nach_nummer(bestand):
 		var wert: float = KernBewertung.marktwert(p["fahrzeug"], tag, markt, modell, kanon)["marktwert_eur"]
@@ -415,6 +559,11 @@ func schritt() -> Array:
 			_schreibe("liquiditaetswarnung", {"liquiditaet_eur": eur(kasse_cent), "schwelle_eur": eur(schwelle),
 				"tage_bis_zahlungsunfaehigkeit": maxi(0, kasse_cent / laufend),
 				"vorschlaege": ["preise_senken", "an_grosshandel_abgeben", "einkauf_pausieren"]})
+	var grenze := int(float(modell["finanzierung"]["zahlungsunfaehig_wenn_liquiditaet_unter"]) * 100)
+	if neuer_spieltag and konfig["zahlungsunfaehigkeit"] and not pleite and kasse_cent < grenze:
+		pleite = true
+		_schreibe("zahlungsunfaehigkeit_eingetreten", {"liquiditaet_eur": eur(kasse_cent),
+			"offene_forderungen_eur": eur(-kasse_cent), "tag": spieltag()})
 	# 9. geschichte
 	if not quests.is_empty():
 		var k3: Variant = kapitel.get(3)

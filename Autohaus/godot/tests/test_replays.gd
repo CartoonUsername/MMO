@@ -1,0 +1,93 @@
+extends Testfall
+## Pflicht-Replays in Godot (04 Abschnitt 12.4): dieselben Befehlslisten wie Python, gleiche Pruefwerte.
+## Dazu Speichern-Laden: Godots eigener Schnappschuss (ueber JSON) und Pythons Schnappschuss von Spieltag 50
+## muessen beim Weiterspielen dieselbe Pruefsumme ergeben wie der Lauf ohne Unterbrechung.
+
+var modell: Dictionary
+var kanon_roh: Dictionary
+var quests: Dictionary
+var vd: Dictionary
+
+
+func _init() -> void:
+	modell = lade_json("res://daten/kern/preismodell.json")
+	kanon_roh = lade_json("res://daten/kern/kanon.json")
+	quests = lade_json("res://daten/kern/quests.json")
+	vd = lade_json("res://daten/kern/verhandlung.json")
+
+
+func _replay(name: String) -> Dictionary:
+	return lade_json("res://tests/replays/%s.json" % name)
+
+
+func _spiele(r: Dictionary, spiel: KernSpiel = null, ab: int = -1) -> KernSpiel:
+	var s := spiel if spiel != null else KernSpiel.new(r["seed"], modell, kanon_roh, KernRechnen.ganzzahlig(r["konfig"]), quests, vd)
+	var fehler := 0
+	for e in r["befehle"].slice(ab + 1):
+		while s.markttag < int(e["markttag"]):
+			s.schritt()
+		var b: Dictionary = KernRechnen.ganzzahlig(e["befehl"])
+		if s.befehl(b)["ok"] != e["ok"]:
+			fehler += 1
+			if fehler <= 2:
+				pruefe_wahr(false, "Befehl weicht ab: %s" % [e])
+	while s.markttag < int(r["markttage"]):
+		s.schritt()
+	return s
+
+
+func _pruefwerte(s: KernSpiel) -> Dictionary:
+	var je_id := {}
+	for e in s.protokoll.ereignisse:
+		je_id[e["id"]] = int(je_id.get(e["id"], 0)) + 1
+	var ids: Array = s.bestand.map(func(p): return p["id"])
+	ids.sort()
+	return {"markttag": s.markttag, "kasse_cent": s.kasse_cent, "bestand": ids, "ereignisse_je_id": je_id,
+		"pruefsumme": s.protokoll.pruefsumme()}
+
+
+func _vergleiche(ist: Dictionary, soll_roh: Dictionary, name: String) -> void:
+	var soll: Dictionary = KernRechnen.ganzzahlig(soll_roh)
+	for k in soll:
+		pruefe_gleich(ist[k], soll[k], "%s: %s" % [name, k])
+
+
+func test_erste_woche() -> void:
+	var r := _replay("erste_woche")
+	_vergleiche(_pruefwerte(_spiele(r)), r["pruefwerte"], "erste_woche")
+
+
+func test_pleite_mit_vorwarnung() -> void:
+	var r := _replay("pleite_mit_vorwarnung")
+	var s := _spiele(r)
+	_vergleiche(_pruefwerte(s), r["pruefwerte"], "pleite")
+	pruefe_wahr(s.pleite, "pleite")
+
+
+func test_hundert_tage_bot() -> void:
+	var r := _replay("hundert_tage_bot")
+	_vergleiche(_pruefwerte(_spiele(r)), r["pruefwerte"], "hundert_tage_bot")
+
+
+func test_speichern_laden_in_godot() -> void:
+	# Bis zum Speicherpunkt (Spieltag 50, mitten im Gespraech) spielen, als JSON speichern, laden, weiterspielen.
+	var r := _replay("hundert_tage_bot")
+	var bis := int(r["schnappschuss_nach_befehl"])
+	var halb := KernSpiel.new(r["seed"], modell, kanon_roh, KernRechnen.ganzzahlig(r["konfig"]), quests, vd)
+	for e in r["befehle"].slice(0, bis + 1):
+		while halb.markttag < int(e["markttag"]):
+			halb.schritt()
+		halb.befehl(KernRechnen.ganzzahlig(e["befehl"]))
+	_vergleiche(_pruefwerte(halb), r["pruefwerte_schnappschuss"], "vor dem Speichern")
+	var text := JSON.stringify(halb.schnappschuss(), "", true, true)
+	var geladen := KernSpiel.aus_schnappschuss(JSON.parse_string(text), modell, kanon_roh, quests, vd)
+	_vergleiche(_pruefwerte(geladen), r["pruefwerte_schnappschuss"], "nach dem Laden")
+	_vergleiche(_pruefwerte(_spiele(r, geladen, bis)), r["pruefwerte"], "Godot speichert und laedt")
+
+
+func test_pythons_spielstand_laedt_in_godot() -> void:
+	var r := _replay("hundert_tage_bot")
+	var geladen := KernSpiel.aus_schnappschuss(r["schnappschuss"], modell, kanon_roh, quests, vd)
+	_vergleiche(_pruefwerte(geladen), r["pruefwerte_schnappschuss"], "Python-Stand geladen")
+	pruefe_wahr(geladen.gespraeche.any(func(g): return g["status"] == "offen"), "ein Gespraech laeuft gerade")
+	_vergleiche(_pruefwerte(_spiele(r, geladen, int(r["schnappschuss_nach_befehl"]))), r["pruefwerte"], "Python-Stand weitergespielt")

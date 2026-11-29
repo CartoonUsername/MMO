@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Pflicht-Replays (M1, ap_replays_bots; Kapitel 04 Abschnitt 12.4).
+
+Schreibt nach godot/tests/replays/ je eine Befehlsliste mit Seed, Konfiguration und Pruefwerten:
+Kasse, Bestandsliste, Zahl der Ereignisse je ID und SHA-256 ueber das Protokoll. Dieselbe Liste
+laeuft in Python (tools/test_replays.py) und Godot (godot/tests/test_replays.gd).
+
+  erste_woche          ein Neuling in der ersten Woche: Prolog, Sichtpruefung, Inserate, ein Kauf, Gespraeche
+  pleite_mit_vorwarnung  zu viel eingekauft: erst die Liquiditaetswarnung, dann die Zahlungsunfaehigkeit
+  hundert_tage_bot     der Story-Bot ueber 100 Spieltage, mit Schnappschuss ab Spieltag 50 mitten in einem
+                       Verkaufsgespraech (Speichern-Laden)
+
+    python3 tools/erzeuge_replays.py            # schreiben
+    python3 tools/erzeuge_replays.py --pruefe   # Exit 1, wenn die Dateien veraltet sind
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import os
+import sys
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HIER)
+import preissim as P  # noqa: E402
+import spiel_ref as S  # noqa: E402
+
+PROJEKT = os.path.dirname(HIER)
+ZIEL = os.path.join(PROJEKT, "godot", "tests", "replays")
+KERN_DATEN = os.path.join(PROJEKT, "godot", "daten", "kern")
+SCHNAPPSCHUSS_MARKTTAG = 7 * 49  # Beginn von Spieltag 50
+
+
+def _lade(name: str) -> dict:
+    return json.load(open(os.path.join(KERN_DATEN, name + ".json"), encoding="utf-8"))
+
+
+def pruefwerte(spiel: S.Spiel) -> dict:
+    return {"markttag": spiel.markttag, "kasse_cent": spiel.kasse_cent,
+            "bestand": sorted(p["id"] for p in spiel.bestand),
+            "ereignisse_je_id": dict(sorted(collections.Counter(e["id"] for e in spiel.protokoll.ereignisse).items())),
+            "pruefsumme": spiel.protokoll.pruefsumme()}
+
+
+class Aufnahme:
+    """Fuehrt Befehle aus und schreibt sie mit (wie spiele_bot.fuehre)."""
+
+    def __init__(self, spiel: S.Spiel):
+        self.spiel = spiel
+        self.befehle: list[dict] = []
+
+    def __call__(self, b: dict) -> dict:
+        r = self.spiel.befehl(b)
+        self.befehle.append({"markttag": self.spiel.markttag, "befehl": b, "ok": r["ok"]})
+        return r
+
+    def bis(self, markttag: int) -> None:
+        while self.spiel.markttag < markttag:
+            self.spiel.schritt()
+
+
+def erste_woche(modell, kanon, quests, drehbuch, vd) -> dict:
+    seed = "replay-erste-woche"
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):  # Prolog lesen
+        tu(b)
+    for p in list(s.bestand):
+        tu({"art": "pruefen", "fahrzeug": p["id"]})
+    for b in S.bot_nach_kauf(s):
+        tu(b)
+    for tag in range(7):
+        if tag == 1:  # am zweiten Tag das guenstigste Angebot kaufen, das unter der Einkaufsgrenze liegt
+            for b in S.bot_befehle(s)[:3]:
+                tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        tu.bis((tag + 1) * s.faktor)
+    return {"name": "erste_woche", "beschreibung": "Erste Woche nach dem Prolog: pruefen, inserieren, ein Kauf, "
+            "Gespraeche mit den ersten Kunden.", "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True,
+            "markttage": s.markttag, "befehle": tu.befehle, "pruefwerte": pruefwerte(s)}
+
+
+def pleite_mit_vorwarnung(modell, kanon, quests, drehbuch, vd) -> dict:
+    seed = "replay-pleite"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=1_500_000)
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    # Alles kaufen, was die Kasse hergibt, und nichts inserieren: die Fixkosten laufen weiter.
+    for tag in range(40):
+        for a in sorted(s.angebote, key=lambda x: x["forderung_cent"]):
+            if a["forderung_cent"] <= s.kasse_cent:
+                tu({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
+        tu.bis((tag + 1) * s.faktor)
+        if s.pleite:
+            break
+    tu({"art": "pruefen", "fahrzeug": s.bestand[0]["id"]})  # nach der Pleite nimmt der Kern nichts mehr an
+    tu.bis(s.markttag + s.faktor)
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    assert "zahlungsunfaehigkeit_eingetreten" in ids
+    assert ids.index("liquiditaetswarnung") < ids.index("zahlungsunfaehigkeit_eingetreten"), "erst die Warnung"
+    return {"name": "pleite_mit_vorwarnung", "beschreibung": "Zu viel Bestand ohne Verkauf: Liquiditaetswarnung, "
+            "dann Zahlungsunfaehigkeit; danach werden Befehle abgelehnt.", "seed": seed, "konfig": konfig,
+            "mit_geschichte": True, "markttage": s.markttag, "befehle": tu.befehle, "pruefwerte": pruefwerte(s)}
+
+
+def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
+    seed = "replay-bot-100"
+    spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd)
+    # Schnappschuss ab Spieltag 50 mitten in einem Verkaufsgespraech: nach dem ersten Zug "forderung", dem noch
+    # ein Zug desselben Gespraechs folgt - so muss auch ein halb gefuehrtes Gespraech verlustfrei geladen werden.
+    nach = next(i for i, e in enumerate(befehle[:-1]) if e["markttag"] >= SCHNAPPSCHUSS_MARKTTAG
+                and e["befehl"].get("zug") == "forderung" and e["ok"]
+                and befehle[i + 1]["befehl"].get("verhandlung") == e["befehl"]["verhandlung"])
+    halb = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    for e in befehle[:nach + 1]:
+        while halb.markttag < e["markttag"]:
+            halb.schritt()
+        halb.befehl(e["befehl"])
+    assert any(g["status"] == "offen" for g in halb.gespraeche)
+    return {"name": "hundert_tage_bot", "beschreibung": "Der ehrliche Story-Bot ueber 100 Spieltage; Speichern an "
+            "Spieltag 50, Laden und Weiterspielen muss dieselbe Pruefsumme ergeben.", "seed": seed,
+            "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": 7 * 100,
+            "befehle": [{k: e[k] for k in ("markttag", "befehl", "ok")} for e in befehle],
+            "pruefwerte": pruefwerte(spiel), "schnappschuss_nach_befehl": nach,
+            "schnappschuss": halb.schnappschuss(), "pruefwerte_schnappschuss": pruefwerte(halb)}
+
+
+def erzeuge() -> dict[str, bytes]:
+    modell, kanon = P.lade_modell(), _lade("kanon")
+    quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
+    aus = {}
+    for f in (erste_woche, pleite_mit_vorwarnung, hundert_tage_bot):
+        daten = f(modell, kanon, quests, drehbuch, vd)
+        daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
+        aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
+    return aus
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--pruefe", action="store_true")
+    a = p.parse_args(argv)
+    soll = erzeuge()
+    if a.pruefe:
+        veraltet = [n for n, inhalt in soll.items()
+                    if not os.path.isfile(os.path.join(ZIEL, n)) or open(os.path.join(ZIEL, n), "rb").read() != inhalt]
+        print("VERALTET: " + ", ".join(veraltet) if veraltet else "AKTUELL: Replays entsprechen der Referenz.")
+        return 1 if veraltet else 0
+    os.makedirs(ZIEL, exist_ok=True)
+    for name, inhalt in soll.items():
+        open(os.path.join(ZIEL, name), "wb").write(inhalt)
+        d = json.loads(inhalt)
+        print(f"GESCHRIEBEN: {name} - {len(d['befehle'])} Befehle, {d['markttage']} Markttage, "
+              f"Kasse {d['pruefwerte']['kasse_cent'] / 100:.2f} EUR, {len(inhalt) // 1024} KB")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

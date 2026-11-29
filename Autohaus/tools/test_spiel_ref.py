@@ -399,7 +399,7 @@ class Zertifizierung(unittest.TestCase):
         self.assertIn("zertifikat_erworben", [e["id"] for e in s.protokoll.ereignisse])
 
 
-SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7}
+SPIELMODUS = S.SPIELMODUS
 
 
 class V8Betrieb(unittest.TestCase):

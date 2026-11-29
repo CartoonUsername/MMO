@@ -53,6 +53,9 @@ KONFIG = {
     "wettbewerb": False,
     # Stellplaetze des Hofs (preismodell.fortschritt_referenz, Hinterhof 7). None = ohne Grenze (alte Replays).
     "stellplaetze": None,
+    # Zahlungsunfaehigkeit (preismodell.finanzierung.zahlungsunfaehig_wenn_liquiditaet_unter = 0): faellt die Kasse
+    # am Tageswechsel darunter, ist der Betrieb pleite. Aus fuer die alten Replays.
+    "zahlungsunfaehigkeit": False,
     "haendlerrang": "hinterhof",
     # "automatisch": der Kunde zahlt Inseratspreis minus K1-Nachlass (bisheriges Verhalten).
     # "spieler": der Kunde wartet, der Spieler fuehrt das Verkaufsgespraech (K2) selbst.
@@ -81,6 +84,11 @@ def eur(cent_betrag: int) -> int:
 
 def _nummer(kennung: str) -> int:
     return int(kennung[1:])
+
+
+# So spielt das Spiel (Godot-Szene, Textmodus, Story-Bot): Gespraech, V8-Betrieb, Stellplaetze, Pleite.
+SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7,
+              "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000}
 
 
 class Spiel:
@@ -120,6 +128,7 @@ class Spiel:
         self.pruefung: dict | None = None  # laufende Zertifizierung {zertifikat, rest}
         self.zaehler.update({"gespraech": 0, "los": 0})
         self.rivale_preiskampf = False
+        self.pleite = False
         self._wochenbuch = {"ergebnis": 0, "verkaeufe": 0, "einkaeufe": 0}
         self._quartalsbuch = {"ergebnis": 0, "umsatz": 0}
         if quests:
@@ -218,6 +227,8 @@ class Spiel:
     def befehl(self, b: dict) -> dict:
         art = b.get("art")
         vorher = len(self.protokoll.ereignisse)
+        if self.pleite:
+            return {"ok": False, "grund": "zahlungsunfaehig", "ereignisse": []}
         if art == "pruefen":
             ergebnis = self._pruefen(b)
         elif art == "kaufen":
@@ -374,7 +385,9 @@ class Spiel:
         laufend = 0
         # 2. Fixkosten des Betriebs (V8): Gebaeude, Versicherung, Software, Werbung, Buchhaltung, Inhaberentnahme
         if self.konfig["fixkosten"]:
-            self._buche(-self.fixkosten_je_markttag_cent())
+            fix = self.fixkosten_je_markttag_cent()
+            self._buche(-fix)
+            laufend += fix
         # 3. bestand: Standkosten, nach Fahrzeugnummer
         for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
             f = self._fahrzeug(p["fahrzeug"])
@@ -449,6 +462,12 @@ class Spiel:
                     "liquiditaet_eur": eur(self.kasse_cent), "schwelle_eur": eur(schwelle),
                     "tage_bis_zahlungsunfaehigkeit": max(0, self.kasse_cent // laufend),
                     "vorschlaege": ["preise_senken", "an_grosshandel_abgeben", "einkauf_pausieren"]})
+        grenze = int(self.modell["finanzierung"]["zahlungsunfaehig_wenn_liquiditaet_unter"] * 100)
+        if neuer_spieltag and self.konfig["zahlungsunfaehigkeit"] and not self.pleite and self.kasse_cent < grenze:
+            self.pleite = True
+            self._schreibe("zahlungsunfaehigkeit_eingetreten", {
+                "liquiditaet_eur": eur(self.kasse_cent), "offene_forderungen_eur": eur(-self.kasse_cent),
+                "tag": self.spieltag})
         # 9. geschichte
         if self.quests:
             k3 = self.kapitel.get(3)
@@ -1108,6 +1127,80 @@ class Spiel:
                 aus.append(szene)
         return aus
 
+    # ------------------------------------------------------------------ Spielstand (04 Abschnitt 9, 12.4)
+    GESPRAECH_FELDER = ("preis", "zb", "geduld", "vertrauen", "offen", "restanteil", "erledigt", "vorweggenommen",
+                        "eingaben", "runden", "nachlass", "zugestaendnis_aufwand", "zugestaendnis_wert",
+                        "reklamationsrisiko", "offenlegung", "taeuschung_vorteil", "mit_beleg", "mit_zugestaendnis",
+                        "mit_preis", "bedarf_ermittelt", "finanziert", "schaetzung", "zusatz_db", "forderungsfaktor",
+                        "forderung_eur", "budget_zugestaendnis")
+
+    def schnappschuss(self) -> dict:
+        """Vollstaendiger Stand als JSON-faehiges Woerterbuch. Laden spielt nichts aus: aller Zufall haengt am
+        Seed und am Anlass (04 Abschnitt 7), der Stand enthaelt nur, was geschehen ist. Gleiches Format in Godot."""
+        def gespraech(g: dict) -> dict:
+            lage, sp = g["lage"], g["spiel"]
+            lage_d = dict(vars(lage), fahrzeug=vars(lage.fahrzeug), tag=vars(lage.tag), kunde=vars(lage.kunde),
+                          belege_vorhanden=sorted(lage.belege_vorhanden),
+                          posten=[list(x) for x in lage.posten])
+            spiel_d = {f: getattr(sp, f) for f in self.GESPRAECH_FELDER}
+            spiel_d["benutzt"] = {k: sorted(v) for k, v in sp.benutzt.items()}
+            return dict({k: v for k, v in g.items() if k not in ("lage", "spiel")}, lage=lage_d, spiel=spiel_d)
+        stand = {
+            "seed": self.seed, "konfig": self.konfig, "markttag": self.markttag, "kasse_cent": self.kasse_cent,
+            "angebote": self.angebote, "bestand": self.bestand, "werkstatt": self.werkstatt, "verkauft": self.verkauft,
+            "zaehler": self.zaehler, "ereignisse": self.protokoll.ereignisse,
+            "markt": {"eigene_verkaeufe": {f"{s}|{r}": v for (s, r), v in self.markt.eigene_verkaeufe.items()},
+                      "eigene_kaeufe": self.markt.eigene_kaeufe,
+                      "saettigungsmeldungen": self.markt.saettigungsmeldungen},
+            "entscheidungen": self.entscheidungen, "gesehen": self.gesehen,
+            "kapitel": {str(k): v for k, v in self.kapitel.items()}, "gutachten": self.gutachten,
+            "taeuschungen": self.taeuschungen, "reklamationen": self.reklamationen,
+            "gespraeche": [gespraech(g) for g in self.gespraeche], "auktion": self.auktion,
+            "zertifikate": self.zertifikate, "pruefung": self.pruefung, "rivale_preiskampf": self.rivale_preiskampf,
+            "pleite": self.pleite, "buecher": {"tag": self._tagesbuch, "woche": self._wochenbuch, "quartal": self._quartalsbuch},
+        }
+        return copy.deepcopy(stand)
+
+    @classmethod
+    def aus_schnappschuss(cls, stand: dict, modell: dict, kanon_roh: dict, quests: dict | None = None,
+                          verhandlung: dict | None = None) -> "Spiel":
+        s = cls.__new__(cls)
+        stand = copy.deepcopy(stand)
+        s.seed = stand["seed"]
+        s.modell, s.kanon_roh = modell, kanon_roh
+        s.kanon = {"segmente": {x["id"]: x for x in kanon_roh["segmente"]},
+                   "marken": {x["id"]: x for x in kanon_roh["marken"]},
+                   "regionen": {x["id"]: x for x in kanon_roh["welt"]["regionen"]}}
+        s.konfig = dict(KONFIG, **stand["konfig"])
+        s.faktor = int(modell["zeit"]["marktzeit_faktor"])
+        s.markt = P.Markt(s.seed, modell, s.kanon)
+        s.markt.eigene_verkaeufe = {tuple(k.split("|", 1)): v for k, v in stand["markt"]["eigene_verkaeufe"].items()}
+        s.markt.eigene_kaeufe = stand["markt"]["eigene_kaeufe"]
+        s.markt.saettigungsmeldungen = stand["markt"]["saettigungsmeldungen"]
+        s.protokoll = K.Protokoll(kanon_roh)
+        s.protokoll.ereignisse = stand["ereignisse"]
+        for k in ("markttag", "kasse_cent", "angebote", "bestand", "werkstatt", "verkauft", "zaehler",
+                  "entscheidungen", "gesehen", "gutachten", "taeuschungen", "reklamationen", "auktion",
+                  "zertifikate", "pruefung", "rivale_preiskampf", "pleite"):
+            setattr(s, k, stand[k])
+        s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
+        s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
+                                                         stand["buecher"]["quartal"])
+        s.quests, s.verhandlung = quests, verhandlung
+        s.statistiken = {x["id"]: x for x in kanon_roh.get("statistiken", [])}
+        s.gespraeche = []
+        for g in stand["gespraeche"]:
+            ld = g["lage"]
+            lage = V.Lage(**dict(ld, fahrzeug=P.Fahrzeug(**ld["fahrzeug"]), tag=P.Tag(**ld["tag"]),
+                                 kunde=V.Kunde(**ld["kunde"]), belege_vorhanden=set(ld["belege_vorhanden"]),
+                                 posten=[tuple(x) for x in ld["posten"]]))
+            sp = V.Gespraech(lage, "spieler", verhandlung, modell)
+            for f in cls.GESPRAECH_FELDER:
+                setattr(sp, f, g["spiel"][f])
+            sp.benutzt = {k: set(v) for k, v in g["spiel"]["benutzt"].items()}
+            s.gespraeche.append(dict({k: v for k, v in g.items() if k not in ("lage", "spiel")}, lage=lage, spiel=sp))
+        return s
+
     # ------------------------------------------------------------------ Lesen
     def zustand(self) -> dict:
         """Kopie fuer die Darstellung (04 Abschnitt 3.2: nur lesen)."""
@@ -1126,17 +1219,20 @@ def bot_befehle(spiel: Spiel) -> list[dict]:
     inseriert zum Inseratsniveau."""
     befehle: list[dict] = []
     tag = spiel._tag()
+    verplant = 0  # was heute schon fuer Kaeufe vorgesehen ist (sonst kauft der Bot mehrmals mit demselben Geld)
     for a in list(spiel.angebote):
         if not a["geprueft"]:
             befehle.append({"art": "pruefen", "angebot": a["id"]})
         f = spiel._fahrzeug(a["fahrzeug"])
         grenze = P.max_einkaufspreis(f, tag, None, "keine", None, "eigene_werkstatt", True, spiel.markt,
                                      spiel.seed, spiel.modell, spiel.kanon)["max_einkaufspreis_eur"]
-        frei = spiel.kasse_cent - spiel.konfig["bot_reserve_cent"]
+        frei = spiel.kasse_cent - spiel.konfig["bot_reserve_cent"] - verplant
         if spiel.hof_voll():
             break
         if a["forderung_cent"] <= cent(grenze) and a["forderung_cent"] <= frei * 0.6:
             befehle.append({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
+            if spiel.konfig["stellplaetze"] is not None:  # nur im Spielmodus, die alten Replays bleiben gleich
+                verplant += a["forderung_cent"]
     return befehle
 
 
@@ -1226,7 +1322,7 @@ def bot_gespraech(spiel: Spiel, fuehre) -> None:
         if BOT_INZAHLUNG and g["status"] == "offen" and g["lage"].kunde.hat_altfahrzeug:
             # Offene Bewertung, einmal angeboten; wer mehr erwartet, behaelt seinen Altwagen.
             fuehre({"art": "gespraech", "verhandlung": gid, "zug": "inzahlung_bewerten"})
-            if g["status"] == "offen" and 0 < g["altwagen"]["vorschlag_cent"] <= g["spiel"].preis * 50:
+            if g["status"] == "offen" and "altwagen" in g and 0 < g["altwagen"]["vorschlag_cent"] <= g["spiel"].preis * 50:
                 fuehre({"art": "gespraech", "verhandlung": gid, "zug": "inzahlung_anbieten",
                         "betrag_cent": g["altwagen"]["vorschlag_cent"]})
         for _ in range(12):
@@ -1279,8 +1375,7 @@ def spiele_bot(seed: str, markttage: int, modell: dict, kanon_roh: dict, quests:
                drehbuch: dict | None = None, verhandlung: dict | None = None) -> tuple[Spiel, list[dict]]:
     """Laesst den Bot spielen und zeichnet jeden Befehl mit Markttag und Ergebnis auf (Replay).
     Mit quests und drehbuch spielt er die Geschichte mit: Szenen, Entscheidungen, Geschichtsarbeit."""
-    konfig = ({"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7}
-              if verhandlung else None)
+    konfig = dict(SPIELMODUS) if verhandlung else None
     spiel = Spiel(seed, modell, kanon_roh, konfig, quests=quests, verhandlung=verhandlung)
     aufzeichnung: list[dict] = []
 

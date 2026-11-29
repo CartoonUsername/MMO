@@ -47,8 +47,7 @@ func _ready() -> void:
 	kanon_roh = Daten.k("kanon")
 	kanon = KernBewertung.kanon_tabellen(kanon_roh)
 	var seed := _seed_aus_argumenten()
-	spiel = KernSpiel.new(seed, Daten.k("preismodell"), kanon_roh, {"verkaufsgespraech": "spieler", "fixkosten": true,
-		"wettbewerb": true, "stellplaetze": Daten.k("preismodell")["fortschritt_referenz"]["stufen"][0]["stellplaetze"]}, quests,
+	spiel = KernSpiel.new(seed, Daten.k("preismodell"), kanon_roh, KernSpiel.SPIELMODUS, quests,
 		Daten.k("verhandlung"))
 	_baue_oberflaeche()
 	fenster = DrehbuchFenster.new()

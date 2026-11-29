@@ -508,6 +508,8 @@ GUT und gdUnit4 laufen beide headless und geben JUnit-XML aus; gdUnit4 v6 verlan
 
 ### 12.4 Replay-Tests
 
+*Stand 2026-11-29: umgesetzt – `godot/tests/replays/` (drei Pflicht-Replays), `tools/test_replays.py`, `godot/tests/test_replays.gd`; Speichern-Laden auch über die Sprachgrenze geprüft (06, M1).*
+
 Eine **Befehlsliste** (`tests/replays/<name>.json`) mit Seed und Befehlen je Markttag wird abgespielt; am Ende werden Prüfwerte verglichen: Kasse, Bestandsliste, Zahl der Ereignisse je ID, SHA-256 über das kanonisch sortierte Protokoll. Drei Pflicht-Replays ab M1: „erste Woche nach Onboarding“, „Pleite mit Vorwarnung“, „100 Tage Bot-Händler“. Dieselbe Liste läuft in Python und Godot – gleiche Prüfsumme oder Fehler. Zusätzlich: Speichern an Tag 50, Laden, weiterspielen bis Tag 100 muss dieselbe Prüfsumme ergeben wie ohne Unterbrechung (**Neuladen spielt nichts aus**, Abschnitt 7).
 
 ### 12.5 Lasttest

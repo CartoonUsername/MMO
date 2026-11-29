@@ -149,7 +149,7 @@ func test_replay_mit_verkaufsgespraech_und_auktion_wie_python() -> void:
 	var quests := _lies("res://daten/kern/quests.json")
 	var vd := _lies("res://daten/kern/verhandlung.json")
 	var spiel := KernSpiel.new(r["seed"], modell, kanon_roh,
-		{"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7}, quests, vd)
+		KernSpiel.SPIELMODUS, quests, vd)
 	var faellig: Array = r["faellig"]
 	var fi := 0
 	var i := 0

@@ -27,7 +27,7 @@ import spiel_ref as S  # noqa: E402
 from drehbuch_leser import DrehbuchLeser  # noqa: E402
 
 KERN = os.path.join(os.path.dirname(HIER), "godot", "daten", "kern")
-SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7}
+SPIELMODUS = S.SPIELMODUS
 
 HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   lage                     Kopf, Kapitelaufgaben, wartende Kunden, faellige Szenen
