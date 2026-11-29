@@ -342,7 +342,7 @@ func zeige_bilanz(an: bool) -> void:
 
 	bilanz.add_child(_label("WAS DER TAG KOSTET", 12, TEXT_LEISE))
 	_bilanzzeile("Standkosten aller %d Fahrzeuge" % int(w["bestand"]), Kalkulation.euro(-w["standkosten_tag"]), SCHLECHT)
-	_bilanzzeile("Fixkosten anteilig (%s im Monat)" % Kalkulation.euro(w["fixkosten_monat"]), Kalkulation.euro(-w["fixkosten_tag"]), SCHLECHT)
+	_bilanzzeile("Fixkosten anteilig (%s je Marktmonat)" % Kalkulation.euro(w["fixkosten_monat"]), Kalkulation.euro(-w["fixkosten_tag"]), SCHLECHT)
 	_bilanzzeile("Kosten gesamt je Tag", Kalkulation.euro(-w["kosten_tag"]), SCHLECHT)
 	bilanz.add_child(HSeparator.new())
 
@@ -351,7 +351,7 @@ func zeige_bilanz(an: bool) -> void:
 	_bilanzzeile("davon nach Steuer, Stand- und Garantiekosten", Kalkulation.euro(w["erwarteter_deckungsbeitrag"]),
 		GUT if w["erwarteter_deckungsbeitrag"] > 0 else SCHLECHT)
 	_bilanzzeile("im Schnitt je Fahrzeug", Kalkulation.euro(w["db_schnitt"]))
-	_bilanzzeile("noetige Verkaeufe im Monat, nur fuer die Fixkosten", "%.1f Fahrzeuge" % w["noetige_verkaeufe_monat"], Color(0.95, 0.82, 0.45))
+	_bilanzzeile("noetige Verkaeufe je Marktmonat, nur fuer die Fixkosten", "%.1f Fahrzeuge" % w["noetige_verkaeufe_monat"], Color(0.95, 0.82, 0.45))
 	bilanz.add_child(HSeparator.new())
 	var schluss := _label("Deshalb entscheidet die Standzeit, nicht der Aufschlag: bei einem Fahrzeug fuer 18.000 Euro kosten 56 Markttage (Tag 8) auf dem Hof rund 1.350 Euro und damit die halbe Marge. Je guenstiger das Auto, desto hoeher muss die prozentuale Spanne sein.", 13, Color(0.95, 0.82, 0.45))
 	schluss.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

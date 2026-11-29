@@ -225,13 +225,7 @@ func _pruefen(b: Dictionary) -> Dictionary:
 
 ## preismodell.fixkosten fuer den Haendlerrang, ohne Angestellte (Spiegel von spiel_ref).
 func fixkosten_je_markttag_cent() -> int:
-	var cfg: Dictionary = modell["fixkosten"]
-	var rang: String = konfig["haendlerrang"]
-	var monat := 0.0
-	for name in cfg["betrieb_eur_je_marktmonat"]:
-		if not str(name).begins_with("_"):
-			monat += float(cfg["betrieb_eur_je_marktmonat"][name][rang])
-	monat += float(cfg["inhaberentnahme_eur_je_marktmonat"][rang])
+	var monat := KernKalkulation.fixkosten_je_marktmonat(modell, konfig["haendlerrang"])
 	return KernKalkulation.cent(monat / float(modell["zeit"]["markttage_je_marktmonat"]))
 
 

@@ -621,7 +621,7 @@
     }
   ],
   "kaufmaennisch": {
-    "_hinweis": "Vereinfachtes Rechenmodell fuer das Grundgeruest. Es bildet die Vorgabe V8 ab: Handelsspanne rund 10 Prozent je Fahrzeug, aber nach Standkosten, Steuern und Fixkosten bleibt etwa 1 Prozent vom Umsatz. Die endgueltigen Werte kommen aus Autohaus/daten/preismodell.json (Kapitel K1).",
+    "_hinweis": "NICHT MEHR BENUTZT seit 2026-11-29 (kalkulation.gd ist reine Anzeige und rechnet mit KernKalkulation aus preismodell.json); nur standzeit_warnung_tage und standzeit_risiko_tage gelten weiter als Anzeigeschwellen. Frueher: Vereinfachtes Rechenmodell fuer das Grundgeruest. Es bildet die Vorgabe V8 ab: Handelsspanne rund 10 Prozent je Fahrzeug, aber nach Standkosten, Steuern und Fixkosten bleibt etwa 1 Prozent vom Umsatz. Die endgueltigen Werte kommen aus Autohaus/daten/preismodell.json (Kapitel K1).",
     "quelle_standkosten": "R1 nennt rund 25 Euro je Pkw und Standtag (DAT-Barometer Juni 2026). Dieser Wert gilt fuer den Durchschnitts-Gebrauchtwagen von etwa 18.000 Euro. Fuer ein 1.500-Euro-Auto waere er unsinnig hoch, weil der groesste Teil aus Kapitalbindung und Wertverlust besteht. Deshalb hier aufgeteilt: 8 Euro fester Anteil (Flaeche, Versicherung, Pflege, Verwaltung) plus 0,09 Prozent des Einkaufswerts je Tag (Kapitalkosten und Wertverlust). Das ergibt bei 18.000 Euro rund 24 Euro je Tag und trifft damit die Quelle, bleibt aber bei guenstigen Fahrzeugen plausibel. VORSCHLAG (Claude).",
     "differenzbesteuerung_anteil": 0.1596,
     "quelle_steuer": "R2, Paragraf 25a UStG: 19/119 der Marge, nicht des Verkaufspreises",

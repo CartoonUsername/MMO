@@ -1,39 +1,49 @@
 class_name Kalkulation
 extends RefCounted
-## Rechnet die beiden Zahlen aus, um die sich das ganze Spiel dreht (Vorgabe V8):
-##   1. Rohertrag je Fahrzeug  - das Erfolgserlebnis beim Verkauf (rund 10 Prozent vom Verkaufspreis)
-##   2. Deckungsbeitrag        - was nach Steuern, Standkosten und Aufbereitung wirklich uebrig bleibt
-## Erst die Fixkosten des Betriebs (Tagesabschluss) machen daraus den Gewinn - und der liegt
-## realistisch bei etwa 1 Prozent vom Umsatz. Genau diesen Unterschied zeigen die Vorbilder nicht.
+## Anzeige der beiden Zahlen, um die sich das Spiel dreht (Vorgabe V8), fuer die 3D-Graubox:
+##   1. Rohertrag je Fahrzeug  - das Erfolgserlebnis beim Verkauf
+##   2. Deckungsbeitrag        - was nach Steuer, Standkosten und Gewaehrleistung uebrig bleibt
+## Erst die Fixkosten des Betriebs machen daraus den Gewinn (rund 1 Prozent vom Umsatz).
 ##
-## Dieses Modell ist bewusst einfach gehalten; die genauen Formeln kommen aus Kapitel K1
-## (Autohaus/daten/preismodell.json) und ersetzen es spaeter.
+## REINE ANZEIGE (M1, ap_golden_wirtschaft): Hier wird nichts selbst gerechnet. Steuer, Standkosten,
+## Gewaehrleistung und Fixkosten kommen aus dem Regelkern (KernKalkulation, daten/kern/preismodell.json),
+## der gegen die Python-Referenz auf den Cent geprueft ist. Aus fahrzeuge_graubox.json kommen nur die
+## Fahrzeugdaten der Szene und die Anzeigeschwellen fuer die Standzeitfarbe.
+
+const REFERENZJAHR := 2026  ## wie quests.json referenzjahr: Alter = Referenzjahr - Baujahr
+const REGION := "walbek"
+const RANG := "hinterhof"
+
+
+## Graubox-Fahrzeug -> Kernfahrzeug (Typ-IDs der Graubox sind Kanon-Segmente, ap_graubox_kanon).
+static func kern_fahrzeug(f: Dictionary) -> Dictionary:
+	return KernBewertung.fahrzeug({"segment": String(f.get("typ", "kompaktklasse")), "region": REGION,
+		"alter_jahre": float(maxi(0, REFERENZJAHR - int(f.get("baujahr", REFERENZJAHR)))), "km": int(f.get("km", 0))})
 
 
 static func fuer_fahrzeug(f: Dictionary) -> Dictionary:
-	var k: Dictionary = Daten.fahrzeuge.get("kaufmaennisch", {})
+	var modell: Dictionary = Daten.k("preismodell")
+	var kanon := KernBewertung.kanon_tabellen(Daten.k("kanon"))
+	var kern := kern_fahrzeug(f)
 	var vk := float(f.get("preis_eur", 0))
 	var ek := float(f.get("einkauf_eur", 0))
 	var reparatur := float(f.get("reparatur_eur", 0))
 	var aufbereitung := float(f.get("aufbereitung_eur", 0))
 	var standtage := float(f.get("standzeit_markttage", 0))  # Markttage (Kanon welt.marktzeit)
-	var standkosten_tag := standkosten_je_tag(ek)
-
-	var standkosten := standtage * standkosten_tag
+	var sk := KernKalkulation.standkosten(standtage, kern, vk, modell, kanon)
+	var steuer: float = KernKalkulation.differenzbesteuerung(ek, vk, modell)["umsatzsteuer_eur"]
+	var gewaehrleistung: float = KernKalkulation.gewaehrleistungsrisiko(kern, vk, true, modell)["ruecklage_eur"]
 	var marge := vk - ek
-	var steuer := maxf(marge, 0.0) * float(k.get("differenzbesteuerung_anteil", 0.1596))
-	var gewaehrleistung := vk * float(k.get("gewaehrleistungsruecklage_prozent_vk", 0.9)) / 100.0
 	var rohertrag := marge - reparatur - aufbereitung
-	var deckungsbeitrag := rohertrag - steuer - standkosten - gewaehrleistung
-
+	var deckungsbeitrag: float = rohertrag - steuer - sk["gesamt_eur"] - gewaehrleistung
 	return {
 		"verkaufspreis": vk,
 		"einkauf": ek,
 		"reparatur": reparatur,
 		"aufbereitung": aufbereitung,
 		"standzeit_markttage": standtage,
-		"standkosten": standkosten,
-		"standkosten_tag": standkosten_tag,
+		"standkosten": sk["gesamt_eur"],
+		"standkosten_tag": sk["satz_eur_je_markttag"],
 		"steuer": steuer,
 		"gewaehrleistung": gewaehrleistung,
 		"marge": marge,
@@ -41,19 +51,18 @@ static func fuer_fahrzeug(f: Dictionary) -> Dictionary:
 		"rohertrag_prozent": (rohertrag / vk * 100.0) if vk > 0 else 0.0,
 		"deckungsbeitrag": deckungsbeitrag,
 		"deckungsbeitrag_prozent": (deckungsbeitrag / vk * 100.0) if vk > 0 else 0.0,
-		"selbstkosten": ek + reparatur + aufbereitung + standkosten,
-		"gewinnschwelle": ek + reparatur + aufbereitung + standkosten + gewaehrleistung,
+		"selbstkosten": ek + reparatur + aufbereitung + sk["gesamt_eur"],
+		"gewinnschwelle": ek + reparatur + aufbereitung + sk["gesamt_eur"] + gewaehrleistung,
 	}
 
 
 ## Tagesbilanz ueber den gesamten Bestand: zeigt, wie die Fixkosten den Ertrag auffressen.
 static func betrieb() -> Dictionary:
+	var modell: Dictionary = Daten.k("preismodell")
 	var k: Dictionary = Daten.fahrzeuge.get("kaufmaennisch", {})
-	var fix: Dictionary = k.get("fixkosten_eur_pro_monat", {})
-	var fix_monat := 0.0
-	for wert in fix.values():
-		fix_monat += float(wert)
-	var fix_tag := fix_monat / 30.0
+	var fix_monat := KernKalkulation.fixkosten_je_marktmonat(modell, RANG)
+	# Ein Spieltag hat 7 Markttage; der Kopf zeigt "Kosten heute" je Spieltag.
+	var fix_tag := fix_monat / float(modell["zeit"]["markttage_je_marktmonat"]) * float(modell["zeit"]["marktzeit_faktor"])
 
 	var bestand := 0
 	var bestandswert := 0.0
@@ -73,7 +82,7 @@ static func betrieb() -> Dictionary:
 		bestand += 1
 		bestandswert += r["verkaufspreis"]
 		gebundenes_kapital += r["einkauf"] + r["reparatur"] + r["aufbereitung"]
-		standkosten_tag += standkosten_je_tag(r["einkauf"])
+		standkosten_tag += r["standkosten_tag"] * float(modell["zeit"]["marktzeit_faktor"])
 		erwarteter_rohertrag += r["rohertrag"]
 		erwarteter_deckungsbeitrag += r["deckungsbeitrag"]
 		if r["standzeit_markttage"] >= risiko:
@@ -81,7 +90,6 @@ static func betrieb() -> Dictionary:
 		elif r["standzeit_markttage"] >= warnung:
 			ueber_warnung += 1
 
-	# Wie viele Fahrzeuge muss man im Monat verkaufen, um die Fixkosten zu decken?
 	var db_schnitt := erwarteter_deckungsbeitrag / maxf(bestand, 1)
 	return {
 		"bestand": bestand,
@@ -97,32 +105,24 @@ static func betrieb() -> Dictionary:
 		"noetige_verkaeufe_monat": fix_monat / db_schnitt if db_schnitt > 0 else 0.0,
 		"ueber_warnung": ueber_warnung,
 		"ueber_risiko": ueber_risiko,
-		"fixkosten": fix,
+		"fixkosten": _fixkosten_posten(modell),
 		"kontostand": float(Daten.fahrzeuge.get("betrieb", {}).get("kontostand_eur", 0)),
 	}
 
 
-## Standkosten je Tag: fester Anteil plus ein Anteil des gebundenen Kapitals.
-## Eine Pauschale von 25 Euro waere beim 1500-Euro-Auto unsinnig; siehe Quellenhinweis in der JSON.
-static func standkosten_je_tag(einkaufswert: float) -> float:
-	var k: Dictionary = Daten.fahrzeuge.get("kaufmaennisch", {})
-	var fix := float(k.get("standkosten_fix_eur_pro_tag", 8.0))
-	var anteil := float(k.get("standkosten_anteil_prozent_pro_tag", 0.09))
-	return fix + einkaufswert * anteil / 100.0
+## Fixkosten nach Posten je Marktmonat, fuer die Aufschluesselung im Tagesabschluss.
+static func _fixkosten_posten(modell: Dictionary) -> Dictionary:
+	var cfg: Dictionary = modell["fixkosten"]
+	var aus := {}
+	for name in cfg["betrieb_eur_je_marktmonat"]:
+		if not str(name).begins_with("_"):
+			aus[name] = float(cfg["betrieb_eur_je_marktmonat"][name][RANG])
+	aus["inhaberentnahme"] = float(cfg["inhaberentnahme_eur_je_marktmonat"][RANG])
+	return aus
 
 
 static func euro(betrag: float) -> String:
-	var negativ := betrag < 0
-	var zahl := absf(betrag)
-	var text := "%.0f" % zahl
-	var mit_punkt := ""
-	var zaehler := 0
-	for i in range(text.length() - 1, -1, -1):
-		mit_punkt = text[i] + mit_punkt
-		zaehler += 1
-		if zaehler % 3 == 0 and i > 0:
-			mit_punkt = "." + mit_punkt
-	return ("-" if negativ else "") + mit_punkt + " €"
+	return SpielAnzeige.eur(KernKalkulation.cent(betrag))
 
 
 ## Standzeit immer mit beiden Uhren (Kapitel 04 G7): "Tag 6 · 42 Markttage".

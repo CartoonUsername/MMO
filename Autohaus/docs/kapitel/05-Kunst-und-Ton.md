@@ -34,7 +34,7 @@ xvfb-run -a -s "-screen 0 1600x900x24" Godot_v4.7.2-stable_linux.x86_64 --render
   --resolution 1600x900 --path Autohaus/godot -- --screenshots <scratchpad>/k05shots
 ```
 
-Ergebnis: sieben Bilder (`ui-1-uebersicht` bis `ui-7-vogelperspektive`), Ausgabe `FERTIG Datenfehler=0 Fahrzeuge=22 Bestandswert=223350 Fixkosten/Monat=12600 noetige_Verkaeufe=18.8 ueber90Tage=2`. Die Bilder liegen im Scratchpad und sind **nicht** eingecheckt; sie lassen sich mit demselben Befehl jederzeit neu erzeugen.
+Ergebnis: sieben Bilder (`ui-1-uebersicht` bis `ui-7-vogelperspektive`), Ausgabe `FERTIG Datenfehler=0 Fahrzeuge=22 Bestandswert=223350 Fixkosten/Monat=2160 noetige_Verkaeufe=4.4 ueber90Tage=2` (seit 2026-11-29: `kalkulation.gd` ist reine Anzeige und nimmt die Fixkosten des Hinterhofs je Marktmonat aus K1; vorher 12600 und 18.8 aus der alten Pauschale). Die Bilder liegen im Scratchpad und sind **nicht** eingecheckt; sie lassen sich mit demselben Befehl jederzeit neu erzeugen.
 
 ### 1.2 Was trägt
 

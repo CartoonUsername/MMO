@@ -36,7 +36,7 @@ Angesehen wurden alle Dateien in `godot/`. Godot 4.5.1 liegt in dieser Umgebung 
 
 | Prüfung | Ergebnis am 2026-11-28 | Bedeutung |
 |---|---|---|
-| Bildmodus `--screenshots` | 7 Bilder, Zeile `FERTIG Datenfehler=0 Fahrzeuge=22 Bestandswert=223350 Fixkosten/Monat=12600 noetige_Verkaeufe=18.8 ueber90Tage=2` | läuft, Daten fehlerfrei nach `daten.gd` |
+| Bildmodus `--screenshots` | 7 Bilder, Zeile `FERTIG Datenfehler=0 Fahrzeuge=22 Bestandswert=223350 Fixkosten/Monat=2160 noetige_Verkaeufe=4.4 ueber90Tage=2` (seit 2026-11-29: `kalkulation.gd` ist reine Anzeige und nimmt die Fixkosten des Hinterhofs je Marktmonat aus K1; vorher 12600 und 18.8 aus der alten Pauschale) | läuft, Daten fehlerfrei nach `daten.gd` |
 | Hofszene nach 120 Bildern, Übersichtsblick | **2.428 Draw Calls**, 3.296 gezeichnete Objekte, 117.404 Primitive, 1.278 Knoten, **863 MeshInstance3D**, **459 verschiedene Materialien** | siehe 2.3 und Abschnitt 10 |
 | Python-Spiegel der Prüfung aus `daten.gd` (`validate_daten.py`) | 0 Fehler, 8 Abgleichwarnungen | Godot und Python sind sich einig; die Warnungen kennt `daten.gd` nicht |
 

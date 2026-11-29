@@ -181,7 +181,8 @@ Abnahme: `kanon_check.py` 0 Fehler, `validate_daten.py` 0 Fehler (beides am 2026
   - Der Story-Bot senkt im Spielmodus den Preis an den Standtagsschwellen (4 % je Schwelle, wie die Lehrbuch-Strategie).
   - Ergebnis über 8 Seeds × 100 Spieltage mit Geschichte: Rohertrag nach preissim-Definition 14,2 % (V8: 10–18 %), mittlere Standzeit 44 Markttage (Ziel 30–70), Umsatzrendite 2,1 % (−0,3 bis 3,9 %; Branche 1,0–1,4 %, Warnschwelle 6 %). Vorher ohne diese drei Teile: Bestand 13–15 Wagen, Standzeit 52–72, und mit Fixkosten allein wurde der Hof unprofitabel (−1 bis −9 %).
   - Ein Test prüft die drei Kennzahlen über drei Seeds.
-- **Noch offen:** `kalkulation.gd` als reine Anzeige, `ap_textmodus`, Speichern und Laden (`ap_replays_bots`).
+- **`kalkulation.gd` ist reine Anzeige (2026-11-29):** Steuer, Standkosten, Gewährleistung und Fixkosten der 3D-Graubox kommen aus `KernKalkulation` (K1, golden-geprüft); das Graubox-Fahrzeug wird dafür als Kernfahrzeug gelesen (Typ = Segment, Alter = 2026 − Baujahr). Die eigene Näherung (Steueranteil 0,1596, Standkosten 8 € + 0,09 %, Fixkosten 12.600 € je 30 Tage) rechnet nicht mehr; ihre Werte bleiben in `fahrzeuge_graubox.json` als Geschichte stehen. Die Bildmodus-Zeile ist jetzt `Fixkosten/Monat=2160 noetige_Verkaeufe=4.4`.
+- **Noch offen:** `ap_textmodus`, Speichern und Laden (`ap_replays_bots`).
 
 **Risiken:** Python und GDScript runden verschieden (hoch; Gegenmittel Cent-Ganzzahlen, ein Rundungsort, SHA-256 beidseitig, 04 §6.4/§7.3). V8-Kalibrierung macht das Spiel vergeblich (mittel; Gegenmittel: Standzeit als sichtbarer Hebel, Schwierigkeit als Regelsatz).
 

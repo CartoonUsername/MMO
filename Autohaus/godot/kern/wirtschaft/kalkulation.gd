@@ -22,6 +22,16 @@ static func differenzbesteuerung(einkauf_eur: float, verkauf_eur: float, modell:
 	return {"marge_eur": marge, "umsatzsteuer_eur": steuer, "marge_nach_steuer_eur": marge - steuer}
 
 
+## Fixkosten eines Betriebs ohne Angestellte je Marktmonat (preismodell.fixkosten): Betrieb plus Inhaberentnahme.
+static func fixkosten_je_marktmonat(modell: Dictionary, rang: String) -> float:
+	var cfg: Dictionary = modell["fixkosten"]
+	var monat := 0.0
+	for name in cfg["betrieb_eur_je_marktmonat"]:
+		if not str(name).begins_with("_"):
+			monat += float(cfg["betrieb_eur_je_marktmonat"][name][rang])
+	return monat + float(cfg["inhaberentnahme_eur_je_marktmonat"][rang])
+
+
 static func standkosten(markttage: float, f: Dictionary, wert_eur: float, modell: Dictionary,
 		kanon: Dictionary, flaechenfaktor: float = 1.0) -> Dictionary:
 	var cfg: Dictionary = modell["standkosten"]
