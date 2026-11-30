@@ -40,7 +40,7 @@
 
 *Gegenüber geht in der Bäckerei das Licht an. Ein Fenster wird aufgeschoben.*
 
-**Elfi:** Na endlich. Das Tor quietscht seit April, ich hab's jeden Morgen gehört. Seit April quietscht es für niemanden.
+**Elfi:** Na endlich, {vorname}. Das Tor quietscht seit April, ich hab's jeden Morgen gehört. Seit April quietscht es für niemanden.
 **Elfi:** Zwei Brötchen gehen aufs Haus. Das dritte nicht, sonst gewöhnst du dich dran.
 
 ▸ „Danke, Elfi."
@@ -54,7 +54,7 @@
 
 *Küche mit Wachstuch. Ein Teller mit zwei Scheiben Brot, schon geschmiert. Greta steht am Fenster und schaut auf den Hof, nicht zur Tür.*
 
-**Greta:** Setz dich hin und iss. Der Hof läuft dir nicht weg, der steht da seit zweiundfünfzig Jahren.
+**Greta:** Setz dich hin und iss, {vorname}. Der Hof läuft dir nicht weg, der steht da seit zweiundfünfzig Jahren.
 *Sie legt einen Schlüsselbund auf den Tisch, groß wie eine Faust.*
 **Greta:** Tor, Büro, Werkstatt, Lager, Schauraum. Die Hebebühne hat keinen Schlüssel, die hat einen Trick. Bruno zeigt dir den.
 **Greta:** Vier Autos stehen unten. Dein Großvater hat zu jedem eine Mappe angelegt. Zu dreien hat er was reingeschrieben.
@@ -79,7 +79,7 @@
 
 *Laute Musik aus einem Handy auf der Werkbank. Ein junger Mann in zu großer Arbeitshose poliert einen Kotflügel, der schon glänzt.*
 
-**Jonas:** Oh. Morgen. Ich bin Jonas, zweites Lehrjahr. Ich hab den Blauen schon durchgewaschen, der sieht jetzt richtig fett aus.
+**Jonas:** Oh. Morgen, {name_sie}. Ich bin Jonas, zweites Lehrjahr. Ich hab den Blauen schon durchgewaschen, der sieht jetzt richtig fett aus.
 **Jonas:** Öl hab ich noch nicht. Mach ich gleich.
 ▸ „Erst Öl, dann waschen."
 **Jonas:** Ja. Ja, logisch. Hat Ihr Großvater auch immer gesagt. Also: gesagt.
@@ -160,7 +160,7 @@
 
 *Ein Umschlag in Nordkranz-Blau, Papier mit Wasserzeichen. Kein Werbeprospekt, ein Brief.*
 
-> Sehr geehrte Inhaberin, sehr geehrter Inhaber,
+> {anrede_brief},
 >
 > zunächst mein Beileid zum Tod von Herrn Walter Dornegg. Ich habe ihn bei zwei Händlerstammtischen erlebt. Er hat beide Male das letzte Wort gehabt.
 >
@@ -193,7 +193,7 @@
 **Lena:** Nichts. Das ist ja das Schlimme. Die Zahl ist normal. Händler leben von einem Prozent vom Umsatz. Wer dir was anderes erzählt, verkauft Seminare.
 
 ▸ „Dann muss ich mehr verkaufen."
-**Lena:** Mehr verkaufen heißt mehr einkaufen heißt mehr Standtage. Du musst schneller verkaufen, nicht mehr. Lern die zweite Zahl.
+**Lena:** Mehr verkaufen heißt mehr einkaufen heißt mehr Standtage. Du musst schneller verkaufen, nicht mehr. Lern die zweite Zahl, {vorname}.
 
 **Lena:** Ich mach dir die Bücher. Gratis. Was ich nicht mache, ist sie schönrechnen.
 *Sie steht auf, nimmt den Mantel, bleibt in der Tür.*
@@ -291,7 +291,7 @@
 
 **Mila Brehm** *(sieht das Formular an, dann über die Brille):* Das Formular ist richtig ausgefüllt. Nur unterschrieben hat es jemand, der nicht eingetragen ist. Also noch einmal.
 ▸ „Das hat mein Großvater unterschrieben."
-**Mila:** Eben. Der ist nicht mehr eingetragen. Mein Beileid. Haben Sie einen Hund?
+**Mila:** Eben. Der ist nicht mehr eingetragen. Mein Beileid, {name_sie}. Haben Sie einen Hund?
 *Der Spieler schüttelt den Kopf.*
 **Mila:** Schade. Hunde machen Wartezeiten kürzer, für die Leute hinter Ihnen.
 **Mila:** Ich kann Ihnen keinen Termin zaubern. Aber donnerstags um sieben ist hier noch niemand.
@@ -371,7 +371,7 @@
 
 `[wenn akt_1.nordkranz_brief = hoeflich_ablehnen]`
 
-**Vera Halm** *(kommt aus dem Glasbüro, legt das Telefon weg, bevor sie die Hand gibt):* Sie haben höflich abgelehnt. Das merke ich mir.
+**Vera Halm** *(kommt aus dem Glasbüro, legt das Telefon weg, bevor sie die Hand gibt):* Sie haben höflich abgelehnt, {name_sie}. Das merke ich mir.
 
 `[sonst]`
 
@@ -420,7 +420,7 @@
 **Greta:** Er hat gesagt: Greta, lass es. Ich kläre das. Und ich hab's gelassen. Achtzehn Jahre lang.
 *Sie zieht eine Schnur aus der Strickjacke. Daran ein kleiner Schlüssel.*
 **Greta:** Der Teichmann hat achtzehn Jahre nichts gesagt. Das heißt nicht, dass es weg ist.
-**Greta:** Mach du's besser. Aber mach's nicht für mich. Mach's für den Hof.
+**Greta:** Mach du's besser, {vorname}. Aber mach's nicht für mich. Mach's für den Hof.
 
 *Der dritte Aktenschrank steht ab jetzt offen (Weltveränderung `akt_3`).*
 
@@ -459,7 +459,7 @@
 ▸ „Warum erzählst du es jetzt?"
 **Bruno:** Weil du die Karte in der Hand hast. Und weil ich nicht will, dass der Junge da drüben das für normal hält. *(Er nickt zum Hof, wo Jonas das Tor abschließt.)*
 
-**Bruno:** Ich kann dir sagen, was ich gesehen hab. Was du draus machst, ist dein Hof.
+**Bruno:** Ich kann dir sagen, was ich gesehen hab. Was du draus machst, ist dein Hof, {vorname}.
 
 ### 3.6 Die Lösung mit Teichmann (`s3_teichmann_loesung`, Entscheidung `teichmann`)
 
@@ -849,7 +849,7 @@
 
 *[Was dort steht, ist der Epilogbaustein `eb_greta` (unten).]*
 
-**Greta:** So. *(Sie klappt das Album nicht zu.)* Jetzt musst du ein neues anfangen. Die sind bei Elfi im Laden, dritte Schublade, zwischen den Kerzen. Ich weiß nicht, warum sie die da hat.
+**Greta:** So. *(Sie klappt das Album nicht zu.)* Jetzt musst du ein neues anfangen, {vorname}. Die sind bei Elfi im Laden, dritte Schublade, zwischen den Kerzen. Ich weiß nicht, warum sie die da hat.
 
 *Die Hauptgeschichte endet hier (`epilog_erreicht`). Das Spiel geht weiter.*
 
@@ -934,7 +934,7 @@
 
 **Elfi** *(aus dem Fenster):* Und jetzt? Ist das jetzt vorbei mit der Geschichte, oder kommt noch was?
 ▸ „Jetzt wird gehandelt."
-**Elfi:** Na dann. Zwei Brötchen. Das dritte zahlst du.
+**Elfi:** Na dann, {vorname}. Zwei Brötchen. Das dritte zahlst du.
 
 *Im Büro liegt Lenas erste Quartalsauswertung, von niemandem bestellt. Oben drauf ein Zettel:*
 

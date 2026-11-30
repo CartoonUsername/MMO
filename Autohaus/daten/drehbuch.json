@@ -32,8 +32,8 @@
      "figur": "elfi_trommer",
      "sprecher_de": "Elfi",
      "sprecher_en": "Elfi",
-     "text_de": "Na endlich. Das Tor quietscht seit April, ich hab's jeden Morgen gehört. Seit April quietscht es für niemanden.",
-     "text_en": "About time. That gate's been squeaking since April, I've heard it every morning. Since April it's been squeaking for nobody."
+     "text_de": "Na endlich, {vorname}. Das Tor quietscht seit April, ich hab's jeden Morgen gehört. Seit April quietscht es für niemanden.",
+     "text_en": "About time, {vorname}. That gate's been squeaking since April, I've heard it every morning. Since April it's been squeaking for nobody."
     },
     {
      "art": "rede",
@@ -88,8 +88,8 @@
      "figur": "greta_dornegg",
      "sprecher_de": "Greta",
      "sprecher_en": "Greta",
-     "text_de": "Setz dich hin und iss. Der Hof läuft dir nicht weg, der steht da seit zweiundfünfzig Jahren.",
-     "text_en": "Sit down and eat. The yard won't run away, it's been standing there for fifty-two years."
+     "text_de": "Setz dich hin und iss, {vorname}. Der Hof läuft dir nicht weg, der steht da seit zweiundfünfzig Jahren.",
+     "text_en": "Sit down and eat, {vorname}. The yard won't run away, it's been standing there for fifty-two years."
     },
     {
      "art": "regie",
@@ -202,8 +202,8 @@
      "figur": "jonas_wiegand",
      "sprecher_de": "Jonas",
      "sprecher_en": "Jonas",
-     "text_de": "Oh. Morgen. Ich bin Jonas, zweites Lehrjahr. Ich hab den Blauen schon durchgewaschen, der sieht jetzt richtig fett aus.",
-     "text_en": "Oh. Morning. I'm Jonas, second year. I've already washed the blue one, it looks properly sick now."
+     "text_de": "Oh. Morgen, {name_sie}. Ich bin Jonas, zweites Lehrjahr. Ich hab den Blauen schon durchgewaschen, der sieht jetzt richtig fett aus.",
+     "text_en": "Oh. Morning, {name_sie}. I'm Jonas, second year. I've already washed the blue one, it looks properly sick now."
     },
     {
      "art": "rede",
@@ -518,8 +518,8 @@
     },
     {
      "art": "schrift",
-     "text_de": "Sehr geehrte Inhaberin, sehr geehrter Inhaber,\n\nzunächst mein Beileid zum Tod von Herrn Walter Dornegg. Ich habe ihn bei zwei Händlerstammtischen erlebt. Er hat beide Male das letzte Wort gehabt.\n\nNordkranz Automobile ist an einer Übernahme des Standorts Walbeker Straße 12 interessiert. Unser Angebot: **240.000 €** für Grundstück, Gebäude und Bestand, Übernahme des Kredits bei der Regionalbank eingeschlossen.\n\nIch weiß, dass Sie gerade erst angefangen haben. Das Angebot gilt nicht ewig, aber eine Weile. Eine Ablehnung hat keine Folgen. Wir sind Nachbarn und bleiben es.\n\nMit freundlichen Grüßen\nVera Halm, Regionalleitung Nord",
-     "text_en": "Dear owner,\n\nfirst, my condolences on the death of Mr Walter Dornegg. I saw him at two dealers' get-togethers. Both times he had the last word.\n\nNordkranz Automobile is interested in acquiring the site at Walbeker Strasse 12. Our offer: **€240,000** for land, buildings and stock, including assumption of the loan with the regional bank.\n\nI know you have only just started. The offer won't stand forever, but for a while. Declining has no consequences. We are neighbours and will remain so.\n\nKind regards\nVera Halm, Regional Management North"
+     "text_de": "{anrede_brief},\n\nzunächst mein Beileid zum Tod von Herrn Walter Dornegg. Ich habe ihn bei zwei Händlerstammtischen erlebt. Er hat beide Male das letzte Wort gehabt.\n\nNordkranz Automobile ist an einer Übernahme des Standorts Walbeker Straße 12 interessiert. Unser Angebot: **240.000 €** für Grundstück, Gebäude und Bestand, Übernahme des Kredits bei der Regionalbank eingeschlossen.\n\nIch weiß, dass Sie gerade erst angefangen haben. Das Angebot gilt nicht ewig, aber eine Weile. Eine Ablehnung hat keine Folgen. Wir sind Nachbarn und bleiben es.\n\nMit freundlichen Grüßen\nVera Halm, Regionalleitung Nord",
+     "text_en": "{anrede_brief},\n\nfirst, my condolences on the death of Mr Walter Dornegg. I saw him at two dealers' get-togethers. Both times he had the last word.\n\nNordkranz Automobile is interested in acquiring the site at Walbeker Strasse 12. Our offer: **€240,000** for land, buildings and stock, including assumption of the loan with the regional bank.\n\nI know you have only just started. The offer won't stand forever, but for a while. Declining has no consequences. We are neighbours and will remain so.\n\nKind regards\nVera Halm, Regional Management North"
     },
     {
      "art": "notiz",
@@ -627,8 +627,8 @@
        "figur": "lena_dornegg",
        "sprecher_de": "Lena",
        "sprecher_en": "Lena",
-       "text_de": "Mehr verkaufen heißt mehr einkaufen heißt mehr Standtage. Du musst schneller verkaufen, nicht mehr. Lern die zweite Zahl.",
-       "text_en": "Selling more means buying more means more days on the lot. You have to sell faster, not more. Learn the second number."
+       "text_de": "Mehr verkaufen heißt mehr einkaufen heißt mehr Standtage. Du musst schneller verkaufen, nicht mehr. Lern die zweite Zahl, {vorname}.",
+       "text_en": "Selling more means buying more means more days on the lot. You have to sell faster, not more. Learn the second number, {vorname}."
       }
      ]
     },
@@ -1003,8 +1003,8 @@
        "figur": "mila_brehm",
        "sprecher_de": "Mila",
        "sprecher_en": "Mila",
-       "text_de": "Eben. Der ist nicht mehr eingetragen. Mein Beileid. Haben Sie einen Hund?",
-       "text_en": "Exactly. He isn't registered any more. My condolences. Do you have a dog?"
+       "text_de": "Eben. Der ist nicht mehr eingetragen. Mein Beileid, {name_sie}. Haben Sie einen Hund?",
+       "text_en": "Exactly. He isn't registered any more. My condolences, {name_sie}. Do you have a dog?"
       },
       {
        "art": "regie",
@@ -1320,8 +1320,8 @@
          "figur": "vera_halm",
          "sprecher_de": "Vera Halm",
          "sprecher_en": "Vera Halm",
-         "text_de": "Sie haben höflich abgelehnt. Das merke ich mir.",
-         "text_en": "You declined politely. I'll remember that.",
+         "text_de": "Sie haben höflich abgelehnt, {name_sie}. Das merke ich mir.",
+         "text_en": "You declined politely, {name_sie}. I'll remember that.",
          "regie_de": "kommt aus dem Glasbüro, legt das Telefon weg, bevor sie die Hand gibt",
          "regie_en": "comes out of the glass office, puts her phone away before shaking hands"
         }
@@ -1554,8 +1554,8 @@
            "figur": "greta_dornegg",
            "sprecher_de": "Greta",
            "sprecher_en": "Greta",
-           "text_de": "Mach du's besser. Aber mach's nicht für mich. Mach's für den Hof.",
-           "text_en": "You do it better. But don't do it for me. Do it for the yard."
+           "text_de": "Mach du's besser, {vorname}. Aber mach's nicht für mich. Mach's für den Hof.",
+           "text_en": "You do it better, {vorname}. But don't do it for me. Do it for the yard."
           }
          ]
         },
@@ -1697,8 +1697,8 @@
      "figur": "bruno_kessel",
      "sprecher_de": "Bruno",
      "sprecher_en": "Bruno",
-     "text_de": "Ich kann dir sagen, was ich gesehen hab. Was du draus machst, ist dein Hof.",
-     "text_en": "I can tell you what I saw. What you make of it is your yard."
+     "text_de": "Ich kann dir sagen, was ich gesehen hab. Was du draus machst, ist dein Hof, {vorname}.",
+     "text_en": "I can tell you what I saw. What you make of it is your yard, {vorname}."
     }
    ]
   },
@@ -3406,8 +3406,8 @@
      "figur": "greta_dornegg",
      "sprecher_de": "Greta",
      "sprecher_en": "Greta",
-     "text_de": "So. *(Sie klappt das Album nicht zu.)* Jetzt musst du ein neues anfangen. Die sind bei Elfi im Laden, dritte Schublade, zwischen den Kerzen. Ich weiß nicht, warum sie die da hat.",
-     "text_en": "There. *(She doesn't close the album.)* Now you'll have to start a new one. Elfi has them in the shop, third drawer, between the candles. I don't know why she keeps them there."
+     "text_de": "So. *(Sie klappt das Album nicht zu.)* Jetzt musst du ein neues anfangen, {vorname}. Die sind bei Elfi im Laden, dritte Schublade, zwischen den Kerzen. Ich weiß nicht, warum sie die da hat.",
+     "text_en": "There. *(She doesn't close the album.)* Now you'll have to start a new one, {vorname}. Elfi has them in the shop, third drawer, between the candles. I don't know why she keeps them there."
     },
     {
      "art": "notiz",
@@ -3737,8 +3737,8 @@
        "figur": "elfi_trommer",
        "sprecher_de": "Elfi",
        "sprecher_en": "Elfi",
-       "text_de": "Na dann. Zwei Brötchen. Das dritte zahlst du.",
-       "text_en": "Well then. Two rolls. You pay for the third."
+       "text_de": "Na dann, {vorname}. Zwei Brötchen. Das dritte zahlst du.",
+       "text_en": "Well then, {vorname}. Two rolls. You pay for the third."
       }
      ]
     },

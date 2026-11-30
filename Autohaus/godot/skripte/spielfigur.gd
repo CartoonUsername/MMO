@@ -32,6 +32,27 @@ static func _kasten(groesse: Vector3) -> BoxMesh:
 	return b
 
 
+static func _kugel(r: float) -> SphereMesh:
+	var k := SphereMesh.new()
+	k.radius = r
+	k.height = r * 2.0
+	k.radial_segments = 12
+	k.rings = 6
+	return k
+
+
+## Gesicht (AP23): Augen mit Pupillen, Brauen in Haarfarbe, Nase, Mund, Ohren. Kopfmitte y = 1,66, Blick +Z.
+static func _gesicht(wurzel: Node3D, haut: Color, haar: Color) -> void:
+	var dunkel := Color(0.08, 0.07, 0.07)
+	for seite in [-1.0, 1.0]:
+		wurzel.add_child(_teil(_kugel(0.021), Vector3(seite * 0.042, 1.675, 0.098), Color(0.96, 0.96, 0.94)))
+		wurzel.add_child(_teil(_kugel(0.011), Vector3(seite * 0.042, 1.675, 0.116), dunkel))
+		wurzel.add_child(_teil(_kasten(Vector3(0.048, 0.012, 0.014)), Vector3(seite * 0.043, 1.704, 0.108), haar.darkened(0.2)))
+		wurzel.add_child(_teil(_kugel(0.026), Vector3(seite * 0.118, 1.66, 0.0), haut.darkened(0.06)))
+	wurzel.add_child(_teil(_kasten(Vector3(0.024, 0.045, 0.03)), Vector3(0, 1.648, 0.118), haut.darkened(0.12)))
+	wurzel.add_child(_teil(_kasten(Vector3(0.052, 0.012, 0.012)), Vector3(0, 1.612, 0.108), Color(0.55, 0.22, 0.2)))
+
+
 ## aussehen: {"haut", "haar", "kleidung"} (Indizes). Blickrichtung +Z, Fuesse auf y = 0, rund 1,78 m.
 static func baue(aussehen: Dictionary) -> Node3D:
 	var wurzel := Node3D.new()
@@ -51,9 +72,11 @@ static func baue(aussehen: Dictionary) -> Node3D:
 	kopf.radius = 0.12
 	kopf.height = 0.27
 	wurzel.add_child(_teil(kopf, Vector3(0, 1.66, 0), haut))
+	_gesicht(wurzel, haut, haar)
 	var schopf := SphereMesh.new()
 	schopf.radius = 0.127
 	schopf.height = 0.17
 	schopf.is_hemisphere = true
-	wurzel.add_child(_teil(schopf, Vector3(0, 1.69, -0.01), haar))
+	wurzel.add_child(_teil(schopf, Vector3(0, 1.718, -0.012), haar))
+	wurzel.add_child(_teil(_kugel(0.123), Vector3(0, 1.672, -0.03), haar))  # Hinterkopf
 	return wurzel

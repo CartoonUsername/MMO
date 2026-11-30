@@ -2760,6 +2760,36 @@
       "en": "Show in goal stack",
       "bildschirm": "quest"
     },
+    "quest.anrede_brief_frau.zeile": {
+      "de": "Sehr geehrte Frau {nachname}",
+      "en": "Dear Ms {nachname}",
+      "bildschirm": "quest"
+    },
+    "quest.anrede_brief_herr.zeile": {
+      "de": "Sehr geehrter Herr {nachname}",
+      "en": "Dear Mr {nachname}",
+      "bildschirm": "quest"
+    },
+    "quest.anrede_brief_keine.zeile": {
+      "de": "Guten Tag {vorname} {nachname}",
+      "en": "Dear {vorname} {nachname}",
+      "bildschirm": "quest"
+    },
+    "quest.anrede_brief_ohne.zeile": {
+      "de": "Sehr geehrte Inhaberin, sehr geehrter Inhaber",
+      "en": "Dear owner",
+      "bildschirm": "quest"
+    },
+    "quest.name_sie_frau.zeile": {
+      "de": "Frau {nachname}",
+      "en": "Ms {nachname}",
+      "bildschirm": "quest"
+    },
+    "quest.name_sie_herr.zeile": {
+      "de": "Herr {nachname}",
+      "en": "Mr {nachname}",
+      "bildschirm": "quest"
+    },
     "sammlung.album.titel": {
       "de": "Album",
       "en": "Album",

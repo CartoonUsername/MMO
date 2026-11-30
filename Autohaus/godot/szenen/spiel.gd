@@ -321,8 +321,31 @@ func _zeige_faellige() -> void:
 
 
 ## Zahlen fuer die Platzhalter im Drehbuch, aus dem Spielstand (nie geschaetzt).
+## Namen der Spielfigur fuer das Drehbuch (AP23): Vorname fuer die, die duzen, Anrede mit Nachname fuer die,
+## die siezen, Briefanrede. Ohne Spielfigur nur die alte Briefanrede; die anderen fallen im Leser weg.
+func _namen() -> Dictionary:
+	if spiel.charakter == null:
+		return {"anrede_brief": T.t("quest.anrede_brief_ohne.zeile")}
+	var c: Dictionary = spiel.charakter
+	var n := {"vorname": c["vorname"], "nachname": c["nachname"]}
+	var anrede := str(c["anrede"])
+	var name_sie := "%s %s" % [c["vorname"], c["nachname"]]  # text-ok: Eigenname ohne Anrede
+	var brief := ""
+	match anrede:
+		"frau":
+			name_sie = T.t("quest.name_sie_frau.zeile", n)
+			brief = T.t("quest.anrede_brief_frau.zeile", n)
+		"herr":
+			name_sie = T.t("quest.name_sie_herr.zeile", n)
+			brief = T.t("quest.anrede_brief_herr.zeile", n)
+		_:
+			brief = T.t("quest.anrede_brief_keine.zeile", n)
+	return {"vorname": c["vorname"], "name_sie": name_sie, "anrede_brief": brief}
+
+
 func _platzhalter() -> Dictionary:
 	var w := {"kasse": _tausender(KernRechnen.teile_gerundet(spiel.kasse_cent, 100)), "ziel_standtage": 56}
+	w.merge(_namen())
 	var rohertrag := 0
 	for e in spiel.protokoll.ereignisse:
 		if e["id"] == "fahrzeug_verkauft" and int(e["tag"]) > spiel.spieltag() - 7:

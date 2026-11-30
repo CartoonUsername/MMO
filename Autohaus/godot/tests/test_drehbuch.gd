@@ -143,3 +143,19 @@ func test_kurzfassung_ohne_regie_und_in_haeppchen() -> void:
 	var teile := DrehbuchLeser.haeppchen("Eins. Zwei ist länger als eins! Drei? " + "x".repeat(140) + ".", 40)
 	pruefe_gleich(teile[0], "Eins. Zwei ist länger als eins! Drei?")
 	pruefe_gleich(teile.size(), 2)
+
+
+func test_namen_im_drehbuch() -> void:
+	# AP23: Name ersetzt, ohne Spielfigur faellt die Anrede samt Komma weg (gleich wie Python).
+	var leser := DrehbuchLeser.new(drehbuch)
+	pruefe_gleich(leser.ersetze("Na endlich, {vorname}. Das Tor."), "Na endlich. Das Tor.")
+	pruefe_gleich(leser.ersetze("Oh. Morgen, {name_sie}. Ich bin Jonas."), "Oh. Morgen. Ich bin Jonas.")
+	leser.werte = {"vorname": "Ada", "name_sie": "Frau Dornegg"}
+	pruefe_gleich(leser.ersetze("Na endlich, {vorname}."), "Na endlich, Ada.")
+	leser.starte("s1_visitenkarte")
+	leser.werte = {"anrede_brief": "Sehr geehrte Frau Dornegg"}
+	var brief := ""
+	for x in _lies_bis_ende(leser):
+		if x["art"] == "schrift":
+			brief = str(x["text"])
+	pruefe_wahr(brief.begins_with("Sehr geehrte Frau Dornegg,"), brief.left(40))

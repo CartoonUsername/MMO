@@ -39,6 +39,7 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
                            Lackschichtmessung, Fehlerspeicher - deckt Betrug auf
   routine a3 kurz|haus     Pruefroutine in einem Gang (Kurzrunde ab 10 Besichtigungen)
   diagnose                 Diagnosestufe, Bonus, Hinweisquote, Routinen
+  figur Ada Dornegg [frau|herr|keine] [werkstatt|verkauf|kaufmann]   Spielfigur festlegen (nur am ersten Morgen)
   kennzeichen              Zulassungsstelle: rotes Haendlerkennzeichen (600 EUR, ein Jahr, keine Kurzzeitkennzeichen)
   schrott f2               zum Schrottplatz Immen: verschrotten zum Schrottwert
   hu f2                    zur Pruefstelle fahren (HU 163 EUR, Nachpruefung 20 EUR)
@@ -144,6 +145,21 @@ class Textspiel:
         if s.faellige_szenen():
             self.sag("   Eine Szene wartet -> 'szene'")
 
+    def namen(self) -> dict:
+        """Namen der Spielfigur fuer das Drehbuch (AP23, wie spiel.gd _namen)."""
+        c = self.spiel.charakter
+        en = self.sprache == "en"
+        if not c:
+            return {"anrede_brief": "Dear owner" if en else "Sehr geehrte Inhaberin, sehr geehrter Inhaber"}
+        voll = f"{c['vorname']} {c['nachname']}"
+        if c["anrede"] == "frau":
+            sie, brief = ("Ms " if en else "Frau ") + c["nachname"], ("Dear Ms " if en else "Sehr geehrte Frau ") + c["nachname"]
+        elif c["anrede"] == "herr":
+            sie, brief = ("Mr " if en else "Herr ") + c["nachname"], ("Dear Mr " if en else "Sehr geehrter Herr ") + c["nachname"]
+        else:
+            sie, brief = voll, ("Dear " if en else "Guten Tag ") + voll
+        return {"vorname": c["vorname"], "name_sie": sie, "anrede_brief": brief}
+
     def hinweise(self, aid: str) -> None:
         """Gefundene Betrugshinweise eines Angebots mit dem Text aus K9 (AP17)."""
         a = self.spiel._suche(self.spiel.angebote, aid)
@@ -212,6 +228,7 @@ class Textspiel:
         for sid in self.spiel.faellige_szenen():
             leser = DrehbuchLeser(self.drehbuch, self.sprache, self.spiel.entscheidungen)
             leser.kurz = not self.ausfuehrlich
+            leser.werte = self.namen()
             leser.starte(sid)
             self.sag(f"\n--- {leser.titel()} ---")
             sprecher = ""
@@ -387,6 +404,14 @@ class Textspiel:
             if r["ok"]:
                 self.sag("  Befunde: " + (", ".join(r["befunde"]) or "keine"))
                 self.hinweise(args[0])
+        elif c == "figur" and len(args) >= 2:
+            anrede = args[2] if len(args) > 2 else "keine"
+            herkunft = args[3] if len(args) > 3 else "werkstatt"
+            r = self.befehl({"art": "spielfigur", "vorname": args[0], "nachname": args[1], "anrede": anrede,
+                             "aussehen": {"haut": 1, "haar": 1, "kleidung": 0}, "herkunft": herkunft,
+                             "startauto": "kleinwagen"})
+            if r["ok"]:
+                self.sag(f"  Du bist {args[0]} {args[1]} ({herkunft}).")
         elif c == "kennzeichen":
             r = self.befehl({"art": "haendlerkennzeichen"})
             if r["ok"]:

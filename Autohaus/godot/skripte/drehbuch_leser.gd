@@ -25,6 +25,8 @@ var werte: Dictionary = {}
 ## Haeppchen von hoechstens HAEPPCHEN Zeichen (rund zwei Zeilen). Die Langfassung bleibt nachlesbar.
 var kurz := false
 const HAEPPCHEN := 130
+## Namen der Spielfigur im Drehbuch (AP23): fehlen sie, faellt die Anrede samt Komma weg.
+const NAMEN := ["vorname", "name_sie"]
 
 
 func _init(p_drehbuch: Dictionary, p_sprache: String = "de", p_entscheidungen: Dictionary = {}) -> void:
@@ -181,6 +183,9 @@ func ersetze(text: String) -> String:
 	var t := text
 	for k in werte:
 		t = t.replace("{" + str(k) + "}", str(werte[k]))
+	# Ohne Spielfigur (alter Stand) faellt die Anrede weg: "Na endlich, {vorname}." -> "Na endlich." (AP23)
+	for k in NAMEN:
+		t = RegEx.create_from_string(",?\\s*\\{" + k + "\\}").sub(t, "", true)
 	return RegEx.create_from_string("\\{[a-z_]+\\}").sub(t, "–", true)
 
 

@@ -154,3 +154,32 @@ class Kurzfassung(unittest.TestCase):
                     else:
                         n_lang += len(x.get("text", ""))
         self.assertLess(n_kurz * 100, n_lang * 75)
+
+
+class NamenImDrehbuch(unittest.TestCase):
+    """AP23: die Spielfigur wird mit Namen angesprochen; ohne Figur faellt die Anrede sauber weg."""
+
+    def test_ersetzen_und_wegfallen(self):
+        d = json.load(open(os.path.join(os.path.dirname(HIER), "daten", "drehbuch.json"), encoding="utf-8"))
+        leser = DrehbuchLeser(d)
+        self.assertEqual(leser.ersetze("Na endlich, {vorname}. Das Tor."), "Na endlich. Das Tor.")
+        self.assertEqual(leser.ersetze("Oh. Morgen, {name_sie}. Ich bin Jonas."), "Oh. Morgen. Ich bin Jonas.")
+        leser.werte = {"vorname": "Ada", "name_sie": "Frau Dornegg"}
+        self.assertEqual(leser.ersetze("Na endlich, {vorname}."), "Na endlich, Ada.")
+        leser.starte("p_tor")
+        texte = []
+        for _ in range(30):
+            x = leser.naechstes()
+            if not x:
+                break
+            if x["art"] == "wahl":
+                leser.waehle(0)
+            else:
+                texte.append(x.get("text", ""))
+        self.assertTrue(any("Na endlich, Ada." in t for t in texte))
+
+    def test_textmodus_figur(self):
+        spiel, text, _ = _lauf("probe-2", "1\n1\nszene\n1\n1\n1\n1\nfigur Ada Probe frau verkauf\nende\n")
+        self.assertIn("Du bist Ada Probe", text)
+        self.assertEqual(spiel.namen()["name_sie"], "Frau Probe")
+        self.assertEqual(spiel.namen()["anrede_brief"], "Sehr geehrte Frau Probe")

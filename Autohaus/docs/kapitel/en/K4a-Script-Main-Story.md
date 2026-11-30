@@ -20,7 +20,7 @@
 
 *Across the street the light goes on in the bakery. A window slides open.*
 
-**Elfi:** About time. That gate's been squeaking since April, I've heard it every morning. Since April it's been squeaking for nobody.
+**Elfi:** About time, {vorname}. That gate's been squeaking since April, I've heard it every morning. Since April it's been squeaking for nobody.
 **Elfi:** Two rolls are on the house. The third one isn't, or you'll get used to it.
 
 ▸ "Thanks, Elfi."
@@ -34,7 +34,7 @@
 
 *Kitchen with an oilcloth. A plate with two slices of bread, already buttered. Greta stands at the window looking down at the yard, not at the door.*
 
-**Greta:** Sit down and eat. The yard won't run away, it's been standing there for fifty-two years.
+**Greta:** Sit down and eat, {vorname}. The yard won't run away, it's been standing there for fifty-two years.
 *She puts a bunch of keys on the table, the size of a fist.*
 **Greta:** Gate, office, workshop, stores, showroom. The lift has no key, it has a trick. Bruno will show you.
 **Greta:** Four cars downstairs. Your grandfather kept a folder for each one. In three of them he wrote something.
@@ -59,7 +59,7 @@
 
 *Loud music from a phone on the workbench. A young man in work trousers that are too big polishes a wing that is already shining.*
 
-**Jonas:** Oh. Morning. I'm Jonas, second year. I've already washed the blue one, it looks properly sick now.
+**Jonas:** Oh. Morning, {name_sie}. I'm Jonas, second year. I've already washed the blue one, it looks properly sick now.
 **Jonas:** Haven't done the oil yet. Doing it in a sec.
 ▸ "Oil first, then wash."
 **Jonas:** Yeah. Yeah, obviously. Your grandfather always said that too. Well: said.
@@ -140,7 +140,7 @@
 
 *An envelope in Nordkranz blue, watermarked paper. Not a flyer, a letter.*
 
-> Dear owner,
+> {anrede_brief},
 >
 > first, my condolences on the death of Mr Walter Dornegg. I saw him at two dealers' get-togethers. Both times he had the last word.
 >
@@ -173,7 +173,7 @@
 **Lena:** Nothing. That's the worst part. The number is normal. Dealers live on one percent of turnover. Anyone who tells you otherwise is selling seminars.
 
 ▸ "Then I have to sell more."
-**Lena:** Selling more means buying more means more days on the lot. You have to sell faster, not more. Learn the second number.
+**Lena:** Selling more means buying more means more days on the lot. You have to sell faster, not more. Learn the second number, {vorname}.
 
 **Lena:** I'll do your books. For free. What I won't do is make them look nice.
 *She gets up, takes her coat, stops in the doorway.*
@@ -271,7 +271,7 @@
 
 **Mila Brehm** *(looks at the form, then over her glasses):* The form is filled in correctly. It's just signed by someone who isn't registered. So, once more.
 ▸ "My grandfather signed that."
-**Mila:** Exactly. He isn't registered any more. My condolences. Do you have a dog?
+**Mila:** Exactly. He isn't registered any more. My condolences, {name_sie}. Do you have a dog?
 *The player shakes their head.*
 **Mila:** Shame. Dogs make waiting times shorter, for the people behind you.
 **Mila:** I can't conjure up an appointment for you. But on Thursdays at seven nobody's here yet.
@@ -351,7 +351,7 @@
 
 `[if akt_1.nordkranz_brief = hoeflich_ablehnen]`
 
-**Vera Halm** *(comes out of the glass office, puts her phone away before shaking hands):* You declined politely. I'll remember that.
+**Vera Halm** *(comes out of the glass office, puts her phone away before shaking hands):* You declined politely, {name_sie}. I'll remember that.
 
 `[else]`
 
@@ -400,7 +400,7 @@
 **Greta:** He said: Greta, leave it. I'll sort it out. And I left it. For eighteen years.
 *She pulls a cord out of her cardigan. On it, a small key.*
 **Greta:** Teichmann said nothing for eighteen years. That doesn't mean it's gone.
-**Greta:** You do it better. But don't do it for me. Do it for the yard.
+**Greta:** You do it better, {vorname}. But don't do it for me. Do it for the yard.
 
 *From now on the third filing cabinet stands open (world change `akt_3`).*
 
@@ -439,7 +439,7 @@
 ▸ "Why are you telling me now?"
 **Bruno:** Because you've got the card in your hand. And because I don't want the lad over there thinking this is normal. *(He nods towards the yard, where Jonas is locking the gate.)*
 
-**Bruno:** I can tell you what I saw. What you make of it is your yard.
+**Bruno:** I can tell you what I saw. What you make of it is your yard, {vorname}.
 
 ### 3.6 Settling with Teichmann (`s3_teichmann_loesung`, decision `teichmann`)
 
@@ -829,7 +829,7 @@
 
 *[What it says is the epilogue piece `eb_greta` (below).]*
 
-**Greta:** There. *(She doesn't close the album.)* Now you'll have to start a new one. Elfi has them in the shop, third drawer, between the candles. I don't know why she keeps them there.
+**Greta:** There. *(She doesn't close the album.)* Now you'll have to start a new one, {vorname}. Elfi has them in the shop, third drawer, between the candles. I don't know why she keeps them there.
 
 *The main story ends here (`epilog_erreicht`). The game goes on.*
 
@@ -914,7 +914,7 @@
 
 **Elfi** *(from the window):* And now? Is that the end of the story, or is there more?
 ▸ "Now we trade."
-**Elfi:** Well then. Two rolls. You pay for the third.
+**Elfi:** Well then, {vorname}. Two rolls. You pay for the third.
 
 *In the office lies Lena's first quarterly report, ordered by nobody. On top, a note:*
 

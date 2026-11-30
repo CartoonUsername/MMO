@@ -11,6 +11,7 @@ import re
 
 
 HAEPPCHEN = 130
+NAMEN = ("vorname", "name_sie")  # Namen der Spielfigur im Drehbuch (AP23)
 
 
 def haeppchen(text: str, grenze: int = HAEPPCHEN) -> list[str]:
@@ -129,6 +130,9 @@ class DrehbuchLeser:
     def ersetze(self, text: str) -> str:
         for k, v in self.werte.items():
             text = text.replace("{" + str(k) + "}", str(v))
+        # Ohne Spielfigur faellt die Anrede samt Komma weg (AP23, wie drehbuch_leser.gd)
+        for k in NAMEN:
+            text = re.sub(r",?\s*\{" + k + r"\}", "", text)
         return re.sub(r"\{[a-z_]+\}", "–", text)
 
     def _passender_fall(self, faelle: list[dict]) -> list[dict]:

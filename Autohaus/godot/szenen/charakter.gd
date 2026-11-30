@@ -216,10 +216,9 @@ func _vorschau(spalten: HBoxContainer) -> void:
 	boden.material_override = bm
 	vp.add_child(boden)
 	var kamera := Camera3D.new()
-	kamera.position = Vector3(0, 1.7, 6.2)
-	kamera.rotation_degrees = Vector3(-8, 0, 0)
-	kamera.fov = 50
+	kamera.fov = 44
 	vp.add_child(kamera)
+	kamera.look_at_from_position(Vector3(0.4, 1.7, 6.4), Vector3(0.3, 1.0, 0.0))
 	vorschau_wurzel = Node3D.new()
 	vp.add_child(vorschau_wurzel)
 	_vorschau_fuellen()
@@ -231,13 +230,13 @@ func _vorschau_fuellen() -> void:
 	for k in vorschau_wurzel.get_children():
 		k.queue_free()
 	var figur := Spielfigur.baue(wahl["aussehen"])
-	figur.position = Vector3(-1.6, 0, 0.6)
+	figur.position = Vector3(-0.7, 0, 1.2)
 	figur.rotation_degrees.y = 15
 	vorschau_wurzel.add_child(figur)
 	var typen: Dictionary = Daten.fahrzeuge.get("typen", {})
 	if typen.has(wahl["startauto"]):
 		var auto := FahrzeugModell.baue(typen[wahl["startauto"]], Daten.farbe(wahl["lack"]), {"lack": 2, "karosserie": 2})
-		auto.position = Vector3(1.1, 0, -0.4)
+		auto.position = Vector3(1.5, 0, -2.2)
 		auto.rotation_degrees.y = 145  # Modellfront -Z: schraeg zur Kamera
 		vorschau_wurzel.add_child(auto)
 
@@ -245,7 +244,7 @@ func _vorschau_fuellen() -> void:
 func _process(dt: float) -> void:
 	if vorschau_wurzel != null:
 		_drehung += dt * 0.25
-		vorschau_wurzel.rotation.y = sin(_drehung) * 0.35
+		vorschau_wurzel.rotation.y = sin(_drehung) * 0.15
 
 
 func _setze(schluessel: String, wert: Variant) -> void:
