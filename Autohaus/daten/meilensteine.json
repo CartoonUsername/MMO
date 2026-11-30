@@ -62,7 +62,7 @@
     {
       "id": "m1_regelkern",
       "kuerzel": "M1",
-      "status": "offen",
+      "status": "in_arbeit",
       "ziel": "Deterministischer Regelkern fuer Einkauf, Reparatur, Verkauf mit Verhandlung und Tagesablauf, ohne Grafik testbar, Python und Godot rechnen gleich.",
       "abhaengigkeiten": [
         "m0_konzept"
@@ -82,7 +82,8 @@
             "godot/README.md"
           ],
           "abhaengigkeiten": [],
-          "ergebnis": "Graubox laeuft unter 4.7.2"
+          "ergebnis": "Graubox laeuft unter 4.7.2",
+          "status": "erledigt"
         },
         {
           "id": "ap_datenkopie",
@@ -100,7 +101,8 @@
           "abhaengigkeiten": [
             "ap_godot_47"
           ],
-          "ergebnis": "eine Wahrheit: Autohaus/daten/"
+          "ergebnis": "eine Wahrheit: Autohaus/daten/",
+          "status": "erledigt"
         },
         {
           "id": "ap_testlaeufer",
@@ -117,7 +119,8 @@
           "abhaengigkeiten": [
             "ap_godot_47"
           ],
-          "ergebnis": "Godot-Tests laufen headless mit Exit-Code"
+          "ergebnis": "Godot-Tests laufen headless mit Exit-Code",
+          "status": "erledigt"
         },
         {
           "id": "ap_kern_basis",
@@ -138,7 +141,8 @@
             "ap_datenkopie",
             "ap_testlaeufer"
           ],
-          "ergebnis": "deterministischer Unterbau"
+          "ergebnis": "deterministischer Unterbau",
+          "status": "erledigt"
         },
         {
           "id": "ap_v8_kalibrierung",
@@ -154,7 +158,8 @@
             "tools/test_preissim.py"
           ],
           "abhaengigkeiten": [],
-          "ergebnis": "Bot-Haendler trifft Rohertrag 10-18 Prozent und Umsatzrendite um 1 Prozent"
+          "ergebnis": "Bot-Haendler trifft Rohertrag 10-18 Prozent und Umsatzrendite um 1 Prozent",
+          "status": "erledigt"
         },
         {
           "id": "ap_golden_wirtschaft",
@@ -176,7 +181,8 @@
             "ap_kern_basis",
             "ap_v8_kalibrierung"
           ],
-          "ergebnis": "kalkulation.gd wird reine Anzeige (G4, G5, G6)"
+          "ergebnis": "kalkulation.gd wird reine Anzeige (G4, G5, G6)",
+          "status": "erledigt"
         },
         {
           "id": "ap_graubox_kanon",
@@ -195,7 +201,8 @@
           "abhaengigkeiten": [
             "ap_datenkopie"
           ],
-          "ergebnis": "G1, G2, G3, G7 behoben"
+          "ergebnis": "G1, G2, G3, G7 behoben",
+          "status": "erledigt"
         },
         {
           "id": "ap_handel_kern",
@@ -217,7 +224,8 @@
             "ap_golden_wirtschaft",
             "ap_graubox_kanon"
           ],
-          "ergebnis": "Kaufen, Reparieren, Verkaufen als Befehle"
+          "ergebnis": "Kaufen, Reparieren, Verkaufen als Befehle",
+          "status": "erledigt"
         },
         {
           "id": "ap_verhandlung_kern",
@@ -235,7 +243,8 @@
           "abhaengigkeiten": [
             "ap_handel_kern"
           ],
-          "ergebnis": "V9 im Kern pruefbar"
+          "ergebnis": "V9 im Kern pruefbar",
+          "status": "erledigt"
         },
         {
           "id": "ap_textmodus",
@@ -251,7 +260,8 @@
           "abhaengigkeiten": [
             "ap_verhandlung_kern"
           ],
-          "ergebnis": "Regeln sind ohne Godot spielbar (Test T1)"
+          "ergebnis": "Regeln sind ohne Godot spielbar (Test T1)",
+          "status": "erledigt"
         },
         {
           "id": "ap_replays_bots",
@@ -268,7 +278,8 @@
           "abhaengigkeiten": [
             "ap_verhandlung_kern"
           ],
-          "ergebnis": "gleiche Pruefsumme in beiden Welten"
+          "ergebnis": "gleiche Pruefsumme in beiden Welten",
+          "status": "erledigt"
         }
       ],
       "abnahmekriterien": [
@@ -279,7 +290,9 @@
           "vergleich": "==",
           "zielwert": 0,
           "einheit": "cent",
-          "messmethode": "godot --headless -s tests/laeufer.gd und python3 -m unittest in tools/"
+          "messmethode": "godot --headless -s tests/laeufer.gd und python3 -m unittest in tools/",
+          "status_messung": "erfuellt",
+          "ergebnis": "0 Cent Abweichung in allen Golden-Dateien (Wirtschaft, Handel, Verhandlung, Anzeige); Gegenproben mit verfaelschtem Cent werden erkannt"
         },
         {
           "id": "ak_m1_replay",
@@ -288,7 +301,9 @@
           "vergleich": "==",
           "zielwert": 3,
           "einheit": "replays",
-          "messmethode": "Replay-Test nach 04-Architektur Abschnitt 12.4"
+          "messmethode": "Replay-Test nach 04-Architektur Abschnitt 12.4",
+          "status_messung": "erfuellt",
+          "ergebnis": "3 Pflicht-Replays mit gleicher SHA-256 in Python und Godot; dazu 8 weitere Replays (Stand 2026-11-30)"
         },
         {
           "id": "ak_m1_laden",
@@ -297,7 +312,9 @@
           "vergleich": "==",
           "zielwert": 0,
           "einheit": "faelle",
-          "messmethode": "Replay 100 Tage Bot-Haendler mit Zwischenstand"
+          "messmethode": "Replay 100 Tage Bot-Haendler mit Zwischenstand",
+          "status_messung": "erfuellt",
+          "ergebnis": "0 Abweichungen: Speichern an Tag 50 mitten im Verkaufsgespraech, Laden, Weiterspielen bis Tag 100 - in Python, in Godot und ueber die Sprachgrenze"
         },
         {
           "id": "ak_m1_rohertrag",
@@ -310,7 +327,9 @@
           "kanon_statistiken": [
             "rohertrag_mittel",
             "handelsspanne_mittel"
-          ]
+          ],
+          "status_messung": "erfuellt",
+          "ergebnis": "13,6 Prozent (tools/bot_haendler.py, 20 Seeds je 100 Spieltage)"
         },
         {
           "id": "ak_m1_rendite",
@@ -322,7 +341,9 @@
           "messmethode": "tools/bot_haendler.py, Median ueber 20 Seeds",
           "kanon_statistiken": [
             "umsatzrendite"
-          ]
+          ],
+          "status_messung": "erfuellt",
+          "ergebnis": "0,6 Prozent im Median (tools/bot_haendler.py, 20 Seeds)"
         },
         {
           "id": "ak_m1_betrug",
@@ -335,7 +356,9 @@
           "kanon_ereignisse": [
             "mangel_verschwiegen",
             "mangel_offengelegt"
-          ]
+          ],
+          "status_messung": "erfuellt",
+          "ergebnis": "19,5 Prozent Vorsprung des ehrlichen Bots im Median (tools/bot_haendler.py, 20 Seeds); Ursache: Ruf bei Kaeufern und Rueckabwicklung"
         },
         {
           "id": "ak_m1_reinheit",
@@ -344,7 +367,9 @@
           "vergleich": "==",
           "zielwert": 0,
           "einheit": "fundstellen",
-          "messmethode": "python3 tools/pruefe_kernreinheit.py"
+          "messmethode": "python3 tools/pruefe_kernreinheit.py",
+          "status_messung": "erfuellt",
+          "ergebnis": "0 verbotene Aufrufe (tools/pruefe_kernreinheit.py)"
         },
         {
           "id": "ak_m1_t1",
@@ -353,7 +378,9 @@
           "vergleich": ">=",
           "zielwert": 4,
           "einheit": "personen",
-          "messmethode": "Spieltest T1, Laut-Denken, Protokollbogen"
+          "messmethode": "Spieltest T1, Laut-Denken, Protokollbogen",
+          "status_messung": "offen",
+          "ergebnis": "Braucht 5 menschliche Tester; Protokollbogen liegt in docs/SPIELTEST-T1.md"
         }
       ],
       "risiken": [

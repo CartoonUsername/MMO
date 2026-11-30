@@ -117,6 +117,8 @@ class Textspiel:
             u = s.uhr_minuten
             self.sag("   Feierabend: draussen geht heute nichts mehr" if s.feierabend()
                      else f"   Uhr {u // 60}:{u % 60:02d} (Feierabend 19 Uhr; Wege und Besichtigungen kosten Zeit)")
+        if s.ruf_kaeufer:
+            self.sag(f"   Ruf bei Kaeufern {s.ruf_kaeufer:+d} (wirkt auf die Verkaufschance)")
         if s.kreditschuld_cent():
             self.sag(f"   Kredit {eur(s.kreditschuld_cent())} (Zinsen monatlich)")
         for a in akt.get("aufgaben", []):

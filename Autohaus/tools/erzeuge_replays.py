@@ -19,6 +19,8 @@ laeuft in Python (tools/test_replays.py) und Godot (godot/tests/test_replays.gd)
   marktbeobachtung     Nordkranz und Lenkeit ueber zehn Spieltage: Marktbericht mit Index, Ursachen, Vergleichspreisen
   tagesuhr             Wegzeit als Kostenfaktor: Besichtigungen und Ortsbesuche verbrauchen den Arbeitstag, nach
                        Feierabend wird abgelehnt, am naechsten Morgen geht es weiter
+  betrugs_bot          der Betrugs-Bot ueber 60 Spieltage: verschweigt und beschoenigt, verliert Ruf, zahlt
+                       Rueckabwicklungen (Abnahme ak_m1_betrug)
   hundert_tage_bot     der Story-Bot ueber 100 Spieltage, mit Schnappschuss ab Spieltag 50 mitten in einem
                        Verkaufsgespraech (Speichern-Laden)
 
@@ -356,6 +358,18 @@ def tagesuhr(modell, kanon, quests, drehbuch, vd) -> dict:
             "pruefwerte": dict(pruefwerte(s), uhr_minuten=s.uhr_minuten)}
 
 
+def betrugs_bot(modell, kanon, quests, drehbuch, vd) -> dict:
+    seed = "bot-haendler-6"  # derselbe Seed wie in tools/bot_haendler.py: vier Taeuschungen, Rueckabwicklungen
+    spiel, befehle = S.spiele_bot(seed, 7 * 60, modell, kanon, quests, drehbuch, vd, taeuscht=True)
+    ids = [e["id"] for e in spiel.protokoll.ereignisse]
+    for eid in ("mangel_verschwiegen", "reputation_geaendert"):
+        assert eid in ids, eid
+    return {"name": "betrugs_bot", "beschreibung": "Der Betrugs-Bot ueber 60 Spieltage (Abnahme ak_m1_betrug).",
+            "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": 7 * 60,
+            "befehle": [{k: e[k] for k in ("markttag", "befehl", "ok")} for e in befehle],
+            "pruefwerte": dict(pruefwerte(spiel), ruf_kaeufer=spiel.ruf_kaeufer)}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -382,7 +396,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

@@ -2038,6 +2038,11 @@
       "en": "Lower price",
       "bildschirm": "hof"
     },
+    "hof.ruf.zeile": {
+      "de": "Ruf bei Käufern: {punkte}",
+      "en": "Buyer reputation: {punkte}",
+      "bildschirm": "hof"
+    },
     "hof.schnellverkauf.hinweis": {
       "de": "Der Großhandel zahlt {betrag}. Das sind {abschlag} unter dem Marktwert, dafür ohne Gewährleistung.",
       "en": "Wholesale pays {betrag}. That is {abschlag} below market value, but with no warranty.",

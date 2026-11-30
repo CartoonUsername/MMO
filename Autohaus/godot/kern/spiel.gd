@@ -63,6 +63,9 @@ const MARKTORTE := {
 	"autohaus_lenkeit": {"segmente": ["kompaktklasse", "mittelklasse", "obere_mittelklasse"], "faktor": 1.0, "preiskampf": []},
 }
 const PREISKAMPF_FAKTOR := 0.94
+## Ruf bei Kaeufern (wie spiel_ref): Punkte, Faktor 1 + Punkte/100 auf die Verkaufschance.
+const RUF_RUECKABWICKLUNG := -4
+const RUF_ERHOLUNG_SPIELTAGE := 28
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -102,6 +105,7 @@ var rivale_preiskampf := false
 var pleite := false
 var kredit: Variant = null      ## Betriebsmittelkredit der Regionalbank (Dictionary) oder null
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
+var ruf_kaeufer := 0            ## Ruf bei Kaeufern in Punkten (0 = neutral)
 var inspektion: Dictionary = {}        ## daten/inspektion.json (K9), nur fuer die Anzeige-Hilfen
 var verhandlung: Dictionary = {}
 var standardmarkt: KernMarkt           ## Bezugsmarkt der K1-Rechnungen (preissim-Standard "autohaus")
@@ -189,6 +193,8 @@ func schnappschuss() -> Dictionary:
 		stand["kredit"] = (kredit as Dictionary).duplicate(true)
 	if konfig.get("tagesuhr", false):
 		stand["uhr_minuten"] = uhr_minuten
+	if ruf_kaeufer != 0:
+		stand["ruf_kaeufer"] = ruf_kaeufer
 	return stand
 
 
@@ -232,6 +238,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.rivale_preiskampf = bool(stand["rivale_preiskampf"])
 	s.pleite = bool(stand.get("pleite", false))
 	s.uhr_minuten = int(stand.get("uhr_minuten", TAGESUHR["beginn"]))
+	s.ruf_kaeufer = int(stand.get("ruf_kaeufer", 0))
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -1338,8 +1345,10 @@ func schritt() -> Array:
 	for r in reklamationen:
 		if r["status"] == "geplant" and int(r["faellig_markttag"]) <= markttag:
 			r["status"] = "offen"
+			if r.get("grund", "") == "taeuschung":
+				_ruf_aendern(RUF_RUECKABWICKLUNG, "rueckabwicklung", "reklamation_eingegangen")
 			_schreibe("reklamation_eingegangen", {"reklamation": r["id"], "fahrzeug": r["fahrzeug"], "kunde": r["kunde"],
-				"grund": "batterie", "tage_nach_verkauf": (markttag - int(r["verkauf_markttag"])) / faktor,
+				"grund": r.get("grund", "batterie"), "tage_nach_verkauf": (markttag - int(r["verkauf_markttag"])) / faktor,
 				"forderung_eur": eur(r["forderung_cent"])})
 	# 5. angebote
 	if neuer_spieltag:
@@ -1354,14 +1363,22 @@ func schritt() -> Array:
 	for p in _nach_nummer(bestand):
 		if p["inserat_cent"] == null or in_werkstatt.has(p["id"]) or p.has("gespraech") or p.has("aufbereitung_auftrag"):
 			continue
-		var chance: float = KernHandel.verkaufswahrscheinlichkeit(p["fahrzeug"], p["inserat_cent"] / 100.0, tag,
-			markt, modell, kanon)["p"]
+		var chance: float
+		if ruf_kaeufer != 0:
+			chance = KernHandel.verkaufswahrscheinlichkeit(p["fahrzeug"], p["inserat_cent"] / 100.0, tag,
+				markt, modell, kanon, reputationsfaktor())["p"]
+		else:
+			chance = KernHandel.verkaufswahrscheinlichkeit(p["fahrzeug"], p["inserat_cent"] / 100.0, tag,
+				markt, modell, kanon)["p"]
 		if KernZufall.zufall(seed, "kunden", p["id"], markttag, 0) >= chance:
 			continue
 		if konfig["verkaufsgespraech"] == "spieler" and not verhandlung.is_empty():
 			_gespraech_beginnen(p)
 			continue
 		_verkaufe(p)
+	# 7b. Ruf erholt sich langsam Richtung neutral
+	if neuer_spieltag and ruf_kaeufer != 0 and (spieltag() - 1) % RUF_ERHOLUNG_SPIELTAGE == 0:
+		_ruf_aendern(1 if ruf_kaeufer < 0 else -1, "zeit", "marktzeit_fortgeschritten")
 	# 8. finanzen: Fruehwarnung, einmal je Spieltag
 	if neuer_spieltag and laufend > 0:
 		var schwelle := laufend * int(konfig["warnschwelle_markttage"])
@@ -1407,7 +1424,7 @@ func _verkaufe(p: Dictionary, vk: int = -1) -> void:
 	var bleibt: int = rohertrag - steuer - int(p["standkosten_cent"]) - ruecklage
 	bestand.erase(p)
 	markt.melde_verkauf(f["segment"], f["region"], markttag)
-	if not quests.is_empty() and kapitel.has(3) and reklamationen.is_empty():
+	if not quests.is_empty() and kapitel.has(3) and not reklamationen.any(func(r): return r.get("grund", "batterie") == "batterie"):
 		reklamationen.append({"id": "r1", "fahrzeug": p["id"], "kunde": "k%d" % zaehler["kunde"],
 			"verkauf_markttag": markttag, "faellig_markttag": markttag + 7 * faktor,
 			"forderung_cent": ruecklage, "status": "geplant"})
@@ -1680,8 +1697,12 @@ func _reklamation_bearbeiten(b: Dictionary) -> Dictionary:
 	var loesung: String = b.get("loesung", "")
 	if not loesung in ["nacherfuellung", "ablehnen"]:
 		return {"ok": false, "grund": "loesung_unbekannt"}
+	if r.get("grund", "") == "taeuschung" and loesung != "nacherfuellung":
+		return {"ok": false, "grund": "rueckabwicklung_zwingend"}
 	r["status"] = "erledigt"
 	var kosten: int = int(r["forderung_cent"]) if loesung == "nacherfuellung" else 0
+	if r.get("grund", "") == "taeuschung":
+		_buche(-kosten)
 	_schreibe("reklamation_bearbeitet", {"reklamation": r["id"], "loesung": loesung, "kosten_eur": eur(kosten),
 		"kunde_zufrieden": loesung == "nacherfuellung"})
 	return {"ok": true}
@@ -1761,6 +1782,8 @@ func _gespraech_zug(b: Dictionary) -> Dictionary:
 			s.wirkung_anwenden(eid, o)
 			if o["wirkung"].has("offenlegung") and o["wirkung"]["offenlegung"] == false:
 				taeuschungen += 1
+			if int(o["wirkung"].get("ruf_kaeufer", 0)) != 0:
+				g["ruf"] = int(g.get("ruf", 0)) + int(o["wirkung"]["ruf_kaeufer"])
 			_schreibe("einwand_behandelt", {"verhandlung": g["id"], "einwand": eid, "weg": o["art"], "antwort": o["id"],
 				"wirkung": o["guete"], "beleg_vorhanden": str(o["wirkung"].get("braucht_beleg", "")) != "",
 				"eigener_aufwand_eur": eur(KernKalkulation.cent(float(o["wirkung"].get("eigener_aufwand_eur", 0.0)))),
@@ -1867,9 +1890,49 @@ func _gespraech_abschluss(g: Dictionary) -> Dictionary:
 		_buche(-aufwand)
 		p["reparatur_cent"] += aufwand
 	_verkaufe(p, vk)
+	if not s.offenlegung:
+		_taeuschung_folgen(g, p, vk)
+	if int(g.get("ruf", 0)) != 0:
+		_ruf_aendern(int(g["ruf"]), "verkaufsgespraech", "verhandlung_geschlossen")
 	if g.has("altwagen") and g["altwagen"]["status"] == "vereinbart":
 		_altwagen_uebernehmen(g)
 	return {"ok": true, "preis_cent": vk}
+
+
+func _ruf_aendern(delta: int, ursache: String, quelle: String) -> void:
+	var von := ruf_kaeufer
+	ruf_kaeufer = clampi(von + delta, -15, 15)
+	if ruf_kaeufer != von:
+		_schreibe("reputation_geaendert", {"achse": "kaeufer", "von": von, "nach": ruf_kaeufer, "ursache": ursache,
+			"quelle_ereignis": quelle})
+
+
+func reputationsfaktor() -> float:
+	return 1.0 + ruf_kaeufer / 100.0
+
+
+## Ein verschwiegener Mangel und seine Folgen, Spiegel von spiel_ref.Spiel._taeuschung_folgen.
+func _taeuschung_folgen(g: Dictionary, p: Dictionary, vk: int) -> void:
+	var s: KernGespraech = g["spiel"]
+	var f: Dictionary = p["fahrzeug"]
+	var technik: Array = modell["zustand"]["technikbauteile"]
+	var bauteil: String = technik[0]
+	for bt in technik:
+		if int(f["zustand"].get(bt, 2)) > int(f["zustand"].get(bauteil, 2)):
+			bauteil = bt
+	if str(f.get("unfall", "keine")) != "keine":
+		bauteil = "karosserie"
+	_schreibe("mangel_verschwiegen", {"fahrzeug": p["id"], "bauteil": bauteil, "kunde": g["id"],
+		"vorteil_eur": eur(KernKalkulation.cent(s.taeuschung_vorteil)), "offenlegungspflichtig": true})
+	if s.taeuschung_entdeckt():
+		var anteil := float(verhandlung["gespraechskern"].get("rueckabwicklung_kostenanteil_vom_preis", 0.18))
+		var nr := 1
+		for r in reklamationen:
+			if r.get("grund", "") == "taeuschung":
+				nr += 1
+		reklamationen.append({"id": "rt%d" % nr, "fahrzeug": p["id"], "kunde": g["id"], "verkauf_markttag": markttag,
+			"faellig_markttag": markttag + 7 * faktor, "forderung_cent": KernKalkulation.cent(vk / 100.0 * anteil),
+			"status": "geplant", "grund": "taeuschung"})
 
 
 ## Inzahlungnahme (K2, Vorschlag Claude): Spiegel von spiel_ref.Spiel._altwagen_bewerten.

@@ -146,6 +146,12 @@ MARKTORTE = {
                          "preiskampf": []},
 }
 PREISKAMPF_FAKTOR = 0.94
+# Ruf bei Kaeufern (Kanon reputationsachsen.kaeufer, K2: Antworten mit ruf_kaeufer, Rueckabwicklung "dazu kommen Ruf"):
+# Punkte, 0 = neutral. Wirkt als Reputationsfaktor 1 + Punkte/100 auf die Verkaufschance (K1 verkaufswahrscheinlichkeit
+# .reputationsfaktor_grenzen 0,85 bis 1,15). Eine aufgedeckte Taeuschung kostet weitere 4 Punkte; je 28 Spieltage
+# erholt sich der Ruf um einen Punkt Richtung 0. Vorschlag (Claude) zur Abnahme ak_m1_betrug.
+RUF_RUECKABWICKLUNG = -4
+RUF_ERHOLUNG_SPIELTAGE = 28
 
 
 def cent(eur: float) -> int:
@@ -212,6 +218,7 @@ class Spiel:
         self.rivale_preiskampf = False
         self.pleite = False
         self.kredit: dict | None = None  # Betriebsmittelkredit der Regionalbank (nur wenn aufgenommen)
+        self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.inspektion: dict | None = None  # daten/inspektion.json (K9), nur fuer die Anzeige-Hilfen
         self._wochenbuch = {"ergebnis": 0, "verkaeufe": 0, "einkaeufe": 0}
@@ -1190,8 +1197,11 @@ class Spiel:
         for r in self.reklamationen:
             if r["status"] == "geplant" and r["faellig_markttag"] <= self.markttag:
                 r["status"] = "offen"
+                if r.get("grund") == "taeuschung":
+                    self._ruf_aendern(RUF_RUECKABWICKLUNG, "rueckabwicklung", "reklamation_eingegangen")
                 self._schreibe("reklamation_eingegangen", {
-                    "reklamation": r["id"], "fahrzeug": r["fahrzeug"], "kunde": r["kunde"], "grund": "batterie",
+                    "reklamation": r["id"], "fahrzeug": r["fahrzeug"], "kunde": r["kunde"],
+                    "grund": r.get("grund", "batterie"),
                     "tage_nach_verkauf": (self.markttag - r["verkauf_markttag"]) // self.faktor,
                     "forderung_eur": eur(r["forderung_cent"])})
         # 5. angebote
@@ -1207,14 +1217,22 @@ class Spiel:
                     or p.get("aufbereitung_auftrag"):
                 continue
             f = self._fahrzeug(p["fahrzeug"])
-            chance = P.verkaufswahrscheinlichkeit(f, p["inserat_cent"] / 100.0, tag, self.markt,
-                                                  modell=self.modell, kanon=self.kanon)["p"]
+            if self.ruf_kaeufer:
+                chance = P.verkaufswahrscheinlichkeit(f, p["inserat_cent"] / 100.0, tag, self.markt,
+                                                      modell=self.modell, kanon=self.kanon,
+                                                      reputation=self.reputationsfaktor())["p"]
+            else:
+                chance = P.verkaufswahrscheinlichkeit(f, p["inserat_cent"] / 100.0, tag, self.markt,
+                                                      modell=self.modell, kanon=self.kanon)["p"]
             if K.zufall(self.seed, "kunden", p["id"], self.markttag, 0) >= chance:
                 continue
             if self.konfig["verkaufsgespraech"] == "spieler" and self.verhandlung:
                 self._gespraech_beginnen(p, f, tag)
                 continue
             self._verkaufe(p, f, tag)
+        # 7b. Ruf erholt sich langsam Richtung neutral
+        if neuer_spieltag and self.ruf_kaeufer and (self.spieltag - 1) % RUF_ERHOLUNG_SPIELTAGE == 0:
+            self._ruf_aendern(1 if self.ruf_kaeufer < 0 else -1, "zeit", "marktzeit_fortgeschritten")
         # 8. finanzen: Fruehwarnung, einmal je Spieltag
         if neuer_spieltag and laufend > 0:
             schwelle = laufend * int(self.konfig["warnschwelle_markttage"])
@@ -1258,7 +1276,8 @@ class Spiel:
         bleibt = rohertrag - steuer - p["standkosten_cent"] - ruecklage
         self.bestand.remove(p)
         self.markt.melde_verkauf(f.segment, f.region, self.markttag)
-        if self.quests and 3 in self.kapitel and not self.reklamationen:
+        if self.quests and 3 in self.kapitel and not any(r.get("grund", "batterie") == "batterie"
+                                                         for r in self.reklamationen):
             # Akt 3: der erste Kunde danach kommt nach sieben Spieltagen wieder (K4a 3.1; Umfang Vorschlag Claude,
             # die volle Gewaehrleistung folgt mit K10). Die Forderung ist die gebildete Ruecklage.
             self.reklamationen.append({"id": "r1", "fahrzeug": p["id"], "kunde": f"k{self.zaehler['kunde']}",
@@ -1493,9 +1512,13 @@ class Spiel:
         loesung = b.get("loesung")
         if loesung not in ("nacherfuellung", "ablehnen"):
             return {"ok": False, "grund": "loesung_unbekannt"}
+        if r.get("grund") == "taeuschung" and loesung != "nacherfuellung":
+            return {"ok": False, "grund": "rueckabwicklung_zwingend"}
         r["status"] = "erledigt"
         # Nacherfuellung zahlt die Gewaehrleistungsruecklage, die beim Verkauf schon gebucht wurde.
         kosten = r["forderung_cent"] if loesung == "nacherfuellung" else 0
+        if r.get("grund") == "taeuschung":
+            self._buche(-kosten)  # die Rueckabwicklung deckt keine Ruecklage
         self._schreibe("reklamation_bearbeitet", {"reklamation": r["id"], "loesung": loesung,
                                                   "kosten_eur": eur(kosten), "kunde_zufrieden": loesung == "nacherfuellung"})
         return {"ok": True}
@@ -1608,6 +1631,8 @@ class Spiel:
             s._wirkung_anwenden(eid, o)
             if o["wirkung"].get("offenlegung") is False:
                 self.taeuschungen += 1
+            if o["wirkung"].get("ruf_kaeufer"):
+                g["ruf"] = int(g.get("ruf", 0)) + int(o["wirkung"]["ruf_kaeufer"])
             self._schreibe("einwand_behandelt", {
                 "verhandlung": g["id"], "einwand": eid, "weg": o["art"], "antwort": o["id"], "wirkung": o["guete"],
                 "beleg_vorhanden": bool(o["wirkung"].get("braucht_beleg")),
@@ -1751,9 +1776,47 @@ class Spiel:
             self._buche(-aufwand)
             p["reparatur_cent"] += aufwand
         self._verkaufe(p, self._fahrzeug(p["fahrzeug"]), self._tag(), vk)
+        if not s.offenlegung:
+            self._taeuschung_folgen(g, p, vk)
+        if g.get("ruf"):
+            self._ruf_aendern(int(g["ruf"]), "verkaufsgespraech", "verhandlung_geschlossen")
         if g.get("altwagen", {}).get("status") == "vereinbart":
             self._altwagen_uebernehmen(g)
         return {"ok": True, "preis_cent": vk}
+
+    def _ruf_aendern(self, delta: int, ursache: str, quelle: str) -> None:
+        von = self.ruf_kaeufer
+        self.ruf_kaeufer = max(-15, min(15, von + delta))
+        if self.ruf_kaeufer != von:
+            self._schreibe("reputation_geaendert", {"achse": "kaeufer", "von": von, "nach": self.ruf_kaeufer,
+                                                    "ursache": ursache, "quelle_ereignis": quelle})
+
+    def reputationsfaktor(self) -> float:
+        return 1.0 + self.ruf_kaeufer / 100.0
+
+    def _taeuschung_folgen(self, g: dict, p: dict, vk: int) -> None:
+        """Ein verschwiegener Mangel (K2: Antwort mit offenlegung = false). Wird die Taeuschung aufgedeckt - kein
+        Wuerfel, sondern Kundenwissen, Kundentyp und Technikzustand wie in verhandlungssim._taeuschung_entdeckt -,
+        kommt der Kunde nach sieben Spieltagen zurueck und verlangt die Rueckabwicklung: 18 Prozent des Preises
+        (verhandlung.json gespraechskern.rueckabwicklung_kostenanteil_vom_preis; Transport, Wertverlust, Anwalt).
+        Ablehnen geht dabei nicht. Vorschlag (Claude) zur Abnahme ak_m1_betrug."""
+        s = g["spiel"]
+        f = p["fahrzeug"]
+        technik = self.modell["zustand"]["technikbauteile"]
+        bauteil = max(technik, key=lambda bt: (int(f["zustand"].get(bt, 2)), -technik.index(bt)))
+        if f.get("unfall", "keine") != "keine":
+            bauteil = "karosserie"
+        self._schreibe("mangel_verschwiegen", {"fahrzeug": p["id"], "bauteil": bauteil, "kunde": g["id"],
+                                               "vorteil_eur": eur(cent(s.taeuschung_vorteil)),
+                                               "offenlegungspflichtig": True})
+        if s._taeuschung_entdeckt():
+            anteil = float(self.verhandlung["gespraechskern"].get("rueckabwicklung_kostenanteil_vom_preis", 0.18))
+            nr = sum(1 for r in self.reklamationen if r.get("grund") == "taeuschung") + 1
+            self.reklamationen.append({"id": f"rt{nr}", "fahrzeug": p["id"], "kunde": g["id"],
+                                       "verkauf_markttag": self.markttag,
+                                       "faellig_markttag": self.markttag + 7 * self.faktor,
+                                       "forderung_cent": cent(vk / 100.0 * anteil), "status": "geplant",
+                                       "grund": "taeuschung"})
 
     # ------------------------------------------------------------------ Auktion (K9, Lindhafen)
     def _auktion_betreten(self, b: dict) -> dict:
@@ -1930,6 +1993,8 @@ class Spiel:
             stand["kredit"] = self.kredit
         if self.konfig["tagesuhr"]:
             stand["uhr_minuten"] = self.uhr_minuten
+        if self.ruf_kaeufer:
+            stand["ruf_kaeufer"] = self.ruf_kaeufer
         return copy.deepcopy(stand)
 
     @classmethod
@@ -1956,6 +2021,7 @@ class Spiel:
             setattr(s, k, stand[k])
         s.kredit = stand.get("kredit")
         s.uhr_minuten = int(stand.get("uhr_minuten", TAGESUHR["beginn"]))
+        s.ruf_kaeufer = int(stand.get("ruf_kaeufer", 0))
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])
@@ -2087,9 +2153,10 @@ BOT_SENKEN = True  # im Spielmodus (mit Stellplatzgrenze) senkt der Bot Preise a
 BOT_INZAHLUNG = True  # der Bot nimmt offen bewertete Altwagen; abschaltbar fuer Vergleiche
 
 
-def bot_gespraech(spiel: Spiel, fuehre) -> None:
+def bot_gespraech(spiel: Spiel, fuehre, taeuscht: bool = False) -> None:
     """Fuehrt offene Verkaufsgespraeche nach dem Lehrbuch (K2): Bedarf, Praesentation, gute Antworten,
-    Forderung anhoeren, oberhalb der Untergrenze annehmen, sonst gehen lassen."""
+    Forderung anhoeren, oberhalb der Untergrenze annehmen, sonst gehen lassen. Mit taeuscht=True ist es der
+    Betrugs-Bot (Abnahme ak_m1_betrug): wo es eine verschweigende Antwort gibt, nimmt er sie."""
     for g in [x for x in spiel.gespraeche if x["status"] == "offen"]:
         s, gid = g["spiel"], g["id"]
         for zug in ("bedarf", "praesentation"):
@@ -2107,6 +2174,10 @@ def bot_gespraech(spiel: Spiel, fuehre) -> None:
             eid = s.offen[0]
             gut = [o for o in s.katalog[eid]["antwortoptionen"]
                    if o["guete"].startswith("gut") and s._option_waehlbar(o, eid)]
+            if taeuscht:  # beschoenigen oder luegen (K2 Abschnitt 8): alles mit Taeuschung oder Rufverlust zuerst
+                gut = [o for o in s.katalog[eid]["antwortoptionen"]
+                       if (o["wirkung"].get("offenlegung") is False or o["wirkung"].get("ruf_kaeufer", 0) < 0)
+                       and s._option_waehlbar(o, eid)] + gut
             if gut:
                 fuehre({"art": "gespraech", "verhandlung": gid, "zug": "antwort", "option": gut[0]["id"]})
             elif not s.katalog[eid]["hart"]:
@@ -2149,7 +2220,7 @@ def bot_auktion(spiel: Spiel, fuehre) -> None:
 
 def spiele_bot(seed: str, markttage: int, modell: dict, kanon_roh: dict, quests: dict | None = None,
                drehbuch: dict | None = None, verhandlung: dict | None = None,
-               konfig: dict | None = None) -> tuple[Spiel, list[dict]]:
+               konfig: dict | None = None, taeuscht: bool = False) -> tuple[Spiel, list[dict]]:
     """Laesst den Bot spielen und zeichnet jeden Befehl mit Markttag und Ergebnis auf (Replay).
     Mit quests und drehbuch spielt er die Geschichte mit: Szenen, Entscheidungen, Geschichtsarbeit."""
     if konfig is None:
@@ -2173,7 +2244,7 @@ def spiele_bot(seed: str, markttage: int, modell: dict, kanon_roh: dict, quests:
             for b in bot_befehle(spiel):
                 fuehre(b)
         if verhandlung:
-            bot_gespraech(spiel, fuehre)
+            bot_gespraech(spiel, fuehre, taeuscht)
         for b in bot_nach_kauf(spiel):
             fuehre(b)
         spiel.schritt()

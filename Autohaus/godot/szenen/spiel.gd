@@ -538,6 +538,8 @@ func _aktualisiere() -> void:
 		"titel": akt.get("titel_" + T.sprache, akt.get("titel_de", ""))})
 	if spiel.kreditschuld_cent() > 0:
 		kopf.text += "   ·   " + T.t("hof.kreditschuld.zeile", {"betrag": _eur(spiel.kreditschuld_cent())})
+	if spiel.ruf_kaeufer != 0:
+		kopf.text += "   ·   " + T.t("hof.ruf.zeile", {"punkte": "%+d" % spiel.ruf_kaeufer})  # text-ok: Vorzeichenformat
 	if spiel.konfig.get("tagesuhr", false):
 		kopf.text += "   ·   " + (T.t("kopf.feierabend.zeile") if spiel.feierabend() else T.t("kopf.uhr.zeile", {"uhr": uhrzeit(spiel.uhr_minuten)}))
 	regel.text = T.t("quest.neue_regel.zeile", {"regel": str(akt.get("neue_regel_" + T.sprache, akt.get("neue_regel_de", "")))}) if not akt.is_empty() else ""
