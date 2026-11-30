@@ -281,6 +281,17 @@ func test_marke() -> void:
 	soll.erase("marke")
 	_vergleiche(_pruefwerte(s), soll, "marke")
 
+
+func test_saison() -> void:
+	# Saison und Marktwellen (AP37): Winterlager, Lagerkosten, Meldungen zu Marktursachen wie in Python.
+	var r := _replay("saison")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.marktkalender(), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["kalender"]), "", true),
+		"Marktkalender")
+	soll.erase("kalender")
+	_vergleiche(_pruefwerte(s), soll, "saison")
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

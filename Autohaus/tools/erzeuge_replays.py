@@ -929,7 +929,7 @@ def marke(modell, kanon, quests, drehbuch, vd) -> dict:
     meistverkauften Marke Vertragspartner; jeden Marktmonat zwei Neuwagen aus dem Kontingent, verkaufen wie Gebrauchte;
     Quartalsabrechnung mit Bonus oder Abmahnung."""
     seed = "replay-marke"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=30_000_000, rangaufstieg=False)
+    konfig = dict(S.SPIELMODUS_V15, startkasse_cent=30_000_000, rangaufstieg=False)
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -964,6 +964,44 @@ def marke(modell, kanon, quests, drehbuch, vd) -> dict:
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), marke=s.marke_ansicht())}
 
 
+def saison(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Saison und Marktwellen (AP37): ein Auto im Oktober einlagern, zu frueh auslagern und aus dem Lager inserieren
+    (beides abgelehnt), nach der Mindestdauer auslagern; Meldungen zu Marktursachen ueber 60 Spieltage."""
+    seed = "replay-saison"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    lager = None
+    for tag in range(60):
+        if lager is None and tag >= 3:
+            p = next((p for p in s.bestand if "geerbt" not in p and not s._blockiert(p)), None)
+            if p is not None and tu({"art": "einlagern", "fahrzeug": p["id"]})["ok"]:
+                lager = p["id"]
+                tu({"art": "auslagern", "fahrzeug": lager})                                       # zu frueh
+                tu({"art": "inserieren", "fahrzeug": lager, "preis_cent": 1_000_000})            # nicht aus dem Lager
+        if lager and tag == 40 and not s.ist_ruhetag():
+            tu({"art": "auslagern", "fahrzeug": lager})
+        for _ in range(2):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    fehlt = [e for e in ("fahrzeug_eingelagert", "fahrzeug_ausgelagert", "lagerkosten_verbucht", "marktlage_geaendert")
+             if e not in ids]
+    assert not fehlt, fehlt
+    return {"name": "saison", "beschreibung": "Winterlager und Meldungen zu Marktwellen (AP37, 2026-11-30).",
+            "seed": seed, "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), kalender=s.marktkalender())}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -990,7 +1028,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

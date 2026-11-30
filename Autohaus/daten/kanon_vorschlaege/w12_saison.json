@@ -1,0 +1,31 @@
+{
+  "kapitel": "W1",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-30",
+  "_kennung": "w12_saison",
+  "_status": "Vorschlag (Claude). Ergaenzt den Kanon, aendert nichts darin.",
+  "_hinweis": "AP37 Saison und Marktwellen (Inhaberwunsch V26). Winterlager nach K1 winterlager; Meldungen zu den benannten Ursachen des K1-Marktindex. Ein- und Auslagern nutzen die K1-Ereignisse fahrzeug_eingelagert und fahrzeug_ausgelagert.",
+  "ereignisse": [
+    {
+      "id": "lagerkosten_verbucht",
+      "bereich": "finanzen",
+      "beschreibung": "Je Spieltag Lagerplatz und Zins fuer die eingelagerten Autos.",
+      "parameter": {
+        "fahrzeuge": "ganzzahl",
+        "betrag_eur": "betrag_eur"
+      }
+    },
+    {
+      "id": "marktlage_geaendert",
+      "bereich": "geschaeft",
+      "beschreibung": "Eine benannte Marktursache beginnt oder endet (Spritpreis, Zinsen, Foerderung und andere).",
+      "parameter": {
+        "ursache": "aufzaehlung",
+        "beginn": "wahrheitswert",
+        "betrifft": "liste",
+        "bis_tag": "ganzzahl"
+      }
+    }
+  ]
+}

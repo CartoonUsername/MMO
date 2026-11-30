@@ -1916,3 +1916,53 @@ class Markenvertrag(unittest.TestCase):
         self.assertEqual(geladen.marke, s.marke)
         self.assertNotIn("marke", S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V14), QUESTS,
                                           VERHANDLUNG).schnappschuss())
+
+
+class Saisonplanung(unittest.TestCase):
+    """AP37: Winterlager nach K1, Meldungen zu Marktursachen, Marktkalender."""
+
+    def spiel(self):
+        s = S.Spiel("saison", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        return s
+
+    def test_winterlager_kosten_in_spielzeit(self):
+        s = self.spiel()
+        p = s.bestand[0]
+        p["inserat_cent"] = None
+        r = s.befehl({"art": "einlagern", "fahrzeug": p["id"]})
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(r["kosten_cent"], MODELL["winterlager"]["ein_und_auslagern_eur"] * 100)
+        self.assertEqual(s.am_hof(), len(s.bestand) - 1, "eingelagert steht nicht auf dem Hof")
+        stand = p["standkosten_cent"]
+        for _ in range(7):
+            s.schritt()
+        satz = 300 + S.K.teile_gerundet(p["ek_cent"] * 75, 1000 * 336)
+        self.assertEqual(p["standkosten_cent"] - stand, satz, "ein Spieltag Lager, keine Standkosten")
+        self.assertEqual(s.befehl({"art": "auslagern", "fahrzeug": p["id"]})["grund"], "mindestdauer")
+        self.assertEqual(s.befehl({"art": "inserieren", "fahrzeug": p["id"], "preis_cent": 100})["grund"], "eingelagert")
+
+    def test_lagerplaetze_nach_rang(self):
+        s = self.spiel()
+        for p in s.bestand[:2]:
+            p["inserat_cent"] = None
+            self.assertTrue(s.befehl({"art": "einlagern", "fahrzeug": p["id"]})["ok"])
+        s.bestand[2]["inserat_cent"] = None
+        self.assertEqual(s.befehl({"art": "einlagern", "fahrzeug": s.bestand[2]["id"]})["grund"], "lager_voll")
+
+    def test_marktkalender(self):
+        s = self.spiel()
+        k = s.marktkalender()
+        self.assertEqual(k["monate"][0], 10, "Spielbeginn im Oktober")
+        cabrio = k["segmente"]["cabrio_roadster"]["saison_promille"]
+        self.assertEqual(max(cabrio), cabrio[k["monate"].index(5)], "Cabrio-Hoch im Mai (K1 saison)")
+
+    def test_meldung_bei_neuer_ursache(self):
+        s = self.spiel()
+        for _ in range(7 * 30):
+            s.schritt()
+        self.assertIn("marktlage_geaendert", [e["id"] for e in s.protokoll.ereignisse])
+
+    def test_alter_modus(self):
+        alt = S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V15), QUESTS, VERHANDLUNG)
+        self.assertEqual(alt.befehl({"art": "einlagern", "fahrzeug": alt.bestand[0]["id"]})["grund"], "nicht_vorgesehen")

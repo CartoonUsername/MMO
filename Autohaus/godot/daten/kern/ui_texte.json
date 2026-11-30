@@ -46,7 +46,8 @@
     "einkauf",
     "kundenwerkstatt",
     "rang",
-    "marke"
+    "marke",
+    "kalender"
   ],
   "bildschirme": [
     "alle",
@@ -79,7 +80,8 @@
     "einkauf",
     "kundenwerkstatt",
     "rang",
-    "marke"
+    "marke",
+    "kalender"
   ],
   "pflichtbildschirme": [
     "hauptmenue",
@@ -5903,6 +5905,67 @@
       "de": "Markenvertrag {ist} von {soll}",
       "en": "Brand contract {ist} of {soll}",
       "bildschirm": "rang"
+    },
+    "hof.kalender.knopf": {
+      "de": "Marktkalender",
+      "en": "Market calendar",
+      "bildschirm": "hof"
+    },
+    "kalender.uebersicht.titel": {
+      "de": "Marktkalender",
+      "en": "Market calendar",
+      "bildschirm": "kalender"
+    },
+    "kalender.hinweis.zeile": {
+      "de": "Saison je Segment für die nächsten zwölf Monate und der Marktindex heute: über 100 heißt teurer und gefragter. Wer im Winter Cabrios kauft, verkauft sie im Mai.",
+      "en": "Season per segment for the next twelve months and the market index today: above 100 means pricier and in demand. Buy convertibles in winter, sell them in May.",
+      "bildschirm": "kalender"
+    },
+    "kalender.segment.beschriftung": {
+      "de": "Segment",
+      "en": "Segment",
+      "bildschirm": "kalender",
+      "gleich_ok": true
+    },
+    "kalender.heute.beschriftung": {
+      "de": "Heute",
+      "en": "Today",
+      "bildschirm": "kalender"
+    },
+    "kalender.ursachen.titel": {
+      "de": "Was den Markt gerade bewegt",
+      "en": "What moves the market now",
+      "bildschirm": "kalender"
+    },
+    "kalender.keine_ursachen.zeile": {
+      "de": "Gerade keine besondere Lage.",
+      "en": "Nothing special right now.",
+      "bildschirm": "kalender"
+    },
+    "kalender.ursache.zeile": {
+      "de": "{ursache}, voraussichtlich bis Tag {tag}",
+      "en": "{ursache}, expected until day {tag}",
+      "bildschirm": "kalender"
+    },
+    "kalender.lager.titel": {
+      "de": "Winterlager: {belegt} von {plaetze} Plätzen",
+      "en": "Winter storage: {belegt} of {plaetze} spaces",
+      "bildschirm": "kalender"
+    },
+    "kalender.lager_hinweis.zeile": {
+      "de": "Abgemeldet und nicht inseriert: keine Standkosten, dafür Lagerplatz und Zins je Tag. Ein- und Auslagern {kosten}, frühestens nach {tage} Tagen zurück.",
+      "en": "Deregistered and unlisted: no standing costs, instead space and interest per day. In and out {kosten}, back after {tage} days at the earliest.",
+      "bildschirm": "kalender"
+    },
+    "kalender.einlagern.knopf": {
+      "de": "Einlagern",
+      "en": "Store",
+      "bildschirm": "kalender"
+    },
+    "kalender.auslagern.knopf": {
+      "de": "Auslagern (ab Tag {tag})",
+      "en": "Take out (from day {tag})",
+      "bildschirm": "kalender"
     }
   }
 }

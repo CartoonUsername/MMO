@@ -6404,6 +6404,28 @@
    "_herkunft": "w11_markenvertrag.json"
   },
   {
+   "id": "lagerkosten_verbucht",
+   "bereich": "finanzen",
+   "beschreibung": "Je Spieltag Lagerplatz und Zins fuer die eingelagerten Autos.",
+   "parameter": {
+    "fahrzeuge": "ganzzahl",
+    "betrag_eur": "betrag_eur"
+   },
+   "_herkunft": "w12_saison.json"
+  },
+  {
+   "id": "marktlage_geaendert",
+   "bereich": "geschaeft",
+   "beschreibung": "Eine benannte Marktursache beginnt oder endet (Spritpreis, Zinsen, Foerderung und andere).",
+   "parameter": {
+    "ursache": "aufzaehlung",
+    "beginn": "wahrheitswert",
+    "betrifft": "liste",
+    "bis_tag": "ganzzahl"
+   },
+   "_herkunft": "w12_saison.json"
+  },
+  {
    "id": "jahresereignis_begonnen",
    "bereich": "zeit",
    "beschreibung": "Ein Eintrag des Jahreskalenders aus daten/welt.json hat begonnen: Fest, Messe, Saisonwechsel, Stichtag oder Jahreswechsel. Das Ereignis sagt nur, dass der Zeitabschnitt laeuft; welche Wirkung er hat, entscheiden K1 (Preise) und K4 (Quests).",
@@ -11674,6 +11696,7 @@
   "u1_bedienkonzept.json",
   "w10_kundenwerkstatt.json",
   "w11_markenvertrag.json",
+  "w12_saison.json",
   "w1_weltbibel.json",
   "w2_fahrzeugkatalog.json",
   "w3_orte_zulassung_schrott.json",

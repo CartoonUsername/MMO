@@ -94,7 +94,8 @@ TAGESUHR = {"beginn": 7 * 60, "feierabend": 19 * 60,
                         "zweigbetrieb": 20, "ueberstellen": 60,
                         "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15,
                         "bankpartner": 45, "einkaufsauftrag": 10, "paket_kaufen": 30,
-                        "kundenauftrag": 10, "markenvertrag": 60, "neuwagen_kaufen": 20}}
+                        "kundenauftrag": 10, "markenvertrag": 60, "neuwagen_kaufen": 20,
+                        "einlagern": 30, "auslagern": 30}}
 # Handlungen an einem Angebot: beim ersten Mal kommt die Wegzeit dazu (hinfahren, Termin, zurueck).
 MIT_WEG = ("pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine")
 
@@ -342,13 +343,13 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               "tagesuhr": True, "ruhetag": True, "diagnose": True, "ausbau": True, "immobilien": True,
               "zweigbetriebe": True, "mitarbeiter": True, "verkaufsprodukte": True,
               "inserate": True, "einkauf": True, "kundenwerkstatt": True,
-              "rangaufstieg": True, "markenvertrag": True}
+              "rangaufstieg": True, "markenvertrag": True, "saisonplanung": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
 SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "ausbau", "immobilien", "zweigbetriebe",
                   "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf",
-                  "kundenwerkstatt", "rangaufstieg", "markenvertrag")
+                  "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -370,6 +371,7 @@ SPIELMODUS_V11 = _modus_vor("einkauf")              # Replay der Inserate
 SPIELMODUS_V12 = _modus_vor("kundenwerkstatt")      # Replay von Einkaeufer und Paketkauf
 SPIELMODUS_V13 = _modus_vor("rangaufstieg")         # Replay der Kundenwerkstatt
 SPIELMODUS_V14 = _modus_vor("markenvertrag")        # Replay des Haendlerrangs
+SPIELMODUS_V15 = _modus_vor("saisonplanung")        # Replay des Markenvertrags
 
 
 class Spiel:
@@ -510,7 +512,7 @@ class Spiel:
 
     def am_hof(self) -> int:
         """Autos auf dem Hof (und seinen Abstellflaechen); Autos in einem Zweigbetrieb zaehlen dort (AP29)."""
-        return sum(1 for p in self.bestand if not p.get("standort"))
+        return sum(1 for p in self.bestand if not p.get("standort") and not p.get("lager"))
 
     def hof_voll(self) -> bool:
         grenze = self.stellplatz_grenze()
@@ -626,6 +628,10 @@ class Spiel:
             ergebnis = self._markenvertrag(b)
         elif art == "neuwagen_kaufen":
             ergebnis = self._neuwagen_kaufen(b)
+        elif art == "einlagern":
+            ergebnis = self._einlagern(b)
+        elif art == "auslagern":
+            ergebnis = self._auslagern(b)
         elif art == "angebot_besuchen":
             ergebnis = self._angebot_besuchen(b)
         elif art == "spielfigur":
@@ -1569,6 +1575,98 @@ class Spiel:
                          + [sid for sid, d in STANDORTE.items() if d["ab_stufe"] == stufe])
         self._schreibe("haendlerrang_erreicht", {"rang": neu, "nachweise": [n["id"] for n in a["nachweise"]],
                                                  "oeffnet": oeffnet, "tag": self.spieltag})
+
+
+    # ------------------------------------------------------------------ Saison und Marktwellen (AP37)
+    def lagerplaetze(self) -> int:
+        return int(self.modell["winterlager"]["plaetze_je_rang"][self.konfig["haendlerrang"]])
+
+    def _einlagern(self, b: dict) -> dict:
+        """Winterlager (K1 winterlager): abgemeldet, nicht inseriert, ausserhalb des Hofs; Kosten in Spielzeit."""
+        if not self.konfig.get("saisonplanung", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        p = self._suche(self.bestand, b.get("fahrzeug"))
+        if p is None:
+            return {"ok": False, "grund": "fahrzeug_unbekannt"}
+        if p.get("lager"):
+            return {"ok": False, "grund": "schon_eingelagert"}
+        if p.get("standort"):
+            return {"ok": False, "grund": "nicht_am_hof"}
+        sperre = self._blockiert(p)
+        if sperre:
+            return {"ok": False, "grund": sperre}
+        if sum(1 for q in self.bestand if q.get("lager")) >= self.lagerplaetze():
+            return {"ok": False, "grund": "lager_voll"}
+        kosten = cent(self.modell["winterlager"]["ein_und_auslagern_eur"])
+        if kosten > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        self._buche(-kosten)
+        p["reparatur_cent"] += kosten
+        p["inserat_cent"] = None
+        p["lager"] = {"seit_spieltag": self.spieltag, "kosten_cent": 0}
+        self._schreibe("fahrzeug_eingelagert", {"fahrzeug": p["id"], "einkaufspreis_eur": eur(p["ek_cent"]),
+                                                "geplante_spieltage": int(self.modell["winterlager"]["mindestdauer_spieltage"])})
+        return {"ok": True, "kosten_cent": kosten}
+
+    def _auslagern(self, b: dict) -> dict:
+        if not self.konfig.get("saisonplanung", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        p = self._suche(self.bestand, b.get("fahrzeug"))
+        if p is None or not p.get("lager"):
+            return {"ok": False, "grund": "nicht_eingelagert"}
+        if self.spieltag - p["lager"]["seit_spieltag"] < int(self.modell["winterlager"]["mindestdauer_spieltage"]):
+            return {"ok": False, "grund": "mindestdauer"}
+        if self.hof_voll():
+            return {"ok": False, "grund": "hof_voll"}
+        lager = p.pop("lager")
+        self._schreibe("fahrzeug_ausgelagert", {"fahrzeug": p["id"], "spieltage_im_lager": self.spieltag - lager["seit_spieltag"],
+                                                "lagerkosten_eur": eur(lager["kosten_cent"])})
+        return {"ok": True}
+
+    def _lager_tag(self) -> None:
+        """Je Spieltag: Lagerplatz und Zins auf den Einkaufspreis (K1 winterlager, Spielzeit)."""
+        cfg = self.modell["winterlager"]
+        summe, anzahl = 0, 0
+        for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
+            if not p.get("lager"):
+                continue
+            satz = cent(cfg["lagerplatz_eur_je_spieltag"]) + K.teile_gerundet(
+                p["ek_cent"] * int(round(cfg["zins_jahr_auf_einkaufspreis"] * 1000)),
+                1000 * int(self.modell["zeit"]["spieltage_je_jahr"]))
+            self._buche(-satz)
+            p["standkosten_cent"] += satz
+            p["lager"]["kosten_cent"] += satz
+            summe += satz
+            anzahl += 1
+        if anzahl:
+            self._schreibe("lagerkosten_verbucht", {"fahrzeuge": anzahl, "betrag_eur": eur(summe)})
+
+    def _marktwellen_tag(self) -> None:
+        """Neue und auslaufende Marktursachen als Meldung (die Preiswirkung rechnet der Markt ohnehin, K1 marktindex)."""
+        heute = {(u["id"], u["start"]) for u in self.markt.aktive_ursachen(self.markttag)}
+        gestern = {(u["id"], u["start"]) for u in self.markt.aktive_ursachen(self.markttag - self.faktor)}
+        for uid, start in sorted(heute - gestern):
+            u = next(x for x in self.markt.aktive_ursachen(self.markttag) if x["id"] == uid and x["start"] == start)
+            self._schreibe("marktlage_geaendert", {"ursache": uid, "beginn": True, "betrifft": sorted(u["wirkung"]),
+                                                   "bis_tag": u["ende"] // self.faktor + 1})
+        for uid, start in sorted(gestern - heute):
+            self._schreibe("marktlage_geaendert", {"ursache": uid, "beginn": False, "betrifft": [], "bis_tag": 0})
+
+    def marktkalender(self) -> dict:
+        """Saisonfaktor je Segment fuer die naechsten zwoelf Monate und der heutige Marktindex mit Ursachen, in Promille
+        (gerundet, weil cos je Plattform in der letzten Stelle abweicht). Nur lesen."""
+        tag = self._tag()
+        monate = [(tag.monat - 1 + i) % 12 + 1 for i in range(12)]
+        segmente = {}
+        for seg in sorted(self.kanon["segmente"]):
+            segmente[seg] = {"saison_promille": [math.floor(P.saisonfaktor(seg, m, self.modell) * 1000 + 0.5) for m in monate],
+                             "index_promille": math.floor(self.markt.index(seg, self.markttag)["wert"] * 1000 + 0.5)}
+        ursachen = [{"id": u["id"], "betrifft": sorted(u["wirkung"]), "bis_tag": u["ende"] // self.faktor + 1}
+                    for u in self.markt.aktive_ursachen(self.markttag)]
+        lager = [{"id": p["id"], "seit_tag": p["lager"]["seit_spieltag"]} for p in sorted(self.bestand, key=lambda x: _nummer(x["id"]))
+                 if p.get("lager")]
+        return {"monate": monate, "segmente": segmente, "ursachen": ursachen, "lager": lager,
+                "lagerplaetze": self.lagerplaetze()}
 
 
     # ------------------------------------------------------------------ Markenvertrag (AP36)
@@ -3155,6 +3253,8 @@ class Spiel:
         preis = int(b.get("preis_cent", 0))
         if preis <= 0:
             return {"ok": False, "grund": "preis_ungueltig"}
+        if p.get("lager"):
+            return {"ok": False, "grund": "eingelagert"}  # K1 winterlager: kein Verkauf aus dem Lager
         p["inserat_cent"] = preis
         niveau = P.marktwert(self._fahrzeug(p["fahrzeug"]), self._tag(), self.markt, modell=self.modell,
                              kanon=self.kanon)["inseratsniveau_eur"]
@@ -3201,11 +3301,17 @@ class Spiel:
         # 2g. Markenvertrag: Gebuehr, Kontingent, Quartalsziel (AP36)
         if self.konfig.get("markenvertrag", False):
             self._marke_tag()
+        # 2h. Winterlager in Spielzeit und Meldungen zu Marktwellen, je Spieltag (AP37)
+        if neuer_spieltag and self.konfig.get("saisonplanung", False):
+            self._lager_tag()
+            self._marktwellen_tag()
         # 2e. Mitarbeiter: Lohntage, Einarbeitung, Abgang, Lohn und Stimmung je Marktmonat (AP30)
         if self.konfig.get("mitarbeiter", False):
             self._personal_tag()
-        # 3. bestand: Standkosten, nach Fahrzeugnummer
+        # 3. bestand: Standkosten, nach Fahrzeugnummer (eingelagerte zahlen Lagerkosten in Spielzeit, AP37)
         for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
+            if p.get("lager"):
+                continue
             f = self._fahrzeug(p["fahrzeug"])
             wert = P.marktwert(f, tag, self.markt, modell=self.modell, kanon=self.kanon)["marktwert_eur"]
             satz = self._standort_satz(p, cent(P.standkosten(1, f, tag, self.markt, modell=self.modell, kanon=self.kanon,
@@ -4239,6 +4345,8 @@ def bot_nach_kauf(spiel: Spiel) -> list[dict]:
     befehle: list[dict] = []
     offen = {(w["fahrzeug"], w["bauteil"]) for w in spiel.werkstatt}
     for p in spiel.bestand:
+        if p.get("lager"):
+            continue  # eingelagert: wartet auf die Saison (AP37)
         if p["inserat_cent"] is not None and spiel.konfig.get("inserate", False) and p["fahrzeug"]["fotos"] == 0 \
                 and not p.get("standort"):
             befehle.append({"art": "inserat_gestalten", "fahrzeug": p["id"], "kanaele": ["hof", "onlineboerse"],

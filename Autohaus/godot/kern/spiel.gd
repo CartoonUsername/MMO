@@ -24,7 +24,7 @@ const TAGESUHR := {"beginn": 420, "feierabend": 1140,
 		"haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20, "zweigbetrieb": 20,
 		"ueberstellen": 60, "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15, "bankpartner": 45,
 		"einkaufsauftrag": 10, "paket_kaufen": 30, "kundenauftrag": 10,
-		"markenvertrag": 60, "neuwagen_kaufen": 20}}
+		"markenvertrag": 60, "neuwagen_kaufen": 20, "einlagern": 30, "auslagern": 30}}
 const MIT_WEG := ["pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine"]
 
 ## Probefahrt als Pruefstufe (wie spiel_ref): Sichtpruefung deckt nur ihre Baugruppen auf, der Rest kommt mit der
@@ -163,6 +163,12 @@ const RUF_ERHOLUNG_SPIELTAGE := 28
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
+	"markenvertrag": true, "saisonplanung": true}
+## Der Spielmodus vor Winterlager und Marktwellen (bis Abend 2026-11-30).
+const SPIELMODUS_V15 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
 	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
@@ -656,6 +662,10 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _markenvertrag(b)
 		"neuwagen_kaufen":
 			ergebnis = _neuwagen_kaufen(b)
+		"einlagern":
+			ergebnis = _einlagern(b)
+		"auslagern":
+			ergebnis = _auslagern(b)
 		"angebot_besuchen":
 			ergebnis = _angebot_besuchen(b)
 		"spielfigur":
@@ -1736,6 +1746,122 @@ func _rang_pruefen() -> void:
 	oeffnet.sort()
 	_schreibe("haendlerrang_erreicht", {"rang": neu, "nachweise": (a["nachweise"] as Array).map(func(n): return n["id"]),
 		"oeffnet": oeffnet, "tag": spieltag()})
+
+
+# ------------------------------------------------------------------ Saison und Marktwellen (AP37)
+func lagerplaetze() -> int:
+	return int(modell["winterlager"]["plaetze_je_rang"][konfig["haendlerrang"]])
+
+
+func _einlagern(b: Dictionary) -> Dictionary:
+	if not konfig.get("saisonplanung", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var p: Variant = _suche(bestand, b.get("fahrzeug"))
+	if p == null:
+		return {"ok": false, "grund": "fahrzeug_unbekannt"}
+	if p.has("lager"):
+		return {"ok": false, "grund": "schon_eingelagert"}
+	if p.has("standort"):
+		return {"ok": false, "grund": "nicht_am_hof"}
+	var sperre := _blockiert(p)
+	if sperre != "":
+		return {"ok": false, "grund": sperre}
+	var belegt := 0
+	for q in bestand:
+		if q.has("lager"):
+			belegt += 1
+	if belegt >= lagerplaetze():
+		return {"ok": false, "grund": "lager_voll"}
+	var kosten := KernKalkulation.cent(float(modell["winterlager"]["ein_und_auslagern_eur"]))
+	if kosten > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	_buche(-kosten)
+	p["reparatur_cent"] = int(p["reparatur_cent"]) + kosten
+	p["inserat_cent"] = null
+	p["lager"] = {"seit_spieltag": spieltag(), "kosten_cent": 0}
+	_schreibe("fahrzeug_eingelagert", {"fahrzeug": p["id"], "einkaufspreis_eur": eur(int(p["ek_cent"])),
+		"geplante_spieltage": int(modell["winterlager"]["mindestdauer_spieltage"])})
+	return {"ok": true, "kosten_cent": kosten}
+
+
+func _auslagern(b: Dictionary) -> Dictionary:
+	if not konfig.get("saisonplanung", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var p: Variant = _suche(bestand, b.get("fahrzeug"))
+	if p == null or not p.has("lager"):
+		return {"ok": false, "grund": "nicht_eingelagert"}
+	if spieltag() - int(p["lager"]["seit_spieltag"]) < int(modell["winterlager"]["mindestdauer_spieltage"]):
+		return {"ok": false, "grund": "mindestdauer"}
+	if hof_voll():
+		return {"ok": false, "grund": "hof_voll"}
+	var lager: Dictionary = p["lager"]
+	p.erase("lager")
+	_schreibe("fahrzeug_ausgelagert", {"fahrzeug": p["id"], "spieltage_im_lager": spieltag() - int(lager["seit_spieltag"]),
+		"lagerkosten_eur": eur(int(lager["kosten_cent"]))})
+	return {"ok": true}
+
+
+func _lager_tag() -> void:
+	var cfg: Dictionary = modell["winterlager"]
+	var summe := 0
+	var anzahl := 0
+	for p in _nach_nummer(bestand):
+		if not p.has("lager"):
+			continue
+		var satz := KernKalkulation.cent(float(cfg["lagerplatz_eur_je_spieltag"])) + KernRechnen.teile_gerundet(
+			int(p["ek_cent"]) * int(round(float(cfg["zins_jahr_auf_einkaufspreis"]) * 1000)),
+			1000 * int(modell["zeit"]["spieltage_je_jahr"]))
+		_buche(-satz)
+		p["standkosten_cent"] = int(p["standkosten_cent"]) + satz
+		p["lager"]["kosten_cent"] = int(p["lager"]["kosten_cent"]) + satz
+		summe += satz
+		anzahl += 1
+	if anzahl != 0:
+		_schreibe("lagerkosten_verbucht", {"fahrzeuge": anzahl, "betrag_eur": eur(summe)})
+
+
+static func _ursache_vor(a: Dictionary, b: Dictionary) -> bool:
+	return a["id"] < b["id"] or (a["id"] == b["id"] and int(a["start"]) < int(b["start"]))
+
+
+func _marktwellen_tag() -> void:
+	var heute: Array = markt.aktive_ursachen(markttag)
+	var gestern: Array = markt.aktive_ursachen(markttag - faktor)
+	var neu: Array = heute.filter(func(u): return not gestern.any(func(v): return v["id"] == u["id"] and v["start"] == u["start"]))
+	var weg: Array = gestern.filter(func(u): return not heute.any(func(v): return v["id"] == u["id"] and v["start"] == u["start"]))
+	neu.sort_custom(_ursache_vor)
+	weg.sort_custom(_ursache_vor)
+	for u in neu:
+		var betrifft: Array = u["wirkung"].keys()
+		betrifft.sort()
+		_schreibe("marktlage_geaendert", {"ursache": u["id"], "beginn": true, "betrifft": betrifft, "bis_tag": int(u["ende"]) / faktor + 1})
+	for u in weg:
+		_schreibe("marktlage_geaendert", {"ursache": u["id"], "beginn": false, "betrifft": [], "bis_tag": 0})
+
+
+func marktkalender() -> Dictionary:
+	var monat := int(_tag()["monat"])
+	var monate: Array = []
+	for i in 12:
+		monate.append((monat - 1 + i) % 12 + 1)
+	var segmente := {}
+	var ids: Array = kanon["segmente"].keys()
+	ids.sort()
+	for seg in ids:
+		var saison: Array = []
+		for m in monate:
+			saison.append(floori(KernBewertung.saisonfaktor(seg, m, modell) * 1000 + 0.5))
+		segmente[seg] = {"saison_promille": saison, "index_promille": floori(float(markt.index(seg, markttag)["wert"]) * 1000 + 0.5)}
+	var ursachen: Array = []
+	for u in markt.aktive_ursachen(markttag):
+		var betrifft: Array = u["wirkung"].keys()
+		betrifft.sort()
+		ursachen.append({"id": u["id"], "betrifft": betrifft, "bis_tag": int(u["ende"]) / faktor + 1})
+	var lager: Array = []
+	for p in _nach_nummer(bestand):
+		if p.has("lager"):
+			lager.append({"id": p["id"], "seit_tag": int(p["lager"]["seit_spieltag"])})
+	return {"monate": monate, "segmente": segmente, "ursachen": ursachen, "lager": lager, "lagerplaetze": lagerplaetze()}
 
 
 # ------------------------------------------------------------------ Markenvertrag (AP36)
@@ -3038,7 +3164,7 @@ func stellplatz_grenze() -> Variant:
 func am_hof() -> int:
 	var n := 0
 	for p in bestand:
-		if not p.has("standort"):
+		if not p.has("standort") and not p.has("lager"):
 			n += 1
 	return n
 
@@ -3550,6 +3676,8 @@ func _inserieren(b: Dictionary) -> Dictionary:
 	var preis := int(b.get("preis_cent", 0))
 	if preis <= 0:
 		return {"ok": false, "grund": "preis_ungueltig"}
+	if p.has("lager"):
+		return {"ok": false, "grund": "eingelagert"}  # K1 winterlager: kein Verkauf aus dem Lager
 	p["inserat_cent"] = preis
 	var niveau: float = KernBewertung.marktwert(p["fahrzeug"], _tag(), markt, modell, kanon)["inseratsniveau_eur"]
 	_schreibe("fahrzeug_inseriert", {"fahrzeug": p["id"], "preis_eur": eur(preis), "kanal": konfig["kanal"],
@@ -3593,11 +3721,17 @@ func schritt() -> Array:
 	# 2g. Markenvertrag: Gebuehr, Kontingent, Quartalsziel (AP36)
 	if konfig.get("markenvertrag", false):
 		_marke_tag()
+	# 2h. Winterlager in Spielzeit und Meldungen zu Marktwellen, je Spieltag (AP37)
+	if neuer_spieltag and konfig.get("saisonplanung", false):
+		_lager_tag()
+		_marktwellen_tag()
 	# 2e. Mitarbeiter: Lohntage, Einarbeitung, Abgang, Lohn und Stimmung je Marktmonat (AP30)
 	if konfig.get("mitarbeiter", false):
 		_personal_tag()
-	# 3. bestand: Standkosten
+	# 3. bestand: Standkosten (eingelagerte zahlen Lagerkosten in Spielzeit, AP37)
 	for p in _nach_nummer(bestand):
+		if p.has("lager"):
+			continue
 		var wert: float = KernBewertung.marktwert(p["fahrzeug"], tag, markt, modell, kanon)["marktwert_eur"]
 		var satz := _standort_satz(p, KernKalkulation.cent(KernKalkulation.standkosten(1, p["fahrzeug"], wert, modell, kanon)["satz_eur_je_markttag"]))
 		_buche(-satz)
