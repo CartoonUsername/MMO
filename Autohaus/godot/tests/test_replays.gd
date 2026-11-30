@@ -122,6 +122,29 @@ func test_betrugs_bot() -> void:
 	_vergleiche(_pruefwerte(s), soll, "betrugs_bot")
 
 
+func test_abende() -> void:
+	# Der Abendbericht jedes Tages muss in Godot genauso aussehen wie in Python.
+	var r := _replay("abende")
+	var s := KernSpiel.new(r["seed"], modell, kanon_roh, KernRechnen.ganzzahlig(r["konfig"]), quests, vd)
+	var ist: Array = []
+	var bis := func(ziel: int) -> void:
+		while s.markttag < ziel:
+			s.schritt()
+			if s.markttag % s.faktor == 0:
+				ist.append(s.abendbericht(s.spieltag() - 1))
+	for e in r["befehle"]:
+		bis.call(int(e["markttag"]))
+		s.befehl(KernRechnen.ganzzahlig(e["befehl"]))
+	bis.call(int(r["markttage"]))
+	var soll: Array = KernRechnen.ganzzahlig(r["pruefwerte"]["abendberichte"])
+	pruefe_gleich(ist.size(), soll.size(), "Zahl der Abende")
+	for i in mini(ist.size(), soll.size()):
+		pruefe_gleich(JSON.stringify(ist[i], "", true), JSON.stringify(soll[i], "", true), "Abend %d" % (i + 1))
+	var pw: Dictionary = r["pruefwerte"].duplicate()
+	pw.erase("abendberichte")
+	_vergleiche(_pruefwerte(s), pw, "abende")
+
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

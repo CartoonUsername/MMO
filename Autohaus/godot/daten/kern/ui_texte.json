@@ -216,9 +216,26 @@
       "bildschirm": "abschluss",
       "kommentar": "Zahl 1 von 5: die Freude (V8 Ebene 1)."
     },
+    "abschluss.keine_schaetzung.zeile": {
+      "de": "noch keine aufgelöst",
+      "en": "none resolved yet",
+      "bildschirm": "abschluss"
+    },
     "abschluss.kosten_gesamt.zeile": {
       "de": "Kosten gesamt je Tag",
       "en": "Total costs per day",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.langsteher.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Langsteher",
+        "other": "{anzahl} Langsteher"
+      },
+      "en": {
+        "one": "{anzahl} slow seller",
+        "other": "{anzahl} slow sellers"
+      },
       "bildschirm": "abschluss"
     },
     "abschluss.liquiditaet.beschriftung": {
@@ -259,6 +276,11 @@
       "en": "Sales needed per market month just for fixed costs",
       "bildschirm": "abschluss"
     },
+    "abschluss.ohne_verkauf.zeile": {
+      "de": "ohne Verkäufe, nur laufende Kosten",
+      "en": "without sales, only running costs",
+      "bildschirm": "abschluss"
+    },
     "abschluss.rohertrag_alle.zeile": {
       "de": "Rohertrag aller Fahrzeuge",
       "en": "Gross profit of all cars",
@@ -275,6 +297,21 @@
       "en": "Your last estimate",
       "bildschirm": "abschluss",
       "kommentar": "Zahl 5 von 5: die einzige ueber das Koennen (K3 §10.4)."
+    },
+    "abschluss.schaetzung_besser.zeile": {
+      "de": "besser als die vorige",
+      "en": "better than the previous one",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.schaetzung_schlechter.zeile": {
+      "de": "schlechter als die vorige",
+      "en": "worse than the previous one",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.schaetzung_wert.zeile": {
+      "de": "{prozent} daneben",
+      "en": "{prozent} off",
+      "bildschirm": "abschluss"
     },
     "abschluss.schliessen.hinweis": {
       "de": "T schließt dieses Fenster.",
@@ -327,6 +364,18 @@
       "en": "On the yard longer than {markttage} market days (day {tag})",
       "bildschirm": "abschluss"
     },
+    "abschluss.ursache_langsteher.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Langsteher hat heute {betrag} Standkosten verursacht.",
+        "other": "{anzahl} Langsteher haben heute zusammen {betrag} Standkosten verursacht."
+      },
+      "en": {
+        "one": "{anzahl} slow seller caused {betrag} in holding costs today.",
+        "other": "{anzahl} slow sellers caused {betrag} in holding costs today."
+      },
+      "bildschirm": "abschluss"
+    },
     "abschluss.ursache_standkosten.zeile": {
       "de": "Drei Langsteher haben heute zusammen {betrag} Standkosten verursacht.",
       "en": "Three slow movers ran up {betrag} in holding costs today.",
@@ -337,6 +386,11 @@
       "en": "The winter tyres thrown in cost {betrag} and secured the deal.",
       "bildschirm": "abschluss",
       "kommentar": "Ursachensaetze sind ganze Saetze, je Ursache ein Schluessel (kein 'weil {ursache}')."
+    },
+    "abschluss.ursache_zugaben.zeile": {
+      "de": "Zugaben haben heute {betrag} gekostet und Abschlüsse gesichert.",
+      "en": "Extras cost {betrag} today and secured deals.",
+      "bildschirm": "abschluss"
     },
     "abschluss.vergleich_vortag.zeile": {
       "de": "{differenz} gegenüber gestern",
@@ -366,9 +420,51 @@
       "bildschirm": "abschluss",
       "kommentar": "Genau eine Vorschau (R10 Regel 3)."
     },
+    "abschluss.vorschau_angebote.zeile": {
+      "de": "Neue Angebote in der Einkaufsbörse.",
+      "en": "New offers on the buying board.",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.vorschau_auktion.zeile": {
+      "de": "Neue Woche: die Händlerauktion in Lindhafen hat neue Lose.",
+      "en": "New week: the dealer auction in Lindhafen has new lots.",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.vorschau_pruefergebnis.zeile": {
+      "de": "Prüfergebnisse aus Werkstatt oder Gutachten kommen.",
+      "en": "Inspection results from the workshop or the appraiser come in.",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.vorschau_ruhetag.zeile": {
+      "de": "Sonntag ist Ruhetag: keine Kunden, keine neuen Angebote, die Orte haben zu. Zeit für die Woche.",
+      "en": "Sunday is a rest day: no customers, no new offers, places are shut. Time to plan the week.",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.vorschau_werkstatt.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Werkstattauftrag wird fertig.",
+        "other": "{anzahl} Werkstattaufträge werden fertig."
+      },
+      "en": {
+        "one": "{anzahl} workshop job is finished.",
+        "other": "{anzahl} workshop jobs are finished."
+      },
+      "bildschirm": "abschluss"
+    },
     "abschluss.wenn_alles_weggeht.titel": {
       "de": "Wenn alles zum aktuellen Preis weggeht",
       "en": "If everything sells at today's price",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.ziel_erreicht.zeile": {
+      "de": "Dein Betriebsvermögen reicht für {rang}; der Aufstieg kommt mit dem Hofausbau.",
+      "en": "Your business assets are enough for {rang}; promotion comes with the yard expansion.",
+      "bildschirm": "abschluss"
+    },
+    "abschluss.ziel_rang.zeile": {
+      "de": "Noch {betrag} Betriebsvermögen bis {rang}.",
+      "en": "{betrag} more business assets until {rang}.",
       "bildschirm": "abschluss"
     },
     "allgemein.abbrechen.knopf": {
@@ -443,6 +539,11 @@
       "en": "Undo",
       "bildschirm": "alle",
       "kommentar": "Nur fuer unverbindliche Schritte (Preis, Planung) innerhalb der laufenden Phase."
+    },
+    "allgemein.ruhetag.meldung": {
+      "de": "Sonntag ist Ruhetag. Draußen geht heute nichts; Arbeit auf dem Hof geht weiter.",
+      "en": "Sunday is a rest day. Nothing outside today; work on the yard goes on.",
+      "bildschirm": "hof"
     },
     "allgemein.schliessen.knopf": {
       "de": "Schließen",
@@ -2196,6 +2297,11 @@
       "de": "Tag",
       "en": "Day",
       "bildschirm": "alle"
+    },
+    "kopf.ruhetag.zeile": {
+      "de": "Ruhetag",
+      "en": "Rest day",
+      "bildschirm": "hof"
     },
     "kopf.spielkopf.zeile": {
       "de": "{datum}   ·   Kasse {kasse}   ·   Kapitel {kapitel}: {titel}",

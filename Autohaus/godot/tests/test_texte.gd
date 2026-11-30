@@ -75,6 +75,9 @@ func test_schluessel_der_handelsbildschirme() -> void:
 		pruefe_wahr(_hat("boerse.risiko_%s.zeile" % art), "Risiko " + art)
 	for art in ["bagatelle", "leicht", "mittel", "schwer"]:
 		pruefe_wahr(_hat("besichtigung.unfall_%s.option" % art), "Unfallart " + art)
+	for v in ["ruhetag", "pruefergebnis", "auktion", "angebote"]:
+		pruefe_wahr(_hat("abschluss.vorschau_%s.zeile" % v), "Vorschau " + v)
+	pruefe_wahr(_hat("abschluss.vorschau_werkstatt.zeile"), "Vorschau werkstatt")
 	for aktion in ["hu", "aufbereitung", "auktion", "zertifizierung"]:
 		pruefe_wahr(_hat("welt.aktion_%s.beschriftung" % aktion), "Ortsaktion " + aktion)
 	for u in lade_json("res://daten/kern/preismodell.json")["marktindex"]["ursachen"]:

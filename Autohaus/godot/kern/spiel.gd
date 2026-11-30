@@ -13,7 +13,8 @@ const KONFIG := {
 	"auktion_transport_cent": 15000, "auktion_schritt_cent": 10000,
 	"zertifizierung_kosten_cent": 240000, "zertifizierung_dauer_spieltage": 14, "zertifizierung_max_standtage": 84,
 	"fixkosten": false, "haendlerrang": "hinterhof", "wettbewerb": false, "stellplaetze": null,
-	"zahlungsunfaehigkeit": false, "pruefstufen_getrennt": false, "probefahrt_minuten": 30, "tagesuhr": false}
+	"zahlungsunfaehigkeit": false, "pruefstufen_getrennt": false, "probefahrt_minuten": 30, "tagesuhr": false,
+	"ruhetag": false}
 
 ## Tagesuhr (wie spiel_ref.TAGESUHR): Arbeitstag 7 bis 19 Uhr, Minuten je Handlung, Wegzeit beim ersten Besuch.
 const TAGESUHR := {"beginn": 420, "feierabend": 1140,
@@ -69,6 +70,10 @@ const RUF_ERHOLUNG_SPIELTAGE := 28
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true}
+## Der Spielmodus vor dem Ruhetag (bis Abend 2026-11-30), fuer die Replays mit Tagesuhr.
+const SPIELMODUS_V3 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true}
 ## Der Spielmodus vor der Tagesuhr (bis Mittag 2026-11-30), fuer die Replays dieses Tages.
 const SPIELMODUS_V2 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -339,6 +344,8 @@ func _neue_angebote() -> void:
 			a.erase("gehalten")
 			gehalten.append(a)
 	angebote = gehalten
+	if ist_ruhetag():
+		return
 	for i in int(konfig["angebote_je_spieltag"]):
 		zaehler["angebot"] += 1
 		var nr: int = zaehler["angebot"]
@@ -376,6 +383,8 @@ func befehl(b: Dictionary) -> Dictionary:
 		return {"ok": false, "grund": "zahlungsunfaehig", "ereignisse": []}
 	var bedarf := _zeitbedarf(b)
 	var zeit := int(bedarf[0])
+	if zeit > 0 and ist_ruhetag():
+		return {"ok": false, "grund": "ruhetag", "ereignisse": []}
 	if zeit > 0 and uhr_minuten + zeit > int(TAGESUHR["feierabend"]):
 		return {"ok": false, "grund": "feierabend", "ereignisse": []}
 	var ergebnis: Dictionary
@@ -491,6 +500,105 @@ func _zeit_vergeht(b: Dictionary) -> Dictionary:
 		return {"ok": false, "grund": "minuten_ungueltig"}
 	uhr_minuten += minuten
 	return {"ok": true, "uhr_minuten": uhr_minuten}
+
+
+## Sonntag (jeder siebte Spieltag) mit eingeschaltetem Ruhetag.
+func ist_ruhetag(tag_nr: int = -1) -> bool:
+	var n := spieltag() if tag_nr < 0 else tag_nr
+	return konfig.get("ruhetag", false) and n % 7 == 0
+
+
+# ------------------------------------------------------------------ Abendabschluss (Spiegel von spiel_ref)
+func _verkauf_am(tag_nr: int) -> Array:
+	var nach_id := {}
+	for x in verkauft:
+		nach_id[x["id"]] = x
+	var roh := 0
+	var bleibt := 0
+	for e in protokoll.ereignisse:
+		if e["id"] == "fahrzeug_verkauft" and int(e["tag"]) == tag_nr and nach_id.has(e["parameter"]["fahrzeug"]):
+			var x: Dictionary = nach_id[e["parameter"]["fahrzeug"]]
+			roh += int(x["rohertrag_cent"])
+			bleibt += int(x["bleibt_uebrig_cent"])
+	return [roh, bleibt]
+
+
+func abendbericht(tag_nr: int) -> Dictionary:
+	var heute := _verkauf_am(tag_nr)
+	var vortag := _verkauf_am(tag_nr - 1)
+	var summe_roh := 0
+	var summe_bleibt := 0
+	var tage := 0
+	for t in range(maxi(1, tag_nr - 7), tag_nr):
+		var v := _verkauf_am(t)
+		summe_roh += int(v[0])
+		summe_bleibt += int(v[1])
+		tage += 1
+	var zugaben := 0
+	for e in protokoll.ereignisse:
+		if e["id"] == "zugestaendnis_gemacht" and int(e["tag"]) == tag_nr:
+			zugaben += int(e["parameter"]["eigener_aufwand_eur"]) * 100
+	var grenze := int(modell["kennzahlen"]["standzeit_markttage_ziel"][1])
+	var stand_summe := 0
+	var lange := {}
+	for p in bestand:
+		var s := markttag - int(p["eingang_markttag"])
+		stand_summe += s
+		if s > grenze:
+			lange[p["id"]] = true
+	var lange_kosten := 0
+	for e in protokoll.ereignisse:
+		if e["id"] == "standkosten_verbucht" and int(e["tag"]) == tag_nr + 1 and lange.has(e["parameter"]["fahrzeug"]):
+			lange_kosten += int(e["parameter"]["betrag_eur"]) * 100
+	var fix := fixkosten_je_markttag_cent() * faktor * 7 if konfig["fixkosten"] else 0
+	var schaetzungen: Array = []
+	for e in protokoll.ereignisse:
+		if e["id"] == "wertschaetzung_aufgeloest":
+			schaetzungen.append(int(e["parameter"]["abweichung_prozent"]))
+	var ursache := {}
+	if zugaben != 0:
+		ursache = {"art": "zugaben", "betrag_cent": zugaben}
+	elif lange_kosten != 0:
+		ursache = {"art": "langsteher", "anzahl": lange.size(), "betrag_cent": lange_kosten}
+	var morgen := tag_nr + 1
+	var vorschau := {"art": "angebote"}
+	var bald := 0
+	for w in werkstatt:
+		if int(w["rest_markttage"]) <= faktor:
+			bald += 1
+	if ist_ruhetag(morgen):
+		vorschau = {"art": "ruhetag"}
+	elif angebote.any(func(a): return a.has("pruefauftrag")):
+		vorschau = {"art": "pruefergebnis"}
+	elif bald > 0:
+		vorschau = {"art": "werkstatt", "anzahl": bald}
+	elif kapitel.has(4) and (morgen - 1) % 7 == 0:
+		vorschau = {"art": "auktion"}
+	var tagwert := _tag()
+	var vermoegen := kasse_cent - kreditschuld_cent()
+	for p in bestand:
+		vermoegen += KernKalkulation.cent(float(KernBewertung.marktwert(p["fahrzeug"], tagwert, markt, modell, kanon)["marktwert_eur"]))
+	var stufen: Array = modell["fortschritt_referenz"]["stufen"]
+	var jetzt := 0
+	for i in stufen.size():
+		if stufen[i]["id"] == konfig["haendlerrang"]:
+			jetzt = i
+	var ziel := {}
+	if jetzt + 1 < stufen.size():
+		ziel = {"rang": stufen[jetzt + 1]["id"],
+			"fehlt_cent": maxi(0, KernKalkulation.cent(float(stufen[jetzt]["aufstieg_bei_eigenkapital_eur"])) - vermoegen)}
+	return {"tag": tag_nr,
+		"rohertrag_cent": heute[0], "rohertrag_vortag_cent": vortag[0],
+		"rohertrag_woche_cent": KernRechnen.teile_gerundet(summe_roh, tage) if tage > 0 else 0,
+		"bleibt_cent": heute[1], "bleibt_vortag_cent": vortag[1],
+		"bleibt_woche_cent": KernRechnen.teile_gerundet(summe_bleibt, tage) if tage > 0 else 0,
+		"kasse_in_sieben_cent": kasse_cent - fix,
+		"standzeit_mittel": KernRechnen.teile_gerundet(stand_summe, bestand.size()) if not bestand.is_empty() else 0,
+		"langsteher": lange.size(),
+		"schaetzung_prozent": schaetzungen[-1] if not schaetzungen.is_empty() else null,
+		"schaetzung_vorher_prozent": schaetzungen[-2] if schaetzungen.size() > 1 else null,
+		"ursache": ursache, "vorschau": vorschau, "ziel": ziel, "vermoegen_cent": vermoegen,
+		"rueckschlag": int(heute[1]) < 0}
 
 
 func feierabend() -> bool:
@@ -1363,6 +1471,8 @@ func schritt() -> Array:
 	for p in _nach_nummer(bestand):
 		if p["inserat_cent"] == null or in_werkstatt.has(p["id"]) or p.has("gespraech") or p.has("aufbereitung_auftrag"):
 			continue
+		if konfig.get("ruhetag", false) and ist_ruhetag():
+			break  # sonntags kommt kein Kunde
 		var chance: float
 		if ruf_kaeufer != 0:
 			chance = KernHandel.verkaufswahrscheinlichkeit(p["fahrzeug"], p["inserat_cent"] / 100.0, tag,
@@ -1370,6 +1480,8 @@ func schritt() -> Array:
 		else:
 			chance = KernHandel.verkaufswahrscheinlichkeit(p["fahrzeug"], p["inserat_cent"] / 100.0, tag,
 				markt, modell, kanon)["p"]
+		if konfig.get("ruhetag", false):
+			chance = chance * 7.0 / 6.0
 		if KernZufall.zufall(seed, "kunden", p["id"], markttag, 0) >= chance:
 			continue
 		if konfig["verkaufsgespraech"] == "spieler" and not verhandlung.is_empty():

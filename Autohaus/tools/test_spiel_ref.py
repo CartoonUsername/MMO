@@ -544,6 +544,36 @@ class Tagesuhr(unittest.TestCase):
         self.assertNotIn("uhr_minuten", s.schnappschuss())
 
 
+class AbendUndRuhetag(unittest.TestCase):
+    """Abendabschluss und Sonntag als Ruhetag (AP11, 2026-11-30, Vorschlag Claude)."""
+
+    def test_sonntag_ohne_angebote_kunden_und_orte(self):
+        s = S.Spiel("ruhe", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        while s.spieltag < 7:
+            s.schritt()
+        self.assertTrue(s.ist_ruhetag())
+        self.assertEqual(s.angebote, [], "sonntags keine neuen Angebote")
+        self.assertEqual(s.befehl({"art": "markt_beobachten", "ort": "autohaus_lenkeit"})["grund"], "ruhetag")
+        self.assertTrue(s.befehl({"art": "inserieren", "fahrzeug": s.bestand[0]["id"], "preis_cent": 100000})["ok"])
+        vorher = len(s.verkauft) + len(s.gespraeche)
+        while s.markttag + 1 < 7 * s.faktor:  # bis zum letzten Markttag des Sonntags
+            s.schritt()
+        self.assertEqual(len(s.verkauft) + len(s.gespraeche), vorher, "kein Kunde am Sonntag")
+        s.schritt()
+        self.assertEqual(len(s.angebote), 3, "Montag wieder drei Angebote")
+
+    def test_abendbericht_fuenf_zahlen(self):
+        s, _ = S.spiele_bot("abend", 7 * 20, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG)
+        tage = [x for x in range(2, 20) if s._verkauf_am(x)[0] != 0]
+        self.assertTrue(tage, "an mindestens einem Tag wurde verkauft")
+        b = s.abendbericht(tage[-1])
+        for feld in ("rohertrag_cent", "bleibt_cent", "kasse_in_sieben_cent", "standzeit_mittel", "schaetzung_prozent"):
+            self.assertIn(feld, b)
+        self.assertNotEqual(b["rohertrag_cent"], 0)
+        self.assertIn(b["vorschau"]["art"], ("ruhetag", "pruefergebnis", "werkstatt", "auktion", "angebote"))
+        self.assertEqual(s.abendbericht(13)["vorschau"]["art"], "ruhetag", "Tag 14 ist Sonntag")
+
+
 if __name__ == "__main__":
     unittest.main()
 

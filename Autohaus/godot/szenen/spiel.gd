@@ -27,6 +27,7 @@ var gespraech_fenster: GespraechFenster
 var auktion_fenster: AuktionFenster
 var auktion_knopf: Button
 var boerse_fenster: BoerseFenster
+var abend_fenster: AbendFenster
 var werkstatt_fenster: WerkstattFenster
 var auszeichnen_fenster: AuszeichnenFenster
 
@@ -73,6 +74,10 @@ func _ready() -> void:
 		add_child(f)
 		f.befehl.connect(_auf_fenster_befehl.bind(f))
 		f.geschlossen.connect(_nach_fenster)
+	abend_fenster = AbendFenster.new()
+	add_child(abend_fenster)
+	abend_fenster.geschlossen.connect(_nach_fenster)
+	abend_fenster.beenden.connect(func(): _speichern(); get_tree().quit())
 	_aktualisiere()
 	if hinweis != "":
 		meldung.text = hinweis
@@ -140,7 +145,7 @@ func _neues_spiel(seed: String) -> void:
 
 
 func _fenster_offen() -> bool:
-	for f in [fenster, gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster]:
+	for f in [fenster, gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster, abend_fenster]:
 		if f != null and f.visible:
 			return true
 	return false
@@ -370,19 +375,26 @@ func _tag_beenden() -> void:
 	if [gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster].any(func(f): return f.visible):
 		return
 	var ziel := (spiel.markttag / spiel.faktor + 1) * spiel.faktor
+	var zu_ende := spiel.spieltag()
 	while spiel.markttag < ziel:
 		spiel.schritt()
 	_speichern()
 	meldung.text = T.t("abschluss.neuer_tag.meldung")
 	meldung.add_theme_color_override("font_color", GUT)
 	_aktualisiere()
-	_zeige_faellige()
+	if _argument("--spiel-bilder") == "":
+		abend_fenster.oeffne(spiel, kanon, spiel.abendbericht(zu_ende))
+	else:
+		_zeige_faellige()
 
 
 func _melde(r: Dictionary, gut_text: String) -> void:
 	if r.get("ok", false):
 		meldung.text = gut_text
 		meldung.add_theme_color_override("font_color", GUT)
+	elif r.get("grund", "") == "ruhetag":
+		meldung.text = T.t("allgemein.ruhetag.meldung")
+		meldung.add_theme_color_override("font_color", SCHLECHT)
 	elif r.get("grund", "") == "feierabend":
 		meldung.text = T.t("allgemein.feierabend.meldung")
 		meldung.add_theme_color_override("font_color", SCHLECHT)
@@ -540,7 +552,9 @@ func _aktualisiere() -> void:
 		kopf.text += "   ·   " + T.t("hof.kreditschuld.zeile", {"betrag": _eur(spiel.kreditschuld_cent())})
 	if spiel.ruf_kaeufer != 0:
 		kopf.text += "   ·   " + T.t("hof.ruf.zeile", {"punkte": "%+d" % spiel.ruf_kaeufer})  # text-ok: Vorzeichenformat
-	if spiel.konfig.get("tagesuhr", false):
+	if spiel.ist_ruhetag():
+		kopf.text += "   ·   " + T.t("kopf.ruhetag.zeile")
+	elif spiel.konfig.get("tagesuhr", false):
 		kopf.text += "   ·   " + (T.t("kopf.feierabend.zeile") if spiel.feierabend() else T.t("kopf.uhr.zeile", {"uhr": uhrzeit(spiel.uhr_minuten)}))
 	regel.text = T.t("quest.neue_regel.zeile", {"regel": str(akt.get("neue_regel_" + T.sprache, akt.get("neue_regel_de", "")))}) if not akt.is_empty() else ""
 	auktion_knopf.visible = nr >= 4
@@ -877,6 +891,10 @@ func _mache_bilder(ordner: String) -> void:
 	auszeichnen_fenster.oeffne(spiel, kanon, spiel.bestand[0]["id"])
 	await _bild(ordner, "spiel-10-auszeichnen")
 	auszeichnen_fenster.schliesse()
+	# Abendabschluss (ap_abendabschluss): der Bericht des letzten vollen Tages
+	abend_fenster.oeffne(spiel, kanon, spiel.abendbericht(spiel.spieltag() - 1))
+	await _bild(ordner, "spiel-11-abend")
+	abend_fenster.schliesse()
 	print("SPIEL-FERTIG Tag=%d Kasse=%d Kapitel=%d Gesehen=%d Ereignisse=%d" % [spiel.spieltag(), spiel.kasse_cent,
 		_laufendes_kapitel(), spiel.gesehen.size(), spiel.protokoll.ereignisse.size()])
 	get_tree().quit()

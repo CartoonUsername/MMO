@@ -314,6 +314,22 @@ class Textspiel:
                 self.sag("  (Eine Szene wartet -> 'szene')")
         self.sag(f"Ende an Tag {self.spiel.spieltag}, Kasse {eur(self.spiel.kasse_cent)}.")
 
+    def abend(self, b: dict) -> None:
+        """Der Abendabschluss in Kurzform (fuenf Zahlen, Ursache, Vorschau, Ziel)."""
+        self.sag(f"  -- Abend, Tag {b['tag']} --")
+        self.sag(f"  Handelsspanne aus Verkaeufen {eur(b['rohertrag_cent'])} ({eur(b['rohertrag_cent'] - b['rohertrag_vortag_cent'])} ggue. gestern)")
+        self.sag(f"  Nach Standkosten und Steuer  {eur(b['bleibt_cent'])} ({eur(b['bleibt_cent'] - b['bleibt_woche_cent'])} ggue. Wochenmittel)")
+        self.sag(f"  Kasse in sieben Tagen        {eur(b['kasse_in_sieben_cent'])} (ohne Verkaeufe)")
+        self.sag(f"  Markttage im Bestand         {b['standzeit_mittel']} ({b['langsteher']} Langsteher)")
+        sch = b["schaetzung_prozent"]
+        self.sag("  Letzte Schaetzung            " + (f"{abs(sch)} % daneben" if sch is not None else "noch keine"))
+        u = b["ursache"]
+        if u.get("art") == "zugaben":
+            self.sag(f"  Zugaben haben {eur(u['betrag_cent'])} gekostet.")
+        elif u.get("art") == "langsteher":
+            self.sag(f"  {u['anzahl']} Langsteher haben {eur(u['betrag_cent'])} Standkosten verursacht.")
+        self.sag(f"  Morgen: {b['vorschau']['art']}")
+
     def ausfuehren(self, c: str, args: list[str]) -> None:
         s = self.spiel
         if c == "hilfe":
@@ -418,9 +434,11 @@ class Textspiel:
             self.befehl({"art": "zertifizierung", "zertifikat": "geprueftes_haus"}, "Antrag gestellt, die Pruefer kommen.")
         elif c == "tag":
             for _ in range(int(args[0]) if args else 1):
+                ende = s.spieltag
                 ziel = (s.markttag // s.faktor + 1) * s.faktor
                 while s.markttag < ziel:
                     s.schritt()
+            self.abend(s.abendbericht(ende))
             self.lage()
         else:
             self.sag("  ? (hilfe)")

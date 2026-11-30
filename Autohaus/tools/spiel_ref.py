@@ -78,6 +78,9 @@ KONFIG = {
     # 19 Uhr. Besichtigen kostet beim ersten Mal die Wegzeit (K9 einkaufsquellen.zeitaufwand_minuten), jede Handlung
     # ausser Haus ihre Minuten; nach Feierabend geht nichts mehr bis zum naechsten Tag. Aus fuer alle aelteren Replays.
     "tagesuhr": False,
+    # Sonntag als Ruhetag (Kanon welt.kalender.ruhetag, K6: kurzer Tag ohne Kundenverkehr): keine neuen Angebote,
+    # keine Kunden, Orte geschlossen; die Nachfrage der Woche verteilt sich auf die sechs offenen Tage (x 7/6).
+    "ruhetag": False,
 }
 
 TAGESUHR = {"beginn": 7 * 60, "feierabend": 19 * 60,
@@ -171,12 +174,14 @@ def _nummer(kennung: str) -> int:
 # So spielt das Spiel (Godot-Szene, Textmodus, Story-Bot): Gespraech, V8-Betrieb, Stellplaetze, Pleite.
 SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7,
               "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000, "pruefstufen_getrennt": True,
-              "tagesuhr": True}
+              "tagesuhr": True, "ruhetag": True}
 # Der Spielmodus vor der Probefahrt-Pruefstufe (bis 2026-11-29): Golden-Vektoren und Replays aus dieser Zeit
 # laufen weiter damit und bleiben unveraendert gueltig.
-SPIELMODUS_V1 = {k: v for k, v in SPIELMODUS.items() if k not in ("pruefstufen_getrennt", "tagesuhr")}
+SPIELMODUS_V1 = {k: v for k, v in SPIELMODUS.items() if k not in ("pruefstufen_getrennt", "tagesuhr", "ruhetag")}
 # Der Spielmodus vor der Tagesuhr (bis Mittag 2026-11-30): die Replays dieses Tages laufen weiter damit.
-SPIELMODUS_V2 = {k: v for k, v in SPIELMODUS.items() if k != "tagesuhr"}
+SPIELMODUS_V2 = {k: v for k, v in SPIELMODUS.items() if k not in ("tagesuhr", "ruhetag")}
+# Der Spielmodus vor dem Ruhetag (bis Abend 2026-11-30): Replays mit Tagesuhr, aber ohne Sonntag.
+SPIELMODUS_V3 = {k: v for k, v in SPIELMODUS.items() if k != "ruhetag"}
 
 
 class Spiel:
@@ -272,6 +277,8 @@ class Spiel:
                 gehalten.append(a)
         self.angebote = gehalten
         neu = []
+        if self.ist_ruhetag():
+            return neu
         for _ in range(int(self.konfig["angebote_je_spieltag"])):
             self.zaehler["angebot"] += 1
             nr = self.zaehler["angebot"]
@@ -328,6 +335,8 @@ class Spiel:
         if self.pleite:
             return {"ok": False, "grund": "zahlungsunfaehig", "ereignisse": []}
         zeit, weg, angebot = self._zeitbedarf(b)
+        if zeit and self.ist_ruhetag():
+            return {"ok": False, "grund": "ruhetag", "ereignisse": []}
         if zeit and self.uhr_minuten + zeit > TAGESUHR["feierabend"]:
             return {"ok": False, "grund": "feierabend", "ereignisse": []}
         if art == "pruefen":
@@ -435,6 +444,80 @@ class Spiel:
             return {"ok": False, "grund": "minuten_ungueltig"}
         self.uhr_minuten += minuten
         return {"ok": True, "uhr_minuten": self.uhr_minuten}
+
+    # ------------------------------------------------------------------ Abendabschluss (03 Abschnitt 5.3, K3 10.4)
+    def _verkauf_am(self, tag: int) -> tuple[int, int]:
+        """Rohertrag und Bleibt-uebrig der Verkaeufe eines Spieltags in Cent."""
+        nach_id = {x["id"]: x for x in self.verkauft}
+        roh = bleibt = 0
+        for e in self.protokoll.ereignisse:
+            if e["id"] == "fahrzeug_verkauft" and e["tag"] == tag and e["parameter"]["fahrzeug"] in nach_id:
+                x = nach_id[e["parameter"]["fahrzeug"]]
+                roh += x["rohertrag_cent"]
+                bleibt += x["bleibt_uebrig_cent"]
+        return roh, bleibt
+
+    def abendbericht(self, tag: int) -> dict:
+        """Die fuenf Zahlen des Abends mit Vergleich, hoechstens eine Ursache, eine Vorschau und ein nahes Ziel.
+        Nur lesen; tag ist der Spieltag, der gerade zu Ende ging. Vorschlag (Claude) zu 03 Abschnitt 5.3."""
+        roh, bleibt = self._verkauf_am(tag)
+        roh_vortag, bleibt_vortag = self._verkauf_am(tag - 1)
+        woche = [self._verkauf_am(t) for t in range(max(1, tag - 7), tag)]
+        roh_woche = K.teile_gerundet(sum(x[0] for x in woche), len(woche)) if woche else 0
+        bleibt_woche = K.teile_gerundet(sum(x[1] for x in woche), len(woche)) if woche else 0
+        zugaben = sum(int(e["parameter"]["eigener_aufwand_eur"]) * 100 for e in self.protokoll.ereignisse
+                      if e["id"] == "zugestaendnis_gemacht" and e["tag"] == tag)
+        grenze = int(self.modell["kennzahlen"]["standzeit_markttage_ziel"][1])
+        stand = [self.markttag - p["eingang_markttag"] for p in self.bestand]
+        lange = {p["id"] for p in self.bestand if self.markttag - p["eingang_markttag"] > grenze}
+        lange_kosten = sum(int(e["parameter"]["betrag_eur"]) * 100 for e in self.protokoll.ereignisse
+                           if e["id"] == "standkosten_verbucht" and e["tag"] == tag + 1
+                           and e["parameter"]["fahrzeug"] in lange)
+        fix = self.fixkosten_je_markttag_cent() * self.faktor * 7 if self.konfig["fixkosten"] else 0
+        schaetzungen = [e["parameter"]["abweichung_prozent"] for e in self.protokoll.ereignisse
+                        if e["id"] == "wertschaetzung_aufgeloest"]
+        if zugaben:
+            ursache = {"art": "zugaben", "betrag_cent": zugaben}
+        elif lange_kosten:
+            ursache = {"art": "langsteher", "anzahl": len(lange), "betrag_cent": lange_kosten}
+        else:
+            ursache = {}
+        morgen = tag + 1
+        if self.ist_ruhetag(morgen):
+            vorschau = {"art": "ruhetag"}
+        elif any(a.get("pruefauftrag") for a in self.angebote):
+            vorschau = {"art": "pruefergebnis"}
+        elif any(w["rest_markttage"] <= self.faktor for w in self.werkstatt):
+            vorschau = {"art": "werkstatt", "anzahl": sum(1 for w in self.werkstatt if w["rest_markttage"] <= self.faktor)}
+        elif 4 in self.kapitel and (morgen - 1) % 7 == 0:
+            vorschau = {"art": "auktion"}
+        else:
+            vorschau = {"art": "angebote"}
+        tagwert = self._tag()
+        vermoegen = self.kasse_cent - self.kreditschuld_cent() + sum(
+            cent(P.marktwert(self._fahrzeug(p["fahrzeug"]), tagwert, self.markt, modell=self.modell,
+                             kanon=self.kanon)["marktwert_eur"]) for p in self.bestand)
+        stufen = self.modell["fortschritt_referenz"]["stufen"]
+        jetzt = next((i for i, s in enumerate(stufen) if s["id"] == self.konfig["haendlerrang"]), 0)
+        ziel = {}
+        if jetzt + 1 < len(stufen):
+            ziel = {"rang": stufen[jetzt + 1]["id"],
+                    "fehlt_cent": max(0, cent(stufen[jetzt]["aufstieg_bei_eigenkapital_eur"]) - vermoegen)}
+        return {"tag": tag,
+                "rohertrag_cent": roh, "rohertrag_vortag_cent": roh_vortag, "rohertrag_woche_cent": roh_woche,
+                "bleibt_cent": bleibt, "bleibt_vortag_cent": bleibt_vortag, "bleibt_woche_cent": bleibt_woche,
+                "kasse_in_sieben_cent": self.kasse_cent - fix,
+                "standzeit_mittel": K.teile_gerundet(sum(stand), len(stand)) if stand else 0,
+                "langsteher": len(lange),
+                "schaetzung_prozent": schaetzungen[-1] if schaetzungen else None,
+                "schaetzung_vorher_prozent": schaetzungen[-2] if len(schaetzungen) > 1 else None,
+                "ursache": ursache, "vorschau": vorschau, "ziel": ziel, "vermoegen_cent": vermoegen,
+                "rueckschlag": bleibt < 0}
+
+    def ist_ruhetag(self, spieltag: int | None = None) -> bool:
+        """Sonntag (jeder siebte Spieltag; Spieltag 1 ist ein Montag) mit eingeschaltetem Ruhetag."""
+        n = self.spieltag if spieltag is None else spieltag
+        return bool(self.konfig["ruhetag"]) and n % 7 == 0
 
     def feierabend(self) -> bool:
         return bool(self.konfig["tagesuhr"]) and self.uhr_minuten >= TAGESUHR["feierabend"]
@@ -1217,6 +1300,9 @@ class Spiel:
                     or p.get("aufbereitung_auftrag"):
                 continue
             f = self._fahrzeug(p["fahrzeug"])
+            if self.konfig["ruhetag"]:
+                if self.ist_ruhetag():
+                    break  # sonntags kommt kein Kunde
             if self.ruf_kaeufer:
                 chance = P.verkaufswahrscheinlichkeit(f, p["inserat_cent"] / 100.0, tag, self.markt,
                                                       modell=self.modell, kanon=self.kanon,
@@ -1224,6 +1310,8 @@ class Spiel:
             else:
                 chance = P.verkaufswahrscheinlichkeit(f, p["inserat_cent"] / 100.0, tag, self.markt,
                                                       modell=self.modell, kanon=self.kanon)["p"]
+            if self.konfig["ruhetag"]:
+                chance = chance * 7.0 / 6.0
             if K.zufall(self.seed, "kunden", p["id"], self.markttag, 0) >= chance:
                 continue
             if self.konfig["verkaufsgespraech"] == "spieler" and self.verhandlung:
