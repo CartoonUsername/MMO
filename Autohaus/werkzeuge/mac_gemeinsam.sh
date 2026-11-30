@@ -145,11 +145,14 @@ projekt_vorbereiten() {
     hinweis "Liegt die angeklickte Datei im Ordner 'Autohaus' des Repositorys?"
     return 1
   fi
-  # Beim ersten Start muessen die Skriptklassen eingelesen werden, sonst findet
-  # Godot die Klassen Karosserie, FahrzeugBauer und Kalkulation nicht.
-  if [ ! -d "$projekt/.godot" ]; then
-    hinweis "Erster Start: lese das Projekt ein (dauert etwa eine halbe Minute) ..."
+  # Die Skriptklassen (T, Spielstand, KernSpiel ...) stehen in einer Liste, die Godot
+  # nur beim Einlesen schreibt. Fehlt sie oder ist ein Skript neuer als sie (neuer Stand
+  # geholt), wird neu eingelesen - sonst meldet Godot "Identifier not declared".
+  local liste="$projekt/.godot/global_script_class_cache.cfg"
+  if [ ! -f "$liste" ] || [ -n "$(find "$projekt" -path "$projekt/.godot" -prune -o \( -name '*.gd' -o -name 'project.godot' \) -newer "$liste" -print -quit)" ]; then
+    hinweis "Neuer Stand: lese das Projekt ein (dauert etwa eine halbe Minute) ..."
     "$GODOT" --headless --path "$projekt" --import >/dev/null 2>&1 || true
+    touch "$liste" 2>/dev/null || true
   fi
   hinweis "Bereit."
 }
