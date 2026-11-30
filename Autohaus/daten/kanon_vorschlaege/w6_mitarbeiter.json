@@ -1,0 +1,13 @@
+{
+  "kapitel": "W1",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-30",
+  "_kennung": "w6_mitarbeiter",
+  "_status": "Vorschlag (Claude). Ergaenzt den Kanon, aendert nichts darin.",
+  "_hinweis": "AP30 Mitarbeiter (K10 mitarbeiter, Inhaberwunsch V25): Einstellen, Lohn, Lernen, Stimmung und Kuendigung nutzen die K10-Ereignisse. Neu ist allein die Abrechnung der Kundenauftraege, die ein freier Mechaniker abarbeitet (K10 deckungsrechnung werkstattbeitrag); Leitplanke: hoechstens kostendeckend, nie Gewinn.",
+  "ereignisse": [
+    {"id": "kundenwerkstatt_abgerechnet", "bereich": "finanzen", "beschreibung": "Am Ende des Marktmonats werden die Kundenauftraege eines Mechanikers abgerechnet, an Tagen ohne eigenen Auftrag; hoechstens so viel, wie er kostet.",
+     "parameter": {"mitarbeiter": "id", "markttage": "ganzzahl", "erloes_eur": "betrag_eur"}}
+  ]
+}

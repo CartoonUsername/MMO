@@ -1447,6 +1447,7 @@ class Zweigbetriebe(unittest.TestCase):
 
     def test_hofleitung_je_marktmonat(self):
         s = self.spiel()
+        s.konfig["mitarbeiter"] = False  # ohne Mitarbeiter-Engine: Pauschale der Hofleitung
         while s.markttag < 28:
             s.schritt()
         e = [x for x in s.protokoll.ereignisse if x["id"] == "zweigbetrieb_abgerechnet"]
@@ -1464,3 +1465,114 @@ class Zweigbetriebe(unittest.TestCase):
         self.assertNotIn("zweig", alt.schnappschuss(), "aeltere Staende bleiben byte-gleich")
         self.assertEqual(alt.befehl({"art": "zweigbetrieb", "standort": "zweigbetrieb_grauthal"})["grund"],
                          "nicht_vorgesehen")
+
+
+class Mitarbeiter(unittest.TestCase):
+    """AP30: Ausschreiben, Einstellen, Lohn, Lernen, Stimmung, Kuendigung, Wirkung je Rolle, Hofleitung."""
+
+    def spiel(self):
+        s = S.Spiel("personal", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        return s
+
+    def einstellen(self, s, rolle, **extra):
+        r = s.befehl(dict({"art": "ausschreiben", "rolle": rolle}, **extra))
+        self.assertTrue(r["ok"], r)
+        r = s.befehl({"art": "einstellen", "bewerber": r["bewerber"][0]})
+        self.assertTrue(r["ok"], r)
+        return s._mitarbeiter(r["mitarbeiter"])
+
+    def test_ausschreiben_und_lebenslauf(self):
+        s = self.spiel()
+        r = s.befehl({"art": "ausschreiben", "rolle": "verkaeufer"})
+        self.assertTrue(1 <= len(r["bewerber"]) <= 3)
+        self.assertEqual(s.befehl({"art": "ausschreiben", "rolle": "verkaeufer"})["grund"], "schon_ausgeschrieben")
+        self.assertEqual(s.befehl({"art": "ausschreiben", "rolle": "einkaeufer"})["grund"], "rolle_unbekannt")
+        x = s.personal["bewerber"][0]
+        lo, hi = S.ROLLEN["verkaeufer"]["spanne_eur"]
+        self.assertTrue(lo <= x["wunsch_eur"] <= hi + 200)
+        self.assertEqual(s.befehl({"art": "einstellen", "bewerber": x["id"], "gehalt_eur": x["wunsch_eur"] - 50})["grund"],
+                         "angebot_zu_niedrig")
+        unter = self.spiel()
+        r = unter.befehl({"art": "ausschreiben", "rolle": "verkaeufer", "gehalt_eur": lo - 100})
+        self.assertEqual(len(r["bewerber"]), 1, "unter dem Band hoechstens ein Bewerber")
+
+    def test_arbeitsplatz_noetig(self):
+        s = self.spiel()
+        r = s.befehl({"art": "ausschreiben", "rolle": "mechaniker"})
+        self.assertEqual(s.befehl({"art": "einstellen", "bewerber": r["bewerber"][0]})["grund"], "kein_arbeitsplatz")
+        r = s.befehl({"art": "ausschreiben", "rolle": "aufbereiter"})
+        self.assertEqual(s.befehl({"art": "einstellen", "bewerber": r["bewerber"][0]})["grund"], "kein_arbeitsplatz")
+        s.ausbau["fertig"] += ["hebebuehne_zwei", "waschplatz_befestigt"]
+        self.assertTrue(s.befehl({"art": "einstellen", "bewerber": s.personal["bewerber"][0]["id"]})["ok"])
+
+    def test_lohn_je_marktmonat(self):
+        s = self.spiel()
+        m = self.einstellen(s, "verkaeufer")
+        while s.markttag < 28:
+            s.schritt()
+        lohn = [e["parameter"] for e in s.protokoll.ereignisse if e["id"] == "lohn_gezahlt"]
+        self.assertEqual(len(lohn), 1)
+        self.assertEqual(lohn[0]["fixum_eur"], m["gehalt_eur"])
+        self.assertEqual(lohn[0]["arbeitgeberaufschlag_eur"], round(m["gehalt_eur"] * 0.22))
+
+    def test_kundenwerkstatt_nie_gewinn(self):
+        s = self.spiel()
+        s.ausbau["fertig"].append("hebebuehne_zwei")
+        m = self.einstellen(s, "mechaniker")
+        s.werkstatt.clear()
+        while s.markttag < 28:
+            s.schritt()
+        kunden = sum(e["parameter"]["erloes_eur"] for e in s.protokoll.ereignisse if e["id"] == "kundenwerkstatt_abgerechnet")
+        lohn = sum(e["parameter"]["fixum_eur"] + e["parameter"]["arbeitgeberaufschlag_eur"]
+                   for e in s.protokoll.ereignisse if e["id"] == "lohn_gezahlt")
+        self.assertGreater(kunden, 0)
+        self.assertLessEqual(kunden, lohn, "hoechstens kostendeckend")
+        del m
+
+    def test_verkaeufer_hebel(self):
+        s = self.spiel()
+        self.einstellen(s, "verkaeufer")
+        self.assertEqual(s.verkaeufer_promille(), 125, "Einarbeitung: halbe Wirkung")
+        for _ in range(14):
+            s.schritt()
+        self.assertEqual(s.verkaeufer_promille(), 250)
+        s.personal["stellen"].append(dict(s.personal["stellen"][0], id="m99"))
+        s.personal["stellen"].append(dict(s.personal["stellen"][0], id="m98"))
+        self.assertEqual(s.verkaeufer_promille(), 500, "zusammen hoechstens 50 Prozent")
+
+    def test_stufe_aus_historie_mit_guetetor(self):
+        m = {"vorgaenge": 80, "nacharbeit": 0, "vielfalt": ["a", "b", "c", "d"], "vielfalt_alt": 0}
+        self.assertEqual(S.Spiel.stufe(m), 3)
+        self.assertEqual(S.Spiel.stufe(dict(m, nacharbeit=13)), 2, "Nacharbeitsquote ueber 15 Prozent")
+        self.assertEqual(S.Spiel.stufe(dict(m, vielfalt=["a"])), 1, "zu wenig Vielfalt")
+
+    def test_unter_band_kuendigt(self):
+        s = self.spiel()
+        m = self.einstellen(s, "verkaeufer")
+        s.befehl({"art": "gehalt_aendern", "mitarbeiter": m["id"], "gehalt_eur": 1000})
+        while s.markttag < 28 * 4:
+            s.schritt()
+        e = [x["parameter"] for x in s.protokoll.ereignisse if x["id"] == "mitarbeiter_gekuendigt"]
+        self.assertEqual(e[0]["von"], "mitarbeiter")
+        self.assertEqual(s.stellen("verkaeufer"), [], "nach der Frist gegangen")
+
+    def test_hofleitung_am_zweigbetrieb(self):
+        s = self.spiel()
+        s.zweig["im_bau"].append({"standort": "zweigbetrieb_grauthal", "rest_tage": 1, "kosten_cent": 0})
+        while s.markttag < 28:
+            s.schritt()
+        hl = s.stellen("hofleitung")
+        self.assertEqual(len(hl), 1)
+        self.assertEqual(hl[0]["standort"], "zweigbetrieb_grauthal")
+        self.assertNotIn("zweigbetrieb_abgerechnet", [e["id"] for e in s.protokoll.ereignisse], "Lohn statt Pauschale")
+        self.assertEqual(s.befehl({"art": "kuendigen", "mitarbeiter": hl[0]["id"]})["grund"], "unverzichtbar")
+
+    def test_schnappschuss(self):
+        s = self.spiel()
+        self.einstellen(s, "verkaeufer")
+        geladen = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(geladen.personal, s.personal)
+        alt = S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V8), QUESTS, VERHANDLUNG)
+        self.assertNotIn("personal", alt.schnappschuss(), "aeltere Staende bleiben byte-gleich")
+        self.assertEqual(alt.befehl({"art": "ausschreiben", "rolle": "verkaeufer"})["grund"], "nicht_vorgesehen")

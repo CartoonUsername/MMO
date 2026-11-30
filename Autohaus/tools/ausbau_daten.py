@@ -46,8 +46,22 @@ def lade(pfad: str = QUELLE) -> dict:
                            "stellplatzkosten_zehntel": round(float(s["stellplatzkosten_eur_je_markttag"]) * 10),
                            "schwerpunkt": list(s["schwerpunkt"]), "region": s["region"]}
                  for s in b["standorte"] if s["id"] != "hof_dornegg"}
+    # Mitarbeiter (AP30): Gehaltsband und K1-Gehalt je Rolle, Einarbeitung, Lernschwellen und Guetetor (K10 lernkurve),
+    # Fehlerwahrscheinlichkeiten je Stufe in Promille mit Kosten und Zusatztagen (K10 fehlerarten)
+    m = b["mitarbeiter"]
+    rollen = {r["id"]: {"spanne_eur": list(r["gehalt_spanne_eur_monat"]), "gehalt_eur": int(r["gehalt_k1_eur_monat"]),
+                        "einarbeitung_markttage": int(r["einarbeitung_markttage"])} for r in m["rollen"]}
+    lk = m["lernkurve"]
+    lernen = {"schwelle": [int(lk["schwelle_vorgaenge"][str(i)]) for i in range(1, 6)],
+              "nacharbeit_max_promille": [0] + [round(float(lk["guetetor"]["nacharbeitsquote_max_fuer_aufstieg"][str(i)]) * 1000)
+                                                for i in range(2, 6)],
+              "vielfalt_min": [0] + [int(lk["guetetor"]["mindestens_verschiedene_bauteile"][str(i)]) for i in range(2, 6)]}
+    fehler = {f["id"]: {"promille": [round(float(f["wahrscheinlichkeit_je_stufe"][str(i)]) * 1000) for i in range(1, 6)],
+                        "kosten_eur": list(f["kosten_eur"]), "zusatztage": list(f["zusatztage_markttage"])}
+              for f in m["fehlerarten"] if f["id"] in ("nacharbeit_noetig", "politur_durchgeschliffen")}
     return {"stufen": stufen, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
-            "standorte": standorte, "hof_stellplatzkosten_zehntel": round(float(hof["stellplatzkosten_eur_je_markttag"]) * 10)}
+            "standorte": standorte, "hof_stellplatzkosten_zehntel": round(float(hof["stellplatzkosten_eur_je_markttag"]) * 10),
+            "rollen": rollen, "lernen": lernen, "fehler": fehler}
 
 
 def als_gdscript(d: dict) -> str:
@@ -64,6 +78,9 @@ def als_gdscript(d: dict) -> str:
     zeilen.append("const REIHENFOLGE := " + wert(list(d["stufen"].keys())))
     zeilen.append("const STANDORTE := " + wert(d["standorte"]))
     zeilen.append("const HOF_STELLPLATZKOSTEN_ZEHNTEL := %d" % d["hof_stellplatzkosten_zehntel"])
+    zeilen.append("const ROLLEN := " + wert(d["rollen"]))
+    zeilen.append("const LERNEN := " + wert(d["lernen"]))
+    zeilen.append("const FEHLER := " + wert(d["fehler"]))
     return "\n".join(zeilen) + "\n"
 
 

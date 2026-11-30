@@ -204,6 +204,17 @@ func test_zweigbetriebe() -> void:
 	soll.erase("zweig")
 	_vergleiche(_pruefwerte(s), soll, "zweigbetriebe")
 
+
+func test_mitarbeiter() -> void:
+	# Mitarbeiter (AP30): Bewerber, Lohn, Lernen, Stimmung, Fehler, Kuendigung, Aufbereitung im Haus wie in Python.
+	var r := _replay("mitarbeiter")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.personal_ansicht(), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["personal"]), "", true),
+		"Personal-Ansicht")
+	soll.erase("personal")
+	_vergleiche(_pruefwerte(s), soll, "mitarbeiter")
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

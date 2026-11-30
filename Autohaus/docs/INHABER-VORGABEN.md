@@ -28,6 +28,7 @@ Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt
 | V22 | 2026-11-30 | **Fahrphysik-Engine und Lauf-Engine** („ne mit fahrphysik engine, laufengine etc.“). Motordaten je Segment, Gänge, Bremswerte und Lauftempo sind Vorschlag (Claude), gegen echte Größen gemessen. | bestätigt |
 | V23 | 2026-11-30 | **Bau-Engine für Gebäude und Immobilien-/Grundstücks-Engine „sehr gut“** (Nachricht während der Arbeit an V22). | bestätigt; umgesetzt als AP26–AP28 (Vorschlag Claude) |
 | V24 | 2026-11-30 | **„mach weiter mit den Zweigbetrieben“** | bestätigt; umgesetzt als AP29 (Vorschlag Claude: K10-Standorte, kostendeckend unter Hofleitung) |
+| V25 | 2026-11-30 | **„mach weiter mit den Mitarbeitern“** | bestätigt; umgesetzt als AP30 (Vorschlag Claude: vier Rollen nach K10, Lohn nach K1, Kundenaufträge höchstens kostendeckend) |
 
 ## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
 

@@ -44,6 +44,8 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   grundstuecke | grundstueck id kaufen|pachten|pacht_beenden|verpachten|verpachtung_beenden|verkaufen
   zweige | zweig grauthal  Zweigbetriebe mit Status, Plaetzen, Nachfrage; einen Zweigbetrieb bauen
   umstellen f2 grauthal|hof   ein Auto per Ueberfuehrung in einen Zweigbetrieb oder zurueck zum Hof
+  personal | ausschreiben mechaniker|werkstattmeister|verkaeufer|aufbereiter | einstellen b1
+  gehalt m1 3200 | kuendigen m1 | hausaufbereitung f2 basis|standard|premium   Mitarbeiter
   kennzeichen              Zulassungsstelle: rotes Haendlerkennzeichen (600 EUR, ein Jahr, keine Kurzzeitkennzeichen)
   schrott f2               zum Schrottplatz Immen: verschrotten zum Schrottwert
   hu f2                    zur Pruefstelle fahren (HU 163 EUR, Nachpruefung 20 EUR)
@@ -461,6 +463,34 @@ class Textspiel:
             r = self.befehl({"art": "ueberstellen", "fahrzeug": args[0], "standort": _standort(args[1])})
             if r["ok"]:
                 self.sag(f"  Umgestellt, Kosten {eur(r['kosten_cent'])}.")
+        elif c == "personal":
+            a = self.spiel.personal_ansicht()
+            self.sag(f"  Loehne im Monat {eur(a['lohn_monat_cent'])} · Verkaeufer +{a['verkaeufer_promille'] / 10:.0f} von 100")
+            for m in a["mitarbeiter"]:
+                self.sag(f"  {m['id']} {m['name']}: {m['rolle']}, Stufe {m['stufe']}, {m['stimmung']}, {m['vorgaenge']}"
+                         f" Vorgaenge ({m['nacharbeit']} Nacharbeit), Gehalt {m['gehalt_eur']} EUR")
+            for x in a["bewerber"]:
+                self.sag(f"  Bewerbung {x['id']} {x['name']}: {x['rolle']}, {x['erfahrung_jahre']} Jahre, Stufe {x['stufe']},"
+                         f" {x['vorgaenge']} Vorgaenge ({x['nacharbeit']} Nacharbeit), moechte {x['wunsch_eur']} EUR")
+        elif c == "ausschreiben" and args:
+            r = self.befehl({"art": "ausschreiben", "rolle": args[0]})
+            if r["ok"]:
+                self.sag(f"  Anzeige geschaltet, {len(r['bewerber'])} Bewerbung(en): {', '.join(r['bewerber'])}.")
+        elif c == "einstellen" and args:
+            r = self.befehl({"art": "einstellen", "bewerber": args[0]})
+            if r["ok"]:
+                self.sag(f"  Eingestellt als {r['mitarbeiter']}.")
+        elif c == "gehalt" and len(args) > 1:
+            if self.befehl({"art": "gehalt_aendern", "mitarbeiter": args[0], "gehalt_eur": int(args[1])})["ok"]:
+                self.sag("  Gehalt geaendert.")
+        elif c == "kuendigen" and args:
+            r = self.befehl({"art": "kuendigen", "mitarbeiter": args[0]})
+            if r["ok"]:
+                self.sag(f"  Gekuendigt, letzter Markttag {r['letzter_markttag']}.")
+        elif c == "hausaufbereitung" and len(args) > 1:
+            r = self.befehl({"art": "aufbereiten", "fahrzeug": args[0], "umfang": args[1], "im_haus": True})
+            if r["ok"]:
+                self.sag(f"  Aufbereitung im Haus fuer {eur(r['kosten_cent'])} Material, {r['markttage']} Markttage.")
         elif c == "kennzeichen":
             r = self.befehl({"art": "haendlerkennzeichen"})
             if r["ok"]:

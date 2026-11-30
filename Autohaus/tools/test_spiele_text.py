@@ -188,3 +188,9 @@ class NamenImDrehbuch(unittest.TestCase):
         spiel, text, _ = _lauf("probe-2", "1\n1\nszene\n1\n1\n1\n1\nzweige\nzweig grauthal\numstellen f1 seegrund\nende\n")
         self.assertIn("zweigbetrieb_grauthal: voraussetzung", text)
         self.assertEqual(spiel.spiel.zweig["im_bau"], [])
+
+    def test_textmodus_personal(self):
+        spiel, text, _ = _lauf("probe-2", "1\n1\nszene\n1\n1\n1\n1\nausschreiben verkaeufer\npersonal\neinstellen b1\npersonal\nende\n")
+        self.assertIn("Anzeige geschaltet", text)
+        self.assertIn("Eingestellt als m", text)
+        self.assertEqual(len(spiel.spiel.stellen("verkaeufer")), 1)

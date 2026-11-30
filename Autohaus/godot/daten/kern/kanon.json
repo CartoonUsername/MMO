@@ -6506,6 +6506,17 @@
     "fahrzeuge": "ganzzahl"
    },
    "_herkunft": "w5_zweigbetriebe.json"
+  },
+  {
+   "id": "kundenwerkstatt_abgerechnet",
+   "bereich": "finanzen",
+   "beschreibung": "Am Ende des Marktmonats werden die Kundenauftraege eines Mechanikers abgerechnet, an Tagen ohne eigenen Auftrag; hoechstens so viel, wie er kostet.",
+   "parameter": {
+    "mitarbeiter": "id",
+    "markttage": "ganzzahl",
+    "erloes_eur": "betrag_eur"
+   },
+   "_herkunft": "w6_mitarbeiter.json"
   }
  ],
  "statistik_einheiten": [
@@ -11445,6 +11456,7 @@
   "w2_fahrzeugkatalog.json",
   "w3_orte_zulassung_schrott.json",
   "w4_immobilien.json",
-  "w5_zweigbetriebe.json"
+  "w5_zweigbetriebe.json",
+  "w6_mitarbeiter.json"
  ]
 }

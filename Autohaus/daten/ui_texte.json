@@ -5219,6 +5219,157 @@
       "de": "Hier ist noch kein Zweigbetrieb von dir. Bauen lässt er sich im Büro unter Zweigbetriebe.",
       "en": "You have no branch here yet. You can build one from the office under Branches.",
       "bildschirm": "welt"
+    },
+    "mitarbeiter.lage.zeile": {
+      "de": "Löhne im Monat mit Aufschlag: {betrag}  ·  Verkäufer bringen {wert} von 100 mehr Kunden auf den Hof",
+      "en": "Wages per month incl. employer costs: {betrag}  ·  salespeople bring {wert} in 100 more customers to the yard",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.hinweis.zeile": {
+      "de": "Gelernt wird nur aus eigener Arbeit. Mechaniker brauchen eine freie Hebebühne, Aufbereiter den Waschplatz; ohne eigenen Auftrag macht ein Mechaniker Kundenaufträge, die höchstens seine Kosten decken.",
+      "en": "Staff learn only from their own work. Mechanics need a free lift, valeters the wash bay; without an order of ours a mechanic takes customer jobs that at most cover his costs.",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.person.zeile": {
+      "de": "{name}  ·  {rolle}  ·  Stufe {stufe}  ·  {stimmung}",
+      "en": "{name}  ·  {rolle}  ·  level {stufe}  ·  {stimmung}",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.historie.zeile": {
+      "de": "{vorgaenge} Vorgänge, davon {nacharbeit} mit Nacharbeit  ·  Gehalt {gehalt} (üblich {von} bis {bis})",
+      "en": "{vorgaenge} jobs, {nacharbeit} of them reworked  ·  salary {gehalt} (usual {von} to {bis})",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.in_einarbeitung.zeile": {
+      "de": "in der Einarbeitung: halbe Leistung, doppelt so viele Fehler",
+      "en": "being trained: half the output, twice the mistakes",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.geht.zeile": {
+      "de": "gekündigt, letzter Tag {tag}",
+      "en": "notice given, last day {tag}",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.standort.zeile": {
+      "de": "leitet {ort}",
+      "en": "runs {ort}",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.mehr_gehalt.knopf": {
+      "de": "Gehalt plus {betrag}",
+      "en": "Salary plus {betrag}",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.weniger_gehalt.knopf": {
+      "de": "Gehalt minus {betrag}",
+      "en": "Salary minus {betrag}",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.kuendigen.knopf": {
+      "de": "Kündigen (vier Wochen Frist)",
+      "en": "Give notice (four weeks)",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.ausschreiben.titel": {
+      "de": "Stelle im Anzeiger ausschreiben",
+      "en": "Advertise a job in the paper",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.ausschreiben.knopf": {
+      "de": "{rolle} suchen ({kosten})",
+      "en": "Look for a {rolle} ({kosten})",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.bewerber.titel": {
+      "de": "Bewerbungen",
+      "en": "Applications",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.bewerber.zeile": {
+      "de": "{name}  ·  {rolle}  ·  {jahre} Jahre Erfahrung  ·  Stufe {stufe}",
+      "en": "{name}  ·  {rolle}  ·  {jahre} years of experience  ·  level {stufe}",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.bewerber_historie.zeile": {
+      "de": "Letzte Stelle: {vorgaenge} Vorgänge, davon {nacharbeit} mit Nacharbeit  ·  möchte {wunsch}",
+      "en": "Last job: {vorgaenge} jobs, {nacharbeit} of them reworked  ·  asks for {wunsch}",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.einstellen_fuer.knopf": {
+      "de": "Einstellen für {gehalt}",
+      "en": "Hire for {gehalt}",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.aufbereitung.titel": {
+      "de": "Aufbereitung im Haus (nur Material)",
+      "en": "Valeting in-house (materials only)",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.keine.zeile": {
+      "de": "Noch niemand angestellt.",
+      "en": "Nobody employed yet.",
+      "bildschirm": "mitarbeiter"
+    },
+    "hof.personal.knopf": {
+      "de": "Personal",
+      "en": "Staff",
+      "bildschirm": "hof"
+    },
+    "mitarbeiter.rolle_mechaniker.option": {
+      "de": "Mechaniker",
+      "en": "mechanic",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.rolle_werkstattmeister.option": {
+      "de": "Werkstattmeister",
+      "en": "workshop foreman",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.rolle_verkaeufer.option": {
+      "de": "Verkäufer",
+      "en": "salesperson",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.rolle_aufbereiter.option": {
+      "de": "Aufbereiter",
+      "en": "valeter",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.rolle_hofleitung.option": {
+      "de": "Hofleitung",
+      "en": "branch manager",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.stimmung_kuendigungsbereit.option": {
+      "de": "will kündigen",
+      "en": "about to quit",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.stimmung_unzufrieden.option": {
+      "de": "unzufrieden",
+      "en": "discontent",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.stimmung_neutral.option": {
+      "de": "neutral",
+      "en": "neutral",
+      "bildschirm": "mitarbeiter",
+      "gleich_ok": true
+    },
+    "mitarbeiter.stimmung_zufrieden.option": {
+      "de": "zufrieden",
+      "en": "content",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.stimmung_begeistert.option": {
+      "de": "begeistert",
+      "en": "enthusiastic",
+      "bildschirm": "mitarbeiter"
+    },
+    "mitarbeiter.aufbereiten.knopf": {
+      "de": "Aufbereiten: {umfang}",
+      "en": "Valet: {umfang}",
+      "bildschirm": "mitarbeiter"
     }
   }
 }

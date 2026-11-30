@@ -91,7 +91,8 @@ TAGESUHR = {"beginn": 7 * 60, "feierabend": 19 * 60,
                         "aufbereiten": 15, "fremdreparatur": 15, "gebrauchtteil": 30, "an_grosshandel": 20,
                         "markt_beobachten": 20, "kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120,
                         "zertifizierung": 30, "haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20,
-                        "zweigbetrieb": 20, "ueberstellen": 60}}
+                        "zweigbetrieb": 20, "ueberstellen": 60,
+                        "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15}}
 # Handlungen an einem Angebot: beim ersten Mal kommt die Wegzeit dazu (hinfahren, Termin, zurueck).
 MIT_WEG = ("pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine")
 
@@ -186,6 +187,30 @@ HOF_STELLPLATZKOSTEN_ZEHNTEL = AUSBAU["hof_stellplatzkosten_zehntel"]
 HOFLEITUNG_EUR_MONAT = 4148
 UEBERFUEHRUNG_EUR = 90
 SCHWERPUNKT_PROMILLE = 1100
+# Mitarbeiter (AP30, K10 mitarbeiter, Inhaberwunsch V25; Vorschlag Claude): Stelle im Anzeiger ausschreiben (120 EUR),
+# 1 bis 3 Bewerber mit lesbarem Lebenslauf (Vorgaenge, Nacharbeiten, Vielfalt; keine verborgenen Werte), einstellen ab
+# Gehaltswunsch. Lohn je Marktmonat: Fixum anteilig nach Markttagen plus 22 Prozent Arbeitgeberaufschlag (K1), der
+# Verkaeufer zusaetzlich 10 Prozent vom Rohertrag, mindestens 100 EUR je Verkauf (K1). Lernen nur aus eigener Arbeit
+# (K10 lernkurve mit Guetetor), Stimmung je Marktmonat aus Gehalt im Band, Sozialraum und angeordnetem Pfusch;
+# kuendigungsbereit ueber einen Marktmonat -> Kuendigung mit 28 Markttagen Frist. Wirkung: jeder Mechaniker arbeitet
+# einen Werkstattauftrag (bis zur Zahl der Hebebuehnen, der Inhaber arbeitet einen), Fehler nach K10 fehlerarten; der
+# Werkstattmeister faengt Nacharbeit vor dem Kunden ab; Verkaeufer heben die Verkaufschance am Hof um 25 Prozent
+# (zusammen hoechstens 50, K1); Aufbereiter bereiten im Haus auf (nur Material, 30 Prozent des Fremdpreises); die
+# Hofleitung uebernimmt jeden Zweigbetrieb. In der Einarbeitung (14 Markttage) halbe Leistung, doppelte Fehler.
+EINSTELLBAR = ("mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter")
+ROLLEN = AUSBAU["rollen"]
+LERNEN = AUSBAU["lernen"]
+FEHLER = AUSBAU["fehler"]
+PERSONAL = {"anzeige_eur": 120, "bewerber_markttage": 14, "kuendigungsfrist_markttage": 28, "aufschlag_prozent": 22,
+            "material_prozent": 30, "verkaeufer_promille": 250, "verkaeufer_deckel_promille": 500,
+            "provision_prozent": 10, "provision_min_eur": 100, "max": {"werkstattmeister": 1, "verkaeufer": 2,
+                                                                       "aufbereiter": 2}}
+STIMMUNGEN = ("kuendigungsbereit", "unzufrieden", "neutral", "zufrieden", "begeistert")
+STIMMUNG_FEHLER_PROZENT = (150, 125, 100, 90, 80)
+VORNAMEN = ("Anja", "Bernd", "Cem", "Dana", "Emil", "Frieda", "Gerrit", "Hilal", "Ivo", "Jana", "Kai", "Lotte",
+            "Mats", "Nele", "Ole", "Pia")
+NACHNAMEN = ("Albers", "Brink", "Claasen", "Dreyer", "Engel", "Focke", "Grote", "Hinz", "Iken", "Janssen", "Kruse",
+             "Lohmann", "Meinke", "Nolte", "Ortmann", "Petersen")
 # Einzelne Pruefschritte am Angebot (K9 pruefschritte: Kosten, Minuten, Baugruppen mit Trefferwahrscheinlichkeit).
 PRUEFSCHRITTE = {
     "papierpruefung": {"kosten_eur": 0, "minuten": 15, "treffer": {}},
@@ -264,25 +289,29 @@ def _nummer(kennung: str) -> int:
 SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7,
               "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000, "pruefstufen_getrennt": True,
               "tagesuhr": True, "ruhetag": True, "diagnose": True, "ausbau": True, "immobilien": True,
-              "zweigbetriebe": True}
+              "zweigbetriebe": True, "mitarbeiter": True}
 # Der Spielmodus vor der Probefahrt-Pruefstufe (bis 2026-11-29): Golden-Vektoren und Replays aus dieser Zeit
 # laufen weiter damit und bleiben unveraendert gueltig.
 SPIELMODUS_V1 = {k: v for k, v in SPIELMODUS.items() if k not in ("pruefstufen_getrennt", "tagesuhr", "ruhetag",
-                                                                  "diagnose", "ausbau", "immobilien", "zweigbetriebe")}
+                                                                  "diagnose", "ausbau", "immobilien", "zweigbetriebe",
+                                                                  "mitarbeiter")}
 # Der Spielmodus vor der Tagesuhr (bis Mittag 2026-11-30): die Replays dieses Tages laufen weiter damit.
 SPIELMODUS_V2 = {k: v for k, v in SPIELMODUS.items() if k not in ("tagesuhr", "ruhetag", "diagnose", "ausbau",
-                                                                  "immobilien", "zweigbetriebe")}
+                                                                  "immobilien", "zweigbetriebe", "mitarbeiter")}
 # Der Spielmodus vor dem Ruhetag (bis Abend 2026-11-30): Replays mit Tagesuhr, aber ohne Sonntag.
 SPIELMODUS_V3 = {k: v for k, v in SPIELMODUS.items() if k not in ("ruhetag", "diagnose", "ausbau", "immobilien",
-                                                                  "zweigbetriebe")}
+                                                                  "zweigbetriebe", "mitarbeiter")}
 # Der Spielmodus vor der Diagnose-Meisterschaft (bis Abend 2026-11-30): Replay mit Abendberichten.
-SPIELMODUS_V4 = {k: v for k, v in SPIELMODUS.items() if k not in ("diagnose", "ausbau", "immobilien", "zweigbetriebe")}
+SPIELMODUS_V4 = {k: v for k, v in SPIELMODUS.items() if k not in ("diagnose", "ausbau", "immobilien", "zweigbetriebe",
+                                                                  "mitarbeiter")}
 # Der Spielmodus vor der Bau-Engine (bis Abend 2026-11-30): Replays mit Diagnose, Zulassung und Spielfigur.
-SPIELMODUS_V5 = {k: v for k, v in SPIELMODUS.items() if k not in ("ausbau", "immobilien", "zweigbetriebe")}
+SPIELMODUS_V5 = {k: v for k, v in SPIELMODUS.items() if k not in ("ausbau", "immobilien", "zweigbetriebe", "mitarbeiter")}
 # Der Spielmodus vor der Immobilien-Engine (bis Abend 2026-11-30): Replay der Bau-Engine.
-SPIELMODUS_V6 = {k: v for k, v in SPIELMODUS.items() if k not in ("immobilien", "zweigbetriebe")}
+SPIELMODUS_V6 = {k: v for k, v in SPIELMODUS.items() if k not in ("immobilien", "zweigbetriebe", "mitarbeiter")}
 # Der Spielmodus vor den Zweigbetrieben (bis Abend 2026-11-30): Replay der Immobilien-Engine.
-SPIELMODUS_V7 = {k: v for k, v in SPIELMODUS.items() if k != "zweigbetriebe"}
+SPIELMODUS_V7 = {k: v for k, v in SPIELMODUS.items() if k not in ("zweigbetriebe", "mitarbeiter")}
+# Der Spielmodus vor den Mitarbeitern (bis Abend 2026-11-30): Replay der Zweigbetriebe.
+SPIELMODUS_V8 = {k: v for k, v in SPIELMODUS.items() if k != "mitarbeiter"}
 
 
 class Spiel:
@@ -329,6 +358,7 @@ class Spiel:
         self.ausbau = self._ausbau_neu()  # Bau-Engine (AP26, nur wirksam mit konfig ausbau)
         self.immobilien = self._immobilien_neu()  # Immobilien-Engine (AP28, nur wirksam mit konfig immobilien)
         self.zweig = self._zweig_neu()  # Zweigbetriebe (AP29, nur wirksam mit konfig zweigbetriebe)
+        self.personal = self._personal_neu()  # Mitarbeiter (AP30, nur wirksam mit konfig mitarbeiter)
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.diagnose = self._diagnose_neu()  # Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -507,6 +537,14 @@ class Spiel:
             ergebnis = self._zweigbetrieb(b)
         elif art == "ueberstellen":
             ergebnis = self._ueberstellen(b)
+        elif art == "ausschreiben":
+            ergebnis = self._ausschreiben(b)
+        elif art == "einstellen":
+            ergebnis = self._einstellen(b)
+        elif art == "kuendigen":
+            ergebnis = self._kuendigen(b)
+        elif art == "gehalt_aendern":
+            ergebnis = self._gehalt_aendern(b)
         elif art == "angebot_besuchen":
             ergebnis = self._angebot_besuchen(b)
         elif art == "spielfigur":
@@ -861,6 +899,12 @@ class Spiel:
             return {"ok": False, "grund": sperre}
         f = p["fahrzeug"]
         kosten = cent(cfg["umfang"][umfang]["kosten_eur"] * cfg["segment_kostenfaktor"][f["segment"]])
+        wer = AUFBEREITUNG_ORT
+        if b.get("im_haus"):  # Aufbereiter im eigenen Betrieb (AP30): nur Material
+            wer = self._freier_aufbereiter()
+            if wer in ("nicht_vorgesehen", "kein_aufbereiter", "kein_arbeitsplatz", "aufbereiter_belegt"):
+                return {"ok": False, "grund": wer}
+            kosten = K.teile_gerundet(kosten * PERSONAL["material_prozent"], 100)
         if kosten > self.kasse_cent:
             return {"ok": False, "grund": "liquiditaet"}
         self._buche(-kosten)
@@ -870,7 +914,9 @@ class Spiel:
                                      "wert_vorher_cent": cent(P.marktwert(self._fahrzeug(f), self._tag(), self.markt,
                                                                           modell=self.modell,
                                                                           kanon=self.kanon)["marktwert_eur"])}
-        self._schreibe("aufbereitung_begonnen", {"fahrzeug": p["id"], "umfang": umfang, "mitarbeiter": AUFBEREITUNG_ORT})
+        if wer != AUFBEREITUNG_ORT:
+            p["aufbereitung_auftrag"]["mitarbeiter"] = wer
+        self._schreibe("aufbereitung_begonnen", {"fahrzeug": p["id"], "umfang": umfang, "mitarbeiter": wer})
         return {"ok": True, "kosten_cent": kosten, "markttage": dauer}
 
     def fremdreparatur_angebot(self, fid: str, ort: str, bauteil: str) -> dict | None:
@@ -1008,6 +1054,11 @@ class Spiel:
     def _werkstatt_fertig(self, w: dict) -> None:
         p = self._suche(self.bestand, w["fahrzeug"])
         ziel = int(w.get("ziel", self.modell["reparatur"]["zielstufe_nach_reparatur"]))
+        m = self._mitarbeiter(w.get("mitarbeiter"))
+        if m is not None:
+            ziel = self._mechaniker_fertig(w, m, p, ziel)
+            if ziel < 0:
+                return  # Nacharbeit: der Auftrag bleibt in der Werkstatt
         notloesung = w.get("qualitaet") == "notloesung"
         if w.get("qualitaet") == "gebrauchtteil":
             haelt = P._gleichverteilt(self.seed, "gebrauchtteil", w["id"]) < GEBRAUCHTTEIL["haelt"]
@@ -1318,6 +1369,8 @@ class Spiel:
                 continue
             self.zweig["im_bau"].remove(b)
             self.zweig["offen"].append(b["standort"])
+            if self.konfig.get("mitarbeiter", False):
+                self._hofleitung_einsetzen(b["standort"])
             self._schreibe("zweigbetrieb_eroeffnet", {"ort": b["standort"], "region": STANDORTE[b["standort"]]["region"],
                                                       "kosten_eur": eur(b["kosten_cent"]), "hofleitung": "hofleitung"})
 
@@ -1374,6 +1427,366 @@ class Spiel:
                         "rest_tage": bau["rest_tage"] if bau else 0}
         return {"standorte": aus, "hofleitung_cent": cent(HOFLEITUNG_EUR_MONAT) * len(self.zweig["offen"]),
                 "am_hof": self.am_hof()}
+
+    # ------------------------------------------------------------------ Mitarbeiter (AP30)
+    @staticmethod
+    def _personal_neu() -> dict:
+        return {"stellen": [], "bewerber": [], "zaehler": 0, "pfusch": 0, "jonas": False}
+
+    def _mitarbeiter(self, mid) -> dict | None:
+        if not mid or not self.konfig.get("mitarbeiter", False):
+            return None
+        return self._suche(self.personal["stellen"], mid)
+
+    def in_einarbeitung(self, m: dict) -> bool:
+        return self.markttag - m["seit"] < ROLLEN[m["rolle"]]["einarbeitung_markttage"]
+
+    @staticmethod
+    def stufe(m: dict) -> int:
+        """Fertigkeitsstufe aus der Arbeitshistorie (K10 lernkurve): Schwelle, Nacharbeitsquote, Vielfalt."""
+        st = 1
+        vielfalt = len(m["vielfalt"]) + m["vielfalt_alt"]
+        for i in range(1, 5):
+            if m["vorgaenge"] >= LERNEN["schwelle"][i] and vielfalt >= LERNEN["vielfalt_min"][i] \
+                    and m["nacharbeit"] * 1000 <= LERNEN["nacharbeit_max_promille"][i] * m["vorgaenge"]:
+                st = i + 1
+            else:
+                break
+        return st
+
+    def stellen(self, rolle: str) -> list[dict]:
+        return [m for m in self.personal["stellen"] if m["rolle"] == rolle]
+
+    def verkaeufer_promille(self) -> int:
+        """K1: jeder Verkaeufer hebt die Verkaufschance am Hof um 25 Prozent, zusammen hoechstens 50; in der
+        Einarbeitung zur Haelfte."""
+        summe = 0
+        for m in self.stellen("verkaeufer"):
+            summe += PERSONAL["verkaeufer_promille"] // (2 if self.in_einarbeitung(m) else 1)
+        return min(summe, PERSONAL["verkaeufer_deckel_promille"])
+
+    def _fehler(self, art: str, m: dict, anlass: str) -> bool:
+        """Fehler nach K10 fehlerarten: Wahrscheinlichkeit je Stufe, mal Stimmung, in der Einarbeitung doppelt."""
+        schwelle = FEHLER[art]["promille"][self.stufe(m) - 1] * STIMMUNG_FEHLER_PROZENT[m["stimmung"] - 1] \
+            * (2 if self.in_einarbeitung(m) else 1)
+        return K.zufall(self.seed, "mitarbeiterfehler", anlass, self.markttag, 0) * 100000 < schwelle
+
+    def _spanne(self, art: str, feld: str, anlass: str) -> int:
+        lo, hi = FEHLER[art][feld]
+        return lo + int(K.zufall(self.seed, "fehler_" + feld, anlass, self.markttag, 0) * (hi - lo + 1))
+
+    def _vorgang(self, m: dict, vorgang: str, fahrzeug: str, vielfalt: str, ergebnis: str) -> None:
+        """Arbeitsvorgang verbuchen (K10): hoechstens einer je Fahrzeug und Bauteil, sechs je Markttag."""
+        if m["tag"][0] != self.markttag:
+            m["tag"] = [self.markttag, 0]
+        schluessel = fahrzeug + "|" + vielfalt
+        zaehlt = schluessel not in m["erledigt"] and m["tag"][1] < 6
+        if zaehlt:
+            m["tag"][1] += 1
+            m["vorgaenge"] += 1
+            m["erledigt"].append(schluessel)
+            if vielfalt not in m["vielfalt"]:
+                m["vielfalt"].append(vielfalt)
+        self._schreibe("arbeitsvorgang_verbucht", {"mitarbeiter": m["id"], "vorgang": vorgang, "fahrzeug": fahrzeug,
+                                                   "ergebnis": ergebnis, "zaehlt_fuer_fertigkeit": zaehlt})
+
+    def _werkstatt_mit_personal(self, buehnen) -> None:
+        """Je Arbeiter ein Auftrag: der Inhaber und jeder Mechaniker, hoechstens so viele wie Hebebuehnen. Ein
+        Auftrag behaelt seinen Mechaniker; in der Einarbeitung kommt er nur jeden zweiten Markttag voran."""
+        arbeiter = ["inhaber"] + [m["id"] for m in self.stellen("mechaniker")]
+        grenze = len(arbeiter) if buehnen is None else min(buehnen, len(arbeiter))
+        frei = list(arbeiter)
+        for n, w in enumerate(sorted(self.werkstatt, key=lambda x: _nummer(x["id"]))):
+            if n >= grenze:
+                break
+            wer = w.get("mitarbeiter", "inhaber")
+            if wer not in frei:
+                wer = frei[0]
+            frei.remove(wer)
+            if wer != w.get("mitarbeiter", "inhaber"):
+                if wer == "inhaber":
+                    del w["mitarbeiter"]
+                else:
+                    w["mitarbeiter"] = wer
+                    self._schreibe("aufgabe_zugewiesen", {"mitarbeiter": wer, "aufgabe": "reparatur",
+                                                          "fahrzeug": w["fahrzeug"], "tag": self.spieltag})
+            m = self._mitarbeiter(w.get("mitarbeiter"))
+            if m is not None and self.in_einarbeitung(m) and self.markttag % 2 == 1:
+                continue
+            w["rest_markttage"] -= 1
+            if w["rest_markttage"] <= 0:
+                self._werkstatt_fertig(w)
+        # freie Mechaniker arbeiten Kundenauftraege ab (K10 Werkstattbeitrag): hoechstens kostendeckend, nie Gewinn
+        for wer in frei:
+            m = self._mitarbeiter(wer)
+            if m is not None and not self.in_einarbeitung(m):
+                gehalt = min(m["gehalt_eur"], ROLLEN["mechaniker"]["gehalt_eur"])
+                m["kunden_cent"] += K.teile_gerundet(cent(gehalt) * (100 + PERSONAL["aufschlag_prozent"]),
+                                                     100 * int(self.modell["zeit"]["markttage_je_marktmonat"]))
+                m["kunden_tage"] += 1
+
+    def _mechaniker_fertig(self, w: dict, m: dict, p: dict, ziel: int) -> int:
+        """Freigabe eines Mechaniker-Auftrags. Gibt die Zielstufe zurueck oder -1, wenn der Werkstattmeister
+        Nacharbeit anordnet."""
+        leute = self.stellen("werkstattmeister")
+        meister = leute[0] if leute else None
+        bauteil = w["bauteil"]
+        if not w.get("nachgearbeitet") and self._fehler("nacharbeit_noetig", m, w["id"]):
+            m["nacharbeit"] += 1
+            if meister is not None:  # die Qualitaetsfreigabe faellt durch: Nacharbeit vor dem Kunden
+                kosten = cent(self._spanne("nacharbeit_noetig", "kosten_eur", w["id"]))
+                tage = self._spanne("nacharbeit_noetig", "zusatztage", w["id"])
+                self._buche(-kosten)
+                p["reparatur_cent"] += kosten
+                w["rest_markttage"] = tage
+                w["nachgearbeitet"] = True
+                self._schreibe("mitarbeiter_fehler", {"mitarbeiter": m["id"], "vorgang": "reparatur",
+                                                      "folge": "nacharbeit", "kosten_eur": eur(kosten)})
+                self._vorgang(meister, "qualitaetsfreigabe", p["id"], bauteil, "zurueckgewiesen")
+                self._vorgang(m, "reparatur", p["id"], bauteil, "nacharbeit")
+                return -1
+            # ohne Meister faellt es erst dem Kunden auf: das Bauteil bleibt auf Stufe 3
+            self._schreibe("mitarbeiter_fehler", {"mitarbeiter": m["id"], "vorgang": "reparatur",
+                                                  "folge": "unbemerkt", "kosten_eur": eur(0)})
+            self._vorgang(m, "reparatur", p["id"], bauteil, "mangelhaft")
+            return max(ziel, 3)
+        if meister is not None:
+            self._vorgang(meister, "qualitaetsfreigabe", p["id"], bauteil, "freigegeben")
+        self._vorgang(m, "reparatur", p["id"], bauteil, "erledigt")
+        return ziel
+
+    def _freier_aufbereiter(self) -> str:
+        if not self.konfig.get("mitarbeiter", False):
+            return "nicht_vorgesehen"
+        leute = self.stellen("aufbereiter")
+        if not leute:
+            return "kein_aufbereiter"
+        if self.konfig.get("ausbau", False) and "waschplatz_befestigt" not in self.ausbau["fertig"]:
+            return "kein_arbeitsplatz"
+        belegt = [q["aufbereitung_auftrag"].get("mitarbeiter", "") for q in self.bestand if q.get("aufbereitung_auftrag")]
+        for m in leute:
+            if m["id"] not in belegt:
+                return m["id"]
+        return "aufbereiter_belegt"
+
+    def _aufbereiter_fertig(self, m: dict, p: dict, auftrag: dict) -> None:
+        anlass = p["id"] + "|" + auftrag["umfang"]
+        ergebnis = "erledigt"
+        if self._fehler("politur_durchgeschliffen", m, anlass):
+            kosten = cent(self._spanne("politur_durchgeschliffen", "kosten_eur", anlass))
+            self._buche(-kosten)
+            p["reparatur_cent"] += kosten
+            m["nacharbeit"] += 1
+            ergebnis = "nacharbeit"
+            self._schreibe("mitarbeiter_fehler", {"mitarbeiter": m["id"], "vorgang": "aufbereitung",
+                                                  "folge": "lack_nachbessern", "kosten_eur": eur(kosten)})
+        self._vorgang(m, "aufbereitung", p["id"], p["fahrzeug"]["segment"], ergebnis)
+
+    def _provision(self, p: dict, f: P.Fahrzeug, rohertrag: int) -> None:
+        """K1: 10 Prozent vom Rohertrag, mindestens 100 EUR, an den Verkaeufer mit den wenigsten Vorgaengen."""
+        m = None
+        for x in self.stellen("verkaeufer"):
+            if m is None or x["vorgaenge"] < m["vorgaenge"]:
+                m = x
+        if m is None:
+            return
+        m["provision_cent"] += max(cent(PERSONAL["provision_min_eur"]),
+                                   K.teile_gerundet(max(0, rohertrag) * PERSONAL["provision_prozent"], 100))
+        self._vorgang(m, "verkauf", p["id"], f.segment, "verkauft")
+
+    def _neuer_mitarbeiter(self, rolle: str, name: str, gehalt_eur: int, vorgaenge: int = 0, nacharbeit: int = 0,
+                           vielfalt_alt: int = 0) -> dict:
+        self.personal["zaehler"] += 1
+        m = {"id": f"m{self.personal['zaehler']}", "rolle": rolle, "name": name, "gehalt_eur": gehalt_eur,
+             "seit": self.markttag, "vorgaenge": vorgaenge, "nacharbeit": nacharbeit, "vielfalt_alt": vielfalt_alt,
+             "vielfalt": [], "erledigt": [], "tag": [self.markttag, 0], "stimmung": 3, "tage": 0, "provision_cent": 0,
+             "kuendigungsbereit_seit": None, "letzter_markttag": None, "kunden_cent": 0, "kunden_tage": 0}
+        self.personal["stellen"].append(m)
+        self._schreibe("mitarbeiter_eingestellt", {"mitarbeiter": m["id"], "rolle": rolle, "gehalt_eur": gehalt_eur,
+                                                   "tag": self.spieltag})
+        return m
+
+    def _hofleitung_einsetzen(self, standort: str) -> None:
+        z = K.zufall(self.seed, "hofleitung", standort, self.markttag, 0)
+        name = VORNAMEN[int(z * len(VORNAMEN))] + " " + NACHNAMEN[int(z * 1000) % len(NACHNAMEN)]
+        m = self._neuer_mitarbeiter("hofleitung", name, ROLLEN["hofleitung"]["gehalt_eur"], 200, 8, 6)
+        m["standort"] = standort
+
+    def _ausschreiben(self, b: dict) -> dict:
+        """Stelle im Anzeiger ausschreiben (K10 bewerbungsgespraech): 1 bis 3 Bewerber, unter dem Band hoechstens einer."""
+        if not self.konfig.get("mitarbeiter", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        rolle = b.get("rolle")
+        if rolle not in EINSTELLBAR:
+            return {"ok": False, "grund": "rolle_unbekannt"}
+        pe = self.personal
+        if any(x["rolle"] == rolle for x in pe["bewerber"]):
+            return {"ok": False, "grund": "schon_ausgeschrieben"}
+        kosten = cent(PERSONAL["anzeige_eur"])
+        if kosten > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        r = ROLLEN[rolle]
+        angebot = int(b.get("gehalt_eur", r["gehalt_eur"]))
+        lo, hi = r["spanne_eur"]
+        self._buche(-kosten)
+        self._schreibe("stelle_ausgeschrieben", {"rolle": rolle, "gehalt_angebot_eur": angebot, "tag": self.spieltag})
+        anzahl = 1 if angebot < lo else 1 + int(K.zufall(self.seed, "bewerber", rolle, self.markttag, 0) * 3)
+        neu = []
+        for i in range(anzahl):
+            pe["zaehler"] += 1
+            bid = f"b{pe['zaehler']}"
+            z = [K.zufall(self.seed, "bewerber", bid, self.markttag, k) for k in range(5)]
+            name = VORNAMEN[int(z[0] * len(VORNAMEN))] + " " + NACHNAMEN[int(z[1] * len(NACHNAMEN))]
+            erfahrung = int(z[2] * 16)
+            if rolle == "aufbereiter" and not pe["jonas"]:  # Kanon: Jonas Wiegand, spaeter Aufbereiter
+                pe["jonas"], name, erfahrung = True, "Jonas Wiegand", 1
+            vorgaenge = min(199, erfahrung * 15)
+            nacharbeit = vorgaenge * (20 + int(z[3] * 120)) // 1000
+            x = {"id": bid, "rolle": rolle, "name": name, "erfahrung_jahre": erfahrung, "vorgaenge": vorgaenge,
+                 "nacharbeit": nacharbeit, "vielfalt_alt": min(8, erfahrung // 2 + 1), "vielfalt": [],
+                 "angebot_eur": angebot, "bis_markttag": self.markttag + PERSONAL["bewerber_markttage"]}
+            st = self.stufe(x)
+            x["wunsch_eur"] = (lo + (hi - lo) * (st - 1) // 4 + int(z[4] * 200) + 25) // 50 * 50
+            pe["bewerber"].append(x)
+            neu.append(bid)
+            self._schreibe("bewerbung_erhalten", {"bewerber": bid, "rolle": rolle, "erfahrung_jahre": erfahrung,
+                                                  "gehaltswunsch_eur": x["wunsch_eur"],
+                                                  "arbeitshistorie": [f"vorgaenge_{vorgaenge}", f"nacharbeit_{nacharbeit}"]})
+        return {"ok": True, "kosten_cent": kosten, "bewerber": neu}
+
+    def _einstellen(self, b: dict) -> dict:
+        if not self.konfig.get("mitarbeiter", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        x = self._suche(self.personal["bewerber"], b.get("bewerber"))
+        if x is None:
+            return {"ok": False, "grund": "bewerber_unbekannt"}
+        gehalt = int(b.get("gehalt_eur", max(x["wunsch_eur"], x["angebot_eur"])))
+        if gehalt < x["wunsch_eur"]:
+            return {"ok": False, "grund": "angebot_zu_niedrig"}
+        rolle = x["rolle"]
+        if len(self.stellen(rolle)) >= PERSONAL["max"].get(rolle, 99):
+            return {"ok": False, "grund": "stelle_besetzt"}
+        ausbau = self.konfig.get("ausbau", False)
+        if rolle == "mechaniker" and ausbau and len(self.stellen("mechaniker")) >= self.ausbau_summe("hebebuehnen") - 1:
+            return {"ok": False, "grund": "kein_arbeitsplatz"}  # der Inhaber arbeitet selbst an einer Hebebuehne
+        if rolle == "aufbereiter" and ausbau and "waschplatz_befestigt" not in self.ausbau["fertig"]:
+            return {"ok": False, "grund": "kein_arbeitsplatz"}
+        self.personal["bewerber"].remove(x)
+        m = self._neuer_mitarbeiter(rolle, x["name"], gehalt, x["vorgaenge"], x["nacharbeit"], x["vielfalt_alt"])
+        return {"ok": True, "mitarbeiter": m["id"]}
+
+    def _kuendigen(self, b: dict) -> dict:
+        m = self._mitarbeiter(b.get("mitarbeiter"))
+        if m is None:
+            return {"ok": False, "grund": "mitarbeiter_unbekannt"}
+        if m["rolle"] == "hofleitung":
+            return {"ok": False, "grund": "unverzichtbar"}
+        if m["letzter_markttag"] is not None:
+            return {"ok": False, "grund": "schon_gekuendigt"}
+        m["letzter_markttag"] = self.markttag + PERSONAL["kuendigungsfrist_markttage"]
+        self._schreibe("mitarbeiter_gekuendigt", {"mitarbeiter": m["id"], "von": "inhaber", "grund": "inhaber_entscheidung",
+                                                  "letzter_tag": m["letzter_markttag"] // self.faktor + 1})
+        return {"ok": True, "letzter_markttag": m["letzter_markttag"]}
+
+    def _gehalt_aendern(self, b: dict) -> dict:
+        m = self._mitarbeiter(b.get("mitarbeiter"))
+        if m is None:
+            return {"ok": False, "grund": "mitarbeiter_unbekannt"}
+        neu = int(b.get("gehalt_eur", 0))
+        if neu <= 0:
+            return {"ok": False, "grund": "betrag_ungueltig"}
+        alt = m["gehalt_eur"]
+        m["gehalt_eur"] = neu
+        self._schreibe("gehalt_verhandelt", {"mitarbeiter": m["id"], "alt_eur": alt, "gefordert_eur": neu, "neu_eur": neu,
+                                             "ergebnis": "erhoeht" if neu > alt else ("gesenkt" if neu < alt else "gleich")})
+        return {"ok": True}
+
+    def _lohn(self, m: dict) -> None:
+        """Lohnabrechnung (K1): Fixum anteilig nach Markttagen, Arbeitgeberaufschlag, Provision."""
+        monat = int(self.modell["zeit"]["markttage_je_marktmonat"])
+        if m["kunden_cent"]:
+            self._buche(m["kunden_cent"])
+            self._schreibe("kundenwerkstatt_abgerechnet", {"mitarbeiter": m["id"], "markttage": m["kunden_tage"],
+                                                           "erloes_eur": eur(m["kunden_cent"])})
+            m["kunden_cent"], m["kunden_tage"] = 0, 0
+        if m["tage"] == 0 and m["provision_cent"] == 0:
+            return
+        fixum = K.teile_gerundet(cent(m["gehalt_eur"]) * m["tage"], monat)
+        aufschlag = K.teile_gerundet(fixum * PERSONAL["aufschlag_prozent"], 100)
+        provision = m["provision_cent"]
+        self._buche(-(fixum + aufschlag + provision))
+        self._schreibe("lohn_gezahlt", {"mitarbeiter": m["id"], "fixum_eur": eur(fixum), "provision_eur": eur(provision),
+                                        "arbeitgeberaufschlag_eur": eur(aufschlag),
+                                        "monat": "monat_%d" % ((self.markttag - 1) // monat + 1)})
+        m["tage"], m["provision_cent"] = 0, 0
+
+    def _mitarbeiter_stimmung(self, m: dict) -> None:
+        lo, hi = ROLLEN[m["rolle"]]["spanne_eur"]
+        teile = [("gehalt_im_markt", -2 if m["gehalt_eur"] < lo else (1 if m["gehalt_eur"] > hi else 0)),
+                 ("pausenraum_vorhanden", 1 if "sozialraum" in self.ausbau["fertig"] else 0),
+                 ("pfusch_angeordnet", -2 if self.personal["pfusch"] > 0
+                  and m["rolle"] in ("mechaniker", "werkstattmeister") else 0)]
+        summe = 3
+        ursache = "zeit"
+        for u, w in teile:
+            summe += w
+            if w != 0 and ursache == "zeit":
+                ursache = u
+        neu = max(1, min(5, summe))
+        if neu != m["stimmung"]:
+            self._schreibe("mitarbeiterstimmung_geaendert", {"mitarbeiter": m["id"], "von": STIMMUNGEN[m["stimmung"] - 1],
+                                                             "nach": STIMMUNGEN[neu - 1], "ursache": ursache})
+            m["stimmung"] = neu
+        if neu > 1:
+            m["kuendigungsbereit_seit"] = None
+        elif m["kuendigungsbereit_seit"] is None:
+            m["kuendigungsbereit_seit"] = self.markttag
+        elif self.markttag - m["kuendigungsbereit_seit"] >= PERSONAL["kuendigungsfrist_markttage"] \
+                and m["letzter_markttag"] is None and m["rolle"] != "hofleitung":
+            m["letzter_markttag"] = self.markttag + PERSONAL["kuendigungsfrist_markttage"]
+            self._schreibe("mitarbeiter_gekuendigt", {"mitarbeiter": m["id"], "von": "mitarbeiter",
+                                                      "grund": "kuendigungsbereit",
+                                                      "letzter_tag": m["letzter_markttag"] // self.faktor + 1})
+
+    def _personal_tag(self) -> None:
+        pe = self.personal
+        pe["bewerber"] = [x for x in pe["bewerber"] if x["bis_markttag"] >= self.markttag]
+        for m in list(pe["stellen"]):
+            m["tage"] += 1
+            einarbeitung = ROLLEN[m["rolle"]]["einarbeitung_markttage"]
+            if self.markttag - m["seit"] == einarbeitung:
+                self._schreibe("mitarbeiter_eingearbeitet", {"mitarbeiter": m["id"],
+                                                             "dauer_tage": -(-einarbeitung // self.faktor)})
+            if m["letzter_markttag"] is not None and self.markttag >= m["letzter_markttag"]:
+                self._lohn(m)
+                pe["stellen"].remove(m)
+                for w in self.werkstatt:
+                    if w.get("mitarbeiter") == m["id"]:
+                        del w["mitarbeiter"]
+        if self.markttag % int(self.modell["zeit"]["markttage_je_marktmonat"]) == 0:
+            for m in pe["stellen"]:
+                self._lohn(m)
+                self._mitarbeiter_stimmung(m)
+            pe["pfusch"] = 0
+
+    def personal_ansicht(self) -> dict:
+        """Fuer das Personal-Fenster: Mitarbeiter mit Stufe, Stimmung, Einarbeitung; Bewerber mit Lebenslauf."""
+        leute = []
+        lohn = 0
+        for m in self.personal["stellen"]:
+            lohn += K.teile_gerundet(cent(m["gehalt_eur"]) * (100 + PERSONAL["aufschlag_prozent"]), 100)
+            leute.append({"id": m["id"], "rolle": m["rolle"], "name": m["name"], "gehalt_eur": m["gehalt_eur"],
+                          "stufe": self.stufe(m), "stimmung": STIMMUNGEN[m["stimmung"] - 1], "vorgaenge": m["vorgaenge"],
+                          "nacharbeit": m["nacharbeit"], "einarbeitung": self.in_einarbeitung(m),
+                          "letzter_markttag": m["letzter_markttag"], "standort": m.get("standort", ""),
+                          "spanne_eur": list(ROLLEN[m["rolle"]]["spanne_eur"])})
+        bewerber = []
+        for x in self.personal["bewerber"]:
+            bewerber.append({"id": x["id"], "rolle": x["rolle"], "name": x["name"], "erfahrung_jahre": x["erfahrung_jahre"],
+                             "vorgaenge": x["vorgaenge"], "nacharbeit": x["nacharbeit"], "stufe": self.stufe(x),
+                             "wunsch_eur": x["wunsch_eur"], "bis_markttag": x["bis_markttag"]})
+        return {"mitarbeiter": leute, "bewerber": bewerber, "verkaeufer_promille": self.verkaeufer_promille(),
+                "lohn_monat_cent": lohn}
 
     # ------------------------------------------------------------------ Zum Verkaeufer fahren (AP22)
     def _angebot_besuchen(self, b: dict) -> dict:
@@ -1543,6 +1956,9 @@ class Spiel:
         cfg = self.modell["aufbereitung"]
         umfang = auftrag["umfang"]
         f = p["fahrzeug"]
+        m = self._mitarbeiter(auftrag.get("mitarbeiter"))
+        if m is not None:
+            self._aufbereiter_fertig(m, p, auftrag)
         for bt in cfg["umfang"][umfang]["hebt_optikstufen"]:
             alt = int(f["zustand"].get(bt, 2))
             f["zustand"][bt] = max(int(cfg["beste_erreichbare_stufe"][umfang]), alt - int(cfg["stufen_hebung"][umfang]))
@@ -1972,6 +2388,10 @@ class Spiel:
         qualitaet = b.get("qualitaet", "standard")
         if qualitaet not in self.modell["reparatur"]["qualitaetsfaktor"]:
             return {"ok": False, "grund": "qualitaet_unbekannt"}
+        if qualitaet == "notloesung" and bauteil in self.modell["zustand"]["technikbauteile"] \
+                and self.konfig.get("mitarbeiter", False) \
+                and any(m["rolle"] in ("mechaniker", "werkstattmeister") for m in self.personal["stellen"]):
+            self.personal["pfusch"] += 1  # K10: angeordneter Pfusch kostet die Handwerker Stimmung
         r = P.reparaturkosten(self._fahrzeug(p["fahrzeug"]), bauteil, qualitaet, "eigene_werkstatt",
                               None, self.modell, self.kanon)
         kosten = cent(r["gesamt_eur"])
@@ -2036,8 +2456,11 @@ class Spiel:
         if self.konfig.get("immobilien", False):
             self._immobilien_tag()
         # 2d. Hofleitung der Zweigbetriebe je Marktmonat (AP29)
-        if self.konfig.get("zweigbetriebe", False):
-            self._zweig_monat()
+        if self.konfig.get("zweigbetriebe", False) and not self.konfig.get("mitarbeiter", False):
+            self._zweig_monat()  # mit Mitarbeitern zahlt die Lohnabrechnung die Hofleitung
+        # 2e. Mitarbeiter: Lohntage, Einarbeitung, Abgang, Lohn und Stimmung je Marktmonat (AP30)
+        if self.konfig.get("mitarbeiter", False):
+            self._personal_tag()
         # 3. bestand: Standkosten, nach Fahrzeugnummer
         for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
             f = self._fahrzeug(p["fahrzeug"])
@@ -2056,12 +2479,15 @@ class Spiel:
                 p["_woche"] = 0
         # 4. werkstatt, nach Auftragsnummer; mit Bau-Engine arbeitet je Hebebuehne ein Auftrag (AP26)
         buehnen = self.ausbau_summe("hebebuehnen") if self.konfig.get("ausbau", False) else None
-        for n, w in enumerate(sorted(self.werkstatt, key=lambda x: _nummer(x["id"]))):
-            if buehnen is not None and n >= buehnen:
-                break
-            w["rest_markttage"] -= 1
-            if w["rest_markttage"] <= 0:
-                self._werkstatt_fertig(w)
+        if self.konfig.get("mitarbeiter", False):
+            self._werkstatt_mit_personal(buehnen)
+        else:
+            for n, w in enumerate(sorted(self.werkstatt, key=lambda x: _nummer(x["id"]))):
+                if buehnen is not None and n >= buehnen:
+                    break
+                w["rest_markttage"] -= 1
+                if w["rest_markttage"] <= 0:
+                    self._werkstatt_fertig(w)
         # 4b. Baustellen, je Spieltag (AP26)
         if neuer_spieltag and self.konfig.get("ausbau", False):
             self._ausbau_tag()
@@ -2132,8 +2558,11 @@ class Spiel:
                 chance = chance * st["nachfrage_promille"] / 1000.0
                 if f.segment in st["schwerpunkt"]:
                     chance = chance * SCHWERPUNKT_PROMILLE / 1000.0
-            elif self.konfig.get("ausbau", False) and self.ausbau_summe("kundenstrom_prozent"):
-                chance = chance * (100 + self.ausbau_summe("kundenstrom_prozent")) / 100.0
+            else:
+                if self.konfig.get("ausbau", False) and self.ausbau_summe("kundenstrom_prozent"):
+                    chance = chance * (100 + self.ausbau_summe("kundenstrom_prozent")) / 100.0
+                if self.konfig.get("mitarbeiter", False) and self.verkaeufer_promille():
+                    chance = chance * (1000 + self.verkaeufer_promille()) / 1000.0
             if K.zufall(self.seed, "kunden", p["id"], self.markttag, 0) >= chance:
                 continue
             if self.konfig["verkaufsgespraech"] == "spieler" and self.verhandlung:
@@ -2184,6 +2613,8 @@ class Spiel:
         kid = f"k{self.zaehler['kunde']}"
         rohertrag = vk - p["ek_cent"] - p["reparatur_cent"]
         bleibt = rohertrag - steuer - p["standkosten_cent"] - ruecklage
+        if self.konfig.get("mitarbeiter", False) and not p.get("standort"):
+            self._provision(p, f, rohertrag)
         self.bestand.remove(p)
         self.markt.melde_verkauf(f.segment, f.region, self.markttag)
         if self.quests and 3 in self.kapitel and not any(r.get("grund", "batterie") == "batterie"
@@ -2917,6 +3348,8 @@ class Spiel:
             stand["immobilien"] = self.immobilien
         if self.konfig.get("zweigbetriebe", False):
             stand["zweig"] = self.zweig
+        if self.konfig.get("mitarbeiter", False):
+            stand["personal"] = self.personal
         return copy.deepcopy(stand)
 
     @classmethod
@@ -2950,6 +3383,7 @@ class Spiel:
         s.ausbau = stand.get("ausbau", s._ausbau_neu())
         s.immobilien = stand.get("immobilien", s._immobilien_neu())
         s.zweig = stand.get("zweig", s._zweig_neu())
+        s.personal = stand.get("personal", s._personal_neu())
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])

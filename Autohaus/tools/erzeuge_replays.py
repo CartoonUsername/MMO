@@ -575,7 +575,7 @@ def zweigbetriebe(modell, kanon, quests, drehbuch, vd) -> dict:
     Zweigbetrieb Grauthal bauen; nach der Eroeffnung zwei Autos hinstellen (eins selbst gefahren, eins per
     Ueberfuehrung), eins zurueckholen. Abgelehnte: Oberdorne vor Grauthal, Reparatur im Zweigbetrieb."""
     seed = "replay-zweig"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=120_000_000)  # Schauraum und Zweigbetrieb muessen bezahlbar sein
+    konfig = dict(S.SPIELMODUS_V8, startkasse_cent=120_000_000)  # Schauraum und Zweigbetrieb muessen bezahlbar sein
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -631,6 +631,76 @@ def zweigbetriebe(modell, kanon, quests, drehbuch, vd) -> dict:
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), zweig=s.zweig_ansicht())}
 
 
+def mitarbeiter(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Mitarbeiter (AP30): zweite Hebebuehne und Waschplatz bauen, Mechaniker (erst ohne Arbeitsplatz abgelehnt),
+    Verkaeufer, Aufbereiter (Jonas Wiegand) und Werkstattmeister einstellen; Aufbereitung im Haus, eine angeordnete
+    Notloesung, das Gehalt des Aufbereiters unter das Band senken (er kuendigt), den Verkaeufer entlassen."""
+    seed = "replay-mitarbeiter"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=20_000_000)  # Loehne fuer vier Leute ueber drei Marktmonate
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    tu({"art": "ausbauen", "stufe": "hebebuehne_zwei"})
+    tu({"art": "ausbauen", "stufe": "waschplatz_befestigt"})
+    tu({"art": "einstellen", "bewerber": "b1"})                      # noch nicht ausgeschrieben
+    tu({"art": "ausschreiben", "rolle": "mechaniker"})
+    tu({"art": "einstellen", "bewerber": "b1", "gehalt_eur": 1000})  # unter dem Wunsch
+    tu({"art": "einstellen", "bewerber": "b1"})                      # Hebebuehne noch im Bau
+    tu({"art": "ausschreiben", "rolle": "verkaeufer"})
+    vk = s.personal["bewerber"][-1]["id"]
+    tu({"art": "einstellen", "bewerber": vk})
+    for tag in range(60):
+        if tag == 2:
+            tu({"art": "ausschreiben", "rolle": "mechaniker"})       # die erste Anzeige laeuft noch
+        if tag == 5:  # die zweite Hebebuehne steht: neue Anzeige, den mit dem kleinsten Gehaltswunsch nehmen
+            r = tu({"art": "ausschreiben", "rolle": "mechaniker"})
+            if r["ok"]:
+                x = min(s.personal["bewerber"], key=lambda x: (x["rolle"] != "mechaniker", x["wunsch_eur"]))
+                tu({"art": "einstellen", "bewerber": x["id"]})
+        if tag == 7:
+            r = tu({"art": "ausschreiben", "rolle": "aufbereiter"})
+            tu({"art": "einstellen", "bewerber": r["bewerber"][0]})      # Jonas Wiegand
+        if tag == 12:
+            tu({"art": "ausschreiben", "rolle": "werkstattmeister", "gehalt_eur": 4400})
+            tu({"art": "einstellen", "bewerber": s.personal["bewerber"][0]["id"]})
+        if tag == 19 and s.stellen("aufbereiter"):
+            tu({"art": "gehalt_aendern", "mitarbeiter": s.stellen("aufbereiter")[0]["id"], "gehalt_eur": 2000})
+        if tag == 24:
+            for p in s.bestand:
+                bt = next((b for b in s.modell["zustand"]["technikbauteile"] if p["fahrzeug"]["zustand"].get(b, 2) >= 3), None)
+                if bt and not s._blockiert(p):
+                    tu({"art": "reparieren", "fahrzeug": p["id"], "bauteil": bt, "qualitaet": "notloesung"})
+                    break
+        if tag == 45 and s.stellen("verkaeufer"):
+            tu({"art": "kuendigen", "mitarbeiter": s.stellen("verkaeufer")[0]["id"]})
+        for _ in range(2):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        if s.stellen("aufbereiter"):
+            for p in sorted(s.bestand, key=lambda x: S._nummer(x["id"])):
+                if p["fahrzeug"].get("aufbereitung", "keine") == "keine" and not s._blockiert(p):
+                    if tu({"art": "aufbereiten", "fahrzeug": p["id"], "umfang": "standard", "im_haus": True})["ok"]:
+                        break
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    fehlt = [eid for eid in ("lohn_gezahlt", "arbeitsvorgang_verbucht", "mitarbeiter_eingearbeitet", "mitarbeiter_fehler",
+                             "mitarbeiterstimmung_geaendert", "aufgabe_zugewiesen", "aufbereitung_abgeschlossen",
+                             "kundenwerkstatt_abgerechnet") if eid not in ids]
+    assert not fehlt, fehlt
+    von = {e["parameter"]["von"] for e in s.protokoll.ereignisse if e["id"] == "mitarbeiter_gekuendigt"}
+    assert von == {"inhaber", "mitarbeiter"}, von
+    return {"name": "mitarbeiter", "beschreibung": "Mitarbeiter einstellen, Lohn, Lernen, Stimmung, Kuendigung (AP30, "
+            "2026-11-30).", "seed": seed, "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), personal=s.personal_ansicht())}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -657,7 +727,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
