@@ -35,6 +35,16 @@ var _fahrsekunden := 0.0              ## gefahrene Zeit seit dem letzten Abgleic
 var hud_uhr: Label
 var _rempler_s := 0.0          ## so lange steht die Meldung "angefahren" im Bild
 var kamera_fest := false        ## Bildmodus: Kamera steht still, folgt nicht dem Auto
+## Spielfigur und Ziel (AP21/AP22): das eigene Auto aus dem Charakter-Editor, ein Fahrziel mit Lichtsaeule.
+var anreise := false            ## erste Fahrt zum Hof Dornegg; Ankunft startet das Spiel
+var privat: FahrbaresAuto       ## das eigene Auto der Spielfigur (gehoert nicht zum Hof)
+var ziel_pos := Vector3.INF
+var ziel_name := ""
+var ziel_art := ""              ## "hof" (Anreise) oder "verkaeufer" (AP22)
+var _ziel_saeule: Node3D
+var _start_hinweis_s := 0.0
+const ANREISE_ABSTAND_M := 600.0
+const ZIEL_RADIUS_M := 12.0
 
 
 func _ready() -> void:
@@ -43,6 +53,13 @@ func _ready() -> void:
 	bauer.name = "Welt"
 	add_child(bauer)
 	bauer.baue(Daten.k("weltkarte"), Daten.k("welt"), T.sprache)
+	if _argument("--anreise-bilder") != "":
+		Startwahl.setze("neu")
+		Startwahl.charakter = {"vorname": "Ada", "nachname": "Dornegg", "anrede": "keine",  # text-ok: Testname
+			"aussehen": {"haut": 1, "haar": 2, "kleidung": 0}, "herkunft": "werkstatt", "startauto": "mittelklasse",
+			"lack": "dunkelblau"}
+		Startwahl.anreise = true
+	anreise = Startwahl.anreise
 	if _argument("--probefahrt-bilder") != "":
 		_probefahrt_vorbereiten_fuer_bilder()
 	_autos()
@@ -77,6 +94,12 @@ func _ready() -> void:
 	var probe_bilder := _argument("--probefahrt-bilder")
 	if probe_bilder != "":
 		_mache_probefahrt_bilder.call_deferred(probe_bilder)
+	if anreise:
+		_ziel_setzen(_hof_einfahrt(), _name_aus("orte", "hof_dornegg"), "hof")
+		_start_hinweis_s = 14.0
+		var anreise_bilder := _argument("--anreise-bilder")
+		if anreise_bilder != "":
+			_mache_anreise_bilder.call_deferred(anreise_bilder)
 
 
 func _argument(name: String) -> String:
@@ -122,13 +145,13 @@ func _autos() -> void:
 	var quests := Daten.k("quests")
 	var modell := Daten.k("preismodell")
 	spiel = null
-	if Spielstand.aktuell("platz_1") != "":
+	if not anreise and Spielstand.aktuell("platz_1") != "":
 		var r := Spielstand.laden("platz_1", modell, Daten.k("kanon"), quests, Daten.k("verhandlung"))
 		if r["ok"]:
 			spiel = r["spiel"]
 			spiel_aus_stand = true
 	if spiel == null:
-		spiel = KernSpiel.new("welt-vorschau", modell, Daten.k("kanon"), KernSpiel.SPIELMODUS, quests, Daten.k("verhandlung"))
+		spiel = KernSpiel.new("anreise" if anreise else "welt-vorschau", modell, Daten.k("kanon"), KernSpiel.SPIELMODUS, quests, Daten.k("verhandlung"))
 	var typen: Dictionary = Daten.fahrzeuge.get("typen", {})
 	var farben: Array = Daten.fahrzeuge.get("lackfarben", {}).keys()
 	var hof: HofBauer = bauer.get_node("HofDornegg")
@@ -154,6 +177,8 @@ func _autos() -> void:
 		auto.hinweis.connect(_auf_hinweis)
 		autos.append(auto)
 		i += 1
+	if _privatauto():
+		return
 	if autos.is_empty():
 		return
 	aktiv = autos[0]
@@ -161,6 +186,119 @@ func _autos() -> void:
 	var start: Vector3 = bauer.ort_positionen["hof_dornegg"]
 	aktiv.setze(Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(start.x, 0.6, 3.5)))
 	aktiv.handbremse = false
+
+
+## Das eigene Auto der Spielfigur (AP21): bei der Anreise rund 600 m vor dem Hof, sonst vor dem Hoftor. Die Autos
+## des Hofs bleiben auf ihren Plaetzen (Tab wechselt zu ihnen). Ohne Spielfigur (alter Stand): false.
+func _privatauto() -> bool:
+	var figur: Dictionary = Startwahl.charakter if anreise else (spiel.charakter if spiel.charakter != null else {})
+	var typ: Dictionary = Daten.fahrzeuge.get("typen", {}).get(str(figur.get("startauto", "")), {})
+	if figur.is_empty() or typ.is_empty():
+		return false
+	privat = FahrbaresAuto.erzeuge(typ, Daten.farbe(str(figur.get("lack", "silber"))), {}, T.t("welt.eigenes_auto.zeile"), "")
+	add_child(privat)
+	privat.hinweis.connect(_auf_hinweis)
+	autos.push_front(privat)
+	aktiv = privat
+	if anreise:
+		privat.setze(_anreise_start())
+	else:
+		var start: Vector3 = bauer.ort_positionen["hof_dornegg"]
+		privat.setze(Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(start.x, 0.6, 3.5)))
+	privat.handbremse = false
+	return true
+
+
+## Ein Punkt auf einer Strasse, moeglichst ANREISE_ABSTAND_M vom Hof, Blick Richtung Hof.
+func _anreise_start() -> Transform3D:
+	var hof := _hof_einfahrt()
+	var bester: Array = []
+	var fehler_best := INF
+	for s in bauer.karte["strassen"]:
+		if s.get("platz", false):
+			continue
+		for i in 21:
+			var lage := WeltBauer.punkt_auf_linie(s["linie"], i / 20.0)
+			var p: Vector2 = lage[0]
+			var fehler := absf(p.distance_to(Vector2(hof.x, hof.z)) - ANREISE_ABSTAND_M)
+			if fehler < fehler_best:
+				fehler_best = fehler
+				bester = [p, lage[1], float(s["breite"])]
+	var p: Vector2 = bester[0]
+	var r: Vector2 = bester[1]
+	if r.dot(Vector2(hof.x, hof.z) - p) < 0.0:
+		r = -r
+	var rechts := Vector2(-r.y, r.x) * clampf(float(bester[2]) * 0.25, 1.5, 3.2)
+	return Transform3D(Basis(Vector3.UP, atan2(r.x, r.y)), Vector3(p.x + rechts.x, 0.6, p.y + rechts.y))
+
+
+func _hof_einfahrt() -> Vector3:
+	var hof: Vector3 = bauer.ort_positionen["hof_dornegg"]
+	return Vector3(hof.x, 0.0, 3.5)
+
+
+## Fahrziel mit Lichtsaeule (weit sichtbar) und Ring am Boden; das HUD zeigt die Entfernung.
+func _ziel_setzen(pos: Vector3, name: String, art: String) -> void:
+	ziel_pos = pos
+	ziel_name = name
+	ziel_art = art
+	if _ziel_saeule != null:
+		_ziel_saeule.queue_free()
+	_ziel_saeule = Node3D.new()
+	_ziel_saeule.position = pos
+	var saeule := MeshInstance3D.new()
+	var zyl := CylinderMesh.new()
+	zyl.top_radius = 1.2
+	zyl.bottom_radius = 1.2
+	zyl.height = 80.0
+	saeule.mesh = zyl
+	saeule.position.y = 40.0
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(1.0, 0.82, 0.25, 0.35)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	saeule.material_override = mat
+	saeule.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_ziel_saeule.add_child(saeule)
+	var ring := MeshInstance3D.new()
+	var torus := TorusMesh.new()
+	torus.inner_radius = ZIEL_RADIUS_M - 1.2
+	torus.outer_radius = ZIEL_RADIUS_M
+	ring.mesh = torus
+	ring.position.y = 0.05
+	ring.scale = Vector3(1, 0.05, 1)
+	var rm := StandardMaterial3D.new()
+	rm.albedo_color = Color(1.0, 0.82, 0.25)
+	rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	ring.material_override = rm
+	_ziel_saeule.add_child(ring)
+	add_child(_ziel_saeule)
+
+
+func ziel_entfernung() -> float:
+	if ziel_pos == Vector3.INF or aktiv == null:
+		return INF
+	return Vector2(aktiv.global_position.x, aktiv.global_position.z).distance_to(Vector2(ziel_pos.x, ziel_pos.z))
+
+
+func _ziel_pruefen() -> void:
+	if ziel_pos == Vector3.INF or aktiv == null:
+		return
+	if ziel_entfernung() < ZIEL_RADIUS_M and aktiv.tempo_kmh() < 8.0:
+		_ziel_erreicht()
+
+
+func _ziel_erreicht() -> void:
+	var art := ziel_art
+	ziel_pos = Vector3.INF
+	if art == "hof":
+		# Ankunft: das Spiel beginnt (Startwahl traegt "neu" und die Spielfigur weiter)
+		Startwahl.anreise = false
+		if _argument("--anreise-bilder") != "":
+			print("ANREISE-ANGEKOMMEN")
+			return
+		get_tree().change_scene_to_file("res://szenen/spiel.tscn")
 
 
 ## Probefahrt (Inhaberwunsch 2026-11-30): das Auto des Verkaeufers steht an einer Strasse der Region (fest je
@@ -670,6 +808,7 @@ func _physics_process(delta: float) -> void:
 	if probe_liste != null:
 		probe_liste.schritt(delta, aktiv.tempo_kmh(), aktiv.gas, aktiv.bremse, aktiv.lenkung)
 	_ort_pruefen(delta)
+	_ziel_pruefen()
 	if probe_liste == null and aktiv.tempo_kmh() > 3.0:
 		_fahrsekunden += delta
 	_kamera_setzen(false, delta)
@@ -725,7 +864,9 @@ func _unhandled_input(e: InputEvent) -> void:
 			karte_an = not karte_an
 			_kamera_setzen(true)
 		KEY_ESCAPE:
-			if probe_liste != null:
+			if anreise and ziel_art == "hof" and ziel_pos != Vector3.INF:
+				_ziel_erreicht()  # Anreise ueberspringen: direkt auf den Hof
+			elif probe_liste != null:
 				_probefahrt_beenden()
 			else:
 				_fahrzeit_buchen()
@@ -806,6 +947,11 @@ func _process(delta: float) -> void:
 	_rempler_s -= 0.3
 	if _rempler_s > 0.0:
 		text += "\n" + T.t("welt.angefahren.zeile")
+	if ziel_pos != Vector3.INF:
+		text += "\n" + T.t("welt.ziel.zeile", {"ort": ziel_name, "meter": int(ziel_entfernung())})
+	_start_hinweis_s -= 0.3
+	if _start_hinweis_s > 0.0 and anreise:
+		text += "\n" + T.t("welt.anreise_start.zeile", {"vorname": str(Startwahl.charakter.get("vorname", ""))})
 	hud_ort.text = text
 	hud_auto.text = T.t("welt.fahrzeug.zeile", {"fahrzeug": aktiv.titel})
 	var zeilen: Array = [T.t("welt.spuerbar.titel") + ":"]
@@ -974,3 +1120,20 @@ func _bild(ordner: String, name: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(ordner.path_join(name + ".png"))
 	print("Bild: " + name)
+
+
+## Bildmodus Anreise (AP21): Start, dann direkt vor den Hof gesetzt, anhalten, Ankunft.
+func _mache_anreise_bilder(ordner: String) -> void:
+	DirAccess.make_dir_recursive_absolute(ordner)
+	for i in 20:
+		await get_tree().physics_frame
+	print("ANREISE-START Entfernung=%d" % int(ziel_entfernung()))
+	await _bild(ordner, "anreise-1-start")
+	aktiv.setze(Transform3D(Basis(Vector3.UP, PI * 0.5), ziel_pos + Vector3(-30, 0.6, 0)))
+	_kamera_setzen(true)
+	await _bild(ordner, "anreise-2-vor-dem-hof")
+	aktiv.setze(Transform3D(Basis(Vector3.UP, PI * 0.5), ziel_pos + Vector3(0, 0.6, 0)))
+	for i in 60:
+		await get_tree().physics_frame
+	print("ANREISE-FERTIG angekommen=%s" % str(ziel_pos == Vector3.INF))
+	get_tree().quit()

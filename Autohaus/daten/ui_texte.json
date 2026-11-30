@@ -4207,6 +4207,21 @@
       "en": "The press is running. A recycling certificate is now in the file.",
       "bildschirm": "welt"
     },
+    "welt.eigenes_auto.zeile": {
+      "de": "Dein eigenes Auto",
+      "en": "Your own car",
+      "bildschirm": "welt"
+    },
+    "welt.ziel.zeile": {
+      "de": "Ziel: {ort}, noch {meter} m. Im Lichtkegel anhalten.",
+      "en": "Destination: {ort}, {meter} m to go. Stop inside the light.",
+      "bildschirm": "welt"
+    },
+    "welt.anreise_start.zeile": {
+      "de": "Willkommen in Grauthal, {vorname}. Fahr zum Hof Dornegg, die Lichtsäule zeigt den Weg. Esc: direkt hin.",
+      "en": "Welcome to Grauthal, {vorname}. Drive to Dornegg Yard; the pillar of light shows the way. Esc: go straight there.",
+      "bildschirm": "welt"
+    },
     "werkstatt.abgelehnt.meldung": {
       "de": "Abgelehnt.",
       "en": "Refused.",
