@@ -20,6 +20,13 @@
       "beschreibung": "Ein Fahrzeug aus dem Bestand geht an den Schrottplatz; der Hof bekommt den Schrottwert und einen Verwertungsnachweis.",
       "parameter": {"fahrzeug": "id", "ort": "id", "erloes_eur": "betrag_eur", "standtage": "ganzzahl", "verlust_eur": "betrag_eur"},
       "_begruendung": "Gegenstueck zu fahrzeug_an_grosshandel_abgegeben fuer Fahrzeuge, deren Marktwert auf den Schrottwert (K1 bodenwert) gefallen ist: dort zahlt der Export weniger als die Presse."
+    },
+    {
+      "id": "spielfigur_festgelegt",
+      "bereich": "meta",
+      "beschreibung": "Die Spielfigur ist im Charakter-Editor festgelegt: Herkunft und Startauto (Name und Aussehen stehen nur im Spielstand, nicht im Protokoll).",
+      "parameter": {"herkunft": "aufzaehlung", "startauto": "id"},
+      "_begruendung": "AP20, Inhaberwunsch V20: Die Herkunft wirkt auf Diagnose, Ruf oder Startkapital; das Protokoll muss zeigen, womit ein Spiel begonnen hat, damit Replays und Auswertungen es erklaeren koennen."
     }
   ]
 }

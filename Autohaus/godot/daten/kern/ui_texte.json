@@ -37,7 +37,8 @@
     "steuerung",
     "einstieg",
     "hauptmenue",
-    "welt"
+    "welt",
+    "charakter"
   ],
   "bildschirme": [
     "alle",
@@ -61,7 +62,8 @@
     "einstellung",
     "hilfe",
     "einstieg",
-    "welt"
+    "welt",
+    "charakter"
   ],
   "pflichtbildschirme": [
     "hauptmenue",
@@ -4585,6 +4587,141 @@
       "en": "Fast forward stopped: {ereignis}.",
       "bildschirm": "alle",
       "kommentar": "{ereignis} ist der Kurztext eines Kanon-Ereignisses."
+    },
+    "charakter.uebersicht.titel": {
+      "de": "Wer übernimmt den Hof?",
+      "en": "Who takes over the yard?",
+      "bildschirm": "charakter"
+    },
+    "charakter.vorname.beschriftung": {
+      "de": "Vorname",
+      "en": "First name",
+      "bildschirm": "charakter"
+    },
+    "charakter.nachname.beschriftung": {
+      "de": "Nachname",
+      "en": "Last name",
+      "bildschirm": "charakter"
+    },
+    "charakter.anrede.beschriftung": {
+      "de": "Anrede",
+      "en": "Form of address",
+      "bildschirm": "charakter"
+    },
+    "charakter.anrede_frau.option": {
+      "de": "Frau",
+      "en": "Ms",
+      "bildschirm": "charakter"
+    },
+    "charakter.anrede_herr.option": {
+      "de": "Herr",
+      "en": "Mr",
+      "bildschirm": "charakter"
+    },
+    "charakter.anrede_keine.option": {
+      "de": "Ohne Anrede",
+      "en": "No title",
+      "bildschirm": "charakter"
+    },
+    "charakter.haut.beschriftung": {
+      "de": "Hautton",
+      "en": "Skin tone",
+      "bildschirm": "charakter"
+    },
+    "charakter.haar.beschriftung": {
+      "de": "Haarfarbe",
+      "en": "Hair colour",
+      "bildschirm": "charakter"
+    },
+    "charakter.kleidung.beschriftung": {
+      "de": "Jacke",
+      "en": "Jacket",
+      "bildschirm": "charakter"
+    },
+    "charakter.herkunft.beschriftung": {
+      "de": "Woher du kommst",
+      "en": "Your background",
+      "bildschirm": "charakter"
+    },
+    "charakter.herkunft_werkstatt.option": {
+      "de": "Aus der Werkstatt",
+      "en": "From the workshop",
+      "bildschirm": "charakter"
+    },
+    "charakter.herkunft_werkstatt.erklaerung": {
+      "de": "Zehn Jahre an der Hebebühne in Lindhafen. Du siehst Mängel früher: die Diagnose beginnt auf Stufe 2.",
+      "en": "Ten years at a lift in Lindhafen. You spot faults sooner: diagnosis starts at level 2.",
+      "bildschirm": "charakter"
+    },
+    "charakter.herkunft_verkauf.option": {
+      "de": "Aus dem Verkauf",
+      "en": "From sales",
+      "bildschirm": "charakter"
+    },
+    "charakter.herkunft_verkauf.erklaerung": {
+      "de": "Fünf Jahre im Autohaus in der Stadt. Die Leute kennen dich: der Ruf bei Käufern beginnt bei plus 5.",
+      "en": "Five years at a dealership in town. People know you: your reputation with buyers starts at plus 5.",
+      "bildschirm": "charakter"
+    },
+    "charakter.herkunft_kaufmann.option": {
+      "de": "Aus dem Büro",
+      "en": "From the office",
+      "bildschirm": "charakter"
+    },
+    "charakter.herkunft_kaufmann.erklaerung": {
+      "de": "Kaufmännische Lehre bei der Regionalbank. Du hast gespart: {betrag} mehr in der Kasse.",
+      "en": "Commercial training at the regional bank. You saved up: {betrag} more in the till.",
+      "bildschirm": "charakter"
+    },
+    "charakter.startauto.beschriftung": {
+      "de": "Dein eigenes Auto",
+      "en": "Your own car",
+      "bildschirm": "charakter"
+    },
+    "charakter.startauto_kleinwagen.option": {
+      "de": "Alter Kleinwagen",
+      "en": "Old small car",
+      "bildschirm": "charakter"
+    },
+    "charakter.startauto_mittelklasse.option": {
+      "de": "Der Kombi vom Onkel",
+      "en": "Your uncle's estate car",
+      "bildschirm": "charakter"
+    },
+    "charakter.startauto_transporter.option": {
+      "de": "Ein Kastenwagen",
+      "en": "A panel van",
+      "bildschirm": "charakter"
+    },
+    "charakter.startauto.erklaerung": {
+      "de": "Mit diesem Auto fährst du zum Hof und zu den Verkäufern. Es gehört dir, nicht dem Hof.",
+      "en": "You drive this car to the yard and to the sellers. It belongs to you, not to the yard.",
+      "bildschirm": "charakter"
+    },
+    "charakter.lack.beschriftung": {
+      "de": "Farbe",
+      "en": "Colour",
+      "bildschirm": "charakter"
+    },
+    "charakter.zufall.knopf": {
+      "de": "Zufällig",
+      "en": "Random",
+      "bildschirm": "charakter"
+    },
+    "charakter.zurueck.knopf": {
+      "de": "Zurück",
+      "en": "Back",
+      "bildschirm": "charakter"
+    },
+    "charakter.los.knopf": {
+      "de": "Losfahren",
+      "en": "Set off",
+      "bildschirm": "charakter"
+    },
+    "charakter.name_fehlt.meldung": {
+      "de": "Bitte Vor- und Nachnamen eingeben.",
+      "en": "Please enter a first and last name.",
+      "bildschirm": "charakter"
     }
   }
 }

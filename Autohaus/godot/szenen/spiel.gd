@@ -125,9 +125,14 @@ func _lade_oder_neu() -> String:
 	var args := OS.get_cmdline_user_args()
 	var wahl := Startwahl.art
 	var generation := Startwahl.generation
+	var figur := Startwahl.charakter.duplicate(true)
 	Startwahl.leeren()
 	if wahl == "neu":
 		_neues_spiel("spiel-%d" % int(Time.get_unix_time_from_system()))
+		if not figur.is_empty():
+			var b := figur.duplicate(true)
+			b["art"] = "spielfigur"
+			spiel.befehl(b)
 		return T.t("hauptmenue.neues_spiel.meldung")
 	if wahl == "generation":
 		var g := Spielstand.laden(PLATZ, Daten.k("preismodell"), kanon_roh, quests, Daten.k("verhandlung"),
@@ -640,6 +645,8 @@ func _aktualisiere() -> void:
 		"jahr": int(d["jahr"])})
 	kopf.text = T.t("kopf.spielkopf.zeile", {"datum": datum, "kasse": _eur(spiel.kasse_cent), "kapitel": nr,
 		"titel": akt.get("titel_" + T.sprache, akt.get("titel_de", ""))})
+	if spiel.charakter != null:  # Name der Spielfigur vorn (AP20)
+		kopf.text = "%s %s   ·   %s" % [spiel.charakter["vorname"], spiel.charakter["nachname"], kopf.text]  # text-ok: Eigenname
 	if spiel.kreditschuld_cent() > 0:
 		kopf.text += "   ·   " + T.t("hof.kreditschuld.zeile", {"betrag": _eur(spiel.kreditschuld_cent())})
 	if spiel.ruf_kaeufer != 0:

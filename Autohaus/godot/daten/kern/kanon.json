@@ -6409,6 +6409,17 @@
    },
    "_begruendung": "Gegenstueck zu fahrzeug_an_grosshandel_abgegeben fuer Fahrzeuge, deren Marktwert auf den Schrottwert (K1 bodenwert) gefallen ist: dort zahlt der Export weniger als die Presse.",
    "_herkunft": "w3_orte_zulassung_schrott.json"
+  },
+  {
+   "id": "spielfigur_festgelegt",
+   "bereich": "meta",
+   "beschreibung": "Die Spielfigur ist im Charakter-Editor festgelegt: Herkunft und Startauto (Name und Aussehen stehen nur im Spielstand, nicht im Protokoll).",
+   "parameter": {
+    "herkunft": "aufzaehlung",
+    "startauto": "id"
+   },
+   "_begruendung": "AP20, Inhaberwunsch V20: Die Herkunft wirkt auf Diagnose, Ruf oder Startkapital; das Protokoll muss zeigen, womit ein Spiel begonnen hat, damit Replays und Auswertungen es erklaeren koennen.",
+   "_herkunft": "w3_orte_zulassung_schrott.json"
   }
  ],
  "statistik_einheiten": [

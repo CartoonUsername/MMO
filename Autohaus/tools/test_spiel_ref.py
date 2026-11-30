@@ -1197,3 +1197,38 @@ class ZulassungUndSchrott(unittest.TestCase):
         self.assertNotIn(p, s.bestand)
         self.assertEqual(r["ereignisse"][-1]["id"], "fahrzeug_verschrottet")
         self.assertEqual(s.befehl({"art": "verschrotten", "fahrzeug": p["id"]})["grund"], "fahrzeug_unbekannt")
+
+
+class Spielfigur(unittest.TestCase):
+    """Charakter-Editor (AP20): einmal vor dem ersten Markttag, Herkunft wirkt sofort."""
+
+    FIGUR = {"art": "spielfigur", "vorname": "Ada", "nachname": "Probe", "anrede": "keine",
+             "aussehen": {"haut": 1, "haar": 2, "kleidung": 3}, "startauto": "kleinwagen"}
+
+    def spiel(self):
+        return S.Spiel("figur", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+
+    def test_herkuenfte(self):
+        s = self.spiel()
+        kasse = s.kasse_cent
+        self.assertTrue(s.befehl(dict(self.FIGUR, herkunft="kaufmann"))["ok"])
+        self.assertEqual(s.kasse_cent - kasse, 300_000)
+        self.assertEqual(s.befehl(dict(self.FIGUR, herkunft="kaufmann"))["grund"], "schon_festgelegt")
+        s = self.spiel()
+        s.befehl(dict(self.FIGUR, herkunft="werkstatt"))
+        self.assertEqual(s.diagnose["stufe"], 2)
+        s = self.spiel()
+        s.befehl(dict(self.FIGUR, herkunft="verkauf"))
+        self.assertEqual(s.ruf_kaeufer, 5)
+        geladen = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(geladen.charakter["vorname"], "Ada")
+
+    def test_ungueltig_und_nur_am_anfang(self):
+        s = self.spiel()
+        self.assertEqual(s.befehl(dict(self.FIGUR, herkunft="adel"))["grund"], "auswahl_ungueltig")
+        self.assertEqual(s.befehl(dict(self.FIGUR, herkunft="verkauf", vorname=""))["grund"], "name_ungueltig")
+        self.assertEqual(s.befehl(dict(self.FIGUR, herkunft="verkauf", aussehen={"haut": 12, "haar": 0, "kleidung": 0}))
+                         ["grund"], "aussehen_ungueltig")
+        self.assertNotIn("charakter", s.schnappschuss())
+        s.schritt()
+        self.assertEqual(s.befehl(dict(self.FIGUR, herkunft="verkauf"))["grund"], "schon_festgelegt")

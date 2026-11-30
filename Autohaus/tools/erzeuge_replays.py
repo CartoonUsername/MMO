@@ -469,6 +469,34 @@ def zulassung_schrott(modell, kanon, quests, drehbuch, vd) -> dict:
             "befehle": tu.befehle, "pruefwerte": pruefwerte(s)}
 
 
+def spielfigur(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Spielfigur aus dem Charakter-Editor (AP20): Herkunft Verkauf (Ruf +5 wirkt auf die Verkaufschance), danach
+    zwei Wochen Story-Bot."""
+    seed = "replay-spielfigur"
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    tu = Aufnahme(s)
+    tu({"art": "spielfigur", "vorname": "Ada", "nachname": "Probe", "anrede": "keine",
+        "aussehen": {"haut": 2, "haar": 4, "kleidung": 1}, "herkunft": "verkauf", "startauto": "kleinwagen",
+        "lack": "dunkelblau"})
+    tu({"art": "spielfigur", "vorname": "Zweiter", "nachname": "Versuch", "anrede": "frau",
+        "aussehen": {"haut": 0, "haar": 0, "kleidung": 0}, "herkunft": "kaufmann", "startauto": "transporter"})
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    for tag in range(14):
+        for b in S.bot_befehle(s)[:4]:
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    return {"name": "spielfigur", "beschreibung": "Charakter-Editor mit Herkunft Verkauf (AP20, 2026-11-30).",
+            "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), ruf_kaeufer=s.ruf_kaeufer)}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -495,7 +523,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

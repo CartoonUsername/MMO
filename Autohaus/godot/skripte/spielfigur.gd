@@ -1,0 +1,59 @@
+class_name Spielfigur
+extends RefCounted
+## Die Spielfigur als einfaches 3D-Modell (AP20): Beine, Rumpf mit Jacke, Arme, Kopf, Haar. Nur Darstellung;
+## die Farben kommen aus dem Charakter (Index je Palette, gleich im Kern gespeichert).
+
+const HAUT := [Color(0.98, 0.84, 0.72), Color(0.93, 0.76, 0.62), Color(0.82, 0.62, 0.46), Color(0.66, 0.46, 0.32),
+	Color(0.48, 0.32, 0.22), Color(0.33, 0.22, 0.15)]
+const HAAR := [Color(0.08, 0.07, 0.06), Color(0.30, 0.19, 0.11), Color(0.55, 0.37, 0.20), Color(0.83, 0.69, 0.44),
+	Color(0.60, 0.22, 0.10), Color(0.70, 0.70, 0.72), Color(0.92, 0.92, 0.90), Color(0.20, 0.25, 0.55)]
+const KLEIDUNG := [Color(0.16, 0.22, 0.38), Color(0.55, 0.14, 0.12), Color(0.22, 0.38, 0.24), Color(0.18, 0.18, 0.20),
+	Color(0.78, 0.62, 0.20), Color(0.86, 0.86, 0.84), Color(0.42, 0.28, 0.18), Color(0.20, 0.50, 0.62)]
+
+
+static func farbe(palette: Array, index: int) -> Color:
+	return palette[clampi(index, 0, palette.size() - 1)]
+
+
+static func _teil(mesh: Mesh, pos: Vector3, farbe_: Color) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	m.mesh = mesh
+	m.position = pos
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = farbe_
+	mat.roughness = 0.8
+	m.material_override = mat
+	return m
+
+
+static func _kasten(groesse: Vector3) -> BoxMesh:
+	var b := BoxMesh.new()
+	b.size = groesse
+	return b
+
+
+## aussehen: {"haut", "haar", "kleidung"} (Indizes). Blickrichtung +Z, Fuesse auf y = 0, rund 1,78 m.
+static func baue(aussehen: Dictionary) -> Node3D:
+	var wurzel := Node3D.new()
+	wurzel.name = "Spielfigur"
+	var haut := farbe(HAUT, int(aussehen.get("haut", 1)))
+	var haar := farbe(HAAR, int(aussehen.get("haar", 1)))
+	var jacke := farbe(KLEIDUNG, int(aussehen.get("kleidung", 0)))
+	var hose := Color(0.14, 0.15, 0.18)
+	for seite in [-1.0, 1.0]:
+		wurzel.add_child(_teil(_kasten(Vector3(0.16, 0.82, 0.18)), Vector3(seite * 0.11, 0.41, 0), hose))
+		wurzel.add_child(_teil(_kasten(Vector3(0.17, 0.08, 0.28)), Vector3(seite * 0.11, 0.04, 0.05), Color(0.10, 0.08, 0.07)))
+		wurzel.add_child(_teil(_kasten(Vector3(0.12, 0.62, 0.14)), Vector3(seite * 0.30, 1.13, 0), jacke))
+		wurzel.add_child(_teil(_kasten(Vector3(0.10, 0.10, 0.10)), Vector3(seite * 0.30, 0.77, 0), haut))
+	wurzel.add_child(_teil(_kasten(Vector3(0.46, 0.66, 0.26)), Vector3(0, 1.15, 0), jacke))
+	wurzel.add_child(_teil(_kasten(Vector3(0.12, 0.08, 0.12)), Vector3(0, 1.52, 0), haut))
+	var kopf := SphereMesh.new()
+	kopf.radius = 0.12
+	kopf.height = 0.27
+	wurzel.add_child(_teil(kopf, Vector3(0, 1.66, 0), haut))
+	var schopf := SphereMesh.new()
+	schopf.radius = 0.127
+	schopf.height = 0.17
+	schopf.is_hemisphere = true
+	wurzel.add_child(_teil(schopf, Vector3(0, 1.69, -0.01), haar))
+	return wurzel

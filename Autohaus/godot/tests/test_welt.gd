@@ -277,7 +277,7 @@ func test_szenenskripte_laden() -> void:
 	# Die Szenen laufen im Testlaeufer nicht; so faellt wenigstens ein Syntaxfehler auf.
 	for pfad in ["res://szenen/welt.gd", "res://szenen/spiel.gd", "res://skripte/boerse_fenster.gd",
 			"res://szenen/hauptmenue.gd", "res://skripte/pause_fenster.gd", "res://skripte/einstellungen_fenster.gd",
-			"res://skripte/abend_fenster.gd"]:
+			"res://skripte/abend_fenster.gd", "res://szenen/charakter.gd", "res://skripte/drehbuch_fenster.gd"]:
 		var s: GDScript = load(pfad)
 		pruefe_wahr(s != null and s.can_instantiate(), pfad)
 
@@ -331,3 +331,15 @@ func test_backen_spart_flaechen_und_teilt_materialien() -> void:
 	aabb_vorher.free()
 	a.free()
 	b.free()
+
+
+func test_spielfigur_modell() -> void:
+	# AP20: die Figur steht auf dem Boden, ist rund 1,8 m gross und nimmt die Farben aus den Paletten.
+	var f := Spielfigur.baue({"haut": 3, "haar": 7, "kleidung": 2})
+	var oben := 0.0
+	for k in f.get_children():
+		var m := k as MeshInstance3D
+		oben = maxf(oben, m.position.y + m.get_aabb().size.y * 0.5)
+	pruefe_wahr(oben > 1.7 and oben < 1.9, "Groesse %.2f m" % oben)
+	pruefe_gleich(Spielfigur.farbe(Spielfigur.HAAR, 99), Spielfigur.HAAR[-1], "Index wird begrenzt")
+	f.free()

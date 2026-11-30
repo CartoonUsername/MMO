@@ -161,6 +161,16 @@ func test_zulassung_schrott() -> void:
 	_vergleiche(_pruefwerte(_spiele(r)), r["pruefwerte"], "zulassung_schrott")
 
 
+func test_spielfigur() -> void:
+	var r := _replay("spielfigur")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(s.ruf_kaeufer, int(soll["ruf_kaeufer"]), "Ruf bei Kaeufern")
+	soll.erase("ruf_kaeufer")
+	_vergleiche(_pruefwerte(s), soll, "spielfigur")
+	pruefe_gleich(str(s.charakter["vorname"]), "Ada", "Name im Stand")
+
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

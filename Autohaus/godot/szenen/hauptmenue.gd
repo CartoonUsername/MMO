@@ -6,6 +6,7 @@ extends Control
 
 const PLATZ := "platz_1"
 const SPIEL := "res://szenen/spiel.tscn"
+const EDITOR := "res://szenen/charakter.tscn"
 
 var spalte: VBoxContainer
 var einstellungen_fenster: EinstellungenFenster
@@ -107,10 +108,11 @@ func _weiter() -> void:
 
 
 func _neu_fragen() -> void:
+	# Neues Spiel beginnt im Charakter-Editor (AP20)
 	if Spielstand.aktuell(PLATZ) == "":
-		_starte("neu")
+		get_tree().change_scene_to_file(EDITOR)
 	else:
-		_frage(T.t("hauptmenue.neu_sicher.frage"), func(): _starte("neu"))
+		_frage(T.t("hauptmenue.neu_sicher.frage"), func(): get_tree().change_scene_to_file(EDITOR))
 
 
 func _frage(text: String, ja: Callable) -> void:

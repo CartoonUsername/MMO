@@ -65,6 +65,11 @@ const PRUEFSCHRITTE := {
 	"lackschichtmessung": {"kosten_eur": 29, "minuten": 15, "treffer": {"karosserie": 90, "lack": 90}},
 	"fehlerspeicher": {"kosten_eur": 25, "minuten": 15, "treffer": {"motor": 85, "getriebe": 85, "elektrik": 85}},
 }
+## Spielfigur (wie spiel_ref, AP20).
+const HERKUENFTE := {"werkstatt": {"diagnose_stufe": 2}, "verkauf": {"ruf_kaeufer": 5},
+	"kaufmann": {"erspartes_cent": 300000}}
+const STARTAUTOS := ["kleinwagen", "mittelklasse", "transporter"]
+const ANREDEN := ["frau", "herr", "keine"]
 ## Zulassungsstelle und Schrottplatz (wie spiel_ref, AP18).
 const ZULASSUNG_ORT := "zulassungsstelle"
 const HAENDLERKENNZEICHEN := {"gebuehr_eur": 60, "versicherung_eur": 540, "marktmonate": 12}
@@ -147,6 +152,7 @@ var rivale_preiskampf := false
 var pleite := false
 var kredit: Variant = null      ## Betriebsmittelkredit der Regionalbank (Dictionary) oder null
 var haendlerkennzeichen_bis: Variant = null  ## letzter Markttag des roten Kennzeichens (AP18) oder null
+var charakter: Variant = null   ## Spielfigur aus dem Charakter-Editor (AP20) oder null
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
 var ruf_kaeufer := 0            ## Ruf bei Kaeufern in Punkten (0 = neutral)
 var diagnose: Dictionary = _diagnose_neu()  ## Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -243,6 +249,8 @@ func schnappschuss() -> Dictionary:
 		stand["diagnose"] = diagnose.duplicate(true)
 	if haendlerkennzeichen_bis != null:
 		stand["haendlerkennzeichen_bis"] = haendlerkennzeichen_bis
+	if charakter != null:
+		stand["charakter"] = (charakter as Dictionary).duplicate(true)
 	return stand
 
 
@@ -289,6 +297,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.ruf_kaeufer = int(stand.get("ruf_kaeufer", 0))
 	s.diagnose = KernRechnen.ganzzahlig(stand["diagnose"]) if stand.has("diagnose") else _diagnose_neu()
 	s.haendlerkennzeichen_bis = int(stand["haendlerkennzeichen_bis"]) if stand.get("haendlerkennzeichen_bis") != null else null
+	s.charakter = KernRechnen.ganzzahlig(stand["charakter"]) if stand.get("charakter") != null else null
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -475,6 +484,8 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _probefahrt(b)
 		"pruefauftrag":
 			ergebnis = _pruefauftrag(b)
+		"spielfigur":
+			ergebnis = _spielfigur(b)
 		"haendlerkennzeichen":
 			ergebnis = _haendlerkennzeichen(b)
 		"verschrotten":
@@ -1043,6 +1054,36 @@ func _werkstatt_fertig(w: Dictionary) -> void:
 	_schreibe("werkstattauftrag_abgeschlossen", {"auftrag": w["id"], "fahrzeug": w["fahrzeug"],
 		"kosten_eur": eur(w["kosten_cent"]), "dauer_stunden": w["stunden"], "zustand_nachher": ziel,
 		"nacharbeit_noetig": notloesung})
+
+
+# ------------------------------------------------------------------ Spielfigur (AP20)
+func _spielfigur(b: Dictionary) -> Dictionary:
+	if charakter != null or markttag != 0:
+		return {"ok": false, "grund": "schon_festgelegt"}
+	var vorname := str(b.get("vorname", "")).strip_edges()
+	var nachname := str(b.get("nachname", "")).strip_edges()
+	if vorname.length() < 1 or vorname.length() > 30 or nachname.length() < 1 or nachname.length() > 30:
+		return {"ok": false, "grund": "name_ungueltig"}
+	if not b.get("anrede") in ANREDEN or not HERKUENFTE.has(b.get("herkunft")) or not b.get("startauto") in STARTAUTOS:
+		return {"ok": false, "grund": "auswahl_ungueltig"}
+	var aussehen: Variant = b.get("aussehen", {})
+	if not aussehen is Dictionary:
+		return {"ok": false, "grund": "aussehen_ungueltig"}
+	for k in ["haut", "haar", "kleidung"]:
+		if not aussehen.get(k) is int or int(aussehen[k]) < 0 or int(aussehen[k]) > 9:
+			return {"ok": false, "grund": "aussehen_ungueltig"}
+	var wirkung: Dictionary = HERKUENFTE[b["herkunft"]]
+	if wirkung.has("diagnose_stufe"):
+		diagnose["stufe"] = maxi(int(diagnose["stufe"]), int(wirkung["diagnose_stufe"]))
+	if wirkung.has("ruf_kaeufer"):
+		ruf_kaeufer += int(wirkung["ruf_kaeufer"])
+	if wirkung.has("erspartes_cent"):
+		kasse_cent += int(wirkung["erspartes_cent"])
+	charakter = {"vorname": vorname, "nachname": nachname, "anrede": b["anrede"],
+		"aussehen": {"haut": int(aussehen["haut"]), "haar": int(aussehen["haar"]), "kleidung": int(aussehen["kleidung"])},
+		"herkunft": b["herkunft"], "startauto": b["startauto"], "lack": str(b.get("lack", "silber"))}
+	_schreibe("spielfigur_festgelegt", {"herkunft": b["herkunft"], "startauto": b["startauto"]})
+	return {"ok": true}
 
 
 # ------------------------------------------------------------------ Zulassungsstelle und Schrottplatz (AP18)

@@ -143,6 +143,13 @@ UNFALL_ANTEIL_PROZENT = 26
 # Gebuehr 60 EUR plus Haftpflicht 540 EUR, gilt zwolf Marktmonate; solange es gilt, kosten Probefahrten ohne HU und die
 # Selbstabholung von der Auktion kein Kurzzeitkennzeichen (K1 nebenkosten 90 EUR). Schrottplatz: zahlt den Schrottwert
 # aus K1 bodenwert (marktwert.schrottwert_eur) und stellt den Verwertungsnachweis aus. Zahlen Vorschlag (Claude).
+# Spielfigur (AP20, Inhaberwunsch V20): Herkunft mit kleiner Wirkung, Startauto als Privatwagen fuer die Welt.
+# werkstatt: Diagnose beginnt auf Stufe 2 (K9 Bonus 6); verkauf: Ruf bei Kaeufern +5; kaufmann: 3.000 EUR Erspartes.
+# Vorschlag (Claude), absichtlich klein: die Herkunft gibt einen Startvorteil, keinen Weg am Koennen vorbei.
+HERKUENFTE = {"werkstatt": {"diagnose_stufe": 2}, "verkauf": {"ruf_kaeufer": 5},
+              "kaufmann": {"erspartes_cent": 300_000}}
+STARTAUTOS = ("kleinwagen", "mittelklasse", "transporter")
+ANREDEN = ("frau", "herr", "keine")
 ZULASSUNG_ORT = "zulassungsstelle"
 HAENDLERKENNZEICHEN = {"gebuehr_eur": 60, "versicherung_eur": 540, "marktmonate": 12}
 SCHROTT_ORT = "schrottplatz_immen"
@@ -276,6 +283,7 @@ class Spiel:
         self.pleite = False
         self.kredit: dict | None = None  # Betriebsmittelkredit der Regionalbank (nur wenn aufgenommen)
         self.haendlerkennzeichen_bis: int | None = None  # letzter Markttag des roten Kennzeichens (AP18)
+        self.charakter: dict | None = None  # Spielfigur aus dem Charakter-Editor (AP20), sonst None
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.diagnose = self._diagnose_neu()  # Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -434,6 +442,8 @@ class Spiel:
             ergebnis = self._probefahrt(b)
         elif art == "pruefauftrag":
             ergebnis = self._pruefauftrag(b)
+        elif art == "spielfigur":
+            ergebnis = self._spielfigur(b)
         elif art == "haendlerkennzeichen":
             ergebnis = self._haendlerkennzeichen(b)
         elif art == "verschrotten":
@@ -940,6 +950,35 @@ class Spiel:
         self._schreibe("werkstattauftrag_abgeschlossen", {
             "auftrag": w["id"], "fahrzeug": w["fahrzeug"], "kosten_eur": eur(w["kosten_cent"]),
             "dauer_stunden": w["stunden"], "zustand_nachher": ziel, "nacharbeit_noetig": notloesung})
+
+    # ------------------------------------------------------------------ Spielfigur (AP20)
+    def _spielfigur(self, b: dict) -> dict:
+        """Die Spielfigur aus dem Charakter-Editor, einmal vor dem ersten Markttag. Name und Aussehen sind nur
+        Anzeige; die Herkunft wirkt sofort (HERKUENFTE)."""
+        if self.charakter is not None or self.markttag != 0:
+            return {"ok": False, "grund": "schon_festgelegt"}
+        vorname, nachname = str(b.get("vorname", "")).strip(), str(b.get("nachname", "")).strip()
+        if not 1 <= len(vorname) <= 30 or not 1 <= len(nachname) <= 30:
+            return {"ok": False, "grund": "name_ungueltig"}
+        if b.get("anrede") not in ANREDEN or b.get("herkunft") not in HERKUENFTE or b.get("startauto") not in STARTAUTOS:
+            return {"ok": False, "grund": "auswahl_ungueltig"}
+        aussehen = b.get("aussehen", {})
+        if not isinstance(aussehen, dict) or any(not isinstance(aussehen.get(k), int) or not 0 <= aussehen[k] <= 9
+                                                  for k in ("haut", "haar", "kleidung")):
+            return {"ok": False, "grund": "aussehen_ungueltig"}
+        wirkung = HERKUENFTE[b["herkunft"]]
+        if "diagnose_stufe" in wirkung:
+            self.diagnose["stufe"] = max(int(self.diagnose["stufe"]), wirkung["diagnose_stufe"])
+        if "ruf_kaeufer" in wirkung:
+            self.ruf_kaeufer += wirkung["ruf_kaeufer"]
+        if "erspartes_cent" in wirkung:
+            self.kasse_cent += wirkung["erspartes_cent"]  # Startkapital, kein Ertrag
+        self.charakter = {"vorname": vorname, "nachname": nachname, "anrede": b["anrede"],
+                          "aussehen": {k: aussehen[k] for k in ("haut", "haar", "kleidung")},
+                          "herkunft": b["herkunft"], "startauto": b["startauto"],
+                          "lack": str(b.get("lack", "silber"))}
+        self._schreibe("spielfigur_festgelegt", {"herkunft": b["herkunft"], "startauto": b["startauto"]})
+        return {"ok": True}
 
     # ------------------------------------------------------------------ Zulassungsstelle und Schrottplatz (AP18)
     def haendlerkennzeichen_gilt(self) -> bool:
@@ -2402,6 +2441,8 @@ class Spiel:
             stand["diagnose"] = self.diagnose
         if self.haendlerkennzeichen_bis is not None:
             stand["haendlerkennzeichen_bis"] = self.haendlerkennzeichen_bis
+        if self.charakter is not None:
+            stand["charakter"] = self.charakter
         return copy.deepcopy(stand)
 
     @classmethod
@@ -2431,6 +2472,7 @@ class Spiel:
         s.ruf_kaeufer = int(stand.get("ruf_kaeufer", 0))
         s.diagnose = stand.get("diagnose", s._diagnose_neu())
         s.haendlerkennzeichen_bis = stand.get("haendlerkennzeichen_bis")
+        s.charakter = stand.get("charakter")
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])
