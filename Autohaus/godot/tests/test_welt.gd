@@ -198,7 +198,9 @@ func test_probefahrt_auftrag_uebergabe() -> void:
 
 func test_szenenskripte_laden() -> void:
 	# Die Szenen laufen im Testlaeufer nicht; so faellt wenigstens ein Syntaxfehler auf.
-	for pfad in ["res://szenen/welt.gd", "res://szenen/spiel.gd", "res://skripte/boerse_fenster.gd"]:
+	for pfad in ["res://szenen/welt.gd", "res://szenen/spiel.gd", "res://skripte/boerse_fenster.gd",
+			"res://szenen/hauptmenue.gd", "res://skripte/pause_fenster.gd", "res://skripte/einstellungen_fenster.gd",
+			"res://skripte/abend_fenster.gd"]:
 		var s: GDScript = load(pfad)
 		pruefe_wahr(s != null and s.can_instantiate(), pfad)
 

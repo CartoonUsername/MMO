@@ -62,6 +62,8 @@ erscheint sofort. Gespielt wird mit Knöpfen:
 
 **Technikprüfung, Vollcheck, Gutachten** (ebenfalls in der Besichtigung): kosten 49, 89 und 299 €, das Ergebnis kommt mit dem nächsten Tag. Bis dahin hält der Verkäufer das Auto für dich zurück. Das Gutachten zeigt auch verschwiegene Unfälle und einen manipulierten Tacho.
 
+**Hauptmenü:** Das Spiel startet jetzt im Hauptmenü (Weiterspielen, Neues Spiel, Spielstand laden, Einstellungen). Im Spiel öffnet Esc die Pause. Nach „Tag beenden“ kommt der Abendabschluss mit fünf Zahlen; sonntags ist Ruhetag. Am Anfang führt eine gelbe Leiste durch die ersten Schritte (überspringbar).
+
 **Tagesuhr:** Dein Arbeitstag geht von 7 bis 19 Uhr (oben im Spielkopf). Hinfahren zu einem Angebot kostet beim ersten Mal 1 bis 2,5 Stunden, jede Prüfung und jeder Ortsbesuch kostet ihre Minuten, und Fahren in der Welt lässt die Uhr laufen. Nach Feierabend geht draußen nichts mehr; „Tag beenden“ startet den nächsten Morgen. Inserieren, Werkstatt und Kundengespräche auf dem Hof gehen immer.
 
 **Orte mit Wirkung** (in „Grauthal erkunden“): Vier Orte haben einen gelben Leuchtkreis auf der Straße, auf der Karte (M) als gelbe Scheibe. Fahr mit dem passenden Auto hinein, halte an und wähle mit E oder der Maus:

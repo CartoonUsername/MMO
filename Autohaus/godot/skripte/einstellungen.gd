@@ -28,3 +28,13 @@ static func setze(schluessel: String, wert: Variant, pfad: String = PFAD) -> voi
 	var w := lade(pfad)
 	w[schluessel] = wert
 	speichere(w, pfad)
+
+
+## Wendet Sprache, Lautstaerke und Vollbild an (Hauptmenue, Pause, Spielstart).
+static func anwenden(werte: Dictionary = {}) -> void:
+	var w := werte if not werte.is_empty() else lade()
+	T.setze_sprache(str(w["sprache"]))
+	var bus := AudioServer.get_bus_index("Master")  # text-ok: Name des Audiobusses
+	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(0.0001, float(w["lautstaerke"]))))
+	if DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if w["vollbild"] else DisplayServer.WINDOW_MODE_WINDOWED)

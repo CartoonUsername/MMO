@@ -1326,6 +1326,16 @@
       "bildschirm": "einstellung",
       "kommentar": "Standard aus."
     },
+    "einstellung.einstieg.beschriftung": {
+      "de": "Geführter Einstieg",
+      "en": "Guided introduction",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.einstieg_zeigen.knopf": {
+      "de": "Wieder zeigen",
+      "en": "Show again",
+      "bildschirm": "einstellung"
+    },
     "einstellung.farbmodus.beschriftung": {
       "de": "Farbmodus",
       "en": "Colour mode",
@@ -1348,6 +1358,11 @@
       "bildschirm": "einstellung",
       "kommentar": "Jede Hilfe einzeln abschaltbar (F10 Standard)."
     },
+    "einstellung.lautstaerke.beschriftung": {
+      "de": "Lautstärke",
+      "en": "Volume",
+      "bildschirm": "einstellung"
+    },
     "einstellung.marktzeit.beschriftung": {
       "de": "Tempo der Marktuhr",
       "en": "Market clock speed",
@@ -1366,6 +1381,21 @@
     "einstellung.meldungen_freischaltung.option": {
       "de": "Nur Freischaltungen",
       "en": "Unlocks only",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.pause.titel": {
+      "de": "Pause",
+      "en": "Paused",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.pause_hauptmenue.knopf": {
+      "de": "Speichern und zum Hauptmenü",
+      "en": "Save and return to the main menu",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.pause_weiter.knopf": {
+      "de": "Weiterspielen",
+      "en": "Resume",
       "bildschirm": "einstellung"
     },
     "einstellung.sprache.beschriftung": {
@@ -1411,6 +1441,11 @@
     "einstellung.uebersicht.titel": {
       "de": "Einstellungen",
       "en": "Settings",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.vollbild.beschriftung": {
+      "de": "Vollbild",
+      "en": "Full screen",
       "bildschirm": "einstellung"
     },
     "einstellung.zahlenformat.beschriftung": {
@@ -1986,9 +2021,29 @@
       "en": "Quit",
       "bildschirm": "hauptmenue"
     },
+    "hauptmenue.beschaedigt.frage": {
+      "de": "Der letzte Spielstand ist beschädigt. Den Stand davor (Tag {tag}) laden?",
+      "en": "The latest saved game is damaged. Load the one before it (day {tag})?",
+      "bildschirm": "hauptmenue"
+    },
     "hauptmenue.fortsetzen.knopf": {
       "de": "Weiterspielen: Tag {tag}",
       "en": "Continue: day {tag}",
+      "bildschirm": "hauptmenue"
+    },
+    "hauptmenue.generation.knopf": {
+      "de": "Tag {tag} ({generation})",
+      "en": "Day {tag} ({generation})",
+      "bildschirm": "hauptmenue"
+    },
+    "hauptmenue.kein_stand.meldung": {
+      "de": "Kein lesbarer Spielstand gefunden. Beginne ein neues Spiel.",
+      "en": "No readable saved game found. Start a new game.",
+      "bildschirm": "hauptmenue"
+    },
+    "hauptmenue.neu_sicher.frage": {
+      "de": "Ein neues Spiel beginnen? Dein bisheriger Stand bleibt als ältere Generation erhalten.",
+      "en": "Start a new game? Your current progress is kept as an older generation.",
       "bildschirm": "hauptmenue"
     },
     "hauptmenue.neues_spiel.knopf": {
@@ -2004,6 +2059,22 @@
     "hauptmenue.spielstand_laden.knopf": {
       "de": "Spielstand laden",
       "en": "Load game",
+      "bildschirm": "hauptmenue"
+    },
+    "hauptmenue.stand_tag.zeile": {
+      "de": "Tag {tag}",
+      "en": "Day {tag}",
+      "bildschirm": "hauptmenue"
+    },
+    "hauptmenue.titel.zeile": {
+      "de": "Autohaus Dornegg",
+      "en": "Autohaus Dornegg",
+      "bildschirm": "hauptmenue",
+      "gleich_ok": true
+    },
+    "hauptmenue.untertitel.zeile": {
+      "de": "Ein Gebrauchtwagenhof in Grauthal",
+      "en": "A used car yard in Grauthal",
       "bildschirm": "hauptmenue"
     },
     "hilfe.betriebsergebnis.erklaerung": {

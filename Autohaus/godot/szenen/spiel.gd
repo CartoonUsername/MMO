@@ -28,6 +28,8 @@ var auktion_fenster: AuktionFenster
 var auktion_knopf: Button
 var boerse_fenster: BoerseFenster
 var abend_fenster: AbendFenster
+var pause_fenster: PauseFenster
+var einstellungen_fenster: EinstellungenFenster
 var einstieg_leiste: PanelContainer   ## gefuehrter Einstieg (ap_onboarding)
 var einstieg_text: Label
 var einstieg_war_aktiv := false
@@ -49,6 +51,7 @@ func _ready() -> void:
 		# Der Bildmodus der Graubox (FERTIG-Zeile) lebt im Hof; dorthin weiterreichen.
 		get_tree().change_scene_to_file.call_deferred("res://szenen/hof.tscn")
 		return
+	Einstellungen.anwenden()
 	quests = Daten.k("quests")
 	drehbuch = Daten.k("drehbuch")
 	kanon_roh = Daten.k("kanon")
@@ -77,6 +80,14 @@ func _ready() -> void:
 		add_child(f)
 		f.befehl.connect(_auf_fenster_befehl.bind(f))
 		f.geschlossen.connect(_nach_fenster)
+	pause_fenster = PauseFenster.new()
+	add_child(pause_fenster)
+	einstellungen_fenster = EinstellungenFenster.new()
+	add_child(einstellungen_fenster)
+	einstellungen_fenster.geaendert.connect(_aktualisiere)
+	pause_fenster.einstellungen.connect(func(): pause_fenster.schliesse(); einstellungen_fenster.oeffne())
+	pause_fenster.hauptmenue.connect(func(): _speichern(); get_tree().change_scene_to_file("res://szenen/hauptmenue.tscn"))
+	pause_fenster.beenden.connect(func(): _speichern(); get_tree().quit())
 	abend_fenster = AbendFenster.new()
 	add_child(abend_fenster)
 	abend_fenster.geschlossen.connect(_nach_fenster)
@@ -111,6 +122,20 @@ const PLATZ := "platz_1"
 
 func _lade_oder_neu() -> String:
 	var args := OS.get_cmdline_user_args()
+	var wahl := Startwahl.art
+	var generation := Startwahl.generation
+	Startwahl.leeren()
+	if wahl == "neu":
+		_neues_spiel("spiel-%d" % int(Time.get_unix_time_from_system()))
+		return T.t("hauptmenue.neues_spiel.meldung")
+	if wahl == "generation":
+		var g := Spielstand.laden(PLATZ, Daten.k("preismodell"), kanon_roh, quests, Daten.k("verhandlung"),
+			Spielstand.WURZEL, generation)
+		if g["ok"]:
+			spiel = g["spiel"]
+			spiel.inspektion = Daten.k("inspektion")
+			_auf_spielmodus_heben()
+			return T.t("wiedereinstieg.weiter_an_tag.meldung", {"tag": spiel.spieltag()})
 	if _argument("--seed") == "" and not args.has("--neu") and Spielstand.aktuell(PLATZ) != "":
 		var r := Spielstand.laden(PLATZ, Daten.k("preismodell"), kanon_roh, quests, Daten.k("verhandlung"))
 		if not r["ok"] and r.get("ersatz", "") != "":
@@ -549,7 +574,9 @@ func _nachlesen() -> void:
 func _unhandled_input(ereignis: InputEvent) -> void:
 	if ereignis is InputEventKey and ereignis.pressed and not ereignis.echo and not fenster.visible \
 			and not _fenster_offen():
-		if ereignis.keycode == KEY_G:
+		if ereignis.keycode == KEY_ESCAPE:
+			pause_fenster.zeige(spiel, kanon)
+		elif ereignis.keycode == KEY_G:
 			_nachlesen()
 		elif ereignis.keycode == KEY_ENTER:
 			_tag_beenden()
