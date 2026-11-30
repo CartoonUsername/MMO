@@ -6,6 +6,9 @@ extends FensterBasis
 
 var fahrzeug := ""
 var preis_cent := 0
+var kanaele: Array = []      ## Inserat (AP32): gewaehlte Kanaele, Fotostufe, Beschreibung
+var fotos := "keine"
+var beschreibung := false
 
 
 func _init() -> void:
@@ -18,6 +21,9 @@ func oeffne(p_spiel: KernSpiel, p_kanon: Dictionary, fid: String) -> void:
 	var p: Dictionary = KernSpiel._suche(p_spiel.bestand, fid)
 	var z := p_spiel.auszeichnung(fid, 100)
 	preis_cent = int(p["inserat_cent"]) if p["inserat_cent"] != null else int(z["niveau_cent"])
+	kanaele = (p["fahrzeug"]["kanaele"] as Array).duplicate()
+	fotos = KernSpiel.fotostufe(p)
+	beschreibung = bool(p["fahrzeug"]["beschreibung_vollstaendig"])
 	zeige(p_spiel, p_kanon)
 
 
@@ -57,6 +63,8 @@ func zeichne() -> void:
 	inhalt.add_child(HSeparator.new())
 	_posten(T.t("fahrzeug.bleibt_uebrig.beschriftung"), int(z["bleibt_cent"]), true)
 	inhalt.add_child(label(T.t("einstieg.zwei_ebenen.hinweis"), 13, TEXT_LEISE))
+	if spiel.konfig.get("inserate", false):
+		_inserat(p)
 	var g := zeile()
 	befehl_knopf(g, T.t("fahrzeug.auszeichnen.knopf"), {"art": "inserieren", "fahrzeug": fahrzeug, "preis_cent": preis_cent})
 	knopf(g, T.t("allgemein.abbrechen.knopf"), schliesse)
@@ -67,3 +75,49 @@ func _posten(text: String, cent: int, fett: bool = false) -> void:
 	z.add_child(label(text, 16 if fett else 14, TEXT))
 	var w := label(T.eur(cent), 16 if fett else 14, (GUT if cent >= 0 else SCHLECHT) if fett else (SCHLECHT if cent < 0 else TEXT), false)
 	z.add_child(w)
+
+
+## Inserat gestalten (AP32): Kanaele, Fotos, Beschreibung; was es kostet und wie sichtbar es ist.
+func _inserat(p: Dictionary) -> void:
+	inhalt.add_child(HSeparator.new())
+	inhalt.add_child(label(T.t("fahrzeug.inserat.titel", {"wert": spiel.sichtbarkeit_promille(p) / 10}), 15, AKZENT))
+	var kz := HFlowContainer.new()
+	inhalt.add_child(kz)
+	for k in KernSpiel.INSERAT_KANAELE:
+		if k == "hof":
+			continue
+		var gebuehr := int(spiel.modell["nebenkosten"]["inseratsgebuehr_eur_je_marktmonat"].get(k, 0)) * 100
+		var kn := knopf(kz, T.t(_kanal_schluessel(k), {"kosten": T.eur(gebuehr)}), func(): _kanal_umschalten(k))
+		kn.toggle_mode = true
+		kn.button_pressed = k in kanaele
+	var fz := HFlowContainer.new()
+	inhalt.add_child(fz)
+	for f in KernSpiel.FOTOS:
+		var kn := knopf(fz, _foto_name(f), func(): fotos = f; zeichne())
+		kn.toggle_mode = true
+		kn.button_pressed = f == fotos
+	var bk := knopf(zeile(), T.t("fahrzeug.inserat_beschreibung.knopf"), func(): beschreibung = not beschreibung; zeichne())
+	bk.toggle_mode = true
+	bk.button_pressed = beschreibung
+	var minuten := int(KernSpiel.INSERAT_MINUTEN["grund"]) + int(KernSpiel.FOTOS[fotos]["minuten"]) \
+		+ (int(KernSpiel.INSERAT_MINUTEN["beschreibung"]) if beschreibung else 0)
+	befehl_knopf(zeile(), T.t("fahrzeug.inserat_speichern.knopf", {"minuten": minuten}),
+		{"art": "inserat_gestalten", "fahrzeug": fahrzeug, "kanaele": ["hof"] + kanaele.filter(func(k): return k != "hof"),
+		"fotos": fotos, "beschreibung": beschreibung})
+
+
+func _kanal_umschalten(k: String) -> void:
+	if k in kanaele:
+		kanaele.erase(k)
+	else:
+		kanaele.append(k)
+	zeichne()
+
+
+static func _kanal_schluessel(k: String) -> String:
+	return "fahrzeug.kanal_%s.option" % k  # alle Kanaele: test_texte.gd
+
+
+static func _foto_name(f: String) -> String:
+	var s := "fahrzeug.fotos_%s.option" % f  # alle Fotostufen: test_texte.gd
+	return T.t(s)

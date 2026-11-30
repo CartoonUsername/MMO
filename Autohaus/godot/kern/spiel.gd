@@ -100,6 +100,14 @@ const BANK := {"ort": "regionalbank_grauthal", "mindest_verkaeufe": 5, "nachfrag
 const ZUSATZ := {"zulassung": {"erloes_eur": [110, 110], "aufwand_promille": 300, "quote_promille": 600, "monate": []},
 	"winterraeder": {"erloes_eur": [480, 900], "aufwand_promille": 700, "quote_promille": 200, "monate": [10, 11, 12, 1, 2]}}
 const PRODUKTE := ["garantie", "zulassung", "winterraeder"]
+## Inserate und Werbung (wie spiel_ref, AP32).
+const INSERAT_KANAELE := ["hof", "onlineboerse", "anzeigenblatt"]
+const FOTOS := {"keine": {"anzahl": 0, "minuten": 0}, "handy": {"anzahl": 5, "minuten": 5},
+	"sorgfaeltig": {"anzahl": 12, "minuten": 15}, "profi": {"anzahl": 20, "minuten": 25}}
+const INSERAT_MINUTEN := {"grund": 5, "beschreibung": 10}
+const PROFI_PROMILLE := 1150
+const WERBUNG := [{"kosten_eur": 0, "promille": 0}, {"kosten_eur": 250, "promille": 50}, {"kosten_eur": 600, "promille": 100},
+	{"kosten_eur": 1200, "promille": 150}]
 const EINSTELLBAR := ["mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter"]
 const PERSONAL := {"anzeige_eur": 120, "bewerber_markttage": 14, "kuendigungsfrist_markttage": 28, "aufschlag_prozent": 22,
 	"material_prozent": 30, "verkaeufer_promille": 250, "verkaeufer_deckel_promille": 500,
@@ -144,6 +152,11 @@ const RUF_ERHOLUNG_SPIELTAGE := 28
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true}
+## Der Spielmodus vor Inseraten und Werbung (bis Abend 2026-11-30).
+const SPIELMODUS_V10 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
 	"verkaufsprodukte": true}
@@ -215,6 +228,7 @@ var immobilien: Dictionary = _immobilien_neu()  ## Immobilien-Engine (AP28, nur 
 var zweig: Dictionary = _zweig_neu()  ## Zweigbetriebe (AP29, nur wirksam mit konfig zweigbetriebe)
 var personal: Dictionary = _personal_neu()  ## Mitarbeiter (AP30, nur wirksam mit konfig mitarbeiter)
 var verkaufsplus: Dictionary = _verkaufsplus_neu()  ## Bank und Zusatzprodukte (AP31, konfig verkaufsprodukte)
+var werbung: Dictionary = {"stufe": 0, "tage": 0, "kosten_cent": 0}  ## Werbung (AP32, konfig inserate)
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
 var ruf_kaeufer := 0            ## Ruf bei Kaeufern in Punkten (0 = neutral)
 var diagnose: Dictionary = _diagnose_neu()  ## Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -323,6 +337,8 @@ func schnappschuss() -> Dictionary:
 		stand["personal"] = personal.duplicate(true)
 	if konfig.get("verkaufsprodukte", false):
 		stand["verkaufsplus"] = verkaufsplus.duplicate(true)
+	if konfig.get("inserate", false):
+		stand["werbung"] = werbung.duplicate(true)
 	return stand
 
 
@@ -375,6 +391,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.zweig = KernRechnen.ganzzahlig(stand["zweig"]) if stand.has("zweig") else _zweig_neu()
 	s.personal = KernRechnen.ganzzahlig(stand["personal"]) if stand.has("personal") else _personal_neu()
 	s.verkaufsplus = KernRechnen.ganzzahlig(stand["verkaufsplus"]) if stand.has("verkaufsplus") else _verkaufsplus_neu()
+	s.werbung = KernRechnen.ganzzahlig(stand["werbung"]) if stand.has("werbung") else {"stufe": 0, "tage": 0, "kosten_cent": 0}
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -581,6 +598,10 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _bankpartner(b)
 		"zusatzprodukt":
 			ergebnis = _zusatzprodukt(b)
+		"inserat_gestalten":
+			ergebnis = _inserat_gestalten(b)
+		"werbung":
+			ergebnis = _werbung(b)
 		"angebot_besuchen":
 			ergebnis = _angebot_besuchen(b)
 		"spielfigur":
@@ -657,6 +678,9 @@ func _zeitbedarf(b: Dictionary) -> Array:
 			a = gefunden
 			if not a.get("besucht", false):
 				weg = _wegzeit(a)
+	if art == "inserat_gestalten":
+		zeit = int(INSERAT_MINUTEN["grund"]) + int(FOTOS.get(b.get("fotos", "keine"), FOTOS["keine"])["minuten"]) \
+			+ (int(INSERAT_MINUTEN["beschreibung"]) if b.get("beschreibung", false) else 0)
 	if art == "ueberstellen" and b.get("selbst", false):
 		zeit = 0  # die Fahrt hat die Welt schon als zeit_vergeht gebucht
 	if art == "probefahrt" and b.get("selbst") != null:
@@ -1578,6 +1602,127 @@ func zweig_ansicht() -> Dictionary:
 			"dauer_tage": int(d["dauer_tage"]), "voraussetzung": (d["voraussetzung"] as Array).duplicate(), "rest_tage": rest}
 	return {"standorte": aus, "hofleitung_cent": HOFLEITUNG_EUR_MONAT * 100 * (zweig["offen"] as Array).size(),
 		"am_hof": am_hof()}
+
+
+# ------------------------------------------------------------------ Inserate und Werbung (AP32)
+func _ohne_inserat(f: Dictionary) -> void:
+	if konfig.get("inserate", false):
+		f["kanaele"] = ["hof"]
+		f["fotos"] = 0
+		f["beschreibung_vollstaendig"] = false
+
+
+func _inserat_gestalten(b: Dictionary) -> Dictionary:
+	if not konfig.get("inserate", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var p: Variant = _suche(bestand, b.get("fahrzeug"))
+	if p == null:
+		return {"ok": false, "grund": "fahrzeug_unbekannt"}
+	var kanaele: Array = (b.get("kanaele", ["hof"]) as Array).duplicate()
+	var einzeln := {}
+	for k in kanaele:
+		einzeln[k] = true
+	if not "hof" in kanaele or kanaele.any(func(k): return not k in INSERAT_KANAELE) or einzeln.size() != kanaele.size():
+		return {"ok": false, "grund": "kanaele_ungueltig"}
+	var fotos := str(b.get("fotos", "keine"))
+	if not FOTOS.has(fotos):
+		return {"ok": false, "grund": "fotos_unbekannt"}
+	if fotos == "profi" and konfig.get("ausbau", false) and not "fotoplatz" in ausbau["fertig"]:
+		return {"ok": false, "grund": "kein_fotoplatz"}
+	var f: Dictionary = p["fahrzeug"]
+	var vorher := fotostufe(p)
+	var geordnet: Array = INSERAT_KANAELE.filter(func(k): return k in kanaele)
+	f["kanaele"] = geordnet
+	f["fotos"] = int(FOTOS[fotos]["anzahl"])
+	f["beschreibung_vollstaendig"] = bool(b.get("beschreibung", false))
+	if vorher != fotos:
+		_schreibe("fotos_erstellt", {"fahrzeug": p["id"], "anzahl": int(FOTOS[fotos]["anzahl"]), "qualitaet": fotos})
+	p["fotos"] = fotos
+	_schreibe("inserat_gestaltet", {"fahrzeug": p["id"], "kanaele": geordnet, "fotos": fotos,
+		"beschreibung": f["beschreibung_vollstaendig"]})
+	return {"ok": true, "sichtbarkeit_promille": sichtbarkeit_promille(p)}
+
+
+## Gesetzte Fotostufe, sonst aus der Zahl der Fotos (geerbte und alte Autos).
+static func fotostufe(p: Dictionary) -> String:
+	var anzahl := int(p["fahrzeug"]["fotos"])
+	return p.get("fotos", "keine" if anzahl == 0 else ("handy" if anzahl < 10 else "sorgfaeltig"))
+
+
+func sichtbarkeit_promille(p: Dictionary) -> int:
+	var sicht: Dictionary = modell["verkaufswahrscheinlichkeit"]["sichtbarkeit"]
+	var f: Dictionary = p["fahrzeug"]
+	var summe := 0.0
+	for k in f["kanaele"]:
+		summe += float(sicht["kanal"].get(k, 0.0))
+	var wert := minf(float(sicht["summe_deckel"]), summe)
+	if int(f["fotos"]) >= int(sicht["fotos_gut_ab_anzahl"]):
+		wert *= float(sicht["faktor_fotos_gut"])
+	elif int(f["fotos"]) > 0:
+		wert *= float(sicht["faktor_wenige_fotos"])
+	else:
+		wert *= float(sicht["faktor_ohne_fotos"])
+	if not f["beschreibung_vollstaendig"]:
+		wert *= float(sicht["faktor_beschreibung_unvollstaendig"])
+	if p.get("fotos", "") == "profi":
+		wert *= PROFI_PROMILLE / 1000.0
+	return floori(wert * 1000 + 0.5)
+
+
+func _werbung(b: Dictionary) -> Dictionary:
+	if not konfig.get("inserate", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var stufe: Variant = b.get("stufe")
+	if typeof(stufe) not in [TYPE_INT, TYPE_FLOAT] or int(stufe) < 0 or int(stufe) >= WERBUNG.size():
+		return {"ok": false, "grund": "stufe_unbekannt"}
+	if int(stufe) == int(werbung["stufe"]):
+		return {"ok": false, "grund": "unveraendert"}
+	_werbung_abrechnen()
+	werbung["stufe"] = int(stufe)
+	_schreibe("werbung_geaendert", {"stufe": int(stufe), "kosten_eur_je_monat": int(WERBUNG[int(stufe)]["kosten_eur"])})
+	return {"ok": true}
+
+
+func _werbung_abrechnen() -> void:
+	if int(werbung["tage"]) != 0 and int(werbung["stufe"]) != 0:
+		var monat := int(modell["zeit"]["markttage_je_marktmonat"])
+		var kosten := KernRechnen.teile_gerundet(int(WERBUNG[int(werbung["stufe"])]["kosten_eur"]) * 100 * int(werbung["tage"]), monat)
+		_buche(-kosten)
+		werbung["kosten_cent"] = int(werbung["kosten_cent"]) + kosten
+		_schreibe("werbung_abgerechnet", {"stufe": int(werbung["stufe"]), "markttage": int(werbung["tage"]), "betrag_eur": eur(kosten)})
+	werbung["tage"] = 0
+
+
+func _inserate_tag() -> void:
+	if int(werbung["stufe"]) != 0:
+		werbung["tage"] = int(werbung["tage"]) + 1
+	if markttag % int(modell["zeit"]["markttage_je_marktmonat"]) != 0:
+		return
+	_werbung_abrechnen()
+	var gebuehren: Dictionary = modell["nebenkosten"]["inseratsgebuehr_eur_je_marktmonat"]
+	var summe := 0
+	var anzahl := 0
+	for p in _nach_nummer(bestand):
+		if p["inserat_cent"] == null:
+			continue
+		var betrag := 0
+		for k in p["fahrzeug"]["kanaele"]:
+			betrag += KernKalkulation.cent(float(gebuehren.get(k, 0)))
+		if betrag != 0:
+			summe += betrag
+			anzahl += 1
+	if summe != 0:
+		_buche(-summe)
+		_schreibe("inseratsgebuehren_gezahlt", {"fahrzeuge": anzahl, "betrag_eur": eur(summe)})
+
+
+func inserate_ansicht() -> Dictionary:
+	var autos: Array = []
+	for p in _nach_nummer(bestand):
+		autos.append({"id": p["id"], "kanaele": (p["fahrzeug"]["kanaele"] as Array).duplicate(), "fotos": fotostufe(p),
+			"beschreibung": p["fahrzeug"]["beschreibung_vollstaendig"], "sichtbarkeit_promille": sichtbarkeit_promille(p),
+			"inseriert": p["inserat_cent"] != null})
+	return {"autos": autos, "werbung": int(werbung["stufe"]), "werbung_kosten_cent": int(werbung["kosten_cent"])}
 
 
 # ------------------------------------------------------------------ Bank und Zusatzprodukte (AP31)
@@ -2597,6 +2742,7 @@ func _kaufen(b: Dictionary) -> Dictionary:
 	f["fotos"] = int(konfig["fotos"])
 	f["historie_offengelegt"] = true
 	f["beschreibung_vollstaendig"] = true
+	_ohne_inserat(f)
 	bestand.append({"id": fid, "fahrzeug": f, "ek_cent": preis, "reparatur_cent": 0, "standkosten_cent": 0,
 		"eingang_markttag": markttag, "inserat_cent": null, "angebot": a["id"], "_woche": 0})
 	markt.melde_kauf(f["segment"], markttag)
@@ -2857,6 +3003,9 @@ func schritt() -> Array:
 	# 2d. Hofleitung der Zweigbetriebe je Marktmonat (AP29)
 	if konfig.get("zweigbetriebe", false) and not konfig.get("mitarbeiter", false):
 		_zweig_monat()  # mit Mitarbeitern zahlt die Lohnabrechnung die Hofleitung
+	# 2f. Inseratsgebuehren und Werbung je Marktmonat (AP32)
+	if konfig.get("inserate", false):
+		_inserate_tag()
 	# 2e. Mitarbeiter: Lohntage, Einarbeitung, Abgang, Lohn und Stimmung je Marktmonat (AP30)
 	if konfig.get("mitarbeiter", false):
 		_personal_tag()
@@ -2960,6 +3109,11 @@ func schritt() -> Array:
 				chance = chance * (1000 + verkaeufer_promille()) / 1000.0
 		if konfig.get("verkaufsprodukte", false) and verkaufsplus["bank"]:
 			chance = chance * int(BANK["nachfrage_promille"]) / 1000.0
+		if konfig.get("inserate", false):
+			if p.get("fotos", "") == "profi":
+				chance = chance * PROFI_PROMILLE / 1000.0
+			if int(werbung["stufe"]) != 0:
+				chance = chance * (1000 + int(WERBUNG[int(werbung["stufe"])]["promille"])) / 1000.0
 		if KernZufall.zufall(seed, "kunden", p["id"], markttag, 0) >= chance:
 			continue
 		if konfig["verkaufsgespraech"] == "spieler" and not verhandlung.is_empty():
@@ -3560,6 +3714,7 @@ func _altwagen_uebernehmen(g: Dictionary) -> void:
 	f["fotos"] = int(konfig["fotos"])
 	f["historie_offengelegt"] = true
 	f["beschreibung_vollstaendig"] = true
+	_ohne_inserat(f)
 	bestand.append({"id": fid, "fahrzeug": f, "ek_cent": betrag, "reparatur_cent": 0, "standkosten_cent": 0,
 		"eingang_markttag": markttag, "inserat_cent": null, "angebot": a["id"], "_woche": 0})
 	markt.melde_kauf(f["segment"], markttag)
@@ -3640,6 +3795,7 @@ func _auktion_bieten(b: Dictionary) -> Dictionary:
 	f["fotos"] = int(konfig["fotos"])
 	f["historie_offengelegt"] = true
 	f["beschreibung_vollstaendig"] = true
+	_ohne_inserat(f)
 	bestand.append({"id": fid, "fahrzeug": f, "ek_cent": gesamt, "reparatur_cent": 0, "standkosten_cent": 0,
 		"eingang_markttag": markttag, "inserat_cent": null, "angebot": los["id"], "_woche": 0})
 	markt.melde_kauf(f["segment"], markttag)

@@ -47,6 +47,7 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   personal | ausschreiben mechaniker|werkstattmeister|verkaeufer|aufbereiter | einstellen b1
   gehalt m1 3200 | kuendigen m1 | hausaufbereitung f2 basis|standard|premium   Mitarbeiter
   verkauf | bank | zusatz garantie|zulassung|winterraeder an|aus   Bank und Zusatzprodukte
+  inserat f2 [onlineboerse,anzeigenblatt] keine|handy|sorgfaeltig|profi [beschreibung] | werbung 0..3
   kennzeichen              Zulassungsstelle: rotes Haendlerkennzeichen (600 EUR, ein Jahr, keine Kurzzeitkennzeichen)
   schrott f2               zum Schrottplatz Immen: verschrotten zum Schrottwert
   hu f2                    zur Pruefstelle fahren (HU 163 EUR, Nachpruefung 20 EUR)
@@ -505,6 +506,16 @@ class Textspiel:
         elif c == "zusatz" and len(args) > 1:
             if self.befehl({"art": "zusatzprodukt", "produkt": args[0], "an": args[1] == "an"})["ok"]:
                 self.sag("  Verkaufsangebot geaendert.")
+        elif c == "inserat" and len(args) > 1:
+            kanaele = ["hof"] + [k for k in args[1].split(",") if k and k != "hof"] if len(args) > 2 else ["hof"]
+            fotos = args[2] if len(args) > 2 else args[1]
+            r = self.befehl({"art": "inserat_gestalten", "fahrzeug": args[0], "kanaele": kanaele, "fotos": fotos,
+                             "beschreibung": "beschreibung" in args})
+            if r["ok"]:
+                self.sag(f"  Inserat steht, Sichtbarkeit {r['sichtbarkeit_promille'] / 10:.0f} von 100.")
+        elif c == "werbung" and args:
+            if self.befehl({"art": "werbung", "stufe": int(args[0])})["ok"]:
+                self.sag(f"  Werbestufe {args[0]}.")
         elif c == "kennzeichen":
             r = self.befehl({"art": "haendlerkennzeichen"})
             if r["ok"]:

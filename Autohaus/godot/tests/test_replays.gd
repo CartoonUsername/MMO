@@ -226,6 +226,17 @@ func test_verkaufsplus() -> void:
 	soll.erase("verkaufsplus")
 	_vergleiche(_pruefwerte(s), soll, "verkaufsplus")
 
+
+func test_inserate() -> void:
+	# Inserate und Werbung (AP32): Kanaele, Fotos, Beschreibung, Gebuehren, Werbestufen wie in Python.
+	var r := _replay("inserate")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.inserate_ansicht(), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["inserate"]), "", true),
+		"Inserate-Ansicht")
+	soll.erase("inserate")
+	_vergleiche(_pruefwerte(s), soll, "inserate")
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

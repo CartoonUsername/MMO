@@ -50,4 +50,17 @@ func zeichne() -> void:
 			"bis": T.eur(int(d["erloes_eur"][1]) * 100), "aufwand": int(d["aufwand_promille"]) / 10,
 			"quote": int(d["quote_promille"]) / 10}), 13, TEXT_LEISE))
 		kasten.add_child(label(produkt_text(produkt), 12, TEXT_LEISE))
+	if spiel.konfig.get("inserate", false):
+		inhalt.add_child(label(T.t("verkauf.werbung.titel"), 16, AKZENT))
+		var w := spiel.inserate_ansicht()
+		inhalt.add_child(label(T.t("verkauf.werbung_bisher.zeile", {"betrag": T.eur(int(w["werbung_kosten_cent"]))}), 13, TEXT_LEISE))
+		var reihe := HFlowContainer.new()
+		inhalt.add_child(reihe)
+		for i in KernSpiel.WERBUNG.size():
+			var d: Dictionary = KernSpiel.WERBUNG[i]
+			var stufe_schluessel := "verkauf.werbung_%d.knopf" % i  # alle Stufen: test_texte.gd
+			var k := befehl_knopf(reihe, T.t(stufe_schluessel, {"kosten": T.eur(int(d["kosten_eur"]) * 100),
+				"wert": int(d["promille"]) / 10}), {"art": "werbung", "stufe": i}, i != int(w["werbung"]))
+			k.toggle_mode = true
+			k.button_pressed = i == int(w["werbung"])
 	knopf(zeile(), T.t("allgemein.schliessen.knopf"), schliesse)

@@ -87,6 +87,12 @@ func test_schluessel_der_handelsbildschirme() -> void:
 		pruefe_wahr(_hat("welt.umfang_%s.option" % umfang), "Aufbereitungsumfang " + umfang)
 	for rolle in KernSpiel.EINSTELLBAR + ["hofleitung"]:
 		pruefe_wahr(_hat("mitarbeiter.rolle_%s.option" % rolle), "Rolle " + rolle)
+	for k in KernSpiel.INSERAT_KANAELE:
+		pruefe_wahr(k == "hof" or _hat("fahrzeug.kanal_%s.option" % k), "Kanal " + k)
+	for f in KernSpiel.FOTOS:
+		pruefe_wahr(_hat("fahrzeug.fotos_%s.option" % f), "Fotos " + f)
+	for i in KernSpiel.WERBUNG.size():
+		pruefe_wahr(_hat("verkauf.werbung_%d.knopf" % i), "Werbung %d" % i)
 	for produkt in KernSpiel.PRODUKTE:
 		pruefe_wahr(_hat("verkauf.produkt_%s.titel" % produkt) and _hat("verkauf.produkt_%s.zeile" % produkt), "Produkt " + produkt)
 	for st in KernSpiel.STIMMUNGEN:

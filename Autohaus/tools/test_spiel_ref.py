@@ -1632,3 +1632,63 @@ class Verkaufsplus(unittest.TestCase):
         self.assertEqual(geladen.verkaufsplus, s.verkaufsplus)
         alt = S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V9), QUESTS, VERHANDLUNG)
         self.assertNotIn("verkaufsplus", alt.schnappschuss())
+
+
+class Inserate(unittest.TestCase):
+    """AP32: Inserat gestalten, Sichtbarkeit, Gebuehren, Werbung."""
+
+    def spiel(self):
+        s = S.Spiel("inserat", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        return s
+
+    def auto(self, s):
+        for _ in range(60):
+            for a in list(s.angebote):
+                r = s.befehl({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
+                if r["ok"] and r.get("gekauft", True):
+                    return s.bestand[-1]
+            s.schritt()
+        self.fail("kein Auto")
+
+    def test_neu_gekauft_ohne_inserat(self):
+        s = self.spiel()
+        p = self.auto(s)
+        self.assertEqual((p["fahrzeug"]["fotos"], p["fahrzeug"]["kanaele"]), (0, ["hof"]))
+        self.assertEqual(s.sichtbarkeit_promille(p), 163)
+        s.uhr_minuten = S.TAGESUHR["beginn"]
+        r = s.befehl({"art": "inserat_gestalten", "fahrzeug": p["id"], "kanaele": ["hof", "onlineboerse"],
+                      "fotos": "sorgfaeltig", "beschreibung": True})
+        self.assertEqual(r["sichtbarkeit_promille"], 1000, "Referenzinserat K1")
+        self.assertEqual(s.uhr_minuten, S.TAGESUHR["beginn"] + 30)
+
+    def test_regeln(self):
+        s = self.spiel()
+        p = self.auto(s)
+        self.assertEqual(s.befehl({"art": "inserat_gestalten", "fahrzeug": p["id"], "kanaele": ["onlineboerse"]})["grund"],
+                         "kanaele_ungueltig")
+        self.assertEqual(s.befehl({"art": "inserat_gestalten", "fahrzeug": p["id"], "fotos": "profi"})["grund"],
+                         "kein_fotoplatz")
+        s.ausbau["fertig"].append("fotoplatz")
+        s.uhr_minuten = S.TAGESUHR["beginn"]
+        r = s.befehl({"art": "inserat_gestalten", "fahrzeug": p["id"], "kanaele": ["hof", "onlineboerse"], "fotos": "profi",
+                      "beschreibung": True})
+        self.assertEqual(r["sichtbarkeit_promille"], 1150)
+
+    def test_gebuehren_und_werbung_je_monat(self):
+        s = self.spiel()
+        s.bestand[0]["inserat_cent"] = 1_000_000  # geerbt, mit Onlineboerse
+        self.assertTrue(s.befehl({"art": "werbung", "stufe": 1})["ok"])
+        while s.markttag < 28:
+            s.schritt()
+        w = [e["parameter"] for e in s.protokoll.ereignisse if e["id"] == "werbung_abgerechnet"]
+        self.assertEqual(w[0]["betrag_eur"], 250)
+        self.assertIn("inseratsgebuehren_gezahlt", [e["id"] for e in s.protokoll.ereignisse])
+
+    def test_schnappschuss(self):
+        s = self.spiel()
+        s.befehl({"art": "werbung", "stufe": 3})
+        geladen = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(geladen.werbung, s.werbung)
+        self.assertNotIn("werbung", S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V10), QUESTS,
+                                            VERHANDLUNG).schnappschuss())

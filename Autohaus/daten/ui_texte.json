@@ -5484,6 +5484,81 @@
       "de": "Vertrag unterschrieben: Deine Käufer können ab jetzt über die Bank finanzieren.",
       "en": "Contract signed: your buyers can now finance through the bank.",
       "bildschirm": "welt"
+    },
+    "fahrzeug.inserat.titel": {
+      "de": "Inserat  ·  Sichtbarkeit {wert} von 100",
+      "en": "Listing  ·  visibility {wert} in 100",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.kanal_onlineboerse.option": {
+      "de": "Onlinebörse ({kosten} im Monat)",
+      "en": "Online marketplace ({kosten} a month)",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.kanal_anzeigenblatt.option": {
+      "de": "Anzeigenblatt ({kosten} im Monat)",
+      "en": "Local paper ({kosten} a month)",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.fotos_keine.option": {
+      "de": "Keine Fotos",
+      "en": "No photos",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.fotos_handy.option": {
+      "de": "Handyfotos",
+      "en": "Phone photos",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.fotos_sorgfaeltig.option": {
+      "de": "Sorgfältige Fotos",
+      "en": "Careful photos",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.fotos_profi.option": {
+      "de": "Profifotos (Fotoplatz)",
+      "en": "Studio photos (photo bay)",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.inserat_beschreibung.knopf": {
+      "de": "Vollständige Beschreibung",
+      "en": "Full description",
+      "bildschirm": "fahrzeug"
+    },
+    "fahrzeug.inserat_speichern.knopf": {
+      "de": "Inserat übernehmen ({minuten} Min.)",
+      "en": "Apply listing ({minuten} min)",
+      "bildschirm": "fahrzeug"
+    },
+    "verkauf.werbung.titel": {
+      "de": "Werbung",
+      "en": "Advertising",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.werbung_bisher.zeile": {
+      "de": "Bisher für Werbung ausgegeben: {betrag}",
+      "en": "Spent on advertising so far: {betrag}",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.werbung_0.knopf": {
+      "de": "Keine",
+      "en": "None",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.werbung_1.knopf": {
+      "de": "Anzeiger: {kosten}, +{wert} Kunden",
+      "en": "Paper: {kosten}, +{wert} customers",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.werbung_2.knopf": {
+      "de": "Online oben: {kosten}, +{wert}",
+      "en": "Featured online: {kosten}, +{wert}",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.werbung_3.knopf": {
+      "de": "Kampagne: {kosten}, +{wert}",
+      "en": "Campaign: {kosten}, +{wert}",
+      "bildschirm": "verkauf"
     }
   }
 }

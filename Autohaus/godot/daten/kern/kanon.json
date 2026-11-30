@@ -6537,6 +6537,49 @@
     "an": "wahrheitswert"
    },
    "_herkunft": "w7_verkauf.json"
+  },
+  {
+   "id": "inserat_gestaltet",
+   "bereich": "verkauf",
+   "beschreibung": "Kanaele, Fotos und Beschreibung eines Inserats werden festgelegt.",
+   "parameter": {
+    "fahrzeug": "id",
+    "kanaele": "liste",
+    "fotos": "aufzaehlung",
+    "beschreibung": "wahrheitswert"
+   },
+   "_herkunft": "w8_inserate.json"
+  },
+  {
+   "id": "werbung_geaendert",
+   "bereich": "verkauf",
+   "beschreibung": "Die Werbestufe des Hofs wird geaendert.",
+   "parameter": {
+    "stufe": "ganzzahl",
+    "kosten_eur_je_monat": "betrag_eur"
+   },
+   "_herkunft": "w8_inserate.json"
+  },
+  {
+   "id": "werbung_abgerechnet",
+   "bereich": "finanzen",
+   "beschreibung": "Die Werbung wird anteilig nach Markttagen abgerechnet.",
+   "parameter": {
+    "stufe": "ganzzahl",
+    "markttage": "ganzzahl",
+    "betrag_eur": "betrag_eur"
+   },
+   "_herkunft": "w8_inserate.json"
+  },
+  {
+   "id": "inseratsgebuehren_gezahlt",
+   "bereich": "finanzen",
+   "beschreibung": "Am Ende des Marktmonats werden die Gebuehren der Boersen und des Anzeigenblatts gezahlt.",
+   "parameter": {
+    "fahrzeuge": "ganzzahl",
+    "betrag_eur": "betrag_eur"
+   },
+   "_herkunft": "w8_inserate.json"
   }
  ],
  "statistik_einheiten": [
@@ -11478,6 +11521,7 @@
   "w4_immobilien.json",
   "w5_zweigbetriebe.json",
   "w6_mitarbeiter.json",
-  "w7_verkauf.json"
+  "w7_verkauf.json",
+  "w8_inserate.json"
  ]
 }

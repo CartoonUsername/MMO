@@ -211,6 +211,20 @@ ZUSATZ = {"zulassung": {"erloes_eur": (110, 110), "aufwand_promille": 300, "quot
           "winterraeder": {"erloes_eur": (480, 900), "aufwand_promille": 700, "quote_promille": 200,
                            "monate": (10, 11, 12, 1, 2)}}
 PRODUKTE = ("garantie", "zulassung", "winterraeder")
+# Inserate und Werbung (AP32, V26; Vorschlag Claude nach K1 verkaufswahrscheinlichkeit.sichtbarkeit): neu gekaufte Autos
+# stehen erst nur auf dem Hof, ohne Fotos und Beschreibung (Sichtbarkeit rund 0,16 gegen 1,0 beim Referenzinserat).
+# Das Inserat gestaltet der Spieler: Kanaele Hof, Onlineboerse (22 EUR je Marktmonat, K1), Anzeigenblatt (12 EUR);
+# Fotos keine, Handy (5), sorgfaeltig (12, 15 Minuten) oder Profi (20, 25 Minuten, nur mit Fotoplatz: 15 Prozent
+# mehr Anfragen, K10 fotoplatz); Beschreibung 10 Minuten, Grundaufwand 5: das Referenzinserat dauert 30 Minuten.
+# Werbung in drei Stufen je Marktmonat, anteilig nach Tagen: Anzeiger 250 EUR (+5 Prozent Kunden), Online-Hervorhebung
+# 600 EUR (+10), Kampagne 1.200 EUR (+15).
+INSERAT_KANAELE = ("hof", "onlineboerse", "anzeigenblatt")
+FOTOS = {"keine": {"anzahl": 0, "minuten": 0}, "handy": {"anzahl": 5, "minuten": 5},
+         "sorgfaeltig": {"anzahl": 12, "minuten": 15}, "profi": {"anzahl": 20, "minuten": 25}}
+INSERAT_MINUTEN = {"grund": 5, "beschreibung": 10}
+PROFI_PROMILLE = 1150
+WERBUNG = ({"kosten_eur": 0, "promille": 0}, {"kosten_eur": 250, "promille": 50}, {"kosten_eur": 600, "promille": 100},
+           {"kosten_eur": 1200, "promille": 150})
 EINSTELLBAR = ("mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter")
 ROLLEN = AUSBAU["rollen"]
 LERNEN = AUSBAU["lernen"]
@@ -303,12 +317,13 @@ def _nummer(kennung: str) -> int:
 SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7,
               "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000, "pruefstufen_getrennt": True,
               "tagesuhr": True, "ruhetag": True, "diagnose": True, "ausbau": True, "immobilien": True,
-              "zweigbetriebe": True, "mitarbeiter": True, "verkaufsprodukte": True}
+              "zweigbetriebe": True, "mitarbeiter": True, "verkaufsprodukte": True,
+              "inserate": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
 SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "ausbau", "immobilien", "zweigbetriebe",
-                  "mitarbeiter", "verkaufsprodukte")
+                  "mitarbeiter", "verkaufsprodukte", "inserate")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -325,6 +340,7 @@ SPIELMODUS_V6 = _modus_vor("immobilien")            # Replay der Bau-Engine
 SPIELMODUS_V7 = _modus_vor("zweigbetriebe")         # Replay der Immobilien-Engine
 SPIELMODUS_V8 = _modus_vor("mitarbeiter")           # Replay der Zweigbetriebe
 SPIELMODUS_V9 = _modus_vor("verkaufsprodukte")      # Replay der Mitarbeiter
+SPIELMODUS_V10 = _modus_vor("inserate")             # Replay von Bank und Zusatzprodukten
 
 
 class Spiel:
@@ -373,6 +389,7 @@ class Spiel:
         self.zweig = self._zweig_neu()  # Zweigbetriebe (AP29, nur wirksam mit konfig zweigbetriebe)
         self.personal = self._personal_neu()  # Mitarbeiter (AP30, nur wirksam mit konfig mitarbeiter)
         self.verkaufsplus = self._verkaufsplus_neu()  # Bank und Zusatzprodukte (AP31, konfig verkaufsprodukte)
+        self.werbung = {"stufe": 0, "tage": 0, "kosten_cent": 0}  # Werbung (AP32, konfig inserate)
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.diagnose = self._diagnose_neu()  # Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -563,6 +580,10 @@ class Spiel:
             ergebnis = self._bankpartner(b)
         elif art == "zusatzprodukt":
             ergebnis = self._zusatzprodukt(b)
+        elif art == "inserat_gestalten":
+            ergebnis = self._inserat_gestalten(b)
+        elif art == "werbung":
+            ergebnis = self._werbung(b)
         elif art == "angebot_besuchen":
             ergebnis = self._angebot_besuchen(b)
         elif art == "spielfigur":
@@ -633,6 +654,9 @@ class Spiel:
             a = self._suche(self.angebote, b.get("angebot"))
             if a is not None and not a.get("besucht"):
                 weg = self._wegzeit(a)
+        if art == "inserat_gestalten":
+            zeit = INSERAT_MINUTEN["grund"] + FOTOS.get(b.get("fotos"), FOTOS["keine"])["minuten"] \
+                + (INSERAT_MINUTEN["beschreibung"] if b.get("beschreibung") else 0)
         if art == "ueberstellen" and b.get("selbst"):
             zeit = 0  # die Fahrt hat die Welt schon als zeit_vergeht gebucht
         if art == "probefahrt" and b.get("selbst") is not None:
@@ -1445,6 +1469,112 @@ class Spiel:
                         "rest_tage": bau["rest_tage"] if bau else 0}
         return {"standorte": aus, "hofleitung_cent": cent(HOFLEITUNG_EUR_MONAT) * len(self.zweig["offen"]),
                 "am_hof": self.am_hof()}
+
+    # ------------------------------------------------------------------ Inserate und Werbung (AP32)
+    def _ohne_inserat(self, f: dict) -> None:
+        """Ein neu gekauftes Auto steht erst nur auf dem Hof, ohne Fotos und Beschreibung."""
+        if self.konfig.get("inserate", False):
+            f["kanaele"], f["fotos"], f["beschreibung_vollstaendig"] = ["hof"], 0, False
+
+    def _inserat_gestalten(self, b: dict) -> dict:
+        if not self.konfig.get("inserate", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        p = self._suche(self.bestand, b.get("fahrzeug"))
+        if p is None:
+            return {"ok": False, "grund": "fahrzeug_unbekannt"}
+        kanaele = list(b.get("kanaele", ["hof"]))
+        if "hof" not in kanaele or any(k not in INSERAT_KANAELE for k in kanaele) or len(set(kanaele)) != len(kanaele):
+            return {"ok": False, "grund": "kanaele_ungueltig"}
+        fotos = b.get("fotos", "keine")
+        if fotos not in FOTOS:
+            return {"ok": False, "grund": "fotos_unbekannt"}
+        if fotos == "profi" and self.konfig.get("ausbau", False) and "fotoplatz" not in self.ausbau["fertig"]:
+            return {"ok": False, "grund": "kein_fotoplatz"}
+        f = p["fahrzeug"]
+        vorher = self.fotostufe(p)
+        kanaele = [k for k in INSERAT_KANAELE if k in kanaele]
+        f["kanaele"], f["fotos"] = kanaele, FOTOS[fotos]["anzahl"]
+        f["beschreibung_vollstaendig"] = bool(b.get("beschreibung", False))
+        if vorher != fotos:
+            self._schreibe("fotos_erstellt", {"fahrzeug": p["id"], "anzahl": FOTOS[fotos]["anzahl"], "qualitaet": fotos})
+        p["fotos"] = fotos
+        self._schreibe("inserat_gestaltet", {"fahrzeug": p["id"], "kanaele": kanaele, "fotos": fotos,
+                                             "beschreibung": f["beschreibung_vollstaendig"]})
+        return {"ok": True, "sichtbarkeit_promille": self.sichtbarkeit_promille(p)}
+
+    @staticmethod
+    def fotostufe(p: dict) -> str:
+        """Gesetzte Fotostufe, sonst aus der Zahl der Fotos (geerbte und alte Autos)."""
+        anzahl = p["fahrzeug"]["fotos"]
+        return p.get("fotos", "keine" if anzahl == 0 else ("handy" if anzahl < 10 else "sorgfaeltig"))
+
+    def sichtbarkeit_promille(self, p: dict) -> int:
+        """Inseratsqualitaet wie K1 (Referenzinserat 1000), mit Profi-Fotos; zur Anzeige."""
+        sicht = self.modell["verkaufswahrscheinlichkeit"]["sichtbarkeit"]
+        f = p["fahrzeug"]
+        wert = min(sicht["summe_deckel"], sum(sicht["kanal"].get(k, 0.0) for k in f["kanaele"]))
+        if f["fotos"] >= sicht["fotos_gut_ab_anzahl"]:
+            wert *= sicht["faktor_fotos_gut"]
+        elif f["fotos"] > 0:
+            wert *= sicht["faktor_wenige_fotos"]
+        else:
+            wert *= sicht["faktor_ohne_fotos"]
+        if not f["beschreibung_vollstaendig"]:
+            wert *= sicht["faktor_beschreibung_unvollstaendig"]
+        if p.get("fotos") == "profi":
+            wert *= PROFI_PROMILLE / 1000.0
+        return math.floor(wert * 1000 + 0.5)  # gleich in Godot (floori), kein Bankrunden
+
+    def _werbung(self, b: dict) -> dict:
+        if not self.konfig.get("inserate", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        stufe = b.get("stufe")
+        if stufe not in range(len(WERBUNG)):
+            return {"ok": False, "grund": "stufe_unbekannt"}
+        if stufe == self.werbung["stufe"]:
+            return {"ok": False, "grund": "unveraendert"}
+        self._werbung_abrechnen()
+        self.werbung["stufe"] = stufe
+        self._schreibe("werbung_geaendert", {"stufe": stufe, "kosten_eur_je_monat": WERBUNG[stufe]["kosten_eur"]})
+        return {"ok": True}
+
+    def _werbung_abrechnen(self) -> None:
+        w = self.werbung
+        if w["tage"] and w["stufe"]:
+            monat = int(self.modell["zeit"]["markttage_je_marktmonat"])
+            kosten = K.teile_gerundet(cent(WERBUNG[w["stufe"]]["kosten_eur"]) * w["tage"], monat)
+            self._buche(-kosten)
+            w["kosten_cent"] += kosten
+            self._schreibe("werbung_abgerechnet", {"stufe": w["stufe"], "markttage": w["tage"], "betrag_eur": eur(kosten)})
+        w["tage"] = 0
+
+    def _inserate_tag(self) -> None:
+        if self.werbung["stufe"]:
+            self.werbung["tage"] += 1
+        if self.markttag % int(self.modell["zeit"]["markttage_je_marktmonat"]) != 0:
+            return
+        self._werbung_abrechnen()
+        gebuehren = self.modell["nebenkosten"]["inseratsgebuehr_eur_je_marktmonat"]
+        summe, anzahl = 0, 0
+        for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
+            if p["inserat_cent"] is None:
+                continue
+            betrag = sum(cent(gebuehren.get(k, 0)) for k in p["fahrzeug"]["kanaele"])
+            if betrag:
+                summe += betrag
+                anzahl += 1
+        if summe:
+            self._buche(-summe)
+            self._schreibe("inseratsgebuehren_gezahlt", {"fahrzeuge": anzahl, "betrag_eur": eur(summe)})
+
+    def inserate_ansicht(self) -> dict:
+        autos = []
+        for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
+            autos.append({"id": p["id"], "kanaele": list(p["fahrzeug"]["kanaele"]), "fotos": self.fotostufe(p),
+                          "beschreibung": p["fahrzeug"]["beschreibung_vollstaendig"],
+                          "sichtbarkeit_promille": self.sichtbarkeit_promille(p),
+                          "inseriert": p["inserat_cent"] is not None})
+        return {"autos": autos, "werbung": self.werbung["stufe"], "werbung_kosten_cent": self.werbung["kosten_cent"]}
 
     # ------------------------------------------------------------------ Bank und Zusatzprodukte (AP31)
     @staticmethod
@@ -2334,6 +2464,7 @@ class Spiel:
         fid = f"f{self.zaehler['fahrzeug']}"
         f = dict(a["fahrzeug"], einkaufspreis_eur=preis / 100.0, kanaele=list(self.konfig["kanaele"]),
                  fotos=self.konfig["fotos"], historie_offengelegt=True, beschreibung_vollstaendig=True)
+        self._ohne_inserat(f)
         self.bestand.append({"id": fid, "fahrzeug": f, "ek_cent": preis, "reparatur_cent": 0,
                              "standkosten_cent": 0, "eingang_markttag": self.markttag,
                              "inserat_cent": None, "angebot": a["id"], "_woche": 0})
@@ -2567,6 +2698,9 @@ class Spiel:
         # 2d. Hofleitung der Zweigbetriebe je Marktmonat (AP29)
         if self.konfig.get("zweigbetriebe", False) and not self.konfig.get("mitarbeiter", False):
             self._zweig_monat()  # mit Mitarbeitern zahlt die Lohnabrechnung die Hofleitung
+        # 2f. Inseratsgebuehren und Werbung je Marktmonat (AP32)
+        if self.konfig.get("inserate", False):
+            self._inserate_tag()
         # 2e. Mitarbeiter: Lohntage, Einarbeitung, Abgang, Lohn und Stimmung je Marktmonat (AP30)
         if self.konfig.get("mitarbeiter", False):
             self._personal_tag()
@@ -2674,6 +2808,11 @@ class Spiel:
                     chance = chance * (1000 + self.verkaeufer_promille()) / 1000.0
             if self.konfig.get("verkaufsprodukte", False) and self.verkaufsplus["bank"]:
                 chance = chance * BANK["nachfrage_promille"] / 1000.0
+            if self.konfig.get("inserate", False):
+                if p.get("fotos") == "profi":
+                    chance = chance * PROFI_PROMILLE / 1000.0
+                if self.werbung["stufe"]:
+                    chance = chance * (1000 + WERBUNG[self.werbung["stufe"]]["promille"]) / 1000.0
             if K.zufall(self.seed, "kunden", p["id"], self.markttag, 0) >= chance:
                 continue
             if self.konfig["verkaufsgespraech"] == "spieler" and self.verhandlung:
@@ -3207,6 +3346,7 @@ class Spiel:
         fid = f"f{self.zaehler['fahrzeug']}"
         f = dict(a["fahrzeug"], einkaufspreis_eur=betrag / 100.0, kanaele=list(self.konfig["kanaele"]),
                  fotos=self.konfig["fotos"], historie_offengelegt=True, beschreibung_vollstaendig=True)
+        self._ohne_inserat(f)
         self.bestand.append({"id": fid, "fahrzeug": f, "ek_cent": betrag, "reparatur_cent": 0, "standkosten_cent": 0,
                              "eingang_markttag": self.markttag, "inserat_cent": None, "angebot": a["id"], "_woche": 0})
         self.markt.melde_kauf(f["segment"], self.markttag)
@@ -3341,6 +3481,7 @@ class Spiel:
         fid = f"f{self.zaehler['fahrzeug']}"
         f = dict(los["fahrzeug"], einkaufspreis_eur=gesamt / 100.0, kanaele=list(self.konfig["kanaele"]),
                  fotos=self.konfig["fotos"], historie_offengelegt=True, beschreibung_vollstaendig=True)
+        self._ohne_inserat(f)
         self.bestand.append({"id": fid, "fahrzeug": f, "ek_cent": gesamt, "reparatur_cent": 0, "standkosten_cent": 0,
                              "eingang_markttag": self.markttag, "inserat_cent": None, "angebot": los["id"], "_woche": 0})
         self.markt.melde_kauf(f["segment"], self.markttag)
@@ -3465,6 +3606,8 @@ class Spiel:
             stand["personal"] = self.personal
         if self.konfig.get("verkaufsprodukte", False):
             stand["verkaufsplus"] = self.verkaufsplus
+        if self.konfig.get("inserate", False):
+            stand["werbung"] = self.werbung
         return copy.deepcopy(stand)
 
     @classmethod
@@ -3500,6 +3643,7 @@ class Spiel:
         s.zweig = stand.get("zweig", s._zweig_neu())
         s.personal = stand.get("personal", s._personal_neu())
         s.verkaufsplus = stand.get("verkaufsplus", s._verkaufsplus_neu())
+        s.werbung = stand.get("werbung", {"stufe": 0, "tage": 0, "kosten_cent": 0})
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])
@@ -3573,6 +3717,10 @@ def bot_nach_kauf(spiel: Spiel) -> list[dict]:
     befehle: list[dict] = []
     offen = {(w["fahrzeug"], w["bauteil"]) for w in spiel.werkstatt}
     for p in spiel.bestand:
+        if p["inserat_cent"] is not None and spiel.konfig.get("inserate", False) and p["fahrzeug"]["fotos"] == 0 \
+                and not p.get("standort"):
+            befehle.append({"art": "inserat_gestalten", "fahrzeug": p["id"], "kanaele": ["hof", "onlineboerse"],
+                            "fotos": "sorgfaeltig", "beschreibung": True})  # gestern fehlte die Zeit
         if p["inserat_cent"] is not None:
             # Preis senken an den Standtagsschwellen (Lehrbuch: 4 Prozent je Schwelle, preissim Strategie)
             if BOT_SENKEN and spiel.konfig["stellplaetze"] is not None and "gespraech" not in p:
@@ -3593,6 +3741,9 @@ def bot_nach_kauf(spiel: Spiel) -> list[dict]:
         for bt in maengel:
             befehle.append({"art": "reparieren", "fahrzeug": p["id"], "bauteil": bt})
         if not maengel and not any(w["fahrzeug"] == p["id"] for w in spiel.werkstatt):
+            if spiel.konfig.get("inserate", False) and p["fahrzeug"]["fotos"] == 0:
+                befehle.append({"art": "inserat_gestalten", "fahrzeug": p["id"], "kanaele": ["hof", "onlineboerse"],
+                                "fotos": "sorgfaeltig", "beschreibung": True})  # das Referenzinserat (K1)
             niveau = P.marktwert(spiel._fahrzeug(p["fahrzeug"]), spiel._tag(), spiel.markt, modell=spiel.modell,
                                  kanon=spiel.kanon)["inseratsniveau_eur"]
             befehle.append({"art": "inserieren", "fahrzeug": p["id"], "preis_cent": cent(niveau)})

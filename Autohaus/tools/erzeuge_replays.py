@@ -705,7 +705,7 @@ def verkaufsplus(modell, kanon, quests, drehbuch, vd) -> dict:
     """Bank und Zusatzprodukte (AP31): Garantie, Zulassung und Winterraeder anbieten, Bankpartner erst nach fuenf
     Verkaeufen (vorher abgelehnt), dann Finanzierung und Leasing; nach 30 Tagen die Zulassung wieder herausnehmen."""
     seed = "replay-verkaufsplus"
-    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS_V10), quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
         tu(b)
@@ -735,8 +735,70 @@ def verkaufsplus(modell, kanon, quests, drehbuch, vd) -> dict:
     produkte = {e["parameter"]["produkt"] for e in s.protokoll.ereignisse if e["id"] == "zusatzprodukt_verkauft"}
     assert produkte == set(S.PRODUKTE), produkte
     return {"name": "verkaufsplus", "beschreibung": "Bankpartner, Finanzierung, Leasing und Zusatzprodukte (AP31, "
-            "2026-11-30).", "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag,
+            "2026-11-30).", "seed": seed, "konfig": S.SPIELMODUS_V10, "mit_geschichte": True, "markttage": s.markttag,
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), verkaufsplus=s.verkaufsplus_ansicht())}
+
+
+def inserate(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Inserate und Werbung (AP32): der Bot gestaltet das Referenzinserat; ein Auto bleibt eine Woche nur auf dem Hof
+    ohne Fotos, eins bekommt Handyfotos und das Anzeigenblatt; Profi ohne Fotoplatz abgelehnt, dann Fotoplatz gebaut;
+    Werbung Stufe 2 fuer zwei Marktmonate, dann Stufe 1."""
+    seed = "replay-inserate"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    tu({"art": "werbung", "stufe": 2})
+    tu({"art": "werbung", "stufe": 2})                                 # unveraendert
+    for st in ("aufbereitungsplatz_halle", "waschplatz_befestigt"):
+        tu({"art": "ausbauen", "stufe": st})
+    langsam, handy, profi = None, None, None
+    for tag in range(40):
+        if tag == 8:
+            tu({"art": "werbung", "stufe": 1})
+        for _ in range(2):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        neu = [p for p in s.bestand if p["fahrzeug"]["fotos"] == 0]
+        if neu and langsam is None and tag >= 2:
+            langsam = neu[0]["id"]
+        if langsam and tag == 9:
+            tu({"art": "inserat_gestalten", "fahrzeug": langsam, "kanaele": ["hof", "onlineboerse"], "fotos": "sorgfaeltig",
+                "beschreibung": True})
+        if handy is None and len(neu) > 1:
+            handy = neu[1]["id"]
+            tu({"art": "inserat_gestalten", "fahrzeug": handy, "kanaele": ["hof", "anzeigenblatt", "onlineboerse"],
+                "fotos": "handy", "beschreibung": False})
+            tu({"art": "inserat_gestalten", "fahrzeug": handy, "kanaele": ["onlineboerse"], "fotos": "handy"})  # ohne Hof
+        for b in S.bot_nach_kauf(s):
+            if b["art"] == "inserat_gestalten" and b["fahrzeug"] in (langsam, handy):
+                continue
+            tu(b)
+        if "fotoplatz" in s.ausbau["fertig"] and profi is None:
+            kandidat = next((p for p in s.bestand if s.fotostufe(p) == "sorgfaeltig"), None)
+            if kandidat:
+                profi = kandidat["id"]
+                tu({"art": "inserat_gestalten", "fahrzeug": profi, "kanaele": ["hof", "onlineboerse"], "fotos": "profi",
+                    "beschreibung": True})
+        elif profi is None and tag == 3:
+            kandidat = next((p for p in s.bestand if "geerbt" not in p), None)
+            if kandidat:
+                tu({"art": "inserat_gestalten", "fahrzeug": kandidat["id"], "fotos": "profi"})  # noch kein Fotoplatz
+        if "aufbereitungsplatz_halle" in s.ausbau["fertig"] and s.ausbau_status("fotoplatz") == "moeglich":
+            tu({"art": "ausbauen", "stufe": "fotoplatz"})
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    fehlt = [e for e in ("inserat_gestaltet", "fotos_erstellt", "werbung_abgerechnet", "inseratsgebuehren_gezahlt")
+             if e not in ids]
+    assert not fehlt, fehlt
+    return {"name": "inserate", "beschreibung": "Inserate gestalten, Gebuehren, Werbung (AP32, 2026-11-30).",
+            "seed": seed, "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), inserate=s.inserate_ansicht())}
 
 
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
@@ -765,7 +827,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
