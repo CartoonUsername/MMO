@@ -35,6 +35,12 @@ class Weltkarte(unittest.TestCase):
         k = copy.deepcopy(KARTE)
         next(o for o in k["orte"] if o["id"] == "cafe_dorneblick")["gebaeude"] = "halle"  # ragt in die Dorne
         self.assertTrue(any("W4" in f for f in V.pruefe(k, WELT)), "Ort im Fluss")
+        k = copy.deepcopy(KARTE)
+        k["verkehr"]["landstrassen"].append("hohlweg_schartenhof")  # Feldweg, 4 Meter
+        k["verkehr"]["tempo_kmh"]["platz"] = 300
+        fehler = V.pruefe(k, WELT)
+        self.assertTrue(any("W6" in f and "hohlweg" in f for f in fehler), "Feldweg als Landstrasse")
+        self.assertTrue(any("W6" in f and "platz" in f for f in fehler), "unsinniges Tempo")
 
 
 if __name__ == "__main__":

@@ -18,6 +18,8 @@ var hud_spuerbar: Label
 var spuerbar: Array = []
 var _hud_takt := 0.0
 var umwelt: Environment
+var verkehr: Verkehr
+var kamera_fest := false        ## Bildmodus: Kamera steht still, folgt nicht dem Auto
 
 
 func _ready() -> void:
@@ -27,6 +29,7 @@ func _ready() -> void:
 	add_child(bauer)
 	bauer.baue(Daten.k("weltkarte"), Daten.k("welt"), T.sprache)
 	_autos()
+	_verkehr()
 	kamera = Camera3D.new()
 	kamera.far = 6000.0
 	add_child(kamera)
@@ -133,6 +136,12 @@ func _autos() -> void:
 	aktiv.handbremse = false
 
 
+func _verkehr() -> void:
+	var frei := Vector2(aktiv.global_position.x, aktiv.global_position.z) if aktiv else Vector2(INF, INF)
+	verkehr = Verkehr.erzeuge(bauer.karte, Daten.fahrzeuge.get("typen", {}), Daten.fahrzeuge.get("lackfarben", {}).keys(), frei)
+	add_child(verkehr)
+
+
 func _fahrzeugname(p: Dictionary, spiel: KernSpiel) -> String:
 	var f: Dictionary = p["fahrzeug"]
 	var kanon: Dictionary = spiel.kanon
@@ -161,6 +170,8 @@ func _auf_hinweis(schluessel: String) -> void:
 
 # ------------------------------------------------------------------ Steuerung und Kamera
 func _physics_process(delta: float) -> void:
+	if verkehr:
+		verkehr.schritt(delta, autos, aktiv)
 	if aktiv == null:
 		return
 	if _argument("--welt-bilder") == "":
@@ -178,7 +189,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _kamera_setzen(sofort: bool, delta: float = 0.016) -> void:
-	if aktiv == null:
+	if aktiv == null or kamera_fest:
 		return
 	markierung.visible = karte_an
 	umwelt.fog_enabled = not karte_an  # von 1.500 Metern Hoehe wuerde der Nebel alles bleichen
@@ -330,10 +341,29 @@ func _mache_bilder(ordner: String) -> void:
 		kamera_art = 2
 		_kamera_setzen(true)
 		await _bild(ordner, ziel[1])
+	# Verkehr an der Kreuzung Dornebruecke/Muehlentor, von schraeg oben; das eigene Auto parkt am Strassenrand
+	aktiv.setze(Transform3D(Basis(Vector3.UP, PI), Vector3(7.0, 0.8, 40.0)))
+	aktiv.handbremse = true
+	for i in 30 * 20:
+		await get_tree().physics_frame
+	kamera_fest = true
+	kamera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	kamera.global_position = Vector3(-70.0, 38.0, 60.0)
+	kamera.look_at(Vector3(-10.0, 0.0, 0.0), Vector3.UP)
+	await _bild(ordner, "welt-8-verkehr")
+	kamera.global_position = Vector3(-14.0, 2.2, 24.0)
+	kamera.look_at(Vector3(4.0, 1.0, -10.0), Vector3.UP)
+	await _bild(ordner, "welt-9-verkehr-nah")
+	kamera_fest = false
+	var naehe := verkehr.in_der_naehe(Vector3(0, 0, 0), 200.0)
+	var fliesst := 0
+	for a in verkehr.sim.autos:
+		if float(a["v"]) > 0.3:
+			fliesst += 1
 	kamera_art = 0
-	print("WELT-FERTIG Gebaeude=%d Baeume=%d Strassen=%d Orte=%d Autos=%d Strecke=%dm Tempo=%dkmh Aufrecht=%s" % [
+	print("WELT-FERTIG Gebaeude=%d Baeume=%d Strassen=%d Orte=%d Autos=%d Strecke=%dm Tempo=%dkmh Aufrecht=%s Verkehr=%d faehrt=%d nahe_Kreuzung=%d" % [
 		bauer.statistik["gebaeude"], bauer.statistik["baeume"], bauer.statistik["strassen"], bauer.statistik["orte"],
-		autos.size(), int(strecke), int(tempo), aufrecht])
+		autos.size(), int(strecke), int(tempo), aufrecht, verkehr.sim.autos.size(), fliesst, naehe])
 	get_tree().quit()
 
 

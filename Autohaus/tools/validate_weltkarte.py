@@ -8,6 +8,8 @@
   W4  Kein Ort steht im Wasser (See, Becken, Fluss mit halber Breite plus Gebaeudetiefe).
   W5  Das Strassennetz haengt zusammen: vom Hof aus ist jede Strasse erreichbar (Endpunkte und Kreuzungen
       innerhalb von 1 Meter).
+  W6  Verkehr: Zahl der Autos 1 bis 200, Umkreis und Sichtweite positiv, Tempi 5 bis 130 km/h, jede genannte
+      Landstrasse steht auf der Karte und ist breit genug fuer Verkehr.
 
     python3 tools/validate_weltkarte.py    # Exit 0 = in Ordnung
 """
@@ -123,6 +125,21 @@ def pruefe(karte: dict, welt: dict) -> list[str]:
                 offen.append(b["id"])
     for s in sorted(karten_strassen - erreicht):
         fehler.append(f"W5 Strasse {s} ist vom Hof aus nicht erreichbar")
+    # W6 Verkehr
+    v = karte.get("verkehr")
+    if v is not None:
+        if not 1 <= v.get("anzahl", 0) <= 200:
+            fehler.append("W6 Verkehr: anzahl muss zwischen 1 und 200 liegen")
+        if v.get("umkreis_m", 1) <= 0 or v.get("sichtweite_m", 1) <= 0:
+            fehler.append("W6 Verkehr: umkreis_m und sichtweite_m muessen positiv sein")
+        for art, kmh in v.get("tempo_kmh", {}).items():
+            if not 5 <= kmh <= 130:
+                fehler.append(f"W6 Verkehr: Tempo {art} = {kmh} km/h ausserhalb 5 bis 130")
+        for s in v.get("landstrassen", []):
+            if s not in nach_id:
+                fehler.append(f"W6 Verkehr: Landstrasse {s} steht nicht auf der Karte")
+            elif nach_id[s]["breite"] < v.get("mindestbreite", 6):
+                fehler.append(f"W6 Verkehr: Landstrasse {s} ist schmaler als die Mindestbreite")
     return fehler
 
 

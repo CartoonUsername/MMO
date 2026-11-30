@@ -57,3 +57,90 @@ func test_punkt_auf_linie() -> void:
 func test_karte_hat_alle_orte() -> void:
 	var welt: Dictionary = lade_json("res://daten/kern/welt.json")
 	pruefe_gleich(karte["orte"].size(), welt["orte"].size(), "32 Orte")
+
+
+# ------------------------------------------------------------------ Verkehr (Inhaberwunsch 2026-11-30)
+func test_strassennetz_zusammenhaengend_mit_kreuzungen() -> void:
+	var netz := Strassennetz.aus_karte(karte)
+	pruefe_wahr(netz.knoten.size() > 30, "Knoten: %d" % netz.knoten.size())
+	pruefe_gleich(netz.erreichbar_von(0), netz.knoten.size(), "jeder Knoten erreichbar")
+	var mitte := -1
+	for i in netz.knoten.size():
+		if (netz.knoten[i] as Vector2).distance_to(Vector2(0, 0)) < 1.0:
+			mitte = i
+	pruefe_wahr(mitte >= 0, "Kreuzung an der Dornebruecke (0, 0)")
+	pruefe_gleich(netz.grad(mitte), 4, "Bruecke, Muehlentor nach Nord und Sued, Ratsbogen")
+	pruefe_wahr(netz.kanten.all(func(k): return k["strasse"] != "hohlweg_schartenhof"), "Feldweg ohne Verkehr")
+	# Rechtsverkehr: nach Norden fahrend (-z) liegt die Spur oestlich (+x) der Mittellinie
+	var e := -1
+	for i in netz.kanten.size():
+		if netz.kanten[i]["strasse"] == "muehlentor" and (netz.kanten[i]["richtung"] as Vector2).y < -0.9:
+			e = i
+	pruefe_wahr(e >= 0 and netz.spurpunkt(e, 5.0).x > 0.0, "rechte Spur")
+
+
+func test_verkehr_faehrt_spurtreu_und_ohne_zusammenstoss() -> void:
+	var sim := VerkehrSim.new(Strassennetz.aus_karte(karte), 7)
+	sim.verteile(34)
+	pruefe_gleich(sim.autos.size(), 34)
+	var dt := 1.0 / 30.0
+	var spur_summe := 0.0
+	var proben := 0
+	var zu_nah := 0
+	var weg := 0.0
+	for schritt in 30 * 120:
+		sim.schritt(dt)
+		if schritt % 15 != 0:
+			continue
+		for i in sim.autos.size():
+			spur_summe += sim.spurfehler(i)
+			proben += 1
+			weg += float(sim.autos[i]["v"]) * dt * 15.0
+			for j in range(i + 1, sim.autos.size()):
+				if (sim.autos[i]["pos"] as Vector2).distance_to(sim.autos[j]["pos"]) < 2.0:
+					zu_nah += 1
+	var mittel_spur := spur_summe / proben
+	var mittel_tempo := weg / (sim.autos.size() * 120.0)
+	print("    Verkehr: Spurfehler %.2f m, Tempo %.1f m/s, zu nah %d" % [mittel_spur, mittel_tempo, zu_nah])
+	pruefe_wahr(mittel_spur < 0.05, "spurtreu: %.2f m" % mittel_spur)
+	pruefe_wahr(mittel_tempo > 4.0, "Verkehr fliesst: %.1f m/s" % mittel_tempo)
+	pruefe_gleich(zu_nah, 0, "keine zwei Autos ineinander")
+
+
+func test_verkehr_haelt_vor_dem_spielerauto() -> void:
+	var netz := Strassennetz.aus_karte(karte)
+	var sim := VerkehrSim.new(netz, 3)
+	var e := -1
+	for i in netz.kanten.size():
+		if netz.kanten[i]["strasse"] == "verbindung_landstrasse_lindhafen" and float(netz.kanten[i]["laenge"]) > 300.0:
+			e = i
+			break
+	pruefe_wahr(e >= 0, "lange Landstrassenkante")
+	sim.autos.append({"pos": netz.spurpunkt(e, 10.0), "richtung": netz.kanten[e]["richtung"], "v": 15.0, "route": [e],
+		"s": 10.0, "halte": -1, "wartet": 0.0, "fragt": -1, "wende": -1.0})
+	sim._route_auffuellen(sim.autos[0])
+	var hindernis := netz.spurpunkt(e, 120.0)
+	for i in 30 * 30:
+		sim.schritt(1.0 / 30.0, [[hindernis, -(netz.kanten[e]["richtung"] as Vector2)]])
+	var abstand := (sim.autos[0]["pos"] as Vector2).distance_to(hindernis)
+	pruefe_wahr(float(sim.autos[0]["v"]) < 0.2, "steht")
+	pruefe_wahr(abstand > 4.6 and abstand < 12.0, "haelt Abstand: %.1f m" % abstand)
+
+
+func test_verkehr_bleibt_um_das_spielerauto() -> void:
+	var sim := VerkehrSim.new(Strassennetz.aus_karte(karte), 11)
+	var hof := Vector2(-660, 0)
+	sim.verteile(40, hof, 40.0, 450.0)
+	pruefe_gleich(sim.autos.size(), 40, "40 Autos um den Hof")
+	pruefe_wahr(sim.autos.all(func(a): return (a["pos"] as Vector2).distance_to(hof) <= 450.0), "alle im Umkreis")
+	# Der Spieler ist in der Stadtmitte: alle Autos tauchen dort im Umkreis wieder auf
+	var mitte := Vector2(0, -200)
+	var versetzt := sim.halte_im_umkreis(mitte, 450.0)
+	pruefe_wahr(versetzt >= 15, "versetzt: %d" % versetzt)  # die uebrigen liegen schon im neuen Umkreis
+	var drin := sim.autos.filter(func(a): return (a["pos"] as Vector2).distance_to(mitte) <= 510.0).size()
+	pruefe_gleich(drin, 40, "alle im neuen Umkreis")
+	for i in 30 * 30:
+		sim.schritt(1.0 / 30.0)
+	for i in sim.autos.size():
+		for j in range(i + 1, sim.autos.size()):
+			pruefe_wahr((sim.autos[i]["pos"] as Vector2).distance_to(sim.autos[j]["pos"]) > 2.0, "kein Zusammenstoss %d/%d" % [i, j])

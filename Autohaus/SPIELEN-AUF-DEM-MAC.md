@@ -56,7 +56,7 @@ erscheint sofort. Gespielt wird mit Knöpfen:
 | Gespräch | Bedarf, Fahrzeug zeigen, Antworten auf Einwände, Zugabe, Kundenangebot annehmen oder Preis halten, Abschluss, Altwagen in Zahlung nehmen |
 | Unten | Tag beenden (Enter), Geschichte nachlesen (G), Auktion Lindhafen (ab Kapitel 4), Hof in 3D (der alte Entwurf mit echten Maßen) |
 
-**Grauthal erkunden** (Knopf unten): die ganze Region mit deinen Autos befahren – W/S Gas und Bremse, A/D lenken, Tab anderes Auto, M Karte, Esc zurück zum Hof. Mängel spürst du beim Fahren.
+**Grauthal erkunden** (Knopf unten): die ganze Region mit deinen Autos befahren – W/S Gas und Bremse, A/D lenken, Tab anderes Auto, M Karte, Esc zurück zum Hof. Mängel spürst du beim Fahren. Auf den Straßen ist Verkehr unterwegs – er bremst vor dir, weicht aber nicht aus.
 
 Die Geschichte läuft bis zum Epilog; Szenen erscheinen, wenn ihr Auslöser im Spiel eintritt.
 
