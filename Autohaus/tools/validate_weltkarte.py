@@ -159,7 +159,7 @@ def pruefe(karte: dict, welt: dict) -> list[str]:
     return fehler
 
 
-AKTIONEN = {"hu", "aufbereitung", "auktion", "zertifizierung"}
+AKTIONEN = {"hu", "aufbereitung", "auktion", "zertifizierung", "fremdwerkstatt", "bank"}
 
 
 def main() -> int:

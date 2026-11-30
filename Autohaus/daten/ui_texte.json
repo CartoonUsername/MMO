@@ -1999,6 +1999,11 @@
       "en": "That vehicle is not part of your stock.",
       "bildschirm": "hof"
     },
+    "hof.kreditschuld.zeile": {
+      "de": "Kredit: {betrag}",
+      "en": "Loan: {betrag}",
+      "bildschirm": "hof"
+    },
     "hof.leer.hinweis": {
       "de": "Der Hof ist leer. Kaufe dein erstes Fahrzeug in der Einkaufsbörse.",
       "en": "The lot is empty. Buy your first vehicle on the purchase board.",
@@ -3412,6 +3417,16 @@
       "en": "Dealer auction",
       "bildschirm": "welt"
     },
+    "welt.aktion_bank.beschriftung": {
+      "de": "Kredit",
+      "en": "Loan",
+      "bildschirm": "welt"
+    },
+    "welt.aktion_fremdwerkstatt.beschriftung": {
+      "de": "Werkstatt",
+      "en": "Workshop",
+      "bildschirm": "welt"
+    },
     "welt.aktion_hu.beschriftung": {
       "de": "Hauptuntersuchung",
       "en": "Roadworthiness test",
@@ -3464,9 +3479,30 @@
       "en": "This car is currently at the valeter or in the workshop.",
       "bildschirm": "welt"
     },
+    "welt.bank_stand.zeile": {
+      "de": "Kreditrahmen {linie} (Sicherheit: deine Fahrzeugbriefe), Schuld {schuld}, Zins {zins} im Jahr, monatlich abgebucht.",
+      "en": "Credit line {linie} (collateral: your vehicle titles), debt {schuld}, interest {zins} a year, charged monthly.",
+      "bildschirm": "welt"
+    },
     "welt.fahrzeug.zeile": {
       "de": "Du fährst: {fahrzeug}",
       "en": "You are driving: {fahrzeug}",
+      "bildschirm": "welt"
+    },
+    "welt.fremdreparatur.knopf": {
+      "de": "{bauteil} → {ziel}: {kosten}, {dauer}",
+      "en": "{bauteil} → {ziel}: {kosten}, {dauer}",
+      "bildschirm": "welt",
+      "gleich_ok": true
+    },
+    "welt.fremdreparatur_bleibt.meldung": {
+      "de": "Das Auto bleibt hier, bis es fertig ist. Fahr mit einem anderen Auto weiter (Tab).",
+      "en": "The car stays here until it is done. Carry on with another car (Tab).",
+      "bildschirm": "welt"
+    },
+    "welt.fremdreparatur_sofort.meldung": {
+      "de": "Erledigt, du kannst gleich weiterfahren.",
+      "en": "Done, you can drive on straight away.",
       "bildschirm": "welt"
     },
     "welt.hu_bestanden.meldung": {
@@ -3519,6 +3555,36 @@
       "en": "Map of the Grauthal region",
       "bildschirm": "welt"
     },
+    "welt.kredit_abgelehnt.meldung": {
+      "de": "Frau Arlan dreht den Bildschirm zu dir: Dafür reicht die Sicherheit nicht.",
+      "en": "Ms Arlan turns the screen towards you: the collateral is not enough for that.",
+      "bildschirm": "welt"
+    },
+    "welt.kredit_aufnehmen.knopf": {
+      "de": "Kredit aufnehmen: {betrag}",
+      "en": "Take out a loan: {betrag}",
+      "bildschirm": "welt"
+    },
+    "welt.kredit_ganz_tilgen.knopf": {
+      "de": "Alles zurückzahlen: {betrag}",
+      "en": "Repay everything: {betrag}",
+      "bildschirm": "welt"
+    },
+    "welt.kredit_getilgt.meldung": {
+      "de": "Zurückgezahlt. Restschuld: {schuld}.",
+      "en": "Repaid. Remaining debt: {schuld}.",
+      "bildschirm": "welt"
+    },
+    "welt.kredit_gewaehrt.meldung": {
+      "de": "Frau Arlan unterschreibt. Das Geld ist auf dem Konto.",
+      "en": "Ms Arlan signs. The money is in your account.",
+      "bildschirm": "welt"
+    },
+    "welt.kredit_tilgen.knopf": {
+      "de": "Zurückzahlen: {betrag}",
+      "en": "Repay: {betrag}",
+      "bildschirm": "welt"
+    },
     "welt.nicht_dein_auto.zeile": {
       "de": "Mit diesem Auto geht das nicht: Es gehört nicht zu deinem Bestand.",
       "en": "Not with this car: it is not part of your stock.",
@@ -3527,6 +3593,11 @@
     "welt.nichts_spuerbar.zeile": {
       "de": "Bisher fühlt sich alles in Ordnung an.",
       "en": "So far everything feels fine.",
+      "bildschirm": "welt"
+    },
+    "welt.nichts_zu_tun.zeile": {
+      "de": "An diesem Auto gibt es hier nichts zu tun.",
+      "en": "There is nothing to do on this car here.",
       "bildschirm": "welt"
     },
     "welt.nur_vorschau.zeile": {
@@ -3598,6 +3669,11 @@
     "welt.probefahrt_test_motor.zeile": {
       "de": "Vier Sekunden Vollgas über 30 km/h (Motor)",
       "en": "Four seconds flat out above 30 km/h (engine)",
+      "bildschirm": "welt"
+    },
+    "welt.sofort.zeile": {
+      "de": "sofort fertig",
+      "en": "done at once",
       "bildschirm": "welt"
     },
     "welt.spuerbar.titel": {

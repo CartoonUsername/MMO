@@ -1092,6 +1092,22 @@
       {
         "ort": "kfz_innung_grauthal",
         "aktion": "zertifizierung"
+      },
+      {
+        "ort": "werkstatt_kessel",
+        "aktion": "fremdwerkstatt"
+      },
+      {
+        "ort": "reifenhaus_jandt",
+        "aktion": "fremdwerkstatt"
+      },
+      {
+        "ort": "lackiererei_brauch",
+        "aktion": "fremdwerkstatt"
+      },
+      {
+        "ort": "regionalbank_grauthal",
+        "aktion": "bank"
       }
     ]
   }

@@ -102,6 +102,19 @@ VOLLCHECK_PRUEFPUNKTE = 80  # R2 Abschnitt 8: TUEV NORD Gebrauchtwagencheck mit 
 HU_ORT = "pruefstelle_grauthal"
 AUFBEREITUNG_ORT = "aufbereitung_walbek"
 NACHPRUEFUNG_FRIST_MARKTTAGE = 28  # ein Marktmonat (R2 Abschnitt 6: Nachpruefung innerhalb eines Monats)
+# Weitere Orte (Inhaberwunsch 2026-11-30): Fremdwerkstaetten mit eigenem Stundensatz (K1 reparatur.stundensatz_eur),
+# Durchlauf, Zielstufe und Wartezeit. Kessel: zwei Hebebuehnen, halbe Durchlaufzeit. Jandt: Reifen sofort.
+# Brauch: "Teuer, gut, immer drei Wochen" (welt.json) - Stufe 1, 21 Markttage Wartezeit. Vorschlag (Claude).
+FREMDWERKSTAETTEN = {
+    "werkstatt_kessel": {"bauteile": ["motor", "getriebe", "fahrwerk", "bremsen", "elektrik", "karosserie"],
+                         "satz": "fremd_frei", "durchlauf": 0.5, "ziel": 2, "warten": 0},
+    "reifenhaus_jandt": {"bauteile": ["reifen"], "satz": "fremd_frei", "durchlauf": 0.0, "ziel": 2, "warten": 0},
+    "lackiererei_brauch": {"bauteile": ["lack", "karosserie"], "satz": "fremd_markengebunden", "durchlauf": 1.0,
+                           "ziel": 1, "warten": 21},
+}
+# Regionalbank Grauthal (K1 finanzierung): Betriebsmittelkredit bis 60 Prozent des Bestandswerts (Briefe als
+# Sicherheit), 8,9 Prozent im Jahr, Zinsen je Markttag aufgelaufen und am Ende jedes Marktmonats abgebucht.
+BANK_ORT = "regionalbank_grauthal"
 
 
 def cent(eur: float) -> int:
@@ -164,6 +177,7 @@ class Spiel:
         self.zaehler.update({"gespraech": 0, "los": 0})
         self.rivale_preiskampf = False
         self.pleite = False
+        self.kredit: dict | None = None  # Betriebsmittelkredit der Regionalbank (nur wenn aufgenommen)
         self.inspektion: dict | None = None  # daten/inspektion.json (K9), nur fuer die Anzeige-Hilfen
         self._wochenbuch = {"ergebnis": 0, "verkaeufe": 0, "einkaeufe": 0}
         self._quartalsbuch = {"ergebnis": 0, "umsatz": 0}
@@ -309,6 +323,12 @@ class Spiel:
             ergebnis = self._hu_vorfuehren(b)
         elif art == "aufbereiten":
             ergebnis = self._aufbereiten(b)
+        elif art == "fremdreparatur":
+            ergebnis = self._fremdreparatur(b)
+        elif art == "kredit_aufnehmen":
+            ergebnis = self._kredit_aufnehmen(b)
+        elif art == "kredit_tilgen":
+            ergebnis = self._kredit_tilgen(b)
         else:
             ergebnis = {"ok": False, "grund": "unbekannter_befehl"}
         if ergebnis.get("ok"):
@@ -507,6 +527,138 @@ class Spiel:
         self._schreibe("aufbereitung_begonnen", {"fahrzeug": p["id"], "umfang": umfang, "mitarbeiter": AUFBEREITUNG_ORT})
         return {"ok": True, "kosten_cent": kosten, "markttage": dauer}
 
+    def fremdreparatur_angebot(self, fid: str, ort: str, bauteil: str) -> dict | None:
+        """Was eine Fremdwerkstatt fuer eine Baugruppe verlangt und wie lange es dauert (nur lesen)."""
+        p = self._suche(self.bestand, fid)
+        cfg = FREMDWERKSTAETTEN.get(ort)
+        if p is None or cfg is None or bauteil not in cfg["bauteile"]:
+            return None
+        r = P.reparaturkosten(self._fahrzeug(p["fahrzeug"]), bauteil, "standard", cfg["satz"], None, self.modell,
+                              self.kanon)
+        markttage = int(cfg["warten"]) + (math.ceil(r["dauer_markttage"] * cfg["durchlauf"]) if cfg["durchlauf"] else 0)
+        return {"kosten_cent": cent(r["gesamt_eur"]), "markttage": markttage, "stunden": max(1, math.ceil(r["stunden"])),
+                "ziel": int(cfg["ziel"])}
+
+    def _fremdreparatur(self, b: dict) -> dict:
+        """Reparatur in einer Fremdwerkstatt, zu der der Spieler das Auto selbst faehrt (Werkstatt Kessel,
+        Reifenhaus Jandt, Lackiererei Brauch). Bezahlt wird sofort; ohne Wartezeit ist das Auto gleich fertig."""
+        p = self._suche(self.bestand, b.get("fahrzeug"))
+        if p is None:
+            return {"ok": False, "grund": "fahrzeug_unbekannt"}
+        ort, bauteil = b.get("werkstatt"), b.get("bauteil")
+        if ort not in FREMDWERKSTAETTEN:
+            return {"ok": False, "grund": "werkstatt_unbekannt"}
+        if bauteil not in FREMDWERKSTAETTEN[ort]["bauteile"]:
+            return {"ok": False, "grund": "bauteil_nicht_hier"}
+        ziel = int(FREMDWERKSTAETTEN[ort]["ziel"])
+        if int(p["fahrzeug"]["zustand"].get(bauteil, 2)) <= ziel:
+            return {"ok": False, "grund": "nicht_noetig"}
+        sperre = self._blockiert(p)
+        if sperre:
+            return {"ok": False, "grund": sperre}
+        a = self.fremdreparatur_angebot(p["id"], ort, bauteil)
+        if a["kosten_cent"] > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        self._buche(-a["kosten_cent"])
+        p["reparatur_cent"] += a["kosten_cent"]
+        self.zaehler["auftrag"] += 1
+        wid = f"w{self.zaehler['auftrag']}"
+        w = {"id": wid, "fahrzeug": p["id"], "bauteil": bauteil, "kosten_cent": a["kosten_cent"],
+             "rest_markttage": a["markttage"], "stunden": a["stunden"], "werkstatt": ort, "ziel": ziel}
+        self._schreibe("fremdwerkstatt_beauftragt", {"auftrag": wid, "werkstatt": ort, "kosten_eur": eur(a["kosten_cent"]),
+                                                    "dauer_tage": -(-a["markttage"] // self.faktor)})
+        if a["markttage"] <= 0:
+            self._werkstatt_fertig(w)
+        else:
+            self.werkstatt.append(w)
+        return {"ok": True, "auftrag": wid, "kosten_cent": a["kosten_cent"], "markttage": a["markttage"]}
+
+    def _werkstatt_fertig(self, w: dict) -> None:
+        p = self._suche(self.bestand, w["fahrzeug"])
+        ziel = int(w.get("ziel", self.modell["reparatur"]["zielstufe_nach_reparatur"]))
+        notloesung = w.get("qualitaet") == "notloesung"
+        if notloesung:  # K10: haelt, aber nicht lange - Stufe 3 und eine Notloesung mehr am Fahrzeug
+            ziel = 3
+            p["fahrzeug"]["notloesungen"] = int(p["fahrzeug"].get("notloesungen", 0)) + 1
+        p["fahrzeug"]["zustand"][w["bauteil"]] = ziel
+        if w in self.werkstatt:
+            self.werkstatt.remove(w)
+        self._schreibe("werkstattauftrag_abgeschlossen", {
+            "auftrag": w["id"], "fahrzeug": w["fahrzeug"], "kosten_eur": eur(w["kosten_cent"]),
+            "dauer_stunden": w["stunden"], "zustand_nachher": ziel, "nacharbeit_noetig": notloesung})
+
+    # ------------------------------------------------------------------ Regionalbank
+    def kreditlinie_cent(self) -> int:
+        """60 Prozent des Marktwerts aller Fahrzeuge im Bestand (K1 finanzierung.kreditlinie_anteil_bestandswert)."""
+        tag = self._tag()
+        wert = sum(cent(P.marktwert(self._fahrzeug(p["fahrzeug"]), tag, self.markt, modell=self.modell,
+                                    kanon=self.kanon)["marktwert_eur"]) for p in self.bestand)
+        return K.teile_gerundet(wert * int(round(self.modell["finanzierung"]["kreditlinie_anteil_bestandswert"] * 1000)),
+                                1000)
+
+    def kreditschuld_cent(self) -> int:
+        return int(self.kredit["schuld_cent"]) if self.kredit else 0
+
+    def _zinssatz_promille(self) -> int:
+        return int(round(self.modell["finanzierung"]["betriebsmittelkredit_zins_jahr"] * 1000))
+
+    def _kredit_aufnehmen(self, b: dict) -> dict:
+        betrag = int(b.get("betrag_cent", 0))
+        if betrag <= 0:
+            return {"ok": False, "grund": "betrag_ungueltig"}
+        self._schreibe("kredit_angefragt", {"betrag_eur": eur(betrag), "laufzeit_monate": 12, "zweck": "betriebsmittel",
+                                            "berater": "sibel_arlan"})
+        if self.kreditschuld_cent() + betrag > self.kreditlinie_cent():
+            self._schreibe("kredit_abgelehnt", {"betrag_eur": eur(betrag), "grund": "sicherheit_reicht_nicht"})
+            return {"ok": True, "gewaehrt": False, "grund": "sicherheit_reicht_nicht"}
+        if self.kredit is None:
+            self.zaehler["kredit"] = int(self.zaehler.get("kredit", 0)) + 1
+            self.kredit = {"id": f"k{self.zaehler['kredit']}", "schuld_cent": 0, "zins_offen_cent": 0,
+                           "zinsen_gezahlt_cent": 0}
+        self.kredit["schuld_cent"] += betrag
+        self._buche(betrag)
+        self._schreibe("kredit_gewaehrt", {"kredit": self.kredit["id"], "betrag_eur": eur(betrag),
+                                           "zinssatz_prozent": self._zinssatz_promille() * 10, "rate_eur": 0,
+                                           "laufzeit_monate": 12, "sicherheit": "fahrzeugbriefe"})
+        return {"ok": True, "gewaehrt": True, "schuld_cent": self.kredit["schuld_cent"]}
+
+    def _kredit_tilgen(self, b: dict) -> dict:
+        if self.kredit is None:
+            return {"ok": False, "grund": "kein_kredit"}
+        betrag = min(int(b.get("betrag_cent", 0)), self.kredit["schuld_cent"])
+        if betrag <= 0:
+            return {"ok": False, "grund": "betrag_ungueltig"}
+        rest = self.kredit["schuld_cent"] - betrag
+        faellig = betrag + (self.kredit["zins_offen_cent"] if rest == 0 else 0)
+        if faellig > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        self._buche(-faellig)
+        self.kredit["schuld_cent"] = rest
+        if rest == 0:
+            self.kredit["zinsen_gezahlt_cent"] += self.kredit["zins_offen_cent"]
+            self._schreibe("kredit_abgeloest", {"kredit": self.kredit["id"],
+                                                "gezahlte_zinsen_eur": eur(self.kredit["zinsen_gezahlt_cent"]),
+                                                "tag": self.spieltag})
+            self.kredit = None
+        return {"ok": True, "schuld_cent": rest, "gezahlt_cent": faellig}
+
+    def _kredit_zinsen(self) -> int:
+        """Ein Markttag: Zinsen auflaufen lassen, am Ende des Marktmonats abbuchen. Gibt die Abbuchung zurueck."""
+        if self.kredit is None:
+            return 0
+        jahr = int(self.modell["zeit"]["markttage_je_marktjahr"])
+        self.kredit["zins_offen_cent"] += K.teile_gerundet(self.kredit["schuld_cent"] * self._zinssatz_promille(),
+                                                           1000 * jahr)
+        if self.markttag % int(self.modell["zeit"]["markttage_je_marktmonat"]) != 0:
+            return 0
+        zins = self.kredit["zins_offen_cent"]
+        self._buche(-zins)
+        self.kredit["zinsen_gezahlt_cent"] += zins
+        self.kredit["zins_offen_cent"] = 0
+        self._schreibe("kreditrate_gezahlt", {"kredit": self.kredit["id"], "rate_eur": eur(zins),
+                                              "zinsanteil_eur": eur(zins), "restschuld_eur": eur(self.kredit["schuld_cent"])})
+        return zins
+
     def _aufbereitung_fertig(self, p: dict) -> None:
         auftrag = p.pop("aufbereitung_auftrag")
         cfg = self.modell["aufbereitung"]
@@ -522,7 +674,7 @@ class Spiel:
         self._schreibe("aufbereitung_abgeschlossen", {
             "fahrzeug": p["id"], "kosten_eur": eur(auftrag["kosten_cent"]),
             "dauer_tage": -(-int(auftrag["dauer"]) // self.faktor),
-            "preiswirkung_prozent": K.teile_gerundet((nachher - vorher) * 100, vorher) if vorher else 0})
+            "preiswirkung_prozent": K.teile_gerundet((nachher - vorher) * 10000, vorher) if vorher else 0})
 
     def _probefahrt(self, b: dict) -> dict:
         """Probefahrt als Pruefstufe (K9 pruefschritte kaltstart und probefahrt). Ohne 'selbst' die Hausrunde mit
@@ -807,6 +959,8 @@ class Spiel:
             fix = self.fixkosten_je_markttag_cent()
             self._buche(-fix)
             laufend += fix
+        # 2b. Kreditzinsen (nur mit Kredit der Regionalbank)
+        self._kredit_zinsen()
         # 3. bestand: Standkosten, nach Fahrzeugnummer
         for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
             f = self._fahrzeug(p["fahrzeug"])
@@ -827,17 +981,7 @@ class Spiel:
         for w in sorted(self.werkstatt, key=lambda x: _nummer(x["id"])):
             w["rest_markttage"] -= 1
             if w["rest_markttage"] <= 0:
-                p = self._suche(self.bestand, w["fahrzeug"])
-                ziel = int(self.modell["reparatur"]["zielstufe_nach_reparatur"])
-                notloesung = w.get("qualitaet") == "notloesung"
-                if notloesung:  # K10: haelt, aber nicht lange - Stufe 3 und eine Notloesung mehr am Fahrzeug
-                    ziel = 3
-                    p["fahrzeug"]["notloesungen"] = int(p["fahrzeug"].get("notloesungen", 0)) + 1
-                p["fahrzeug"]["zustand"][w["bauteil"]] = ziel
-                self.werkstatt.remove(w)
-                self._schreibe("werkstattauftrag_abgeschlossen", {
-                    "auftrag": w["id"], "fahrzeug": w["fahrzeug"], "kosten_eur": eur(w["kosten_cent"]),
-                    "dauer_stunden": w["stunden"], "zustand_nachher": ziel, "nacharbeit_noetig": notloesung})
+                self._werkstatt_fertig(w)
         # 4a. Aufbereitung, nach Fahrzeugnummer
         for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
             if p.get("aufbereitung_auftrag"):
@@ -1601,6 +1745,8 @@ class Spiel:
             "zertifikate": self.zertifikate, "pruefung": self.pruefung, "rivale_preiskampf": self.rivale_preiskampf,
             "pleite": self.pleite, "buecher": {"tag": self._tagesbuch, "woche": self._wochenbuch, "quartal": self._quartalsbuch},
         }
+        if self.kredit is not None:  # nur mit Kredit: aeltere Staende bleiben byte-gleich
+            stand["kredit"] = self.kredit
         return copy.deepcopy(stand)
 
     @classmethod
@@ -1625,6 +1771,7 @@ class Spiel:
                   "entscheidungen", "gesehen", "gutachten", "taeuschungen", "reklamationen", "auktion",
                   "zertifikate", "pruefung", "rivale_preiskampf", "pleite"):
             setattr(s, k, stand[k])
+        s.kredit = stand.get("kredit")
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])

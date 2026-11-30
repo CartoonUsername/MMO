@@ -37,6 +37,8 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   auftrag a3 technik|vollcheck|gutachten   Pruefauftrag (49/89/299 EUR), Ergebnis mit dem naechsten Tag
   hu f2                    zur Pruefstelle fahren (HU 163 EUR, Nachpruefung 20 EUR)
   aufbereiten f2 basis|standard|premium     zur Aufbereitung Walbek fahren
+  fremd f2 kessel|jandt|brauch bauteil     zur Werkstatt Kessel, zum Reifenhaus Jandt oder zur Lackiererei Brauch
+  kredit 5000 | tilgen 5000                Regionalbank Grauthal (Rahmen 60 Prozent des Bestandswerts)
   reparieren f2 motor      Werkstattauftrag       inserieren f2 [euro]   Inserat (Inseratsniveau, wenn ohne Betrag)
   papiere f2 | gutachten f2                       reklamation r1 nachbessern|ablehnen
   szene                    faellige Szenen lesen und entscheiden
@@ -108,6 +110,8 @@ class Textspiel:
         akt = self.quests["hauptquest"]["akte"][nr - 1] if nr else {}
         self.sag(f"\n== Tag {s.spieltag} · Kasse {eur(s.kasse_cent)} · Kapitel {nr}: {akt.get('titel_de', '')} ==")
         self.sag(f"   Bestand {len(s.bestand)}/{s.konfig['stellplaetze']} · Betrieb {eur(s.fixkosten_je_markttag_cent() * s.faktor)} je Tag")
+        if s.kreditschuld_cent():
+            self.sag(f"   Kredit {eur(s.kreditschuld_cent())} (Zinsen monatlich)")
         for a in akt.get("aufgaben", []):
             fertig = s._erfuellt(a["trigger"])
             self.sag(("   [x] " if fertig else "   [ ] ") + a["text_de"])
@@ -336,6 +340,20 @@ class Textspiel:
             r = self.befehl({"art": "aufbereiten", "fahrzeug": args[0], "umfang": args[1]})
             if r["ok"]:
                 self.sag(f"  Aufbereitung fuer {eur(r['kosten_cent'])}, {r['markttage']} Markttage.")
+        elif c == "fremd" and len(args) > 2:
+            ort = {"kessel": "werkstatt_kessel", "jandt": "reifenhaus_jandt", "brauch": "lackiererei_brauch"}.get(args[1], args[1])
+            r = self.befehl({"art": "fremdreparatur", "fahrzeug": args[0], "werkstatt": ort, "bauteil": args[2]})
+            if r["ok"]:
+                self.sag(f"  Auftrag fuer {eur(r['kosten_cent'])}" + (", gleich fertig." if r["markttage"] == 0
+                                                                       else f", {r['markttage']} Markttage."))
+        elif c == "kredit" and args:
+            r = self.befehl({"art": "kredit_aufnehmen", "betrag_cent": int(float(args[0]) * 100)})
+            if r["ok"]:
+                self.sag("  Gewaehrt." if r["gewaehrt"] else f"  Abgelehnt: Rahmen {eur(s.kreditlinie_cent())}.")
+        elif c == "tilgen" and args:
+            r = self.befehl({"art": "kredit_tilgen", "betrag_cent": int(float(args[0]) * 100)})
+            if r["ok"]:
+                self.sag(f"  Restschuld {eur(r['schuld_cent'])}.")
         elif c == "kaufen" and args:
             a = s._suche(s.angebote, args[0])
             preis = int(float(args[1]) * 100) if len(args) > 1 else (a["forderung_cent"] if a else 0)

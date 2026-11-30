@@ -37,6 +37,15 @@ const VOLLCHECK_PRUEFPUNKTE := 80
 const HU_ORT := "pruefstelle_grauthal"
 const AUFBEREITUNG_ORT := "aufbereitung_walbek"
 const NACHPRUEFUNG_FRIST_MARKTTAGE := 28
+## Weitere Orte (wie spiel_ref): Fremdwerkstaetten und Regionalbank.
+const FREMDWERKSTAETTEN := {
+	"werkstatt_kessel": {"bauteile": ["motor", "getriebe", "fahrwerk", "bremsen", "elektrik", "karosserie"],
+		"satz": "fremd_frei", "durchlauf": 0.5, "ziel": 2, "warten": 0},
+	"reifenhaus_jandt": {"bauteile": ["reifen"], "satz": "fremd_frei", "durchlauf": 0.0, "ziel": 2, "warten": 0},
+	"lackiererei_brauch": {"bauteile": ["lack", "karosserie"], "satz": "fremd_markengebunden", "durchlauf": 1.0,
+		"ziel": 1, "warten": 21},
+}
+const BANK_ORT := "regionalbank_grauthal"
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -71,6 +80,7 @@ var reklamationen: Array = []
 var taeuschungen := 0
 var rivale_preiskampf := false
 var pleite := false
+var kredit: Variant = null      ## Betriebsmittelkredit der Regionalbank (Dictionary) oder null
 var inspektion: Dictionary = {}        ## daten/inspektion.json (K9), nur fuer die Anzeige-Hilfen
 var verhandlung: Dictionary = {}
 var standardmarkt: KernMarkt           ## Bezugsmarkt der K1-Rechnungen (preissim-Standard "autohaus")
@@ -145,7 +155,7 @@ func schnappschuss() -> Dictionary:
 	var kap := {}
 	for k in kapitel:
 		kap[str(k)] = kapitel[k]
-	return {"seed": seed, "konfig": konfig, "markttag": markttag, "kasse_cent": kasse_cent, "angebote": angebote,
+	var stand := {"seed": seed, "konfig": konfig, "markttag": markttag, "kasse_cent": kasse_cent, "angebote": angebote,
 		"bestand": bestand, "werkstatt": werkstatt, "verkauft": verkauft, "zaehler": zaehler,
 		"ereignisse": protokoll.ereignisse,
 		"markt": {"eigene_verkaeufe": markt.eigene_verkaeufe, "eigene_kaeufe": markt.eigene_kaeufe,
@@ -154,6 +164,9 @@ func schnappschuss() -> Dictionary:
 		"taeuschungen": taeuschungen, "reklamationen": reklamationen, "gespraeche": gs, "auktion": auktion,
 		"zertifikate": zertifikate, "pruefung": pruefung, "rivale_preiskampf": rivale_preiskampf,
 		"pleite": pleite, "buecher": {"tag": _tagesbuch, "woche": _wochenbuch, "quartal": _quartalsbuch}}.duplicate(true)
+	if kredit != null:  # nur mit Kredit: aeltere Staende bleiben gleich
+		stand["kredit"] = (kredit as Dictionary).duplicate(true)
+	return stand
 
 
 static func _floats(d: Dictionary, felder: Array) -> void:
@@ -195,6 +208,8 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.pruefung = stand["pruefung"]
 	s.rivale_preiskampf = bool(stand["rivale_preiskampf"])
 	s.pleite = bool(stand.get("pleite", false))
+	if stand.has("kredit") and stand["kredit"] != null:
+		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
 	s._wochenbuch = stand["buecher"]["woche"]
 	s._quartalsbuch = stand["buecher"]["quartal"]
@@ -368,6 +383,12 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _hu_vorfuehren(b)
 		"aufbereiten":
 			ergebnis = _aufbereiten(b)
+		"fremdreparatur":
+			ergebnis = _fremdreparatur(b)
+		"kredit_aufnehmen":
+			ergebnis = _kredit_aufnehmen(b)
+		"kredit_tilgen":
+			ergebnis = _kredit_tilgen(b)
 		_:
 			ergebnis = {"ok": false, "grund": "unbekannter_befehl"}
 	if ergebnis["ok"]:
@@ -597,6 +618,140 @@ func _aufbereiten(b: Dictionary) -> Dictionary:
 	return {"ok": true, "kosten_cent": kosten, "markttage": dauer}
 
 
+## Was eine Fremdwerkstatt fuer eine Baugruppe verlangt (nur lesen), Spiegel von spiel_ref.
+func fremdreparatur_angebot(fid: String, ort: String, bauteil: String) -> Dictionary:
+	var p: Variant = _suche(bestand, fid)
+	if p == null or not FREMDWERKSTAETTEN.has(ort) or not bauteil in FREMDWERKSTAETTEN[ort]["bauteile"]:
+		return {}
+	var cfg: Dictionary = FREMDWERKSTAETTEN[ort]
+	var r := KernBewertung.reparaturkosten(p["fahrzeug"], bauteil, "standard", str(cfg["satz"]), null, modell, kanon)
+	var markttage := int(cfg["warten"])
+	if float(cfg["durchlauf"]) > 0.0:
+		markttage += int(ceil(float(r["dauer_markttage"]) * float(cfg["durchlauf"])))
+	return {"kosten_cent": KernKalkulation.cent(float(r["gesamt_eur"])), "markttage": markttage,
+		"stunden": maxi(1, int(ceil(float(r["stunden"])))), "ziel": int(cfg["ziel"])}
+
+
+func _fremdreparatur(b: Dictionary) -> Dictionary:
+	var p: Variant = _suche(bestand, b.get("fahrzeug"))
+	if p == null:
+		return {"ok": false, "grund": "fahrzeug_unbekannt"}
+	var ort := str(b.get("werkstatt", ""))
+	var bauteil := str(b.get("bauteil", ""))
+	if not FREMDWERKSTAETTEN.has(ort):
+		return {"ok": false, "grund": "werkstatt_unbekannt"}
+	if not bauteil in FREMDWERKSTAETTEN[ort]["bauteile"]:
+		return {"ok": false, "grund": "bauteil_nicht_hier"}
+	var ziel := int(FREMDWERKSTAETTEN[ort]["ziel"])
+	if int(p["fahrzeug"]["zustand"].get(bauteil, 2)) <= ziel:
+		return {"ok": false, "grund": "nicht_noetig"}
+	var sperre := _blockiert(p)
+	if sperre != "":
+		return {"ok": false, "grund": sperre}
+	var a := fremdreparatur_angebot(p["id"], ort, bauteil)
+	if int(a["kosten_cent"]) > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	_buche(-int(a["kosten_cent"]))
+	p["reparatur_cent"] = int(p["reparatur_cent"]) + int(a["kosten_cent"])
+	zaehler["auftrag"] = int(zaehler["auftrag"]) + 1
+	var wid := "w%d" % int(zaehler["auftrag"])
+	var w := {"id": wid, "fahrzeug": p["id"], "bauteil": bauteil, "kosten_cent": int(a["kosten_cent"]),
+		"rest_markttage": int(a["markttage"]), "stunden": int(a["stunden"]), "werkstatt": ort, "ziel": ziel}
+	_schreibe("fremdwerkstatt_beauftragt", {"auftrag": wid, "werkstatt": ort, "kosten_eur": eur(int(a["kosten_cent"])),
+		"dauer_tage": (int(a["markttage"]) + faktor - 1) / faktor})
+	if int(a["markttage"]) <= 0:
+		_werkstatt_fertig(w)
+	else:
+		werkstatt.append(w)
+	return {"ok": true, "auftrag": wid, "kosten_cent": int(a["kosten_cent"]), "markttage": int(a["markttage"])}
+
+
+func _werkstatt_fertig(w: Dictionary) -> void:
+	var p: Dictionary = _suche(bestand, w["fahrzeug"])
+	var ziel := int(w.get("ziel", modell["reparatur"]["zielstufe_nach_reparatur"]))
+	var notloesung: bool = w.get("qualitaet", "") == "notloesung"
+	if notloesung:  # K10: haelt, aber nicht lange
+		ziel = 3
+		p["fahrzeug"]["notloesungen"] = int(p["fahrzeug"].get("notloesungen", 0)) + 1
+	p["fahrzeug"]["zustand"][w["bauteil"]] = ziel
+	werkstatt.erase(w)
+	_schreibe("werkstattauftrag_abgeschlossen", {"auftrag": w["id"], "fahrzeug": w["fahrzeug"],
+		"kosten_eur": eur(w["kosten_cent"]), "dauer_stunden": w["stunden"], "zustand_nachher": ziel,
+		"nacharbeit_noetig": notloesung})
+
+
+# ------------------------------------------------------------------ Regionalbank (Spiegel von spiel_ref)
+func kreditlinie_cent() -> int:
+	var tag := _tag()
+	var wert := 0
+	for p in bestand:
+		wert += KernKalkulation.cent(float(KernBewertung.marktwert(p["fahrzeug"], tag, markt, modell, kanon)["marktwert_eur"]))
+	return KernRechnen.teile_gerundet(wert * int(round(float(modell["finanzierung"]["kreditlinie_anteil_bestandswert"]) * 1000)), 1000)
+
+
+func kreditschuld_cent() -> int:
+	return int(kredit["schuld_cent"]) if kredit != null else 0
+
+
+func _zinssatz_promille() -> int:
+	return int(round(float(modell["finanzierung"]["betriebsmittelkredit_zins_jahr"]) * 1000))
+
+
+func _kredit_aufnehmen(b: Dictionary) -> Dictionary:
+	var betrag := int(b.get("betrag_cent", 0))
+	if betrag <= 0:
+		return {"ok": false, "grund": "betrag_ungueltig"}
+	_schreibe("kredit_angefragt", {"betrag_eur": eur(betrag), "laufzeit_monate": 12, "zweck": "betriebsmittel",
+		"berater": "sibel_arlan"})
+	if kreditschuld_cent() + betrag > kreditlinie_cent():
+		_schreibe("kredit_abgelehnt", {"betrag_eur": eur(betrag), "grund": "sicherheit_reicht_nicht"})
+		return {"ok": true, "gewaehrt": false, "grund": "sicherheit_reicht_nicht"}
+	if kredit == null:
+		zaehler["kredit"] = int(zaehler.get("kredit", 0)) + 1
+		kredit = {"id": "k%d" % int(zaehler["kredit"]), "schuld_cent": 0, "zins_offen_cent": 0, "zinsen_gezahlt_cent": 0}
+	kredit["schuld_cent"] = int(kredit["schuld_cent"]) + betrag
+	_buche(betrag)
+	_schreibe("kredit_gewaehrt", {"kredit": kredit["id"], "betrag_eur": eur(betrag),
+		"zinssatz_prozent": _zinssatz_promille() * 10, "rate_eur": 0, "laufzeit_monate": 12, "sicherheit": "fahrzeugbriefe"})
+	return {"ok": true, "gewaehrt": true, "schuld_cent": int(kredit["schuld_cent"])}
+
+
+func _kredit_tilgen(b: Dictionary) -> Dictionary:
+	if kredit == null:
+		return {"ok": false, "grund": "kein_kredit"}
+	var betrag := mini(int(b.get("betrag_cent", 0)), int(kredit["schuld_cent"]))
+	if betrag <= 0:
+		return {"ok": false, "grund": "betrag_ungueltig"}
+	var rest := int(kredit["schuld_cent"]) - betrag
+	var faellig := betrag + (int(kredit["zins_offen_cent"]) if rest == 0 else 0)
+	if faellig > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	_buche(-faellig)
+	kredit["schuld_cent"] = rest
+	if rest == 0:
+		kredit["zinsen_gezahlt_cent"] = int(kredit["zinsen_gezahlt_cent"]) + int(kredit["zins_offen_cent"])
+		_schreibe("kredit_abgeloest", {"kredit": kredit["id"], "gezahlte_zinsen_eur": eur(int(kredit["zinsen_gezahlt_cent"])),
+			"tag": spieltag()})
+		kredit = null
+	return {"ok": true, "schuld_cent": rest, "gezahlt_cent": faellig}
+
+
+func _kredit_zinsen() -> int:
+	if kredit == null:
+		return 0
+	var jahr := int(modell["zeit"]["markttage_je_marktjahr"])
+	kredit["zins_offen_cent"] = int(kredit["zins_offen_cent"]) + KernRechnen.teile_gerundet(int(kredit["schuld_cent"]) * _zinssatz_promille(), 1000 * jahr)
+	if markttag % int(modell["zeit"]["markttage_je_marktmonat"]) != 0:
+		return 0
+	var zins := int(kredit["zins_offen_cent"])
+	_buche(-zins)
+	kredit["zinsen_gezahlt_cent"] = int(kredit["zinsen_gezahlt_cent"]) + zins
+	kredit["zins_offen_cent"] = 0
+	_schreibe("kreditrate_gezahlt", {"kredit": kredit["id"], "rate_eur": eur(zins), "zinsanteil_eur": eur(zins),
+		"restschuld_eur": eur(int(kredit["schuld_cent"]))})
+	return zins
+
+
 func _aufbereitung_fertig(p: Dictionary) -> void:
 	var auftrag: Dictionary = p["aufbereitung_auftrag"]
 	p.erase("aufbereitung_auftrag")
@@ -612,7 +767,7 @@ func _aufbereitung_fertig(p: Dictionary) -> void:
 	var dauer := int(auftrag["dauer"])
 	_schreibe("aufbereitung_abgeschlossen", {"fahrzeug": p["id"], "kosten_eur": eur(int(auftrag["kosten_cent"])),
 		"dauer_tage": (dauer + faktor - 1) / faktor,
-		"preiswirkung_prozent": KernRechnen.teile_gerundet((nachher - vorher) * 100, vorher) if vorher != 0 else 0})
+		"preiswirkung_prozent": KernRechnen.teile_gerundet((nachher - vorher) * 10000, vorher) if vorher != 0 else 0})
 
 
 ## Probefahrt als Pruefstufe, Spiegel von spiel_ref.Spiel._probefahrt.
@@ -960,6 +1115,8 @@ func schritt() -> Array:
 		var fix := fixkosten_je_markttag_cent()
 		_buche(-fix)
 		laufend += fix
+	# 2b. Kreditzinsen (nur mit Kredit der Regionalbank)
+	_kredit_zinsen()
 	# 3. bestand: Standkosten
 	for p in _nach_nummer(bestand):
 		var wert: float = KernBewertung.marktwert(p["fahrzeug"], tag, markt, modell, kanon)["marktwert_eur"]
@@ -977,17 +1134,7 @@ func schritt() -> Array:
 	for w in _nach_nummer(werkstatt):
 		w["rest_markttage"] -= 1
 		if w["rest_markttage"] <= 0:
-			var p: Dictionary = _suche(bestand, w["fahrzeug"])
-			var ziel := int(modell["reparatur"]["zielstufe_nach_reparatur"])
-			var notloesung: bool = w.get("qualitaet", "") == "notloesung"
-			if notloesung:  # K10: haelt, aber nicht lange
-				ziel = 3
-				p["fahrzeug"]["notloesungen"] = int(p["fahrzeug"].get("notloesungen", 0)) + 1
-			p["fahrzeug"]["zustand"][w["bauteil"]] = ziel
-			werkstatt.erase(w)
-			_schreibe("werkstattauftrag_abgeschlossen", {"auftrag": w["id"], "fahrzeug": w["fahrzeug"],
-				"kosten_eur": eur(w["kosten_cent"]), "dauer_stunden": w["stunden"], "zustand_nachher": ziel,
-				"nacharbeit_noetig": notloesung})
+			_werkstatt_fertig(w)
 	# 4a. Aufbereitung, nach Fahrzeugnummer
 	for p in _nach_nummer(bestand):
 		if p.has("aufbereitung_auftrag"):

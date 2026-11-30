@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
 import unittest
@@ -382,6 +383,68 @@ class Ortsbesuche(unittest.TestCase):
             self.assertTrue(r["ok"] and r["gewonnen"], r)
             e = next(e for e in s.protokoll.ereignisse if e["id"] == "auktion_gewonnen")
             self.assertEqual(e["parameter"]["transport_eur"], soll)
+
+
+class WeitereOrte(unittest.TestCase):
+    """Fremdwerkstaetten und Regionalbank (2026-11-30, Vorschlag Claude)."""
+
+    def spiel(self):
+        return S.Spiel("weitere", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+
+    def test_kessel_ist_schneller_und_teurer_als_die_eigene_werkstatt(self):
+        s = self.spiel()
+        p = s.bestand[0]
+        p["fahrzeug"]["zustand"]["motor"] = 4
+        f = s._fahrzeug(p["fahrzeug"])
+        eigen = P.reparaturkosten(f, "motor", "standard", "eigene_werkstatt", None, MODELL, s.kanon)
+        a = s.fremdreparatur_angebot(p["id"], "werkstatt_kessel", "motor")
+        self.assertGreater(a["kosten_cent"], S.cent(eigen["gesamt_eur"]))
+        self.assertLess(a["markttage"], math.ceil(eigen["dauer_markttage"]))
+        r = s.befehl({"art": "fremdreparatur", "fahrzeug": p["id"], "werkstatt": "werkstatt_kessel", "bauteil": "motor"})
+        self.assertTrue(r["ok"])
+        self.assertIn(s.befehl({"art": "hu_vorfuehren", "fahrzeug": p["id"]}).get("grund"),
+                      ("in_arbeit", "hu_nicht_faellig"))
+        for _ in range(a["markttage"]):
+            s.schritt()
+        self.assertEqual(p["fahrzeug"]["zustand"]["motor"], 2)
+
+    def test_jandt_sofort_brauch_bester_lack_nach_drei_wochen(self):
+        s = self.spiel()
+        p = s.bestand[0]
+        p["fahrzeug"]["zustand"].update(reifen=4, lack=3)
+        r = s.befehl({"art": "fremdreparatur", "fahrzeug": p["id"], "werkstatt": "reifenhaus_jandt", "bauteil": "reifen"})
+        self.assertEqual(r["markttage"], 0)
+        self.assertEqual(p["fahrzeug"]["zustand"]["reifen"], 2, "gleich fertig")
+        self.assertEqual(s.befehl({"art": "fremdreparatur", "fahrzeug": p["id"], "werkstatt": "reifenhaus_jandt",
+                                   "bauteil": "motor"})["grund"], "bauteil_nicht_hier")
+        r = s.befehl({"art": "fremdreparatur", "fahrzeug": p["id"], "werkstatt": "lackiererei_brauch", "bauteil": "lack"})
+        self.assertGreaterEqual(r["markttage"], 21)
+        for _ in range(r["markttage"]):
+            s.schritt()
+        self.assertEqual(p["fahrzeug"]["zustand"]["lack"], 1, "besser als die eigene Werkstatt (Stufe 2)")
+
+    def test_kredit_linie_zinsen_und_abloesung(self):
+        s = self.spiel()
+        linie = s.kreditlinie_cent()
+        self.assertGreater(linie, 0)
+        r = s.befehl({"art": "kredit_aufnehmen", "betrag_cent": linie + 100})
+        self.assertFalse(r["gewaehrt"])
+        kasse = s.kasse_cent
+        s.befehl({"art": "kredit_aufnehmen", "betrag_cent": 1_000_000})
+        self.assertEqual(s.kasse_cent - kasse, 1_000_000)
+        while s.markttag < 28:
+            s.schritt()
+        rate = next(e for e in s.protokoll.ereignisse if e["id"] == "kreditrate_gezahlt")
+        self.assertAlmostEqual(rate["parameter"]["zinsanteil_eur"], 10_000 * 0.089 / 12, delta=1.0)
+        stand = s.schnappschuss()
+        self.assertIn("kredit", stand)
+        zweit = S.Spiel.aus_schnappschuss(stand, MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(zweit.kreditschuld_cent(), 1_000_000)
+        r = s.befehl({"art": "kredit_tilgen", "betrag_cent": 10**9})
+        self.assertTrue(r["ok"])
+        self.assertIsNone(s.kredit)
+        self.assertNotIn("kredit", s.schnappschuss(), "ohne Kredit kein Feld im Stand")
+        self.assertIn("kredit_abgeloest", [e["id"] for e in s.protokoll.ereignisse])
 
 
 if __name__ == "__main__":

@@ -529,6 +529,8 @@ func _aktualisiere() -> void:
 		"jahr": int(d["jahr"])})
 	kopf.text = T.t("kopf.spielkopf.zeile", {"datum": datum, "kasse": _eur(spiel.kasse_cent), "kapitel": nr,
 		"titel": akt.get("titel_" + T.sprache, akt.get("titel_de", ""))})
+	if spiel.kreditschuld_cent() > 0:
+		kopf.text += "   ·   " + T.t("hof.kreditschuld.zeile", {"betrag": _eur(spiel.kreditschuld_cent())})
 	regel.text = T.t("quest.neue_regel.zeile", {"regel": str(akt.get("neue_regel_" + T.sprache, akt.get("neue_regel_de", "")))}) if not akt.is_empty() else ""
 	auktion_knopf.visible = nr >= 4
 	_zeige_aufgaben(akt, nr)

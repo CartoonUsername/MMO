@@ -256,6 +256,40 @@ func _ortsaktionen_bauen() -> void:
 		scheibe.visible = false
 		add_child(scheibe)
 	_ort_feld_bauen()
+	_autos_an_ihren_ort()
+
+
+## Autos, die gerade in der Aufbereitung oder einer Fremdwerkstatt sind, stehen dort statt auf dem Hof.
+func _autos_an_ihren_ort() -> void:
+	if spiel == null:
+		return
+	var orte := {}
+	for e in ortsaktionen:
+		orte[e["ort"]] = e
+	for auto in autos:
+		var p: Variant = KernSpiel._suche(spiel.bestand, auto.fid)
+		if p == null:
+			continue
+		var ort := ""
+		if p.has("aufbereitung_auftrag"):
+			ort = KernSpiel.AUFBEREITUNG_ORT
+		for w in spiel.werkstatt:
+			if w["fahrzeug"] == p["id"] and w.has("werkstatt"):
+				ort = str(w["werkstatt"])
+		if ort == "" or not orte.has(ort):
+			continue
+		var e: Dictionary = orte[ort]
+		var r: Vector2 = e["richtung"]
+		var stelle: Vector3 = e["einfahrt"] + Vector3(r.x, 0, r.y) * 9.0 + Vector3(0, 0.5, 0)
+		auto.setze(Transform3D(Basis(Vector3.UP, atan2(r.x, r.y)), stelle))
+		auto.handbremse = true
+		if auto == aktiv:
+			for anderes in autos:
+				var q: Variant = KernSpiel._suche(spiel.bestand, anderes.fid)
+				if anderes != auto and q != null and spiel._blockiert(q) != "in_arbeit":
+					aktiv = anderes
+					aktiv.handbremse = false
+					break
 
 
 func _ort_feld_bauen() -> void:
@@ -323,7 +357,7 @@ func _ort_feld_zeichnen() -> void:
 	if not spiel_aus_stand:
 		ort_inhalt.add_child(_zeile(T.t("welt.nur_vorschau.zeile")))
 	var p: Variant = KernSpiel._suche(spiel.bestand, aktiv.fid) if spiel != null else null
-	if p != null and e["aktion"] in ["hu", "aufbereitung"] and spiel._blockiert(p) == "in_arbeit":
+	if p != null and e["aktion"] in ["hu", "aufbereitung", "fremdwerkstatt"] and spiel._blockiert(p) == "in_arbeit":
 		ort_inhalt.add_child(_zeile(T.t("welt.auto_in_arbeit.zeile")))
 		p = null
 		e = {"aktion": ""}
@@ -358,6 +392,37 @@ func _ort_feld_zeichnen() -> void:
 				_ort_knopf(T.t("welt.auktion.knopf", {"kosten": kz}), {"art": "zur_auktion"})
 				ort_inhalt.add_child(_zeile(T.t("welt.auktion_ersparnis.zeile",
 					{"transport": T.eur(int(spiel.konfig["auktion_transport_cent"]))})))
+		"fremdwerkstatt":
+			if p == null:
+				ort_inhalt.add_child(_zeile(T.t("welt.nicht_dein_auto.zeile")))
+			else:
+				var cfg: Dictionary = KernSpiel.FREMDWERKSTAETTEN[ort_aktuell]
+				var etwas := false
+				for bt in cfg["bauteile"]:
+					if int(p["fahrzeug"]["zustand"].get(bt, 2)) <= int(cfg["ziel"]):
+						continue
+					etwas = true
+					var a := spiel.fremdreparatur_angebot(p["id"], ort_aktuell, bt)
+					var tage := (int(a["markttage"]) + spiel.faktor - 1) / spiel.faktor
+					var dauer := T.t("welt.sofort.zeile") if int(a["markttage"]) == 0 else T.tn("welt.aufbereitung_dauer.zeile", tage)
+					_ort_knopf(T.t("welt.fremdreparatur.knopf", {"bauteil": FensterBasis.bauteil_name(bt), "ziel": int(a["ziel"]),
+						"kosten": T.eur(int(a["kosten_cent"])), "dauer": dauer}),
+						{"art": "fremdreparatur", "fahrzeug": p["id"], "werkstatt": ort_aktuell, "bauteil": bt})
+				if not etwas:
+					ort_inhalt.add_child(_zeile(T.t("welt.nichts_zu_tun.zeile")))
+		"bank":
+			if spiel != null:
+				var schuld := spiel.kreditschuld_cent()
+				var linie := spiel.kreditlinie_cent()
+				ort_inhalt.add_child(_zeile(T.t("welt.bank_stand.zeile", {"linie": T.eur(linie), "schuld": T.eur(schuld),
+					"zins": T.prozent(T.dezimal(float(spiel.modell["finanzierung"]["betriebsmittelkredit_zins_jahr"]) * 100.0))})))
+				for betrag in [500000, 1000000]:
+					if schuld + betrag <= linie:
+						_ort_knopf(T.t("welt.kredit_aufnehmen.knopf", {"betrag": T.eur(betrag)}), {"art": "kredit_aufnehmen", "betrag_cent": betrag})
+				if schuld > 500000:
+					_ort_knopf(T.t("welt.kredit_tilgen.knopf", {"betrag": T.eur(500000)}), {"art": "kredit_tilgen", "betrag_cent": 500000})
+				if schuld > 0:
+					_ort_knopf(T.t("welt.kredit_ganz_tilgen.knopf", {"betrag": T.eur(schuld)}), {"art": "kredit_tilgen", "betrag_cent": schuld})
 		"zertifizierung":
 			if spiel == null or not spiel.kapitel.has(5):
 				ort_inhalt.add_child(_zeile(T.t("welt.innung_spaeter.zeile")))
@@ -417,6 +482,16 @@ func _ort_handeln(b: Dictionary) -> void:
 		aktiv.handbremse = true
 	elif b["art"] == "zertifizierung":
 		ort_meldung = T.t("welt.innung_erteilt.meldung")
+	elif b["art"] == "fremdreparatur":
+		if int(r["markttage"]) == 0:
+			ort_meldung = T.t("welt.fremdreparatur_sofort.meldung")
+		else:
+			ort_meldung = T.t("welt.fremdreparatur_bleibt.meldung")
+			aktiv.handbremse = true
+	elif b["art"] == "kredit_aufnehmen":
+		ort_meldung = T.t("welt.kredit_gewaehrt.meldung") if r["gewaehrt"] else T.t("welt.kredit_abgelehnt.meldung")
+	elif b["art"] == "kredit_tilgen":
+		ort_meldung = T.t("welt.kredit_getilgt.meldung", {"schuld": T.eur(int(r["schuld_cent"]))})
 	if r.get("ok", false) and spiel_aus_stand and _argument("--orte-bilder") == "":
 		var s := Spielstand.speichern(spiel, "platz_1", Daten.k("preismodell"), Daten.k("kanon"), Daten.k("quests"),
 			Daten.k("verhandlung"), Spielstand.WURZEL, FileAccess.get_sha256("res://daten/kern/manifest.json"))
@@ -729,6 +804,7 @@ func _mache_orte_bilder(ordner: String) -> void:
 	DirAccess.make_dir_recursive_absolute(ordner)
 	var p: Dictionary = KernSpiel._suche(spiel.bestand, aktiv.fid)
 	p["fahrzeug"]["hu_gueltig"] = false
+	p["fahrzeug"]["zustand"].merge({"motor": 4, "reifen": 4, "lack": 4}, true)
 	var ergebnisse: Array = []
 	for i in ortsaktionen.size():
 		var e: Dictionary = ortsaktionen[i]
@@ -744,7 +820,7 @@ func _mache_orte_bilder(ordner: String) -> void:
 		await get_tree().physics_frame
 		await get_tree().physics_frame
 		await _bild(ordner, "orte-%d-%s" % [i + 1, e["ort"]])
-		if e["aktion"] in ["hu", "aufbereitung"]:
+		if e["aktion"] in ["hu", "bank"] or e["ort"] == "reifenhaus_jandt":
 			_ort_erste()
 			ergebnisse.append("%s:%s" % [e["aktion"], ort_meldung.left(40)])
 			await _bild(ordner, "orte-%d-%s-danach" % [i + 1, e["ort"]])

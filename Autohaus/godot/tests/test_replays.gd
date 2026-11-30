@@ -72,6 +72,11 @@ func test_ortsbesuche() -> void:
 	_vergleiche(_pruefwerte(_spiele(r)), r["pruefwerte"], "ortsbesuche")
 
 
+func test_weitere_orte() -> void:
+	var r := _replay("weitere_orte")
+	_vergleiche(_pruefwerte(_spiele(r)), r["pruefwerte"], "weitere_orte")
+
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

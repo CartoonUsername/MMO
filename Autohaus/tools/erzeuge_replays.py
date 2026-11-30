@@ -13,6 +13,8 @@ laeuft in Python (tools/test_replays.py) und Godot (godot/tests/test_replays.gd)
                        gehaltene Angebote, Kauf nach dem Gutachten, abgelehnte Auftraege
   ortsbesuche          Orte mit Spielwirkung: HU an der Pruefstelle (mit Nachpruefung), Aufbereitung in Walbek,
                        selbst nach Lindhafen zur Auktion gefahren
+  weitere_orte         Werkstatt Kessel, Reifenhaus Jandt, Lackiererei Brauch, Kredit der Regionalbank ueber zwei
+                       Marktmonate (Zinsen, Ablehnung, Tilgung, Abloesung)
   hundert_tage_bot     der Story-Bot ueber 100 Spieltage, mit Schnappschuss ab Spieltag 50 mitten in einem
                        Verkaufsgespraech (Speichern-Laden)
 
@@ -226,6 +228,47 @@ def ortsbesuche(modell, kanon, quests, drehbuch, vd) -> dict:
             "markttage": s.markttag, "befehle": tu.befehle, "pruefwerte": pruefwerte(s)}
 
 
+def weitere_orte(modell, kanon, quests, drehbuch, vd) -> dict:
+    seed = "replay-weitere-orte"
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    tu({"art": "kredit_aufnehmen", "betrag_cent": 99_000_000})  # weit ueber der Linie: abgelehnt
+    tu({"art": "kredit_aufnehmen", "betrag_cent": 1_000_000})
+    tu({"art": "kredit_tilgen", "betrag_cent": 100_000})
+    for tag in range(9):
+        for p in sorted(s.bestand, key=lambda x: x["id"]):
+            for ort, cfg in S.FREMDWERKSTAETTEN.items():
+                for bt in cfg["bauteile"]:
+                    if p["fahrzeug"]["zustand"].get(bt, 2) > cfg["ziel"]:
+                        tu({"art": "fremdreparatur", "fahrzeug": p["id"], "werkstatt": ort, "bauteil": bt})
+        if tag == 1:
+            tu({"art": "fremdreparatur", "fahrzeug": s.bestand[0]["id"], "werkstatt": "reifenhaus_jandt",
+                "bauteil": "motor"})  # gibt es dort nicht
+            tu({"art": "kredit_aufnehmen", "betrag_cent": 500_000})
+        for a in list(s.angebote)[:1]:
+            if a["forderung_cent"] < s.kasse_cent - 1_500_000 and not s.hof_voll():
+                tu({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        tu.bis((tag + 1) * s.faktor)
+    tu({"art": "kredit_tilgen", "betrag_cent": 400_000})
+    tu.bis(s.markttag + 2 * s.faktor)
+    tu({"art": "kredit_tilgen", "betrag_cent": 99_000_000})  # Rest samt aufgelaufener Zinsen: abgeloest
+    tu({"art": "kredit_tilgen", "betrag_cent": 1})  # kein Kredit mehr
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    for eid in ("fremdwerkstatt_beauftragt", "kredit_abgelehnt", "kredit_gewaehrt", "kreditrate_gezahlt",
+                "kredit_abgeloest"):
+        assert eid in ids, eid
+    return {"name": "weitere_orte", "beschreibung": "Fremdwerkstaetten und Kredit der Regionalbank "
+            "(Inhaberwunsch 2026-11-30).", "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True,
+            "markttage": s.markttag, "befehle": tu.befehle, "pruefwerte": pruefwerte(s)}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -252,7 +295,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

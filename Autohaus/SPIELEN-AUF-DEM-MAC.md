@@ -67,6 +67,10 @@ erscheint sofort. Gespielt wird mit Knöpfen:
 - **Aufbereitung Walbek** (Hafenbeckenweg): Lack und Innenraum aufhübschen lassen; das Auto bleibt dort, bis es fertig ist.
 - **Auktionshalle Lindhafen** (ab Kapitel 4): selbst hingefahren sparst du den Transporter.
 - **Kfz-Innung** (ab Kapitel 5): Antrag auf „Geprüftes Haus“.
+- **Werkstatt Kessel** (Walbeker Straße): Technik schneller als in deiner Werkstatt, aber teurer.
+- **Reifenhaus Jandt** (Drahtzieherweg): Reifen sofort.
+- **Lackiererei Brauch** (Rangiergasse): bester Lack, aber drei Wochen Wartezeit.
+- **Regionalbank Grauthal** (Ratsbogen): Kredit bis 60 % deines Bestandswerts, 8,9 % Zinsen im Jahr, monatlich abgebucht; zurückzahlen jederzeit.
 
 Die Geschichte läuft bis zum Epilog; Szenen erscheinen, wenn ihr Auslöser im Spiel eintritt.
 
