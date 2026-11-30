@@ -411,6 +411,11 @@
       "en": "Show details",
       "bildschirm": "alle"
     },
+    "allgemein.feierabend.meldung": {
+      "de": "Feierabend. Wege, Besichtigungen und Termine gehen erst morgen wieder; Arbeit auf dem Hof geht weiter.",
+      "en": "Closing time. Trips, viewings and appointments are possible again tomorrow; work on the yard goes on.",
+      "bildschirm": "hof"
+    },
     "allgemein.fortsetzen.knopf": {
       "de": "Fortsetzen",
       "en": "Resume",
@@ -2121,6 +2126,11 @@
       "en": "Condition colours off",
       "bildschirm": "hof"
     },
+    "kopf.feierabend.zeile": {
+      "de": "Feierabend: draußen geht heute nichts mehr",
+      "en": "Closing time: nothing more out of the house today",
+      "bildschirm": "hof"
+    },
     "kopf.gebunden.beschriftung": {
       "de": "Gebundenes Kapital",
       "en": "Capital tied up",
@@ -2198,6 +2208,11 @@
       "en": "Day {tag}, {wochentag}",
       "bildschirm": "alle",
       "kommentar": "{wochentag} kommt aus einer eigenen Namensliste."
+    },
+    "kopf.uhr.zeile": {
+      "de": "{uhr} Uhr",
+      "en": "{uhr} o'clock",
+      "bildschirm": "hof"
     },
     "mitarbeiter.delegation.beschriftung": {
       "de": "Darf selbst entscheiden",
@@ -3520,6 +3535,11 @@
       "en": "You are driving: {fahrzeug}",
       "bildschirm": "welt"
     },
+    "welt.feierabend.zeile": {
+      "de": "Feierabend: Orte haben geschlossen, fahren geht trotzdem.",
+      "en": "Closing time: places are shut, but you can still drive.",
+      "bildschirm": "welt"
+    },
     "welt.fremdreparatur.knopf": {
       "de": "{bauteil} → {ziel}: {kosten}, {dauer}",
       "en": "{bauteil} → {ziel}: {kosten}, {dauer}",
@@ -3787,6 +3807,11 @@
       "en": "{kmh} km/h",
       "bildschirm": "welt",
       "gleich_ok": true
+    },
+    "welt.uhr.zeile": {
+      "de": "{uhr} Uhr",
+      "en": "{uhr} o'clock",
+      "bildschirm": "welt"
     },
     "welt.umfang_basis.option": {
       "de": "Basis: Lack und Innenraum",

@@ -62,6 +62,8 @@ erscheint sofort. Gespielt wird mit Knöpfen:
 
 **Technikprüfung, Vollcheck, Gutachten** (ebenfalls in der Besichtigung): kosten 49, 89 und 299 €, das Ergebnis kommt mit dem nächsten Tag. Bis dahin hält der Verkäufer das Auto für dich zurück. Das Gutachten zeigt auch verschwiegene Unfälle und einen manipulierten Tacho.
 
+**Tagesuhr:** Dein Arbeitstag geht von 7 bis 19 Uhr (oben im Spielkopf). Hinfahren zu einem Angebot kostet beim ersten Mal 1 bis 2,5 Stunden, jede Prüfung und jeder Ortsbesuch kostet ihre Minuten, und Fahren in der Welt lässt die Uhr laufen. Nach Feierabend geht draußen nichts mehr; „Tag beenden“ startet den nächsten Morgen. Inserieren, Werkstatt und Kundengespräche auf dem Hof gehen immer.
+
 **Orte mit Wirkung** (in „Grauthal erkunden“): Vier Orte haben einen gelben Leuchtkreis auf der Straße, auf der Karte (M) als gelbe Scheibe. Fahr mit dem passenden Auto hinein, halte an und wähle mit E oder der Maus:
 - **Prüfstelle Grauthal** (Ratsbogen): HU für das Auto, mit dem du kommst (163 €). Steht in der Bestandsliste „HU fällig“, lohnt sich das: Mit frischer HU ist das Auto mehr wert.
 - **Aufbereitung Walbek** (Hafenbeckenweg): Lack und Innenraum aufhübschen lassen; das Auto bleibt dort, bis es fertig ist.

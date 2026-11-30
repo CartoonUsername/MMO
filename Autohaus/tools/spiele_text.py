@@ -113,6 +113,10 @@ class Textspiel:
         akt = self.quests["hauptquest"]["akte"][nr - 1] if nr else {}
         self.sag(f"\n== Tag {s.spieltag} · Kasse {eur(s.kasse_cent)} · Kapitel {nr}: {akt.get('titel_de', '')} ==")
         self.sag(f"   Bestand {len(s.bestand)}/{s.konfig['stellplaetze']} · Betrieb {eur(s.fixkosten_je_markttag_cent() * s.faktor)} je Tag")
+        if s.konfig.get("tagesuhr"):
+            u = s.uhr_minuten
+            self.sag("   Feierabend: draussen geht heute nichts mehr" if s.feierabend()
+                     else f"   Uhr {u // 60}:{u % 60:02d} (Feierabend 19 Uhr; Wege und Besichtigungen kosten Zeit)")
         if s.kreditschuld_cent():
             self.sag(f"   Kredit {eur(s.kreditschuld_cent())} (Zinsen monatlich)")
         for a in akt.get("aufgaben", []):

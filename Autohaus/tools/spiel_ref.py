@@ -74,7 +74,19 @@ KONFIG = {
     # Aus fuer die alten Replays (dort deckt die Sichtpruefung alle neun auf).
     "pruefstufen_getrennt": False,
     "probefahrt_minuten": 30,
+    # Tagesuhr (Inhaberwunsch 2026-11-30 "Wegzeit als Kostenfaktor"; K6 Zeitmodell): der Arbeitstag geht von 7 bis
+    # 19 Uhr. Besichtigen kostet beim ersten Mal die Wegzeit (K9 einkaufsquellen.zeitaufwand_minuten), jede Handlung
+    # ausser Haus ihre Minuten; nach Feierabend geht nichts mehr bis zum naechsten Tag. Aus fuer alle aelteren Replays.
+    "tagesuhr": False,
 }
+
+TAGESUHR = {"beginn": 7 * 60, "feierabend": 19 * 60,
+            "minuten": {"pruefen": 20, "probefahrt": 30, "pruefauftrag": 30, "kaufen": 20, "hu_vorfuehren": 60,
+                        "aufbereiten": 15, "fremdreparatur": 15, "gebrauchtteil": 30, "an_grosshandel": 20,
+                        "markt_beobachten": 20, "kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120,
+                        "zertifizierung": 30}}
+# Handlungen an einem Angebot: beim ersten Mal kommt die Wegzeit dazu (hinfahren, Termin, zurueck).
+MIT_WEG = ("pruefen", "probefahrt", "pruefauftrag", "kaufen")
 
 # K9 pruefschritte.deckt_auf, beschraenkt auf die neun Baugruppen (Test gegen inspektion.json).
 SICHT_DECKT = ["karosserie", "lack", "reifen", "bremsen", "innenraum"]
@@ -152,10 +164,13 @@ def _nummer(kennung: str) -> int:
 
 # So spielt das Spiel (Godot-Szene, Textmodus, Story-Bot): Gespraech, V8-Betrieb, Stellplaetze, Pleite.
 SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7,
-              "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000, "pruefstufen_getrennt": True}
+              "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000, "pruefstufen_getrennt": True,
+              "tagesuhr": True}
 # Der Spielmodus vor der Probefahrt-Pruefstufe (bis 2026-11-29): Golden-Vektoren und Replays aus dieser Zeit
 # laufen weiter damit und bleiben unveraendert gueltig.
-SPIELMODUS_V1 = {k: v for k, v in SPIELMODUS.items() if k != "pruefstufen_getrennt"}
+SPIELMODUS_V1 = {k: v for k, v in SPIELMODUS.items() if k not in ("pruefstufen_getrennt", "tagesuhr")}
+# Der Spielmodus vor der Tagesuhr (bis Mittag 2026-11-30): die Replays dieses Tages laufen weiter damit.
+SPIELMODUS_V2 = {k: v for k, v in SPIELMODUS.items() if k != "tagesuhr"}
 
 
 class Spiel:
@@ -197,6 +212,7 @@ class Spiel:
         self.rivale_preiskampf = False
         self.pleite = False
         self.kredit: dict | None = None  # Betriebsmittelkredit der Regionalbank (nur wenn aufgenommen)
+        self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.inspektion: dict | None = None  # daten/inspektion.json (K9), nur fuer die Anzeige-Hilfen
         self._wochenbuch = {"ergebnis": 0, "verkaeufe": 0, "einkaeufe": 0}
         self._quartalsbuch = {"ergebnis": 0, "umsatz": 0}
@@ -304,6 +320,9 @@ class Spiel:
         vorher = len(self.protokoll.ereignisse)
         if self.pleite:
             return {"ok": False, "grund": "zahlungsunfaehig", "ereignisse": []}
+        zeit, weg, angebot = self._zeitbedarf(b)
+        if zeit and self.uhr_minuten + zeit > TAGESUHR["feierabend"]:
+            return {"ok": False, "grund": "feierabend", "ereignisse": []}
         if art == "pruefen":
             ergebnis = self._pruefen(b)
         elif art == "kaufen":
@@ -354,13 +373,64 @@ class Spiel:
             ergebnis = self._an_grosshandel_befehl(b)
         elif art == "markt_beobachten":
             ergebnis = self._markt_beobachten(b)
+        elif art == "zeit_vergeht":
+            ergebnis = self._zeit_vergeht(b)
         else:
             ergebnis = {"ok": False, "grund": "unbekannter_befehl"}
+        if ergebnis.get("ok") and zeit:
+            self.uhr_minuten += zeit
+            if weg:
+                angebot["besucht"] = True
+                self._schreibe("besichtigung_vereinbart", {"angebot": angebot["id"],
+                                                           "ort": angebot["fahrzeug"]["einkaufsquelle"],
+                                                           "tag": self.spieltag, "wegzeit_minuten": weg})
+            ergebnis["uhr_minuten"] = self.uhr_minuten
         if ergebnis.get("ok"):
             if self.quests:
                 self._pruefe_geschichte()
             ergebnis["ereignisse"] = self.protokoll.ereignisse[vorher:]
         return ergebnis
+
+    def _wegzeit(self, a: dict) -> int:
+        """Wegzeit zu einem Angebot (K9 einkaufsquellen.zeitaufwand_minuten, fester Seed je Angebot; 60 Minuten,
+        wenn die Inspektionsdaten fehlen)."""
+        wegzeit = 60
+        nr = _nummer(a["id"])
+        for q in (self.inspektion or {}).get("einkaufsquellen", []):
+            if q["id"] == a["fahrzeug"]["einkaufsquelle"] and q.get("zeitaufwand_minuten"):
+                lo, hi = int(q["zeitaufwand_minuten"][0]), int(q["zeitaufwand_minuten"][1])
+                wegzeit = min(hi, lo + int(P._gleichverteilt(self.seed, "wegzeit", nr) * (hi - lo + 1)))
+        return wegzeit
+
+    def _zeitbedarf(self, b: dict) -> tuple[int, int, dict | None]:
+        """Minuten, die eine Handlung auf der Tagesuhr kostet: (gesamt, davon Weg, Angebot)."""
+        if not self.konfig["tagesuhr"]:
+            return 0, 0, None
+        art = b.get("art")
+        zeit = int(TAGESUHR["minuten"].get(art, 0))
+        if art == "pruefen" and "fahrzeug" in b:
+            return zeit, 0, None  # eigener Hof: kein Weg
+        weg, a = 0, None
+        if art in MIT_WEG:
+            a = self._suche(self.angebote, b.get("angebot"))
+            if a is not None and not a.get("besucht"):
+                weg = self._wegzeit(a)
+        if art == "probefahrt" and b.get("selbst") is not None:
+            zeit = int(self.konfig["probefahrt_minuten"])
+        return zeit + weg, weg, a
+
+    def _zeit_vergeht(self, b: dict) -> dict:
+        """Zeit, die ausserhalb eines Befehls vergeht (die Fahrt durch die Region). Darf ueber Feierabend gehen."""
+        if not self.konfig["tagesuhr"]:
+            return {"ok": False, "grund": "ohne_tagesuhr"}
+        minuten = int(b.get("minuten", 0))
+        if minuten <= 0:
+            return {"ok": False, "grund": "minuten_ungueltig"}
+        self.uhr_minuten += minuten
+        return {"ok": True, "uhr_minuten": self.uhr_minuten}
+
+    def feierabend(self) -> bool:
+        return bool(self.konfig["tagesuhr"]) and self.uhr_minuten >= TAGESUHR["feierabend"]
 
     def _pruefen(self, b: dict) -> dict:
         if "fahrzeug" in b:
@@ -927,12 +997,7 @@ class Spiel:
         neutral = ["gekauft_wie_gesehen", "vb_festpreis", "laeuft_einwandfrei", "km_laut_tacho"]
         fueller = neutral[int(P._gleichverteilt(self.seed, "anzeige", nr) * len(neutral)) % len(neutral)]
         floskeln = kandidaten[:2] + ([fueller] if fueller not in kandidaten else [])
-        wegzeit = 60
-        for q in (self.inspektion or {}).get("einkaufsquellen", []):
-            if q["id"] == f.einkaufsquelle and q.get("zeitaufwand_minuten"):
-                lo, hi = int(q["zeitaufwand_minuten"][0]), int(q["zeitaufwand_minuten"][1])
-                wegzeit = lo + int(P._gleichverteilt(self.seed, "wegzeit", nr) * (hi - lo + 1))
-                wegzeit = min(hi, wegzeit)
+        wegzeit = self._wegzeit(a)
         return {"angebot": a["id"], "grenze_cent": cent(grenze), "marktwert_cent": mw, "forderung_cent": forderung,
                 "risiko": risiko, "floskeln": floskeln, "wegzeit_minuten": wegzeit, "quelle": f.einkaufsquelle}
 
@@ -1057,6 +1122,8 @@ class Spiel:
         vorher = len(self.protokoll.ereignisse)
         self.markttag += 1
         neuer_spieltag = self.markttag % self.faktor == 0
+        if neuer_spieltag:
+            self.uhr_minuten = TAGESUHR["beginn"]
         # 1. zeit
         if neuer_spieltag:
             self._tag_abschliessen(self.spieltag - 1)
@@ -1861,6 +1928,8 @@ class Spiel:
         }
         if self.kredit is not None:  # nur mit Kredit: aeltere Staende bleiben byte-gleich
             stand["kredit"] = self.kredit
+        if self.konfig["tagesuhr"]:
+            stand["uhr_minuten"] = self.uhr_minuten
         return copy.deepcopy(stand)
 
     @classmethod
@@ -1886,6 +1955,7 @@ class Spiel:
                   "zertifikate", "pruefung", "rivale_preiskampf", "pleite"):
             setattr(s, k, stand[k])
         s.kredit = stand.get("kredit")
+        s.uhr_minuten = int(stand.get("uhr_minuten", TAGESUHR["beginn"]))
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])

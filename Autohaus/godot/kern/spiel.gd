@@ -13,7 +13,14 @@ const KONFIG := {
 	"auktion_transport_cent": 15000, "auktion_schritt_cent": 10000,
 	"zertifizierung_kosten_cent": 240000, "zertifizierung_dauer_spieltage": 14, "zertifizierung_max_standtage": 84,
 	"fixkosten": false, "haendlerrang": "hinterhof", "wettbewerb": false, "stellplaetze": null,
-	"zahlungsunfaehigkeit": false, "pruefstufen_getrennt": false, "probefahrt_minuten": 30}
+	"zahlungsunfaehigkeit": false, "pruefstufen_getrennt": false, "probefahrt_minuten": 30, "tagesuhr": false}
+
+## Tagesuhr (wie spiel_ref.TAGESUHR): Arbeitstag 7 bis 19 Uhr, Minuten je Handlung, Wegzeit beim ersten Besuch.
+const TAGESUHR := {"beginn": 420, "feierabend": 1140,
+	"minuten": {"pruefen": 20, "probefahrt": 30, "pruefauftrag": 30, "kaufen": 20, "hu_vorfuehren": 60,
+		"aufbereiten": 15, "fremdreparatur": 15, "gebrauchtteil": 30, "an_grosshandel": 20, "markt_beobachten": 20,
+		"kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120, "zertifizierung": 30}}
+const MIT_WEG := ["pruefen", "probefahrt", "pruefauftrag", "kaufen"]
 
 ## Probefahrt als Pruefstufe (wie spiel_ref): Sichtpruefung deckt nur ihre Baugruppen auf, der Rest kommt mit der
 ## Probefahrt (Kaltstart 65, Probefahrt 75 Prozent Treffer); ohne Probefahrt: Auktionen, Insolvenzposten, Import.
@@ -59,6 +66,9 @@ const PREISKAMPF_FAKTOR := 0.94
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true}
+## Der Spielmodus vor der Tagesuhr (bis Mittag 2026-11-30), fuer die Replays dieses Tages.
+const SPIELMODUS_V2 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true}
 ## Der Spielmodus vor der Probefahrt-Pruefstufe (bis 2026-11-29), fuer die alten Golden-Vektoren und Replays.
 const SPIELMODUS_V1 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -91,6 +101,7 @@ var taeuschungen := 0
 var rivale_preiskampf := false
 var pleite := false
 var kredit: Variant = null      ## Betriebsmittelkredit der Regionalbank (Dictionary) oder null
+var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
 var inspektion: Dictionary = {}        ## daten/inspektion.json (K9), nur fuer die Anzeige-Hilfen
 var verhandlung: Dictionary = {}
 var standardmarkt: KernMarkt           ## Bezugsmarkt der K1-Rechnungen (preissim-Standard "autohaus")
@@ -176,6 +187,8 @@ func schnappschuss() -> Dictionary:
 		"pleite": pleite, "buecher": {"tag": _tagesbuch, "woche": _wochenbuch, "quartal": _quartalsbuch}}.duplicate(true)
 	if kredit != null:  # nur mit Kredit: aeltere Staende bleiben gleich
 		stand["kredit"] = (kredit as Dictionary).duplicate(true)
+	if konfig.get("tagesuhr", false):
+		stand["uhr_minuten"] = uhr_minuten
 	return stand
 
 
@@ -218,6 +231,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.pruefung = stand["pruefung"]
 	s.rivale_preiskampf = bool(stand["rivale_preiskampf"])
 	s.pleite = bool(stand.get("pleite", false))
+	s.uhr_minuten = int(stand.get("uhr_minuten", TAGESUHR["beginn"]))
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -353,6 +367,10 @@ func befehl(b: Dictionary) -> Dictionary:
 	var vorher := protokoll.ereignisse.size()
 	if pleite:
 		return {"ok": false, "grund": "zahlungsunfaehig", "ereignisse": []}
+	var bedarf := _zeitbedarf(b)
+	var zeit := int(bedarf[0])
+	if zeit > 0 and uhr_minuten + zeit > int(TAGESUHR["feierabend"]):
+		return {"ok": false, "grund": "feierabend", "ereignisse": []}
 	var ergebnis: Dictionary
 	match b.get("art", ""):
 		"pruefen":
@@ -405,13 +423,71 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _an_grosshandel_befehl(b)
 		"markt_beobachten":
 			ergebnis = _markt_beobachten(b)
+		"zeit_vergeht":
+			ergebnis = _zeit_vergeht(b)
 		_:
 			ergebnis = {"ok": false, "grund": "unbekannter_befehl"}
+	if ergebnis["ok"] and zeit > 0:
+		uhr_minuten += zeit
+		var weg := int(bedarf[1])
+		if weg > 0:
+			var ang: Dictionary = bedarf[2]
+			ang["besucht"] = true
+			_schreibe("besichtigung_vereinbart", {"angebot": ang["id"], "ort": ang["fahrzeug"]["einkaufsquelle"],
+				"tag": spieltag(), "wegzeit_minuten": weg})
+		ergebnis["uhr_minuten"] = uhr_minuten
 	if ergebnis["ok"]:
 		if not quests.is_empty():
 			_pruefe_geschichte()
 		ergebnis["ereignisse"] = protokoll.ereignisse.slice(vorher)
 	return ergebnis
+
+
+## Wegzeit zu einem Angebot (wie spiel_ref._wegzeit).
+func _wegzeit(a: Dictionary) -> int:
+	var wegzeit := 60
+	var nr := _nummer(a["id"])
+	for q in inspektion.get("einkaufsquellen", []):
+		if q["id"] == a["fahrzeug"]["einkaufsquelle"] and q.get("zeitaufwand_minuten") != null:
+			var lo := int(q["zeitaufwand_minuten"][0])
+			var hi := int(q["zeitaufwand_minuten"][1])
+			wegzeit = mini(hi, lo + int(KernMarkt.gleichverteilt([seed, "wegzeit", nr]) * (hi - lo + 1)))
+	return wegzeit
+
+
+## [gesamt, davon Weg, Angebot] in Minuten der Tagesuhr.
+func _zeitbedarf(b: Dictionary) -> Array:
+	if not konfig.get("tagesuhr", false):
+		return [0, 0, {}]
+	var art := str(b.get("art", ""))
+	var zeit := int(TAGESUHR["minuten"].get(art, 0))
+	if art == "pruefen" and b.has("fahrzeug"):
+		return [zeit, 0, {}]
+	var weg := 0
+	var a: Dictionary = {}
+	if art in MIT_WEG:
+		var gefunden: Variant = _suche(angebote, b.get("angebot"))
+		if gefunden != null:
+			a = gefunden
+			if not a.get("besucht", false):
+				weg = _wegzeit(a)
+	if art == "probefahrt" and b.get("selbst") != null:
+		zeit = int(konfig["probefahrt_minuten"])
+	return [zeit + weg, weg, a]
+
+
+func _zeit_vergeht(b: Dictionary) -> Dictionary:
+	if not konfig.get("tagesuhr", false):
+		return {"ok": false, "grund": "ohne_tagesuhr"}
+	var minuten := int(b.get("minuten", 0))
+	if minuten <= 0:
+		return {"ok": false, "grund": "minuten_ungueltig"}
+	uhr_minuten += minuten
+	return {"ok": true, "uhr_minuten": uhr_minuten}
+
+
+func feierabend() -> bool:
+	return konfig.get("tagesuhr", false) and uhr_minuten >= int(TAGESUHR["feierabend"])
 
 
 func _pruefen(b: Dictionary) -> Dictionary:
@@ -1049,12 +1125,7 @@ func angebot_info(aid: String) -> Dictionary:
 	var floskeln: Array = kandidaten.slice(0, 2)
 	if not fueller in kandidaten:
 		floskeln.append(fueller)
-	var wegzeit := 60
-	for q in inspektion.get("einkaufsquellen", []):
-		if q["id"] == f["einkaufsquelle"] and q.get("zeitaufwand_minuten") != null:
-			var lo := int(q["zeitaufwand_minuten"][0])
-			var hi := int(q["zeitaufwand_minuten"][1])
-			wegzeit = mini(hi, lo + int(KernMarkt.gleichverteilt([seed, "wegzeit", nr]) * (hi - lo + 1)))
+	var wegzeit := _wegzeit(a)
 	return {"angebot": a["id"], "grenze_cent": KernKalkulation.cent(grenze), "marktwert_cent": mw, "forderung_cent": forderung,
 		"risiko": risiko, "floskeln": floskeln, "wegzeit_minuten": wegzeit, "quelle": f["einkaufsquelle"]}
 
@@ -1203,6 +1274,8 @@ func schritt() -> Array:
 	var vorher := protokoll.ereignisse.size()
 	markttag += 1
 	var neuer_spieltag := markttag % faktor == 0
+	if neuer_spieltag:
+		uhr_minuten = int(TAGESUHR["beginn"])
 	# 1. zeit
 	if neuer_spieltag:
 		_tag_abschliessen(spieltag() - 1)

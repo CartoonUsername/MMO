@@ -124,13 +124,13 @@ func _lade_oder_neu() -> String:
 
 ## Ein Stand von vor der Probefahrt-Pruefstufe spielt ab jetzt mit getrennten Pruefstufen weiter; was damals schon
 ## sichtgeprueft war, gilt als vollstaendig geprueft (so stand es damals auf dem Bildschirm).
+## Ein Stand von vor der Tagesuhr bekommt sie ebenfalls (die Uhr beginnt dann um 7 Uhr).
 func _auf_spielmodus_heben() -> void:
-	if spiel.konfig.get("pruefstufen_getrennt", false):
-		return
-	for a in spiel.angebote:
-		if a.get("geprueft", false):
-			a["geprueft_bauteile"] = KernBewertung.STANDARDZUSTAND.keys()
-			a["probefahrt"] = true
+	if not spiel.konfig.get("pruefstufen_getrennt", false):
+		for a in spiel.angebote:
+			if a.get("geprueft", false):
+				a["geprueft_bauteile"] = KernBewertung.STANDARDZUSTAND.keys()
+				a["probefahrt"] = true
 	spiel.konfig.merge(KernSpiel.SPIELMODUS, true)
 
 
@@ -218,6 +218,10 @@ func _probefahrt_zurueck() -> void:
 	boerse_fenster.oeffne(spiel, kanon, aid)
 	boerse_fenster.ansicht = "besichtigung"
 	boerse_fenster.zeichne()
+
+
+static func uhrzeit(minuten: int) -> String:
+	return "%d:%02d" % [minuten / 60, minuten % 60]  # text-ok: Uhrzeitformat
 
 
 func _probefahrt_text(r: Dictionary) -> String:
@@ -379,6 +383,9 @@ func _melde(r: Dictionary, gut_text: String) -> void:
 	if r.get("ok", false):
 		meldung.text = gut_text
 		meldung.add_theme_color_override("font_color", GUT)
+	elif r.get("grund", "") == "feierabend":
+		meldung.text = T.t("allgemein.feierabend.meldung")
+		meldung.add_theme_color_override("font_color", SCHLECHT)
 	else:
 		meldung.text = T.t("allgemein.geht_nicht.meldung", {"grund": str(r.get("grund", "?")).replace("_", " ")})
 		meldung.add_theme_color_override("font_color", SCHLECHT)
@@ -531,6 +538,8 @@ func _aktualisiere() -> void:
 		"titel": akt.get("titel_" + T.sprache, akt.get("titel_de", ""))})
 	if spiel.kreditschuld_cent() > 0:
 		kopf.text += "   ·   " + T.t("hof.kreditschuld.zeile", {"betrag": _eur(spiel.kreditschuld_cent())})
+	if spiel.konfig.get("tagesuhr", false):
+		kopf.text += "   ·   " + (T.t("kopf.feierabend.zeile") if spiel.feierabend() else T.t("kopf.uhr.zeile", {"uhr": uhrzeit(spiel.uhr_minuten)}))
 	regel.text = T.t("quest.neue_regel.zeile", {"regel": str(akt.get("neue_regel_" + T.sprache, akt.get("neue_regel_de", "")))}) if not akt.is_empty() else ""
 	auktion_knopf.visible = nr >= 4
 	_zeige_aufgaben(akt, nr)

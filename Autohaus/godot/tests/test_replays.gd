@@ -104,6 +104,15 @@ func test_marktbeobachtung() -> void:
 	_vergleiche(_pruefwerte(s), soll, "marktbeobachtung")
 
 
+func test_tagesuhr() -> void:
+	var r := _replay("tagesuhr")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(s.uhr_minuten, int(soll["uhr_minuten"]), "Uhr am Ende")
+	soll.erase("uhr_minuten")
+	_vergleiche(_pruefwerte(s), soll, "tagesuhr")
+
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

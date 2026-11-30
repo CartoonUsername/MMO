@@ -175,8 +175,8 @@ class Probefahrt(unittest.TestCase):
         self.assertIn("getriebe", r["befunde"])
         self.assertNotIn("motor", r["befunde"], "Motor nicht getestet, also nicht gefunden - und als offen sichtbar")
         self.assertNotIn("motor", s.geprueft_bauteile(a))
-        e = s.protokoll.ereignisse[-1]
-        self.assertEqual((e["id"], e["parameter"]["mit"]), ("probefahrt_durchgefuehrt", "spieler"))
+        e = next(e for e in reversed(s.protokoll.ereignisse) if e["id"] == "probefahrt_durchgefuehrt")
+        self.assertEqual(e["parameter"]["mit"], "spieler")
         self.assertEqual(s.befehl({"art": "probefahrt", "angebot": a["id"]})["grund"], "schon_probegefahren")
         s.befehl({"art": "schaetzen", "angebot": a["id"], "wert_cent": 100000})
         self.assertEqual(s.protokoll.ereignisse[-1]["parameter"]["pruefstufe"], "probefahrt")
@@ -500,6 +500,48 @@ class Marktbeobachtung(unittest.TestCase):
         self.assertEqual(nachher["mittelklasse"], vorher["mittelklasse"], "Preiskampf nur bei Kleinwagen und Kompakten")
         self.assertEqual(s.protokoll.ereignisse[-1]["id"], "marktbericht_gelesen")
         self.assertEqual(s.befehl({"art": "markt_beobachten", "ort": "mondbasis"})["grund"], "ort_unbekannt")
+
+
+class Tagesuhr(unittest.TestCase):
+    """Wegzeit als Kostenfaktor (2026-11-30, Vorschlag Claude)."""
+
+    def spiel(self):
+        s = S.Spiel("uhr", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        with open(os.path.join(os.path.dirname(HIER), "daten", "inspektion.json"), encoding="utf-8") as d:
+            s.inspektion = json.load(d)
+        return s
+
+    def test_erster_besuch_kostet_weg_der_zweite_nicht(self):
+        s = self.spiel()
+        a = s.angebote[0]
+        weg = s.angebot_info(a["id"])["wegzeit_minuten"]
+        s.befehl({"art": "pruefen", "angebot": a["id"]})
+        self.assertEqual(s.uhr_minuten, 7 * 60 + weg + 20)
+        e = next(e for e in s.protokoll.ereignisse if e["id"] == "besichtigung_vereinbart")
+        self.assertEqual(e["parameter"]["wegzeit_minuten"], weg)
+        vorher = s.uhr_minuten
+        s.befehl({"art": "probefahrt", "angebot": a["id"]})
+        self.assertEqual(s.uhr_minuten - vorher, 30, "schon dort: kein zweiter Weg")
+
+    def test_feierabend_und_neuer_morgen(self):
+        s = self.spiel()
+        s.befehl({"art": "zeit_vergeht", "minuten": 11 * 60 + 50})  # 18:50
+        self.assertEqual(s.befehl({"art": "markt_beobachten", "ort": "autohaus_lenkeit"})["grund"], "feierabend")
+        self.assertTrue(s.befehl({"art": "inserieren", "fahrzeug": s.bestand[0]["id"], "preis_cent": 100000})["ok"],
+                        "Arbeit auf dem eigenen Hof kostet keine Uhrzeit")
+        while s.markttag % s.faktor != 0 or s.markttag == 0:
+            s.schritt()
+        self.assertEqual(s.uhr_minuten, 7 * 60)
+        self.assertTrue(s.befehl({"art": "markt_beobachten", "ort": "autohaus_lenkeit"})["ok"])
+        stand = s.schnappschuss()
+        self.assertEqual(S.Spiel.aus_schnappschuss(stand, MODELL, KANON_KERN, QUESTS, VERHANDLUNG).uhr_minuten,
+                         s.uhr_minuten)
+
+    def test_ohne_schalter_keine_uhr(self):
+        s = S.Spiel("uhr", MODELL, KANON_KERN, dict(S.SPIELMODUS_V2), QUESTS, VERHANDLUNG)
+        s.befehl({"art": "pruefen", "angebot": s.angebote[0]["id"]})
+        self.assertEqual(s.uhr_minuten, 7 * 60)
+        self.assertNotIn("uhr_minuten", s.schnappschuss())
 
 
 if __name__ == "__main__":
@@ -870,8 +912,7 @@ class Handelsbildschirme(unittest.TestCase):
             for _ in range(self.s.faktor):
                 self.s.schritt()
         self.assertTrue(gekauft)
-        e = self.s.protokoll.ereignisse[-1]
-        self.assertEqual(e["id"], "wertschaetzung_aufgeloest")
+        e = next(e for e in reversed(self.s.protokoll.ereignisse) if e["id"] == "wertschaetzung_aufgeloest")
         self.assertGreater(e["parameter"]["abweichung_prozent"], 0)
 
     def test_notloesung_ist_billig_und_haelt_nicht(self):

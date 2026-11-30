@@ -31,6 +31,8 @@ var ort_aktuell := ""                ## Ort, an dem das Feld gerade offen ist
 var ort_meldung := ""
 var ort_bericht: Array = []          ## zuletzt gelesener Marktbericht am aktuellen Ort
 var _ort_takt := 0.0
+var _fahrsekunden := 0.0              ## gefahrene Zeit seit dem letzten Abgleich mit der Tagesuhr (1 s = 1 Spielminute)
+var hud_uhr: Label
 var kamera_fest := false        ## Bildmodus: Kamera steht still, folgt nicht dem Auto
 
 
@@ -532,7 +534,17 @@ func _ort_erste() -> void:
 			return
 
 
+## Die Fahrtzeit auf die Tagesuhr buchen (Wegzeit als Kostenfaktor): 1 Sekunde Fahrt = 1 Spielminute.
+func _fahrzeit_buchen() -> void:
+	var minuten := int(_fahrsekunden)
+	if spiel == null or not spiel.konfig.get("tagesuhr", false) or minuten <= 0:
+		return
+	_fahrsekunden -= minuten
+	spiel.befehl({"art": "zeit_vergeht", "minuten": minuten})
+
+
 func _ort_handeln(b: Dictionary) -> void:
+	_fahrzeit_buchen()
 	if b["art"] == "zur_auktion":
 		Ortsbesuch.auktion = true
 		get_tree().change_scene_to_file("res://szenen/spiel.tscn")
@@ -635,6 +647,8 @@ func _physics_process(delta: float) -> void:
 	if probe_liste != null:
 		probe_liste.schritt(delta, aktiv.tempo_kmh(), aktiv.gas, aktiv.bremse, aktiv.lenkung)
 	_ort_pruefen(delta)
+	if probe_liste == null and aktiv.tempo_kmh() > 3.0:
+		_fahrsekunden += delta
 	_kamera_setzen(false, delta)
 
 
@@ -691,6 +705,10 @@ func _unhandled_input(e: InputEvent) -> void:
 			if probe_liste != null:
 				_probefahrt_beenden()
 			else:
+				_fahrzeit_buchen()
+				if spiel_aus_stand:
+					Spielstand.speichern(spiel, "platz_1", Daten.k("preismodell"), Daten.k("kanon"), Daten.k("quests"),
+						Daten.k("verhandlung"), Spielstand.WURZEL, FileAccess.get_sha256("res://daten/kern/manifest.json"))
 				get_tree().change_scene_to_file("res://szenen/spiel.tscn")
 
 
@@ -722,6 +740,10 @@ func _hud() -> void:
 	hud_probe.custom_minimum_size.x = 450
 	hud_probe.visible = probe_liste != null
 	ebene.add_child(hud_probe)
+	hud_uhr = _label(22)
+	hud_uhr.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	hud_uhr.position = Vector2(-220, -150)
+	ebene.add_child(hud_uhr)
 	hud_tempo = _label(40)
 	hud_tempo.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	hud_tempo.position = Vector2(-220, -110)
@@ -737,6 +759,10 @@ func _process(delta: float) -> void:
 	if aktiv == null:
 		return
 	hud_tempo.text = T.t("welt.tempo.zeile", {"kmh": int(round(aktiv.tempo_kmh()))})
+	if spiel != null and spiel.konfig.get("tagesuhr", false) and probe_liste == null:
+		var jetzt := spiel.uhr_minuten + int(_fahrsekunden)
+		hud_uhr.text = T.t("welt.feierabend.zeile") if jetzt >= int(KernSpiel.TAGESUHR["feierabend"]) \
+			else T.t("welt.uhr.zeile", {"uhr": "%d:%02d" % [jetzt / 60, jetzt % 60]})  # text-ok: Uhrzeitformat
 	_hud_takt -= delta
 	if _hud_takt > 0.0:
 		return

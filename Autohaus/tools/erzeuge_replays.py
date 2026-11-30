@@ -17,6 +17,8 @@ laeuft in Python (tools/test_replays.py) und Godot (godot/tests/test_replays.gd)
                        Marktmonate (Zinsen, Ablehnung, Tilgung, Abloesung)
   teilehof_spedition   Gebrauchtteile vom Teilehof Grasnick (haelt oder nicht), Abgabe an den Export am Speditionshof
   marktbeobachtung     Nordkranz und Lenkeit ueber zehn Spieltage: Marktbericht mit Index, Ursachen, Vergleichspreisen
+  tagesuhr             Wegzeit als Kostenfaktor: Besichtigungen und Ortsbesuche verbrauchen den Arbeitstag, nach
+                       Feierabend wird abgelehnt, am naechsten Morgen geht es weiter
   hundert_tage_bot     der Story-Bot ueber 100 Spieltage, mit Schnappschuss ab Spieltag 50 mitten in einem
                        Verkaufsgespraech (Speichern-Laden)
 
@@ -122,7 +124,7 @@ def pleite_mit_vorwarnung(modell, kanon, quests, drehbuch, vd) -> dict:
 
 def probefahrt_woche(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-probefahrt"
-    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS_V2), quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
         tu(b)
@@ -149,13 +151,13 @@ def probefahrt_woche(modell, kanon, quests, drehbuch, vd) -> dict:
     assert ids.count("probefahrt_durchgefuehrt") >= 12, ids.count("probefahrt_durchgefuehrt")
     return {"name": "probefahrt_woche", "beschreibung": "Probefahrt als Pruefstufe (Inhaberwunsch 2026-11-30): "
             "Sichtpruefung, Hausrunde, selbst gefahren, Schaetzung, abgelehnte Probefahrten.", "seed": seed,
-            "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag, "befehle": tu.befehle,
+            "konfig": S.SPIELMODUS_V2, "mit_geschichte": True, "markttage": s.markttag, "befehle": tu.befehle,
             "pruefwerte": pruefwerte(s)}
 
 
 def pruefauftraege(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-pruefauftraege"
-    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS_V2), quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
         tu(b)
@@ -188,13 +190,13 @@ def pruefauftraege(modell, kanon, quests, drehbuch, vd) -> dict:
         assert eid in ids, eid
     return {"name": "pruefauftraege", "beschreibung": "Technikpruefung, Vollcheck und Gutachten am Angebot "
             "(Inhaberwunsch 2026-11-30): Kosten, Wartezeit, gehaltene Angebote, Kauf danach.", "seed": seed,
-            "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag, "befehle": tu.befehle,
+            "konfig": S.SPIELMODUS_V2, "mit_geschichte": True, "markttage": s.markttag, "befehle": tu.befehle,
             "pruefwerte": pruefwerte(s)}
 
 
 def ortsbesuche(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-ortsbesuche"
-    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS_V2), quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
         tu(b)
@@ -226,13 +228,13 @@ def ortsbesuche(modell, kanon, quests, drehbuch, vd) -> dict:
     for eid in ("hu_vorgefuehrt", "aufbereitung_begonnen", "aufbereitung_abgeschlossen", "auktion_gewonnen"):
         assert eid in ids, eid
     return {"name": "ortsbesuche", "beschreibung": "Orte mit Spielwirkung (Inhaberwunsch 2026-11-30): HU, "
-            "Aufbereitung, selbst zur Auktion gefahren.", "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True,
+            "Aufbereitung, selbst zur Auktion gefahren.", "seed": seed, "konfig": S.SPIELMODUS_V2, "mit_geschichte": True,
             "markttage": s.markttag, "befehle": tu.befehle, "pruefwerte": pruefwerte(s)}
 
 
 def weitere_orte(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-weitere-orte"
-    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS_V2), quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
         tu(b)
@@ -267,13 +269,13 @@ def weitere_orte(modell, kanon, quests, drehbuch, vd) -> dict:
                 "kredit_abgeloest"):
         assert eid in ids, eid
     return {"name": "weitere_orte", "beschreibung": "Fremdwerkstaetten und Kredit der Regionalbank "
-            "(Inhaberwunsch 2026-11-30).", "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True,
+            "(Inhaberwunsch 2026-11-30).", "seed": seed, "konfig": S.SPIELMODUS_V2, "mit_geschichte": True,
             "markttage": s.markttag, "befehle": tu.befehle, "pruefwerte": pruefwerte(s)}
 
 
 def teilehof_spedition(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-teilehof"
-    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS_V2), quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
         tu(b)
@@ -302,13 +304,13 @@ def teilehof_spedition(modell, kanon, quests, drehbuch, vd) -> dict:
     for eid in ("teil_bestellt", "fahrzeug_an_grosshandel_abgegeben"):
         assert eid in ids, eid
     return {"name": "teilehof_spedition", "beschreibung": "Gebrauchtteile und Export (Inhaberwunsch 2026-11-30).",
-            "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag,
+            "seed": seed, "konfig": S.SPIELMODUS_V2, "mit_geschichte": True, "markttage": s.markttag,
             "befehle": tu.befehle, "pruefwerte": pruefwerte(s)}
 
 
 def marktbeobachtung(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-markt"
-    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS_V2), quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
         tu(b)
@@ -322,8 +324,36 @@ def marktbeobachtung(modell, kanon, quests, drehbuch, vd) -> dict:
         tu.bis((tag + 1) * s.faktor)
     # die Berichte selbst stehen nicht im Protokoll; ihre Zahlen werden mitgeprueft
     return {"name": "marktbeobachtung", "beschreibung": "Marktberichte bei Nordkranz und Lenkeit "
-            "(Inhaberwunsch 2026-11-30).", "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True,
+            "(Inhaberwunsch 2026-11-30).", "seed": seed, "konfig": S.SPIELMODUS_V2, "mit_geschichte": True,
             "markttage": s.markttag, "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), berichte=preise)}
+
+
+def tagesuhr(modell, kanon, quests, drehbuch, vd) -> dict:
+    seed = "replay-tagesuhr"
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    for tag in range(6):
+        for a in list(s.angebote):
+            for art in ("pruefen", "probefahrt"):
+                tu({"art": art, "angebot": a["id"]})
+            tu({"art": "pruefauftrag", "angebot": a["id"], "stufe": "technikpruefung"})
+        tu({"art": "markt_beobachten", "ort": "autohaus_lenkeit"})
+        tu({"art": "zeit_vergeht", "minuten": 95 if tag % 2 else 330})  # durch die Region gefahren
+        tu({"art": "hu_vorfuehren", "fahrzeug": s.bestand[0]["id"]})
+        tu({"art": "pruefen", "fahrzeug": s.bestand[-1]["id"]})
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        S.bot_gespraech(s, tu)
+        tu.bis((tag + 1) * s.faktor)
+    tu({"art": "zeit_vergeht", "minuten": 0})
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    assert "besichtigung_vereinbart" in ids
+    assert any(not e["ok"] and e["befehl"]["art"] == "hu_vorfuehren" for e in tu.befehle), "Feierabend vor der HU"
+    return {"name": "tagesuhr", "beschreibung": "Tagesuhr mit Wegzeit (Inhaberwunsch 2026-11-30).", "seed": seed,
+            "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag, "befehle": tu.befehle,
+            "pruefwerte": dict(pruefwerte(s), uhr_minuten=s.uhr_minuten)}
 
 
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
@@ -352,7 +382,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
