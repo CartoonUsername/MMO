@@ -20,6 +20,11 @@ var _warteschlange: Array = []
 var _offene_wahl: Array = []
 ## Werte fuer Platzhalter wie {kasse} oder {rohertrag_woche}; fehlende werden als "–" gezeigt.
 var werte: Dictionary = {}
+## Kurzfassung im Spiel (AP19, Vorschlag Claude nach Recherche zu Spieldialogen): Regieanweisungen zeigt die
+## Umgebung statt eines Textblocks, der Ort steht nur als Name in der Kopfzeile, und lange Reden kommen in
+## Haeppchen von hoechstens HAEPPCHEN Zeichen (rund zwei Zeilen). Die Langfassung bleibt nachlesbar.
+var kurz := false
+const HAEPPCHEN := 130
 
 
 func _init(p_drehbuch: Dictionary, p_sprache: String = "de", p_entscheidungen: Dictionary = {}) -> void:
@@ -64,6 +69,10 @@ func naechstes() -> Dictionary:
 		match e["art"]:
 			"notiz":
 				continue
+			"regie":
+				if kurz:
+					continue
+				return _anzeige(e)
 			"variante":
 				var faelle := _passender_fall(e["faelle"])
 				_warteschlange = faelle + _warteschlange
@@ -74,8 +83,45 @@ func naechstes() -> Dictionary:
 					_offene_wahl.append(_warteschlange.pop_front())
 				return _als_wahl(_offene_wahl)
 			_:
-				return _anzeige(e)
+				var a := _anzeige(e)
+				if kurz and a["art"] == "ort":
+					a["text"] = ""
+				if kurz and a["art"] == "rede":
+					var teile := haeppchen(str(a["text"]))
+					a["text"] = teile[0]
+					for i in range(teile.size() - 1, 0, -1):
+						var rest := e.duplicate()
+						rest["_text"] = teile[i]
+						rest["art"] = "_fortsetzung"
+						_warteschlange.push_front(rest)
+				return a
 	return {}
+
+
+## Teilt einen langen Text an Satzenden in Stuecke von hoechstens grenze Zeichen; ein einzelner
+## laengerer Satz bleibt ganz.
+static func haeppchen(text: String, grenze: int = HAEPPCHEN) -> Array:
+	if text.length() <= grenze:
+		return [text]
+	var saetze: Array = []
+	var start := 0
+	for i in text.length():
+		if text[i] in [".", "!", "?", "…"] and (i + 1 == text.length() or text[i + 1] == " "):
+			saetze.append(text.substr(start, i + 1 - start).strip_edges())
+			start = i + 1
+	if start < text.length() and text.substr(start).strip_edges() != "":
+		saetze.append(text.substr(start).strip_edges())
+	var aus: Array = []
+	var jetzt := ""
+	for s in saetze:
+		if jetzt != "" and jetzt.length() + 1 + s.length() > grenze:
+			aus.append(jetzt)
+			jetzt = s
+		else:
+			jetzt = s if jetzt == "" else jetzt + " " + s
+	if jetzt != "":
+		aus.append(jetzt)
+	return aus
 
 
 ## Die gewaehlte Antwort: ihr Zweig wird als Naechstes gelesen. Rueckgabe: ist die Antwort eine
@@ -102,6 +148,9 @@ func _als_wahl(gruppe: Array) -> Dictionary:
 
 
 func _anzeige(e: Dictionary) -> Dictionary:
+	if e["art"] == "_fortsetzung":
+		return {"art": "rede", "sprecher": _text(e, "sprecher"), "figur": e.get("figur", ""), "text": e["_text"],
+			"fortsetzung": true}
 	var aus := {"art": e["art"]}
 	match e["art"]:
 		"rede":

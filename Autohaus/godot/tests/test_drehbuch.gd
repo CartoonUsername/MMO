@@ -114,3 +114,32 @@ func test_entscheidungsantwort_meldet_ihre_option() -> void:
 			pruefe_gleich(e, {"auftrag": "akt_2", "entscheidung": "wagen_vier", "wahl": "offenlegen"})
 			return
 	pruefe_wahr(false, "keine Wahl in s2_wagen_vier gefunden")
+
+
+func test_kurzfassung_ohne_regie_und_in_haeppchen() -> void:
+	# AP19: im Spiel keine Regie, Ort nur als Name, Reden hoechstens rund zwei Zeilen; gleiche Schritte wie Python.
+	var lang := DrehbuchLeser.new(drehbuch)
+	var kurz := DrehbuchLeser.new(drehbuch)
+	kurz.kurz = true
+	var zeichen_lang := 0
+	var zeichen_kurz := 0
+	var reden_kurz := 0
+	for s in lang.szenen("hauptgeschichte"):
+		lang.starte(s)
+		kurz.starte(s)
+		for x in _lies_bis_ende(lang):
+			zeichen_lang += str(x.get("text", "")).length()
+		for x in _lies_bis_ende(kurz):
+			pruefe_wahr(x["art"] != "regie", "keine Regie in " + s)
+			if x["art"] == "ort":
+				pruefe_gleich(x["text"], "", "Ort nur als Name")
+			if x["art"] == "rede":
+				reden_kurz += 1
+				var t := str(x["text"])
+				pruefe_wahr(t.length() <= DrehbuchLeser.HAEPPCHEN or DrehbuchLeser.haeppchen(t).size() == 1,
+					"Rede in Haeppchen: " + t.left(40))
+			zeichen_kurz += str(x.get("text", "")).length()
+	pruefe_wahr(zeichen_kurz * 100 < zeichen_lang * 75, "mindestens ein Viertel weniger Text: %d von %d" % [zeichen_kurz, zeichen_lang])
+	var teile := DrehbuchLeser.haeppchen("Eins. Zwei ist länger als eins! Drei? " + "x".repeat(140) + ".", 40)
+	pruefe_gleich(teile[0], "Eins. Zwei ist länger als eins! Drei?")
+	pruefe_gleich(teile.size(), 2)

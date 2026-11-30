@@ -40,6 +40,11 @@ func zeichne() -> void:
 	z4.add_child(label(T.t("einstellung.einstieg.beschriftung"), 15, TEXT, false))
 	knopf(z4, T.t("einstellung.einstieg_zeigen.knopf"), func(): _setze("einstieg_uebersprungen", false),
 		w["einstieg_uebersprungen"])
+	var z5 := zeile()
+	z5.add_child(label(T.t("einstellung.dialoge.beschriftung"), 15, TEXT, false))
+	var kurz := str(w["dialoge"]) != "ausfuehrlich"
+	knopf(z5, T.t("einstellung.dialoge_ausfuehrlich.option") if kurz else T.t("einstellung.dialoge_kurz.option"),
+		func(): _setze("dialoge", "ausfuehrlich" if kurz else "kurz"))
 	knopf(zeile(), T.t("allgemein.schliessen.knopf"), schliesse)
 
 

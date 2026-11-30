@@ -3,7 +3,10 @@ extends CanvasLayer
 ## Zeigt Szenen aus dem Drehbuch (K4a/K4b) als Textfenster ueber dem Hof.
 ## Die Logik steckt in DrehbuchLeser; hier nur Darstellung und Tasten:
 ##   Leertaste/Enter/Klick: weiter · 1-4: Antwort waehlen · N: naechste Szene
-##   L: Sprache wechseln · Esc: schliessen
+##   S: vorspulen bis zur naechsten Antwort · L: Sprache wechseln · Esc: schliessen
+## Im Spiel (AP19, Vorschlag Claude nach Recherche): Kurzfassung des Lesers, immer nur eine Zeile im Kasten
+## (hoechstens rund zwei Zeilen Text), die Zeile laeuft schnell ein (Klick zeigt sie sofort ganz), der Hof
+## bleibt sichtbar. "Geschichte nachlesen" zeigt die Langfassung mit Verlauf wie bisher.
 
 signal geschlossen
 signal entschieden(auftrag: String, entscheidung: String, wahl: String)
@@ -24,6 +27,9 @@ var wahl_offen := false
 ## ist dann aus, und Esc schliesst nur - die Szene kommt nach der naechsten Handlung wieder.
 var spielmodus := false
 var sprache_wunsch := "de"
+var kurz := true               ## Kurzfassung (Einstellung "dialoge"); aus beim Nachlesen
+const ZEICHEN_JE_SEKUNDE := 90.0
+var _einlauf := 1.0            ## Anteil der aktuellen Zeile, der schon zu sehen ist
 
 var rahmen: PanelContainer
 var titel: Label
@@ -85,6 +91,8 @@ func oeffne(drehbuch: Dictionary, szenen_ids: Array, sprache: String = "de", ent
 		werte: Dictionary = {}) -> void:
 	leser = DrehbuchLeser.new(drehbuch, sprache, entscheidungen)
 	leser.werte = werte
+	leser.kurz = kurz
+	_layout()
 	folge = szenen_ids
 	folge_index = 0
 	visible = true
@@ -102,8 +110,51 @@ func _starte_szene() -> void:
 		return
 	leser.starte(folge[folge_index])
 	verlauf = []
-	titel.text = "%s   (%d/%d)" % [leser.titel(), folge_index + 1, folge.size()]
+	_kopf()
 	weiter()
+
+
+func _kopf(ort: String = "") -> void:
+	titel.text = "%s   (%d/%d)" % [leser.titel(), folge_index + 1, folge.size()]
+	if ort != "":
+		titel.text += "   ·   " + ort
+
+
+## Kurzfassung: kleiner Kasten unten, eine Zeile; Langfassung: grosser Kasten mit Verlauf.
+func _layout() -> void:
+	var hoehe := 190.0 if kurz else 380.0
+	rahmen.custom_minimum_size = Vector2(980, hoehe)
+	rahmen.offset_left = -490
+	rahmen.offset_right = 490
+	rahmen.offset_top = -hoehe - (40.0 if kurz else 70.0)
+	rahmen.offset_bottom = -(40.0 if kurz else 70.0)
+	rahmen.grow_vertical = Control.GROW_DIRECTION_BEGIN  # mit Antworten waechst der Kasten nach oben
+	if kurz:
+		text.custom_minimum_size = Vector2(940, 84)
+		text.add_theme_font_size_override("normal_font_size", 19)
+		text.add_theme_font_size_override("bold_font_size", 19)
+		text.add_theme_font_size_override("italics_font_size", 19)
+	else:
+		text.custom_minimum_size = Vector2(940, 250)
+		text.add_theme_font_size_override("normal_font_size", 17)
+		text.add_theme_font_size_override("bold_font_size", 17)
+		text.add_theme_font_size_override("italics_font_size", 17)
+
+
+func _process(dt: float) -> void:
+	if not visible or _einlauf >= 1.0 or text.get_total_character_count() == 0:
+		return
+	_einlauf = minf(1.0, _einlauf + dt * ZEICHEN_JE_SEKUNDE / float(text.get_total_character_count()))
+	text.visible_ratio = _einlauf
+
+
+## Spult bis zur naechsten Antwort oder zum Ende der Szene vor (der Text bleibt im Verlauf nachlesbar).
+func vorspulen() -> void:
+	var szene := folge_index
+	var sicherung := 0
+	while visible and not wahl_offen and folge_index == szene and sicherung < 500:
+		weiter()
+		sicherung += 1
 
 
 ## Ein Schritt vorwaerts. Am Szenenende geht es zur naechsten Szene der Folge.
@@ -119,7 +170,12 @@ func weiter() -> void:
 	if s["art"] == "wahl":
 		_zeige_wahl(s["optionen"])
 		return
+	if kurz and s["art"] == "ort":
+		_kopf(str(s["ort"]))  # der Ort steht in der Kopfzeile, nicht als eigener Schritt
+		weiter()
+		return
 	verlauf.append(_zeile(s))
+	_einlauf = 0.0 if kurz else 1.0
 	_zeichne()
 
 
@@ -175,7 +231,8 @@ func _zeile(s: Dictionary) -> String:
 
 
 func _zeichne() -> void:
-	text.text = "\n".join(verlauf.slice(maxi(0, verlauf.size() - 6)))
+	text.text = "\n".join(verlauf.slice(maxi(0, verlauf.size() - (1 if kurz else 6))))
+	text.visible_ratio = _einlauf if kurz else 1.0
 	var andere := T.t("einstellung.andere_sprache.option")
 	if wahl_offen:
 		fuss.text = T.t("steuerung.dialog_wahl.zeile", {"anzahl": antworten.get_child_count(), "andere": andere})
@@ -192,7 +249,9 @@ func _input(ereignis: InputEvent) -> void:
 			KEY_ESCAPE:
 				schliesse()
 			KEY_SPACE, KEY_ENTER, KEY_KP_ENTER:
-				weiter()
+				_weiter_oder_ganz()
+			KEY_S:
+				vorspulen()
 			KEY_N:
 				if spielmodus:
 					return
@@ -211,5 +270,14 @@ func _input(ereignis: InputEvent) -> void:
 				waehle(ereignis.keycode - KEY_1)
 		get_viewport().set_input_as_handled()
 	elif ereignis is InputEventMouseButton and ereignis.pressed and ereignis.button_index == MOUSE_BUTTON_LEFT and not wahl_offen:
-		weiter()
+		_weiter_oder_ganz()
 		get_viewport().set_input_as_handled()
+
+
+## Erster Druck zeigt eine einlaufende Zeile sofort ganz, der zweite geht weiter.
+func _weiter_oder_ganz() -> void:
+	if kurz and _einlauf < 1.0:
+		_einlauf = 1.0
+		text.visible_ratio = 1.0
+		return
+	weiter()

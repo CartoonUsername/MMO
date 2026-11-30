@@ -1499,6 +1499,21 @@
       "en": "No time pressure",
       "bildschirm": "einstellung"
     },
+    "einstellung.dialoge.beschriftung": {
+      "de": "Szenen im Spiel",
+      "en": "Scenes in play",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.dialoge_ausfuehrlich.option": {
+      "de": "Kurz (umschalten auf ausführlich)",
+      "en": "Short (switch to detailed)",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.dialoge_kurz.option": {
+      "de": "Ausführlich (umschalten auf kurz)",
+      "en": "Detailed (switch to short)",
+      "bildschirm": "einstellung"
+    },
     "einstieg.befund.hinweis": {
       "de": "Die Sichtprüfung zeigt Lack, Karosserie, Reifen, Bremsen und Innenraum. Motor, Getriebe und Fahrwerk verrät erst die Probefahrt. Dann kaufen oder gehen.",
       "en": "The visual check shows paint, body, tyres, brakes and interior. Engine, gearbox and suspension only show on a test drive. Then buy or walk away.",
@@ -2827,8 +2842,8 @@
       "bildschirm": "alle"
     },
     "steuerung.dialog_weiter.zeile": {
-      "de": "Leertaste: weiter  ·  L: {andere}  ·  Esc: schließen",
-      "en": "Space: next  ·  L: {andere}  ·  Esc: close",
+      "de": "Leertaste: weiter  ·  S: vorspulen  ·  L: {andere}  ·  Esc: schließen",
+      "en": "Space: next  ·  S: skip ahead  ·  L: {andere}  ·  Esc: close",
       "bildschirm": "alle"
     },
     "steuerung.dialog_weiter_szene.zeile": {

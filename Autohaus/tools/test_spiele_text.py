@@ -123,3 +123,34 @@ class Leser(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Kurzfassung(unittest.TestCase):
+    """AP19: im Spiel Szenen ohne Regie, Ort nur als Name, Reden in Haeppchen (wie drehbuch_leser.gd)."""
+
+    def test_wie_godot(self):
+        import drehbuch_leser as L
+        d = json.load(open(os.path.join(os.path.dirname(HIER), "daten", "drehbuch.json"), encoding="utf-8"))
+        self.assertEqual(L.haeppchen("Eins. Zwei ist länger als eins! Drei? " + "x" * 140 + ".", 40),
+                         ["Eins. Zwei ist länger als eins! Drei?", "x" * 140 + "."])
+        lang, kurz = DrehbuchLeser(d), DrehbuchLeser(d)
+        kurz.kurz = True
+        n_lang = n_kurz = 0
+        for s in d["hauptgeschichte"]:
+            for leser, kurzfassung in ((lang, False), (kurz, True)):
+                leser.starte(s["id"])
+                for _ in range(500):
+                    x = leser.naechstes()
+                    if not x:
+                        break
+                    if x["art"] == "wahl":
+                        leser.waehle(0)
+                        continue
+                    if kurzfassung:
+                        self.assertNotEqual(x["art"], "regie")
+                        if x["art"] == "rede":
+                            self.assertTrue(len(x["text"]) <= L.HAEPPCHEN or len(L.haeppchen(x["text"])) == 1)
+                        n_kurz += len(x.get("text", ""))
+                    else:
+                        n_lang += len(x.get("text", ""))
+        self.assertLess(n_kurz * 100, n_lang * 75)

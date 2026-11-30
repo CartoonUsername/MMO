@@ -69,7 +69,8 @@ def eur(cent: int) -> str:
 
 class Textspiel:
 
-    def __init__(self, seed: str, sprache: str = "de", aus=None, aufzeichnung=None):
+    def __init__(self, seed: str, sprache: str = "de", aus=None, aufzeichnung=None, ausfuehrlich: bool = False):
+        self.ausfuehrlich = ausfuehrlich  # Szenen mit Regie und Ortsbeschreibung (sonst Kurzfassung, AP19)
         lade = lambda n: json.load(open(os.path.join(KERN, n + ".json"), encoding="utf-8"))  # noqa: E731
         self.quests, self.drehbuch, self.kanon_roh = lade("quests"), lade("drehbuch"), lade("kanon")
         self.spiel = S.Spiel(seed, P.lade_modell(), self.kanon_roh, dict(SPIELMODUS), self.quests, lade("verhandlung"))
@@ -210,6 +211,7 @@ class Textspiel:
     def szenen(self) -> None:
         for sid in self.spiel.faellige_szenen():
             leser = DrehbuchLeser(self.drehbuch, self.sprache, self.spiel.entscheidungen)
+            leser.kurz = not self.ausfuehrlich
             leser.starte(sid)
             self.sag(f"\n--- {leser.titel()} ---")
             sprecher = ""
@@ -233,7 +235,7 @@ class Textspiel:
                     sprecher = sprecher or schritt.get("figur", "")
                     self.sag(f"{schritt['sprecher']}: {schritt['text']}")
                 elif schritt["art"] == "ort":
-                    self.sag(f"[{schritt['ort']}] {schritt['text']}")
+                    self.sag(f"[{schritt['ort']}] {schritt['text']}".rstrip())
                 elif schritt["art"] == "tabelle":
                     for z in schritt["zeilen"]:
                         self.sag("   | " + " | ".join(map(str, z)))
@@ -504,10 +506,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", default=f"text-{int(time.time())}")
     ap.add_argument("--sprache", default="de", choices=["de", "en"])
     ap.add_argument("--aufzeichnung", help="Befehle als JSON-Zeilen mitschreiben")
+    ap.add_argument("--ausfuehrlich", action="store_true", help="Szenen mit Regie und Ortsbeschreibung")
     a = ap.parse_args(argv)
     datei = open(a.aufzeichnung, "w", encoding="utf-8") if a.aufzeichnung else None
     try:
-        Textspiel(a.seed, a.sprache, aufzeichnung=datei).spiele()
+        Textspiel(a.seed, a.sprache, aufzeichnung=datei, ausfuehrlich=a.ausfuehrlich).spiele()
     finally:
         if datei:
             datei.close()

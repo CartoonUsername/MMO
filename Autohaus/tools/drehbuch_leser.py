@@ -10,6 +10,32 @@ from __future__ import annotations
 import re
 
 
+HAEPPCHEN = 130
+
+
+def haeppchen(text: str, grenze: int = HAEPPCHEN) -> list[str]:
+    """Teilt einen langen Text an Satzenden in Stuecke von hoechstens grenze Zeichen (wie drehbuch_leser.gd)."""
+    if len(text) <= grenze:
+        return [text]
+    saetze, start = [], 0
+    for i, z in enumerate(text):
+        if z in ".!?…" and (i + 1 == len(text) or text[i + 1] == " "):
+            saetze.append(text[start:i + 1].strip())
+            start = i + 1
+    if text[start:].strip():
+        saetze.append(text[start:].strip())
+    aus, jetzt = [], ""
+    for s in saetze:
+        if jetzt and len(jetzt) + 1 + len(s) > grenze:
+            aus.append(jetzt)
+            jetzt = s
+        else:
+            jetzt = s if not jetzt else jetzt + " " + s
+    if jetzt:
+        aus.append(jetzt)
+    return aus
+
+
 class DrehbuchLeser:
 
     def __init__(self, drehbuch: dict, sprache: str = "de", entscheidungen: dict | None = None):
@@ -20,6 +46,9 @@ class DrehbuchLeser:
         self.werte: dict = {}
         self._warteschlange: list[dict] = []
         self._offene_wahl: list[dict] = []
+        # Kurzfassung im Spiel (AP19, wie drehbuch_leser.gd): ohne Regie, Ort nur als Name, lange Reden in
+        # Haeppchen von hoechstens HAEPPCHEN Zeichen.
+        self.kurz = False
 
     def finde(self, szenen_id: str) -> dict:
         for teil in ("hauptgeschichte", "nebenquests"):
@@ -42,7 +71,7 @@ class DrehbuchLeser:
             return self._als_wahl(self._offene_wahl)
         while self._warteschlange:
             e = self._warteschlange.pop(0)
-            if e["art"] == "notiz":
+            if e["art"] == "notiz" or (self.kurz and e["art"] == "regie"):
                 continue
             if e["art"] == "variante":
                 self._warteschlange = self._passender_fall(e["faelle"]) + self._warteschlange
@@ -52,7 +81,14 @@ class DrehbuchLeser:
                 while self._warteschlange and self._warteschlange[0]["art"] == "antwort":
                     self._offene_wahl.append(self._warteschlange.pop(0))
                 return self._als_wahl(self._offene_wahl)
-            return self._anzeige(e)
+            a = self._anzeige(e)
+            if self.kurz and a["art"] == "ort":
+                a["text"] = ""
+            if self.kurz and a["art"] == "rede":
+                teile = haeppchen(a["text"])
+                a["text"] = teile[0]
+                self._warteschlange = [dict(e, art="_fortsetzung", _text=x) for x in teile[1:]] + self._warteschlange
+            return a
         return {}
 
     def waehle(self, index: int) -> dict:
@@ -71,6 +107,9 @@ class DrehbuchLeser:
         return {"art": "wahl", "optionen": [self._text(a, "text") for a in gruppe]}
 
     def _anzeige(self, e: dict) -> dict:
+        if e["art"] == "_fortsetzung":
+            return {"art": "rede", "sprecher": self._text(e, "sprecher"), "figur": e.get("figur", ""),
+                    "text": e["_text"], "fortsetzung": True}
         aus = {"art": e["art"]}
         if e["art"] == "rede":
             aus.update(sprecher=self._text(e, "sprecher"), figur=e.get("figur", ""), text=self._text(e, "text"))

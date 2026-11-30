@@ -60,6 +60,7 @@ func _ready() -> void:
 	_baue_oberflaeche()
 	fenster = DrehbuchFenster.new()
 	fenster.spielmodus = true
+	fenster.kurz = str(Einstellungen.lade()["dialoge"]) != "ausfuehrlich"
 	add_child(fenster)
 	fenster.entschieden.connect(_auf_entscheidung)
 	fenster.szene_beendet.connect(_auf_szene_beendet)
@@ -572,8 +573,10 @@ func _nachlesen() -> void:
 	if gesehen.is_empty():
 		gesehen = leser.szenen("hauptgeschichte", "prolog")
 	fenster.spielmodus = false
+	var kurz_vorher := fenster.kurz
+	fenster.kurz = false  # Nachlesen zeigt die Langfassung mit Regie und Ort
 	fenster.oeffne(drehbuch, gesehen, fenster.sprache_wunsch, spiel.entscheidungen, _platzhalter())
-	fenster.geschlossen.connect(func(): fenster.spielmodus = true, CONNECT_ONE_SHOT)
+	fenster.geschlossen.connect(func(): fenster.spielmodus = true; fenster.kurz = kurz_vorher, CONNECT_ONE_SHOT)
 
 
 func _unhandled_input(ereignis: InputEvent) -> void:
@@ -907,6 +910,10 @@ static func _tausender(zahl: int) -> String:
 ## Spielt die ersten Schritte selbst und speichert Bilder: --spiel-bilder <ordner> (zur Pruefung).
 func _mache_bilder(ordner: String) -> void:
 	DirAccess.make_dir_recursive_absolute(ordner)
+	if fenster.visible:
+		for i in 3:  # ein paar Zeilen weiter, die letzte ganz eingelaufen (AP19)
+			fenster._weiter_oder_ganz()
+		fenster._weiter_oder_ganz()
 	await _bild(ordner, "spiel-1-prolog")
 	_lies_alles()
 	await _bild(ordner, "spiel-2-hof")
