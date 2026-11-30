@@ -739,8 +739,8 @@
       "bildschirm": "auktion"
     },
     "ausbau.bauen.knopf": {
-      "de": "Bauen lassen",
-      "en": "Have it built",
+      "de": "Bauen",
+      "en": "Build",
       "bildschirm": "ausbau"
     },
     "ausbau.flaeche.zeile": {
@@ -783,8 +783,8 @@
       "kommentar": "Deckungsrechnung K10 §9."
     },
     "ausbau.uebersicht.titel": {
-      "de": "Autohaus ausbauen",
-      "en": "Expand the dealership",
+      "de": "Hof ausbauen",
+      "en": "Expand the yard",
       "bildschirm": "ausbau"
     },
     "ausbau.vorher_nachher.knopf": {
@@ -2413,6 +2413,18 @@
     "hof.zustandsfarben_aus.meldung": {
       "de": "Zustandsfarben aus",
       "en": "Condition colours off",
+      "bildschirm": "hof"
+    },
+    "hof.baustelle.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "Baustelle: {stufe}, noch {anzahl} Tag",
+        "other": "Baustelle: {stufe}, noch {anzahl} Tage"
+      },
+      "en": {
+        "one": "Building site: {stufe}, {anzahl} day to go",
+        "other": "Building site: {stufe}, {anzahl} days to go"
+      },
       "bildschirm": "hof"
     },
     "kopf.feierabend.zeile": {
@@ -4802,6 +4814,128 @@
       "de": "Bitte Vor- und Nachnamen eingeben.",
       "en": "Please enter a first and last name.",
       "bildschirm": "charakter"
+    },
+    "ausbau.lage.zeile": {
+      "de": "Grundstück {grundstueck} m², davon frei {frei} m²  ·  {stellplaetze} Stellplätze  ·  {hebebuehnen} Hebebühnen  ·  Kundenstrom plus {kundenstrom}",
+      "en": "Plot {grundstueck} m², {frei} m² free  ·  {stellplaetze} parking bays  ·  {hebebuehnen} lifts  ·  footfall plus {kundenstrom}",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.kosten_dauer.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{kosten}, {anzahl} Tag Bauzeit",
+        "other": "{kosten}, {anzahl} Tage Bauzeit"
+      },
+      "en": {
+        "one": "{kosten}, {anzahl} day to build",
+        "other": "{kosten}, {anzahl} days to build"
+      },
+      "bildschirm": "ausbau"
+    },
+    "ausbau.gruppe_flaeche.option": {
+      "de": "Fläche",
+      "en": "Space",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.gruppe_schild.option": {
+      "de": "Schild und Licht",
+      "en": "Signs and lights",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.gruppe_werkstatt.option": {
+      "de": "Werkstatt",
+      "en": "Workshop",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.gruppe_aufbereitung.option": {
+      "de": "Aufbereitung",
+      "en": "Valeting",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.gruppe_lager.option": {
+      "de": "Lager",
+      "en": "Storage",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.gruppe_buero.option": {
+      "de": "Büro",
+      "en": "Office",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.gruppe_schauraum.option": {
+      "de": "Schauraum",
+      "en": "Showroom",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.gruppe_sozial.option": {
+      "de": "Personal",
+      "en": "Staff",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.gruppe_standort.option": {
+      "de": "Grundstück",
+      "en": "Land",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.status_fertig.zeile": {
+      "de": "Steht.",
+      "en": "Built.",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.status_im_bau.zeile": {
+      "de": "Wird gebaut.",
+      "en": "Under construction.",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.status_voraussetzung.zeile": {
+      "de": "Erst etwas anderes bauen.",
+      "en": "Build something else first.",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.status_baustellen_voll.zeile": {
+      "de": "Schon zwei Baustellen offen.",
+      "en": "Two sites already open.",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.status_kein_platz.zeile": {
+      "de": "Kein Platz mehr auf dem Grundstück.",
+      "en": "No room left on the plot.",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.status_liquiditaet.zeile": {
+      "de": "Nicht genug Geld in der Kasse.",
+      "en": "Not enough cash.",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.wirkung_stellplaetze.zeile": {
+      "de": "Stellplätze plus {anzahl}",
+      "en": "Parking bays plus {anzahl}",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.wirkung_hebebuehnen.zeile": {
+      "de": "Hebebühnen plus {anzahl}",
+      "en": "Lifts plus {anzahl}",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.wirkung_kundenstrom.zeile": {
+      "de": "Kundenstrom plus {wert}",
+      "en": "Footfall plus {wert}",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.wirkung_grundstueck.zeile": {
+      "de": "Grundstück plus {wert} m²",
+      "en": "Plot plus {wert} m²",
+      "bildschirm": "ausbau"
+    },
+    "ausbau.gebaut.meldung": {
+      "de": "Auftrag vergeben. Die Baustelle beginnt morgen.",
+      "en": "Contract awarded. Work starts tomorrow.",
+      "bildschirm": "ausbau"
+    },
+    "hof.ausbau.knopf": {
+      "de": "Ausbauen",
+      "en": "Expand",
+      "bildschirm": "hof"
     }
   }
 }

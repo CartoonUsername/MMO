@@ -34,6 +34,7 @@ var einstieg_leiste: PanelContainer   ## gefuehrter Einstieg (ap_onboarding)
 var einstieg_text: Label
 var einstieg_war_aktiv := false
 var werkstatt_fenster: WerkstattFenster
+var ausbau_fenster: AusbauFenster       ## AP27: Hof ausbauen
 var auszeichnen_fenster: AuszeichnenFenster
 
 var kopf: Label
@@ -77,7 +78,8 @@ func _ready() -> void:
 	boerse_fenster = BoerseFenster.new()
 	werkstatt_fenster = WerkstattFenster.new()
 	auszeichnen_fenster = AuszeichnenFenster.new()
-	for f in [boerse_fenster, werkstatt_fenster, auszeichnen_fenster]:
+	ausbau_fenster = AusbauFenster.new()
+	for f in [boerse_fenster, werkstatt_fenster, auszeichnen_fenster, ausbau_fenster]:
 		add_child(f)
 		f.befehl.connect(_auf_fenster_befehl.bind(f))
 		f.geschlossen.connect(_nach_fenster)
@@ -187,7 +189,7 @@ func _neues_spiel(seed: String) -> void:
 
 
 func _fenster_offen() -> bool:
-	for f in [fenster, gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster, abend_fenster]:
+	for f in [fenster, gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster, abend_fenster, ausbau_fenster]:
 		if f != null and f.visible:
 			return true
 	return false
@@ -225,6 +227,7 @@ func _auf_fenster_befehl(b: Dictionary, f: FensterBasis) -> void:
 		"pruefen": T.t("besichtigung.geprueft.meldung"),
 		"schaetzen": T.t("besichtigung.schaetzung_gemerkt.meldung", {"betrag": _eur(int(b.get("wert_cent", 0)))}),
 		"reparieren": T.t("werkstatt.auftrag_erstellt.meldung"),
+		"ausbauen": T.t("ausbau.gebaut.meldung"),
 		"inserieren": T.t("fahrzeug.ausgezeichnet.meldung", {"betrag": _eur(int(b.get("preis_cent", 0)))})}
 	_melde(r, texte.get(b["art"], ""))
 	if r.get("grund", "") == "schon_verkauft":
@@ -598,6 +601,11 @@ func _baue_oberflaeche() -> void:
 	neu.text = _knopftext("hauptmenue.neues_spiel.knopf")
 	neu.pressed.connect(_neu_beginnen)
 	fuss.add_child(neu)
+	if spiel.konfig.get("ausbau", false):
+		var bauen := Button.new()
+		bauen.text = _knopftext("hof.ausbau.knopf")
+		bauen.pressed.connect(func(): ausbau_fenster.oeffne(spiel, kanon))
+		fuss.add_child(bauen)
 	var hof := Button.new()
 	hof.text = _knopftext("hof.graubox.knopf")
 	hof.pressed.connect(func(): get_tree().change_scene_to_file("res://szenen/hof.tscn"))
@@ -1045,6 +1053,13 @@ func _mache_bilder(ordner: String) -> void:
 	abend_fenster.oeffne(spiel, kanon, spiel.abendbericht(spiel.spieltag() - 1))
 	await _bild(ordner, "spiel-11-abend")
 	abend_fenster.schliesse()
+	# Ausbau (AP27): zwei Auftraege vergeben, Fenster mit Grundriss
+	spiel.kasse_cent = maxi(spiel.kasse_cent, 5000000)
+	ausbau_fenster.oeffne(spiel, kanon)
+	for st in ["achter_ausstellungsplatz", "hofschild_strasse"]:
+		_auf_fenster_befehl({"art": "ausbauen", "stufe": st}, ausbau_fenster)
+	await _bild(ordner, "spiel-12-ausbau")
+	ausbau_fenster.schliesse()
 	print("SPIEL-FERTIG Tag=%d Kasse=%d Kapitel=%d Gesehen=%d Ereignisse=%d" % [spiel.spieltag(), spiel.kasse_cent,
 		_laufendes_kapitel(), spiel.gesehen.size(), spiel.protokoll.ereignisse.size()])
 	get_tree().quit()

@@ -174,6 +174,9 @@ func _autos() -> void:
 	var typen: Dictionary = Daten.fahrzeuge.get("typen", {})
 	var farben: Array = Daten.fahrzeuge.get("lackfarben", {}).keys()
 	var hof: HofBauer = bauer.get_node("HofDornegg")
+	# Der Hof zeigt den Ausbaustand des Spiels (AP27): nur Gebautes, Baustellen mit Bauzaun und Kran
+	if spiel.konfig.get("ausbau", false):
+		hof.neu_bauen(spiel.ausbau.duplicate(true))
 	var plaetze: Array = hof.platz_positionen.keys()
 	plaetze.sort()
 	var i := 0

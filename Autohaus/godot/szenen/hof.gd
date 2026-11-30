@@ -36,6 +36,11 @@ func _ready() -> void:
 	hof = HofBauer.new()
 	hof.name = "Hof"
 	add_child(hof)
+	# mit Spielstand zeigt der Hof den Ausbaustand (AP27), ohne den Endzustand aus hof.json
+	if Spielstand.aktuell("platz_1") != "":
+		var r := Spielstand.laden("platz_1", Daten.k("preismodell"), Daten.k("kanon"), Daten.k("quests"), Daten.k("verhandlung"))
+		if r["ok"] and (r["spiel"] as KernSpiel).konfig.get("ausbau", false):
+			hof.ausbau = (r["spiel"] as KernSpiel).ausbau.duplicate(true)
 	hof.baue()
 	_messleiste()
 	_raster()
@@ -352,10 +357,50 @@ func _verarbeite_kommandozeile() -> void:
 	for i in argumente.size():
 		if argumente[i] == "--screenshots" and i + 1 < argumente.size():
 			verzeichnis = argumente[i + 1]
+	var ausbau_ordner := ""
+	for i in argumente.size():
+		if argumente[i] == "--ausbau-bilder" and i + 1 < argumente.size():
+			ausbau_ordner = argumente[i + 1]
+	if ausbau_ordner != "":
+		await get_tree().process_frame
+		_mache_ausbau_bilder(ausbau_ordner)
+		return
 	if verzeichnis == "":
 		return
 	await get_tree().process_frame
 	_mache_bilder(verzeichnis)
+
+
+## Bildlauf Bau-Engine (AP27): der Hof in vier Ausbaustaenden aus K10, zwei davon mit Baustellen.
+func _mache_ausbau_bilder(ordner: String) -> void:
+	DirAccess.make_dir_recursive_absolute(ordner)
+	var staende: Array = Daten.k("betrieb")["ausbaustaende"]
+	var bilder := [
+		["ausbau-1-geerbt", staende[0]["alle_stufen"], [], 15640],
+		["ausbau-2-kleinhaendler-baustellen", staende[1]["alle_stufen"],
+			[{"stufe": "werkstatt_halle", "rest_tage": 30}, {"stufe": "reihe_bestand_mitte_ost", "rest_tage": 2}], 15640],
+		["ausbau-3-fachhaendler-nachbar", staende[2]["alle_stufen"] + ["reihe_bestand_hinten_ost", "transporterreihe"],
+			[{"stufe": "nachbargrundstueck_gekauft", "rest_tage": 20}, {"stufe": "schauraum_rohbau", "rest_tage": 70}], 15640],
+		["ausbau-4-institution", staende[6]["alle_stufen"], [], 21840],
+	]
+	ui.visible = false
+	hof.mit_fahrzeugen = false
+	for b in bilder:
+		hof.neu_bauen({"fertig": b[1], "baustellen": b[2], "grundstueck_qm10": b[3]})
+		_setze_blick({"name": "", "ziel": Vector3(23, 0, 22), "abstand": 62.0, "hoehe": 58.0, "drehung": 200.0})
+		for i in 8:
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(ordner.path_join(b[0] + ".png"))
+		var soll := 0
+		for st in b[1]:
+			soll += int(KernAusbauDaten.STUFEN[st]["wirkung"]["stellplaetze"])
+		var ist := 0
+		for k in hof.platz_positionen:
+			if not str(k).begins_with("werkstatt") and not str(k).begins_with("kundenparkplatz"):
+				ist += 1
+		print("AUSBAU-BILD %s stellplaetze 3D=%d Kern=%d %s" % [b[0], ist, soll, "GLEICH" if ist == soll else "ABWEICHUNG"])
+	get_tree().quit()
 
 
 func _mache_bilder(verzeichnis: String) -> void:

@@ -332,17 +332,13 @@ func _hof(mitte: Vector2, winkel: float) -> void:
 	hof.name = "HofDornegg"
 	hof.mit_fahrzeugen = false
 	hof.ohne_umland = true
+	hof.mit_kollision = true  # Gebaeude bekommen ihre Kollision vom HofBauer, nur wenn sie stehen (AP27)
 	add_child(hof)
 	hof.baue()
 	var g: Dictionary = Daten.hof["grundstueck"]
 	var lokal_mitte := Vector3(float(g["breite"]) * 0.5, 0, float(g["tiefe"]) * 0.5)
 	var basis := Basis(Vector3.UP, winkel)
 	hof.transform = Transform3D(basis, Vector3(mitte.x, 0.02, mitte.y) - basis * lokal_mitte)
-	# Kollision fuer die Hofgebaeude (hinten, lokal z = 22 bis 31)
-	for geb in Daten.hof.get("gebaeude", []):
-		var pos: Array = geb["position"]
-		var lok := Vector3(float(pos[0]) + float(geb["breite"]) * 0.5, float(geb["hoehe"]) * 0.5, float(pos[2]) + float(geb["tiefe"]) * 0.5)
-		_box_kollision(hof.transform * lok, Vector3(float(geb["breite"]), float(geb["hoehe"]), float(geb["tiefe"])), winkel)
 
 
 func _gebaeude(mitte: Vector2, groesse: Vector3, winkel: float, farbe: Color) -> void:
