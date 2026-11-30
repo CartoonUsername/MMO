@@ -35,6 +35,8 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   pruefen a3|f2            Sichtpruefung          kaufen a3 [euro]       Kaufen (Forderung, wenn ohne Betrag)
   probefahrt a3            Probefahrt mit dem Verkaeufer (Motor, Getriebe, Fahrwerk, Bremsen, Elektrik)
   auftrag a3 technik|vollcheck|gutachten   Pruefauftrag (49/89/299 EUR), Ergebnis mit dem naechsten Tag
+  hu f2                    zur Pruefstelle fahren (HU 163 EUR, Nachpruefung 20 EUR)
+  aufbereiten f2 basis|standard|premium     zur Aufbereitung Walbek fahren
   reparieren f2 motor      Werkstattauftrag       inserieren f2 [euro]   Inserat (Inseratsniveau, wenn ohne Betrag)
   papiere f2 | gutachten f2                       reklamation r1 nachbessern|ablehnen
   szene                    faellige Szenen lesen und entscheiden
@@ -147,6 +149,10 @@ class Textspiel:
                 teile.append("Befunde: " + (", ".join(befunde) or "keine"))
             if p["id"] in werkstatt:
                 teile.append("in der Werkstatt")
+            if p.get("aufbereitung_auftrag"):
+                teile.append("in der Aufbereitung")
+            if s.hu_faellig(p["fahrzeug"]):
+                teile.append("HU faellig")
             if p["inserat_cent"] is not None:
                 teile.append("inseriert " + eur(p["inserat_cent"]))
             teile.append(f"{s.markttag - p['eingang_markttag']} Markttage")
@@ -321,6 +327,15 @@ class Textspiel:
             r = self.befehl({"art": "pruefauftrag", "angebot": args[0], "stufe": stufe})
             if r["ok"]:
                 self.sag(f"  Auftrag erteilt fuer {eur(r['kosten_cent'])}; der Verkaeufer haelt das Auto bis zum Ergebnis.")
+        elif c == "hu" and args:
+            r = self.befehl({"art": "hu_vorfuehren", "fahrzeug": args[0]})
+            if r["ok"]:
+                self.sag("  HU bestanden." if r["bestanden"] else "  Durchgefallen: " + ", ".join(r["maengel"])
+                         + ". Nachpruefung innerhalb eines Monats fuer 20 EUR.")
+        elif c == "aufbereiten" and len(args) > 1:
+            r = self.befehl({"art": "aufbereiten", "fahrzeug": args[0], "umfang": args[1]})
+            if r["ok"]:
+                self.sag(f"  Aufbereitung fuer {eur(r['kosten_cent'])}, {r['markttage']} Markttage.")
         elif c == "kaufen" and args:
             a = s._suche(s.angebote, args[0])
             preis = int(float(args[1]) * 100) if len(args) > 1 else (a["forderung_cent"] if a else 0)

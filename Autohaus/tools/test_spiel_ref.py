@@ -314,6 +314,76 @@ class Pruefauftraege(unittest.TestCase):
         self.assertGreater(weg, 0, "mindestens ein Fall, in dem ein anderer schneller gewesen waere")
 
 
+class Ortsbesuche(unittest.TestCase):
+    """Orte mit Spielwirkung (2026-11-30, Vorschlag Claude): HU, Aufbereitung, selbst zur Auktion."""
+
+    def spiel(self):
+        return S.Spiel("orte", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+
+    def test_hu_hebt_den_marktwert_und_kostet_163(self):
+        s = self.spiel()
+        p = s.bestand[0]
+        f = p["fahrzeug"]
+        f.update(hu_gueltig=False)
+        for bt in MODELL["zustand"]["technikbauteile"]:
+            f["zustand"][bt] = 1  # Stufe 1: ein Prozent Durchfallquote
+        wert = lambda: P.marktwert(s._fahrzeug(f), s._tag(), s.markt, modell=s.modell, kanon=s.kanon)["marktwert_eur"]
+        vorher, kasse = wert(), s.kasse_cent
+        r = s.befehl({"art": "hu_vorfuehren", "fahrzeug": p["id"]})
+        self.assertTrue(r["ok"] and r["bestanden"], r)
+        self.assertEqual(kasse - s.kasse_cent, 16300)
+        self.assertGreater(wert(), vorher * 1.05, "ohne HU kostet ein Auto spuerbar Wert")
+        self.assertEqual(s.befehl({"art": "hu_vorfuehren", "fahrzeug": p["id"]})["grund"], "hu_nicht_faellig")
+        e = s.protokoll.ereignisse[-1]
+        self.assertEqual((e["id"], e["parameter"]["ort"]), ("hu_vorgefuehrt", "pruefstelle_grauthal"))
+
+    def test_hu_durchgefallen_nennt_maengel_und_nachpruefung_kostet_20(self):
+        s = self.spiel()
+        p = s.bestand[0]
+        p["fahrzeug"].update(hu_gueltig=False)
+        p["fahrzeug"]["zustand"]["bremsen"] = 5  # 95 Prozent Durchfallquote
+        r = s.befehl({"art": "hu_vorfuehren", "fahrzeug": p["id"]})
+        versuche = 1
+        while r["bestanden"] and versuche < 5:  # bei 5 Prozent Glueck den naechsten Versuch nehmen
+            p["fahrzeug"]["hu_gueltig"] = False
+            r = s.befehl({"art": "hu_vorfuehren", "fahrzeug": p["id"]})
+            versuche += 1
+        self.assertFalse(r["bestanden"])
+        self.assertIn("bremsen", r["maengel"])
+        kasse = s.kasse_cent
+        r2 = s.befehl({"art": "hu_vorfuehren", "fahrzeug": p["id"]})
+        self.assertTrue(r2["nachpruefung"])
+        self.assertEqual(kasse - s.kasse_cent, 2000)
+
+    def test_aufbereitung_hebt_optik_nicht_technik_und_sperrt_den_verkauf(self):
+        s = self.spiel()
+        p = s.bestand[0]
+        f = p["fahrzeug"]
+        f["zustand"].update(lack=4, innenraum=4, motor=4)
+        kasse = s.kasse_cent
+        r = s.befehl({"art": "aufbereiten", "fahrzeug": p["id"], "umfang": "basis"})
+        self.assertTrue(r["ok"])
+        faktor = MODELL["aufbereitung"]["segment_kostenfaktor"][f["segment"]]
+        self.assertEqual(kasse - s.kasse_cent, S.cent(180 * faktor))
+        self.assertEqual(s.befehl({"art": "aufbereiten", "fahrzeug": p["id"], "umfang": "basis"})["grund"], "in_arbeit")
+        self.assertEqual(s.befehl({"art": "reparieren", "fahrzeug": p["id"], "bauteil": "motor"})["grund"], "in_arbeit")
+        for _ in range(r["markttage"]):
+            s.schritt()
+        self.assertEqual((f["zustand"]["lack"], f["zustand"]["innenraum"], f["zustand"]["motor"]), (3, 3, 4))
+        self.assertEqual(f["aufbereitung"], "basis")
+        self.assertIn("aufbereitung_abgeschlossen", [e["id"] for e in s.protokoll.ereignisse])
+
+    def test_selbst_angereist_kostet_kennzeichen_statt_transport(self):
+        for selbst, soll in ((False, 150), (True, 90)):
+            s = self.spiel()
+            s.befehl({"art": "auktion_betreten", "selbst_angereist": selbst})
+            los = s.auktion["lose"][0]
+            r = s.befehl({"art": "auktion_bieten", "los": los["id"], "limit_cent": los["konkurrenz_cent"] + 100_000})
+            self.assertTrue(r["ok"] and r["gewonnen"], r)
+            e = next(e for e in s.protokoll.ereignisse if e["id"] == "auktion_gewonnen")
+            self.assertEqual(e["parameter"]["transport_eur"], soll)
+
+
 if __name__ == "__main__":
     unittest.main()
 

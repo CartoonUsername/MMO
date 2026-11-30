@@ -1072,5 +1072,27 @@
       "dorfstrasse_oberdorne"
     ],
     "sichtweite_m": 450
+  },
+  "ortsaktionen": {
+    "status": "Vorschlag (Claude) zum Inhaberwunsch 'Fahren zu Orten mit Spielwirkung' vom 2026-11-30: An diesen Orten haeltst du mit dem Auto an und loest eine Spielhandlung aus. Regeln und Kosten stehen im Kern (spiel_ref.py), hier nur Ort, Handlung und Haltekreis.",
+    "haltekreis_m": 22,
+    "orte": [
+      {
+        "ort": "pruefstelle_grauthal",
+        "aktion": "hu"
+      },
+      {
+        "ort": "aufbereitung_walbek",
+        "aktion": "aufbereitung"
+      },
+      {
+        "ort": "auktionshalle_lindhafen",
+        "aktion": "auktion"
+      },
+      {
+        "ort": "kfz_innung_grauthal",
+        "aktion": "zertifizierung"
+      }
+    ]
   }
 }

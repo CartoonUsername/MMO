@@ -10,6 +10,7 @@
       innerhalb von 1 Meter).
   W6  Verkehr: Zahl der Autos 1 bis 200, Umkreis und Sichtweite positiv, Tempi 5 bis 130 km/h, jede genannte
       Landstrasse steht auf der Karte und ist breit genug fuer Verkehr.
+  W7  Ortsaktionen: jeder Ort steht auf der Karte, jede Handlung ist bekannt, kein Ort doppelt, Haltekreis 5 bis 60 m.
 
     python3 tools/validate_weltkarte.py    # Exit 0 = in Ordnung
 """
@@ -140,7 +141,25 @@ def pruefe(karte: dict, welt: dict) -> list[str]:
                 fehler.append(f"W6 Verkehr: Landstrasse {s} steht nicht auf der Karte")
             elif nach_id[s]["breite"] < v.get("mindestbreite", 6):
                 fehler.append(f"W6 Verkehr: Landstrasse {s} ist schmaler als die Mindestbreite")
+    # W7 Ortsaktionen
+    oa = karte.get("ortsaktionen")
+    if oa is not None:
+        if not 5 <= oa.get("haltekreis_m", 0) <= 60:
+            fehler.append("W7 Ortsaktionen: haltekreis_m muss zwischen 5 und 60 liegen")
+        karten_orte = {o["id"] for o in karte["orte"]}
+        gesehen = set()
+        for e in oa.get("orte", []):
+            if e["ort"] not in karten_orte:
+                fehler.append(f"W7 Ortsaktion an {e['ort']}: Ort steht nicht auf der Karte")
+            if e["aktion"] not in AKTIONEN:
+                fehler.append(f"W7 Ortsaktion an {e['ort']}: Handlung {e['aktion']} ist unbekannt")
+            if e["ort"] in gesehen:
+                fehler.append(f"W7 Ortsaktion an {e['ort']}: doppelt")
+            gesehen.add(e["ort"])
     return fehler
+
+
+AKTIONEN = {"hu", "aufbereitung", "auktion", "zertifizierung"}
 
 
 def main() -> int:

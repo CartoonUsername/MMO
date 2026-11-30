@@ -22,6 +22,14 @@ var verkehr: Verkehr
 var probe_liste: ProbefahrtListe      ## nur waehrend einer Probefahrt (ProbefahrtAuftrag)
 var hud_probe: Label
 var hilfe: Label
+var spiel: KernSpiel                 ## Stand aus platz_1 (oder Vorschau); Ortsaktionen wirken darauf und speichern
+var spiel_aus_stand := false
+var ortsaktionen: Array = []         ## je Ort: {ort, aktion, einfahrt: Vector3}
+var ort_panel: PanelContainer
+var ort_inhalt: VBoxContainer
+var ort_aktuell := ""                ## Ort, an dem das Feld gerade offen ist
+var ort_meldung := ""
+var _ort_takt := 0.0
 var kamera_fest := false        ## Bildmodus: Kamera steht still, folgt nicht dem Auto
 
 
@@ -37,6 +45,7 @@ func _ready() -> void:
 	if ProbefahrtAuftrag.laeuft():
 		_probefahrt_auto()
 	_verkehr()
+	_ortsaktionen_bauen()
 	kamera = Camera3D.new()
 	kamera.far = 6000.0
 	add_child(kamera)
@@ -58,6 +67,9 @@ func _ready() -> void:
 	var bilder := _argument("--welt-bilder")
 	if bilder != "":
 		_mache_bilder.call_deferred(bilder)
+	var orte_bilder := _argument("--orte-bilder")
+	if orte_bilder != "":
+		_mache_orte_bilder.call_deferred(orte_bilder)
 	var probe_bilder := _argument("--probefahrt-bilder")
 	if probe_bilder != "":
 		_mache_probefahrt_bilder.call_deferred(probe_bilder)
@@ -105,11 +117,12 @@ func _umgebung() -> void:
 func _autos() -> void:
 	var quests := Daten.k("quests")
 	var modell := Daten.k("preismodell")
-	var spiel: KernSpiel = null
+	spiel = null
 	if Spielstand.aktuell("platz_1") != "":
 		var r := Spielstand.laden("platz_1", modell, Daten.k("kanon"), quests, Daten.k("verhandlung"))
 		if r["ok"]:
 			spiel = r["spiel"]
+			spiel_aus_stand = true
 	if spiel == null:
 		spiel = KernSpiel.new("welt-vorschau", modell, Daten.k("kanon"), KernSpiel.SPIELMODUS, quests, Daten.k("verhandlung"))
 	var typen: Dictionary = Daten.fahrzeuge.get("typen", {})
@@ -183,6 +196,235 @@ func _verkaeufer_lage(aid: String, quelle: String) -> Transform3D:
 	return Transform3D(Basis(Vector3.UP, atan2(r.x, r.y)), Vector3(p.x + rechts.x, 0.6, p.y + rechts.y))
 
 
+# ------------------------------------------------------------------ Orte mit Spielwirkung (2026-11-30)
+## Markierung an der Einfahrt jedes Ortes aus weltkarte.json -> ortsaktionen: ein leuchtender Ring auf der Strasse,
+## darueber der Name der Handlung; in der Kartenansicht eine grosse Scheibe. Wer im Ring anhaelt, bekommt das Feld.
+func _ortsaktionen_bauen() -> void:
+	var cfg: Dictionary = bauer.karte.get("ortsaktionen", {})
+	for e in cfg.get("orte", []):
+		var o: Dictionary = {}
+		for x in bauer.karte["orte"]:
+			if x["id"] == e["ort"]:
+				o = x
+		if o.is_empty() or not o.has("strasse") or not bauer.ort_positionen.has(e["ort"]):
+			continue
+		var s: Dictionary = {}
+		for x in bauer.karte["strassen"]:
+			if x["id"] == o["strasse"]:
+				s = x
+		var lage := WeltBauer.punkt_auf_linie(s["linie"], float(o["t"]))
+		var p: Vector2 = lage[0]
+		var richtung: Vector2 = lage[1]
+		var mitte: Vector3 = bauer.ort_positionen[e["ort"]]
+		var zum_haus := (Vector2(mitte.x, mitte.z) - p).normalized()
+		var ein := p + zum_haus * maxf(0.0, float(s["breite"]) * 0.5 - 2.0)
+		var einfahrt := Vector3(ein.x, 0.08, ein.y)
+		ortsaktionen.append({"ort": e["ort"], "aktion": e["aktion"], "einfahrt": einfahrt, "richtung": richtung})
+		var ring := MeshInstance3D.new()
+		var torus := TorusMesh.new()
+		torus.inner_radius = 3.6
+		torus.outer_radius = 4.2
+		ring.mesh = torus
+		ring.scale = Vector3(1, 0.05, 1)
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color(1.0, 0.78, 0.25)
+		mat.emission_enabled = true
+		mat.emission = Color(1.0, 0.7, 0.2)
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		ring.material_override = mat
+		ring.position = einfahrt
+		add_child(ring)
+		var schild := Label3D.new()
+		var aktion_name := "welt.aktion_%s.beschriftung" % e["aktion"]  # alle Handlungen: test_texte.gd
+		schild.text = T.t("welt.ortsaktion_hinweis.zeile", {"aktion": T.t(aktion_name)})
+		schild.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		schild.font_size = 48
+		schild.outline_size = 10
+		schild.modulate = Color(1.0, 0.85, 0.4)
+		schild.position = einfahrt + Vector3(0, 3.2, 0)
+		schild.visibility_range_end = 250.0
+		add_child(schild)
+		var scheibe := MeshInstance3D.new()
+		var zyl := CylinderMesh.new()
+		zyl.top_radius = 45.0
+		zyl.bottom_radius = 45.0
+		zyl.height = 2.0
+		scheibe.mesh = zyl
+		scheibe.material_override = mat
+		scheibe.position = einfahrt + Vector3(0, 30, 0)
+		scheibe.set_meta("nur_karte", true)
+		scheibe.visible = false
+		add_child(scheibe)
+	_ort_feld_bauen()
+
+
+func _ort_feld_bauen() -> void:
+	var ebene := CanvasLayer.new()
+	ebene.layer = 5
+	add_child(ebene)
+	ort_panel = PanelContainer.new()
+	ort_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	ort_panel.position = Vector2(-640, 110)
+	ort_panel.custom_minimum_size = Vector2(600, 0)
+	var stil := StyleBoxFlat.new()
+	stil.bg_color = Color(0.07, 0.08, 0.1, 0.92)
+	stil.border_color = Color(1.0, 0.78, 0.25)
+	stil.set_border_width_all(2)
+	stil.set_corner_radius_all(8)
+	stil.set_content_margin_all(14)
+	ort_panel.add_theme_stylebox_override("panel", stil)
+	ort_inhalt = VBoxContainer.new()
+	ort_inhalt.add_theme_constant_override("separation", 6)
+	ort_panel.add_child(ort_inhalt)
+	ort_panel.visible = false
+	ebene.add_child(ort_panel)
+
+
+## Welcher Ort ist gerade erreicht? Nur im Stand (unter 4 km/h), nicht auf der Probefahrt.
+func _ort_hier() -> Dictionary:
+	if aktiv == null or probe_liste != null or aktiv.tempo_kmh() > 4.0:
+		return {}
+	var kreis := float(bauer.karte.get("ortsaktionen", {}).get("haltekreis_m", 22))
+	for e in ortsaktionen:
+		var d: Vector3 = aktiv.global_position - e["einfahrt"]
+		d.y = 0.0
+		if d.length() <= kreis:
+			return e
+	return {}
+
+
+func _ort_pruefen(delta: float) -> void:
+	_ort_takt -= delta
+	if _ort_takt > 0.0:
+		return
+	_ort_takt = 0.25
+	var e := _ort_hier()
+	var ort: String = e.get("ort", "")
+	if ort != ort_aktuell:
+		ort_aktuell = ort
+		ort_meldung = ""
+		_ort_feld_zeichnen()
+
+
+func _ort_feld_zeichnen() -> void:
+	for k in ort_inhalt.get_children():
+		k.queue_free()
+	ort_panel.visible = ort_aktuell != ""
+	if ort_aktuell == "":
+		return
+	var e: Dictionary = {}
+	for x in ortsaktionen:
+		if x["ort"] == ort_aktuell:
+			e = x
+	var aktion_name := "welt.aktion_%s.beschriftung" % e["aktion"]
+	var kopf := _label(18, Color(1.0, 0.85, 0.4))
+	kopf.text = T.t("welt.ortsaktion.titel", {"ort": _name_aus("orte", ort_aktuell), "aktion": T.t(aktion_name)})
+	ort_inhalt.add_child(kopf)
+	if not spiel_aus_stand:
+		ort_inhalt.add_child(_zeile(T.t("welt.nur_vorschau.zeile")))
+	var p: Variant = KernSpiel._suche(spiel.bestand, aktiv.fid) if spiel != null else null
+	if p != null and e["aktion"] in ["hu", "aufbereitung"] and spiel._blockiert(p) == "in_arbeit":
+		ort_inhalt.add_child(_zeile(T.t("welt.auto_in_arbeit.zeile")))
+		p = null
+		e = {"aktion": ""}
+	match e["aktion"]:
+		"hu":
+			if p == null:
+				ort_inhalt.add_child(_zeile(T.t("welt.nicht_dein_auto.zeile")))
+			elif not spiel.hu_faellig(p["fahrzeug"]):
+				ort_inhalt.add_child(_zeile(T.t("welt.hu_nicht_faellig.zeile")))
+			else:
+				var nach := int(p.get("hu_nachpruefung_bis", -1)) >= spiel.markttag
+				var cfg: Dictionary = spiel.modell["hu"]
+				var kosten := T.eur(KernKalkulation.cent(float(cfg["nachpruefung_eur"] if nach else cfg["kosten_eur"])))
+				_ort_knopf(T.t("welt.hu_nachpruefung.knopf" if nach else "welt.hu_vorfuehren.knopf", {"kosten": kosten}),
+					{"art": "hu_vorfuehren", "fahrzeug": p["id"]})
+		"aufbereitung":
+			if p == null:
+				ort_inhalt.add_child(_zeile(T.t("welt.nicht_dein_auto.zeile")))
+			else:
+				var cfg: Dictionary = spiel.modell["aufbereitung"]
+				for umfang in ["basis", "standard", "premium"]:
+					var kosten := KernKalkulation.cent(float(cfg["umfang"][umfang]["kosten_eur"]) * float(cfg["segment_kostenfaktor"][p["fahrzeug"]["segment"]]))
+					var tage := maxi(1, (int(cfg["umfang"][umfang]["dauer_markttage"]) + spiel.faktor - 1) / spiel.faktor)
+					var name := "welt.umfang_%s.option" % umfang  # alle Umfaenge: test_texte.gd
+					_ort_knopf(T.t("welt.aufbereitung.knopf", {"umfang": T.t(name), "kosten": T.eur(kosten),
+						"dauer": T.tn("welt.aufbereitung_dauer.zeile", tage)}), {"art": "aufbereiten", "fahrzeug": p["id"], "umfang": umfang})
+		"auktion":
+			if spiel == null or not spiel.kapitel.has(4):
+				ort_inhalt.add_child(_zeile(T.t("welt.auktion_spaeter.zeile")))
+			else:
+				var kz := T.eur(KernKalkulation.cent(float(spiel.modell["nebenkosten"]["kurzzeitkennzeichen_eur"])))
+				_ort_knopf(T.t("welt.auktion.knopf", {"kosten": kz}), {"art": "zur_auktion"})
+				ort_inhalt.add_child(_zeile(T.t("welt.auktion_ersparnis.zeile",
+					{"transport": T.eur(int(spiel.konfig["auktion_transport_cent"]))})))
+		"zertifizierung":
+			if spiel == null or not spiel.kapitel.has(5):
+				ort_inhalt.add_child(_zeile(T.t("welt.innung_spaeter.zeile")))
+			else:
+				_ort_knopf(T.t("welt.innung.knopf", {"kosten": T.eur(int(spiel.konfig["zertifizierung_kosten_cent"]))}),
+					{"art": "zertifizierung", "zertifikat": "geprueftes_haus"})
+	if ort_meldung != "":
+		var m := _zeile(ort_meldung)
+		m.add_theme_color_override("font_color", Color(0.98, 0.84, 0.48))
+		ort_inhalt.add_child(m)
+	ort_inhalt.add_child(_zeile(T.t("welt.ortsaktion_taste.zeile")))
+
+
+func _zeile(text: String) -> Label:
+	var l := _label(14)
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 570
+	return l
+
+
+func _ort_knopf(text: String, b: Dictionary) -> void:
+	var k := Button.new()
+	k.text = text
+	k.focus_mode = Control.FOCUS_NONE
+	k.add_theme_font_size_override("font_size", 15)
+	k.pressed.connect(_ort_handeln.bind(b))
+	k.set_meta("befehl", b)
+	ort_inhalt.add_child(k)
+
+
+## Die erste Moeglichkeit des Feldes (Taste E).
+func _ort_erste() -> void:
+	for k in ort_inhalt.get_children():
+		if k is Button and not k.disabled:
+			_ort_handeln(k.get_meta("befehl"))
+			return
+
+
+func _ort_handeln(b: Dictionary) -> void:
+	if b["art"] == "zur_auktion":
+		Ortsbesuch.auktion = true
+		get_tree().change_scene_to_file("res://szenen/spiel.tscn")
+		return
+	var r := spiel.befehl(b)
+	if not r.get("ok", false):
+		ort_meldung = T.t("allgemein.geht_nicht.meldung", {"grund": str(r.get("grund", "?")).replace("_", " ")})
+	elif b["art"] == "hu_vorfuehren":
+		if r["bestanden"]:
+			ort_meldung = T.t("welt.hu_bestanden.meldung")
+		else:
+			var maengel: Array = r["maengel"].map(func(bt): return FensterBasis.bauteil_name(bt))
+			ort_meldung = T.t("welt.hu_durchgefallen.meldung", {"maengel": ", ".join(maengel),
+				"kosten": T.eur(KernKalkulation.cent(float(spiel.modell["hu"]["nachpruefung_eur"])))})
+	elif b["art"] == "aufbereiten":
+		ort_meldung = T.t("welt.aufbereitung_erteilt.meldung")
+		aktiv.handbremse = true
+	elif b["art"] == "zertifizierung":
+		ort_meldung = T.t("welt.innung_erteilt.meldung")
+	if r.get("ok", false) and spiel_aus_stand and _argument("--orte-bilder") == "":
+		var s := Spielstand.speichern(spiel, "platz_1", Daten.k("preismodell"), Daten.k("kanon"), Daten.k("quests"),
+			Daten.k("verhandlung"), Spielstand.WURZEL, FileAccess.get_sha256("res://daten/kern/manifest.json"))
+		if not s["ok"]:
+			ort_meldung = T.t("allgemein.speichern_fehler.meldung", {"grund": str(s["grund"]).replace("_", " ")})
+	_ort_feld_zeichnen()
+
+
 func _probefahrt_beenden() -> void:
 	ProbefahrtAuftrag.beende(probe_liste)
 	get_tree().change_scene_to_file("res://szenen/spiel.tscn")
@@ -226,7 +468,7 @@ func _physics_process(delta: float) -> void:
 		verkehr.schritt(delta, autos, aktiv)
 	if aktiv == null:
 		return
-	if _argument("--welt-bilder") == "" and _argument("--probefahrt-bilder") == "":
+	if _argument("--welt-bilder") == "" and _argument("--probefahrt-bilder") == "" and _argument("--orte-bilder") == "":
 		aktiv.gas = Input.get_action_strength("kamera_vor") if InputMap.has_action("kamera_vor") else 0.0
 		aktiv.gas = maxf(aktiv.gas, 1.0 if Input.is_key_pressed(KEY_UP) else 0.0)
 		aktiv.bremse = 1.0 if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN) else 0.0
@@ -239,6 +481,7 @@ func _physics_process(delta: float) -> void:
 		aktiv.handbremse = Input.is_key_pressed(KEY_SPACE)
 	if probe_liste != null:
 		probe_liste.schritt(delta, aktiv.tempo_kmh(), aktiv.gas, aktiv.bremse, aktiv.lenkung)
+	_ort_pruefen(delta)
 	_kamera_setzen(false, delta)
 
 
@@ -246,6 +489,9 @@ func _kamera_setzen(sofort: bool, delta: float = 0.016) -> void:
 	if aktiv == null or kamera_fest:
 		return
 	markierung.visible = karte_an
+	for n in get_children():
+		if n.has_meta("nur_karte"):
+			n.visible = karte_an
 	umwelt.fog_enabled = not karte_an  # von 1.500 Metern Hoehe wuerde der Nebel alles bleichen
 	if karte_an:
 		var mn: Array = bauer.karte["massstab"]["welt_min"]
@@ -277,6 +523,9 @@ func _unhandled_input(e: InputEvent) -> void:
 	match e.keycode:
 		KEY_TAB:
 			_wechsle_auto()
+		KEY_E:
+			if ort_aktuell != "":
+				_ort_erste()
 		KEY_R:
 			if aktiv:
 				aktiv.aufrichten()
@@ -471,6 +720,37 @@ func _mache_probefahrt_bilder(ordner: String) -> void:
 	print("PROBEFAHRT-FERTIG erledigt=%s strecke=%dm zaehlt=%s spuerbar=%s" % [probe_liste.erledigt_fuer_kern(),
 		int(probe_liste.strecke_m), probe_liste.zaehlt(), spuerbar])
 	ProbefahrtAuftrag.leeren()
+	get_tree().quit()
+
+
+## Bildmodus der Orte: an jeden Ort fahren (versetzen), anhalten, das Feld zeigen; an Pruefstelle und Aufbereitung
+## die Handlung ausloesen. Gespeichert wird nichts.
+func _mache_orte_bilder(ordner: String) -> void:
+	DirAccess.make_dir_recursive_absolute(ordner)
+	var p: Dictionary = KernSpiel._suche(spiel.bestand, aktiv.fid)
+	p["fahrzeug"]["hu_gueltig"] = false
+	var ergebnisse: Array = []
+	for i in ortsaktionen.size():
+		var e: Dictionary = ortsaktionen[i]
+		var ein: Vector3 = e["einfahrt"]
+		var r: Vector2 = e["richtung"]
+		aktiv.setze(Transform3D(Basis(Vector3.UP, atan2(r.x, r.y)), ein + Vector3(0, 0.6, 0)))
+		aktiv.handbremse = true
+		for k in 90:
+			await get_tree().physics_frame
+		kamera_art = 0
+		_kamera_setzen(true)
+		_ort_takt = 0.0
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		await _bild(ordner, "orte-%d-%s" % [i + 1, e["ort"]])
+		if e["aktion"] in ["hu", "aufbereitung"]:
+			_ort_erste()
+			ergebnisse.append("%s:%s" % [e["aktion"], ort_meldung.left(40)])
+			await _bild(ordner, "orte-%d-%s-danach" % [i + 1, e["ort"]])
+		else:
+			ergebnisse.append("%s:%s" % [e["aktion"], "feld" if ort_panel.visible else "kein_feld"])
+	print("ORTE-FERTIG orte=%d %s" % [ortsaktionen.size(), ergebnisse])
 	get_tree().quit()
 
 

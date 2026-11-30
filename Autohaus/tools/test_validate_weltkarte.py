@@ -41,6 +41,12 @@ class Weltkarte(unittest.TestCase):
         fehler = V.pruefe(k, WELT)
         self.assertTrue(any("W6" in f and "hohlweg" in f for f in fehler), "Feldweg als Landstrasse")
         self.assertTrue(any("W6" in f and "platz" in f for f in fehler), "unsinniges Tempo")
+        k = copy.deepcopy(KARTE)
+        k["ortsaktionen"]["orte"].append({"ort": "mondbasis", "aktion": "hu"})
+        k["ortsaktionen"]["orte"].append({"ort": "zulassungsstelle", "aktion": "zaubern"})
+        fehler = V.pruefe(k, WELT)
+        self.assertTrue(any("W7" in f and "mondbasis" in f for f in fehler), "unbekannter Ort")
+        self.assertTrue(any("W7" in f and "zaubern" in f for f in fehler), "unbekannte Handlung")
 
 
 if __name__ == "__main__":

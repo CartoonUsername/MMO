@@ -33,6 +33,10 @@ const PRUEFAUFTRAG := {
 const PRUEFSTUFEN_FOLGE := ["sichtpruefung", "probefahrt", "technikpruefung", "vollcheck", "gutachten"]
 const OHNE_WERKSTATT := ["onlineauktion", "import"]
 const VOLLCHECK_PRUEFPUNKTE := 80
+## Orte mit Spielwirkung (wie spiel_ref): HU an der Pruefstelle, Aufbereitung in Walbek.
+const HU_ORT := "pruefstelle_grauthal"
+const AUFBEREITUNG_ORT := "aufbereitung_walbek"
+const NACHPRUEFUNG_FRIST_MARKTTAGE := 28
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -360,6 +364,10 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _probefahrt(b)
 		"pruefauftrag":
 			ergebnis = _pruefauftrag(b)
+		"hu_vorfuehren":
+			ergebnis = _hu_vorfuehren(b)
+		"aufbereiten":
+			ergebnis = _aufbereiten(b)
 		_:
 			ergebnis = {"ok": false, "grund": "unbekannter_befehl"}
 	if ergebnis["ok"]:
@@ -504,6 +512,107 @@ func _pruefauftrag_fertig(a: Dictionary) -> void:
 		a["gutachten"] = {"zustandsnote": note, "maengel": maengel}
 		_schreibe("gutachten_erhalten", {"fahrzeug": a["id"], "zustandsnote": note, "maengel": maengel,
 			"merkantiler_minderwert_eur": 0})
+
+
+func hu_faellig(f: Dictionary) -> bool:
+	var monat := int(modell["zeit"]["markttage_je_marktmonat"])
+	var intervall := int(modell["hu"]["intervall_monate"]) * monat
+	return (not f.get("hu_gueltig", true)) or f.get("hu_ueberfaellig", false) \
+		or int(f.get("hu_markttage_seit", 0)) >= intervall - 3 * monat
+
+
+func _blockiert(p: Dictionary) -> String:
+	for w in werkstatt:
+		if w["fahrzeug"] == p["id"]:
+			return "in_arbeit"
+	if p.has("aufbereitung_auftrag"):
+		return "in_arbeit"
+	if p.has("gespraech"):
+		return "im_gespraech"
+	return ""
+
+
+## Hauptuntersuchung an der Pruefstelle Grauthal, Spiegel von spiel_ref.Spiel._hu_vorfuehren.
+func _hu_vorfuehren(b: Dictionary) -> Dictionary:
+	var p: Variant = _suche(bestand, b.get("fahrzeug"))
+	if p == null:
+		return {"ok": false, "grund": "fahrzeug_unbekannt"}
+	var f: Dictionary = p["fahrzeug"]
+	if not hu_faellig(f):
+		return {"ok": false, "grund": "hu_nicht_faellig"}
+	var sperre := _blockiert(p)
+	if sperre != "":
+		return {"ok": false, "grund": sperre}
+	var cfg: Dictionary = modell["hu"]
+	var nach := int(p.get("hu_nachpruefung_bis", -1)) >= markttag
+	var kosten := KernKalkulation.cent(float(cfg["nachpruefung_eur"] if nach else cfg["kosten_eur"]))
+	if kosten > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	_buche(-kosten)
+	p["reparatur_cent"] = int(p["reparatur_cent"]) + kosten
+	p["hu_versuche"] = int(p.get("hu_versuche", 0)) + 1
+	var technik: Array = modell["zustand"]["technikbauteile"]
+	var stufe := 0
+	for bt in technik:
+		stufe = maxi(stufe, int(f["zustand"].get(bt, 2)))
+	var quote := float(cfg["durchfallquote_nach_zustandsstufe"][str(stufe)])
+	var bestanden := KernMarkt.gleichverteilt([seed, "hu", p["id"], int(p["hu_versuche"])]) >= quote
+	var maengel: Array = []
+	if bestanden:
+		f["hu_gueltig"] = true
+		f["hu_ueberfaellig"] = false
+		f["hu_markttage_seit"] = 0
+		p.erase("hu_nachpruefung_bis")
+	else:
+		for bt in technik:
+			if int(f["zustand"].get(bt, 2)) >= 3:
+				maengel.append(bt)
+		p["hu_nachpruefung_bis"] = markttag + NACHPRUEFUNG_FRIST_MARKTTAGE
+	_schreibe("hu_vorgefuehrt", {"fahrzeug": p["id"], "ort": HU_ORT, "kosten_eur": eur(kosten)})
+	return {"ok": true, "bestanden": bestanden, "maengel": maengel, "kosten_cent": kosten, "nachpruefung": nach}
+
+
+## Aufbereitung in Walbek, Spiegel von spiel_ref.Spiel._aufbereiten.
+func _aufbereiten(b: Dictionary) -> Dictionary:
+	var p: Variant = _suche(bestand, b.get("fahrzeug"))
+	if p == null:
+		return {"ok": false, "grund": "fahrzeug_unbekannt"}
+	var cfg: Dictionary = modell["aufbereitung"]
+	var umfang := str(b.get("umfang", ""))
+	if not cfg["umfang"].has(umfang) or umfang == "keine":
+		return {"ok": false, "grund": "umfang_unbekannt"}
+	var sperre := _blockiert(p)
+	if sperre != "":
+		return {"ok": false, "grund": sperre}
+	var f: Dictionary = p["fahrzeug"]
+	var kosten := KernKalkulation.cent(float(cfg["umfang"][umfang]["kosten_eur"]) * float(cfg["segment_kostenfaktor"][f["segment"]]))
+	if kosten > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	_buche(-kosten)
+	p["reparatur_cent"] = int(p["reparatur_cent"]) + kosten
+	var dauer := maxi(1, int(cfg["umfang"][umfang]["dauer_markttage"]))
+	p["aufbereitung_auftrag"] = {"umfang": umfang, "rest": dauer, "kosten_cent": kosten, "dauer": dauer,
+		"wert_vorher_cent": KernKalkulation.cent(KernBewertung.marktwert(f, _tag(), markt, modell, kanon)["marktwert_eur"])}
+	_schreibe("aufbereitung_begonnen", {"fahrzeug": p["id"], "umfang": umfang, "mitarbeiter": AUFBEREITUNG_ORT})
+	return {"ok": true, "kosten_cent": kosten, "markttage": dauer}
+
+
+func _aufbereitung_fertig(p: Dictionary) -> void:
+	var auftrag: Dictionary = p["aufbereitung_auftrag"]
+	p.erase("aufbereitung_auftrag")
+	var cfg: Dictionary = modell["aufbereitung"]
+	var umfang := str(auftrag["umfang"])
+	var f: Dictionary = p["fahrzeug"]
+	for bt in cfg["umfang"][umfang]["hebt_optikstufen"]:
+		var alt := int(f["zustand"].get(bt, 2))
+		f["zustand"][bt] = maxi(int(cfg["beste_erreichbare_stufe"][umfang]), alt - int(cfg["stufen_hebung"][umfang]))
+	f["aufbereitung"] = umfang
+	var nachher := KernKalkulation.cent(KernBewertung.marktwert(f, _tag(), markt, modell, kanon)["marktwert_eur"])
+	var vorher := int(auftrag["wert_vorher_cent"])
+	var dauer := int(auftrag["dauer"])
+	_schreibe("aufbereitung_abgeschlossen", {"fahrzeug": p["id"], "kosten_eur": eur(int(auftrag["kosten_cent"])),
+		"dauer_tage": (dauer + faktor - 1) / faktor,
+		"preiswirkung_prozent": KernRechnen.teile_gerundet((nachher - vorher) * 100, vorher) if vorher != 0 else 0})
 
 
 ## Probefahrt als Pruefstufe, Spiegel von spiel_ref.Spiel._probefahrt.
@@ -788,6 +897,8 @@ func _reparieren(b: Dictionary) -> Dictionary:
 	var bauteil: String = str(b.get("bauteil", ""))
 	if not KernBewertung.STANDARDZUSTAND.has(bauteil):
 		return {"ok": false, "grund": "bauteil_unbekannt"}
+	if p.has("aufbereitung_auftrag"):
+		return {"ok": false, "grund": "in_arbeit"}
 	if int(p["fahrzeug"]["zustand"].get(bauteil, 2)) <= 2:
 		return {"ok": false, "grund": "nicht_noetig"}
 	for w in werkstatt:
@@ -877,6 +988,12 @@ func schritt() -> Array:
 			_schreibe("werkstattauftrag_abgeschlossen", {"auftrag": w["id"], "fahrzeug": w["fahrzeug"],
 				"kosten_eur": eur(w["kosten_cent"]), "dauer_stunden": w["stunden"], "zustand_nachher": ziel,
 				"nacharbeit_noetig": notloesung})
+	# 4a. Aufbereitung, nach Fahrzeugnummer
+	for p in _nach_nummer(bestand):
+		if p.has("aufbereitung_auftrag"):
+			p["aufbereitung_auftrag"]["rest"] = int(p["aufbereitung_auftrag"]["rest"]) - 1
+			if int(p["aufbereitung_auftrag"]["rest"]) <= 0:
+				_aufbereitung_fertig(p)
 	# 4b. gutachten
 	for g in gutachten.duplicate():
 		g["rest"] -= 1
@@ -912,7 +1029,7 @@ func schritt() -> Array:
 	for w in werkstatt:
 		in_werkstatt[w["fahrzeug"]] = true
 	for p in _nach_nummer(bestand):
-		if p["inserat_cent"] == null or in_werkstatt.has(p["id"]) or p.has("gespraech"):
+		if p["inserat_cent"] == null or in_werkstatt.has(p["id"]) or p.has("gespraech") or p.has("aufbereitung_auftrag"):
 			continue
 		var chance: float = KernHandel.verkaufswahrscheinlichkeit(p["fahrzeug"], p["inserat_cent"] / 100.0, tag,
 			markt, modell, kanon)["p"]
@@ -1470,7 +1587,7 @@ func _altwagen_uebernehmen(g: Dictionary) -> void:
 
 
 # ------------------------------------------------------------------ Auktion (K9, Lindhafen)
-func _auktion_betreten(_b: Dictionary) -> Dictionary:
+func _auktion_betreten(b: Dictionary) -> Dictionary:
 	var woche := (spieltag() - 1) / 7
 	if int(auktion["woche"]) == woche:
 		return {"ok": false, "grund": "diese_woche_schon"}
@@ -1493,6 +1610,8 @@ func _auktion_betreten(_b: Dictionary) -> Dictionary:
 			"konkurrenz_cent": maxi(haendler, nordkranz), "bieter": "nordkranz" if nordkranz > haendler else "haendler",
 			"status": "offen"})
 	auktion = {"woche": woche, "lose": lose}
+	if b.get("selbst_angereist", false):
+		auktion["selbst_angereist"] = true
 	_schreibe("auktion_betreten", {"auktion": "auktion_%d" % woche, "ort": "auktionshalle_lindhafen",
 		"format": "offene_auktion", "lose": lose.size(), "besichtigung_erlaubt": true})
 	return {"ok": true}
@@ -1516,6 +1635,8 @@ func _auktion_bieten(b: Dictionary) -> Dictionary:
 	var zuschlag: int = mini(limit, konkurrenz + int(konfig["auktion_schritt_cent"])) if gewinnt else konkurrenz
 	var kommission := KernKalkulation.cent(float(nk["auktion_kommission_fix_eur"]) + float(nk["auktion_kommission_anteil"]) * zuschlag / 100.0)
 	var transport := int(konfig["auktion_transport_cent"])
+	if auktion.get("selbst_angereist", false):
+		transport = KernKalkulation.cent(float(modell["nebenkosten"]["kurzzeitkennzeichen_eur"]))
 	if gewinnt and zuschlag + kommission + transport > kasse_cent:
 		return {"ok": false, "grund": "liquiditaet"}
 	los["status"] = "gewonnen" if gewinnt else "verloren"

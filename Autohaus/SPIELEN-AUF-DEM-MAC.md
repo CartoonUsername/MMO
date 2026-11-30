@@ -62,6 +62,12 @@ erscheint sofort. Gespielt wird mit Knöpfen:
 
 **Technikprüfung, Vollcheck, Gutachten** (ebenfalls in der Besichtigung): kosten 49, 89 und 299 €, das Ergebnis kommt mit dem nächsten Tag. Bis dahin hält der Verkäufer das Auto für dich zurück. Das Gutachten zeigt auch verschwiegene Unfälle und einen manipulierten Tacho.
 
+**Orte mit Wirkung** (in „Grauthal erkunden“): Vier Orte haben einen gelben Leuchtkreis auf der Straße, auf der Karte (M) als gelbe Scheibe. Fahr mit dem passenden Auto hinein, halte an und wähle mit E oder der Maus:
+- **Prüfstelle Grauthal** (Ratsbogen): HU für das Auto, mit dem du kommst (163 €). Steht in der Bestandsliste „HU fällig“, lohnt sich das: Mit frischer HU ist das Auto mehr wert.
+- **Aufbereitung Walbek** (Hafenbeckenweg): Lack und Innenraum aufhübschen lassen; das Auto bleibt dort, bis es fertig ist.
+- **Auktionshalle Lindhafen** (ab Kapitel 4): selbst hingefahren sparst du den Transporter.
+- **Kfz-Innung** (ab Kapitel 5): Antrag auf „Geprüftes Haus“.
+
 Die Geschichte läuft bis zum Epilog; Szenen erscheinen, wenn ihr Auslöser im Spiel eintritt.
 
 ### Ohne Grafik: Textmodus

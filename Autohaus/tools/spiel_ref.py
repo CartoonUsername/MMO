@@ -97,6 +97,11 @@ PRUEFSTUFEN_FOLGE = ["sichtpruefung", "probefahrt", "technikpruefung", "vollchec
 # Ohne Zugriff auf das Auto keine Werkstatt und kein Gutachter (K9 einkaufsquellen: nur Fotos).
 OHNE_WERKSTATT = ["onlineauktion", "import"]
 VOLLCHECK_PRUEFPUNKTE = 80  # R2 Abschnitt 8: TUEV NORD Gebrauchtwagencheck mit 80 Pruefpunkten
+# Orte mit Spielwirkung (Inhaberwunsch 2026-11-30): HU an der Pruefstelle, Aufbereitung in Walbek. Eine HU ist
+# faellig, wenn sie fehlt, ueberfaellig ist oder in den naechsten drei Marktmonaten ablaeuft (wie angebot_info).
+HU_ORT = "pruefstelle_grauthal"
+AUFBEREITUNG_ORT = "aufbereitung_walbek"
+NACHPRUEFUNG_FRIST_MARKTTAGE = 28  # ein Marktmonat (R2 Abschnitt 6: Nachpruefung innerhalb eines Monats)
 
 
 def cent(eur: float) -> int:
@@ -300,6 +305,10 @@ class Spiel:
             ergebnis = self._probefahrt(b)
         elif art == "pruefauftrag":
             ergebnis = self._pruefauftrag(b)
+        elif art == "hu_vorfuehren":
+            ergebnis = self._hu_vorfuehren(b)
+        elif art == "aufbereiten":
+            ergebnis = self._aufbereiten(b)
         else:
             ergebnis = {"ok": False, "grund": "unbekannter_befehl"}
         if ergebnis.get("ok"):
@@ -419,6 +428,101 @@ class Spiel:
             a["gutachten"] = {"zustandsnote": max(f["zustand"].values()), "maengel": maengel}
             self._schreibe("gutachten_erhalten", {"fahrzeug": a["id"], "zustandsnote": max(f["zustand"].values()),
                                                   "maengel": maengel, "merkantiler_minderwert_eur": 0})
+
+    def hu_faellig(self, f: dict) -> bool:
+        intervall = int(self.modell["hu"]["intervall_monate"]) * int(self.modell["zeit"]["markttage_je_marktmonat"])
+        drei_monate = 3 * int(self.modell["zeit"]["markttage_je_marktmonat"])
+        return (not f.get("hu_gueltig", True)) or bool(f.get("hu_ueberfaellig")) \
+            or int(f.get("hu_markttage_seit", 0)) >= intervall - drei_monate
+
+    def _blockiert(self, p: dict) -> str:
+        if any(w["fahrzeug"] == p["id"] for w in self.werkstatt) or p.get("aufbereitung_auftrag"):
+            return "in_arbeit"
+        if p.get("gespraech"):
+            return "im_gespraech"
+        return ""
+
+    def _hu_vorfuehren(self, b: dict) -> dict:
+        """Hauptuntersuchung an der Pruefstelle Grauthal (K1 hu): der Spieler faehrt das Auto selbst hin. Gebuehr
+        163 EUR, Nachpruefung innerhalb eines Marktmonats 20 EUR. Ob sie besteht, haengt an der schlechtesten
+        technischen Baugruppe (K1 durchfallquote_nach_zustandsstufe), gezogen aus festem Seed je Fahrzeug und
+        Versuch. Bestanden: HU frisch (hebt den Marktwert). Durchgefallen: die Maengel stehen im Ergebnis. Die
+        Kosten zaehlen zu den Aufwendungen des Fahrzeugs. Vorschlag (Claude)."""
+        p = self._suche(self.bestand, b.get("fahrzeug"))
+        if p is None:
+            return {"ok": False, "grund": "fahrzeug_unbekannt"}
+        f = p["fahrzeug"]
+        if not self.hu_faellig(f):
+            return {"ok": False, "grund": "hu_nicht_faellig"}
+        sperre = self._blockiert(p)
+        if sperre:
+            return {"ok": False, "grund": sperre}
+        cfg = self.modell["hu"]
+        nach = int(p.get("hu_nachpruefung_bis", -1)) >= self.markttag
+        kosten = cent(cfg["nachpruefung_eur"] if nach else cfg["kosten_eur"])
+        if kosten > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        self._buche(-kosten)
+        p["reparatur_cent"] += kosten
+        p["hu_versuche"] = int(p.get("hu_versuche", 0)) + 1
+        technik = self.modell["zustand"]["technikbauteile"]
+        stufe = max(int(f["zustand"].get(bt, 2)) for bt in technik)
+        quote = float(cfg["durchfallquote_nach_zustandsstufe"][str(stufe)])
+        bestanden = P._gleichverteilt(self.seed, "hu", p["id"], p["hu_versuche"]) >= quote
+        maengel = [] if bestanden else [bt for bt in technik if int(f["zustand"].get(bt, 2)) >= 3]
+        if bestanden:
+            f["hu_gueltig"], f["hu_ueberfaellig"], f["hu_markttage_seit"] = True, False, 0
+            p.pop("hu_nachpruefung_bis", None)
+        else:
+            p["hu_nachpruefung_bis"] = self.markttag + NACHPRUEFUNG_FRIST_MARKTTAGE
+        self._schreibe("hu_vorgefuehrt", {"fahrzeug": p["id"], "ort": HU_ORT, "kosten_eur": eur(kosten)})
+        return {"ok": True, "bestanden": bestanden, "maengel": maengel, "kosten_cent": kosten,
+                "nachpruefung": nach}
+
+    def _aufbereiten(self, b: dict) -> dict:
+        """Aufbereitung in Walbek (K1 aufbereitung): der Spieler bringt das Auto selbst hin. Kosten je Umfang mal
+        Segmentfaktor, Dauer in Marktzeit; so lange steht das Auto dort und wird nicht verkauft. Danach sind die
+        Optikstufen gehoben (nie die Technik). Vorschlag (Claude)."""
+        p = self._suche(self.bestand, b.get("fahrzeug"))
+        if p is None:
+            return {"ok": False, "grund": "fahrzeug_unbekannt"}
+        cfg = self.modell["aufbereitung"]
+        umfang = b.get("umfang")
+        if umfang not in cfg["umfang"] or umfang == "keine":
+            return {"ok": False, "grund": "umfang_unbekannt"}
+        sperre = self._blockiert(p)
+        if sperre:
+            return {"ok": False, "grund": sperre}
+        f = p["fahrzeug"]
+        kosten = cent(cfg["umfang"][umfang]["kosten_eur"] * cfg["segment_kostenfaktor"][f["segment"]])
+        if kosten > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        self._buche(-kosten)
+        p["reparatur_cent"] += kosten
+        dauer = max(1, int(cfg["umfang"][umfang]["dauer_markttage"]))
+        p["aufbereitung_auftrag"] = {"umfang": umfang, "rest": dauer, "kosten_cent": kosten, "dauer": dauer,
+                                     "wert_vorher_cent": cent(P.marktwert(self._fahrzeug(f), self._tag(), self.markt,
+                                                                          modell=self.modell,
+                                                                          kanon=self.kanon)["marktwert_eur"])}
+        self._schreibe("aufbereitung_begonnen", {"fahrzeug": p["id"], "umfang": umfang, "mitarbeiter": AUFBEREITUNG_ORT})
+        return {"ok": True, "kosten_cent": kosten, "markttage": dauer}
+
+    def _aufbereitung_fertig(self, p: dict) -> None:
+        auftrag = p.pop("aufbereitung_auftrag")
+        cfg = self.modell["aufbereitung"]
+        umfang = auftrag["umfang"]
+        f = p["fahrzeug"]
+        for bt in cfg["umfang"][umfang]["hebt_optikstufen"]:
+            alt = int(f["zustand"].get(bt, 2))
+            f["zustand"][bt] = max(int(cfg["beste_erreichbare_stufe"][umfang]), alt - int(cfg["stufen_hebung"][umfang]))
+        f["aufbereitung"] = umfang
+        nachher = cent(P.marktwert(self._fahrzeug(f), self._tag(), self.markt, modell=self.modell,
+                                   kanon=self.kanon)["marktwert_eur"])
+        vorher = int(auftrag["wert_vorher_cent"])
+        self._schreibe("aufbereitung_abgeschlossen", {
+            "fahrzeug": p["id"], "kosten_eur": eur(auftrag["kosten_cent"]),
+            "dauer_tage": -(-int(auftrag["dauer"]) // self.faktor),
+            "preiswirkung_prozent": K.teile_gerundet((nachher - vorher) * 100, vorher) if vorher else 0})
 
     def _probefahrt(self, b: dict) -> dict:
         """Probefahrt als Pruefstufe (K9 pruefschritte kaltstart und probefahrt). Ohne 'selbst' die Hausrunde mit
@@ -638,6 +742,8 @@ class Spiel:
         bauteil = b.get("bauteil")
         if bauteil not in P.STANDARDZUSTAND:
             return {"ok": False, "grund": "bauteil_unbekannt"}
+        if p.get("aufbereitung_auftrag"):
+            return {"ok": False, "grund": "in_arbeit"}
         if p["fahrzeug"]["zustand"].get(bauteil, 2) <= 2:
             return {"ok": False, "grund": "nicht_noetig"}
         if any(w["fahrzeug"] == p["id"] and w["bauteil"] == bauteil for w in self.werkstatt):
@@ -732,6 +838,12 @@ class Spiel:
                 self._schreibe("werkstattauftrag_abgeschlossen", {
                     "auftrag": w["id"], "fahrzeug": w["fahrzeug"], "kosten_eur": eur(w["kosten_cent"]),
                     "dauer_stunden": w["stunden"], "zustand_nachher": ziel, "nacharbeit_noetig": notloesung})
+        # 4a. Aufbereitung, nach Fahrzeugnummer
+        for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
+            if p.get("aufbereitung_auftrag"):
+                p["aufbereitung_auftrag"]["rest"] -= 1
+                if p["aufbereitung_auftrag"]["rest"] <= 0:
+                    self._aufbereitung_fertig(p)
         # 4b. gutachten, nach Auftragsreihenfolge
         for g in list(self.gutachten):
             g["rest"] -= 1
@@ -766,7 +878,8 @@ class Spiel:
                 self._gespraech_ende(g, "kunde_abgesprungen", "keine_zeit")
         in_werkstatt = {w["fahrzeug"] for w in self.werkstatt}
         for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
-            if p["inserat_cent"] is None or p["id"] in in_werkstatt or p.get("gespraech"):
+            if p["inserat_cent"] is None or p["id"] in in_werkstatt or p.get("gespraech") \
+                    or p.get("aufbereitung_auftrag"):
                 continue
             f = self._fahrzeug(p["fahrzeug"])
             chance = P.verkaufswahrscheinlichkeit(f, p["inserat_cent"] / 100.0, tag, self.markt,
@@ -1341,6 +1454,10 @@ class Spiel:
                          "konkurrenz_cent": max(haendler, nordkranz),
                          "bieter": "nordkranz" if nordkranz > haendler else "haendler", "status": "offen"})
         self.auktion = {"woche": woche, "lose": lose}
+        if b.get("selbst_angereist"):
+            # Selbst nach Lindhafen gefahren: das ersteigerte Auto faehrt mit Kurzzeitkennzeichen heim statt per
+            # Transporter (K1 nebenkosten kurzzeitkennzeichen_eur). Vorschlag (Claude).
+            self.auktion["selbst_angereist"] = True
         self._schreibe("auktion_betreten", {"auktion": f"auktion_{woche}", "ort": "auktionshalle_lindhafen",
                                             "format": "offene_auktion", "lose": len(lose),
                                             "besichtigung_erlaubt": True})
@@ -1361,6 +1478,8 @@ class Spiel:
         zuschlag = min(limit, konkurrenz + int(self.konfig["auktion_schritt_cent"])) if gewinnt else konkurrenz
         kommission = cent(nk["auktion_kommission_fix_eur"] + nk["auktion_kommission_anteil"] * zuschlag / 100.0)
         transport = int(self.konfig["auktion_transport_cent"])
+        if self.auktion.get("selbst_angereist"):
+            transport = cent(self.modell["nebenkosten"]["kurzzeitkennzeichen_eur"])
         if gewinnt and zuschlag + kommission + transport > self.kasse_cent:
             return {"ok": False, "grund": "liquiditaet"}
         los["status"] = "gewonnen" if gewinnt else "verloren"

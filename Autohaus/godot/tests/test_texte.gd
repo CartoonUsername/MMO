@@ -75,6 +75,10 @@ func test_schluessel_der_handelsbildschirme() -> void:
 		pruefe_wahr(_hat("boerse.risiko_%s.zeile" % art), "Risiko " + art)
 	for art in ["bagatelle", "leicht", "mittel", "schwer"]:
 		pruefe_wahr(_hat("besichtigung.unfall_%s.option" % art), "Unfallart " + art)
+	for aktion in ["hu", "aufbereitung", "auktion", "zertifizierung"]:
+		pruefe_wahr(_hat("welt.aktion_%s.beschriftung" % aktion), "Ortsaktion " + aktion)
+	for umfang in ["basis", "standard", "premium"]:
+		pruefe_wahr(_hat("welt.umfang_%s.option" % umfang), "Aufbereitungsumfang " + umfang)
 	for bt in ProbefahrtListe.TESTS:
 		pruefe_wahr(_hat("welt.probefahrt_test_%s.zeile" % bt), "Probefahrt-Test " + bt)
 

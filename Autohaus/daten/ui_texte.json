@@ -1603,6 +1603,16 @@
       "en": "An entry is missing between day {tag_von} and day {tag_bis}.",
       "bildschirm": "fahrzeug"
     },
+    "fahrzeug.hu_faellig.zeile": {
+      "de": "HU fällig: zur Prüfstelle Grauthal fahren",
+      "en": "Test due: drive to the Grauthal test centre",
+      "bildschirm": "hof"
+    },
+    "fahrzeug.in_aufbereitung.zeile": {
+      "de": "in der Aufbereitung",
+      "en": "at the valeter",
+      "bildschirm": "hof"
+    },
     "fahrzeug.in_werkstatt.knopf": {
       "de": "In die Werkstatt",
       "en": "Send to workshop",
@@ -3392,9 +3402,96 @@
       "en": "Off the road",
       "bildschirm": "welt"
     },
+    "welt.aktion_aufbereitung.beschriftung": {
+      "de": "Aufbereitung",
+      "en": "Valeting",
+      "bildschirm": "welt"
+    },
+    "welt.aktion_auktion.beschriftung": {
+      "de": "Händlerauktion",
+      "en": "Dealer auction",
+      "bildschirm": "welt"
+    },
+    "welt.aktion_hu.beschriftung": {
+      "de": "Hauptuntersuchung",
+      "en": "Roadworthiness test",
+      "bildschirm": "welt"
+    },
+    "welt.aktion_zertifizierung.beschriftung": {
+      "de": "Innungsprüfung",
+      "en": "Guild inspection",
+      "bildschirm": "welt"
+    },
+    "welt.aufbereitung.knopf": {
+      "de": "{umfang} für {kosten}, {dauer}",
+      "en": "{umfang} for {kosten}, {dauer}",
+      "bildschirm": "welt"
+    },
+    "welt.aufbereitung_dauer.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "fertig in {anzahl} Tag",
+        "other": "fertig in {anzahl} Tagen"
+      },
+      "en": {
+        "one": "ready in {anzahl} day",
+        "other": "ready in {anzahl} days"
+      },
+      "bildschirm": "welt"
+    },
+    "welt.aufbereitung_erteilt.meldung": {
+      "de": "Das Auto bleibt in der Aufbereitung, bis es fertig ist. Fahr mit einem anderen Auto weiter (Tab).",
+      "en": "The car stays at the valeter until it is done. Carry on with another car (Tab).",
+      "bildschirm": "welt"
+    },
+    "welt.auktion.knopf": {
+      "de": "Selbst angereist: Kennzeichen {kosten}",
+      "en": "Came yourself: plate {kosten}",
+      "bildschirm": "welt"
+    },
+    "welt.auktion_ersparnis.zeile": {
+      "de": "Das ersteigerte Auto fährst du mit Kurzzeitkennzeichen heim, statt den Transporter für {transport} zu bezahlen.",
+      "en": "You drive the car you win home on a temporary plate instead of paying {transport} for the transporter.",
+      "bildschirm": "welt"
+    },
+    "welt.auktion_spaeter.zeile": {
+      "de": "Die Halle lässt dich ab Kapitel 4 mitbieten.",
+      "en": "The hall lets you bid from chapter 4.",
+      "bildschirm": "welt"
+    },
+    "welt.auto_in_arbeit.zeile": {
+      "de": "Dieses Auto ist gerade in der Aufbereitung oder in der Werkstatt.",
+      "en": "This car is currently at the valeter or in the workshop.",
+      "bildschirm": "welt"
+    },
     "welt.fahrzeug.zeile": {
       "de": "Du fährst: {fahrzeug}",
       "en": "You are driving: {fahrzeug}",
+      "bildschirm": "welt"
+    },
+    "welt.hu_bestanden.meldung": {
+      "de": "HU bestanden. Frische Plakette, das hebt den Preis.",
+      "en": "Test passed. A fresh sticker raises the price.",
+      "bildschirm": "welt"
+    },
+    "welt.hu_durchgefallen.meldung": {
+      "de": "HU nicht bestanden: {maengel}. Nachprüfung innerhalb eines Monats für {kosten}.",
+      "en": "Test failed: {maengel}. Re-test within a month for {kosten}.",
+      "bildschirm": "welt"
+    },
+    "welt.hu_nachpruefung.knopf": {
+      "de": "Nachprüfung: {kosten}",
+      "en": "Re-test: {kosten}",
+      "bildschirm": "welt"
+    },
+    "welt.hu_nicht_faellig.zeile": {
+      "de": "Die HU dieses Autos ist noch lange gültig.",
+      "en": "This car's roadworthiness test is still valid for a long time.",
+      "bildschirm": "welt"
+    },
+    "welt.hu_vorfuehren.knopf": {
+      "de": "HU vorführen: {kosten}",
+      "en": "Present for test: {kosten}",
       "bildschirm": "welt"
     },
     "welt.in_der_naehe.zeile": {
@@ -3402,14 +3499,39 @@
       "en": "Nearby: {ort}",
       "bildschirm": "welt"
     },
+    "welt.innung.knopf": {
+      "de": "Innungsprüfung beantragen: {kosten}",
+      "en": "Apply for guild inspection: {kosten}",
+      "bildschirm": "welt"
+    },
+    "welt.innung_erteilt.meldung": {
+      "de": "Antrag gestellt. Die Prüfer kommen.",
+      "en": "Application filed. The inspectors are coming.",
+      "bildschirm": "welt"
+    },
+    "welt.innung_spaeter.zeile": {
+      "de": "Die Innung nimmt Anträge ab Kapitel 5 an.",
+      "en": "The guild accepts applications from chapter 5.",
+      "bildschirm": "welt"
+    },
     "welt.karte.titel": {
       "de": "Karte der Region Grauthal",
       "en": "Map of the Grauthal region",
       "bildschirm": "welt"
     },
+    "welt.nicht_dein_auto.zeile": {
+      "de": "Mit diesem Auto geht das nicht: Es gehört nicht zu deinem Bestand.",
+      "en": "Not with this car: it is not part of your stock.",
+      "bildschirm": "welt"
+    },
     "welt.nichts_spuerbar.zeile": {
       "de": "Bisher fühlt sich alles in Ordnung an.",
       "en": "So far everything feels fine.",
+      "bildschirm": "welt"
+    },
+    "welt.nur_vorschau.zeile": {
+      "de": "Ohne Spielstand ist das nur eine Vorschau; nichts wird gespeichert.",
+      "en": "Without a saved game this is only a preview; nothing is saved.",
       "bildschirm": "welt"
     },
     "welt.oeffnen.knopf": {
@@ -3422,6 +3544,21 @@
       "en": "{region}  ·  {strasse}",
       "bildschirm": "welt",
       "gleich_ok": true
+    },
+    "welt.ortsaktion.titel": {
+      "de": "Du bist bei: {ort} ({aktion})",
+      "en": "You are at: {ort} ({aktion})",
+      "bildschirm": "welt"
+    },
+    "welt.ortsaktion_hinweis.zeile": {
+      "de": "Halte hier an: {aktion}",
+      "en": "Stop here: {aktion}",
+      "bildschirm": "welt"
+    },
+    "welt.ortsaktion_taste.zeile": {
+      "de": "E: erste Möglichkeit, oder mit der Maus wählen",
+      "en": "E: first option, or choose with the mouse",
+      "bildschirm": "welt"
     },
     "welt.probefahrt.titel": {
       "de": "Probefahrt: {fahrzeug}",
@@ -3503,6 +3640,21 @@
       "en": "{kmh} km/h",
       "bildschirm": "welt",
       "gleich_ok": true
+    },
+    "welt.umfang_basis.option": {
+      "de": "Basis: Lack und Innenraum",
+      "en": "Basic: paint and interior",
+      "bildschirm": "welt"
+    },
+    "welt.umfang_premium.option": {
+      "de": "Premium: zwei Stufen besser",
+      "en": "Premium: two levels better",
+      "bildschirm": "welt"
+    },
+    "welt.umfang_standard.option": {
+      "de": "Standard: dazu Reifen und Karosserie",
+      "en": "Standard: plus tyres and body",
+      "bildschirm": "welt"
     },
     "werkstatt.abgelehnt.meldung": {
       "de": "Abgelehnt.",

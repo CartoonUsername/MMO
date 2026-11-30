@@ -78,6 +78,9 @@ func _ready() -> void:
 		meldung.text = hinweis
 	if ProbefahrtAuftrag.wartet_auf_kern():
 		_probefahrt_zurueck()
+	if Ortsbesuch.auktion:
+		Ortsbesuch.leeren()
+		_auktion_selbst_angereist()
 	_zeige_faellige()
 	var bilder := _argument("--spiel-bilder")
 	if bilder != "":
@@ -334,6 +337,14 @@ func _auf_gespraechszug(b: Dictionary) -> void:
 func _auktion_oeffnen() -> void:
 	if int(spiel.auktion["woche"]) != (spiel.spieltag() - 1) / 7:
 		_melde(spiel.befehl({"art": "auktion_betreten"}), T.t("auktion.betreten.meldung"))
+	auktion_fenster.oeffne(spiel, kanon)
+
+
+## Aus der Welt selbst nach Lindhafen gefahren (2026-11-30): Kennzeichen statt Transporter. War der Spieler diese
+## Woche schon in der Halle, oeffnet sich nur das Fenster.
+func _auktion_selbst_angereist() -> void:
+	if int(spiel.auktion["woche"]) != (spiel.spieltag() - 1) / 7:
+		_melde(spiel.befehl({"art": "auktion_betreten", "selbst_angereist": true}), T.t("auktion.betreten.meldung"))
 	auktion_fenster.oeffne(spiel, kanon)
 
 
@@ -669,6 +680,10 @@ func _zeige_bestand() -> void:
 			status.append(T.t("fahrzeug.gutachten_laeuft.zeile"))
 		if in_werkstatt.has(p["id"]):
 			status.append(T.t("fahrzeug.in_werkstatt.zeile"))
+		if p.has("aufbereitung_auftrag"):
+			status.append(T.t("fahrzeug.in_aufbereitung.zeile"))
+		if spiel.hu_faellig(f):
+			status.append(T.t("fahrzeug.hu_faellig.zeile"))
 		if p.has("gespraech"):
 			status.append(T.t("fahrzeug.kunde_wartet.zeile"))
 		if p["inserat_cent"] != null:

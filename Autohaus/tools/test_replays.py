@@ -38,8 +38,8 @@ class Replays(unittest.TestCase):
 
     def test_pflicht_replays_vorhanden(self):
         # die drei Pflicht-Replays aus M1, die Probefahrt-Woche und die Pruefauftraege (2026-11-30)
-        self.assertEqual(sorted(REPLAYS), ["erste_woche", "hundert_tage_bot", "pleite_mit_vorwarnung",
-                                           "probefahrt_woche", "pruefauftraege"])
+        self.assertEqual(sorted(REPLAYS), sorted(["erste_woche", "hundert_tage_bot", "pleite_mit_vorwarnung",
+                                                  "probefahrt_woche", "pruefauftraege", "ortsbesuche"]))
 
     def test_alle_replays_ergeben_ihre_pruefwerte(self):
         for name, r in REPLAYS.items():
