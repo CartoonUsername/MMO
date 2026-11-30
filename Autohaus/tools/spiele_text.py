@@ -46,6 +46,7 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   umstellen f2 grauthal|hof   ein Auto per Ueberfuehrung in einen Zweigbetrieb oder zurueck zum Hof
   personal | ausschreiben mechaniker|werkstattmeister|verkaeufer|aufbereiter | einstellen b1
   gehalt m1 3200 | kuendigen m1 | hausaufbereitung f2 basis|standard|premium   Mitarbeiter
+  verkauf | bank | zusatz garantie|zulassung|winterraeder an|aus   Bank und Zusatzprodukte
   kennzeichen              Zulassungsstelle: rotes Haendlerkennzeichen (600 EUR, ein Jahr, keine Kurzzeitkennzeichen)
   schrott f2               zum Schrottplatz Immen: verschrotten zum Schrottwert
   hu f2                    zur Pruefstelle fahren (HU 163 EUR, Nachpruefung 20 EUR)
@@ -491,6 +492,19 @@ class Textspiel:
             r = self.befehl({"art": "aufbereiten", "fahrzeug": args[0], "umfang": args[1], "im_haus": True})
             if r["ok"]:
                 self.sag(f"  Aufbereitung im Haus fuer {eur(r['kosten_cent'])} Material, {r['markttage']} Markttage.")
+        elif c == "verkauf":
+            a = self.spiel.verkaufsplus_ansicht()
+            self.sag(f"  Bankpartner: {'ja' if a['bank'] else 'nein'} ({a['verkaeufe']} von {a['mindest_verkaeufe']} Verkaeufen)"
+                     f" · zusaetzlich verdient {eur(a['erloes_cent'])}")
+            for produkt, d in a["produkte"].items():
+                self.sag(f"  {produkt}: {'an' if d['an'] else 'aus'} · {d['erloes_eur'][0]} bis {d['erloes_eur'][1]} EUR,"
+                         f" Aufwand {d['aufwand_promille'] / 10:.0f} von 100, Quote {d['quote_promille'] / 10:.0f} von 100")
+        elif c == "bank":
+            if self.befehl({"art": "bankpartner"})["ok"]:
+                self.sag("  Die Regionalbank ist jetzt dein Finanzierungspartner.")
+        elif c == "zusatz" and len(args) > 1:
+            if self.befehl({"art": "zusatzprodukt", "produkt": args[0], "an": args[1] == "an"})["ok"]:
+                self.sag("  Verkaufsangebot geaendert.")
         elif c == "kennzeichen":
             r = self.befehl({"art": "haendlerkennzeichen"})
             if r["ok"]:

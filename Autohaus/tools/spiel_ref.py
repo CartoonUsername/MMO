@@ -92,7 +92,8 @@ TAGESUHR = {"beginn": 7 * 60, "feierabend": 19 * 60,
                         "markt_beobachten": 20, "kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120,
                         "zertifizierung": 30, "haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20,
                         "zweigbetrieb": 20, "ueberstellen": 60,
-                        "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15}}
+                        "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15,
+                        "bankpartner": 45}}
 # Handlungen an einem Angebot: beim ersten Mal kommt die Wegzeit dazu (hinfahren, Termin, zurueck).
 MIT_WEG = ("pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine")
 
@@ -197,6 +198,19 @@ SCHWERPUNKT_PROMILLE = 1100
 # Werkstattmeister faengt Nacharbeit vor dem Kunden ab; Verkaeufer heben die Verkaufschance am Hof um 25 Prozent
 # (zusammen hoechstens 50, K1); Aufbereiter bereiten im Haus auf (nur Material, 30 Prozent des Fremdpreises); die
 # Hofleitung uebernimmt jeden Zweigbetrieb. In der Einarbeitung (14 Markttage) halbe Leistung, doppelte Fehler.
+# Verkaufsprodukte (AP31, Inhaberwunsch V26; Vorschlag Claude nach K1): Bankpartner der Regionalbank ab fuenf Verkaeufen
+# (die Bank will Umsatz sehen). Dann finanziert jeder vierte Kaeufer ueber die Bank (K1 finanzierung.vermittlungsquote),
+# junge Autos bis vier Jahre zu 40 Prozent als Leasing; Provision einmalig 200 bis 600 EUR (K1). Weil mehr Kunden
+# sich das Auto leisten koennen, steigt die Verkaufschance um 8 Prozent. Zusatzprodukte, die der Spieler anbietet:
+# Garantie (K1 gewaehrleistung.garantieprodukt: 150 bis 600 EUR, 60 Prozent eigener Aufwand, 35 Prozent nehmen sie),
+# Zulassungsservice (K1 nebenkosten.zulassung_dienstleistung_eur 110 EUR, 30 Prozent Aufwand, 60 Prozent nehmen ihn),
+# Winterraeder von Oktober bis Februar (480 bis 900 EUR, 70 Prozent Aufwand, 20 Prozent). Ertrag immer nur mit Verkauf.
+BANK = {"ort": "regionalbank_grauthal", "mindest_verkaeufe": 5, "nachfrage_promille": 1080, "leasing_hoechstalter": 4,
+        "leasing_promille": 400, "laufzeiten": (36, 48, 60)}
+ZUSATZ = {"zulassung": {"erloes_eur": (110, 110), "aufwand_promille": 300, "quote_promille": 600, "monate": ()},
+          "winterraeder": {"erloes_eur": (480, 900), "aufwand_promille": 700, "quote_promille": 200,
+                           "monate": (10, 11, 12, 1, 2)}}
+PRODUKTE = ("garantie", "zulassung", "winterraeder")
 EINSTELLBAR = ("mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter")
 ROLLEN = AUSBAU["rollen"]
 LERNEN = AUSBAU["lernen"]
@@ -289,29 +303,28 @@ def _nummer(kennung: str) -> int:
 SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7,
               "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000, "pruefstufen_getrennt": True,
               "tagesuhr": True, "ruhetag": True, "diagnose": True, "ausbau": True, "immobilien": True,
-              "zweigbetriebe": True, "mitarbeiter": True}
-# Der Spielmodus vor der Probefahrt-Pruefstufe (bis 2026-11-29): Golden-Vektoren und Replays aus dieser Zeit
-# laufen weiter damit und bleiben unveraendert gueltig.
-SPIELMODUS_V1 = {k: v for k, v in SPIELMODUS.items() if k not in ("pruefstufen_getrennt", "tagesuhr", "ruhetag",
-                                                                  "diagnose", "ausbau", "immobilien", "zweigbetriebe",
-                                                                  "mitarbeiter")}
-# Der Spielmodus vor der Tagesuhr (bis Mittag 2026-11-30): die Replays dieses Tages laufen weiter damit.
-SPIELMODUS_V2 = {k: v for k, v in SPIELMODUS.items() if k not in ("tagesuhr", "ruhetag", "diagnose", "ausbau",
-                                                                  "immobilien", "zweigbetriebe", "mitarbeiter")}
-# Der Spielmodus vor dem Ruhetag (bis Abend 2026-11-30): Replays mit Tagesuhr, aber ohne Sonntag.
-SPIELMODUS_V3 = {k: v for k, v in SPIELMODUS.items() if k not in ("ruhetag", "diagnose", "ausbau", "immobilien",
-                                                                  "zweigbetriebe", "mitarbeiter")}
-# Der Spielmodus vor der Diagnose-Meisterschaft (bis Abend 2026-11-30): Replay mit Abendberichten.
-SPIELMODUS_V4 = {k: v for k, v in SPIELMODUS.items() if k not in ("diagnose", "ausbau", "immobilien", "zweigbetriebe",
-                                                                  "mitarbeiter")}
-# Der Spielmodus vor der Bau-Engine (bis Abend 2026-11-30): Replays mit Diagnose, Zulassung und Spielfigur.
-SPIELMODUS_V5 = {k: v for k, v in SPIELMODUS.items() if k not in ("ausbau", "immobilien", "zweigbetriebe", "mitarbeiter")}
-# Der Spielmodus vor der Immobilien-Engine (bis Abend 2026-11-30): Replay der Bau-Engine.
-SPIELMODUS_V6 = {k: v for k, v in SPIELMODUS.items() if k not in ("immobilien", "zweigbetriebe", "mitarbeiter")}
-# Der Spielmodus vor den Zweigbetrieben (bis Abend 2026-11-30): Replay der Immobilien-Engine.
-SPIELMODUS_V7 = {k: v for k, v in SPIELMODUS.items() if k not in ("zweigbetriebe", "mitarbeiter")}
-# Der Spielmodus vor den Mitarbeitern (bis Abend 2026-11-30): Replay der Zweigbetriebe.
-SPIELMODUS_V8 = {k: v for k, v in SPIELMODUS.items() if k != "mitarbeiter"}
+              "zweigbetriebe": True, "mitarbeiter": True, "verkaufsprodukte": True}
+# Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
+# Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
+# dieselben Stande als feste Woerterbuecher).
+SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "ausbau", "immobilien", "zweigbetriebe",
+                  "mitarbeiter", "verkaufsprodukte")
+
+
+def _modus_vor(schalter: str) -> dict:
+    spaeter = SCHALTER_FOLGE[SCHALTER_FOLGE.index(schalter):]
+    return {k: v for k, v in SPIELMODUS.items() if k not in spaeter}
+
+
+SPIELMODUS_V1 = _modus_vor("pruefstufen_getrennt")  # bis 2026-11-29
+SPIELMODUS_V2 = _modus_vor("tagesuhr")              # bis Mittag 2026-11-30
+SPIELMODUS_V3 = _modus_vor("ruhetag")               # Replays mit Tagesuhr, ohne Sonntag
+SPIELMODUS_V4 = _modus_vor("diagnose")              # Replay mit Abendberichten
+SPIELMODUS_V5 = _modus_vor("ausbau")                # Replays mit Diagnose, Zulassung, Spielfigur
+SPIELMODUS_V6 = _modus_vor("immobilien")            # Replay der Bau-Engine
+SPIELMODUS_V7 = _modus_vor("zweigbetriebe")         # Replay der Immobilien-Engine
+SPIELMODUS_V8 = _modus_vor("mitarbeiter")           # Replay der Zweigbetriebe
+SPIELMODUS_V9 = _modus_vor("verkaufsprodukte")      # Replay der Mitarbeiter
 
 
 class Spiel:
@@ -359,6 +372,7 @@ class Spiel:
         self.immobilien = self._immobilien_neu()  # Immobilien-Engine (AP28, nur wirksam mit konfig immobilien)
         self.zweig = self._zweig_neu()  # Zweigbetriebe (AP29, nur wirksam mit konfig zweigbetriebe)
         self.personal = self._personal_neu()  # Mitarbeiter (AP30, nur wirksam mit konfig mitarbeiter)
+        self.verkaufsplus = self._verkaufsplus_neu()  # Bank und Zusatzprodukte (AP31, konfig verkaufsprodukte)
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.diagnose = self._diagnose_neu()  # Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -545,6 +559,10 @@ class Spiel:
             ergebnis = self._kuendigen(b)
         elif art == "gehalt_aendern":
             ergebnis = self._gehalt_aendern(b)
+        elif art == "bankpartner":
+            ergebnis = self._bankpartner(b)
+        elif art == "zusatzprodukt":
+            ergebnis = self._zusatzprodukt(b)
         elif art == "angebot_besuchen":
             ergebnis = self._angebot_besuchen(b)
         elif art == "spielfigur":
@@ -1427,6 +1445,97 @@ class Spiel:
                         "rest_tage": bau["rest_tage"] if bau else 0}
         return {"standorte": aus, "hofleitung_cent": cent(HOFLEITUNG_EUR_MONAT) * len(self.zweig["offen"]),
                 "am_hof": self.am_hof()}
+
+    # ------------------------------------------------------------------ Bank und Zusatzprodukte (AP31)
+    @staticmethod
+    def _verkaufsplus_neu() -> dict:
+        return {"bank": False, "produkte": [], "erloes_cent": 0, "vermittelt": 0, "zusatz": 0}
+
+    def produkt_daten(self, produkt: str) -> dict:
+        """Erloesspanne, Aufwand und Abschlussquote in Promille; die Garantie kommt aus K1."""
+        if produkt == "garantie":
+            g = self.modell["gewaehrleistung"]["garantieprodukt"]
+            return {"erloes_eur": tuple(int(x) for x in g["erloes_eur"]), "monate": (),
+                    "aufwand_promille": int(round(g["eigener_aufwand_anteil"] * 1000)),
+                    "quote_promille": int(round(g["abschlussquote"] * 1000))}
+        return ZUSATZ[produkt]
+
+    def _bankpartner(self, b: dict) -> dict:
+        if not self.konfig.get("verkaufsprodukte", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        if self.verkaufsplus["bank"]:
+            return {"ok": False, "grund": "schon_partner"}
+        if len(self.verkauft) < BANK["mindest_verkaeufe"]:
+            return {"ok": False, "grund": "zu_wenig_umsatz"}
+        self.verkaufsplus["bank"] = True
+        self._schreibe("bankpartner_vereinbart", {"bank": BANK["ort"], "verkaeufe": len(self.verkauft)})
+        return {"ok": True}
+
+    def _zusatzprodukt(self, b: dict) -> dict:
+        if not self.konfig.get("verkaufsprodukte", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        produkt = b.get("produkt")
+        if produkt not in PRODUKTE:
+            return {"ok": False, "grund": "produkt_unbekannt"}
+        an = bool(b.get("an", True))
+        liste = self.verkaufsplus["produkte"]
+        if (produkt in liste) == an:
+            return {"ok": False, "grund": "unveraendert"}
+        if an:
+            liste.append(produkt)
+        else:
+            liste.remove(produkt)
+        self._schreibe("verkaufsangebot_geaendert", {"produkt": produkt, "an": an})
+        return {"ok": True}
+
+    def _verkaufsplus_abschluss(self, p: dict, f: P.Fahrzeug, kid: str, tag: P.Tag) -> None:
+        """Nach dem Kaufvertrag: Finanzierung oder Leasing ueber die Bank, dann die angebotenen Zusatzprodukte."""
+        vp = self.verkaufsplus
+        if vp["bank"]:
+            fin = self.modell["finanzierung"]
+            if K.zufall(self.seed, "finanzierung", kid, self.markttag, 0) < fin["vermittlungsquote"]:
+                lo, hi = int(fin["vermittlungsprovision_eur"][0]), int(fin["vermittlungsprovision_eur"][1])
+                provision = cent(lo + int(K.zufall(self.seed, "finanzierung", kid, self.markttag, 1) * (hi - lo + 1)))
+                laufzeit = BANK["laufzeiten"][int(K.zufall(self.seed, "finanzierung", kid, self.markttag, 2) * 3)]
+                self._buche(provision)
+                vp["erloes_cent"] += provision
+                vp["vermittelt"] += 1
+                if f.alter_jahre <= BANK["leasing_hoechstalter"] \
+                        and K.zufall(self.seed, "finanzierung", kid, self.markttag, 3) * 1000 < BANK["leasing_promille"]:
+                    self._schreibe("leasing_vermittelt", {"fahrzeug": p["id"], "kunde": kid, "laufzeit_monate": laufzeit,
+                                                          "provision_eur": eur(provision)})
+                else:
+                    self._schreibe("finanzierung_vermittelt", {"fahrzeug": p["id"], "kunde": kid,
+                                                               "laufzeit_monate": laufzeit, "provision_eur": eur(provision),
+                                                               "schlussrate_eur": 0})
+        for i, produkt in enumerate(PRODUKTE):
+            if produkt not in vp["produkte"]:
+                continue
+            d = self.produkt_daten(produkt)
+            if d["monate"] and tag.monat not in d["monate"]:
+                continue
+            if K.zufall(self.seed, "zusatz", kid, self.markttag, 2 * i) * 1000 >= d["quote_promille"]:
+                continue
+            lo, hi = d["erloes_eur"]
+            erloes = cent(lo + int(K.zufall(self.seed, "zusatz", kid, self.markttag, 2 * i + 1) * (hi - lo + 1)))
+            aufwand = K.teile_gerundet(erloes * d["aufwand_promille"], 1000)
+            self._buche(erloes - aufwand)
+            vp["erloes_cent"] += erloes - aufwand
+            vp["zusatz"] += 1
+            self._schreibe("zusatzprodukt_verkauft", {"fahrzeug": p["id"], "kunde": kid, "produkt": produkt,
+                                                      "erloes_eur": eur(erloes), "eigener_aufwand_eur": eur(aufwand)})
+
+    def verkaufsplus_ansicht(self) -> dict:
+        produkte = {}
+        for produkt in PRODUKTE:
+            d = self.produkt_daten(produkt)
+            produkte[produkt] = {"an": produkt in self.verkaufsplus["produkte"], "erloes_eur": list(d["erloes_eur"]),
+                                 "aufwand_promille": d["aufwand_promille"], "quote_promille": d["quote_promille"],
+                                 "monate": list(d["monate"])}
+        return {"bank": self.verkaufsplus["bank"], "verkaeufe": len(self.verkauft),
+                "mindest_verkaeufe": BANK["mindest_verkaeufe"], "produkte": produkte,
+                "erloes_cent": self.verkaufsplus["erloes_cent"], "vermittelt": self.verkaufsplus["vermittelt"],
+                "zusatz": self.verkaufsplus["zusatz"]}
 
     # ------------------------------------------------------------------ Mitarbeiter (AP30)
     @staticmethod
@@ -2563,6 +2672,8 @@ class Spiel:
                     chance = chance * (100 + self.ausbau_summe("kundenstrom_prozent")) / 100.0
                 if self.konfig.get("mitarbeiter", False) and self.verkaeufer_promille():
                     chance = chance * (1000 + self.verkaeufer_promille()) / 1000.0
+            if self.konfig.get("verkaufsprodukte", False) and self.verkaufsplus["bank"]:
+                chance = chance * BANK["nachfrage_promille"] / 1000.0
             if K.zufall(self.seed, "kunden", p["id"], self.markttag, 0) >= chance:
                 continue
             if self.konfig["verkaufsgespraech"] == "spieler" and self.verhandlung:
@@ -2633,6 +2744,8 @@ class Spiel:
             "fahrzeug": p["id"], "kunde": kid, "verkaufspreis_eur": eur(vk), "einkaufspreis_eur": eur(p["ek_cent"]),
             "standtage": (markttage + self.faktor - 1) // self.faktor, "markttage": markttage,
             "rohertrag_eur": eur(rohertrag), "differenzbesteuerung": True, "kanal": self.konfig["kanal"]})
+        if self.konfig.get("verkaufsprodukte", False):
+            self._verkaufsplus_abschluss(p, f, kid, tag)
         return kid
 
     def _tag_abschliessen(self, spieltag: int) -> None:
@@ -3350,6 +3463,8 @@ class Spiel:
             stand["zweig"] = self.zweig
         if self.konfig.get("mitarbeiter", False):
             stand["personal"] = self.personal
+        if self.konfig.get("verkaufsprodukte", False):
+            stand["verkaufsplus"] = self.verkaufsplus
         return copy.deepcopy(stand)
 
     @classmethod
@@ -3384,6 +3499,7 @@ class Spiel:
         s.immobilien = stand.get("immobilien", s._immobilien_neu())
         s.zweig = stand.get("zweig", s._zweig_neu())
         s.personal = stand.get("personal", s._personal_neu())
+        s.verkaufsplus = stand.get("verkaufsplus", s._verkaufsplus_neu())
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])

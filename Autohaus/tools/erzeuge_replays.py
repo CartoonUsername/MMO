@@ -636,7 +636,7 @@ def mitarbeiter(modell, kanon, quests, drehbuch, vd) -> dict:
     Verkaeufer, Aufbereiter (Jonas Wiegand) und Werkstattmeister einstellen; Aufbereitung im Haus, eine angeordnete
     Notloesung, das Gehalt des Aufbereiters unter das Band senken (er kuendigt), den Verkaeufer entlassen."""
     seed = "replay-mitarbeiter"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=20_000_000)  # Loehne fuer vier Leute ueber drei Marktmonate
+    konfig = dict(S.SPIELMODUS_V9, startkasse_cent=20_000_000)  # Loehne fuer vier Leute ueber drei Marktmonate
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -701,6 +701,44 @@ def mitarbeiter(modell, kanon, quests, drehbuch, vd) -> dict:
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), personal=s.personal_ansicht())}
 
 
+def verkaufsplus(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Bank und Zusatzprodukte (AP31): Garantie, Zulassung und Winterraeder anbieten, Bankpartner erst nach fuenf
+    Verkaeufen (vorher abgelehnt), dann Finanzierung und Leasing; nach 30 Tagen die Zulassung wieder herausnehmen."""
+    seed = "replay-verkaufsplus"
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    for produkt in S.PRODUKTE:
+        tu({"art": "zusatzprodukt", "produkt": produkt, "an": True})
+    tu({"art": "zusatzprodukt", "produkt": "garantie", "an": True})   # schon an
+    tu({"art": "bankpartner"})                                        # noch zu wenig Umsatz
+    for tag in range(40):
+        if not s.verkaufsplus["bank"] and len(s.verkauft) >= S.BANK["mindest_verkaeufe"] and not s.ist_ruhetag():
+            tu({"art": "bankpartner"})
+        if tag == 30:
+            tu({"art": "zusatzprodukt", "produkt": "zulassung", "an": False})
+        for _ in range(2):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    fehlt = [e for e in ("bankpartner_vereinbart", "finanzierung_vermittelt", "leasing_vermittelt", "zusatzprodukt_verkauft")
+             if e not in ids]
+    assert not fehlt, fehlt
+    produkte = {e["parameter"]["produkt"] for e in s.protokoll.ereignisse if e["id"] == "zusatzprodukt_verkauft"}
+    assert produkte == set(S.PRODUKTE), produkte
+    return {"name": "verkaufsplus", "beschreibung": "Bankpartner, Finanzierung, Leasing und Zusatzprodukte (AP31, "
+            "2026-11-30).", "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), verkaufsplus=s.verkaufsplus_ansicht())}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -727,7 +765,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

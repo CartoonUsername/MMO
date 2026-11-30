@@ -1576,3 +1576,59 @@ class Mitarbeiter(unittest.TestCase):
         alt = S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V8), QUESTS, VERHANDLUNG)
         self.assertNotIn("personal", alt.schnappschuss(), "aeltere Staende bleiben byte-gleich")
         self.assertEqual(alt.befehl({"art": "ausschreiben", "rolle": "verkaeufer"})["grund"], "nicht_vorgesehen")
+
+
+class Verkaufsplus(unittest.TestCase):
+    """AP31: Bankpartner, Finanzierung, Leasing, Zusatzprodukte."""
+
+    def spiel(self):
+        s = S.Spiel("plus", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        return s
+
+    def test_bank_erst_nach_fuenf_verkaeufen(self):
+        s = self.spiel()
+        self.assertEqual(s.befehl({"art": "bankpartner"})["grund"], "zu_wenig_umsatz")
+        s.verkauft += [{"id": "x"}] * 5
+        self.assertTrue(s.befehl({"art": "bankpartner"})["ok"])
+        self.assertEqual(s.befehl({"art": "bankpartner"})["grund"], "schon_partner")
+
+    def test_garantie_aus_k1(self):
+        s = self.spiel()
+        d = s.produkt_daten("garantie")
+        self.assertEqual(d["erloes_eur"], (150, 600))
+        self.assertEqual((d["aufwand_promille"], d["quote_promille"]), (600, 350))
+
+    def test_zusatz_nur_mit_ertrag_beim_verkauf(self):
+        s = self.spiel()
+        self.assertTrue(s.befehl({"art": "zusatzprodukt", "produkt": "zulassung", "an": True})["ok"])
+        self.assertEqual(s.befehl({"art": "zusatzprodukt", "produkt": "zulassung", "an": True})["grund"], "unveraendert")
+        kasse = s.kasse_cent
+        for _ in range(7):
+            s.schritt()
+        zusatz = [e for e in s.protokoll.ereignisse if e["id"] == "zusatzprodukt_verkauft"]
+        verkauf = [e for e in s.protokoll.ereignisse if e["id"] == "fahrzeug_verkauft"]
+        self.assertLessEqual(len(zusatz), len(verkauf), "Zusatzertrag nur mit einem Verkauf")
+        del kasse
+
+    def test_winterraeder_nur_im_winter(self):
+        s = self.spiel()
+        s.verkaufsplus["produkte"] = ["winterraeder"]
+        tag = s._tag()
+        for monat, erwartet in ((7, 0), (12, None)):
+            vorher = len(s.protokoll.ereignisse)
+            for i in range(40):  # 40 Kaeufer: im Juli keiner, im Dezember etwa jeder fuenfte
+                s._verkaufsplus_abschluss({"id": "f1"}, None, f"k{monat}-{i}", type(tag)(1, 0, monat, 1))
+            neu = len(s.protokoll.ereignisse) - vorher
+            if erwartet == 0:
+                self.assertEqual(neu, 0)
+            else:
+                self.assertGreater(neu, 0)
+
+    def test_schnappschuss(self):
+        s = self.spiel()
+        s.befehl({"art": "zusatzprodukt", "produkt": "garantie", "an": True})
+        geladen = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(geladen.verkaufsplus, s.verkaufsplus)
+        alt = S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V9), QUESTS, VERHANDLUNG)
+        self.assertNotIn("verkaufsplus", alt.schnappschuss())

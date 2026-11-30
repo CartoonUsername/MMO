@@ -22,7 +22,7 @@ const TAGESUHR := {"beginn": 420, "feierabend": 1140,
 		"aufbereiten": 15, "fremdreparatur": 15, "gebrauchtteil": 30, "an_grosshandel": 20, "markt_beobachten": 20,
 		"kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120, "zertifizierung": 30,
 		"haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20, "zweigbetrieb": 20,
-		"ueberstellen": 60, "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15}}
+		"ueberstellen": 60, "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15, "bankpartner": 45}}
 const MIT_WEG := ["pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine"]
 
 ## Probefahrt als Pruefstufe (wie spiel_ref): Sichtpruefung deckt nur ihre Baugruppen auf, der Rest kommt mit der
@@ -94,6 +94,12 @@ const UEBERFUEHRUNG_EUR := 90
 const SCHWERPUNKT_PROMILLE := 1100
 ## Mitarbeiter (wie spiel_ref, AP30): einstellbare Rollen, Anzeige, Fristen, Lohnaufschlag, Material im Haus,
 ## Verkaeufer-Hebel (K1), Stimmung und Namen der Bewerber.
+## Bank und Zusatzprodukte (wie spiel_ref, AP31).
+const BANK := {"ort": "regionalbank_grauthal", "mindest_verkaeufe": 5, "nachfrage_promille": 1080, "leasing_hoechstalter": 4,
+	"leasing_promille": 400, "laufzeiten": [36, 48, 60]}
+const ZUSATZ := {"zulassung": {"erloes_eur": [110, 110], "aufwand_promille": 300, "quote_promille": 600, "monate": []},
+	"winterraeder": {"erloes_eur": [480, 900], "aufwand_promille": 700, "quote_promille": 200, "monate": [10, 11, 12, 1, 2]}}
+const PRODUKTE := ["garantie", "zulassung", "winterraeder"]
 const EINSTELLBAR := ["mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter"]
 const PERSONAL := {"anzeige_eur": 120, "bewerber_markttage": 14, "kuendigungsfrist_markttage": 28, "aufschlag_prozent": 22,
 	"material_prozent": 30, "verkaeufer_promille": 250, "verkaeufer_deckel_promille": 500,
@@ -138,6 +144,11 @@ const RUF_ERHOLUNG_SPIELTAGE := 28
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true}
+## Der Spielmodus vor Bank und Zusatzprodukten (bis Abend 2026-11-30).
+const SPIELMODUS_V9 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true}
 ## Der Spielmodus vor den Mitarbeitern (bis Abend 2026-11-30).
@@ -203,6 +214,7 @@ var ausbau: Dictionary = _ausbau_neu()  ## Bau-Engine (AP26, nur wirksam mit kon
 var immobilien: Dictionary = _immobilien_neu()  ## Immobilien-Engine (AP28, nur wirksam mit konfig immobilien)
 var zweig: Dictionary = _zweig_neu()  ## Zweigbetriebe (AP29, nur wirksam mit konfig zweigbetriebe)
 var personal: Dictionary = _personal_neu()  ## Mitarbeiter (AP30, nur wirksam mit konfig mitarbeiter)
+var verkaufsplus: Dictionary = _verkaufsplus_neu()  ## Bank und Zusatzprodukte (AP31, konfig verkaufsprodukte)
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
 var ruf_kaeufer := 0            ## Ruf bei Kaeufern in Punkten (0 = neutral)
 var diagnose: Dictionary = _diagnose_neu()  ## Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -309,6 +321,8 @@ func schnappschuss() -> Dictionary:
 		stand["zweig"] = zweig.duplicate(true)
 	if konfig.get("mitarbeiter", false):
 		stand["personal"] = personal.duplicate(true)
+	if konfig.get("verkaufsprodukte", false):
+		stand["verkaufsplus"] = verkaufsplus.duplicate(true)
 	return stand
 
 
@@ -360,6 +374,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.immobilien = KernRechnen.ganzzahlig(stand["immobilien"]) if stand.has("immobilien") else _immobilien_neu()
 	s.zweig = KernRechnen.ganzzahlig(stand["zweig"]) if stand.has("zweig") else _zweig_neu()
 	s.personal = KernRechnen.ganzzahlig(stand["personal"]) if stand.has("personal") else _personal_neu()
+	s.verkaufsplus = KernRechnen.ganzzahlig(stand["verkaufsplus"]) if stand.has("verkaufsplus") else _verkaufsplus_neu()
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -562,6 +577,10 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _kuendigen(b)
 		"gehalt_aendern":
 			ergebnis = _gehalt_aendern(b)
+		"bankpartner":
+			ergebnis = _bankpartner(b)
+		"zusatzprodukt":
+			ergebnis = _zusatzprodukt(b)
 		"angebot_besuchen":
 			ergebnis = _angebot_besuchen(b)
 		"spielfigur":
@@ -1559,6 +1578,104 @@ func zweig_ansicht() -> Dictionary:
 			"dauer_tage": int(d["dauer_tage"]), "voraussetzung": (d["voraussetzung"] as Array).duplicate(), "rest_tage": rest}
 	return {"standorte": aus, "hofleitung_cent": HOFLEITUNG_EUR_MONAT * 100 * (zweig["offen"] as Array).size(),
 		"am_hof": am_hof()}
+
+
+# ------------------------------------------------------------------ Bank und Zusatzprodukte (AP31)
+static func _verkaufsplus_neu() -> Dictionary:
+	return {"bank": false, "produkte": [], "erloes_cent": 0, "vermittelt": 0, "zusatz": 0}
+
+
+## Erloesspanne, Aufwand und Abschlussquote in Promille; die Garantie kommt aus K1.
+func produkt_daten(produkt: String) -> Dictionary:
+	if produkt == "garantie":
+		var g: Dictionary = modell["gewaehrleistung"]["garantieprodukt"]
+		return {"erloes_eur": [int(g["erloes_eur"][0]), int(g["erloes_eur"][1])], "monate": [],
+			"aufwand_promille": int(round(float(g["eigener_aufwand_anteil"]) * 1000)),
+			"quote_promille": int(round(float(g["abschlussquote"]) * 1000))}
+	return ZUSATZ[produkt]
+
+
+func _bankpartner(_b: Dictionary) -> Dictionary:
+	if not konfig.get("verkaufsprodukte", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	if verkaufsplus["bank"]:
+		return {"ok": false, "grund": "schon_partner"}
+	if verkauft.size() < int(BANK["mindest_verkaeufe"]):
+		return {"ok": false, "grund": "zu_wenig_umsatz"}
+	verkaufsplus["bank"] = true
+	_schreibe("bankpartner_vereinbart", {"bank": BANK["ort"], "verkaeufe": verkauft.size()})
+	return {"ok": true}
+
+
+func _zusatzprodukt(b: Dictionary) -> Dictionary:
+	if not konfig.get("verkaufsprodukte", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var produkt := str(b.get("produkt", ""))
+	if not produkt in PRODUKTE:
+		return {"ok": false, "grund": "produkt_unbekannt"}
+	var an := bool(b.get("an", true))
+	var liste: Array = verkaufsplus["produkte"]
+	if (produkt in liste) == an:
+		return {"ok": false, "grund": "unveraendert"}
+	if an:
+		liste.append(produkt)
+	else:
+		liste.erase(produkt)
+	_schreibe("verkaufsangebot_geaendert", {"produkt": produkt, "an": an})
+	return {"ok": true}
+
+
+## Nach dem Kaufvertrag: Finanzierung oder Leasing ueber die Bank, dann die angebotenen Zusatzprodukte.
+func _verkaufsplus_abschluss(p: Dictionary, kid: String) -> void:
+	var f: Dictionary = p["fahrzeug"]
+	if verkaufsplus["bank"]:
+		var fin: Dictionary = modell["finanzierung"]
+		if KernZufall.zufall(seed, "finanzierung", kid, markttag, 0) < float(fin["vermittlungsquote"]):
+			var lo := int(fin["vermittlungsprovision_eur"][0])
+			var hi := int(fin["vermittlungsprovision_eur"][1])
+			var provision := (lo + int(KernZufall.zufall(seed, "finanzierung", kid, markttag, 1) * (hi - lo + 1))) * 100
+			var laufzeit: int = BANK["laufzeiten"][int(KernZufall.zufall(seed, "finanzierung", kid, markttag, 2) * 3)]
+			_buche(provision)
+			verkaufsplus["erloes_cent"] = int(verkaufsplus["erloes_cent"]) + provision
+			verkaufsplus["vermittelt"] = int(verkaufsplus["vermittelt"]) + 1
+			if float(f["alter_jahre"]) <= int(BANK["leasing_hoechstalter"]) \
+					and KernZufall.zufall(seed, "finanzierung", kid, markttag, 3) * 1000 < int(BANK["leasing_promille"]):
+				_schreibe("leasing_vermittelt", {"fahrzeug": p["id"], "kunde": kid, "laufzeit_monate": laufzeit,
+					"provision_eur": eur(provision)})
+			else:
+				_schreibe("finanzierung_vermittelt", {"fahrzeug": p["id"], "kunde": kid, "laufzeit_monate": laufzeit,
+					"provision_eur": eur(provision), "schlussrate_eur": 0})
+	var monat := int(_tag()["monat"])
+	for i in PRODUKTE.size():
+		var produkt: String = PRODUKTE[i]
+		if not produkt in verkaufsplus["produkte"]:
+			continue
+		var d := produkt_daten(produkt)
+		if not (d["monate"] as Array).is_empty() and not monat in d["monate"]:
+			continue
+		if KernZufall.zufall(seed, "zusatz", kid, markttag, 2 * i) * 1000 >= int(d["quote_promille"]):
+			continue
+		var lo := int(d["erloes_eur"][0])
+		var hi := int(d["erloes_eur"][1])
+		var erloes := (lo + int(KernZufall.zufall(seed, "zusatz", kid, markttag, 2 * i + 1) * (hi - lo + 1))) * 100
+		var aufwand := KernRechnen.teile_gerundet(erloes * int(d["aufwand_promille"]), 1000)
+		_buche(erloes - aufwand)
+		verkaufsplus["erloes_cent"] = int(verkaufsplus["erloes_cent"]) + erloes - aufwand
+		verkaufsplus["zusatz"] = int(verkaufsplus["zusatz"]) + 1
+		_schreibe("zusatzprodukt_verkauft", {"fahrzeug": p["id"], "kunde": kid, "produkt": produkt,
+			"erloes_eur": eur(erloes), "eigener_aufwand_eur": eur(aufwand)})
+
+
+func verkaufsplus_ansicht() -> Dictionary:
+	var produkte := {}
+	for produkt in PRODUKTE:
+		var d := produkt_daten(produkt)
+		produkte[produkt] = {"an": produkt in verkaufsplus["produkte"], "erloes_eur": (d["erloes_eur"] as Array).duplicate(),
+			"aufwand_promille": int(d["aufwand_promille"]), "quote_promille": int(d["quote_promille"]),
+			"monate": (d["monate"] as Array).duplicate()}
+	return {"bank": verkaufsplus["bank"], "verkaeufe": verkauft.size(), "mindest_verkaeufe": int(BANK["mindest_verkaeufe"]),
+		"produkte": produkte, "erloes_cent": int(verkaufsplus["erloes_cent"]), "vermittelt": int(verkaufsplus["vermittelt"]),
+		"zusatz": int(verkaufsplus["zusatz"])}
 
 
 # ------------------------------------------------------------------ Mitarbeiter (AP30)
@@ -2841,6 +2958,8 @@ func schritt() -> Array:
 				chance = chance * (100 + ausbau_summe("kundenstrom_prozent")) / 100.0
 			if konfig.get("mitarbeiter", false) and verkaeufer_promille() != 0:
 				chance = chance * (1000 + verkaeufer_promille()) / 1000.0
+		if konfig.get("verkaufsprodukte", false) and verkaufsplus["bank"]:
+			chance = chance * int(BANK["nachfrage_promille"]) / 1000.0
 		if KernZufall.zufall(seed, "kunden", p["id"], markttag, 0) >= chance:
 			continue
 		if konfig["verkaufsgespraech"] == "spieler" and not verhandlung.is_empty():
@@ -2907,6 +3026,8 @@ func _verkaufe(p: Dictionary, vk: int = -1) -> void:
 	_schreibe("fahrzeug_verkauft", {"fahrzeug": p["id"], "kunde": kid, "verkaufspreis_eur": eur(vk),
 		"einkaufspreis_eur": eur(p["ek_cent"]), "standtage": (markttage + faktor - 1) / faktor, "markttage": markttage,
 		"rohertrag_eur": eur(rohertrag), "differenzbesteuerung": true, "kanal": konfig["kanal"]})
+	if konfig.get("verkaufsprodukte", false):
+		_verkaufsplus_abschluss(p, kid)
 
 
 func _tag_abschliessen(tag_nr: int) -> void:

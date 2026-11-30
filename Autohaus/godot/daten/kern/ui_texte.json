@@ -40,7 +40,9 @@
     "welt",
     "charakter",
     "immobilien",
-    "zweig"
+    "zweig",
+    "betrieb",
+    "verkauf"
   ],
   "bildschirme": [
     "alle",
@@ -67,7 +69,9 @@
     "welt",
     "charakter",
     "immobilien",
-    "zweig"
+    "zweig",
+    "betrieb",
+    "verkauf"
   ],
   "pflichtbildschirme": [
     "hauptmenue",
@@ -5370,6 +5374,116 @@
       "de": "Aufbereiten: {umfang}",
       "en": "Valet: {umfang}",
       "bildschirm": "mitarbeiter"
+    },
+    "betrieb.uebersicht.titel": {
+      "de": "Betrieb",
+      "en": "Business",
+      "bildschirm": "betrieb"
+    },
+    "betrieb.hinweis.zeile": {
+      "de": "Alles, was den Hof wachsen lässt: bauen, Flächen, Standorte, Leute und das Verkaufsgespräch.",
+      "en": "Everything that grows the yard: building, land, sites, staff and the sales talk.",
+      "bildschirm": "betrieb"
+    },
+    "hof.betrieb.knopf": {
+      "de": "Betrieb",
+      "en": "Business",
+      "bildschirm": "hof"
+    },
+    "hof.verkauf.knopf": {
+      "de": "Verkauf und Bank",
+      "en": "Sales and bank",
+      "bildschirm": "hof"
+    },
+    "verkauf.uebersicht.titel": {
+      "de": "Verkauf und Bank",
+      "en": "Sales and bank",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.bilanz.zeile": {
+      "de": "Bisher zusätzlich verdient: {betrag}  ·  {vermittelt} Finanzierungen vermittelt  ·  {zusatz} Zusatzprodukte verkauft",
+      "en": "Extra earned so far: {betrag}  ·  {vermittelt} loans arranged  ·  {zusatz} add-ons sold",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.bank.titel": {
+      "de": "Finanzierung und Leasing",
+      "en": "Financing and leasing",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.bank_aktiv.zeile": {
+      "de": "Die Regionalbank ist dein Partner: etwa jeder vierte Käufer finanziert, junge Autos auch als Leasing; mehr Kunden können sich ein Auto leisten.",
+      "en": "The regional bank is your partner: about one buyer in four finances, young cars also by lease; more customers can afford a car.",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.bank_hinweis.zeile": {
+      "de": "Die Regionalbank arbeitet mit dir, sobald du {anzahl} Autos verkauft hast (bisher {bisher}). Du bekommst je Vermittlung eine Provision.",
+      "en": "The regional bank works with you once you have sold {anzahl} cars (so far {bisher}). You earn a commission per arranged loan.",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.bank.knopf": {
+      "de": "Bankpartner werden",
+      "en": "Become a bank partner",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.zusatz.titel": {
+      "de": "Zusatzprodukte im Verkaufsgespräch",
+      "en": "Add-ons in the sales talk",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.an.knopf": {
+      "de": "Anbieten",
+      "en": "Offer",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.aus.knopf": {
+      "de": "Nicht mehr anbieten",
+      "en": "Stop offering",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.produkt_daten.zeile": {
+      "de": "Erlös {von} bis {bis}  ·  eigener Aufwand {aufwand} von 100  ·  nehmen etwa {quote} von 100 Käufern",
+      "en": "Revenue {von} to {bis}  ·  own cost {aufwand} in 100  ·  taken by about {quote} in 100 buyers",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.produkt_garantie.titel": {
+      "de": "Gebrauchtwagengarantie",
+      "en": "Used car warranty",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.produkt_garantie.zeile": {
+      "de": "Ein Versicherer trägt Reparaturen im ersten Jahr; du gibst den größten Teil des Preises an ihn weiter.",
+      "en": "An insurer covers repairs in the first year; you pass most of the price on to it.",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.produkt_zulassung.titel": {
+      "de": "Zulassungsservice",
+      "en": "Registration service",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.produkt_zulassung.zeile": {
+      "de": "Du meldest das Auto für den Käufer an, er spart sich den Weg zur Zulassungsstelle.",
+      "en": "You register the car for the buyer, sparing them the trip to the registry office.",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.produkt_winterraeder.titel": {
+      "de": "Winterräder",
+      "en": "Winter wheels",
+      "bildschirm": "verkauf"
+    },
+    "verkauf.produkt_winterraeder.zeile": {
+      "de": "Ein Satz Winterräder zum Auto, nur von Oktober bis Februar gefragt.",
+      "en": "A set of winter wheels with the car, only wanted from October to February.",
+      "bildschirm": "verkauf"
+    },
+    "welt.bankpartner.knopf": {
+      "de": "Bankpartner werden (Finanzierung)",
+      "en": "Become bank partner (financing)",
+      "bildschirm": "welt"
+    },
+    "welt.bankpartner_ok.meldung": {
+      "de": "Vertrag unterschrieben: Deine Käufer können ab jetzt über die Bank finanzieren.",
+      "en": "Contract signed: your buyers can now finance through the bank.",
+      "bildschirm": "welt"
     }
   }
 }

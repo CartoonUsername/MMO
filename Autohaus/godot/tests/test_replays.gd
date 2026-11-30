@@ -215,6 +215,17 @@ func test_mitarbeiter() -> void:
 	soll.erase("personal")
 	_vergleiche(_pruefwerte(s), soll, "mitarbeiter")
 
+
+func test_verkaufsplus() -> void:
+	# Bank und Zusatzprodukte (AP31): Bankpartner, Finanzierung, Leasing, Garantie, Zulassung, Winterraeder wie in Python.
+	var r := _replay("verkaufsplus")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.verkaufsplus_ansicht(), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["verkaufsplus"]), "", true),
+		"Verkaufsplus-Ansicht")
+	soll.erase("verkaufsplus")
+	_vergleiche(_pruefwerte(s), soll, "verkaufsplus")
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

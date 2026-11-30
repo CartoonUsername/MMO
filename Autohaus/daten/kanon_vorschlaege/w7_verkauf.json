@@ -1,0 +1,15 @@
+{
+  "kapitel": "W1",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-30",
+  "_kennung": "w7_verkauf",
+  "_status": "Vorschlag (Claude). Ergaenzt den Kanon, aendert nichts darin.",
+  "_hinweis": "AP31 Kundenfinanzierung und Zusatzprodukte (Inhaberwunsch V26). Vermittlung und Zusatzprodukte nutzen die Kanon-Ereignisse finanzierung_vermittelt, leasing_vermittelt und zusatzprodukt_verkauft; neu sind der Bankpartnervertrag und das Ein- und Ausschalten eines Zusatzprodukts.",
+  "ereignisse": [
+    {"id": "bankpartner_vereinbart", "bereich": "finanzen", "beschreibung": "Die Regionalbank wird Finanzierungspartner; ab jetzt koennen Kaeufer ueber den Hof finanzieren oder leasen.",
+     "parameter": {"bank": "id", "verkaeufe": "ganzzahl"}},
+    {"id": "verkaufsangebot_geaendert", "bereich": "verkauf", "beschreibung": "Ein Zusatzprodukt wird ins Verkaufsgespraech aufgenommen oder herausgenommen.",
+     "parameter": {"produkt": "aufzaehlung", "an": "wahrheitswert"}}
+  ]
+}

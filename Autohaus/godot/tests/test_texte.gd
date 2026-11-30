@@ -87,6 +87,8 @@ func test_schluessel_der_handelsbildschirme() -> void:
 		pruefe_wahr(_hat("welt.umfang_%s.option" % umfang), "Aufbereitungsumfang " + umfang)
 	for rolle in KernSpiel.EINSTELLBAR + ["hofleitung"]:
 		pruefe_wahr(_hat("mitarbeiter.rolle_%s.option" % rolle), "Rolle " + rolle)
+	for produkt in KernSpiel.PRODUKTE:
+		pruefe_wahr(_hat("verkauf.produkt_%s.titel" % produkt) and _hat("verkauf.produkt_%s.zeile" % produkt), "Produkt " + produkt)
 	for st in KernSpiel.STIMMUNGEN:
 		pruefe_wahr(_hat("mitarbeiter.stimmung_%s.option" % st), "Stimmung " + st)
 	for bt in ProbefahrtListe.TESTS:

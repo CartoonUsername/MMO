@@ -777,6 +777,9 @@ func _ort_feld_zeichnen() -> void:
 					_ort_knopf(T.t("welt.kredit_tilgen.knopf", {"betrag": T.eur(500000)}), {"art": "kredit_tilgen", "betrag_cent": 500000})
 				if schuld > 0:
 					_ort_knopf(T.t("welt.kredit_ganz_tilgen.knopf", {"betrag": T.eur(schuld)}), {"art": "kredit_tilgen", "betrag_cent": schuld})
+				if spiel.konfig.get("verkaufsprodukte", false) and not spiel.verkaufsplus["bank"] \
+						and spiel.verkauft.size() >= int(KernSpiel.BANK["mindest_verkaeufe"]):
+					_ort_knopf(T.t("welt.bankpartner.knopf"), {"art": "bankpartner"})
 		"zertifizierung":
 			if spiel == null or not spiel.kapitel.has(5):
 				ort_inhalt.add_child(_zeile(T.t("welt.innung_spaeter.zeile")))
@@ -896,6 +899,8 @@ func _ort_handeln(b: Dictionary) -> void:
 		_auto_weg(aktiv)
 	elif b["art"] == "kredit_aufnehmen":
 		ort_meldung = T.t("welt.kredit_gewaehrt.meldung") if r["gewaehrt"] else T.t("welt.kredit_abgelehnt.meldung")
+	elif b["art"] == "bankpartner":
+		ort_meldung = T.t("welt.bankpartner_ok.meldung")
 	elif b["art"] == "kredit_tilgen":
 		ort_meldung = T.t("welt.kredit_getilgt.meldung", {"schuld": T.eur(int(r["schuld_cent"]))})
 	if r.get("ok", false) and spiel_aus_stand and _argument("--orte-bilder") == "":

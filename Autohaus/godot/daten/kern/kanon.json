@@ -6517,6 +6517,26 @@
     "erloes_eur": "betrag_eur"
    },
    "_herkunft": "w6_mitarbeiter.json"
+  },
+  {
+   "id": "bankpartner_vereinbart",
+   "bereich": "finanzen",
+   "beschreibung": "Die Regionalbank wird Finanzierungspartner; ab jetzt koennen Kaeufer ueber den Hof finanzieren oder leasen.",
+   "parameter": {
+    "bank": "id",
+    "verkaeufe": "ganzzahl"
+   },
+   "_herkunft": "w7_verkauf.json"
+  },
+  {
+   "id": "verkaufsangebot_geaendert",
+   "bereich": "verkauf",
+   "beschreibung": "Ein Zusatzprodukt wird ins Verkaufsgespraech aufgenommen oder herausgenommen.",
+   "parameter": {
+    "produkt": "aufzaehlung",
+    "an": "wahrheitswert"
+   },
+   "_herkunft": "w7_verkauf.json"
   }
  ],
  "statistik_einheiten": [
@@ -11457,6 +11477,7 @@
   "w3_orte_zulassung_schrott.json",
   "w4_immobilien.json",
   "w5_zweigbetriebe.json",
-  "w6_mitarbeiter.json"
+  "w6_mitarbeiter.json",
+  "w7_verkauf.json"
  ]
 }

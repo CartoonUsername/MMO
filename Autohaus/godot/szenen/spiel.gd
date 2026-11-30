@@ -38,6 +38,8 @@ var ausbau_fenster: AusbauFenster       ## AP27: Hof ausbauen
 var immobilien_fenster: ImmobilienFenster  ## AP28: Grundstuecke
 var zweig_fenster: ZweigFenster        ## AP29: Zweigbetriebe
 var personal_fenster: PersonalFenster  ## AP30: Mitarbeiter
+var verkauf_fenster: VerkaufFenster    ## AP31: Bank und Zusatzprodukte
+var betrieb_fenster: BetriebFenster    ## AP31: ein Knopf fuer alle Betriebsbereiche
 var auszeichnen_fenster: AuszeichnenFenster
 
 var kopf: Label
@@ -85,7 +87,10 @@ func _ready() -> void:
 	immobilien_fenster = ImmobilienFenster.new()
 	zweig_fenster = ZweigFenster.new()
 	personal_fenster = PersonalFenster.new()
-	for f in [boerse_fenster, werkstatt_fenster, auszeichnen_fenster, ausbau_fenster, immobilien_fenster, zweig_fenster, personal_fenster]:
+	verkauf_fenster = VerkaufFenster.new()
+	betrieb_fenster = BetriebFenster.new()
+	for f in [boerse_fenster, werkstatt_fenster, auszeichnen_fenster, ausbau_fenster, immobilien_fenster, zweig_fenster, personal_fenster,
+			verkauf_fenster, betrieb_fenster]:
 		add_child(f)
 		f.befehl.connect(_auf_fenster_befehl.bind(f))
 		f.geschlossen.connect(_nach_fenster)
@@ -195,7 +200,7 @@ func _neues_spiel(seed: String) -> void:
 
 
 func _fenster_offen() -> bool:
-	for f in [fenster, gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster, abend_fenster, ausbau_fenster, immobilien_fenster, zweig_fenster, personal_fenster]:
+	for f in [fenster, gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster, abend_fenster, ausbau_fenster, immobilien_fenster, zweig_fenster, personal_fenster, verkauf_fenster, betrieb_fenster]:
 		if f != null and f.visible:
 			return true
 	return false
@@ -608,26 +613,12 @@ func _baue_oberflaeche() -> void:
 	neu.text = _knopftext("hauptmenue.neues_spiel.knopf")
 	neu.pressed.connect(_neu_beginnen)
 	fuss.add_child(neu)
-	if spiel.konfig.get("ausbau", false):
-		var bauen := Button.new()
-		bauen.text = _knopftext("hof.ausbau.knopf")
-		bauen.pressed.connect(func(): ausbau_fenster.oeffne(spiel, kanon))
-		fuss.add_child(bauen)
-	if spiel.konfig.get("immobilien", false):
-		var land := Button.new()
-		land.text = _knopftext("hof.immobilien.knopf")
-		land.pressed.connect(func(): immobilien_fenster.oeffne(spiel, kanon))
-		fuss.add_child(land)
-	if spiel.konfig.get("zweigbetriebe", false):
-		var zweige := Button.new()
-		zweige.text = _knopftext("hof.zweig.knopf")
-		zweige.pressed.connect(func(): zweig_fenster.oeffne(spiel, kanon))
-		fuss.add_child(zweige)
-	if spiel.konfig.get("mitarbeiter", false):
-		var leute := Button.new()
-		leute.text = _knopftext("hof.personal.knopf")
-		leute.pressed.connect(func(): personal_fenster.oeffne(spiel, kanon))
-		fuss.add_child(leute)
+	# Betriebsbereiche (AP26 bis AP31) hinter einem Knopf, damit die Fussleiste nicht ueberlaeuft
+	if ["ausbau", "immobilien", "zweigbetriebe", "mitarbeiter", "verkaufsprodukte"].any(func(x): return spiel.konfig.get(x, false)):
+		var betrieb := Button.new()
+		betrieb.text = _knopftext("hof.betrieb.knopf")
+		betrieb.pressed.connect(_betrieb_oeffnen)
+		fuss.add_child(betrieb)
 	var hof := Button.new()
 	hof.text = _knopftext("hof.graubox.knopf")
 	hof.pressed.connect(func(): get_tree().change_scene_to_file("res://szenen/hof.tscn"))
@@ -972,6 +963,17 @@ static func _eur(cent: int) -> String:
 	return T.eur(cent)
 
 
+func _betrieb_oeffnen() -> void:
+	betrieb_fenster.bereiche.clear()
+	for b in [["ausbau", "hof.ausbau.knopf", ausbau_fenster], ["immobilien", "hof.immobilien.knopf", immobilien_fenster],
+			["zweigbetriebe", "hof.zweig.knopf", zweig_fenster], ["mitarbeiter", "hof.personal.knopf", personal_fenster],
+			["verkaufsprodukte", "hof.verkauf.knopf", verkauf_fenster]]:
+		if spiel.konfig.get(b[0], false):
+			var f: FensterBasis = b[2]
+			betrieb_fenster.bereiche.append([b[1], func(): f.call("oeffne", spiel, kanon)])
+	betrieb_fenster.oeffne(spiel, kanon)
+
+
 static func _knopftext(schluessel: String) -> String:
 	return "  " + T.t(schluessel) + "  "
 
@@ -1103,6 +1105,15 @@ func _mache_bilder(ordner: String) -> void:
 	_auf_fenster_befehl({"art": "ausschreiben", "rolle": "verkaeufer"}, personal_fenster)
 	await _bild(ordner, "spiel-15-personal")
 	personal_fenster.schliesse()
+	# Verkauf und Bank (AP31): Garantie und Winterraeder anbieten; der Betriebsknopf zeigt alle Bereiche
+	verkauf_fenster.oeffne(spiel, kanon)
+	_auf_fenster_befehl({"art": "zusatzprodukt", "produkt": "garantie", "an": true}, verkauf_fenster)
+	_auf_fenster_befehl({"art": "zusatzprodukt", "produkt": "winterraeder", "an": true}, verkauf_fenster)
+	await _bild(ordner, "spiel-16-verkauf")
+	verkauf_fenster.schliesse()
+	_betrieb_oeffnen()
+	await _bild(ordner, "spiel-17-betrieb")
+	betrieb_fenster.schliesse()
 	print("SPIEL-FERTIG Tag=%d Kasse=%d Kapitel=%d Gesehen=%d Ereignisse=%d" % [spiel.spieltag(), spiel.kasse_cent,
 		_laufendes_kapitel(), spiel.gesehen.size(), spiel.protokoll.ereignisse.size()])
 	get_tree().quit()

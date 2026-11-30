@@ -194,3 +194,8 @@ class NamenImDrehbuch(unittest.TestCase):
         self.assertIn("Anzeige geschaltet", text)
         self.assertIn("Eingestellt als m", text)
         self.assertEqual(len(spiel.spiel.stellen("verkaeufer")), 1)
+
+    def test_textmodus_verkauf(self):
+        spiel, text, _ = _lauf("probe-2", "1\n1\nszene\n1\n1\n1\n1\nzusatz garantie an\nverkauf\nende\n")
+        self.assertIn("Verkaufsangebot geaendert", text)
+        self.assertEqual(spiel.spiel.verkaufsplus["produkte"], ["garantie"])
