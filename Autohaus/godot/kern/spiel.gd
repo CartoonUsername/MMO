@@ -162,6 +162,11 @@ const RUF_ERHOLUNG_SPIELTAGE := 28
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true}
+## Der Spielmodus vor dem Haendlerrang als Fortschritt (bis Abend 2026-11-30).
+const SPIELMODUS_V13 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
 	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true}
 ## Der Spielmodus vor der Kundenwerkstatt (bis Abend 2026-11-30).
 const SPIELMODUS_V12 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -807,10 +812,7 @@ func abendbericht(tag_nr: int) -> Dictionary:
 		vorschau = {"art": "werkstatt", "anzahl": bald}
 	elif kapitel.has(4) and (morgen - 1) % 7 == 0:
 		vorschau = {"art": "auktion"}
-	var tagwert := _tag()
-	var vermoegen := kasse_cent - kreditschuld_cent()
-	for p in bestand:
-		vermoegen += KernKalkulation.cent(float(KernBewertung.marktwert(p["fahrzeug"], tagwert, markt, modell, kanon)["marktwert_eur"]))
+	var vermoegen := vermoegen_cent()
 	var stufen: Array = modell["fortschritt_referenz"]["stufen"]
 	var jetzt := 0
 	for i in stufen.size():
@@ -1535,6 +1537,8 @@ func zweig_status(sid: String) -> String:
 		if b["standort"] == sid:
 			return "im_bau"
 	var d: Dictionary = KernAusbauDaten.STANDORTE[sid]
+	if konfig.get("rangaufstieg", false) and rang_index() + 1 < int(d["ab_stufe"]):
+		return "rang_zu_niedrig"
 	for v in d["voraussetzung"]:
 		if not v in ausbau["fertig"] and not v in zweig["offen"]:
 			return "voraussetzung"
@@ -1634,6 +1638,85 @@ func zweig_ansicht() -> Dictionary:
 			"dauer_tage": int(d["dauer_tage"]), "voraussetzung": (d["voraussetzung"] as Array).duplicate(), "rest_tage": rest}
 	return {"standorte": aus, "hofleitung_cent": HOFLEITUNG_EUR_MONAT * 100 * (zweig["offen"] as Array).size(),
 		"am_hof": am_hof()}
+
+
+# ------------------------------------------------------------------ Haendlerrang als Fortschritt (AP35)
+## Eigenkapital wie im Abendbericht: Kasse minus Kredit plus Marktwert des Bestands.
+func vermoegen_cent() -> int:
+	var tagwert := _tag()
+	var v := kasse_cent - kreditschuld_cent()
+	for p in bestand:
+		v += KernKalkulation.cent(float(KernBewertung.marktwert(p["fahrzeug"], tagwert, markt, modell, kanon)["marktwert_eur"]))
+	return v
+
+
+func rang_index() -> int:
+	var stufen: Array = modell["fortschritt_referenz"]["stufen"]
+	for i in stufen.size():
+		if stufen[i]["id"] == konfig["haendlerrang"]:
+			return i
+	return 0
+
+
+func rang_frei(freischaltung: String) -> bool:
+	if not konfig.get("rangaufstieg", false):
+		return true
+	var stufen: Array = modell["fortschritt_referenz"]["stufen"]
+	var ziel: String = KernAusbauDaten.FORTSCHRITT["freischaltungen"][freischaltung]
+	for i in stufen.size():
+		if stufen[i]["id"] == ziel:
+			return rang_index() >= i
+	return false
+
+
+## Jetziger Rang, naechster Rang und jeder Nachweis mit Ist, Soll und erfuellt. Nur lesen.
+func rang_ansicht() -> Dictionary:
+	var stufen: Array = modell["fortschritt_referenz"]["stufen"]
+	var i := rang_index()
+	var aus := {"rang": stufen[i]["id"], "naechster": "", "nachweise": []}
+	if i + 1 >= stufen.size():
+		return aus
+	var jetzt: Dictionary = stufen[i]
+	var ziel: Dictionary = stufen[i + 1]
+	aus["naechster"] = ziel["id"]
+	var fs: Dictionary = KernAusbauDaten.FORTSCHRITT
+	var liste: Array = [["eigenkapital_cent", vermoegen_cent(), KernKalkulation.cent(float(jetzt["aufstieg_bei_eigenkapital_eur"]))],
+		["verkaeufe", verkauft.size(), int(fs["verkaeufe"][ziel["id"]])], ["ruf", ruf_kaeufer, int(fs["ruf_min"])]]
+	if konfig.get("ausbau", false):
+		liste.append(["stellplaetze", int(stellplatz_grenze()), int(ziel["stellplaetze"])])
+		liste.append(["hebebuehnen", ausbau_summe("hebebuehnen"), int(ziel["hebebuehnen"])])
+	if konfig.get("mitarbeiter", false):
+		var leute := 0
+		for m in personal["stellen"]:
+			if m["rolle"] != "hofleitung":
+				leute += 1
+		liste.append(["personal", leute, (jetzt["mitarbeiter"] as Array).size()])
+	if konfig.get("zweigbetriebe", false):
+		liste.append(["standorte", 1 + (zweig["offen"] as Array).size(), int(jetzt["standorte"])])
+	var nachweise: Array = []
+	for n in liste:
+		nachweise.append({"id": n[0], "ist": n[1], "soll": n[2], "erfuellt": int(n[1]) >= int(n[2])})
+	aus["nachweise"] = nachweise
+	return aus
+
+
+func _rang_pruefen() -> void:
+	var a := rang_ansicht()
+	if a["naechster"] == "" or not (a["nachweise"] as Array).all(func(n): return n["erfuellt"]):
+		return
+	var neu: String = a["naechster"]
+	konfig["haendlerrang"] = neu
+	var stufe := rang_index() + 1
+	var oeffnet: Array = []
+	for k in KernAusbauDaten.FORTSCHRITT["freischaltungen"]:
+		if KernAusbauDaten.FORTSCHRITT["freischaltungen"][k] == neu:
+			oeffnet.append(k)
+	for sid in KernAusbauDaten.STANDORTE:
+		if int(KernAusbauDaten.STANDORTE[sid]["ab_stufe"]) == stufe:
+			oeffnet.append(sid)
+	oeffnet.sort()
+	_schreibe("haendlerrang_erreicht", {"rang": neu, "nachweise": (a["nachweise"] as Array).map(func(n): return n["id"]),
+		"oeffnet": oeffnet, "tag": spieltag()})
 
 
 # ------------------------------------------------------------------ Kundenwerkstatt (AP34)
@@ -1849,6 +1932,8 @@ func _paket_kaufen(b: Dictionary) -> Dictionary:
 	var x: Variant = _suche(einkauf["pakete"], b.get("paket"))
 	if x == null:
 		return {"ok": false, "grund": "paket_unbekannt"}
+	if not rang_frei("leasingpakete"):
+		return {"ok": false, "grund": "rang_zu_niedrig"}
 	if int(x["preis_cent"]) > kasse_cent:
 		return {"ok": false, "grund": "liquiditaet"}
 	var grenze: Variant = stellplatz_grenze()
@@ -2329,6 +2414,8 @@ func _ausschreiben(b: Dictionary) -> Dictionary:
 	var rolle := str(b.get("rolle", ""))
 	if not rolle in EINSTELLBAR or (rolle == "einkaeufer" and not konfig.get("einkauf", false)):
 		return {"ok": false, "grund": "rolle_unbekannt"}
+	if not rang_frei("festanstellung"):
+		return {"ok": false, "grund": "rang_zu_niedrig"}
 	for x in personal["bewerber"]:
 		if x["rolle"] == rolle:
 			return {"ok": false, "grund": "schon_ausgeschrieben"}
@@ -2375,6 +2462,8 @@ func _einstellen(b: Dictionary) -> Dictionary:
 	var x: Variant = _suche(personal["bewerber"], b.get("bewerber"))
 	if x == null:
 		return {"ok": false, "grund": "bewerber_unbekannt"}
+	if not rang_frei("festanstellung"):
+		return {"ok": false, "grund": "rang_zu_niedrig"}
 	var gehalt := int(b.get("gehalt_eur", maxi(int(x["wunsch_eur"]), int(x["angebot_eur"]))))
 	if gehalt < int(x["wunsch_eur"]):
 		return {"ok": false, "grund": "angebot_zu_niedrig"}
@@ -3429,6 +3518,9 @@ func schritt() -> Array:
 	# 7b. Ruf erholt sich langsam Richtung neutral
 	if neuer_spieltag and ruf_kaeufer != 0 and (spieltag() - 1) % RUF_ERHOLUNG_SPIELTAGE == 0:
 		_ruf_aendern(1 if ruf_kaeufer < 0 else -1, "zeit", "marktzeit_fortgeschritten")
+	# 7c. Haendlerrang (AP35)
+	if neuer_spieltag and konfig.get("rangaufstieg", false):
+		_rang_pruefen()
 	# 8. finanzen: Fruehwarnung, einmal je Spieltag
 	if neuer_spieltag and laufend > 0:
 		var schwelle := laufend * int(konfig["warnschwelle_markttage"])

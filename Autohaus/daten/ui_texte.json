@@ -44,7 +44,8 @@
     "betrieb",
     "verkauf",
     "einkauf",
-    "kundenwerkstatt"
+    "kundenwerkstatt",
+    "rang"
   ],
   "bildschirme": [
     "alle",
@@ -75,7 +76,8 @@
     "betrieb",
     "verkauf",
     "einkauf",
-    "kundenwerkstatt"
+    "kundenwerkstatt",
+    "rang"
   ],
   "pflichtbildschirme": [
     "hauptmenue",
@@ -5749,6 +5751,71 @@
       "de": "Kupplung tauschen",
       "en": "Clutch replacement",
       "bildschirm": "kundenwerkstatt"
+    },
+    "hof.rang.knopf": {
+      "de": "Händlerrang",
+      "en": "Dealer rank",
+      "bildschirm": "hof"
+    },
+    "rang.uebersicht.titel": {
+      "de": "Händlerrang: {rang}",
+      "en": "Dealer rank: {rang}",
+      "bildschirm": "rang"
+    },
+    "rang.naechster.zeile": {
+      "de": "Nächster Rang: {rang}. Aufgestiegen wird beim Tageswechsel, sobald alles erfüllt ist.",
+      "en": "Next rank: {rang}. You move up at the change of day once everything is met.",
+      "bildschirm": "rang"
+    },
+    "rang.ganz_oben.zeile": {
+      "de": "Höher geht es nicht: Das Haus ist eine Institution in Grauthal.",
+      "en": "It does not get higher: the house is an institution in Grauthal.",
+      "bildschirm": "rang"
+    },
+    "rang.hinweis.zeile": {
+      "de": "Mit dem Rang steigen die Fixkosten, und es kommen mehr Kunden; Festanstellung und Leasingpakete gibt es ab Kleinhändler, Zweigbetriebe ab Spezialist.",
+      "en": "With rank, fixed costs rise and more customers come; employment and lease packages open at small dealer, branches at specialist.",
+      "bildschirm": "rang"
+    },
+    "rang.nachweis_eigenkapital_cent.zeile": {
+      "de": "Eigenkapital {ist} von {soll}",
+      "en": "Equity {ist} of {soll}",
+      "bildschirm": "rang"
+    },
+    "rang.nachweis_verkaeufe.zeile": {
+      "de": "Verkäufe {ist} von {soll}",
+      "en": "Sales {ist} of {soll}",
+      "bildschirm": "rang"
+    },
+    "rang.nachweis_ruf.zeile": {
+      "de": "Ruf bei Käufern {ist}, nötig {soll}",
+      "en": "Buyer reputation {ist}, needed {soll}",
+      "bildschirm": "rang"
+    },
+    "rang.nachweis_stellplaetze.zeile": {
+      "de": "Stellplätze {ist} von {soll}",
+      "en": "Parking spaces {ist} of {soll}",
+      "bildschirm": "rang"
+    },
+    "rang.nachweis_hebebuehnen.zeile": {
+      "de": "Hebebühnen {ist} von {soll}",
+      "en": "Lifts {ist} of {soll}",
+      "bildschirm": "rang"
+    },
+    "rang.nachweis_personal.zeile": {
+      "de": "Angestellte {ist} von {soll}",
+      "en": "Employees {ist} of {soll}",
+      "bildschirm": "rang"
+    },
+    "rang.nachweis_standorte.zeile": {
+      "de": "Standorte {ist} von {soll}",
+      "en": "Sites {ist} of {soll}",
+      "bildschirm": "rang"
+    },
+    "zweig.status_rang_zu_niedrig.zeile": {
+      "de": "erst mit höherem Händlerrang",
+      "en": "needs a higher dealer rank",
+      "bildschirm": "zweig"
     }
   }
 }

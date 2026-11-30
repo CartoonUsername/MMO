@@ -95,6 +95,8 @@ func test_schluessel_der_handelsbildschirme() -> void:
 		pruefe_wahr(_hat("verkauf.werbung_%d.knopf" % i), "Werbung %d" % i)
 	for arbeit in KernSpiel.KUNDENARBEITEN:
 		pruefe_wahr(_hat("kundenwerkstatt.arbeit_%s.option" % arbeit), "Kundenarbeit " + arbeit)
+	for n in ["eigenkapital_cent", "verkaeufe", "ruf", "stellplaetze", "hebebuehnen", "personal", "standorte"]:
+		pruefe_wahr(_hat("rang.nachweis_%s.zeile" % n), "Rangnachweis " + n)
 	for produkt in KernSpiel.PRODUKTE:
 		pruefe_wahr(_hat("verkauf.produkt_%s.titel" % produkt) and _hat("verkauf.produkt_%s.zeile" % produkt), "Produkt " + produkt)
 	for st in KernSpiel.STIMMUNGEN:

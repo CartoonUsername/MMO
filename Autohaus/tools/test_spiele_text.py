@@ -186,14 +186,13 @@ class NamenImDrehbuch(unittest.TestCase):
 
     def test_textmodus_zweige(self):
         spiel, text, _ = _lauf("probe-2", "1\n1\nszene\n1\n1\n1\n1\nzweige\nzweig grauthal\numstellen f1 seegrund\nende\n")
-        self.assertIn("zweigbetrieb_grauthal: voraussetzung", text)
+        self.assertIn("zweigbetrieb_grauthal: rang_zu_niedrig", text)  # Zweigbetriebe erst ab Spezialist (AP35)
         self.assertEqual(spiel.spiel.zweig["im_bau"], [])
 
     def test_textmodus_personal(self):
         spiel, text, _ = _lauf("probe-2", "1\n1\nszene\n1\n1\n1\n1\nausschreiben verkaeufer\npersonal\neinstellen b1\npersonal\nende\n")
-        self.assertIn("Anzeige geschaltet", text)
-        self.assertIn("Eingestellt als m", text)
-        self.assertEqual(len(spiel.spiel.stellen("verkaeufer")), 1)
+        self.assertIn("Geht nicht: rang zu niedrig", text)  # Festanstellung erst ab Kleinhaendler (AP35)
+        self.assertEqual(len(spiel.spiel.stellen("verkaeufer")), 0)
 
     def test_textmodus_verkauf(self):
         spiel, text, _ = _lauf("probe-2", "1\n1\nszene\n1\n1\n1\n1\nzusatz garantie an\nverkauf\nende\n")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ausbaudaten fuer die Bau-Engine (AP26) aus daten/betrieb.json (K10).
+"""Ausbaudaten fuer die Bau-Engine (AP26) aus daten/betrieb.json (K10), dazu daten/fortschritt.json (AP35).
 
 Der Python-Kern (spiel_ref) liest sie hier; fuer den Godot-Kern, der keine Dateien lesen darf, schreibt
 dieses Skript dieselben Daten als Konstanten nach godot/kern/wirtschaft/ausbau_daten.gd.
@@ -17,6 +17,7 @@ import sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 PROJEKT = os.path.dirname(HIER)
 QUELLE = os.path.join(PROJEKT, "daten", "betrieb.json")
+FORTSCHRITT = os.path.join(PROJEKT, "daten", "fortschritt.json")
 ZIEL = os.path.join(PROJEKT, "godot", "kern", "wirtschaft", "ausbau_daten.gd")
 # Wirkungen, die der Kern rechnet; die uebrigen stehen in betrieb.json und kommen mit spaeteren Systemen.
 WIRKUNGEN = ("stellplaetze", "hebebuehnen", "kundenstrom_prozent", "grundstueck_qm")
@@ -44,7 +45,8 @@ def lade(pfad: str = QUELLE) -> dict:
                            "voraussetzung": list(s["voraussetzung"]), "stellplaetze": int(s["stellplaetze_max"]),
                            "nachfrage_promille": round(float(s["nachfrage_grundfaktor"]) * 1000),
                            "stellplatzkosten_zehntel": round(float(s["stellplatzkosten_eur_je_markttag"]) * 10),
-                           "schwerpunkt": list(s["schwerpunkt"]), "region": s["region"]}
+                           "schwerpunkt": list(s["schwerpunkt"]), "region": s["region"],
+                           "ab_stufe": int(s["ab_stufe"])}
                  for s in b["standorte"] if s["id"] != "hof_dornegg"}
     # Mitarbeiter (AP30): Gehaltsband und K1-Gehalt je Rolle, Einarbeitung, Lernschwellen und Guetetor (K10 lernkurve),
     # Fehlerwahrscheinlichkeiten je Stufe in Promille mit Kosten und Zusatztagen (K10 fehlerarten)
@@ -59,7 +61,12 @@ def lade(pfad: str = QUELLE) -> dict:
     fehler = {f["id"]: {"promille": [round(float(f["wahrscheinlichkeit_je_stufe"][str(i)]) * 1000) for i in range(1, 6)],
                         "kosten_eur": list(f["kosten_eur"]), "zusatztage": list(f["zusatztage_markttage"])}
               for f in m["fehlerarten"] if f["id"] in ("nacharbeit_noetig", "politur_durchgeschliffen", "zu_teuer_eingekauft")}
+    # Haendlerrang (AP35): Nachweise und Freischaltungen aus daten/fortschritt.json, ohne Kommentarschluessel
+    fs = json.load(open(FORTSCHRITT, encoding="utf-8"))
+    fortschritt = {"verkaeufe": dict(fs["aufstieg"]["verkaeufe"]), "ruf_min": int(fs["aufstieg"]["ruf_min"]),
+                   "freischaltungen": {k: v for k, v in fs["freischaltungen"].items() if not k.startswith("_")}}
     return {"stufen": stufen, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
+            "fortschritt": fortschritt,
             "standorte": standorte, "hof_stellplatzkosten_zehntel": round(float(hof["stellplatzkosten_eur_je_markttag"]) * 10),
             "rollen": rollen, "lernen": lernen, "fehler": fehler}
 
@@ -81,6 +88,7 @@ def als_gdscript(d: dict) -> str:
     zeilen.append("const ROLLEN := " + wert(d["rollen"]))
     zeilen.append("const LERNEN := " + wert(d["lernen"]))
     zeilen.append("const FEHLER := " + wert(d["fehler"]))
+    zeilen.append("const FORTSCHRITT := " + wert(d["fortschritt"]))
     return "\n".join(zeilen) + "\n"
 
 

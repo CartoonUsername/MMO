@@ -1372,7 +1372,7 @@ class Zweigbetriebe(unittest.TestCase):
     """AP29: Zweigbetrieb bauen, Autos ueberstellen, eigene Plaetze, Nachfrage, Standkosten, Hofleitung."""
 
     def spiel(self, offen=True):
-        s = S.Spiel("zweig", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s = S.Spiel("zweig", MODELL, KANON_KERN, dict(SPIELMODUS, rangaufstieg=False), QUESTS, VERHANDLUNG)
         s.kasse_cent = 10 ** 9
         if offen:
             s.zweig["offen"].append("zweigbetrieb_grauthal")
@@ -1471,7 +1471,7 @@ class Mitarbeiter(unittest.TestCase):
     """AP30: Ausschreiben, Einstellen, Lohn, Lernen, Stimmung, Kuendigung, Wirkung je Rolle, Hofleitung."""
 
     def spiel(self):
-        s = S.Spiel("personal", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s = S.Spiel("personal", MODELL, KANON_KERN, dict(SPIELMODUS, rangaufstieg=False), QUESTS, VERHANDLUNG)
         s.kasse_cent = 10 ** 9
         return s
 
@@ -1699,7 +1699,7 @@ class Einkauf(unittest.TestCase):
     """AP33: Einkaufsauftrag, Einkaeufer, Pakete der Leasinggesellschaft."""
 
     def spiel(self):
-        s = S.Spiel("einkauf", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s = S.Spiel("einkauf", MODELL, KANON_KERN, dict(SPIELMODUS, rangaufstieg=False), QUESTS, VERHANDLUNG)
         s.kasse_cent = 10 ** 9
         return s
 
@@ -1810,3 +1810,48 @@ class Kundenwerkstatt(unittest.TestCase):
         self.assertEqual(geladen.kundenwerkstatt, s.kundenwerkstatt)
         self.assertNotIn("kundenwerkstatt", S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V12), QUESTS,
                                                     VERHANDLUNG).schnappschuss())
+
+
+class Rangaufstieg(unittest.TestCase):
+    """AP35: Nachweise, Aufstieg, Freischaltungen; Zahlen aus daten/fortschritt.json und K1."""
+
+    def spiel(self):
+        s = S.Spiel("rang", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 8
+        return s
+
+    def test_daten_aus_datei(self):
+        roh = json.load(open(os.path.join(os.path.dirname(HIER), "daten", "fortschritt.json"), encoding="utf-8"))
+        self.assertEqual(S.FORTSCHRITT["verkaeufe"], roh["aufstieg"]["verkaeufe"])
+        self.assertEqual(S.FORTSCHRITT["freischaltungen"]["festanstellung"], "kleinhaendler")
+
+    def test_als_hinterhof_gesperrt(self):
+        s = self.spiel()
+        self.assertEqual(s.befehl({"art": "ausschreiben", "rolle": "verkaeufer"})["grund"], "rang_zu_niedrig")
+        self.assertEqual(s.zweig_status("zweigbetrieb_grauthal"), "rang_zu_niedrig")
+
+    def test_aufstieg_wenn_alles_erfuellt(self):
+        s = self.spiel()
+        s.verkauft += [{"id": "x"}] * 15
+        s.immobilien["pacht"].append("lagerplatz_walbek")  # 20 Abstellplaetze dazu
+        for _ in range(7):
+            s.schritt()
+        self.assertEqual(s.konfig["haendlerrang"], "kleinhaendler")
+        e = [x["parameter"] for x in s.protokoll.ereignisse if x["id"] == "haendlerrang_erreicht"][0]
+        self.assertEqual(e["oeffnet"], ["festanstellung", "leasingpakete"])
+        self.assertTrue(s.befehl({"art": "ausschreiben", "rolle": "verkaeufer"})["ok"])
+        self.assertGreater(s.fixkosten_je_markttag_cent(), S.Spiel("x", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS,
+                                                                   VERHANDLUNG).fixkosten_je_markttag_cent())
+
+    def test_ohne_stellplaetze_kein_aufstieg(self):
+        s = self.spiel()
+        s.verkauft += [{"id": "x"}] * 15
+        for _ in range(7):
+            s.schritt()
+        self.assertEqual(s.konfig["haendlerrang"], "hinterhof")
+        offen = [n["id"] for n in s.rang_ansicht()["nachweise"] if not n["erfuellt"]]
+        self.assertEqual(offen, ["stellplaetze"])
+
+    def test_alter_modus_ohne_sperre(self):
+        alt = S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V13), QUESTS, VERHANDLUNG)
+        self.assertTrue(alt.rang_frei("festanstellung"))

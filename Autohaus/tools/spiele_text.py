@@ -50,6 +50,7 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   inserat f2 [onlineboerse,anzeigenblatt] keine|handy|sorgfaeltig|profi [beschreibung] | werbung 0..3
   einkauf | einkaufsauftrag 9000 150000 [kleinwagen,kompaktklasse] | einkaufsauftrag aus | paket p1
   kundenwerkstatt | annehmen c1 | ablehnen c1   Kundenauftraege der Werkstatt
+  rang                     Haendlerrang mit Nachweisen fuer den naechsten Rang
   kennzeichen              Zulassungsstelle: rotes Haendlerkennzeichen (600 EUR, ein Jahr, keine Kurzzeitkennzeichen)
   schrott f2               zum Schrottplatz Immen: verschrotten zum Schrottwert
   hu f2                    zur Pruefstelle fahren (HU 163 EUR, Nachpruefung 20 EUR)
@@ -546,6 +547,11 @@ class Textspiel:
         elif c in ("annehmen", "ablehnen") and args:
             if self.befehl({"art": "kundenauftrag", "auftrag": args[0], "annehmen": c == "annehmen"})["ok"]:
                 self.sag("  Erledigt.")
+        elif c == "rang":
+            a = self.spiel.rang_ansicht()
+            self.sag(f"  Rang: {a['rang']} · naechster: {a['naechster'] or '-'}")
+            for n in a["nachweise"]:
+                self.sag(f"  {'[x]' if n['erfuellt'] else '[ ]'} {n['id']}: {n['ist']} von {n['soll']}")
         elif c == "kennzeichen":
             r = self.befehl({"art": "haendlerkennzeichen"})
             if r["ok"]:

@@ -848,7 +848,7 @@ def kundenwerkstatt(modell, kanon, quests, drehbuch, vd) -> dict:
     """Kundenwerkstatt (AP34): erst allein jeden Auftrag annehmen (einige werden zu spaet fertig), dann zweite
     Hebebuehne und Mechaniker, spaeter Werkstattmeister; ab dann nur annehmen, was in die Kapazitaet passt."""
     seed = "replay-kundenwerkstatt"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=20_000_000)
+    konfig = dict(S.SPIELMODUS_V13, startkasse_cent=20_000_000)
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -886,6 +886,44 @@ def kundenwerkstatt(modell, kanon, quests, drehbuch, vd) -> dict:
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), kundenwerkstatt=s.kundenwerkstatt_ansicht())}
 
 
+def rang(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Haendlerrang (AP35): als Hinterhof keine Festanstellung, kein Leasingpaket, kein Zweigbetrieb; den Lagerplatz
+    pachten (Stellplaetze), verkaufen bis zum Aufstieg zum Kleinhaendler, dann den Mechaniker einstellen."""
+    seed = "replay-rang"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=6_000_000)
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    tu({"art": "ausschreiben", "rolle": "mechaniker"})               # erst ab Kleinhaendler
+    tu({"art": "zweigbetrieb", "standort": "zweigbetrieb_grauthal"})  # erst ab Spezialist
+    tu({"art": "ausbauen", "stufe": "hebebuehne_zwei"})
+    eingestellt = False
+    for tag in range(45):
+        if tag == 3:
+            tu({"art": "grundstueck", "grundstueck": "lagerplatz_walbek", "aktion": "pachten"})
+        if tag == 8 and s.einkauf["pakete"]:
+            tu({"art": "paket_kaufen", "paket": s.einkauf["pakete"][-1]["id"]})  # erst ab Kleinhaendler
+        if s.konfig["haendlerrang"] != "hinterhof" and not eingestellt and not s.ist_ruhetag():
+            r = tu({"art": "ausschreiben", "rolle": "mechaniker"})
+            eingestellt = r["ok"] and tu({"art": "einstellen", "bewerber": r["bewerber"][0]})["ok"]
+        for _ in range(2):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    assert "haendlerrang_erreicht" in [e["id"] for e in s.protokoll.ereignisse], s.rang_ansicht()
+    assert eingestellt
+    return {"name": "rang", "beschreibung": "Aufstieg vom Hinterhof zum Kleinhaendler mit Freischaltungen (AP35, "
+            "2026-11-30).", "seed": seed, "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), rang=s.rang_ansicht())}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -912,7 +950,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

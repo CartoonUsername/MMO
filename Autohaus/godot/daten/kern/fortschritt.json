@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-30",
+  "kapitel": "06",
+  "titel": "Haendlerrang als Fortschritt",
+  "status": "Vorschlag (Claude, autorisiert nach CLAUDE.md; Inhaberwunsch V26). Alle Zahlen sind Platzhalter mit Herkunft oder Schaetzung.",
+  "_hinweis": "AP35. Aufstieg ueber die sieben Kanon-Haendlerraenge, geprueft je Spieltag. Eigenkapital, Stellplaetze und Hebebuehnen des Zielrangs kommen aus K1 fortschritt_referenz (preismodell.json), die Standorte der Zweigbetriebe aus K10 standorte.ab_stufe (betrieb.json). Hier stehen nur die neuen Zahlen: Verkaeufe, Ruf, Personal und Standorte als Nachweis und die Freischaltungen.",
+  "_benutzt_kanon": ["haendlerraenge", "ereignisse"],
+  "aufstieg": {
+    "_quelle": "Schaetzung (Claude). Verkaeufe: K1 fortschritt_referenz verkaeufe_je_spielwoche (6,5 bis 30) mal grob vier bis sechs Wochen je Stufe; Ruf mindestens neutral (Kanon reputationsachsen); Personal und Standorte jeweils so viel, wie der bisherige Rang in K1 vorsieht, damit der Nachweis nie hinter einer Freischaltung des Zielrangs haengt.",
+    "verkaeufe": {"kleinhaendler": 15, "fachhaendler": 50, "vertragspartner": 120, "spezialist": 250, "haus_mit_namen": 450, "institution": 800},
+    "ruf_min": 0,
+    "personal_wie_rang_davor": true,
+    "standorte_wie_rang_davor": true
+  },
+  "freischaltungen": {
+    "_quelle": "K10 mitarbeiter.delegation.stufen (Festanstellung ab Rang kleinhaendler); Leasingpakete Schaetzung (Claude): die Leasinggesellschaft liefert an eingefuehrte Haendler.",
+    "festanstellung": "kleinhaendler",
+    "leasingpakete": "kleinhaendler"
+  }
+}

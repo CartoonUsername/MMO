@@ -259,6 +259,17 @@ func test_kundenwerkstatt() -> void:
 	soll.erase("kundenwerkstatt")
 	_vergleiche(_pruefwerte(s), soll, "kundenwerkstatt")
 
+
+func test_rang() -> void:
+	# Haendlerrang (AP35): Nachweise, Aufstieg, Freischaltungen wie in Python.
+	var r := _replay("rang")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.rang_ansicht(), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["rang"]), "", true),
+		"Rang-Ansicht")
+	soll.erase("rang")
+	_vergleiche(_pruefwerte(s), soll, "rang")
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

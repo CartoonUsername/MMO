@@ -246,6 +246,9 @@ KUNDENWERKSTATT = {"streuung_prozent": (80, 120), "puffer_markttage": 7, "verspa
 EINKAUF = {"reserve_eur": 5000, "paket_min": 3, "paket_max": 5, "paket_rabatt_promille": 80, "paket_nummer": 2_000_000}
 ROLLEN = AUSBAU["rollen"]
 LERNEN = AUSBAU["lernen"]
+# Haendlerrang als Fortschritt (AP35): Nachweise und Freischaltungen aus daten/fortschritt.json, Eigenkapital,
+# Stellplaetze und Hebebuehnen aus K1 fortschritt_referenz, Zweigbetriebe ab K10 standorte.ab_stufe.
+FORTSCHRITT = AUSBAU["fortschritt"]
 FEHLER = AUSBAU["fehler"]
 PERSONAL = {"anzeige_eur": 120, "bewerber_markttage": 14, "kuendigungsfrist_markttage": 28, "aufschlag_prozent": 22,
             "material_prozent": 30, "verkaeufer_promille": 250, "verkaeufer_deckel_promille": 500,
@@ -336,13 +339,14 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000, "pruefstufen_getrennt": True,
               "tagesuhr": True, "ruhetag": True, "diagnose": True, "ausbau": True, "immobilien": True,
               "zweigbetriebe": True, "mitarbeiter": True, "verkaufsprodukte": True,
-              "inserate": True, "einkauf": True, "kundenwerkstatt": True}
+              "inserate": True, "einkauf": True, "kundenwerkstatt": True,
+              "rangaufstieg": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
 SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "ausbau", "immobilien", "zweigbetriebe",
                   "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf",
-                  "kundenwerkstatt")
+                  "kundenwerkstatt", "rangaufstieg")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -362,6 +366,7 @@ SPIELMODUS_V9 = _modus_vor("verkaufsprodukte")      # Replay der Mitarbeiter
 SPIELMODUS_V10 = _modus_vor("inserate")             # Replay von Bank und Zusatzprodukten
 SPIELMODUS_V11 = _modus_vor("einkauf")              # Replay der Inserate
 SPIELMODUS_V12 = _modus_vor("kundenwerkstatt")      # Replay von Einkaeufer und Paketkauf
+SPIELMODUS_V13 = _modus_vor("rangaufstieg")         # Replay der Kundenwerkstatt
 
 
 class Spiel:
@@ -755,10 +760,7 @@ class Spiel:
             vorschau = {"art": "auktion"}
         else:
             vorschau = {"art": "angebote"}
-        tagwert = self._tag()
-        vermoegen = self.kasse_cent - self.kreditschuld_cent() + sum(
-            cent(P.marktwert(self._fahrzeug(p["fahrzeug"]), tagwert, self.markt, modell=self.modell,
-                             kanon=self.kanon)["marktwert_eur"]) for p in self.bestand)
+        vermoegen = self.vermoegen_cent()
         stufen = self.modell["fortschritt_referenz"]["stufen"]
         jetzt = next((i for i, s in enumerate(stufen) if s["id"] == self.konfig["haendlerrang"]), 0)
         ziel = {}
@@ -1407,6 +1409,8 @@ class Spiel:
         if any(b["standort"] == sid for b in z["im_bau"]):
             return "im_bau"
         d = STANDORTE[sid]
+        if self.konfig.get("rangaufstieg", False) and self.rang_index() + 1 < d["ab_stufe"]:
+            return "rang_zu_niedrig"
         if any(v not in self.ausbau["fertig"] and v not in z["offen"] for v in d["voraussetzung"]):
             return "voraussetzung"
         if z["im_bau"]:
@@ -1498,6 +1502,64 @@ class Spiel:
                         "rest_tage": bau["rest_tage"] if bau else 0}
         return {"standorte": aus, "hofleitung_cent": cent(HOFLEITUNG_EUR_MONAT) * len(self.zweig["offen"]),
                 "am_hof": self.am_hof()}
+
+    # ------------------------------------------------------------------ Haendlerrang als Fortschritt (AP35)
+    def vermoegen_cent(self) -> int:
+        """Eigenkapital wie im Abendbericht: Kasse minus Kredit plus Marktwert des Bestands."""
+        tagwert = self._tag()
+        return self.kasse_cent - self.kreditschuld_cent() + sum(
+            cent(P.marktwert(self._fahrzeug(p["fahrzeug"]), tagwert, self.markt, modell=self.modell,
+                             kanon=self.kanon)["marktwert_eur"]) for p in self.bestand)
+
+    def rang_index(self) -> int:
+        stufen = self.modell["fortschritt_referenz"]["stufen"]
+        return next((i for i, s in enumerate(stufen) if s["id"] == self.konfig["haendlerrang"]), 0)
+
+    def rang_frei(self, freischaltung: str) -> bool:
+        """Ist eine Freischaltung aus daten/fortschritt.json schon erreicht? Ohne Rang-Engine immer."""
+        if not self.konfig.get("rangaufstieg", False):
+            return True
+        stufen = self.modell["fortschritt_referenz"]["stufen"]
+        ziel = FORTSCHRITT["freischaltungen"][freischaltung]
+        return self.rang_index() >= next(i for i, s in enumerate(stufen) if s["id"] == ziel)
+
+    def rang_ansicht(self) -> dict:
+        """Jetziger Rang, naechster Rang und jeder Nachweis mit Ist, Soll und erfuellt. Nur lesen."""
+        stufen = self.modell["fortschritt_referenz"]["stufen"]
+        i = self.rang_index()
+        aus = {"rang": stufen[i]["id"], "naechster": "", "nachweise": []}
+        if i + 1 >= len(stufen):
+            return aus
+        jetzt, ziel = stufen[i], stufen[i + 1]
+        aus["naechster"] = ziel["id"]
+        nachweise = [("eigenkapital_cent", self.vermoegen_cent(), cent(jetzt["aufstieg_bei_eigenkapital_eur"])),
+                     ("verkaeufe", len(self.verkauft), FORTSCHRITT["verkaeufe"][ziel["id"]]),
+                     ("ruf", self.ruf_kaeufer, FORTSCHRITT["ruf_min"])]
+        if self.konfig.get("ausbau", False):
+            nachweise.append(("stellplaetze", int(self.stellplatz_grenze()), int(ziel["stellplaetze"])))
+            nachweise.append(("hebebuehnen", self.ausbau_summe("hebebuehnen"), int(ziel["hebebuehnen"])))
+        if self.konfig.get("mitarbeiter", False):
+            leute = sum(1 for m in self.personal["stellen"] if m["rolle"] != "hofleitung")
+            nachweise.append(("personal", leute, len(jetzt["mitarbeiter"])))
+        if self.konfig.get("zweigbetriebe", False):
+            nachweise.append(("standorte", 1 + len(self.zweig["offen"]), int(jetzt["standorte"])))
+        aus["nachweise"] = [{"id": n, "ist": ist, "soll": soll, "erfuellt": ist >= soll} for n, ist, soll in nachweise]
+        return aus
+
+    def _rang_pruefen(self) -> None:
+        """Je Spieltag: sind alle Nachweise fuer den naechsten Rang erfuellt, steigt der Betrieb auf. Der Rang
+        gilt dann fuer Fixkosten, Kundenstrom und Wettbewerb (K1) und schaltet frei, was an ihm haengt."""
+        a = self.rang_ansicht()
+        if not a["naechster"] or not all(n["erfuellt"] for n in a["nachweise"]):
+            return
+        neu = a["naechster"]
+        self.konfig["haendlerrang"] = neu
+        stufe = self.rang_index() + 1
+        oeffnet = sorted([k for k, v in FORTSCHRITT["freischaltungen"].items() if v == neu]
+                         + [sid for sid, d in STANDORTE.items() if d["ab_stufe"] == stufe])
+        self._schreibe("haendlerrang_erreicht", {"rang": neu, "nachweise": [n["id"] for n in a["nachweise"]],
+                                                 "oeffnet": oeffnet, "tag": self.spieltag})
+
 
     # ------------------------------------------------------------------ Kundenwerkstatt (AP34)
     @staticmethod
@@ -1700,6 +1762,8 @@ class Spiel:
         x = self._suche(self.einkauf["pakete"], b.get("paket"))
         if x is None:
             return {"ok": False, "grund": "paket_unbekannt"}
+        if not self.rang_frei("leasingpakete"):
+            return {"ok": False, "grund": "rang_zu_niedrig"}
         if x["preis_cent"] > self.kasse_cent:
             return {"ok": False, "grund": "liquiditaet"}
         grenze = self.stellplatz_grenze()
@@ -2134,6 +2198,8 @@ class Spiel:
         rolle = b.get("rolle")
         if rolle not in EINSTELLBAR or (rolle == "einkaeufer" and not self.konfig.get("einkauf", False)):
             return {"ok": False, "grund": "rolle_unbekannt"}
+        if not self.rang_frei("festanstellung"):
+            return {"ok": False, "grund": "rang_zu_niedrig"}
         pe = self.personal
         if any(x["rolle"] == rolle for x in pe["bewerber"]):
             return {"ok": False, "grund": "schon_ausgeschrieben"}
@@ -2175,6 +2241,8 @@ class Spiel:
         x = self._suche(self.personal["bewerber"], b.get("bewerber"))
         if x is None:
             return {"ok": False, "grund": "bewerber_unbekannt"}
+        if not self.rang_frei("festanstellung"):
+            return {"ok": False, "grund": "rang_zu_niedrig"}
         gehalt = int(b.get("gehalt_eur", max(x["wunsch_eur"], x["angebot_eur"])))
         if gehalt < x["wunsch_eur"]:
             return {"ok": False, "grund": "angebot_zu_niedrig"}
@@ -3104,6 +3172,9 @@ class Spiel:
         # 7b. Ruf erholt sich langsam Richtung neutral
         if neuer_spieltag and self.ruf_kaeufer and (self.spieltag - 1) % RUF_ERHOLUNG_SPIELTAGE == 0:
             self._ruf_aendern(1 if self.ruf_kaeufer < 0 else -1, "zeit", "marktzeit_fortgeschritten")
+        # 7c. Haendlerrang (AP35)
+        if neuer_spieltag and self.konfig.get("rangaufstieg", False):
+            self._rang_pruefen()
         # 8. finanzen: Fruehwarnung, einmal je Spieltag
         if neuer_spieltag and laufend > 0:
             schwelle = laufend * int(self.konfig["warnschwelle_markttage"])

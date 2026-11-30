@@ -104,6 +104,8 @@ LANDKARTE = (
      "zweck": "Liste der Spielfunktionen mit Meilenstein und Abhaengigkeiten"},
     {"datei": "sog.json", "pflicht": False, "kapitel": "K8",
      "zweck": "Sog und Meisterschaft: Antriebe, Mechanismen mit Ethik, Chronik, Herausforderungen, Szenarien"},
+    {"datei": "fortschritt.json", "pflicht": False, "kapitel": "06",
+     "zweck": "Haendlerrang als Fortschritt: Nachweise fuer den Aufstieg und Freischaltungen (AP35)"},
     {"datei": "assets.json", "pflicht": False, "kapitel": "05",
      "zweck": "Asset-Liste mit Meilenstein, Herkunft, Lizenz, Aufwand und Kosten"},
     {"datei": "meilensteine.json", "pflicht": False, "kapitel": "06",
