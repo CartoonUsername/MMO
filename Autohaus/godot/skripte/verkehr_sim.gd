@@ -14,16 +14,45 @@ const KREUZUNG_M := 14.0       ## ab hier (plus Bremsweg) wird die Kreuzung ange
 const HALTELINIE_M := 9.0      ## hier wird gewartet, wenn sie belegt ist
 const SICHT_M := 40.0
 const SPUR_BREITE := 2.0       ## seitlich so nah gilt ein Hindernis als in der eigenen Spur
+## Ampeln (AP16, Vorschlag Claude): an Kreuzungen breiter Strassen; zwei Phasen (eine Achse gruen, die andere rot),
+## je 20 Sekunden gruen, danach 3 Sekunden alle rot.
+const AMPEL_GRUEN_S := 20.0
+const AMPEL_ALLE_ROT_S := 3.0
+const AMPEL_MINDESTBREITE := 10.0
+const BLINKER_M := 35.0         ## so weit vor einer Abbiegung wird geblinkt
 
 var netz: Strassennetz
 var rng := RandomNumberGenerator.new()
 var autos: Array = []          ## je Auto: {pos, richtung, v, route, s, halte, wartet, fragt, wende}
 var belegt: Dictionary = {}    ## Knoten -> Auto-Index
+var ampeln: Dictionary = {}    ## Knoten -> Bezugsachse (Vector2) der Phase 0
+var zeit := 0.0
 
 
 func _init(p_netz: Strassennetz, startwert: int = 20261130) -> void:
 	netz = p_netz
 	rng.seed = startwert
+	for k in netz.knoten.size():
+		if netz.grad(k) < 3:
+			continue
+		var breit := false
+		for e in netz.ausgaenge[k]:
+			if float(netz.kanten[e]["versatz"]) * 4.0 >= AMPEL_MINDESTBREITE:
+				breit = true
+		if breit:
+			ampeln[k] = netz.kanten[netz.ausgaenge[k][0]]["richtung"]
+
+
+## Ist die Ampel fuer ein Auto auf Kante e (Richtung zum Knoten) gerade rot? Ohne Ampel: nie.
+func ampel_rot(knoten: int, e: int) -> bool:
+	if not ampeln.has(knoten):
+		return false
+	var takt := fmod(zeit, AMPEL_GRUEN_S + AMPEL_ALLE_ROT_S)
+	if takt >= AMPEL_GRUEN_S:
+		return true
+	var phase := int(zeit / (AMPEL_GRUEN_S + AMPEL_ALLE_ROT_S)) % 2
+	var gruppe := 0 if absf((netz.kanten[e]["richtung"] as Vector2).dot(ampeln[knoten])) > 0.707 else 1
+	return gruppe != phase
 
 
 ## Verteilt anzahl Autos ueber das Netz (gewichtet nach Laenge), mit mindestens 25 Metern Abstand zueinander,
@@ -118,12 +147,20 @@ func _route_auffuellen(a: Dictionary) -> void:
 ## Ein Zeitschritt. hindernisse: Array von [Vector2 pos, Vector2 richtung] (Spielerautos); sie zaehlen in jeder
 ## Fahrtrichtung, die Autos des Verkehrs untereinander nur in gleicher Richtung (Gegenverkehr hat seine Spur).
 func schritt(dt: float, hindernisse: Array = []) -> void:
+	zeit += dt
 	for i in autos.size():
 		_fahre(i, dt, hindernisse)
 
 
 func _fahre(i: int, dt: float, hindernisse: Array) -> void:
 	var a: Dictionary = autos[i]
+	var v_alt := float(a["v"])
+	if float(a.get("pause", 0.0)) > 0.0:
+		# nach einem Rempler: stehen, Warnblinker an
+		a["pause"] = float(a["pause"]) - dt
+		a["v"] = 0.0
+		a["bremst"] = true
+		return
 	if float(a.get("wende", -1.0)) >= 0.0:
 		_wenden(a, dt)
 		return
@@ -151,7 +188,17 @@ func _fahre(i: int, dt: float, hindernisse: Array) -> void:
 		# Kreuzung am Ende der aktuellen Kante
 		# (nur wer als Erster davor steht, fragt an; sonst nimmt der Hintermann dem Vordermann die Kreuzung weg)
 		var anfrage_m := KREUZUNG_M + float(a["v"]) * float(a["v"]) / (2.0 * PLAN_BREMSEN)
-		if j == 1 and netz.grad(vorher["nach"]) >= 3 and weg < anfrage_m:
+		if j == 1:
+			a["blinker"] = 0
+			if weg < BLINKER_M and route[j] != vorher["gegen"] and knick > 0.35:
+				a["blinker"] = 1 if (nach["richtung"] as Vector2).dot(vorher["rechts"]) > 0.0 else -1
+		var rot := j == 1 and ampel_rot(vorher["nach"], route[0])
+		if rot and weg > HALTELINIE_M - 2.0 and weg < anfrage_m:
+			# rote Ampel: an der Haltelinie warten (und eine schon gehaltene Kreuzung freigeben)
+			if a["halte"] == vorher["nach"]:
+				_freigeben(i)
+			erlaubt = minf(erlaubt, sqrt(2.0 * PLAN_BREMSEN * maxf(0.0, weg - HALTELINIE_M)))
+		elif j == 1 and netz.grad(vorher["nach"]) >= 3 and weg < anfrage_m:
 			a["fragt"] = -1
 			if luecke < weg:
 				erlaubt = minf(erlaubt, sqrt(2.0 * PLAN_BREMSEN * maxf(0.0, weg - HALTELINIE_M)))
@@ -166,6 +213,7 @@ func _fahre(i: int, dt: float, hindernisse: Array) -> void:
 	v = minf(v + BESCHLEUNIGEN * dt, erlaubt) if erlaubt > v else maxf(erlaubt, v - BREMSEN * dt)
 	v = maxf(v, 0.0)
 	a["v"] = v
+	a["bremst"] = v < v_alt - 0.5 * dt or (v < 0.3 and erlaubt < 0.5)
 	# Sackgasse: am Ende der Spur wenden
 	if route[1] == k["gegen"] and float(k["laenge"]) - s < 1.5:
 		a["wende"] = 0.0
@@ -239,6 +287,20 @@ func _bogen(e: int, n: int, u: float) -> Array:
 
 
 ## Wenden im Halbkreis auf die Gegenspur (Radius = Spurversatz), mit 2,5 m/s.
+## Spielerauto hat Wagen i angefahren: er bleibt fuer `dauer` Sekunden mit Warnblinker stehen.
+## Gibt false zurueck, wenn er schon steht (damit ein Rempler nur einmal zaehlt).
+func rempler(i: int, dauer: float = 6.0) -> bool:
+	if float(autos[i].get("pause", 0.0)) > 0.0:
+		return false
+	autos[i]["pause"] = dauer
+	autos[i]["v"] = 0.0
+	return true
+
+
+func warnblinker(i: int) -> bool:
+	return float(autos[i].get("pause", 0.0)) > 0.0
+
+
 func _wenden(a: Dictionary, dt: float) -> void:
 	var r := float(a["wende_r"])
 	var d: Vector2 = a["wende_dir"]

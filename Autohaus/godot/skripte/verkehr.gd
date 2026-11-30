@@ -5,6 +5,15 @@ extends Node3D
 ## davor, und wer hineinfaehrt, prallt ab. Der Verkehr bleibt im Umkreis (umkreis_m) um das aktive Auto; was
 ## dahinter zurueckfaellt, taucht vorn wieder auf. Weit entfernte Autos werden nicht gezeichnet (sichtweite_m).
 ## Nur Darstellung; der Verkehr aendert keinen Spielstand.
+## AP16 (Vorschlag Claude): Ampeln an breiten Kreuzungen, Brems-, Blink- und Warnlichter, Fussgaenger auf den
+## Gehwegen der Ortsstrassen und eine Reaktion, wenn das Spielerauto einen Wagen anfaehrt (Signal `angefahren`).
+
+signal angefahren
+
+const REMPLER_ABSTAND_M := 3.2   ## Mittelpunktabstand, ab dem ein Wagen als beruehrt gilt
+const REMPLER_TEMPO := 2.8       ## Relativtempo (m/s, rund 10 km/h), ab dem ein Wagen anhaelt
+const BLINK_TAKT := 0.8          ## Sekunden je Blinkzyklus
+const FUSS_TEMPO := 1.3
 
 var sim: VerkehrSim
 var koerper: Array = []
@@ -12,6 +21,13 @@ var _raeder: Array = []        ## je Auto: Liste der Rad-Knoten (drehen sich mit
 var _radius: Array = []
 var umkreis := INF             ## Verkehr bleibt in diesem Umkreis um das aktive Spielerauto
 var _takt := 0.0
+var _zeit := 0.0
+var _lichter: Array = []       ## je Auto: {brems: [MeshInstance3D], links: [...], rechts: [...]}
+var _ampel_lampen: Array = []  ## [{knoten, kante, rot: MeshInstance3D, gruen: MeshInstance3D}]
+var fussgaenger: Array = []    ## {knoten: Node3D, kante, s, seite, richtung}
+var _fuss_kanten: Array = []   ## Kanten-IDs, an denen Gehwege liegen (Ortsstrassen)
+var _rng := RandomNumberGenerator.new()
+static var _mat: Dictionary = {}
 
 
 static func erzeuge(karte: Dictionary, typen: Dictionary, farben: Array, frei_um: Vector2) -> Verkehr:
@@ -22,7 +38,38 @@ static func erzeuge(karte: Dictionary, typen: Dictionary, farben: Array, frei_um
 	v.umkreis = float(cfg.get("umkreis_m", 450))
 	v.sim.verteile(int(cfg.get("anzahl", 30)), frei_um, 40.0, v.umkreis)
 	v._baue(typen, farben, float(cfg.get("sichtweite_m", 450)))
+	v._baue_ampeln()
+	v._baue_fussgaenger(int(cfg.get("fussgaenger", 40)), frei_um)
 	return v
+
+
+static func _material(name: String) -> StandardMaterial3D:
+	if _mat.is_empty():
+		var farben := {"rot_an": [Color(1.0, 0.08, 0.05), 3.0], "rot_aus": [Color(0.35, 0.04, 0.03), 0.0],
+			"gelb_an": [Color(1.0, 0.62, 0.05), 3.0], "gelb_aus": [Color(0.4, 0.26, 0.05), 0.0],
+			"gruen_an": [Color(0.15, 1.0, 0.35), 3.0], "gruen_aus": [Color(0.04, 0.22, 0.08), 0.0],
+			"mast": [Color(0.22, 0.23, 0.25), 0.0]}
+		for k in farben:
+			var m := StandardMaterial3D.new()
+			m.albedo_color = farben[k][0]
+			if float(farben[k][1]) > 0.0:
+				m.emission_enabled = true
+				m.emission = farben[k][0]
+				m.emission_energy_multiplier = farben[k][1]
+			_mat[k] = m
+	return _mat[name]
+
+
+static func _kasten(groesse: Vector3, pos: Vector3, mat: String) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	var b := BoxMesh.new()
+	b.size = groesse
+	m.mesh = b
+	m.position = pos
+	m.material_override = _material(mat)
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	m.visibility_range_end = 160.0
+	return m
 
 
 func _baue(typen: Dictionary, farben: Array, sicht: float) -> void:
@@ -53,6 +100,21 @@ func _baue(typen: Dictionary, farben: Array, sicht: float) -> void:
 		add_child(k)
 		koerper.append(k)
 		_raeder.append(modell.get_children().filter(func(n): return n.name.begins_with("Rad_")))
+		# Leuchten am Heck (Bremse, Blinker) und vorn (Blinker); Fahrtrichtung +Z
+		var hl := float(typ["laenge"]) * 0.5 + 0.02
+		var hb := float(typ["breite"]) * 0.5 - 0.15
+		var hy := float(typ["hoehe"]) * 0.55
+		var l := {"brems": [], "links": [], "rechts": []}
+		for seite in [-1.0, 1.0]:
+			var br := _kasten(Vector3(0.28, 0.1, 0.05), Vector3(seite * (hb - 0.12), hy, -hl), "rot_aus")
+			k.add_child(br)
+			l["brems"].append(br)
+			for z in [-hl, hl]:
+				var bl := _kasten(Vector3(0.1, 0.08, 0.05), Vector3(seite * hb, hy - 0.12, z), "gelb_aus")
+				k.add_child(bl)
+				# +X ist bei Blick in +Z die linke Seite
+				l["links" if seite > 0.0 else "rechts"].append(bl)
+		_lichter.append(l)
 		_radius.append(float(typ["raddurchmesser"]) * 0.5)
 		_setze(i)
 
@@ -74,8 +136,151 @@ func _setze(i: int) -> void:
 	(koerper[i] as Node3D).global_transform = Transform3D(Basis.looking_at(-Vector3(r.x, 0, r.y), Vector3.UP), Vector3(p.x, 0.05, p.y))
 
 
+func _baue_ampeln() -> void:
+	var netz := sim.netz
+	for e in netz.kanten.size():
+		var kante: Dictionary = netz.kanten[e]
+		if not sim.ampeln.has(kante["nach"]) or float(kante["laenge"]) < VerkehrSim.HALTELINIE_M + 2.0:
+			continue
+		var p := netz.spurpunkt(e, float(kante["laenge"]) - VerkehrSim.HALTELINIE_M + 1.0)
+		p += (kante["rechts"] as Vector2) * (float(kante["versatz"]) + 1.6)
+		var mast := Node3D.new()
+		mast.name = "Ampel_%d" % e
+		mast.position = Vector3(p.x, 0, p.y)
+		var r: Vector2 = kante["richtung"]
+		mast.rotation.y = atan2(r.x, r.y)
+		mast.add_child(_kasten(Vector3(0.14, 3.2, 0.14), Vector3(0, 1.6, 0), "mast"))
+		mast.add_child(_kasten(Vector3(0.36, 0.8, 0.22), Vector3(0, 3.0, 0), "mast"))
+		# Lampen zeigen dem Verkehr entgegen (-Z)
+		var rot := _kasten(Vector3(0.22, 0.22, 0.06), Vector3(0, 3.2, -0.13), "rot_aus")
+		var gruen := _kasten(Vector3(0.22, 0.22, 0.06), Vector3(0, 2.8, -0.13), "gruen_aus")
+		mast.add_child(rot)
+		mast.add_child(gruen)
+		add_child(mast)
+		_ampel_lampen.append({"knoten": kante["nach"], "kante": e, "rot": rot, "gruen": gruen})
+
+
+func _baue_fussgaenger(anzahl: int, zentrum: Vector2) -> void:
+	var netz := sim.netz
+	_rng.seed = sim.rng.seed + 2
+	for e in netz.kanten.size():
+		# Gehwege an Ortsstrassen (bis 50 km/h), nicht an Landstrassen
+		if float(netz.kanten[e]["tempo"]) <= 14.0 and float(netz.kanten[e]["laenge"]) > 20.0:
+			_fuss_kanten.append(e)
+	if _fuss_kanten.is_empty():
+		return
+	var kleider := [Color(0.25, 0.3, 0.45), Color(0.5, 0.18, 0.15), Color(0.3, 0.4, 0.28), Color(0.6, 0.55, 0.45),
+		Color(0.2, 0.2, 0.22), Color(0.55, 0.45, 0.2)]
+	for n in anzahl:
+		var figur := Node3D.new()
+		figur.name = "Fussgaenger_%d" % n
+		var koerper_mesh := MeshInstance3D.new()
+		var kapsel := CapsuleMesh.new()
+		kapsel.radius = 0.22
+		kapsel.height = 1.45
+		koerper_mesh.mesh = kapsel
+		koerper_mesh.position.y = 0.72
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = kleider[n % kleider.size()]
+		koerper_mesh.material_override = mat
+		koerper_mesh.visibility_range_end = 140.0
+		figur.add_child(koerper_mesh)
+		var kopf := MeshInstance3D.new()
+		var kugel := SphereMesh.new()
+		kugel.radius = 0.13
+		kugel.height = 0.26
+		kopf.mesh = kugel
+		kopf.position.y = 1.6
+		var haut := StandardMaterial3D.new()
+		haut.albedo_color = Color(0.85, 0.68, 0.55).darkened(_rng.randf_range(0.0, 0.5))
+		kopf.material_override = haut
+		kopf.visibility_range_end = 140.0
+		figur.add_child(kopf)
+		add_child(figur)
+		var f := {"knoten": figur, "kante": 0, "s": 0.0, "seite": 1.0, "richtung": 1.0}
+		_fuss_neu(f, zentrum, 250.0)
+		fussgaenger.append(f)
+
+
+## Fussgaenger auf einen Gehweg im Umkreis setzen (ohne Spielerauto: irgendwo).
+func _fuss_neu(f: Dictionary, zentrum: Vector2, umkreis_m: float) -> void:
+	var netz := sim.netz
+	for versuch in 30:
+		var e: int = _fuss_kanten[_rng.randi() % _fuss_kanten.size()]
+		var s := _rng.randf_range(5.0, float(netz.kanten[e]["laenge"]) - 5.0)
+		if zentrum.x != INF and netz.spurpunkt(e, s).distance_to(zentrum) > umkreis_m:
+			continue
+		f["kante"] = e
+		f["s"] = s
+		f["seite"] = 1.0 if _rng.randf() < 0.5 else -1.0
+		f["richtung"] = 1.0 if _rng.randf() < 0.5 else -1.0
+		return
+
+
+func _fuss_schritt(dt: float, zentrum: Vector2) -> void:
+	var netz := sim.netz
+	for f in fussgaenger:
+		var k: Dictionary = netz.kanten[f["kante"]]
+		f["s"] = float(f["s"]) + float(f["richtung"]) * FUSS_TEMPO * dt
+		if float(f["s"]) < 2.0 or float(f["s"]) > float(k["laenge"]) - 2.0:
+			f["richtung"] = -float(f["richtung"])
+		var r: Vector2 = k["richtung"]
+		# Gehweg: neben der Fahrbahn (Mittellinie + Fahrbahnhaelfte + 1,5 m)
+		var p := (netz.knoten[k["von"]] as Vector2) + r * float(f["s"]) \
+			+ (k["rechts"] as Vector2) * float(f["seite"]) * (float(k["versatz"]) * 2.0 + 1.5)
+		if zentrum.x != INF and p.distance_to(zentrum) > 260.0:
+			_fuss_neu(f, zentrum, 200.0)
+			continue
+		var n: Node3D = f["knoten"]
+		n.position = Vector3(p.x, 0.0, p.y)
+		var blick := r * float(f["richtung"])
+		n.rotation.y = atan2(blick.x, blick.y)
+		# leichtes Wippen beim Gehen
+		n.position.y = absf(sin(_zeit * 7.0 + float(f["s"]))) * 0.04
+
+
+func _lichter_setzen() -> void:
+	var blink_an := fmod(_zeit, BLINK_TAKT) < BLINK_TAKT * 0.5
+	for i in sim.autos.size():
+		var a: Dictionary = sim.autos[i]
+		var l: Dictionary = _lichter[i]
+		var warn := sim.warnblinker(i)
+		var brems := bool(a.get("bremst", false))
+		var b := int(a.get("blinker", 0))
+		for m in l["brems"]:
+			(m as MeshInstance3D).material_override = _material("rot_an" if brems else "rot_aus")
+		for m in l["links"]:
+			(m as MeshInstance3D).material_override = _material("gelb_an" if blink_an and (warn or b == -1) else "gelb_aus")
+		for m in l["rechts"]:
+			(m as MeshInstance3D).material_override = _material("gelb_an" if blink_an and (warn or b == 1) else "gelb_aus")
+	for lampe in _ampel_lampen:
+		var rot := sim.ampel_rot(lampe["knoten"], lampe["kante"])
+		(lampe["rot"] as MeshInstance3D).material_override = _material("rot_an" if rot else "rot_aus")
+		(lampe["gruen"] as MeshInstance3D).material_override = _material("gruen_aus" if rot else "gruen_an")
+
+
+## Hat das aktive Spielerauto einen Wagen angefahren? Der bleibt dann mit Warnblinker stehen.
+func _rempler_pruefen(zentrum: Node3D) -> void:
+	if not zentrum is RigidBody3D:
+		return
+	var v_spieler := (zentrum as RigidBody3D).linear_velocity
+	var p := Vector2(zentrum.global_position.x, zentrum.global_position.z)
+	for i in sim.autos.size():
+		var a: Dictionary = sim.autos[i]
+		if (a["pos"] as Vector2).distance_to(p) > REMPLER_ABSTAND_M:
+			continue
+		var v_auto := (a["richtung"] as Vector2) * float(a["v"])
+		if (Vector2(v_spieler.x, v_spieler.z) - v_auto).length() > REMPLER_TEMPO and sim.rempler(i):
+			angefahren.emit()
+
+
 ## Ein Physikschritt; hindernisse sind die Spielerautos (Node3D), zentrum das aktive.
 func schritt(dt: float, hindernisse: Array, zentrum: Node3D = null) -> void:
+	_zeit += dt
+	if zentrum:
+		_rempler_pruefen(zentrum)
+	var mitte := Vector2(zentrum.global_position.x, zentrum.global_position.z) if zentrum else Vector2(INF, INF)
+	_fuss_schritt(dt, mitte)
 	_takt -= dt
 	if zentrum and umkreis < INF and _takt <= 0.0:
 		_takt = 0.5
@@ -90,6 +295,7 @@ func schritt(dt: float, hindernisse: Array, zentrum: Node3D = null) -> void:
 		var dreh := float(sim.autos[i]["v"]) * dt / float(_radius[i])
 		for rad in _raeder[i]:
 			(rad as Node3D).rotate_object_local(Vector3.RIGHT, dreh)
+	_lichter_setzen()
 
 
 ## Wie viele Autos des Verkehrs naeher als radius Meter an p sind (fuer Anzeige und Bildlauf).

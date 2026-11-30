@@ -33,6 +33,7 @@ var ort_bericht: Array = []          ## zuletzt gelesener Marktbericht am aktuel
 var _ort_takt := 0.0
 var _fahrsekunden := 0.0              ## gefahrene Zeit seit dem letzten Abgleich mit der Tagesuhr (1 s = 1 Spielminute)
 var hud_uhr: Label
+var _rempler_s := 0.0          ## so lange steht die Meldung "angefahren" im Bild
 var kamera_fest := false        ## Bildmodus: Kamera steht still, folgt nicht dem Auto
 
 
@@ -599,6 +600,7 @@ func _verkehr() -> void:
 	var frei := Vector2(aktiv.global_position.x, aktiv.global_position.z) if aktiv else Vector2(INF, INF)
 	verkehr = Verkehr.erzeuge(bauer.karte, Daten.fahrzeuge.get("typen", {}), Daten.fahrzeuge.get("lackfarben", {}).keys(), frei)
 	add_child(verkehr)
+	verkehr.angefahren.connect(func() -> void: _rempler_s = 6.0)
 
 
 func _fahrzeugname(p: Dictionary, spiel: KernSpiel) -> String:
@@ -780,6 +782,9 @@ func _process(delta: float) -> void:
 	var ort := bauer.ort_bei(p)
 	if ort != "":
 		text += "\n" + T.t("welt.in_der_naehe.zeile", {"ort": _name_aus("orte", ort)})
+	_rempler_s -= 0.3
+	if _rempler_s > 0.0:
+		text += "\n" + T.t("welt.angefahren.zeile")
 	hud_ort.text = text
 	hud_auto.text = T.t("welt.fahrzeug.zeile", {"fahrzeug": aktiv.titel})
 	var zeilen: Array = [T.t("welt.spuerbar.titel") + ":"]

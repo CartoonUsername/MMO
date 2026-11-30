@@ -127,6 +127,83 @@ func test_verkehr_haelt_vor_dem_spielerauto() -> void:
 	pruefe_wahr(abstand > 4.6 and abstand < 12.0, "haelt Abstand: %.1f m" % abstand)
 
 
+func test_ampel_haelt_bei_rot() -> void:
+	var netz := Strassennetz.aus_karte(karte)
+	var sim := VerkehrSim.new(netz, 5)
+	pruefe_wahr(sim.ampeln.size() >= 2, "Ampeln an breiten Kreuzungen: %d" % sim.ampeln.size())
+	# eine Zufahrt mit Ampel suchen, die mindestens 60 m lang ist
+	var e := -1
+	for i in netz.kanten.size():
+		if sim.ampeln.has(netz.kanten[i]["nach"]) and float(netz.kanten[i]["laenge"]) > 60.0:
+			e = i
+			break
+	pruefe_wahr(e >= 0, "Zufahrt zu einer Ampel")
+	var knoten: int = netz.kanten[e]["nach"]
+	# Uhr so stellen, dass die Zufahrt gerade rot hat und lange rot bleibt
+	var takt := VerkehrSim.AMPEL_GRUEN_S + VerkehrSim.AMPEL_ALLE_ROT_S
+	sim.zeit = 0.0 if sim.ampel_rot(knoten, e) else takt
+	pruefe_wahr(sim.ampel_rot(knoten, e), "rot")
+	var start := float(netz.kanten[e]["laenge"]) - 45.0
+	sim.autos.append({"pos": netz.spurpunkt(e, start), "richtung": netz.kanten[e]["richtung"], "v": 8.0, "route": [e],
+		"s": start, "halte": -1, "wartet": 0.0, "fragt": -1, "wende": -1.0})
+	sim._route_auffuellen(sim.autos[0])
+	for i in 30 * 15:
+		sim.schritt(1.0 / 30.0)
+	var rest := float(netz.kanten[e]["laenge"]) - float(sim.autos[0]["s"])
+	pruefe_gleich(int(sim.autos[0]["route"][0]), e, "noch vor der Kreuzung")
+	pruefe_wahr(float(sim.autos[0]["v"]) < 0.2, "steht an der Ampel")
+	pruefe_wahr(rest > 6.0 and rest < 12.0, "an der Haltelinie: %.1f m" % rest)
+	pruefe_wahr(bool(sim.autos[0]["bremst"]), "Bremslicht an")
+	# bei Gruen faehrt es los
+	for i in 30 * 30:
+		sim.schritt(1.0 / 30.0)
+	pruefe_wahr(int(sim.autos[0]["route"][0]) != e, "faehrt bei Gruen weiter")
+
+
+func test_verkehr_mit_ampeln_ohne_stau() -> void:
+	var sim := VerkehrSim.new(Strassennetz.aus_karte(karte), 9)
+	sim.verteile(40)
+	var dt := 1.0 / 30.0
+	var zu_nah := 0
+	var weg := 0.0
+	var lange_steher := 0
+	var stand: Array = []
+	stand.resize(sim.autos.size())
+	stand.fill(0.0)
+	for schritt in 30 * 600:
+		sim.schritt(dt)
+		for i in sim.autos.size():
+			weg += float(sim.autos[i]["v"]) * dt
+			stand[i] = float(stand[i]) + dt if float(sim.autos[i]["v"]) < 0.1 else 0.0
+			if float(stand[i]) > 120.0:
+				lange_steher += 1
+				stand[i] = 0.0
+		if schritt % 15 == 0:
+			for i in sim.autos.size():
+				for j in range(i + 1, sim.autos.size()):
+					if (sim.autos[i]["pos"] as Vector2).distance_to(sim.autos[j]["pos"]) < 2.0:
+						zu_nah += 1
+	var tempo := weg / (sim.autos.size() * 600.0)
+	print("    Verkehr mit Ampeln (10 min): Tempo %.1f m/s, zu nah %d, ueber 2 min stehend %d" % [tempo, zu_nah, lange_steher])
+	pruefe_gleich(zu_nah, 0, "keine zwei Autos ineinander")
+	pruefe_gleich(lange_steher, 0, "kein Stau ueber 2 Minuten")
+	pruefe_wahr(tempo > 3.5, "Verkehr fliesst: %.1f m/s" % tempo)
+
+
+func test_rempler_haelt_den_wagen_an() -> void:
+	var sim := VerkehrSim.new(Strassennetz.aus_karte(karte), 4)
+	sim.verteile(5)
+	sim.autos[0]["v"] = 10.0
+	pruefe_wahr(sim.rempler(0, 6.0), "Rempler zaehlt")
+	pruefe_wahr(not sim.rempler(0, 6.0), "nicht doppelt")
+	sim.schritt(1.0)
+	pruefe_gleich(float(sim.autos[0]["v"]), 0.0, "steht")
+	pruefe_wahr(sim.warnblinker(0), "Warnblinker an")
+	for i in 10:
+		sim.schritt(1.0)
+	pruefe_wahr(not sim.warnblinker(0), "faehrt wieder")
+
+
 func test_verkehr_bleibt_um_das_spielerauto() -> void:
 	var sim := VerkehrSim.new(Strassennetz.aus_karte(karte), 11)
 	var hof := Vector2(-660, 0)

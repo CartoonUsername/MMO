@@ -3639,6 +3639,11 @@
       "en": "Offer an extra instead of a discount",
       "bildschirm": "verhandlung"
     },
+    "welt.angefahren.zeile": {
+      "de": "Angefahren! Der andere Wagen hält mit Warnblinker an.",
+      "en": "Bump! The other car stops with its hazard lights on.",
+      "bildschirm": "welt"
+    },
     "welt.abseits.zeile": {
       "de": "Abseits der Straße",
       "en": "Off the road",
