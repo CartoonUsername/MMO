@@ -21,7 +21,7 @@ const TAGESUHR := {"beginn": 420, "feierabend": 1140,
 	"minuten": {"pruefen": 20, "probefahrt": 30, "pruefauftrag": 30, "kaufen": 20, "hu_vorfuehren": 60,
 		"aufbereiten": 15, "fremdreparatur": 15, "gebrauchtteil": 30, "an_grosshandel": 20, "markt_beobachten": 20,
 		"kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120, "zertifizierung": 30,
-		"haendlerkennzeichen": 45, "verschrotten": 30}}
+		"haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20}}
 const MIT_WEG := ["pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine"]
 
 ## Probefahrt als Pruefstufe (wie spiel_ref): Sichtpruefung deckt nur ihre Baugruppen auf, der Rest kommt mit der
@@ -70,6 +70,8 @@ const HERKUENFTE := {"werkstatt": {"diagnose_stufe": 2}, "verkauf": {"ruf_kaeufe
 	"kaufmann": {"erspartes_cent": 300000}}
 const STARTAUTOS := ["kleinwagen", "mittelklasse", "transporter"]
 const ANREDEN := ["frau", "herr", "keine"]
+## Bau-Engine (wie spiel_ref, AP26): Daten in KernAusbauDaten (erzeugt aus betrieb.json).
+const BAUSTELLEN_MAX := 2
 ## Zulassungsstelle und Schrottplatz (wie spiel_ref, AP18).
 const ZULASSUNG_ORT := "zulassungsstelle"
 const HAENDLERKENNZEICHEN := {"gebuehr_eur": 60, "versicherung_eur": 540, "marktmonate": 12}
@@ -108,6 +110,10 @@ const RUF_ERHOLUNG_SPIELTAGE := 28
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true}
+## Der Spielmodus vor der Bau-Engine (bis Abend 2026-11-30).
+const SPIELMODUS_V5 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true, "diagnose": true}
 ## Der Spielmodus vor der Diagnose-Meisterschaft (bis Abend 2026-11-30), fuer das Replay mit Abendberichten.
@@ -153,6 +159,7 @@ var pleite := false
 var kredit: Variant = null      ## Betriebsmittelkredit der Regionalbank (Dictionary) oder null
 var haendlerkennzeichen_bis: Variant = null  ## letzter Markttag des roten Kennzeichens (AP18) oder null
 var charakter: Variant = null   ## Spielfigur aus dem Charakter-Editor (AP20) oder null
+var ausbau: Dictionary = _ausbau_neu()  ## Bau-Engine (AP26, nur wirksam mit konfig ausbau)
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
 var ruf_kaeufer := 0            ## Ruf bei Kaeufern in Punkten (0 = neutral)
 var diagnose: Dictionary = _diagnose_neu()  ## Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -251,6 +258,8 @@ func schnappschuss() -> Dictionary:
 		stand["haendlerkennzeichen_bis"] = haendlerkennzeichen_bis
 	if charakter != null:
 		stand["charakter"] = (charakter as Dictionary).duplicate(true)
+	if konfig.get("ausbau", false):
+		stand["ausbau"] = ausbau.duplicate(true)
 	return stand
 
 
@@ -298,6 +307,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.diagnose = KernRechnen.ganzzahlig(stand["diagnose"]) if stand.has("diagnose") else _diagnose_neu()
 	s.haendlerkennzeichen_bis = int(stand["haendlerkennzeichen_bis"]) if stand.get("haendlerkennzeichen_bis") != null else null
 	s.charakter = KernRechnen.ganzzahlig(stand["charakter"]) if stand.get("charakter") != null else null
+	s.ausbau = KernRechnen.ganzzahlig(stand["ausbau"]) if stand.has("ausbau") else _ausbau_neu()
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -484,6 +494,8 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _probefahrt(b)
 		"pruefauftrag":
 			ergebnis = _pruefauftrag(b)
+		"ausbauen":
+			ergebnis = _ausbauen(b)
 		"angebot_besuchen":
 			ergebnis = _angebot_besuchen(b)
 		"spielfigur":
@@ -1058,6 +1070,113 @@ func _werkstatt_fertig(w: Dictionary) -> void:
 		"nacharbeit_noetig": notloesung})
 
 
+# ------------------------------------------------------------------ Bau-Engine (AP26)
+static func _ausbau_neu() -> Dictionary:
+	return {"fertig": ["start_geerbter_hof"], "baustellen": [], "grundstueck_qm10": KernAusbauDaten.GRUNDSTUECK_QM10}
+
+
+func ausbau_summe(wirkung: String) -> int:
+	var s := 0
+	for st in ausbau["fertig"]:
+		s += int(KernAusbauDaten.STUFEN[st]["wirkung"][wirkung])
+	return s
+
+
+func freie_flaeche_qm10() -> int:
+	var belegt: Array = (ausbau["fertig"] as Array).duplicate()
+	for b in ausbau["baustellen"]:
+		belegt.append(b["stufe"])
+	var gebaeude := 0
+	for g in KernAusbauDaten.GEBAEUDE.values():
+		if g["ab_stufe"] in belegt:
+			gebaeude += int(g["flaeche_qm"])
+	var aussen := 0
+	for st in belegt:
+		aussen += int(KernAusbauDaten.STUFEN[st]["aussen_qm"])
+	return int(ausbau["grundstueck_qm10"]) - gebaeude - aussen
+
+
+func flaechenbedarf_qm10(stufe: String) -> int:
+	var d: Dictionary = KernAusbauDaten.STUFEN[stufe]
+	var neu := 0
+	for g in KernAusbauDaten.GEBAEUDE.values():
+		if g["ab_stufe"] == stufe:
+			neu += int(g["flaeche_qm"])
+	return int(d["aussen_qm"]) + neu - 10 * int(d["wirkung"]["grundstueck_qm"])
+
+
+func ausbau_status(stufe: String) -> String:
+	if stufe in ausbau["fertig"]:
+		return "fertig"
+	for b in ausbau["baustellen"]:
+		if b["stufe"] == stufe:
+			return "im_bau"
+	var d: Dictionary = KernAusbauDaten.STUFEN[stufe]
+	for v in d["voraussetzung"]:
+		if not v in ausbau["fertig"]:
+			return "voraussetzung"
+	if (ausbau["baustellen"] as Array).size() >= BAUSTELLEN_MAX:
+		return "baustellen_voll"
+	if flaechenbedarf_qm10(stufe) > freie_flaeche_qm10():
+		return "kein_platz"
+	if KernKalkulation.cent(float(d["kosten_eur"])) > kasse_cent:
+		return "liquiditaet"
+	return "moeglich"
+
+
+func _ausbauen(b: Dictionary) -> Dictionary:
+	if not konfig.get("ausbau", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var stufe := str(b.get("stufe", ""))
+	if not KernAusbauDaten.STUFEN.has(stufe):
+		return {"ok": false, "grund": "stufe_unbekannt"}
+	var status := ausbau_status(stufe)
+	if status == "kein_platz":
+		_schreibe("flaeche_erschoepft", {"freie_flaeche_qm": freie_flaeche_qm10() / 10, "gewuenschte_stufe": stufe,
+			"alternativen": ["nachbargrundstueck_gekauft"]})
+	if status != "moeglich":
+		return {"ok": false, "grund": "schon_gebaut" if status in ["fertig", "im_bau"] else status}
+	var d: Dictionary = KernAusbauDaten.STUFEN[stufe]
+	var kosten := KernKalkulation.cent(float(d["kosten_eur"]))
+	_buche(-kosten)
+	ausbau["baustellen"].append({"stufe": stufe, "rest_tage": maxi(1, int(d["dauer_tage"])), "kosten_cent": kosten})
+	_schreibe("ausbau_geplant", {"stufe": stufe, "kosten_eur": eur(kosten), "dauer_tage": int(d["dauer_tage"]),
+		"flaeche_qm": flaechenbedarf_qm10(stufe) / 10, "freie_flaeche_qm": freie_flaeche_qm10() / 10})
+	return {"ok": true, "kosten_cent": kosten, "tage": maxi(1, int(d["dauer_tage"]))}
+
+
+func _ausbau_tag() -> void:
+	for b in (ausbau["baustellen"] as Array).duplicate():
+		b["rest_tage"] = int(b["rest_tage"]) - 1
+		if int(b["rest_tage"]) > 0:
+			continue
+		ausbau["baustellen"].erase(b)
+		var stufe: String = b["stufe"]
+		ausbau["fertig"].append(stufe)
+		var d: Dictionary = KernAusbauDaten.STUFEN[stufe]
+		ausbau["grundstueck_qm10"] = int(ausbau["grundstueck_qm10"]) + 10 * int(d["wirkung"]["grundstueck_qm"])
+		var grund := int(ausbau["grundstueck_qm10"])
+		_schreibe("ausbau_abgeschlossen", {"stufe": stufe, "kosten_eur": eur(int(b["kosten_cent"])),
+			"dauer_tage": int(d["dauer_tage"]),
+			"belegte_flaeche_prozent": KernRechnen.teile_gerundet((grund - freie_flaeche_qm10()) * 100, grund)})
+		if int(d["wirkung"]["stellplaetze"]) > 0:
+			_schreibe("stellplatz_gebaut", {"anzahl": int(d["wirkung"]["stellplaetze"]),
+				"kosten_eur": eur(int(b["kosten_cent"])), "dauer_tage": int(d["dauer_tage"])})
+		if int(d["wirkung"]["hebebuehnen"]) > 0:
+			_schreibe("hebebuehne_gebaut", {"anzahl": int(d["wirkung"]["hebebuehnen"]),
+				"kosten_eur": eur(int(b["kosten_cent"])), "dauer_tage": int(d["dauer_tage"])})
+
+
+func ausbau_ansicht() -> Dictionary:
+	var stufen := {}
+	for s in KernAusbauDaten.REIHENFOLGE:
+		stufen[s] = ausbau_status(s)
+	return {"stufen": stufen, "baustellen": (ausbau["baustellen"] as Array).duplicate(true),
+		"freie_flaeche_qm": freie_flaeche_qm10() / 10, "grundstueck_qm": int(ausbau["grundstueck_qm10"]) / 10,
+		"stellplaetze": ausbau_summe("stellplaetze"), "hebebuehnen": ausbau_summe("hebebuehnen"),
+		"kundenstrom_prozent": ausbau_summe("kundenstrom_prozent")}
+
+
 # ------------------------------------------------------------------ Zum Verkaeufer fahren (AP22)
 func _angebot_besuchen(b: Dictionary) -> Dictionary:
 	var a: Variant = _suche(angebote, b.get("angebot"))
@@ -1287,8 +1406,15 @@ func fixkosten_je_markttag_cent() -> int:
 	return KernKalkulation.cent(monat / float(modell["zeit"]["markttage_je_marktmonat"]))
 
 
+func stellplatz_grenze() -> Variant:
+	if konfig.get("ausbau", false):
+		return ausbau_summe("stellplaetze")
+	return konfig["stellplaetze"]
+
+
 func hof_voll() -> bool:
-	return konfig["stellplaetze"] != null and bestand.size() >= int(konfig["stellplaetze"])
+	var grenze: Variant = stellplatz_grenze()
+	return grenze != null and bestand.size() >= int(grenze)
 
 
 ## Hat ein Mitbewerber das Angebot zuerst gehabt? (preismodell.wettbewerb, Spiegel von spiel_ref._schon_weg)
@@ -1831,11 +1957,19 @@ func schritt() -> Array:
 			_schreibe("standkosten_verbucht", {"fahrzeug": p["id"], "markttage": tage,
 				"satz_eur": eur(KernRechnen.teile_gerundet(p["_woche"], tage)), "betrag_eur": eur(p["_woche"])})
 			p["_woche"] = 0
-	# 4. werkstatt
+	# 4. werkstatt; mit Bau-Engine arbeitet je Hebebuehne ein Auftrag (AP26)
+	var buehnen: int = ausbau_summe("hebebuehnen") if konfig.get("ausbau", false) else -1
+	var n := 0
 	for w in _nach_nummer(werkstatt):
+		if buehnen >= 0 and n >= buehnen:
+			break
+		n += 1
 		w["rest_markttage"] -= 1
 		if w["rest_markttage"] <= 0:
 			_werkstatt_fertig(w)
+	# 4b. Baustellen, je Spieltag (AP26)
+	if neuer_spieltag and konfig.get("ausbau", false):
+		_ausbau_tag()
 	# 4a. Aufbereitung, nach Fahrzeugnummer
 	for p in _nach_nummer(bestand):
 		if p.has("aufbereitung_auftrag"):
@@ -1892,6 +2026,8 @@ func schritt() -> Array:
 				markt, modell, kanon)["p"]
 		if konfig.get("ruhetag", false):
 			chance = chance * 7.0 / 6.0
+		if konfig.get("ausbau", false) and ausbau_summe("kundenstrom_prozent") != 0:
+			chance = chance * (100 + ausbau_summe("kundenstrom_prozent")) / 100.0
 		if KernZufall.zufall(seed, "kunden", p["id"], markttag, 0) >= chance:
 			continue
 		if konfig["verkaufsgespraech"] == "spieler" and not verhandlung.is_empty():
@@ -2364,7 +2500,7 @@ func _gespraech_zug(b: Dictionary) -> Dictionary:
 				return {"ok": false, "grund": "betrag_ungueltig"}
 			if betrag > KernKalkulation.cent(s.preis):
 				return {"ok": false, "grund": "anrechnung_ueber_preis"}
-			if konfig["stellplaetze"] != null and bestand.size() > int(konfig["stellplaetze"]):
+			if stellplatz_grenze() != null and bestand.size() > int(stellplatz_grenze()):
 				return {"ok": false, "grund": "hof_voll"}
 			var mw_alt: int = a["marktwert_cent"]
 			_schreibe("inzahlungnahme_angeboten", {"fahrzeug": a["id"], "kunde": g["id"], "angebot_eur": eur(betrag),

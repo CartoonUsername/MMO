@@ -869,8 +869,13 @@ class V8Betrieb(unittest.TestCase):
         self.assertEqual(ohne.kasse_cent - s.kasse_cent, 7714)
 
     def test_hof_voll_sperrt_den_kauf(self):
-        s = S.Spiel("v8", MODELL, KANON_KERN, dict(SPIELMODUS, stellplaetze=4), QUESTS, VERHANDLUNG)
+        s = S.Spiel("v8", MODELL, KANON_KERN, dict(S.SPIELMODUS_V5, stellplaetze=4), QUESTS, VERHANDLUNG)
         self.assertTrue(s.hof_voll(), "vier geerbte Wagen")
+        # mit Bau-Engine kommen die Stellplaetze aus den fertigen Ausbaustufen (AP26), nicht aus der Konfiguration
+        mit_bau = S.Spiel("v8", MODELL, KANON_KERN, dict(SPIELMODUS, stellplaetze=4), QUESTS, VERHANDLUNG)
+        self.assertFalse(mit_bau.hof_voll())
+        mit_bau.ausbau["fertig"] = []
+        self.assertTrue(mit_bau.hof_voll())
         a = s.angebote[0]
         self.assertEqual(s.befehl({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})["grund"],
                          "hof_voll")
@@ -1246,3 +1251,65 @@ class ZumVerkaeuferFahren(unittest.TestCase):
         s.befehl({"art": "pruefen", "angebot": a["id"]})
         self.assertEqual(s.uhr_minuten, S.TAGESUHR["beginn"] + S.TAGESUHR["minuten"]["pruefen"], "ohne Wegzeit")
         self.assertEqual(s.befehl({"art": "angebot_besuchen", "angebot": "a999"})["grund"], "angebot_unbekannt")
+
+
+class BauEngine(unittest.TestCase):
+    """AP26: Ausbaustufen aus K10 mit Voraussetzungen, Bauzeit, Flaeche und Wirkung."""
+
+    BETRIEB = json.load(open(os.path.join(os.path.dirname(HIER), "daten", "betrieb.json"), encoding="utf-8"))
+
+    def spiel(self):
+        s = S.Spiel("bau", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        return s
+
+    def test_flaeche_wie_k10_ausbaustaende(self):
+        for stand in self.BETRIEB["ausbaustaende"]:
+            s = self.spiel()
+            s.ausbau["fertig"] = list(stand["alle_stufen"])
+            s.ausbau["grundstueck_qm10"] = round(stand["grundstueck_qm"] * 10)
+            self.assertEqual(s.freie_flaeche_qm10(), round(stand["freie_flaeche_qm"] * 10), stand["id"])
+            self.assertEqual(s.ausbau_summe("stellplaetze"), stand["stellplaetze"], stand["id"])
+            self.assertEqual(s.ausbau_summe("hebebuehnen"), stand["hebebuehnen"], stand["id"])
+
+    def test_bauen_dauert_und_wirkt(self):
+        s = self.spiel()
+        self.assertEqual(s.stellplatz_grenze(), 7)
+        r = s.befehl({"art": "ausbauen", "stufe": "achter_ausstellungsplatz"})
+        self.assertEqual(r["kosten_cent"], 18000)
+        self.assertEqual(s.ausbau_status("achter_ausstellungsplatz"), "im_bau")
+        self.assertEqual(s.befehl({"art": "ausbauen", "stufe": "reihe_bestand_mitte_west"})["grund"], "voraussetzung")
+        s.befehl({"art": "ausbauen", "stufe": "hofschild_strasse"})
+        self.assertEqual(s.befehl({"art": "ausbauen", "stufe": "buero_aktenablage"})["grund"], "baustellen_voll")
+        while s.ausbau["baustellen"]:
+            s.schritt()
+        self.assertEqual(s.stellplatz_grenze(), 8)
+        self.assertEqual(s.ausbau_summe("kundenstrom_prozent"), 8)
+        ids = [e["id"] for e in s.protokoll.ereignisse]
+        self.assertIn("ausbau_abgeschlossen", ids)
+        self.assertIn("stellplatz_gebaut", ids)
+
+    def test_flaeche_ist_die_harte_grenze(self):
+        s = self.spiel()
+        s.ausbau["fertig"] = [x["id"] for x in self.BETRIEB["ausbaustufen"] if x["id"] not in (
+            "nachbargrundstueck_gekauft", "reihe_nachbar_sued", "reihe_nachbar_nord", "reihe_nachbar_ost",
+            "werkstatt_anbau", "hebebuehne_vier", "aufbereitungsplatz_halle", "ozonplatz", "fotoplatz",
+            "nebengebaeude", "sozialraum", "teilelager_raum", "altgarage_umgebaut", "schauraum_rohbau",
+            "schauraum_glasfront", "schauraum_wartebereich", "buero_anbau")]
+        s.ausbau["grundstueck_qm10"] = 2000  # kuenstlich klein
+        self.assertEqual(s.befehl({"art": "ausbauen", "stufe": "schauraum_rohbau"})["grund"], "kein_platz")
+        self.assertEqual(s.protokoll.ereignisse[-1]["id"], "flaeche_erschoepft")
+
+    def test_hebebuehnen_begrenzen_die_werkstatt(self):
+        s = self.spiel()
+        for p in s.bestand[:3]:
+            p["fahrzeug"]["zustand"]["motor"] = 4
+            s.befehl({"art": "reparieren", "fahrzeug": p["id"], "bauteil": "motor", "qualitaet": "standard"})
+        self.assertGreaterEqual(len(s.werkstatt), 2)
+        rest = [w["rest_markttage"] for w in s.werkstatt]
+        s.schritt()
+        self.assertEqual(sum(1 for w, r in zip(s.werkstatt, rest) if w["rest_markttage"] < r), 1, "eine Hebebuehne")
+
+    def test_godot_daten_aktuell(self):
+        import ausbau_daten as AD
+        self.assertEqual(AD.main(["--pruefe"]), 0)

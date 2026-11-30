@@ -405,7 +405,7 @@ def diagnose(modell, kanon, quests, drehbuch, vd) -> dict:
     """Diagnose-Meisterschaft (AP17): jedes Angebot mit Sichtpruefung, Betrugsverdacht mit Papieren, Historie,
     Lackschicht und Fehlerspeicher nachgehen, ab zehn Besichtigungen die Kurzrunde; Kaeufe wie der Story-Bot."""
     seed = "replay-diagnose"
-    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS_V5), quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
         tu(b)
@@ -432,7 +432,7 @@ def diagnose(modell, kanon, quests, drehbuch, vd) -> dict:
     arten = {e["befehl"]["art"] for e in tu.befehle if e["ok"]}
     assert {"pruefroutine", "pruefschritt"} <= arten, arten
     return {"name": "diagnose", "beschreibung": "Diagnose-Meisterschaft, Pruefschritte und Kurzrunde (AP17, "
-            "2026-11-30).", "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag,
+            "2026-11-30).", "seed": seed, "konfig": S.SPIELMODUS_V5, "mit_geschichte": True, "markttage": s.markttag,
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), diagnose=s.diagnose_ansicht())}
 
 
@@ -440,7 +440,7 @@ def zulassung_schrott(modell, kanon, quests, drehbuch, vd) -> dict:
     """Zulassungsstelle und Schrottplatz (AP18): rotes Kennzeichen, danach Probefahrten ohne HU kostenlos; das
     billigste Fahrzeug geht zum Schrottwert an den Schrottplatz; dazu eine Woche Story-Bot."""
     seed = "replay-zulassung"
-    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS_V5), quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
         tu(b)
@@ -465,7 +465,7 @@ def zulassung_schrott(modell, kanon, quests, drehbuch, vd) -> dict:
     arten = [e["befehl"]["art"] for e in tu.befehle if e["ok"]]
     assert "verschrotten" in arten and arten.count("haendlerkennzeichen") == 1, arten
     return {"name": "zulassung_schrott", "beschreibung": "Rotes Kennzeichen und Schrottplatz (AP18, 2026-11-30).",
-            "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag,
+            "seed": seed, "konfig": S.SPIELMODUS_V5, "mit_geschichte": True, "markttage": s.markttag,
             "befehle": tu.befehle, "pruefwerte": pruefwerte(s)}
 
 
@@ -473,7 +473,7 @@ def spielfigur(modell, kanon, quests, drehbuch, vd) -> dict:
     """Spielfigur aus dem Charakter-Editor (AP20): Herkunft Verkauf (Ruf +5 wirkt auf die Verkaufschance), danach
     zwei Wochen Story-Bot."""
     seed = "replay-spielfigur"
-    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS_V5), quests, vd)
     tu = Aufnahme(s)
     tu({"art": "spielfigur", "vorname": "Ada", "nachname": "Probe", "anrede": "keine",
         "aussehen": {"haut": 2, "haar": 4, "kleidung": 1}, "herkunft": "verkauf", "startauto": "kleinwagen",
@@ -498,8 +498,41 @@ def spielfigur(modell, kanon, quests, drehbuch, vd) -> dict:
         while s.markttag < (tag + 1) * s.faktor:
             s.schritt()
     return {"name": "spielfigur", "beschreibung": "Charakter-Editor mit Herkunft Verkauf (AP20) und selbst zum Verkaeufer gefahren (AP22), 2026-11-30.",
-            "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag,
+            "seed": seed, "konfig": S.SPIELMODUS_V5, "mit_geschichte": True, "markttage": s.markttag,
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), ruf_kaeufer=s.ruf_kaeufer)}
+
+
+def ausbau(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Bau-Engine (AP26): erst der achte Platz und das Schild, dann die mittlere Reihe und die zweite Hebebuehne;
+    Abgelehnte: Voraussetzung fehlt, dritte Baustelle. Dazu drei Wochen Story-Bot mit nur einer Hebebuehne."""
+    seed = "replay-ausbau"
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    tu({"art": "ausbauen", "stufe": "achter_ausstellungsplatz"})
+    tu({"art": "ausbauen", "stufe": "hofschild_strasse"})
+    tu({"art": "ausbauen", "stufe": "buero_aktenablage"})        # dritte Baustelle: abgelehnt
+    tu({"art": "ausbauen", "stufe": "werkstatt_halle"})          # Voraussetzung fehlt
+    plan = ["reihe_bestand_mitte_west", "hebebuehne_zwei", "lichtmast_hofmitte"]
+    for tag in range(21):
+        for st in list(plan):
+            if s.ausbau_status(st) == "moeglich":
+                tu({"art": "ausbauen", "stufe": st})
+                plan.remove(st)
+        for b in S.bot_befehle(s)[:4]:
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    assert len(s.ausbau["fertig"]) >= 5, s.ausbau
+    return {"name": "ausbau", "beschreibung": "Bau-Engine mit Ausbaustufen aus K10 (AP26, 2026-11-30).",
+            "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), ausbau=s.ausbau_ansicht())}
 
 
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
@@ -528,7 +561,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

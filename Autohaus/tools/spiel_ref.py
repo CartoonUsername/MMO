@@ -31,6 +31,7 @@ import sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 import kern_ref as K  # noqa: E402
+import ausbau_daten as AD  # noqa: E402
 import preissim as P  # noqa: E402
 import verhandlungssim as V  # noqa: E402
 
@@ -89,7 +90,7 @@ TAGESUHR = {"beginn": 7 * 60, "feierabend": 19 * 60,
             "minuten": {"pruefen": 20, "probefahrt": 30, "pruefauftrag": 30, "kaufen": 20, "hu_vorfuehren": 60,
                         "aufbereiten": 15, "fremdreparatur": 15, "gebrauchtteil": 30, "an_grosshandel": 20,
                         "markt_beobachten": 20, "kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120,
-                        "zertifizierung": 30, "haendlerkennzeichen": 45, "verschrotten": 30}}
+                        "zertifizierung": 30, "haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20}}
 # Handlungen an einem Angebot: beim ersten Mal kommt die Wegzeit dazu (hinfahren, Termin, zurueck).
 MIT_WEG = ("pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine")
 
@@ -150,6 +151,9 @@ HERKUENFTE = {"werkstatt": {"diagnose_stufe": 2}, "verkauf": {"ruf_kaeufer": 5},
               "kaufmann": {"erspartes_cent": 300_000}}
 STARTAUTOS = ("kleinwagen", "mittelklasse", "transporter")
 ANREDEN = ("frau", "herr", "keine")
+# Bau-Engine (AP26, K10 ausbaustufen): hoechstens zwei Baustellen zugleich; Flaechen in Zehntel-Quadratmetern.
+BAUSTELLEN_MAX = 2
+AUSBAU = AD.lade()
 ZULASSUNG_ORT = "zulassungsstelle"
 HAENDLERKENNZEICHEN = {"gebuehr_eur": 60, "versicherung_eur": 540, "marktmonate": 12}
 SCHROTT_ORT = "schrottplatz_immen"
@@ -230,17 +234,19 @@ def _nummer(kennung: str) -> int:
 # So spielt das Spiel (Godot-Szene, Textmodus, Story-Bot): Gespraech, V8-Betrieb, Stellplaetze, Pleite.
 SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7,
               "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000, "pruefstufen_getrennt": True,
-              "tagesuhr": True, "ruhetag": True, "diagnose": True}
+              "tagesuhr": True, "ruhetag": True, "diagnose": True, "ausbau": True}
 # Der Spielmodus vor der Probefahrt-Pruefstufe (bis 2026-11-29): Golden-Vektoren und Replays aus dieser Zeit
 # laufen weiter damit und bleiben unveraendert gueltig.
 SPIELMODUS_V1 = {k: v for k, v in SPIELMODUS.items() if k not in ("pruefstufen_getrennt", "tagesuhr", "ruhetag",
-                                                                  "diagnose")}
+                                                                  "diagnose", "ausbau")}
 # Der Spielmodus vor der Tagesuhr (bis Mittag 2026-11-30): die Replays dieses Tages laufen weiter damit.
-SPIELMODUS_V2 = {k: v for k, v in SPIELMODUS.items() if k not in ("tagesuhr", "ruhetag", "diagnose")}
+SPIELMODUS_V2 = {k: v for k, v in SPIELMODUS.items() if k not in ("tagesuhr", "ruhetag", "diagnose", "ausbau")}
 # Der Spielmodus vor dem Ruhetag (bis Abend 2026-11-30): Replays mit Tagesuhr, aber ohne Sonntag.
-SPIELMODUS_V3 = {k: v for k, v in SPIELMODUS.items() if k not in ("ruhetag", "diagnose")}
+SPIELMODUS_V3 = {k: v for k, v in SPIELMODUS.items() if k not in ("ruhetag", "diagnose", "ausbau")}
 # Der Spielmodus vor der Diagnose-Meisterschaft (bis Abend 2026-11-30): Replay mit Abendberichten.
-SPIELMODUS_V4 = {k: v for k, v in SPIELMODUS.items() if k != "diagnose"}
+SPIELMODUS_V4 = {k: v for k, v in SPIELMODUS.items() if k not in ("diagnose", "ausbau")}
+# Der Spielmodus vor der Bau-Engine (bis Abend 2026-11-30): Replays mit Diagnose, Zulassung und Spielfigur.
+SPIELMODUS_V5 = {k: v for k, v in SPIELMODUS.items() if k != "ausbau"}
 
 
 class Spiel:
@@ -284,6 +290,7 @@ class Spiel:
         self.kredit: dict | None = None  # Betriebsmittelkredit der Regionalbank (nur wenn aufgenommen)
         self.haendlerkennzeichen_bis: int | None = None  # letzter Markttag des roten Kennzeichens (AP18)
         self.charakter: dict | None = None  # Spielfigur aus dem Charakter-Editor (AP20), sonst None
+        self.ausbau = self._ausbau_neu()  # Bau-Engine (AP26, nur wirksam mit konfig ausbau)
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.diagnose = self._diagnose_neu()  # Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -362,8 +369,14 @@ class Spiel:
                 "preisforderung_eur": eur(forderung), "verkaeufertyp": f.einkaufsquelle}))
         return neu
 
+    def stellplatz_grenze(self):
+        """Stellplaetze: mit Bau-Engine aus den fertigen Ausbaustufen, sonst aus der Konfiguration."""
+        if self.konfig.get("ausbau", False):
+            return self.ausbau_summe("stellplaetze")
+        return self.konfig["stellplaetze"]
+
     def hof_voll(self) -> bool:
-        grenze = self.konfig["stellplaetze"]
+        grenze = self.stellplatz_grenze()
         return grenze is not None and len(self.bestand) >= int(grenze)
 
     def _schon_weg(self, a: dict) -> bool:
@@ -442,6 +455,8 @@ class Spiel:
             ergebnis = self._probefahrt(b)
         elif art == "pruefauftrag":
             ergebnis = self._pruefauftrag(b)
+        elif art == "ausbauen":
+            ergebnis = self._ausbauen(b)
         elif art == "angebot_besuchen":
             ergebnis = self._angebot_besuchen(b)
         elif art == "spielfigur":
@@ -952,6 +967,98 @@ class Spiel:
         self._schreibe("werkstattauftrag_abgeschlossen", {
             "auftrag": w["id"], "fahrzeug": w["fahrzeug"], "kosten_eur": eur(w["kosten_cent"]),
             "dauer_stunden": w["stunden"], "zustand_nachher": ziel, "nacharbeit_noetig": notloesung})
+
+    # ------------------------------------------------------------------ Bau-Engine (AP26)
+    @staticmethod
+    def _ausbau_neu() -> dict:
+        return {"fertig": ["start_geerbter_hof"], "baustellen": [], "grundstueck_qm10": AUSBAU["grundstueck_qm"]}
+
+    def ausbau_summe(self, wirkung: str) -> int:
+        return sum(AUSBAU["stufen"][s]["wirkung"][wirkung] for s in self.ausbau["fertig"])
+
+    def freie_flaeche_qm10(self) -> int:
+        """Grundstueck minus Grundflaeche der stehenden Gebaeude minus belegte Aussenflaeche (K10 ausbaustaende).
+        Laufende Baustellen belegen ihre Flaeche schon."""
+        belegt = list(self.ausbau["fertig"]) + [b["stufe"] for b in self.ausbau["baustellen"]]
+        gebaeude = sum(g["flaeche_qm"] for g in AUSBAU["gebaeude"].values() if g["ab_stufe"] in belegt)
+        aussen = sum(AUSBAU["stufen"][s]["aussen_qm"] for s in belegt)
+        return self.ausbau["grundstueck_qm10"] - gebaeude - aussen
+
+    def flaechenbedarf_qm10(self, stufe: str) -> int:
+        d = AUSBAU["stufen"][stufe]
+        neu = sum(g["flaeche_qm"] for g in AUSBAU["gebaeude"].values() if g["ab_stufe"] == stufe)
+        return d["aussen_qm"] + neu - 10 * d["wirkung"]["grundstueck_qm"]
+
+    def ausbau_status(self, stufe: str) -> str:
+        """fertig, im_bau, moeglich oder der Grund, warum nicht (voraussetzung, baustellen_voll, kein_platz,
+        liquiditaet). Nur lesen."""
+        if stufe in self.ausbau["fertig"]:
+            return "fertig"
+        if any(b["stufe"] == stufe for b in self.ausbau["baustellen"]):
+            return "im_bau"
+        d = AUSBAU["stufen"][stufe]
+        if any(v not in self.ausbau["fertig"] for v in d["voraussetzung"]):
+            return "voraussetzung"
+        if len(self.ausbau["baustellen"]) >= BAUSTELLEN_MAX:
+            return "baustellen_voll"
+        if self.flaechenbedarf_qm10(stufe) > self.freie_flaeche_qm10():
+            return "kein_platz"
+        if cent(d["kosten_eur"]) > self.kasse_cent:
+            return "liquiditaet"
+        return "moeglich"
+
+    def _ausbauen(self, b: dict) -> dict:
+        """Eine Ausbaustufe beauftragen (K10): bezahlt wird sofort, fertig ist sie nach ihrer Bauzeit in Spieltagen."""
+        if not self.konfig.get("ausbau", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        stufe = b.get("stufe")
+        if stufe not in AUSBAU["stufen"]:
+            return {"ok": False, "grund": "stufe_unbekannt"}
+        status = self.ausbau_status(stufe)
+        if status == "kein_platz":
+            self._schreibe("flaeche_erschoepft", {"freie_flaeche_qm": self.freie_flaeche_qm10() // 10,
+                                                  "gewuenschte_stufe": stufe,
+                                                  "alternativen": ["nachbargrundstueck_gekauft"]})
+        if status != "moeglich":
+            return {"ok": False, "grund": "schon_gebaut" if status in ("fertig", "im_bau") else status}
+        d = AUSBAU["stufen"][stufe]
+        kosten = cent(d["kosten_eur"])
+        self._buche(-kosten)
+        self.ausbau["baustellen"].append({"stufe": stufe, "rest_tage": max(1, d["dauer_tage"]), "kosten_cent": kosten})
+        self._schreibe("ausbau_geplant", {"stufe": stufe, "kosten_eur": eur(kosten), "dauer_tage": d["dauer_tage"],
+                                          "flaeche_qm": self.flaechenbedarf_qm10(stufe) // 10,
+                                          "freie_flaeche_qm": self.freie_flaeche_qm10() // 10})
+        return {"ok": True, "kosten_cent": kosten, "tage": max(1, d["dauer_tage"])}
+
+    def _ausbau_tag(self) -> None:
+        """Ein Spieltag Bauzeit fuer jede Baustelle, in Auftragsreihenfolge; fertige wirken ab sofort."""
+        for b in list(self.ausbau["baustellen"]):
+            b["rest_tage"] -= 1
+            if b["rest_tage"] > 0:
+                continue
+            self.ausbau["baustellen"].remove(b)
+            stufe = b["stufe"]
+            self.ausbau["fertig"].append(stufe)
+            d = AUSBAU["stufen"][stufe]
+            self.ausbau["grundstueck_qm10"] += 10 * d["wirkung"]["grundstueck_qm"]
+            grund = self.ausbau["grundstueck_qm10"]
+            self._schreibe("ausbau_abgeschlossen", {
+                "stufe": stufe, "kosten_eur": eur(b["kosten_cent"]), "dauer_tage": d["dauer_tage"],
+                "belegte_flaeche_prozent": K.teile_gerundet((grund - self.freie_flaeche_qm10()) * 100, grund)})
+            if d["wirkung"]["stellplaetze"] > 0:
+                self._schreibe("stellplatz_gebaut", {"anzahl": d["wirkung"]["stellplaetze"],
+                                                     "kosten_eur": eur(b["kosten_cent"]), "dauer_tage": d["dauer_tage"]})
+            if d["wirkung"]["hebebuehnen"] > 0:
+                self._schreibe("hebebuehne_gebaut", {"anzahl": d["wirkung"]["hebebuehnen"],
+                                                     "kosten_eur": eur(b["kosten_cent"]), "dauer_tage": d["dauer_tage"]})
+
+    def ausbau_ansicht(self) -> dict:
+        """Fuer das Ausbau-Fenster: je Stufe der Status, dazu Flaeche, Stellplaetze, Hebebuehnen. Nur lesen."""
+        return {"stufen": {s: self.ausbau_status(s) for s in AUSBAU["stufen"]},
+                "baustellen": [dict(b) for b in self.ausbau["baustellen"]],
+                "freie_flaeche_qm": self.freie_flaeche_qm10() // 10, "grundstueck_qm": self.ausbau["grundstueck_qm10"] // 10,
+                "stellplaetze": self.ausbau_summe("stellplaetze"), "hebebuehnen": self.ausbau_summe("hebebuehnen"),
+                "kundenstrom_prozent": self.ausbau_summe("kundenstrom_prozent")}
 
     # ------------------------------------------------------------------ Zum Verkaeufer fahren (AP22)
     def _angebot_besuchen(self, b: dict) -> dict:
@@ -1621,11 +1728,17 @@ class Spiel:
                                                         "satz_eur": eur(K.teile_gerundet(p["_woche"], tage)),
                                                         "betrag_eur": eur(p["_woche"])})
                 p["_woche"] = 0
-        # 4. werkstatt, nach Auftragsnummer
-        for w in sorted(self.werkstatt, key=lambda x: _nummer(x["id"])):
+        # 4. werkstatt, nach Auftragsnummer; mit Bau-Engine arbeitet je Hebebuehne ein Auftrag (AP26)
+        buehnen = self.ausbau_summe("hebebuehnen") if self.konfig.get("ausbau", False) else None
+        for n, w in enumerate(sorted(self.werkstatt, key=lambda x: _nummer(x["id"]))):
+            if buehnen is not None and n >= buehnen:
+                break
             w["rest_markttage"] -= 1
             if w["rest_markttage"] <= 0:
                 self._werkstatt_fertig(w)
+        # 4b. Baustellen, je Spieltag (AP26)
+        if neuer_spieltag and self.konfig.get("ausbau", False):
+            self._ausbau_tag()
         # 4a. Aufbereitung, nach Fahrzeugnummer
         for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
             if p.get("aufbereitung_auftrag"):
@@ -1685,6 +1798,8 @@ class Spiel:
                                                       modell=self.modell, kanon=self.kanon)["p"]
             if self.konfig["ruhetag"]:
                 chance = chance * 7.0 / 6.0
+            if self.konfig.get("ausbau", False) and self.ausbau_summe("kundenstrom_prozent"):
+                chance = chance * (100 + self.ausbau_summe("kundenstrom_prozent")) / 100.0
             if K.zufall(self.seed, "kunden", p["id"], self.markttag, 0) >= chance:
                 continue
             if self.konfig["verkaufsgespraech"] == "spieler" and self.verhandlung:
@@ -2153,7 +2268,7 @@ class Spiel:
                 return {"ok": False, "grund": "betrag_ungueltig"}
             if betrag > cent(s.preis):
                 return {"ok": False, "grund": "anrechnung_ueber_preis"}
-            grenze = self.konfig["stellplaetze"]
+            grenze = self.stellplatz_grenze()
             if grenze is not None and len(self.bestand) > int(grenze):
                 return {"ok": False, "grund": "hof_voll"}
             mw = a["marktwert_cent"]
@@ -2462,6 +2577,8 @@ class Spiel:
             stand["haendlerkennzeichen_bis"] = self.haendlerkennzeichen_bis
         if self.charakter is not None:
             stand["charakter"] = self.charakter
+        if self.konfig.get("ausbau", False):
+            stand["ausbau"] = self.ausbau
         return copy.deepcopy(stand)
 
     @classmethod
@@ -2492,6 +2609,7 @@ class Spiel:
         s.diagnose = stand.get("diagnose", s._diagnose_neu())
         s.haendlerkennzeichen_bis = stand.get("haendlerkennzeichen_bis")
         s.charakter = stand.get("charakter")
+        s.ausbau = stand.get("ausbau", s._ausbau_neu())
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])

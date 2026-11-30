@@ -171,6 +171,17 @@ func test_spielfigur() -> void:
 	pruefe_gleich(str(s.charakter["vorname"]), "Ada", "Name im Stand")
 
 
+func test_ausbau() -> void:
+	# Bau-Engine (AP26): Baustellen, Flaeche, Stellplaetze, Hebebuehnen wie in Python.
+	var r := _replay("ausbau")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.ausbau_ansicht(), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["ausbau"]), "", true),
+		"Ausbau-Ansicht")
+	soll.erase("ausbau")
+	_vergleiche(_pruefwerte(s), soll, "ausbau")
+
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []
