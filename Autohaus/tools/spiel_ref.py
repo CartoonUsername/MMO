@@ -115,6 +115,14 @@ FREMDWERKSTAETTEN = {
 # Regionalbank Grauthal (K1 finanzierung): Betriebsmittelkredit bis 60 Prozent des Bestandswerts (Briefe als
 # Sicherheit), 8,9 Prozent im Jahr, Zinsen je Markttag aufgelaufen und am Ende jedes Marktmonats abgebucht.
 BANK_ORT = "regionalbank_grauthal"
+# Teilehof Grasnick: "Das Teil kostet ein Zehntel. Ob es haelt, weiss hier niemand." (welt.json). Gebrauchtteil zu
+# einem Zehntel des Teilepreises, Einbau in der eigenen Werkstatt; haelt mit 60 Prozent (dann Stufe 2), sonst
+# Stufe 3 und eine Notloesung mehr am Fahrzeug. Lack und Reifen gibt es dort nicht. Vorschlag (Claude).
+GEBRAUCHTTEIL = {"ort": "teilehof_grasnick", "teileanteil": 0.1, "haelt": 0.6,
+                 "bauteile": ["motor", "getriebe", "karosserie", "fahrwerk", "bremsen", "elektrik", "innenraum"]}
+# Speditionshof am Hafenbecken: Export/Grosshandel als garantierter Ausgang (K1 grosshandel: 82 Prozent des
+# Marktwerts minus 150 EUR, jederzeit verfuegbar).
+SPEDITION_ORT = "speditionshof_walbek"
 
 
 def cent(eur: float) -> int:
@@ -329,6 +337,10 @@ class Spiel:
             ergebnis = self._kredit_aufnehmen(b)
         elif art == "kredit_tilgen":
             ergebnis = self._kredit_tilgen(b)
+        elif art == "gebrauchtteil":
+            ergebnis = self._gebrauchtteil(b)
+        elif art == "an_grosshandel":
+            ergebnis = self._an_grosshandel_befehl(b)
         else:
             ergebnis = {"ok": False, "grund": "unbekannter_befehl"}
         if ergebnis.get("ok"):
@@ -573,10 +585,75 @@ class Spiel:
             self.werkstatt.append(w)
         return {"ok": True, "auftrag": wid, "kosten_cent": a["kosten_cent"], "markttage": a["markttage"]}
 
+    def gebrauchtteil_angebot(self, fid: str, bauteil: str) -> dict | None:
+        p = self._suche(self.bestand, fid)
+        if p is None or bauteil not in GEBRAUCHTTEIL["bauteile"]:
+            return None
+        r = P.reparaturkosten(self._fahrzeug(p["fahrzeug"]), bauteil, "standard", "eigene_werkstatt", None, self.modell,
+                              self.kanon)
+        return {"kosten_cent": cent(r["teile_eur"] * GEBRAUCHTTEIL["teileanteil"] + r["arbeit_eur"]),
+                "teile_cent": cent(r["teile_eur"] * GEBRAUCHTTEIL["teileanteil"]),
+                "markttage": max(1, math.ceil(r["dauer_markttage"])), "stunden": max(1, math.ceil(r["stunden"]))}
+
+    def _gebrauchtteil(self, b: dict) -> dict:
+        """Gebrauchtteil vom Teilehof Grasnick, eingebaut in der eigenen Werkstatt. Ob es haelt, entscheidet sich
+        beim Einbau (fester Seed je Auftrag)."""
+        p = self._suche(self.bestand, b.get("fahrzeug"))
+        if p is None:
+            return {"ok": False, "grund": "fahrzeug_unbekannt"}
+        bauteil = b.get("bauteil")
+        if bauteil not in GEBRAUCHTTEIL["bauteile"]:
+            return {"ok": False, "grund": "bauteil_nicht_hier"}
+        if int(p["fahrzeug"]["zustand"].get(bauteil, 2)) <= 2:
+            return {"ok": False, "grund": "nicht_noetig"}
+        sperre = self._blockiert(p)
+        if sperre:
+            return {"ok": False, "grund": sperre}
+        a = self.gebrauchtteil_angebot(p["id"], bauteil)
+        if a["kosten_cent"] > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        self._buche(-a["kosten_cent"])
+        p["reparatur_cent"] += a["kosten_cent"]
+        self.zaehler["auftrag"] += 1
+        wid = f"w{self.zaehler['auftrag']}"
+        self.werkstatt.append({"id": wid, "fahrzeug": p["id"], "bauteil": bauteil, "kosten_cent": a["kosten_cent"],
+                               "rest_markttage": a["markttage"], "stunden": a["stunden"], "qualitaet": "gebrauchtteil"})
+        self._schreibe("teil_bestellt", {"teil": "gebrauchtteil_" + bauteil, "bauteil": bauteil,
+                                         "kosten_eur": eur(a["teile_cent"]), "lieferzeit_tage": 0,
+                                         "herkunft": GEBRAUCHTTEIL["ort"]})
+        self._schreibe("werkstattauftrag_erstellt", {
+            "auftrag": wid, "fahrzeug": p["id"], "bauteil": bauteil, "qualitaetsstufe": "gebrauchtteil",
+            "kosten_geplant_eur": eur(a["kosten_cent"]), "dauer_geplant_stunden": a["stunden"]})
+        return {"ok": True, "auftrag": wid, "kosten_cent": a["kosten_cent"], "markttage": a["markttage"]}
+
+    def grosshandel_gebot_cent(self, fid: str) -> int:
+        p = self._suche(self.bestand, fid)
+        if p is None:
+            return 0
+        gh = self.modell["grosshandel"]
+        mw = P.marktwert(self._fahrzeug(p["fahrzeug"]), self._tag(), self.markt, modell=self.modell,
+                         kanon=self.kanon)["marktwert_eur"]
+        return cent(max(0.0, mw * gh["gebot_anteil_am_marktwert"] - gh["abzug_fix_eur"]))
+
+    def _an_grosshandel_befehl(self, b: dict) -> dict:
+        """Abgabe an Export/Grosshandel am Speditionshof (K1 grosshandel): sofort Geld, sicher unter Marktwert."""
+        p = self._suche(self.bestand, b.get("fahrzeug"))
+        if p is None:
+            return {"ok": False, "grund": "fahrzeug_unbekannt"}
+        sperre = self._blockiert(p)
+        if sperre:
+            return {"ok": False, "grund": sperre}
+        erloes = self.grosshandel_gebot_cent(p["id"])
+        self._an_grosshandel(p)
+        return {"ok": True, "erloes_cent": erloes}
+
     def _werkstatt_fertig(self, w: dict) -> None:
         p = self._suche(self.bestand, w["fahrzeug"])
         ziel = int(w.get("ziel", self.modell["reparatur"]["zielstufe_nach_reparatur"]))
         notloesung = w.get("qualitaet") == "notloesung"
+        if w.get("qualitaet") == "gebrauchtteil":
+            haelt = P._gleichverteilt(self.seed, "gebrauchtteil", w["id"]) < GEBRAUCHTTEIL["haelt"]
+            notloesung = not haelt
         if notloesung:  # K10: haelt, aber nicht lange - Stufe 3 und eine Notloesung mehr am Fahrzeug
             ziel = 3
             p["fahrzeug"]["notloesungen"] = int(p["fahrzeug"].get("notloesungen", 0)) + 1

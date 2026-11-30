@@ -447,6 +447,42 @@ class WeitereOrte(unittest.TestCase):
         self.assertIn("kredit_abgeloest", [e["id"] for e in s.protokoll.ereignisse])
 
 
+class TeilehofUndSpedition(unittest.TestCase):
+    """Gebrauchtteile und Export (2026-11-30, Vorschlag Claude)."""
+
+    def test_gebrauchtteil_kostet_ein_zehntel_und_haelt_meistens(self):
+        gehalten, gesamt = 0, 0
+        for i in range(40):
+            s = S.Spiel(f"teil-{i}", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+            p = s.bestand[0]
+            p["fahrzeug"]["zustand"]["bremsen"] = 4
+            r = P.reparaturkosten(s._fahrzeug(p["fahrzeug"]), "bremsen", "standard", "eigene_werkstatt", None, MODELL,
+                                  s.kanon)
+            a = s.gebrauchtteil_angebot(p["id"], "bremsen")
+            self.assertEqual(a["kosten_cent"], S.cent(r["teile_eur"] * 0.1 + r["arbeit_eur"]))
+            erg = s.befehl({"art": "gebrauchtteil", "fahrzeug": p["id"], "bauteil": "bremsen"})
+            self.assertTrue(erg["ok"])
+            for _ in range(erg["markttage"]):
+                s.schritt()
+            gesamt += 1
+            if p["fahrzeug"]["zustand"]["bremsen"] == 2:
+                gehalten += 1
+            else:
+                self.assertEqual(p["fahrzeug"]["zustand"]["bremsen"], 3)
+                self.assertGreaterEqual(p["fahrzeug"].get("notloesungen", 0), 1)
+        self.assertTrue(0.4 < gehalten / gesamt < 0.8, gehalten / gesamt)
+
+    def test_export_zahlt_82_prozent_minus_150(self):
+        s = S.Spiel("export", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        p = s.bestand[0]
+        mw = P.marktwert(s._fahrzeug(p["fahrzeug"]), s._tag(), s.markt, modell=s.modell, kanon=s.kanon)["marktwert_eur"]
+        kasse = s.kasse_cent
+        r = s.befehl({"art": "an_grosshandel", "fahrzeug": p["id"]})
+        self.assertEqual(r["erloes_cent"], S.cent(max(0.0, mw * 0.82 - 150)))
+        self.assertEqual(s.kasse_cent - kasse, r["erloes_cent"])
+        self.assertNotIn(p, s.bestand)
+
+
 if __name__ == "__main__":
     unittest.main()
 

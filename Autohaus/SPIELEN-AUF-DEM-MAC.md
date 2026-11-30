@@ -70,6 +70,8 @@ erscheint sofort. Gespielt wird mit Knöpfen:
 - **Werkstatt Kessel** (Walbeker Straße): Technik schneller als in deiner Werkstatt, aber teurer.
 - **Reifenhaus Jandt** (Drahtzieherweg): Reifen sofort.
 - **Lackiererei Brauch** (Rangiergasse): bester Lack, aber drei Wochen Wartezeit.
+- **Teilehof Grasnick** (Bockwiesen, Oberdorne): Gebrauchtteil für ein Zehntel des Teilepreises; ob es hält, zeigt sich erst beim Einbau.
+- **Speditionshof am Hafenbecken**: ein Auto sofort an den Export abgeben (82 % des Marktwerts minus 150 €) – der sichere Ausgang für Ladenhüter.
 - **Regionalbank Grauthal** (Ratsbogen): Kredit bis 60 % deines Bestandswerts, 8,9 % Zinsen im Jahr, monatlich abgebucht; zurückzahlen jederzeit.
 
 Die Geschichte läuft bis zum Epilog; Szenen erscheinen, wenn ihr Auslöser im Spiel eintritt.

@@ -292,6 +292,19 @@ func _autos_an_ihren_ort() -> void:
 					break
 
 
+## Ein abgegebenes Auto verschwindet aus der Welt; gefahren wird das naechste.
+func _auto_weg(auto: FahrbaresAuto) -> void:
+	var i := autos.find(auto)
+	autos.erase(auto)
+	if autos.is_empty():
+		aktiv = null
+	else:
+		aktiv = autos[i % autos.size()]
+		aktiv.handbremse = false
+	auto.queue_free()
+	_kamera_setzen(true)
+
+
 func _ort_feld_bauen() -> void:
 	var ebene := CanvasLayer.new()
 	ebene.layer = 5
@@ -356,8 +369,9 @@ func _ort_feld_zeichnen() -> void:
 	ort_inhalt.add_child(kopf)
 	if not spiel_aus_stand:
 		ort_inhalt.add_child(_zeile(T.t("welt.nur_vorschau.zeile")))
-	var p: Variant = KernSpiel._suche(spiel.bestand, aktiv.fid) if spiel != null else null
-	if p != null and e["aktion"] in ["hu", "aufbereitung", "fremdwerkstatt"] and spiel._blockiert(p) == "in_arbeit":
+	var p: Variant = KernSpiel._suche(spiel.bestand, aktiv.fid) if spiel != null and aktiv != null else null
+	if p != null and e["aktion"] in ["hu", "aufbereitung", "fremdwerkstatt", "gebrauchtteil", "export"] \
+			and spiel._blockiert(p) == "in_arbeit":
 		ort_inhalt.add_child(_zeile(T.t("welt.auto_in_arbeit.zeile")))
 		p = null
 		e = {"aktion": ""}
@@ -410,6 +424,31 @@ func _ort_feld_zeichnen() -> void:
 						{"art": "fremdreparatur", "fahrzeug": p["id"], "werkstatt": ort_aktuell, "bauteil": bt})
 				if not etwas:
 					ort_inhalt.add_child(_zeile(T.t("welt.nichts_zu_tun.zeile")))
+		"gebrauchtteil":
+			if p == null:
+				ort_inhalt.add_child(_zeile(T.t("welt.nicht_dein_auto.zeile")))
+			else:
+				ort_inhalt.add_child(_zeile(T.t("welt.gebrauchtteil.hinweis")))
+				var etwas := false
+				for bt in KernSpiel.GEBRAUCHTTEIL["bauteile"]:
+					if int(p["fahrzeug"]["zustand"].get(bt, 2)) <= 2:
+						continue
+					etwas = true
+					var a := spiel.gebrauchtteil_angebot(p["id"], bt)
+					var tage := (int(a["markttage"]) + spiel.faktor - 1) / spiel.faktor
+					_ort_knopf(T.t("welt.gebrauchtteil.knopf", {"bauteil": FensterBasis.bauteil_name(bt), "kosten": T.eur(int(a["kosten_cent"])),
+						"dauer": T.tn("welt.aufbereitung_dauer.zeile", tage)}), {"art": "gebrauchtteil", "fahrzeug": p["id"], "bauteil": bt})
+				if not etwas:
+					ort_inhalt.add_child(_zeile(T.t("welt.nichts_zu_tun.zeile")))
+		"export":
+			if p == null:
+				ort_inhalt.add_child(_zeile(T.t("welt.nicht_dein_auto.zeile")))
+			else:
+				var gh: Dictionary = spiel.modell["grosshandel"]
+				ort_inhalt.add_child(_zeile(T.t("welt.export.hinweis", {"anteil": T.prozent(int(round(float(gh["gebot_anteil_am_marktwert"]) * 100))),
+					"abzug": T.eur(KernKalkulation.cent(float(gh["abzug_fix_eur"])))})))
+				_ort_knopf(T.t("welt.export.knopf", {"betrag": T.eur(spiel.grosshandel_gebot_cent(p["id"]))}),
+					{"art": "an_grosshandel", "fahrzeug": p["id"]})
 		"bank":
 			if spiel != null:
 				var schuld := spiel.kreditschuld_cent()
@@ -488,6 +527,12 @@ func _ort_handeln(b: Dictionary) -> void:
 		else:
 			ort_meldung = T.t("welt.fremdreparatur_bleibt.meldung")
 			aktiv.handbremse = true
+	elif b["art"] == "gebrauchtteil":
+		ort_meldung = T.t("welt.gebrauchtteil_bestellt.meldung")
+		aktiv.handbremse = true
+	elif b["art"] == "an_grosshandel":
+		ort_meldung = T.t("welt.export_abgegeben.meldung")
+		_auto_weg(aktiv)
 	elif b["art"] == "kredit_aufnehmen":
 		ort_meldung = T.t("welt.kredit_gewaehrt.meldung") if r["gewaehrt"] else T.t("welt.kredit_abgelehnt.meldung")
 	elif b["art"] == "kredit_tilgen":

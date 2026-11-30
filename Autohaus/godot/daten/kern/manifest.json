@@ -2,7 +2,7 @@
  "format": 1,
  "_hinweis": "ERZEUGT von tools/baue_godot_daten.py aus Autohaus/daten/. Nicht von Hand aendern.",
  "regelversion": "autohaus_regeln_v1",
- "quellen_sha256": "8a730f4a0dce2a692dd57089252ca8c08f80b256761f32a97c8b26995e0ac3a8",
+ "quellen_sha256": "b29b3b4f21839ad2fa720a9d537d36e692bca814b89899a5040354b0f996c96b",
  "dateien": {
   "betrieb.json": {
    "sha256": "74a9d0828cae6c6cc62a19765e3f0c197aa28b8fee3cb2836449ea81c4f9c15c",
@@ -49,8 +49,8 @@
    "bytes": 118574
   },
   "ui_texte.json": {
-   "sha256": "827840b236fb6d82afe29adc6a33149197e0f8d29c434b7cdc6ad52d116d9a89",
-   "bytes": 135886
+   "sha256": "99b11877ef79a13f8c705c6942cecd9a3e165feb560c2a312575177e1cc87aa5",
+   "bytes": 137628
   },
   "verhandlung.json": {
    "sha256": "7f5deba1d82a5b33b42961b120fcc20793ac145453cf2a74e7a34880ea97db74",
@@ -61,8 +61,8 @@
    "bytes": 148799
   },
   "weltkarte.json": {
-   "sha256": "c25c24d56e14b25215b074645fc8100f37ed639fda00d06fea885e3db840fdc7",
-   "bytes": 18091
+   "sha256": "965ec89052961f6aec22bd4e1423f078f8e64d6ca3136f181752c96264b28cd1",
+   "bytes": 18261
   }
  }
 }

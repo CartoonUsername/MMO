@@ -46,6 +46,9 @@ const FREMDWERKSTAETTEN := {
 		"ziel": 1, "warten": 21},
 }
 const BANK_ORT := "regionalbank_grauthal"
+const GEBRAUCHTTEIL := {"ort": "teilehof_grasnick", "teileanteil": 0.1, "haelt": 0.6,
+	"bauteile": ["motor", "getriebe", "karosserie", "fahrwerk", "bremsen", "elektrik", "innenraum"]}
+const SPEDITION_ORT := "speditionshof_walbek"
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -389,6 +392,10 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _kredit_aufnehmen(b)
 		"kredit_tilgen":
 			ergebnis = _kredit_tilgen(b)
+		"gebrauchtteil":
+			ergebnis = _gebrauchtteil(b)
+		"an_grosshandel":
+			ergebnis = _an_grosshandel_befehl(b)
 		_:
 			ergebnis = {"ok": false, "grund": "unbekannter_befehl"}
 	if ergebnis["ok"]:
@@ -666,10 +673,73 @@ func _fremdreparatur(b: Dictionary) -> Dictionary:
 	return {"ok": true, "auftrag": wid, "kosten_cent": int(a["kosten_cent"]), "markttage": int(a["markttage"])}
 
 
+func gebrauchtteil_angebot(fid: String, bauteil: String) -> Dictionary:
+	var p: Variant = _suche(bestand, fid)
+	if p == null or not bauteil in GEBRAUCHTTEIL["bauteile"]:
+		return {}
+	var r := KernBewertung.reparaturkosten(p["fahrzeug"], bauteil, "standard", "eigene_werkstatt", null, modell, kanon)
+	var anteil := float(GEBRAUCHTTEIL["teileanteil"])
+	return {"kosten_cent": KernKalkulation.cent(float(r["teile_eur"]) * anteil + float(r["arbeit_eur"])),
+		"teile_cent": KernKalkulation.cent(float(r["teile_eur"]) * anteil),
+		"markttage": maxi(1, int(ceil(float(r["dauer_markttage"])))), "stunden": maxi(1, int(ceil(float(r["stunden"]))))}
+
+
+func _gebrauchtteil(b: Dictionary) -> Dictionary:
+	var p: Variant = _suche(bestand, b.get("fahrzeug"))
+	if p == null:
+		return {"ok": false, "grund": "fahrzeug_unbekannt"}
+	var bauteil := str(b.get("bauteil", ""))
+	if not bauteil in GEBRAUCHTTEIL["bauteile"]:
+		return {"ok": false, "grund": "bauteil_nicht_hier"}
+	if int(p["fahrzeug"]["zustand"].get(bauteil, 2)) <= 2:
+		return {"ok": false, "grund": "nicht_noetig"}
+	var sperre := _blockiert(p)
+	if sperre != "":
+		return {"ok": false, "grund": sperre}
+	var a := gebrauchtteil_angebot(p["id"], bauteil)
+	if int(a["kosten_cent"]) > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	_buche(-int(a["kosten_cent"]))
+	p["reparatur_cent"] = int(p["reparatur_cent"]) + int(a["kosten_cent"])
+	zaehler["auftrag"] = int(zaehler["auftrag"]) + 1
+	var wid := "w%d" % int(zaehler["auftrag"])
+	werkstatt.append({"id": wid, "fahrzeug": p["id"], "bauteil": bauteil, "kosten_cent": int(a["kosten_cent"]),
+		"rest_markttage": int(a["markttage"]), "stunden": int(a["stunden"]), "qualitaet": "gebrauchtteil"})
+	_schreibe("teil_bestellt", {"teil": "gebrauchtteil_" + bauteil, "bauteil": bauteil, "kosten_eur": eur(int(a["teile_cent"])),
+		"lieferzeit_tage": 0, "herkunft": GEBRAUCHTTEIL["ort"]})
+	_schreibe("werkstattauftrag_erstellt", {"auftrag": wid, "fahrzeug": p["id"], "bauteil": bauteil,
+		"qualitaetsstufe": "gebrauchtteil", "kosten_geplant_eur": eur(int(a["kosten_cent"])), "dauer_geplant_stunden": int(a["stunden"])})
+	return {"ok": true, "auftrag": wid, "kosten_cent": int(a["kosten_cent"]), "markttage": int(a["markttage"])}
+
+
+func grosshandel_gebot_cent(fid: String) -> int:
+	var p: Variant = _suche(bestand, fid)
+	if p == null:
+		return 0
+	var gh: Dictionary = modell["grosshandel"]
+	var mw: float = KernBewertung.marktwert(p["fahrzeug"], _tag(), markt, modell, kanon)["marktwert_eur"]
+	return KernKalkulation.cent(maxf(0.0, mw * float(gh["gebot_anteil_am_marktwert"]) - float(gh["abzug_fix_eur"])))
+
+
+func _an_grosshandel_befehl(b: Dictionary) -> Dictionary:
+	var p: Variant = _suche(bestand, b.get("fahrzeug"))
+	if p == null:
+		return {"ok": false, "grund": "fahrzeug_unbekannt"}
+	var sperre := _blockiert(p)
+	if sperre != "":
+		return {"ok": false, "grund": sperre}
+	var erloes := grosshandel_gebot_cent(p["id"])
+	_an_grosshandel(p)
+	return {"ok": true, "erloes_cent": erloes}
+
+
 func _werkstatt_fertig(w: Dictionary) -> void:
 	var p: Dictionary = _suche(bestand, w["fahrzeug"])
 	var ziel := int(w.get("ziel", modell["reparatur"]["zielstufe_nach_reparatur"]))
 	var notloesung: bool = w.get("qualitaet", "") == "notloesung"
+	if w.get("qualitaet", "") == "gebrauchtteil":
+		var haelt := KernMarkt.gleichverteilt([seed, "gebrauchtteil", w["id"]]) < float(GEBRAUCHTTEIL["haelt"])
+		notloesung = not haelt
 	if notloesung:  # K10: haelt, aber nicht lange
 		ziel = 3
 		p["fahrzeug"]["notloesungen"] = int(p["fahrzeug"].get("notloesungen", 0)) + 1

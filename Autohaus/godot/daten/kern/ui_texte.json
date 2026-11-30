@@ -3422,9 +3422,20 @@
       "en": "Loan",
       "bildschirm": "welt"
     },
+    "welt.aktion_export.beschriftung": {
+      "de": "Export",
+      "en": "Export",
+      "bildschirm": "welt",
+      "gleich_ok": true
+    },
     "welt.aktion_fremdwerkstatt.beschriftung": {
       "de": "Werkstatt",
       "en": "Workshop",
+      "bildschirm": "welt"
+    },
+    "welt.aktion_gebrauchtteil.beschriftung": {
+      "de": "Gebrauchtteile",
+      "en": "Used parts",
       "bildschirm": "welt"
     },
     "welt.aktion_hu.beschriftung": {
@@ -3484,6 +3495,21 @@
       "en": "Credit line {linie} (collateral: your vehicle titles), debt {schuld}, interest {zins} a year, charged monthly.",
       "bildschirm": "welt"
     },
+    "welt.export.hinweis": {
+      "de": "Tarek nimmt jedes Auto sofort, aber nur zu {anteil} des Marktwerts minus {abzug}. Der sichere Ausgang für Standfahrzeuge, nie der beste.",
+      "en": "Tarek takes any car straight away, but only at {anteil} of market value minus {abzug}. The safe exit for slow sellers, never the best one.",
+      "bildschirm": "welt"
+    },
+    "welt.export.knopf": {
+      "de": "An den Export abgeben: {betrag}",
+      "en": "Hand over to export: {betrag}",
+      "bildschirm": "welt"
+    },
+    "welt.export_abgegeben.meldung": {
+      "de": "Abgegeben. Das Geld ist da, das Auto ist weg. Fahr mit einem anderen Auto weiter (Tab).",
+      "en": "Handed over. The money is in, the car is gone. Carry on with another car (Tab).",
+      "bildschirm": "welt"
+    },
     "welt.fahrzeug.zeile": {
       "de": "Du fährst: {fahrzeug}",
       "en": "You are driving: {fahrzeug}",
@@ -3503,6 +3529,21 @@
     "welt.fremdreparatur_sofort.meldung": {
       "de": "Erledigt, du kannst gleich weiterfahren.",
       "en": "Done, you can drive on straight away.",
+      "bildschirm": "welt"
+    },
+    "welt.gebrauchtteil.hinweis": {
+      "de": "Ein Zehntel des Teilepreises, eingebaut in deiner Werkstatt. Ob es hält, zeigt sich erst beim Einbau.",
+      "en": "A tenth of the parts price, fitted in your own workshop. Whether it holds only shows when it is fitted.",
+      "bildschirm": "welt"
+    },
+    "welt.gebrauchtteil.knopf": {
+      "de": "{bauteil} gebraucht: {kosten}, {dauer}",
+      "en": "Used {bauteil}: {kosten}, {dauer}",
+      "bildschirm": "welt"
+    },
+    "welt.gebrauchtteil_bestellt.meldung": {
+      "de": "Teil gekauft. Deine Werkstatt baut es ein.",
+      "en": "Part bought. Your workshop fits it.",
       "bildschirm": "welt"
     },
     "welt.hu_bestanden.meldung": {

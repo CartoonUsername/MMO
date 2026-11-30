@@ -15,6 +15,7 @@ laeuft in Python (tools/test_replays.py) und Godot (godot/tests/test_replays.gd)
                        selbst nach Lindhafen zur Auktion gefahren
   weitere_orte         Werkstatt Kessel, Reifenhaus Jandt, Lackiererei Brauch, Kredit der Regionalbank ueber zwei
                        Marktmonate (Zinsen, Ablehnung, Tilgung, Abloesung)
+  teilehof_spedition   Gebrauchtteile vom Teilehof Grasnick (haelt oder nicht), Abgabe an den Export am Speditionshof
   hundert_tage_bot     der Story-Bot ueber 100 Spieltage, mit Schnappschuss ab Spieltag 50 mitten in einem
                        Verkaufsgespraech (Speichern-Laden)
 
@@ -269,6 +270,41 @@ def weitere_orte(modell, kanon, quests, drehbuch, vd) -> dict:
             "markttage": s.markttag, "befehle": tu.befehle, "pruefwerte": pruefwerte(s)}
 
 
+def teilehof_spedition(modell, kanon, quests, drehbuch, vd) -> dict:
+    seed = "replay-teilehof"
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    for tag in range(10):
+        for p in sorted(s.bestand, key=lambda x: x["id"]):
+            for bt in S.GEBRAUCHTTEIL["bauteile"]:
+                if p["fahrzeug"]["zustand"].get(bt, 2) >= 3:
+                    tu({"art": "gebrauchtteil", "fahrzeug": p["id"], "bauteil": bt})
+        if tag == 1:
+            tu({"art": "gebrauchtteil", "fahrzeug": s.bestand[0]["id"], "bauteil": "lack"})  # gibt es dort nicht
+        if tag == 6 and s.bestand:
+            frei = [p for p in s.bestand if not s._blockiert(p)]
+            if frei:
+                tu({"art": "an_grosshandel", "fahrzeug": frei[-1]["id"]})
+        for a in list(s.angebote)[:1]:
+            if a["forderung_cent"] < s.kasse_cent - 1_500_000 and not s.hof_voll():
+                tu({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        tu.bis((tag + 1) * s.faktor)
+    tu({"art": "an_grosshandel", "fahrzeug": "f999"})
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    for eid in ("teil_bestellt", "fahrzeug_an_grosshandel_abgegeben"):
+        assert eid in ids, eid
+    return {"name": "teilehof_spedition", "beschreibung": "Gebrauchtteile und Export (Inhaberwunsch 2026-11-30).",
+            "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": pruefwerte(s)}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -295,7 +331,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

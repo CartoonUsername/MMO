@@ -1108,6 +1108,14 @@
       {
         "ort": "regionalbank_grauthal",
         "aktion": "bank"
+      },
+      {
+        "ort": "teilehof_grasnick",
+        "aktion": "gebrauchtteil"
+      },
+      {
+        "ort": "speditionshof_walbek",
+        "aktion": "export"
       }
     ]
   }

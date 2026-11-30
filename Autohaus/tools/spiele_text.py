@@ -39,6 +39,8 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   aufbereiten f2 basis|standard|premium     zur Aufbereitung Walbek fahren
   fremd f2 kessel|jandt|brauch bauteil     zur Werkstatt Kessel, zum Reifenhaus Jandt oder zur Lackiererei Brauch
   kredit 5000 | tilgen 5000                Regionalbank Grauthal (Rahmen 60 Prozent des Bestandswerts)
+  gebraucht f2 motor       Gebrauchtteil vom Teilehof Grasnick (ein Zehntel, haelt nicht immer)
+  export f2                an den Export am Speditionshof abgeben (82 Prozent des Marktwerts minus 150 EUR)
   reparieren f2 motor      Werkstattauftrag       inserieren f2 [euro]   Inserat (Inseratsniveau, wenn ohne Betrag)
   papiere f2 | gutachten f2                       reklamation r1 nachbessern|ablehnen
   szene                    faellige Szenen lesen und entscheiden
@@ -354,6 +356,14 @@ class Textspiel:
             r = self.befehl({"art": "kredit_tilgen", "betrag_cent": int(float(args[0]) * 100)})
             if r["ok"]:
                 self.sag(f"  Restschuld {eur(r['schuld_cent'])}.")
+        elif c == "gebraucht" and len(args) > 1:
+            r = self.befehl({"art": "gebrauchtteil", "fahrzeug": args[0], "bauteil": args[1]})
+            if r["ok"]:
+                self.sag(f"  Teil gekauft, Einbau {eur(r['kosten_cent'])} gesamt, {r['markttage']} Markttage.")
+        elif c == "export" and args:
+            r = self.befehl({"art": "an_grosshandel", "fahrzeug": args[0]})
+            if r["ok"]:
+                self.sag(f"  Abgegeben fuer {eur(r['erloes_cent'])}.")
         elif c == "kaufen" and args:
             a = s._suche(s.angebote, args[0])
             preis = int(float(args[1]) * 100) if len(args) > 1 else (a["forderung_cent"] if a else 0)
