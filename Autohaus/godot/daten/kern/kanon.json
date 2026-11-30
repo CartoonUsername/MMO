@@ -6327,6 +6327,83 @@
    "_herkunft": "w10_kundenwerkstatt.json"
   },
   {
+   "id": "markenvertrag_geschlossen",
+   "bereich": "geschaeft",
+   "beschreibung": "Der Hof wird Vertragspartner einer Marke.",
+   "parameter": {
+    "marke": "id",
+    "kosten_eur": "betrag_eur",
+    "quartalsziel": "ganzzahl"
+   },
+   "_herkunft": "w11_markenvertrag.json"
+  },
+  {
+   "id": "markenvertrag_beendet",
+   "bereich": "geschaeft",
+   "beschreibung": "Der Markenvertrag endet, vom Inhaber gekuendigt oder nach zwei verfehlten Quartalszielen.",
+   "parameter": {
+    "marke": "id",
+    "grund": "aufzaehlung"
+   },
+   "_herkunft": "w11_markenvertrag.json"
+  },
+  {
+   "id": "neuwagen_zugeteilt",
+   "bereich": "einkauf",
+   "beschreibung": "Die Marke teilt das Neuwagen-Kontingent des Marktmonats zu.",
+   "parameter": {
+    "marke": "id",
+    "anzahl": "ganzzahl",
+    "preise_eur": "liste"
+   },
+   "_herkunft": "w11_markenvertrag.json"
+  },
+  {
+   "id": "neuwagen_uebernommen",
+   "bereich": "einkauf",
+   "beschreibung": "Ein Neuwagen aus dem Kontingent kommt auf den Hof.",
+   "parameter": {
+    "fahrzeug": "id",
+    "marke": "id",
+    "preis_eur": "betrag_eur"
+   },
+   "_herkunft": "w11_markenvertrag.json"
+  },
+  {
+   "id": "markengebuehr_gezahlt",
+   "bereich": "finanzen",
+   "beschreibung": "Die Gebuehr fuer Auftritt und Schilder der Marke je Marktmonat.",
+   "parameter": {
+    "marke": "id",
+    "betrag_eur": "betrag_eur"
+   },
+   "_herkunft": "w11_markenvertrag.json"
+  },
+  {
+   "id": "markenbonus_abgerechnet",
+   "bereich": "finanzen",
+   "beschreibung": "Quartalsziel erreicht: Bonus auf den Neuwagenumsatz.",
+   "parameter": {
+    "marke": "id",
+    "verkauft": "ganzzahl",
+    "ziel": "ganzzahl",
+    "bonus_eur": "betrag_eur"
+   },
+   "_herkunft": "w11_markenvertrag.json"
+  },
+  {
+   "id": "markenziel_verfehlt",
+   "bereich": "geschaeft",
+   "beschreibung": "Quartalsziel verfehlt: Abmahnung der Marke.",
+   "parameter": {
+    "marke": "id",
+    "verkauft": "ganzzahl",
+    "ziel": "ganzzahl",
+    "abmahnungen": "ganzzahl"
+   },
+   "_herkunft": "w11_markenvertrag.json"
+  },
+  {
    "id": "jahresereignis_begonnen",
    "bereich": "zeit",
    "beschreibung": "Ein Eintrag des Jahreskalenders aus daten/welt.json hat begonnen: Fest, Messe, Saisonwechsel, Stichtag oder Jahreswechsel. Das Ereignis sagt nur, dass der Zeitabschnitt laeuft; welche Wirkung er hat, entscheiden K1 (Preise) und K4 (Quests).",
@@ -11596,6 +11673,7 @@
   "k9_einkauf_inspektion.json",
   "u1_bedienkonzept.json",
   "w10_kundenwerkstatt.json",
+  "w11_markenvertrag.json",
   "w1_weltbibel.json",
   "w2_fahrzeugkatalog.json",
   "w3_orte_zulassung_schrott.json",

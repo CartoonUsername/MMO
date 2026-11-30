@@ -1,0 +1,25 @@
+{
+  "kapitel": "W1",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-30",
+  "_kennung": "w11_markenvertrag",
+  "_status": "Vorschlag (Claude). Ergaenzt den Kanon, aendert nichts darin.",
+  "_hinweis": "AP36 Markenvertrag (Inhaberwunsch V26). Zahlen in daten/fortschritt.json markenvertrag.",
+  "ereignisse": [
+    {"id": "markenvertrag_geschlossen", "bereich": "geschaeft", "beschreibung": "Der Hof wird Vertragspartner einer Marke.",
+     "parameter": {"marke": "id", "kosten_eur": "betrag_eur", "quartalsziel": "ganzzahl"}},
+    {"id": "markenvertrag_beendet", "bereich": "geschaeft", "beschreibung": "Der Markenvertrag endet, vom Inhaber gekuendigt oder nach zwei verfehlten Quartalszielen.",
+     "parameter": {"marke": "id", "grund": "aufzaehlung"}},
+    {"id": "neuwagen_zugeteilt", "bereich": "einkauf", "beschreibung": "Die Marke teilt das Neuwagen-Kontingent des Marktmonats zu.",
+     "parameter": {"marke": "id", "anzahl": "ganzzahl", "preise_eur": "liste"}},
+    {"id": "neuwagen_uebernommen", "bereich": "einkauf", "beschreibung": "Ein Neuwagen aus dem Kontingent kommt auf den Hof.",
+     "parameter": {"fahrzeug": "id", "marke": "id", "preis_eur": "betrag_eur"}},
+    {"id": "markengebuehr_gezahlt", "bereich": "finanzen", "beschreibung": "Die Gebuehr fuer Auftritt und Schilder der Marke je Marktmonat.",
+     "parameter": {"marke": "id", "betrag_eur": "betrag_eur"}},
+    {"id": "markenbonus_abgerechnet", "bereich": "finanzen", "beschreibung": "Quartalsziel erreicht: Bonus auf den Neuwagenumsatz.",
+     "parameter": {"marke": "id", "verkauft": "ganzzahl", "ziel": "ganzzahl", "bonus_eur": "betrag_eur"}},
+    {"id": "markenziel_verfehlt", "bereich": "geschaeft", "beschreibung": "Quartalsziel verfehlt: Abmahnung der Marke.",
+     "parameter": {"marke": "id", "verkauft": "ganzzahl", "ziel": "ganzzahl", "abmahnungen": "ganzzahl"}}
+  ]
+}

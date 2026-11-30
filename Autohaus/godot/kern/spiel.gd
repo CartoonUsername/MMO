@@ -23,7 +23,8 @@ const TAGESUHR := {"beginn": 420, "feierabend": 1140,
 		"kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120, "zertifizierung": 30,
 		"haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20, "zweigbetrieb": 20,
 		"ueberstellen": 60, "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15, "bankpartner": 45,
-		"einkaufsauftrag": 10, "paket_kaufen": 30, "kundenauftrag": 10}}
+		"einkaufsauftrag": 10, "paket_kaufen": 30, "kundenauftrag": 10,
+		"markenvertrag": 60, "neuwagen_kaufen": 20}}
 const MIT_WEG := ["pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine"]
 
 ## Probefahrt als Pruefstufe (wie spiel_ref): Sichtpruefung deckt nur ihre Baugruppen auf, der Rest kommt mit der
@@ -112,6 +113,8 @@ const WERBUNG := [{"kosten_eur": 0, "promille": 0}, {"kosten_eur": 250, "promill
 const EINSTELLBAR := ["mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter", "einkaeufer"]
 ## Einkaeufer und Paketkauf (wie spiel_ref, AP33).
 ## Kundenwerkstatt (wie spiel_ref, AP34).
+## Markenvertrag (wie spiel_ref, AP36): Zahlen aus daten/fortschritt.json.
+const MARKENVERTRAG := KernAusbauDaten.FORTSCHRITT["markenvertrag"]
 const KUNDENARBEITEN := ["inspektion", "reifenwechsel", "bremsen", "hu_vorbereitung", "zahnriemen", "kupplung"]
 const KUNDENARBEIT_TAGE := {"inspektion": 1, "reifenwechsel": 1, "bremsen": 2, "hu_vorbereitung": 2, "zahnriemen": 3,
 	"kupplung": 4}
@@ -160,6 +163,12 @@ const RUF_ERHOLUNG_SPIELTAGE := 28
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
+	"markenvertrag": true}
+## Der Spielmodus vor dem Markenvertrag (bis Abend 2026-11-30).
+const SPIELMODUS_V14 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
 	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true}
@@ -254,6 +263,7 @@ var verkaufsplus: Dictionary = _verkaufsplus_neu()  ## Bank und Zusatzprodukte (
 var werbung: Dictionary = {"stufe": 0, "tage": 0, "kosten_cent": 0}  ## Werbung (AP32, konfig inserate)
 var einkauf: Dictionary = _einkauf_neu()  ## Einkaufsauftrag und Pakete (AP33, konfig einkauf)
 var kundenwerkstatt: Dictionary = _kundenwerkstatt_neu()  ## Kundenauftraege (AP34, konfig kundenwerkstatt)
+var marke: Dictionary = _marke_neu()  ## Markenvertrag und Neuwagen (AP36, konfig markenvertrag)
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
 var ruf_kaeufer := 0            ## Ruf bei Kaeufern in Punkten (0 = neutral)
 var diagnose: Dictionary = _diagnose_neu()  ## Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -368,6 +378,8 @@ func schnappschuss() -> Dictionary:
 		stand["einkauf"] = einkauf.duplicate(true)
 	if konfig.get("kundenwerkstatt", false):
 		stand["kundenwerkstatt"] = kundenwerkstatt.duplicate(true)
+	if konfig.get("markenvertrag", false):
+		stand["marke"] = marke.duplicate(true)
 	return stand
 
 
@@ -423,6 +435,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.werbung = KernRechnen.ganzzahlig(stand["werbung"]) if stand.has("werbung") else {"stufe": 0, "tage": 0, "kosten_cent": 0}
 	s.einkauf = KernRechnen.ganzzahlig(stand["einkauf"]) if stand.has("einkauf") else _einkauf_neu()
 	s.kundenwerkstatt = KernRechnen.ganzzahlig(stand["kundenwerkstatt"]) if stand.has("kundenwerkstatt") else _kundenwerkstatt_neu()
+	s.marke = KernRechnen.ganzzahlig(stand["marke"]) if stand.has("marke") else _marke_neu()
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -639,6 +652,10 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _paket_kaufen(b)
 		"kundenauftrag":
 			ergebnis = _kundenauftrag(b)
+		"markenvertrag":
+			ergebnis = _markenvertrag(b)
+		"neuwagen_kaufen":
+			ergebnis = _neuwagen_kaufen(b)
 		"angebot_besuchen":
 			ergebnis = _angebot_besuchen(b)
 		"spielfigur":
@@ -1693,6 +1710,8 @@ func rang_ansicht() -> Dictionary:
 		liste.append(["personal", leute, (jetzt["mitarbeiter"] as Array).size()])
 	if konfig.get("zweigbetriebe", false):
 		liste.append(["standorte", 1 + (zweig["offen"] as Array).size(), int(jetzt["standorte"])])
+	if konfig.get("markenvertrag", false) and ziel["id"] == "vertragspartner":
+		liste.append(["markenvertrag", 1 if str(marke["vertrag"]) != "" else 0, 1])
 	var nachweise: Array = []
 	for n in liste:
 		nachweise.append({"id": n[0], "ist": n[1], "soll": n[2], "erfuellt": int(n[1]) >= int(n[2])})
@@ -1717,6 +1736,182 @@ func _rang_pruefen() -> void:
 	oeffnet.sort()
 	_schreibe("haendlerrang_erreicht", {"rang": neu, "nachweise": (a["nachweise"] as Array).map(func(n): return n["id"]),
 		"oeffnet": oeffnet, "tag": spieltag()})
+
+
+# ------------------------------------------------------------------ Markenvertrag (AP36)
+static func _marke_neu() -> Dictionary:
+	return {"vertrag": "", "seit": 0, "kontingent": [], "zaehler": 0, "verkauft_je_marke": {}, "quartal_verkauft": 0,
+		"quartal_umsatz_cent": 0, "abmahnungen": 0, "bonus_cent": 0}
+
+
+func markenvertrag_status(m: String) -> String:
+	var mv := marke
+	if str(mv["vertrag"]) != "":
+		return "vertrag" if mv["vertrag"] == m else "schon_vertrag"
+	if not rang_frei("markenvertrag"):
+		return "rang_zu_niedrig"
+	if int(mv["verkauft_je_marke"].get(m, 0)) < int(MARKENVERTRAG["markenverkaeufe_min"]):
+		return "zu_wenig_markenverkaeufe"
+	if int(MARKENVERTRAG["einstieg_eur"]) * 100 > kasse_cent:
+		return "liquiditaet"
+	return "moeglich"
+
+
+func _markenvertrag(b: Dictionary) -> Dictionary:
+	if not konfig.get("markenvertrag", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var m := str(b.get("marke", ""))
+	if not kanon["marken"].has(m):
+		return {"ok": false, "grund": "marke_unbekannt"}
+	if b.get("kuendigen", false):
+		if marke["vertrag"] != m:
+			return {"ok": false, "grund": "kein_vertrag"}
+		_marke_beenden("inhaber")
+		return {"ok": true}
+	var status := markenvertrag_status(m)
+	if status != "moeglich":
+		return {"ok": false, "grund": status}
+	var kosten := int(MARKENVERTRAG["einstieg_eur"]) * 100
+	_buche(-kosten)
+	marke["vertrag"] = m
+	marke["seit"] = markttag
+	marke["quartal_verkauft"] = 0
+	marke["quartal_umsatz_cent"] = 0
+	marke["abmahnungen"] = 0
+	_schreibe("markenvertrag_geschlossen", {"marke": m, "kosten_eur": eur(kosten), "quartalsziel": int(MARKENVERTRAG["quartalsziel"])})
+	_kontingent_zuteilen()
+	return {"ok": true, "kosten_cent": kosten}
+
+
+func _marke_beenden(grund: String) -> void:
+	_schreibe("markenvertrag_beendet", {"marke": marke["vertrag"], "grund": grund})
+	marke["vertrag"] = ""
+	marke["kontingent"] = []
+	marke["quartal_verkauft"] = 0
+	marke["quartal_umsatz_cent"] = 0
+	marke["abmahnungen"] = 0
+
+
+func _kontingent_zuteilen() -> void:
+	var mv := marke
+	var tag := _tag()
+	var segmente: Array = kanon["marken"][mv["vertrag"]]["segmente"]
+	mv["kontingent"] = []
+	for i in int(MARKENVERTRAG["kontingent_je_marktmonat"]):
+		mv["zaehler"] = int(mv["zaehler"]) + 1
+		var nid := "n%d" % int(mv["zaehler"])
+		var nr := int(MARKENVERTRAG["nummer"]) + int(mv["zaehler"])
+		var seg: String = segmente[int(KernZufall.zufall(seed, "neuwagen", nid, markttag, 0) * segmente.size())]
+		var f: Dictionary = KernHandel.erzeuge_angebot(seed + "|neuwagen", nr, tag, konfig["region"], modell, kanon, seg)
+		f["marke"] = mv["vertrag"]
+		f["alter_jahre"] = 0.1
+		f["km"] = 20
+		f["vorbesitzer"] = 0
+		f["hu_gueltig"] = true
+		f["scheckheft"] = true
+		var zustand := {}
+		for bt in KernBewertung.STANDARDZUSTAND:
+			zustand[bt] = 1
+		f["zustand"] = zustand
+		f["unfall"] = "keine"
+		f["unfall_reparaturkosten_eur"] = 0.0
+		f["historienluecken"] = 0
+		f["tacho_manipuliert"] = false
+		f["km_echt"] = null
+		f["wasserschaden"] = false
+		f["einkaufsquelle"] = "haendlerkollege"
+		var mw: float = KernBewertung.marktwert(f, tag, markt, modell, kanon)["marktwert_eur"]
+		var preis := KernRechnen.teile_gerundet(KernKalkulation.cent(mw) * (1000 - int(MARKENVERTRAG["haendlerrabatt_promille"])), 1000)
+		mv["kontingent"].append({"id": nid, "fahrzeug": f, "preis_cent": preis, "marktwert_cent": KernKalkulation.cent(mw)})
+	var preise: Array = []
+	for x in mv["kontingent"]:
+		preise.append(eur(int(x["preis_cent"])))
+	_schreibe("neuwagen_zugeteilt", {"marke": mv["vertrag"], "anzahl": (mv["kontingent"] as Array).size(), "preise_eur": preise})
+
+
+func _neuwagen_kaufen(b: Dictionary) -> Dictionary:
+	if not konfig.get("markenvertrag", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var x: Variant = _suche(marke["kontingent"], b.get("auto"))
+	if x == null:
+		return {"ok": false, "grund": "auto_unbekannt"}
+	if int(x["preis_cent"]) > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	if hof_voll():
+		return {"ok": false, "grund": "hof_voll"}
+	_buche(-int(x["preis_cent"]))
+	marke["kontingent"].erase(x)
+	_wochenbuch["einkaeufe"] += 1
+	zaehler["fahrzeug"] += 1
+	var fid := "f%d" % zaehler["fahrzeug"]
+	var f: Dictionary = x["fahrzeug"].duplicate(true)
+	f["einkaufspreis_eur"] = int(x["preis_cent"]) / 100.0
+	f["kanaele"] = konfig["kanaele"].duplicate()
+	f["fotos"] = int(konfig["fotos"])
+	f["historie_offengelegt"] = true
+	f["beschreibung_vollstaendig"] = true
+	_ohne_inserat(f)
+	bestand.append({"id": fid, "fahrzeug": f, "ek_cent": int(x["preis_cent"]), "reparatur_cent": 0, "standkosten_cent": 0,
+		"eingang_markttag": markttag, "inserat_cent": null, "angebot": x["id"], "_woche": 0, "neuwagen": true})
+	markt.melde_kauf(f["segment"], markttag)
+	_schreibe("neuwagen_uebernommen", {"fahrzeug": fid, "marke": f["marke"], "preis_eur": eur(int(x["preis_cent"]))})
+	return {"ok": true, "fahrzeug": fid}
+
+
+func _marke_verkauf(p: Dictionary, vk: int) -> void:
+	var mv := marke
+	var m: String = p["fahrzeug"]["marke"]
+	mv["verkauft_je_marke"][m] = int(mv["verkauft_je_marke"].get(m, 0)) + 1
+	if str(mv["vertrag"]) != "" and p.get("neuwagen", false) and m == mv["vertrag"]:
+		mv["quartal_verkauft"] = int(mv["quartal_verkauft"]) + 1
+		mv["quartal_umsatz_cent"] = int(mv["quartal_umsatz_cent"]) + vk
+
+
+func _marke_tag() -> void:
+	var mv := marke
+	if str(mv["vertrag"]) == "":
+		return
+	var monat := int(modell["zeit"]["markttage_je_marktmonat"])
+	if markttag % monat != 0 or markttag == int(mv["seit"]):
+		return
+	var gebuehr := int(MARKENVERTRAG["ci_gebuehr_eur_monat"]) * 100
+	_buche(-gebuehr)
+	_schreibe("markengebuehr_gezahlt", {"marke": mv["vertrag"], "betrag_eur": eur(gebuehr)})
+	if markttag % (monat * int(MARKENVERTRAG["quartal_marktmonate"])) == 0:
+		if int(mv["quartal_verkauft"]) >= int(MARKENVERTRAG["quartalsziel"]):
+			var bonus := KernRechnen.teile_gerundet(int(mv["quartal_umsatz_cent"]) * int(MARKENVERTRAG["bonus_promille"]), 1000)
+			_buche(bonus)
+			mv["bonus_cent"] = int(mv["bonus_cent"]) + bonus
+			mv["abmahnungen"] = 0
+			_schreibe("markenbonus_abgerechnet", {"marke": mv["vertrag"], "verkauft": int(mv["quartal_verkauft"]),
+				"ziel": int(MARKENVERTRAG["quartalsziel"]), "bonus_eur": eur(bonus)})
+		else:
+			mv["abmahnungen"] = int(mv["abmahnungen"]) + 1
+			_schreibe("markenziel_verfehlt", {"marke": mv["vertrag"], "verkauft": int(mv["quartal_verkauft"]),
+				"ziel": int(MARKENVERTRAG["quartalsziel"]), "abmahnungen": int(mv["abmahnungen"])})
+		mv["quartal_verkauft"] = 0
+		mv["quartal_umsatz_cent"] = 0
+		if int(mv["abmahnungen"]) >= int(MARKENVERTRAG["abmahnungen_bis_ende"]):
+			_marke_beenden("ziel_verfehlt")
+			return
+	_kontingent_zuteilen()
+
+
+func marke_ansicht() -> Dictionary:
+	var mv := marke
+	var marken := {}
+	var ids: Array = kanon["marken"].keys()
+	ids.sort()
+	for m in ids:
+		marken[m] = {"status": markenvertrag_status(m), "verkauft": int(mv["verkauft_je_marke"].get(m, 0))}
+	var kontingent: Array = []
+	for x in mv["kontingent"]:
+		kontingent.append({"id": x["id"], "segment": x["fahrzeug"]["segment"], "marke": x["fahrzeug"]["marke"],
+			"alter_jahre": x["fahrzeug"]["alter_jahre"], "km": int(x["fahrzeug"]["km"]), "preis_cent": int(x["preis_cent"]),
+			"marktwert_cent": int(x["marktwert_cent"])})
+	return {"vertrag": mv["vertrag"], "marken": marken, "quartal_verkauft": int(mv["quartal_verkauft"]),
+		"quartalsziel": int(MARKENVERTRAG["quartalsziel"]), "abmahnungen": int(mv["abmahnungen"]), "bonus_cent": int(mv["bonus_cent"]),
+		"kontingent": kontingent}
 
 
 # ------------------------------------------------------------------ Kundenwerkstatt (AP34)
@@ -3395,6 +3590,9 @@ func schritt() -> Array:
 	# 2f. Inseratsgebuehren und Werbung je Marktmonat (AP32)
 	if konfig.get("inserate", false):
 		_inserate_tag()
+	# 2g. Markenvertrag: Gebuehr, Kontingent, Quartalsziel (AP36)
+	if konfig.get("markenvertrag", false):
+		_marke_tag()
 	# 2e. Mitarbeiter: Lohntage, Einarbeitung, Abgang, Lohn und Stimmung je Marktmonat (AP30)
 	if konfig.get("mitarbeiter", false):
 		_personal_tag()
@@ -3509,6 +3707,8 @@ func schritt() -> Array:
 				chance = chance * PROFI_PROMILLE / 1000.0
 			if int(werbung["stufe"]) != 0:
 				chance = chance * (1000 + int(WERBUNG[int(werbung["stufe"])]["promille"])) / 1000.0
+		if konfig.get("markenvertrag", false) and marke["vertrag"] == p["fahrzeug"]["marke"]:
+			chance = chance * int(MARKENVERTRAG["markenvertrauen_promille"]) / 1000.0
 		if KernZufall.zufall(seed, "kunden", p["id"], markttag, 0) >= chance:
 			continue
 		if konfig["verkaufsgespraech"] == "spieler" and not verhandlung.is_empty():
@@ -3580,6 +3780,8 @@ func _verkaufe(p: Dictionary, vk: int = -1) -> void:
 		"rohertrag_eur": eur(rohertrag), "differenzbesteuerung": true, "kanal": konfig["kanal"]})
 	if konfig.get("verkaufsprodukte", false):
 		_verkaufsplus_abschluss(p, kid)
+	if konfig.get("markenvertrag", false):
+		_marke_verkauf(p, vk)
 
 
 func _tag_abschliessen(tag_nr: int) -> void:

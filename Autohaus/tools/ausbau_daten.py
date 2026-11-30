@@ -64,7 +64,8 @@ def lade(pfad: str = QUELLE) -> dict:
     # Haendlerrang (AP35): Nachweise und Freischaltungen aus daten/fortschritt.json, ohne Kommentarschluessel
     fs = json.load(open(FORTSCHRITT, encoding="utf-8"))
     fortschritt = {"verkaeufe": dict(fs["aufstieg"]["verkaeufe"]), "ruf_min": int(fs["aufstieg"]["ruf_min"]),
-                   "freischaltungen": {k: v for k, v in fs["freischaltungen"].items() if not k.startswith("_")}}
+                   "freischaltungen": {k: v for k, v in fs["freischaltungen"].items() if not k.startswith("_")},
+                   "markenvertrag": {k: v for k, v in fs["markenvertrag"].items() if not k.startswith("_")}}
     return {"stufen": stufen, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
             "fortschritt": fortschritt,
             "standorte": standorte, "hof_stellplatzkosten_zehntel": round(float(hof["stellplatzkosten_eur_je_markttag"]) * 10),

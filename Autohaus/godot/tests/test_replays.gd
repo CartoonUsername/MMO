@@ -270,6 +270,17 @@ func test_rang() -> void:
 	soll.erase("rang")
 	_vergleiche(_pruefwerte(s), soll, "rang")
 
+
+func test_marke() -> void:
+	# Markenvertrag (AP36): Vertrag, Kontingent, Neuwagen, Gebuehr, Quartalsziel wie in Python.
+	var r := _replay("marke")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.marke_ansicht(), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["marke"]), "", true),
+		"Marken-Ansicht")
+	soll.erase("marke")
+	_vergleiche(_pruefwerte(s), soll, "marke")
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

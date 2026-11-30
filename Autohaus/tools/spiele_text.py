@@ -51,6 +51,7 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   einkauf | einkaufsauftrag 9000 150000 [kleinwagen,kompaktklasse] | einkaufsauftrag aus | paket p1
   kundenwerkstatt | annehmen c1 | ablehnen c1   Kundenauftraege der Werkstatt
   rang                     Haendlerrang mit Nachweisen fuer den naechsten Rang
+  marken | markenvertrag kaldra [kuendigen] | neuwagen n1   Markenvertrag und Neuwagen-Kontingent
   kennzeichen              Zulassungsstelle: rotes Haendlerkennzeichen (600 EUR, ein Jahr, keine Kurzzeitkennzeichen)
   schrott f2               zum Schrottplatz Immen: verschrotten zum Schrottwert
   hu f2                    zur Pruefstelle fahren (HU 163 EUR, Nachpruefung 20 EUR)
@@ -552,6 +553,21 @@ class Textspiel:
             self.sag(f"  Rang: {a['rang']} · naechster: {a['naechster'] or '-'}")
             for n in a["nachweise"]:
                 self.sag(f"  {'[x]' if n['erfuellt'] else '[ ]'} {n['id']}: {n['ist']} von {n['soll']}")
+        elif c == "marken":
+            a = self.spiel.marke_ansicht()
+            self.sag(f"  Vertrag: {a['vertrag'] or 'keiner'} · Quartal {a['quartal_verkauft']} von {a['quartalsziel']}"
+                     f" · Abmahnungen {a['abmahnungen']} · Bonus {eur(a['bonus_cent'])}")
+            for m, d in a["marken"].items():
+                self.sag(f"  {m}: {d['verkauft']} verkauft · {d['status']}")
+            for x in a["kontingent"]:
+                self.sag(f"  Neuwagen {x['id']}: {x['segment']}, Haendlerpreis {eur(x['preis_cent'])}")
+        elif c == "markenvertrag" and args:
+            if self.befehl({"art": "markenvertrag", "marke": args[0], "kuendigen": "kuendigen" in args})["ok"]:
+                self.sag("  Erledigt.")
+        elif c == "neuwagen" and args:
+            r = self.befehl({"art": "neuwagen_kaufen", "auto": args[0]})
+            if r["ok"]:
+                self.sag(f"  Neuwagen auf dem Hof: {r['fahrzeug']}.")
         elif c == "kennzeichen":
             r = self.befehl({"art": "haendlerkennzeichen"})
             if r["ok"]:

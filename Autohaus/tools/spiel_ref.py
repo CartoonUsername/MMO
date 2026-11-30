@@ -94,7 +94,7 @@ TAGESUHR = {"beginn": 7 * 60, "feierabend": 19 * 60,
                         "zweigbetrieb": 20, "ueberstellen": 60,
                         "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15,
                         "bankpartner": 45, "einkaufsauftrag": 10, "paket_kaufen": 30,
-                        "kundenauftrag": 10}}
+                        "kundenauftrag": 10, "markenvertrag": 60, "neuwagen_kaufen": 20}}
 # Handlungen an einem Angebot: beim ersten Mal kommt die Wegzeit dazu (hinfahren, Termin, zurueck).
 MIT_WEG = ("pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine")
 
@@ -249,6 +249,8 @@ LERNEN = AUSBAU["lernen"]
 # Haendlerrang als Fortschritt (AP35): Nachweise und Freischaltungen aus daten/fortschritt.json, Eigenkapital,
 # Stellplaetze und Hebebuehnen aus K1 fortschritt_referenz, Zweigbetriebe ab K10 standorte.ab_stufe.
 FORTSCHRITT = AUSBAU["fortschritt"]
+# Markenvertrag (AP36): Zahlen in daten/fortschritt.json markenvertrag.
+MARKENVERTRAG = FORTSCHRITT["markenvertrag"]
 FEHLER = AUSBAU["fehler"]
 PERSONAL = {"anzeige_eur": 120, "bewerber_markttage": 14, "kuendigungsfrist_markttage": 28, "aufschlag_prozent": 22,
             "material_prozent": 30, "verkaeufer_promille": 250, "verkaeufer_deckel_promille": 500,
@@ -340,13 +342,13 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               "tagesuhr": True, "ruhetag": True, "diagnose": True, "ausbau": True, "immobilien": True,
               "zweigbetriebe": True, "mitarbeiter": True, "verkaufsprodukte": True,
               "inserate": True, "einkauf": True, "kundenwerkstatt": True,
-              "rangaufstieg": True}
+              "rangaufstieg": True, "markenvertrag": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
 SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "ausbau", "immobilien", "zweigbetriebe",
                   "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf",
-                  "kundenwerkstatt", "rangaufstieg")
+                  "kundenwerkstatt", "rangaufstieg", "markenvertrag")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -367,6 +369,7 @@ SPIELMODUS_V10 = _modus_vor("inserate")             # Replay von Bank und Zusatz
 SPIELMODUS_V11 = _modus_vor("einkauf")              # Replay der Inserate
 SPIELMODUS_V12 = _modus_vor("kundenwerkstatt")      # Replay von Einkaeufer und Paketkauf
 SPIELMODUS_V13 = _modus_vor("rangaufstieg")         # Replay der Kundenwerkstatt
+SPIELMODUS_V14 = _modus_vor("markenvertrag")        # Replay des Haendlerrangs
 
 
 class Spiel:
@@ -418,6 +421,7 @@ class Spiel:
         self.werbung = {"stufe": 0, "tage": 0, "kosten_cent": 0}  # Werbung (AP32, konfig inserate)
         self.einkauf = self._einkauf_neu()  # Einkaufsauftrag und Pakete (AP33, konfig einkauf)
         self.kundenwerkstatt = self._kundenwerkstatt_neu()  # Kundenauftraege (AP34, konfig kundenwerkstatt)
+        self.marke = self._marke_neu()  # Markenvertrag und Neuwagen (AP36, konfig markenvertrag)
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.diagnose = self._diagnose_neu()  # Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -618,6 +622,10 @@ class Spiel:
             ergebnis = self._paket_kaufen(b)
         elif art == "kundenauftrag":
             ergebnis = self._kundenauftrag(b)
+        elif art == "markenvertrag":
+            ergebnis = self._markenvertrag(b)
+        elif art == "neuwagen_kaufen":
+            ergebnis = self._neuwagen_kaufen(b)
         elif art == "angebot_besuchen":
             ergebnis = self._angebot_besuchen(b)
         elif art == "spielfigur":
@@ -1543,6 +1551,8 @@ class Spiel:
             nachweise.append(("personal", leute, len(jetzt["mitarbeiter"])))
         if self.konfig.get("zweigbetriebe", False):
             nachweise.append(("standorte", 1 + len(self.zweig["offen"]), int(jetzt["standorte"])))
+        if self.konfig.get("markenvertrag", False) and ziel["id"] == "vertragspartner":
+            nachweise.append(("markenvertrag", 1 if self.marke["vertrag"] else 0, 1))
         aus["nachweise"] = [{"id": n, "ist": ist, "soll": soll, "erfuellt": ist >= soll} for n, ist, soll in nachweise]
         return aus
 
@@ -1559,6 +1569,149 @@ class Spiel:
                          + [sid for sid, d in STANDORTE.items() if d["ab_stufe"] == stufe])
         self._schreibe("haendlerrang_erreicht", {"rang": neu, "nachweise": [n["id"] for n in a["nachweise"]],
                                                  "oeffnet": oeffnet, "tag": self.spieltag})
+
+
+    # ------------------------------------------------------------------ Markenvertrag (AP36)
+    @staticmethod
+    def _marke_neu() -> dict:
+        return {"vertrag": "", "seit": 0, "kontingent": [], "zaehler": 0, "verkauft_je_marke": {}, "quartal_verkauft": 0,
+                "quartal_umsatz_cent": 0, "abmahnungen": 0, "bonus_cent": 0}
+
+    def markenvertrag_status(self, marke: str) -> str:
+        """moeglich oder der Grund, warum nicht (rang_zu_niedrig, zu_wenig_markenverkaeufe, schon_vertrag, liquiditaet)."""
+        mv = self.marke
+        if mv["vertrag"]:
+            return "vertrag" if mv["vertrag"] == marke else "schon_vertrag"
+        if not self.rang_frei("markenvertrag"):
+            return "rang_zu_niedrig"
+        if mv["verkauft_je_marke"].get(marke, 0) < MARKENVERTRAG["markenverkaeufe_min"]:
+            return "zu_wenig_markenverkaeufe"
+        if cent(MARKENVERTRAG["einstieg_eur"]) > self.kasse_cent:
+            return "liquiditaet"
+        return "moeglich"
+
+    def _markenvertrag(self, b: dict) -> dict:
+        if not self.konfig.get("markenvertrag", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        marke = b.get("marke")
+        if marke not in self.kanon["marken"]:
+            return {"ok": False, "grund": "marke_unbekannt"}
+        if b.get("kuendigen"):
+            if self.marke["vertrag"] != marke:
+                return {"ok": False, "grund": "kein_vertrag"}
+            self._marke_beenden("inhaber")
+            return {"ok": True}
+        status = self.markenvertrag_status(marke)
+        if status != "moeglich":
+            return {"ok": False, "grund": status}
+        kosten = cent(MARKENVERTRAG["einstieg_eur"])
+        self._buche(-kosten)
+        mv = self.marke
+        mv.update(vertrag=marke, seit=self.markttag, quartal_verkauft=0, quartal_umsatz_cent=0, abmahnungen=0)
+        self._schreibe("markenvertrag_geschlossen", {"marke": marke, "kosten_eur": eur(kosten),
+                                                     "quartalsziel": MARKENVERTRAG["quartalsziel"]})
+        self._kontingent_zuteilen()
+        return {"ok": True, "kosten_cent": kosten}
+
+    def _marke_beenden(self, grund: str) -> None:
+        mv = self.marke
+        self._schreibe("markenvertrag_beendet", {"marke": mv["vertrag"], "grund": grund})
+        mv.update(vertrag="", kontingent=[], quartal_verkauft=0, quartal_umsatz_cent=0, abmahnungen=0)
+
+    def _kontingent_zuteilen(self) -> None:
+        """Neuwagen-Kontingent des Marktmonats: Tageszulassungen der Marke zum Haendlerpreis (Marktwert minus Rabatt)."""
+        mv = self.marke
+        tag = self._tag()
+        segmente = self.kanon["marken"][mv["vertrag"]]["segmente"]
+        mv["kontingent"] = []
+        for i in range(MARKENVERTRAG["kontingent_je_marktmonat"]):
+            mv["zaehler"] += 1
+            nid = f"n{mv['zaehler']}"
+            nr = MARKENVERTRAG["nummer"] + mv["zaehler"]
+            seg = segmente[int(K.zufall(self.seed, "neuwagen", nid, self.markttag, 0) * len(segmente))]
+            f = P.erzeuge_angebot(self.seed + "|neuwagen", nr, tag, self.konfig["region"], self.modell, self.kanon,
+                                  segment=seg)
+            f.marke, f.alter_jahre, f.km, f.vorbesitzer, f.hu_gueltig, f.scheckheft = mv["vertrag"], 0.1, 20, 0, True, True
+            f.zustand = {bt: 1 for bt in P.STANDARDZUSTAND}
+            f.unfall, f.unfall_reparaturkosten_eur, f.historienluecken = "keine", 0.0, 0
+            f.tacho_manipuliert, f.km_echt, f.wasserschaden, f.einkaufsquelle = False, None, False, "haendlerkollege"
+            mw = P.marktwert(f, tag, self.markt, modell=self.modell, kanon=self.kanon)["marktwert_eur"]
+            preis = K.teile_gerundet(cent(mw) * (1000 - MARKENVERTRAG["haendlerrabatt_promille"]), 1000)
+            mv["kontingent"].append({"id": nid, "fahrzeug": vars(f), "preis_cent": preis, "marktwert_cent": cent(mw)})
+        self._schreibe("neuwagen_zugeteilt", {"marke": mv["vertrag"], "anzahl": len(mv["kontingent"]),
+                                              "preise_eur": [eur(x["preis_cent"]) for x in mv["kontingent"]]})
+
+    def _neuwagen_kaufen(self, b: dict) -> dict:
+        if not self.konfig.get("markenvertrag", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        x = self._suche(self.marke["kontingent"], b.get("auto"))
+        if x is None:
+            return {"ok": False, "grund": "auto_unbekannt"}
+        if x["preis_cent"] > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        if self.hof_voll():
+            return {"ok": False, "grund": "hof_voll"}
+        self._buche(-x["preis_cent"])
+        self.marke["kontingent"].remove(x)
+        self._wochenbuch["einkaeufe"] += 1
+        self.zaehler["fahrzeug"] += 1
+        fid = f"f{self.zaehler['fahrzeug']}"
+        f = dict(x["fahrzeug"], einkaufspreis_eur=x["preis_cent"] / 100.0, kanaele=list(self.konfig["kanaele"]),
+                 fotos=self.konfig["fotos"], historie_offengelegt=True, beschreibung_vollstaendig=True)
+        self._ohne_inserat(f)
+        self.bestand.append({"id": fid, "fahrzeug": f, "ek_cent": x["preis_cent"], "reparatur_cent": 0,
+                             "standkosten_cent": 0, "eingang_markttag": self.markttag, "inserat_cent": None,
+                             "angebot": x["id"], "_woche": 0, "neuwagen": True})
+        self.markt.melde_kauf(f["segment"], self.markttag)
+        self._schreibe("neuwagen_uebernommen", {"fahrzeug": fid, "marke": f["marke"], "preis_eur": eur(x["preis_cent"])})
+        return {"ok": True, "fahrzeug": fid}
+
+    def _marke_verkauf(self, p: dict, f: P.Fahrzeug, vk: int) -> None:
+        mv = self.marke
+        mv["verkauft_je_marke"][f.marke] = mv["verkauft_je_marke"].get(f.marke, 0) + 1
+        if mv["vertrag"] and p.get("neuwagen") and f.marke == mv["vertrag"]:
+            mv["quartal_verkauft"] += 1
+            mv["quartal_umsatz_cent"] += vk
+
+    def _marke_tag(self) -> None:
+        """Je Marktmonat CI-Gebuehr und neues Kontingent; je Marktquartal Zielabrechnung mit Bonus oder Abmahnung."""
+        mv = self.marke
+        if not mv["vertrag"]:
+            return
+        monat = int(self.modell["zeit"]["markttage_je_marktmonat"])
+        if self.markttag % monat != 0 or self.markttag == mv["seit"]:
+            return
+        gebuehr = cent(MARKENVERTRAG["ci_gebuehr_eur_monat"])
+        self._buche(-gebuehr)
+        self._schreibe("markengebuehr_gezahlt", {"marke": mv["vertrag"], "betrag_eur": eur(gebuehr)})
+        if self.markttag % (monat * MARKENVERTRAG["quartal_marktmonate"]) == 0:
+            if mv["quartal_verkauft"] >= MARKENVERTRAG["quartalsziel"]:
+                bonus = K.teile_gerundet(mv["quartal_umsatz_cent"] * MARKENVERTRAG["bonus_promille"], 1000)
+                self._buche(bonus)
+                mv["bonus_cent"] += bonus
+                mv["abmahnungen"] = 0
+                self._schreibe("markenbonus_abgerechnet", {"marke": mv["vertrag"], "verkauft": mv["quartal_verkauft"],
+                                                           "ziel": MARKENVERTRAG["quartalsziel"], "bonus_eur": eur(bonus)})
+            else:
+                mv["abmahnungen"] += 1
+                self._schreibe("markenziel_verfehlt", {"marke": mv["vertrag"], "verkauft": mv["quartal_verkauft"],
+                                                       "ziel": MARKENVERTRAG["quartalsziel"],
+                                                       "abmahnungen": mv["abmahnungen"]})
+            mv["quartal_verkauft"], mv["quartal_umsatz_cent"] = 0, 0
+            if mv["abmahnungen"] >= MARKENVERTRAG["abmahnungen_bis_ende"]:
+                self._marke_beenden("ziel_verfehlt")
+                return
+        self._kontingent_zuteilen()
+
+    def marke_ansicht(self) -> dict:
+        mv = self.marke
+        marken = {m: {"status": self.markenvertrag_status(m), "verkauft": mv["verkauft_je_marke"].get(m, 0)}
+                  for m in sorted(self.kanon["marken"])}
+        return {"vertrag": mv["vertrag"], "marken": marken, "quartal_verkauft": mv["quartal_verkauft"],
+                "quartalsziel": MARKENVERTRAG["quartalsziel"], "abmahnungen": mv["abmahnungen"], "bonus_cent": mv["bonus_cent"],
+                "kontingent": [{"id": x["id"], "segment": x["fahrzeug"]["segment"], "marke": x["fahrzeug"]["marke"],
+                                "alter_jahre": x["fahrzeug"]["alter_jahre"], "km": x["fahrzeug"]["km"],
+                                "preis_cent": x["preis_cent"], "marktwert_cent": x["marktwert_cent"]} for x in mv["kontingent"]]}
 
 
     # ------------------------------------------------------------------ Kundenwerkstatt (AP34)
@@ -3045,6 +3198,9 @@ class Spiel:
         # 2f. Inseratsgebuehren und Werbung je Marktmonat (AP32)
         if self.konfig.get("inserate", False):
             self._inserate_tag()
+        # 2g. Markenvertrag: Gebuehr, Kontingent, Quartalsziel (AP36)
+        if self.konfig.get("markenvertrag", False):
+            self._marke_tag()
         # 2e. Mitarbeiter: Lohntage, Einarbeitung, Abgang, Lohn und Stimmung je Marktmonat (AP30)
         if self.konfig.get("mitarbeiter", False):
             self._personal_tag()
@@ -3163,6 +3319,8 @@ class Spiel:
                     chance = chance * PROFI_PROMILLE / 1000.0
                 if self.werbung["stufe"]:
                     chance = chance * (1000 + WERBUNG[self.werbung["stufe"]]["promille"]) / 1000.0
+            if self.konfig.get("markenvertrag", False) and self.marke["vertrag"] == f.marke:
+                chance = chance * MARKENVERTRAG["markenvertrauen_promille"] / 1000.0
             if K.zufall(self.seed, "kunden", p["id"], self.markttag, 0) >= chance:
                 continue
             if self.konfig["verkaufsgespraech"] == "spieler" and self.verhandlung:
@@ -3238,6 +3396,8 @@ class Spiel:
             "rohertrag_eur": eur(rohertrag), "differenzbesteuerung": True, "kanal": self.konfig["kanal"]})
         if self.konfig.get("verkaufsprodukte", False):
             self._verkaufsplus_abschluss(p, f, kid, tag)
+        if self.konfig.get("markenvertrag", False):
+            self._marke_verkauf(p, f, vk)
         return kid
 
     def _tag_abschliessen(self, spieltag: int) -> None:
@@ -3965,6 +4125,8 @@ class Spiel:
             stand["einkauf"] = self.einkauf
         if self.konfig.get("kundenwerkstatt", False):
             stand["kundenwerkstatt"] = self.kundenwerkstatt
+        if self.konfig.get("markenvertrag", False):
+            stand["marke"] = self.marke
         return copy.deepcopy(stand)
 
     @classmethod
@@ -4003,6 +4165,7 @@ class Spiel:
         s.werbung = stand.get("werbung", {"stufe": 0, "tage": 0, "kosten_cent": 0})
         s.einkauf = stand.get("einkauf", s._einkauf_neu())
         s.kundenwerkstatt = stand.get("kundenwerkstatt", s._kundenwerkstatt_neu())
+        s.marke = stand.get("marke", s._marke_neu())
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])

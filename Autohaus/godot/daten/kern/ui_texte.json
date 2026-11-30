@@ -45,7 +45,8 @@
     "verkauf",
     "einkauf",
     "kundenwerkstatt",
-    "rang"
+    "rang",
+    "marke"
   ],
   "bildschirme": [
     "alle",
@@ -77,7 +78,8 @@
     "verkauf",
     "einkauf",
     "kundenwerkstatt",
-    "rang"
+    "rang",
+    "marke"
   ],
   "pflichtbildschirme": [
     "hauptmenue",
@@ -5816,6 +5818,91 @@
       "de": "erst mit höherem Händlerrang",
       "en": "needs a higher dealer rank",
       "bildschirm": "zweig"
+    },
+    "hof.marke.knopf": {
+      "de": "Markenvertrag",
+      "en": "Brand contract",
+      "bildschirm": "hof"
+    },
+    "marke.uebersicht.titel": {
+      "de": "Markenvertrag",
+      "en": "Brand contract",
+      "bildschirm": "marke"
+    },
+    "marke.hinweis.zeile": {
+      "de": "Ab Fachhändler und {anzahl} verkauften Gebrauchten einer Marke: Einstieg {kosten}, Gebühr {gebuehr} im Monat, {ziel} Neuwagen je Quartal. Zwei verfehlte Quartale beenden den Vertrag.",
+      "en": "From specialist dealer and {anzahl} used cars of a brand sold: entry {kosten}, fee {gebuehr} a month, {ziel} new cars a quarter. Two missed quarters end it.",
+      "bildschirm": "marke"
+    },
+    "marke.vertrag.zeile": {
+      "de": "Vertragspartner von {marke}: dieses Quartal {verkauft} von {ziel} Neuwagen verkauft  ·  Abmahnungen {abmahnungen}  ·  Bonus bisher {bonus}",
+      "en": "Partner of {marke}: {verkauft} of {ziel} new cars sold this quarter  ·  warnings {abmahnungen}  ·  bonus so far {bonus}",
+      "bildschirm": "marke"
+    },
+    "marke.kontingent.titel": {
+      "de": "Kontingent dieses Marktmonats",
+      "en": "This market month's allocation",
+      "bildschirm": "marke"
+    },
+    "marke.neuwagen.zeile": {
+      "de": "{fahrzeug}  ·  Händlerpreis {preis} (Marktwert {wert})",
+      "en": "{fahrzeug}  ·  dealer price {preis} (market value {wert})",
+      "bildschirm": "marke"
+    },
+    "marke.neuwagen_kaufen.knopf": {
+      "de": "Auf den Hof nehmen",
+      "en": "Take onto the yard",
+      "bildschirm": "marke"
+    },
+    "marke.kuendigen.knopf": {
+      "de": "Vertrag kündigen",
+      "en": "End the contract",
+      "bildschirm": "marke"
+    },
+    "marke.marken.titel": {
+      "de": "Marken",
+      "en": "Brands",
+      "bildschirm": "marke"
+    },
+    "marke.marke.zeile": {
+      "de": "{marke}: {verkauft} Gebrauchte verkauft",
+      "en": "{marke}: {verkauft} used cars sold",
+      "bildschirm": "marke"
+    },
+    "marke.schliessen.knopf": {
+      "de": "Vertragspartner werden",
+      "en": "Become a partner",
+      "bildschirm": "marke"
+    },
+    "marke.status_vertrag.zeile": {
+      "de": "dein Vertragspartner",
+      "en": "your partner",
+      "bildschirm": "marke"
+    },
+    "marke.status_schon_vertrag.zeile": {
+      "de": "du hast schon einen Vertrag",
+      "en": "you already have a contract",
+      "bildschirm": "marke"
+    },
+    "marke.status_rang_zu_niedrig.zeile": {
+      "de": "erst ab Fachhändler",
+      "en": "from specialist dealer",
+      "bildschirm": "marke"
+    },
+    "marke.status_zu_wenig_markenverkaeufe.zeile": {
+      "de": "noch zu wenige Verkäufe dieser Marke",
+      "en": "too few sales of this brand yet",
+      "bildschirm": "marke"
+    },
+    "marke.status_liquiditaet.zeile": {
+      "de": "zu wenig Geld",
+      "en": "not enough money",
+      "bildschirm": "marke"
+    },
+    "rang.nachweis_markenvertrag.zeile": {
+      "de": "Markenvertrag {ist} von {soll}",
+      "en": "Brand contract {ist} of {soll}",
+      "bildschirm": "rang"
     }
   }
 }

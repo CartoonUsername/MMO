@@ -1855,3 +1855,64 @@ class Rangaufstieg(unittest.TestCase):
     def test_alter_modus_ohne_sperre(self):
         alt = S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V13), QUESTS, VERHANDLUNG)
         self.assertTrue(alt.rang_frei("festanstellung"))
+
+
+class Markenvertrag(unittest.TestCase):
+    """AP36: Vertrag, Kontingent, Neuwagen, Quartalsziel, Rangnachweis."""
+
+    def spiel(self, rang=False):
+        s = S.Spiel("marke", MODELL, KANON_KERN, dict(SPIELMODUS, rangaufstieg=rang), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        return s
+
+    def test_bedingungen(self):
+        s = self.spiel()
+        self.assertEqual(s.befehl({"art": "markenvertrag", "marke": "kaldra"})["grund"], "zu_wenig_markenverkaeufe")
+        s.marke["verkauft_je_marke"]["kaldra"] = 10
+        r = s.befehl({"art": "markenvertrag", "marke": "kaldra"})
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(r["kosten_cent"], S.MARKENVERTRAG["einstieg_eur"] * 100)
+        self.assertEqual(len(s.marke["kontingent"]), S.MARKENVERTRAG["kontingent_je_marktmonat"])
+        self.assertEqual(s.markenvertrag_status("nirako"), "schon_vertrag")
+        mit_rang = self.spiel(rang=True)
+        mit_rang.marke["verkauft_je_marke"]["kaldra"] = 10
+        self.assertEqual(mit_rang.markenvertrag_status("kaldra"), "rang_zu_niedrig")
+
+    def test_neuwagen_zum_haendlerpreis(self):
+        s = self.spiel()
+        s.marke["verkauft_je_marke"]["kaldra"] = 10
+        s.befehl({"art": "markenvertrag", "marke": "kaldra"})
+        x = s.marke["kontingent"][0]
+        self.assertEqual(x["preis_cent"], S.K.teile_gerundet(x["marktwert_cent"] * 920, 1000))
+        self.assertEqual(x["fahrzeug"]["marke"], "kaldra")
+        self.assertTrue(all(v == 1 for v in x["fahrzeug"]["zustand"].values()))
+        s.bestand = s.bestand[:1]
+        r = s.befehl({"art": "neuwagen_kaufen", "auto": x["id"]})
+        self.assertTrue(r["ok"], r)
+        self.assertTrue(s.bestand[-1]["neuwagen"])
+
+    def test_quartalsziel_verfehlt_beendet(self):
+        s = self.spiel()
+        s.marke["verkauft_je_marke"]["kaldra"] = 10
+        s.befehl({"art": "markenvertrag", "marke": "kaldra"})
+        while s.markttag < 28 * 6 + 1:
+            s.schritt()
+        ids = [e["id"] for e in s.protokoll.ereignisse]
+        self.assertEqual(ids.count("markenziel_verfehlt"), 2)
+        self.assertIn("markenvertrag_beendet", ids)
+        self.assertEqual(s.marke["vertrag"], "")
+
+    def test_rangnachweis_vertragspartner(self):
+        s = self.spiel(rang=True)
+        s.konfig["haendlerrang"] = "fachhaendler"
+        ids = [n["id"] for n in s.rang_ansicht()["nachweise"]]
+        self.assertIn("markenvertrag", ids)
+
+    def test_schnappschuss(self):
+        s = self.spiel()
+        s.marke["verkauft_je_marke"]["kaldra"] = 10
+        s.befehl({"art": "markenvertrag", "marke": "kaldra"})
+        geladen = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(geladen.marke, s.marke)
+        self.assertNotIn("marke", S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V14), QUESTS,
+                                          VERHANDLUNG).schnappschuss())

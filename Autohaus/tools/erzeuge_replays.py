@@ -890,7 +890,7 @@ def rang(modell, kanon, quests, drehbuch, vd) -> dict:
     """Haendlerrang (AP35): als Hinterhof keine Festanstellung, kein Leasingpaket, kein Zweigbetrieb; den Lagerplatz
     pachten (Stellplaetze), verkaufen bis zum Aufstieg zum Kleinhaendler, dann den Mechaniker einstellen."""
     seed = "replay-rang"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=6_000_000)
+    konfig = dict(S.SPIELMODUS_V14, startkasse_cent=6_000_000)
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -924,6 +924,46 @@ def rang(modell, kanon, quests, drehbuch, vd) -> dict:
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), rang=s.rang_ansicht())}
 
 
+def marke(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Markenvertrag (AP36, ohne Rangsperre gespielt): zu frueh abgelehnt (zu wenig Verkaeufe der Marke), dann mit der
+    meistverkauften Marke Vertragspartner; jeden Marktmonat zwei Neuwagen aus dem Kontingent, verkaufen wie Gebrauchte;
+    Quartalsabrechnung mit Bonus oder Abmahnung."""
+    seed = "replay-marke"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=30_000_000, rangaufstieg=False)
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    tu({"art": "markenvertrag", "marke": "nirako"})                   # noch keine zehn Verkaeufe
+    tu({"art": "grundstueck", "grundstueck": "lagerplatz_walbek", "aktion": "pachten"})
+    for tag in range(70):
+        verkauft = s.marke["verkauft_je_marke"]
+        if not s.marke["vertrag"] and verkauft and max(verkauft.values()) >= 10 and not s.ist_ruhetag():
+            beste = sorted(verkauft, key=lambda m: (-verkauft[m], m))[0]
+            tu({"art": "markenvertrag", "marke": beste})
+        if s.marke["vertrag"] and not s.ist_ruhetag():
+            for x in list(s.marke["kontingent"])[:2]:
+                tu({"art": "neuwagen_kaufen", "auto": x["id"]})
+        for _ in range(2):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    fehlt = [e for e in ("markenvertrag_geschlossen", "neuwagen_zugeteilt", "neuwagen_uebernommen", "markengebuehr_gezahlt")
+             if e not in ids]
+    assert not fehlt, fehlt
+    assert "markenbonus_abgerechnet" in ids or "markenziel_verfehlt" in ids, "eine Quartalsabrechnung"
+    return {"name": "marke", "beschreibung": "Markenvertrag mit Neuwagen-Kontingent und Quartalsziel (AP36, "
+            "2026-11-30).", "seed": seed, "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), marke=s.marke_ansicht())}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -950,7 +990,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
