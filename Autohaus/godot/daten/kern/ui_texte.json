@@ -3443,6 +3443,11 @@
       "en": "Roadworthiness test",
       "bildschirm": "welt"
     },
+    "welt.aktion_markt.beschriftung": {
+      "de": "Preise vergleichen",
+      "en": "Compare prices",
+      "bildschirm": "welt"
+    },
     "welt.aktion_zertifizierung.beschriftung": {
       "de": "Innungsprüfung",
       "en": "Guild inspection",
@@ -3626,6 +3631,31 @@
       "en": "Repay: {betrag}",
       "bildschirm": "welt"
     },
+    "welt.markt_ansehen.knopf": {
+      "de": "Preise ansehen",
+      "en": "Look at the prices",
+      "bildschirm": "welt"
+    },
+    "welt.markt_eigenes.zeile": {
+      "de": "Dein Auto im selben Segment: {fahrzeug}, inseriert für {preis}",
+      "en": "Your car in the same segment: {fahrzeug}, listed at {preis}",
+      "bildschirm": "welt"
+    },
+    "welt.markt_referenz.zeile": {
+      "de": "Preise für ein Referenzauto: sechs Jahre, 84.000 km, ordentlicher Zustand.",
+      "en": "Prices for a reference car: six years old, 84,000 km, decent condition.",
+      "bildschirm": "welt"
+    },
+    "welt.markt_ursachen.zeile": {
+      "de": "Grund: {ursachen}",
+      "en": "Reason: {ursachen}",
+      "bildschirm": "welt"
+    },
+    "welt.markt_zeile.zeile": {
+      "de": "{segment}: {preis}, Marktindex {index}",
+      "en": "{segment}: {preis}, market index {index}",
+      "bildschirm": "welt"
+    },
     "welt.nicht_dein_auto.zeile": {
       "de": "Mit diesem Auto geht das nicht: Es gehört nicht zu deinem Bestand.",
       "en": "Not with this car: it is not part of your stock.",
@@ -3771,6 +3801,56 @@
     "welt.umfang_standard.option": {
       "de": "Standard: dazu Reifen und Karosserie",
       "en": "Standard: plus tyres and body",
+      "bildschirm": "welt"
+    },
+    "welt.ursache_bestandsaufbau_im_handel.beschriftung": {
+      "de": "volle Händlerhöfe",
+      "en": "dealers overstocked",
+      "bildschirm": "welt"
+    },
+    "welt.ursache_konjunkturdelle.beschriftung": {
+      "de": "Konjunkturdelle",
+      "en": "economic dip",
+      "bildschirm": "welt"
+    },
+    "welt.ursache_messe_in_lindhafen.beschriftung": {
+      "de": "Messe in Lindhafen",
+      "en": "fair in Lindhafen",
+      "bildschirm": "welt"
+    },
+    "welt.ursache_neuwagenfoerderung.beschriftung": {
+      "de": "Förderung für Neuwagen",
+      "en": "new-car subsidy",
+      "bildschirm": "welt"
+    },
+    "welt.ursache_pendlerwelle.beschriftung": {
+      "de": "Pendlerwelle",
+      "en": "commuter wave",
+      "bildschirm": "welt"
+    },
+    "welt.ursache_rueckruf.beschriftung": {
+      "de": "ein Rückruf",
+      "en": "a recall",
+      "bildschirm": "welt"
+    },
+    "welt.ursache_spritpreis_hoch.beschriftung": {
+      "de": "hohe Spritpreise",
+      "en": "high fuel prices",
+      "bildschirm": "welt"
+    },
+    "welt.ursache_umweltzone_verschaerft.beschriftung": {
+      "de": "verschärfte Umweltzone",
+      "en": "stricter low-emission zone",
+      "bildschirm": "welt"
+    },
+    "welt.ursache_winterandrang_allrad.beschriftung": {
+      "de": "Winterandrang auf Allrad",
+      "en": "winter rush for four-wheel drive",
+      "bildschirm": "welt"
+    },
+    "welt.ursache_zinsanstieg.beschriftung": {
+      "de": "gestiegene Zinsen",
+      "en": "rising interest rates",
       "bildschirm": "welt"
     },
     "werkstatt.abgelehnt.meldung": {

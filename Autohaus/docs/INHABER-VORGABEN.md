@@ -20,6 +20,7 @@ Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt
 | V14 | 2026-11-30 | **Fahren zu Orten mit Spielwirkung** („mach weiter mit dem Fahren zu Orten mit Spielwirkung“). Auswahl der vier Orte (Prüfstelle: HU; Aufbereitung Walbek; Auktionshalle Lindhafen: selbst angereist; Kfz-Innung: Antrag) und ihre Regeln sind Vorschlag (Claude). | bestätigt |
 | V15 | 2026-11-30 | **Weitere Orte: Werkstatt Kessel, Reifenhaus Jandt, Lackiererei Brauch, Regionalbank Grauthal** („mach weiter mit weiteren Orten“). Auswahl und Regeln sind Vorschlag (Claude). | bestätigt |
 | V16 | 2026-11-30 | **Noch mehr Orte: Teilehof Grasnick und Speditionshof am Hafenbecken** („mach weiter“ nach der Frage, ob noch mehr Orte kommen sollen). Regeln sind Vorschlag (Claude). | bestätigt |
+| V17 | 2026-11-30 | **Marktbeobachtung bei Nordkranz und Autohaus Lenkeit** („mach weiter“ nach der Frage, ob die Marktbeobachtung als Nächstes kommen soll). Segmente, Preisfaktoren und Referenzauto sind Vorschlag (Claude). | bestätigt |
 
 ## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
 

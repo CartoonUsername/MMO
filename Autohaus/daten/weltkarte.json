@@ -1116,6 +1116,14 @@
       {
         "ort": "speditionshof_walbek",
         "aktion": "export"
+      },
+      {
+        "ort": "nordkranz_filiale_walbek",
+        "aktion": "markt"
+      },
+      {
+        "ort": "autohaus_lenkeit",
+        "aktion": "markt"
       }
     ]
   }

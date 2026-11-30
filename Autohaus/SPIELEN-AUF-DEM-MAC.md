@@ -72,6 +72,7 @@ erscheint sofort. Gespielt wird mit Knöpfen:
 - **Lackiererei Brauch** (Rangiergasse): bester Lack, aber drei Wochen Wartezeit.
 - **Teilehof Grasnick** (Bockwiesen, Oberdorne): Gebrauchtteil für ein Zehntel des Teilepreises; ob es hält, zeigt sich erst beim Einbau.
 - **Speditionshof am Hafenbecken**: ein Auto sofort an den Export abgeben (82 % des Marktwerts minus 150 €) – der sichere Ausgang für Ladenhüter.
+- **Nordkranz-Filiale Walbek** und **Autohaus Lenkeit** (Mühlentor): Preise der Konkurrenz und Marktindex je Segment, mit Grund, warum der Markt gerade steigt oder fällt; deine eigenen Inserate stehen zum Vergleich darunter.
 - **Regionalbank Grauthal** (Ratsbogen): Kredit bis 60 % deines Bestandswerts, 8,9 % Zinsen im Jahr, monatlich abgebucht; zurückzahlen jederzeit.
 
 Die Geschichte läuft bis zum Epilog; Szenen erscheinen, wenn ihr Auslöser im Spiel eintritt.

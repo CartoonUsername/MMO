@@ -49,6 +49,13 @@ const BANK_ORT := "regionalbank_grauthal"
 const GEBRAUCHTTEIL := {"ort": "teilehof_grasnick", "teileanteil": 0.1, "haelt": 0.6,
 	"bauteile": ["motor", "getriebe", "karosserie", "fahrwerk", "bremsen", "elektrik", "innenraum"]}
 const SPEDITION_ORT := "speditionshof_walbek"
+## Marktbeobachtung (wie spiel_ref.MARKTORTE).
+const MARKTORTE := {
+	"nordkranz_filiale_walbek": {"segmente": ["kleinwagen", "kompaktklasse", "mittelklasse", "suv_gelaendewagen"],
+		"faktor": 0.97, "preiskampf": ["kleinwagen", "kompaktklasse"]},
+	"autohaus_lenkeit": {"segmente": ["kompaktklasse", "mittelklasse", "obere_mittelklasse"], "faktor": 1.0, "preiskampf": []},
+}
+const PREISKAMPF_FAKTOR := 0.94
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -396,6 +403,8 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _gebrauchtteil(b)
 		"an_grosshandel":
 			ergebnis = _an_grosshandel_befehl(b)
+		"markt_beobachten":
+			ergebnis = _markt_beobachten(b)
 		_:
 			ergebnis = {"ok": false, "grund": "unbekannter_befehl"}
 	if ergebnis["ok"]:
@@ -710,6 +719,30 @@ func _gebrauchtteil(b: Dictionary) -> Dictionary:
 	_schreibe("werkstattauftrag_erstellt", {"auftrag": wid, "fahrzeug": p["id"], "bauteil": bauteil,
 		"qualitaetsstufe": "gebrauchtteil", "kosten_geplant_eur": eur(int(a["kosten_cent"])), "dauer_geplant_stunden": int(a["stunden"])})
 	return {"ok": true, "auftrag": wid, "kosten_cent": int(a["kosten_cent"]), "markttage": int(a["markttage"])}
+
+
+func marktbericht(ort: String) -> Array:
+	if not MARKTORTE.has(ort):
+		return []
+	var cfg: Dictionary = MARKTORTE[ort]
+	var tag := _tag()
+	var aus: Array = []
+	for seg in cfg["segmente"]:
+		var idx: Dictionary = markt.index(seg, markttag)
+		var ref := KernBewertung.fahrzeug({"segment": seg})
+		var preis: float = KernBewertung.marktwert(ref, tag, markt, modell, kanon)["inseratsniveau_eur"]
+		var faktor := float(cfg["faktor"]) * (PREISKAMPF_FAKTOR if rivale_preiskampf and seg in cfg["preiskampf"] else 1.0)
+		aus.append({"segment": seg, "index_hundertstel": int(floor(float(idx["wert"]) * 100 + 0.5)),
+			"ursachen": (idx["ursachen"] as Array).duplicate(), "preis_cent": KernKalkulation.cent(preis * faktor)})
+	return aus
+
+
+func _markt_beobachten(b: Dictionary) -> Dictionary:
+	var bericht := marktbericht(str(b.get("ort", "")))
+	if bericht.is_empty():
+		return {"ok": false, "grund": "ort_unbekannt"}
+	_schreibe("marktbericht_gelesen", {"tag": spieltag(), "segmente": bericht.map(func(x): return x["segment"])})
+	return {"ok": true, "bericht": bericht}
 
 
 func grosshandel_gebot_cent(fid: String) -> int:

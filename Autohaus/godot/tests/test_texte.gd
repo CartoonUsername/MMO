@@ -77,6 +77,9 @@ func test_schluessel_der_handelsbildschirme() -> void:
 		pruefe_wahr(_hat("besichtigung.unfall_%s.option" % art), "Unfallart " + art)
 	for aktion in ["hu", "aufbereitung", "auktion", "zertifizierung"]:
 		pruefe_wahr(_hat("welt.aktion_%s.beschriftung" % aktion), "Ortsaktion " + aktion)
+	for u in lade_json("res://daten/kern/preismodell.json")["marktindex"]["ursachen"]:
+		pruefe_wahr(_hat("welt.ursache_%s.beschriftung" % u["id"]), "Marktursache " + u["id"])
+	pruefe_wahr(_hat("welt.aktion_markt.beschriftung"), "Ortsaktion markt")
 	for umfang in ["basis", "standard", "premium"]:
 		pruefe_wahr(_hat("welt.umfang_%s.option" % umfang), "Aufbereitungsumfang " + umfang)
 	for bt in ProbefahrtListe.TESTS:

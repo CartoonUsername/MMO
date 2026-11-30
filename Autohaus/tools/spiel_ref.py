@@ -123,6 +123,17 @@ GEBRAUCHTTEIL = {"ort": "teilehof_grasnick", "teileanteil": 0.1, "haelt": 0.6,
 # Speditionshof am Hafenbecken: Export/Grosshandel als garantierter Ausgang (K1 grosshandel: 82 Prozent des
 # Marktwerts minus 150 EUR, jederzeit verfuegbar).
 SPEDITION_ORT = "speditionshof_walbek"
+# Marktbeobachtung (Inhaberwunsch 2026-11-30): bei Nordkranz (Kette, Preise gedruckt, drei Prozent unter Inseratsniveau,
+# im Preiskampf ab Akt 3 Kleinwagen und Kompakte weitere sechs Prozent darunter - K4a 3.2) und bei Lenkeit (drei
+# Segmente, "ehrlicher Vergleichspreis" = Inseratsniveau). Vergleichspreis fuer ein Referenzauto: sechs Jahre,
+# 84.000 km, Standardzustand (preissim.Fahrzeug). Vorschlag (Claude).
+MARKTORTE = {
+    "nordkranz_filiale_walbek": {"segmente": ["kleinwagen", "kompaktklasse", "mittelklasse", "suv_gelaendewagen"],
+                                 "faktor": 0.97, "preiskampf": ["kleinwagen", "kompaktklasse"]},
+    "autohaus_lenkeit": {"segmente": ["kompaktklasse", "mittelklasse", "obere_mittelklasse"], "faktor": 1.0,
+                         "preiskampf": []},
+}
+PREISKAMPF_FAKTOR = 0.94
 
 
 def cent(eur: float) -> int:
@@ -341,6 +352,8 @@ class Spiel:
             ergebnis = self._gebrauchtteil(b)
         elif art == "an_grosshandel":
             ergebnis = self._an_grosshandel_befehl(b)
+        elif art == "markt_beobachten":
+            ergebnis = self._markt_beobachten(b)
         else:
             ergebnis = {"ok": False, "grund": "unbekannter_befehl"}
         if ergebnis.get("ok"):
@@ -625,6 +638,30 @@ class Spiel:
             "auftrag": wid, "fahrzeug": p["id"], "bauteil": bauteil, "qualitaetsstufe": "gebrauchtteil",
             "kosten_geplant_eur": eur(a["kosten_cent"]), "dauer_geplant_stunden": a["stunden"]})
         return {"ok": True, "auftrag": wid, "kosten_cent": a["kosten_cent"], "markttage": a["markttage"]}
+
+    def marktbericht(self, ort: str) -> list[dict] | None:
+        """Was man bei Nordkranz oder Lenkeit sieht (nur lesen): je Segment Marktindex in Hundertsteln, die
+        benannten Ursachen und der Preis, zu dem dort ein Referenzauto steht."""
+        cfg = MARKTORTE.get(ort)
+        if cfg is None:
+            return None
+        tag = self._tag()
+        aus = []
+        for seg in cfg["segmente"]:
+            idx = self.markt.index(seg, self.markttag)
+            ref = P.Fahrzeug(segment=seg)
+            preis = P.marktwert(ref, tag, self.markt, modell=self.modell, kanon=self.kanon)["inseratsniveau_eur"]
+            faktor = cfg["faktor"] * (PREISKAMPF_FAKTOR if self.rivale_preiskampf and seg in cfg["preiskampf"] else 1.0)
+            aus.append({"segment": seg, "index_hundertstel": int(math.floor(idx["wert"] * 100 + 0.5)),
+                        "ursachen": list(idx["ursachen"]), "preis_cent": cent(preis * faktor)})
+        return aus
+
+    def _markt_beobachten(self, b: dict) -> dict:
+        bericht = self.marktbericht(b.get("ort", ""))
+        if bericht is None:
+            return {"ok": False, "grund": "ort_unbekannt"}
+        self._schreibe("marktbericht_gelesen", {"tag": self.spieltag, "segmente": [x["segment"] for x in bericht]})
+        return {"ok": True, "bericht": bericht}
 
     def grosshandel_gebot_cent(self, fid: str) -> int:
         p = self._suche(self.bestand, fid)

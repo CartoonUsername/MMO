@@ -41,6 +41,7 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   kredit 5000 | tilgen 5000                Regionalbank Grauthal (Rahmen 60 Prozent des Bestandswerts)
   gebraucht f2 motor       Gebrauchtteil vom Teilehof Grasnick (ein Zehntel, haelt nicht immer)
   export f2                an den Export am Speditionshof abgeben (82 Prozent des Marktwerts minus 150 EUR)
+  markt nordkranz|lenkeit  Preise bei Nordkranz oder Autohaus Lenkeit ansehen
   reparieren f2 motor      Werkstattauftrag       inserieren f2 [euro]   Inserat (Inseratsniveau, wenn ohne Betrag)
   papiere f2 | gutachten f2                       reklamation r1 nachbessern|ablehnen
   szene                    faellige Szenen lesen und entscheiden
@@ -364,6 +365,14 @@ class Textspiel:
             r = self.befehl({"art": "an_grosshandel", "fahrzeug": args[0]})
             if r["ok"]:
                 self.sag(f"  Abgegeben fuer {eur(r['erloes_cent'])}.")
+        elif c == "markt" and args:
+            ort = {"nordkranz": "nordkranz_filiale_walbek", "lenkeit": "autohaus_lenkeit"}.get(args[0], args[0])
+            r = self.befehl({"art": "markt_beobachten", "ort": ort})
+            if r["ok"]:
+                self.sag("  Referenzauto: 6 Jahre, 84.000 km, ordentlicher Zustand")
+                for x in r["bericht"]:
+                    gruende = (" · " + ", ".join(x["ursachen"])) if x["ursachen"] else ""
+                    self.sag(f"  {x['segment']}: {eur(x['preis_cent'])} · Marktindex {x['index_hundertstel']} %{gruende}")
         elif c == "kaufen" and args:
             a = s._suche(s.angebote, args[0])
             preis = int(float(args[1]) * 100) if len(args) > 1 else (a["forderung_cent"] if a else 0)

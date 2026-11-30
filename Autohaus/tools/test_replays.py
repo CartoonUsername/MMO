@@ -40,12 +40,13 @@ class Replays(unittest.TestCase):
         # die drei Pflicht-Replays aus M1, die Probefahrt-Woche und die Pruefauftraege (2026-11-30)
         self.assertEqual(sorted(REPLAYS), sorted(["erste_woche", "hundert_tage_bot", "pleite_mit_vorwarnung",
                                                   "probefahrt_woche", "pruefauftraege", "ortsbesuche", "weitere_orte",
-                                                  "teilehof_spedition"]))
+                                                  "teilehof_spedition", "marktbeobachtung"]))
 
     def test_alle_replays_ergeben_ihre_pruefwerte(self):
         for name, r in REPLAYS.items():
             with self.subTest(name):
-                self.assertEqual(R.pruefwerte(spiele(r)), r["pruefwerte"])
+                soll = {k: v for k, v in r["pruefwerte"].items() if k != "berichte"}  # Berichte: eigener Test
+                self.assertEqual(R.pruefwerte(spiele(r)), soll)
 
     def test_pleite_kommt_mit_vorwarnung(self):
         r = REPLAYS["pleite_mit_vorwarnung"]

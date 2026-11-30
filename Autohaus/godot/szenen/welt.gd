@@ -29,6 +29,7 @@ var ort_panel: PanelContainer
 var ort_inhalt: VBoxContainer
 var ort_aktuell := ""                ## Ort, an dem das Feld gerade offen ist
 var ort_meldung := ""
+var ort_bericht: Array = []          ## zuletzt gelesener Marktbericht am aktuellen Ort
 var _ort_takt := 0.0
 var kamera_fest := false        ## Bildmodus: Kamera steht still, folgt nicht dem Auto
 
@@ -350,6 +351,7 @@ func _ort_pruefen(delta: float) -> void:
 	if ort != ort_aktuell:
 		ort_aktuell = ort
 		ort_meldung = ""
+		ort_bericht = []
 		_ort_feld_zeichnen()
 
 
@@ -449,6 +451,12 @@ func _ort_feld_zeichnen() -> void:
 					"abzug": T.eur(KernKalkulation.cent(float(gh["abzug_fix_eur"])))})))
 				_ort_knopf(T.t("welt.export.knopf", {"betrag": T.eur(spiel.grosshandel_gebot_cent(p["id"]))}),
 					{"art": "an_grosshandel", "fahrzeug": p["id"]})
+		"markt":
+			if spiel != null:
+				if ort_bericht.is_empty():
+					_ort_knopf(T.t("welt.markt_ansehen.knopf"), {"art": "markt_beobachten", "ort": ort_aktuell})
+				else:
+					_marktbericht_zeigen()
 		"bank":
 			if spiel != null:
 				var schuld := spiel.kreditschuld_cent()
@@ -472,7 +480,30 @@ func _ort_feld_zeichnen() -> void:
 		var m := _zeile(ort_meldung)
 		m.add_theme_color_override("font_color", Color(0.98, 0.84, 0.48))
 		ort_inhalt.add_child(m)
-	ort_inhalt.add_child(_zeile(T.t("welt.ortsaktion_taste.zeile")))
+	if ort_inhalt.get_children().any(func(k): return k is Button):
+		ort_inhalt.add_child(_zeile(T.t("welt.ortsaktion_taste.zeile")))
+
+
+func _marktbericht_zeigen() -> void:
+	ort_inhalt.add_child(_zeile(T.t("welt.markt_referenz.zeile")))
+	for x in ort_bericht:
+		var seg: Dictionary = spiel.kanon["segmente"].get(x["segment"], {})
+		var name := str(seg.get("name_" + T.sprache, seg.get("name_de", x["segment"])))
+		ort_inhalt.add_child(_zeile(T.t("welt.markt_zeile.zeile", {"segment": name, "preis": T.eur(int(x["preis_cent"])),
+			"index": T.prozent(int(x["index_hundertstel"]))})))
+		if not (x["ursachen"] as Array).is_empty():
+			var gruende: Array = []
+			for u in x["ursachen"]:
+				var schluessel := "welt.ursache_%s.beschriftung" % u  # alle Ursachen: test_texte.gd
+				gruende.append(T.t(schluessel))
+			var z := _zeile("    " + T.t("welt.markt_ursachen.zeile", {"ursachen": ", ".join(gruende)}))
+			z.add_theme_color_override("font_color", Color(0.75, 0.8, 0.86))
+			ort_inhalt.add_child(z)
+		for p in spiel.bestand:
+			if p["fahrzeug"]["segment"] == x["segment"] and p["inserat_cent"] != null:
+				var eigen := _zeile("    " + T.t("welt.markt_eigenes.zeile", {"fahrzeug": p["id"], "preis": T.eur(int(p["inserat_cent"]))}))
+				eigen.add_theme_color_override("font_color", Color(0.98, 0.84, 0.48))
+				ort_inhalt.add_child(eigen)
 
 
 func _zeile(text: String) -> Label:
@@ -533,6 +564,8 @@ func _ort_handeln(b: Dictionary) -> void:
 	elif b["art"] == "an_grosshandel":
 		ort_meldung = T.t("welt.export_abgegeben.meldung")
 		_auto_weg(aktiv)
+	elif b["art"] == "markt_beobachten":
+		ort_bericht = r["bericht"]
 	elif b["art"] == "kredit_aufnehmen":
 		ort_meldung = T.t("welt.kredit_gewaehrt.meldung") if r["gewaehrt"] else T.t("welt.kredit_abgelehnt.meldung")
 	elif b["art"] == "kredit_tilgen":
@@ -865,7 +898,7 @@ func _mache_orte_bilder(ordner: String) -> void:
 		await get_tree().physics_frame
 		await get_tree().physics_frame
 		await _bild(ordner, "orte-%d-%s" % [i + 1, e["ort"]])
-		if e["aktion"] in ["hu", "bank"] or e["ort"] == "reifenhaus_jandt":
+		if e["aktion"] in ["hu", "bank", "markt"] or e["ort"] == "reifenhaus_jandt":
 			_ort_erste()
 			ergebnisse.append("%s:%s" % [e["aktion"], ort_meldung.left(40)])
 			await _bild(ordner, "orte-%d-%s-danach" % [i + 1, e["ort"]])

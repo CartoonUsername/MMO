@@ -16,6 +16,7 @@ laeuft in Python (tools/test_replays.py) und Godot (godot/tests/test_replays.gd)
   weitere_orte         Werkstatt Kessel, Reifenhaus Jandt, Lackiererei Brauch, Kredit der Regionalbank ueber zwei
                        Marktmonate (Zinsen, Ablehnung, Tilgung, Abloesung)
   teilehof_spedition   Gebrauchtteile vom Teilehof Grasnick (haelt oder nicht), Abgabe an den Export am Speditionshof
+  marktbeobachtung     Nordkranz und Lenkeit ueber zehn Spieltage: Marktbericht mit Index, Ursachen, Vergleichspreisen
   hundert_tage_bot     der Story-Bot ueber 100 Spieltage, mit Schnappschuss ab Spieltag 50 mitten in einem
                        Verkaufsgespraech (Speichern-Laden)
 
@@ -305,6 +306,26 @@ def teilehof_spedition(modell, kanon, quests, drehbuch, vd) -> dict:
             "befehle": tu.befehle, "pruefwerte": pruefwerte(s)}
 
 
+def marktbeobachtung(modell, kanon, quests, drehbuch, vd) -> dict:
+    seed = "replay-markt"
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    preise = []
+    for tag in range(10):
+        for ort in S.MARKTORTE:
+            r = tu({"art": "markt_beobachten", "ort": ort})
+            preise.append([x["preis_cent"] for x in r["bericht"]] + [x["index_hundertstel"] for x in r["bericht"]])
+        if tag == 2:
+            tu({"art": "markt_beobachten", "ort": "mondbasis"})
+        tu.bis((tag + 1) * s.faktor)
+    # die Berichte selbst stehen nicht im Protokoll; ihre Zahlen werden mitgeprueft
+    return {"name": "marktbeobachtung", "beschreibung": "Marktberichte bei Nordkranz und Lenkeit "
+            "(Inhaberwunsch 2026-11-30).", "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True,
+            "markttage": s.markttag, "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), berichte=preise)}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -331,7 +352,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

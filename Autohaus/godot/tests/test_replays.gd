@@ -82,6 +82,28 @@ func test_teilehof_spedition() -> void:
 	_vergleiche(_pruefwerte(_spiele(r)), r["pruefwerte"], "teilehof_spedition")
 
 
+func test_marktbeobachtung() -> void:
+	# Die Berichte stehen nicht im Protokoll; ihre Zahlen werden hier Bericht fuer Bericht verglichen.
+	var r := _replay("marktbeobachtung")
+	var s := KernSpiel.new(r["seed"], modell, kanon_roh, KernRechnen.ganzzahlig(r["konfig"]), quests, vd)
+	var ist: Array = []
+	for e in r["befehle"]:
+		while s.markttag < int(e["markttag"]):
+			s.schritt()
+		var erg := s.befehl(KernRechnen.ganzzahlig(e["befehl"]))
+		if erg.get("ok", false) and erg.has("bericht"):
+			var zeile: Array = erg["bericht"].map(func(x): return int(x["preis_cent"]))
+			zeile.append_array(erg["bericht"].map(func(x): return int(x["index_hundertstel"])))
+			ist.append(zeile)
+	while s.markttag < int(r["markttage"]):
+		s.schritt()
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(ist.size(), 20, "zehn Tage, zwei Orte")
+	pruefe_gleich(ist, KernRechnen.ganzzahlig(soll["berichte"]), "Marktberichte")
+	soll.erase("berichte")
+	_vergleiche(_pruefwerte(s), soll, "marktbeobachtung")
+
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

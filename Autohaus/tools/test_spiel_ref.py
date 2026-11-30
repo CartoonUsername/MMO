@@ -483,6 +483,25 @@ class TeilehofUndSpedition(unittest.TestCase):
         self.assertNotIn(p, s.bestand)
 
 
+class Marktbeobachtung(unittest.TestCase):
+    """Marktberichte bei Nordkranz und Lenkeit (2026-11-30, Vorschlag Claude)."""
+
+    def test_bericht_und_preiskampf(self):
+        s = S.Spiel("markt", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        r = s.befehl({"art": "markt_beobachten", "ort": "autohaus_lenkeit"})
+        self.assertEqual([x["segment"] for x in r["bericht"]], S.MARKTORTE["autohaus_lenkeit"]["segmente"])
+        ref = P.marktwert(P.Fahrzeug(segment="kompaktklasse"), s._tag(), s.markt, modell=s.modell, kanon=s.kanon)
+        self.assertEqual(r["bericht"][0]["preis_cent"], S.cent(ref["inseratsniveau_eur"]), "Lenkeit: ehrlicher Preis")
+        nk = s.marktbericht("nordkranz_filiale_walbek")
+        vorher = {x["segment"]: x["preis_cent"] for x in nk}
+        s.rivale_preiskampf = True
+        nachher = {x["segment"]: x["preis_cent"] for x in s.marktbericht("nordkranz_filiale_walbek")}
+        self.assertAlmostEqual(nachher["kleinwagen"] / vorher["kleinwagen"], 0.94, places=3)
+        self.assertEqual(nachher["mittelklasse"], vorher["mittelklasse"], "Preiskampf nur bei Kleinwagen und Kompakten")
+        self.assertEqual(s.protokoll.ereignisse[-1]["id"], "marktbericht_gelesen")
+        self.assertEqual(s.befehl({"art": "markt_beobachten", "ort": "mondbasis"})["grund"], "ort_unbekannt")
+
+
 if __name__ == "__main__":
     unittest.main()
 
