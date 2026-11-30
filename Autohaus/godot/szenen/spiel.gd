@@ -149,6 +149,12 @@ func _auf_fenster_befehl(b: Dictionary, f: FensterBasis) -> void:
 		_probefahrt_selbst(b["angebot"])
 		return
 	var r := spiel.befehl(b)
+	if b["art"] == "pruefauftrag":
+		_melde(r, T.t("besichtigung.auftrag_erteilt.meldung", {"pruefschritt": FensterBasis.stufe_name(str(b["stufe"])),
+			"kosten": _eur(int(r.get("kosten_cent", 0)))}))
+		_aktualisiere()
+		f.zeichne()
+		return
 	if b["art"] == "probefahrt":
 		_melde(r, _probefahrt_text(r))
 		_aktualisiere()
@@ -706,6 +712,8 @@ const EREIGNIS_TEXT := {
 	"historienluecke_gefunden": "tagebuch.historienluecke.zeile",
 	"gutachten_beauftragt": "tagebuch.gutachten_beauftragt.zeile",
 	"gutachten_erhalten": "tagebuch.gutachten_erhalten.zeile",
+	"technikpruefung_durchgefuehrt": "tagebuch.technikpruefung.zeile",
+	"vollcheck_durchgefuehrt": "tagebuch.vollcheck.zeile",
 	"altlast_entdeckt": "tagebuch.altlast.zeile",
 	"altlast_bereinigt": "tagebuch.altlast_bereinigt.zeile",
 	"quest_entscheidung_getroffen": "tagebuch.entscheidung.zeile",
@@ -818,6 +826,17 @@ func _mache_bilder(ordner: String) -> void:
 		boerse_fenster.ansicht = "besichtigung"
 		boerse_fenster.zeichne()
 		await _bild(ordner, "spiel-8-besichtigung")
+		# Pruefauftraege (2026-11-30): Runde des Verkaeufers und Gutachten, drei Markttage spaeter das Ergebnis
+		var aid := boerse_fenster.gewaehlt
+		_auf_fenster_befehl({"art": "probefahrt", "angebot": aid}, boerse_fenster)
+		_auf_fenster_befehl({"art": "pruefauftrag", "angebot": aid, "stufe": "gutachten"}, boerse_fenster)
+		for i in 3:
+			spiel.schritt()
+		_aktualisiere()
+		boerse_fenster.gewaehlt = aid
+		boerse_fenster.ansicht = "besichtigung"
+		boerse_fenster.zeichne()
+		await _bild(ordner, "spiel-8b-gutachten")
 	boerse_fenster.schliesse()
 	for p in spiel.bestand:
 		if p["fahrzeug"]["zustand"].values().any(func(s): return int(s) >= 3):

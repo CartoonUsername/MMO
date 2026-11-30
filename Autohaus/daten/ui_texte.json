@@ -690,6 +690,26 @@
       "bildschirm": "besichtigung",
       "kommentar": "Aufloesung nach der Besichtigung (K9 §14 Punkt 3)."
     },
+    "besichtigung.auftrag.knopf": {
+      "de": "{pruefschritt}: {kosten}, morgen fertig",
+      "en": "{pruefschritt}: {kosten}, done tomorrow",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.auftrag_erledigt.zeile": {
+      "de": "{pruefschritt} erledigt.",
+      "en": "{pruefschritt} done.",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.auftrag_erteilt.meldung": {
+      "de": "Auftrag erteilt: {pruefschritt} für {kosten}. Das Ergebnis kommt mit dem nächsten Tag; so lange hält der Verkäufer das Auto.",
+      "en": "Order placed: {pruefschritt} for {kosten}. The result comes with the next day; until then the seller holds the car.",
+      "bildschirm": "hof"
+    },
+    "besichtigung.auftrag_laeuft.zeile": {
+      "de": "{pruefschritt} läuft. Der Verkäufer hält das Auto bis zum Ergebnis.",
+      "en": "{pruefschritt} in progress. The seller holds the car until the result.",
+      "bildschirm": "besichtigung"
+    },
     "besichtigung.baugruppe_befund.zeile": {
       "de": "Geprüft, mit Befund",
       "en": "Checked, finding",
@@ -735,6 +755,26 @@
       "en": "Checked.",
       "bildschirm": "hof"
     },
+    "besichtigung.gutachten.titel": {
+      "de": "Gutachten: Zustandsnote {note}",
+      "en": "Appraisal: condition grade {note}",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.gutachten_sauber.zeile": {
+      "de": "Kein Unfall, Tachostand plausibel",
+      "en": "No accident, odometer plausible",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.gutachten_tacho.zeile": {
+      "de": "Tachostand manipuliert",
+      "en": "Odometer has been manipulated",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.gutachten_unfall.zeile": {
+      "de": "Unfallschaden festgestellt ({art})",
+      "en": "Accident damage found ({art})",
+      "bildschirm": "besichtigung"
+    },
     "besichtigung.hinweise_gefunden.zeile": {
       "zaehlt": "anzahl",
       "de": {
@@ -750,6 +790,11 @@
     "besichtigung.kaufen.knopf": {
       "de": "Kaufen für {betrag}",
       "en": "Buy for {betrag}",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.kein_zugriff.zeile": {
+      "de": "Werkstatt und Gutachten gehen hier nicht: Das Auto steht nicht in Reichweite.",
+      "en": "No workshop or appraisal here: the car is out of reach.",
       "bildschirm": "besichtigung"
     },
     "besichtigung.keine_befunde.zeile": {
@@ -880,6 +925,26 @@
       "en": "Viewing",
       "bildschirm": "besichtigung"
     },
+    "besichtigung.unfall_bagatelle.option": {
+      "de": "Bagatelle",
+      "en": "minor scrape",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.unfall_leicht.option": {
+      "de": "leicht",
+      "en": "light",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.unfall_mittel.option": {
+      "de": "mittel",
+      "en": "moderate",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.unfall_schwer.option": {
+      "de": "schwer",
+      "en": "severe",
+      "bildschirm": "besichtigung"
+    },
     "besichtigung.verhandeln.knopf": {
       "de": "Mit dem Verkäufer sprechen",
       "en": "Talk to the seller",
@@ -969,6 +1034,11 @@
       "en": "Highest sensible purchase price: {betrag}",
       "bildschirm": "boerse"
     },
+    "boerse.in_pruefung.zeile": {
+      "de": "in Prüfung",
+      "en": "being inspected",
+      "bildschirm": "boerse"
+    },
     "boerse.kaufen.knopf": {
       "de": "Kaufen",
       "en": "Buy",
@@ -1009,6 +1079,11 @@
     "boerse.pruefbar.zeile": {
       "de": "Hier möglich: {stufen}",
       "en": "Possible here: {stufen}",
+      "bildschirm": "boerse"
+    },
+    "boerse.pruefergebnis.zeile": {
+      "de": "Prüfergebnis da",
+      "en": "inspection result in",
       "bildschirm": "boerse"
     },
     "boerse.quelle.beschriftung": {
@@ -2663,6 +2738,11 @@
       "en": "Day {wert} is over.",
       "bildschirm": "hof"
     },
+    "tagebuch.technikpruefung.zeile": {
+      "de": "Technikprüfung fertig: {wert}.",
+      "en": "Technical check done: {wert}.",
+      "bildschirm": "hof"
+    },
     "tagebuch.verkauf.zeile": {
       "de": "Tag {tag}: {fahrzeug} an {kunde} verkauft.",
       "en": "Day {tag}: sold {fahrzeug} to {kunde}.",
@@ -2671,6 +2751,11 @@
     "tagebuch.verkauft.zeile": {
       "de": "Verkauft: {wert}.",
       "en": "Sold: {wert}.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.vollcheck.zeile": {
+      "de": "Vollcheck fertig: {wert}.",
+      "en": "Full check done: {wert}.",
       "bildschirm": "hof"
     },
     "tagebuch.werkstatt_fertig.zeile": {

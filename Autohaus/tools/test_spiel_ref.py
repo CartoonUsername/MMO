@@ -210,6 +210,110 @@ class Probefahrt(unittest.TestCase):
                          "bauteil_unbekannt")
 
 
+class Pruefauftraege(unittest.TestCase):
+    """Technikpruefung, Vollcheck und Gutachten am Angebot (2026-11-30, Vorschlag Claude)."""
+
+    def spiel(self, seed="auftrag"):
+        return S.Spiel(seed, MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+
+    def angebot(self, s):
+        for _ in range(60):
+            for a in s.angebote:
+                if a["fahrzeug"]["einkaufsquelle"] not in S.OHNE_WERKSTATT and not a.get("pruefstufen"):
+                    return a
+            s.schritt()
+        self.fail("kein Angebot mit Zugriff")
+
+    def test_deckung_und_kosten_wie_k9_und_k1(self):
+        with open(os.path.join(os.path.dirname(HIER), "daten", "inspektion.json"), encoding="utf-8") as d:
+            insp = json.load(d)
+        neun = set(P.STANDARDZUSTAND)
+        for stufe, cfg in S.PRUEFAUFTRAG.items():
+            erwartet = {}
+            for p in insp["pruefschritte"]:
+                if p["kanon_pruefstufe"] == stufe:
+                    for bt in set(p["deckt_auf"]) & neun:
+                        erwartet[bt] = max(erwartet.get(bt, 0), p["trefferwahrscheinlichkeit"])
+            self.assertEqual(cfg["treffer"], erwartet, stufe)
+            schritt = next(p for p in insp["pruefschritte"] if p["id"] == stufe)
+            self.assertEqual(cfg["minuten"], schritt["dauer_minuten"], stufe)
+        self.assertEqual(S.PRUEFSTUFEN_FOLGE, insp["pruefgrenze"]["stufenfolge"])
+
+    def test_auftrag_kostet_wartet_und_haelt_das_angebot(self):
+        s = self.spiel()
+        a = self.angebot(s)
+        while s.markttag % s.faktor != s.faktor - 1:  # letzter Markttag vor dem Tageswechsel
+            s.schritt()
+            a = self.angebot(s)
+        vorher = s.kasse_cent
+        r = s.befehl({"art": "pruefauftrag", "angebot": a["id"], "stufe": "gutachten"})
+        self.assertTrue(r["ok"])
+        self.assertEqual(vorher - s.kasse_cent, 29900)
+        self.assertEqual(s.befehl({"art": "pruefauftrag", "angebot": a["id"], "stufe": "vollcheck"})["grund"],
+                         "pruefung_laeuft")
+        s.schritt()  # neuer Spieltag: neue Angebote, das begutachtete bleibt
+        self.assertIn(a, s.angebote)
+        self.assertEqual(len(s.angebote), 4)
+        s.schritt()
+        s.schritt()
+        self.assertNotIn("pruefauftrag", a)
+        self.assertEqual(s.pruefstufe(a), "gutachten")
+        self.assertTrue(len(s.geprueft_bauteile(a)) >= 7, "97 Prozent je Baugruppe")
+        self.assertIn("gutachten_erhalten", [e["id"] for e in s.protokoll.ereignisse])
+        for _ in range(s.faktor):
+            s.schritt()
+        self.assertIn(a, s.angebote, "noch einen Tag nach dem Ergebnis")
+        for _ in range(s.faktor):
+            s.schritt()
+        self.assertNotIn(a, s.angebote, "danach geht es weg")
+
+    def test_gutachten_findet_unfall_und_tacho(self):
+        s = self.spiel()
+        a = self.angebot(s)
+        a["fahrzeug"].update(unfall="mittel", unfall_offengelegt=False, tacho_manipuliert=True)
+        s.befehl({"art": "pruefauftrag", "angebot": a["id"], "stufe": "gutachten"})
+        for _ in range(3):
+            s.schritt()
+        self.assertIn("unfall_mittel", a["gutachten"]["maengel"])
+        self.assertIn("tachomanipulation", a["gutachten"]["maengel"])
+
+    def test_technikpruefung_nur_ihre_baugruppen_und_verweigerungen(self):
+        s = self.spiel()
+        a = self.angebot(s)
+        s.befehl({"art": "pruefauftrag", "angebot": a["id"], "stufe": "technikpruefung"})
+        s.schritt()
+        self.assertTrue(set(s.geprueft_bauteile(a)) <= set(S.PRUEFAUFTRAG["technikpruefung"]["treffer"]))
+        self.assertEqual(s.befehl({"art": "pruefauftrag", "angebot": a["id"], "stufe": "technikpruefung"})["grund"],
+                         "schon_geprueft")
+        self.assertEqual(s.befehl({"art": "pruefauftrag", "angebot": a["id"], "stufe": "roentgen"})["grund"],
+                         "stufe_unbekannt")
+        s.befehl({"art": "schaetzen", "angebot": a["id"], "wert_cent": 100000})
+        self.assertEqual(s.protokoll.ereignisse[-1]["parameter"]["pruefstufe"], "technikpruefung")
+        arm = self.spiel()
+        b = self.angebot(arm)
+        arm.kasse_cent = 1000
+        self.assertEqual(arm.befehl({"art": "pruefauftrag", "angebot": b["id"], "stufe": "vollcheck"})["grund"],
+                         "liquiditaet")
+        alt = S.Spiel("auftrag", MODELL, KANON_KERN, dict(S.SPIELMODUS_V1), QUESTS, VERHANDLUNG)
+        self.assertEqual(alt.befehl({"art": "pruefauftrag", "angebot": alt.angebote[0]["id"],
+                                     "stufe": "vollcheck"})["grund"], "pruefauftrag_nicht_vorgesehen")
+
+    def test_bezahlte_pruefung_schuetzt_vor_dem_schnelleren_haendler(self):
+        weg = 0
+        for i in range(40):
+            s = self.spiel(f"schutz-{i}")
+            a = self.angebot(s)
+            if not s._schon_weg(a):
+                continue
+            weg += 1
+            s.befehl({"art": "pruefauftrag", "angebot": a["id"], "stufe": "technikpruefung"})
+            s.schritt()
+            s.kasse_cent = 10_000_000
+            r = s.befehl({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
+            self.assertTrue(r["ok"] and r.get("gekauft", True), r)
+        self.assertGreater(weg, 0, "mindestens ein Fall, in dem ein anderer schneller gewesen waere")
+
+
 if __name__ == "__main__":
     unittest.main()
 

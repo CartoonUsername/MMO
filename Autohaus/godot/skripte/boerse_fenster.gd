@@ -56,6 +56,10 @@ func _liste() -> void:
 		k.button_pressed = a["id"] == gewaehlt
 		k.text = ("★ " if gemerkt.has(a["id"]) else "") + T.t("boerse.listenzeile.zeile", {"quelle": quelle_name(info["quelle"]),
 			"fahrzeug": fahrzeug_text(a["fahrzeug"]), "preis": T.eur(int(a["forderung_cent"]))})
+		if a.has("pruefauftrag"):
+			k.text += "  ·  " + T.t("boerse.in_pruefung.zeile")
+		elif not (a.get("pruefstufen", []) as Array).is_empty():
+			k.text += "  ·  " + T.t("boerse.pruefergebnis.zeile")
 		var aid: String = a["id"]
 		k.pressed.connect(func(): gewaehlt = aid; floskel_offen = ""; zeichne())
 		links.add_child(k)
@@ -162,18 +166,23 @@ func _besichtigung() -> void:
 	c.add_child(label(T.t("besichtigung.pruefschritte.titel").to_upper(), 12, TEXT_LEISE))
 	var stufen: Dictionary = spiel.modell["einkauf"]["pruefstufen"]
 	var minuten := {"sichtpruefung": int(spiel.konfig["sichtpruefung_minuten"])}
-	for st in ["sichtpruefung", "probefahrt", "technikpruefung", "vollcheck"]:
+	var getrennt: bool = spiel.konfig.get("pruefstufen_getrennt", false)
+	for st in (["sichtpruefung", "probefahrt", "technikpruefung", "vollcheck", "gutachten"] if getrennt
+			else ["sichtpruefung", "probefahrt", "technikpruefung", "vollcheck"]):
 		var kosten := T.eur(KernKalkulation.cent(float(stufen[st]["kosten_eur"])))
 		var txt := T.t("besichtigung.pruefschritt.zeile", {"pruefschritt": stufe_name(st), "kosten": kosten,
 			"minuten": int(minuten[st])}) if minuten.has(st) else T.t("besichtigung.pruefschritt_kurz.zeile",
 			{"pruefschritt": stufe_name(st), "kosten": kosten})
 		if st == "sichtpruefung":
 			befehl_knopf(c, txt, {"art": "pruefen", "angebot": gewaehlt}, not a["geprueft"])
-		elif st == "probefahrt" and spiel.konfig.get("pruefstufen_getrennt", false):
+		elif st == "probefahrt" and getrennt:
 			_probefahrt_knoepfe(c, a)
+		elif getrennt:
+			_auftrag_knopf(c, a, st, kosten)
 		else:
 			knopf(c, txt, func(): pass, false)
-	c.add_child(label(T.t("besichtigung.folgt_k9.hinweis"), 12, TEXT_LEISE))
+	if not getrennt:
+		c.add_child(label(T.t("besichtigung.folgt_k9.hinweis"), 12, TEXT_LEISE))
 	# D was du weisst
 	var d := VBoxContainer.new()
 	d.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -186,9 +195,12 @@ func _besichtigung() -> void:
 			d.add_child(label(h, 13, TEXT_LEISE))
 	for fid in info["floskeln"]:
 		d.add_child(label("„%s“" % _floskel(fid).get("text_" + T.sprache, fid), 13, WARNUNG))
+	if a.has("gutachten"):
+		_gutachten_zeigen(d, a["gutachten"])
 	# E der eine Satz zur naechsten Stufe
+	var erreicht := spiel.pruefstufe(a)
 	var n := KernSpiel.naechste_pruefstufe(spiel.inspektion, int(info["marktwert_cent"]),
-		"probefahrt" if a.get("probefahrt", false) else "sichtpruefung")
+		"sichtpruefung" if erreicht == "keine" else erreicht)
 	if not n.is_empty():
 		inhalt.add_child(label(T.t("besichtigung.naechste_stufe.zeile", {"pruefstufe": stufe_name(n["stufe"]),
 			"kosten": T.eur(int(n["kosten_cent"])), "schwelle": T.eur(int(n["schwelle_cent"])),
@@ -231,3 +243,37 @@ func _probefahrt_knoepfe(c: VBoxContainer, a: Dictionary) -> void:
 	if not a["fahrzeug"].get("hu_gueltig", true):
 		c.add_child(label(T.t("besichtigung.probefahrt_kosten.zeile", {"kosten": T.eur(KernKalkulation.cent(
 			float(spiel.modell["nebenkosten"]["kurzzeitkennzeichen_eur"])))}), 12, WARNUNG))
+
+
+## Technikpruefung, Vollcheck, Gutachten (2026-11-30): ein Knopf je Stufe, oder ihr Stand.
+func _auftrag_knopf(c: VBoxContainer, a: Dictionary, st: String, kosten: String) -> void:
+	if st in a.get("pruefstufen", []):
+		c.add_child(label("✓  " + T.t("besichtigung.auftrag_erledigt.zeile", {"pruefschritt": stufe_name(st)}), 13, GUT))
+	elif a.has("pruefauftrag") and a["pruefauftrag"]["stufe"] == st:
+		c.add_child(label("…  " + T.t("besichtigung.auftrag_laeuft.zeile", {"pruefschritt": stufe_name(st)}), 13, WARNUNG))
+	elif KernSpiel.PRUEFSTUFEN_FOLGE.find(spiel.pruefstufe(a)) > KernSpiel.PRUEFSTUFEN_FOLGE.find(st):
+		pass  # eine gruendlichere Stufe ist schon erledigt; diese braucht es nicht mehr
+	elif a["fahrzeug"]["einkaufsquelle"] in KernSpiel.OHNE_WERKSTATT:
+		knopf(c, T.t("besichtigung.pruefschritt_kurz.zeile", {"pruefschritt": stufe_name(st), "kosten": kosten}),
+			func(): pass, false)
+		if st == "gutachten":
+			c.add_child(label(T.t("besichtigung.kein_zugriff.zeile"), 12, TEXT_LEISE))
+	else:
+		befehl_knopf(c, T.t("besichtigung.auftrag.knopf", {"pruefschritt": stufe_name(st), "kosten": kosten}),
+			{"art": "pruefauftrag", "angebot": a["id"], "stufe": st}, not a.has("pruefauftrag"))
+
+
+func _gutachten_zeigen(d: VBoxContainer, g: Dictionary) -> void:
+	d.add_child(label(T.t("besichtigung.gutachten.titel", {"note": int(g["zustandsnote"])}), 14, AKZENT))
+	var auffaellig := false
+	for m in g["maengel"]:
+		var s := str(m)
+		if s.begins_with("unfall_"):
+			var art := "besichtigung.unfall_%s.option" % s.trim_prefix("unfall_")  # alle Arten: test_texte.gd
+			d.add_child(label(T.t("besichtigung.gutachten_unfall.zeile", {"art": T.t(art)}), 13, SCHLECHT))
+			auffaellig = true
+		elif s == "tachomanipulation":
+			d.add_child(label(T.t("besichtigung.gutachten_tacho.zeile"), 13, SCHLECHT))
+			auffaellig = true
+	if not auffaellig:
+		d.add_child(label(T.t("besichtigung.gutachten_sauber.zeile"), 13, GUT))

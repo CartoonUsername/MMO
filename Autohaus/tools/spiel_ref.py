@@ -82,6 +82,21 @@ SICHT_DECKT = ["karosserie", "lack", "reifen", "bremsen", "innenraum"]
 PROBEFAHRT_TREFFER = {"motor": 75, "getriebe": 75, "fahrwerk": 75, "bremsen": 75, "elektrik": 65}
 # Quellen ohne Probefahrt (K9 einkaufsquellen.besichtigung): Auktionen, Insolvenzposten, Import.
 OHNE_PROBEFAHRT = ["haendlerauktion", "onlineauktion", "insolvenzposten", "import"]
+# Pruefauftraege am Angebot (Inhaberwunsch 2026-11-30 "weitere Pruefstufen"): Baugruppen mit Trefferwahrscheinlichkeit
+# aus K9 pruefschritte (je Stufe der hoechste Wert der zugehoerigen Schritte, beschraenkt auf die neun Baugruppen;
+# Test gegen inspektion.json), Dauer der Arbeit in Minuten fuer das Ereignis. Kosten und Wartezeit: K1 pruefstufen.
+PRUEFAUFTRAG = {
+    "technikpruefung": {"treffer": {"motor": 85, "getriebe": 85, "karosserie": 85, "fahrwerk": 85, "bremsen": 85},
+                        "minuten": 60},
+    "vollcheck": {"treffer": {bt: 92 for bt in ("motor", "getriebe", "karosserie", "fahrwerk", "bremsen", "reifen",
+                                                 "elektrik", "innenraum", "lack")}, "minuten": 150},
+    "gutachten": {"treffer": {bt: 97 for bt in ("motor", "getriebe", "karosserie", "fahrwerk", "bremsen", "reifen",
+                                                 "elektrik", "innenraum", "lack")}, "minuten": 180},
+}
+PRUEFSTUFEN_FOLGE = ["sichtpruefung", "probefahrt", "technikpruefung", "vollcheck", "gutachten"]
+# Ohne Zugriff auf das Auto keine Werkstatt und kein Gutachter (K9 einkaufsquellen: nur Fotos).
+OHNE_WERKSTATT = ["onlineauktion", "import"]
+VOLLCHECK_PRUEFPUNKTE = 80  # R2 Abschnitt 8: TUEV NORD Gebrauchtwagencheck mit 80 Pruefpunkten
 
 
 def cent(eur: float) -> int:
@@ -188,7 +203,13 @@ class Spiel:
     # ------------------------------------------------------------------ Angebote
     def _neue_angebote(self) -> list[dict]:
         tag = self._tag()
-        self.angebote = []
+        # Ein Angebot mit laufendem Pruefauftrag haelt der Verkaeufer bis zum Ergebnis zurueck, und nach dem Ergebnis
+        # noch einen Tag, damit der Spieler es lesen und entscheiden kann (nur Spielmodus).
+        gehalten = []
+        for a in self.angebote:
+            if a.get("pruefauftrag") or a.pop("gehalten", False):
+                gehalten.append(a)
+        self.angebote = gehalten
         neu = []
         for _ in range(int(self.konfig["angebote_je_spieltag"])):
             self.zaehler["angebot"] += 1
@@ -277,6 +298,8 @@ class Spiel:
             ergebnis = self._schaetzen(b)
         elif art == "probefahrt":
             ergebnis = self._probefahrt(b)
+        elif art == "pruefauftrag":
+            ergebnis = self._pruefauftrag(b)
         else:
             ergebnis = {"ok": False, "grund": "unbekannter_befehl"}
         if ergebnis.get("ok"):
@@ -326,6 +349,77 @@ class Spiel:
             return list(P.STANDARDZUSTAND) if a.get("geprueft") else []
         return list(a.get("geprueft_bauteile", []))
 
+    def pruefstufe(self, a: dict) -> str:
+        """Die hoechste erreichte Pruefstufe eines Angebots ('keine', wenn nichts geprueft ist)."""
+        stufe = "keine"
+        for st in PRUEFSTUFEN_FOLGE:
+            if (st == "sichtpruefung" and a.get("geprueft")) or (st == "probefahrt" and a.get("probefahrt")) \
+                    or st in a.get("pruefstufen", []):
+                stufe = st
+        return stufe
+
+    def _pruefauftrag(self, b: dict) -> dict:
+        """Technikpruefung, Vollcheck oder Gutachten an einem Angebot (K9 Abschnitt 9, K1 einkauf.pruefstufen):
+        bezahlt wird sofort, das Ergebnis kommt nach der Wartezeit in Marktzeit; so lange haelt der Verkaeufer das
+        Auto zurueck (es bleibt ueber den Tageswechsel in der Liste). Kauft oder verwirft der Spieler vorher, ist
+        das Geld ausgegeben. Vorschlag (Claude)."""
+        a = self._suche(self.angebote, b.get("angebot"))
+        if a is None:
+            return {"ok": False, "grund": "angebot_unbekannt"}
+        if not self.konfig["pruefstufen_getrennt"]:
+            return {"ok": False, "grund": "pruefauftrag_nicht_vorgesehen"}
+        stufe = b.get("stufe")
+        if stufe not in PRUEFAUFTRAG:
+            return {"ok": False, "grund": "stufe_unbekannt"}
+        if a.get("pruefauftrag"):
+            return {"ok": False, "grund": "pruefung_laeuft"}
+        if stufe in a.get("pruefstufen", []):
+            return {"ok": False, "grund": "schon_geprueft"}
+        if a["fahrzeug"]["einkaufsquelle"] in OHNE_WERKSTATT:
+            return {"ok": False, "grund": "kein_zugriff"}
+        st = self.modell["einkauf"]["pruefstufen"][stufe]
+        kosten = cent(st["kosten_eur"])
+        if kosten > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        self._buche(-kosten)
+        dauer = max(1, int(st["dauer_markttage"]))
+        a["pruefauftrag"] = {"stufe": stufe, "rest": dauer, "kosten_cent": kosten}
+        if stufe == "gutachten":
+            self._schreibe("gutachten_beauftragt", {"fahrzeug": a["id"], "gutachter": "ilka_marosch",
+                                                    "kosten_eur": eur(kosten), "dauer_tage": dauer})
+        return {"ok": True, "kosten_cent": kosten, "markttage": dauer}
+
+    def _pruefauftrag_fertig(self, a: dict) -> None:
+        auftrag = a.pop("pruefauftrag")
+        stufe = auftrag["stufe"]
+        nr = _nummer(a["id"])
+        f = a["fahrzeug"]
+        deckt = [bt for bt, treffer in PRUEFAUFTRAG[stufe]["treffer"].items()
+                 if P._gleichverteilt(self.seed, stufe, nr, bt) * 100 < treffer]
+        a["pruefstufen"] = list(a.get("pruefstufen", [])) + [stufe]
+        a["gehalten"] = True
+        a["geprueft_bauteile"] = self._vereinige(a.get("geprueft_bauteile", []), deckt)
+        befunde = [bt for bt in P.STANDARDZUSTAND if bt in deckt and f["zustand"].get(bt, 2) >= 3]
+        a.setdefault("befunde_auftrag", {})[stufe] = befunde
+        kosten = eur(auftrag["kosten_cent"])
+        minuten = PRUEFAUFTRAG[stufe]["minuten"]
+        if stufe == "technikpruefung":
+            self._schreibe("technikpruefung_durchgefuehrt", {"fahrzeug": a["id"], "befunde": befunde,
+                                                             "kosten_eur": kosten, "dauer_minuten": minuten})
+        elif stufe == "vollcheck":
+            self._schreibe("vollcheck_durchgefuehrt", {"fahrzeug": a["id"], "befunde": befunde, "kosten_eur": kosten,
+                                                       "dauer_minuten": minuten, "pruefpunkte": VOLLCHECK_PRUEFPUNKTE})
+        else:
+            # Die Gutachterin sieht auch, was keine Baugruppe ist: Unfall und Tachostand (K9 gutachten deckt_auf).
+            maengel = list(befunde)
+            if f.get("unfall", "keine") != "keine":
+                maengel.append("unfall_" + f["unfall"])
+            if f.get("tacho_manipuliert"):
+                maengel.append("tachomanipulation")
+            a["gutachten"] = {"zustandsnote": max(f["zustand"].values()), "maengel": maengel}
+            self._schreibe("gutachten_erhalten", {"fahrzeug": a["id"], "zustandsnote": max(f["zustand"].values()),
+                                                  "maengel": maengel, "merkantiler_minderwert_eur": 0})
+
     def _probefahrt(self, b: dict) -> dict:
         """Probefahrt als Pruefstufe (K9 pruefschritte kaltstart und probefahrt). Ohne 'selbst' die Hausrunde mit
         dem Verkaeufer: jede Baugruppe der Stufe ist mit ihrer Trefferwahrscheinlichkeit geprueft (fester Seed je
@@ -374,7 +468,8 @@ class Spiel:
             return {"ok": False, "grund": "liquiditaet"}
         if self.hof_voll():
             return {"ok": False, "grund": "hof_voll"}
-        if self.konfig["wettbewerb"] and self._schon_weg(a):
+        # Wer fuer eine Werkstattpruefung oder ein Gutachten bezahlt hat, dem haelt der Verkaeufer das Auto.
+        if self.konfig["wettbewerb"] and not a.get("pruefstufen") and self._schon_weg(a):
             self.angebote.remove(a)
             self._schreibe("kauf_abgelehnt", {"angebot": a["id"], "grund": "schon_verkauft",
                                               "geforderter_preis_eur": eur(a["forderung_cent"])})
@@ -420,7 +515,7 @@ class Spiel:
         if wert <= 0:
             return {"ok": False, "grund": "wert_ungueltig"}
         a["schaetzung_cent"] = wert
-        stufe = "probefahrt" if a.get("probefahrt") else ("sichtpruefung" if a["geprueft"] else "keine")
+        stufe = self.pruefstufe(a)
         self._schreibe("wertschaetzung_abgegeben", {"fahrzeug": a["id"], "geschaetzter_wert_eur": eur(wert),
                                                     "pruefstufe": stufe})
         return {"ok": True}
@@ -643,6 +738,12 @@ class Spiel:
             if g["rest"] <= 0:
                 self.gutachten.remove(g)
                 self._gutachten_fertig(g["fahrzeug"])
+        # 4b1. Pruefauftraege an Angeboten, in Listenreihenfolge (nur Spielmodus)
+        for a in list(self.angebote):
+            if a.get("pruefauftrag"):
+                a["pruefauftrag"]["rest"] -= 1
+                if a["pruefauftrag"]["rest"] <= 0:
+                    self._pruefauftrag_fertig(a)
         # 4b2. laufende Zertifizierung
         if self.pruefung is not None:
             self.pruefung["rest"] -= 1

@@ -20,6 +20,19 @@ const KONFIG := {
 const SICHT_DECKT := ["karosserie", "lack", "reifen", "bremsen", "innenraum"]
 const PROBEFAHRT_TREFFER := {"motor": 75, "getriebe": 75, "fahrwerk": 75, "bremsen": 75, "elektrik": 65}
 const OHNE_PROBEFAHRT := ["haendlerauktion", "onlineauktion", "insolvenzposten", "import"]
+## Pruefauftraege am Angebot (wie spiel_ref.PRUEFAUFTRAG): Technikpruefung, Vollcheck, Gutachten.
+const NEUN := ["motor", "getriebe", "karosserie", "fahrwerk", "bremsen", "reifen", "elektrik", "innenraum", "lack"]
+const PRUEFAUFTRAG := {
+	"technikpruefung": {"treffer": {"motor": 85, "getriebe": 85, "karosserie": 85, "fahrwerk": 85, "bremsen": 85},
+		"minuten": 60},
+	"vollcheck": {"treffer": {"motor": 92, "getriebe": 92, "karosserie": 92, "fahrwerk": 92, "bremsen": 92,
+		"reifen": 92, "elektrik": 92, "innenraum": 92, "lack": 92}, "minuten": 150},
+	"gutachten": {"treffer": {"motor": 97, "getriebe": 97, "karosserie": 97, "fahrwerk": 97, "bremsen": 97,
+		"reifen": 97, "elektrik": 97, "innenraum": 97, "lack": 97}, "minuten": 180},
+}
+const PRUEFSTUFEN_FOLGE := ["sichtpruefung", "probefahrt", "technikpruefung", "vollcheck", "gutachten"]
+const OHNE_WERKSTATT := ["onlineauktion", "import"]
+const VOLLCHECK_PRUEFPUNKTE := 80
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -269,7 +282,13 @@ static func _suche(liste: Array, kennung: Variant) -> Variant:
 # ------------------------------------------------------------------ Angebote
 func _neue_angebote() -> void:
 	var tag := _tag()
-	angebote = []
+	# Angebote mit laufendem Pruefauftrag (und einen Tag nach dem Ergebnis) haelt der Verkaeufer zurueck
+	var gehalten: Array = []
+	for a in angebote:
+		if a.has("pruefauftrag") or a.get("gehalten", false):
+			a.erase("gehalten")
+			gehalten.append(a)
+	angebote = gehalten
 	for i in int(konfig["angebote_je_spieltag"]):
 		zaehler["angebot"] += 1
 		var nr: int = zaehler["angebot"]
@@ -339,6 +358,8 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _schaetzen(b)
 		"probefahrt":
 			ergebnis = _probefahrt(b)
+		"pruefauftrag":
+			ergebnis = _pruefauftrag(b)
 		_:
 			ergebnis = {"ok": false, "grund": "unbekannter_befehl"}
 	if ergebnis["ok"]:
@@ -399,6 +420,90 @@ func geprueft_bauteile(a: Dictionary) -> Array:
 	if not konfig["pruefstufen_getrennt"]:
 		return KernBewertung.STANDARDZUSTAND.keys() if a.get("geprueft", false) else []
 	return (a.get("geprueft_bauteile", []) as Array).duplicate()
+
+
+## Die hoechste erreichte Pruefstufe eines Angebots ("keine", wenn nichts geprueft ist).
+func pruefstufe(a: Dictionary) -> String:
+	var stufe := "keine"
+	for st in PRUEFSTUFEN_FOLGE:
+		if (st == "sichtpruefung" and a.get("geprueft", false)) or (st == "probefahrt" and a.get("probefahrt", false)) \
+				or st in a.get("pruefstufen", []):
+			stufe = st
+	return stufe
+
+
+## Technikpruefung, Vollcheck oder Gutachten an einem Angebot, Spiegel von spiel_ref.Spiel._pruefauftrag.
+func _pruefauftrag(b: Dictionary) -> Dictionary:
+	var a: Variant = _suche(angebote, b.get("angebot"))
+	if a == null:
+		return {"ok": false, "grund": "angebot_unbekannt"}
+	if not konfig["pruefstufen_getrennt"]:
+		return {"ok": false, "grund": "pruefauftrag_nicht_vorgesehen"}
+	var stufe := str(b.get("stufe", ""))
+	if not PRUEFAUFTRAG.has(stufe):
+		return {"ok": false, "grund": "stufe_unbekannt"}
+	if a.has("pruefauftrag"):
+		return {"ok": false, "grund": "pruefung_laeuft"}
+	if stufe in a.get("pruefstufen", []):
+		return {"ok": false, "grund": "schon_geprueft"}
+	if a["fahrzeug"]["einkaufsquelle"] in OHNE_WERKSTATT:
+		return {"ok": false, "grund": "kein_zugriff"}
+	var st: Dictionary = modell["einkauf"]["pruefstufen"][stufe]
+	var kosten := KernKalkulation.cent(float(st["kosten_eur"]))
+	if kosten > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	_buche(-kosten)
+	var dauer := maxi(1, int(st["dauer_markttage"]))
+	a["pruefauftrag"] = {"stufe": stufe, "rest": dauer, "kosten_cent": kosten}
+	if stufe == "gutachten":
+		_schreibe("gutachten_beauftragt", {"fahrzeug": a["id"], "gutachter": "ilka_marosch",
+			"kosten_eur": eur(kosten), "dauer_tage": dauer})
+	return {"ok": true, "kosten_cent": kosten, "markttage": dauer}
+
+
+func _pruefauftrag_fertig(a: Dictionary) -> void:
+	var auftrag: Dictionary = a["pruefauftrag"]
+	a.erase("pruefauftrag")
+	var stufe := str(auftrag["stufe"])
+	var nr := _nummer(a["id"])
+	var f: Dictionary = a["fahrzeug"]
+	var treffer: Dictionary = PRUEFAUFTRAG[stufe]["treffer"]
+	var deckt: Array = []
+	for bt in treffer:
+		if KernMarkt.gleichverteilt([seed, stufe, nr, bt]) * 100 < float(treffer[bt]):
+			deckt.append(bt)
+	var stufen: Array = (a.get("pruefstufen", []) as Array).duplicate()
+	stufen.append(stufe)
+	a["pruefstufen"] = stufen
+	a["gehalten"] = true
+	a["geprueft_bauteile"] = _vereinige(a.get("geprueft_bauteile", []), deckt)
+	var befunde: Array = []
+	for bt in KernBewertung.STANDARDZUSTAND:
+		if bt in deckt and int(f["zustand"].get(bt, 2)) >= 3:
+			befunde.append(bt)
+	if not a.has("befunde_auftrag"):
+		a["befunde_auftrag"] = {}
+	a["befunde_auftrag"][stufe] = befunde
+	var kosten := eur(int(auftrag["kosten_cent"]))
+	var minuten: int = PRUEFAUFTRAG[stufe]["minuten"]
+	if stufe == "technikpruefung":
+		_schreibe("technikpruefung_durchgefuehrt", {"fahrzeug": a["id"], "befunde": befunde, "kosten_eur": kosten,
+			"dauer_minuten": minuten})
+	elif stufe == "vollcheck":
+		_schreibe("vollcheck_durchgefuehrt", {"fahrzeug": a["id"], "befunde": befunde, "kosten_eur": kosten,
+			"dauer_minuten": minuten, "pruefpunkte": VOLLCHECK_PRUEFPUNKTE})
+	else:
+		var maengel: Array = befunde.duplicate()
+		if str(f.get("unfall", "keine")) != "keine":
+			maengel.append("unfall_" + str(f["unfall"]))
+		if f.get("tacho_manipuliert", false):
+			maengel.append("tachomanipulation")
+		var note := 0
+		for bt in f["zustand"]:
+			note = maxi(note, int(f["zustand"][bt]))
+		a["gutachten"] = {"zustandsnote": note, "maengel": maengel}
+		_schreibe("gutachten_erhalten", {"fahrzeug": a["id"], "zustandsnote": note, "maengel": maengel,
+			"merkantiler_minderwert_eur": 0})
 
 
 ## Probefahrt als Pruefstufe, Spiegel von spiel_ref.Spiel._probefahrt.
@@ -480,7 +585,7 @@ func _kaufen(b: Dictionary) -> Dictionary:
 		return {"ok": false, "grund": "liquiditaet"}
 	if hof_voll():
 		return {"ok": false, "grund": "hof_voll"}
-	if konfig["wettbewerb"] and _schon_weg(a):
+	if konfig["wettbewerb"] and (a.get("pruefstufen", []) as Array).is_empty() and _schon_weg(a):
 		angebote.erase(a)
 		_schreibe("kauf_abgelehnt", {"angebot": a["id"], "grund": "schon_verkauft",
 			"geforderter_preis_eur": eur(int(a["forderung_cent"]))})
@@ -530,7 +635,7 @@ func _schaetzen(b: Dictionary) -> Dictionary:
 	if wert <= 0:
 		return {"ok": false, "grund": "wert_ungueltig"}
 	a["schaetzung_cent"] = wert
-	var stufe := "probefahrt" if a.get("probefahrt", false) else ("sichtpruefung" if a["geprueft"] else "keine")
+	var stufe := pruefstufe(a)
 	_schreibe("wertschaetzung_abgegeben", {"fahrzeug": a["id"], "geschaetzter_wert_eur": eur(wert),
 		"pruefstufe": stufe})
 	return {"ok": true}
@@ -778,6 +883,12 @@ func schritt() -> Array:
 		if g["rest"] <= 0:
 			gutachten.erase(g)
 			_gutachten_fertig(g["fahrzeug"])
+	# 4b1. Pruefauftraege an Angeboten, in Listenreihenfolge
+	for a in angebote.duplicate():
+		if a.has("pruefauftrag"):
+			a["pruefauftrag"]["rest"] = int(a["pruefauftrag"]["rest"]) - 1
+			if int(a["pruefauftrag"]["rest"]) <= 0:
+				_pruefauftrag_fertig(a)
 	# 4b2. laufende Zertifizierung
 	if pruefung != null:
 		pruefung["rest"] = int(pruefung["rest"]) - 1

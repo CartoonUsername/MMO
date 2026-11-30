@@ -57,6 +57,28 @@ func test_erste_woche() -> void:
 	_vergleiche(_pruefwerte(_spiele(r)), r["pruefwerte"], "erste_woche")
 
 
+func test_probefahrt_woche() -> void:
+	var r := _replay("probefahrt_woche")
+	_vergleiche(_pruefwerte(_spiele(r)), r["pruefwerte"], "probefahrt_woche")
+
+
+func test_pruefauftraege() -> void:
+	var r := _replay("pruefauftraege")
+	_vergleiche(_pruefwerte(_spiele(r)), r["pruefwerte"], "pruefauftraege")
+
+
+func test_jede_replay_datei_hat_einen_test() -> void:
+	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
+	var namen: Array = []
+	for d in DirAccess.get_files_at("res://tests/replays"):
+		if d.ends_with(".json"):
+			namen.append(d.get_basename())
+	var skript: GDScript = get_script()
+	var tests: Array = skript.get_script_method_list().map(func(m): return m["name"])
+	for n in namen:
+		pruefe_wahr(("test_" + n) in tests, "Godot-Test fuer Replay " + n)
+
+
 func test_pleite_mit_vorwarnung() -> void:
 	var r := _replay("pleite_mit_vorwarnung")
 	var s := _spiele(r)

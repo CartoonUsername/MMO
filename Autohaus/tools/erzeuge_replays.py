@@ -9,6 +9,8 @@ laeuft in Python (tools/test_replays.py) und Godot (godot/tests/test_replays.gd)
   pleite_mit_vorwarnung  zu viel eingekauft: erst die Liquiditaetswarnung, dann die Zahlungsunfaehigkeit
   probefahrt_woche     getrennte Pruefstufen: Sichtpruefung, Probefahrt als Hausrunde und selbst gefahren,
                        Schaetzung nach der Probefahrt, Kurzzeitkennzeichen ohne HU, abgelehnte Probefahrten
+  pruefauftraege       Technikpruefung, Vollcheck und Gutachten am Angebot: Kosten, Wartezeit ueber den Tageswechsel,
+                       gehaltene Angebote, Kauf nach dem Gutachten, abgelehnte Auftraege
   hundert_tage_bot     der Story-Bot ueber 100 Spieltage, mit Schnappschuss ab Spieltag 50 mitten in einem
                        Verkaufsgespraech (Speichern-Laden)
 
@@ -145,6 +147,45 @@ def probefahrt_woche(modell, kanon, quests, drehbuch, vd) -> dict:
             "pruefwerte": pruefwerte(s)}
 
 
+def pruefauftraege(modell, kanon, quests, drehbuch, vd) -> dict:
+    seed = "replay-pruefauftraege"
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    stufen = ["technikpruefung", "vollcheck", "gutachten"]
+    for tag in range(8):
+        for i, a in enumerate(list(s.angebote)):
+            if a.get("pruefauftrag") or a.get("pruefstufen"):
+                continue
+            tu({"art": "pruefen", "angebot": a["id"]})
+            stufe = stufen[(tag + i) % 3]
+            tu({"art": "pruefauftrag", "angebot": a["id"], "stufe": stufe})
+            tu({"art": "pruefauftrag", "angebot": a["id"], "stufe": "vollcheck"})  # laeuft schon
+        if tag == 1:
+            tu({"art": "pruefauftrag", "angebot": s.angebote[0]["id"], "stufe": "roentgen"})  # unbekannt
+        tu.bis(tag * s.faktor + 4)  # mitten im Tag: Technik und Vollcheck sind fertig, das Gutachten nicht
+        for a in list(s.angebote):
+            if a.get("pruefstufen") and not a.get("pruefauftrag"):
+                tu({"art": "schaetzen", "angebot": a["id"], "wert_cent": a["marktwert_cent"]})
+                if "technikpruefung" in a["pruefstufen"] and "vollcheck" not in a["pruefstufen"]:
+                    tu({"art": "pruefauftrag", "angebot": a["id"], "stufe": "vollcheck"})
+                elif tag in (3, 6) and a["forderung_cent"] < s.kasse_cent - 1_000_000 and not s.hof_voll():
+                    tu({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        tu.bis((tag + 1) * s.faktor)
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    for eid in ("technikpruefung_durchgefuehrt", "vollcheck_durchgefuehrt", "gutachten_erhalten"):
+        assert eid in ids, eid
+    return {"name": "pruefauftraege", "beschreibung": "Technikpruefung, Vollcheck und Gutachten am Angebot "
+            "(Inhaberwunsch 2026-11-30): Kosten, Wartezeit, gehaltene Angebote, Kauf danach.", "seed": seed,
+            "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag, "befehle": tu.befehle,
+            "pruefwerte": pruefwerte(s)}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -171,7 +212,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

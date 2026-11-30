@@ -60,6 +60,8 @@ erscheint sofort. Gespielt wird mit Knöpfen:
 
 **Probefahrt** (in der Besichtigung eines Angebots): Die Sichtprüfung zeigt nur Karosserie, Lack, Reifen, Bremsen und Innenraum. Motor, Getriebe, Fahrwerk und Elektrik erfährst du erst bei der Probefahrt. „Probefahrt“ setzt dich in das Auto des Verkäufers; oben rechts steht, was du testen sollst (z. B. Vollbremsung aus über 50 km/h). Nach mindestens 300 m beendest du mit Esc; geprüft ist genau, was du getestet hast. „Befund ohne Fahren übernehmen“ lässt den Verkäufer fahren – dann kommt nicht jede Baugruppe dran.
 
+**Technikprüfung, Vollcheck, Gutachten** (ebenfalls in der Besichtigung): kosten 49, 89 und 299 €, das Ergebnis kommt mit dem nächsten Tag. Bis dahin hält der Verkäufer das Auto für dich zurück. Das Gutachten zeigt auch verschwiegene Unfälle und einen manipulierten Tacho.
+
 Die Geschichte läuft bis zum Epilog; Szenen erscheinen, wenn ihr Auslöser im Spiel eintritt.
 
 ### Ohne Grafik: Textmodus

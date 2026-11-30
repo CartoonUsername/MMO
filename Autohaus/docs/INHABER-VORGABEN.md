@@ -16,6 +16,7 @@ Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt
 | V10 | 2026-11-29 | **Offene Welt: die ganze Region Grauthal befahrbar, mit selbst fahrbaren Autos und schöneren Fahrzeugmodellen** („wir machen erstmal weiter mit der open world und den autos“; Auswahl: „Ganze Region Grauthal“, „Beides“). Entscheidet F2 (Perspektive) und F3 (freies Fahren) aus `ENTSCHEIDUNGEN-OFFEN.md` zugunsten von Variante C. | bestätigt |
 | V11 | 2026-11-30 | **Verkehr in der Region Grauthal** („mach weiter mit Verkehr“). Umsetzung, Dichte, Tempi und Vorfahrtregel sind Vorschlag (Claude), in `daten/weltkarte.json` → `verkehr` einstellbar. | bestätigt |
 | V12 | 2026-11-30 | **Probefahrt als Prüfstufe** („mach weiter mit der Probefahrt als Prüfstufe“). Umsetzung (getrennte Prüfstufen, Hausrunde mit Trefferwahrscheinlichkeit, selbst gefahrene Prüfliste, Kurzzeitkennzeichen ohne HU) ist Vorschlag (Claude). | bestätigt |
+| V13 | 2026-11-30 | **Weitere Prüfstufen: Technikprüfung, Vollcheck und Gutachten am Angebot** („mach weiter mit den weiteren Prüfstufen“). Umsetzung (Wartezeit, gehaltene Angebote, Schutz vor dem schnelleren Händler, Gutachten deckt Unfall und Tacho auf) ist Vorschlag (Claude). | bestätigt |
 
 ## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
 
