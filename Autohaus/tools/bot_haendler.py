@@ -16,6 +16,7 @@ weil 100 Markttage nur rund zwei Wochen und eine Handvoll Verkaeufe sind. Vorsch
 
     python3 tools/bot_haendler.py              # 20 Seeds, Bericht und Exit 1, wenn ein Kriterium verfehlt wird
     python3 tools/bot_haendler.py --seeds 3    # schneller
+    python3 tools/bot_haendler.py --seeds 60   # Kalibrierung: der Median ueber 20 Seeds schwankt um rund 0,6 Punkte
 """
 from __future__ import annotations
 

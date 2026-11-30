@@ -346,7 +346,10 @@ func _neue_angebote() -> void:
 	angebote = gehalten
 	if ist_ruhetag():
 		return
-	for i in int(konfig["angebote_je_spieltag"]):
+	var anzahl := int(konfig["angebote_je_spieltag"])
+	if konfig.get("ruhetag", false) and ist_ruhetag(spieltag() - 1):
+		anzahl *= 2  # Montag: die Inserate vom Wochenende kommen dazu
+	for i in anzahl:
 		zaehler["angebot"] += 1
 		var nr: int = zaehler["angebot"]
 		var f := KernHandel.erzeuge_angebot(seed, nr, tag, konfig["region"], modell, kanon)

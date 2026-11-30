@@ -329,7 +329,7 @@
             "handelsspanne_mittel"
           ],
           "status_messung": "erfuellt",
-          "ergebnis": "13,6 Prozent (tools/bot_haendler.py, 20 Seeds je 100 Spieltage)"
+          "ergebnis": "13,8 Prozent (20 Seeds) bzw. 13,9 Prozent (60 Seeds), tools/bot_haendler.py, je 100 Spieltage, Stand 2026-11-30 abends"
         },
         {
           "id": "ak_m1_rendite",
@@ -343,7 +343,7 @@
             "umsatzrendite"
           ],
           "status_messung": "erfuellt",
-          "ergebnis": "0,6 Prozent im Median (tools/bot_haendler.py, 20 Seeds)"
+          "ergebnis": "0,8 Prozent Median ueber 20 Seeds, 1,3 Prozent ueber 60 Seeds (V8-Band 1,0-1,4); der Median ueber 20 Seeds schwankt um rund 0,6 Punkte"
         },
         {
           "id": "ak_m1_betrug",
@@ -358,7 +358,7 @@
             "mangel_offengelegt"
           ],
           "status_messung": "erfuellt",
-          "ergebnis": "19,5 Prozent Vorsprung des ehrlichen Bots im Median (tools/bot_haendler.py, 20 Seeds); Ursache: Ruf bei Kaeufern und Rueckabwicklung"
+          "ergebnis": "25,0 Prozent Vorsprung des ehrlichen Bots (20 Seeds), 23,2 Prozent (60 Seeds); Ursache: Ruf bei Kaeufern und Rueckabwicklung"
         },
         {
           "id": "ak_m1_reinheit",

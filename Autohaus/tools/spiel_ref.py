@@ -279,7 +279,10 @@ class Spiel:
         neu = []
         if self.ist_ruhetag():
             return neu
-        for _ in range(int(self.konfig["angebote_je_spieltag"])):
+        anzahl = int(self.konfig["angebote_je_spieltag"])
+        if self.konfig["ruhetag"] and self.ist_ruhetag(self.spieltag - 1):
+            anzahl *= 2  # Montag: die Inserate vom Wochenende kommen dazu
+        for _ in range(anzahl):
             self.zaehler["angebot"] += 1
             nr = self.zaehler["angebot"]
             f = P.erzeuge_angebot(self.seed, nr, tag, self.konfig["region"], self.modell, self.kanon)
