@@ -93,7 +93,8 @@ TAGESUHR = {"beginn": 7 * 60, "feierabend": 19 * 60,
                         "zertifizierung": 30, "haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20,
                         "zweigbetrieb": 20, "ueberstellen": 60,
                         "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15,
-                        "bankpartner": 45, "einkaufsauftrag": 10, "paket_kaufen": 30}}
+                        "bankpartner": 45, "einkaufsauftrag": 10, "paket_kaufen": 30,
+                        "kundenauftrag": 10}}
 # Handlungen an einem Angebot: beim ersten Mal kommt die Wegzeit dazu (hinfahren, Termin, zurueck).
 MIT_WEG = ("pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine")
 
@@ -231,6 +232,17 @@ EINSTELLBAR = ("mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter", "e
 # kauft nur unter der Top-down-Grenze (K1), hoechstens 1 + Stufe/2 Autos je Spieltag, im Wettbewerb wie der Spieler.
 # Fehler K10 zu_teuer_eingekauft (200 bis 2.200 EUR zu viel). Montags bietet die Leasinggesellschaft ein Paket aus 3 bis
 # 5 Rueckläufern (2 bis 4 Jahre, ein Vorbesitzer, Scheckheft) an: nur zusammen, 8 Prozent unter den Einzelforderungen.
+# Kundenwerkstatt (AP34, V26; Vorschlag Claude nach K1 servicegeschaeft): je Spieltag fragen Kunden Arbeiten an
+# (zufaellig 0 bis 2 je Hebebuehne), der Spieler nimmt an oder lehnt ab. Angenommene Auftraege belegen einen Arbeiter
+# (Inhaber oder Mechaniker) und eine Hebebuehne wie eigene Reparaturen und gehen vor, weil sie einen Termin haben.
+# Erloes als Deckungsbeitrag nach K1: 250 EUR je Hebebuehne und Markttag, gestreut 80 bis 120 Prozent. Frist: Arbeit
+# plus ein Spieltag; spaeter fertig heisst 30 Prozent Nachlass und Ruf bei Kaeufern -1. Fehler des Mechanikers wie bei
+# eigenen Autos: mit Meister Nacharbeit vor der Abholung, ohne Meister kommt der Kunde zurueck (Kosten, Ruf -1).
+# Ersetzt die Kostendeckungs-Pauschale freier Mechaniker aus AP30.
+KUNDENARBEITEN = ("inspektion", "reifenwechsel", "bremsen", "hu_vorbereitung", "zahnriemen", "kupplung")
+KUNDENARBEIT_TAGE = {"inspektion": 1, "reifenwechsel": 1, "bremsen": 2, "hu_vorbereitung": 2, "zahnriemen": 3,
+                     "kupplung": 4}
+KUNDENWERKSTATT = {"streuung_prozent": (80, 120), "puffer_markttage": 7, "verspaetung_promille": 700}
 EINKAUF = {"reserve_eur": 5000, "paket_min": 3, "paket_max": 5, "paket_rabatt_promille": 80, "paket_nummer": 2_000_000}
 ROLLEN = AUSBAU["rollen"]
 LERNEN = AUSBAU["lernen"]
@@ -324,12 +336,13 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000, "pruefstufen_getrennt": True,
               "tagesuhr": True, "ruhetag": True, "diagnose": True, "ausbau": True, "immobilien": True,
               "zweigbetriebe": True, "mitarbeiter": True, "verkaufsprodukte": True,
-              "inserate": True, "einkauf": True}
+              "inserate": True, "einkauf": True, "kundenwerkstatt": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
 SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "ausbau", "immobilien", "zweigbetriebe",
-                  "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf")
+                  "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf",
+                  "kundenwerkstatt")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -348,6 +361,7 @@ SPIELMODUS_V8 = _modus_vor("mitarbeiter")           # Replay der Zweigbetriebe
 SPIELMODUS_V9 = _modus_vor("verkaufsprodukte")      # Replay der Mitarbeiter
 SPIELMODUS_V10 = _modus_vor("inserate")             # Replay von Bank und Zusatzprodukten
 SPIELMODUS_V11 = _modus_vor("einkauf")              # Replay der Inserate
+SPIELMODUS_V12 = _modus_vor("kundenwerkstatt")      # Replay von Einkaeufer und Paketkauf
 
 
 class Spiel:
@@ -398,6 +412,7 @@ class Spiel:
         self.verkaufsplus = self._verkaufsplus_neu()  # Bank und Zusatzprodukte (AP31, konfig verkaufsprodukte)
         self.werbung = {"stufe": 0, "tage": 0, "kosten_cent": 0}  # Werbung (AP32, konfig inserate)
         self.einkauf = self._einkauf_neu()  # Einkaufsauftrag und Pakete (AP33, konfig einkauf)
+        self.kundenwerkstatt = self._kundenwerkstatt_neu()  # Kundenauftraege (AP34, konfig kundenwerkstatt)
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.diagnose = self._diagnose_neu()  # Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -596,6 +611,8 @@ class Spiel:
             ergebnis = self._einkaufsauftrag(b)
         elif art == "paket_kaufen":
             ergebnis = self._paket_kaufen(b)
+        elif art == "kundenauftrag":
+            ergebnis = self._kundenauftrag(b)
         elif art == "angebot_besuchen":
             ergebnis = self._angebot_besuchen(b)
         elif art == "spielfigur":
@@ -1482,6 +1499,100 @@ class Spiel:
         return {"standorte": aus, "hofleitung_cent": cent(HOFLEITUNG_EUR_MONAT) * len(self.zweig["offen"]),
                 "am_hof": self.am_hof()}
 
+    # ------------------------------------------------------------------ Kundenwerkstatt (AP34)
+    @staticmethod
+    def _kundenwerkstatt_neu() -> dict:
+        return {"anfragen": [], "laufend": [], "zaehler": 0, "erloes_cent": 0, "erledigt": 0, "verspaetet": 0}
+
+    def _kundenanfragen_tag(self) -> None:
+        """Je Spieltag fragen Kunden Arbeiten an; mit mehr Hebebuehnen mehr. Unbeantwortete verfallen am naechsten Tag."""
+        kw = self.kundenwerkstatt
+        kw["anfragen"] = []
+        if self.ist_ruhetag():
+            return
+        buehnen = self.ausbau_summe("hebebuehnen") if self.konfig.get("ausbau", False) else 1
+        anzahl = int(K.zufall(self.seed, "kundenanfrage", "anzahl", self.markttag, 0) * (1 + 2 * buehnen))
+        db = int(self.modell["servicegeschaeft"]["deckungsbeitrag_je_hebebuehne_je_markttag_eur"])
+        lo, hi = KUNDENWERKSTATT["streuung_prozent"]
+        for i in range(anzahl):
+            kw["zaehler"] += 1
+            cid = f"c{kw['zaehler']}"
+            wahl = int(K.zufall(self.seed, "kundenanfrage", cid, self.markttag, 1) * len(KUNDENARBEITEN))
+            arbeit = KUNDENARBEITEN[wahl]
+            tage = KUNDENARBEIT_TAGE[arbeit]
+            prozent = lo + int(K.zufall(self.seed, "kundenanfrage", cid, self.markttag, 2) * (hi - lo + 1))
+            erloes = K.teile_gerundet(cent(db * tage) * prozent, 100)
+            kw["anfragen"].append({"id": cid, "arbeit": arbeit, "markttage": tage, "erloes_cent": erloes,
+                                   "frist_markttage": tage + KUNDENWERKSTATT["puffer_markttage"]})
+            self._schreibe("kundenauftrag_angefragt", {"auftrag": cid, "arbeit": arbeit, "markttage": tage,
+                                                       "erloes_eur": eur(erloes)})
+
+    def _kundenauftrag(self, b: dict) -> dict:
+        if not self.konfig.get("kundenwerkstatt", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        kw = self.kundenwerkstatt
+        x = self._suche(kw["anfragen"], b.get("auftrag"))
+        if x is None:
+            return {"ok": False, "grund": "auftrag_unbekannt"}
+        kw["anfragen"].remove(x)
+        if not b.get("annehmen", True):
+            self._schreibe("kundenauftrag_abgelehnt", {"auftrag": x["id"], "arbeit": x["arbeit"]})
+            return {"ok": True}
+        w = {"id": x["id"], "arbeit": x["arbeit"], "rest_markttage": x["markttage"], "erloes_cent": x["erloes_cent"],
+             "frist_markttag": self.markttag + x["frist_markttage"]}
+        kw["laufend"].append(w)
+        self._schreibe("kundenauftrag_angenommen", {"auftrag": x["id"], "arbeit": x["arbeit"],
+                                                    "frist_tag": w["frist_markttag"] // self.faktor + 1})
+        return {"ok": True, "frist_markttag": w["frist_markttag"]}
+
+    def _kundenauftrag_fertig(self, w: dict) -> None:
+        kw = self.kundenwerkstatt
+        m = self._mitarbeiter(w.get("mitarbeiter"))
+        leute = self.stellen("werkstattmeister")
+        meister = leute[0] if leute else None
+        ergebnis = "erledigt"
+        if m is not None and not w.get("nachgearbeitet") and self._fehler("nacharbeit_noetig", m, w["id"]):
+            m["nacharbeit"] += 1
+            kosten = cent(self._spanne("nacharbeit_noetig", "kosten_eur", w["id"]))
+            self._buche(-kosten)
+            if meister is not None:  # die Freigabe faellt durch, nachgearbeitet wird vor der Abholung
+                w["rest_markttage"] = self._spanne("nacharbeit_noetig", "zusatztage", w["id"])
+                w["nachgearbeitet"] = True
+                self._schreibe("mitarbeiter_fehler", {"mitarbeiter": m["id"], "vorgang": "kundenauftrag",
+                                                      "folge": "nacharbeit", "kosten_eur": eur(kosten)})
+                self._vorgang(meister, "qualitaetsfreigabe", w["id"], w["arbeit"], "zurueckgewiesen")
+                self._vorgang(m, "kundenauftrag", w["id"], w["arbeit"], "nacharbeit")
+                return
+            self._ruf_aendern(-1, "kundenauftrag_reklamiert", "mitarbeiter_fehler")
+            self._schreibe("mitarbeiter_fehler", {"mitarbeiter": m["id"], "vorgang": "kundenauftrag",
+                                                  "folge": "kunde_kommt_zurueck", "kosten_eur": eur(kosten)})
+            ergebnis = "mangelhaft"
+        erloes = w["erloes_cent"]
+        puenktlich = self.markttag <= w["frist_markttag"]
+        if not puenktlich:
+            erloes = K.teile_gerundet(erloes * KUNDENWERKSTATT["verspaetung_promille"], 1000)
+            kw["verspaetet"] += 1
+            self._ruf_aendern(-1, "kundenauftrag_verspaetet", "kundenauftrag_abgeschlossen")
+        self._buche(erloes)
+        kw["erloes_cent"] += erloes
+        kw["erledigt"] += 1
+        kw["laufend"].remove(w)
+        self._schreibe("kundenauftrag_abgeschlossen", {"auftrag": w["id"], "arbeit": w["arbeit"], "erloes_eur": eur(erloes),
+                                                       "puenktlich": puenktlich})
+        if m is not None:
+            if meister is not None and ergebnis == "erledigt":
+                self._vorgang(meister, "qualitaetsfreigabe", w["id"], w["arbeit"], "freigegeben")
+            self._vorgang(m, "kundenauftrag", w["id"], w["arbeit"], ergebnis)
+
+    def kundenwerkstatt_ansicht(self) -> dict:
+        kw = self.kundenwerkstatt
+        return {"anfragen": [dict(x) for x in kw["anfragen"]],
+                "laufend": [{"id": w["id"], "arbeit": w["arbeit"], "rest_markttage": w["rest_markttage"],
+                             "erloes_cent": w["erloes_cent"], "frist_markttag": w["frist_markttag"],
+                             "mitarbeiter": w.get("mitarbeiter", "inhaber")} for w in kw["laufend"]],
+                "erloes_cent": kw["erloes_cent"], "erledigt": kw["erledigt"], "verspaetet": kw["verspaetet"]}
+
+
     # ------------------------------------------------------------------ Einkaeufer und Paketkauf (AP33)
     @staticmethod
     def _einkauf_neu() -> dict:
@@ -1890,7 +2001,10 @@ class Spiel:
         arbeiter = ["inhaber"] + [m["id"] for m in self.stellen("mechaniker")]
         grenze = len(arbeiter) if buehnen is None else min(buehnen, len(arbeiter))
         frei = list(arbeiter)
-        for n, w in enumerate(sorted(self.werkstatt, key=lambda x: _nummer(x["id"]))):
+        liste = sorted(self.werkstatt, key=lambda x: _nummer(x["id"]))
+        if self.konfig.get("kundenwerkstatt", False):  # Kundenauftraege haben einen Termin und gehen vor (AP34)
+            liste = sorted(self.kundenwerkstatt["laufend"], key=lambda x: _nummer(x["id"])) + liste
+        for n, w in enumerate(liste):
             if n >= grenze:
                 break
             wer = w.get("mitarbeiter", "inhaber")
@@ -1902,16 +2016,23 @@ class Spiel:
                     del w["mitarbeiter"]
                 else:
                     w["mitarbeiter"] = wer
-                    self._schreibe("aufgabe_zugewiesen", {"mitarbeiter": wer, "aufgabe": "reparatur",
-                                                          "fahrzeug": w["fahrzeug"], "tag": self.spieltag})
+                    kunde = "fahrzeug" not in w
+                    self._schreibe("aufgabe_zugewiesen", {"mitarbeiter": wer,
+                                                          "aufgabe": "kundenauftrag" if kunde else "reparatur",
+                                                          "fahrzeug": w["id"] if kunde else w["fahrzeug"],
+                                                          "tag": self.spieltag})
             m = self._mitarbeiter(w.get("mitarbeiter"))
             if m is not None and self.in_einarbeitung(m) and self.markttag % 2 == 1:
                 continue
             w["rest_markttage"] -= 1
             if w["rest_markttage"] <= 0:
-                self._werkstatt_fertig(w)
-        # freie Mechaniker arbeiten Kundenauftraege ab (K10 Werkstattbeitrag): hoechstens kostendeckend, nie Gewinn
-        for wer in frei:
+                if w["id"].startswith("c"):
+                    self._kundenauftrag_fertig(w)
+                else:
+                    self._werkstatt_fertig(w)
+        # freie Mechaniker arbeiten Kundenauftraege ab (K10 Werkstattbeitrag): hoechstens kostendeckend, nie Gewinn;
+        # mit der echten Kundenwerkstatt (AP34) entfaellt diese Pauschale
+        for wer in ([] if self.konfig.get("kundenwerkstatt", False) else frei):
             m = self._mitarbeiter(wer)
             if m is not None and not self.in_einarbeitung(m):
                 gehalt = min(m["gehalt_eur"], ROLLEN["mechaniker"]["gehalt_eur"])
@@ -2154,7 +2275,7 @@ class Spiel:
             if m["letzter_markttag"] is not None and self.markttag >= m["letzter_markttag"]:
                 self._lohn(m)
                 pe["stellen"].remove(m)
-                for w in self.werkstatt:
+                for w in self.werkstatt + self.kundenwerkstatt["laufend"]:
                     if w.get("mitarbeiter") == m["id"]:
                         del w["mitarbeiter"]
         if self.markttag % int(self.modell["zeit"]["markttage_je_marktmonat"]) == 0:
@@ -2929,6 +3050,8 @@ class Spiel:
         # 5. angebote
         if neuer_spieltag:
             self._neue_angebote()
+            if self.konfig.get("kundenwerkstatt", False):  # Anfragen der Kunden (AP34)
+                self._kundenanfragen_tag()
             if self.konfig.get("einkauf", False):  # Pakete und Einkaeufer (AP33)
                 self._pakete_tag()
                 if self.konfig.get("mitarbeiter", False):
@@ -3769,6 +3892,8 @@ class Spiel:
             stand["werbung"] = self.werbung
         if self.konfig.get("einkauf", False):
             stand["einkauf"] = self.einkauf
+        if self.konfig.get("kundenwerkstatt", False):
+            stand["kundenwerkstatt"] = self.kundenwerkstatt
         return copy.deepcopy(stand)
 
     @classmethod
@@ -3806,6 +3931,7 @@ class Spiel:
         s.verkaufsplus = stand.get("verkaufsplus", s._verkaufsplus_neu())
         s.werbung = stand.get("werbung", {"stufe": 0, "tage": 0, "kosten_cent": 0})
         s.einkauf = stand.get("einkauf", s._einkauf_neu())
+        s.kundenwerkstatt = stand.get("kundenwerkstatt", s._kundenwerkstatt_neu())
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])

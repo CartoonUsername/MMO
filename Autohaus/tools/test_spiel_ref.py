@@ -1518,6 +1518,7 @@ class Mitarbeiter(unittest.TestCase):
 
     def test_kundenwerkstatt_nie_gewinn(self):
         s = self.spiel()
+        s.konfig["kundenwerkstatt"] = False  # die Pauschale gilt nur ohne echte Kundenwerkstatt (AP34)
         s.ausbau["fertig"].append("hebebuehne_zwei")
         m = self.einstellen(s, "mechaniker")
         s.werkstatt.clear()
@@ -1747,3 +1748,65 @@ class Einkauf(unittest.TestCase):
         alt = S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V11), QUESTS, VERHANDLUNG)
         self.assertNotIn("einkauf", alt.schnappschuss())
         self.assertEqual(alt.befehl({"art": "ausschreiben", "rolle": "einkaeufer"})["grund"], "rolle_unbekannt")
+
+
+class Kundenwerkstatt(unittest.TestCase):
+    """AP34: Anfragen, Annahme, Vorrang auf der Hebebuehne, Erloes nach K1, Verspaetung."""
+
+    def spiel(self):
+        s = S.Spiel("kunde", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        return s
+
+    def anfrage(self, s):
+        for _ in range(7 * 10):
+            s.schritt()
+            if s.kundenwerkstatt["anfragen"]:
+                return s.kundenwerkstatt["anfragen"][0]
+        self.fail("keine Anfrage")
+
+    def test_erloes_nach_k1(self):
+        s = self.spiel()
+        x = self.anfrage(s)
+        db = MODELL["servicegeschaeft"]["deckungsbeitrag_je_hebebuehne_je_markttag_eur"] * 100 * x["markttage"]
+        self.assertTrue(db * 0.8 <= x["erloes_cent"] <= db * 1.2)
+
+    def test_annehmen_vorrang_und_abschluss(self):
+        s = self.spiel()
+        x = self.anfrage(s)
+        s.uhr_minuten = S.TAGESUHR["beginn"]
+        self.assertTrue(s.befehl({"art": "kundenauftrag", "auftrag": x["id"]})["ok"])
+        s.werkstatt.append({"id": "w99", "fahrzeug": s.bestand[0]["id"], "bauteil": "bremsen", "kosten_cent": 0,
+                            "rest_markttage": 5, "stunden": 1})
+        s.schritt()
+        self.assertEqual(s.werkstatt[0]["rest_markttage"], 5, "der Kundenauftrag geht vor")
+        for _ in range(x["markttage"]):
+            s.schritt()
+        e = [e["parameter"] for e in s.protokoll.ereignisse if e["id"] == "kundenauftrag_abgeschlossen"]
+        self.assertEqual(len(e), 1)
+        self.assertTrue(e[0]["puenktlich"])
+
+    def test_verspaetung_kostet(self):
+        s = self.spiel()
+        x = self.anfrage(s)
+        s.uhr_minuten = S.TAGESUHR["beginn"]
+        s.befehl({"art": "kundenauftrag", "auftrag": x["id"]})
+        w = s.kundenwerkstatt["laufend"][0]
+        w["frist_markttag"] = s.markttag  # schon jetzt faellig
+        ruf = s.ruf_kaeufer
+        while s.kundenwerkstatt["laufend"]:
+            s.schritt()
+        e = [e["parameter"] for e in s.protokoll.ereignisse if e["id"] == "kundenauftrag_abgeschlossen"][0]
+        self.assertFalse(e["puenktlich"])
+        self.assertEqual(e["erloes_eur"], round(x["erloes_cent"] * 0.7 / 100))
+        self.assertEqual(s.ruf_kaeufer, ruf - 1)
+
+    def test_ablehnen_und_schnappschuss(self):
+        s = self.spiel()
+        x = self.anfrage(s)
+        s.uhr_minuten = S.TAGESUHR["beginn"]
+        self.assertTrue(s.befehl({"art": "kundenauftrag", "auftrag": x["id"], "annehmen": False})["ok"])
+        geladen = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(geladen.kundenwerkstatt, s.kundenwerkstatt)
+        self.assertNotIn("kundenwerkstatt", S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V12), QUESTS,
+                                                    VERHANDLUNG).schnappschuss())

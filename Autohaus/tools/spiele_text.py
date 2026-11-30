@@ -49,6 +49,7 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   verkauf | bank | zusatz garantie|zulassung|winterraeder an|aus   Bank und Zusatzprodukte
   inserat f2 [onlineboerse,anzeigenblatt] keine|handy|sorgfaeltig|profi [beschreibung] | werbung 0..3
   einkauf | einkaufsauftrag 9000 150000 [kleinwagen,kompaktklasse] | einkaufsauftrag aus | paket p1
+  kundenwerkstatt | annehmen c1 | ablehnen c1   Kundenauftraege der Werkstatt
   kennzeichen              Zulassungsstelle: rotes Haendlerkennzeichen (600 EUR, ein Jahr, keine Kurzzeitkennzeichen)
   schrott f2               zum Schrottplatz Immen: verschrotten zum Schrottwert
   hu f2                    zur Pruefstelle fahren (HU 163 EUR, Nachpruefung 20 EUR)
@@ -535,6 +536,16 @@ class Textspiel:
             r = self.befehl({"art": "paket_kaufen", "paket": args[0]})
             if r["ok"]:
                 self.sag(f"  Paket gekauft: {', '.join(r['fahrzeuge'])}.")
+        elif c == "kundenwerkstatt":
+            a = self.spiel.kundenwerkstatt_ansicht()
+            self.sag(f"  Bisher {eur(a['erloes_cent'])}, {a['erledigt']} erledigt, {a['verspaetet']} zu spaet")
+            for x in a["anfragen"]:
+                self.sag(f"  Anfrage {x['id']}: {x['arbeit']}, {x['markttage']} Markttage, bringt {eur(x['erloes_cent'])}")
+            for w in a["laufend"]:
+                self.sag(f"  In Arbeit {w['id']}: {w['arbeit']}, noch {w['rest_markttage']}, faellig Markttag {w['frist_markttag']}")
+        elif c in ("annehmen", "ablehnen") and args:
+            if self.befehl({"art": "kundenauftrag", "auftrag": args[0], "annehmen": c == "annehmen"})["ok"]:
+                self.sag("  Erledigt.")
         elif c == "kennzeichen":
             r = self.befehl({"art": "haendlerkennzeichen"})
             if r["ok"]:

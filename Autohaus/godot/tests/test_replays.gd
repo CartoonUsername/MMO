@@ -248,6 +248,17 @@ func test_einkauf() -> void:
 	soll.erase("einkauf")
 	_vergleiche(_pruefwerte(s), soll, "einkauf")
 
+
+func test_kundenwerkstatt() -> void:
+	# Kundenwerkstatt (AP34): Anfragen, Annahme, Vorrang, Nacharbeit, Erloes wie in Python.
+	var r := _replay("kundenwerkstatt")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.kundenwerkstatt_ansicht(), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["kundenwerkstatt"]), "", true),
+		"Kundenwerkstatt-Ansicht")
+	soll.erase("kundenwerkstatt")
+	_vergleiche(_pruefwerte(s), soll, "kundenwerkstatt")
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

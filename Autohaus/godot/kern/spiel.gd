@@ -23,7 +23,7 @@ const TAGESUHR := {"beginn": 420, "feierabend": 1140,
 		"kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120, "zertifizierung": 30,
 		"haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20, "zweigbetrieb": 20,
 		"ueberstellen": 60, "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15, "bankpartner": 45,
-		"einkaufsauftrag": 10, "paket_kaufen": 30}}
+		"einkaufsauftrag": 10, "paket_kaufen": 30, "kundenauftrag": 10}}
 const MIT_WEG := ["pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine"]
 
 ## Probefahrt als Pruefstufe (wie spiel_ref): Sichtpruefung deckt nur ihre Baugruppen auf, der Rest kommt mit der
@@ -111,6 +111,11 @@ const WERBUNG := [{"kosten_eur": 0, "promille": 0}, {"kosten_eur": 250, "promill
 	{"kosten_eur": 1200, "promille": 150}]
 const EINSTELLBAR := ["mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter", "einkaeufer"]
 ## Einkaeufer und Paketkauf (wie spiel_ref, AP33).
+## Kundenwerkstatt (wie spiel_ref, AP34).
+const KUNDENARBEITEN := ["inspektion", "reifenwechsel", "bremsen", "hu_vorbereitung", "zahnriemen", "kupplung"]
+const KUNDENARBEIT_TAGE := {"inspektion": 1, "reifenwechsel": 1, "bremsen": 2, "hu_vorbereitung": 2, "zahnriemen": 3,
+	"kupplung": 4}
+const KUNDENWERKSTATT := {"streuung_prozent": [80, 120], "puffer_markttage": 7, "verspaetung_promille": 700}
 const EINKAUF := {"reserve_eur": 5000, "paket_min": 3, "paket_max": 5, "paket_rabatt_promille": 80, "paket_nummer": 2000000}
 const PERSONAL := {"anzeige_eur": 120, "bewerber_markttage": 14, "kuendigungsfrist_markttage": 28, "aufschlag_prozent": 22,
 	"material_prozent": 30, "verkaeufer_promille": 250, "verkaeufer_deckel_promille": 500,
@@ -155,6 +160,11 @@ const RUF_ERHOLUNG_SPIELTAGE := 28
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true}
+## Der Spielmodus vor der Kundenwerkstatt (bis Abend 2026-11-30).
+const SPIELMODUS_V12 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
 	"verkaufsprodukte": true, "inserate": true, "einkauf": true}
@@ -238,6 +248,7 @@ var personal: Dictionary = _personal_neu()  ## Mitarbeiter (AP30, nur wirksam mi
 var verkaufsplus: Dictionary = _verkaufsplus_neu()  ## Bank und Zusatzprodukte (AP31, konfig verkaufsprodukte)
 var werbung: Dictionary = {"stufe": 0, "tage": 0, "kosten_cent": 0}  ## Werbung (AP32, konfig inserate)
 var einkauf: Dictionary = _einkauf_neu()  ## Einkaufsauftrag und Pakete (AP33, konfig einkauf)
+var kundenwerkstatt: Dictionary = _kundenwerkstatt_neu()  ## Kundenauftraege (AP34, konfig kundenwerkstatt)
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
 var ruf_kaeufer := 0            ## Ruf bei Kaeufern in Punkten (0 = neutral)
 var diagnose: Dictionary = _diagnose_neu()  ## Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -350,6 +361,8 @@ func schnappschuss() -> Dictionary:
 		stand["werbung"] = werbung.duplicate(true)
 	if konfig.get("einkauf", false):
 		stand["einkauf"] = einkauf.duplicate(true)
+	if konfig.get("kundenwerkstatt", false):
+		stand["kundenwerkstatt"] = kundenwerkstatt.duplicate(true)
 	return stand
 
 
@@ -404,6 +417,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.verkaufsplus = KernRechnen.ganzzahlig(stand["verkaufsplus"]) if stand.has("verkaufsplus") else _verkaufsplus_neu()
 	s.werbung = KernRechnen.ganzzahlig(stand["werbung"]) if stand.has("werbung") else {"stufe": 0, "tage": 0, "kosten_cent": 0}
 	s.einkauf = KernRechnen.ganzzahlig(stand["einkauf"]) if stand.has("einkauf") else _einkauf_neu()
+	s.kundenwerkstatt = KernRechnen.ganzzahlig(stand["kundenwerkstatt"]) if stand.has("kundenwerkstatt") else _kundenwerkstatt_neu()
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -618,6 +632,8 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _einkaufsauftrag(b)
 		"paket_kaufen":
 			ergebnis = _paket_kaufen(b)
+		"kundenauftrag":
+			ergebnis = _kundenauftrag(b)
 		"angebot_besuchen":
 			ergebnis = _angebot_besuchen(b)
 		"spielfigur":
@@ -1620,6 +1636,106 @@ func zweig_ansicht() -> Dictionary:
 		"am_hof": am_hof()}
 
 
+# ------------------------------------------------------------------ Kundenwerkstatt (AP34)
+static func _kundenwerkstatt_neu() -> Dictionary:
+	return {"anfragen": [], "laufend": [], "zaehler": 0, "erloes_cent": 0, "erledigt": 0, "verspaetet": 0}
+
+
+func _kundenanfragen_tag() -> void:
+	var kw := kundenwerkstatt
+	kw["anfragen"] = []
+	if ist_ruhetag():
+		return
+	var buehnen: int = ausbau_summe("hebebuehnen") if konfig.get("ausbau", false) else 1
+	var anzahl := int(KernZufall.zufall(seed, "kundenanfrage", "anzahl", markttag, 0) * (1 + 2 * buehnen))
+	var db := int(modell["servicegeschaeft"]["deckungsbeitrag_je_hebebuehne_je_markttag_eur"])
+	var lo := int(KUNDENWERKSTATT["streuung_prozent"][0])
+	var hi := int(KUNDENWERKSTATT["streuung_prozent"][1])
+	for i in anzahl:
+		kw["zaehler"] = int(kw["zaehler"]) + 1
+		var cid := "c%d" % int(kw["zaehler"])
+		var wahl := int(KernZufall.zufall(seed, "kundenanfrage", cid, markttag, 1) * KUNDENARBEITEN.size())
+		var arbeit: String = KUNDENARBEITEN[wahl]
+		var tage := int(KUNDENARBEIT_TAGE[arbeit])
+		var prozent := lo + int(KernZufall.zufall(seed, "kundenanfrage", cid, markttag, 2) * (hi - lo + 1))
+		var erloes := KernRechnen.teile_gerundet(db * tage * 100 * prozent, 100)
+		kw["anfragen"].append({"id": cid, "arbeit": arbeit, "markttage": tage, "erloes_cent": erloes,
+			"frist_markttage": tage + int(KUNDENWERKSTATT["puffer_markttage"])})
+		_schreibe("kundenauftrag_angefragt", {"auftrag": cid, "arbeit": arbeit, "markttage": tage, "erloes_eur": eur(erloes)})
+
+
+func _kundenauftrag(b: Dictionary) -> Dictionary:
+	if not konfig.get("kundenwerkstatt", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var kw := kundenwerkstatt
+	var x: Variant = _suche(kw["anfragen"], b.get("auftrag"))
+	if x == null:
+		return {"ok": false, "grund": "auftrag_unbekannt"}
+	kw["anfragen"].erase(x)
+	if not b.get("annehmen", true):
+		_schreibe("kundenauftrag_abgelehnt", {"auftrag": x["id"], "arbeit": x["arbeit"]})
+		return {"ok": true}
+	var w := {"id": x["id"], "arbeit": x["arbeit"], "rest_markttage": int(x["markttage"]), "erloes_cent": int(x["erloes_cent"]),
+		"frist_markttag": markttag + int(x["frist_markttage"])}
+	kw["laufend"].append(w)
+	_schreibe("kundenauftrag_angenommen", {"auftrag": x["id"], "arbeit": x["arbeit"], "frist_tag": int(w["frist_markttag"]) / faktor + 1})
+	return {"ok": true, "frist_markttag": w["frist_markttag"]}
+
+
+func _kundenauftrag_fertig(w: Dictionary) -> void:
+	var kw := kundenwerkstatt
+	var m: Variant = _mitarbeiter(w.get("mitarbeiter"))
+	var leute := stellen("werkstattmeister")
+	var meister: Variant = leute[0] if not leute.is_empty() else null
+	var ergebnis := "erledigt"
+	if m != null and not w.get("nachgearbeitet", false) and _fehler("nacharbeit_noetig", m, w["id"]):
+		m["nacharbeit"] = int(m["nacharbeit"]) + 1
+		var kosten := _spanne("nacharbeit_noetig", "kosten_eur", w["id"]) * 100
+		_buche(-kosten)
+		if meister != null:
+			w["rest_markttage"] = _spanne("nacharbeit_noetig", "zusatztage", w["id"])
+			w["nachgearbeitet"] = true
+			_schreibe("mitarbeiter_fehler", {"mitarbeiter": m["id"], "vorgang": "kundenauftrag", "folge": "nacharbeit",
+				"kosten_eur": eur(kosten)})
+			_vorgang(meister, "qualitaetsfreigabe", w["id"], w["arbeit"], "zurueckgewiesen")
+			_vorgang(m, "kundenauftrag", w["id"], w["arbeit"], "nacharbeit")
+			return
+		_ruf_aendern(-1, "kundenauftrag_reklamiert", "mitarbeiter_fehler")
+		_schreibe("mitarbeiter_fehler", {"mitarbeiter": m["id"], "vorgang": "kundenauftrag", "folge": "kunde_kommt_zurueck",
+			"kosten_eur": eur(kosten)})
+		ergebnis = "mangelhaft"
+	var erloes := int(w["erloes_cent"])
+	var puenktlich := markttag <= int(w["frist_markttag"])
+	if not puenktlich:
+		erloes = KernRechnen.teile_gerundet(erloes * int(KUNDENWERKSTATT["verspaetung_promille"]), 1000)
+		kw["verspaetet"] = int(kw["verspaetet"]) + 1
+		_ruf_aendern(-1, "kundenauftrag_verspaetet", "kundenauftrag_abgeschlossen")
+	_buche(erloes)
+	kw["erloes_cent"] = int(kw["erloes_cent"]) + erloes
+	kw["erledigt"] = int(kw["erledigt"]) + 1
+	kw["laufend"].erase(w)
+	_schreibe("kundenauftrag_abgeschlossen", {"auftrag": w["id"], "arbeit": w["arbeit"], "erloes_eur": eur(erloes),
+		"puenktlich": puenktlich})
+	if m != null:
+		if meister != null and ergebnis == "erledigt":
+			_vorgang(meister, "qualitaetsfreigabe", w["id"], w["arbeit"], "freigegeben")
+		_vorgang(m, "kundenauftrag", w["id"], w["arbeit"], ergebnis)
+
+
+func kundenwerkstatt_ansicht() -> Dictionary:
+	var kw := kundenwerkstatt
+	var anfragen: Array = []
+	for x in kw["anfragen"]:
+		anfragen.append(x.duplicate())
+	var laufend: Array = []
+	for w in kw["laufend"]:
+		laufend.append({"id": w["id"], "arbeit": w["arbeit"], "rest_markttage": int(w["rest_markttage"]),
+			"erloes_cent": int(w["erloes_cent"]), "frist_markttag": int(w["frist_markttag"]),
+			"mitarbeiter": w.get("mitarbeiter", "inhaber")})
+	return {"anfragen": anfragen, "laufend": laufend, "erloes_cent": int(kw["erloes_cent"]), "erledigt": int(kw["erledigt"]),
+		"verspaetet": int(kw["verspaetet"])}
+
+
 # ------------------------------------------------------------------ Einkaeufer und Paketkauf (AP33)
 static func _einkauf_neu() -> Dictionary:
 	return {"auftrag": null, "pakete": [], "zaehler": 0}
@@ -2075,7 +2191,10 @@ func _werkstatt_mit_personal(buehnen: int) -> void:
 	var grenze := arbeiter.size() if buehnen < 0 else mini(buehnen, arbeiter.size())
 	var frei := arbeiter.duplicate()
 	var n := 0
-	for w in _nach_nummer(werkstatt):
+	var liste := _nach_nummer(werkstatt)
+	if konfig.get("kundenwerkstatt", false):  # Kundenauftraege haben einen Termin und gehen vor (AP34)
+		liste = _nach_nummer(kundenwerkstatt["laufend"]) + liste
+	for w in liste:
 		if n >= grenze:
 			break
 		n += 1
@@ -2088,16 +2207,21 @@ func _werkstatt_mit_personal(buehnen: int) -> void:
 				w.erase("mitarbeiter")
 			else:
 				w["mitarbeiter"] = wer
-				_schreibe("aufgabe_zugewiesen", {"mitarbeiter": wer, "aufgabe": "reparatur", "fahrzeug": w["fahrzeug"],
-					"tag": spieltag()})
+				var kunde: bool = not w.has("fahrzeug")
+				_schreibe("aufgabe_zugewiesen", {"mitarbeiter": wer, "aufgabe": "kundenauftrag" if kunde else "reparatur",
+					"fahrzeug": w["id"] if kunde else w["fahrzeug"], "tag": spieltag()})
 		var m: Variant = _mitarbeiter(w.get("mitarbeiter"))
 		if m != null and in_einarbeitung(m) and markttag % 2 == 1:
 			continue
 		w["rest_markttage"] -= 1
 		if w["rest_markttage"] <= 0:
-			_werkstatt_fertig(w)
-	# freie Mechaniker arbeiten Kundenauftraege ab (K10 Werkstattbeitrag): hoechstens kostendeckend, nie Gewinn
-	for wer in frei:
+			if str(w["id"]).begins_with("c"):
+				_kundenauftrag_fertig(w)
+			else:
+				_werkstatt_fertig(w)
+	# freie Mechaniker arbeiten Kundenauftraege ab (K10 Werkstattbeitrag): hoechstens kostendeckend, nie Gewinn;
+	# mit der echten Kundenwerkstatt (AP34) entfaellt diese Pauschale
+	for wer in ([] if konfig.get("kundenwerkstatt", false) else frei):
 		var m: Variant = _mitarbeiter(wer)
 		if m != null and not in_einarbeitung(m):
 			var gehalt := mini(int(m["gehalt_eur"]), int(KernAusbauDaten.ROLLEN["mechaniker"]["gehalt_eur"]))
@@ -2355,7 +2479,7 @@ func _personal_tag() -> void:
 		if m["letzter_markttag"] != null and markttag >= int(m["letzter_markttag"]):
 			_lohn(m)
 			personal["stellen"].erase(m)
-			for w in werkstatt:
+			for w in werkstatt + kundenwerkstatt["laufend"]:
 				if w.get("mitarbeiter", "") == m["id"]:
 					w.erase("mitarbeiter")
 	if markttag % int(modell["zeit"]["markttage_je_marktmonat"]) == 0:
@@ -3252,6 +3376,8 @@ func schritt() -> Array:
 	# 5. angebote
 	if neuer_spieltag:
 		_neue_angebote()
+		if konfig.get("kundenwerkstatt", false):  # Anfragen der Kunden (AP34)
+			_kundenanfragen_tag()
 		if konfig.get("einkauf", false):  # Pakete und Einkaeufer (AP33)
 			_pakete_tag()
 			if konfig.get("mitarbeiter", false):

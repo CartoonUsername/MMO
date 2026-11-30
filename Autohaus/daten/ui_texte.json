@@ -43,7 +43,8 @@
     "zweig",
     "betrieb",
     "verkauf",
-    "einkauf"
+    "einkauf",
+    "kundenwerkstatt"
   ],
   "bildschirme": [
     "alle",
@@ -73,7 +74,8 @@
     "zweig",
     "betrieb",
     "verkauf",
-    "einkauf"
+    "einkauf",
+    "kundenwerkstatt"
   ],
   "pflichtbildschirme": [
     "hauptmenue",
@@ -5643,6 +5645,110 @@
       "de": "{fahrzeug}  ·  einzeln {forderung}",
       "en": "{fahrzeug}  ·  single {forderung}",
       "bildschirm": "einkauf"
+    },
+    "hof.kundenwerkstatt.knopf": {
+      "de": "Kundenwerkstatt",
+      "en": "Customer workshop",
+      "bildschirm": "hof"
+    },
+    "kundenwerkstatt.uebersicht.titel": {
+      "de": "Kundenwerkstatt",
+      "en": "Customer workshop",
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.bilanz.zeile": {
+      "de": "Bisher verdient: {betrag}  ·  {erledigt} Aufträge erledigt, {spaet} davon zu spät",
+      "en": "Earned so far: {betrag}  ·  {erledigt} jobs done, {spaet} of them late",
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.hinweis.zeile": {
+      "de": "Kundenaufträge haben einen Abholtermin und gehen auf der Hebebühne vor; deine eigenen Autos warten dann. Zu spät fertig kostet Nachlass und Ruf.",
+      "en": "Customer jobs have a pick-up date and take the lift first; your own cars wait. Late jobs cost a discount and reputation.",
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.anfragen.titel": {
+      "de": "Anfragen heute",
+      "en": "Requests today",
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.keine_anfragen.zeile": {
+      "de": "Heute keine Anfragen.",
+      "en": "No requests today.",
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.anfrage.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{arbeit}: {anzahl} Markttag Arbeit, bringt {erloes}",
+        "other": "{arbeit}: {anzahl} Markttage Arbeit, bringt {erloes}"
+      },
+      "en": {
+        "one": "{arbeit}: {anzahl} market day of work, earns {erloes}",
+        "other": "{arbeit}: {anzahl} market days of work, earns {erloes}"
+      },
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.annehmen.knopf": {
+      "de": "Annehmen",
+      "en": "Accept",
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.ablehnen.knopf": {
+      "de": "Ablehnen",
+      "en": "Decline",
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.laufend.titel": {
+      "de": "In Arbeit",
+      "en": "In progress",
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.laeuft.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{arbeit}: noch {anzahl} Markttag, abholbereit bis Tag {tag}  ·  {wer}",
+        "other": "{arbeit}: noch {anzahl} Markttage, abholbereit bis Tag {tag}  ·  {wer}"
+      },
+      "en": {
+        "one": "{arbeit}: {anzahl} market day left, due on day {tag}  ·  {wer}",
+        "other": "{arbeit}: {anzahl} market days left, due on day {tag}  ·  {wer}"
+      },
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.inhaber.zeile": {
+      "de": "du selbst",
+      "en": "yourself",
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.arbeit_inspektion.option": {
+      "de": "Inspektion",
+      "en": "Service",
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.arbeit_reifenwechsel.option": {
+      "de": "Reifenwechsel",
+      "en": "Tyre change",
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.arbeit_bremsen.option": {
+      "de": "Bremsen erneuern",
+      "en": "Brake job",
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.arbeit_hu_vorbereitung.option": {
+      "de": "HU-Vorbereitung",
+      "en": "Inspection prep",
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.arbeit_zahnriemen.option": {
+      "de": "Zahnriemen wechseln",
+      "en": "Timing belt",
+      "bildschirm": "kundenwerkstatt"
+    },
+    "kundenwerkstatt.arbeit_kupplung.option": {
+      "de": "Kupplung tauschen",
+      "en": "Clutch replacement",
+      "bildschirm": "kundenwerkstatt"
     }
   }
 }
