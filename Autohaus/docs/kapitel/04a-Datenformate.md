@@ -55,6 +55,7 @@ Ergebnis am 2026-11-28 (letzter Lauf): `IN ORDNUNG: 0 Fehler, 52 Warnungen, 7 Hi
 | `daten/privatleben.json` | K5 | 79 KB | 4 Wohnstufen, 6 Beziehungen, 6 Hobbys, 10 Privatausgaben, 24 Erfolge | `validate_privatleben.py` |
 | `daten/pacing.json` | K6 | 115 KB | 3 Tagesphasen, 66 Freischaltungen, 12 Haltekurven, 9 Leerlaufregeln, 4 Härtegrade | `validate_pacing.py` |
 | `daten/fortschritt.json` | 06 | 2 KB | Nachweise je Händlerrang (Verkäufe, Ruf, Personal, Standorte), Freischaltungen; Eigenkapital und Ausbau aus K1 | `validate_daten.py` |
+| `daten/rivalen.json` | 06 | 2 KB | Zwei Rivalen mit Segmenten, Einkaufsabschlag, Preisaktion; Ankaufangebote für Langsteher | `validate_daten.py` |
 | `daten/sog.json` | K8 | 116 KB | 14 Antriebe, 26 Mechanismen mit Ethik, 30 Chronik-Typen, 12 Herausforderungen, 9 Szenarien | `validate_sog.py` |
 | `daten/funktionen.json` | K7 | 142 KB | 188 Funktionen, 28 Widersprüche, 33 Entscheidungen, 28 Vorbild-Vergleiche | `validate_funktionen.py` |
 | `daten/assets.json` | 05 | 30 KB | 53 Assets mit Herkunft, Lizenz, Aufwand, Kosten | `validate_assets.py` |

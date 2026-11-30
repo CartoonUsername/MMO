@@ -548,7 +548,7 @@ class AbendUndRuhetag(unittest.TestCase):
     """Abendabschluss und Sonntag als Ruhetag (AP11, 2026-11-30, Vorschlag Claude)."""
 
     def test_sonntag_ohne_angebote_kunden_und_orte(self):
-        s = S.Spiel("ruhe", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s = S.Spiel("ruhe", MODELL, KANON_KERN, dict(SPIELMODUS, rivalen=False), QUESTS, VERHANDLUNG)
         while s.spieltag < 7:
             s.schritt()
         self.assertTrue(s.ist_ruhetag())
@@ -1966,3 +1966,50 @@ class Saisonplanung(unittest.TestCase):
     def test_alter_modus(self):
         alt = S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V15), QUESTS, VERHANDLUNG)
         self.assertEqual(alt.befehl({"art": "einlagern", "fahrzeug": alt.bestand[0]["id"]})["grund"], "nicht_vorgesehen")
+
+
+class Rivalen(unittest.TestCase):
+    """AP38: Wegkauf montags, Preisaktion als Antwort, Ankaufangebote; Zahlen aus daten/rivalen.json."""
+
+    def spiel(self):
+        s = S.Spiel("rivalen", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        return s
+
+    def test_daten_aus_datei(self):
+        roh = json.load(open(os.path.join(os.path.dirname(HIER), "daten", "rivalen.json"), encoding="utf-8"))
+        self.assertEqual([r["id"] for r in S.RIVALEN["rivalen"]], [r["id"] for r in roh["rivalen"]])
+
+    def test_wegkauf_nur_echte_schnaeppchen(self):
+        s = self.spiel()
+        while s.markttag < 7 * 7:   # bis zum ersten Montag nach dem Start
+            s.schritt()
+        weg = [e["parameter"] for e in s.protokoll.ereignisse if e["id"] == "rivale_aufgetreten"
+               and e["parameter"]["anlass"] == "weggekauft"]
+        for w in weg:
+            self.assertNotIn(w["fahrzeug"], [a["id"] for a in s.angebote])
+
+    def test_preisaktion_senkt_nachfrage(self):
+        s = self.spiel()
+        r = S.RIVALEN["rivalen"][0]
+        s.rivalen["aktion_bis"][r["id"]] = s.markttag + 70
+        self.assertEqual(s.rivalen_promille(r["segmente"][0]), r["preisaktion_promille"])
+        self.assertEqual(s.rivalen_promille("oberklasse"), 1000)
+
+    def test_ankaufangebot_fuer_langsteher(self):
+        s = self.spiel()
+        p = s.bestand[0]
+        p["eingang_markttag"] = -200
+        p["fahrzeug"]["segment"] = "kompaktklasse"
+        s.markttag = 6
+        s.schritt()
+        x = next(x for x in s.rivalen["angebote"] if x["fahrzeug"] == p["id"])
+        self.assertEqual(x["preis_cent"], S.K.teile_gerundet(s.grosshandel_gebot_cent(p["id"]) * 1050, 1000))
+        kasse = s.kasse_cent
+        self.assertTrue(s.befehl({"art": "rivalenangebot", "angebot": x["id"]})["ok"])
+        self.assertEqual(s.kasse_cent - kasse, x["preis_cent"])
+        self.assertIsNone(s._suche(s.bestand, p["id"]))
+
+    def test_alter_modus(self):
+        alt = S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V16), QUESTS, VERHANDLUNG)
+        self.assertNotIn("rivalen", alt.schnappschuss())

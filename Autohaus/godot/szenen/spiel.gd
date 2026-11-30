@@ -45,6 +45,7 @@ var kundenwerkstatt_fenster: KundenwerkstattFenster  ## AP34: Kundenauftraege
 var rang_fenster: RangFenster          ## AP35: Haendlerrang
 var marke_fenster: MarkeFenster        ## AP36: Markenvertrag
 var kalender_fenster: MarktkalenderFenster  ## AP37: Saison, Marktwellen, Winterlager
+var rivalen_fenster: RivalenFenster    ## AP38: Rivalen-Autohaeuser
 var auszeichnen_fenster: AuszeichnenFenster
 
 var kopf: Label
@@ -99,9 +100,10 @@ func _ready() -> void:
 	rang_fenster = RangFenster.new()
 	marke_fenster = MarkeFenster.new()
 	kalender_fenster = MarktkalenderFenster.new()
+	rivalen_fenster = RivalenFenster.new()
 	for f in [boerse_fenster, werkstatt_fenster, auszeichnen_fenster, ausbau_fenster, immobilien_fenster, zweig_fenster, personal_fenster,
 			verkauf_fenster, betrieb_fenster, einkauf_fenster, kundenwerkstatt_fenster, rang_fenster,
-			marke_fenster, kalender_fenster]:
+			marke_fenster, kalender_fenster, rivalen_fenster]:
 		add_child(f)
 		f.befehl.connect(_auf_fenster_befehl.bind(f))
 		f.geschlossen.connect(_nach_fenster)
@@ -212,7 +214,7 @@ func _neues_spiel(seed: String) -> void:
 
 func _fenster_offen() -> bool:
 	for f in [fenster, gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster, abend_fenster, ausbau_fenster, immobilien_fenster, zweig_fenster, personal_fenster, verkauf_fenster, betrieb_fenster, einkauf_fenster,
-			kundenwerkstatt_fenster, rang_fenster, marke_fenster, kalender_fenster]:
+			kundenwerkstatt_fenster, rang_fenster, marke_fenster, kalender_fenster, rivalen_fenster]:
 		if f != null and f.visible:
 			return true
 	return false
@@ -626,7 +628,7 @@ func _baue_oberflaeche() -> void:
 	neu.pressed.connect(_neu_beginnen)
 	fuss.add_child(neu)
 	# Betriebsbereiche (AP26 bis AP31) hinter einem Knopf, damit die Fussleiste nicht ueberlaeuft
-	if ["ausbau", "immobilien", "zweigbetriebe", "mitarbeiter", "verkaufsprodukte", "einkauf", "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung"].any(func(x): return spiel.konfig.get(x, false)):
+	if ["ausbau", "immobilien", "zweigbetriebe", "mitarbeiter", "verkaufsprodukte", "einkauf", "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung", "rivalen"].any(func(x): return spiel.konfig.get(x, false)):
 		var betrieb := Button.new()
 		betrieb.text = _knopftext("hof.betrieb.knopf")
 		betrieb.pressed.connect(_betrieb_oeffnen)
@@ -981,7 +983,8 @@ func _betrieb_oeffnen() -> void:
 			["zweigbetriebe", "hof.zweig.knopf", zweig_fenster], ["mitarbeiter", "hof.personal.knopf", personal_fenster],
 			["verkaufsprodukte", "hof.verkauf.knopf", verkauf_fenster], ["einkauf", "hof.einkauf.knopf", einkauf_fenster],
 			["kundenwerkstatt", "hof.kundenwerkstatt.knopf", kundenwerkstatt_fenster],
-			["markenvertrag", "hof.marke.knopf", marke_fenster], ["saisonplanung", "hof.kalender.knopf", kalender_fenster]]:
+			["markenvertrag", "hof.marke.knopf", marke_fenster], ["saisonplanung", "hof.kalender.knopf", kalender_fenster],
+			["rivalen", "hof.rivalen.knopf", rivalen_fenster]]:
 		if spiel.konfig.get(b[0], false):
 			var f: FensterBasis = b[2]
 			betrieb_fenster.bereiche.append([b[1], func(): f.call("oeffne", spiel, kanon)])
@@ -1158,6 +1161,12 @@ func _mache_bilder(ordner: String) -> void:
 	kalender_fenster.oeffne(spiel, kanon)
 	await _bild(ordner, "spiel-22-kalender")
 	kalender_fenster.schliesse()
+	rivalen_fenster.oeffne(spiel, kanon)
+	await _bild(ordner, "spiel-23-rivalen")
+	rivalen_fenster.schliesse()
+	_betrieb_oeffnen()
+	await _bild(ordner, "spiel-24-betrieb-voll")
+	betrieb_fenster.schliesse()
 	print("SPIEL-FERTIG Tag=%d Kasse=%d Kapitel=%d Gesehen=%d Ereignisse=%d" % [spiel.spieltag(), spiel.kasse_cent,
 		_laufendes_kapitel(), spiel.gesehen.size(), spiel.protokoll.ereignisse.size()])
 	get_tree().quit()

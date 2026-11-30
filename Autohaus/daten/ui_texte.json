@@ -47,7 +47,8 @@
     "kundenwerkstatt",
     "rang",
     "marke",
-    "kalender"
+    "kalender",
+    "rivalen"
   ],
   "bildschirme": [
     "alle",
@@ -81,7 +82,8 @@
     "kundenwerkstatt",
     "rang",
     "marke",
-    "kalender"
+    "kalender",
+    "rivalen"
   ],
   "pflichtbildschirme": [
     "hauptmenue",
@@ -5966,6 +5968,56 @@
       "de": "Auslagern (ab Tag {tag})",
       "en": "Take out (from day {tag})",
       "bildschirm": "kalender"
+    },
+    "hof.rivalen.knopf": {
+      "de": "Konkurrenz",
+      "en": "Competition",
+      "bildschirm": "hof"
+    },
+    "rivalen.uebersicht.titel": {
+      "de": "Konkurrenz in Walbek",
+      "en": "Competition in Walbek",
+      "bildschirm": "rivalen"
+    },
+    "rivalen.hinweis.zeile": {
+      "de": "Montags kauft jeder Rivale ein echtes Schnäppchen weg; verkaufst du in seinen Segmenten zu gut, antwortet er mit einer Preisaktion. Für Langsteher bietet er dir einen Ankauf an.",
+      "en": "On Mondays each rival snaps up a real bargain; if you sell too well in their segments they answer with a price campaign. For slow sellers they offer to buy.",
+      "bildschirm": "rivalen"
+    },
+    "rivalen.schwerpunkt.zeile": {
+      "de": "Schwerpunkt: {segmente}  ·  dir weggekauft: {anzahl}",
+      "en": "Focus: {segmente}  ·  snapped from you: {anzahl}",
+      "bildschirm": "rivalen"
+    },
+    "rivalen.preisaktion.zeile": {
+      "de": "Preisaktion läuft bis Tag {tag}: in diesen Segmenten kommen weniger Kunden zu dir.",
+      "en": "Price campaign until day {tag}: fewer customers come to you in these segments.",
+      "bildschirm": "rivalen"
+    },
+    "rivalen.angebote.titel": {
+      "de": "Ankaufangebote für deine Langsteher",
+      "en": "Offers for your slow sellers",
+      "bildschirm": "rivalen"
+    },
+    "rivalen.keine_angebote.zeile": {
+      "de": "Gerade kein Angebot.",
+      "en": "No offer right now.",
+      "bildschirm": "rivalen"
+    },
+    "rivalen.angebot.zeile": {
+      "de": "{rivale} kauft {fahrzeug} für {preis} (bis Tag {tag})",
+      "en": "{rivale} buys {fahrzeug} for {preis} (until day {tag})",
+      "bildschirm": "rivalen"
+    },
+    "rivalen.annehmen.knopf": {
+      "de": "Verkaufen",
+      "en": "Sell",
+      "bildschirm": "rivalen"
+    },
+    "rivalen.ablehnen.knopf": {
+      "de": "Ablehnen",
+      "en": "Decline",
+      "bildschirm": "rivalen"
     }
   }
 }

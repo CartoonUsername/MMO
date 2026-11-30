@@ -53,6 +53,7 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   rang                     Haendlerrang mit Nachweisen fuer den naechsten Rang
   marken | markenvertrag kaldra [kuendigen] | neuwagen n1   Markenvertrag und Neuwagen-Kontingent
   kalender | einlagern f2 | auslagern f2   Saisonvorschau, Marktursachen, Winterlager
+  konkurrenz | rivalenangebot v1 ja|nein   Rivalen, Preisaktionen, Ankaufangebote
   kennzeichen              Zulassungsstelle: rotes Haendlerkennzeichen (600 EUR, ein Jahr, keine Kurzzeitkennzeichen)
   schrott f2               zum Schrottplatz Immen: verschrotten zum Schrottwert
   hu f2                    zur Pruefstelle fahren (HU 163 EUR, Nachpruefung 20 EUR)
@@ -579,6 +580,16 @@ class Textspiel:
             self.sag(f"  Winterlager {len(a['lager'])} von {a['lagerplaetze']}")
         elif c in ("einlagern", "auslagern") and args:
             if self.befehl({"art": c, "fahrzeug": args[0]})["ok"]:
+                self.sag("  Erledigt.")
+        elif c == "konkurrenz":
+            a = self.spiel.rivalen_ansicht()
+            for r in a["rivalen"]:
+                aktion = f", Preisaktion bis Tag {r['aktion_bis_tag']}" if r["aktion_bis_tag"] else ""
+                self.sag(f"  {r['name']}: {', '.join(r['segmente'])} · weggekauft {r['weggekauft']}{aktion}")
+            for x in a["angebote"]:
+                self.sag(f"  Angebot {x['id']}: {x['rivale']} kauft {x['fahrzeug']} fuer {eur(x['preis_cent'])}")
+        elif c == "rivalenangebot" and len(args) > 1:
+            if self.befehl({"art": "rivalenangebot", "angebot": args[0], "annehmen": args[1] == "ja"})["ok"]:
                 self.sag("  Erledigt.")
         elif c == "kennzeichen":
             r = self.befehl({"art": "haendlerkennzeichen"})

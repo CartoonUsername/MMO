@@ -95,7 +95,7 @@ TAGESUHR = {"beginn": 7 * 60, "feierabend": 19 * 60,
                         "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15,
                         "bankpartner": 45, "einkaufsauftrag": 10, "paket_kaufen": 30,
                         "kundenauftrag": 10, "markenvertrag": 60, "neuwagen_kaufen": 20,
-                        "einlagern": 30, "auslagern": 30}}
+                        "einlagern": 30, "auslagern": 30, "rivalenangebot": 15}}
 # Handlungen an einem Angebot: beim ersten Mal kommt die Wegzeit dazu (hinfahren, Termin, zurueck).
 MIT_WEG = ("pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine")
 
@@ -252,6 +252,8 @@ LERNEN = AUSBAU["lernen"]
 FORTSCHRITT = AUSBAU["fortschritt"]
 # Markenvertrag (AP36): Zahlen in daten/fortschritt.json markenvertrag.
 MARKENVERTRAG = FORTSCHRITT["markenvertrag"]
+# Rivalen-Autohaeuser (AP38): Zahlen in daten/rivalen.json.
+RIVALEN = AUSBAU["rivalen"]
 FEHLER = AUSBAU["fehler"]
 PERSONAL = {"anzeige_eur": 120, "bewerber_markttage": 14, "kuendigungsfrist_markttage": 28, "aufschlag_prozent": 22,
             "material_prozent": 30, "verkaeufer_promille": 250, "verkaeufer_deckel_promille": 500,
@@ -343,13 +345,14 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               "tagesuhr": True, "ruhetag": True, "diagnose": True, "ausbau": True, "immobilien": True,
               "zweigbetriebe": True, "mitarbeiter": True, "verkaufsprodukte": True,
               "inserate": True, "einkauf": True, "kundenwerkstatt": True,
-              "rangaufstieg": True, "markenvertrag": True, "saisonplanung": True}
+              "rangaufstieg": True, "markenvertrag": True, "saisonplanung": True,
+              "rivalen": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
 SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "ausbau", "immobilien", "zweigbetriebe",
                   "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf",
-                  "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung")
+                  "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung", "rivalen")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -372,6 +375,7 @@ SPIELMODUS_V12 = _modus_vor("kundenwerkstatt")      # Replay von Einkaeufer und 
 SPIELMODUS_V13 = _modus_vor("rangaufstieg")         # Replay der Kundenwerkstatt
 SPIELMODUS_V14 = _modus_vor("markenvertrag")        # Replay des Haendlerrangs
 SPIELMODUS_V15 = _modus_vor("saisonplanung")        # Replay des Markenvertrags
+SPIELMODUS_V16 = _modus_vor("rivalen")              # Replay von Saison und Winterlager
 
 
 class Spiel:
@@ -424,6 +428,7 @@ class Spiel:
         self.einkauf = self._einkauf_neu()  # Einkaufsauftrag und Pakete (AP33, konfig einkauf)
         self.kundenwerkstatt = self._kundenwerkstatt_neu()  # Kundenauftraege (AP34, konfig kundenwerkstatt)
         self.marke = self._marke_neu()  # Markenvertrag und Neuwagen (AP36, konfig markenvertrag)
+        self.rivalen = self._rivalen_neu()  # Rivalen-Autohaeuser (AP38, konfig rivalen)
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.diagnose = self._diagnose_neu()  # Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -632,6 +637,8 @@ class Spiel:
             ergebnis = self._einlagern(b)
         elif art == "auslagern":
             ergebnis = self._auslagern(b)
+        elif art == "rivalenangebot":
+            ergebnis = self._rivalenangebot(b)
         elif art == "angebot_besuchen":
             ergebnis = self._angebot_besuchen(b)
         elif art == "spielfigur":
@@ -1575,6 +1582,106 @@ class Spiel:
                          + [sid for sid, d in STANDORTE.items() if d["ab_stufe"] == stufe])
         self._schreibe("haendlerrang_erreicht", {"rang": neu, "nachweise": [n["id"] for n in a["nachweise"]],
                                                  "oeffnet": oeffnet, "tag": self.spieltag})
+
+
+    # ------------------------------------------------------------------ Rivalen-Autohaeuser (AP38)
+    @staticmethod
+    def _rivalen_neu() -> dict:
+        return {"aktion_bis": {}, "pause_bis": {}, "weggekauft": {}, "angebote": [], "angeboten": [], "zaehler": 0}
+
+    @staticmethod
+    def _rivale(rid: str) -> dict:
+        return next(r for r in RIVALEN["rivalen"] if r["id"] == rid)
+
+    def _rivalen_tag(self) -> None:
+        """Je Spieltag: montags kauft jeder Rivale ein echtes Schnaeppchen weg, Preisaktion als Antwort auf gute
+        Verkaeufe des Spielers in seinen Segmenten, Ankaufangebote fuer Langsteher."""
+        rv = self.rivalen
+        montag = self.ist_ruhetag(self.spieltag - 1) and not self.ist_ruhetag()
+        for r in RIVALEN["rivalen"]:
+            rid = r["id"]
+            if montag:
+                beste = None
+                for a in sorted(self.angebote, key=lambda x: _nummer(x["id"])):
+                    if a["fahrzeug"]["segment"] not in r["segmente"] or a.get("pruefauftrag") or a.get("besucht"):
+                        continue
+                    if a["forderung_cent"] * 1000 > a["marktwert_cent"] * (1000 - r["einkauf_marge_promille"]):
+                        continue
+                    if beste is None or a["forderung_cent"] * beste["marktwert_cent"] < beste["forderung_cent"] * a["marktwert_cent"]:
+                        beste = a
+                if beste is not None:
+                    self.angebote.remove(beste)
+                    rv["weggekauft"][rid] = rv["weggekauft"].get(rid, 0) + 1
+                    self._schreibe("rivale_aufgetreten", {"person": r["person"] or rid, "anlass": "weggekauft",
+                                                          "fahrzeug": beste["id"], "wirkung": "angebot_weg"})
+            fenster = r["preisaktion_fenster_spieltage"] * self.faktor
+            verkauft = sum(1 for (seg, _reg), tage in sorted(self.markt.eigene_verkaeufe.items()) if seg in r["segmente"]
+                           for t in tage if t > self.markttag - fenster)
+            if verkauft >= r["preisaktion_ab_verkaeufen"] and self.markttag >= rv["pause_bis"].get(rid, 0):
+                ende = self.markttag + r["preisaktion_spieltage"] * self.faktor
+                rv["aktion_bis"][rid] = ende
+                rv["pause_bis"][rid] = ende + r["pause_spieltage"] * self.faktor
+                self._schreibe("rivale_aufgetreten", {"person": r["person"] or rid, "anlass": "preisaktion", "fahrzeug": "",
+                                                      "wirkung": "nachfrage_minus"})
+        rv["angebote"] = [x for x in rv["angebote"] if x["bis_markttag"] >= self.markttag]
+        ank = RIVALEN["ankauf"]
+        for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
+            if p["id"] in rv["angeboten"] or p.get("standort") or p.get("lager") or self._blockiert(p) \
+                    or self.markttag - p["eingang_markttag"] < ank["ab_standzeit_markttage"]:
+                continue
+            r = next((r for r in RIVALEN["rivalen"] if p["fahrzeug"]["segment"] in r["segmente"]), None)
+            if r is None:
+                continue
+            rv["zaehler"] += 1
+            preis = K.teile_gerundet(self.grosshandel_gebot_cent(p["id"]) * ank["aufschlag_auf_grosshandel_promille"], 1000)
+            rv["angebote"].append({"id": f"v{rv['zaehler']}", "rivale": r["id"], "fahrzeug": p["id"], "preis_cent": preis,
+                                   "bis_markttag": self.markttag + ank["gilt_spieltage"] * self.faktor})
+            rv["angeboten"].append(p["id"])
+            self._schreibe("rivalenangebot_erhalten", {"person": r["person"] or r["id"], "art": "ankauf",
+                                                       "betrag_eur": eur(preis), "bedingungen": [p["id"]]})
+
+    def rivalen_promille(self, segment: str) -> int:
+        """Wirkung laufender Preisaktionen auf die eigene Kundschaft in einem Segment (1000 = keine)."""
+        wert = 1000
+        for r in RIVALEN["rivalen"]:
+            if segment in r["segmente"] and self.markttag < self.rivalen["aktion_bis"].get(r["id"], 0):
+                wert = wert * r["preisaktion_promille"] // 1000
+        return wert
+
+    def _rivalenangebot(self, b: dict) -> dict:
+        if not self.konfig.get("rivalen", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        rv = self.rivalen
+        x = self._suche(rv["angebote"], b.get("angebot"))
+        if x is None:
+            return {"ok": False, "grund": "angebot_unbekannt"}
+        rv["angebote"].remove(x)
+        r = self._rivale(x["rivale"])
+        p = self._suche(self.bestand, x["fahrzeug"])
+        if not b.get("annehmen", True):
+            self._schreibe("rivalenangebot_abgelehnt", {"person": r["person"] or r["id"], "fahrzeug": x["fahrzeug"]})
+            return {"ok": True}
+        if p is None:
+            return {"ok": False, "grund": "fahrzeug_unbekannt"}
+        sperre = self._blockiert(p)
+        if sperre:
+            return {"ok": False, "grund": sperre}
+        self._buche(x["preis_cent"])
+        self.bestand.remove(p)
+        self._schreibe("rivalenankauf_angenommen", {"person": r["person"] or r["id"], "fahrzeug": p["id"],
+                                                    "erloes_eur": eur(x["preis_cent"]),
+                                                    "verlust_eur": eur(p["ek_cent"] + p["reparatur_cent"] - x["preis_cent"])})
+        return {"ok": True, "erloes_cent": x["preis_cent"]}
+
+    def rivalen_ansicht(self) -> dict:
+        rv = self.rivalen
+        rivalen = []
+        for r in RIVALEN["rivalen"]:
+            bis = rv["aktion_bis"].get(r["id"], 0)
+            rivalen.append({"id": r["id"], "name": r["name"], "person": r["person"], "segmente": list(r["segmente"]),
+                            "aktion_bis_tag": bis // self.faktor + 1 if self.markttag < bis else 0,
+                            "weggekauft": rv["weggekauft"].get(r["id"], 0)})
+        return {"rivalen": rivalen, "angebote": [dict(x) for x in rv["angebote"]]}
 
 
     # ------------------------------------------------------------------ Saison und Marktwellen (AP37)
@@ -3382,6 +3489,8 @@ class Spiel:
             self._neue_angebote()
             if self.konfig.get("kundenwerkstatt", False):  # Anfragen der Kunden (AP34)
                 self._kundenanfragen_tag()
+            if self.konfig.get("rivalen", False):  # Rivalen handeln nach den neuen Angeboten (AP38)
+                self._rivalen_tag()
             if self.konfig.get("einkauf", False):  # Pakete und Einkaeufer (AP33)
                 self._pakete_tag()
                 if self.konfig.get("mitarbeiter", False):
@@ -3427,6 +3536,8 @@ class Spiel:
                     chance = chance * (1000 + WERBUNG[self.werbung["stufe"]]["promille"]) / 1000.0
             if self.konfig.get("markenvertrag", False) and self.marke["vertrag"] == f.marke:
                 chance = chance * MARKENVERTRAG["markenvertrauen_promille"] / 1000.0
+            if self.konfig.get("rivalen", False) and self.rivalen_promille(f.segment) != 1000:
+                chance = chance * self.rivalen_promille(f.segment) / 1000.0
             if K.zufall(self.seed, "kunden", p["id"], self.markttag, 0) >= chance:
                 continue
             if self.konfig["verkaufsgespraech"] == "spieler" and self.verhandlung:
@@ -4233,6 +4344,8 @@ class Spiel:
             stand["kundenwerkstatt"] = self.kundenwerkstatt
         if self.konfig.get("markenvertrag", False):
             stand["marke"] = self.marke
+        if self.konfig.get("rivalen", False):
+            stand["rivalen"] = self.rivalen
         return copy.deepcopy(stand)
 
     @classmethod
@@ -4272,6 +4385,7 @@ class Spiel:
         s.einkauf = stand.get("einkauf", s._einkauf_neu())
         s.kundenwerkstatt = stand.get("kundenwerkstatt", s._kundenwerkstatt_neu())
         s.marke = stand.get("marke", s._marke_neu())
+        s.rivalen = stand.get("rivalen", s._rivalen_neu())
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])

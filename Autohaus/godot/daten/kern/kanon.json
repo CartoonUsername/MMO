@@ -6426,6 +6426,28 @@
    "_herkunft": "w12_saison.json"
   },
   {
+   "id": "rivalenankauf_angenommen",
+   "bereich": "verkauf",
+   "beschreibung": "Ein Langsteher geht zum Angebot eines Rivalen vom Hof, knapp ueber dem Grosshandel.",
+   "parameter": {
+    "person": "id",
+    "fahrzeug": "id",
+    "erloes_eur": "betrag_eur",
+    "verlust_eur": "betrag_eur"
+   },
+   "_herkunft": "w13_rivalen.json"
+  },
+  {
+   "id": "rivalenangebot_abgelehnt",
+   "bereich": "verkauf",
+   "beschreibung": "Das Ankaufangebot eines Rivalen wird abgelehnt.",
+   "parameter": {
+    "person": "id",
+    "fahrzeug": "id"
+   },
+   "_herkunft": "w13_rivalen.json"
+  },
+  {
    "id": "jahresereignis_begonnen",
    "bereich": "zeit",
    "beschreibung": "Ein Eintrag des Jahreskalenders aus daten/welt.json hat begonnen: Fest, Messe, Saisonwechsel, Stichtag oder Jahreswechsel. Das Ereignis sagt nur, dass der Zeitabschnitt laeuft; welche Wirkung er hat, entscheiden K1 (Preise) und K4 (Quests).",
@@ -11697,6 +11719,7 @@
   "w10_kundenwerkstatt.json",
   "w11_markenvertrag.json",
   "w12_saison.json",
+  "w13_rivalen.json",
   "w1_weltbibel.json",
   "w2_fahrzeugkatalog.json",
   "w3_orte_zulassung_schrott.json",

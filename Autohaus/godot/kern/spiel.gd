@@ -24,7 +24,8 @@ const TAGESUHR := {"beginn": 420, "feierabend": 1140,
 		"haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20, "zweigbetrieb": 20,
 		"ueberstellen": 60, "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15, "bankpartner": 45,
 		"einkaufsauftrag": 10, "paket_kaufen": 30, "kundenauftrag": 10,
-		"markenvertrag": 60, "neuwagen_kaufen": 20, "einlagern": 30, "auslagern": 30}}
+		"markenvertrag": 60, "neuwagen_kaufen": 20, "einlagern": 30, "auslagern": 30,
+		"rivalenangebot": 15}}
 const MIT_WEG := ["pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine"]
 
 ## Probefahrt als Pruefstufe (wie spiel_ref): Sichtpruefung deckt nur ihre Baugruppen auf, der Rest kommt mit der
@@ -166,6 +167,12 @@ const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbew
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
 	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
+	"markenvertrag": true, "saisonplanung": true, "rivalen": true}
+## Der Spielmodus vor den Rivalen-Autohaeusern (bis Abend 2026-11-30).
+const SPIELMODUS_V16 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
 	"markenvertrag": true, "saisonplanung": true}
 ## Der Spielmodus vor Winterlager und Marktwellen (bis Abend 2026-11-30).
 const SPIELMODUS_V15 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -270,6 +277,7 @@ var werbung: Dictionary = {"stufe": 0, "tage": 0, "kosten_cent": 0}  ## Werbung 
 var einkauf: Dictionary = _einkauf_neu()  ## Einkaufsauftrag und Pakete (AP33, konfig einkauf)
 var kundenwerkstatt: Dictionary = _kundenwerkstatt_neu()  ## Kundenauftraege (AP34, konfig kundenwerkstatt)
 var marke: Dictionary = _marke_neu()  ## Markenvertrag und Neuwagen (AP36, konfig markenvertrag)
+var rivalen: Dictionary = _rivalen_neu()  ## Rivalen-Autohaeuser (AP38, konfig rivalen)
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
 var ruf_kaeufer := 0            ## Ruf bei Kaeufern in Punkten (0 = neutral)
 var diagnose: Dictionary = _diagnose_neu()  ## Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -386,6 +394,8 @@ func schnappschuss() -> Dictionary:
 		stand["kundenwerkstatt"] = kundenwerkstatt.duplicate(true)
 	if konfig.get("markenvertrag", false):
 		stand["marke"] = marke.duplicate(true)
+	if konfig.get("rivalen", false):
+		stand["rivalen"] = rivalen.duplicate(true)
 	return stand
 
 
@@ -442,6 +452,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.einkauf = KernRechnen.ganzzahlig(stand["einkauf"]) if stand.has("einkauf") else _einkauf_neu()
 	s.kundenwerkstatt = KernRechnen.ganzzahlig(stand["kundenwerkstatt"]) if stand.has("kundenwerkstatt") else _kundenwerkstatt_neu()
 	s.marke = KernRechnen.ganzzahlig(stand["marke"]) if stand.has("marke") else _marke_neu()
+	s.rivalen = KernRechnen.ganzzahlig(stand["rivalen"]) if stand.has("rivalen") else _rivalen_neu()
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -666,6 +677,8 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _einlagern(b)
 		"auslagern":
 			ergebnis = _auslagern(b)
+		"rivalenangebot":
+			ergebnis = _rivalenangebot(b)
 		"angebot_besuchen":
 			ergebnis = _angebot_besuchen(b)
 		"spielfigur":
@@ -1746,6 +1759,122 @@ func _rang_pruefen() -> void:
 	oeffnet.sort()
 	_schreibe("haendlerrang_erreicht", {"rang": neu, "nachweise": (a["nachweise"] as Array).map(func(n): return n["id"]),
 		"oeffnet": oeffnet, "tag": spieltag()})
+
+
+# ------------------------------------------------------------------ Rivalen-Autohaeuser (AP38)
+static func _rivalen_neu() -> Dictionary:
+	return {"aktion_bis": {}, "pause_bis": {}, "weggekauft": {}, "angebote": [], "angeboten": [], "zaehler": 0}
+
+
+static func _rivale(rid: String) -> Dictionary:
+	for r in KernAusbauDaten.RIVALEN["rivalen"]:
+		if r["id"] == rid:
+			return r
+	return {}
+
+
+static func _rivale_person(r: Dictionary) -> String:
+	return r["person"] if str(r["person"]) != "" else r["id"]
+
+
+func _rivalen_tag() -> void:
+	var rv := rivalen
+	var montag := ist_ruhetag(spieltag() - 1) and not ist_ruhetag()
+	for r in KernAusbauDaten.RIVALEN["rivalen"]:
+		var rid: String = r["id"]
+		if montag:
+			var beste: Variant = null
+			for a in _nach_nummer(angebote):
+				if not a["fahrzeug"]["segment"] in r["segmente"] or a.get("pruefauftrag", null) != null or a.get("besucht", false):
+					continue
+				if int(a["forderung_cent"]) * 1000 > int(a["marktwert_cent"]) * (1000 - int(r["einkauf_marge_promille"])):
+					continue
+				if beste == null or int(a["forderung_cent"]) * int(beste["marktwert_cent"]) < int(beste["forderung_cent"]) * int(a["marktwert_cent"]):
+					beste = a
+			if beste != null:
+				angebote.erase(beste)
+				rv["weggekauft"][rid] = int(rv["weggekauft"].get(rid, 0)) + 1
+				_schreibe("rivale_aufgetreten", {"person": _rivale_person(r), "anlass": "weggekauft", "fahrzeug": beste["id"],
+					"wirkung": "angebot_weg"})
+		var fenster := int(r["preisaktion_fenster_spieltage"]) * faktor
+		var verkauft := 0
+		for schluessel in markt.eigene_verkaeufe:
+			var seg: String = str(schluessel).split("|")[0]
+			if seg in r["segmente"]:
+				for t in markt.eigene_verkaeufe[schluessel]:
+					if int(t) > markttag - fenster:
+						verkauft += 1
+		if verkauft >= int(r["preisaktion_ab_verkaeufen"]) and markttag >= int(rv["pause_bis"].get(rid, 0)):
+			var ende := markttag + int(r["preisaktion_spieltage"]) * faktor
+			rv["aktion_bis"][rid] = ende
+			rv["pause_bis"][rid] = ende + int(r["pause_spieltage"]) * faktor
+			_schreibe("rivale_aufgetreten", {"person": _rivale_person(r), "anlass": "preisaktion", "fahrzeug": "",
+				"wirkung": "nachfrage_minus"})
+	rv["angebote"] = (rv["angebote"] as Array).filter(func(x): return int(x["bis_markttag"]) >= markttag)
+	var ank: Dictionary = KernAusbauDaten.RIVALEN["ankauf"]
+	for p in _nach_nummer(bestand):
+		if p["id"] in rv["angeboten"] or p.has("standort") or p.has("lager") or _blockiert(p) != "" \
+				or markttag - int(p["eingang_markttag"]) < int(ank["ab_standzeit_markttage"]):
+			continue
+		var r: Dictionary = {}
+		for x in KernAusbauDaten.RIVALEN["rivalen"]:
+			if p["fahrzeug"]["segment"] in x["segmente"]:
+				r = x
+				break
+		if r.is_empty():
+			continue
+		rv["zaehler"] = int(rv["zaehler"]) + 1
+		var preis := KernRechnen.teile_gerundet(grosshandel_gebot_cent(p["id"]) * int(ank["aufschlag_auf_grosshandel_promille"]), 1000)
+		rv["angebote"].append({"id": "v%d" % int(rv["zaehler"]), "rivale": r["id"], "fahrzeug": p["id"], "preis_cent": preis,
+			"bis_markttag": markttag + int(ank["gilt_spieltage"]) * faktor})
+		rv["angeboten"].append(p["id"])
+		_schreibe("rivalenangebot_erhalten", {"person": _rivale_person(r), "art": "ankauf", "betrag_eur": eur(preis),
+			"bedingungen": [p["id"]]})
+
+
+func rivalen_promille(segment: String) -> int:
+	var wert := 1000
+	for r in KernAusbauDaten.RIVALEN["rivalen"]:
+		if segment in r["segmente"] and markttag < int(rivalen["aktion_bis"].get(r["id"], 0)):
+			wert = wert * int(r["preisaktion_promille"]) / 1000
+	return wert
+
+
+func _rivalenangebot(b: Dictionary) -> Dictionary:
+	if not konfig.get("rivalen", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var rv := rivalen
+	var x: Variant = _suche(rv["angebote"], b.get("angebot"))
+	if x == null:
+		return {"ok": false, "grund": "angebot_unbekannt"}
+	rv["angebote"].erase(x)
+	var r := _rivale(x["rivale"])
+	var p: Variant = _suche(bestand, x["fahrzeug"])
+	if not b.get("annehmen", true):
+		_schreibe("rivalenangebot_abgelehnt", {"person": _rivale_person(r), "fahrzeug": x["fahrzeug"]})
+		return {"ok": true}
+	if p == null:
+		return {"ok": false, "grund": "fahrzeug_unbekannt"}
+	var sperre := _blockiert(p)
+	if sperre != "":
+		return {"ok": false, "grund": sperre}
+	_buche(int(x["preis_cent"]))
+	bestand.erase(p)
+	_schreibe("rivalenankauf_angenommen", {"person": _rivale_person(r), "fahrzeug": p["id"], "erloes_eur": eur(int(x["preis_cent"])),
+		"verlust_eur": eur(int(p["ek_cent"]) + int(p["reparatur_cent"]) - int(x["preis_cent"]))})
+	return {"ok": true, "erloes_cent": int(x["preis_cent"])}
+
+
+func rivalen_ansicht() -> Dictionary:
+	var liste: Array = []
+	for r in KernAusbauDaten.RIVALEN["rivalen"]:
+		var bis := int(rivalen["aktion_bis"].get(r["id"], 0))
+		liste.append({"id": r["id"], "name": r["name"], "person": r["person"], "segmente": (r["segmente"] as Array).duplicate(),
+			"aktion_bis_tag": bis / faktor + 1 if markttag < bis else 0, "weggekauft": int(rivalen["weggekauft"].get(r["id"], 0))})
+	var angebote_liste: Array = []
+	for x in rivalen["angebote"]:
+		angebote_liste.append(x.duplicate())
+	return {"rivalen": liste, "angebote": angebote_liste}
 
 
 # ------------------------------------------------------------------ Saison und Marktwellen (AP37)
@@ -3799,6 +3928,8 @@ func schritt() -> Array:
 		_neue_angebote()
 		if konfig.get("kundenwerkstatt", false):  # Anfragen der Kunden (AP34)
 			_kundenanfragen_tag()
+		if konfig.get("rivalen", false):  # Rivalen handeln nach den neuen Angeboten (AP38)
+			_rivalen_tag()
 		if konfig.get("einkauf", false):  # Pakete und Einkaeufer (AP33)
 			_pakete_tag()
 			if konfig.get("mitarbeiter", false):
@@ -3843,6 +3974,8 @@ func schritt() -> Array:
 				chance = chance * (1000 + int(WERBUNG[int(werbung["stufe"])]["promille"])) / 1000.0
 		if konfig.get("markenvertrag", false) and marke["vertrag"] == p["fahrzeug"]["marke"]:
 			chance = chance * int(MARKENVERTRAG["markenvertrauen_promille"]) / 1000.0
+		if konfig.get("rivalen", false) and rivalen_promille(p["fahrzeug"]["segment"]) != 1000:
+			chance = chance * rivalen_promille(p["fahrzeug"]["segment"]) / 1000.0
 		if KernZufall.zufall(seed, "kunden", p["id"], markttag, 0) >= chance:
 			continue
 		if konfig["verkaufsgespraech"] == "spieler" and not verhandlung.is_empty():

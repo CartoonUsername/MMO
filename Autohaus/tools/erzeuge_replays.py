@@ -968,7 +968,7 @@ def saison(modell, kanon, quests, drehbuch, vd) -> dict:
     """Saison und Marktwellen (AP37): ein Auto im Oktober einlagern, zu frueh auslagern und aus dem Lager inserieren
     (beides abgelehnt), nach der Mindestdauer auslagern; Meldungen zu Marktursachen ueber 60 Spieltage."""
     seed = "replay-saison"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+    konfig = dict(S.SPIELMODUS_V16, startkasse_cent=10_000_000)
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -1002,6 +1002,40 @@ def saison(modell, kanon, quests, drehbuch, vd) -> dict:
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), kalender=s.marktkalender())}
 
 
+def rivalen(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Rivalen-Autohaeuser (AP38): 70 Spieltage Story-Bot; Rivalen kaufen montags Schnaeppchen weg, reagieren mit
+    Preisaktionen auf gute Verkaeufe; das erste Ankaufangebot fuer einen Langsteher annehmen, das zweite ablehnen."""
+    seed = "replay-rivalen"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    entschieden = 0
+    for tag in range(70):
+        for x in list(s.rivalen["angebote"]):
+            if not s.ist_ruhetag() and entschieden < 2:
+                tu({"art": "rivalenangebot", "angebot": x["id"], "annehmen": entschieden == 0})
+                entschieden += 1
+        for _ in range(2):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    anlaesse = {e["parameter"]["anlass"] for e in s.protokoll.ereignisse if e["id"] == "rivale_aufgetreten"}
+    assert {"weggekauft", "preisaktion"} <= anlaesse, anlaesse
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    assert "rivalenankauf_angenommen" in ids and "rivalenangebot_abgelehnt" in ids
+    return {"name": "rivalen", "beschreibung": "Rivalen kaufen weg, Preisaktionen, Ankaufangebote (AP38, 2026-11-30).",
+            "seed": seed, "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), rivalen=s.rivalen_ansicht())}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -1028,7 +1062,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

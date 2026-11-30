@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-30",
+  "kapitel": "06",
+  "titel": "Rivalen-Autohaeuser",
+  "status": "Vorschlag (Claude, autorisiert nach CLAUDE.md; Inhaberwunsch V26). Alle Zahlen sind Schaetzung.",
+  "_hinweis": "AP38. Die zwei Konkurrenten der Weltkarte (K1 marktorte im Kern: Nordkranz-Filiale Walbek mit Vera Halm, Autohaus Lenkeit) handeln als eigene Akteure: montags kaufen sie dir ein echtes Schnaeppchen weg, verkaufst du in ihren Segmenten zu gut, starten sie eine befristete Preisaktion, und fuer Langsteher bieten sie dir einen Ankauf knapp ueber dem Grosshandel an. Jede Wirkung hat eine benannte Ursache (Kanon-Leitplanke), Zufall nur ueber den Seed.",
+  "_benutzt_kanon": [
+    "segmente",
+    "personen",
+    "ereignisse"
+  ],
+  "rivalen": [
+    {
+      "id": "nordkranz",
+      "name": "Nordkranz Automobile",
+      "person": "vera_halm",
+      "marktort": "nordkranz_filiale_walbek",
+      "segmente": [
+        "kleinwagen",
+        "kompaktklasse",
+        "mittelklasse",
+        "suv_gelaendewagen"
+      ],
+      "einkauf_marge_promille": 140,
+      "preisaktion_ab_verkaeufen": 7,
+      "preisaktion_promille": 850,
+      "preisaktion_spieltage": 14,
+      "pause_spieltage": 28,
+      "preisaktion_fenster_spieltage": 14
+    },
+    {
+      "id": "lenkeit",
+      "name": "Autohaus Lenkeit",
+      "person": "",
+      "marktort": "autohaus_lenkeit",
+      "segmente": [
+        "kompaktklasse",
+        "mittelklasse",
+        "obere_mittelklasse"
+      ],
+      "einkauf_marge_promille": 120,
+      "preisaktion_ab_verkaeufen": 6,
+      "preisaktion_promille": 900,
+      "preisaktion_spieltage": 10,
+      "pause_spieltage": 28,
+      "preisaktion_fenster_spieltage": 14
+    }
+  ],
+  "_rivalen_quelle": "Schaetzung (Claude): eine Kette kauft nur deutlich unter Marktwert (14 Prozent Abschlag), ein Familienbetrieb etwas naeher (12); Preisaktion minus 15 beziehungsweise 10 Prozent Kundschaft fuer zwei Wochen, wenn der Spieler in den letzten zwei Spielwochen sieben beziehungsweise sechs Autos in ihren Segmenten verkauft hat; danach vier Wochen Pause. Kalibriert mit dem Story-Bot (3 Seeds, 100 Spieltage): bei vier beziehungsweise drei Verkaeufen fiel die Umsatzrendite auf minus 2,4 Prozent (ohne Rivalen plus 0,1), bei sieben beziehungsweise sechs liegt sie bei minus 0,1.",
+  "ankauf": {
+    "_quelle": "Schaetzung (Claude): Ab 90 Markttagen Standzeit (K1 grosshandel.angebot_ab_markttage 60 plus Puffer) bietet ein Rivale 5 Prozent ueber dem Grosshandelsgebot; das Angebot gilt drei Spieltage.",
+    "ab_standzeit_markttage": 90,
+    "aufschlag_auf_grosshandel_promille": 1050,
+    "gilt_spieltage": 3
+  }
+}

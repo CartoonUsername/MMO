@@ -18,6 +18,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 PROJEKT = os.path.dirname(HIER)
 QUELLE = os.path.join(PROJEKT, "daten", "betrieb.json")
 FORTSCHRITT = os.path.join(PROJEKT, "daten", "fortschritt.json")
+RIVALEN = os.path.join(PROJEKT, "daten", "rivalen.json")
 ZIEL = os.path.join(PROJEKT, "godot", "kern", "wirtschaft", "ausbau_daten.gd")
 # Wirkungen, die der Kern rechnet; die uebrigen stehen in betrieb.json und kommen mit spaeteren Systemen.
 WIRKUNGEN = ("stellplaetze", "hebebuehnen", "kundenstrom_prozent", "grundstueck_qm")
@@ -66,8 +67,11 @@ def lade(pfad: str = QUELLE) -> dict:
     fortschritt = {"verkaeufe": dict(fs["aufstieg"]["verkaeufe"]), "ruf_min": int(fs["aufstieg"]["ruf_min"]),
                    "freischaltungen": {k: v for k, v in fs["freischaltungen"].items() if not k.startswith("_")},
                    "markenvertrag": {k: v for k, v in fs["markenvertrag"].items() if not k.startswith("_")}}
+    rv = json.load(open(RIVALEN, encoding="utf-8"))
+    rivalen = {"rivalen": [{k: v for k, v in r.items() if not k.startswith("_")} for r in rv["rivalen"]],
+               "ankauf": {k: v for k, v in rv["ankauf"].items() if not k.startswith("_")}}
     return {"stufen": stufen, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
-            "fortschritt": fortschritt,
+            "fortschritt": fortschritt, "rivalen": rivalen,
             "standorte": standorte, "hof_stellplatzkosten_zehntel": round(float(hof["stellplatzkosten_eur_je_markttag"]) * 10),
             "rollen": rollen, "lernen": lernen, "fehler": fehler}
 
@@ -90,6 +94,7 @@ def als_gdscript(d: dict) -> str:
     zeilen.append("const LERNEN := " + wert(d["lernen"]))
     zeilen.append("const FEHLER := " + wert(d["fehler"]))
     zeilen.append("const FORTSCHRITT := " + wert(d["fortschritt"]))
+    zeilen.append("const RIVALEN := " + wert(d["rivalen"]))
     return "\n".join(zeilen) + "\n"
 
 

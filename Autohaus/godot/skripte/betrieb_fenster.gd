@@ -8,7 +8,7 @@ var bereiche: Array = []  ## [[Textschluessel, Callable], ...]
 
 func _init() -> void:
 	breite = 520.0
-	hoehe = 420.0
+	hoehe = 640.0
 
 
 func oeffne(p_spiel: KernSpiel, p_kanon: Dictionary) -> void:
@@ -22,5 +22,5 @@ func zeichne() -> void:
 	for b in bereiche:
 		var ziel: Callable = b[1]
 		var k := knopf(inhalt, T.t(b[0]), func(): schliesse(); ziel.call())
-		k.custom_minimum_size = Vector2(0, 40)
+		k.custom_minimum_size = Vector2(0, 34)
 	knopf(zeile(), T.t("allgemein.schliessen.knopf"), schliesse)
