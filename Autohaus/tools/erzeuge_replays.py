@@ -436,6 +436,39 @@ def diagnose(modell, kanon, quests, drehbuch, vd) -> dict:
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), diagnose=s.diagnose_ansicht())}
 
 
+def zulassung_schrott(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Zulassungsstelle und Schrottplatz (AP18): rotes Kennzeichen, danach Probefahrten ohne HU kostenlos; das
+    billigste Fahrzeug geht zum Schrottwert an den Schrottplatz; dazu eine Woche Story-Bot."""
+    seed = "replay-zulassung"
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    tu({"art": "haendlerkennzeichen"})
+    tu({"art": "haendlerkennzeichen"})  # zweites Mal: schon vorhanden
+    billig = min(s.bestand, key=lambda p: s.grosshandel_gebot_cent(p["id"]))  # der Rostfall
+    tu({"art": "verschrotten", "fahrzeug": billig["id"]})
+    for tag in range(14):
+        for a in list(s.angebote):
+            if not a["fahrzeug"].get("hu_gueltig", True) and not a.get("probefahrt") \
+                    and a["fahrzeug"]["einkaufsquelle"] not in S.OHNE_PROBEFAHRT:
+                tu({"art": "probefahrt", "angebot": a["id"]})
+        for b in S.bot_befehle(s)[:4]:
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    arten = [e["befehl"]["art"] for e in tu.befehle if e["ok"]]
+    assert "verschrotten" in arten and arten.count("haendlerkennzeichen") == 1, arten
+    return {"name": "zulassung_schrott", "beschreibung": "Rotes Kennzeichen und Schrottplatz (AP18, 2026-11-30).",
+            "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": pruefwerte(s)}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -462,7 +495,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

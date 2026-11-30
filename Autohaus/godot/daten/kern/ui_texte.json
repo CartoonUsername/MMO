@@ -4145,6 +4145,51 @@
       "en": "rising interest rates",
       "bildschirm": "welt"
     },
+    "welt.aktion_zulassung.beschriftung": {
+      "de": "Rotes Kennzeichen",
+      "en": "Dealer plates",
+      "bildschirm": "welt"
+    },
+    "welt.aktion_schrott.beschriftung": {
+      "de": "Verschrotten",
+      "en": "Scrap a car",
+      "bildschirm": "welt"
+    },
+    "welt.zulassung.hinweis": {
+      "de": "Mit dem roten Händlerkennzeichen kosten Probefahrten ohne HU und die Abholung von der Auktion kein Kurzzeitkennzeichen mehr, ein Jahr lang.",
+      "en": "With red dealer plates, test drives without a valid inspection and collecting cars from the auction need no short-term plates, for one year.",
+      "bildschirm": "welt"
+    },
+    "welt.zulassung.knopf": {
+      "de": "Rotes Kennzeichen beantragen: {kosten}",
+      "en": "Apply for dealer plates: {kosten}",
+      "bildschirm": "welt"
+    },
+    "welt.zulassung_gilt.zeile": {
+      "de": "Euer rotes Kennzeichen gilt noch bis Tag {tag}.",
+      "en": "Your dealer plates are valid until day {tag}.",
+      "bildschirm": "welt"
+    },
+    "welt.zulassung_erteilt.meldung": {
+      "de": "Frau Brehm stempelt. Das rote Kennzeichen hängt ab jetzt im Büro.",
+      "en": "Ms Brehm stamps the form. The dealer plates now hang in the office.",
+      "bildschirm": "welt"
+    },
+    "welt.schrott.hinweis": {
+      "de": "Der Schrottplatz zahlt den Schrottwert und stellt den Verwertungsnachweis aus. Das lohnt nur, wenn der Export weniger bietet.",
+      "en": "The scrapyard pays the scrap value and issues the recycling certificate. Only worth it when export offers less.",
+      "bildschirm": "welt"
+    },
+    "welt.schrott.knopf": {
+      "de": "Verschrotten: {betrag} (Export {export})",
+      "en": "Scrap: {betrag} (export {export})",
+      "bildschirm": "welt"
+    },
+    "welt.schrott_erledigt.meldung": {
+      "de": "Die Presse läuft. Im Ordner liegt jetzt ein Verwertungsnachweis.",
+      "en": "The press is running. A recycling certificate is now in the file.",
+      "bildschirm": "welt"
+    },
     "werkstatt.abgelehnt.meldung": {
       "de": "Abgelehnt.",
       "en": "Refused.",

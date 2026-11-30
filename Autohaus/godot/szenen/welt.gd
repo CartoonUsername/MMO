@@ -375,7 +375,7 @@ func _ort_feld_zeichnen() -> void:
 	if not spiel_aus_stand:
 		ort_inhalt.add_child(_zeile(T.t("welt.nur_vorschau.zeile")))
 	var p: Variant = KernSpiel._suche(spiel.bestand, aktiv.fid) if spiel != null and aktiv != null else null
-	if p != null and e["aktion"] in ["hu", "aufbereitung", "fremdwerkstatt", "gebrauchtteil", "export"] \
+	if p != null and e["aktion"] in ["hu", "aufbereitung", "fremdwerkstatt", "gebrauchtteil", "export", "schrott"] \
 			and spiel._blockiert(p) == "in_arbeit":
 		ort_inhalt.add_child(_zeile(T.t("welt.auto_in_arbeit.zeile")))
 		p = null
@@ -454,6 +454,22 @@ func _ort_feld_zeichnen() -> void:
 					"abzug": T.eur(KernKalkulation.cent(float(gh["abzug_fix_eur"])))})))
 				_ort_knopf(T.t("welt.export.knopf", {"betrag": T.eur(spiel.grosshandel_gebot_cent(p["id"]))}),
 					{"art": "an_grosshandel", "fahrzeug": p["id"]})
+		"zulassung":
+			if spiel != null:
+				ort_inhalt.add_child(_zeile(T.t("welt.zulassung.hinweis")))
+				if spiel.haendlerkennzeichen_gilt():
+					ort_inhalt.add_child(_zeile(T.t("welt.zulassung_gilt.zeile", {"tag": int(spiel.haendlerkennzeichen_bis) / spiel.faktor + 1})))
+				else:
+					var hk: Dictionary = KernSpiel.HAENDLERKENNZEICHEN
+					_ort_knopf(T.t("welt.zulassung.knopf", {"kosten": T.eur(KernKalkulation.cent(float(hk["gebuehr_eur"] + hk["versicherung_eur"])))}),
+						{"art": "haendlerkennzeichen"})
+		"schrott":
+			if p == null:
+				ort_inhalt.add_child(_zeile(T.t("welt.nicht_dein_auto.zeile")))
+			else:
+				ort_inhalt.add_child(_zeile(T.t("welt.schrott.hinweis")))
+				_ort_knopf(T.t("welt.schrott.knopf", {"betrag": T.eur(spiel.schrott_gebot_cent(p["id"])),
+					"export": T.eur(spiel.grosshandel_gebot_cent(p["id"]))}), {"art": "verschrotten", "fahrzeug": p["id"]})
 		"markt":
 			if spiel != null:
 				if ort_bericht.is_empty():
@@ -579,6 +595,11 @@ func _ort_handeln(b: Dictionary) -> void:
 		_auto_weg(aktiv)
 	elif b["art"] == "markt_beobachten":
 		ort_bericht = r["bericht"]
+	elif b["art"] == "haendlerkennzeichen":
+		ort_meldung = T.t("welt.zulassung_erteilt.meldung")
+	elif b["art"] == "verschrotten":
+		ort_meldung = T.t("welt.schrott_erledigt.meldung")
+		_auto_weg(aktiv)
 	elif b["art"] == "kredit_aufnehmen":
 		ort_meldung = T.t("welt.kredit_gewaehrt.meldung") if r["gewaehrt"] else T.t("welt.kredit_abgelehnt.meldung")
 	elif b["art"] == "kredit_tilgen":

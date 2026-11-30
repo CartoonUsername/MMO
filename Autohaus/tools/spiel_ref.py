@@ -89,7 +89,7 @@ TAGESUHR = {"beginn": 7 * 60, "feierabend": 19 * 60,
             "minuten": {"pruefen": 20, "probefahrt": 30, "pruefauftrag": 30, "kaufen": 20, "hu_vorfuehren": 60,
                         "aufbereiten": 15, "fremdreparatur": 15, "gebrauchtteil": 30, "an_grosshandel": 20,
                         "markt_beobachten": 20, "kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120,
-                        "zertifizierung": 30}}
+                        "zertifizierung": 30, "haendlerkennzeichen": 45, "verschrotten": 30}}
 # Handlungen an einem Angebot: beim ersten Mal kommt die Wegzeit dazu (hinfahren, Termin, zurueck).
 MIT_WEG = ("pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine")
 
@@ -139,6 +139,13 @@ UNFALL_VERSCHWIEGEN_PROZENT = {"privatinserat": 10, "zeitungsanzeige": 11, "haen
                                "inzahlungnahme": 9, "insolvenzposten": 7, "behoerdenverkauf": 3, "leasingrueckgabe": 4,
                                "haendlerkollege": 5, "import": 14, "nachlass": 5, "bekanntenkreis": 3}
 UNFALL_ANTEIL_PROZENT = 26
+# Zulassungsstelle und Schrottplatz (AP18, Kanon-Vorschlag w3_orte_zulassung_schrott). Rotes Haendlerkennzeichen (06er):
+# Gebuehr 60 EUR plus Haftpflicht 540 EUR, gilt zwolf Marktmonate; solange es gilt, kosten Probefahrten ohne HU und die
+# Selbstabholung von der Auktion kein Kurzzeitkennzeichen (K1 nebenkosten 90 EUR). Schrottplatz: zahlt den Schrottwert
+# aus K1 bodenwert (marktwert.schrottwert_eur) und stellt den Verwertungsnachweis aus. Zahlen Vorschlag (Claude).
+ZULASSUNG_ORT = "zulassungsstelle"
+HAENDLERKENNZEICHEN = {"gebuehr_eur": 60, "versicherung_eur": 540, "marktmonate": 12}
+SCHROTT_ORT = "schrottplatz_immen"
 # Einzelne Pruefschritte am Angebot (K9 pruefschritte: Kosten, Minuten, Baugruppen mit Trefferwahrscheinlichkeit).
 PRUEFSCHRITTE = {
     "papierpruefung": {"kosten_eur": 0, "minuten": 15, "treffer": {}},
@@ -268,6 +275,7 @@ class Spiel:
         self.rivale_preiskampf = False
         self.pleite = False
         self.kredit: dict | None = None  # Betriebsmittelkredit der Regionalbank (nur wenn aufgenommen)
+        self.haendlerkennzeichen_bis: int | None = None  # letzter Markttag des roten Kennzeichens (AP18)
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.diagnose = self._diagnose_neu()  # Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -426,6 +434,10 @@ class Spiel:
             ergebnis = self._probefahrt(b)
         elif art == "pruefauftrag":
             ergebnis = self._pruefauftrag(b)
+        elif art == "haendlerkennzeichen":
+            ergebnis = self._haendlerkennzeichen(b)
+        elif art == "verschrotten":
+            ergebnis = self._verschrotten(b)
         elif art == "pruefschritt":
             ergebnis = self._pruefschritt(b)
         elif art == "pruefroutine":
@@ -929,6 +941,48 @@ class Spiel:
             "auftrag": w["id"], "fahrzeug": w["fahrzeug"], "kosten_eur": eur(w["kosten_cent"]),
             "dauer_stunden": w["stunden"], "zustand_nachher": ziel, "nacharbeit_noetig": notloesung})
 
+    # ------------------------------------------------------------------ Zulassungsstelle und Schrottplatz (AP18)
+    def haendlerkennzeichen_gilt(self) -> bool:
+        return self.haendlerkennzeichen_bis is not None and self.markttag <= self.haendlerkennzeichen_bis
+
+    def _haendlerkennzeichen(self, b: dict) -> dict:
+        """Rotes Haendlerkennzeichen an der Zulassungsstelle: fuer zwoelf Marktmonate keine Kurzzeitkennzeichen."""
+        if self.haendlerkennzeichen_gilt():
+            return {"ok": False, "grund": "schon_vorhanden"}
+        kosten = cent(HAENDLERKENNZEICHEN["gebuehr_eur"] + HAENDLERKENNZEICHEN["versicherung_eur"])
+        if kosten > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        self._buche(-kosten)
+        dauer = int(HAENDLERKENNZEICHEN["marktmonate"]) * int(self.modell["zeit"]["markttage_je_marktmonat"])
+        self.haendlerkennzeichen_bis = self.markttag + dauer - 1
+        self._schreibe("haendlerkennzeichen_erteilt", {
+            "ort": ZULASSUNG_ORT, "kosten_eur": eur(kosten),
+            "gueltig_bis_tag": self.haendlerkennzeichen_bis // self.faktor + 1})
+        return {"ok": True, "kosten_cent": kosten, "gueltig_bis_markttag": self.haendlerkennzeichen_bis}
+
+    def schrott_gebot_cent(self, fid: str) -> int:
+        """Was der Schrottplatz fuer ein Fahrzeug zahlt: der Schrottwert aus K1 (nur lesen)."""
+        p = self._suche(self.bestand, fid)
+        return cent(P.marktwert(self._fahrzeug(p["fahrzeug"]), self._tag(), self.markt, modell=self.modell,
+                                kanon=self.kanon)["schrottwert_eur"])
+
+    def _verschrotten(self, b: dict) -> dict:
+        """Ein Fahrzeug zum Schrottwert an den Schrottplatz Immen; es verlaesst den Bestand."""
+        p = self._suche(self.bestand, b.get("fahrzeug"))
+        if p is None:
+            return {"ok": False, "grund": "fahrzeug_unbekannt"}
+        sperre = self._blockiert(p)
+        if sperre:
+            return {"ok": False, "grund": sperre}
+        erloes = self.schrott_gebot_cent(p["id"])
+        self._buche(erloes)
+        self.bestand.remove(p)
+        self._schreibe("fahrzeug_verschrottet", {
+            "fahrzeug": p["id"], "ort": SCHROTT_ORT, "erloes_eur": eur(erloes),
+            "standtage": (self.markttag - p["eingang_markttag"] + self.faktor - 1) // self.faktor,
+            "verlust_eur": eur(p["ek_cent"] + p["reparatur_cent"] - erloes)})
+        return {"ok": True, "erloes_cent": erloes}
+
     # ------------------------------------------------------------------ Regionalbank
     def kreditlinie_cent(self) -> int:
         """60 Prozent des Marktwerts aller Fahrzeuge im Bestand (K1 finanzierung.kreditlinie_anteil_bestandswert)."""
@@ -1036,7 +1090,8 @@ class Spiel:
         selbst = b.get("selbst")
         if selbst is not None and (not isinstance(selbst, list) or any(x not in PROBEFAHRT_TREFFER for x in selbst)):
             return {"ok": False, "grund": "bauteil_unbekannt"}
-        kosten = 0 if a["fahrzeug"].get("hu_gueltig", True) else cent(self.modell["nebenkosten"]["kurzzeitkennzeichen_eur"])
+        kosten = 0 if a["fahrzeug"].get("hu_gueltig", True) or self.haendlerkennzeichen_gilt() \
+            else cent(self.modell["nebenkosten"]["kurzzeitkennzeichen_eur"])
         if kosten > self.kasse_cent:
             return {"ok": False, "grund": "liquiditaet"}
         if kosten:
@@ -2215,7 +2270,7 @@ class Spiel:
         kommission = cent(nk["auktion_kommission_fix_eur"] + nk["auktion_kommission_anteil"] * zuschlag / 100.0)
         transport = int(self.konfig["auktion_transport_cent"])
         if self.auktion.get("selbst_angereist"):
-            transport = cent(self.modell["nebenkosten"]["kurzzeitkennzeichen_eur"])
+            transport = 0 if self.haendlerkennzeichen_gilt() else cent(self.modell["nebenkosten"]["kurzzeitkennzeichen_eur"])
         if gewinnt and zuschlag + kommission + transport > self.kasse_cent:
             return {"ok": False, "grund": "liquiditaet"}
         los["status"] = "gewonnen" if gewinnt else "verloren"
@@ -2345,6 +2400,8 @@ class Spiel:
             stand["ruf_kaeufer"] = self.ruf_kaeufer
         if self.konfig.get("diagnose", False):
             stand["diagnose"] = self.diagnose
+        if self.haendlerkennzeichen_bis is not None:
+            stand["haendlerkennzeichen_bis"] = self.haendlerkennzeichen_bis
         return copy.deepcopy(stand)
 
     @classmethod
@@ -2373,6 +2430,7 @@ class Spiel:
         s.uhr_minuten = int(stand.get("uhr_minuten", TAGESUHR["beginn"]))
         s.ruf_kaeufer = int(stand.get("ruf_kaeufer", 0))
         s.diagnose = stand.get("diagnose", s._diagnose_neu())
+        s.haendlerkennzeichen_bis = stand.get("haendlerkennzeichen_bis")
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])

@@ -39,6 +39,8 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
                            Lackschichtmessung, Fehlerspeicher - deckt Betrug auf
   routine a3 kurz|haus     Pruefroutine in einem Gang (Kurzrunde ab 10 Besichtigungen)
   diagnose                 Diagnosestufe, Bonus, Hinweisquote, Routinen
+  kennzeichen              Zulassungsstelle: rotes Haendlerkennzeichen (600 EUR, ein Jahr, keine Kurzzeitkennzeichen)
+  schrott f2               zum Schrottplatz Immen: verschrotten zum Schrottwert
   hu f2                    zur Pruefstelle fahren (HU 163 EUR, Nachpruefung 20 EUR)
   aufbereiten f2 basis|standard|premium     zur Aufbereitung Walbek fahren
   fremd f2 kessel|jandt|brauch bauteil     zur Werkstatt Kessel, zum Reifenhaus Jandt oder zur Lackiererei Brauch
@@ -383,6 +385,15 @@ class Textspiel:
             if r["ok"]:
                 self.sag("  Befunde: " + (", ".join(r["befunde"]) or "keine"))
                 self.hinweise(args[0])
+        elif c == "kennzeichen":
+            r = self.befehl({"art": "haendlerkennzeichen"})
+            if r["ok"]:
+                self.sag(f"  Rotes Kennzeichen fuer {eur(r['kosten_cent'])}, gueltig bis Tag "
+                         f"{r['gueltig_bis_markttag'] // self.spiel.faktor + 1}.")
+        elif c == "schrott" and args:
+            r = self.befehl({"art": "verschrotten", "fahrzeug": args[0]})
+            if r["ok"]:
+                self.sag(f"  Verschrottet fuer {eur(r['erloes_cent'])}; der Verwertungsnachweis liegt im Ordner.")
         elif c == "diagnose":
             d = self.spiel.diagnose_ansicht()
             quote = "noch keine" if d["hinweisquote"] is None else f"{d['hinweisquote']} Prozent"

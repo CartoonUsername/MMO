@@ -1148,3 +1148,52 @@ class Diagnose(unittest.TestCase):
         geladen = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
         self.assertEqual(geladen.diagnose, s.diagnose)
         self.assertEqual(geladen.schnappschuss(), s.schnappschuss())
+
+
+class ZulassungUndSchrott(unittest.TestCase):
+    """Zulassungsstelle (rotes Kennzeichen) und Schrottplatz (AP18, Vorschlag Claude)."""
+
+    def spiel(self):
+        return S.Spiel("zulassung", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+
+    def test_rotes_kennzeichen_spart_kurzzeitkennzeichen_ein_jahr(self):
+        s = self.spiel()
+        self.assertNotIn("haendlerkennzeichen_bis", s.schnappschuss(), "ohne Kennzeichen byte-gleich")
+        kasse = s.kasse_cent
+        r = s.befehl({"art": "haendlerkennzeichen"})
+        self.assertTrue(r["ok"])
+        self.assertEqual(kasse - s.kasse_cent, 60000)
+        self.assertEqual(s.uhr_minuten, S.TAGESUHR["beginn"] + 45)
+        self.assertEqual(s.befehl({"art": "haendlerkennzeichen"})["grund"], "schon_vorhanden")
+        jahr = 12 * MODELL["zeit"]["markttage_je_marktmonat"]
+        self.assertEqual(s.haendlerkennzeichen_bis, jahr - 1)
+        a = None
+        for _ in range(7 * 80):
+            a = next((x for x in s.angebote if not x["fahrzeug"].get("hu_gueltig", True)
+                      and x["fahrzeug"]["einkaufsquelle"] not in S.OHNE_PROBEFAHRT), None)
+            if a:
+                break
+            s.schritt()
+        self.assertIsNotNone(a, "Angebot ohne HU")
+        if s.haendlerkennzeichen_gilt():
+            s.uhr_minuten = S.TAGESUHR["beginn"]
+            self.assertEqual(s.befehl({"art": "probefahrt", "angebot": a["id"]})["kosten_cent"], 0)
+        s.markttag = s.haendlerkennzeichen_bis + 1
+        self.assertFalse(s.haendlerkennzeichen_gilt(), "nach einem Jahr abgelaufen")
+        geladen = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(geladen.haendlerkennzeichen_bis, s.haendlerkennzeichen_bis)
+
+    def test_verschrotten_zahlt_schrottwert(self):
+        s = self.spiel()
+        p = min(s.bestand, key=lambda x: s.grosshandel_gebot_cent(x["id"]))
+        gebot = s.schrott_gebot_cent(p["id"])
+        wert = P.marktwert(s._fahrzeug(p["fahrzeug"]), s._tag(), s.markt, modell=MODELL, kanon=s.kanon)
+        self.assertEqual(gebot, S.cent(wert["schrottwert_eur"]))
+        self.assertGreaterEqual(gebot, 25000, "K1 schrottwert_min_eur")
+        kasse = s.kasse_cent
+        r = s.befehl({"art": "verschrotten", "fahrzeug": p["id"]})
+        self.assertTrue(r["ok"])
+        self.assertEqual(s.kasse_cent - kasse, gebot)
+        self.assertNotIn(p, s.bestand)
+        self.assertEqual(r["ereignisse"][-1]["id"], "fahrzeug_verschrottet")
+        self.assertEqual(s.befehl({"art": "verschrotten", "fahrzeug": p["id"]})["grund"], "fahrzeug_unbekannt")

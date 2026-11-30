@@ -6383,6 +6383,32 @@
    },
    "_begruendung": "R9 M13: Ausstellen statt verkaufen ist eine echte Abwaegung zwischen Geld und Sammlung. Ohne Ereignis mit gebundenem Kapital waere es eine folgenlose Dekoration.",
    "_herkunft": "w2_fahrzeugkatalog.json"
+  },
+  {
+   "id": "haendlerkennzeichen_erteilt",
+   "bereich": "geschaeft",
+   "beschreibung": "Die Zulassungsstelle erteilt dem Hof ein rotes Haendlerkennzeichen (06er) fuer ein Jahr: Probefahrten und Ueberfuehrungen ohne Kurzzeitkennzeichen.",
+   "parameter": {
+    "ort": "id",
+    "kosten_eur": "betrag_eur",
+    "gueltig_bis_tag": "ganzzahl"
+   },
+   "_begruendung": "Kanon betriebe.zulassungsstelle nennt Kurzzeitkennzeichen als Funktion; das rote Kennzeichen ist die Haendlerloesung dafuer (R2 Abschnitt 5) und macht den Ort zu einer Investitionsentscheidung statt zu einer Kulisse.",
+   "_herkunft": "w3_orte_zulassung_schrott.json"
+  },
+  {
+   "id": "fahrzeug_verschrottet",
+   "bereich": "geschaeft",
+   "beschreibung": "Ein Fahrzeug aus dem Bestand geht an den Schrottplatz; der Hof bekommt den Schrottwert und einen Verwertungsnachweis.",
+   "parameter": {
+    "fahrzeug": "id",
+    "ort": "id",
+    "erloes_eur": "betrag_eur",
+    "standtage": "ganzzahl",
+    "verlust_eur": "betrag_eur"
+   },
+   "_begruendung": "Gegenstueck zu fahrzeug_an_grosshandel_abgegeben fuer Fahrzeuge, deren Marktwert auf den Schrottwert (K1 bodenwert) gefallen ist: dort zahlt der Export weniger als die Presse.",
+   "_herkunft": "w3_orte_zulassung_schrott.json"
   }
  ],
  "statistik_einheiten": [
@@ -11319,6 +11345,7 @@
   "k9_einkauf_inspektion.json",
   "u1_bedienkonzept.json",
   "w1_weltbibel.json",
-  "w2_fahrzeugkatalog.json"
+  "w2_fahrzeugkatalog.json",
+  "w3_orte_zulassung_schrott.json"
  ]
 }

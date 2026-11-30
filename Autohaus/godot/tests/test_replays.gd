@@ -156,6 +156,11 @@ func test_diagnose() -> void:
 	_vergleiche(_pruefwerte(s), soll, "diagnose")
 
 
+func test_zulassung_schrott() -> void:
+	var r := _replay("zulassung_schrott")
+	_vergleiche(_pruefwerte(_spiele(r)), r["pruefwerte"], "zulassung_schrott")
+
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

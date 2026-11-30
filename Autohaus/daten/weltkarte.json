@@ -1126,6 +1126,14 @@
       {
         "ort": "autohaus_lenkeit",
         "aktion": "markt"
+      },
+      {
+        "ort": "zulassungsstelle",
+        "aktion": "zulassung"
+      },
+      {
+        "ort": "schrottplatz_immen",
+        "aktion": "schrott"
       }
     ]
   }

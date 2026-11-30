@@ -20,7 +20,8 @@ const KONFIG := {
 const TAGESUHR := {"beginn": 420, "feierabend": 1140,
 	"minuten": {"pruefen": 20, "probefahrt": 30, "pruefauftrag": 30, "kaufen": 20, "hu_vorfuehren": 60,
 		"aufbereiten": 15, "fremdreparatur": 15, "gebrauchtteil": 30, "an_grosshandel": 20, "markt_beobachten": 20,
-		"kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120, "zertifizierung": 30}}
+		"kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120, "zertifizierung": 30,
+		"haendlerkennzeichen": 45, "verschrotten": 30}}
 const MIT_WEG := ["pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine"]
 
 ## Probefahrt als Pruefstufe (wie spiel_ref): Sichtpruefung deckt nur ihre Baugruppen auf, der Rest kommt mit der
@@ -64,6 +65,10 @@ const PRUEFSCHRITTE := {
 	"lackschichtmessung": {"kosten_eur": 29, "minuten": 15, "treffer": {"karosserie": 90, "lack": 90}},
 	"fehlerspeicher": {"kosten_eur": 25, "minuten": 15, "treffer": {"motor": 85, "getriebe": 85, "elektrik": 85}},
 }
+## Zulassungsstelle und Schrottplatz (wie spiel_ref, AP18).
+const ZULASSUNG_ORT := "zulassungsstelle"
+const HAENDLERKENNZEICHEN := {"gebuehr_eur": 60, "versicherung_eur": 540, "marktmonate": 12}
+const SCHROTT_ORT := "schrottplatz_immen"
 const KALTSTART_TREFFER := {"motor": 65, "elektrik": 65}
 const PRUEFROUTINEN := {
 	"kurz": {"id": "routine_kurz", "besichtigungen": 10, "stufe": 1, "minuten": 28, "zeitgewinn_prozent": 25},
@@ -141,6 +146,7 @@ var taeuschungen := 0
 var rivale_preiskampf := false
 var pleite := false
 var kredit: Variant = null      ## Betriebsmittelkredit der Regionalbank (Dictionary) oder null
+var haendlerkennzeichen_bis: Variant = null  ## letzter Markttag des roten Kennzeichens (AP18) oder null
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
 var ruf_kaeufer := 0            ## Ruf bei Kaeufern in Punkten (0 = neutral)
 var diagnose: Dictionary = _diagnose_neu()  ## Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -235,6 +241,8 @@ func schnappschuss() -> Dictionary:
 		stand["ruf_kaeufer"] = ruf_kaeufer
 	if konfig.get("diagnose", false):
 		stand["diagnose"] = diagnose.duplicate(true)
+	if haendlerkennzeichen_bis != null:
+		stand["haendlerkennzeichen_bis"] = haendlerkennzeichen_bis
 	return stand
 
 
@@ -280,6 +288,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.uhr_minuten = int(stand.get("uhr_minuten", TAGESUHR["beginn"]))
 	s.ruf_kaeufer = int(stand.get("ruf_kaeufer", 0))
 	s.diagnose = KernRechnen.ganzzahlig(stand["diagnose"]) if stand.has("diagnose") else _diagnose_neu()
+	s.haendlerkennzeichen_bis = int(stand["haendlerkennzeichen_bis"]) if stand.get("haendlerkennzeichen_bis") != null else null
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -466,6 +475,10 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _probefahrt(b)
 		"pruefauftrag":
 			ergebnis = _pruefauftrag(b)
+		"haendlerkennzeichen":
+			ergebnis = _haendlerkennzeichen(b)
+		"verschrotten":
+			ergebnis = _verschrotten(b)
 		"pruefschritt":
 			ergebnis = _pruefschritt(b)
 		"pruefroutine":
@@ -1032,6 +1045,48 @@ func _werkstatt_fertig(w: Dictionary) -> void:
 		"nacharbeit_noetig": notloesung})
 
 
+# ------------------------------------------------------------------ Zulassungsstelle und Schrottplatz (AP18)
+func haendlerkennzeichen_gilt() -> bool:
+	return haendlerkennzeichen_bis != null and markttag <= int(haendlerkennzeichen_bis)
+
+
+func _haendlerkennzeichen(_b: Dictionary) -> Dictionary:
+	if haendlerkennzeichen_gilt():
+		return {"ok": false, "grund": "schon_vorhanden"}
+	var kosten := KernKalkulation.cent(float(HAENDLERKENNZEICHEN["gebuehr_eur"] + HAENDLERKENNZEICHEN["versicherung_eur"]))
+	if kosten > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	_buche(-kosten)
+	var dauer := int(HAENDLERKENNZEICHEN["marktmonate"]) * int(modell["zeit"]["markttage_je_marktmonat"])
+	haendlerkennzeichen_bis = markttag + dauer - 1
+	_schreibe("haendlerkennzeichen_erteilt", {"ort": ZULASSUNG_ORT, "kosten_eur": eur(kosten),
+		"gueltig_bis_tag": int(haendlerkennzeichen_bis) / faktor + 1})
+	return {"ok": true, "kosten_cent": kosten, "gueltig_bis_markttag": haendlerkennzeichen_bis}
+
+
+func schrott_gebot_cent(fid: String) -> int:
+	var p: Variant = _suche(bestand, fid)
+	if p == null:
+		return 0
+	return KernKalkulation.cent(float(KernBewertung.marktwert(p["fahrzeug"], _tag(), markt, modell, kanon)["schrottwert_eur"]))
+
+
+func _verschrotten(b: Dictionary) -> Dictionary:
+	var p: Variant = _suche(bestand, b.get("fahrzeug"))
+	if p == null:
+		return {"ok": false, "grund": "fahrzeug_unbekannt"}
+	var sperre := _blockiert(p)
+	if sperre != "":
+		return {"ok": false, "grund": sperre}
+	var erloes := schrott_gebot_cent(p["id"])
+	_buche(erloes)
+	bestand.erase(p)
+	_schreibe("fahrzeug_verschrottet", {"fahrzeug": p["id"], "ort": SCHROTT_ORT, "erloes_eur": eur(erloes),
+		"standtage": (markttag - int(p["eingang_markttag"]) + faktor - 1) / faktor,
+		"verlust_eur": eur(int(p["ek_cent"]) + int(p["reparatur_cent"]) - erloes)})
+	return {"ok": true, "erloes_cent": erloes}
+
+
 # ------------------------------------------------------------------ Regionalbank (Spiegel von spiel_ref)
 func kreditlinie_cent() -> int:
 	var tag := _tag()
@@ -1141,7 +1196,7 @@ func _probefahrt(b: Dictionary) -> Dictionary:
 			if not PROBEFAHRT_TREFFER.has(x):
 				return {"ok": false, "grund": "bauteil_unbekannt"}
 	var kosten := 0
-	if not a["fahrzeug"].get("hu_gueltig", true):
+	if not a["fahrzeug"].get("hu_gueltig", true) and not haendlerkennzeichen_gilt():
 		kosten = KernKalkulation.cent(float(modell["nebenkosten"]["kurzzeitkennzeichen_eur"]))
 	if kosten > kasse_cent:
 		return {"ok": false, "grund": "liquiditaet"}
@@ -2430,7 +2485,7 @@ func _auktion_bieten(b: Dictionary) -> Dictionary:
 	var kommission := KernKalkulation.cent(float(nk["auktion_kommission_fix_eur"]) + float(nk["auktion_kommission_anteil"]) * zuschlag / 100.0)
 	var transport := int(konfig["auktion_transport_cent"])
 	if auktion.get("selbst_angereist", false):
-		transport = KernKalkulation.cent(float(modell["nebenkosten"]["kurzzeitkennzeichen_eur"]))
+		transport = 0 if haendlerkennzeichen_gilt() else KernKalkulation.cent(float(modell["nebenkosten"]["kurzzeitkennzeichen_eur"]))
 	if gewinnt and zuschlag + kommission + transport > kasse_cent:
 		return {"ok": false, "grund": "liquiditaet"}
 	los["status"] = "gewonnen" if gewinnt else "verloren"

@@ -1,0 +1,25 @@
+{
+  "kapitel": "W1",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-30",
+  "_kennung": "w3_orte_zulassung_schrott",
+  "_status": "Vorschlag (Claude). Ergaenzt den Kanon, aendert nichts darin.",
+  "_hinweis": "AP18: Zulassungsstelle (Kanon betriebe.zulassungsstelle: Zulassung, Abmeldung, Kurzzeitkennzeichen) und Schrottplatz Immen (welt.json: 'Hier wird ein Fahrzeug zu einem Verwertungsnachweis') bekommen Spielwirkung. Dafuer fehlen zwei Ereignisse. Regeln und Zahlen stehen in tools/spiel_ref.py und docs/kapitel/06-Produktion-und-Veroeffentlichung.md (Stand M2).",
+  "ereignisse": [
+    {
+      "id": "haendlerkennzeichen_erteilt",
+      "bereich": "geschaeft",
+      "beschreibung": "Die Zulassungsstelle erteilt dem Hof ein rotes Haendlerkennzeichen (06er) fuer ein Jahr: Probefahrten und Ueberfuehrungen ohne Kurzzeitkennzeichen.",
+      "parameter": {"ort": "id", "kosten_eur": "betrag_eur", "gueltig_bis_tag": "ganzzahl"},
+      "_begruendung": "Kanon betriebe.zulassungsstelle nennt Kurzzeitkennzeichen als Funktion; das rote Kennzeichen ist die Haendlerloesung dafuer (R2 Abschnitt 5) und macht den Ort zu einer Investitionsentscheidung statt zu einer Kulisse."
+    },
+    {
+      "id": "fahrzeug_verschrottet",
+      "bereich": "geschaeft",
+      "beschreibung": "Ein Fahrzeug aus dem Bestand geht an den Schrottplatz; der Hof bekommt den Schrottwert und einen Verwertungsnachweis.",
+      "parameter": {"fahrzeug": "id", "ort": "id", "erloes_eur": "betrag_eur", "standtage": "ganzzahl", "verlust_eur": "betrag_eur"},
+      "_begruendung": "Gegenstueck zu fahrzeug_an_grosshandel_abgegeben fuer Fahrzeuge, deren Marktwert auf den Schrottwert (K1 bodenwert) gefallen ist: dort zahlt der Export weniger als die Presse."
+    }
+  ]
+}
