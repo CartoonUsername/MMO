@@ -506,7 +506,7 @@ def ausbau(modell, kanon, quests, drehbuch, vd) -> dict:
     """Bau-Engine (AP26): erst der achte Platz und das Schild, dann die mittlere Reihe und die zweite Hebebuehne;
     Abgelehnte: Voraussetzung fehlt, dritte Baustelle. Dazu drei Wochen Story-Bot mit nur einer Hebebuehne."""
     seed = "replay-ausbau"
-    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS_V6), quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
         tu(b)
@@ -531,8 +531,43 @@ def ausbau(modell, kanon, quests, drehbuch, vd) -> dict:
             s.schritt()
     assert len(s.ausbau["fertig"]) >= 5, s.ausbau
     return {"name": "ausbau", "beschreibung": "Bau-Engine mit Ausbaustufen aus K10 (AP26, 2026-11-30).",
-            "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag,
+            "seed": seed, "konfig": S.SPIELMODUS_V6, "mit_geschichte": True, "markttage": s.markttag,
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), ausbau=s.ausbau_ansicht())}
+
+
+def immobilien(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Immobilien-Engine (AP28): Lagerplatz in Walbek kaufen, Halle in Lindhafen pachten, ueber ein Marktjahr
+    Pacht, Grundsteuer und Bewertung; dann den Lagerplatz verpachten, die Pacht beenden und verkaufen."""
+    seed = "replay-immobilien"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=15_000_000)  # genug fuer einen Grundstueckskauf
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    tu({"art": "grundstueck", "grundstueck": "lagerplatz_walbek", "aktion": "kaufen"})
+    tu({"art": "grundstueck", "grundstueck": "lagerplatz_walbek", "aktion": "pachten"})   # gehoert schon uns
+    tu({"art": "grundstueck", "grundstueck": "halle_lindhafen", "aktion": "pachten"})
+    tu({"art": "grundstueck", "grundstueck": "bauluecke_grauthal", "aktion": "kaufen"})   # zu teuer
+    for tag in range(50):
+        if tag == 30:
+            tu({"art": "grundstueck", "grundstueck": "halle_lindhafen", "aktion": "pacht_beenden"})
+            tu({"art": "grundstueck", "grundstueck": "lagerplatz_walbek", "aktion": "verpachten"})
+        if tag == 49:
+            tu({"art": "grundstueck", "grundstueck": "lagerplatz_walbek", "aktion": "verkaufen"})
+        for b in S.bot_befehle(s)[:4]:
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    assert "grundsteuer_gezahlt" in ids and "pacht_abgerechnet" in ids, "ein Marktjahr"
+    return {"name": "immobilien", "beschreibung": "Grundstuecke kaufen, pachten, verpachten, verkaufen (AP28, "
+            "2026-11-30).", "seed": seed, "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), immobilien=s.immobilien_ansicht())}
 
 
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
@@ -561,7 +596,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

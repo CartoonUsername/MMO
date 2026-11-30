@@ -40,6 +40,8 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   routine a3 kurz|haus     Pruefroutine in einem Gang (Kurzrunde ab 10 Besichtigungen)
   diagnose                 Diagnosestufe, Bonus, Hinweisquote, Routinen
   figur Ada Dornegg [frau|herr|keine] [werkstatt|verkauf|kaufmann]   Spielfigur festlegen (nur am ersten Morgen)
+  ausbau | bauen stufe     Ausbaustufen mit Status, eine Stufe beauftragen (Bau-Engine)
+  grundstuecke | grundstueck id kaufen|pachten|pacht_beenden|verpachten|verpachtung_beenden|verkaufen
   kennzeichen              Zulassungsstelle: rotes Haendlerkennzeichen (600 EUR, ein Jahr, keine Kurzzeitkennzeichen)
   schrott f2               zum Schrottplatz Immen: verschrotten zum Schrottwert
   hu f2                    zur Pruefstelle fahren (HU 163 EUR, Nachpruefung 20 EUR)
@@ -412,6 +414,31 @@ class Textspiel:
                              "startauto": "kleinwagen"})
             if r["ok"]:
                 self.sag(f"  Du bist {args[0]} {args[1]} ({herkunft}).")
+        elif c == "ausbau":
+            a = self.spiel.ausbau_ansicht()
+            self.sag(f"  Grundstueck {a['grundstueck_qm']} qm, frei {a['freie_flaeche_qm']} qm · {a['stellplaetze']} Stellplaetze"
+                     f" · {a['hebebuehnen']} Hebebuehnen · Kundenstrom +{a['kundenstrom_prozent']}")
+            for b in a["baustellen"]:
+                self.sag(f"  Baustelle {b['stufe']}: noch {b['rest_tage']} Tage")
+            for st, status in a["stufen"].items():
+                if status in ("moeglich", "im_bau"):
+                    d = S.AUSBAU["stufen"][st]
+                    self.sag(f"  {st}: {status} · {d['kosten_eur']} EUR, {d['dauer_tage']} Tage")
+        elif c == "bauen" and args:
+            r = self.befehl({"art": "ausbauen", "stufe": args[0]})
+            if r["ok"]:
+                self.sag(f"  Beauftragt fuer {eur(r['kosten_cent'])}, fertig in {r['tage']} Tagen.")
+        elif c == "grundstuecke":
+            a = self.spiel.immobilien_ansicht()
+            self.sag(f"  Grundbesitz {eur(a['grundbesitz_cent'])} · beleihbar {eur(a['beleihung_cent'])}"
+                     f" · Abstellplaetze ausserhalb {a['abstellplaetze']}")
+            for gid, g in a["grundstuecke"].items():
+                self.sag(f"  {gid}: {g['status']} · {g['qm']} qm, Wert {eur(g['wert_cent'])} · kaufen {eur(g['kaufpreis_cent'])}"
+                         f" · Pacht {eur(g['pacht_cent'])} im Monat · {g['plaetze']} Plaetze")
+        elif c == "grundstueck" and len(args) > 1:
+            r = self.befehl({"art": "grundstueck", "grundstueck": args[0], "aktion": args[1]})
+            if r["ok"]:
+                self.sag("  Erledigt.")
         elif c == "kennzeichen":
             r = self.befehl({"art": "haendlerkennzeichen"})
             if r["ok"]:

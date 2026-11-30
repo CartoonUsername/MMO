@@ -182,6 +182,17 @@ func test_ausbau() -> void:
 	_vergleiche(_pruefwerte(s), soll, "ausbau")
 
 
+func test_immobilien() -> void:
+	# Immobilien-Engine (AP28): Kauf, Pacht, Grundsteuer, Bewertung, Verkauf wie in Python.
+	var r := _replay("immobilien")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.immobilien_ansicht(), "", true),
+		JSON.stringify(KernRechnen.ganzzahlig(soll["immobilien"]), "", true), "Immobilien-Ansicht")
+	soll.erase("immobilien")
+	_vergleiche(_pruefwerte(s), soll, "immobilien")
+
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

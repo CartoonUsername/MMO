@@ -154,6 +154,22 @@ ANREDEN = ("frau", "herr", "keine")
 # Bau-Engine (AP26, K10 ausbaustufen): hoechstens zwei Baustellen zugleich; Flaechen in Zehntel-Quadratmetern.
 BAUSTELLEN_MAX = 2
 AUSBAU = AD.lade()
+# Immobilien-Engine (AP28, Inhaberwunsch V23; Zahlen Vorschlag Claude nach Recherche): Gewerbegrundstuecke aus
+# weltkarte.json grundstuecke (Test auf Gleichheit). Kauf: Preis plus 6,5 Prozent Nebenkosten (Grunderwerbsteuer 5,
+# Notar und Grundbuch 1,5); Verkauf: minus 3,6 Prozent Makler. Pacht 5 Prozent des Werts im Jahr, Verpachtung 4,5.
+# Grundsteuer 0,3 Prozent im Marktjahr; Wert je Marktjahr plus 2,5 Prozent, gestreut von minus 0,5 bis plus 6,5.
+# Beleihung: 60 Prozent des Beleihungswerts (80 Prozent des Verkehrswerts) zusaetzlich zur Kreditlinie.
+# Der Hof Dornegg (Walbek, 95 EUR je qm) ist eigen und unverkaeuflich, zaehlt aber fuer Grundsteuer und Beleihung.
+GRUNDSTUECKE = {
+    "lagerplatz_walbek": {"qm": 650, "eur_qm": 95, "nutzung": "abstellflaeche", "plaetze": 20, "gebaeude_eur": 0},
+    "freiflaeche_bockwiesen": {"qm": 1800, "eur_qm": 55, "nutzung": "abstellflaeche", "plaetze": 50, "gebaeude_eur": 0},
+    "bauluecke_grauthal": {"qm": 780, "eur_qm": 210, "nutzung": "bauland", "plaetze": 0, "gebaeude_eur": 0},
+    "halle_lindhafen": {"qm": 1200, "eur_qm": 140, "nutzung": "halle", "plaetze": 24, "gebaeude_eur": 60000},
+}
+HOF_EUR_QM = 95
+IMMO = {"kauf_nebenkosten_promille": 65, "verkauf_promille": 36, "pacht_promille_jahr": 50,
+        "verpachtung_promille_jahr": 45, "grundsteuer_promille_jahr": 3, "beleihung_promille": 480,
+        "wert_promille_jahr": 25, "streuung_promille": [-30, 40]}
 ZULASSUNG_ORT = "zulassungsstelle"
 HAENDLERKENNZEICHEN = {"gebuehr_eur": 60, "versicherung_eur": 540, "marktmonate": 12}
 SCHROTT_ORT = "schrottplatz_immen"
@@ -234,19 +250,22 @@ def _nummer(kennung: str) -> int:
 # So spielt das Spiel (Godot-Szene, Textmodus, Story-Bot): Gespraech, V8-Betrieb, Stellplaetze, Pleite.
 SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7,
               "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000, "pruefstufen_getrennt": True,
-              "tagesuhr": True, "ruhetag": True, "diagnose": True, "ausbau": True}
+              "tagesuhr": True, "ruhetag": True, "diagnose": True, "ausbau": True, "immobilien": True}
 # Der Spielmodus vor der Probefahrt-Pruefstufe (bis 2026-11-29): Golden-Vektoren und Replays aus dieser Zeit
 # laufen weiter damit und bleiben unveraendert gueltig.
 SPIELMODUS_V1 = {k: v for k, v in SPIELMODUS.items() if k not in ("pruefstufen_getrennt", "tagesuhr", "ruhetag",
-                                                                  "diagnose", "ausbau")}
+                                                                  "diagnose", "ausbau", "immobilien")}
 # Der Spielmodus vor der Tagesuhr (bis Mittag 2026-11-30): die Replays dieses Tages laufen weiter damit.
-SPIELMODUS_V2 = {k: v for k, v in SPIELMODUS.items() if k not in ("tagesuhr", "ruhetag", "diagnose", "ausbau")}
+SPIELMODUS_V2 = {k: v for k, v in SPIELMODUS.items() if k not in ("tagesuhr", "ruhetag", "diagnose", "ausbau",
+                                                                  "immobilien")}
 # Der Spielmodus vor dem Ruhetag (bis Abend 2026-11-30): Replays mit Tagesuhr, aber ohne Sonntag.
-SPIELMODUS_V3 = {k: v for k, v in SPIELMODUS.items() if k not in ("ruhetag", "diagnose", "ausbau")}
+SPIELMODUS_V3 = {k: v for k, v in SPIELMODUS.items() if k not in ("ruhetag", "diagnose", "ausbau", "immobilien")}
 # Der Spielmodus vor der Diagnose-Meisterschaft (bis Abend 2026-11-30): Replay mit Abendberichten.
-SPIELMODUS_V4 = {k: v for k, v in SPIELMODUS.items() if k not in ("diagnose", "ausbau")}
+SPIELMODUS_V4 = {k: v for k, v in SPIELMODUS.items() if k not in ("diagnose", "ausbau", "immobilien")}
 # Der Spielmodus vor der Bau-Engine (bis Abend 2026-11-30): Replays mit Diagnose, Zulassung und Spielfigur.
-SPIELMODUS_V5 = {k: v for k, v in SPIELMODUS.items() if k != "ausbau"}
+SPIELMODUS_V5 = {k: v for k, v in SPIELMODUS.items() if k not in ("ausbau", "immobilien")}
+# Der Spielmodus vor der Immobilien-Engine (bis Abend 2026-11-30): Replay der Bau-Engine.
+SPIELMODUS_V6 = {k: v for k, v in SPIELMODUS.items() if k != "immobilien"}
 
 
 class Spiel:
@@ -291,6 +310,7 @@ class Spiel:
         self.haendlerkennzeichen_bis: int | None = None  # letzter Markttag des roten Kennzeichens (AP18)
         self.charakter: dict | None = None  # Spielfigur aus dem Charakter-Editor (AP20), sonst None
         self.ausbau = self._ausbau_neu()  # Bau-Engine (AP26, nur wirksam mit konfig ausbau)
+        self.immobilien = self._immobilien_neu()  # Immobilien-Engine (AP28, nur wirksam mit konfig immobilien)
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.diagnose = self._diagnose_neu()  # Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -370,10 +390,12 @@ class Spiel:
         return neu
 
     def stellplatz_grenze(self):
-        """Stellplaetze: mit Bau-Engine aus den fertigen Ausbaustufen, sonst aus der Konfiguration."""
-        if self.konfig.get("ausbau", False):
-            return self.ausbau_summe("stellplaetze")
-        return self.konfig["stellplaetze"]
+        """Stellplaetze: mit Bau-Engine aus den fertigen Ausbaustufen, sonst aus der Konfiguration; mit
+        Immobilien-Engine kommen eigene (nicht verpachtete) und gepachtete Abstellflaechen dazu."""
+        grenze = self.ausbau_summe("stellplaetze") if self.konfig.get("ausbau", False) else self.konfig["stellplaetze"]
+        if grenze is not None and self.konfig.get("immobilien", False):
+            grenze += self.abstellplaetze()
+        return grenze
 
     def hof_voll(self) -> bool:
         grenze = self.stellplatz_grenze()
@@ -455,6 +477,8 @@ class Spiel:
             ergebnis = self._probefahrt(b)
         elif art == "pruefauftrag":
             ergebnis = self._pruefauftrag(b)
+        elif art == "grundstueck":
+            ergebnis = self._grundstueck(b)
         elif art == "ausbauen":
             ergebnis = self._ausbauen(b)
         elif art == "angebot_besuchen":
@@ -968,6 +992,150 @@ class Spiel:
             "auftrag": w["id"], "fahrzeug": w["fahrzeug"], "kosten_eur": eur(w["kosten_cent"]),
             "dauer_stunden": w["stunden"], "zustand_nachher": ziel, "nacharbeit_noetig": notloesung})
 
+    # ------------------------------------------------------------------ Immobilien-Engine (AP28)
+    @staticmethod
+    def _immobilien_neu() -> dict:
+        return {"besitz": {}, "pacht": [], "hof_wert_cent": cent(AUSBAU["grundstueck_qm"] // 10 * HOF_EUR_QM)}
+
+    @staticmethod
+    def grundstueck_neuwert_cent(gid: str) -> int:
+        g = GRUNDSTUECKE[gid]
+        return cent(g["qm"] * g["eur_qm"] + g["gebaeude_eur"])
+
+    def grundstueck_wert_cent(self, gid: str) -> int:
+        b = self.immobilien["besitz"].get(gid)
+        return b["wert_cent"] if b else self.grundstueck_neuwert_cent(gid)
+
+    def grundbesitz_cent(self) -> int:
+        return self.immobilien["hof_wert_cent"] + sum(b["wert_cent"] for b in self.immobilien["besitz"].values())
+
+    def abstellplaetze(self) -> int:
+        """Stellplaetze ausserhalb des Hofs: eigene, nicht verpachtete und gepachtete Flaechen."""
+        n = 0
+        for gid, g in GRUNDSTUECKE.items():
+            b = self.immobilien["besitz"].get(gid)
+            if (b and not b["verpachtet"]) or gid in self.immobilien["pacht"]:
+                n += g["plaetze"]
+        return n
+
+    def pacht_monat_cent(self, gid: str, promille: int) -> int:
+        return K.teile_gerundet(self.grundstueck_wert_cent(gid) * promille, 1000 * 12)
+
+    def grundstueck_status(self, gid: str) -> str:
+        b = self.immobilien["besitz"].get(gid)
+        if b:
+            return "verpachtet" if b["verpachtet"] else "eigen"
+        return "gepachtet" if gid in self.immobilien["pacht"] else "frei"
+
+    def _grundstueck(self, b: dict) -> dict:
+        """Kaufen, verkaufen, pachten, Pacht beenden, verpachten oder Verpachtung beenden (AP28)."""
+        if not self.konfig.get("immobilien", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        gid, aktion = b.get("grundstueck"), b.get("aktion")
+        if gid not in GRUNDSTUECKE:
+            return {"ok": False, "grund": "grundstueck_unbekannt"}
+        status = self.grundstueck_status(gid)
+        im = self.immobilien
+        if aktion == "kaufen":
+            if status != "frei":
+                return {"ok": False, "grund": "nicht_frei"}
+            preis = self.grundstueck_neuwert_cent(gid)
+            kosten = preis + K.teile_gerundet(preis * IMMO["kauf_nebenkosten_promille"], 1000)
+            if kosten > self.kasse_cent:
+                return {"ok": False, "grund": "liquiditaet"}
+            self._buche(-kosten)
+            im["besitz"][gid] = {"wert_cent": preis, "kaufpreis_cent": kosten, "verpachtet": False}
+            qm = sum(GRUNDSTUECKE[x]["qm"] for x in im["besitz"]) + AUSBAU["grundstueck_qm"] // 10
+            self._schreibe("grundstueck_zugekauft", {"flaeche_qm": GRUNDSTUECKE[gid]["qm"], "kosten_eur": eur(kosten),
+                                                     "dauer_tage": 0, "neue_gesamtflaeche_qm": qm})
+            return {"ok": True, "kosten_cent": kosten}
+        if aktion == "verkaufen":
+            if status not in ("eigen", "verpachtet"):
+                return {"ok": False, "grund": "nicht_eigen"}
+            if self.hof_voll_ohne(gid):
+                return {"ok": False, "grund": "abstellflaeche_belegt"}
+            wert = im["besitz"][gid]["wert_cent"]
+            erloes = wert - K.teile_gerundet(wert * IMMO["verkauf_promille"], 1000)
+            self._buche(erloes)
+            gewinn = erloes - im["besitz"].pop(gid)["kaufpreis_cent"]
+            self._schreibe("grundstueck_verkauft", {"grundstueck": gid, "erloes_eur": eur(erloes), "gewinn_eur": eur(gewinn)})
+            return {"ok": True, "erloes_cent": erloes}
+        if aktion == "pachten":
+            if status != "frei":
+                return {"ok": False, "grund": "nicht_frei"}
+            im["pacht"].append(gid)
+            self._schreibe("pacht_vereinbart", {"grundstueck": gid, "richtung": "gepachtet",
+                                                "monatlich_eur": eur(self.pacht_monat_cent(gid, IMMO["pacht_promille_jahr"]))})
+            return {"ok": True}
+        if aktion == "pacht_beenden":
+            if status != "gepachtet":
+                return {"ok": False, "grund": "nicht_gepachtet"}
+            if self.hof_voll_ohne(gid):
+                return {"ok": False, "grund": "abstellflaeche_belegt"}
+            im["pacht"].remove(gid)
+            self._schreibe("pacht_beendet", {"grundstueck": gid, "richtung": "gepachtet"})
+            return {"ok": True}
+        if aktion in ("verpachten", "verpachtung_beenden"):
+            if status != ("eigen" if aktion == "verpachten" else "verpachtet"):
+                return {"ok": False, "grund": "nicht_moeglich"}
+            if aktion == "verpachten" and self.hof_voll_ohne(gid):
+                return {"ok": False, "grund": "abstellflaeche_belegt"}
+            im["besitz"][gid]["verpachtet"] = aktion == "verpachten"
+            if aktion == "verpachten":
+                self._schreibe("pacht_vereinbart", {"grundstueck": gid, "richtung": "verpachtet",
+                                                    "monatlich_eur": eur(self.pacht_monat_cent(gid, IMMO["verpachtung_promille_jahr"]))})
+            else:
+                self._schreibe("pacht_beendet", {"grundstueck": gid, "richtung": "verpachtet"})
+            return {"ok": True}
+        return {"ok": False, "grund": "aktion_unbekannt"}
+
+    def hof_voll_ohne(self, gid: str) -> bool:
+        """Stuenden ohne die Abstellflaeche dieses Grundstuecks mehr Autos da, als Plaetze bleiben?"""
+        grenze = self.stellplatz_grenze()
+        weg = GRUNDSTUECKE[gid]["plaetze"] if self.grundstueck_status(gid) in ("eigen", "gepachtet") else 0
+        return grenze is not None and len(self.bestand) > grenze - weg
+
+    def _immobilien_tag(self) -> None:
+        im = self.immobilien
+        monat = int(self.modell["zeit"]["markttage_je_marktmonat"])
+        jahr = int(self.modell["zeit"]["markttage_je_marktjahr"])
+        if self.markttag % monat == 0 and (im["pacht"] or any(b["verpachtet"] for b in im["besitz"].values())):
+            zahlung = sum(self.pacht_monat_cent(g, IMMO["pacht_promille_jahr"]) for g in im["pacht"])
+            einnahme = sum(self.pacht_monat_cent(g, IMMO["verpachtung_promille_jahr"])
+                           for g, b in im["besitz"].items() if b["verpachtet"])
+            self._buche(einnahme - zahlung)
+            self._schreibe("pacht_abgerechnet", {"zahlung_eur": eur(zahlung), "einnahme_eur": eur(einnahme)})
+        if self.markttag % jahr == 0:
+            nr = self.markttag // jahr
+            steuer = K.teile_gerundet(self.grundbesitz_cent() * IMMO["grundsteuer_promille_jahr"], 1000)
+            self._buche(-steuer)
+            self._schreibe("grundsteuer_gezahlt", {"betrag_eur": eur(steuer), "grundstuecke": len(im["besitz"]) + 1})
+            lo, hi = IMMO["streuung_promille"]
+            for gid in ["hof_dornegg"] + sorted(im["besitz"]):
+                aenderung = IMMO["wert_promille_jahr"] + lo + int(P._gleichverteilt(self.seed, "boden", gid, nr) * (hi - lo + 1))
+                if gid == "hof_dornegg":
+                    im["hof_wert_cent"] = K.teile_gerundet(im["hof_wert_cent"] * (1000 + aenderung), 1000)
+                    wert = im["hof_wert_cent"]
+                else:
+                    im["besitz"][gid]["wert_cent"] = K.teile_gerundet(im["besitz"][gid]["wert_cent"] * (1000 + aenderung), 1000)
+                    wert = im["besitz"][gid]["wert_cent"]
+                self._schreibe("grundstueck_bewertet", {"grundstueck": gid, "wert_eur": eur(wert),
+                                                        "veraenderung_promille": aenderung})
+
+    def immobilien_ansicht(self) -> dict:
+        """Fuer das Immobilien-Fenster: je Grundstueck Status, Wert, Kaufpreis mit Nebenkosten, Pacht, Plaetze."""
+        aus = {}
+        for gid, g in GRUNDSTUECKE.items():
+            preis = self.grundstueck_neuwert_cent(gid)
+            aus[gid] = {"status": self.grundstueck_status(gid), "wert_cent": self.grundstueck_wert_cent(gid),
+                        "kaufpreis_cent": preis + K.teile_gerundet(preis * IMMO["kauf_nebenkosten_promille"], 1000),
+                        "pacht_cent": self.pacht_monat_cent(gid, IMMO["pacht_promille_jahr"]),
+                        "verpachtung_cent": self.pacht_monat_cent(gid, IMMO["verpachtung_promille_jahr"]),
+                        "plaetze": g["plaetze"], "qm": g["qm"], "nutzung": g["nutzung"]}
+        return {"grundstuecke": aus, "hof_wert_cent": self.immobilien["hof_wert_cent"],
+                "grundbesitz_cent": self.grundbesitz_cent(), "abstellplaetze": self.abstellplaetze(),
+                "beleihung_cent": K.teile_gerundet(self.grundbesitz_cent() * IMMO["beleihung_promille"], 1000)}
+
     # ------------------------------------------------------------------ Bau-Engine (AP26)
     @staticmethod
     def _ausbau_neu() -> dict:
@@ -1041,6 +1209,11 @@ class Spiel:
             self.ausbau["fertig"].append(stufe)
             d = AUSBAU["stufen"][stufe]
             self.ausbau["grundstueck_qm10"] += 10 * d["wirkung"]["grundstueck_qm"]
+            if d["wirkung"]["grundstueck_qm"] and self.konfig.get("immobilien", False):
+                self.immobilien["hof_wert_cent"] += cent(d["wirkung"]["grundstueck_qm"] * HOF_EUR_QM)
+                self._schreibe("grundstueck_zugekauft", {
+                    "flaeche_qm": d["wirkung"]["grundstueck_qm"], "kosten_eur": eur(b["kosten_cent"]),
+                    "dauer_tage": d["dauer_tage"], "neue_gesamtflaeche_qm": self.ausbau["grundstueck_qm10"] // 10})
             grund = self.ausbau["grundstueck_qm10"]
             self._schreibe("ausbau_abgeschlossen", {
                 "stufe": stufe, "kosten_eur": eur(b["kosten_cent"]), "dauer_tage": d["dauer_tage"],
@@ -1154,8 +1327,11 @@ class Spiel:
         tag = self._tag()
         wert = sum(cent(P.marktwert(self._fahrzeug(p["fahrzeug"]), tag, self.markt, modell=self.modell,
                                     kanon=self.kanon)["marktwert_eur"]) for p in self.bestand)
-        return K.teile_gerundet(wert * int(round(self.modell["finanzierung"]["kreditlinie_anteil_bestandswert"] * 1000)),
-                                1000)
+        linie = K.teile_gerundet(wert * int(round(self.modell["finanzierung"]["kreditlinie_anteil_bestandswert"] * 1000)),
+                                 1000)
+        if self.konfig.get("immobilien", False):  # Grundschuld auf eigene Grundstuecke (AP28)
+            linie += K.teile_gerundet(self.grundbesitz_cent() * IMMO["beleihung_promille"], 1000)
+        return linie
 
     def kreditschuld_cent(self) -> int:
         return int(self.kredit["schuld_cent"]) if self.kredit else 0
@@ -1712,6 +1888,9 @@ class Spiel:
             laufend += fix
         # 2b. Kreditzinsen (nur mit Kredit der Regionalbank)
         self._kredit_zinsen()
+        # 2c. Pacht je Marktmonat, Grundsteuer und Bewertung je Marktjahr (AP28)
+        if self.konfig.get("immobilien", False):
+            self._immobilien_tag()
         # 3. bestand: Standkosten, nach Fahrzeugnummer
         for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
             f = self._fahrzeug(p["fahrzeug"])
@@ -2579,6 +2758,8 @@ class Spiel:
             stand["charakter"] = self.charakter
         if self.konfig.get("ausbau", False):
             stand["ausbau"] = self.ausbau
+        if self.konfig.get("immobilien", False):
+            stand["immobilien"] = self.immobilien
         return copy.deepcopy(stand)
 
     @classmethod
@@ -2610,6 +2791,7 @@ class Spiel:
         s.haendlerkennzeichen_bis = stand.get("haendlerkennzeichen_bis")
         s.charakter = stand.get("charakter")
         s.ausbau = stand.get("ausbau", s._ausbau_neu())
+        s.immobilien = stand.get("immobilien", s._immobilien_neu())
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])

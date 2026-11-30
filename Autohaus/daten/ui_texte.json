@@ -38,7 +38,8 @@
     "einstieg",
     "hauptmenue",
     "welt",
-    "charakter"
+    "charakter",
+    "immobilien"
   ],
   "bildschirme": [
     "alle",
@@ -63,7 +64,8 @@
     "hilfe",
     "einstieg",
     "welt",
-    "charakter"
+    "charakter",
+    "immobilien"
   ],
   "pflichtbildschirme": [
     "hauptmenue",
@@ -4936,6 +4938,141 @@
       "de": "Ausbauen",
       "en": "Expand",
       "bildschirm": "hof"
+    },
+    "immobilien.uebersicht.titel": {
+      "de": "Grundstücke und Immobilien",
+      "en": "Land and property",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.lage.zeile": {
+      "de": "Grundbesitz {wert} (davon Hof {hof})  ·  bei der Bank beleihbar: {beleihung}  ·  Abstellplätze außerhalb des Hofs: {plaetze}",
+      "en": "Land held {wert} (yard {hof})  ·  bank collateral: {beleihung}  ·  parking outside the yard: {plaetze}",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.lagerplatz_walbek.titel": {
+      "de": "Lagerplatz am Hafenbecken",
+      "en": "Storage lot by the harbour basin",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.freiflaeche_bockwiesen.titel": {
+      "de": "Freifläche Bockwiesen",
+      "en": "Open lot at Bockwiesen",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.bauluecke_grauthal.titel": {
+      "de": "Baulücke Leinengasse",
+      "en": "Vacant plot on Leinengasse",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.halle_lindhafen.titel": {
+      "de": "Alte Halle Lindhafen",
+      "en": "Old hall in Lindhafen",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.status_frei.zeile": {
+      "de": "Zu haben",
+      "en": "Available",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.status_eigen.zeile": {
+      "de": "Gehört dir",
+      "en": "Yours",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.status_verpachtet.zeile": {
+      "de": "Gehört dir, verpachtet",
+      "en": "Yours, leased out",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.status_gepachtet.zeile": {
+      "de": "Von dir gepachtet",
+      "en": "Leased by you",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.nutzung_abstellflaeche.zeile": {
+      "de": "Abstellfläche für {plaetze} Autos",
+      "en": "Storage lot for {plaetze} cars",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.nutzung_halle.zeile": {
+      "de": "Alte Halle, überdacht für {plaetze} Autos",
+      "en": "Old hall, covered space for {plaetze} cars",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.nutzung_bauland.zeile": {
+      "de": "Bauland ohne Stellplätze: eine Wertanlage",
+      "en": "Building land without parking: an investment",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.flaeche.zeile": {
+      "de": "{qm} m², Wert {wert}",
+      "en": "{qm} m², value {wert}",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.kaufen.knopf": {
+      "de": "Kaufen: {betrag}",
+      "en": "Buy: {betrag}",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.pachten.knopf": {
+      "de": "Pachten: {betrag} im Monat",
+      "en": "Lease: {betrag} a month",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.verpachten.knopf": {
+      "de": "Verpachten: {betrag} im Monat",
+      "en": "Lease out: {betrag} a month",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.verpachtung_beenden.knopf": {
+      "de": "Verpachtung beenden",
+      "en": "End the lease",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.pacht_beenden.knopf": {
+      "de": "Pacht beenden",
+      "en": "End your lease",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.verkaufen.knopf": {
+      "de": "Verkaufen: {betrag}",
+      "en": "Sell: {betrag}",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.nebenkosten.hinweis": {
+      "de": "Im Kaufpreis stecken Grunderwerbsteuer, Notar und Grundbuch. Beim Verkauf geht die Maklerprovision ab. Einmal im Jahr kommen Grundsteuer und eine neue Bewertung.",
+      "en": "The purchase price includes transfer tax, notary and land registry. Selling costs the broker's fee. Once a year property tax is due and the value is reassessed.",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.nachbar.zeile": {
+      "de": "Das Nachbargrundstück am Hof kaufst du über den Ausbau.",
+      "en": "You buy the plot next to the yard through the expansion.",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.gemacht.meldung": {
+      "de": "Erledigt. Der Vertrag liegt im Büro.",
+      "en": "Done. The contract is in the office.",
+      "bildschirm": "immobilien"
+    },
+    "hof.immobilien.knopf": {
+      "de": "Grundstücke",
+      "en": "Land",
+      "bildschirm": "hof"
+    },
+    "welt.aktion_grundstueck.beschriftung": {
+      "de": "Grundstück",
+      "en": "Plot",
+      "bildschirm": "welt"
+    },
+    "welt.grundstueck_zu_haben.zeile": {
+      "de": "Zu verkaufen oder zu verpachten",
+      "en": "For sale or lease",
+      "bildschirm": "welt"
+    },
+    "welt.grundstueck_dornegg.zeile": {
+      "de": "Autohaus Dornegg",
+      "en": "Dornegg Motors",
+      "bildschirm": "welt"
     }
   }
 }

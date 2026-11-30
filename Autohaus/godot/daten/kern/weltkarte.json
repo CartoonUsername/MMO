@@ -1136,5 +1136,62 @@
         "aktion": "schrott"
       }
     ]
+  },
+  "grundstuecke": {
+    "status": "Vorschlag (Claude) zum Inhaberwunsch V23 (Immobilien- und Grundstuecks-Engine): Gewerbegrundstuecke der Region. Bodenwerte sind Schaetzwerte (keine landesweiten Gewerbe-Bodenrichtwerte gefunden; Anker: Bauland in kleinen Gemeinden rund 100 EUR je qm, Walbek als guenstiges Gewerbeviertel). Regeln im Kern (spiel_ref.GRUNDSTUECKE, Test auf Gleichheit).",
+    "orte": [
+      {
+        "id": "lagerplatz_walbek",
+        "strasse": "hafenbeckenweg",
+        "t": 0.12,
+        "seite": -1,
+        "breite": 26,
+        "tiefe": 25,
+        "region": "walbek",
+        "eur_qm": 95,
+        "nutzung": "abstellflaeche",
+        "plaetze": 20,
+        "gebaeude_eur": 0
+      },
+      {
+        "id": "freiflaeche_bockwiesen",
+        "strasse": "bockwiesen",
+        "t": 0.12,
+        "seite": -1,
+        "breite": 45,
+        "tiefe": 40,
+        "region": "oberdorne",
+        "eur_qm": 55,
+        "nutzung": "abstellflaeche",
+        "plaetze": 50,
+        "gebaeude_eur": 0
+      },
+      {
+        "id": "bauluecke_grauthal",
+        "strasse": "leinengasse",
+        "t": 0.2,
+        "seite": -1,
+        "breite": 30,
+        "tiefe": 26,
+        "region": "grauthal_mitte",
+        "eur_qm": 210,
+        "nutzung": "bauland",
+        "plaetze": 0,
+        "gebaeude_eur": 0
+      },
+      {
+        "id": "halle_lindhafen",
+        "strasse": "hallenstrasse_lindhafen",
+        "t": 0.8,
+        "seite": -1,
+        "breite": 40,
+        "tiefe": 30,
+        "region": "lindhafen",
+        "eur_qm": 140,
+        "nutzung": "halle",
+        "plaetze": 24,
+        "gebaeude_eur": 60000
+      }
+    ]
   }
 }

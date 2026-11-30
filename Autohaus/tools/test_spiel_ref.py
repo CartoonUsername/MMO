@@ -1313,3 +1313,56 @@ class BauEngine(unittest.TestCase):
     def test_godot_daten_aktuell(self):
         import ausbau_daten as AD
         self.assertEqual(AD.main(["--pruefe"]), 0)
+
+
+class ImmobilienEngine(unittest.TestCase):
+    """AP28: Grundstuecke kaufen, pachten, verpachten, verkaufen; Abstellplaetze, Beleihung, Grundsteuer."""
+
+    def spiel(self):
+        s = S.Spiel("immo", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        return s
+
+    def test_daten_wie_weltkarte(self):
+        karte = json.load(open(os.path.join(os.path.dirname(HIER), "daten", "weltkarte.json"), encoding="utf-8"))
+        orte = {o["id"]: o for o in karte["grundstuecke"]["orte"]}
+        self.assertEqual(sorted(orte), sorted(S.GRUNDSTUECKE))
+        for gid, g in S.GRUNDSTUECKE.items():
+            o = orte[gid]
+            self.assertEqual(g["qm"], o["breite"] * o["tiefe"], gid)
+            for k in ("eur_qm", "nutzung", "plaetze", "gebaeude_eur"):
+                self.assertEqual(g[k], o[k], gid + " " + k)
+
+    def test_kauf_mit_nebenkosten_und_abstellflaeche(self):
+        s = self.spiel()
+        vorher, linie = s.stellplatz_grenze(), s.kreditlinie_cent()
+        r = s.befehl({"art": "grundstueck", "grundstueck": "lagerplatz_walbek", "aktion": "kaufen"})
+        self.assertEqual(r["kosten_cent"], 650 * 95 * 100 * 1065 // 1000)
+        self.assertEqual(s.stellplatz_grenze(), vorher + 20)
+        self.assertEqual(s.kreditlinie_cent() - linie, 650 * 95 * 100 * 480 // 1000)
+        s.befehl({"art": "grundstueck", "grundstueck": "lagerplatz_walbek", "aktion": "verpachten"})
+        self.assertEqual(s.stellplatz_grenze(), vorher, "verpachtet: keine eigenen Plaetze mehr")
+
+    def test_volle_abstellflaeche_bleibt(self):
+        s = self.spiel()
+        s.befehl({"art": "grundstueck", "grundstueck": "halle_lindhafen", "aktion": "pachten"})
+        while len(s.bestand) < s.stellplatz_grenze():
+            s.bestand.append(dict(s.bestand[0], id="f%d" % (100 + len(s.bestand))))
+        self.assertEqual(s.befehl({"art": "grundstueck", "grundstueck": "halle_lindhafen", "aktion": "pacht_beenden"})["grund"],
+                         "abstellflaeche_belegt")
+
+    def test_pacht_monatlich_grundsteuer_jaehrlich(self):
+        s = self.spiel()
+        s.befehl({"art": "grundstueck", "grundstueck": "halle_lindhafen", "aktion": "pachten"})
+        kasse = s.kasse_cent
+        for _ in range(28):
+            s.schritt()
+        pacht = [e for e in s.protokoll.ereignisse if e["id"] == "pacht_abgerechnet"]
+        self.assertEqual(len(pacht), 1)
+        self.assertEqual(pacht[0]["parameter"]["zahlung_eur"], round((1200 * 140 + 60000) * 50 / 1000 / 12))
+        while s.markttag < 336:
+            s.schritt()
+        self.assertIn("grundsteuer_gezahlt", [e["id"] for e in s.protokoll.ereignisse])
+        self.assertLess(s.kasse_cent, kasse)
+        geladen = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(geladen.immobilien, s.immobilien)

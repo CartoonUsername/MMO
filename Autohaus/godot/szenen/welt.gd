@@ -169,6 +169,7 @@ func _autos() -> void:
 		if r["ok"]:
 			spiel = r["spiel"]
 			spiel_aus_stand = true
+			spiel.konfig.merge(KernSpiel.SPIELMODUS, true)  # aeltere Staende wie in der Spielszene auf den Spielmodus heben
 	if spiel == null:
 		spiel = KernSpiel.new("anreise" if anreise else "welt-vorschau", modell, Daten.k("kanon"), KernSpiel.SPIELMODUS, quests, Daten.k("verhandlung"))
 	var typen: Dictionary = Daten.fahrzeuge.get("typen", {})
@@ -177,6 +178,7 @@ func _autos() -> void:
 	# Der Hof zeigt den Ausbaustand des Spiels (AP27): nur Gebautes, Baustellen mit Bauzaun und Kran
 	if spiel.konfig.get("ausbau", false):
 		hof.neu_bauen(spiel.ausbau.duplicate(true))
+	_grundstueck_schilder()
 	var plaetze: Array = hof.platz_positionen.keys()
 	plaetze.sort()
 	var i := 0
@@ -432,6 +434,16 @@ func _ortsaktionen_bauen() -> void:
 		var ein := p + zum_haus * maxf(0.0, float(s["breite"]) * 0.5 - 2.0)
 		var einfahrt := Vector3(ein.x, 0.08, ein.y)
 		ortsaktionen.append({"ort": e["ort"], "aktion": e["aktion"], "einfahrt": einfahrt, "richtung": richtung})
+		_ortsring(einfahrt, e["aktion"])
+	# Grundstuecke der Immobilien-Engine (AP28): Ring an der Einfahrt jedes Grundstuecks
+	for gid in bauer.grundstueck_lagen:
+		var einfahrt: Vector3 = bauer.grundstueck_lagen[gid]["einfahrt"]
+		ortsaktionen.append({"ort": gid, "aktion": "grundstueck", "einfahrt": einfahrt, "richtung": Vector2.ZERO})
+		_ortsring(einfahrt, "grundstueck")
+
+
+func _ortsring(einfahrt: Vector3, aktion: String) -> void:
+	if true:
 		var ring := MeshInstance3D.new()
 		var torus := TorusMesh.new()
 		torus.inner_radius = 3.6
@@ -447,7 +459,7 @@ func _ortsaktionen_bauen() -> void:
 		ring.position = einfahrt
 		add_child(ring)
 		var schild := Label3D.new()
-		var aktion_name := "welt.aktion_%s.beschriftung" % e["aktion"]  # alle Handlungen: test_texte.gd
+		var aktion_name := "welt.aktion_%s.beschriftung" % aktion  # alle Handlungen: test_texte.gd
 		schild.text = T.t("welt.ortsaktion_hinweis.zeile", {"aktion": T.t(aktion_name)})
 		schild.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		schild.font_size = 48
@@ -578,7 +590,8 @@ func _ort_feld_zeichnen() -> void:
 			e = x
 	var aktion_name := "welt.aktion_%s.beschriftung" % e["aktion"]
 	var kopf := _label(18, Color(1.0, 0.85, 0.4))
-	kopf.text = T.t("welt.ortsaktion.titel", {"ort": _name_aus("orte", ort_aktuell), "aktion": T.t(aktion_name)})
+	var ort_name := T.t(ImmobilienFenster.titel_schluessel(ort_aktuell)) if KernSpiel.GRUNDSTUECKE.has(ort_aktuell) else _name_aus("orte", ort_aktuell)
+	kopf.text = T.t("welt.ortsaktion.titel", {"ort": ort_name, "aktion": T.t(aktion_name)})
 	ort_inhalt.add_child(kopf)
 	if not spiel_aus_stand:
 		ort_inhalt.add_child(_zeile(T.t("welt.nur_vorschau.zeile")))
@@ -679,6 +692,26 @@ func _ort_feld_zeichnen() -> void:
 				ort_inhalt.add_child(_zeile(T.t("welt.schrott.hinweis")))
 				_ort_knopf(T.t("welt.schrott.knopf", {"betrag": T.eur(spiel.schrott_gebot_cent(p["id"])),
 					"export": T.eur(spiel.grosshandel_gebot_cent(p["id"]))}), {"art": "verschrotten", "fahrzeug": p["id"]})
+		"grundstueck":
+			if spiel != null and spiel.konfig.get("immobilien", false):
+				var g: Dictionary = spiel.immobilien_ansicht()["grundstuecke"][ort_aktuell]
+				var status_schluessel := "immobilien.status_%s.zeile" % g["status"]
+				var nutzung_schluessel := "immobilien.nutzung_%s.zeile" % g["nutzung"]
+				ort_inhalt.add_child(_zeile("%s  ·  %s" % [T.t(status_schluessel), T.t(nutzung_schluessel, {"plaetze": int(g["plaetze"])})]))
+				ort_inhalt.add_child(_zeile(T.t("immobilien.flaeche.zeile", {"qm": int(g["qm"]), "wert": T.eur(int(g["wert_cent"]))})))
+				var gb := {"art": "grundstueck", "grundstueck": ort_aktuell}
+				match str(g["status"]):
+					"frei":
+						_ort_knopf(T.t("immobilien.kaufen.knopf", {"betrag": T.eur(int(g["kaufpreis_cent"]))}), gb.merged({"aktion": "kaufen"}))
+						_ort_knopf(T.t("immobilien.pachten.knopf", {"betrag": T.eur(int(g["pacht_cent"]))}), gb.merged({"aktion": "pachten"}))
+					"eigen":
+						_ort_knopf(T.t("immobilien.verpachten.knopf", {"betrag": T.eur(int(g["verpachtung_cent"]))}), gb.merged({"aktion": "verpachten"}))
+						_ort_knopf(T.t("immobilien.verkaufen.knopf", {"betrag": T.eur(ImmobilienFenster._erloes(int(g["wert_cent"])))}), gb.merged({"aktion": "verkaufen"}))
+					"verpachtet":
+						_ort_knopf(T.t("immobilien.verpachtung_beenden.knopf"), gb.merged({"aktion": "verpachtung_beenden"}))
+						_ort_knopf(T.t("immobilien.verkaufen.knopf", {"betrag": T.eur(ImmobilienFenster._erloes(int(g["wert_cent"])))}), gb.merged({"aktion": "verkaufen"}))
+					"gepachtet":
+						_ort_knopf(T.t("immobilien.pacht_beenden.knopf"), gb.merged({"aktion": "pacht_beenden"}))
 		"markt":
 			if spiel != null:
 				if ort_bericht.is_empty():
@@ -804,6 +837,9 @@ func _ort_handeln(b: Dictionary) -> void:
 		_auto_weg(aktiv)
 	elif b["art"] == "markt_beobachten":
 		ort_bericht = r["bericht"]
+	elif b["art"] == "grundstueck":
+		ort_meldung = T.t("immobilien.gemacht.meldung")
+		_grundstueck_schilder()
 	elif b["art"] == "haendlerkennzeichen":
 		ort_meldung = T.t("welt.zulassung_erteilt.meldung")
 	elif b["art"] == "verschrotten":
@@ -824,6 +860,14 @@ func _ort_handeln(b: Dictionary) -> void:
 func _probefahrt_beenden() -> void:
 	ProbefahrtAuftrag.beende(probe_liste)
 	get_tree().change_scene_to_file("res://szenen/spiel.tscn")
+
+
+## Schilder an den Grundstuecken (AP28): "Zu verkaufen oder zu verpachten" oder das eigene Schild.
+func _grundstueck_schilder() -> void:
+	for gid in bauer.grundstueck_lagen:
+		var status := spiel.grundstueck_status(gid) if spiel != null and spiel.konfig.get("immobilien", false) else "frei"
+		var oben := T.t("welt.grundstueck_zu_haben.zeile") if status == "frei" else T.t("welt.grundstueck_dornegg.zeile")
+		(bauer.grundstueck_lagen[gid]["schild"] as Label3D).text = oben + "\n" + T.t(ImmobilienFenster.titel_schluessel(gid))
 
 
 func _verkehr() -> void:

@@ -31,6 +31,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	for s in karte["strassen"]:
 		_strasse(s)
 	_orte(sprache)
+	_grundstuecke()
 	_fuellbebauung()
 	_baeume()
 	_regionsnamen(sprache)
@@ -383,6 +384,80 @@ func _schild(pos: Vector3, text: String, groesse: float) -> void:
 
 
 ## Fuellbebauung entlang der Strassen: Dichte, Hoehe und Groesse aus der Region (weltkarte.flaechen.bebauung).
+## Grundstuecke der Immobilien-Engine (AP28): eingezaeunte Flaeche an der Strasse, Tor zur Strasse, bei der Halle
+## in Lindhafen eine alte Halle, dazu ein Schild (Text setzt die Welt je nach Stand). Vor der Fuellbebauung, damit
+## dort nichts anderes steht.
+var grundstueck_lagen: Dictionary = {}   ## id -> {mitte: Vector3, winkel, groesse: Vector2, schild: Label3D}
+
+
+func _grundstuecke() -> void:
+	for g in karte.get("grundstuecke", {}).get("orte", []):
+		var s: Dictionary = karte["strassen"].filter(func(x): return x["id"] == g["strasse"])[0]
+		var lage := punkt_auf_linie(s["linie"], float(g["t"]))
+		var p: Vector2 = lage[0]
+		var r: Vector2 = lage[1]
+		var rechts := Vector2(-r.y, r.x)
+		var tiefe := float(g["tiefe"])
+		var breite := float(g["breite"])
+		var mitte := p + rechts * float(g["seite"]) * (float(s["breite"]) * 0.5 + 3.0 + tiefe * 0.5)
+		var zur_strasse := (p - mitte).normalized()
+		var winkel := atan2(-zur_strasse.x, -zur_strasse.y)
+		var basis := Basis(Vector3.UP, winkel)
+		var m3 := Vector3(mitte.x, 0, mitte.y)
+		gebaeude_boxen.append([m3, Vector2(breite, tiefe), winkel])
+		var boden := MeshInstance3D.new()
+		var platte := PlaneMesh.new()
+		platte.size = Vector2(breite, tiefe)
+		boden.mesh = platte
+		boden.material_override = _mat(Color(0.47, 0.44, 0.38), 0.98)
+		boden.transform = Transform3D(basis, m3 + Vector3(0, 0.03, 0))
+		add_child(boden)
+		# Zaun rundum, vorn (zur Strasse, lokal -Z) ein Tor von 8 m
+		var pfosten := BoxMesh.new()
+		pfosten.size = Vector3(0.1, 1.8, 0.1)
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = pfosten
+		var punkte: Array = []
+		for seite in [[Vector2(-1, -1), Vector2(1, -1)], [Vector2(1, -1), Vector2(1, 1)], [Vector2(1, 1), Vector2(-1, 1)], [Vector2(-1, 1), Vector2(-1, -1)]]:
+			var a: Vector2 = seite[0] * Vector2(breite, tiefe) * 0.5
+			var b: Vector2 = seite[1] * Vector2(breite, tiefe) * 0.5
+			var n := int(a.distance_to(b) / 2.5)
+			for i in n:
+				var q := a.lerp(b, float(i) / n)
+				if absf(q.y + tiefe * 0.5) < 0.01 and absf(q.x) < 4.0:
+					continue  # Tor
+				punkte.append(q)
+		mm.instance_count = punkte.size()
+		for i in punkte.size():
+			var q: Vector2 = punkte[i]
+			mm.set_instance_transform(i, Transform3D(basis, m3 + basis * Vector3(q.x, 0.9, q.y)))
+		var zaun := MultiMeshInstance3D.new()
+		zaun.multimesh = mm
+		zaun.material_override = _mat(Color(0.55, 0.57, 0.58), 0.6)
+		add_child(zaun)
+		if str(g["nutzung"]) == "halle":
+			var halle := MeshInstance3D.new()
+			var hm := BoxMesh.new()
+			hm.size = Vector3(breite * 0.62, 7.0, tiefe * 0.6)
+			halle.mesh = hm
+			halle.material_override = _mat(Color(0.52, 0.50, 0.46), 0.9)
+			halle.transform = Transform3D(basis, m3 + basis * Vector3(0, 3.5, tiefe * 0.12))
+			add_child(halle)
+			_box_kollision(m3 + basis * Vector3(0, 3.5, tiefe * 0.12), hm.size, winkel)
+		var schild := Label3D.new()
+		schild.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		schild.font_size = 52
+		schild.outline_size = 10
+		schild.modulate = Color(0.95, 0.9, 0.75)
+		schild.position = m3 + basis * Vector3(breite * 0.3, 3.0, -tiefe * 0.5)
+		schild.visibility_range_end = 300.0
+		add_child(schild)
+		grundstueck_lagen[g["id"]] = {"mitte": m3, "winkel": winkel, "groesse": Vector2(breite, tiefe), "schild": schild,
+			"einfahrt": Vector3(p.x, 0.08, p.y) + Vector3(rechts.x, 0, rechts.y) * float(g["seite"]) * maxf(0.0, float(s["breite"]) * 0.5 - 2.0)}
+		ort_positionen[g["id"]] = m3
+
+
 func _fuellbebauung() -> void:
 	var je_farbe := {}
 	for s in karte["strassen"]:

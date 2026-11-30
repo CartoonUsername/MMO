@@ -6420,6 +6420,69 @@
    },
    "_begruendung": "AP20, Inhaberwunsch V20: Die Herkunft wirkt auf Diagnose, Ruf oder Startkapital; das Protokoll muss zeigen, womit ein Spiel begonnen hat, damit Replays und Auswertungen es erklaeren koennen.",
    "_herkunft": "w3_orte_zulassung_schrott.json"
+  },
+  {
+   "id": "grundstueck_verkauft",
+   "bereich": "finanzen",
+   "beschreibung": "Ein eigenes Grundstueck wird verkauft (Maklerprovision abgezogen).",
+   "parameter": {
+    "grundstueck": "id",
+    "erloes_eur": "betrag_eur",
+    "gewinn_eur": "betrag_eur"
+   },
+   "_herkunft": "w4_immobilien.json"
+  },
+  {
+   "id": "pacht_vereinbart",
+   "bereich": "finanzen",
+   "beschreibung": "Ein Grundstueck wird gepachtet oder ein eigenes verpachtet.",
+   "parameter": {
+    "grundstueck": "id",
+    "monatlich_eur": "betrag_eur",
+    "richtung": "aufzaehlung"
+   },
+   "_herkunft": "w4_immobilien.json"
+  },
+  {
+   "id": "pacht_beendet",
+   "bereich": "finanzen",
+   "beschreibung": "Eine Pacht endet.",
+   "parameter": {
+    "grundstueck": "id",
+    "richtung": "aufzaehlung"
+   },
+   "_herkunft": "w4_immobilien.json"
+  },
+  {
+   "id": "pacht_abgerechnet",
+   "bereich": "finanzen",
+   "beschreibung": "Am Ende des Marktmonats werden Pacht und Pachteinnahmen gebucht.",
+   "parameter": {
+    "zahlung_eur": "betrag_eur",
+    "einnahme_eur": "betrag_eur"
+   },
+   "_herkunft": "w4_immobilien.json"
+  },
+  {
+   "id": "grundstueck_bewertet",
+   "bereich": "finanzen",
+   "beschreibung": "Am Ende des Marktjahres wird jedes eigene Grundstueck neu bewertet.",
+   "parameter": {
+    "grundstueck": "id",
+    "wert_eur": "betrag_eur",
+    "veraenderung_promille": "ganzzahl"
+   },
+   "_herkunft": "w4_immobilien.json"
+  },
+  {
+   "id": "grundsteuer_gezahlt",
+   "bereich": "finanzen",
+   "beschreibung": "Die Grundsteuer fuer alle eigenen Grundstuecke wird am Ende des Marktjahres gezahlt.",
+   "parameter": {
+    "betrag_eur": "betrag_eur",
+    "grundstuecke": "ganzzahl"
+   },
+   "_herkunft": "w4_immobilien.json"
   }
  ],
  "statistik_einheiten": [
@@ -11357,6 +11420,7 @@
   "u1_bedienkonzept.json",
   "w1_weltbibel.json",
   "w2_fahrzeugkatalog.json",
-  "w3_orte_zulassung_schrott.json"
+  "w3_orte_zulassung_schrott.json",
+  "w4_immobilien.json"
  ]
 }

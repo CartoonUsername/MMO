@@ -72,6 +72,17 @@ const STARTAUTOS := ["kleinwagen", "mittelklasse", "transporter"]
 const ANREDEN := ["frau", "herr", "keine"]
 ## Bau-Engine (wie spiel_ref, AP26): Daten in KernAusbauDaten (erzeugt aus betrieb.json).
 const BAUSTELLEN_MAX := 2
+## Immobilien-Engine (wie spiel_ref, AP28).
+const GRUNDSTUECKE := {
+	"lagerplatz_walbek": {"qm": 650, "eur_qm": 95, "nutzung": "abstellflaeche", "plaetze": 20, "gebaeude_eur": 0},
+	"freiflaeche_bockwiesen": {"qm": 1800, "eur_qm": 55, "nutzung": "abstellflaeche", "plaetze": 50, "gebaeude_eur": 0},
+	"bauluecke_grauthal": {"qm": 780, "eur_qm": 210, "nutzung": "bauland", "plaetze": 0, "gebaeude_eur": 0},
+	"halle_lindhafen": {"qm": 1200, "eur_qm": 140, "nutzung": "halle", "plaetze": 24, "gebaeude_eur": 60000},
+}
+const HOF_EUR_QM := 95
+const IMMO := {"kauf_nebenkosten_promille": 65, "verkauf_promille": 36, "pacht_promille_jahr": 50,
+	"verpachtung_promille_jahr": 45, "grundsteuer_promille_jahr": 3, "beleihung_promille": 480,
+	"wert_promille_jahr": 25, "streuung_promille": [-30, 40]}
 ## Zulassungsstelle und Schrottplatz (wie spiel_ref, AP18).
 const ZULASSUNG_ORT := "zulassungsstelle"
 const HAENDLERKENNZEICHEN := {"gebuehr_eur": 60, "versicherung_eur": 540, "marktmonate": 12}
@@ -110,6 +121,10 @@ const RUF_ERHOLUNG_SPIELTAGE := 28
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true}
+## Der Spielmodus vor der Immobilien-Engine (bis Abend 2026-11-30).
+const SPIELMODUS_V6 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true, "diagnose": true, "ausbau": true}
 ## Der Spielmodus vor der Bau-Engine (bis Abend 2026-11-30).
@@ -160,6 +175,7 @@ var kredit: Variant = null      ## Betriebsmittelkredit der Regionalbank (Dictio
 var haendlerkennzeichen_bis: Variant = null  ## letzter Markttag des roten Kennzeichens (AP18) oder null
 var charakter: Variant = null   ## Spielfigur aus dem Charakter-Editor (AP20) oder null
 var ausbau: Dictionary = _ausbau_neu()  ## Bau-Engine (AP26, nur wirksam mit konfig ausbau)
+var immobilien: Dictionary = _immobilien_neu()  ## Immobilien-Engine (AP28, nur wirksam mit konfig immobilien)
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
 var ruf_kaeufer := 0            ## Ruf bei Kaeufern in Punkten (0 = neutral)
 var diagnose: Dictionary = _diagnose_neu()  ## Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -260,6 +276,8 @@ func schnappschuss() -> Dictionary:
 		stand["charakter"] = (charakter as Dictionary).duplicate(true)
 	if konfig.get("ausbau", false):
 		stand["ausbau"] = ausbau.duplicate(true)
+	if konfig.get("immobilien", false):
+		stand["immobilien"] = immobilien.duplicate(true)
 	return stand
 
 
@@ -308,6 +326,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.haendlerkennzeichen_bis = int(stand["haendlerkennzeichen_bis"]) if stand.get("haendlerkennzeichen_bis") != null else null
 	s.charakter = KernRechnen.ganzzahlig(stand["charakter"]) if stand.get("charakter") != null else null
 	s.ausbau = KernRechnen.ganzzahlig(stand["ausbau"]) if stand.has("ausbau") else _ausbau_neu()
+	s.immobilien = KernRechnen.ganzzahlig(stand["immobilien"]) if stand.has("immobilien") else _immobilien_neu()
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -494,6 +513,8 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _probefahrt(b)
 		"pruefauftrag":
 			ergebnis = _pruefauftrag(b)
+		"grundstueck":
+			ergebnis = _grundstueck(b)
 		"ausbauen":
 			ergebnis = _ausbauen(b)
 		"angebot_besuchen":
@@ -1070,6 +1091,173 @@ func _werkstatt_fertig(w: Dictionary) -> void:
 		"nacharbeit_noetig": notloesung})
 
 
+# ------------------------------------------------------------------ Immobilien-Engine (AP28)
+static func _immobilien_neu() -> Dictionary:
+	return {"besitz": {}, "pacht": [], "hof_wert_cent": KernKalkulation.cent(float(KernAusbauDaten.GRUNDSTUECK_QM10 / 10 * HOF_EUR_QM))}
+
+
+static func grundstueck_neuwert_cent(gid: String) -> int:
+	var g: Dictionary = GRUNDSTUECKE[gid]
+	return KernKalkulation.cent(float(int(g["qm"]) * int(g["eur_qm"]) + int(g["gebaeude_eur"])))
+
+
+func grundstueck_wert_cent(gid: String) -> int:
+	var b: Variant = immobilien["besitz"].get(gid)
+	return int(b["wert_cent"]) if b != null else grundstueck_neuwert_cent(gid)
+
+
+func grundbesitz_cent() -> int:
+	var s := int(immobilien["hof_wert_cent"])
+	for b in immobilien["besitz"].values():
+		s += int(b["wert_cent"])
+	return s
+
+
+func abstellplaetze() -> int:
+	var n := 0
+	for gid in GRUNDSTUECKE:
+		var b: Variant = immobilien["besitz"].get(gid)
+		if (b != null and not b["verpachtet"]) or gid in immobilien["pacht"]:
+			n += int(GRUNDSTUECKE[gid]["plaetze"])
+	return n
+
+
+func pacht_monat_cent(gid: String, promille: int) -> int:
+	return KernRechnen.teile_gerundet(grundstueck_wert_cent(gid) * promille, 1000 * 12)
+
+
+func grundstueck_status(gid: String) -> String:
+	var b: Variant = immobilien["besitz"].get(gid)
+	if b != null:
+		return "verpachtet" if b["verpachtet"] else "eigen"
+	return "gepachtet" if gid in immobilien["pacht"] else "frei"
+
+
+func hof_voll_ohne(gid: String) -> bool:
+	var grenze: Variant = stellplatz_grenze()
+	var weg: int = int(GRUNDSTUECKE[gid]["plaetze"]) if grundstueck_status(gid) in ["eigen", "gepachtet"] else 0
+	return grenze != null and bestand.size() > int(grenze) - weg
+
+
+func _grundstueck(b: Dictionary) -> Dictionary:
+	if not konfig.get("immobilien", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var gid := str(b.get("grundstueck", ""))
+	var aktion := str(b.get("aktion", ""))
+	if not GRUNDSTUECKE.has(gid):
+		return {"ok": false, "grund": "grundstueck_unbekannt"}
+	var status := grundstueck_status(gid)
+	match aktion:
+		"kaufen":
+			if status != "frei":
+				return {"ok": false, "grund": "nicht_frei"}
+			var preis := grundstueck_neuwert_cent(gid)
+			var kosten := preis + KernRechnen.teile_gerundet(preis * int(IMMO["kauf_nebenkosten_promille"]), 1000)
+			if kosten > kasse_cent:
+				return {"ok": false, "grund": "liquiditaet"}
+			_buche(-kosten)
+			immobilien["besitz"][gid] = {"wert_cent": preis, "kaufpreis_cent": kosten, "verpachtet": false}
+			var qm := KernAusbauDaten.GRUNDSTUECK_QM10 / 10
+			for x in immobilien["besitz"]:
+				qm += int(GRUNDSTUECKE[x]["qm"])
+			_schreibe("grundstueck_zugekauft", {"flaeche_qm": int(GRUNDSTUECKE[gid]["qm"]), "kosten_eur": eur(kosten),
+				"dauer_tage": 0, "neue_gesamtflaeche_qm": qm})
+			return {"ok": true, "kosten_cent": kosten}
+		"verkaufen":
+			if not status in ["eigen", "verpachtet"]:
+				return {"ok": false, "grund": "nicht_eigen"}
+			if hof_voll_ohne(gid):
+				return {"ok": false, "grund": "abstellflaeche_belegt"}
+			var wert := int(immobilien["besitz"][gid]["wert_cent"])
+			var erloes := wert - KernRechnen.teile_gerundet(wert * int(IMMO["verkauf_promille"]), 1000)
+			_buche(erloes)
+			var gewinn := erloes - int(immobilien["besitz"][gid]["kaufpreis_cent"])
+			immobilien["besitz"].erase(gid)
+			_schreibe("grundstueck_verkauft", {"grundstueck": gid, "erloes_eur": eur(erloes), "gewinn_eur": eur(gewinn)})
+			return {"ok": true, "erloes_cent": erloes}
+		"pachten":
+			if status != "frei":
+				return {"ok": false, "grund": "nicht_frei"}
+			immobilien["pacht"].append(gid)
+			_schreibe("pacht_vereinbart", {"grundstueck": gid, "richtung": "gepachtet",
+				"monatlich_eur": eur(pacht_monat_cent(gid, int(IMMO["pacht_promille_jahr"])))})
+			return {"ok": true}
+		"pacht_beenden":
+			if status != "gepachtet":
+				return {"ok": false, "grund": "nicht_gepachtet"}
+			if hof_voll_ohne(gid):
+				return {"ok": false, "grund": "abstellflaeche_belegt"}
+			immobilien["pacht"].erase(gid)
+			_schreibe("pacht_beendet", {"grundstueck": gid, "richtung": "gepachtet"})
+			return {"ok": true}
+		"verpachten", "verpachtung_beenden":
+			if status != ("eigen" if aktion == "verpachten" else "verpachtet"):
+				return {"ok": false, "grund": "nicht_moeglich"}
+			if aktion == "verpachten" and hof_voll_ohne(gid):
+				return {"ok": false, "grund": "abstellflaeche_belegt"}
+			immobilien["besitz"][gid]["verpachtet"] = aktion == "verpachten"
+			if aktion == "verpachten":
+				_schreibe("pacht_vereinbart", {"grundstueck": gid, "richtung": "verpachtet",
+					"monatlich_eur": eur(pacht_monat_cent(gid, int(IMMO["verpachtung_promille_jahr"])))})
+			else:
+				_schreibe("pacht_beendet", {"grundstueck": gid, "richtung": "verpachtet"})
+			return {"ok": true}
+	return {"ok": false, "grund": "aktion_unbekannt"}
+
+
+func _immobilien_tag() -> void:
+	var monat := int(modell["zeit"]["markttage_je_marktmonat"])
+	var jahr := int(modell["zeit"]["markttage_je_marktjahr"])
+	var verpachtet := false
+	for b in immobilien["besitz"].values():
+		if b["verpachtet"]:
+			verpachtet = true
+	if markttag % monat == 0 and (not (immobilien["pacht"] as Array).is_empty() or verpachtet):
+		var zahlung := 0
+		for g in immobilien["pacht"]:
+			zahlung += pacht_monat_cent(g, int(IMMO["pacht_promille_jahr"]))
+		var einnahme := 0
+		for g in immobilien["besitz"]:
+			if immobilien["besitz"][g]["verpachtet"]:
+				einnahme += pacht_monat_cent(g, int(IMMO["verpachtung_promille_jahr"]))
+		_buche(einnahme - zahlung)
+		_schreibe("pacht_abgerechnet", {"zahlung_eur": eur(zahlung), "einnahme_eur": eur(einnahme)})
+	if markttag % jahr == 0:
+		var nr := markttag / jahr
+		var steuer := KernRechnen.teile_gerundet(grundbesitz_cent() * int(IMMO["grundsteuer_promille_jahr"]), 1000)
+		_buche(-steuer)
+		_schreibe("grundsteuer_gezahlt", {"betrag_eur": eur(steuer), "grundstuecke": (immobilien["besitz"] as Dictionary).size() + 1})
+		var lo := int(IMMO["streuung_promille"][0])
+		var hi := int(IMMO["streuung_promille"][1])
+		var reihe: Array = (immobilien["besitz"] as Dictionary).keys()
+		reihe.sort()
+		reihe.push_front("hof_dornegg")
+		for gid in reihe:
+			var aenderung := int(IMMO["wert_promille_jahr"]) + lo + int(KernMarkt.gleichverteilt([seed, "boden", gid, nr]) * (hi - lo + 1))
+			var wert := 0
+			if gid == "hof_dornegg":
+				immobilien["hof_wert_cent"] = KernRechnen.teile_gerundet(int(immobilien["hof_wert_cent"]) * (1000 + aenderung), 1000)
+				wert = int(immobilien["hof_wert_cent"])
+			else:
+				immobilien["besitz"][gid]["wert_cent"] = KernRechnen.teile_gerundet(int(immobilien["besitz"][gid]["wert_cent"]) * (1000 + aenderung), 1000)
+				wert = int(immobilien["besitz"][gid]["wert_cent"])
+			_schreibe("grundstueck_bewertet", {"grundstueck": gid, "wert_eur": eur(wert), "veraenderung_promille": aenderung})
+
+
+func immobilien_ansicht() -> Dictionary:
+	var aus := {}
+	for gid in GRUNDSTUECKE:
+		var g: Dictionary = GRUNDSTUECKE[gid]
+		var preis := grundstueck_neuwert_cent(gid)
+		aus[gid] = {"status": grundstueck_status(gid), "wert_cent": grundstueck_wert_cent(gid),
+			"kaufpreis_cent": preis + KernRechnen.teile_gerundet(preis * int(IMMO["kauf_nebenkosten_promille"]), 1000),
+			"pacht_cent": pacht_monat_cent(gid, int(IMMO["pacht_promille_jahr"])),
+			"verpachtung_cent": pacht_monat_cent(gid, int(IMMO["verpachtung_promille_jahr"])),
+			"plaetze": int(g["plaetze"]), "qm": int(g["qm"]), "nutzung": g["nutzung"]}
+	return {"grundstuecke": aus, "hof_wert_cent": int(immobilien["hof_wert_cent"]), "grundbesitz_cent": grundbesitz_cent(),
+		"abstellplaetze": abstellplaetze(), "beleihung_cent": KernRechnen.teile_gerundet(grundbesitz_cent() * int(IMMO["beleihung_promille"]), 1000)}
+
+
 # ------------------------------------------------------------------ Bau-Engine (AP26)
 static func _ausbau_neu() -> Dictionary:
 	return {"fertig": ["start_geerbter_hof"], "baustellen": [], "grundstueck_qm10": KernAusbauDaten.GRUNDSTUECK_QM10}
@@ -1155,6 +1343,10 @@ func _ausbau_tag() -> void:
 		ausbau["fertig"].append(stufe)
 		var d: Dictionary = KernAusbauDaten.STUFEN[stufe]
 		ausbau["grundstueck_qm10"] = int(ausbau["grundstueck_qm10"]) + 10 * int(d["wirkung"]["grundstueck_qm"])
+		if int(d["wirkung"]["grundstueck_qm"]) != 0 and konfig.get("immobilien", false):
+			immobilien["hof_wert_cent"] = int(immobilien["hof_wert_cent"]) + KernKalkulation.cent(float(int(d["wirkung"]["grundstueck_qm"]) * HOF_EUR_QM))
+			_schreibe("grundstueck_zugekauft", {"flaeche_qm": int(d["wirkung"]["grundstueck_qm"]), "kosten_eur": eur(int(b["kosten_cent"])),
+				"dauer_tage": int(d["dauer_tage"]), "neue_gesamtflaeche_qm": int(ausbau["grundstueck_qm10"]) / 10})
 		var grund := int(ausbau["grundstueck_qm10"])
 		_schreibe("ausbau_abgeschlossen", {"stufe": stufe, "kosten_eur": eur(int(b["kosten_cent"])),
 			"dauer_tage": int(d["dauer_tage"]),
@@ -1271,7 +1463,10 @@ func kreditlinie_cent() -> int:
 	var wert := 0
 	for p in bestand:
 		wert += KernKalkulation.cent(float(KernBewertung.marktwert(p["fahrzeug"], tag, markt, modell, kanon)["marktwert_eur"]))
-	return KernRechnen.teile_gerundet(wert * int(round(float(modell["finanzierung"]["kreditlinie_anteil_bestandswert"]) * 1000)), 1000)
+	var linie := KernRechnen.teile_gerundet(wert * int(round(float(modell["finanzierung"]["kreditlinie_anteil_bestandswert"]) * 1000)), 1000)
+	if konfig.get("immobilien", false):  # Grundschuld auf eigene Grundstuecke (AP28)
+		linie += KernRechnen.teile_gerundet(grundbesitz_cent() * int(IMMO["beleihung_promille"]), 1000)
+	return linie
 
 
 func kreditschuld_cent() -> int:
@@ -1407,9 +1602,10 @@ func fixkosten_je_markttag_cent() -> int:
 
 
 func stellplatz_grenze() -> Variant:
-	if konfig.get("ausbau", false):
-		return ausbau_summe("stellplaetze")
-	return konfig["stellplaetze"]
+	var grenze: Variant = ausbau_summe("stellplaetze") if konfig.get("ausbau", false) else konfig["stellplaetze"]
+	if grenze != null and konfig.get("immobilien", false):
+		grenze = int(grenze) + abstellplaetze()
+	return grenze
 
 
 func hof_voll() -> bool:
@@ -1944,6 +2140,9 @@ func schritt() -> Array:
 		laufend += fix
 	# 2b. Kreditzinsen (nur mit Kredit der Regionalbank)
 	_kredit_zinsen()
+	# 2c. Pacht, Grundsteuer und Bewertung (AP28)
+	if konfig.get("immobilien", false):
+		_immobilien_tag()
 	# 3. bestand: Standkosten
 	for p in _nach_nummer(bestand):
 		var wert: float = KernBewertung.marktwert(p["fahrzeug"], tag, markt, modell, kanon)["marktwert_eur"]
