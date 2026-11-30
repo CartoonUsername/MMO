@@ -1424,6 +1424,16 @@
       "en": "No time pressure",
       "bildschirm": "einstellung"
     },
+    "einstieg.befund.hinweis": {
+      "de": "Die Sichtprüfung zeigt Lack, Karosserie, Reifen, Bremsen und Innenraum. Motor, Getriebe und Fahrwerk verrät erst die Probefahrt. Dann kaufen oder gehen.",
+      "en": "The visual check shows paint, body, tyres, brakes and interior. Engine, gearbox and suspension only show on a test drive. Then buy or walk away.",
+      "bildschirm": "einstieg"
+    },
+    "einstieg.erster_kunde.hinweis": {
+      "de": "Ein Kunde wartet. Frag erst nach dem Bedarf, zeig dann Belege; eine Zugabe ist oft besser als Rabatt.",
+      "en": "A customer is waiting. Ask about their needs first, then show proof; an extra is often better than a discount.",
+      "bildschirm": "einstieg"
+    },
     "einstieg.erster_mangel.hinweis": {
       "de": "Sieh dir die Reifen genau an. Dort stimmt etwas nicht.",
       "en": "Take a close look at the tyres. Something is not right there.",
@@ -1435,6 +1445,21 @@
       "en": "Three offers are on the table today. Pick one to look at.",
       "bildschirm": "einstieg",
       "kommentar": "Minute 1. Eine Entscheidung, kein Textfenster."
+    },
+    "einstieg.fertig.meldung": {
+      "de": "Einstieg geschafft. Ab jetzt bestimmst du das Tempo.",
+      "en": "Introduction done. From now on you set the pace.",
+      "bildschirm": "einstieg"
+    },
+    "einstieg.fortschritt.zeile": {
+      "de": "Einstieg {erledigt} von {gesamt}",
+      "en": "Getting started {erledigt} of {gesamt}",
+      "bildschirm": "einstieg"
+    },
+    "einstieg.geerbte.hinweis": {
+      "de": "Nimm zuerst deine geerbten Autos auf: rechts im Bestand „Sichtprüfung“.",
+      "en": "First take stock of the cars you inherited: “Visual check” in the stock list on the right.",
+      "bildschirm": "einstieg"
     },
     "einstieg.greta_notiz.zeile": {
       "de": "Greta hat dir einen Zettel an die Tür geklebt: Der Hof gehört jetzt dir. Fang klein an.",
@@ -1448,9 +1473,24 @@
       "bildschirm": "einstieg",
       "kommentar": "Minute 11: neue Entscheidungsart vor dem Kipppunkt nach Minute 12 (R10 §O.2)."
     },
+    "einstieg.tag_beenden.hinweis": {
+      "de": "Beende den Tag. Über Nacht laufen Markt und Kunden weiter; der Abend zeigt dir fünf Zahlen.",
+      "en": "End the day. Overnight the market and customers move on; the evening shows you five numbers.",
+      "bildschirm": "einstieg"
+    },
     "einstieg.ueberspringen.frage": {
       "de": "Den geführten Einstieg überspringen? Du kannst jeden Hinweis später in der Hilfe nachlesen.",
       "en": "Skip the guided start? You can read every hint later in the help.",
+      "bildschirm": "einstieg"
+    },
+    "einstieg.ueberspringen.knopf": {
+      "de": "Einstieg überspringen",
+      "en": "Skip introduction",
+      "bildschirm": "einstieg"
+    },
+    "einstieg.welt.hinweis": {
+      "de": "Fahr mal raus: „Grauthal erkunden“. An gelben Kreisen hältst du an und handelst, etwa HU, Werkstatt oder Bank.",
+      "en": "Head out: “Explore Grauthal”. Stop at yellow circles to act, e.g. roadworthiness test, workshop or bank.",
       "bildschirm": "einstieg"
     },
     "einstieg.zwei_ebenen.hinweis": {

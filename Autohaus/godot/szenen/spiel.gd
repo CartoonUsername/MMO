@@ -28,6 +28,9 @@ var auktion_fenster: AuktionFenster
 var auktion_knopf: Button
 var boerse_fenster: BoerseFenster
 var abend_fenster: AbendFenster
+var einstieg_leiste: PanelContainer   ## gefuehrter Einstieg (ap_onboarding)
+var einstieg_text: Label
+var einstieg_war_aktiv := false
 var werkstatt_fenster: WerkstattFenster
 var auszeichnen_fenster: AuszeichnenFenster
 
@@ -466,6 +469,23 @@ func _baue_oberflaeche() -> void:
 	kv.add_child(kopf)
 	regel = _label("", 13, TEXT_LEISE)
 	kv.add_child(regel)
+	einstieg_leiste = PanelContainer.new()
+	var est := _stil(Color(0.16, 0.22, 0.30))
+	est.border_color = Color(0.98, 0.84, 0.48)
+	est.set_border_width_all(1)
+	einstieg_leiste.add_theme_stylebox_override("panel", est)
+	var ez := HBoxContainer.new()
+	ez.add_theme_constant_override("separation", 12)
+	einstieg_leiste.add_child(ez)
+	einstieg_text = _label("", 15, Color(0.98, 0.84, 0.48))
+	einstieg_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ez.add_child(einstieg_text)
+	var uebersprung := Button.new()
+	uebersprung.text = "  " + T.t("einstieg.ueberspringen.knopf") + "  "
+	uebersprung.pressed.connect(_einstieg_ueberspringen)
+	ez.add_child(uebersprung)
+	einstieg_leiste.visible = false
+	spalte.add_child(einstieg_leiste)
 	var reihe := HBoxContainer.new()
 	reihe.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	reihe.add_theme_constant_override("separation", 8)
@@ -536,9 +556,46 @@ func _unhandled_input(ereignis: InputEvent) -> void:
 
 
 # ---------------------------------------------------------------- Anzeige ----
+## Gefuehrter Einstieg: der naechste Schritt aus dem Ereignisprotokoll (Einstieg.stand); verschwindet, wenn alle
+## acht Schritte erledigt sind oder der Spieler ihn uebersprungen hat.
+func _einstieg_zeigen() -> void:
+	if einstieg_leiste == null:
+		return
+	if Einstellungen.lade()["einstieg_uebersprungen"]:
+		einstieg_leiste.visible = false
+		return
+	var st := Einstieg.stand(spiel.protokoll.ereignisse)
+	if st["schritt"].is_empty():
+		einstieg_leiste.visible = false
+		if einstieg_war_aktiv:
+			meldung.text = T.t("einstieg.fertig.meldung")
+			meldung.add_theme_color_override("font_color", GUT)
+			einstieg_war_aktiv = false
+		return
+	einstieg_war_aktiv = true
+	var text := T.t(str(st["schritt"]["text"]))
+	if Einstieg.inzahlung_hinweis(spiel):
+		text = T.t("einstieg.inzahlungnahme_neu.hinweis")
+	einstieg_text.text = "%s   ·   %s" % [T.t("einstieg.fortschritt.zeile", {"erledigt": int(st["erledigt"]) + 1,
+		"gesamt": int(st["gesamt"])}), text]
+	einstieg_leiste.visible = true
+
+
+func _einstieg_ueberspringen() -> void:
+	var frage := ConfirmationDialog.new()
+	frage.dialog_text = T.t("einstieg.ueberspringen.frage")
+	add_child(frage)
+	frage.confirmed.connect(func():
+		Einstellungen.setze("einstieg_uebersprungen", true)
+		einstieg_war_aktiv = false
+		_einstieg_zeigen())
+	frage.popup_centered()
+
+
 func _aktualisiere() -> void:
 	if spiel == null:
 		return
+	_einstieg_zeigen()
 	var d := KernKalender.datum(spiel.spieltag(), kanon_roh)
 	var nr := _laufendes_kapitel()
 	var akt: Dictionary = quests["hauptquest"]["akte"][nr - 1] if nr > 0 else {}

@@ -201,3 +201,30 @@ func test_szenenskripte_laden() -> void:
 	for pfad in ["res://szenen/welt.gd", "res://szenen/spiel.gd", "res://skripte/boerse_fenster.gd"]:
 		var s: GDScript = load(pfad)
 		pruefe_wahr(s != null and s.can_instantiate(), pfad)
+
+
+# ------------------------------------------------------------------ Einstieg und Einstellungen (M2)
+func test_einstieg_folgt_dem_protokoll() -> void:
+	pruefe_gleich(Einstieg.stand([])["schritt"]["id"], "greta", "Anfang")
+	var e: Array = [{"id": "szene_gespielt", "parameter": {}}]
+	pruefe_gleich(Einstieg.stand(e)["schritt"]["id"], "geerbte")
+	e.append({"id": "sichtpruefung_durchgefuehrt", "parameter": {"fahrzeug": "a3"}})
+	pruefe_gleich(Einstieg.stand(e)["schritt"]["id"], "geerbte", "ein Angebot zaehlt nicht als geerbter Wagen")
+	e.append({"id": "sichtpruefung_durchgefuehrt", "parameter": {"fahrzeug": "f1"}})
+	pruefe_gleich(Einstieg.stand(e)["schritt"]["id"], "auszeichnen")
+	pruefe_gleich(Einstieg.stand(e)["erledigt"], 3, "greta, geerbte und angebot (in beliebiger Reihenfolge)")
+	for eid in ["fahrzeug_inseriert", "fahrzeug_gekauft", "tag_abgeschlossen", "verhandlung_geschlossen", "hu_vorgefuehrt"]:
+		e.append({"id": eid, "parameter": {}})
+	pruefe_wahr(Einstieg.stand(e)["schritt"].is_empty(), "alles erledigt")
+	pruefe_gleich(Einstieg.stand(e)["erledigt"], Einstieg.SCHRITTE.size())
+
+
+func test_einstellungen_speichern_und_laden() -> void:
+	var pfad := "user://test_einstellungen.cfg"
+	pruefe_gleich(Einstellungen.lade(pfad + ".fehlt")["sprache"], "de", "Vorgabe ohne Datei")
+	Einstellungen.setze("lautstaerke", 0.3, pfad)
+	Einstellungen.setze("einstieg_uebersprungen", true, pfad)
+	var w := Einstellungen.lade(pfad)
+	pruefe_nahe(float(w["lautstaerke"]), 0.3, 1e-6)
+	pruefe_wahr(w["einstieg_uebersprungen"])
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(pfad))
