@@ -7,6 +7,8 @@ laeuft in Python (tools/test_replays.py) und Godot (godot/tests/test_replays.gd)
 
   erste_woche          ein Neuling in der ersten Woche: Prolog, Sichtpruefung, Inserate, ein Kauf, Gespraeche
   pleite_mit_vorwarnung  zu viel eingekauft: erst die Liquiditaetswarnung, dann die Zahlungsunfaehigkeit
+  probefahrt_woche     getrennte Pruefstufen: Sichtpruefung, Probefahrt als Hausrunde und selbst gefahren,
+                       Schaetzung nach der Probefahrt, Kurzzeitkennzeichen ohne HU, abgelehnte Probefahrten
   hundert_tage_bot     der Story-Bot ueber 100 Spieltage, mit Schnappschuss ab Spieltag 50 mitten in einem
                        Verkaufsgespraech (Speichern-Laden)
 
@@ -62,7 +64,7 @@ class Aufnahme:
 
 def erste_woche(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-erste-woche"
-    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS_V1), quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):  # Prolog lesen
         tu(b)
@@ -81,13 +83,13 @@ def erste_woche(modell, kanon, quests, drehbuch, vd) -> dict:
             tu(b)
         tu.bis((tag + 1) * s.faktor)
     return {"name": "erste_woche", "beschreibung": "Erste Woche nach dem Prolog: pruefen, inserieren, ein Kauf, "
-            "Gespraeche mit den ersten Kunden.", "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True,
+            "Gespraeche mit den ersten Kunden.", "seed": seed, "konfig": S.SPIELMODUS_V1, "mit_geschichte": True,
             "markttage": s.markttag, "befehle": tu.befehle, "pruefwerte": pruefwerte(s)}
 
 
 def pleite_mit_vorwarnung(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-pleite"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=1_500_000)
+    konfig = dict(S.SPIELMODUS_V1, startkasse_cent=1_500_000)
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -110,15 +112,48 @@ def pleite_mit_vorwarnung(modell, kanon, quests, drehbuch, vd) -> dict:
             "mit_geschichte": True, "markttage": s.markttag, "befehle": tu.befehle, "pruefwerte": pruefwerte(s)}
 
 
+def probefahrt_woche(modell, kanon, quests, drehbuch, vd) -> dict:
+    seed = "replay-probefahrt"
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    selbst = [["bremsen", "motor"], ["getriebe", "fahrwerk", "bremsen", "motor"], []]
+    for tag in range(7):
+        for i, a in enumerate(list(s.angebote)):
+            tu({"art": "pruefen", "angebot": a["id"]})
+            if i == 0:
+                tu({"art": "probefahrt", "angebot": a["id"]})  # Hausrunde mit dem Verkaeufer
+            else:
+                tu({"art": "probefahrt", "angebot": a["id"], "selbst": selbst[(tag + i) % 3]})
+            tu({"art": "probefahrt", "angebot": a["id"]})  # zweimal geht nicht
+            tu({"art": "schaetzen", "angebot": a["id"], "wert_cent": a["marktwert_cent"]})
+        if tag == 2:
+            tu({"art": "probefahrt", "angebot": s.angebote[0]["id"], "selbst": ["kofferraum"]})  # unbekannt
+        for b in S.bot_befehle(s)[:2]:
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        tu.bis((tag + 1) * s.faktor)
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    assert ids.count("probefahrt_durchgefuehrt") >= 12, ids.count("probefahrt_durchgefuehrt")
+    return {"name": "probefahrt_woche", "beschreibung": "Probefahrt als Pruefstufe (Inhaberwunsch 2026-11-30): "
+            "Sichtpruefung, Hausrunde, selbst gefahren, Schaetzung, abgelehnte Probefahrten.", "seed": seed,
+            "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag, "befehle": tu.befehle,
+            "pruefwerte": pruefwerte(s)}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
-    spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd)
+    spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
     # Schnappschuss ab Spieltag 50 mitten in einem Verkaufsgespraech: nach dem ersten Zug "forderung", dem noch
     # ein Zug desselben Gespraechs folgt - so muss auch ein halb gefuehrtes Gespraech verlustfrei geladen werden.
     nach = next(i for i, e in enumerate(befehle[:-1]) if e["markttag"] >= SCHNAPPSCHUSS_MARKTTAG
                 and e["befehl"].get("zug") == "forderung" and e["ok"]
                 and befehle[i + 1]["befehl"].get("verhandlung") == e["befehl"]["verhandlung"])
-    halb = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    halb = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS_V1), quests, vd)
     for e in befehle[:nach + 1]:
         while halb.markttag < e["markttag"]:
             halb.schritt()
@@ -126,7 +161,7 @@ def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     assert any(g["status"] == "offen" for g in halb.gespraeche)
     return {"name": "hundert_tage_bot", "beschreibung": "Der ehrliche Story-Bot ueber 100 Spieltage; Speichern an "
             "Spieltag 50, Laden und Weiterspielen muss dieselbe Pruefsumme ergeben.", "seed": seed,
-            "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": 7 * 100,
+            "konfig": S.SPIELMODUS_V1, "mit_geschichte": True, "markttage": 7 * 100,
             "befehle": [{k: e[k] for k in ("markttag", "befehl", "ok")} for e in befehle],
             "pruefwerte": pruefwerte(spiel), "schnappschuss_nach_befehl": nach,
             "schnappschuss": halb.schnappschuss(), "pruefwerte_schnappschuss": pruefwerte(halb)}
@@ -136,7 +171,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

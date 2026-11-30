@@ -76,6 +76,8 @@ func _ready() -> void:
 	_aktualisiere()
 	if hinweis != "":
 		meldung.text = hinweis
+	if ProbefahrtAuftrag.wartet_auf_kern():
+		_probefahrt_zurueck()
 	_zeige_faellige()
 	var bilder := _argument("--spiel-bilder")
 	if bilder != "":
@@ -106,13 +108,27 @@ func _lade_oder_neu() -> String:
 			if e["ok"]:
 				spiel = e["spiel"]
 				spiel.inspektion = Daten.k("inspektion")
+				_auf_spielmodus_heben()
 				return T.t("wiedereinstieg.stand_beschaedigt.meldung", {"tag": int(e["kopf"]["spieltag"])})
 		if r["ok"]:
 			spiel = r["spiel"]
 			spiel.inspektion = Daten.k("inspektion")
+			_auf_spielmodus_heben()
 			return T.t("wiedereinstieg.weiter_an_tag.meldung", {"tag": spiel.spieltag()})
 	_neues_spiel(_seed_aus_argumenten())
 	return ""
+
+
+## Ein Stand von vor der Probefahrt-Pruefstufe spielt ab jetzt mit getrennten Pruefstufen weiter; was damals schon
+## sichtgeprueft war, gilt als vollstaendig geprueft (so stand es damals auf dem Bildschirm).
+func _auf_spielmodus_heben() -> void:
+	if spiel.konfig.get("pruefstufen_getrennt", false):
+		return
+	for a in spiel.angebote:
+		if a.get("geprueft", false):
+			a["geprueft_bauteile"] = KernBewertung.STANDARDZUSTAND.keys()
+			a["probefahrt"] = true
+	spiel.konfig.merge(KernSpiel.SPIELMODUS, true)
 
 
 func _neues_spiel(seed: String) -> void:
@@ -129,7 +145,15 @@ func _fenster_offen() -> bool:
 
 ## Befehl aus einem Handelsbildschirm: im Kern ausfuehren, melden, Bildschirm neu zeichnen.
 func _auf_fenster_befehl(b: Dictionary, f: FensterBasis) -> void:
+	if b["art"] == "probefahrt_selbst":
+		_probefahrt_selbst(b["angebot"])
+		return
 	var r := spiel.befehl(b)
+	if b["art"] == "probefahrt":
+		_melde(r, _probefahrt_text(r))
+		_aktualisiere()
+		f.zeichne()
+		return
 	var texte := {"kaufen": T.t("boerse.gekauft.meldung"), "ablehnen": T.t("boerse.abgelehnt.meldung"),
 		"pruefen": T.t("besichtigung.geprueft.meldung"),
 		"schaetzen": T.t("besichtigung.schaetzung_gemerkt.meldung", {"betrag": _eur(int(b.get("wert_cent", 0)))}),
@@ -154,6 +178,46 @@ func _speichern() -> void:
 	if not r["ok"]:
 		meldung.text = T.t("allgemein.speichern_fehler.meldung", {"grund": str(r["grund"]).replace("_", " ")})
 		meldung.add_theme_color_override("font_color", SCHLECHT)
+
+
+## Probefahrt selbst fahren (Inhaberwunsch 2026-11-30): speichern, Auftrag ablegen, in die Welt. Zurueck kommt
+## die Spielszene ueber _ready und _probefahrt_zurueck.
+func _probefahrt_selbst(aid: String) -> void:
+	var a: Variant = KernSpiel._suche(spiel.angebote, aid)
+	if a == null:
+		return
+	_speichern()
+	ProbefahrtAuftrag.starte(aid, a["fahrzeug"], boerse_fenster.fahrzeug_text(a["fahrzeug"]))
+	get_tree().change_scene_to_file("res://szenen/welt.tscn")
+
+
+func _probefahrt_zurueck() -> void:
+	var aid := ProbefahrtAuftrag.angebot
+	var getestet: Variant = ProbefahrtAuftrag.ergebnis
+	var strecke := int(ProbefahrtAuftrag.strecke_m)
+	ProbefahrtAuftrag.leeren()
+	if KernSpiel._suche(spiel.angebote, aid) == null:
+		return
+	if getestet == null:
+		meldung.text = T.t("besichtigung.probefahrt_abgebrochen.meldung", {"meter": strecke,
+			"mindest": int(ProbefahrtListe.MINDEST_STRECKE_M)})
+		meldung.add_theme_color_override("font_color", SCHLECHT)
+	else:
+		var r := spiel.befehl({"art": "probefahrt", "angebot": aid, "selbst": getestet})
+		_melde(r, _probefahrt_text(r))
+		_aktualisiere()
+	boerse_fenster.oeffne(spiel, kanon, aid)
+	boerse_fenster.ansicht = "besichtigung"
+	boerse_fenster.zeichne()
+
+
+func _probefahrt_text(r: Dictionary) -> String:
+	if not r.get("ok", false):
+		return ""
+	var geprueft: Array = r["geprueft"].map(func(bt): return FensterBasis.bauteil_name(bt))
+	var befunde: Array = r["befunde"].map(func(bt): return FensterBasis.bauteil_name(bt))
+	return T.t("besichtigung.probefahrt_ergebnis.meldung", {"geprueft": ", ".join(geprueft),
+		"befunde": ", ".join(befunde) if not befunde.is_empty() else T.t("besichtigung.keine_befunde.zeile")})
 
 
 ## Region Grauthal (F2/F3): vorher speichern, damit der Stand beim Zurueckkommen derselbe ist.

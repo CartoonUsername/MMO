@@ -149,7 +149,7 @@ func test_replay_mit_verkaufsgespraech_und_auktion_wie_python() -> void:
 	var quests := _lies("res://daten/kern/quests.json")
 	var vd := _lies("res://daten/kern/verhandlung.json")
 	var spiel := KernSpiel.new(r["seed"], modell, kanon_roh,
-		KernSpiel.SPIELMODUS, quests, vd)
+		KernSpiel.SPIELMODUS_V1, quests, vd)
 	var faellig: Array = r["faellig"]
 	var fi := 0
 	var i := 0
@@ -182,7 +182,7 @@ func test_replay_mit_verkaufsgespraech_und_auktion_wie_python() -> void:
 ## Spiegel von tools/erzeuge_golden.anzeige_szenario: Anzeige-Hilfen und neue Befehle der Handelsbildschirme.
 func test_anzeige_hilfen_wie_python() -> void:
 	var soll: Array = golden["anzeige"]
-	var s := KernSpiel.new("anzeige", modell, kanon_roh, KernSpiel.SPIELMODUS, _lies("res://daten/kern/quests.json"),
+	var s := KernSpiel.new("anzeige", modell, kanon_roh, KernSpiel.SPIELMODUS_V1, _lies("res://daten/kern/quests.json"),
 		_lies("res://daten/kern/verhandlung.json"))
 	s.inspektion = _lies("res://daten/kern/inspektion.json")
 	var ist: Array = []

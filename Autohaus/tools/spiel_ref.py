@@ -69,7 +69,19 @@ KONFIG = {
     "zertifizierung_kosten_cent": 240_000,
     "zertifizierung_dauer_spieltage": 14,
     "zertifizierung_max_standtage": 84,
+    # Pruefstufen getrennt (K9 pruefschritte, Inhaberwunsch 2026-11-30 "Probefahrt als Pruefstufe"): die
+    # Sichtpruefung deckt nur ihre Baugruppen auf, Motor, Getriebe, Fahrwerk und Elektrik erst die Probefahrt.
+    # Aus fuer die alten Replays (dort deckt die Sichtpruefung alle neun auf).
+    "pruefstufen_getrennt": False,
+    "probefahrt_minuten": 30,
 }
+
+# K9 pruefschritte.deckt_auf, beschraenkt auf die neun Baugruppen (Test gegen inspektion.json).
+SICHT_DECKT = ["karosserie", "lack", "reifen", "bremsen", "innenraum"]
+# Probefahrt-Stufe = Kaltstart (motor, elektrik; 65 Prozent) und Probefahrt (getriebe, fahrwerk, bremsen, motor; 75).
+PROBEFAHRT_TREFFER = {"motor": 75, "getriebe": 75, "fahrwerk": 75, "bremsen": 75, "elektrik": 65}
+# Quellen ohne Probefahrt (K9 einkaufsquellen.besichtigung): Auktionen, Insolvenzposten, Import.
+OHNE_PROBEFAHRT = ["haendlerauktion", "onlineauktion", "insolvenzposten", "import"]
 
 
 def cent(eur: float) -> int:
@@ -88,7 +100,10 @@ def _nummer(kennung: str) -> int:
 
 # So spielt das Spiel (Godot-Szene, Textmodus, Story-Bot): Gespraech, V8-Betrieb, Stellplaetze, Pleite.
 SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7,
-              "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000}
+              "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000, "pruefstufen_getrennt": True}
+# Der Spielmodus vor der Probefahrt-Pruefstufe (bis 2026-11-29): Golden-Vektoren und Replays aus dieser Zeit
+# laufen weiter damit und bleiben unveraendert gueltig.
+SPIELMODUS_V1 = {k: v for k, v in SPIELMODUS.items() if k != "pruefstufen_getrennt"}
 
 
 class Spiel:
@@ -260,6 +275,8 @@ class Spiel:
             ergebnis = self._ablehnen(b)
         elif art == "schaetzen":
             ergebnis = self._schaetzen(b)
+        elif art == "probefahrt":
+            ergebnis = self._probefahrt(b)
         else:
             ergebnis = {"ok": False, "grund": "unbekannter_befehl"}
         if ergebnis.get("ok"):
@@ -289,10 +306,62 @@ class Spiel:
         if kosten:
             self._buche(-kosten)
         a["geprueft"] = True
-        befunde = [bt for bt in P.STANDARDZUSTAND if a["fahrzeug"]["zustand"].get(bt, 2) >= 3]
+        deckt = list(P.STANDARDZUSTAND)
+        if self.konfig["pruefstufen_getrennt"]:
+            deckt = SICHT_DECKT
+            a["geprueft_bauteile"] = self._vereinige(a.get("geprueft_bauteile", []), deckt)
+        befunde = [bt for bt in P.STANDARDZUSTAND if bt in deckt and a["fahrzeug"]["zustand"].get(bt, 2) >= 3]
         self._schreibe("sichtpruefung_durchgefuehrt", {"fahrzeug": a["id"], "befunde": befunde,
                                                        "dauer_minuten": self.konfig["sichtpruefung_minuten"]})
         return {"ok": True, "befunde": befunde}
+
+    @staticmethod
+    def _vereinige(alt: list, neu: list) -> list[str]:
+        """Baugruppen in der festen Reihenfolge von STANDARDZUSTAND, ohne Doppelte."""
+        return [bt for bt in P.STANDARDZUSTAND if bt in alt or bt in neu]
+
+    def geprueft_bauteile(self, a: dict) -> list[str]:
+        """Welche Baugruppen eines Angebots geprueft sind (Anzeige: geprueft ohne Befund, Befund, offen)."""
+        if not self.konfig["pruefstufen_getrennt"]:
+            return list(P.STANDARDZUSTAND) if a.get("geprueft") else []
+        return list(a.get("geprueft_bauteile", []))
+
+    def _probefahrt(self, b: dict) -> dict:
+        """Probefahrt als Pruefstufe (K9 pruefschritte kaltstart und probefahrt). Ohne 'selbst' die Hausrunde mit
+        dem Verkaeufer: jede Baugruppe der Stufe ist mit ihrer Trefferwahrscheinlichkeit geprueft (fester Seed je
+        Angebot und Baugruppe), der Rest bleibt sichtbar offen. Mit 'selbst' (die Fahrt in der Welt) ist genau das
+        geprueft, was der Spieler wirklich getestet hat, dazu die Elektrik beim Anlassen. Ohne gueltige HU kostet
+        sie ein Kurzzeitkennzeichen (K1 nebenkosten). Vorschlag (Claude)."""
+        a = self._suche(self.angebote, b.get("angebot"))
+        if a is None:
+            return {"ok": False, "grund": "angebot_unbekannt"}
+        if not self.konfig["pruefstufen_getrennt"]:
+            return {"ok": False, "grund": "probefahrt_nicht_vorgesehen"}
+        if a.get("probefahrt"):
+            return {"ok": False, "grund": "schon_probegefahren"}
+        if a["fahrzeug"]["einkaufsquelle"] in OHNE_PROBEFAHRT:
+            return {"ok": False, "grund": "keine_probefahrt"}
+        selbst = b.get("selbst")
+        if selbst is not None and (not isinstance(selbst, list) or any(x not in PROBEFAHRT_TREFFER for x in selbst)):
+            return {"ok": False, "grund": "bauteil_unbekannt"}
+        kosten = 0 if a["fahrzeug"].get("hu_gueltig", True) else cent(self.modell["nebenkosten"]["kurzzeitkennzeichen_eur"])
+        if kosten > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        if kosten:
+            self._buche(-kosten)
+        nr = _nummer(a["id"])
+        if selbst is None:
+            deckt = [bt for bt, treffer in PROBEFAHRT_TREFFER.items()
+                     if P._gleichverteilt(self.seed, "probefahrt", nr, bt) * 100 < treffer]
+        else:
+            deckt = list(selbst) + ["elektrik"]
+        a["probefahrt"] = True
+        a["geprueft_bauteile"] = self._vereinige(a.get("geprueft_bauteile", []), deckt)
+        befunde = [bt for bt in P.STANDARDZUSTAND if bt in deckt and a["fahrzeug"]["zustand"].get(bt, 2) >= 3]
+        self._schreibe("probefahrt_durchgefuehrt", {"fahrzeug": a["id"], "mit": "spieler" if selbst is not None
+                                                    else "verkaeufer", "zweck": "eigene_pruefung",
+                                                    "auffaelligkeiten": befunde})
+        return {"ok": True, "befunde": befunde, "geprueft": self._vereinige([], deckt), "kosten_cent": kosten}
 
     def _kaufen(self, b: dict) -> dict:
         a = self._suche(self.angebote, b.get("angebot"))
@@ -351,8 +420,9 @@ class Spiel:
         if wert <= 0:
             return {"ok": False, "grund": "wert_ungueltig"}
         a["schaetzung_cent"] = wert
+        stufe = "probefahrt" if a.get("probefahrt") else ("sichtpruefung" if a["geprueft"] else "keine")
         self._schreibe("wertschaetzung_abgegeben", {"fahrzeug": a["id"], "geschaetzter_wert_eur": eur(wert),
-                                                    "pruefstufe": "sichtpruefung" if a["geprueft"] else "keine"})
+                                                    "pruefstufe": stufe})
         return {"ok": True}
 
     # ------------------------------------------------------------------ Anzeige-Hilfen (nur lesen, 03 Abschnitt 4)
@@ -1375,6 +1445,9 @@ def bot_befehle(spiel: Spiel) -> list[dict]:
     for a in list(spiel.angebote):
         if not a["geprueft"]:
             befehle.append({"art": "pruefen", "angebot": a["id"]})
+        if spiel.konfig["pruefstufen_getrennt"] and not a.get("probefahrt") and a["fahrzeug"].get("hu_gueltig", True) \
+                and a["fahrzeug"]["einkaufsquelle"] not in OHNE_PROBEFAHRT:
+            befehle.append({"art": "probefahrt", "angebot": a["id"]})  # K9 Faustformel: Probefahrt immer
         f = spiel._fahrzeug(a["fahrzeug"])
         grenze = P.max_einkaufspreis(f, tag, None, "keine", None, "eigene_werkstatt", True, spiel.markt,
                                      spiel.seed, spiel.modell, spiel.kanon)["max_einkaufspreis_eur"]
@@ -1524,10 +1597,12 @@ def bot_auktion(spiel: Spiel, fuehre) -> None:
 
 
 def spiele_bot(seed: str, markttage: int, modell: dict, kanon_roh: dict, quests: dict | None = None,
-               drehbuch: dict | None = None, verhandlung: dict | None = None) -> tuple[Spiel, list[dict]]:
+               drehbuch: dict | None = None, verhandlung: dict | None = None,
+               konfig: dict | None = None) -> tuple[Spiel, list[dict]]:
     """Laesst den Bot spielen und zeichnet jeden Befehl mit Markttag und Ergebnis auf (Replay).
     Mit quests und drehbuch spielt er die Geschichte mit: Szenen, Entscheidungen, Geschichtsarbeit."""
-    konfig = dict(SPIELMODUS) if verhandlung else None
+    if konfig is None:
+        konfig = dict(SPIELMODUS) if verhandlung else None
     spiel = Spiel(seed, modell, kanon_roh, konfig, quests=quests, verhandlung=verhandlung)
     aufzeichnung: list[dict] = []
 

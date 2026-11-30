@@ -119,6 +119,97 @@ class Kette(unittest.TestCase):
         self.assertLess(erst, ids.index("inserat_gesichtet"))
 
 
+class Probefahrt(unittest.TestCase):
+    """Probefahrt als Pruefstufe (Inhaberwunsch 2026-11-30, Vorschlag Claude)."""
+
+    def spiel(self, **konfig):
+        return S.Spiel("probefahrt", MODELL, KANON_KERN, dict(SPIELMODUS, **konfig), QUESTS, VERHANDLUNG)
+
+    def angebot(self, s, quelle_ok=True):
+        for _ in range(60):
+            for a in s.angebote:
+                if (a["fahrzeug"]["einkaufsquelle"] not in S.OHNE_PROBEFAHRT) == quelle_ok:
+                    return a
+            s.schritt()
+        self.fail("kein passendes Angebot")
+
+    def test_deckung_wie_inspektion_json(self):
+        with open(os.path.join(os.path.dirname(HIER), "daten", "inspektion.json"), encoding="utf-8") as d:
+            insp = json.load(d)
+        schritte = {p["id"]: p for p in insp["pruefschritte"]}
+        neun = set(P.STANDARDZUSTAND)
+        self.assertEqual(set(S.SICHT_DECKT), set(schritte["sichtpruefung"]["deckt_auf"]) & neun)
+        stufe = [p for p in insp["pruefschritte"] if p["kanon_pruefstufe"] == "probefahrt"]
+        erwartet = {}
+        for p in stufe:
+            for bt in set(p["deckt_auf"]) & neun:
+                erwartet[bt] = max(erwartet.get(bt, 0), p["trefferwahrscheinlichkeit"])
+        self.assertEqual(S.PROBEFAHRT_TREFFER, erwartet)
+        self.assertEqual(set(S.SICHT_DECKT) | set(S.PROBEFAHRT_TREFFER), neun, "zusammen alle neun")
+        for q in insp["einkaufsquellen"]:
+            ohne = "keine Probefahrt" in q["besichtigung"] or "ohne Probefahrt" in q["besichtigung"] \
+                or q["besichtigung"].startswith(("nein", "selten"))
+            self.assertEqual(q["id"] in S.OHNE_PROBEFAHRT, ohne, q["id"])
+
+    def test_sichtpruefung_laesst_technik_offen(self):
+        s = self.spiel()
+        a = self.angebot(s)
+        r = s.befehl({"art": "pruefen", "angebot": a["id"]})
+        self.assertEqual(s.geprueft_bauteile(a), [b for b in P.STANDARDZUSTAND if b in S.SICHT_DECKT])
+        self.assertTrue(set(r["befunde"]) <= set(S.SICHT_DECKT))
+        alt = S.Spiel("probefahrt", MODELL, KANON_KERN, dict(S.SPIELMODUS_V1), QUESTS, VERHANDLUNG)
+        alt.befehl({"art": "pruefen", "angebot": alt.angebote[0]["id"]})
+        self.assertEqual(alt.geprueft_bauteile(alt.angebote[0]), list(P.STANDARDZUSTAND), "alter Modus: alle neun")
+        self.assertEqual(alt.befehl({"art": "probefahrt", "angebot": alt.angebote[0]["id"]})["grund"],
+                         "probefahrt_nicht_vorgesehen")
+
+    def test_selbst_gefahren_prueft_genau_das_getestete(self):
+        s = self.spiel()
+        a = self.angebot(s)
+        a["fahrzeug"]["zustand"]["getriebe"] = 4
+        a["fahrzeug"]["zustand"]["motor"] = 3
+        r = s.befehl({"art": "probefahrt", "angebot": a["id"], "selbst": ["getriebe", "bremsen"]})
+        self.assertTrue(r["ok"])
+        self.assertEqual(r["geprueft"], ["getriebe", "bremsen", "elektrik"])
+        self.assertIn("getriebe", r["befunde"])
+        self.assertNotIn("motor", r["befunde"], "Motor nicht getestet, also nicht gefunden - und als offen sichtbar")
+        self.assertNotIn("motor", s.geprueft_bauteile(a))
+        e = s.protokoll.ereignisse[-1]
+        self.assertEqual((e["id"], e["parameter"]["mit"]), ("probefahrt_durchgefuehrt", "spieler"))
+        self.assertEqual(s.befehl({"art": "probefahrt", "angebot": a["id"]})["grund"], "schon_probegefahren")
+        s.befehl({"art": "schaetzen", "angebot": a["id"], "wert_cent": 100000})
+        self.assertEqual(s.protokoll.ereignisse[-1]["parameter"]["pruefstufe"], "probefahrt")
+
+    def test_hausrunde_ist_fest_und_unvollstaendig(self):
+        gesamt, getroffen = 0, 0
+        for i in range(12):
+            s = S.Spiel(f"hausrunde-{i}", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+            a = self.angebot(s)
+            r = s.befehl({"art": "probefahrt", "angebot": a["id"]})
+            zweit = S.Spiel(f"hausrunde-{i}", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+            b = self.angebot(zweit)
+            self.assertEqual(zweit.befehl({"art": "probefahrt", "angebot": b["id"]})["geprueft"], r["geprueft"])
+            gesamt += len(S.PROBEFAHRT_TREFFER)
+            getroffen += len(r["geprueft"])
+        self.assertTrue(0.55 < getroffen / gesamt < 0.9, getroffen / gesamt)
+
+    def test_ohne_hu_kostet_kurzzeitkennzeichen_und_quellen_ohne_probefahrt(self):
+        s = self.spiel()
+        a = self.angebot(s)
+        a["fahrzeug"]["hu_gueltig"] = False
+        vorher = s.kasse_cent
+        r = s.befehl({"art": "probefahrt", "angebot": a["id"], "selbst": ["motor"]})
+        self.assertEqual(r["kosten_cent"], 9000)
+        self.assertEqual(vorher - s.kasse_cent, 9000)
+        s2 = self.spiel()
+        a2 = self.angebot(s2, quelle_ok=False)
+        self.assertEqual(s2.befehl({"art": "probefahrt", "angebot": a2["id"]})["grund"], "keine_probefahrt")
+        s3 = self.spiel()
+        a3 = self.angebot(s3)
+        self.assertEqual(s3.befehl({"art": "probefahrt", "angebot": a3["id"], "selbst": ["kofferraum"]})["grund"],
+                         "bauteil_unbekannt")
+
+
 if __name__ == "__main__":
     unittest.main()
 

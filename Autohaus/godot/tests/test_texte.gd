@@ -73,6 +73,8 @@ func test_schluessel_der_handelsbildschirme() -> void:
 		pruefe_wahr(_hat("werkstatt.qualitaet_%s.option" % q), "Qualitaet " + q)
 	for art in ["hu", "preis", "fern"]:
 		pruefe_wahr(_hat("boerse.risiko_%s.zeile" % art), "Risiko " + art)
+	for bt in ProbefahrtListe.TESTS:
+		pruefe_wahr(_hat("welt.probefahrt_test_%s.zeile" % bt), "Probefahrt-Test " + bt)
 
 
 func test_schluessel_des_verhandlungsbildschirms() -> void:

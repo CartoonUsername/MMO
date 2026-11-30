@@ -19,6 +19,9 @@ var spuerbar: Array = []
 var _hud_takt := 0.0
 var umwelt: Environment
 var verkehr: Verkehr
+var probe_liste: ProbefahrtListe      ## nur waehrend einer Probefahrt (ProbefahrtAuftrag)
+var hud_probe: Label
+var hilfe: Label
 var kamera_fest := false        ## Bildmodus: Kamera steht still, folgt nicht dem Auto
 
 
@@ -28,7 +31,11 @@ func _ready() -> void:
 	bauer.name = "Welt"
 	add_child(bauer)
 	bauer.baue(Daten.k("weltkarte"), Daten.k("welt"), T.sprache)
+	if _argument("--probefahrt-bilder") != "":
+		_probefahrt_vorbereiten_fuer_bilder()
 	_autos()
+	if ProbefahrtAuftrag.laeuft():
+		_probefahrt_auto()
 	_verkehr()
 	kamera = Camera3D.new()
 	kamera.far = 6000.0
@@ -51,6 +58,9 @@ func _ready() -> void:
 	var bilder := _argument("--welt-bilder")
 	if bilder != "":
 		_mache_bilder.call_deferred(bilder)
+	var probe_bilder := _argument("--probefahrt-bilder")
+	if probe_bilder != "":
+		_mache_probefahrt_bilder.call_deferred(probe_bilder)
 
 
 func _argument(name: String) -> String:
@@ -136,6 +146,48 @@ func _autos() -> void:
 	aktiv.handbremse = false
 
 
+## Probefahrt (Inhaberwunsch 2026-11-30): das Auto des Verkaeufers steht an einer Strasse der Region (fest je
+## Angebot), die eigenen Autos bleiben auf dem Hof. Gefahren wird nur dieses Auto; Esc beendet die Fahrt.
+func _probefahrt_auto() -> void:
+	var f: Dictionary = ProbefahrtAuftrag.fahrzeug
+	var typ: Dictionary = Daten.fahrzeuge.get("typen", {}).get(f["segment"], {})
+	if typ.is_empty():
+		ProbefahrtAuftrag.leeren()
+		return
+	var farben: Array = Daten.fahrzeuge.get("lackfarben", {}).keys()
+	var farbe: Color = Daten.farbe(str(farben[hash(ProbefahrtAuftrag.angebot) % farben.size()])) if not farben.is_empty() else Color(0.6, 0.6, 0.62)
+	var auto := FahrbaresAuto.erzeuge(typ, farbe, f["zustand"], ProbefahrtAuftrag.titel, ProbefahrtAuftrag.angebot)
+	add_child(auto)
+	auto.hinweis.connect(_auf_hinweis)
+	for a in autos:
+		a.handbremse = true
+	autos.append(auto)
+	aktiv = auto
+	aktiv.setze(_verkaeufer_lage(ProbefahrtAuftrag.angebot, str(f.get("einkaufsquelle", ""))))
+	probe_liste = ProbefahrtListe.new()
+
+
+func _verkaeufer_lage(aid: String, quelle: String) -> Transform3D:
+	if quelle == "inzahlungnahme":
+		var hof: Vector3 = bauer.ort_positionen["hof_dornegg"]
+		return Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(hof.x, 0.6, 3.5))
+	var strassen: Array = []
+	for s in bauer.karte["strassen"]:
+		if float(s["breite"]) >= 8.0 and not s.get("platz", false) and not str(s["id"]).begins_with("verbindung_"):
+			strassen.append(s)
+	var s: Dictionary = strassen[hash(aid) % strassen.size()]
+	var lage := WeltBauer.punkt_auf_linie(s["linie"], 0.35)
+	var p: Vector2 = lage[0]
+	var r: Vector2 = lage[1]
+	var rechts := Vector2(-r.y, r.x) * clampf(float(s["breite"]) * 0.25, 1.5, 3.2)
+	return Transform3D(Basis(Vector3.UP, atan2(r.x, r.y)), Vector3(p.x + rechts.x, 0.6, p.y + rechts.y))
+
+
+func _probefahrt_beenden() -> void:
+	ProbefahrtAuftrag.beende(probe_liste)
+	get_tree().change_scene_to_file("res://szenen/spiel.tscn")
+
+
 func _verkehr() -> void:
 	var frei := Vector2(aktiv.global_position.x, aktiv.global_position.z) if aktiv else Vector2(INF, INF)
 	verkehr = Verkehr.erzeuge(bauer.karte, Daten.fahrzeuge.get("typen", {}), Daten.fahrzeuge.get("lackfarben", {}).keys(), frei)
@@ -151,7 +203,7 @@ func _fahrzeugname(p: Dictionary, spiel: KernSpiel) -> String:
 
 
 func _wechsle_auto() -> void:
-	if autos.size() < 2:
+	if autos.size() < 2 or probe_liste != null:
 		return
 	aktiv.gas = 0.0
 	aktiv.bremse = 0.0
@@ -174,7 +226,7 @@ func _physics_process(delta: float) -> void:
 		verkehr.schritt(delta, autos, aktiv)
 	if aktiv == null:
 		return
-	if _argument("--welt-bilder") == "":
+	if _argument("--welt-bilder") == "" and _argument("--probefahrt-bilder") == "":
 		aktiv.gas = Input.get_action_strength("kamera_vor") if InputMap.has_action("kamera_vor") else 0.0
 		aktiv.gas = maxf(aktiv.gas, 1.0 if Input.is_key_pressed(KEY_UP) else 0.0)
 		aktiv.bremse = 1.0 if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN) else 0.0
@@ -185,6 +237,8 @@ func _physics_process(delta: float) -> void:
 			l -= 1.0
 		aktiv.lenkung = l
 		aktiv.handbremse = Input.is_key_pressed(KEY_SPACE)
+	if probe_liste != null:
+		probe_liste.schritt(delta, aktiv.tempo_kmh(), aktiv.gas, aktiv.bremse, aktiv.lenkung)
 	_kamera_setzen(false, delta)
 
 
@@ -232,7 +286,10 @@ func _unhandled_input(e: InputEvent) -> void:
 			karte_an = not karte_an
 			_kamera_setzen(true)
 		KEY_ESCAPE:
-			get_tree().change_scene_to_file("res://szenen/spiel.tscn")
+			if probe_liste != null:
+				_probefahrt_beenden()
+			else:
+				get_tree().change_scene_to_file("res://szenen/spiel.tscn")
 
 
 # ------------------------------------------------------------------ Anzeige
@@ -257,12 +314,18 @@ func _hud() -> void:
 	oben.add_child(hud_auto)
 	hud_spuerbar = _label(15, Color(0.98, 0.84, 0.48))
 	oben.add_child(hud_spuerbar)
+	hud_probe = _label(16, Color(0.92, 0.94, 0.97))
+	hud_probe.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	hud_probe.position = Vector2(-470, 14)
+	hud_probe.custom_minimum_size.x = 450
+	hud_probe.visible = probe_liste != null
+	ebene.add_child(hud_probe)
 	hud_tempo = _label(40)
 	hud_tempo.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	hud_tempo.position = Vector2(-220, -110)
 	ebene.add_child(hud_tempo)
-	var hilfe := _label(13, Color(0.8, 0.84, 0.88))
-	hilfe.text = T.t("welt.steuerung.zeile")
+	hilfe = _label(13, Color(0.8, 0.84, 0.88))
+	hilfe.text = T.t("welt.probefahrt_steuerung.zeile") if probe_liste != null else T.t("welt.steuerung.zeile")
 	hilfe.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	hilfe.position = Vector2(20, -34)
 	ebene.add_child(hilfe)
@@ -297,6 +360,14 @@ func _process(delta: float) -> void:
 	for s in spuerbar:
 		zeilen.append("· " + T.t(s))
 	hud_spuerbar.text = "\n".join(zeilen)
+	if probe_liste != null:
+		var p_zeilen: Array = [T.t("welt.probefahrt.titel", {"fahrzeug": aktiv.titel})]
+		for bt in ProbefahrtListe.TESTS:
+			var test := "welt.probefahrt_test_%s.zeile" % bt  # alle Tests: test_texte.gd
+			p_zeilen.append(("✓  " if probe_liste.erledigt.has(bt) else "○  ") + T.t(test))
+		p_zeilen.append(T.t("welt.probefahrt_strecke.zeile", {"meter": int(probe_liste.strecke_m),
+			"mindest": int(ProbefahrtListe.MINDEST_STRECKE_M)}))
+		hud_probe.text = "\n".join(p_zeilen)
 
 
 func _name_aus(liste: String, id: String) -> String:
@@ -364,6 +435,42 @@ func _mache_bilder(ordner: String) -> void:
 	print("WELT-FERTIG Gebaeude=%d Baeume=%d Strassen=%d Orte=%d Autos=%d Strecke=%dm Tempo=%dkmh Aufrecht=%s Verkehr=%d faehrt=%d nahe_Kreuzung=%d" % [
 		bauer.statistik["gebaeude"], bauer.statistik["baeume"], bauer.statistik["strassen"], bauer.statistik["orte"],
 		autos.size(), int(strecke), int(tempo), aufrecht, verkehr.sim.autos.size(), fliesst, naehe])
+	get_tree().quit()
+
+
+## Bildmodus der Probefahrt: ein Angebot aus einem neuen Spiel wird probegefahren - anfahren bis ueber 60, geradeaus
+## halten, Vollgas, Vollbremsung - und die Pruefliste wird ausgegeben (Pruefung mit echter Fahrphysik).
+func _probefahrt_vorbereiten_fuer_bilder() -> void:
+	var spiel := KernSpiel.new("probefahrt-bilder", Daten.k("preismodell"), Daten.k("kanon"), KernSpiel.SPIELMODUS,
+		Daten.k("quests"), Daten.k("verhandlung"))
+	var a: Dictionary = spiel.angebote[0]
+	a["fahrzeug"]["zustand"].merge({"motor": 2, "fahrwerk": 2, "reifen": 2, "getriebe": 3, "bremsen": 4}, true)
+	ProbefahrtAuftrag.starte(a["id"], a["fahrzeug"], a["id"])
+
+
+func _mache_probefahrt_bilder(ordner: String) -> void:
+	DirAccess.make_dir_recursive_absolute(ordner)
+	# auf die lange Landstrasse nach Lindhafen setzen
+	var s: Dictionary = bauer.karte["strassen"].filter(func(x): return x["id"] == "verbindung_landstrasse_lindhafen")[0]
+	var p: Vector2 = WeltBauer.punkt_auf_linie(s["linie"], 0.1)[0]
+	var r: Vector2 = (WeltBauer.punkt_auf_linie(s["linie"], 0.2)[0] - p).normalized()
+	aktiv.setze(Transform3D(Basis(Vector3.UP, atan2(r.x, r.y)), Vector3(p.x, 0.6, p.y)))
+	aktiv.handbremse = false
+	for i in 30:
+		await get_tree().physics_frame
+	aktiv.gas = 1.0
+	for i in 60 * 22:
+		await get_tree().physics_frame
+	aktiv.gas = 0.0
+	aktiv.bremse = 1.0
+	for i in 60 * 6:
+		await get_tree().physics_frame
+	aktiv.bremse = 0.0
+	_hud_takt = 0.0
+	await _bild(ordner, "probefahrt-1-liste")
+	print("PROBEFAHRT-FERTIG erledigt=%s strecke=%dm zaehlt=%s spuerbar=%s" % [probe_liste.erledigt_fuer_kern(),
+		int(probe_liste.strecke_m), probe_liste.zaehlt(), spuerbar])
+	ProbefahrtAuftrag.leeren()
 	get_tree().quit()
 
 

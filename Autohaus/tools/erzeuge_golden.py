@@ -263,7 +263,7 @@ def wirtschaft() -> dict:
 
 def _anzeige(modell, kanon_roh, quests) -> list:
     import spiel_ref as S
-    s = S.Spiel("anzeige", modell, kanon_roh, dict(S.SPIELMODUS), quests, _lade("verhandlung.json"))
+    s = S.Spiel("anzeige", modell, kanon_roh, dict(S.SPIELMODUS_V1), quests, _lade("verhandlung.json"))
     s.inspektion = _lade("inspektion.json")
     return anzeige_szenario(s, s.befehl)
 
@@ -301,7 +301,7 @@ def handel() -> dict:
     drehbuch = _lade("drehbuch.json")
     story, story_befehle = S.spiele_bot("story-1", 7 * 45, modell, kanon_roh, quests, drehbuch)
     vd = _lade("verhandlung.json")
-    voll, voll_befehle = S.spiele_bot("story-2", 7 * 100, modell, kanon_roh, quests, drehbuch, vd)
+    voll, voll_befehle = S.spiele_bot("story-2", 7 * 100, modell, kanon_roh, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
     knapp = S.Spiel("knapp", modell, kanon_roh, {"startkasse_cent": 0})
     erstes = knapp.angebote[0]
     knapp.kasse_cent = erstes["forderung_cent"]

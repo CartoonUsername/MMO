@@ -58,6 +58,8 @@ erscheint sofort. Gespielt wird mit Knöpfen:
 
 **Grauthal erkunden** (Knopf unten): die ganze Region mit deinen Autos befahren – W/S Gas und Bremse, A/D lenken, Tab anderes Auto, M Karte, Esc zurück zum Hof. Mängel spürst du beim Fahren. Auf den Straßen ist Verkehr unterwegs – er bremst vor dir, weicht aber nicht aus.
 
+**Probefahrt** (in der Besichtigung eines Angebots): Die Sichtprüfung zeigt nur Karosserie, Lack, Reifen, Bremsen und Innenraum. Motor, Getriebe, Fahrwerk und Elektrik erfährst du erst bei der Probefahrt. „Probefahrt“ setzt dich in das Auto des Verkäufers; oben rechts steht, was du testen sollst (z. B. Vollbremsung aus über 50 km/h). Nach mindestens 300 m beendest du mit Esc; geprüft ist genau, was du getestet hast. „Befund ohne Fahren übernehmen“ lässt den Verkäufer fahren – dann kommt nicht jede Baugruppe dran.
+
 Die Geschichte läuft bis zum Epilog; Szenen erscheinen, wenn ihr Auslöser im Spiel eintritt.
 
 ### Ohne Grafik: Textmodus

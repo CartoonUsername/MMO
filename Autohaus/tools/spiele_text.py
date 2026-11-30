@@ -33,6 +33,7 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   lage                     Kopf, Kapitelaufgaben, wartende Kunden, faellige Szenen
   angebote | bestand       Listen
   pruefen a3|f2            Sichtpruefung          kaufen a3 [euro]       Kaufen (Forderung, wenn ohne Betrag)
+  probefahrt a3            Probefahrt mit dem Verkaeufer (Motor, Getriebe, Fahrwerk, Bremsen, Elektrik)
   reparieren f2 motor      Werkstattauftrag       inserieren f2 [euro]   Inserat (Inseratsniveau, wenn ohne Betrag)
   papiere f2 | gutachten f2                       reklamation r1 nachbessern|ablehnen
   szene                    faellige Szenen lesen und entscheiden
@@ -121,9 +122,13 @@ class Textspiel:
     def angebote(self) -> None:
         for a in self.spiel.angebote:
             zusatz = ""
-            if a["geprueft"]:
-                befunde = [b for b in P.STANDARDZUSTAND if a["fahrzeug"]["zustand"].get(b, 2) >= 3]
+            geprueft = self.spiel.geprueft_bauteile(a)
+            if geprueft:
+                befunde = [b for b in geprueft if a["fahrzeug"]["zustand"].get(b, 2) >= 3]
+                offen = [b for b in P.STANDARDZUSTAND if b not in geprueft]
                 zusatz = " · Befunde: " + (", ".join(befunde) or "keine")
+                if offen:
+                    zusatz += " · nicht geprueft: " + ", ".join(offen)
             self.sag(f"  {a['id']}: {self.fahrzeug(a['fahrzeug'])} · Forderung {eur(a['forderung_cent'])}{zusatz}")
 
     def bestand(self) -> None:
@@ -299,6 +304,12 @@ class Textspiel:
             r = self.befehl({"art": "pruefen", schluessel: args[0]})
             if r["ok"]:
                 self.sag("  Befunde: " + (", ".join(r.get("befunde", [])) or "keine"))
+        elif c == "probefahrt" and args:
+            r = self.befehl({"art": "probefahrt", "angebot": args[0]})
+            if r["ok"]:
+                offen = [b for b in S.PROBEFAHRT_TREFFER if b not in r["geprueft"]]
+                self.sag("  Geprueft: " + ", ".join(r["geprueft"]) + " · Befunde: " + (", ".join(r["befunde"]) or "keine")
+                         + (" · nicht dazu gekommen: " + ", ".join(offen) if offen else ""))
         elif c == "kaufen" and args:
             a = s._suche(s.angebote, args[0])
             preis = int(float(args[1]) * 100) if len(args) > 1 else (a["forderung_cent"] if a else 0)

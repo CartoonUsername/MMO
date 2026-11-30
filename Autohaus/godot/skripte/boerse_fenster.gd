@@ -111,7 +111,10 @@ func _detail(box: VBoxContainer, info: Dictionary) -> void:
 	# F Quelle, Wegzeit, Pruefmoeglichkeit
 	box.add_child(label("%s  ·  %s" % [quelle_name(info["quelle"]), T.t("boerse.entfernung.zeile",
 		{"minuten": int(info["wegzeit_minuten"])})], 13, TEXT_LEISE))
-	box.add_child(label(T.t("boerse.pruefbar.zeile", {"stufen": stufe_name("sichtpruefung")}), 13, TEXT_LEISE))
+	var moeglich := stufe_name("sichtpruefung")
+	if spiel.konfig.get("pruefstufen_getrennt", false) and not info["quelle"] in KernSpiel.OHNE_PROBEFAHRT:
+		moeglich += ", " + stufe_name("probefahrt")
+	box.add_child(label(T.t("boerse.pruefbar.zeile", {"stufen": moeglich}), 13, TEXT_LEISE))
 	# G drei Knoepfe, gleich gross
 	var g := zeile(box)
 	var aid := gewaehlt
@@ -137,11 +140,12 @@ func _besichtigung() -> void:
 	spalten.add_child(b)
 	b.add_child(label(T.t("besichtigung.baugruppen.titel").to_upper(), 12, TEXT_LEISE))
 	var hinweise: Array = []
+	var geprueft := spiel.geprueft_bauteile(a)
 	for bt in KernBewertung.STANDARDZUSTAND:
 		var stufe := int(f["zustand"].get(bt, 2))
 		var text: String
 		var farbe := TEXT_LEISE
-		if not a["geprueft"]:
+		if not bt in geprueft:
 			text = "○  %s: %s" % [bauteil_name(bt), T.t("besichtigung.baugruppe_offen.zeile")]
 		elif stufe >= 3:
 			text = "◆  %s: %s" % [bauteil_name(bt), T.t("besichtigung.baugruppe_befund.zeile")]
@@ -165,6 +169,8 @@ func _besichtigung() -> void:
 			{"pruefschritt": stufe_name(st), "kosten": kosten})
 		if st == "sichtpruefung":
 			befehl_knopf(c, txt, {"art": "pruefen", "angebot": gewaehlt}, not a["geprueft"])
+		elif st == "probefahrt" and spiel.konfig.get("pruefstufen_getrennt", false):
+			_probefahrt_knoepfe(c, a)
 		else:
 			knopf(c, txt, func(): pass, false)
 	c.add_child(label(T.t("besichtigung.folgt_k9.hinweis"), 12, TEXT_LEISE))
@@ -181,7 +187,8 @@ func _besichtigung() -> void:
 	for fid in info["floskeln"]:
 		d.add_child(label("„%s“" % _floskel(fid).get("text_" + T.sprache, fid), 13, WARNUNG))
 	# E der eine Satz zur naechsten Stufe
-	var n := KernSpiel.naechste_pruefstufe(spiel.inspektion, int(info["marktwert_cent"]), "sichtpruefung")
+	var n := KernSpiel.naechste_pruefstufe(spiel.inspektion, int(info["marktwert_cent"]),
+		"probefahrt" if a.get("probefahrt", false) else "sichtpruefung")
 	if not n.is_empty():
 		inhalt.add_child(label(T.t("besichtigung.naechste_stufe.zeile", {"pruefstufe": stufe_name(n["stufe"]),
 			"kosten": T.eur(int(n["kosten_cent"])), "schwelle": T.eur(int(n["schwelle_cent"])),
@@ -204,3 +211,23 @@ func _besichtigung() -> void:
 		{"art": "kaufen", "angebot": aid, "preis_cent": int(a["forderung_cent"])})
 	knopf(g, T.t("besichtigung.verhandeln.knopf"), func(): pass, false)
 	knopf(g, T.t("besichtigung.gehen.knopf"), func(): ansicht = "liste"; zeichne())
+
+
+## Probefahrt (Inhaberwunsch 2026-11-30): selbst fahren in der Welt oder die Runde des Verkaeufers uebernehmen.
+## "probefahrt_selbst" ist kein Kernbefehl: die Spielszene speichert und oeffnet die Welt mit diesem Auto.
+func _probefahrt_knoepfe(c: VBoxContainer, a: Dictionary) -> void:
+	if a.get("probefahrt", false):
+		c.add_child(label("✓  " + T.t("besichtigung.probefahrt_erledigt.zeile"), 13, GUT))
+		return
+	if a["fahrzeug"]["einkaufsquelle"] in KernSpiel.OHNE_PROBEFAHRT:
+		c.add_child(label(T.t("besichtigung.keine_probefahrt.zeile"), 13, TEXT_LEISE))
+		return
+	befehl_knopf(c, T.t("besichtigung.pruefschritt.zeile", {"pruefschritt": T.t("besichtigung.probefahrt.knopf"),
+		"kosten": T.eur(0), "minuten": int(spiel.konfig["probefahrt_minuten"])}),
+		{"art": "probefahrt_selbst", "angebot": a["id"]})
+	c.add_child(label(T.t("besichtigung.selbst_fahren.hinweis"), 12, TEXT_LEISE))
+	befehl_knopf(c, T.t("besichtigung.befund_ohne_fahren.knopf"), {"art": "probefahrt", "angebot": a["id"]})
+	c.add_child(label(T.t("besichtigung.ohne_fahren.hinweis"), 12, TEXT_LEISE))
+	if not a["fahrzeug"].get("hu_gueltig", true):
+		c.add_child(label(T.t("besichtigung.probefahrt_kosten.zeile", {"kosten": T.eur(KernKalkulation.cent(
+			float(spiel.modell["nebenkosten"]["kurzzeitkennzeichen_eur"])))}), 12, WARNUNG))

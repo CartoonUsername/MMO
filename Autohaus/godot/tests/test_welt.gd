@@ -144,3 +144,60 @@ func test_verkehr_bleibt_um_das_spielerauto() -> void:
 	for i in sim.autos.size():
 		for j in range(i + 1, sim.autos.size()):
 			pruefe_wahr((sim.autos[i]["pos"] as Vector2).distance_to(sim.autos[j]["pos"]) > 2.0, "kein Zusammenstoss %d/%d" % [i, j])
+
+
+# ------------------------------------------------------------------ Probefahrt als Pruefstufe (2026-11-30)
+func test_probefahrt_liste_prueft_was_gefahren_wird() -> void:
+	var l := ProbefahrtListe.new()
+	pruefe_gleich(l.erledigt_fuer_kern(), [], "nur der Kaltstart")
+	pruefe_wahr(l.erledigt.has("elektrik"))
+	var dt := 1.0 / 60.0
+	# anfahren aus dem Stand bis 55 km/h mit Gas: Getriebe
+	for i in 60 * 7:
+		l.schritt(dt, minf(55.0, i * dt * 12.0), 1.0, 0.0, 0.0)
+	pruefe_wahr(l.erledigt.has("getriebe"), "Getriebe")
+	pruefe_wahr(l.erledigt.has("motor"), "Motor: Vollgas ueber 30 km/h laenger als 4 s")
+	pruefe_wahr(not l.erledigt.has("fahrwerk"), "noch nicht ueber 60")
+	# geradeaus mit 70, aber mit Lenken: zaehlt nicht
+	for i in 60 * 8:
+		l.schritt(dt, 70.0, 0.5, 0.0, 0.6)
+	pruefe_wahr(not l.erledigt.has("fahrwerk"), "Kurvenfahrt ist kein Fahrwerkstest")
+	for i in 60 * 7:
+		l.schritt(dt, 70.0, 0.5, 0.0, 0.0)
+	pruefe_wahr(l.erledigt.has("fahrwerk"), "Fahrwerk")
+	# sanftes Bremsen zaehlt nicht, Vollbremsung aus 70 schon
+	for i in 60 * 2:
+		l.schritt(dt, 70.0, 0.0, 0.4, 0.0)
+	pruefe_wahr(not l.erledigt.has("bremsen"), "sanft gebremst")
+	for i in 60:
+		l.schritt(dt, 70.0 - i, 0.0, 1.0, 0.0)
+	pruefe_wahr(l.erledigt.has("bremsen"), "Vollbremsung")
+	pruefe_gleich(l.erledigt_fuer_kern(), ["getriebe", "motor", "bremsen", "fahrwerk"])
+	pruefe_wahr(l.zaehlt(), "Strecke: %d m" % int(l.strecke_m))
+	var kurz := ProbefahrtListe.new()
+	kurz.schritt(1.0, 36.0, 1.0, 0.0, 0.0)
+	pruefe_wahr(not kurz.zaehlt(), "10 Meter zaehlen nicht")
+
+
+func test_probefahrt_auftrag_uebergabe() -> void:
+	ProbefahrtAuftrag.starte("a7", {"segment": "kompaktklasse"}, "Testwagen")
+	pruefe_wahr(ProbefahrtAuftrag.laeuft())
+	var l := ProbefahrtListe.new()
+	l.strecke_m = 120.0
+	ProbefahrtAuftrag.beende(l)
+	pruefe_wahr(ProbefahrtAuftrag.wartet_auf_kern())
+	pruefe_gleich(ProbefahrtAuftrag.ergebnis, null, "zu kurz: nichts geprueft")
+	ProbefahrtAuftrag.starte("a7", {}, "")
+	l.strecke_m = 800.0
+	l.erledigt["bremsen"] = true
+	ProbefahrtAuftrag.beende(l)
+	pruefe_gleich(ProbefahrtAuftrag.ergebnis, ["bremsen"])
+	ProbefahrtAuftrag.leeren()
+	pruefe_wahr(not ProbefahrtAuftrag.wartet_auf_kern() and not ProbefahrtAuftrag.laeuft())
+
+
+func test_szenenskripte_laden() -> void:
+	# Die Szenen laufen im Testlaeufer nicht; so faellt wenigstens ein Syntaxfehler auf.
+	for pfad in ["res://szenen/welt.gd", "res://szenen/spiel.gd", "res://skripte/boerse_fenster.gd"]:
+		var s: GDScript = load(pfad)
+		pruefe_wahr(s != null and s.can_instantiate(), pfad)

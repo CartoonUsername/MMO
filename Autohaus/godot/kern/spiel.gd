@@ -13,10 +13,19 @@ const KONFIG := {
 	"auktion_transport_cent": 15000, "auktion_schritt_cent": 10000,
 	"zertifizierung_kosten_cent": 240000, "zertifizierung_dauer_spieltage": 14, "zertifizierung_max_standtage": 84,
 	"fixkosten": false, "haendlerrang": "hinterhof", "wettbewerb": false, "stellplaetze": null,
-	"zahlungsunfaehigkeit": false}
+	"zahlungsunfaehigkeit": false, "pruefstufen_getrennt": false, "probefahrt_minuten": 30}
+
+## Probefahrt als Pruefstufe (wie spiel_ref): Sichtpruefung deckt nur ihre Baugruppen auf, der Rest kommt mit der
+## Probefahrt (Kaltstart 65, Probefahrt 75 Prozent Treffer); ohne Probefahrt: Auktionen, Insolvenzposten, Import.
+const SICHT_DECKT := ["karosserie", "lack", "reifen", "bremsen", "innenraum"]
+const PROBEFAHRT_TREFFER := {"motor": 75, "getriebe": 75, "fahrwerk": 75, "bremsen": 75, "elektrik": 65}
+const OHNE_PROBEFAHRT := ["haendlerauktion", "onlineauktion", "insolvenzposten", "import"]
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true}
+## Der Spielmodus vor der Probefahrt-Pruefstufe (bis 2026-11-29), fuer die alten Golden-Vektoren und Replays.
+const SPIELMODUS_V1 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000}
 
 var seed: String
@@ -328,6 +337,8 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _ablehnen(b)
 		"schaetzen":
 			ergebnis = _schaetzen(b)
+		"probefahrt":
+			ergebnis = _probefahrt(b)
 		_:
 			ergebnis = {"ok": false, "grund": "unbekannter_befehl"}
 	if ergebnis["ok"]:
@@ -361,13 +372,78 @@ func _pruefen(b: Dictionary) -> Dictionary:
 	if kosten != 0:
 		_buche(-kosten)
 	a["geprueft"] = true
+	var deckt: Array = KernBewertung.STANDARDZUSTAND.keys()
+	if konfig["pruefstufen_getrennt"]:
+		deckt = SICHT_DECKT
+		a["geprueft_bauteile"] = _vereinige(a.get("geprueft_bauteile", []), deckt)
 	var befunde: Array = []
 	for bt in KernBewertung.STANDARDZUSTAND:
-		if int(a["fahrzeug"]["zustand"].get(bt, 2)) >= 3:
+		if bt in deckt and int(a["fahrzeug"]["zustand"].get(bt, 2)) >= 3:
 			befunde.append(bt)
 	_schreibe("sichtpruefung_durchgefuehrt", {"fahrzeug": a["id"], "befunde": befunde,
 		"dauer_minuten": int(konfig["sichtpruefung_minuten"])})
 	return {"ok": true, "befunde": befunde}
+
+
+## Baugruppen in der festen Reihenfolge von STANDARDZUSTAND, ohne Doppelte.
+static func _vereinige(alt: Array, neu: Array) -> Array:
+	var aus: Array = []
+	for bt in KernBewertung.STANDARDZUSTAND:
+		if bt in alt or bt in neu:
+			aus.append(bt)
+	return aus
+
+
+## Welche Baugruppen eines Angebots geprueft sind (Anzeige: ohne Befund, Befund, offen).
+func geprueft_bauteile(a: Dictionary) -> Array:
+	if not konfig["pruefstufen_getrennt"]:
+		return KernBewertung.STANDARDZUSTAND.keys() if a.get("geprueft", false) else []
+	return (a.get("geprueft_bauteile", []) as Array).duplicate()
+
+
+## Probefahrt als Pruefstufe, Spiegel von spiel_ref.Spiel._probefahrt.
+func _probefahrt(b: Dictionary) -> Dictionary:
+	var a: Variant = _suche(angebote, b.get("angebot"))
+	if a == null:
+		return {"ok": false, "grund": "angebot_unbekannt"}
+	if not konfig["pruefstufen_getrennt"]:
+		return {"ok": false, "grund": "probefahrt_nicht_vorgesehen"}
+	if a.get("probefahrt", false):
+		return {"ok": false, "grund": "schon_probegefahren"}
+	if a["fahrzeug"]["einkaufsquelle"] in OHNE_PROBEFAHRT:
+		return {"ok": false, "grund": "keine_probefahrt"}
+	var selbst: Variant = b.get("selbst")
+	if selbst != null:
+		if not selbst is Array:
+			return {"ok": false, "grund": "bauteil_unbekannt"}
+		for x in selbst:
+			if not PROBEFAHRT_TREFFER.has(x):
+				return {"ok": false, "grund": "bauteil_unbekannt"}
+	var kosten := 0
+	if not a["fahrzeug"].get("hu_gueltig", true):
+		kosten = KernKalkulation.cent(float(modell["nebenkosten"]["kurzzeitkennzeichen_eur"]))
+	if kosten > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	if kosten != 0:
+		_buche(-kosten)
+	var nr := _nummer(a["id"])
+	var deckt: Array = []
+	if selbst == null:
+		for bt in PROBEFAHRT_TREFFER:
+			if KernMarkt.gleichverteilt([seed, "probefahrt", nr, bt]) * 100 < float(PROBEFAHRT_TREFFER[bt]):
+				deckt.append(bt)
+	else:
+		deckt = (selbst as Array).duplicate()
+		deckt.append("elektrik")
+	a["probefahrt"] = true
+	a["geprueft_bauteile"] = _vereinige(a.get("geprueft_bauteile", []), deckt)
+	var befunde: Array = []
+	for bt in KernBewertung.STANDARDZUSTAND:
+		if bt in deckt and int(a["fahrzeug"]["zustand"].get(bt, 2)) >= 3:
+			befunde.append(bt)
+	_schreibe("probefahrt_durchgefuehrt", {"fahrzeug": a["id"], "mit": "spieler" if selbst != null else "verkaeufer",
+		"zweck": "eigene_pruefung", "auffaelligkeiten": befunde})
+	return {"ok": true, "befunde": befunde, "geprueft": _vereinige([], deckt), "kosten_cent": kosten}
 
 
 ## preismodell.fixkosten fuer den Haendlerrang, ohne Angestellte (Spiegel von spiel_ref).
@@ -454,8 +530,9 @@ func _schaetzen(b: Dictionary) -> Dictionary:
 	if wert <= 0:
 		return {"ok": false, "grund": "wert_ungueltig"}
 	a["schaetzung_cent"] = wert
+	var stufe := "probefahrt" if a.get("probefahrt", false) else ("sichtpruefung" if a["geprueft"] else "keine")
 	_schreibe("wertschaetzung_abgegeben", {"fahrzeug": a["id"], "geschaetzter_wert_eur": eur(wert),
-		"pruefstufe": "sichtpruefung" if a["geprueft"] else "keine"})
+		"pruefstufe": stufe})
 	return {"ok": true}
 
 

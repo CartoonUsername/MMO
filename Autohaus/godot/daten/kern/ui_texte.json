@@ -752,6 +752,16 @@
       "en": "Buy for {betrag}",
       "bildschirm": "besichtigung"
     },
+    "besichtigung.keine_befunde.zeile": {
+      "de": "keine",
+      "en": "none",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.keine_probefahrt.zeile": {
+      "de": "Bei diesem Verkäufer gibt es keine Probefahrt.",
+      "en": "This seller does not allow a test drive.",
+      "bildschirm": "besichtigung"
+    },
     "besichtigung.kopf.titel": {
       "de": "Besichtigung: {fahrzeug} · Verkäufer: {quelle}",
       "en": "Viewing: {fahrzeug} · seller: {quelle}",
@@ -763,11 +773,36 @@
       "bildschirm": "besichtigung",
       "kommentar": "Der eine Satz aus K9 §9.3, immer an derselben Stelle."
     },
+    "besichtigung.ohne_fahren.hinweis": {
+      "de": "Ohne selbst zu fahren, fährt der Verkäufer eine Runde: nicht jede Baugruppe kommt dabei dran.",
+      "en": "If you do not drive yourself, the seller does a lap: not every assembly gets tested.",
+      "bildschirm": "besichtigung"
+    },
     "besichtigung.probefahrt.knopf": {
       "de": "Probefahrt",
       "en": "Test drive",
       "bildschirm": "besichtigung",
       "kommentar": "F3 Standard: Probefahrt-Strecke, ueberspringbar, Befund auch ohne Fahren abrufbar."
+    },
+    "besichtigung.probefahrt_abgebrochen.meldung": {
+      "de": "Probefahrt abgebrochen: nur {meter} von mindestens {mindest} Metern gefahren. Nichts geprüft.",
+      "en": "Test drive cancelled: only {meter} of at least {mindest} metres driven. Nothing checked.",
+      "bildschirm": "hof"
+    },
+    "besichtigung.probefahrt_ergebnis.meldung": {
+      "de": "Probefahrt: {geprueft} geprüft. Befunde: {befunde}.",
+      "en": "Test drive: {geprueft} checked. Findings: {befunde}.",
+      "bildschirm": "hof"
+    },
+    "besichtigung.probefahrt_erledigt.zeile": {
+      "de": "Probefahrt gemacht.",
+      "en": "Test drive done.",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.probefahrt_kosten.zeile": {
+      "de": "Ohne gültige HU brauchst du ein Kurzzeitkennzeichen: {kosten}.",
+      "en": "Without a valid MOT you need a temporary plate: {kosten}.",
+      "bildschirm": "besichtigung"
     },
     "besichtigung.pruefschritt.zeile": {
       "de": "{pruefschritt}: {kosten}, {minuten} Minuten",
@@ -803,6 +838,11 @@
     "besichtigung.schaetzung_gemerkt.meldung": {
       "de": "Schätzung notiert: {betrag}",
       "en": "Estimate noted: {betrag}",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.selbst_fahren.hinweis": {
+      "de": "Selbst fahren: geprüft ist genau, was du auf der Fahrt testest.",
+      "en": "Drive yourself: exactly what you test on the drive counts as checked.",
       "bildschirm": "besichtigung"
     },
     "besichtigung.sichtpruefung.knopf": {
@@ -3297,6 +3337,46 @@
       "en": "{region}  ·  {strasse}",
       "bildschirm": "welt",
       "gleich_ok": true
+    },
+    "welt.probefahrt.titel": {
+      "de": "Probefahrt: {fahrzeug}",
+      "en": "Test drive: {fahrzeug}",
+      "bildschirm": "welt"
+    },
+    "welt.probefahrt_steuerung.zeile": {
+      "de": "W/S: Gas und Bremse  ·  A/D: lenken  ·  Leertaste: Handbremse  ·  R: aufrichten  ·  C: Kamera  ·  M: Karte  ·  Esc: Probefahrt beenden",
+      "en": "W/S: throttle and brake  ·  A/D: steer  ·  Space: handbrake  ·  R: reset  ·  C: camera  ·  M: map  ·  Esc: end test drive",
+      "bildschirm": "welt"
+    },
+    "welt.probefahrt_strecke.zeile": {
+      "de": "Strecke: {meter} m von mindestens {mindest} m",
+      "en": "Distance: {meter} m of at least {mindest} m",
+      "bildschirm": "welt"
+    },
+    "welt.probefahrt_test_bremsen.zeile": {
+      "de": "Vollbremsung aus über 50 km/h (Bremsen)",
+      "en": "Full stop from over 50 km/h (brakes)",
+      "bildschirm": "welt"
+    },
+    "welt.probefahrt_test_elektrik.zeile": {
+      "de": "Kaltstart (Elektrik)",
+      "en": "Cold start (electrics)",
+      "bildschirm": "welt"
+    },
+    "welt.probefahrt_test_fahrwerk.zeile": {
+      "de": "Sechs Sekunden geradeaus über 60 km/h (Fahrwerk)",
+      "en": "Six seconds straight ahead above 60 km/h (suspension)",
+      "bildschirm": "welt"
+    },
+    "welt.probefahrt_test_getriebe.zeile": {
+      "de": "Aus dem Stand auf 50 km/h beschleunigen (Getriebe)",
+      "en": "Accelerate from standstill to 50 km/h (gearbox)",
+      "bildschirm": "welt"
+    },
+    "welt.probefahrt_test_motor.zeile": {
+      "de": "Vier Sekunden Vollgas über 30 km/h (Motor)",
+      "en": "Four seconds flat out above 30 km/h (engine)",
+      "bildschirm": "welt"
     },
     "welt.spuerbar.titel": {
       "de": "Was du spürst",
