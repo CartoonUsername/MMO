@@ -6,7 +6,9 @@ extends VehicleBody3D
 ## Pruefwerkzeug"); die Staerke der Wirkungen ist Vorschlag (Claude):
 ##   bremsen   Stufe 3/4/5 -> 70/45/25 Prozent Bremskraft
 ##   motor     Stufe 3/4/5 -> 80/60/40 Prozent Zugkraft
-##   getriebe  ab Stufe 3 setzt die Kraft beim Beschleunigen kurz aus (Ruckeln), haeufiger je Stufe
+##   getriebe  ab Stufe 3 schaltet die Automatik zaeh: Stufe 3/4/5 -> 0,7/1,1/1,6 s ohne Kraft je Gangwechsel
+## Antrieb (AP24): Motor mit Drehmomentkurve, fuenf Gaenge und Rueckwaertsgang, Antriebsart je Segment
+## (skripte/antrieb.gd), Motorbremse, Traktionshilfe und ABS ueber das Rutschen der Raeder.
 ##   fahrwerk  ab Stufe 3 zieht das Auto zur Seite und federt weicher
 ##   reifen    Stufe 3/4/5 -> 80/65/50 Prozent Haftung
 ## Das Fahren aendert keinen Spielstand: die Welt ist ein Ort zum Ansehen und Probefahren.
@@ -17,6 +19,7 @@ signal hinweis(schluessel: String)
 const BREMS_FAKTOR := {1: 1.0, 2: 1.0, 3: 0.7, 4: 0.45, 5: 0.25}
 const MOTOR_FAKTOR := {1: 1.0, 2: 1.0, 3: 0.8, 4: 0.6, 5: 0.4}
 const HAFT_FAKTOR := {1: 1.0, 2: 1.0, 3: 0.8, 4: 0.65, 5: 0.5}
+const SCHALTZEIT := {1: 0.25, 2: 0.25, 3: 0.7, 4: 1.1, 5: 1.6}
 
 var typ: Dictionary
 var zustand: Dictionary = {}
@@ -32,6 +35,12 @@ var _gemeldet := {}
 var max_kraft := 0.0
 var max_bremse := 0.0
 var zug := 0.0
+var antrieb: Antrieb
+var _raeder_zug: Array = []
+var _raeder_lenk: Array = []
+var _raeder: Array = []
+const BREMSANTEIL_VORN := 1.2   ## je Rad vorn; hinten 0,8 (Summe wie vorher, Bremsbalance 60/40)
+const BREMSANTEIL_HINTEN := 0.8
 
 
 static func erzeuge(p_typ: Dictionary, lack: Color, p_zustand: Dictionary, p_titel: String, p_fid: String = "") -> FahrbaresAuto:
@@ -55,11 +64,18 @@ func _baue(lack: Color) -> void:
 	var bf := float(typ.get("bodenfreiheit", 0.14))
 	var rad_d := float(typ["raddurchmesser"])
 	mass = float(typ.get("leergewicht_kg", 1300))
+	# Keine Pauschal-Daempfung der Physik (Vorgabe 0,1 je Sekunde wirkte wie 3.000 N Bremse bei 85 km/h);
+	# Luft- und Rollwiderstand rechnet _physics_process selbst (AP24)
+	linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+	linear_damp = 0.0
 	# Schwerpunkt tief, sonst kippt der Wagen in Kurven (Fahrtest 2026-11-29)
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	center_of_mass = Vector3(0, bf + 0.25, 0)
-	max_kraft = mass * 3.2 * float(MOTOR_FAKTOR[stufe("motor")])
-	max_bremse = mass * 0.018 * float(BREMS_FAKTOR[stufe("bremsen")])
+	antrieb = Antrieb.fuer(Antrieb.segment_von(typ), float(typ["raddurchmesser"]))
+	antrieb.schaltzeit = float(SCHALTZEIT[stufe("getriebe")])
+	# Spitzen-Zugkraft im ersten Gang (fuer Anzeige und Test); die echte Kraft rechnet der Antrieb je Schritt
+	max_kraft = antrieb.nm * antrieb.uebersetzung(1) * Antrieb.WIRKUNGSGRAD / antrieb.radius * float(MOTOR_FAKTOR[stufe("motor")])
+	max_bremse = mass * 0.042 * float(BREMS_FAKTOR[stufe("bremsen")])  # aus 100 km/h rund 40 m (AP24)
 	var form := CollisionShape3D.new()
 	var quader := BoxShape3D.new()
 	quader.size = Vector3(B * 0.96, H - bf - 0.05, L * 0.97)
@@ -87,7 +103,13 @@ func _baue(lack: Color) -> void:
 			w.wheel_friction_slip = haftung
 			w.wheel_roll_influence = 0.05
 			w.use_as_steering = achse > 0
-			w.use_as_traction = achse < 0  # Hinterradantrieb: ruhiger beim Anfahren
+			# Antriebsart aus dem Segment: Front (+Z), Heck oder beide Achsen
+			w.use_as_traction = antrieb.antrieb == "allrad" or (antrieb.antrieb == "front") == (achse > 0)
+			if w.use_as_traction:
+				_raeder_zug.append(w)
+			if w.use_as_steering:
+				_raeder_lenk.append(w)
+			_raeder.append(w)
 			var r := FahrzeugModell.rad(typ)
 			if not OS.get_cmdline_user_args().has("--ohne-backen"):
 				FahrzeugModell.backe_teil(r)
@@ -105,36 +127,43 @@ func _physics_process(delta: float) -> void:
 	# Gas und Rueckwaerts: S bremst erst, rollt der Wagen fast nicht mehr, faehrt er rueckwaerts
 	var kraft := 0.0
 	var brems := 0.0
-	if gas > 0.0:
-		kraft = gas * max_kraft
-	if bremse > 0.0:
-		if v_vor > 1.0:
-			brems = bremse * max_bremse
-		else:
-			kraft = -bremse * max_kraft * 0.5
-	# Getriebe: kurze Aussetzer beim Beschleunigen
-	if stufe("getriebe") >= 3 and kraft > 0.0:
-		_ruck_zeit += delta
-		var takt := 3.5 - float(stufe("getriebe") - 3) * 1.0
-		if fmod(_ruck_zeit, takt) < 0.22:
-			kraft = 0.0
-			_melde("welt.spuerbar_getriebe.hinweis")
+	# S bremst, solange der Wagen rollt; steht er fast, legt die Automatik den Rueckwaertsgang ein
+	var rueckwaerts := bremse > 0.0 and v_vor < 0.5 and gas <= 0.0  # gleiche Schwelle wie Antrieb.schritt
+	var pedal := bremse if rueckwaerts else gas
+	var geschaltet := antrieb.schritt(delta, v_vor, pedal, rueckwaerts)
+	kraft = antrieb.radkraft(pedal) * float(MOTOR_FAKTOR[stufe("motor")])
+	if bremse > 0.0 and not rueckwaerts:
+		brems = bremse * max_bremse
+	elif pedal <= 0.0 and absf(v_vor) > 2.0:
+		brems = max_bremse * 0.05  # Motorbremse
+	if geschaltet and stufe("getriebe") >= 3 and gas > 0.3:
+		_melde("welt.spuerbar_getriebe.hinweis")
+	# Traktionshilfe: drehen die Antriebsraeder durch, nimmt der Motor Kraft zurueck; ABS loest die Bremse
+	if absf(kraft) > 0.0 and _rutscht(_raeder_zug, 0.55):
+		kraft *= 0.55
+
 	if stufe("motor") >= 3 and gas > 0.9 and tempo_kmh() > 30.0:
 		_melde("welt.spuerbar_motor.hinweis")
 	if stufe("bremsen") >= 3 and bremse > 0.5 and v_vor > 8.0:
 		_melde("welt.spuerbar_bremsen.hinweis")
 	if stufe("reifen") >= 3 and absf(lenkung) > 0.5 and tempo_kmh() > 35.0:
 		_melde("welt.spuerbar_reifen.hinweis")
-	# Hoechstgeschwindigkeit: die Zugkraft nimmt zum Maximum hin ab (schwacher Motor: niedriger)
-	var vmax := 48.0 * sqrt(float(MOTOR_FAKTOR[stufe("motor")]))
-	if kraft > 0.0:
-		kraft *= clampf(1.0 - maxf(0.0, v_vor) / vmax, 0.0, 1.0)
-	engine_force = kraft
+	# VehicleBody3D verteilt engine_force auf die Antriebsraeder (Kraft je Rad = engine_force)
+	engine_force = kraft / maxf(1.0, float(_raeder_zug.size()))
 	# Luftwiderstand (cw*A*rho/2 ~ 0,45) und Rollwiderstand (1,5 Prozent des Gewichts)
 	var v := linear_velocity.length()
 	if v > 0.3:
 		apply_central_force(-linear_velocity.normalized() * (0.45 * v * v + 0.015 * mass * 9.81))
-	brake = brems + (max_bremse * 1.5 if handbremse else 0.0)
+	# Bremse je Rad: Balance 60/40, ABS je Rad (blockiert ein Rad, laesst es nach); Handbremse nur hinten
+	for w in _raeder:
+		var rad := w as VehicleWheel3D
+		var vorn := rad.position.z > 0.0
+		var b := brems * (BREMSANTEIL_VORN if vorn else BREMSANTEIL_HINTEN)
+		if b > 0.0 and rad.is_in_contact() and rad.get_skidinfo() < 0.45:
+			b *= 0.55
+		if handbremse and not vorn:
+			b += max_bremse * 3.0
+		rad.brake = b
 	# Lenkung: bei Tempo weniger Einschlag; Fahrwerk zieht ab Stufe 3 zur Seite
 	var max_lenk := lerpf(0.55, 0.12, clampf(absf(v_vor) / 30.0, 0.0, 1.0))
 	var ziel := lenkung * max_lenk
@@ -144,6 +173,17 @@ func _physics_process(delta: float) -> void:
 			_melde("welt.spuerbar_fahrwerk.hinweis")
 	_lenk_ist = move_toward(_lenk_ist, ziel, delta * 2.2)
 	steering = _lenk_ist
+
+
+func _rutscht(raeder: Array, grenze: float) -> bool:
+	for w in raeder:
+		if (w as VehicleWheel3D).is_in_contact() and (w as VehicleWheel3D).get_skidinfo() < grenze:
+			return true
+	return false
+
+
+func gang_text() -> String:
+	return "R" if antrieb.gang < 0 else str(antrieb.gang)  # text-ok: Gangbezeichnung
 
 
 func _melde(schluessel: String) -> void:

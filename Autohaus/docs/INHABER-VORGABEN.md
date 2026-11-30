@@ -25,6 +25,8 @@ Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt
 | V19 | 2026-11-30 | **Dialoge kürzer** („Die Dialoge sind außerdem zu lange. such im internet wie man die story/dialoge perfekt einbaut“). Umsetzung nach Recherche in `docs/DIALOGREGELN.md`: Kurzfassung im Spiel (eine Zeile, höchstens rund zwei Zeilen Text, Regie und Ortsbeschreibung weg), Langfassung bleibt nachlesbar und in den Einstellungen wählbar. | bestätigt |
 | V20 | 2026-11-30 | **Als konfigurierbarer Charakter starten und selbst fahren** („der muss zum händler fahren, außerdem soll er als charakter starten den man vorher auch konfigurieren kann“; Rückfrage beantwortet: zum Hof **und** zum Verkäufer fahren; einstellbar sind Name, Aussehen, Herkunft und Startauto). | bestätigt |
 | V21 | 2026-11-30 | **Gesichter und Name in Dialogen** („mach weiter mit den Gesichtern und dem Namen in Dialogen“). Stellen im Drehbuch, Du/Sie je Figur und Briefanrede sind Vorschlag (Claude). | bestätigt |
+| V22 | 2026-11-30 | **Fahrphysik-Engine und Lauf-Engine** („ne mit fahrphysik engine, laufengine etc.“). Motordaten je Segment, Gänge, Bremswerte und Lauftempo sind Vorschlag (Claude), gegen echte Größen gemessen. | bestätigt |
+| V23 | 2026-11-30 | **Bau-Engine für Gebäude und Immobilien-/Grundstücks-Engine „sehr gut“** (Nachricht während der Arbeit an V22). | offen, in Arbeit |
 
 ## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
 

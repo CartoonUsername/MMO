@@ -61,11 +61,20 @@ static func baue(aussehen: Dictionary) -> Node3D:
 	var haar := farbe(HAAR, int(aussehen.get("haar", 1)))
 	var jacke := farbe(KLEIDUNG, int(aussehen.get("kleidung", 0)))
 	var hose := Color(0.14, 0.15, 0.18)
+	# Beine und Arme haengen an Gelenken (Huefte 0,82 m, Schulter 1,44 m), damit sie beim Gehen schwingen (AP25)
 	for seite in [-1.0, 1.0]:
-		wurzel.add_child(_teil(_kasten(Vector3(0.16, 0.82, 0.18)), Vector3(seite * 0.11, 0.41, 0), hose))
-		wurzel.add_child(_teil(_kasten(Vector3(0.17, 0.08, 0.28)), Vector3(seite * 0.11, 0.04, 0.05), Color(0.10, 0.08, 0.07)))
-		wurzel.add_child(_teil(_kasten(Vector3(0.12, 0.62, 0.14)), Vector3(seite * 0.30, 1.13, 0), jacke))
-		wurzel.add_child(_teil(_kasten(Vector3(0.10, 0.10, 0.10)), Vector3(seite * 0.30, 0.77, 0), haut))
+		var bein := Node3D.new()
+		bein.name = "Bein_L" if seite > 0.0 else "Bein_R"
+		bein.position = Vector3(seite * 0.11, 0.82, 0)
+		bein.add_child(_teil(_kasten(Vector3(0.16, 0.82, 0.18)), Vector3(0, -0.41, 0), hose))
+		bein.add_child(_teil(_kasten(Vector3(0.17, 0.08, 0.28)), Vector3(0, -0.78, 0.05), Color(0.10, 0.08, 0.07)))
+		wurzel.add_child(bein)
+		var arm := Node3D.new()
+		arm.name = "Arm_L" if seite > 0.0 else "Arm_R"
+		arm.position = Vector3(seite * 0.30, 1.44, 0)
+		arm.add_child(_teil(_kasten(Vector3(0.12, 0.62, 0.14)), Vector3(0, -0.31, 0), jacke))
+		arm.add_child(_teil(_kasten(Vector3(0.10, 0.10, 0.10)), Vector3(0, -0.67, 0), haut))
+		wurzel.add_child(arm)
 	wurzel.add_child(_teil(_kasten(Vector3(0.46, 0.66, 0.26)), Vector3(0, 1.15, 0), jacke))
 	wurzel.add_child(_teil(_kasten(Vector3(0.12, 0.08, 0.12)), Vector3(0, 1.52, 0), haut))
 	var kopf := SphereMesh.new()
@@ -80,3 +89,12 @@ static func baue(aussehen: Dictionary) -> Node3D:
 	wurzel.add_child(_teil(schopf, Vector3(0, 1.718, -0.012), haar))
 	wurzel.add_child(_teil(_kugel(0.123), Vector3(0, 1.672, -0.03), haar))  # Hinterkopf
 	return wurzel
+
+
+## Geh-Animation: phase laeuft mit der Strecke, staerke 0 (steht) bis 1 (rennt).
+static func bewege(figur: Node3D, phase: float, staerke: float) -> void:
+	var w := sin(phase) * 0.65 * staerke
+	for n in [["Bein_L", w], ["Bein_R", -w], ["Arm_L", -w * 0.8], ["Arm_R", w * 0.8]]:  # text-ok: Knotennamen
+		var k := figur.get_node_or_null(n[0])
+		if k != null:
+			(k as Node3D).rotation.x = n[1]

@@ -4127,8 +4127,8 @@
       "bildschirm": "welt"
     },
     "welt.steuerung.zeile": {
-      "de": "W/S: Gas und Bremse  ·  A/D: lenken  ·  Leertaste: Handbremse  ·  Tab: anderes Auto  ·  R: aufrichten  ·  C: Kamera  ·  M: Karte  ·  Esc: zurück zum Hof",
-      "en": "W/S: throttle and brake  ·  A/D: steer  ·  Space: handbrake  ·  Tab: other car  ·  R: reset  ·  C: camera  ·  M: map  ·  Esc: back to the yard",
+      "de": "W/S: Gas und Bremse  ·  A/D: lenken  ·  Leertaste: Handbremse  ·  F: aussteigen  ·  Tab: anderes Auto  ·  R: aufrichten  ·  C: Kamera  ·  M: Karte  ·  Esc: zurück zum Hof",
+      "en": "W/S: throttle and brake  ·  A/D: steer  ·  Space: handbrake  ·  F: get out  ·  Tab: other car  ·  R: reset  ·  C: camera  ·  M: map  ·  Esc: back to the yard",
       "bildschirm": "welt"
     },
     "welt.tempo.zeile": {
@@ -4270,6 +4270,21 @@
     "welt.verkaeufer.zeile": {
       "de": "Verkäufer",
       "en": "Seller",
+      "bildschirm": "welt"
+    },
+    "welt.steuerung_zu_fuss.zeile": {
+      "de": "W/A/S/D: gehen  ·  Shift: rennen  ·  Q/E: Blick drehen  ·  F: einsteigen  ·  M: Karte  ·  Esc: zurück zum Hof",
+      "en": "W/A/S/D: walk  ·  Shift: run  ·  Q/E: turn view  ·  F: get in  ·  M: map  ·  Esc: back to the yard",
+      "bildschirm": "welt"
+    },
+    "welt.zu_fuss.zeile": {
+      "de": "Du bist zu Fuß unterwegs.",
+      "en": "You are on foot.",
+      "bildschirm": "welt"
+    },
+    "welt.gang.zeile": {
+      "de": "Gang {gang}  ·  {drehzahl} U/min",
+      "en": "Gear {gang}  ·  {drehzahl} rpm",
       "bildschirm": "welt"
     },
     "werkstatt.abgelehnt.meldung": {

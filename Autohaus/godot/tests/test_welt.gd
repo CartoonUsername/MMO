@@ -337,9 +337,13 @@ func test_spielfigur_modell() -> void:
 	# AP20: die Figur steht auf dem Boden, ist rund 1,8 m gross und nimmt die Farben aus den Paletten.
 	var f := Spielfigur.baue({"haut": 3, "haar": 7, "kleidung": 2})
 	var oben := 0.0
-	for k in f.get_children():
+	for k in f.find_children("*", "MeshInstance3D", true, false):
 		var m := k as MeshInstance3D
-		oben = maxf(oben, m.position.y + m.get_aabb().size.y * 0.5)
+		var gelenk := (m.get_parent() as Node3D).position.y if m.get_parent() != f else 0.0
+		oben = maxf(oben, gelenk + m.position.y + m.get_aabb().size.y * 0.5)
+	pruefe_wahr(f.get_node_or_null("Bein_L") != null and f.get_node_or_null("Arm_R") != null, "Gelenke fuer die Geh-Animation")
+	Spielfigur.bewege(f, PI * 0.5, 1.0)
+	pruefe_wahr(absf((f.get_node("Bein_L") as Node3D).rotation.x) > 0.5, "Bein schwingt")
 	pruefe_wahr(oben > 1.7 and oben < 1.9, "Groesse %.2f m" % oben)
 	pruefe_gleich(Spielfigur.farbe(Spielfigur.HAAR, 99), Spielfigur.HAAR[-1], "Index wird begrenzt")
 	f.free()
@@ -353,3 +357,30 @@ func test_vor_ort_erst_nach_besuch() -> void:
 	pruefe_wahr(BoerseFenster.vor_ort(a), "nach dem Besuch")
 	for q in ["onlineauktion", "import", "inzahlungnahme"]:
 		pruefe_wahr(BoerseFenster.vor_ort({"fahrzeug": {"einkaufsquelle": q}}), q)
+
+
+func test_antrieb_rechnet_wie_ein_auto() -> void:
+	# AP24: Drehmomentkurve, Leistungsgrenze, Schalten und Hoechstgeschwindigkeit je Segment.
+	var a := Antrieb.fuer("kompaktklasse", 0.62)
+	pruefe_nahe(a.drehmoment(3000.0), 250.0, 1e-6, "volles Drehmoment in der Mitte")
+	pruefe_wahr(a.drehmoment(1000.0) < 200.0, "unten weniger Drehmoment")
+	var omega := 5800.0 * TAU / 60.0
+	pruefe_wahr(a.drehmoment(5800.0) * omega <= 96000.0 + 1.0, "oben durch die Leistung begrenzt")
+	pruefe_gleich(a.drehmoment(6400.0), 0.0, "Begrenzer")
+	a.gang = 1
+	var geschaltet := false
+	for i in 600:
+		geschaltet = a.schritt(1.0 / 60.0, 15.0, 1.0, false) or geschaltet
+	pruefe_wahr(geschaltet and a.gang >= 2, "bei 54 km/h aus dem ersten Gang hochgeschaltet: %d" % a.gang)
+	a.schritt(1.0, 0.0, 1.0, true)
+	pruefe_gleich(a.gang, -1, "steht, S gedrueckt: Rueckwaertsgang")
+	for seg in Antrieb.SEGMENTE:
+		var x := Antrieb.fuer(seg, 0.62)
+		var kmh := x.vmax(1300.0) * 3.6
+		pruefe_wahr(kmh > 140.0 and kmh < 280.0, "%s: %d km/h" % [seg, int(kmh)])
+	pruefe_gleich(Antrieb.segment_von(typen["transporter"]), "transporter")
+	var gut := FahrbaresAuto.erzeuge(typen["kompaktklasse"], Color.WHITE, {}, "gut")
+	var zaeh := FahrbaresAuto.erzeuge(typen["kompaktklasse"], Color.WHITE, {"getriebe": 5}, "zaeh")
+	pruefe_wahr(zaeh.antrieb.schaltzeit > gut.antrieb.schaltzeit * 5.0, "Getriebe Stufe 5 schaltet zaeh")
+	gut.free()
+	zaeh.free()

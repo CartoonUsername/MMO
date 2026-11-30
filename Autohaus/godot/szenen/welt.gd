@@ -13,6 +13,7 @@ var karte_an := false
 var markierung: MeshInstance3D
 var hud_ort: Label
 var hud_tempo: Label
+var hud_gang: Label             ## AP24: Gang und Drehzahl
 var hud_auto: Label
 var hud_spuerbar: Label
 var spuerbar: Array = []
@@ -44,7 +45,9 @@ var ziel_art := ""              ## "hof" (Anreise) oder "verkaeufer" (AP22)
 var _ziel_saeule: Node3D
 var _start_hinweis_s := 0.0
 var _bild_angebot := ""
-var _fahrt_gesamt_s := 0.0      ## gefahrene Sekunden seit Betreten der Welt (1 s = 1 Spielminute)
+var _fahrt_gesamt_s := 0.0
+var figur: ZuFuss              ## AP25: die Spielfigur zu Fuss (null = sitzt im Auto aktiv)
+const EINSTEIG_ABSTAND_M := 3.5      ## gefahrene Sekunden seit Betreten der Welt (1 s = 1 Spielminute)
 const ANREISE_ABSTAND_M := 600.0
 const ZIEL_RADIUS_M := 12.0
 
@@ -106,6 +109,8 @@ func _ready() -> void:
 				break
 		Ortsbesuch.verkaeufer = _bild_angebot
 		_mache_verkaeufer_bilder.call_deferred(_argument("--verkaeufer-bilder"))
+	if _argument("--lauf-bilder") != "":
+		_mache_lauf_bilder.call_deferred(_argument("--lauf-bilder"))
 	if Ortsbesuch.verkaeufer != "" and not anreise:
 		_verkaeufer_ziel()
 	if anreise:
@@ -290,16 +295,27 @@ func _ziel_setzen(pos: Vector3, name: String, art: String) -> void:
 	add_child(_ziel_saeule)
 
 
+## Wer gerade gesteuert wird: die Figur zu Fuss oder das aktive Auto (AP25).
+func spieler() -> Node3D:
+	return figur if figur != null else aktiv
+
+
+func spieler_tempo() -> float:
+	if figur != null:
+		return figur.tempo_kmh()
+	return aktiv.tempo_kmh() if aktiv != null else 0.0
+
+
 func ziel_entfernung() -> float:
-	if ziel_pos == Vector3.INF or aktiv == null:
+	if ziel_pos == Vector3.INF or spieler() == null:
 		return INF
-	return Vector2(aktiv.global_position.x, aktiv.global_position.z).distance_to(Vector2(ziel_pos.x, ziel_pos.z))
+	return Vector2(spieler().global_position.x, spieler().global_position.z).distance_to(Vector2(ziel_pos.x, ziel_pos.z))
 
 
 func _ziel_pruefen() -> void:
 	if ziel_pos == Vector3.INF or aktiv == null:
 		return
-	if ziel_entfernung() < ZIEL_RADIUS_M and aktiv.tempo_kmh() < 8.0:
+	if ziel_entfernung() < ZIEL_RADIUS_M and spieler_tempo() < 8.0:
 		_ziel_erreicht()
 
 
@@ -522,11 +538,11 @@ func _ort_feld_bauen() -> void:
 
 ## Welcher Ort ist gerade erreicht? Nur im Stand (unter 4 km/h), nicht auf der Probefahrt.
 func _ort_hier() -> Dictionary:
-	if aktiv == null or probe_liste != null or aktiv.tempo_kmh() > 4.0:
+	if aktiv == null or probe_liste != null or spieler_tempo() > 4.0 and figur == null:
 		return {}
 	var kreis := float(bauer.karte.get("ortsaktionen", {}).get("haltekreis_m", 22))
 	for e in ortsaktionen:
-		var d: Vector3 = aktiv.global_position - e["einfahrt"]
+		var d: Vector3 = spieler().global_position - e["einfahrt"]
 		d.y = 0.0
 		if d.length() <= kreis:
 			return e
@@ -563,7 +579,8 @@ func _ort_feld_zeichnen() -> void:
 	ort_inhalt.add_child(kopf)
 	if not spiel_aus_stand:
 		ort_inhalt.add_child(_zeile(T.t("welt.nur_vorschau.zeile")))
-	var p: Variant = KernSpiel._suche(spiel.bestand, aktiv.fid) if spiel != null and aktiv != null else null
+	# zu Fuss gibt es kein Auto, an dem eine Werkstatt etwas tun koennte (AP25)
+	var p: Variant = KernSpiel._suche(spiel.bestand, aktiv.fid) if spiel != null and aktiv != null and figur == null else null
 	if p != null and e["aktion"] in ["hu", "aufbereitung", "fremdwerkstatt", "gebrauchtteil", "export", "schrott"] \
 			and spiel._blockiert(p) == "in_arbeit":
 		ort_inhalt.add_child(_zeile(T.t("welt.auto_in_arbeit.zeile")))
@@ -842,10 +859,34 @@ func _auf_hinweis(schluessel: String) -> void:
 # ------------------------------------------------------------------ Steuerung und Kamera
 func _physics_process(delta: float) -> void:
 	if verkehr:
-		verkehr.schritt(delta, autos, aktiv)
+		# zu Fuss haelt der Verkehr auch vor der Figur (sie ist ein Hindernis wie die Autos)
+		verkehr.schritt(delta, autos + ([figur] if figur != null else []), spieler())
 	if aktiv == null:
 		return
-	if _argument("--welt-bilder") == "" and _argument("--probefahrt-bilder") == "" and _argument("--orte-bilder") == "":
+	var steuern := _argument("--welt-bilder") == "" and _argument("--probefahrt-bilder") == "" \
+		and _argument("--orte-bilder") == "" and _argument("--lauf-bilder") == ""
+	if figur != null:
+		if steuern:
+			var e := Vector2.ZERO
+			if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+				e.y += 1.0
+			if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+				e.y -= 1.0
+			if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+				e.x -= 1.0
+			if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+				e.x += 1.0
+			figur.eingabe = e
+			figur.rennen = Input.is_key_pressed(KEY_SHIFT)
+			figur.blick_yaw = atan2(-kamera.global_transform.basis.z.x, -kamera.global_transform.basis.z.z)
+		_ort_pruefen(delta)
+		_ziel_pruefen()
+		if figur.tempo_kmh() > 1.0:
+			_fahrsekunden += delta
+			_fahrt_gesamt_s += delta
+		_kamera_setzen(false, delta)
+		return
+	if steuern:
 		aktiv.gas = Input.get_action_strength("kamera_vor") if InputMap.has_action("kamera_vor") else 0.0
 		aktiv.gas = maxf(aktiv.gas, 1.0 if Input.is_key_pressed(KEY_UP) else 0.0)
 		aktiv.bremse = 1.0 if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN) else 0.0
@@ -869,6 +910,9 @@ func _physics_process(delta: float) -> void:
 func _kamera_setzen(sofort: bool, delta: float = 0.016) -> void:
 	if aktiv == null or kamera_fest:
 		return
+	if figur != null and not karte_an:
+		_kamera_zu_fuss(sofort, delta)
+		return
 	markierung.visible = karte_an
 	for n in get_children():
 		if n.has_meta("nur_karte"):
@@ -881,7 +925,7 @@ func _kamera_setzen(sofort: bool, delta: float = 0.016) -> void:
 		kamera.size = float(mx[0] - mn[0]) * 0.62
 		kamera.global_transform = Transform3D(Basis.from_euler(Vector3(-PI * 0.5, 0, 0)),
 			Vector3((mn[0] + mx[0]) * 0.5, 1500.0, (mn[1] + mx[1]) * 0.5))
-		markierung.global_position = aktiv.global_position + Vector3(0, 120, 0)
+		markierung.global_position = spieler().global_position + Vector3(0, 120, 0)
 		markierung.rotation_degrees = Vector3(180, 0, 0)
 		return
 	kamera.projection = Camera3D.PROJECTION_PERSPECTIVE
@@ -902,8 +946,11 @@ func _unhandled_input(e: InputEvent) -> void:
 	if not (e is InputEventKey and e.pressed and not e.echo):
 		return
 	match e.keycode:
+		KEY_F:
+			_aus_oder_einsteigen()
 		KEY_TAB:
-			_wechsle_auto()
+			if figur == null:
+				_wechsle_auto()
 		KEY_E:
 			if ort_aktuell != "":
 				_ort_erste()
@@ -936,6 +983,19 @@ func _unhandled_input(e: InputEvent) -> void:
 
 
 # ------------------------------------------------------------------ Anzeige
+## Rechtsbuendig am rechten unteren Rand, waechst nach links (oben/unten: Abstand vom unteren Rand).
+func _rechts_unten(l: Label, oben: float, unten: float) -> void:
+	l.anchor_left = 1.0
+	l.anchor_right = 1.0
+	l.anchor_top = 1.0
+	l.anchor_bottom = 1.0
+	l.offset_left = -420.0
+	l.offset_right = -24.0
+	l.offset_top = oben
+	l.offset_bottom = unten
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
+
 func _label(groesse: int, farbe: Color = Color(0.92, 0.94, 0.97)) -> Label:
 	var l := Label.new()
 	l.add_theme_font_size_override("font_size", groesse)
@@ -964,24 +1024,95 @@ func _hud() -> void:
 	hud_probe.visible = probe_liste != null
 	ebene.add_child(hud_probe)
 	hud_uhr = _label(22)
-	hud_uhr.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	hud_uhr.position = Vector2(-220, -150)
+	_rechts_unten(hud_uhr, -168.0, -134.0)
 	ebene.add_child(hud_uhr)
 	hud_tempo = _label(40)
-	hud_tempo.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	hud_tempo.position = Vector2(-220, -110)
+	_rechts_unten(hud_tempo, -130.0, -78.0)
 	ebene.add_child(hud_tempo)
+	hud_gang = _label(20)
+	_rechts_unten(hud_gang, -76.0, -48.0)
+	ebene.add_child(hud_gang)
 	hilfe = _label(13, Color(0.8, 0.84, 0.88))
-	hilfe.text = T.t("welt.probefahrt_steuerung.zeile") if probe_liste != null else T.t("welt.steuerung.zeile")
+	_hilfe_text()
 	hilfe.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	hilfe.position = Vector2(20, -34)
 	ebene.add_child(hilfe)
 
 
+## Kamera hinter der Figur; sie dreht sich langsam in die Laufrichtung, Q und E drehen sie selbst (AP25).
+var _kamera_yaw := 0.0
+
+
+func _kamera_zu_fuss(sofort: bool, delta: float) -> void:
+	kamera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	kamera.fov = 65.0
+	var drehen := 0.0
+	if Input.is_key_pressed(KEY_Q):
+		drehen += 1.0
+	if Input.is_key_pressed(KEY_E) and ort_aktuell == "":
+		drehen -= 1.0
+	_kamera_yaw += drehen * delta * 2.0
+	if figur.tempo_kmh() > 2.0 and drehen == 0.0 and figur.eingabe.y > 0.0:
+		var lauf := atan2(figur.velocity.x, figur.velocity.z)
+		_kamera_yaw = lerp_angle(_kamera_yaw, lauf, clampf(delta * 1.5, 0.0, 1.0))
+	var hinten := Vector3(sin(_kamera_yaw), 0, cos(_kamera_yaw)) * -4.2
+	var ziel_pos := figur.global_position + hinten + Vector3(0, 2.1, 0)
+	kamera.global_position = ziel_pos if sofort else kamera.global_position.lerp(ziel_pos, clampf(delta * 6.0, 0.0, 1.0))
+	kamera.look_at(figur.global_position + Vector3(0, 1.4, 0), Vector3.UP)
+
+
+func _hilfe_text() -> void:
+	hilfe.text = T.t("welt.probefahrt_steuerung.zeile") if probe_liste != null else (
+		T.t("welt.steuerung_zu_fuss.zeile") if figur != null else T.t("welt.steuerung.zeile"))
+
+
+## F: aus dem stehenden Auto aussteigen (links neben der Fahrertuer) oder in das naechste Auto einsteigen.
+func _aus_oder_einsteigen() -> void:
+	if probe_liste != null:
+		return
+	if figur == null:
+		if aktiv == null or aktiv.tempo_kmh() > 5.0:
+			return
+		var figur_daten: Dictionary = spiel.charakter if spiel != null and spiel.charakter != null else Startwahl.charakter
+		figur = ZuFuss.erzeuge(figur_daten.get("aussehen", {"haut": 1, "haar": 1, "kleidung": 0}))
+		add_child(figur)
+		var seite := aktiv.global_transform.basis.x.normalized()  # +X ist links, Blick nach +Z
+		var breite := float(aktiv.typ.get("breite", 1.8))
+		figur.global_position = aktiv.global_position + seite * (breite * 0.5 + 0.7) + Vector3(0, 0.2, 0)
+		figur.modell.rotation.y = atan2(seite.x, seite.z)
+		_kamera_yaw = atan2(aktiv.global_transform.basis.z.x, aktiv.global_transform.basis.z.z)
+		aktiv.gas = 0.0
+		aktiv.bremse = 0.0
+		aktiv.lenkung = 0.0
+		aktiv.handbremse = true
+		_hilfe_text()
+		_kamera_setzen(true)
+		return
+	var bestes: FahrbaresAuto = null
+	var abstand := EINSTEIG_ABSTAND_M + 1.5
+	for a in autos:
+		var auto := a as FahrbaresAuto
+		var d := auto.global_position.distance_to(figur.global_position) - float(auto.typ.get("breite", 1.8)) * 0.5
+		if d < abstand:
+			abstand = d
+			bestes = auto
+	if bestes == null or abstand > EINSTEIG_ABSTAND_M:
+		return
+	aktiv = bestes
+	aktiv.handbremse = false
+	figur.queue_free()
+	figur = null
+	spuerbar.clear()
+	_hilfe_text()
+	_kamera_setzen(true)
+
+
 func _process(delta: float) -> void:
 	if aktiv == null:
 		return
-	hud_tempo.text = T.t("welt.tempo.zeile", {"kmh": int(round(aktiv.tempo_kmh()))})
+	hud_tempo.text = T.t("welt.tempo.zeile", {"kmh": int(round(spieler_tempo()))})
+	hud_gang.text = T.t("welt.gang.zeile", {"gang": aktiv.gang_text(),
+		"drehzahl": int(round(aktiv.antrieb.drehzahl / 50.0)) * 50}) if figur == null and aktiv.antrieb != null else ""
 	if spiel != null and spiel.konfig.get("tagesuhr", false) and probe_liste == null:
 		var jetzt := spiel.uhr_minuten + int(_fahrsekunden)
 		hud_uhr.text = T.t("welt.feierabend.zeile") if jetzt >= int(KernSpiel.TAGESUHR["feierabend"]) \
@@ -990,7 +1121,7 @@ func _process(delta: float) -> void:
 	if _hud_takt > 0.0:
 		return
 	_hud_takt = 0.3
-	var p := Vector2(aktiv.global_position.x, aktiv.global_position.z)
+	var p := Vector2(spieler().global_position.x, spieler().global_position.z)
 	var region_id := bauer.region_bei(p)
 	var region := _name_aus("regionen", region_id)
 	if region == "":
@@ -1012,7 +1143,7 @@ func _process(delta: float) -> void:
 	if _start_hinweis_s > 0.0 and anreise:
 		text += "\n" + T.t("welt.anreise_start.zeile", {"vorname": str(Startwahl.charakter.get("vorname", ""))})
 	hud_ort.text = text
-	hud_auto.text = T.t("welt.fahrzeug.zeile", {"fahrzeug": aktiv.titel})
+	hud_auto.text = T.t("welt.zu_fuss.zeile") if figur != null else T.t("welt.fahrzeug.zeile", {"fahrzeug": aktiv.titel})
 	var zeilen: Array = [T.t("welt.spuerbar.titel") + ":"]
 	if spuerbar.is_empty():
 		zeilen.append(T.t("welt.nichts_spuerbar.zeile"))
@@ -1213,4 +1344,42 @@ func _mache_verkaeufer_bilder(ordner: String) -> void:
 	for i in 60:
 		await get_tree().physics_frame
 	print("VERKAEUFER-FERTIG besucht=%s" % str(KernSpiel._suche(spiel.angebote, _bild_angebot).get("besucht", false)))
+	get_tree().quit()
+
+
+## Bildmodus Laufen (AP25): aussteigen, gehen, rennen, zurueck zum Auto, einsteigen.
+func _mache_lauf_bilder(ordner: String) -> void:
+	DirAccess.make_dir_recursive_absolute(ordner)
+	aktiv.handbremse = true
+	for i in 90:
+		await get_tree().physics_frame
+	var auto := aktiv
+	print("LAUF auto steht: %.1f km/h" % aktiv.tempo_kmh())
+	_aus_oder_einsteigen()
+	print("LAUF aussteigen figur=%s" % str(figur != null))
+	await _bild(ordner, "lauf-1-ausgestiegen")
+	figur.blick_yaw = _kamera_yaw
+	figur.eingabe = Vector2(0, 1)
+	var start := figur.global_position
+	for i in 180:
+		await get_tree().physics_frame
+	print("LAUF gehen %.1f m in 3 s, %.1f km/h" % [figur.global_position.distance_to(start), figur.tempo_kmh()])
+	await _bild(ordner, "lauf-2-gehen")
+	figur.rennen = true
+	start = figur.global_position
+	for i in 120:
+		await get_tree().physics_frame
+	print("LAUF rennen %.1f m in 2 s, %.1f km/h" % [figur.global_position.distance_to(start), figur.tempo_kmh()])
+	await _bild(ordner, "lauf-3-rennen")
+	figur.eingabe = Vector2.ZERO
+	figur.rennen = false
+	for i in 30:
+		await get_tree().physics_frame
+	_aus_oder_einsteigen()
+	print("LAUF weit weg einsteigen=%s" % str(figur == null))
+	figur.global_position = auto.global_position + auto.global_transform.basis.x * 2.0 + Vector3(0, 0.3, 0)
+	for i in 10:
+		await get_tree().physics_frame
+	_aus_oder_einsteigen()
+	print("LAUF-FERTIG eingestiegen=%s aktiv_ist_auto=%s" % [str(figur == null), str(aktiv == auto)])
 	get_tree().quit()
