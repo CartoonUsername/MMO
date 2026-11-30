@@ -1,0 +1,17 @@
+{
+  "kapitel": "W1",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-30",
+  "_kennung": "w9_einkauf",
+  "_status": "Vorschlag (Claude). Ergaenzt den Kanon, aendert nichts darin.",
+  "_hinweis": "AP33 Einkaeufer und Paketkauf (Inhaberwunsch V26). Die Kaeufe des Einkaeufers nutzen die Kanon-Ereignisse fahrzeug_gekauft, arbeitsvorgang_verbucht und mitarbeiter_fehler; neu sind der Einkaufsauftrag und das Paket der Leasinggesellschaft.",
+  "ereignisse": [
+    {"id": "einkaufsauftrag_erteilt", "bereich": "einkauf", "beschreibung": "Der Einkaeufer bekommt Vorgaben: Segmente, Hoechstpreis, Hoechst-km, Reserve; leere Vorgaben heben den Auftrag auf.",
+     "parameter": {"segmente": "liste", "max_preis_eur": "betrag_eur", "max_km": "ganzzahl", "reserve_eur": "betrag_eur"}},
+    {"id": "paket_angeboten", "bereich": "einkauf", "beschreibung": "Montags bietet die Leasinggesellschaft ein Paket junger Rueckläufer an, nur zusammen zu kaufen.",
+     "parameter": {"paket": "id", "fahrzeuge": "ganzzahl", "preis_eur": "betrag_eur", "quelle": "aufzaehlung"}},
+    {"id": "paket_gekauft", "bereich": "einkauf", "beschreibung": "Ein Paket wird gekauft; der Preis wird nach den Einzelforderungen auf die Autos verteilt.",
+     "parameter": {"paket": "id", "fahrzeuge": "liste", "preis_eur": "betrag_eur"}}
+  ]
+}

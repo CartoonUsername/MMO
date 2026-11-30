@@ -1487,7 +1487,7 @@ class Mitarbeiter(unittest.TestCase):
         r = s.befehl({"art": "ausschreiben", "rolle": "verkaeufer"})
         self.assertTrue(1 <= len(r["bewerber"]) <= 3)
         self.assertEqual(s.befehl({"art": "ausschreiben", "rolle": "verkaeufer"})["grund"], "schon_ausgeschrieben")
-        self.assertEqual(s.befehl({"art": "ausschreiben", "rolle": "einkaeufer"})["grund"], "rolle_unbekannt")
+        self.assertEqual(s.befehl({"art": "ausschreiben", "rolle": "buchhaltung"})["grund"], "rolle_unbekannt")
         x = s.personal["bewerber"][0]
         lo, hi = S.ROLLEN["verkaeufer"]["spanne_eur"]
         self.assertTrue(lo <= x["wunsch_eur"] <= hi + 200)
@@ -1692,3 +1692,58 @@ class Inserate(unittest.TestCase):
         self.assertEqual(geladen.werbung, s.werbung)
         self.assertNotIn("werbung", S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V10), QUESTS,
                                             VERHANDLUNG).schnappschuss())
+
+
+class Einkauf(unittest.TestCase):
+    """AP33: Einkaufsauftrag, Einkaeufer, Pakete der Leasinggesellschaft."""
+
+    def spiel(self):
+        s = S.Spiel("einkauf", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        return s
+
+    def test_auftrag_pruefen(self):
+        s = self.spiel()
+        self.assertEqual(s.befehl({"art": "einkaufsauftrag", "segmente": ["xyz"], "max_preis_eur": 9000,
+                                   "max_km": 1})["grund"], "segment_unbekannt")
+        self.assertTrue(s.befehl({"art": "einkaufsauftrag", "max_preis_eur": 9000, "max_km": 150000})["ok"])
+        self.assertEqual(s.einkauf["auftrag"]["reserve_eur"], 5000)
+
+    def test_paket_montags_mit_rabatt(self):
+        s = self.spiel()
+        while s.markttag < 7:
+            s.schritt()
+        self.assertEqual(len(s.einkauf["pakete"]), 0, "erst am naechsten Montag")
+        while s.markttag < 7 * 8:
+            s.schritt()
+        x = s.einkauf["pakete"][-1]
+        self.assertTrue(3 <= len(x["autos"]) <= 5)
+        self.assertEqual(x["preis_cent"], S.K.teile_gerundet(x["summe_cent"] * 920, 1000))
+        for a in x["autos"]:
+            self.assertEqual(a["fahrzeug"]["einkaufsquelle"], "leasingrueckgabe")
+            self.assertTrue(2.0 <= a["fahrzeug"]["alter_jahre"] < 4.0)
+
+    def test_paket_nur_mit_platz_und_ganz(self):
+        s = self.spiel()
+        while not s.einkauf["pakete"]:
+            s.schritt()
+        x = s.einkauf["pakete"][-1]
+        while not s.hof_voll():
+            s.bestand.append(dict(s.bestand[0], id="f%d" % (300 + len(s.bestand))))
+        self.assertEqual(s.befehl({"art": "paket_kaufen", "paket": x["id"]})["grund"], "hof_voll")
+        s.bestand = s.bestand[:2]
+        vorher, kasse = len(s.bestand), s.kasse_cent
+        r = s.befehl({"art": "paket_kaufen", "paket": x["id"]})
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(len(s.bestand) - vorher, len(x["autos"]))
+        self.assertEqual(kasse - s.kasse_cent, x["preis_cent"])
+        self.assertEqual(sum(p["ek_cent"] for p in s.bestand[vorher:]), x["preis_cent"], "Preis ganz verteilt")
+
+    def test_schnappschuss(self):
+        s = self.spiel()
+        s.befehl({"art": "einkaufsauftrag", "max_preis_eur": 9000, "max_km": 150000})
+        geladen = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(geladen.einkauf, s.einkauf)
+        alt = S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V11), QUESTS, VERHANDLUNG)
+        self.assertNotIn("einkauf", alt.schnappschuss())
+        self.assertEqual(alt.befehl({"art": "ausschreiben", "rolle": "einkaeufer"})["grund"], "rolle_unbekannt")

@@ -93,7 +93,7 @@ TAGESUHR = {"beginn": 7 * 60, "feierabend": 19 * 60,
                         "zertifizierung": 30, "haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20,
                         "zweigbetrieb": 20, "ueberstellen": 60,
                         "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15,
-                        "bankpartner": 45}}
+                        "bankpartner": 45, "einkaufsauftrag": 10, "paket_kaufen": 30}}
 # Handlungen an einem Angebot: beim ersten Mal kommt die Wegzeit dazu (hinfahren, Termin, zurueck).
 MIT_WEG = ("pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine")
 
@@ -225,7 +225,13 @@ INSERAT_MINUTEN = {"grund": 5, "beschreibung": 10}
 PROFI_PROMILLE = 1150
 WERBUNG = ({"kosten_eur": 0, "promille": 0}, {"kosten_eur": 250, "promille": 50}, {"kosten_eur": 600, "promille": 100},
            {"kosten_eur": 1200, "promille": 150})
-EINSTELLBAR = ("mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter")
+EINSTELLBAR = ("mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter", "einkaeufer")
+# Einkaeufer und Paketkauf (AP33, V26; Vorschlag Claude nach K10 einkaeufer): der Einkaeufer arbeitet einen Auftrag ab
+# (Segmente, Hoechstpreis, Hoechst-km, Reserve auf dem Konto): Sichtpruefung, laesst sichtbare schwere Schaeden stehen,
+# kauft nur unter der Top-down-Grenze (K1), hoechstens 1 + Stufe/2 Autos je Spieltag, im Wettbewerb wie der Spieler.
+# Fehler K10 zu_teuer_eingekauft (200 bis 2.200 EUR zu viel). Montags bietet die Leasinggesellschaft ein Paket aus 3 bis
+# 5 Rueckläufern (2 bis 4 Jahre, ein Vorbesitzer, Scheckheft) an: nur zusammen, 8 Prozent unter den Einzelforderungen.
+EINKAUF = {"reserve_eur": 5000, "paket_min": 3, "paket_max": 5, "paket_rabatt_promille": 80, "paket_nummer": 2_000_000}
 ROLLEN = AUSBAU["rollen"]
 LERNEN = AUSBAU["lernen"]
 FEHLER = AUSBAU["fehler"]
@@ -318,12 +324,12 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000, "pruefstufen_getrennt": True,
               "tagesuhr": True, "ruhetag": True, "diagnose": True, "ausbau": True, "immobilien": True,
               "zweigbetriebe": True, "mitarbeiter": True, "verkaufsprodukte": True,
-              "inserate": True}
+              "inserate": True, "einkauf": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
 SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "ausbau", "immobilien", "zweigbetriebe",
-                  "mitarbeiter", "verkaufsprodukte", "inserate")
+                  "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -341,6 +347,7 @@ SPIELMODUS_V7 = _modus_vor("zweigbetriebe")         # Replay der Immobilien-Engi
 SPIELMODUS_V8 = _modus_vor("mitarbeiter")           # Replay der Zweigbetriebe
 SPIELMODUS_V9 = _modus_vor("verkaufsprodukte")      # Replay der Mitarbeiter
 SPIELMODUS_V10 = _modus_vor("inserate")             # Replay von Bank und Zusatzprodukten
+SPIELMODUS_V11 = _modus_vor("einkauf")              # Replay der Inserate
 
 
 class Spiel:
@@ -390,6 +397,7 @@ class Spiel:
         self.personal = self._personal_neu()  # Mitarbeiter (AP30, nur wirksam mit konfig mitarbeiter)
         self.verkaufsplus = self._verkaufsplus_neu()  # Bank und Zusatzprodukte (AP31, konfig verkaufsprodukte)
         self.werbung = {"stufe": 0, "tage": 0, "kosten_cent": 0}  # Werbung (AP32, konfig inserate)
+        self.einkauf = self._einkauf_neu()  # Einkaufsauftrag und Pakete (AP33, konfig einkauf)
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.diagnose = self._diagnose_neu()  # Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -584,6 +592,10 @@ class Spiel:
             ergebnis = self._inserat_gestalten(b)
         elif art == "werbung":
             ergebnis = self._werbung(b)
+        elif art == "einkaufsauftrag":
+            ergebnis = self._einkaufsauftrag(b)
+        elif art == "paket_kaufen":
+            ergebnis = self._paket_kaufen(b)
         elif art == "angebot_besuchen":
             ergebnis = self._angebot_besuchen(b)
         elif art == "spielfigur":
@@ -1470,6 +1482,149 @@ class Spiel:
         return {"standorte": aus, "hofleitung_cent": cent(HOFLEITUNG_EUR_MONAT) * len(self.zweig["offen"]),
                 "am_hof": self.am_hof()}
 
+    # ------------------------------------------------------------------ Einkaeufer und Paketkauf (AP33)
+    @staticmethod
+    def _einkauf_neu() -> dict:
+        return {"auftrag": None, "pakete": [], "zaehler": 0}
+
+    def _einkaufsauftrag(self, b: dict) -> dict:
+        """Vorgaben fuer den Einkaeufer (K10: kauft nur bis zum gesetzten Limit). Ohne segmente: alle Segmente."""
+        if not self.konfig.get("einkauf", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        if b.get("aus"):
+            self.einkauf["auftrag"] = None
+            self._schreibe("einkaufsauftrag_erteilt", {"segmente": [], "max_preis_eur": 0, "max_km": 0, "reserve_eur": 0})
+            return {"ok": True}
+        segmente = list(b.get("segmente", []))
+        if any(sg not in self.kanon["segmente"] for sg in segmente):
+            return {"ok": False, "grund": "segment_unbekannt"}
+        max_preis, max_km = int(b.get("max_preis_eur", 0)), int(b.get("max_km", 0))
+        reserve = int(b.get("reserve_eur", EINKAUF["reserve_eur"]))
+        if max_preis <= 0 or max_km <= 0 or reserve < 0:
+            return {"ok": False, "grund": "vorgabe_ungueltig"}
+        self.einkauf["auftrag"] = {"segmente": segmente, "max_preis_eur": max_preis, "max_km": max_km,
+                                   "reserve_eur": reserve}
+        self._schreibe("einkaufsauftrag_erteilt", {"segmente": segmente, "max_preis_eur": max_preis, "max_km": max_km,
+                                                   "reserve_eur": reserve})
+        return {"ok": True}
+
+    def _einkaeufer_tag(self) -> None:
+        """Der Einkaeufer sieht die Angebote des Tages an und kauft nach dem Auftrag, wie ein ehrlicher Haendler:
+        Sichtpruefung, Top-down-Grenze (K1), Wettbewerb wie fuer den Spieler. Fehler nach K10 zu_teuer_eingekauft."""
+        auftrag = self.einkauf["auftrag"]
+        leute = self.stellen("einkaeufer")
+        if auftrag is None or not leute or self.ist_ruhetag():
+            return
+        m = leute[0]
+        if self.in_einarbeitung(m) and self.spieltag % 2 == 1:
+            return
+        tag = self._tag()
+        gekauft = 0
+        for a in sorted(self.angebote, key=lambda x: _nummer(x["id"])):
+            if gekauft >= 1 + self.stufe(m) // 2:
+                break
+            f = a["fahrzeug"]
+            if (auftrag["segmente"] and f["segment"] not in auftrag["segmente"]) or f["km"] > auftrag["max_km"] \
+                    or a["forderung_cent"] > cent(auftrag["max_preis_eur"]) or a.get("pruefauftrag"):
+                continue
+            if self.hof_voll() or self.kasse_cent - a["forderung_cent"] < cent(auftrag["reserve_eur"]):
+                break
+            if not a["geprueft"]:
+                self._pruefen({"angebot": a["id"]})
+            if any(a["fahrzeug"]["zustand"].get(bt, 2) >= 4 for bt in a.get("geprueft_bauteile", [])):
+                continue  # sichtbarer schwerer Schaden: laesst er stehen
+            grenze = P.max_einkaufspreis(self._fahrzeug(f), tag, None, "keine", None, "eigene_werkstatt", True, self.markt,
+                                         self.seed, self.modell, self.kanon)["max_einkaufspreis_eur"]
+            if a["forderung_cent"] > cent(grenze):
+                continue
+            r = self._kaufen({"angebot": a["id"], "preis_cent": a["forderung_cent"]})
+            if not r.get("ok") or not r.get("gekauft", True):
+                continue
+            gekauft += 1
+            p = self.bestand[-1]
+            ergebnis = "gekauft"
+            if self._fehler("zu_teuer_eingekauft", m, p["id"]):
+                mehr = cent(self._spanne("zu_teuer_eingekauft", "kosten_eur", p["id"]))
+                self._buche(-mehr)
+                p["ek_cent"] += mehr
+                m["nacharbeit"] += 1
+                ergebnis = "zu_teuer"
+                self._schreibe("mitarbeiter_fehler", {"mitarbeiter": m["id"], "vorgang": "ankauf", "folge": "zu_teuer",
+                                                      "kosten_eur": eur(mehr)})
+            self._vorgang(m, "ankauf", p["id"], f["segment"], ergebnis)
+
+    def _pakete_tag(self) -> None:
+        """Montags bietet die Leasinggesellschaft ein Paket Rueckläufer an: 3 bis 5 junge Autos, nur zusammen, 8 Prozent
+        unter der Summe der Einzelforderungen; es gilt bis zum naechsten Montag."""
+        ek = self.einkauf
+        ek["pakete"] = [x for x in ek["pakete"] if x["bis_markttag"] > self.markttag]
+        if not self.ist_ruhetag(self.spieltag - 1) or self.ist_ruhetag():
+            return
+        ek["zaehler"] += 1
+        pid = f"p{ek['zaehler']}"
+        tag = self._tag()
+        anzahl = EINKAUF["paket_min"] + int(K.zufall(self.seed, "paket", pid, self.markttag, 0)
+                                            * (EINKAUF["paket_max"] - EINKAUF["paket_min"] + 1))
+        autos, summe = [], 0
+        for i in range(anzahl):
+            nr = EINKAUF["paket_nummer"] + ek["zaehler"] * 10 + i
+            f = P.erzeuge_angebot(self.seed + "|paket", nr, tag, self.konfig["region"], self.modell, self.kanon)
+            alter = 2.0 + int(K.zufall(self.seed, "paket_alter", pid, self.markttag, i) * 200) / 100.0
+            f.einkaufsquelle, f.alter_jahre, f.vorbesitzer, f.scheckheft, f.hu_gueltig = \
+                "leasingrueckgabe", alter, 1, True, True
+            f.km = int(self.modell["kilometer"]["normlaufleistung_je_jahr"] * alter)
+            mw = P.marktwert(f, tag, self.markt, modell=self.modell, kanon=self.kanon)["marktwert_eur"]
+            forderung = cent(self._forderung(f, mw, nr, tag))
+            summe += forderung
+            autos.append({"fahrzeug": vars(f), "forderung_cent": forderung, "marktwert_cent": cent(mw)})
+        preis = K.teile_gerundet(summe * (1000 - EINKAUF["paket_rabatt_promille"]), 1000)
+        ek["pakete"].append({"id": pid, "autos": autos, "preis_cent": preis, "summe_cent": summe,
+                             "bis_markttag": self.markttag + 7 * self.faktor})
+        self._schreibe("paket_angeboten", {"paket": pid, "fahrzeuge": anzahl, "preis_eur": eur(preis),
+                                           "quelle": "leasingrueckgabe"})
+
+    def _paket_kaufen(self, b: dict) -> dict:
+        if not self.konfig.get("einkauf", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        x = self._suche(self.einkauf["pakete"], b.get("paket"))
+        if x is None:
+            return {"ok": False, "grund": "paket_unbekannt"}
+        if x["preis_cent"] > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        grenze = self.stellplatz_grenze()
+        if grenze is not None and self.am_hof() + len(x["autos"]) > int(grenze):
+            return {"ok": False, "grund": "hof_voll"}
+        self._buche(-x["preis_cent"])
+        self.einkauf["pakete"].remove(x)
+        rest, ids = x["preis_cent"], []
+        for i, auto in enumerate(x["autos"]):
+            anteil = rest if i == len(x["autos"]) - 1 else K.teile_gerundet(x["preis_cent"] * auto["forderung_cent"],
+                                                                           x["summe_cent"])
+            rest -= anteil
+            self._wochenbuch["einkaeufe"] += 1
+            self.zaehler["fahrzeug"] += 1
+            fid = f"f{self.zaehler['fahrzeug']}"
+            f = dict(auto["fahrzeug"], einkaufspreis_eur=anteil / 100.0, kanaele=list(self.konfig["kanaele"]),
+                     fotos=self.konfig["fotos"], historie_offengelegt=True, beschreibung_vollstaendig=True)
+            self._ohne_inserat(f)
+            self.bestand.append({"id": fid, "fahrzeug": f, "ek_cent": anteil, "reparatur_cent": 0, "standkosten_cent": 0,
+                                 "eingang_markttag": self.markttag, "inserat_cent": None, "angebot": x["id"], "_woche": 0})
+            self.markt.melde_kauf(f["segment"], self.markttag)
+            ids.append(fid)
+        self._schreibe("paket_gekauft", {"paket": x["id"], "fahrzeuge": ids, "preis_eur": eur(x["preis_cent"])})
+        return {"ok": True, "fahrzeuge": ids}
+
+    def einkauf_ansicht(self) -> dict:
+        pakete = []
+        for x in self.einkauf["pakete"]:
+            pakete.append({"id": x["id"], "preis_cent": x["preis_cent"], "summe_cent": x["summe_cent"],
+                           "marktwert_cent": sum(a["marktwert_cent"] for a in x["autos"]), "bis_markttag": x["bis_markttag"],
+                           "autos": [{"segment": a["fahrzeug"]["segment"], "marke": a["fahrzeug"]["marke"],
+                                      "alter_jahre": a["fahrzeug"]["alter_jahre"], "km": a["fahrzeug"]["km"],
+                                      "forderung_cent": a["forderung_cent"]} for a in x["autos"]]})
+        return {"auftrag": self.einkauf["auftrag"], "pakete": pakete, "einkaeufer": len(self.stellen("einkaeufer"))}
+
+
     # ------------------------------------------------------------------ Inserate und Werbung (AP32)
     def _ohne_inserat(self, f: dict) -> None:
         """Ein neu gekauftes Auto steht erst nur auf dem Hof, ohne Fotos und Beschreibung."""
@@ -1856,7 +2011,7 @@ class Spiel:
         if not self.konfig.get("mitarbeiter", False):
             return {"ok": False, "grund": "nicht_vorgesehen"}
         rolle = b.get("rolle")
-        if rolle not in EINSTELLBAR:
+        if rolle not in EINSTELLBAR or (rolle == "einkaeufer" and not self.konfig.get("einkauf", False)):
             return {"ok": False, "grund": "rolle_unbekannt"}
         pe = self.personal
         if any(x["rolle"] == rolle for x in pe["bewerber"]):
@@ -2774,6 +2929,10 @@ class Spiel:
         # 5. angebote
         if neuer_spieltag:
             self._neue_angebote()
+            if self.konfig.get("einkauf", False):  # Pakete und Einkaeufer (AP33)
+                self._pakete_tag()
+                if self.konfig.get("mitarbeiter", False):
+                    self._einkaeufer_tag()
         # 6. kunden, nach Fahrzeugnummer
         for g in list(self.gespraeche):
             if g["status"] == "offen" and self.markttag >= g["ablauf_markttag"]:
@@ -3608,6 +3767,8 @@ class Spiel:
             stand["verkaufsplus"] = self.verkaufsplus
         if self.konfig.get("inserate", False):
             stand["werbung"] = self.werbung
+        if self.konfig.get("einkauf", False):
+            stand["einkauf"] = self.einkauf
         return copy.deepcopy(stand)
 
     @classmethod
@@ -3644,6 +3805,7 @@ class Spiel:
         s.personal = stand.get("personal", s._personal_neu())
         s.verkaufsplus = stand.get("verkaufsplus", s._verkaufsplus_neu())
         s.werbung = stand.get("werbung", {"stufe": 0, "tage": 0, "kosten_cent": 0})
+        s.einkauf = stand.get("einkauf", s._einkauf_neu())
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])

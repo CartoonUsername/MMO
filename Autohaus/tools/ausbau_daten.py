@@ -58,7 +58,7 @@ def lade(pfad: str = QUELLE) -> dict:
               "vielfalt_min": [0] + [int(lk["guetetor"]["mindestens_verschiedene_bauteile"][str(i)]) for i in range(2, 6)]}
     fehler = {f["id"]: {"promille": [round(float(f["wahrscheinlichkeit_je_stufe"][str(i)]) * 1000) for i in range(1, 6)],
                         "kosten_eur": list(f["kosten_eur"]), "zusatztage": list(f["zusatztage_markttage"])}
-              for f in m["fehlerarten"] if f["id"] in ("nacharbeit_noetig", "politur_durchgeschliffen")}
+              for f in m["fehlerarten"] if f["id"] in ("nacharbeit_noetig", "politur_durchgeschliffen", "zu_teuer_eingekauft")}
     return {"stufen": stufen, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
             "standorte": standorte, "hof_stellplatzkosten_zehntel": round(float(hof["stellplatzkosten_eur_je_markttag"]) * 10),
             "rollen": rollen, "lernen": lernen, "fehler": fehler}

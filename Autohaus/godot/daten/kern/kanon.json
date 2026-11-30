@@ -6580,6 +6580,41 @@
     "betrag_eur": "betrag_eur"
    },
    "_herkunft": "w8_inserate.json"
+  },
+  {
+   "id": "einkaufsauftrag_erteilt",
+   "bereich": "einkauf",
+   "beschreibung": "Der Einkaeufer bekommt Vorgaben: Segmente, Hoechstpreis, Hoechst-km, Reserve; leere Vorgaben heben den Auftrag auf.",
+   "parameter": {
+    "segmente": "liste",
+    "max_preis_eur": "betrag_eur",
+    "max_km": "ganzzahl",
+    "reserve_eur": "betrag_eur"
+   },
+   "_herkunft": "w9_einkauf.json"
+  },
+  {
+   "id": "paket_angeboten",
+   "bereich": "einkauf",
+   "beschreibung": "Montags bietet die Leasinggesellschaft ein Paket junger Rueckläufer an, nur zusammen zu kaufen.",
+   "parameter": {
+    "paket": "id",
+    "fahrzeuge": "ganzzahl",
+    "preis_eur": "betrag_eur",
+    "quelle": "aufzaehlung"
+   },
+   "_herkunft": "w9_einkauf.json"
+  },
+  {
+   "id": "paket_gekauft",
+   "bereich": "einkauf",
+   "beschreibung": "Ein Paket wird gekauft; der Preis wird nach den Einzelforderungen auf die Autos verteilt.",
+   "parameter": {
+    "paket": "id",
+    "fahrzeuge": "liste",
+    "preis_eur": "betrag_eur"
+   },
+   "_herkunft": "w9_einkauf.json"
   }
  ],
  "statistik_einheiten": [
@@ -11522,6 +11557,7 @@
   "w5_zweigbetriebe.json",
   "w6_mitarbeiter.json",
   "w7_verkauf.json",
-  "w8_inserate.json"
+  "w8_inserate.json",
+  "w9_einkauf.json"
  ]
 }

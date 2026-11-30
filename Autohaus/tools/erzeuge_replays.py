@@ -744,7 +744,7 @@ def inserate(modell, kanon, quests, drehbuch, vd) -> dict:
     ohne Fotos, eins bekommt Handyfotos und das Anzeigenblatt; Profi ohne Fotoplatz abgelehnt, dann Fotoplatz gebaut;
     Werbung Stufe 2 fuer zwei Marktmonate, dann Stufe 1."""
     seed = "replay-inserate"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+    konfig = dict(S.SPIELMODUS_V11, startkasse_cent=10_000_000)
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -801,6 +801,49 @@ def inserate(modell, kanon, quests, drehbuch, vd) -> dict:
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), inserate=s.inserate_ansicht())}
 
 
+def einkauf(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Einkaeufer und Paketkauf (AP33): ungueltiger Auftrag abgelehnt, dann Kleinwagen und Kompakte bis 9.000 EUR und
+    180.000 km; Einkaeufer einstellen; das erste Paket bei vollem Hof abgelehnt, nach dem Pachten des Lagerplatzes ein
+    spaeteres gekauft; nach 30 Tagen den Auftrag aufheben."""
+    seed = "replay-einkauf"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=20_000_000)
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    tu({"art": "einkaufsauftrag", "segmente": ["kleinwagen"], "max_preis_eur": 0, "max_km": 100000})  # ungueltig
+    tu({"art": "einkaufsauftrag", "segmente": ["kleinwagen", "kompaktklasse"], "max_preis_eur": 9000, "max_km": 180000})
+    r = tu({"art": "ausschreiben", "rolle": "einkaeufer"})
+    tu({"art": "einstellen", "bewerber": r["bewerber"][0]})
+    gekauft, versucht = False, set()
+    for tag in range(36):
+        if tag == 9:  # Platz fuer ein Paket: der Lagerplatz am Hafenbecken bringt 20 Abstellplaetze
+            tu({"art": "grundstueck", "grundstueck": "lagerplatz_walbek", "aktion": "pachten"})
+        if s.einkauf["pakete"] and not gekauft and s.einkauf["pakete"][-1]["id"] not in versucht and not s.ist_ruhetag():
+            versucht.add(s.einkauf["pakete"][-1]["id"])
+            gekauft = tu({"art": "paket_kaufen", "paket": s.einkauf["pakete"][-1]["id"]})["ok"]
+        if tag == 30:
+            tu({"art": "einkaufsauftrag", "aus": True})
+        for _ in range(2):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    fehlt = [e for e in ("paket_angeboten", "paket_gekauft", "einkaufsauftrag_erteilt") if e not in ids]
+    assert not fehlt, fehlt
+    ankauf = [e for e in s.protokoll.ereignisse if e["id"] == "arbeitsvorgang_verbucht" and e["parameter"]["vorgang"] == "ankauf"]
+    assert ankauf, "der Einkaeufer hat nichts gekauft"
+    return {"name": "einkauf", "beschreibung": "Einkaeufer mit Auftrag und Paket der Leasinggesellschaft (AP33, "
+            "2026-11-30).", "seed": seed, "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), einkauf=s.einkauf_ansicht())}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -827,7 +870,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

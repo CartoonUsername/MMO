@@ -42,7 +42,8 @@
     "immobilien",
     "zweig",
     "betrieb",
-    "verkauf"
+    "verkauf",
+    "einkauf"
   ],
   "bildschirme": [
     "alle",
@@ -71,7 +72,8 @@
     "immobilien",
     "zweig",
     "betrieb",
-    "verkauf"
+    "verkauf",
+    "einkauf"
   ],
   "pflichtbildschirme": [
     "hauptmenue",
@@ -5559,6 +5561,88 @@
       "de": "Kampagne: {kosten}, +{wert}",
       "en": "Campaign: {kosten}, +{wert}",
       "bildschirm": "verkauf"
+    },
+    "hof.einkauf.knopf": {
+      "de": "Einkauf",
+      "en": "Purchasing",
+      "bildschirm": "hof"
+    },
+    "mitarbeiter.rolle_einkaeufer.option": {
+      "de": "Einkäufer",
+      "en": "buyer",
+      "bildschirm": "mitarbeiter"
+    },
+    "einkauf.uebersicht.titel": {
+      "de": "Einkauf",
+      "en": "Purchasing",
+      "bildschirm": "einkauf"
+    },
+    "einkauf.auftrag.titel": {
+      "de": "Auftrag für den Einkäufer",
+      "en": "Brief for the buyer",
+      "bildschirm": "einkauf"
+    },
+    "einkauf.kein_einkaeufer.zeile": {
+      "de": "Noch kein Einkäufer angestellt: Den Auftrag arbeitet erst jemand ab, wenn du unter Personal einen einstellst.",
+      "en": "No buyer employed yet: the brief is only worked on once you hire one under Staff.",
+      "bildschirm": "einkauf"
+    },
+    "einkauf.auftrag_aktiv.zeile": {
+      "de": "Aktiver Auftrag: bis {preis}, bis {km}. Er prüft, lässt sichtbare schwere Schäden stehen und kauft nur unter der Einkaufsgrenze.",
+      "en": "Active brief: up to {preis}, up to {km}. The buyer inspects, skips visible heavy damage and only buys below the purchase limit.",
+      "bildschirm": "einkauf"
+    },
+    "einkauf.preis.zeile": {
+      "de": "höchstens {preis}",
+      "en": "at most {preis}",
+      "bildschirm": "einkauf"
+    },
+    "einkauf.km.zeile": {
+      "de": "höchstens {km}",
+      "en": "at most {km}",
+      "bildschirm": "einkauf"
+    },
+    "einkauf.erteilen.knopf": {
+      "de": "Auftrag erteilen",
+      "en": "Give the brief",
+      "bildschirm": "einkauf"
+    },
+    "einkauf.aufheben.knopf": {
+      "de": "Auftrag aufheben",
+      "en": "Cancel the brief",
+      "bildschirm": "einkauf"
+    },
+    "einkauf.pakete.titel": {
+      "de": "Pakete der Leasinggesellschaft",
+      "en": "Lease return packages",
+      "bildschirm": "einkauf"
+    },
+    "einkauf.keine_pakete.zeile": {
+      "de": "Diese Woche kein Paket; neue kommen montags.",
+      "en": "No package this week; new ones arrive on Mondays.",
+      "bildschirm": "einkauf"
+    },
+    "einkauf.paket.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Auto für {preis} (einzeln {summe}, Marktwert {wert})",
+        "other": "{anzahl} Autos für {preis} (einzeln {summe}, Marktwert {wert})"
+      },
+      "en": {
+        "one": "{anzahl} car for {preis} (single {summe}, market value {wert})",
+        "other": "{anzahl} cars for {preis} (single {summe}, market value {wert})"
+      },
+      "bildschirm": "einkauf"
+    },
+    "einkauf.paket_kaufen.knopf": {
+      "de": "Ganzes Paket kaufen",
+      "en": "Buy the whole package",
+      "bildschirm": "einkauf"
+    },
+    "einkauf.paket_auto.zeile": {
+      "de": "{fahrzeug}  ·  einzeln {forderung}",
+      "en": "{fahrzeug}  ·  single {forderung}",
+      "bildschirm": "einkauf"
     }
   }
 }

@@ -48,6 +48,7 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   gehalt m1 3200 | kuendigen m1 | hausaufbereitung f2 basis|standard|premium   Mitarbeiter
   verkauf | bank | zusatz garantie|zulassung|winterraeder an|aus   Bank und Zusatzprodukte
   inserat f2 [onlineboerse,anzeigenblatt] keine|handy|sorgfaeltig|profi [beschreibung] | werbung 0..3
+  einkauf | einkaufsauftrag 9000 150000 [kleinwagen,kompaktklasse] | einkaufsauftrag aus | paket p1
   kennzeichen              Zulassungsstelle: rotes Haendlerkennzeichen (600 EUR, ein Jahr, keine Kurzzeitkennzeichen)
   schrott f2               zum Schrottplatz Immen: verschrotten zum Schrottwert
   hu f2                    zur Pruefstelle fahren (HU 163 EUR, Nachpruefung 20 EUR)
@@ -516,6 +517,24 @@ class Textspiel:
         elif c == "werbung" and args:
             if self.befehl({"art": "werbung", "stufe": int(args[0])})["ok"]:
                 self.sag(f"  Werbestufe {args[0]}.")
+        elif c == "einkauf":
+            a = self.spiel.einkauf_ansicht()
+            self.sag(f"  Auftrag: {a['auftrag'] or 'keiner'} · Einkaeufer: {a['einkaeufer']}")
+            for x in a["pakete"]:
+                self.sag(f"  Paket {x['id']}: {len(x['autos'])} Autos fuer {eur(x['preis_cent'])} (einzeln {eur(x['summe_cent'])},"
+                         f" Marktwert {eur(x['marktwert_cent'])})")
+        elif c == "einkaufsauftrag" and args:
+            if args[0] == "aus":
+                b = {"art": "einkaufsauftrag", "aus": True}
+            else:
+                b = {"art": "einkaufsauftrag", "max_preis_eur": int(args[0]), "max_km": int(args[1]) if len(args) > 1 else 150000,
+                     "segmente": [x for x in args[2].split(",") if x] if len(args) > 2 else []}
+            if self.befehl(b)["ok"]:
+                self.sag("  Auftrag gilt.")
+        elif c == "paket" and args:
+            r = self.befehl({"art": "paket_kaufen", "paket": args[0]})
+            if r["ok"]:
+                self.sag(f"  Paket gekauft: {', '.join(r['fahrzeuge'])}.")
         elif c == "kennzeichen":
             r = self.befehl({"art": "haendlerkennzeichen"})
             if r["ok"]:

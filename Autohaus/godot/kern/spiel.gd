@@ -22,7 +22,8 @@ const TAGESUHR := {"beginn": 420, "feierabend": 1140,
 		"aufbereiten": 15, "fremdreparatur": 15, "gebrauchtteil": 30, "an_grosshandel": 20, "markt_beobachten": 20,
 		"kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120, "zertifizierung": 30,
 		"haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20, "zweigbetrieb": 20,
-		"ueberstellen": 60, "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15, "bankpartner": 45}}
+		"ueberstellen": 60, "ausschreiben": 20, "einstellen": 30, "kuendigen": 15, "gehalt_aendern": 15, "bankpartner": 45,
+		"einkaufsauftrag": 10, "paket_kaufen": 30}}
 const MIT_WEG := ["pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine"]
 
 ## Probefahrt als Pruefstufe (wie spiel_ref): Sichtpruefung deckt nur ihre Baugruppen auf, der Rest kommt mit der
@@ -108,7 +109,9 @@ const INSERAT_MINUTEN := {"grund": 5, "beschreibung": 10}
 const PROFI_PROMILLE := 1150
 const WERBUNG := [{"kosten_eur": 0, "promille": 0}, {"kosten_eur": 250, "promille": 50}, {"kosten_eur": 600, "promille": 100},
 	{"kosten_eur": 1200, "promille": 150}]
-const EINSTELLBAR := ["mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter"]
+const EINSTELLBAR := ["mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter", "einkaeufer"]
+## Einkaeufer und Paketkauf (wie spiel_ref, AP33).
+const EINKAUF := {"reserve_eur": 5000, "paket_min": 3, "paket_max": 5, "paket_rabatt_promille": 80, "paket_nummer": 2000000}
 const PERSONAL := {"anzeige_eur": 120, "bewerber_markttage": 14, "kuendigungsfrist_markttage": 28, "aufschlag_prozent": 22,
 	"material_prozent": 30, "verkaeufer_promille": 250, "verkaeufer_deckel_promille": 500,
 	"provision_prozent": 10, "provision_min_eur": 100, "max": {"werkstattmeister": 1, "verkaeufer": 2, "aufbereiter": 2}}
@@ -152,6 +155,11 @@ const RUF_ERHOLUNG_SPIELTAGE := 28
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true}
+## Der Spielmodus vor Einkaeufer und Paketkauf (bis Abend 2026-11-30).
+const SPIELMODUS_V11 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
 	"verkaufsprodukte": true, "inserate": true}
@@ -229,6 +237,7 @@ var zweig: Dictionary = _zweig_neu()  ## Zweigbetriebe (AP29, nur wirksam mit ko
 var personal: Dictionary = _personal_neu()  ## Mitarbeiter (AP30, nur wirksam mit konfig mitarbeiter)
 var verkaufsplus: Dictionary = _verkaufsplus_neu()  ## Bank und Zusatzprodukte (AP31, konfig verkaufsprodukte)
 var werbung: Dictionary = {"stufe": 0, "tage": 0, "kosten_cent": 0}  ## Werbung (AP32, konfig inserate)
+var einkauf: Dictionary = _einkauf_neu()  ## Einkaufsauftrag und Pakete (AP33, konfig einkauf)
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
 var ruf_kaeufer := 0            ## Ruf bei Kaeufern in Punkten (0 = neutral)
 var diagnose: Dictionary = _diagnose_neu()  ## Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -339,6 +348,8 @@ func schnappschuss() -> Dictionary:
 		stand["verkaufsplus"] = verkaufsplus.duplicate(true)
 	if konfig.get("inserate", false):
 		stand["werbung"] = werbung.duplicate(true)
+	if konfig.get("einkauf", false):
+		stand["einkauf"] = einkauf.duplicate(true)
 	return stand
 
 
@@ -392,6 +403,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.personal = KernRechnen.ganzzahlig(stand["personal"]) if stand.has("personal") else _personal_neu()
 	s.verkaufsplus = KernRechnen.ganzzahlig(stand["verkaufsplus"]) if stand.has("verkaufsplus") else _verkaufsplus_neu()
 	s.werbung = KernRechnen.ganzzahlig(stand["werbung"]) if stand.has("werbung") else {"stufe": 0, "tage": 0, "kosten_cent": 0}
+	s.einkauf = KernRechnen.ganzzahlig(stand["einkauf"]) if stand.has("einkauf") else _einkauf_neu()
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -602,6 +614,10 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _inserat_gestalten(b)
 		"werbung":
 			ergebnis = _werbung(b)
+		"einkaufsauftrag":
+			ergebnis = _einkaufsauftrag(b)
+		"paket_kaufen":
+			ergebnis = _paket_kaufen(b)
 		"angebot_besuchen":
 			ergebnis = _angebot_besuchen(b)
 		"spielfigur":
@@ -1604,6 +1620,166 @@ func zweig_ansicht() -> Dictionary:
 		"am_hof": am_hof()}
 
 
+# ------------------------------------------------------------------ Einkaeufer und Paketkauf (AP33)
+static func _einkauf_neu() -> Dictionary:
+	return {"auftrag": null, "pakete": [], "zaehler": 0}
+
+
+func _einkaufsauftrag(b: Dictionary) -> Dictionary:
+	if not konfig.get("einkauf", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	if b.get("aus", false):
+		einkauf["auftrag"] = null
+		_schreibe("einkaufsauftrag_erteilt", {"segmente": [], "max_preis_eur": 0, "max_km": 0, "reserve_eur": 0})
+		return {"ok": true}
+	var segmente: Array = (b.get("segmente", []) as Array).duplicate()
+	for sg in segmente:
+		if not kanon["segmente"].has(sg):
+			return {"ok": false, "grund": "segment_unbekannt"}
+	var max_preis := int(b.get("max_preis_eur", 0))
+	var max_km := int(b.get("max_km", 0))
+	var reserve := int(b.get("reserve_eur", EINKAUF["reserve_eur"]))
+	if max_preis <= 0 or max_km <= 0 or reserve < 0:
+		return {"ok": false, "grund": "vorgabe_ungueltig"}
+	einkauf["auftrag"] = {"segmente": segmente, "max_preis_eur": max_preis, "max_km": max_km, "reserve_eur": reserve}
+	_schreibe("einkaufsauftrag_erteilt", {"segmente": segmente, "max_preis_eur": max_preis, "max_km": max_km,
+		"reserve_eur": reserve})
+	return {"ok": true}
+
+
+func _einkaeufer_tag() -> void:
+	var auftrag: Variant = einkauf["auftrag"]
+	var leute := stellen("einkaeufer")
+	if auftrag == null or leute.is_empty() or ist_ruhetag():
+		return
+	var m: Dictionary = leute[0]
+	if in_einarbeitung(m) and spieltag() % 2 == 1:
+		return
+	var tag := _tag()
+	var gekauft := 0
+	for a in _nach_nummer(angebote):
+		if gekauft >= 1 + stufe(m) / 2:
+			break
+		var f: Dictionary = a["fahrzeug"]
+		if (not (auftrag["segmente"] as Array).is_empty() and not f["segment"] in auftrag["segmente"]) \
+				or int(f["km"]) > int(auftrag["max_km"]) or int(a["forderung_cent"]) > int(auftrag["max_preis_eur"]) * 100 \
+				or a.get("pruefauftrag", null) != null:
+			continue
+		if hof_voll() or kasse_cent - int(a["forderung_cent"]) < int(auftrag["reserve_eur"]) * 100:
+			break
+		if not a["geprueft"]:
+			_pruefen({"angebot": a["id"]})
+		var schwer := false
+		for bt in a.get("geprueft_bauteile", []):
+			if int(a["fahrzeug"]["zustand"].get(bt, 2)) >= 4:
+				schwer = true
+		if schwer:
+			continue
+		var grenze: float = KernKalkulation.max_einkaufspreis(f, tag, markt, standardmarkt, modell, kanon,
+			{"aufbereitung": "keine"})["max_einkaufspreis_eur"]
+		if int(a["forderung_cent"]) > KernKalkulation.cent(grenze):
+			continue
+		var r := _kaufen({"angebot": a["id"], "preis_cent": int(a["forderung_cent"])})
+		if not r.get("ok", false) or not r.get("gekauft", true):
+			continue
+		gekauft += 1
+		var p: Dictionary = bestand[-1]
+		var ergebnis := "gekauft"
+		if _fehler("zu_teuer_eingekauft", m, p["id"]):
+			var mehr := _spanne("zu_teuer_eingekauft", "kosten_eur", p["id"]) * 100
+			_buche(-mehr)
+			p["ek_cent"] = int(p["ek_cent"]) + mehr
+			m["nacharbeit"] = int(m["nacharbeit"]) + 1
+			ergebnis = "zu_teuer"
+			_schreibe("mitarbeiter_fehler", {"mitarbeiter": m["id"], "vorgang": "ankauf", "folge": "zu_teuer",
+				"kosten_eur": eur(mehr)})
+		_vorgang(m, "ankauf", p["id"], f["segment"], ergebnis)
+
+
+func _pakete_tag() -> void:
+	einkauf["pakete"] = (einkauf["pakete"] as Array).filter(func(x): return int(x["bis_markttag"]) > markttag)
+	if not ist_ruhetag(spieltag() - 1) or ist_ruhetag():
+		return
+	einkauf["zaehler"] = int(einkauf["zaehler"]) + 1
+	var pid := "p%d" % int(einkauf["zaehler"])
+	var tag := _tag()
+	var anzahl := int(EINKAUF["paket_min"]) + int(KernZufall.zufall(seed, "paket", pid, markttag, 0)
+		* (int(EINKAUF["paket_max"]) - int(EINKAUF["paket_min"]) + 1))
+	var autos: Array = []
+	var summe := 0
+	for i in anzahl:
+		var nr := int(EINKAUF["paket_nummer"]) + int(einkauf["zaehler"]) * 10 + i
+		var f: Dictionary = KernHandel.erzeuge_angebot(seed + "|paket", nr, tag, konfig["region"], modell, kanon)
+		var alter := 2.0 + int(KernZufall.zufall(seed, "paket_alter", pid, markttag, i) * 200) / 100.0
+		f["einkaufsquelle"] = "leasingrueckgabe"
+		f["alter_jahre"] = alter
+		f["vorbesitzer"] = 1
+		f["scheckheft"] = true
+		f["hu_gueltig"] = true
+		f["km"] = int(float(modell["kilometer"]["normlaufleistung_je_jahr"]) * alter)
+		var mw: float = KernBewertung.marktwert(f, tag, markt, modell, kanon)["marktwert_eur"]
+		var forderung := KernKalkulation.cent(_forderung(f, mw, nr, tag))
+		summe += forderung
+		autos.append({"fahrzeug": f, "forderung_cent": forderung, "marktwert_cent": KernKalkulation.cent(mw)})
+	var preis := KernRechnen.teile_gerundet(summe * (1000 - int(EINKAUF["paket_rabatt_promille"])), 1000)
+	einkauf["pakete"].append({"id": pid, "autos": autos, "preis_cent": preis, "summe_cent": summe,
+		"bis_markttag": markttag + 7 * faktor})
+	_schreibe("paket_angeboten", {"paket": pid, "fahrzeuge": anzahl, "preis_eur": eur(preis), "quelle": "leasingrueckgabe"})
+
+
+func _paket_kaufen(b: Dictionary) -> Dictionary:
+	if not konfig.get("einkauf", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var x: Variant = _suche(einkauf["pakete"], b.get("paket"))
+	if x == null:
+		return {"ok": false, "grund": "paket_unbekannt"}
+	if int(x["preis_cent"]) > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	var grenze: Variant = stellplatz_grenze()
+	if grenze != null and am_hof() + (x["autos"] as Array).size() > int(grenze):
+		return {"ok": false, "grund": "hof_voll"}
+	_buche(-int(x["preis_cent"]))
+	einkauf["pakete"].erase(x)
+	var rest := int(x["preis_cent"])
+	var ids: Array = []
+	var n: int = (x["autos"] as Array).size()
+	for i in n:
+		var auto: Dictionary = x["autos"][i]
+		var anteil := rest if i == n - 1 else KernRechnen.teile_gerundet(int(x["preis_cent"]) * int(auto["forderung_cent"]),
+			int(x["summe_cent"]))
+		rest -= anteil
+		_wochenbuch["einkaeufe"] += 1
+		zaehler["fahrzeug"] += 1
+		var fid := "f%d" % zaehler["fahrzeug"]
+		var f: Dictionary = auto["fahrzeug"].duplicate(true)
+		f["einkaufspreis_eur"] = anteil / 100.0
+		f["kanaele"] = konfig["kanaele"].duplicate()
+		f["fotos"] = int(konfig["fotos"])
+		f["historie_offengelegt"] = true
+		f["beschreibung_vollstaendig"] = true
+		_ohne_inserat(f)
+		bestand.append({"id": fid, "fahrzeug": f, "ek_cent": anteil, "reparatur_cent": 0, "standkosten_cent": 0,
+			"eingang_markttag": markttag, "inserat_cent": null, "angebot": x["id"], "_woche": 0})
+		markt.melde_kauf(f["segment"], markttag)
+		ids.append(fid)
+	_schreibe("paket_gekauft", {"paket": x["id"], "fahrzeuge": ids, "preis_eur": eur(int(x["preis_cent"]))})
+	return {"ok": true, "fahrzeuge": ids}
+
+
+func einkauf_ansicht() -> Dictionary:
+	var pakete: Array = []
+	for x in einkauf["pakete"]:
+		var mw := 0
+		var autos: Array = []
+		for a in x["autos"]:
+			mw += int(a["marktwert_cent"])
+			autos.append({"segment": a["fahrzeug"]["segment"], "marke": a["fahrzeug"]["marke"],
+				"alter_jahre": a["fahrzeug"]["alter_jahre"], "km": int(a["fahrzeug"]["km"]), "forderung_cent": int(a["forderung_cent"])})
+		pakete.append({"id": x["id"], "preis_cent": int(x["preis_cent"]), "summe_cent": int(x["summe_cent"]), "marktwert_cent": mw,
+			"bis_markttag": int(x["bis_markttag"]), "autos": autos})
+	return {"auftrag": einkauf["auftrag"], "pakete": pakete, "einkaeufer": stellen("einkaeufer").size()}
+
+
 # ------------------------------------------------------------------ Inserate und Werbung (AP32)
 func _ohne_inserat(f: Dictionary) -> void:
 	if konfig.get("inserate", false):
@@ -2027,7 +2203,7 @@ func _ausschreiben(b: Dictionary) -> Dictionary:
 	if not konfig.get("mitarbeiter", false):
 		return {"ok": false, "grund": "nicht_vorgesehen"}
 	var rolle := str(b.get("rolle", ""))
-	if not rolle in EINSTELLBAR:
+	if not rolle in EINSTELLBAR or (rolle == "einkaeufer" and not konfig.get("einkauf", false)):
 		return {"ok": false, "grund": "rolle_unbekannt"}
 	for x in personal["bewerber"]:
 		if x["rolle"] == rolle:
@@ -3076,6 +3252,10 @@ func schritt() -> Array:
 	# 5. angebote
 	if neuer_spieltag:
 		_neue_angebote()
+		if konfig.get("einkauf", false):  # Pakete und Einkaeufer (AP33)
+			_pakete_tag()
+			if konfig.get("mitarbeiter", false):
+				_einkaeufer_tag()
 	# 6. kunden
 	for g in gespraeche.duplicate():
 		if g["status"] == "offen" and markttag >= int(g["ablauf_markttag"]):

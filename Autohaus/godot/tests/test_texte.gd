@@ -85,7 +85,7 @@ func test_schluessel_der_handelsbildschirme() -> void:
 	pruefe_wahr(_hat("welt.aktion_markt.beschriftung"), "Ortsaktion markt")
 	for umfang in ["basis", "standard", "premium"]:
 		pruefe_wahr(_hat("welt.umfang_%s.option" % umfang), "Aufbereitungsumfang " + umfang)
-	for rolle in KernSpiel.EINSTELLBAR + ["hofleitung"]:
+	for rolle in KernSpiel.EINSTELLBAR + ["hofleitung"]:  # mit Einkaeufer (AP33)
 		pruefe_wahr(_hat("mitarbeiter.rolle_%s.option" % rolle), "Rolle " + rolle)
 	for k in KernSpiel.INSERAT_KANAELE:
 		pruefe_wahr(k == "hof" or _hat("fahrzeug.kanal_%s.option" % k), "Kanal " + k)

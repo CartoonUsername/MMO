@@ -237,6 +237,17 @@ func test_inserate() -> void:
 	soll.erase("inserate")
 	_vergleiche(_pruefwerte(s), soll, "inserate")
 
+
+func test_einkauf() -> void:
+	# Einkaeufer und Paketkauf (AP33): Auftrag, Ankaeufe, Fehler, Paket der Leasinggesellschaft wie in Python.
+	var r := _replay("einkauf")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.einkauf_ansicht(), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["einkauf"]), "", true),
+		"Einkauf-Ansicht")
+	soll.erase("einkauf")
+	_vergleiche(_pruefwerte(s), soll, "einkauf")
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []
