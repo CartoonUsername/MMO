@@ -484,6 +484,8 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _probefahrt(b)
 		"pruefauftrag":
 			ergebnis = _pruefauftrag(b)
+		"angebot_besuchen":
+			ergebnis = _angebot_besuchen(b)
 		"spielfigur":
 			ergebnis = _spielfigur(b)
 		"haendlerkennzeichen":
@@ -1054,6 +1056,22 @@ func _werkstatt_fertig(w: Dictionary) -> void:
 	_schreibe("werkstattauftrag_abgeschlossen", {"auftrag": w["id"], "fahrzeug": w["fahrzeug"],
 		"kosten_eur": eur(w["kosten_cent"]), "dauer_stunden": w["stunden"], "zustand_nachher": ziel,
 		"nacharbeit_noetig": notloesung})
+
+
+# ------------------------------------------------------------------ Zum Verkaeufer fahren (AP22)
+func _angebot_besuchen(b: Dictionary) -> Dictionary:
+	var a: Variant = _suche(angebote, b.get("angebot"))
+	if a == null:
+		return {"ok": false, "grund": "angebot_unbekannt"}
+	if a.get("besucht", false):
+		return {"ok": false, "grund": "schon_besucht"}
+	var minuten := int(b.get("wegzeit_minuten", 0))
+	if minuten < 0:
+		return {"ok": false, "grund": "minuten_ungueltig"}
+	a["besucht"] = true
+	_schreibe("besichtigung_vereinbart", {"angebot": a["id"], "ort": a["fahrzeug"]["einkaufsquelle"],
+		"tag": spieltag(), "wegzeit_minuten": minuten})
+	return {"ok": true}
 
 
 # ------------------------------------------------------------------ Spielfigur (AP20)

@@ -101,6 +101,14 @@ func _ready() -> void:
 	if Ortsbesuch.auktion:
 		Ortsbesuch.leeren()
 		_auktion_selbst_angereist()
+	if Ortsbesuch.zurueck_boerse != "":  # AP22: angekommen beim Verkaeufer, gleich ansehen
+		var aid := Ortsbesuch.zurueck_boerse
+		Ortsbesuch.leeren()
+		if KernSpiel._suche(spiel.angebote, aid) != null:
+			boerse_fenster.oeffne(spiel, kanon, aid)
+			boerse_fenster.ansicht = "besichtigung"
+			boerse_fenster.zeichne()
+			meldung.text = T.t("besichtigung.angekommen.meldung")
 	_zeige_faellige()
 	var bilder := _argument("--spiel-bilder")
 	if bilder != "":
@@ -189,6 +197,12 @@ func _fenster_offen() -> bool:
 func _auf_fenster_befehl(b: Dictionary, f: FensterBasis) -> void:
 	if b["art"] == "probefahrt_selbst":
 		_probefahrt_selbst(b["angebot"])
+		return
+	if b["art"] == "hinfahren":  # AP22: in die Welt, mit dem eigenen Auto zum Verkaeufer
+		_speichern()
+		Ortsbesuch.leeren()
+		Ortsbesuch.verkaeufer = str(b["angebot"])
+		get_tree().change_scene_to_file("res://szenen/welt.tscn")
 		return
 	var r := spiel.befehl(b)
 	if b["art"] == "pruefauftrag":

@@ -1103,6 +1103,21 @@
       "en": "Warning signs",
       "bildschirm": "besichtigung"
     },
+    "besichtigung.nicht_vor_ort.zeile": {
+      "de": "Der Wagen steht beim Verkäufer. Fahr hin, dann kannst du ihn ansehen, Probe fahren und kaufen.",
+      "en": "The car is at the seller's. Drive there, then you can inspect it, test-drive it and buy it.",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.hinfahren.knopf": {
+      "de": "Hinfahren",
+      "en": "Drive there",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.angekommen.meldung": {
+      "de": "Du bist beim Verkäufer. Sieh dir den Wagen an.",
+      "en": "You are at the seller's. Take a look at the car.",
+      "bildschirm": "besichtigung"
+    },
     "boerse.abgelehnt.meldung": {
       "de": "Angebot verworfen.",
       "en": "Offer dismissed.",
@@ -4220,6 +4235,11 @@
     "welt.anreise_start.zeile": {
       "de": "Willkommen in Grauthal, {vorname}. Fahr zum Hof Dornegg, die Lichtsäule zeigt den Weg. Esc: direkt hin.",
       "en": "Welcome to Grauthal, {vorname}. Drive to Dornegg Yard; the pillar of light shows the way. Esc: go straight there.",
+      "bildschirm": "welt"
+    },
+    "welt.verkaeufer.zeile": {
+      "de": "Verkäufer",
+      "en": "Seller",
       "bildschirm": "welt"
     },
     "werkstatt.abgelehnt.meldung": {

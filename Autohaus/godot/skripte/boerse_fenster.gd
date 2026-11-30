@@ -129,12 +129,27 @@ func _detail(box: VBoxContainer, info: Dictionary) -> void:
 
 
 # ------------------------------------------------------------------ Besichtigung (4.2)
+## AP22: Ansehen, Probe fahren und Kaufen gehen erst vor Ort. Ohne Besuch: Onlineauktion und Import (nur
+## Fotos), Inzahlungnahme (das Auto steht schon auf dem Hof).
+const OHNE_BESUCH := ["onlineauktion", "import", "inzahlungnahme"]
+var _vor_ort := true
+
+
+static func vor_ort(a: Dictionary) -> bool:
+	return a.get("besucht", false) or a["fahrzeug"]["einkaufsquelle"] in OHNE_BESUCH
+
+
 func _besichtigung() -> void:
 	var a: Dictionary = KernSpiel._suche(spiel.angebote, gewaehlt)
 	var info := spiel.angebot_info(gewaehlt)
 	var f: Dictionary = a["fahrzeug"]
+	_vor_ort = vor_ort(a)
 	inhalt.add_child(label(T.t("besichtigung.kopf.titel", {"fahrzeug": fahrzeug_text(f),
 		"quelle": quelle_name(info["quelle"])}), 16, AKZENT))
+	if not _vor_ort:
+		var hin := zeile()
+		hin.add_child(label(T.t("besichtigung.nicht_vor_ort.zeile"), 14, WARNUNG, false))
+		befehl_knopf(hin, T.t("besichtigung.hinfahren.knopf"), {"art": "hinfahren", "angebot": a["id"]})
 	var spalten := HBoxContainer.new()
 	spalten.add_theme_constant_override("separation", 24)
 	inhalt.add_child(spalten)
@@ -174,7 +189,7 @@ func _besichtigung() -> void:
 			"minuten": int(minuten[st])}) if minuten.has(st) else T.t("besichtigung.pruefschritt_kurz.zeile",
 			{"pruefschritt": stufe_name(st), "kosten": kosten})
 		if st == "sichtpruefung":
-			befehl_knopf(c, txt, {"art": "pruefen", "angebot": gewaehlt}, not a["geprueft"])
+			befehl_knopf(c, txt, {"art": "pruefen", "angebot": gewaehlt}, not a["geprueft"] and _vor_ort)
 		elif st == "probefahrt" and getrennt:
 			_probefahrt_knoepfe(c, a)
 		elif getrennt:
@@ -224,7 +239,7 @@ func _besichtigung() -> void:
 		func(): befehl.emit({"art": "schaetzen", "angebot": aid, "wert_cent": int(feld.value) * 100}))
 	var g := zeile()
 	befehl_knopf(g, T.t("besichtigung.kaufen.knopf", {"betrag": T.eur(int(a["forderung_cent"]))}),
-		{"art": "kaufen", "angebot": aid, "preis_cent": int(a["forderung_cent"])})
+		{"art": "kaufen", "angebot": aid, "preis_cent": int(a["forderung_cent"])}, _vor_ort)
 	knopf(g, T.t("besichtigung.verhandeln.knopf"), func(): pass, false)
 	knopf(g, T.t("besichtigung.gehen.knopf"), func(): ansicht = "liste"; zeichne())
 
@@ -242,7 +257,7 @@ func _diagnose_knoepfe(c: VBoxContainer, a: Dictionary) -> void:
 		if spiel.routine_frei(r):
 			befehl_knopf(c, T.t("besichtigung.routine.zeile", {"routine": rname, "minuten": KernRechnen.teile_gerundet(
 				int(routine["minuten"]) * (100 - int(routine["zeitgewinn_prozent"])), 100)}),
-				{"art": "pruefroutine", "angebot": a["id"], "routine": r}, not a["geprueft"])
+				{"art": "pruefroutine", "angebot": a["id"], "routine": r}, not a["geprueft"] and _vor_ort)
 		else:
 			c.add_child(label(T.t("besichtigung.routine_gesperrt.zeile", {"routine": rname}), 12, TEXT_LEISE))
 	var schritte: Array = a.get("schritte", [])
@@ -253,7 +268,7 @@ func _diagnose_knoepfe(c: VBoxContainer, a: Dictionary) -> void:
 		if s in schritte:
 			c.add_child(label("✓  " + txt, 13, GUT))
 		else:
-			befehl_knopf(c, txt, {"art": "pruefschritt", "angebot": a["id"], "schritt": s})
+			befehl_knopf(c, txt, {"art": "pruefschritt", "angebot": a["id"], "schritt": s}, _vor_ort)
 
 
 func _k9_name(liste: String, id: String) -> String:
@@ -297,9 +312,9 @@ func _probefahrt_knoepfe(c: VBoxContainer, a: Dictionary) -> void:
 		return
 	befehl_knopf(c, T.t("besichtigung.pruefschritt.zeile", {"pruefschritt": T.t("besichtigung.probefahrt.knopf"),
 		"kosten": T.eur(0), "minuten": int(spiel.konfig["probefahrt_minuten"])}),
-		{"art": "probefahrt_selbst", "angebot": a["id"]})
+		{"art": "probefahrt_selbst", "angebot": a["id"]}, _vor_ort)
 	c.add_child(label(T.t("besichtigung.selbst_fahren.hinweis"), 12, TEXT_LEISE))
-	befehl_knopf(c, T.t("besichtigung.befund_ohne_fahren.knopf"), {"art": "probefahrt", "angebot": a["id"]})
+	befehl_knopf(c, T.t("besichtigung.befund_ohne_fahren.knopf"), {"art": "probefahrt", "angebot": a["id"]}, _vor_ort)
 	c.add_child(label(T.t("besichtigung.ohne_fahren.hinweis"), 12, TEXT_LEISE))
 	if not a["fahrzeug"].get("hu_gueltig", true):
 		c.add_child(label(T.t("besichtigung.probefahrt_kosten.zeile", {"kosten": T.eur(KernKalkulation.cent(

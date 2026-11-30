@@ -480,6 +480,11 @@ def spielfigur(modell, kanon, quests, drehbuch, vd) -> dict:
         "lack": "dunkelblau"})
     tu({"art": "spielfigur", "vorname": "Zweiter", "nachname": "Versuch", "anrede": "frau",
         "aussehen": {"haut": 0, "haar": 0, "kleidung": 0}, "herkunft": "kaufmann", "startauto": "transporter"})
+    # AP22: selbst zum Verkaeufer gefahren (die Welt hat 25 Minuten Fahrt gebucht), danach ohne Wegzeit ansehen
+    tu({"art": "zeit_vergeht", "minuten": 25})
+    tu({"art": "angebot_besuchen", "angebot": s.angebote[0]["id"], "wegzeit_minuten": 25})
+    tu({"art": "angebot_besuchen", "angebot": s.angebote[0]["id"], "wegzeit_minuten": 25})  # schon besucht
+    tu({"art": "pruefen", "angebot": s.angebote[0]["id"]})
     for b in S.bot_geschichte(s, drehbuch):
         tu(b)
     for tag in range(14):
@@ -492,7 +497,7 @@ def spielfigur(modell, kanon, quests, drehbuch, vd) -> dict:
             tu(b)
         while s.markttag < (tag + 1) * s.faktor:
             s.schritt()
-    return {"name": "spielfigur", "beschreibung": "Charakter-Editor mit Herkunft Verkauf (AP20, 2026-11-30).",
+    return {"name": "spielfigur", "beschreibung": "Charakter-Editor mit Herkunft Verkauf (AP20) und selbst zum Verkaeufer gefahren (AP22), 2026-11-30.",
             "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag,
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), ruf_kaeufer=s.ruf_kaeufer)}
 

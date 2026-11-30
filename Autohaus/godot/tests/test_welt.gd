@@ -343,3 +343,13 @@ func test_spielfigur_modell() -> void:
 	pruefe_wahr(oben > 1.7 and oben < 1.9, "Groesse %.2f m" % oben)
 	pruefe_gleich(Spielfigur.farbe(Spielfigur.HAAR, 99), Spielfigur.HAAR[-1], "Index wird begrenzt")
 	f.free()
+
+
+func test_vor_ort_erst_nach_besuch() -> void:
+	# AP22: ansehen und kaufen erst nach der Fahrt zum Verkaeufer; Fotos-Quellen und Inzahlungnahme ohne Fahrt.
+	var a := {"fahrzeug": {"einkaufsquelle": "privatinserat"}}
+	pruefe_wahr(not BoerseFenster.vor_ort(a), "Privatinserat: erst hinfahren")
+	a["besucht"] = true
+	pruefe_wahr(BoerseFenster.vor_ort(a), "nach dem Besuch")
+	for q in ["onlineauktion", "import", "inzahlungnahme"]:
+		pruefe_wahr(BoerseFenster.vor_ort({"fahrzeug": {"einkaufsquelle": q}}), q)

@@ -43,6 +43,8 @@ var ziel_name := ""
 var ziel_art := ""              ## "hof" (Anreise) oder "verkaeufer" (AP22)
 var _ziel_saeule: Node3D
 var _start_hinweis_s := 0.0
+var _bild_angebot := ""
+var _fahrt_gesamt_s := 0.0      ## gefahrene Sekunden seit Betreten der Welt (1 s = 1 Spielminute)
 const ANREISE_ABSTAND_M := 600.0
 const ZIEL_RADIUS_M := 12.0
 
@@ -94,6 +96,18 @@ func _ready() -> void:
 	var probe_bilder := _argument("--probefahrt-bilder")
 	if probe_bilder != "":
 		_mache_probefahrt_bilder.call_deferred(probe_bilder)
+	if _argument("--verkaeufer-bilder") != "":
+		# Vorschau-Spiel mit Spielfigur; Ziel ist das erste Angebot ausser Onlineauktion und Inzahlungnahme
+		spiel.befehl({"art": "spielfigur", "vorname": "Ada", "nachname": "Dornegg", "anrede": "keine",  # text-ok: Testname
+			"aussehen": {"haut": 1, "haar": 2, "kleidung": 0}, "herkunft": "werkstatt", "startauto": "kleinwagen"})
+		for a in spiel.angebote:
+			if not BoerseFenster.vor_ort(a):
+				_bild_angebot = a["id"]
+				break
+		Ortsbesuch.verkaeufer = _bild_angebot
+		_mache_verkaeufer_bilder.call_deferred(_argument("--verkaeufer-bilder"))
+	if Ortsbesuch.verkaeufer != "" and not anreise:
+		_verkaeufer_ziel()
 	if anreise:
 		_ziel_setzen(_hof_einfahrt(), _name_aus("orte", "hof_dornegg"), "hof")
 		_start_hinweis_s = 14.0
@@ -289,9 +303,46 @@ func _ziel_pruefen() -> void:
 		_ziel_erreicht()
 
 
+## AP22: Das Auto des Verkaeufers steht an seiner Strasse (wie bei der Probefahrt), daneben der Verkaeufer.
+func _verkaeufer_ziel() -> void:
+	var a: Variant = KernSpiel._suche(spiel.angebote, Ortsbesuch.verkaeufer)
+	if a == null:
+		Ortsbesuch.leeren()
+		return
+	var f: Dictionary = a["fahrzeug"]
+	var lage := _verkaeufer_lage(a["id"], str(f.get("einkaufsquelle", "")))
+	var typ: Dictionary = Daten.fahrzeuge.get("typen", {}).get(f["segment"], {})
+	if not typ.is_empty():
+		var farben: Array = Daten.fahrzeuge.get("lackfarben", {}).keys()
+		var farbe: Color = Daten.farbe(str(farben[hash(a["id"]) % farben.size()])) if not farben.is_empty() else Color(0.6, 0.6, 0.62)
+		var wagen := FahrbaresAuto.erzeuge(typ, farbe, f["zustand"], "", a["id"])
+		add_child(wagen)
+		wagen.setze(lage)
+		wagen.handbremse = true
+	var person := Spielfigur.baue({"haut": hash(a["id"]) % 6, "haar": hash(a["id"] + "h") % 8, "kleidung": hash(a["id"] + "k") % 8})
+	person.position = lage * Vector3(2.4, -0.6, 0)
+	person.rotation.y = lage.basis.get_euler().y + PI * 0.5
+	add_child(person)
+	_ziel_setzen(lage.origin * Vector3(1, 0, 1), T.t("welt.verkaeufer.zeile"), "verkaeufer")
+
+
 func _ziel_erreicht() -> void:
 	var art := ziel_art
 	ziel_pos = Vector3.INF
+	if art == "verkaeufer":
+		_fahrzeit_buchen()
+		var aid := Ortsbesuch.verkaeufer
+		var r := spiel.befehl({"art": "angebot_besuchen", "angebot": aid, "wegzeit_minuten": int(_fahrt_gesamt_s)})
+		if spiel_aus_stand:
+			Spielstand.speichern(spiel, "platz_1", Daten.k("preismodell"), Daten.k("kanon"), Daten.k("quests"),
+				Daten.k("verhandlung"), Spielstand.WURZEL, FileAccess.get_sha256("res://daten/kern/manifest.json"))
+		Ortsbesuch.leeren()
+		Ortsbesuch.zurueck_boerse = aid if r.get("ok", false) else ""
+		if _argument("--verkaeufer-bilder") != "":
+			print("VERKAEUFER-ANGEKOMMEN ok=%s" % str(r.get("ok", false)))
+			return
+		get_tree().change_scene_to_file("res://szenen/spiel.tscn")
+		return
 	if art == "hof":
 		# Ankunft: das Spiel beginnt (Startwahl traegt "neu" und die Spielfigur weiter)
 		Startwahl.anreise = false
@@ -811,6 +862,7 @@ func _physics_process(delta: float) -> void:
 	_ziel_pruefen()
 	if probe_liste == null and aktiv.tempo_kmh() > 3.0:
 		_fahrsekunden += delta
+		_fahrt_gesamt_s += delta
 	_kamera_setzen(false, delta)
 
 
@@ -868,6 +920,13 @@ func _unhandled_input(e: InputEvent) -> void:
 				_ziel_erreicht()  # Anreise ueberspringen: direkt auf den Hof
 			elif probe_liste != null:
 				_probefahrt_beenden()
+			elif ziel_art == "verkaeufer" and ziel_pos != Vector3.INF:
+				Ortsbesuch.leeren()  # Fahrt zum Verkaeufer abgebrochen: zurueck, nichts besucht
+				_fahrzeit_buchen()
+				if spiel_aus_stand:
+					Spielstand.speichern(spiel, "platz_1", Daten.k("preismodell"), Daten.k("kanon"), Daten.k("quests"),
+						Daten.k("verhandlung"), Spielstand.WURZEL, FileAccess.get_sha256("res://daten/kern/manifest.json"))
+				get_tree().change_scene_to_file("res://szenen/spiel.tscn")
 			else:
 				_fahrzeit_buchen()
 				if spiel_aus_stand:
@@ -1136,4 +1195,22 @@ func _mache_anreise_bilder(ordner: String) -> void:
 	for i in 60:
 		await get_tree().physics_frame
 	print("ANREISE-FERTIG angekommen=%s" % str(ziel_pos == Vector3.INF))
+	get_tree().quit()
+
+
+## Bildmodus Fahrt zum Verkaeufer (AP22): ein neues Spiel mit Spielfigur, Ziel beim ersten Angebot, Ankunft.
+func _mache_verkaeufer_bilder(ordner: String) -> void:
+	DirAccess.make_dir_recursive_absolute(ordner)
+	for i in 20:
+		await get_tree().physics_frame
+	print("VERKAEUFER-START Entfernung=%d" % int(ziel_entfernung()))
+	await _bild(ordner, "verkaeufer-1-start")
+	var vor := ziel_pos + Vector3(0, 0.6, 0) - aktiv.global_transform.basis.z * 20.0
+	aktiv.setze(Transform3D(aktiv.global_transform.basis, vor))
+	_kamera_setzen(true)
+	await _bild(ordner, "verkaeufer-2-ankunft")
+	aktiv.setze(Transform3D(aktiv.global_transform.basis, ziel_pos + Vector3(4, 0.6, 4)))
+	for i in 60:
+		await get_tree().physics_frame
+	print("VERKAEUFER-FERTIG besucht=%s" % str(KernSpiel._suche(spiel.angebote, _bild_angebot).get("besucht", false)))
 	get_tree().quit()

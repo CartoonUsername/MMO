@@ -442,6 +442,8 @@ class Spiel:
             ergebnis = self._probefahrt(b)
         elif art == "pruefauftrag":
             ergebnis = self._pruefauftrag(b)
+        elif art == "angebot_besuchen":
+            ergebnis = self._angebot_besuchen(b)
         elif art == "spielfigur":
             ergebnis = self._spielfigur(b)
         elif art == "haendlerkennzeichen":
@@ -950,6 +952,23 @@ class Spiel:
         self._schreibe("werkstattauftrag_abgeschlossen", {
             "auftrag": w["id"], "fahrzeug": w["fahrzeug"], "kosten_eur": eur(w["kosten_cent"]),
             "dauer_stunden": w["stunden"], "zustand_nachher": ziel, "nacharbeit_noetig": notloesung})
+
+    # ------------------------------------------------------------------ Zum Verkaeufer fahren (AP22)
+    def _angebot_besuchen(self, b: dict) -> dict:
+        """Die Spielfigur ist in der Welt selbst zum Verkaeufer gefahren (AP22). Die Fahrzeit hat die Welt schon
+        als zeit_vergeht gebucht; hier wird nur festgehalten, dass das Angebot besucht ist (keine Wegzeit mehr)."""
+        a = self._suche(self.angebote, b.get("angebot"))
+        if a is None:
+            return {"ok": False, "grund": "angebot_unbekannt"}
+        if a.get("besucht"):
+            return {"ok": False, "grund": "schon_besucht"}
+        minuten = int(b.get("wegzeit_minuten", 0))
+        if minuten < 0:
+            return {"ok": False, "grund": "minuten_ungueltig"}
+        a["besucht"] = True
+        self._schreibe("besichtigung_vereinbart", {"angebot": a["id"], "ort": a["fahrzeug"]["einkaufsquelle"],
+                                                   "tag": self.spieltag, "wegzeit_minuten": minuten})
+        return {"ok": True}
 
     # ------------------------------------------------------------------ Spielfigur (AP20)
     def _spielfigur(self, b: dict) -> dict:

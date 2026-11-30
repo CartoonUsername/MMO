@@ -1232,3 +1232,17 @@ class Spielfigur(unittest.TestCase):
         self.assertNotIn("charakter", s.schnappschuss())
         s.schritt()
         self.assertEqual(s.befehl(dict(self.FIGUR, herkunft="verkauf"))["grund"], "schon_festgelegt")
+
+
+class ZumVerkaeuferFahren(unittest.TestCase):
+    """AP22: wer selbst hingefahren ist, zahlt beim Ansehen keine Wegzeit mehr."""
+
+    def test_besucht_ohne_wegzeit(self):
+        s = S.Spiel("besuch", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        a = s.angebote[0]
+        self.assertTrue(s.befehl({"art": "angebot_besuchen", "angebot": a["id"], "wegzeit_minuten": 18})["ok"])
+        self.assertEqual(s.uhr_minuten, S.TAGESUHR["beginn"], "die Fahrzeit bucht die Welt selbst")
+        self.assertEqual(s.befehl({"art": "angebot_besuchen", "angebot": a["id"]})["grund"], "schon_besucht")
+        s.befehl({"art": "pruefen", "angebot": a["id"]})
+        self.assertEqual(s.uhr_minuten, S.TAGESUHR["beginn"] + S.TAGESUHR["minuten"]["pruefen"], "ohne Wegzeit")
+        self.assertEqual(s.befehl({"art": "angebot_besuchen", "angebot": "a999"})["grund"], "angebot_unbekannt")
