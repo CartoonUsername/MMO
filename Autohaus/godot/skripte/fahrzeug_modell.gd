@@ -261,3 +261,97 @@ static func kapsel(radius: float, laenge: float, mat: Material) -> MeshInstance3
 	mi.mesh = m
 	mi.material_override = mat
 	return mi
+
+
+# ------------------------------------------------------------------ Backen (ap_fahrzeug_backen, M2)
+static var _geteilte_materialien := {}
+
+
+## Gleiche Materialien (Farbe, Rauheit, Metall, Leuchten, Klarlack) werden ueber alle Autos geteilt.
+static func geteiltes_material(m: Material) -> Material:
+	if not m is StandardMaterial3D:
+		return m
+	var s := m as StandardMaterial3D
+	var schluessel := "%s|%.3f|%.3f|%s|%s|%.2f|%d" % [s.albedo_color.to_html(), s.roughness, s.metallic,
+		s.emission_enabled, s.emission.to_html(), s.clearcoat if s.clearcoat_enabled else -1.0, s.transparency]
+	if not _geteilte_materialien.has(schluessel):
+		_geteilte_materialien[schluessel] = s
+	return _geteilte_materialien[schluessel]
+
+
+static func _relativ(knoten: Node3D, wurzel: Node3D) -> Transform3D:
+	var t := Transform3D.IDENTITY
+	var n: Node = knoten
+	while n != null and n != wurzel:
+		if n is Node3D:
+			t = (n as Node3D).transform * t
+		n = n.get_parent()
+	return t
+
+
+static func _sammle(knoten: Node, wurzel: Node3D, ziel: Array) -> void:
+	for k in knoten.get_children():
+		if k.name.begins_with("Rad_"):
+			continue
+		if k is MeshInstance3D and (k as MeshInstance3D).mesh != null:
+			ziel.append(k)
+		_sammle(k, wurzel, ziel)
+
+
+## Fasst alle Meshes unter wurzel zu einem MeshInstance3D "Gebacken" zusammen: je Material eine Flaeche.
+static func _backe_knoten(wurzel: Node3D) -> MeshInstance3D:
+	var teile: Array = []
+	_sammle(wurzel, wurzel, teile)
+	var werkzeuge := {}
+	var reihenfolge: Array = []
+	for mi in teile:
+		var m: MeshInstance3D = mi
+		var t := _relativ(m, wurzel)
+		for s in m.mesh.get_surface_count():
+			var mat: Material = m.material_override
+			if mat == null:
+				mat = m.get_surface_override_material(s)
+			if mat == null:
+				mat = m.mesh.surface_get_material(s)
+			mat = geteiltes_material(mat)
+			if not werkzeuge.has(mat):
+				werkzeuge[mat] = SurfaceTool.new()
+				reihenfolge.append(mat)
+			(werkzeuge[mat] as SurfaceTool).append_from(m.mesh, s, t)
+	var netz := ArrayMesh.new()
+	for mat in reihenfolge:
+		netz = (werkzeuge[mat] as SurfaceTool).commit(netz)
+		netz.surface_set_material(netz.get_surface_count() - 1, mat)
+	for mi in teile:
+		mi.get_parent().remove_child(mi)
+		mi.free()
+	var aus := MeshInstance3D.new()
+	aus.name = "Gebacken"
+	aus.mesh = netz
+	wurzel.add_child(aus)
+	return aus
+
+
+## Backt ein Modell aus baue(): Aufbau in ein Mesh, jedes Rad in ein eigenes (Raeder drehen sich weiter).
+static func backe(modell: Node3D) -> Node3D:
+	for k in modell.get_children():
+		if k.name.begins_with("Rad_"):
+			_backe_knoten(k)
+	_backe_knoten(modell)
+	return modell
+
+
+## Backt einen einzelnen Teilbaum (etwa ein Rad aus rad()).
+static func backe_teil(knoten: Node3D) -> Node3D:
+	_backe_knoten(knoten)
+	return knoten
+
+
+## Zahl der Flaechen (= Draw-Calls) eines Modells, fuer den Messmodus.
+static func flaechen(knoten: Node) -> int:
+	var n := 0
+	if knoten is MeshInstance3D and (knoten as MeshInstance3D).mesh != null:
+		n += (knoten as MeshInstance3D).mesh.get_surface_count()
+	for k in knoten.get_children():
+		n += flaechen(k)
+	return n

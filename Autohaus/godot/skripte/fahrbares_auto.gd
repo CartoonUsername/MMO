@@ -67,6 +67,8 @@ func _baue(lack: Color) -> void:
 	form.position = Vector3(0, bf + 0.05 + (H - bf - 0.05) * 0.5, 0)
 	add_child(form)
 	var modell := FahrzeugModell.baue(typ, lack, {"schmutz": 0.15, "glanz": 0.6}, "", false)
+	if not OS.get_cmdline_user_args().has("--ohne-backen"):
+		FahrzeugModell.backe(modell)
 	modell.rotation_degrees = Vector3(0, 180, 0)
 	add_child(modell)
 	var weich := stufe("fahrwerk") >= 3
@@ -87,6 +89,8 @@ func _baue(lack: Color) -> void:
 			w.use_as_steering = achse > 0
 			w.use_as_traction = achse < 0  # Hinterradantrieb: ruhiger beim Anfahren
 			var r := FahrzeugModell.rad(typ)
+			if not OS.get_cmdline_user_args().has("--ohne-backen"):
+				FahrzeugModell.backe_teil(r)
 			w.add_child(r)
 			add_child(w)
 

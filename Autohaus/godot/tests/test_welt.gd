@@ -230,3 +230,27 @@ func test_einstellungen_speichern_und_laden() -> void:
 	pruefe_nahe(float(w["lautstaerke"]), 0.3, 1e-6)
 	pruefe_wahr(w["einstieg_uebersprungen"])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(pfad))
+
+
+func test_backen_spart_flaechen_und_teilt_materialien() -> void:
+	var a := FahrzeugModell.baue(typen["kompaktklasse"], Color.RED, {}, "", true)
+	var b := FahrzeugModell.baue(typen["mittelklasse"], Color.RED, {}, "", true)
+	var vorher := FahrzeugModell.flaechen(a)
+	FahrzeugModell.backe(a)
+	FahrzeugModell.backe(b)
+	var nachher := FahrzeugModell.flaechen(a)
+	pruefe_wahr(nachher * 2 < vorher, "Flaechen: %d statt %d" % [nachher, vorher])
+	pruefe_gleich(a.get_children().filter(func(k): return k.name.begins_with("Rad_")).size(), 4, "Raeder bleiben drehbar")
+	var ma: Mesh = a.get_node("Gebacken").mesh
+	var mb: Mesh = b.get_node("Gebacken").mesh
+	var geteilt := 0
+	for i in ma.get_surface_count():
+		for j in mb.get_surface_count():
+			if ma.surface_get_material(i) == mb.surface_get_material(j):
+				geteilt += 1
+	pruefe_wahr(geteilt >= 3, "gleiche Materialien geteilt: %d" % geteilt)
+	var aabb_vorher := FahrzeugModell.baue(typen["kompaktklasse"], Color.RED, {}, "", false)
+	pruefe_wahr(a.get_node("Gebacken").get_aabb().size.z > float(typen["kompaktklasse"]["laenge"]) * 0.9, "Form bleibt")
+	aabb_vorher.free()
+	a.free()
+	b.free()

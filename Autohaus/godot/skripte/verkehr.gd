@@ -45,6 +45,8 @@ func _baue(typen: Dictionary, farben: Array, sicht: float) -> void:
 		form.position = Vector3(0, bf + quader.size.y * 0.5, 0)
 		k.add_child(form)
 		var modell := FahrzeugModell.baue(typ, lack, zustand, "", true)
+		if not OS.get_cmdline_user_args().has("--ohne-backen"):
+			FahrzeugModell.backe(modell)
 		modell.rotation_degrees = Vector3(0, 180, 0)  # Modellfront -Z, Fahrtrichtung +Z (wie FahrbaresAuto)
 		_sichtweite(modell, sicht)
 		k.add_child(modell)

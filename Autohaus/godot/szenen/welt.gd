@@ -850,6 +850,13 @@ func _mache_bilder(ordner: String) -> void:
 	kamera.global_position = Vector3(-70.0, 38.0, 60.0)
 	kamera.look_at(Vector3(-10.0, 0.0, 0.0), Vector3.UP)
 	await _bild(ordner, "welt-8-verkehr")
+	# Messmodus (ap_fahrzeug_backen): Draw-Calls und Bildzeit an der Kreuzung ueber 120 Bilder
+	var start_us := Time.get_ticks_usec()
+	for i in 120:
+		await get_tree().process_frame
+	var bildzeit_ms := float(Time.get_ticks_usec() - start_us) / 120.0 / 1000.0
+	var draw_calls := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
+	var flaechen_je_auto := FahrzeugModell.flaechen(verkehr.koerper[0]) if not verkehr.koerper.is_empty() else 0
 	kamera.global_position = Vector3(-14.0, 2.2, 24.0)
 	kamera.look_at(Vector3(4.0, 1.0, -10.0), Vector3.UP)
 	await _bild(ordner, "welt-9-verkehr-nah")
@@ -863,6 +870,7 @@ func _mache_bilder(ordner: String) -> void:
 	print("WELT-FERTIG Gebaeude=%d Baeume=%d Strassen=%d Orte=%d Autos=%d Strecke=%dm Tempo=%dkmh Aufrecht=%s Verkehr=%d faehrt=%d nahe_Kreuzung=%d" % [
 		bauer.statistik["gebaeude"], bauer.statistik["baeume"], bauer.statistik["strassen"], bauer.statistik["orte"],
 		autos.size(), int(strecke), int(tempo), aufrecht, verkehr.sim.autos.size(), fliesst, naehe])
+	print("WELT-MESSUNG DrawCalls=%d Bildzeit=%.1fms Flaechen_je_Verkehrsauto=%d" % [draw_calls, bildzeit_ms, flaechen_je_auto])
 	get_tree().quit()
 
 
