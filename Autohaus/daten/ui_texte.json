@@ -39,7 +39,8 @@
     "hauptmenue",
     "welt",
     "charakter",
-    "immobilien"
+    "immobilien",
+    "zweig"
   ],
   "bildschirme": [
     "alle",
@@ -65,7 +66,8 @@
     "einstieg",
     "welt",
     "charakter",
-    "immobilien"
+    "immobilien",
+    "zweig"
   ],
   "pflichtbildschirme": [
     "hauptmenue",
@@ -5072,6 +5074,150 @@
     "welt.grundstueck_dornegg.zeile": {
       "de": "Autohaus Dornegg",
       "en": "Dornegg Motors",
+      "bildschirm": "welt"
+    },
+    "zweig.uebersicht.titel": {
+      "de": "Zweigbetriebe",
+      "en": "Branches",
+      "bildschirm": "zweig"
+    },
+    "zweig.lage.zeile": {
+      "de": "Auf dem Hof: {am_hof} Autos  ·  Hofleitung je Marktmonat: {hofleitung}",
+      "en": "At the yard: {am_hof} cars  ·  branch managers per market month: {hofleitung}",
+      "bildschirm": "zweig"
+    },
+    "zweig.hinweis.zeile": {
+      "de": "Ein Zweigbetrieb läuft unter Hofleitung nur kostendeckend: Er verkauft die Autos, die du selbst hinstellst. Repariert und aufbereitet wird nur am Hof.",
+      "en": "A branch runs under a manager at cost only: it sells the cars you put there yourself. Repairs and valeting happen at the yard only.",
+      "bildschirm": "zweig"
+    },
+    "zweig.zweigbetrieb_grauthal.titel": {
+      "de": "Zweigbetrieb Grauthal",
+      "en": "Grauthal branch",
+      "bildschirm": "zweig"
+    },
+    "zweig.zweigbetrieb_oberdorne.titel": {
+      "de": "Zweigbetrieb Oberdorne",
+      "en": "Oberdorne branch",
+      "bildschirm": "zweig"
+    },
+    "zweig.zweigbetrieb_seegrund.titel": {
+      "de": "Zweigbetrieb Seegrund",
+      "en": "Seegrund branch",
+      "bildschirm": "zweig"
+    },
+    "zweig.daten.zeile": {
+      "de": "{belegt} von {plaetze} Plätzen belegt  ·  Nachfrage {nachfrage} von 100  ·  Standkosten {standkosten} von 100 am Hof  ·  Schwerpunkt: {segmente}",
+      "en": "{belegt} of {plaetze} spaces taken  ·  demand {nachfrage} of 100  ·  standing costs {standkosten} of 100 at the yard  ·  focus: {segmente}",
+      "bildschirm": "zweig"
+    },
+    "zweig.bauen.knopf": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "Bauen für {kosten}, {anzahl} Tag",
+        "other": "Bauen für {kosten}, {anzahl} Tage"
+      },
+      "en": {
+        "one": "Build for {kosten}, {anzahl} day",
+        "other": "Build for {kosten}, {anzahl} days"
+      },
+      "bildschirm": "zweig"
+    },
+    "zweig.im_bau.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "im Bau, noch {anzahl} Tag",
+        "other": "im Bau, noch {anzahl} Tage"
+      },
+      "en": {
+        "one": "under construction, {anzahl} day to go",
+        "other": "under construction, {anzahl} days to go"
+      },
+      "bildschirm": "zweig"
+    },
+    "zweig.status_offen.zeile": {
+      "de": "geöffnet",
+      "en": "open",
+      "bildschirm": "zweig"
+    },
+    "zweig.status_moeglich.zeile": {
+      "de": "kann gebaut werden",
+      "en": "can be built",
+      "bildschirm": "zweig"
+    },
+    "zweig.status_voraussetzung.zeile": {
+      "de": "noch nicht möglich",
+      "en": "not possible yet",
+      "bildschirm": "zweig"
+    },
+    "zweig.status_baustelle_laeuft.zeile": {
+      "de": "erst nach der laufenden Baustelle",
+      "en": "after the current building site",
+      "bildschirm": "zweig"
+    },
+    "zweig.status_liquiditaet.zeile": {
+      "de": "zu wenig Geld",
+      "en": "not enough money",
+      "bildschirm": "zweig"
+    },
+    "zweig.status_im_bau.zeile": {
+      "de": "im Bau",
+      "en": "under construction",
+      "bildschirm": "zweig"
+    },
+    "zweig.voraussetzung.zeile": {
+      "de": "Voraussetzung: {was}",
+      "en": "Requires: {was}",
+      "bildschirm": "zweig"
+    },
+    "zweig.zum_hof.knopf": {
+      "de": "Zum Hof holen ({kosten})",
+      "en": "Bring to the yard ({kosten})",
+      "bildschirm": "zweig"
+    },
+    "zweig.hinstellen.knopf": {
+      "de": "Nach {ort} ({kosten})",
+      "en": "To {ort} ({kosten})",
+      "bildschirm": "zweig"
+    },
+    "zweig.am_hof.titel": {
+      "de": "Autos auf dem Hof",
+      "en": "Cars at the yard",
+      "bildschirm": "zweig"
+    },
+    "zweig.ueberfuehrung.zeile": {
+      "de": "Eine Überführung kostet {betrag}; selbst gefahren oder mit rotem Kennzeichen kostet sie nichts.",
+      "en": "A transfer costs {betrag}; driving it yourself or with trade plates costs nothing.",
+      "bildschirm": "zweig"
+    },
+    "hof.zweig.knopf": {
+      "de": "Zweigbetriebe",
+      "en": "Branches",
+      "bildschirm": "hof"
+    },
+    "welt.zweig_abstellen.knopf": {
+      "de": "Hier abstellen",
+      "en": "Park it here",
+      "bildschirm": "welt"
+    },
+    "welt.zweig_bestand.zeile": {
+      "de": "{belegt} von {plaetze} Plätzen belegt",
+      "en": "{belegt} of {plaetze} spaces taken",
+      "bildschirm": "welt"
+    },
+    "welt.aktion_zweigbetrieb.beschriftung": {
+      "de": "Zweigbetrieb",
+      "en": "Branch",
+      "bildschirm": "welt"
+    },
+    "welt.zweig_abgestellt.meldung": {
+      "de": "Abgestellt. Die Hofleitung kümmert sich um den Verkauf.",
+      "en": "Parked. The branch manager takes care of the sale.",
+      "bildschirm": "welt"
+    },
+    "welt.zweig_nicht_offen.zeile": {
+      "de": "Hier ist noch kein Zweigbetrieb von dir. Bauen lässt er sich im Büro unter Zweigbetriebe.",
+      "en": "You have no branch here yet. You can build one from the office under Branches.",
       "bildschirm": "welt"
     }
   }

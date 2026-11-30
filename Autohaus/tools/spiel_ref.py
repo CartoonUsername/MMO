@@ -90,7 +90,8 @@ TAGESUHR = {"beginn": 7 * 60, "feierabend": 19 * 60,
             "minuten": {"pruefen": 20, "probefahrt": 30, "pruefauftrag": 30, "kaufen": 20, "hu_vorfuehren": 60,
                         "aufbereiten": 15, "fremdreparatur": 15, "gebrauchtteil": 30, "an_grosshandel": 20,
                         "markt_beobachten": 20, "kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120,
-                        "zertifizierung": 30, "haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20}}
+                        "zertifizierung": 30, "haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20,
+                        "zweigbetrieb": 20, "ueberstellen": 60}}
 # Handlungen an einem Angebot: beim ersten Mal kommt die Wegzeit dazu (hinfahren, Termin, zurueck).
 MIT_WEG = ("pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine")
 
@@ -173,6 +174,18 @@ IMMO = {"kauf_nebenkosten_promille": 65, "verkauf_promille": 36, "pacht_promille
 ZULASSUNG_ORT = "zulassungsstelle"
 HAENDLERKENNZEICHEN = {"gebuehr_eur": 60, "versicherung_eur": 540, "marktmonate": 12}
 SCHROTT_ORT = "schrottplatz_immen"
+# Zweigbetriebe (AP29, K10 standorte, Inhaberwunsch V24; Vorschlag Claude): ein weiterer Hof wird gebaut (Kosten,
+# Bauzeit in Spieltagen, Voraussetzung aus K10) und unter Hofleitung gefuehrt. Leitplanke: kostendeckend, nie
+# gewinnbringend: der Zweigbetrieb verkauft nur Autos, die der Spieler selbst kauft und hinstellt; er kostet je
+# Marktmonat das Gehalt der Hofleitung (K10 Vollkosten 4.148 EUR, Test gegen betrieb.json). Eigene Stellplaetze;
+# Verkaufschance mal Nachfrage des Standorts, bei Schwerpunkt-Segment mal 1,1; Standkosten nach Stellplatzkosten
+# des Standorts im Verhaeltnis zum Hof. Ueberstellen: selbst gefahren kostenlos, sonst Ueberfuehrung 90 EUR (mit
+# rotem Kennzeichen kostenlos) und eine Stunde. Repariert und aufbereitet wird nur am Hof.
+STANDORTE = AUSBAU["standorte"]
+HOF_STELLPLATZKOSTEN_ZEHNTEL = AUSBAU["hof_stellplatzkosten_zehntel"]
+HOFLEITUNG_EUR_MONAT = 4148
+UEBERFUEHRUNG_EUR = 90
+SCHWERPUNKT_PROMILLE = 1100
 # Einzelne Pruefschritte am Angebot (K9 pruefschritte: Kosten, Minuten, Baugruppen mit Trefferwahrscheinlichkeit).
 PRUEFSCHRITTE = {
     "papierpruefung": {"kosten_eur": 0, "minuten": 15, "treffer": {}},
@@ -250,22 +263,26 @@ def _nummer(kennung: str) -> int:
 # So spielt das Spiel (Godot-Szene, Textmodus, Story-Bot): Gespraech, V8-Betrieb, Stellplaetze, Pleite.
 SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7,
               "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000, "pruefstufen_getrennt": True,
-              "tagesuhr": True, "ruhetag": True, "diagnose": True, "ausbau": True, "immobilien": True}
+              "tagesuhr": True, "ruhetag": True, "diagnose": True, "ausbau": True, "immobilien": True,
+              "zweigbetriebe": True}
 # Der Spielmodus vor der Probefahrt-Pruefstufe (bis 2026-11-29): Golden-Vektoren und Replays aus dieser Zeit
 # laufen weiter damit und bleiben unveraendert gueltig.
 SPIELMODUS_V1 = {k: v for k, v in SPIELMODUS.items() if k not in ("pruefstufen_getrennt", "tagesuhr", "ruhetag",
-                                                                  "diagnose", "ausbau", "immobilien")}
+                                                                  "diagnose", "ausbau", "immobilien", "zweigbetriebe")}
 # Der Spielmodus vor der Tagesuhr (bis Mittag 2026-11-30): die Replays dieses Tages laufen weiter damit.
 SPIELMODUS_V2 = {k: v for k, v in SPIELMODUS.items() if k not in ("tagesuhr", "ruhetag", "diagnose", "ausbau",
-                                                                  "immobilien")}
+                                                                  "immobilien", "zweigbetriebe")}
 # Der Spielmodus vor dem Ruhetag (bis Abend 2026-11-30): Replays mit Tagesuhr, aber ohne Sonntag.
-SPIELMODUS_V3 = {k: v for k, v in SPIELMODUS.items() if k not in ("ruhetag", "diagnose", "ausbau", "immobilien")}
+SPIELMODUS_V3 = {k: v for k, v in SPIELMODUS.items() if k not in ("ruhetag", "diagnose", "ausbau", "immobilien",
+                                                                  "zweigbetriebe")}
 # Der Spielmodus vor der Diagnose-Meisterschaft (bis Abend 2026-11-30): Replay mit Abendberichten.
-SPIELMODUS_V4 = {k: v for k, v in SPIELMODUS.items() if k not in ("diagnose", "ausbau", "immobilien")}
+SPIELMODUS_V4 = {k: v for k, v in SPIELMODUS.items() if k not in ("diagnose", "ausbau", "immobilien", "zweigbetriebe")}
 # Der Spielmodus vor der Bau-Engine (bis Abend 2026-11-30): Replays mit Diagnose, Zulassung und Spielfigur.
-SPIELMODUS_V5 = {k: v for k, v in SPIELMODUS.items() if k not in ("ausbau", "immobilien")}
+SPIELMODUS_V5 = {k: v for k, v in SPIELMODUS.items() if k not in ("ausbau", "immobilien", "zweigbetriebe")}
 # Der Spielmodus vor der Immobilien-Engine (bis Abend 2026-11-30): Replay der Bau-Engine.
-SPIELMODUS_V6 = {k: v for k, v in SPIELMODUS.items() if k != "immobilien"}
+SPIELMODUS_V6 = {k: v for k, v in SPIELMODUS.items() if k not in ("immobilien", "zweigbetriebe")}
+# Der Spielmodus vor den Zweigbetrieben (bis Abend 2026-11-30): Replay der Immobilien-Engine.
+SPIELMODUS_V7 = {k: v for k, v in SPIELMODUS.items() if k != "zweigbetriebe"}
 
 
 class Spiel:
@@ -311,6 +328,7 @@ class Spiel:
         self.charakter: dict | None = None  # Spielfigur aus dem Charakter-Editor (AP20), sonst None
         self.ausbau = self._ausbau_neu()  # Bau-Engine (AP26, nur wirksam mit konfig ausbau)
         self.immobilien = self._immobilien_neu()  # Immobilien-Engine (AP28, nur wirksam mit konfig immobilien)
+        self.zweig = self._zweig_neu()  # Zweigbetriebe (AP29, nur wirksam mit konfig zweigbetriebe)
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.diagnose = self._diagnose_neu()  # Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -397,9 +415,13 @@ class Spiel:
             grenze += self.abstellplaetze()
         return grenze
 
+    def am_hof(self) -> int:
+        """Autos auf dem Hof (und seinen Abstellflaechen); Autos in einem Zweigbetrieb zaehlen dort (AP29)."""
+        return sum(1 for p in self.bestand if not p.get("standort"))
+
     def hof_voll(self) -> bool:
         grenze = self.stellplatz_grenze()
-        return grenze is not None and len(self.bestand) >= int(grenze)
+        return grenze is not None and self.am_hof() >= int(grenze)
 
     def _schon_weg(self, a: dict) -> bool:
         """Hat ein Mitbewerber das Angebot zuerst gehabt? Kein Wuerfel gegen den Spieler: die Chance haengt
@@ -481,6 +503,10 @@ class Spiel:
             ergebnis = self._grundstueck(b)
         elif art == "ausbauen":
             ergebnis = self._ausbauen(b)
+        elif art == "zweigbetrieb":
+            ergebnis = self._zweigbetrieb(b)
+        elif art == "ueberstellen":
+            ergebnis = self._ueberstellen(b)
         elif art == "angebot_besuchen":
             ergebnis = self._angebot_besuchen(b)
         elif art == "spielfigur":
@@ -551,6 +577,8 @@ class Spiel:
             a = self._suche(self.angebote, b.get("angebot"))
             if a is not None and not a.get("besucht"):
                 weg = self._wegzeit(a)
+        if art == "ueberstellen" and b.get("selbst"):
+            zeit = 0  # die Fahrt hat die Welt schon als zeit_vergeht gebucht
         if art == "probefahrt" and b.get("selbst") is not None:
             zeit = int(self.konfig["probefahrt_minuten"])
         if art == "pruefschritt" and b.get("schritt") in PRUEFSCHRITTE:
@@ -826,6 +854,8 @@ class Spiel:
         umfang = b.get("umfang")
         if umfang not in cfg["umfang"] or umfang == "keine":
             return {"ok": False, "grund": "umfang_unbekannt"}
+        if p.get("standort"):
+            return {"ok": False, "grund": "nicht_am_hof"}
         sperre = self._blockiert(p)
         if sperre:
             return {"ok": False, "grund": sperre}
@@ -1093,7 +1123,7 @@ class Spiel:
         """Stuenden ohne die Abstellflaeche dieses Grundstuecks mehr Autos da, als Plaetze bleiben?"""
         grenze = self.stellplatz_grenze()
         weg = GRUNDSTUECKE[gid]["plaetze"] if self.grundstueck_status(gid) in ("eigen", "gepachtet") else 0
-        return grenze is not None and len(self.bestand) > grenze - weg
+        return grenze is not None and self.am_hof() > grenze - weg
 
     def _immobilien_tag(self) -> None:
         im = self.immobilien
@@ -1232,6 +1262,118 @@ class Spiel:
                 "freie_flaeche_qm": self.freie_flaeche_qm10() // 10, "grundstueck_qm": self.ausbau["grundstueck_qm10"] // 10,
                 "stellplaetze": self.ausbau_summe("stellplaetze"), "hebebuehnen": self.ausbau_summe("hebebuehnen"),
                 "kundenstrom_prozent": self.ausbau_summe("kundenstrom_prozent")}
+
+    # ------------------------------------------------------------------ Zweigbetriebe (AP29)
+    @staticmethod
+    def _zweig_neu() -> dict:
+        return {"offen": [], "im_bau": []}
+
+    def _standort_satz(self, p: dict, satz: int) -> int:
+        """Standkosten je Markttag im Zweigbetrieb: nach dessen Stellplatzkosten im Verhaeltnis zum Hof."""
+        if not p.get("standort"):
+            return satz
+        return K.teile_gerundet(satz * STANDORTE[p["standort"]]["stellplatzkosten_zehntel"], HOF_STELLPLATZKOSTEN_ZEHNTEL)
+
+    def belegt(self, standort: str) -> int:
+        return sum(1 for p in self.bestand if p.get("standort") == standort)
+
+    def zweig_status(self, sid: str) -> str:
+        """offen, im_bau, moeglich oder der Grund, warum nicht (voraussetzung, baustelle_laeuft, liquiditaet)."""
+        z = self.zweig
+        if sid in z["offen"]:
+            return "offen"
+        if any(b["standort"] == sid for b in z["im_bau"]):
+            return "im_bau"
+        d = STANDORTE[sid]
+        if any(v not in self.ausbau["fertig"] and v not in z["offen"] for v in d["voraussetzung"]):
+            return "voraussetzung"
+        if z["im_bau"]:
+            return "baustelle_laeuft"
+        if cent(d["kosten_eur"]) > self.kasse_cent:
+            return "liquiditaet"
+        return "moeglich"
+
+    def _zweigbetrieb(self, b: dict) -> dict:
+        """Einen Zweigbetrieb bauen lassen (K10 standorte): bezahlt wird sofort, eroeffnet nach der Bauzeit."""
+        if not self.konfig.get("zweigbetriebe", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        sid = b.get("standort")
+        if sid not in STANDORTE:
+            return {"ok": False, "grund": "standort_unbekannt"}
+        status = self.zweig_status(sid)
+        if status != "moeglich":
+            return {"ok": False, "grund": "schon_gebaut" if status in ("offen", "im_bau") else status}
+        d = STANDORTE[sid]
+        kosten = cent(d["kosten_eur"])
+        self._buche(-kosten)
+        self.zweig["im_bau"].append({"standort": sid, "rest_tage": max(1, d["dauer_tage"]), "kosten_cent": kosten})
+        self._schreibe("ausbau_geplant", {"stufe": sid, "kosten_eur": eur(kosten), "dauer_tage": d["dauer_tage"],
+                                          "flaeche_qm": 0, "freie_flaeche_qm": self.freie_flaeche_qm10() // 10})
+        return {"ok": True, "kosten_cent": kosten, "tage": max(1, d["dauer_tage"])}
+
+    def _zweig_tag(self) -> None:
+        for b in list(self.zweig["im_bau"]):
+            b["rest_tage"] -= 1
+            if b["rest_tage"] > 0:
+                continue
+            self.zweig["im_bau"].remove(b)
+            self.zweig["offen"].append(b["standort"])
+            self._schreibe("zweigbetrieb_eroeffnet", {"ort": b["standort"], "region": STANDORTE[b["standort"]]["region"],
+                                                      "kosten_eur": eur(b["kosten_cent"]), "hofleitung": "hofleitung"})
+
+    def _zweig_monat(self) -> None:
+        monat = int(self.modell["zeit"]["markttage_je_marktmonat"])
+        if self.markttag % monat != 0 or not self.zweig["offen"]:
+            return
+        kosten = cent(HOFLEITUNG_EUR_MONAT) * len(self.zweig["offen"])
+        self._buche(-kosten)
+        self._schreibe("zweigbetrieb_abgerechnet", {"standorte": len(self.zweig["offen"]), "kosten_eur": eur(kosten),
+                                                    "fahrzeuge": sum(1 for p in self.bestand if p.get("standort"))})
+
+    def _ueberstellen(self, b: dict) -> dict:
+        """Ein Auto zwischen Hof und Zweigbetrieb umstellen. selbst: der Spieler ist es in der Welt selbst gefahren."""
+        if not self.konfig.get("zweigbetriebe", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        p = self._suche(self.bestand, b.get("fahrzeug"))
+        if p is None:
+            return {"ok": False, "grund": "fahrzeug_unbekannt"}
+        ziel = b.get("standort")
+        if ziel != "hof" and ziel not in self.zweig["offen"]:
+            return {"ok": False, "grund": "standort_unbekannt"}
+        von = p.get("standort") or "hof"
+        if von == ziel:
+            return {"ok": False, "grund": "schon_dort"}
+        sperre = self._blockiert(p)
+        if sperre:
+            return {"ok": False, "grund": sperre}
+        if ziel == "hof" and self.hof_voll():
+            return {"ok": False, "grund": "hof_voll"}
+        if ziel != "hof" and self.belegt(ziel) >= STANDORTE[ziel]["stellplaetze"]:
+            return {"ok": False, "grund": "standort_voll"}
+        kosten = 0 if b.get("selbst") or self.haendlerkennzeichen_gilt() else cent(UEBERFUEHRUNG_EUR)
+        if kosten > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        self._buche(-kosten)
+        p["reparatur_cent"] += kosten  # zaehlt zu den Aufwendungen des Fahrzeugs wie HU und Aufbereitung
+        if ziel == "hof":
+            del p["standort"]
+        else:
+            p["standort"] = ziel
+        self._schreibe("fahrzeug_ueberstellt", {"fahrzeug": p["id"], "von": von, "nach": ziel, "kosten_eur": eur(kosten)})
+        return {"ok": True, "kosten_cent": kosten}
+
+    def zweig_ansicht(self) -> dict:
+        """Fuer das Zweigbetrieb-Fenster: je Standort Status, Plaetze, Belegung, Nachfrage, Kosten. Nur lesen."""
+        aus = {}
+        for sid, d in STANDORTE.items():
+            bau = next((x for x in self.zweig["im_bau"] if x["standort"] == sid), None)
+            aus[sid] = {"status": self.zweig_status(sid), "stellplaetze": d["stellplaetze"], "belegt": self.belegt(sid),
+                        "nachfrage_promille": d["nachfrage_promille"], "schwerpunkt": list(d["schwerpunkt"]),
+                        "stellplatzkosten_zehntel": d["stellplatzkosten_zehntel"], "kosten_cent": cent(d["kosten_eur"]),
+                        "dauer_tage": d["dauer_tage"], "voraussetzung": list(d["voraussetzung"]),
+                        "rest_tage": bau["rest_tage"] if bau else 0}
+        return {"standorte": aus, "hofleitung_cent": cent(HOFLEITUNG_EUR_MONAT) * len(self.zweig["offen"]),
+                "am_hof": self.am_hof()}
 
     # ------------------------------------------------------------------ Zum Verkaeufer fahren (AP22)
     def _angebot_besuchen(self, b: dict) -> dict:
@@ -1797,8 +1939,8 @@ class Spiel:
         niveau = bewertung["inseratsniveau_eur"]
         vk = preis_cent / 100.0
         steuer = cent(P.differenzbesteuerung(p["ek_cent"] / 100.0, vk, self.modell)["umsatzsteuer_eur"])
-        satz = cent(P.standkosten(1, f, tag, self.markt, modell=self.modell, kanon=self.kanon,
-                                  wert_eur=bewertung["marktwert_eur"])["satz_eur_je_markttag"])
+        satz = self._standort_satz(p, cent(P.standkosten(1, f, tag, self.markt, modell=self.modell, kanon=self.kanon,
+                                                         wert_eur=bewertung["marktwert_eur"])["satz_eur_je_markttag"]))
         ziel = int(self.modell["verkaufswahrscheinlichkeit"]["zielstandzeit_markttage"])
         rest_tage = max(0, ziel - (self.markttag - p["eingang_markttag"]))
         standkosten = p["standkosten_cent"] + satz * rest_tage
@@ -1819,6 +1961,8 @@ class Spiel:
         bauteil = b.get("bauteil")
         if bauteil not in P.STANDARDZUSTAND:
             return {"ok": False, "grund": "bauteil_unbekannt"}
+        if p.get("standort"):
+            return {"ok": False, "grund": "nicht_am_hof"}
         if p.get("aufbereitung_auftrag"):
             return {"ok": False, "grund": "in_arbeit"}
         if p["fahrzeug"]["zustand"].get(bauteil, 2) <= 2:
@@ -1891,12 +2035,15 @@ class Spiel:
         # 2c. Pacht je Marktmonat, Grundsteuer und Bewertung je Marktjahr (AP28)
         if self.konfig.get("immobilien", False):
             self._immobilien_tag()
+        # 2d. Hofleitung der Zweigbetriebe je Marktmonat (AP29)
+        if self.konfig.get("zweigbetriebe", False):
+            self._zweig_monat()
         # 3. bestand: Standkosten, nach Fahrzeugnummer
         for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
             f = self._fahrzeug(p["fahrzeug"])
             wert = P.marktwert(f, tag, self.markt, modell=self.modell, kanon=self.kanon)["marktwert_eur"]
-            satz = cent(P.standkosten(1, f, tag, self.markt, modell=self.modell, kanon=self.kanon,
-                                      wert_eur=wert)["satz_eur_je_markttag"])
+            satz = self._standort_satz(p, cent(P.standkosten(1, f, tag, self.markt, modell=self.modell, kanon=self.kanon,
+                                                             wert_eur=wert)["satz_eur_je_markttag"]))
             self._buche(-satz)
             laufend += satz
             p["standkosten_cent"] += satz
@@ -1918,6 +2065,9 @@ class Spiel:
         # 4b. Baustellen, je Spieltag (AP26)
         if neuer_spieltag and self.konfig.get("ausbau", False):
             self._ausbau_tag()
+        # 4c. Bau eines Zweigbetriebs, je Spieltag (AP29)
+        if neuer_spieltag and self.konfig.get("zweigbetriebe", False):
+            self._zweig_tag()
         # 4a. Aufbereitung, nach Fahrzeugnummer
         for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
             if p.get("aufbereitung_auftrag"):
@@ -1977,7 +2127,12 @@ class Spiel:
                                                       modell=self.modell, kanon=self.kanon)["p"]
             if self.konfig["ruhetag"]:
                 chance = chance * 7.0 / 6.0
-            if self.konfig.get("ausbau", False) and self.ausbau_summe("kundenstrom_prozent"):
+            if p.get("standort"):  # Zweigbetrieb: eigene Nachfrage statt Kundenstrom des Hofs (AP29)
+                st = STANDORTE[p["standort"]]
+                chance = chance * st["nachfrage_promille"] / 1000.0
+                if f.segment in st["schwerpunkt"]:
+                    chance = chance * SCHWERPUNKT_PROMILLE / 1000.0
+            elif self.konfig.get("ausbau", False) and self.ausbau_summe("kundenstrom_prozent"):
                 chance = chance * (100 + self.ausbau_summe("kundenstrom_prozent")) / 100.0
             if K.zufall(self.seed, "kunden", p["id"], self.markttag, 0) >= chance:
                 continue
@@ -2448,7 +2603,7 @@ class Spiel:
             if betrag > cent(s.preis):
                 return {"ok": False, "grund": "anrechnung_ueber_preis"}
             grenze = self.stellplatz_grenze()
-            if grenze is not None and len(self.bestand) > int(grenze):
+            if grenze is not None and self.am_hof() > int(grenze):
                 return {"ok": False, "grund": "hof_voll"}
             mw = a["marktwert_cent"]
             self._schreibe("inzahlungnahme_angeboten", {
@@ -2760,6 +2915,8 @@ class Spiel:
             stand["ausbau"] = self.ausbau
         if self.konfig.get("immobilien", False):
             stand["immobilien"] = self.immobilien
+        if self.konfig.get("zweigbetriebe", False):
+            stand["zweig"] = self.zweig
         return copy.deepcopy(stand)
 
     @classmethod
@@ -2792,6 +2949,7 @@ class Spiel:
         s.charakter = stand.get("charakter")
         s.ausbau = stand.get("ausbau", s._ausbau_neu())
         s.immobilien = stand.get("immobilien", s._immobilien_neu())
+        s.zweig = stand.get("zweig", s._zweig_neu())
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])

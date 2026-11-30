@@ -38,7 +38,16 @@ def lade(pfad: str = QUELLE) -> dict:
     gebaeude = {g: {"flaeche_qm": round(float(v["flaeche_qm"]) * 10), "ab_stufe": v["ab_stufe"]}
                 for g, v in b["gebaeude"].items()}
     hof = next(s for s in b["standorte"] if s["id"] == "hof_dornegg")
-    return {"stufen": stufen, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10}
+    # Zweigbetriebe (AP29): Kosten, Einrichtungszeit, Voraussetzung, Plaetze, Nachfrage in Promille, Stellplatzkosten
+    # in Zehntel-Euro je Markttag (gegen 70 in Walbek), Schwerpunkt-Segmente
+    standorte = {s["id"]: {"kosten_eur": int(s["kosten_eur"]), "dauer_tage": int(s["dauer_tage"]),
+                           "voraussetzung": list(s["voraussetzung"]), "stellplaetze": int(s["stellplaetze_max"]),
+                           "nachfrage_promille": round(float(s["nachfrage_grundfaktor"]) * 1000),
+                           "stellplatzkosten_zehntel": round(float(s["stellplatzkosten_eur_je_markttag"]) * 10),
+                           "schwerpunkt": list(s["schwerpunkt"]), "region": s["region"]}
+                 for s in b["standorte"] if s["id"] != "hof_dornegg"}
+    return {"stufen": stufen, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
+            "standorte": standorte, "hof_stellplatzkosten_zehntel": round(float(hof["stellplatzkosten_eur_je_markttag"]) * 10)}
 
 
 def als_gdscript(d: dict) -> str:
@@ -53,6 +62,8 @@ def als_gdscript(d: dict) -> str:
         zeilen.append("\t%s: %s," % (wert(k), wert(v)))
     zeilen.append("}")
     zeilen.append("const REIHENFOLGE := " + wert(list(d["stufen"].keys())))
+    zeilen.append("const STANDORTE := " + wert(d["standorte"]))
+    zeilen.append("const HOF_STELLPLATZKOSTEN_ZEHNTEL := %d" % d["hof_stellplatzkosten_zehntel"])
     return "\n".join(zeilen) + "\n"
 
 

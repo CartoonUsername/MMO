@@ -42,6 +42,8 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   figur Ada Dornegg [frau|herr|keine] [werkstatt|verkauf|kaufmann]   Spielfigur festlegen (nur am ersten Morgen)
   ausbau | bauen stufe     Ausbaustufen mit Status, eine Stufe beauftragen (Bau-Engine)
   grundstuecke | grundstueck id kaufen|pachten|pacht_beenden|verpachten|verpachtung_beenden|verkaufen
+  zweige | zweig grauthal  Zweigbetriebe mit Status, Plaetzen, Nachfrage; einen Zweigbetrieb bauen
+  umstellen f2 grauthal|hof   ein Auto per Ueberfuehrung in einen Zweigbetrieb oder zurueck zum Hof
   kennzeichen              Zulassungsstelle: rotes Haendlerkennzeichen (600 EUR, ein Jahr, keine Kurzzeitkennzeichen)
   schrott f2               zum Schrottplatz Immen: verschrotten zum Schrottwert
   hu f2                    zur Pruefstelle fahren (HU 163 EUR, Nachpruefung 20 EUR)
@@ -69,6 +71,11 @@ def eur(cent: int) -> str:
     s = f"{abs(round(cent / 100)):,}".replace(",", ".")
     return ("-" if cent < 0 else "") + s + " €"
 
+
+
+def _standort(kurz: str) -> str:
+    """grauthal -> zweigbetrieb_grauthal; hof bleibt hof."""
+    return kurz if kurz == "hof" or kurz.startswith("zweigbetrieb_") else "zweigbetrieb_" + kurz
 
 class Textspiel:
 
@@ -439,6 +446,21 @@ class Textspiel:
             r = self.befehl({"art": "grundstueck", "grundstueck": args[0], "aktion": args[1]})
             if r["ok"]:
                 self.sag("  Erledigt.")
+        elif c == "zweige":
+            a = self.spiel.zweig_ansicht()
+            self.sag(f"  Am Hof {a['am_hof']} Autos · Hofleitung {eur(a['hofleitung_cent'])} je Marktmonat")
+            for sid, z in a["standorte"].items():
+                extra = f", noch {z['rest_tage']} Tage" if z["status"] == "im_bau" else ""
+                self.sag(f"  {sid}: {z['status']}{extra} · {z['belegt']}/{z['stellplaetze']} Plaetze · Nachfrage"
+                         f" {z['nachfrage_promille'] / 10:.0f} · bauen {eur(z['kosten_cent'])}, {z['dauer_tage']} Tage")
+        elif c == "zweig" and args:
+            r = self.befehl({"art": "zweigbetrieb", "standort": _standort(args[0])})
+            if r["ok"]:
+                self.sag(f"  Beauftragt fuer {eur(r['kosten_cent'])}, eroeffnet in {r['tage']} Tagen.")
+        elif c == "umstellen" and len(args) > 1:
+            r = self.befehl({"art": "ueberstellen", "fahrzeug": args[0], "standort": _standort(args[1])})
+            if r["ok"]:
+                self.sag(f"  Umgestellt, Kosten {eur(r['kosten_cent'])}.")
         elif c == "kennzeichen":
             r = self.befehl({"art": "haendlerkennzeichen"})
             if r["ok"]:

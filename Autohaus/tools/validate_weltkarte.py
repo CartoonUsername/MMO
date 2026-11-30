@@ -160,7 +160,7 @@ def pruefe(karte: dict, welt: dict) -> list[str]:
 
 
 AKTIONEN = {"hu", "aufbereitung", "auktion", "zertifizierung", "fremdwerkstatt", "bank", "gebrauchtteil", "export", "markt",
-            "zulassung", "schrott"}
+            "zulassung", "schrott", "zweigbetrieb"}
 
 
 def main() -> int:

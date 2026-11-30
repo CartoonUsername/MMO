@@ -1366,3 +1366,101 @@ class ImmobilienEngine(unittest.TestCase):
         self.assertLess(s.kasse_cent, kasse)
         geladen = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
         self.assertEqual(geladen.immobilien, s.immobilien)
+
+
+class Zweigbetriebe(unittest.TestCase):
+    """AP29: Zweigbetrieb bauen, Autos ueberstellen, eigene Plaetze, Nachfrage, Standkosten, Hofleitung."""
+
+    def spiel(self, offen=True):
+        s = S.Spiel("zweig", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        if offen:
+            s.zweig["offen"].append("zweigbetrieb_grauthal")
+        return s
+
+    def auto(self, s):
+        for _ in range(60):
+            for a in list(s.angebote):
+                r = s.befehl({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
+                if r["ok"] and r.get("gekauft", True):
+                    return s.bestand[-1]
+            s.schritt()
+        self.fail("kein Auto gekauft")
+
+    def test_daten_wie_betrieb_und_welt(self):
+        text = open(os.path.join(os.path.dirname(HIER), "daten", "betrieb.json"), encoding="utf-8").read()
+        self.assertIn('"vollkosten_eur_je_marktmonat": %d' % S.HOFLEITUNG_EUR_MONAT, text)
+        karte = json.load(open(os.path.join(os.path.dirname(HIER), "daten", "weltkarte.json"), encoding="utf-8"))
+        self.assertTrue(set(S.STANDORTE) <= {o["id"] for o in karte["orte"]})
+
+    def test_bauen_mit_voraussetzung(self):
+        s = self.spiel(offen=False)
+        self.assertEqual(s.befehl({"art": "zweigbetrieb", "standort": "zweigbetrieb_grauthal"})["grund"], "voraussetzung")
+        s.ausbau["fertig"].append("schauraum_glasfront")
+        kasse = s.kasse_cent
+        r = s.befehl({"art": "zweigbetrieb", "standort": "zweigbetrieb_grauthal"})
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(kasse - s.kasse_cent, 340_000 * 100)
+        self.assertEqual(s.zweig_status("zweigbetrieb_oberdorne"), "voraussetzung")
+        for _ in range(120 * 7):
+            s.schritt()
+        self.assertEqual(s.zweig["offen"], ["zweigbetrieb_grauthal"])
+        self.assertIn("zweigbetrieb_eroeffnet", [e["id"] for e in s.protokoll.ereignisse])
+        self.assertEqual(s.zweig_status("zweigbetrieb_oberdorne"), "moeglich")
+
+    def test_ueberstellen_plaetze_und_kosten(self):
+        s = self.spiel()
+        p = self.auto(s)
+        am_hof = s.am_hof()
+        kasse = s.kasse_cent
+        r = s.befehl({"art": "ueberstellen", "fahrzeug": p["id"], "standort": "zweigbetrieb_grauthal"})
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(kasse - s.kasse_cent, 9000, "Ueberfuehrung 90 EUR")
+        self.assertEqual(s.am_hof(), am_hof - 1)
+        self.assertEqual(s.belegt("zweigbetrieb_grauthal"), 1)
+        self.assertEqual(s.befehl({"art": "reparieren", "fahrzeug": p["id"], "bauteil": "bremsen"})["grund"], "nicht_am_hof")
+        self.assertEqual(s.befehl({"art": "ueberstellen", "fahrzeug": p["id"], "standort": "zweigbetrieb_grauthal"})["grund"],
+                         "schon_dort")
+        self.assertEqual(s.befehl({"art": "ueberstellen", "fahrzeug": p["id"], "standort": "zweigbetrieb_oberdorne"})["grund"],
+                         "standort_unbekannt")
+        kasse = s.kasse_cent
+        self.assertTrue(s.befehl({"art": "ueberstellen", "fahrzeug": p["id"], "standort": "hof", "selbst": True})["ok"])
+        self.assertEqual(kasse, s.kasse_cent, "selbst gefahren kostet nichts")
+        self.assertNotIn("standort", p)
+
+    def test_standort_voll(self):
+        s = self.spiel()
+        p = self.auto(s)
+        for i in range(22):
+            s.bestand.append(dict(p, id="f%d" % (200 + i), standort="zweigbetrieb_grauthal"))
+        self.assertEqual(s.befehl({"art": "ueberstellen", "fahrzeug": p["id"], "standort": "zweigbetrieb_grauthal"})["grund"],
+                         "standort_voll")
+
+    def test_standkosten_nach_standort(self):
+        s = self.spiel()
+        p = {"id": "f1"}
+        self.assertEqual(s._standort_satz(p, 700), 700)
+        p["standort"] = "zweigbetrieb_grauthal"
+        self.assertEqual(s._standort_satz(p, 700), 1100)
+        p["standort"] = "zweigbetrieb_oberdorne"
+        self.assertEqual(s._standort_satz(p, 700), 600)
+
+    def test_hofleitung_je_marktmonat(self):
+        s = self.spiel()
+        while s.markttag < 28:
+            s.schritt()
+        e = [x for x in s.protokoll.ereignisse if x["id"] == "zweigbetrieb_abgerechnet"]
+        self.assertEqual(len(e), 1)
+        self.assertEqual(e[0]["parameter"]["kosten_eur"], 4148)
+
+    def test_schnappschuss(self):
+        s = self.spiel()
+        p = self.auto(s)
+        s.befehl({"art": "ueberstellen", "fahrzeug": p["id"], "standort": "zweigbetrieb_grauthal", "selbst": True})
+        geladen = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(geladen.zweig, s.zweig)
+        self.assertEqual(geladen.belegt("zweigbetrieb_grauthal"), 1)
+        alt = S.Spiel("zweig", MODELL, KANON_KERN, dict(S.SPIELMODUS_V7), QUESTS, VERHANDLUNG)
+        self.assertNotIn("zweig", alt.schnappschuss(), "aeltere Staende bleiben byte-gleich")
+        self.assertEqual(alt.befehl({"art": "zweigbetrieb", "standort": "zweigbetrieb_grauthal"})["grund"],
+                         "nicht_vorgesehen")

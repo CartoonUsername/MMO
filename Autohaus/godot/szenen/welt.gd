@@ -182,7 +182,11 @@ func _autos() -> void:
 	var plaetze: Array = hof.platz_positionen.keys()
 	plaetze.sort()
 	var i := 0
-	for p in spiel.bestand:
+	var im_zweig := {}  # je Zweigbetrieb, wie viele Autos dort schon stehen (AP29)
+	# erst die Autos vom Hof, dann die aus den Zweigbetrieben: das erste Auto ist das fahrbereite vor dem Hof
+	var reihe: Array = spiel.bestand.filter(func(x): return not x.has("standort")) \
+		+ spiel.bestand.filter(func(x): return x.has("standort"))
+	for p in reihe:
 		var f: Dictionary = p["fahrzeug"]
 		var typ: Dictionary = typen.get(f["segment"], {})
 		if typ.is_empty():
@@ -191,6 +195,14 @@ func _autos() -> void:
 		var name := _fahrzeugname(p, spiel)
 		var auto := FahrbaresAuto.erzeuge(typ, farbe, f["zustand"], name, p["id"])
 		add_child(auto)
+		if p.has("standort"):
+			var j: int = im_zweig.get(p["standort"], 0)
+			im_zweig[p["standort"]] = j + 1
+			auto.setze(_zweig_stellplatz(p["standort"], j))
+			auto.handbremse = true
+			auto.hinweis.connect(_auf_hinweis)
+			autos.append(auto)
+			continue
 		if i < plaetze.size():
 			var info: Dictionary = hof.platz_positionen[plaetze[i]]
 			var lokal: Vector3 = info["pos"]
@@ -210,6 +222,29 @@ func _autos() -> void:
 	var start: Vector3 = bauer.ort_positionen["hof_dornegg"]
 	aktiv.setze(Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(start.x, 0.6, 3.5)))
 	aktiv.handbremse = false
+
+
+## Stellplatz Nummer j vor einem Zweigbetrieb (AP29): eine Reihe quer zur Strasse zwischen Fahrbahn und Haus.
+func _zweig_stellplatz(sid: String, j: int) -> Transform3D:
+	var o: Dictionary = {}
+	for x in bauer.karte["orte"]:
+		if x["id"] == sid:
+			o = x
+	var s: Dictionary = {}
+	for x in bauer.karte["strassen"]:
+		if x["id"] == o.get("strasse", ""):
+			s = x
+	if s.is_empty() or not bauer.ort_positionen.has(sid):
+		return Transform3D(Basis(), Vector3(0, 0.6, 0))
+	var lage := WeltBauer.punkt_auf_linie(s["linie"], float(o["t"]))
+	var p: Vector2 = lage[0]
+	var r: Vector2 = lage[1]
+	var mitte: Vector3 = bauer.ort_positionen[sid]
+	var zum_haus := (Vector2(mitte.x, mitte.z) - p).normalized()
+	var spalte := (j % 6) - 2.5
+	var zeile := j / 6
+	var q := p + zum_haus * (float(s["breite"]) * 0.5 + 4.5 + zeile * 6.0) + r * spalte * 3.0
+	return Transform3D(Basis(Vector3.UP, atan2(zum_haus.x, zum_haus.y)), Vector3(q.x, 0.6, q.y))
 
 
 ## Das eigene Auto der Spielfigur (AP21): bei der Anreise rund 600 m vor dem Hof, sonst vor dem Hoftor. Die Autos
@@ -590,7 +625,8 @@ func _ort_feld_zeichnen() -> void:
 			e = x
 	var aktion_name := "welt.aktion_%s.beschriftung" % e["aktion"]
 	var kopf := _label(18, Color(1.0, 0.85, 0.4))
-	var ort_name := T.t(ImmobilienFenster.titel_schluessel(ort_aktuell)) if KernSpiel.GRUNDSTUECKE.has(ort_aktuell) else _name_aus("orte", ort_aktuell)
+	var ort_name := T.t(ImmobilienFenster.titel_schluessel(ort_aktuell)) if KernSpiel.GRUNDSTUECKE.has(ort_aktuell) \
+		else (T.t(ZweigFenster.titel_schluessel(ort_aktuell)) if KernAusbauDaten.STANDORTE.has(ort_aktuell) else _name_aus("orte", ort_aktuell))
 	kopf.text = T.t("welt.ortsaktion.titel", {"ort": ort_name, "aktion": T.t(aktion_name)})
 	ort_inhalt.add_child(kopf)
 	if not spiel_aus_stand:
@@ -692,6 +728,16 @@ func _ort_feld_zeichnen() -> void:
 				ort_inhalt.add_child(_zeile(T.t("welt.schrott.hinweis")))
 				_ort_knopf(T.t("welt.schrott.knopf", {"betrag": T.eur(spiel.schrott_gebot_cent(p["id"])),
 					"export": T.eur(spiel.grosshandel_gebot_cent(p["id"]))}), {"art": "verschrotten", "fahrzeug": p["id"]})
+		"zweigbetrieb":
+			if spiel != null and spiel.konfig.get("zweigbetriebe", false):
+				var z: Dictionary = spiel.zweig_ansicht()["standorte"][ort_aktuell]
+				if z["status"] != "offen":
+					ort_inhalt.add_child(_zeile(T.t("welt.zweig_nicht_offen.zeile")))
+				else:
+					ort_inhalt.add_child(_zeile(T.t("welt.zweig_bestand.zeile", {"belegt": int(z["belegt"]), "plaetze": int(z["stellplaetze"])})))
+					if p != null and p.get("standort", "hof") != ort_aktuell:
+						_ort_knopf(T.t("welt.zweig_abstellen.knopf"), {"art": "ueberstellen", "fahrzeug": p["id"],
+							"standort": ort_aktuell, "selbst": true})
 		"grundstueck":
 			if spiel != null and spiel.konfig.get("immobilien", false):
 				var g: Dictionary = spiel.immobilien_ansicht()["grundstuecke"][ort_aktuell]
@@ -842,6 +888,9 @@ func _ort_handeln(b: Dictionary) -> void:
 		_grundstueck_schilder()
 	elif b["art"] == "haendlerkennzeichen":
 		ort_meldung = T.t("welt.zulassung_erteilt.meldung")
+	elif b["art"] == "ueberstellen":
+		ort_meldung = T.t("welt.zweig_abgestellt.meldung")
+		aktiv.handbremse = true
 	elif b["art"] == "verschrotten":
 		ort_meldung = T.t("welt.schrott_erledigt.meldung")
 		_auto_weg(aktiv)
@@ -1326,6 +1375,8 @@ func _mache_orte_bilder(ordner: String) -> void:
 	var p: Dictionary = KernSpiel._suche(spiel.bestand, aktiv.fid)
 	p["fahrzeug"]["hu_gueltig"] = false
 	p["fahrzeug"]["zustand"].merge({"motor": 4, "reifen": 4, "lack": 4}, true)
+	if spiel.konfig.get("zweigbetriebe", false):
+		spiel.zweig["offen"].append("zweigbetrieb_grauthal")  # Bauzeit ueberspringen: das Feld soll den offenen Zweig zeigen
 	var ergebnisse: Array = []
 	for i in ortsaktionen.size():
 		var e: Dictionary = ortsaktionen[i]
@@ -1341,7 +1392,7 @@ func _mache_orte_bilder(ordner: String) -> void:
 		await get_tree().physics_frame
 		await get_tree().physics_frame
 		await _bild(ordner, "orte-%d-%s" % [i + 1, e["ort"]])
-		if e["aktion"] in ["hu", "bank", "markt"] or e["ort"] == "reifenhaus_jandt":
+		if e["aktion"] in ["hu", "bank", "markt"] or e["ort"] in ["reifenhaus_jandt", "zweigbetrieb_grauthal"]:
 			_ort_erste()
 			ergebnisse.append("%s:%s" % [e["aktion"], ort_meldung.left(40)])
 			await _bild(ordner, "orte-%d-%s-danach" % [i + 1, e["ort"]])

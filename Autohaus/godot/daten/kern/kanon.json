@@ -6483,6 +6483,29 @@
     "grundstuecke": "ganzzahl"
    },
    "_herkunft": "w4_immobilien.json"
+  },
+  {
+   "id": "fahrzeug_ueberstellt",
+   "bereich": "ausbau",
+   "beschreibung": "Ein Auto wird zwischen Hof und Zweigbetrieb umgestellt (selbst gefahren, mit rotem Kennzeichen oder per Ueberfuehrung).",
+   "parameter": {
+    "fahrzeug": "id",
+    "von": "id",
+    "nach": "id",
+    "kosten_eur": "betrag_eur"
+   },
+   "_herkunft": "w5_zweigbetriebe.json"
+  },
+  {
+   "id": "zweigbetrieb_abgerechnet",
+   "bereich": "finanzen",
+   "beschreibung": "Am Ende des Marktmonats wird das Gehalt der Hofleitung je offenem Zweigbetrieb gebucht.",
+   "parameter": {
+    "standorte": "ganzzahl",
+    "kosten_eur": "betrag_eur",
+    "fahrzeuge": "ganzzahl"
+   },
+   "_herkunft": "w5_zweigbetriebe.json"
   }
  ],
  "statistik_einheiten": [
@@ -11421,6 +11444,7 @@
   "w1_weltbibel.json",
   "w2_fahrzeugkatalog.json",
   "w3_orte_zulassung_schrott.json",
-  "w4_immobilien.json"
+  "w4_immobilien.json",
+  "w5_zweigbetriebe.json"
  ]
 }

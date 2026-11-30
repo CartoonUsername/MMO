@@ -36,6 +36,7 @@ var einstieg_war_aktiv := false
 var werkstatt_fenster: WerkstattFenster
 var ausbau_fenster: AusbauFenster       ## AP27: Hof ausbauen
 var immobilien_fenster: ImmobilienFenster  ## AP28: Grundstuecke
+var zweig_fenster: ZweigFenster        ## AP29: Zweigbetriebe
 var auszeichnen_fenster: AuszeichnenFenster
 
 var kopf: Label
@@ -81,7 +82,8 @@ func _ready() -> void:
 	auszeichnen_fenster = AuszeichnenFenster.new()
 	ausbau_fenster = AusbauFenster.new()
 	immobilien_fenster = ImmobilienFenster.new()
-	for f in [boerse_fenster, werkstatt_fenster, auszeichnen_fenster, ausbau_fenster, immobilien_fenster]:
+	zweig_fenster = ZweigFenster.new()
+	for f in [boerse_fenster, werkstatt_fenster, auszeichnen_fenster, ausbau_fenster, immobilien_fenster, zweig_fenster]:
 		add_child(f)
 		f.befehl.connect(_auf_fenster_befehl.bind(f))
 		f.geschlossen.connect(_nach_fenster)
@@ -191,7 +193,7 @@ func _neues_spiel(seed: String) -> void:
 
 
 func _fenster_offen() -> bool:
-	for f in [fenster, gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster, abend_fenster, ausbau_fenster, immobilien_fenster]:
+	for f in [fenster, gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster, abend_fenster, ausbau_fenster, immobilien_fenster, zweig_fenster]:
 		if f != null and f.visible:
 			return true
 	return false
@@ -614,6 +616,11 @@ func _baue_oberflaeche() -> void:
 		land.text = _knopftext("hof.immobilien.knopf")
 		land.pressed.connect(func(): immobilien_fenster.oeffne(spiel, kanon))
 		fuss.add_child(land)
+	if spiel.konfig.get("zweigbetriebe", false):
+		var zweige := Button.new()
+		zweige.text = _knopftext("hof.zweig.knopf")
+		zweige.pressed.connect(func(): zweig_fenster.oeffne(spiel, kanon))
+		fuss.add_child(zweige)
 	var hof := Button.new()
 	hof.text = _knopftext("hof.graubox.knopf")
 	hof.pressed.connect(func(): get_tree().change_scene_to_file("res://szenen/hof.tscn"))
@@ -1073,6 +1080,13 @@ func _mache_bilder(ordner: String) -> void:
 	_auf_fenster_befehl({"art": "grundstueck", "grundstueck": "lagerplatz_walbek", "aktion": "kaufen"}, immobilien_fenster)
 	await _bild(ordner, "spiel-13-immobilien")
 	immobilien_fenster.schliesse()
+	# Zweigbetriebe (AP29): Grauthal als eroeffnet setzen (die Bauzeit ist ein halbes Spieljahr), ein Auto hinstellen
+	spiel.zweig["offen"].append("zweigbetrieb_grauthal")
+	zweig_fenster.oeffne(spiel, kanon)
+	if not spiel.bestand.is_empty():
+		_auf_fenster_befehl({"art": "ueberstellen", "fahrzeug": spiel.bestand[0]["id"], "standort": "zweigbetrieb_grauthal"}, zweig_fenster)
+	await _bild(ordner, "spiel-14-zweig")
+	zweig_fenster.schliesse()
 	print("SPIEL-FERTIG Tag=%d Kasse=%d Kapitel=%d Gesehen=%d Ereignisse=%d" % [spiel.spieltag(), spiel.kasse_cent,
 		_laufendes_kapitel(), spiel.gesehen.size(), spiel.protokoll.ereignisse.size()])
 	get_tree().quit()

@@ -21,7 +21,8 @@ const TAGESUHR := {"beginn": 420, "feierabend": 1140,
 	"minuten": {"pruefen": 20, "probefahrt": 30, "pruefauftrag": 30, "kaufen": 20, "hu_vorfuehren": 60,
 		"aufbereiten": 15, "fremdreparatur": 15, "gebrauchtteil": 30, "an_grosshandel": 20, "markt_beobachten": 20,
 		"kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120, "zertifizierung": 30,
-		"haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20}}
+		"haendlerkennzeichen": 45, "verschrotten": 30, "ausbauen": 20, "zweigbetrieb": 20,
+		"ueberstellen": 60}}
 const MIT_WEG := ["pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine"]
 
 ## Probefahrt als Pruefstufe (wie spiel_ref): Sichtpruefung deckt nur ihre Baugruppen auf, der Rest kommt mit der
@@ -87,6 +88,10 @@ const IMMO := {"kauf_nebenkosten_promille": 65, "verkauf_promille": 36, "pacht_p
 const ZULASSUNG_ORT := "zulassungsstelle"
 const HAENDLERKENNZEICHEN := {"gebuehr_eur": 60, "versicherung_eur": 540, "marktmonate": 12}
 const SCHROTT_ORT := "schrottplatz_immen"
+## Zweigbetriebe (wie spiel_ref, AP29): Standorte aus K10, Hofleitung je Marktmonat, Ueberfuehrung, Schwerpunkt.
+const HOFLEITUNG_EUR_MONAT := 4148
+const UEBERFUEHRUNG_EUR := 90
+const SCHWERPUNKT_PROMILLE := 1100
 const KALTSTART_TREFFER := {"motor": 65, "elektrik": 65}
 const PRUEFROUTINEN := {
 	"kurz": {"id": "routine_kurz", "besichtigungen": 10, "stufe": 1, "minuten": 28, "zeitgewinn_prozent": 25},
@@ -121,6 +126,10 @@ const RUF_ERHOLUNG_SPIELTAGE := 28
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true}
+## Der Spielmodus vor den Zweigbetrieben (bis Abend 2026-11-30).
+const SPIELMODUS_V7 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true}
 ## Der Spielmodus vor der Immobilien-Engine (bis Abend 2026-11-30).
@@ -176,6 +185,7 @@ var haendlerkennzeichen_bis: Variant = null  ## letzter Markttag des roten Kennz
 var charakter: Variant = null   ## Spielfigur aus dem Charakter-Editor (AP20) oder null
 var ausbau: Dictionary = _ausbau_neu()  ## Bau-Engine (AP26, nur wirksam mit konfig ausbau)
 var immobilien: Dictionary = _immobilien_neu()  ## Immobilien-Engine (AP28, nur wirksam mit konfig immobilien)
+var zweig: Dictionary = _zweig_neu()  ## Zweigbetriebe (AP29, nur wirksam mit konfig zweigbetriebe)
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
 var ruf_kaeufer := 0            ## Ruf bei Kaeufern in Punkten (0 = neutral)
 var diagnose: Dictionary = _diagnose_neu()  ## Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -278,6 +288,8 @@ func schnappschuss() -> Dictionary:
 		stand["ausbau"] = ausbau.duplicate(true)
 	if konfig.get("immobilien", false):
 		stand["immobilien"] = immobilien.duplicate(true)
+	if konfig.get("zweigbetriebe", false):
+		stand["zweig"] = zweig.duplicate(true)
 	return stand
 
 
@@ -327,6 +339,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.charakter = KernRechnen.ganzzahlig(stand["charakter"]) if stand.get("charakter") != null else null
 	s.ausbau = KernRechnen.ganzzahlig(stand["ausbau"]) if stand.has("ausbau") else _ausbau_neu()
 	s.immobilien = KernRechnen.ganzzahlig(stand["immobilien"]) if stand.has("immobilien") else _immobilien_neu()
+	s.zweig = KernRechnen.ganzzahlig(stand["zweig"]) if stand.has("zweig") else _zweig_neu()
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -517,6 +530,10 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _grundstueck(b)
 		"ausbauen":
 			ergebnis = _ausbauen(b)
+		"zweigbetrieb":
+			ergebnis = _zweigbetrieb(b)
+		"ueberstellen":
+			ergebnis = _ueberstellen(b)
 		"angebot_besuchen":
 			ergebnis = _angebot_besuchen(b)
 		"spielfigur":
@@ -593,6 +610,8 @@ func _zeitbedarf(b: Dictionary) -> Array:
 			a = gefunden
 			if not a.get("besucht", false):
 				weg = _wegzeit(a)
+	if art == "ueberstellen" and b.get("selbst", false):
+		zeit = 0  # die Fahrt hat die Welt schon als zeit_vergeht gebucht
 	if art == "probefahrt" and b.get("selbst") != null:
 		zeit = int(konfig["probefahrt_minuten"])
 	if art == "pruefschritt" and PRUEFSCHRITTE.has(b.get("schritt")):
@@ -926,6 +945,8 @@ func _aufbereiten(b: Dictionary) -> Dictionary:
 	var umfang := str(b.get("umfang", ""))
 	if not cfg["umfang"].has(umfang) or umfang == "keine":
 		return {"ok": false, "grund": "umfang_unbekannt"}
+	if p.has("standort"):
+		return {"ok": false, "grund": "nicht_am_hof"}
 	var sperre := _blockiert(p)
 	if sperre != "":
 		return {"ok": false, "grund": sperre}
@@ -1136,7 +1157,7 @@ func grundstueck_status(gid: String) -> String:
 func hof_voll_ohne(gid: String) -> bool:
 	var grenze: Variant = stellplatz_grenze()
 	var weg: int = int(GRUNDSTUECKE[gid]["plaetze"]) if grundstueck_status(gid) in ["eigen", "gepachtet"] else 0
-	return grenze != null and bestand.size() > int(grenze) - weg
+	return grenze != null and am_hof() > int(grenze) - weg
 
 
 func _grundstueck(b: Dictionary) -> Dictionary:
@@ -1367,6 +1388,134 @@ func ausbau_ansicht() -> Dictionary:
 		"freie_flaeche_qm": freie_flaeche_qm10() / 10, "grundstueck_qm": int(ausbau["grundstueck_qm10"]) / 10,
 		"stellplaetze": ausbau_summe("stellplaetze"), "hebebuehnen": ausbau_summe("hebebuehnen"),
 		"kundenstrom_prozent": ausbau_summe("kundenstrom_prozent")}
+
+
+# ------------------------------------------------------------------ Zweigbetriebe (AP29)
+static func _zweig_neu() -> Dictionary:
+	return {"offen": [], "im_bau": []}
+
+
+## Standkosten je Markttag im Zweigbetrieb: nach dessen Stellplatzkosten im Verhaeltnis zum Hof.
+func _standort_satz(p: Dictionary, satz: int) -> int:
+	if not p.has("standort"):
+		return satz
+	return KernRechnen.teile_gerundet(satz * int(KernAusbauDaten.STANDORTE[p["standort"]]["stellplatzkosten_zehntel"]),
+		KernAusbauDaten.HOF_STELLPLATZKOSTEN_ZEHNTEL)
+
+
+func belegt(standort: String) -> int:
+	var n := 0
+	for p in bestand:
+		if p.get("standort", "") == standort:
+			n += 1
+	return n
+
+
+## offen, im_bau, moeglich oder der Grund, warum nicht (voraussetzung, baustelle_laeuft, liquiditaet).
+func zweig_status(sid: String) -> String:
+	if sid in zweig["offen"]:
+		return "offen"
+	for b in zweig["im_bau"]:
+		if b["standort"] == sid:
+			return "im_bau"
+	var d: Dictionary = KernAusbauDaten.STANDORTE[sid]
+	for v in d["voraussetzung"]:
+		if not v in ausbau["fertig"] and not v in zweig["offen"]:
+			return "voraussetzung"
+	if not (zweig["im_bau"] as Array).is_empty():
+		return "baustelle_laeuft"
+	if int(d["kosten_eur"]) * 100 > kasse_cent:
+		return "liquiditaet"
+	return "moeglich"
+
+
+func _zweigbetrieb(b: Dictionary) -> Dictionary:
+	if not konfig.get("zweigbetriebe", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var sid := str(b.get("standort", ""))
+	if not KernAusbauDaten.STANDORTE.has(sid):
+		return {"ok": false, "grund": "standort_unbekannt"}
+	var status := zweig_status(sid)
+	if status != "moeglich":
+		return {"ok": false, "grund": "schon_gebaut" if status in ["offen", "im_bau"] else status}
+	var d: Dictionary = KernAusbauDaten.STANDORTE[sid]
+	var kosten := int(d["kosten_eur"]) * 100
+	_buche(-kosten)
+	zweig["im_bau"].append({"standort": sid, "rest_tage": maxi(1, int(d["dauer_tage"])), "kosten_cent": kosten})
+	_schreibe("ausbau_geplant", {"stufe": sid, "kosten_eur": eur(kosten), "dauer_tage": int(d["dauer_tage"]),
+		"flaeche_qm": 0, "freie_flaeche_qm": freie_flaeche_qm10() / 10})
+	return {"ok": true, "kosten_cent": kosten, "tage": maxi(1, int(d["dauer_tage"]))}
+
+
+func _zweig_tag() -> void:
+	for b in (zweig["im_bau"] as Array).duplicate():
+		b["rest_tage"] = int(b["rest_tage"]) - 1
+		if int(b["rest_tage"]) > 0:
+			continue
+		zweig["im_bau"].erase(b)
+		zweig["offen"].append(b["standort"])
+		_schreibe("zweigbetrieb_eroeffnet", {"ort": b["standort"], "region": KernAusbauDaten.STANDORTE[b["standort"]]["region"],
+			"kosten_eur": eur(int(b["kosten_cent"])), "hofleitung": "hofleitung"})
+
+
+func _zweig_monat() -> void:
+	var monat := int(modell["zeit"]["markttage_je_marktmonat"])
+	if markttag % monat != 0 or (zweig["offen"] as Array).is_empty():
+		return
+	var kosten: int = HOFLEITUNG_EUR_MONAT * 100 * (zweig["offen"] as Array).size()
+	_buche(-kosten)
+	_schreibe("zweigbetrieb_abgerechnet", {"standorte": (zweig["offen"] as Array).size(), "kosten_eur": eur(kosten),
+		"fahrzeuge": bestand.size() - am_hof()})
+
+
+## Ein Auto zwischen Hof und Zweigbetrieb umstellen. selbst: der Spieler ist es in der Welt selbst gefahren.
+func _ueberstellen(b: Dictionary) -> Dictionary:
+	if not konfig.get("zweigbetriebe", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var p: Variant = _suche(bestand, b.get("fahrzeug"))
+	if p == null:
+		return {"ok": false, "grund": "fahrzeug_unbekannt"}
+	var ziel := str(b.get("standort", ""))
+	if ziel != "hof" and not ziel in zweig["offen"]:
+		return {"ok": false, "grund": "standort_unbekannt"}
+	var von: String = p.get("standort", "hof")
+	if von == ziel:
+		return {"ok": false, "grund": "schon_dort"}
+	var sperre := _blockiert(p)
+	if sperre != "":
+		return {"ok": false, "grund": sperre}
+	if ziel == "hof" and hof_voll():
+		return {"ok": false, "grund": "hof_voll"}
+	if ziel != "hof" and belegt(ziel) >= int(KernAusbauDaten.STANDORTE[ziel]["stellplaetze"]):
+		return {"ok": false, "grund": "standort_voll"}
+	var kosten := 0 if b.get("selbst", false) or haendlerkennzeichen_gilt() else UEBERFUEHRUNG_EUR * 100
+	if kosten > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	_buche(-kosten)
+	p["reparatur_cent"] = int(p["reparatur_cent"]) + kosten
+	if ziel == "hof":
+		p.erase("standort")
+	else:
+		p["standort"] = ziel
+	_schreibe("fahrzeug_ueberstellt", {"fahrzeug": p["id"], "von": von, "nach": ziel, "kosten_eur": eur(kosten)})
+	return {"ok": true, "kosten_cent": kosten}
+
+
+## Fuer das Zweigbetrieb-Fenster: je Standort Status, Plaetze, Belegung, Nachfrage, Kosten. Nur lesen.
+func zweig_ansicht() -> Dictionary:
+	var aus := {}
+	for sid in KernAusbauDaten.STANDORTE:
+		var d: Dictionary = KernAusbauDaten.STANDORTE[sid]
+		var rest := 0
+		for x in zweig["im_bau"]:
+			if x["standort"] == sid:
+				rest = int(x["rest_tage"])
+		aus[sid] = {"status": zweig_status(sid), "stellplaetze": int(d["stellplaetze"]), "belegt": belegt(sid),
+			"nachfrage_promille": int(d["nachfrage_promille"]), "schwerpunkt": (d["schwerpunkt"] as Array).duplicate(),
+			"stellplatzkosten_zehntel": int(d["stellplatzkosten_zehntel"]), "kosten_cent": int(d["kosten_eur"]) * 100,
+			"dauer_tage": int(d["dauer_tage"]), "voraussetzung": (d["voraussetzung"] as Array).duplicate(), "rest_tage": rest}
+	return {"standorte": aus, "hofleitung_cent": HOFLEITUNG_EUR_MONAT * 100 * (zweig["offen"] as Array).size(),
+		"am_hof": am_hof()}
 
 
 # ------------------------------------------------------------------ Zum Verkaeufer fahren (AP22)
@@ -1608,9 +1757,18 @@ func stellplatz_grenze() -> Variant:
 	return grenze
 
 
+## Autos auf dem Hof (und seinen Abstellflaechen); Autos in einem Zweigbetrieb zaehlen dort (AP29).
+func am_hof() -> int:
+	var n := 0
+	for p in bestand:
+		if not p.has("standort"):
+			n += 1
+	return n
+
+
 func hof_voll() -> bool:
 	var grenze: Variant = stellplatz_grenze()
-	return grenze != null and bestand.size() >= int(grenze)
+	return grenze != null and am_hof() >= int(grenze)
 
 
 ## Hat ein Mitbewerber das Angebot zuerst gehabt? (preismodell.wettbewerb, Spiegel von spiel_ref._schon_weg)
@@ -2049,7 +2207,7 @@ func auszeichnung(fid: String, preis_cent: int) -> Dictionary:
 	var niveau: float = bewertung["inseratsniveau_eur"]
 	var vk := preis_cent / 100.0
 	var steuer := KernKalkulation.cent(KernKalkulation.differenzbesteuerung(int(p["ek_cent"]) / 100.0, vk, modell)["umsatzsteuer_eur"])
-	var satz := KernKalkulation.cent(KernKalkulation.standkosten(1, f, bewertung["marktwert_eur"], modell, kanon)["satz_eur_je_markttag"])
+	var satz := _standort_satz(p, KernKalkulation.cent(KernKalkulation.standkosten(1, f, bewertung["marktwert_eur"], modell, kanon)["satz_eur_je_markttag"]))
 	var ziel := int(modell["verkaufswahrscheinlichkeit"]["zielstandzeit_markttage"])
 	var rest_tage := maxi(0, ziel - (markttag - int(p["eingang_markttag"])))
 	var standkosten := int(p["standkosten_cent"]) + satz * rest_tage
@@ -2073,6 +2231,8 @@ func _reparieren(b: Dictionary) -> Dictionary:
 	var bauteil: String = str(b.get("bauteil", ""))
 	if not KernBewertung.STANDARDZUSTAND.has(bauteil):
 		return {"ok": false, "grund": "bauteil_unbekannt"}
+	if p.has("standort"):
+		return {"ok": false, "grund": "nicht_am_hof"}
 	if p.has("aufbereitung_auftrag"):
 		return {"ok": false, "grund": "in_arbeit"}
 	if int(p["fahrzeug"]["zustand"].get(bauteil, 2)) <= 2:
@@ -2143,10 +2303,13 @@ func schritt() -> Array:
 	# 2c. Pacht, Grundsteuer und Bewertung (AP28)
 	if konfig.get("immobilien", false):
 		_immobilien_tag()
+	# 2d. Hofleitung der Zweigbetriebe je Marktmonat (AP29)
+	if konfig.get("zweigbetriebe", false):
+		_zweig_monat()
 	# 3. bestand: Standkosten
 	for p in _nach_nummer(bestand):
 		var wert: float = KernBewertung.marktwert(p["fahrzeug"], tag, markt, modell, kanon)["marktwert_eur"]
-		var satz := KernKalkulation.cent(KernKalkulation.standkosten(1, p["fahrzeug"], wert, modell, kanon)["satz_eur_je_markttag"])
+		var satz := _standort_satz(p, KernKalkulation.cent(KernKalkulation.standkosten(1, p["fahrzeug"], wert, modell, kanon)["satz_eur_je_markttag"]))
 		_buche(-satz)
 		laufend += satz
 		p["standkosten_cent"] += satz
@@ -2169,6 +2332,9 @@ func schritt() -> Array:
 	# 4b. Baustellen, je Spieltag (AP26)
 	if neuer_spieltag and konfig.get("ausbau", false):
 		_ausbau_tag()
+	# 4c. Bau eines Zweigbetriebs, je Spieltag (AP29)
+	if neuer_spieltag and konfig.get("zweigbetriebe", false):
+		_zweig_tag()
 	# 4a. Aufbereitung, nach Fahrzeugnummer
 	for p in _nach_nummer(bestand):
 		if p.has("aufbereitung_auftrag"):
@@ -2225,7 +2391,12 @@ func schritt() -> Array:
 				markt, modell, kanon)["p"]
 		if konfig.get("ruhetag", false):
 			chance = chance * 7.0 / 6.0
-		if konfig.get("ausbau", false) and ausbau_summe("kundenstrom_prozent") != 0:
+		if p.has("standort"):  # Zweigbetrieb: eigene Nachfrage statt Kundenstrom des Hofs (AP29)
+			var st: Dictionary = KernAusbauDaten.STANDORTE[p["standort"]]
+			chance = chance * int(st["nachfrage_promille"]) / 1000.0
+			if p["fahrzeug"]["segment"] in st["schwerpunkt"]:
+				chance = chance * SCHWERPUNKT_PROMILLE / 1000.0
+		elif konfig.get("ausbau", false) and ausbau_summe("kundenstrom_prozent") != 0:
 			chance = chance * (100 + ausbau_summe("kundenstrom_prozent")) / 100.0
 		if KernZufall.zufall(seed, "kunden", p["id"], markttag, 0) >= chance:
 			continue
@@ -2699,7 +2870,7 @@ func _gespraech_zug(b: Dictionary) -> Dictionary:
 				return {"ok": false, "grund": "betrag_ungueltig"}
 			if betrag > KernKalkulation.cent(s.preis):
 				return {"ok": false, "grund": "anrechnung_ueber_preis"}
-			if stellplatz_grenze() != null and bestand.size() > int(stellplatz_grenze()):
+			if stellplatz_grenze() != null and am_hof() > int(stellplatz_grenze()):
 				return {"ok": false, "grund": "hof_voll"}
 			var mw_alt: int = a["marktwert_cent"]
 			_schreibe("inzahlungnahme_angeboten", {"fahrzeug": a["id"], "kunde": g["id"], "angebot_eur": eur(betrag),

@@ -539,7 +539,7 @@ def immobilien(modell, kanon, quests, drehbuch, vd) -> dict:
     """Immobilien-Engine (AP28): Lagerplatz in Walbek kaufen, Halle in Lindhafen pachten, ueber ein Marktjahr
     Pacht, Grundsteuer und Bewertung; dann den Lagerplatz verpachten, die Pacht beenden und verkaufen."""
     seed = "replay-immobilien"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=15_000_000)  # genug fuer einen Grundstueckskauf
+    konfig = dict(S.SPIELMODUS_V7, startkasse_cent=15_000_000)  # genug fuer einen Grundstueckskauf
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -570,6 +570,67 @@ def immobilien(modell, kanon, quests, drehbuch, vd) -> dict:
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), immobilien=s.immobilien_ansicht())}
 
 
+def zweigbetriebe(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Zweigbetriebe (AP29): den Hof bis zur Glasfront des Schauraums ausbauen (K10-Voraussetzung), dann den
+    Zweigbetrieb Grauthal bauen; nach der Eroeffnung zwei Autos hinstellen (eins selbst gefahren, eins per
+    Ueberfuehrung), eins zurueckholen. Abgelehnte: Oberdorne vor Grauthal, Reparatur im Zweigbetrieb."""
+    seed = "replay-zweig"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=120_000_000)  # Schauraum und Zweigbetrieb muessen bezahlbar sein
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    tu({"art": "zweigbetrieb", "standort": "zweigbetrieb_grauthal"})     # Voraussetzung fehlt
+    plan = ["achter_ausstellungsplatz", "hofschild_strasse", "reihe_bestand_mitte_west", "reihe_bestand_mitte_ost",
+            "schauraum_rohbau", "schauraum_glasfront"]
+    tag, bewegt, seit = 0, [], None
+    while True:
+        for st in list(plan):
+            if s.ausbau_status(st) == "moeglich":
+                tu({"art": "ausbauen", "stufe": st})
+                plan.remove(st)
+        if not plan and s.zweig_status("zweigbetrieb_grauthal") == "moeglich":
+            tu({"art": "zweigbetrieb", "standort": "zweigbetrieb_oberdorne"})  # Voraussetzung Grauthal fehlt
+            tu({"art": "zweigbetrieb", "standort": "zweigbetrieb_grauthal"})
+        offen = "zweigbetrieb_grauthal" in s.zweig["offen"]
+        if offen and seit is None:
+            seit = s.markttag
+        if offen or s.zweig["im_bau"] and s.zweig["im_bau"][0]["rest_tage"] <= 20:
+            for _ in range(2):  # erst ansehen, dann kaufen
+                for b in S.bot_befehle(s):
+                    tu(b)
+            S.bot_gespraech(s, tu)
+            for b in S.bot_nach_kauf(s):
+                tu(b)
+        if offen:
+            frei = [p["id"] for p in sorted(s.bestand, key=lambda x: S._nummer(x["id"]))
+                    if not p.get("standort") and not s._blockiert(p) and p["id"] not in bewegt]
+            if frei and len(bewegt) < 3:
+                selbst = len(bewegt) == 0
+                if tu({"art": "ueberstellen", "fahrzeug": frei[0], "standort": "zweigbetrieb_grauthal",
+                       "selbst": selbst})["ok"]:
+                    bewegt.append(frei[0])
+                    if len(bewegt) == 1:
+                        tu({"art": "reparieren", "fahrzeug": frei[0], "bauteil": "bremsen"})  # nicht am Hof
+                        tu({"art": "ueberstellen", "fahrzeug": frei[0], "standort": "zweigbetrieb_grauthal"})
+            if len(bewegt) == 3 and not any(e["befehl"].get("standort") == "hof" for e in tu.befehle):
+                p = s._suche(s.bestand, bewegt[1])
+                if p is not None and p.get("standort") and not s._blockiert(p):
+                    tu({"art": "ueberstellen", "fahrzeug": bewegt[1], "standort": "hof"})
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        tag += 1
+        while s.markttag < tag * s.faktor:
+            s.schritt()
+        if offen and s.markttag >= seit + 28 * 6:
+            break
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    assert "zweigbetrieb_eroeffnet" in ids and "zweigbetrieb_abgerechnet" in ids and "fahrzeug_ueberstellt" in ids
+    return {"name": "zweigbetriebe", "beschreibung": "Zweigbetrieb Grauthal bauen, Autos ueberstellen (AP29, "
+            "2026-11-30).", "seed": seed, "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), zweig=s.zweig_ansicht())}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -596,7 +657,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

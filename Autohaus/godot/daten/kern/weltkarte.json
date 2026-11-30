@@ -882,6 +882,20 @@
       "gebaeude": "autohaus"
     },
     {
+      "id": "zweigbetrieb_grauthal",
+      "strasse": "muehlentor",
+      "t": 0.15,
+      "seite": 1,
+      "gebaeude": "autohaus"
+    },
+    {
+      "id": "zweigbetrieb_oberdorne",
+      "strasse": "dorfstrasse_oberdorne",
+      "t": 0.85,
+      "seite": 1,
+      "gebaeude": "autohaus"
+    },
+    {
       "id": "reifenhaus_jandt",
       "strasse": "drahtzieherweg",
       "t": 0.3,
@@ -1134,6 +1148,18 @@
       {
         "ort": "schrottplatz_immen",
         "aktion": "schrott"
+      },
+      {
+        "ort": "zweigbetrieb_grauthal",
+        "aktion": "zweigbetrieb"
+      },
+      {
+        "ort": "zweigbetrieb_oberdorne",
+        "aktion": "zweigbetrieb"
+      },
+      {
+        "ort": "zweigbetrieb_seegrund",
+        "aktion": "zweigbetrieb"
       }
     ]
   },

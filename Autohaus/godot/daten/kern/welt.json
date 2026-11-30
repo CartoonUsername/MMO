@@ -592,6 +592,28 @@
       "erste_zeile": "Der zweite Hof ist kein Geldhahn, sondern eine zweite Verantwortung."
     },
     {
+      "id": "zweigbetrieb_grauthal",
+      "name_de": "Zweigbetrieb Grauthal-Mitte",
+      "name_en": "Grauthal-Mitte branch",
+      "region": "grauthal_mitte",
+      "strasse": "muehlentor",
+      "art_de": "Eigener Betrieb",
+      "art_en": "Own business",
+      "atmosphaere": "Zweiundzwanzig Plaetze auf engem Grund am Muehlentor, gegenueber das Autohaus Lenkeit. Hier zahlen die Leute mehr und schauen genauer hin.",
+      "erste_zeile": "In der Stadt verkauft sich ein Kompakter schneller als in Walbek - und jeder Platz kostet mehr."
+    },
+    {
+      "id": "zweigbetrieb_oberdorne",
+      "name_de": "Zweigbetrieb Oberdorne",
+      "name_en": "Oberdorne branch",
+      "region": "oberdorne",
+      "strasse": "dorfstrasse_oberdorne",
+      "art_de": "Eigener Betrieb",
+      "art_en": "Own business",
+      "atmosphaere": "Dreissig Plaetze auf billigem Grund am Dorfausgang, nebenan die Klassikerhalle. Allrad im Winter, sonst viel Zeit zum Warten.",
+      "erste_zeile": "Platz ist hier kein Problem. Kunden schon."
+    },
+    {
       "id": "reifenhaus_jandt",
       "name_de": "Reifenhaus Jandt",
       "name_en": "Jandt tyre shop",

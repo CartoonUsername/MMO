@@ -183,3 +183,8 @@ class NamenImDrehbuch(unittest.TestCase):
         self.assertIn("Du bist Ada Probe", text)
         self.assertEqual(spiel.namen()["name_sie"], "Frau Probe")
         self.assertEqual(spiel.namen()["anrede_brief"], "Sehr geehrte Frau Probe")
+
+    def test_textmodus_zweige(self):
+        spiel, text, _ = _lauf("probe-2", "1\n1\nszene\n1\n1\n1\n1\nzweige\nzweig grauthal\numstellen f1 seegrund\nende\n")
+        self.assertIn("zweigbetrieb_grauthal: voraussetzung", text)
+        self.assertEqual(spiel.spiel.zweig["im_bau"], [])
