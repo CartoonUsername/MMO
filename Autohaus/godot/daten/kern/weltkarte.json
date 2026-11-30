@@ -1071,7 +1071,9 @@
       "verbindung_landstrasse_lindhafen",
       "dorfstrasse_oberdorne"
     ],
-    "sichtweite_m": 450
+    "sichtweite_m": 450,
+    "fussgaenger": 40,
+    "status_ap16": "Vorschlag (Claude), AP16: Ampeln an Kreuzungen mit einer Strasse ab 10 m Breite (20 s gruen je Achse, 3 s alle rot), Brems-, Blink- und Warnlichter, Fussgaenger auf Gehwegen der Ortsstrassen, angefahrene Wagen halten 6 s mit Warnblinker. Nur Darstellung."
   },
   "ortsaktionen": {
     "status": "Vorschlag (Claude) zum Inhaberwunsch 'Fahren zu Orten mit Spielwirkung' vom 2026-11-30: An diesen Orten haeltst du mit dem Auto an und loest eine Spielhandlung aus. Regeln und Kosten stehen im Kern (spiel_ref.py), hier nur Ort, Handlung und Haltekreis.",

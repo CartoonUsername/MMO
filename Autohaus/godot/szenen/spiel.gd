@@ -191,6 +191,11 @@ func _auf_fenster_befehl(b: Dictionary, f: FensterBasis) -> void:
 		_aktualisiere()
 		f.zeichne()
 		return
+	if b["art"] in ["pruefschritt", "pruefroutine"]:
+		_melde(r, T.t("besichtigung.geprueft.meldung"))
+		_aktualisiere()
+		f.zeichne()
+		return
 	if b["art"] == "probefahrt":
 		_melde(r, _probefahrt_text(r))
 		_aktualisiere()
@@ -945,10 +950,20 @@ func _mache_bilder(ordner: String) -> void:
 	auktion_fenster.schliesse()
 	# Handelsbildschirme (ap_bildschirme_handel)
 	_lies_alles()
-	boerse_fenster.oeffne(spiel, kanon, spiel.angebote[0]["id"] if not spiel.angebote.is_empty() else "")
+	while spiel.angebote.is_empty() and spiel.markttag < 400:  # Sonntag: keine Angebote, weiter bis Montag
+		spiel.schritt()
+	_aktualisiere()
+	var zeigen: Dictionary = spiel.angebote[0] if not spiel.angebote.is_empty() else {}
+	for x in spiel.angebote:
+		if not KernSpiel.betrug_offen(x["fahrzeug"]).is_empty():
+			zeigen = x  # ein Angebot mit Betrug zeigt die Hinweise (AP17)
+			break
+	boerse_fenster.oeffne(spiel, kanon, zeigen.get("id", ""))
 	await _bild(ordner, "spiel-7-boerse")
 	if not spiel.angebote.is_empty():
 		_auf_fenster_befehl({"art": "pruefen", "angebot": boerse_fenster.gewaehlt}, boerse_fenster)
+		for schritt in ["papierpruefung", "lackschichtmessung"]:
+			_auf_fenster_befehl({"art": "pruefschritt", "angebot": boerse_fenster.gewaehlt, "schritt": schritt}, boerse_fenster)
 		boerse_fenster.ansicht = "besichtigung"
 		boerse_fenster.zeichne()
 		await _bild(ordner, "spiel-8-besichtigung")

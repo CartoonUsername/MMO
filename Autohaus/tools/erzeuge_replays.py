@@ -373,7 +373,7 @@ def betrugs_bot(modell, kanon, quests, drehbuch, vd) -> dict:
 
 def abende(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-abende"
-    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS_V4), quests, vd)
     tu = Aufnahme(s)
     berichte = []
 
@@ -397,8 +397,43 @@ def abende(modell, kanon, quests, drehbuch, vd) -> dict:
         bis((tag + 1) * s.faktor)
     assert any(not e["ok"] and e["befehl"]["art"] == "markt_beobachten" for e in tu.befehle), "Ruhetag"
     return {"name": "abende", "beschreibung": "Abendabschluss und Ruhetag (AP11, 2026-11-30).", "seed": seed,
-            "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag, "befehle": tu.befehle,
+            "konfig": S.SPIELMODUS_V4, "mit_geschichte": True, "markttage": s.markttag, "befehle": tu.befehle,
             "pruefwerte": dict(pruefwerte(s), abendberichte=berichte)}
+
+
+def diagnose(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Diagnose-Meisterschaft (AP17): jedes Angebot mit Sichtpruefung, Betrugsverdacht mit Papieren, Historie,
+    Lackschicht und Fehlerspeicher nachgehen, ab zehn Besichtigungen die Kurzrunde; Kaeufe wie der Story-Bot."""
+    seed = "replay-diagnose"
+    s = S.Spiel(seed, modell, kanon, dict(S.SPIELMODUS), quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    for tag in range(28):
+        for a in list(s.angebote):
+            if a.get("geprueft") or a not in s.angebote:
+                continue
+            if s.routine_frei("kurz"):
+                tu({"art": "pruefroutine", "angebot": a["id"], "routine": "kurz"})
+            else:
+                tu({"art": "pruefen", "angebot": a["id"]})
+            if a.get("hinweise") and not a.get("betrug_erkannt"):
+                for schritt in ("papierpruefung", "historienabgleich", "lackschichtmessung", "fehlerspeicher"):
+                    tu({"art": "pruefschritt", "angebot": a["id"], "schritt": schritt})
+        for b in S.bot_befehle(s)[:4]:
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    arten = {e["befehl"]["art"] for e in tu.befehle if e["ok"]}
+    assert {"pruefroutine", "pruefschritt"} <= arten, arten
+    return {"name": "diagnose", "beschreibung": "Diagnose-Meisterschaft, Pruefschritte und Kurzrunde (AP17, "
+            "2026-11-30).", "seed": seed, "konfig": S.SPIELMODUS, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), diagnose=s.diagnose_ansicht())}
 
 
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
@@ -427,7 +462,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

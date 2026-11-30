@@ -100,6 +100,13 @@
       "bereich": "einkauf",
       "beschreibung": "Ein Gebot liegt ueber dem selbst gesetzten Limit – das messbare Gegenstueck zur Reue.",
       "parameter": {"los": "id", "limit_eur": "betrag_eur", "gebot_eur": "betrag_eur", "abstand_prozent": "prozent"}
+    },
+    {
+      "id": "meisterschaftsstufe_erreicht",
+      "bereich": "meisterschaft_sammlung",
+      "beschreibung": "Eine Meisterschaftsleiste steigt eine Stufe; bei der Diagnose waechst damit der Diagnosebonus (K9 meisterschaft.stufen).",
+      "parameter": {"bereich": "id", "stufe": "ganzzahl", "diagnosebonus": "ganzzahl"},
+      "_begruendung": "AP17 (2026-11-30, Vorschlag Claude): Die Stufen 1 bis 5 aus K9 meisterschaft brauchen ein Ereignis, an dem Anzeige, Erfolge und Abendbericht haengen koennen; der Kanon kennt nur beziehungsstufe_erreicht."
     }
   ],
 

@@ -1061,6 +1061,46 @@
       "en": "What you know",
       "bildschirm": "besichtigung"
     },
+    "besichtigung.diagnose.zeile": {
+      "de": "Diagnose: Stufe {stufe}, {name}. Bonus {bonus} Punkte auf jeden Prüfschritt.",
+      "en": "Diagnosis: level {stufe}, {name}. Bonus of {bonus} points on every check.",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.routine.zeile": {
+      "de": "{routine}: alles in einem Gang, {minuten} Minuten",
+      "en": "{routine}: all in one go, {minuten} minutes",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.routine_gesperrt.zeile": {
+      "de": "{routine} kommt mit mehr Erfahrung.",
+      "en": "{routine} comes with more experience.",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.hinweis_historie_tacho.zeile": {
+      "de": "Die Datenbank kennt einen höheren Kilometerstand von einer früheren HU.",
+      "en": "The database holds a higher mileage from an earlier inspection.",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.hinweis_historie_unfall.zeile": {
+      "de": "Die Datenbank kennt eine Schadenmeldung zu diesem Fahrzeug.",
+      "en": "The database holds a damage report for this vehicle.",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.betrug_nachgewiesen.zeile": {
+      "de": "Nachgewiesen: {muster}. Der Verkäufer geht mit dem Preis herunter.",
+      "en": "Proven: {muster}. The seller lowers the price.",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.verdacht_tacho.zeile": {
+      "de": "Zwei Hinweise auf einen zurückgedrehten Tacho: ein Verdacht, noch kein Beweis.",
+      "en": "Two signs of a wound-back odometer: a suspicion, not yet proof.",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.hinweise_betrug.titel": {
+      "de": "Auffälligkeiten",
+      "en": "Warning signs",
+      "bildschirm": "besichtigung"
+    },
     "boerse.abgelehnt.meldung": {
       "de": "Angebot verworfen.",
       "en": "Offer dismissed.",

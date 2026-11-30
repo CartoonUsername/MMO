@@ -34,7 +34,7 @@ inserieren f2
 inserieren f3
 zaubern
 tag 3
-kunde v1
+kunde v2
 bedarf
 zeigen
 forderung
@@ -45,7 +45,7 @@ ende
 """
 
 
-def _lauf(seed="probe-1", skript=SKRIPT):
+def _lauf(seed="probe-2", skript=SKRIPT):
     aus, auf = io.StringIO(), io.StringIO()
     spiel = T.Textspiel(seed, aus=aus, aufzeichnung=auf)
     spiel.spiele(io.StringIO(skript))
@@ -71,7 +71,7 @@ class Textmodus(unittest.TestCase):
 
     def test_aufzeichnung_spielt_identisch_nach(self):
         """Der Textmodus rechnet nichts selbst: die mitgeschriebenen Befehle ergeben denselben Spielstand."""
-        nach = S.Spiel("probe-1", self.spiel.spiel.modell, self.spiel.kanon_roh, dict(T.SPIELMODUS),
+        nach = S.Spiel("probe-2", self.spiel.spiel.modell, self.spiel.kanon_roh, dict(T.SPIELMODUS),
                        self.spiel.quests, self.spiel.spiel.verhandlung)
         for zeile in self.aufzeichnung.splitlines():
             e = json.loads(zeile)

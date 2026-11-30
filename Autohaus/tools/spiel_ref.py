@@ -81,6 +81,8 @@ KONFIG = {
     # Sonntag als Ruhetag (Kanon welt.kalender.ruhetag, K6: kurzer Tag ohne Kundenverkehr): keine neuen Angebote,
     # keine Kunden, Orte geschlossen; die Nachfrage der Woche verteilt sich auf die sechs offenen Tage (x 7/6).
     "ruhetag": False,
+    # Diagnose-Meisterschaft (K9 meisterschaft, AP17) steht bewusst nicht hier, sondern nur im SPIELMODUS: so bleiben
+    # die Schnappschuesse aelterer Replays byte-gleich (Abfrage mit konfig.get("diagnose", False)).
 }
 
 TAGESUHR = {"beginn": 7 * 60, "feierabend": 19 * 60,
@@ -89,7 +91,7 @@ TAGESUHR = {"beginn": 7 * 60, "feierabend": 19 * 60,
                         "markt_beobachten": 20, "kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120,
                         "zertifizierung": 30}}
 # Handlungen an einem Angebot: beim ersten Mal kommt die Wegzeit dazu (hinfahren, Termin, zurueck).
-MIT_WEG = ("pruefen", "probefahrt", "pruefauftrag", "kaufen")
+MIT_WEG = ("pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine")
 
 # K9 pruefschritte.deckt_auf, beschraenkt auf die neun Baugruppen (Test gegen inspektion.json).
 SICHT_DECKT = ["karosserie", "lack", "reifen", "bremsen", "innenraum"]
@@ -112,6 +114,46 @@ PRUEFSTUFEN_FOLGE = ["sichtpruefung", "probefahrt", "technikpruefung", "vollchec
 # Ohne Zugriff auf das Auto keine Werkstatt und kein Gutachter (K9 einkaufsquellen: nur Fotos).
 OHNE_WERKSTATT = ["onlineauktion", "import"]
 VOLLCHECK_PRUEFPUNKTE = 80  # R2 Abschnitt 8: TUEV NORD Gebrauchtwagencheck mit 80 Pruefpunkten
+# Diagnose-Meisterschaft (K9 meisterschaft.stufen, AP17): Bonus in Prozentpunkten je Stufe 1 bis 5. Aufstieg nur ueber
+# eine Quote oder Serie, nie ueber Menge allein (K9 kein_grind): (Stufe, mindestens Kaeufe, Hinweisquote in Prozent
+# ueber die letzten 20 Kaeufe). Stufe 5: Stufe 4 und zehn Kaeufe in Folge ohne uebersehenen Betrug. Vorschlag (Claude).
+DIAGNOSEBONUS = (0, 6, 12, 18, 24)
+DIAGNOSE_STUFEN = ((2, 5, 50), (3, 10, 70), (4, 20, 80))
+DIAGNOSE_SERIE_STUFE5 = 10
+DIAGNOSE_FENSTER = 20
+# K9 betrugsmuster.hinweise (Reihenfolge wie in inspektion.json; Test dagegen): (Pruefschritt, Erkennbarkeit, Art).
+# Dazu je ein Eintrag fuer den Historienabgleich (K9 gegenprobe: Datenbank mit HU-Staenden und Schadenmeldungen,
+# Trefferwahrscheinlichkeit des Schritts 70). Ein Muster ist nachgewiesen mit einem messbaren Hinweis, beim Unfall
+# auch mit zwei Hinweisen; zwei Hinweise auf den Tacho sind ein Verdacht (Kanon tachomanipulation_vermutet).
+BETRUGSHINWEISE = {
+    "tachomanipulation": [("papierpruefung", 75, "papier"), ("sichtpruefung", 65, "sichtbar"),
+                          ("papierpruefung", 60, "papier"), ("fehlerspeicher", 80, "messbar"),
+                          ("sichtpruefung", 45, "sichtbar"), ("historienabgleich", 70, "messbar")],
+    "unfall_verschwiegen": [("sichtpruefung", 60, "sichtbar"), ("lackschichtmessung", 90, "messbar"),
+                            ("unterbodenpruefung", 80, "sichtbar"), ("papierpruefung", 55, "papier"),
+                            ("historienabgleich", 70, "messbar")],
+}
+# K9 betrugsmuster unfall_verschwiegen.haeufigkeit_prozent je Quelle (Anteil aller Angebote). Verschwiegen werden kann
+# nur ein echter Unfall ab "leicht" (K1-Erzeugung: 26 Prozent der Fahrzeuge); daher die Schwelle Rate / 26.
+UNFALL_VERSCHWIEGEN_PROZENT = {"privatinserat": 10, "zeitungsanzeige": 11, "haendlerauktion": 6, "onlineauktion": 8,
+                               "inzahlungnahme": 9, "insolvenzposten": 7, "behoerdenverkauf": 3, "leasingrueckgabe": 4,
+                               "haendlerkollege": 5, "import": 14, "nachlass": 5, "bekanntenkreis": 3}
+UNFALL_ANTEIL_PROZENT = 26
+# Einzelne Pruefschritte am Angebot (K9 pruefschritte: Kosten, Minuten, Baugruppen mit Trefferwahrscheinlichkeit).
+PRUEFSCHRITTE = {
+    "papierpruefung": {"kosten_eur": 0, "minuten": 15, "treffer": {}},
+    "historienabgleich": {"kosten_eur": 15, "minuten": 10, "treffer": {}},
+    "lackschichtmessung": {"kosten_eur": 29, "minuten": 15, "treffer": {"karosserie": 90, "lack": 90}},
+    "fehlerspeicher": {"kosten_eur": 25, "minuten": 15, "treffer": {"motor": 85, "getriebe": 85, "elektrik": 85}},
+}
+# K9 pruefroutinen: Kurzrunde (Sichtpruefung und Kaltstart) ab 10 Besichtigungen, Hausrunde (dazu Probefahrt und
+# Papiere) ab 30 Besichtigungen und Diagnosestufe 3; Minuten = Summe der K9-Schritte der Routine (Inserat lesen und
+# Innenraum oeffnen stecken im Befehl pruefen), Zeitgewinn gegen die Einzelschritte in Prozent.
+KALTSTART_TREFFER = {"motor": 65, "elektrik": 65}
+PRUEFROUTINEN = {
+    "kurz": {"id": "routine_kurz", "besichtigungen": 10, "stufe": 1, "minuten": 28, "zeitgewinn_prozent": 25},
+    "haus": {"id": "routine_standard", "besichtigungen": 30, "stufe": 3, "minuten": 83, "zeitgewinn_prozent": 35},
+}
 # Orte mit Spielwirkung (Inhaberwunsch 2026-11-30): HU an der Pruefstelle, Aufbereitung in Walbek. Eine HU ist
 # faellig, wenn sie fehlt, ueberfaellig ist oder in den naechsten drei Marktmonaten ablaeuft (wie angebot_info).
 HU_ORT = "pruefstelle_grauthal"
@@ -174,14 +216,17 @@ def _nummer(kennung: str) -> int:
 # So spielt das Spiel (Godot-Szene, Textmodus, Story-Bot): Gespraech, V8-Betrieb, Stellplaetze, Pleite.
 SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": True, "stellplaetze": 7,
               "zahlungsunfaehigkeit": True, "bot_reserve_cent": 800_000, "pruefstufen_getrennt": True,
-              "tagesuhr": True, "ruhetag": True}
+              "tagesuhr": True, "ruhetag": True, "diagnose": True}
 # Der Spielmodus vor der Probefahrt-Pruefstufe (bis 2026-11-29): Golden-Vektoren und Replays aus dieser Zeit
 # laufen weiter damit und bleiben unveraendert gueltig.
-SPIELMODUS_V1 = {k: v for k, v in SPIELMODUS.items() if k not in ("pruefstufen_getrennt", "tagesuhr", "ruhetag")}
+SPIELMODUS_V1 = {k: v for k, v in SPIELMODUS.items() if k not in ("pruefstufen_getrennt", "tagesuhr", "ruhetag",
+                                                                  "diagnose")}
 # Der Spielmodus vor der Tagesuhr (bis Mittag 2026-11-30): die Replays dieses Tages laufen weiter damit.
-SPIELMODUS_V2 = {k: v for k, v in SPIELMODUS.items() if k not in ("tagesuhr", "ruhetag")}
+SPIELMODUS_V2 = {k: v for k, v in SPIELMODUS.items() if k not in ("tagesuhr", "ruhetag", "diagnose")}
 # Der Spielmodus vor dem Ruhetag (bis Abend 2026-11-30): Replays mit Tagesuhr, aber ohne Sonntag.
-SPIELMODUS_V3 = {k: v for k, v in SPIELMODUS.items() if k != "ruhetag"}
+SPIELMODUS_V3 = {k: v for k, v in SPIELMODUS.items() if k not in ("ruhetag", "diagnose")}
+# Der Spielmodus vor der Diagnose-Meisterschaft (bis Abend 2026-11-30): Replay mit Abendberichten.
+SPIELMODUS_V4 = {k: v for k, v in SPIELMODUS.items() if k != "diagnose"}
 
 
 class Spiel:
@@ -225,6 +270,7 @@ class Spiel:
         self.kredit: dict | None = None  # Betriebsmittelkredit der Regionalbank (nur wenn aufgenommen)
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
+        self.diagnose = self._diagnose_neu()  # Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
         self.inspektion: dict | None = None  # daten/inspektion.json (K9), nur fuer die Anzeige-Hilfen
         self._wochenbuch = {"ergebnis": 0, "verkaeufe": 0, "einkaeufe": 0}
         self._quartalsbuch = {"ergebnis": 0, "umsatz": 0}
@@ -286,6 +332,10 @@ class Spiel:
             self.zaehler["angebot"] += 1
             nr = self.zaehler["angebot"]
             f = P.erzeuge_angebot(self.seed, nr, tag, self.konfig["region"], self.modell, self.kanon)
+            if self.konfig.get("diagnose", False) and f.unfall in ("leicht", "mittel", "schwer") and \
+                    P._gleichverteilt(self.seed, "unfall_verschwiegen", nr) * UNFALL_ANTEIL_PROZENT \
+                    < UNFALL_VERSCHWIEGEN_PROZENT.get(f.einkaufsquelle, 0):
+                f.unfall_offengelegt = False  # der Verkaeufer verschweigt ihn (K9 unfall_verschwiegen)
             mw = P.marktwert(f, tag, self.markt, modell=self.modell, kanon=self.kanon)["marktwert_eur"]
             forderung = cent(self._forderung(f, mw, nr, tag))
             a = {"id": f"a{nr}", "fahrzeug": vars(f), "forderung_cent": forderung,
@@ -376,6 +426,10 @@ class Spiel:
             ergebnis = self._probefahrt(b)
         elif art == "pruefauftrag":
             ergebnis = self._pruefauftrag(b)
+        elif art == "pruefschritt":
+            ergebnis = self._pruefschritt(b)
+        elif art == "pruefroutine":
+            ergebnis = self._pruefroutine(b)
         elif art == "hu_vorfuehren":
             ergebnis = self._hu_vorfuehren(b)
         elif art == "aufbereiten":
@@ -436,6 +490,11 @@ class Spiel:
                 weg = self._wegzeit(a)
         if art == "probefahrt" and b.get("selbst") is not None:
             zeit = int(self.konfig["probefahrt_minuten"])
+        if art == "pruefschritt" and b.get("schritt") in PRUEFSCHRITTE:
+            zeit = int(PRUEFSCHRITTE[b["schritt"]]["minuten"])
+        if art == "pruefroutine" and b.get("routine") in PRUEFROUTINEN:
+            r = PRUEFROUTINEN[b["routine"]]
+            zeit = K.teile_gerundet(int(r["minuten"]) * (100 - int(r["zeitgewinn_prozent"])), 100)
         return zeit + weg, weg, a
 
     def _zeit_vergeht(self, b: dict) -> dict:
@@ -545,6 +604,7 @@ class Spiel:
             return {"ok": False, "grund": "liquiditaet"}
         if kosten:
             self._buche(-kosten)
+        schon = bool(a.get("geprueft"))
         a["geprueft"] = True
         deckt = list(P.STANDARDZUSTAND)
         if self.konfig["pruefstufen_getrennt"]:
@@ -553,7 +613,12 @@ class Spiel:
         befunde = [bt for bt in P.STANDARDZUSTAND if bt in deckt and a["fahrzeug"]["zustand"].get(bt, 2) >= 3]
         self._schreibe("sichtpruefung_durchgefuehrt", {"fahrzeug": a["id"], "befunde": befunde,
                                                        "dauer_minuten": self.konfig["sichtpruefung_minuten"]})
-        return {"ok": True, "befunde": befunde}
+        hinweise = []
+        if self.konfig.get("diagnose", False):
+            if not schon:
+                self.diagnose["besichtigungen"] += 1
+            hinweise = self._hinweise_suchen(a, "sichtpruefung")
+        return {"ok": True, "befunde": befunde, "hinweise": hinweise}
 
     @staticmethod
     def _vereinige(alt: list, neu: list) -> list[str]:
@@ -612,7 +677,7 @@ class Spiel:
         nr = _nummer(a["id"])
         f = a["fahrzeug"]
         deckt = [bt for bt, treffer in PRUEFAUFTRAG[stufe]["treffer"].items()
-                 if P._gleichverteilt(self.seed, stufe, nr, bt) * 100 < treffer]
+                 if P._gleichverteilt(self.seed, stufe, nr, bt) * 100 < self._mit_bonus(treffer)]
         a["pruefstufen"] = list(a.get("pruefstufen", [])) + [stufe]
         a["gehalten"] = True
         a["geprueft_bauteile"] = self._vereinige(a.get("geprueft_bauteile", []), deckt)
@@ -979,7 +1044,7 @@ class Spiel:
         nr = _nummer(a["id"])
         if selbst is None:
             deckt = [bt for bt, treffer in PROBEFAHRT_TREFFER.items()
-                     if P._gleichverteilt(self.seed, "probefahrt", nr, bt) * 100 < treffer]
+                     if P._gleichverteilt(self.seed, "probefahrt", nr, bt) * 100 < self._mit_bonus(treffer)]
         else:
             deckt = list(selbst) + ["elektrik"]
         a["probefahrt"] = True
@@ -989,6 +1054,196 @@ class Spiel:
                                                     else "verkaeufer", "zweck": "eigene_pruefung",
                                                     "auffaelligkeiten": befunde})
         return {"ok": True, "befunde": befunde, "geprueft": self._vereinige([], deckt), "kosten_cent": kosten}
+
+    # ------------------------------------------------------------------ Diagnose-Meisterschaft (K9, AP17)
+    @staticmethod
+    def _diagnose_neu() -> dict:
+        return {"stufe": 1, "besichtigungen": 0, "kaeufe": 0, "fenster": [], "serie": 0}
+
+    def _mit_bonus(self, treffer: int) -> int:
+        """Trefferwahrscheinlichkeit plus Diagnosebonus, hoechstens 97 (nichts ist sicher)."""
+        bonus = DIAGNOSEBONUS[int(self.diagnose["stufe"]) - 1] if self.konfig.get("diagnose", False) else 0
+        return min(97, int(treffer) + bonus) if bonus else int(treffer)
+
+    @staticmethod
+    def betrug_offen(f: dict) -> list[str]:
+        """Betrugsmuster, die am Fahrzeug stecken und noch nicht aufgedeckt sind (feste Reihenfolge)."""
+        muster = []
+        if f.get("tacho_manipuliert") and not f.get("tacho_nachgewiesen"):
+            muster.append("tachomanipulation")
+        if f.get("unfall", "keine") != "keine" and not f.get("unfall_offengelegt", True):
+            muster.append("unfall_verschwiegen")
+        return muster
+
+    def _hinweise_suchen(self, a: dict, schritt: str) -> list[str]:
+        """Hinweise eines Pruefschritts auf Betrug (K9 betrugsmuster.hinweise): jeder ist mit seiner Erkennbarkeit
+        plus Diagnosebonus sichtbar (fester Seed je Angebot und Hinweis). Danach: Verdacht oder Nachweis."""
+        f, nr, neu = a["fahrzeug"], _nummer(a["id"]), []
+        for muster in self.betrug_offen(f):
+            for i, (s, erkennbar, art) in enumerate(BETRUGSHINWEISE[muster]):
+                hid = f"{muster}_{i + 1}"
+                if s != schritt or hid in a.get("hinweise", []):
+                    continue
+                if P._gleichverteilt(self.seed, "hinweis", nr, hid) * 100 < self._mit_bonus(erkennbar):
+                    a.setdefault("hinweise", []).append(hid)
+                    neu.append(hid)
+                    self._schreibe("hinweis_erkannt", {"fahrzeug": a["id"], "hinweis": hid, "art": art,
+                                                       "pruefschritt": schritt, "vor_kauf": True})
+        for muster in self.betrug_offen(f):
+            eigene = [h for h in a.get("hinweise", []) if h.startswith(muster + "_")]
+            messbar = [h for h in eigene if BETRUGSHINWEISE[muster][int(h.rsplit("_", 1)[1]) - 1][2] == "messbar"]
+            if messbar or (muster == "unfall_verschwiegen" and len(eigene) >= 2):
+                self._betrug_nachgewiesen(a, muster, schritt)
+            elif muster == "tachomanipulation" and len(eigene) >= 2 and not a.get("verdacht_tacho"):
+                a["verdacht_tacho"] = True
+                self._schreibe("tachomanipulation_vermutet", {"fahrzeug": a["id"], "hinweise": eigene,
+                                                              "pruefstufe": self.pruefstufe(a)})
+        return neu
+
+    def _betrug_nachgewiesen(self, a: dict, muster: str, schritt: str) -> None:
+        """Nachweis vor dem Kauf: das Fahrzeug gilt als offengelegt (Marktwert sinkt nach K1 historie), der
+        Verkaeufer geht mit der Forderung im selben Verhaeltnis herunter. Vorschlag (Claude)."""
+        f = a["fahrzeug"]
+        h = self.modell["historie"]
+        if muster == "tachomanipulation":
+            f["tacho_nachgewiesen"] = True
+            faktor = float(h["tachomanipulation"]["faktor_nach_nachweis"])
+            self._schreibe("tachomanipulation_nachgewiesen", {
+                "fahrzeug": a["id"], "beweis": schritt, "vor_kauf": True,
+                "abweichung_km": int(f.get("km_echt") or f["km"]) - int(f["km"])})
+        else:
+            f["unfall_offengelegt"] = True
+            bagatelle = f["unfall"] == "bagatelle" and float(f.get("unfall_reparaturkosten_eur", 0)) <= \
+                float(h["unfall_deklariert"]["bagatellgrenze_reparaturkosten_eur"])
+            faktor = 1.0 if bagatelle else float(h["unfall_deklariert"].get(f["unfall"], 1.0))
+            self._schreibe("unfallschaden_verschwiegen_entdeckt", {"fahrzeug": a["id"], "schwere": f["unfall"],
+                                                                   "quelle": schritt, "vor_kauf": True})
+        a.setdefault("betrug_erkannt", []).append(muster)
+        zehntausendstel = int(round(faktor * 10000))
+        a["forderung_cent"] = K.teile_gerundet(a["forderung_cent"] * zehntausendstel, 10000)
+        a["marktwert_cent"] = K.teile_gerundet(a["marktwert_cent"] * zehntausendstel, 10000)
+
+    def _pruefschritt(self, b: dict) -> dict:
+        """Ein einzelner Pruefschritt am Angebot (K9 pruefschritte): Papiere, Historienabgleich, Lackschichtmessung,
+        Fehlerspeicher. Bezahlt sofort, Ergebnis sofort; deckt Baugruppen und Betrugshinweise auf."""
+        if not self.konfig.get("diagnose", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        a = self._suche(self.angebote, b.get("angebot"))
+        if a is None:
+            return {"ok": False, "grund": "angebot_unbekannt"}
+        schritt = b.get("schritt")
+        if schritt not in PRUEFSCHRITTE:
+            return {"ok": False, "grund": "schritt_unbekannt"}
+        if schritt in a.get("schritte", []):
+            return {"ok": False, "grund": "schon_geprueft"}
+        if schritt in ("lackschichtmessung", "fehlerspeicher") and a["fahrzeug"]["einkaufsquelle"] in OHNE_WERKSTATT:
+            return {"ok": False, "grund": "kein_zugriff"}
+        kosten = cent(PRUEFSCHRITTE[schritt]["kosten_eur"])
+        if kosten > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        if kosten:
+            self._buche(-kosten)
+        return dict(self._schritt_ausfuehren(a, schritt, PRUEFSCHRITTE[schritt]["treffer"]), ok=True,
+                    kosten_cent=kosten)
+
+    def _schritt_ausfuehren(self, a: dict, schritt: str, treffer: dict) -> dict:
+        nr = _nummer(a["id"])
+        deckt = [bt for bt, t in treffer.items() if P._gleichverteilt(self.seed, schritt, nr, bt) * 100 < self._mit_bonus(t)]
+        a["schritte"] = list(a.get("schritte", [])) + [schritt]
+        if deckt:
+            a["geprueft_bauteile"] = self._vereinige(a.get("geprueft_bauteile", []), deckt)
+        befunde = [bt for bt in P.STANDARDZUSTAND if bt in deckt and a["fahrzeug"]["zustand"].get(bt, 2) >= 3]
+        vorher = list(a.get("betrug_erkannt", []))
+        hinweise = self._hinweise_suchen(a, schritt)
+        if schritt == "papierpruefung":
+            self._schreibe("papiere_geprueft", {"fahrzeug": a["id"], "dokumente": ["zb1", "zb2", "serviceheft", "hu_bericht"],
+                                                "widersprueche": len(hinweise), "dauer_minuten": PRUEFSCHRITTE[schritt]["minuten"]})
+        elif schritt in PRUEFSCHRITTE:
+            neu = [m for m in a.get("betrug_erkannt", []) if m not in vorher]
+            self._schreibe("gegenprobe_durchgefuehrt", {
+                "fahrzeug": a["id"], "muster": neu[0] if neu else "keins", "mittel": schritt,
+                "ergebnis": "nachgewiesen" if neu else "unauffaellig", "kosten_eur": PRUEFSCHRITTE[schritt]["kosten_eur"]})
+        return {"befunde": befunde, "hinweise": hinweise, "geprueft": self._vereinige([], deckt)}
+
+    def routine_frei(self, routine: str) -> bool:
+        r = PRUEFROUTINEN.get(routine)
+        return bool(r) and self.konfig.get("diagnose", False) and self.diagnose["besichtigungen"] >= r["besichtigungen"] \
+            and self.diagnose["stufe"] >= r["stufe"]
+
+    def _pruefroutine(self, b: dict) -> dict:
+        """Pruefroutine in einem Klick (K9 pruefroutinen): Kurzrunde = Sichtpruefung und Kaltstart, Hausrunde dazu
+        Probefahrt mit dem Verkaeufer und Papiere. Gleiche Wuerfe wie die Einzelschritte, weniger Zeit."""
+        if not self.konfig.get("diagnose", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        a = self._suche(self.angebote, b.get("angebot"))
+        if a is None:
+            return {"ok": False, "grund": "angebot_unbekannt"}
+        routine = b.get("routine")
+        if routine not in PRUEFROUTINEN:
+            return {"ok": False, "grund": "routine_unbekannt"}
+        if not self.routine_frei(routine):
+            return {"ok": False, "grund": "routine_gesperrt"}
+        if a.get("geprueft"):
+            return {"ok": False, "grund": "schon_geprueft"}
+        kasse_vorher = self.kasse_cent
+        schritte = 2
+        befunde = list(self._pruefen({"angebot": a["id"]})["befunde"])
+        befunde += self._schritt_ausfuehren(a, "kaltstart", KALTSTART_TREFFER)["befunde"]
+        if routine == "haus":
+            schritte = 4
+            if not a.get("probefahrt") and a["fahrzeug"]["einkaufsquelle"] not in OHNE_PROBEFAHRT:
+                pf = self._probefahrt({"angebot": a["id"]})
+                befunde += pf.get("befunde", [])
+            if "papierpruefung" not in a.get("schritte", []):
+                befunde += self._schritt_ausfuehren(a, "papierpruefung", {})["befunde"]
+        r = PRUEFROUTINEN[routine]
+        kosten = kasse_vorher - self.kasse_cent
+        self._schreibe("pruefroutine_angewendet", {
+            "routine": r["id"], "fahrzeug": a["id"], "schritte": schritte,
+            "dauer_minuten": K.teile_gerundet(int(r["minuten"]) * (100 - int(r["zeitgewinn_prozent"])), 100),
+            "kosten_eur": eur(kosten)})
+        return {"ok": True, "befunde": [bt for bt in P.STANDARDZUSTAND if bt in befunde],
+                "hinweise": list(a.get("hinweise", [])), "kosten_cent": kosten}
+
+    def _diagnose_kauf(self, a: dict) -> None:
+        """Nach dem Kauf zaehlt, was vorher erkannt war: Maengel (Baugruppen ab Stufe 3) und Betrug. Daraus die
+        Hinweisquote der letzten 20 Kaeufe, die Serie ohne uebersehenen Betrug und die Stufe (steigt nur)."""
+        d, f = self.diagnose, a["fahrzeug"]
+        maengel = [bt for bt in P.STANDARDZUSTAND if f["zustand"].get(bt, 2) >= 3]
+        erkannt = [bt for bt in maengel if bt in a.get("geprueft_bauteile", [])]
+        offen = self.betrug_offen(f)
+        aufgedeckt = list(a.get("betrug_erkannt", []))
+        d["fenster"] = (d["fenster"] + [[len(erkannt) + len(aufgedeckt), len(maengel) + len(aufgedeckt) + len(offen)]])[-DIAGNOSE_FENSTER:]
+        d["kaeufe"] += 1
+        d["serie"] = 0 if offen else d["serie"] + 1
+        stufe = self.diagnose_stufe_moeglich()
+        if stufe > d["stufe"]:
+            d["stufe"] = stufe
+            self._schreibe("meisterschaftsstufe_erreicht", {"bereich": "diagnose", "stufe": stufe,
+                                                            "diagnosebonus": DIAGNOSEBONUS[stufe - 1]})
+
+    def hinweisquote(self) -> int | None:
+        """Erkannt gegen vorhanden ueber die letzten 20 Kaeufe in Prozent; None ohne Maengel im Fenster."""
+        erkannt = sum(x[0] for x in self.diagnose["fenster"])
+        gesamt = sum(x[1] for x in self.diagnose["fenster"])
+        return K.teile_gerundet(erkannt * 100, gesamt) if gesamt else None
+
+    def diagnose_stufe_moeglich(self) -> int:
+        d, quote = self.diagnose, self.hinweisquote()
+        stufe = 1
+        for st, kaeufe, mindest in DIAGNOSE_STUFEN:
+            if d["kaeufe"] >= kaeufe and quote is not None and quote >= mindest:
+                stufe = st
+        if stufe == 4 and d["serie"] >= DIAGNOSE_SERIE_STUFE5:
+            stufe = 5
+        return max(stufe, int(d["stufe"]))
+
+    def diagnose_ansicht(self) -> dict:
+        """Fuer Anzeige und Textmodus: Stufe, Bonus, Quote, Serie, Besichtigungen, freie Routinen. Nur lesen."""
+        d = self.diagnose
+        return {"stufe": d["stufe"], "bonus": DIAGNOSEBONUS[d["stufe"] - 1], "hinweisquote": self.hinweisquote(),
+                "kaeufe": d["kaeufe"], "serie": d["serie"], "besichtigungen": d["besichtigungen"],
+                "routinen": [r for r in PRUEFROUTINEN if self.routine_frei(r)]}
 
     def _kaufen(self, b: dict) -> dict:
         a = self._suche(self.angebote, b.get("angebot"))
@@ -1009,6 +1264,8 @@ class Spiel:
             return {"ok": True, "gekauft": False, "grund": "schon_verkauft"}
         self.angebote.remove(a)
         self._buche(-preis)
+        if self.konfig.get("diagnose", False):
+            self._diagnose_kauf(a)
         self._wochenbuch["einkaeufe"] += 1
         self.zaehler["fahrzeug"] += 1
         fid = f"f{self.zaehler['fahrzeug']}"
@@ -2086,6 +2343,8 @@ class Spiel:
             stand["uhr_minuten"] = self.uhr_minuten
         if self.ruf_kaeufer:
             stand["ruf_kaeufer"] = self.ruf_kaeufer
+        if self.konfig.get("diagnose", False):
+            stand["diagnose"] = self.diagnose
         return copy.deepcopy(stand)
 
     @classmethod
@@ -2113,6 +2372,7 @@ class Spiel:
         s.kredit = stand.get("kredit")
         s.uhr_minuten = int(stand.get("uhr_minuten", TAGESUHR["beginn"]))
         s.ruf_kaeufer = int(stand.get("ruf_kaeufer", 0))
+        s.diagnose = stand.get("diagnose", s._diagnose_neu())
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])
@@ -2151,6 +2411,19 @@ def bot_befehle(spiel: Spiel) -> list[dict]:
     tag = spiel._tag()
     verplant = 0  # was heute schon fuer Kaeufe vorgesehen ist (sonst kauft der Bot mehrmals mit demselben Geld)
     for a in list(spiel.angebote):
+        if spiel.konfig.get("diagnose", False):
+            # Mit Diagnose (AP17) wie ein umsichtiger Haendler: erst ansehen, bei Hinweisen auf Betrug nachpruefen
+            # und erst danach entscheiden (der Bot entscheidet jeden Markttag neu).
+            if not a["geprueft"]:
+                befehle.append({"art": "pruefen", "angebot": a["id"]})
+                continue
+            if a.get("hinweise") and not a.get("betrug_erkannt"):
+                offen = [s for s in PRUEFSCHRITTE if s not in a.get("schritte", [])
+                         and not (s in ("lackschichtmessung", "fehlerspeicher")
+                                  and a["fahrzeug"]["einkaufsquelle"] in OHNE_WERKSTATT)]
+                if offen:
+                    befehle += [{"art": "pruefschritt", "angebot": a["id"], "schritt": s} for s in offen]
+                    continue
         if not a["geprueft"]:
             befehle.append({"art": "pruefen", "angebot": a["id"]})
         if spiel.konfig["pruefstufen_getrennt"] and not a.get("probefahrt") and a["fahrzeug"].get("hu_gueltig", True) \
@@ -2332,8 +2605,10 @@ def spiele_bot(seed: str, markttage: int, modell: dict, kanon_roh: dict, quests:
                     fuehre(b)
             if verhandlung:
                 bot_auktion(spiel, fuehre)
-            for b in bot_befehle(spiel):
-                fuehre(b)
+            # Mit Diagnose drei Durchgaenge: ansehen, bei Hinweisen nachpruefen, dann kaufen (AP17)
+            for _ in range(3 if spiel.konfig.get("diagnose", False) else 1):
+                for b in bot_befehle(spiel):
+                    fuehre(b)
         if verhandlung:
             bot_gespraech(spiel, fuehre, taeuscht)
         for b in bot_nach_kauf(spiel):

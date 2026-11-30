@@ -183,6 +183,8 @@ func _besichtigung() -> void:
 			knopf(c, txt, func(): pass, false)
 	if not getrennt:
 		c.add_child(label(T.t("besichtigung.folgt_k9.hinweis"), 12, TEXT_LEISE))
+	if spiel.konfig.get("diagnose", false):
+		_diagnose_knoepfe(c, a)
 	# D was du weisst
 	var d := VBoxContainer.new()
 	d.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -197,6 +199,8 @@ func _besichtigung() -> void:
 		d.add_child(label("„%s“" % _floskel(fid).get("text_" + T.sprache, fid), 13, WARNUNG))
 	if a.has("gutachten"):
 		_gutachten_zeigen(d, a["gutachten"])
+	if spiel.konfig.get("diagnose", false):
+		_betrugshinweise_zeigen(d, a)
 	# E der eine Satz zur naechsten Stufe
 	var erreicht := spiel.pruefstufe(a)
 	var n := KernSpiel.naechste_pruefstufe(spiel.inspektion, int(info["marktwert_cent"]),
@@ -223,6 +227,63 @@ func _besichtigung() -> void:
 		{"art": "kaufen", "angebot": aid, "preis_cent": int(a["forderung_cent"])})
 	knopf(g, T.t("besichtigung.verhandeln.knopf"), func(): pass, false)
 	knopf(g, T.t("besichtigung.gehen.knopf"), func(): ansicht = "liste"; zeichne())
+
+
+## Diagnose (AP17): Stufe mit Bonus, Pruefroutinen in einem Gang, einzelne Pruefschritte aus K9.
+func _diagnose_knoepfe(c: VBoxContainer, a: Dictionary) -> void:
+	var dg := spiel.diagnose_ansicht()
+	var stufen: Array = spiel.inspektion.get("meisterschaft", {}).get("stufen", [])
+	var name := str(stufen[int(dg["stufe"]) - 1].get("name_" + T.sprache, "")) if stufen.size() >= int(dg["stufe"]) else ""
+	c.add_child(label(T.t("besichtigung.diagnose.zeile", {"stufe": dg["stufe"], "name": name, "bonus": dg["bonus"]}),
+		12, AKZENT))
+	for r in KernSpiel.PRUEFROUTINEN:
+		var routine: Dictionary = KernSpiel.PRUEFROUTINEN[r]
+		var rname := _k9_name("pruefroutinen", routine["id"])
+		if spiel.routine_frei(r):
+			befehl_knopf(c, T.t("besichtigung.routine.zeile", {"routine": rname, "minuten": KernRechnen.teile_gerundet(
+				int(routine["minuten"]) * (100 - int(routine["zeitgewinn_prozent"])), 100)}),
+				{"art": "pruefroutine", "angebot": a["id"], "routine": r}, not a["geprueft"])
+		else:
+			c.add_child(label(T.t("besichtigung.routine_gesperrt.zeile", {"routine": rname}), 12, TEXT_LEISE))
+	var schritte: Array = a.get("schritte", [])
+	for s in KernSpiel.PRUEFSCHRITTE:
+		var ps: Dictionary = KernSpiel.PRUEFSCHRITTE[s]
+		var txt := T.t("besichtigung.pruefschritt.zeile", {"pruefschritt": _k9_name("pruefschritte", s),
+			"kosten": T.eur(KernKalkulation.cent(float(ps["kosten_eur"]))), "minuten": int(ps["minuten"])})
+		if s in schritte:
+			c.add_child(label("✓  " + txt, 13, GUT))
+		else:
+			befehl_knopf(c, txt, {"art": "pruefschritt", "angebot": a["id"], "schritt": s})
+
+
+func _k9_name(liste: String, id: String) -> String:
+	for x in spiel.inspektion.get(liste, []):
+		if x["id"] == id:
+			return str(x.get("name_" + T.sprache, id))
+	return id
+
+
+## Hinweise auf Betrug (K9 betrugsmuster): Text aus inspektion.json, Historienabgleich aus den UI-Texten.
+func _betrugshinweise_zeigen(d: VBoxContainer, a: Dictionary) -> void:
+	var gefunden: Array = a.get("hinweise", [])
+	if gefunden.is_empty() and not a.has("betrug_erkannt"):
+		return
+	d.add_child(label(T.t("besichtigung.hinweise_betrug.titel").to_upper(), 12, TEXT_LEISE))
+	var muster_daten := {}
+	for m in spiel.inspektion.get("betrugsmuster", []):
+		muster_daten[m["id"]] = m
+	for hid in gefunden:
+		var muster: String = hid.substr(0, hid.rfind("_"))
+		var i: int = hid.substr(hid.rfind("_") + 1).to_int() - 1
+		var liste: Array = muster_daten.get(muster, {}).get("hinweise", [])
+		var text := str(liste[i].get("text_" + T.sprache, hid)) if i < liste.size() else T.t(
+			"besichtigung.hinweis_historie_tacho.zeile" if muster == "tachomanipulation" else "besichtigung.hinweis_historie_unfall.zeile")
+		d.add_child(label("▲  " + text, 13, WARNUNG))
+	for m in a.get("betrug_erkannt", []):
+		d.add_child(label(T.t("besichtigung.betrug_nachgewiesen.zeile", {"muster": str(muster_daten.get(m, {}).get(
+			"name_" + T.sprache, m))}), 13, GUT))
+	if a.get("verdacht_tacho", false) and not "tachomanipulation" in a.get("betrug_erkannt", []):
+		d.add_child(label(T.t("besichtigung.verdacht_tacho.zeile"), 13, WARNUNG))
 
 
 ## Probefahrt (Inhaberwunsch 2026-11-30): selbst fahren in der Welt oder die Runde des Verkaeufers uebernehmen.

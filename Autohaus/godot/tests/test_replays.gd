@@ -145,6 +145,17 @@ func test_abende() -> void:
 	_vergleiche(_pruefwerte(s), pw, "abende")
 
 
+func test_diagnose() -> void:
+	# Diagnose-Meisterschaft (AP17): Hinweise, Nachweise, Kurzrunde und Stufen wie in Python.
+	var r := _replay("diagnose")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.diagnose_ansicht(), "", true),
+		JSON.stringify(KernRechnen.ganzzahlig(soll["diagnose"]), "", true), "Diagnose-Ansicht")
+	soll.erase("diagnose")
+	_vergleiche(_pruefwerte(s), soll, "diagnose")
+
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

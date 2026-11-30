@@ -35,6 +35,10 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   pruefen a3|f2            Sichtpruefung          kaufen a3 [euro]       Kaufen (Forderung, wenn ohne Betrag)
   probefahrt a3            Probefahrt mit dem Verkaeufer (Motor, Getriebe, Fahrwerk, Bremsen, Elektrik)
   auftrag a3 technik|vollcheck|gutachten   Pruefauftrag (49/89/299 EUR), Ergebnis mit dem naechsten Tag
+  schritt a3 papiere|historie|lack|fehler  Pruefschritt (0/15/29/25 EUR): Papiere, Historienabgleich,
+                           Lackschichtmessung, Fehlerspeicher - deckt Betrug auf
+  routine a3 kurz|haus     Pruefroutine in einem Gang (Kurzrunde ab 10 Besichtigungen)
+  diagnose                 Diagnosestufe, Bonus, Hinweisquote, Routinen
   hu f2                    zur Pruefstelle fahren (HU 163 EUR, Nachpruefung 20 EUR)
   aufbereiten f2 basis|standard|premium     zur Aufbereitung Walbek fahren
   fremd f2 kessel|jandt|brauch bauteil     zur Werkstatt Kessel, zum Reifenhaus Jandt oder zur Lackiererei Brauch
@@ -68,6 +72,8 @@ class Textspiel:
         self.quests, self.drehbuch, self.kanon_roh = lade("quests"), lade("drehbuch"), lade("kanon")
         self.spiel = S.Spiel(seed, P.lade_modell(), self.kanon_roh, dict(SPIELMODUS), self.quests, lade("verhandlung"))
         self.kanon = self.spiel.kanon
+        self.spiel.inspektion = json.load(open(os.path.join(KERN, "inspektion.json"), encoding="utf-8")) \
+            if os.path.exists(os.path.join(KERN, "inspektion.json")) else None
         self.sprache = sprache
         self.aus = aus or sys.stdout
         self.aufzeichnung = aufzeichnung
@@ -134,6 +140,25 @@ class Textspiel:
             self.sag(f"   Die Innungspruefer sind im Haus (noch {-(-s.pruefung['rest'] // s.faktor)} Tage).")
         if s.faellige_szenen():
             self.sag("   Eine Szene wartet -> 'szene'")
+
+    def hinweise(self, aid: str) -> None:
+        """Gefundene Betrugshinweise eines Angebots mit dem Text aus K9 (AP17)."""
+        a = self.spiel._suche(self.spiel.angebote, aid)
+        if a is None:
+            return
+        daten = {m["id"]: m for m in (self.spiel.inspektion or {}).get("betrugsmuster", [])}
+        for hid in a.get("hinweise", []):
+            muster, nr = hid.rsplit("_", 1)
+            liste = daten.get(muster, {}).get("hinweise", [])
+            i = int(nr) - 1
+            text = liste[i]["text_de"] if i < len(liste) else (
+                "Die Datenbank kennt einen hoeheren Kilometerstand von einer frueheren HU."
+                if muster == "tachomanipulation" else "Die Datenbank kennt eine Schadenmeldung zu diesem Fahrzeug.")
+            self.sag("  ! " + text)
+        for m in a.get("betrug_erkannt", []):
+            self.sag(f"  Nachgewiesen: {daten.get(m, {}).get('name_de', m)}. Neue Forderung {eur(a['forderung_cent'])}.")
+        if a.get("verdacht_tacho") and "tachomanipulation" not in a.get("betrug_erkannt", []):
+            self.sag("  Zwei Hinweise auf einen zurueckgedrehten Tacho - ein Verdacht, noch kein Beweis.")
 
     def angebote(self) -> None:
         for a in self.spiel.angebote:
@@ -345,6 +370,25 @@ class Textspiel:
             r = self.befehl({"art": "pruefen", schluessel: args[0]})
             if r["ok"]:
                 self.sag("  Befunde: " + (", ".join(r.get("befunde", [])) or "keine"))
+                self.hinweise(args[0])
+        elif c == "schritt" and len(args) > 1:
+            schritt = {"papiere": "papierpruefung", "historie": "historienabgleich", "lack": "lackschichtmessung",
+                       "fehler": "fehlerspeicher"}.get(args[1], args[1])
+            r = self.befehl({"art": "pruefschritt", "angebot": args[0], "schritt": schritt})
+            if r["ok"]:
+                self.sag(f"  {schritt} fuer {eur(r['kosten_cent'])} · Befunde: " + (", ".join(r["befunde"]) or "keine"))
+                self.hinweise(args[0])
+        elif c == "routine" and len(args) > 1:
+            r = self.befehl({"art": "pruefroutine", "angebot": args[0], "routine": args[1]})
+            if r["ok"]:
+                self.sag("  Befunde: " + (", ".join(r["befunde"]) or "keine"))
+                self.hinweise(args[0])
+        elif c == "diagnose":
+            d = self.spiel.diagnose_ansicht()
+            quote = "noch keine" if d["hinweisquote"] is None else f"{d['hinweisquote']} Prozent"
+            self.sag(f"  Diagnosestufe {d['stufe']} (Bonus {d['bonus']} Punkte) · Hinweisquote {quote} · "
+                     f"{d['kaeufe']} Kaeufe, Serie ohne uebersehenen Betrug {d['serie']} · "
+                     f"{d['besichtigungen']} Besichtigungen · Routinen: " + (", ".join(d["routinen"]) or "noch keine"))
         elif c == "probefahrt" and args:
             r = self.befehl({"art": "probefahrt", "angebot": args[0]})
             if r["ok"]:

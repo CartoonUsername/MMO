@@ -21,7 +21,7 @@ const TAGESUHR := {"beginn": 420, "feierabend": 1140,
 	"minuten": {"pruefen": 20, "probefahrt": 30, "pruefauftrag": 30, "kaufen": 20, "hu_vorfuehren": 60,
 		"aufbereiten": 15, "fremdreparatur": 15, "gebrauchtteil": 30, "an_grosshandel": 20, "markt_beobachten": 20,
 		"kredit_aufnehmen": 30, "kredit_tilgen": 10, "auktion_betreten": 120, "zertifizierung": 30}}
-const MIT_WEG := ["pruefen", "probefahrt", "pruefauftrag", "kaufen"]
+const MIT_WEG := ["pruefen", "probefahrt", "pruefauftrag", "kaufen", "pruefschritt", "pruefroutine"]
 
 ## Probefahrt als Pruefstufe (wie spiel_ref): Sichtpruefung deckt nur ihre Baugruppen auf, der Rest kommt mit der
 ## Probefahrt (Kaltstart 65, Probefahrt 75 Prozent Treffer); ohne Probefahrt: Auktionen, Insolvenzposten, Import.
@@ -41,6 +41,34 @@ const PRUEFAUFTRAG := {
 const PRUEFSTUFEN_FOLGE := ["sichtpruefung", "probefahrt", "technikpruefung", "vollcheck", "gutachten"]
 const OHNE_WERKSTATT := ["onlineauktion", "import"]
 const VOLLCHECK_PRUEFPUNKTE := 80
+## Diagnose-Meisterschaft (wie spiel_ref, K9 meisterschaft, AP17): Bonus je Stufe, Aufstiegsregeln, Betrugshinweise,
+## einzelne Pruefschritte, Pruefroutinen, verschwiegene Unfaelle je Quelle.
+const DIAGNOSEBONUS := [0, 6, 12, 18, 24]
+const DIAGNOSE_STUFEN := [[2, 5, 50], [3, 10, 70], [4, 20, 80]]
+const DIAGNOSE_SERIE_STUFE5 := 10
+const DIAGNOSE_FENSTER := 20
+const BETRUGSHINWEISE := {
+	"tachomanipulation": [["papierpruefung", 75, "papier"], ["sichtpruefung", 65, "sichtbar"],
+		["papierpruefung", 60, "papier"], ["fehlerspeicher", 80, "messbar"], ["sichtpruefung", 45, "sichtbar"],
+		["historienabgleich", 70, "messbar"]],
+	"unfall_verschwiegen": [["sichtpruefung", 60, "sichtbar"], ["lackschichtmessung", 90, "messbar"],
+		["unterbodenpruefung", 80, "sichtbar"], ["papierpruefung", 55, "papier"], ["historienabgleich", 70, "messbar"]],
+}
+const UNFALL_VERSCHWIEGEN_PROZENT := {"privatinserat": 10, "zeitungsanzeige": 11, "haendlerauktion": 6,
+	"onlineauktion": 8, "inzahlungnahme": 9, "insolvenzposten": 7, "behoerdenverkauf": 3, "leasingrueckgabe": 4,
+	"haendlerkollege": 5, "import": 14, "nachlass": 5, "bekanntenkreis": 3}
+const UNFALL_ANTEIL_PROZENT := 26
+const PRUEFSCHRITTE := {
+	"papierpruefung": {"kosten_eur": 0, "minuten": 15, "treffer": {}},
+	"historienabgleich": {"kosten_eur": 15, "minuten": 10, "treffer": {}},
+	"lackschichtmessung": {"kosten_eur": 29, "minuten": 15, "treffer": {"karosserie": 90, "lack": 90}},
+	"fehlerspeicher": {"kosten_eur": 25, "minuten": 15, "treffer": {"motor": 85, "getriebe": 85, "elektrik": 85}},
+}
+const KALTSTART_TREFFER := {"motor": 65, "elektrik": 65}
+const PRUEFROUTINEN := {
+	"kurz": {"id": "routine_kurz", "besichtigungen": 10, "stufe": 1, "minuten": 28, "zeitgewinn_prozent": 25},
+	"haus": {"id": "routine_standard", "besichtigungen": 30, "stufe": 3, "minuten": 83, "zeitgewinn_prozent": 35},
+}
 ## Orte mit Spielwirkung (wie spiel_ref): HU an der Pruefstelle, Aufbereitung in Walbek.
 const HU_ORT := "pruefstelle_grauthal"
 const AUFBEREITUNG_ORT := "aufbereitung_walbek"
@@ -70,6 +98,10 @@ const RUF_ERHOLUNG_SPIELTAGE := 28
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true}
+## Der Spielmodus vor der Diagnose-Meisterschaft (bis Abend 2026-11-30), fuer das Replay mit Abendberichten.
+const SPIELMODUS_V4 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true}
 ## Der Spielmodus vor dem Ruhetag (bis Abend 2026-11-30), fuer die Replays mit Tagesuhr.
@@ -111,6 +143,7 @@ var pleite := false
 var kredit: Variant = null      ## Betriebsmittelkredit der Regionalbank (Dictionary) oder null
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
 var ruf_kaeufer := 0            ## Ruf bei Kaeufern in Punkten (0 = neutral)
+var diagnose: Dictionary = _diagnose_neu()  ## Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
 var inspektion: Dictionary = {}        ## daten/inspektion.json (K9), nur fuer die Anzeige-Hilfen
 var verhandlung: Dictionary = {}
 var standardmarkt: KernMarkt           ## Bezugsmarkt der K1-Rechnungen (preissim-Standard "autohaus")
@@ -200,6 +233,8 @@ func schnappschuss() -> Dictionary:
 		stand["uhr_minuten"] = uhr_minuten
 	if ruf_kaeufer != 0:
 		stand["ruf_kaeufer"] = ruf_kaeufer
+	if konfig.get("diagnose", false):
+		stand["diagnose"] = diagnose.duplicate(true)
 	return stand
 
 
@@ -244,6 +279,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.pleite = bool(stand.get("pleite", false))
 	s.uhr_minuten = int(stand.get("uhr_minuten", TAGESUHR["beginn"]))
 	s.ruf_kaeufer = int(stand.get("ruf_kaeufer", 0))
+	s.diagnose = KernRechnen.ganzzahlig(stand["diagnose"]) if stand.has("diagnose") else _diagnose_neu()
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -353,6 +389,10 @@ func _neue_angebote() -> void:
 		zaehler["angebot"] += 1
 		var nr: int = zaehler["angebot"]
 		var f := KernHandel.erzeuge_angebot(seed, nr, tag, konfig["region"], modell, kanon)
+		if konfig.get("diagnose", false) and f["unfall"] in ["leicht", "mittel", "schwer"] \
+				and KernMarkt.gleichverteilt([seed, "unfall_verschwiegen", nr]) * UNFALL_ANTEIL_PROZENT \
+				< float(UNFALL_VERSCHWIEGEN_PROZENT.get(f["einkaufsquelle"], 0)):
+			f["unfall_offengelegt"] = false  # der Verkaeufer verschweigt ihn (K9 unfall_verschwiegen)
 		var mw: float = KernBewertung.marktwert(f, tag, markt, modell, kanon)["marktwert_eur"]
 		var forderung := KernKalkulation.cent(_forderung(f, mw, nr, tag))
 		var a := {"id": "a%d" % nr, "fahrzeug": f, "forderung_cent": forderung,
@@ -426,6 +466,10 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _probefahrt(b)
 		"pruefauftrag":
 			ergebnis = _pruefauftrag(b)
+		"pruefschritt":
+			ergebnis = _pruefschritt(b)
+		"pruefroutine":
+			ergebnis = _pruefroutine(b)
 		"hu_vorfuehren":
 			ergebnis = _hu_vorfuehren(b)
 		"aufbereiten":
@@ -492,6 +536,11 @@ func _zeitbedarf(b: Dictionary) -> Array:
 				weg = _wegzeit(a)
 	if art == "probefahrt" and b.get("selbst") != null:
 		zeit = int(konfig["probefahrt_minuten"])
+	if art == "pruefschritt" and PRUEFSCHRITTE.has(b.get("schritt")):
+		zeit = int(PRUEFSCHRITTE[b["schritt"]]["minuten"])
+	if art == "pruefroutine" and PRUEFROUTINEN.has(b.get("routine")):
+		var r: Dictionary = PRUEFROUTINEN[b["routine"]]
+		zeit = KernRechnen.teile_gerundet(int(r["minuten"]) * (100 - int(r["zeitgewinn_prozent"])), 100)
 	return [zeit + weg, weg, a]
 
 
@@ -631,6 +680,7 @@ func _pruefen(b: Dictionary) -> Dictionary:
 		return {"ok": false, "grund": "liquiditaet"}
 	if kosten != 0:
 		_buche(-kosten)
+	var schon := bool(a.get("geprueft", false))
 	a["geprueft"] = true
 	var deckt: Array = KernBewertung.STANDARDZUSTAND.keys()
 	if konfig["pruefstufen_getrennt"]:
@@ -642,7 +692,12 @@ func _pruefen(b: Dictionary) -> Dictionary:
 			befunde.append(bt)
 	_schreibe("sichtpruefung_durchgefuehrt", {"fahrzeug": a["id"], "befunde": befunde,
 		"dauer_minuten": int(konfig["sichtpruefung_minuten"])})
-	return {"ok": true, "befunde": befunde}
+	var hinweise: Array = []
+	if konfig.get("diagnose", false):
+		if not schon:
+			diagnose["besichtigungen"] = int(diagnose["besichtigungen"]) + 1
+		hinweise = _hinweise_suchen(a, "sichtpruefung")
+	return {"ok": true, "befunde": befunde, "hinweise": hinweise}
 
 
 ## Baugruppen in der festen Reihenfolge von STANDARDZUSTAND, ohne Doppelte.
@@ -709,7 +764,7 @@ func _pruefauftrag_fertig(a: Dictionary) -> void:
 	var treffer: Dictionary = PRUEFAUFTRAG[stufe]["treffer"]
 	var deckt: Array = []
 	for bt in treffer:
-		if KernMarkt.gleichverteilt([seed, stufe, nr, bt]) * 100 < float(treffer[bt]):
+		if KernMarkt.gleichverteilt([seed, stufe, nr, bt]) * 100 < float(_mit_bonus(treffer[bt])):
 			deckt.append(bt)
 	var stufen: Array = (a.get("pruefstufen", []) as Array).duplicate()
 	stufen.append(stufe)
@@ -1096,7 +1151,7 @@ func _probefahrt(b: Dictionary) -> Dictionary:
 	var deckt: Array = []
 	if selbst == null:
 		for bt in PROBEFAHRT_TREFFER:
-			if KernMarkt.gleichverteilt([seed, "probefahrt", nr, bt]) * 100 < float(PROBEFAHRT_TREFFER[bt]):
+			if KernMarkt.gleichverteilt([seed, "probefahrt", nr, bt]) * 100 < float(_mit_bonus(PROBEFAHRT_TREFFER[bt])):
 				deckt.append(bt)
 	else:
 		deckt = (selbst as Array).duplicate()
@@ -1135,6 +1190,242 @@ func _schon_weg(a: Dictionary) -> bool:
 	return KernMarkt.gleichverteilt([seed, "wettbewerb", _nummer(a["id"])]) < p_weg
 
 
+# ------------------------------------------------------------------ Diagnose-Meisterschaft (K9, AP17)
+static func _diagnose_neu() -> Dictionary:
+	return {"stufe": 1, "besichtigungen": 0, "kaeufe": 0, "fenster": [], "serie": 0}
+
+
+## Trefferwahrscheinlichkeit plus Diagnosebonus, hoechstens 97 (nichts ist sicher).
+func _mit_bonus(treffer: int) -> int:
+	var bonus: int = DIAGNOSEBONUS[int(diagnose["stufe"]) - 1] if konfig.get("diagnose", false) else 0
+	return mini(97, int(treffer) + bonus) if bonus != 0 else int(treffer)
+
+
+## Betrugsmuster, die am Fahrzeug stecken und noch nicht aufgedeckt sind (feste Reihenfolge).
+static func betrug_offen(f: Dictionary) -> Array:
+	var muster: Array = []
+	if f.get("tacho_manipuliert", false) and not f.get("tacho_nachgewiesen", false):
+		muster.append("tachomanipulation")
+	if str(f.get("unfall", "keine")) != "keine" and not f.get("unfall_offengelegt", true):
+		muster.append("unfall_verschwiegen")
+	return muster
+
+
+static func _hinweis_art(hid: String) -> String:
+	var muster := hid.substr(0, hid.rfind("_"))
+	return BETRUGSHINWEISE[muster][hid.substr(hid.rfind("_") + 1).to_int() - 1][2]
+
+
+func _hinweise_suchen(a: Dictionary, schritt: String) -> Array:
+	var f: Dictionary = a["fahrzeug"]
+	var nr := _nummer(a["id"])
+	var neu: Array = []
+	for muster in betrug_offen(f):
+		var liste: Array = BETRUGSHINWEISE[muster]
+		for i in liste.size():
+			var hid := "%s_%d" % [muster, i + 1]
+			if liste[i][0] != schritt or hid in a.get("hinweise", []):
+				continue
+			if KernMarkt.gleichverteilt([seed, "hinweis", nr, hid]) * 100 < float(_mit_bonus(liste[i][1])):
+				if not a.has("hinweise"):
+					a["hinweise"] = []
+				a["hinweise"].append(hid)
+				neu.append(hid)
+				_schreibe("hinweis_erkannt", {"fahrzeug": a["id"], "hinweis": hid, "art": liste[i][2],
+					"pruefschritt": schritt, "vor_kauf": true})
+	for muster in betrug_offen(f):
+		var eigene: Array = []
+		var messbar := false
+		for h in a.get("hinweise", []):
+			if str(h).begins_with(muster + "_"):
+				eigene.append(h)
+				if _hinweis_art(h) == "messbar":
+					messbar = true
+		if messbar or (muster == "unfall_verschwiegen" and eigene.size() >= 2):
+			_betrug_nachgewiesen(a, muster, schritt)
+		elif muster == "tachomanipulation" and eigene.size() >= 2 and not a.get("verdacht_tacho", false):
+			a["verdacht_tacho"] = true
+			_schreibe("tachomanipulation_vermutet", {"fahrzeug": a["id"], "hinweise": eigene, "pruefstufe": pruefstufe(a)})
+	return neu
+
+
+func _betrug_nachgewiesen(a: Dictionary, muster: String, schritt: String) -> void:
+	var f: Dictionary = a["fahrzeug"]
+	var h: Dictionary = modell["historie"]
+	var faktor := 1.0
+	if muster == "tachomanipulation":
+		f["tacho_nachgewiesen"] = true
+		faktor = float(h["tachomanipulation"]["faktor_nach_nachweis"])
+		var echt: int = int(f["km_echt"]) if f.get("km_echt") != null and int(f["km_echt"]) != 0 else int(f["km"])
+		_schreibe("tachomanipulation_nachgewiesen", {"fahrzeug": a["id"], "beweis": schritt, "vor_kauf": true,
+			"abweichung_km": echt - int(f["km"])})
+	else:
+		f["unfall_offengelegt"] = true
+		var bagatelle: bool = f["unfall"] == "bagatelle" and float(f.get("unfall_reparaturkosten_eur", 0.0)) \
+			<= float(h["unfall_deklariert"]["bagatellgrenze_reparaturkosten_eur"])
+		faktor = 1.0 if bagatelle else float(h["unfall_deklariert"].get(f["unfall"], 1.0))
+		_schreibe("unfallschaden_verschwiegen_entdeckt", {"fahrzeug": a["id"], "schwere": f["unfall"],
+			"quelle": schritt, "vor_kauf": true})
+	if not a.has("betrug_erkannt"):
+		a["betrug_erkannt"] = []
+	a["betrug_erkannt"].append(muster)
+	var zehntausendstel := int(round(faktor * 10000.0))
+	a["forderung_cent"] = KernRechnen.teile_gerundet(int(a["forderung_cent"]) * zehntausendstel, 10000)
+	a["marktwert_cent"] = KernRechnen.teile_gerundet(int(a["marktwert_cent"]) * zehntausendstel, 10000)
+
+
+func _pruefschritt(b: Dictionary) -> Dictionary:
+	if not konfig.get("diagnose", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var a: Variant = _suche(angebote, b.get("angebot"))
+	if a == null:
+		return {"ok": false, "grund": "angebot_unbekannt"}
+	var schritt := str(b.get("schritt", ""))
+	if not PRUEFSCHRITTE.has(schritt):
+		return {"ok": false, "grund": "schritt_unbekannt"}
+	if schritt in a.get("schritte", []):
+		return {"ok": false, "grund": "schon_geprueft"}
+	if schritt in ["lackschichtmessung", "fehlerspeicher"] and a["fahrzeug"]["einkaufsquelle"] in OHNE_WERKSTATT:
+		return {"ok": false, "grund": "kein_zugriff"}
+	var kosten := KernKalkulation.cent(float(PRUEFSCHRITTE[schritt]["kosten_eur"]))
+	if kosten > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	if kosten != 0:
+		_buche(-kosten)
+	var r := _schritt_ausfuehren(a, schritt, PRUEFSCHRITTE[schritt]["treffer"])
+	r["ok"] = true
+	r["kosten_cent"] = kosten
+	return r
+
+
+func _schritt_ausfuehren(a: Dictionary, schritt: String, treffer: Dictionary) -> Dictionary:
+	var nr := _nummer(a["id"])
+	var deckt: Array = []
+	for bt in treffer:
+		if KernMarkt.gleichverteilt([seed, schritt, nr, bt]) * 100 < float(_mit_bonus(treffer[bt])):
+			deckt.append(bt)
+	var schritte: Array = (a.get("schritte", []) as Array).duplicate()
+	schritte.append(schritt)
+	a["schritte"] = schritte
+	if not deckt.is_empty():
+		a["geprueft_bauteile"] = _vereinige(a.get("geprueft_bauteile", []), deckt)
+	var befunde: Array = []
+	for bt in KernBewertung.STANDARDZUSTAND:
+		if bt in deckt and int(a["fahrzeug"]["zustand"].get(bt, 2)) >= 3:
+			befunde.append(bt)
+	var vorher: Array = (a.get("betrug_erkannt", []) as Array).duplicate()
+	var hinweise := _hinweise_suchen(a, schritt)
+	if schritt == "papierpruefung":
+		_schreibe("papiere_geprueft", {"fahrzeug": a["id"], "dokumente": ["zb1", "zb2", "serviceheft", "hu_bericht"],
+			"widersprueche": hinweise.size(), "dauer_minuten": int(PRUEFSCHRITTE[schritt]["minuten"])})
+	elif PRUEFSCHRITTE.has(schritt):
+		var neu: Array = []
+		for m in a.get("betrug_erkannt", []):
+			if not m in vorher:
+				neu.append(m)
+		_schreibe("gegenprobe_durchgefuehrt", {"fahrzeug": a["id"], "muster": neu[0] if not neu.is_empty() else "keins",
+			"mittel": schritt, "ergebnis": "nachgewiesen" if not neu.is_empty() else "unauffaellig",
+			"kosten_eur": int(PRUEFSCHRITTE[schritt]["kosten_eur"])})
+	return {"befunde": befunde, "hinweise": hinweise, "geprueft": _vereinige([], deckt)}
+
+
+func routine_frei(routine: String) -> bool:
+	if not PRUEFROUTINEN.has(routine) or not konfig.get("diagnose", false):
+		return false
+	var r: Dictionary = PRUEFROUTINEN[routine]
+	return int(diagnose["besichtigungen"]) >= int(r["besichtigungen"]) and int(diagnose["stufe"]) >= int(r["stufe"])
+
+
+func _pruefroutine(b: Dictionary) -> Dictionary:
+	if not konfig.get("diagnose", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var a: Variant = _suche(angebote, b.get("angebot"))
+	if a == null:
+		return {"ok": false, "grund": "angebot_unbekannt"}
+	var routine := str(b.get("routine", ""))
+	if not PRUEFROUTINEN.has(routine):
+		return {"ok": false, "grund": "routine_unbekannt"}
+	if not routine_frei(routine):
+		return {"ok": false, "grund": "routine_gesperrt"}
+	if a.get("geprueft", false):
+		return {"ok": false, "grund": "schon_geprueft"}
+	var kasse_vorher := kasse_cent
+	var schritte := 2
+	var befunde: Array = (_pruefen({"angebot": a["id"]})["befunde"] as Array).duplicate()
+	befunde.append_array(_schritt_ausfuehren(a, "kaltstart", KALTSTART_TREFFER)["befunde"])
+	if routine == "haus":
+		schritte = 4
+		if not a.get("probefahrt", false) and not a["fahrzeug"]["einkaufsquelle"] in OHNE_PROBEFAHRT:
+			befunde.append_array(_probefahrt({"angebot": a["id"]}).get("befunde", []))
+		if not "papierpruefung" in a.get("schritte", []):
+			befunde.append_array(_schritt_ausfuehren(a, "papierpruefung", {})["befunde"])
+	var r: Dictionary = PRUEFROUTINEN[routine]
+	var kosten := kasse_vorher - kasse_cent
+	_schreibe("pruefroutine_angewendet", {"routine": r["id"], "fahrzeug": a["id"], "schritte": schritte,
+		"dauer_minuten": KernRechnen.teile_gerundet(int(r["minuten"]) * (100 - int(r["zeitgewinn_prozent"])), 100),
+		"kosten_eur": eur(kosten)})
+	var sortiert: Array = []
+	for bt in KernBewertung.STANDARDZUSTAND:
+		if bt in befunde:
+			sortiert.append(bt)
+	return {"ok": true, "befunde": sortiert, "hinweise": (a.get("hinweise", []) as Array).duplicate(), "kosten_cent": kosten}
+
+
+func _diagnose_kauf(a: Dictionary) -> void:
+	var f: Dictionary = a["fahrzeug"]
+	var maengel := 0
+	var erkannt := 0
+	for bt in KernBewertung.STANDARDZUSTAND:
+		if int(f["zustand"].get(bt, 2)) >= 3:
+			maengel += 1
+			if bt in a.get("geprueft_bauteile", []):
+				erkannt += 1
+	var offen := betrug_offen(f)
+	var aufgedeckt: int = (a.get("betrug_erkannt", []) as Array).size()
+	var fenster: Array = (diagnose["fenster"] as Array).duplicate()
+	fenster.append([erkannt + aufgedeckt, maengel + aufgedeckt + offen.size()])
+	diagnose["fenster"] = fenster.slice(maxi(0, fenster.size() - DIAGNOSE_FENSTER))
+	diagnose["kaeufe"] = int(diagnose["kaeufe"]) + 1
+	diagnose["serie"] = 0 if not offen.is_empty() else int(diagnose["serie"]) + 1
+	var stufe := diagnose_stufe_moeglich()
+	if stufe > int(diagnose["stufe"]):
+		diagnose["stufe"] = stufe
+		_schreibe("meisterschaftsstufe_erreicht", {"bereich": "diagnose", "stufe": stufe,
+			"diagnosebonus": DIAGNOSEBONUS[stufe - 1]})
+
+
+## Erkannt gegen vorhanden ueber die letzten 20 Kaeufe in Prozent; null ohne Maengel im Fenster.
+func hinweisquote() -> Variant:
+	var erkannt := 0
+	var gesamt := 0
+	for x in diagnose["fenster"]:
+		erkannt += int(x[0])
+		gesamt += int(x[1])
+	return KernRechnen.teile_gerundet(erkannt * 100, gesamt) if gesamt > 0 else null
+
+
+func diagnose_stufe_moeglich() -> int:
+	var quote: Variant = hinweisquote()
+	var stufe := 1
+	for regel in DIAGNOSE_STUFEN:
+		if int(diagnose["kaeufe"]) >= int(regel[1]) and quote != null and int(quote) >= int(regel[2]):
+			stufe = int(regel[0])
+	if stufe == 4 and int(diagnose["serie"]) >= DIAGNOSE_SERIE_STUFE5:
+		stufe = 5
+	return maxi(stufe, int(diagnose["stufe"]))
+
+
+## Fuer Anzeige: Stufe, Bonus, Quote, Serie, Besichtigungen, freie Routinen. Nur lesen.
+func diagnose_ansicht() -> Dictionary:
+	var routinen: Array = []
+	for r in PRUEFROUTINEN:
+		if routine_frei(r):
+			routinen.append(r)
+	return {"stufe": int(diagnose["stufe"]), "bonus": DIAGNOSEBONUS[int(diagnose["stufe"]) - 1],
+		"hinweisquote": hinweisquote(), "kaeufe": int(diagnose["kaeufe"]), "serie": int(diagnose["serie"]),
+		"besichtigungen": int(diagnose["besichtigungen"]), "routinen": routinen}
+
+
 func _kaufen(b: Dictionary) -> Dictionary:
 	var a: Variant = _suche(angebote, b.get("angebot"))
 	if a == null:
@@ -1153,6 +1444,8 @@ func _kaufen(b: Dictionary) -> Dictionary:
 		return {"ok": true, "gekauft": false, "grund": "schon_verkauft"}
 	angebote.erase(a)
 	_buche(-preis)
+	if konfig.get("diagnose", false):
+		_diagnose_kauf(a)
 	_wochenbuch["einkaeufe"] += 1
 	zaehler["fahrzeug"] += 1
 	var fid := "f%d" % zaehler["fahrzeug"]

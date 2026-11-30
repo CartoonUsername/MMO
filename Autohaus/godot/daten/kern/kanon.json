@@ -6161,6 +6161,18 @@
    "_herkunft": "k9_einkauf_inspektion.json"
   },
   {
+   "id": "meisterschaftsstufe_erreicht",
+   "bereich": "meisterschaft_sammlung",
+   "beschreibung": "Eine Meisterschaftsleiste steigt eine Stufe; bei der Diagnose waechst damit der Diagnosebonus (K9 meisterschaft.stufen).",
+   "parameter": {
+    "bereich": "id",
+    "stufe": "ganzzahl",
+    "diagnosebonus": "ganzzahl"
+   },
+   "_begruendung": "AP17 (2026-11-30, Vorschlag Claude): Die Stufen 1 bis 5 aus K9 meisterschaft brauchen ein Ereignis, an dem Anzeige, Erfolge und Abendbericht haengen koennen; der Kanon kennt nur beziehungsstufe_erreicht.",
+   "_herkunft": "k9_einkauf_inspektion.json"
+  },
+  {
    "id": "bildschirm_gewechselt",
    "bereich": "meta",
    "beschreibung": "Der Spieler wechselt von einer Ansicht in eine andere. Grundlage fuer die Messung der Klickwege.",

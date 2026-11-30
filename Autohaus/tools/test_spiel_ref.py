@@ -560,7 +560,7 @@ class AbendUndRuhetag(unittest.TestCase):
             s.schritt()
         self.assertEqual(len(s.verkauft) + len(s.gespraeche), vorher, "kein Kunde am Sonntag")
         s.schritt()
-        self.assertEqual(len(s.angebote), 3, "Montag wieder drei Angebote")
+        self.assertEqual(len(s.angebote), 6, "Montag: drei Angebote und die drei vom Wochenende (AP15)")
 
     def test_abendbericht_fuenf_zahlen(self):
         s, _ = S.spiele_bot("abend", 7 * 20, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG)
@@ -995,3 +995,156 @@ class Verhandlungsbildschirm(unittest.TestCase):
             s.befehl({"art": "gespraech", "verhandlung": g["id"], "zug": "zugabe"})
             self.assertEqual(S.cent(g["spiel"].zugestaendnis_aufwand - aufwand), zugabe["aufwand_cent"],
                              "die angezeigten Kosten sind die tatsaechlichen")
+
+
+INSPEKTION = json.load(open(os.path.join(os.path.dirname(HIER), "daten", "inspektion.json"), encoding="utf-8"))
+
+
+class Diagnose(unittest.TestCase):
+    """Diagnose-Meisterschaft, Pruefschritte und Pruefroutinen (K9, AP17, Vorschlag Claude)."""
+
+    def spiel(self, konfig=None, seed="diag"):
+        return S.Spiel(seed, MODELL, KANON_KERN, dict(konfig or SPIELMODUS), QUESTS, VERHANDLUNG)
+
+    def angebot_mit(self, s, muster):
+        for _ in range(7 * 60):
+            for a in s.angebote:
+                if muster in s.betrug_offen(a["fahrzeug"]) and a["fahrzeug"]["einkaufsquelle"] not in S.OHNE_WERKSTATT:
+                    return a
+            s.schritt()
+        self.fail("kein Angebot mit " + muster)
+
+    def test_konstanten_wie_inspektion(self):
+        muster = {b["id"]: b for b in INSPEKTION["betrugsmuster"]}
+        for m, liste in S.BETRUGSHINWEISE.items():
+            daten = muster[m]["hinweise"]
+            for i, h in enumerate(daten):
+                self.assertEqual(liste[i], (h["pruefschritt"], h["erkennbarkeit_prozent"], h["art"]), f"{m} {i}")
+            self.assertEqual(liste[len(daten):], [("historienabgleich", 70, "messbar")], "Historienabgleich als Gegenprobe")
+        self.assertEqual(S.UNFALL_VERSCHWIEGEN_PROZENT, muster["unfall_verschwiegen"]["haeufigkeit_prozent"])
+        schritte = {p["id"]: p for p in INSPEKTION["pruefschritte"]}
+        for sid, p in S.PRUEFSCHRITTE.items():
+            self.assertEqual(p["kosten_eur"], schritte[sid]["kosten_eur"], sid)
+            self.assertEqual(p["minuten"], schritte[sid]["dauer_minuten"], sid)
+            for bt, t in p["treffer"].items():
+                self.assertIn(bt, schritte[sid]["deckt_auf"])
+                self.assertEqual(t, schritte[sid]["trefferwahrscheinlichkeit"])
+        self.assertEqual(S.KALTSTART_TREFFER, {bt: schritte["kaltstart"]["trefferwahrscheinlichkeit"]
+                                               for bt in ("motor", "elektrik")})
+        routinen = {r["id"]: r for r in INSPEKTION["pruefroutinen"]}
+        for r in S.PRUEFROUTINEN.values():
+            self.assertEqual(r["zeitgewinn_prozent"], routinen[r["id"]]["zeitgewinn_prozent"])
+        for r in S.PRUEFROUTINEN.values():
+            self.assertEqual(r["minuten"], sum(schritte[x]["dauer_minuten"] for x in routinen[r["id"]]["schritte"]))
+        self.assertEqual(list(S.DIAGNOSEBONUS), [st["diagnosebonus"] for st in INSPEKTION["meisterschaft"]["stufen"]])
+
+    def test_ohne_schalter_wie_vorher(self):
+        s = self.spiel(S.SPIELMODUS_V4)
+        a = s.angebote[0]
+        self.assertEqual(s.befehl({"art": "pruefschritt", "angebot": a["id"], "schritt": "papierpruefung"})["grund"],
+                         "nicht_vorgesehen")
+        self.assertNotIn("diagnose", s.schnappschuss(), "aeltere Staende bleiben byte-gleich")
+        for _ in range(7 * 40):
+            for x in s.angebote:
+                self.assertNotIn("unfall_verschwiegen", s.betrug_offen(x["fahrzeug"]))
+            s.schritt()
+
+    def test_lackschicht_weist_unfall_nach_und_senkt_forderung(self):
+        s = self.spiel()
+        a = self.angebot_mit(s, "unfall_verschwiegen")
+        f = a["fahrzeug"]
+        forderung = a["forderung_cent"]
+        r = s.befehl({"art": "pruefschritt", "angebot": a["id"], "schritt": "lackschichtmessung"})
+        self.assertTrue(r["ok"])
+        self.assertEqual(r["kosten_cent"], 2900)
+        if "unfall_verschwiegen_2" in a.get("hinweise", []):
+            self.assertTrue(f["unfall_offengelegt"])
+            self.assertEqual(a["betrug_erkannt"], ["unfall_verschwiegen"])
+            faktor = MODELL["historie"]["unfall_deklariert"][f["unfall"]]
+            self.assertEqual(a["forderung_cent"], round(forderung * faktor))
+            ids = [e["id"] for e in r["ereignisse"]]
+            self.assertIn("hinweis_erkannt", ids)
+            self.assertIn("unfallschaden_verschwiegen_entdeckt", ids)
+            self.assertIn("gegenprobe_durchgefuehrt", ids)
+        self.assertEqual(s.befehl({"art": "pruefschritt", "angebot": a["id"], "schritt": "lackschichtmessung"})["grund"],
+                         "schon_geprueft")
+
+    def test_hinweise_finden_betrug_oft_genug(self):
+        """Ueber viele Angebote: Sichtpruefung, Papiere, Historie und Messung decken die meisten Faelle auf."""
+        s = self.spiel(seed="diag-quote")
+        gefunden = gesamt = 0
+        for _ in range(7 * 50):
+            for a in list(s.angebote):
+                if s.betrug_offen(a["fahrzeug"]) and not a.get("geprueft") and \
+                        a["fahrzeug"]["einkaufsquelle"] not in S.OHNE_WERKSTATT:
+                    gesamt += 1
+                    s.uhr_minuten = S.TAGESUHR["beginn"]
+                    s.kasse_cent = max(s.kasse_cent, 100000)
+                    s.befehl({"art": "pruefen", "angebot": a["id"]})
+                    for schritt in ("papierpruefung", "historienabgleich", "lackschichtmessung", "fehlerspeicher"):
+                        s.befehl({"art": "pruefschritt", "angebot": a["id"], "schritt": schritt})
+                    gefunden += 1 if a.get("betrug_erkannt") else 0
+            s.schritt()
+        self.assertGreater(gesamt, 10)
+        self.assertGreater(gefunden * 100, 85 * gesamt, f"{gefunden} von {gesamt}")
+
+    def test_stufen_steigen_nur_mit_quote_und_fallen_nie(self):
+        s = self.spiel()
+        def kauf(erkannt, betrug_offen=False):
+            a = {"id": "a999", "fahrzeug": {"zustand": {"motor": 3, "lack": 3}, "tacho_manipuliert": betrug_offen},
+                 "geprueft_bauteile": ["motor", "lack"] if erkannt else []}
+            s._diagnose_kauf(a)
+        for _ in range(4):
+            kauf(True)
+        self.assertEqual(s.diagnose["stufe"], 1, "vier Kaeufe reichen nicht")
+        kauf(True)
+        self.assertEqual(s.diagnose["stufe"], 2)
+        self.assertEqual(s.protokoll.ereignisse[-1]["id"], "meisterschaftsstufe_erreicht")
+        self.assertEqual(s._mit_bonus(75), 81)
+        self.assertEqual(s._mit_bonus(95), 97, "nie ueber 97")
+        for _ in range(20):
+            kauf(False)
+        self.assertEqual(s.diagnose["stufe"], 2, "faellt nicht")
+        s2 = self.spiel()
+        for _ in range(40):
+            s2.diagnose["kaeufe"] += 0
+            a = {"id": "a998", "fahrzeug": {"zustand": {"motor": 3}}, "geprueft_bauteile": ["motor"]}
+            s2._diagnose_kauf(a)
+        self.assertEqual(s2.diagnose["stufe"], 5, "Quote 100 und Serie 40")
+        s3 = self.spiel()
+        for _ in range(30):
+            s3._diagnose_kauf({"id": "a997", "fahrzeug": {"zustand": {"motor": 2}}})
+        self.assertEqual(s3.diagnose["stufe"], 1, "ohne Maengel keine Quote: Menge allein bringt nichts")
+
+    def test_routinen_freischalten_und_ausfuehren(self):
+        s = self.spiel()
+        a = s.angebote[0]
+        self.assertEqual(s.befehl({"art": "pruefroutine", "angebot": a["id"], "routine": "kurz"})["grund"],
+                         "routine_gesperrt")
+        s.diagnose["besichtigungen"] = 10
+        self.assertEqual(s.diagnose_ansicht()["routinen"], ["kurz"])
+        uhr = s.uhr_minuten
+        r = s.befehl({"art": "pruefroutine", "angebot": a["id"], "routine": "kurz"})
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(s.uhr_minuten - uhr - s._wegzeit(a), 21, "28 Minuten minus 25 Prozent")
+        self.assertTrue(a["geprueft"])
+        self.assertIn("kaltstart", a["schritte"])
+        self.assertEqual(s.diagnose["besichtigungen"], 11)
+        self.assertIn("pruefroutine_angewendet", [e["id"] for e in r["ereignisse"]])
+        self.assertEqual(s.befehl({"art": "pruefroutine", "angebot": a["id"], "routine": "kurz"})["grund"], "schon_geprueft")
+        s.diagnose["besichtigungen"] = 30
+        self.assertEqual(s.diagnose_ansicht()["routinen"], ["kurz"], "Hausrunde braucht Stufe 3")
+        s.diagnose["stufe"] = 3
+        b = next(x for x in s.angebote if not x.get("geprueft") and x["fahrzeug"]["einkaufsquelle"] not in S.OHNE_PROBEFAHRT)
+        r = s.befehl({"art": "pruefroutine", "angebot": b["id"], "routine": "haus"})
+        self.assertTrue(r["ok"], r)
+        self.assertTrue(b.get("probefahrt"))
+        self.assertIn("papierpruefung", b["schritte"])
+
+    def test_schnappschuss_mit_diagnose(self):
+        s = self.spiel()
+        s.diagnose["besichtigungen"] = 7
+        s.diagnose["fenster"] = [[1, 2]]
+        geladen = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(geladen.diagnose, s.diagnose)
+        self.assertEqual(geladen.schnappschuss(), s.schnappschuss())
