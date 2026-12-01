@@ -635,6 +635,16 @@ static func _backe_knoten(wurzel: Node3D) -> MeshInstance3D:
 			if mat == null:
 				mat = m.mesh.surface_get_material(s)
 			mat = geteiltes_material(mat)
+			var eimer := _sammelmaterial(mat)
+			if eimer != null:
+				# Matte und metallische Kleinteile in eine Flaeche, Farbe als Vertexfarbe (AP67: 34 -> ~14 Flaechen)
+				if not werkzeuge.has(eimer):
+					var st_neu := SurfaceTool.new()
+					st_neu.begin(Mesh.PRIMITIVE_TRIANGLES)
+					werkzeuge[eimer] = st_neu
+					reihenfolge.append(eimer)
+				_anhaengen(werkzeuge[eimer], m.mesh, s, t, (mat as StandardMaterial3D).albedo_color)
+				continue
 			if not werkzeuge.has(mat):
 				werkzeuge[mat] = SurfaceTool.new()
 				reihenfolge.append(mat)
@@ -651,6 +661,48 @@ static func _backe_knoten(wurzel: Node3D) -> MeshInstance3D:
 	aus.mesh = netz
 	wurzel.add_child(aus)
 	return aus
+
+
+static var _eimer := {}
+
+
+## Sammelmaterial fuer matte (Reifen, Kunststoff) und blanke Metallteile (Felgen, Chrom); null = eigenes Material
+## behalten (Lack, Glas, Leuchten, Gehaeuse).
+static func _sammelmaterial(mat: Material) -> Material:
+	if not mat is StandardMaterial3D:
+		return null
+	var s := mat as StandardMaterial3D
+	if s.emission_enabled or s.clearcoat_enabled or s.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+		return null
+	var art := ""
+	if s.metallic < 0.5 and s.roughness >= 0.5:
+		art = "matt"
+	elif s.metallic >= 0.6 and s.roughness <= 0.4:
+		art = "metall"
+	if art == "":
+		return null
+	if not _eimer.has(art):
+		var m := StandardMaterial3D.new()
+		m.vertex_color_use_as_albedo = true
+		m.vertex_color_is_srgb = true
+		m.roughness = 0.8 if art == "matt" else 0.25
+		m.metallic = 0.05 if art == "matt" else 0.8
+		_eimer[art] = m
+	return _eimer[art]
+
+
+## Flaeche eines Meshes mit Lage und einheitlicher Vertexfarbe anhaengen (Dreiecke, Normalen mitgedreht).
+static func _anhaengen(st: SurfaceTool, netz: Mesh, flaeche: int, lage: Transform3D, farbe: Color) -> void:
+	var a := netz.surface_get_arrays(flaeche)
+	var ecken: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var normalen: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	var indizes: PackedInt32Array = a[Mesh.ARRAY_INDEX] if a[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+	var folge: Array = Array(indizes) if indizes.size() > 0 else range(ecken.size())
+	for i in folge:
+		st.set_color(farbe)
+		if normalen.size() > i:
+			st.set_normal((lage.basis * normalen[i]).normalized())
+		st.add_vertex(lage * ecken[i])
 
 
 ## Backt ein Modell aus baue(): Aufbau in ein Mesh, jedes Rad in ein eigenes (Raeder drehen sich weiter).
