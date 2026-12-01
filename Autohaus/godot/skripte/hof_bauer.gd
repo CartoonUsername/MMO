@@ -45,6 +45,20 @@ const ZUSATZ := {
 	"reihe_nachbar_ost": {"stufe": "reihe_nachbar_ost", "art": "reihe", "pos": [14.0, 41.5], "anzahl": 4, "richtung": [1, 0]},
 }
 var _baustellen_schilder: Array = []
+## Hofgestaltung (AP62, Vorschlag Claude 2026-12-01, Inhaber: "mach mit dem Hof weiter"): Pflaster auf den
+## Stellflaechen, Gruenstreifen mit Hecke zur Strasse, Stabmattenzaun an Seiten und Rueckseite, Wimpelketten ueber der
+## Ausstellungsreihe, Schaufenster mit Sprossen und Schriftzug. Nur Optik, keine Regelwirkung.
+const BELAG := preload("res://shader/hof_belag.gdshader")
+const GITTER := preload("res://shader/gitter.gdshader")
+const BODEN_SHADER := preload("res://shader/boden.gdshader")
+const PFLASTER_FARBE := Color(0.40, 0.40, 0.39)
+const ASPHALT_FARBE := Color(0.235, 0.243, 0.255)
+## Wimpelketten: Masten an der Strassenseite (x, z, Hoehe); die Kette haengt zwischen je zwei Nachbarn durch.
+const WIMPEL_MASTEN := [[2.2, 1.6, 4.2], [13.8, 1.6, 4.2], [25.8, 1.6, 4.2], [36.5, 1.6, 4.2]]
+const WIMPEL_FARBEN := [Color(0.86, 0.18, 0.15), Color(0.98, 0.80, 0.20), Color(0.16, 0.42, 0.82), Color(0.94, 0.94, 0.92),
+	Color(0.20, 0.62, 0.32)]
+const HECKE_TIEFE := 0.8
+const ZAUN_HOEHE := 1.6
 
 
 func baue() -> void:
@@ -58,8 +72,12 @@ func baue() -> void:
 	var tiefe := float(g["tiefe"])
 
 	_grundflaeche(breite, tiefe)
-	if _zustand_stufe("nachbargrundstueck_gekauft")[0] != "":
-		_nachbarflaeche(breite, tiefe, _zustand_stufe("nachbargrundstueck_gekauft"))
+	var nachbar := _zustand_stufe("nachbargrundstueck_gekauft")
+	if nachbar[0] != "":
+		_nachbarflaeche(breite, tiefe, nachbar)
+	_gruenstreifen(hof, breite)
+	_zaun(breite, tiefe + (NACHBAR_TIEFE if nachbar[0] == "fertig" else 0.0))
+	_wimpelketten()
 	_reihen(hof)
 	_gebaeude(hof)
 	_werkstattplaetze(hof)
@@ -87,7 +105,8 @@ func _grundflaeche(breite: float, tiefe: float) -> void:
 		umland.position = Vector3(breite * 0.5, -0.04, tiefe * 0.5)
 		add_child(umland)
 
-	var asphalt := _flaeche(Vector2(breite, tiefe), Color(0.235, 0.243, 0.255), 0.92)
+	var asphalt := _flaeche(Vector2(breite, tiefe), ASPHALT_FARBE, 0.92)
+	asphalt.material_override = _belag(ASPHALT_FARBE, false)
 	asphalt.position = Vector3(breite * 0.5, 0.0, tiefe * 0.5)
 	asphalt.name = "Asphalt"
 	add_child(asphalt)
@@ -159,8 +178,9 @@ func _reihen(hof: Dictionary) -> void:
 			if z[0] == "bau":
 				_platz_baustelle(mitte, pb, pl, drehung)
 				continue
-			# Bodenplatte des Stellplatzes, leicht heller als der Asphalt
-			var platte := _flaeche(Vector2(pb - 0.08, pl - 0.08), Color(0.27, 0.28, 0.29), 0.95)
+			# Bodenplatte des Stellplatzes: Betonsteinpflaster (hof.json belag.stellflaeche), Ausstellung etwas waermer
+			var platte := _flaeche(Vector2(pb - 0.08, pl - 0.08), PFLASTER_FARBE, 0.95)
+			platte.material_override = _belag(PFLASTER_FARBE * (Color(1.04, 1.0, 0.94) if r["typ"] == "ausstellung" else Color.WHITE), true)
 			platte.position = mitte + Vector3(0, 0.012, 0)
 			platte.rotation_degrees = Vector3(0, drehung, 0)
 			add_child(platte)
@@ -203,19 +223,35 @@ func _gebaeude(hof: Dictionary) -> void:
 		dach.position = p + Vector3(b * 0.5, h + 0.12, t * 0.5)
 		add_child(dach)
 
-		if geb.has("glasfront") and _zustand("glasfront:" + str(geb["id"]))[0] == "fertig":
-			var gf: Dictionary = geb["glasfront"]
-			var gh := float(gf["hoehe"])
-			var glas := _box(Vector3(b - 1.0, gh, 0.12), Color.from_string(String(gf["farbe"]), Color(0.35, 0.6, 0.8)), 0.1, 0.0, true)
-			glas.position = p + Vector3(b * 0.5, gh * 0.5 + 0.25, -0.05)
-			add_child(glas)
+		# Sockel: dunkles Band unten, damit das Haus auf dem Boden steht
+		var sockel := _box(Vector3(b + 0.06, 0.45, t + 0.06), Color(0.24, 0.25, 0.27), 0.9)
+		sockel.position = p + Vector3(b * 0.5, 0.22, t * 0.5)
+		add_child(sockel)
+
+		var glasfront: bool = geb.has("glasfront") and _zustand("glasfront:" + str(geb["id"]))[0] == "fertig"
+		if glasfront:
+			_schaufenster(p, b, h, float(geb["glasfront"]["hoehe"]))
 
 		for tor in geb.get("tore", []):
 			var tb := float(tor["breite"])
 			var th := float(tor["hoehe"])
-			var t_mesh := _box(Vector3(tb, th, 0.14), Color(0.20, 0.22, 0.25), 0.7)
+			var t_mesh := _box(Vector3(tb, th, 0.14), Color(0.62, 0.64, 0.66), 0.5, 0.4)
 			t_mesh.position = p + Vector3(float(tor["position_x"]) + tb * 0.5, th * 0.5, -0.06)
 			add_child(t_mesh)
+			# Sektionaltor: waagrechte Fugen alle 0,5 m und ein dunkler Rahmen
+			var fugen := int(th / 0.5)
+			for i in range(1, fugen):
+				var fuge := _box(Vector3(tb, 0.04, 0.02), Color(0.30, 0.31, 0.33), 0.7)
+				fuge.position = p + Vector3(float(tor["position_x"]) + tb * 0.5, i * 0.5, -0.14)
+				add_child(fuge)
+			var rahmen := _box(Vector3(tb + 0.3, 0.15, 0.2), Color(0.18, 0.19, 0.21), 0.7)
+			rahmen.position = p + Vector3(float(tor["position_x"]) + tb * 0.5, th + 0.07, -0.08)
+			add_child(rahmen)
+		if not glasfront and geb.get("tore", []).is_empty():
+			# Fensterband vorn (Buero)
+			var band := _box(Vector3(b * 0.7, 1.2, 0.1), Color(0.16, 0.20, 0.26), 0.08, 0.3)
+			band.position = p + Vector3(b * 0.5, 1.7, -0.03)
+			add_child(band)
 
 		var schild := Label3D.new()
 		schild.text = String(geb["name_de"])
@@ -227,6 +263,139 @@ func _gebaeude(hof: Dictionary) -> void:
 		schild.outline_size = 18
 		schild.outline_modulate = Color(0.05, 0.06, 0.08, 0.9)
 		add_child(schild)
+
+
+## Schaufenster des Verkaufsraums: getoentes Glas mit Sprossen alle 2,5 m und Blende mit Schriftzug darueber.
+func _schaufenster(p: Vector3, b: float, h: float, gh: float) -> void:
+	var glas := _box(Vector3(b - 1.0, gh, 0.08), Color(0.10, 0.16, 0.22), 0.04, 0.3, true)
+	(glas.material_override as StandardMaterial3D).albedo_color.a = 0.7
+	glas.position = p + Vector3(b * 0.5, gh * 0.5 + 0.45, -0.05)
+	add_child(glas)
+	var rahmen_farbe := Color(0.16, 0.17, 0.19)
+	var felder := maxi(1, int(round((b - 1.0) / 2.5)))
+	for i in felder + 1:
+		var sprosse := _box(Vector3(0.1, gh, 0.14), rahmen_farbe, 0.5, 0.5)
+		sprosse.position = p + Vector3(0.5 + (b - 1.0) * float(i) / felder, gh * 0.5 + 0.45, -0.08)
+		add_child(sprosse)
+	for y in [0.45, gh + 0.45]:
+		var riegel := _box(Vector3(b - 0.9, 0.1, 0.14), rahmen_farbe, 0.5, 0.5)
+		riegel.position = p + Vector3(b * 0.5, y, -0.08)
+		add_child(riegel)
+	var blende := _box(Vector3(b + 0.3, h - gh - 0.55, 0.2), Color(0.13, 0.14, 0.16), 0.6)
+	blende.position = p + Vector3(b * 0.5, (gh + 0.55 + h) * 0.5, -0.12)
+	add_child(blende)
+	var schrift := Label3D.new()
+	schrift.text = "AUTOHAUS DORNEGG"  # text-ok: Eigenname am Haus, keine Uebersetzung
+	schrift.font_size = 96
+	schrift.pixel_size = 0.0055
+	schrift.modulate = Color(1.0, 0.84, 0.37)
+	schrift.outline_size = 0
+	schrift.rotation_degrees = Vector3(0, 180, 0)  # Label3D zeigt nach +z, die Front nach -z (Strasse)
+	schrift.position = p + Vector3(b * 0.5, (gh + 0.55 + h) * 0.5, -0.23)
+	add_child(schrift)
+
+
+## Gruenstreifen mit Hecke an der Strassenseite (hof.json belag.gruenstreifen_tiefe), offen an der Einfahrt.
+func _gruenstreifen(hof: Dictionary, breite: float) -> void:
+	var tief := float(hof.get("belag", {}).get("gruenstreifen_tiefe", 1.5))
+	var luecken: Array = []
+	for e in hof.get("einrichtung", []):
+		if e["typ"] == "einfahrt":
+			var x := float(e["position"][0])
+			luecken.append([x - float(e["breite"]) * 0.5, x + float(e["breite"]) * 0.5])
+	var stuecke: Array = []
+	var start := 0.3
+	luecken.sort_custom(func(a, b): return a[0] < b[0])
+	for l in luecken:
+		stuecke.append([start, float(l[0])])
+		start = float(l[1])
+	stuecke.append([start, breite - 0.3])
+	var gras := _shader_mat(BODEN_SHADER, Color(0.30, 0.38, 0.22))
+	var hecke := _shader_mat(BODEN_SHADER, Color(0.22, 0.32, 0.16))
+	hecke.set_shader_parameter("trocken", 0.0)
+	for s in stuecke:
+		var laenge: float = s[1] - s[0]
+		if laenge < 0.5:
+			continue
+		var g := _flaeche(Vector2(laenge, tief), Color.WHITE, 1.0)
+		g.material_override = gras
+		g.position = Vector3((s[0] + s[1]) * 0.5, 0.025, tief * 0.5 + 0.2)
+		add_child(g)
+		var hk := _box(Vector3(laenge - 0.6, 0.75, HECKE_TIEFE), Color.WHITE, 1.0)
+		hk.material_override = hecke
+		hk.position = Vector3((s[0] + s[1]) * 0.5, 0.375, 0.2 + HECKE_TIEFE * 0.5)
+		add_child(hk)
+
+
+## Stabmattenzaun an beiden Seiten und hinten; vorn steht die Hecke. Eine Box je Seite, Staebe aus dem Shader.
+func _zaun(breite: float, tiefe: float) -> void:
+	var mat := ShaderMaterial.new()
+	mat.shader = GITTER
+	var seiten := [[Vector3(0.05, 0, 1.2), Vector3(0.05, 0, tiefe)], [Vector3(breite - 0.05, 0, 1.2), Vector3(breite - 0.05, 0, tiefe)],
+		[Vector3(0, 0, tiefe - 0.05), Vector3(breite, 0, tiefe - 0.05)]]
+	for s in seiten:
+		var a: Vector3 = s[0]
+		var b: Vector3 = s[1]
+		var feld := MeshInstance3D.new()
+		var m := BoxMesh.new()
+		m.size = Vector3(a.distance_to(b), ZAUN_HOEHE, 0.03)
+		feld.mesh = m
+		feld.material_override = mat
+		feld.position = (a + b) * 0.5 + Vector3(0, ZAUN_HOEHE * 0.5 + 0.05, 0)
+		feld.rotation.y = _gier(a, b)
+		add_child(feld)
+
+
+## Wimpelketten zwischen den Masten: ein MultiMesh fuer alle Wimpel (Instanzfarbe), die Schnur als Linienzug.
+func _wimpelketten() -> void:
+	var punkte: Array = []
+	var schnur := SurfaceTool.new()
+	schnur.begin(Mesh.PRIMITIVE_LINES)
+	for i in WIMPEL_MASTEN.size():
+		var m: Array = WIMPEL_MASTEN[i]
+		var mast := _zylinder(0.05, float(m[2]), Color(0.70, 0.71, 0.73), 0.4, 0.6)
+		mast.position = Vector3(float(m[0]), float(m[2]) * 0.5, float(m[1]))
+		add_child(mast)
+		if i == 0:
+			continue
+		var v: Array = WIMPEL_MASTEN[i - 1]
+		var a := Vector3(float(v[0]), float(v[2]) - 0.1, float(v[1]))
+		var b := Vector3(float(m[0]), float(m[2]) - 0.1, float(m[1]))
+		var n := int(a.distance_to(b) / 0.45)
+		var vorher := a
+		for k in range(1, n + 1):
+			var u := float(k) / n
+			var q := a.lerp(b, u) + Vector3(0, -0.7 * 4.0 * u * (1.0 - u), 0)  # Durchhang 0,7 m in der Mitte
+			schnur.add_vertex(vorher)
+			schnur.add_vertex(q)
+			vorher = q
+			if k < n:
+				punkte.append([q, _gier(a, b)])
+	var linie := MeshInstance3D.new()
+	linie.mesh = schnur.commit()
+	linie.material_override = _mat(Color(0.2, 0.2, 0.2), 0.9, 0.0)
+	add_child(linie)
+
+	var dreieck := SurfaceTool.new()
+	dreieck.begin(Mesh.PRIMITIVE_TRIANGLES)
+	dreieck.set_normal(Vector3(0, 0, 1))
+	for v in [Vector3(-0.2, 0, 0), Vector3(0.2, 0, 0), Vector3(0, -0.4, 0)]:
+		dreieck.add_vertex(v)
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.mesh = dreieck.commit()
+	mm.instance_count = punkte.size()
+	for i in punkte.size():
+		mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, float(punkte[i][1])), punkte[i][0]))
+		mm.set_instance_color(i, WIMPEL_FARBEN[i % WIMPEL_FARBEN.size()])
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	var stoff := _mat(Color.WHITE, 0.8, 0.0)
+	stoff.vertex_color_use_as_albedo = true
+	stoff.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mi.material_override = stoff
+	add_child(mi)
 
 
 func _werkstattplaetze(hof: Dictionary) -> void:
@@ -359,7 +528,8 @@ func _zusatz() -> void:
 				if z[0] == "bau":
 					_platz_baustelle(mitte, 2.6, 5.5, drehung)
 					continue
-				var platte := _flaeche(Vector2(2.52, 5.42), Color(0.27, 0.28, 0.29), 0.95)
+				var platte := _flaeche(Vector2(2.52, 5.42), PFLASTER_FARBE, 0.95)
+				platte.material_override = _belag(PFLASTER_FARBE, true)
 				platte.position = mitte + Vector3(0, 0.012, 0)
 				platte.rotation_degrees = Vector3(0, drehung, 0)
 				add_child(platte)
@@ -549,6 +719,19 @@ func _mat(farbe: Color, rauheit: float, metall: float, leuchten: Color = Color.B
 	if leuchten != Color.BLACK:
 		m.emission_enabled = true
 		m.emission = leuchten
+	return m
+
+
+func _belag(farbe: Color, pflaster: bool) -> ShaderMaterial:
+	var m := _shader_mat(BELAG, farbe)
+	m.set_shader_parameter("pflaster", 1.0 if pflaster else 0.0)
+	return m
+
+
+func _shader_mat(shader: Shader, farbe: Color) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = shader
+	m.set_shader_parameter("farbe", farbe)
 	return m
 
 

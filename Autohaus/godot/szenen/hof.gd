@@ -77,38 +77,10 @@ func _zeige_geschichte() -> void:
 
 # ---------------------------------------------------------------- Umgebung ----
 func _umgebung() -> void:
-	var we := WorldEnvironment.new()
-	var env := Environment.new()
-	env.background_mode = Environment.BG_SKY
-	var sky := Sky.new()
-	var mat := ProceduralSkyMaterial.new()
-	mat.sky_top_color = Color(0.36, 0.50, 0.69)
-	mat.sky_horizon_color = Color(0.73, 0.77, 0.81)
-	mat.ground_bottom_color = Color(0.26, 0.28, 0.26)
-	mat.ground_horizon_color = Color(0.60, 0.62, 0.60)
-	sky.sky_material = mat
-	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.95
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.tonemap_white = 1.2
-	env.fog_enabled = true
-	env.fog_light_color = Color(0.70, 0.75, 0.80)
-	env.fog_density = 0.0015
-	we.environment = env
-	add_child(we)
-
-	var sonne := DirectionalLight3D.new()
-	sonne.rotation_degrees = Vector3(-46, -124, 0)
-	sonne.light_energy = 1.25
-	sonne.light_color = Color(1.0, 0.97, 0.90)
-	sonne.shadow_enabled = true
-	sonne.directional_shadow_max_distance = 140.0
-	add_child(sonne)
-
+	Licht.baue(self)  # gleiches Licht wie Welt und Autostudio (AP62; vorher eigenes, flaches Mittagslicht)
 	var fuell := DirectionalLight3D.new()
 	fuell.rotation_degrees = Vector3(-24, 58, 0)
-	fuell.light_energy = 0.30
+	fuell.light_energy = 0.25
 	fuell.light_color = Color(0.78, 0.84, 0.95)
 	add_child(fuell)
 
@@ -382,12 +354,16 @@ func _mache_ausbau_bilder(ordner: String) -> void:
 		["ausbau-3-fachhaendler-nachbar", staende[2]["alle_stufen"] + ["reihe_bestand_hinten_ost", "transporterreihe"],
 			[{"stufe": "nachbargrundstueck_gekauft", "rest_tage": 20}, {"stufe": "schauraum_rohbau", "rest_tage": 70}], 15640],
 		["ausbau-4-institution", staende[6]["alle_stufen"], [], 21840],
+		["ausbau-5-strasse", staende[6]["alle_stufen"], [], 21840,
+			{"name": "", "ziel": Vector3(20, 2.0, 12), "abstand": 24.0, "hoehe": 8.0, "drehung": 160.0}],
+		["ausbau-6-geerbt-strasse", staende[0]["alle_stufen"], [], 15640,
+			{"name": "", "ziel": Vector3(18, 2.0, 8), "abstand": 22.0, "hoehe": 8.0, "drehung": 200.0}],
 	]
 	ui.visible = false
 	hof.mit_fahrzeugen = false
 	for b in bilder:
 		hof.neu_bauen({"fertig": b[1], "baustellen": b[2], "grundstueck_qm10": b[3]})
-		_setze_blick({"name": "", "ziel": Vector3(23, 0, 22), "abstand": 62.0, "hoehe": 58.0, "drehung": 200.0})
+		_setze_blick(b[4] if b.size() > 4 else {"name": "", "ziel": Vector3(23, 0, 22), "abstand": 62.0, "hoehe": 58.0, "drehung": 200.0})
 		for i in 8:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
