@@ -191,6 +191,10 @@ func _autos() -> void:
 			var drehung := deg_to_rad(float(info["drehung"]) + 180.0)
 			auto.setze(Transform3D(hof.global_transform.basis * Basis(Vector3.UP, drehung),
 				hof.global_transform * lokal + Vector3(0, 0.3, 0)))
+			# Preisschild hinter der Scheibe (AP68); das Modell im FahrbarenAuto ist um 180 Grad gedreht
+			var schild := FahrzeugModell.preisschild(typ)
+			schild.transform = Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO) * schild.transform
+			auto.add_child(schild)
 		auto.handbremse = true
 		auto.hinweis.connect(_auf_hinweis)
 		autos.append(auto)
@@ -1320,6 +1324,19 @@ func _mache_bilder(ordner: String) -> void:
 	kamera.global_position = Vector3(-14.0, 2.2, 24.0)
 	kamera.look_at(Vector3(4.0, 1.0, -10.0), Vector3.UP)
 	await _bild(ordner, "welt-9-verkehr-nah")
+	# Tankstelle gegenueber dem Hof und ein Hofauto mit Preisschild (AP68)
+	var tanke := bauer.get_node_or_null("Tankstelle")
+	if tanke != null:
+		var tb: Basis = (tanke as Node3D).global_transform.basis
+		var to: Vector3 = (tanke as Node3D).global_position
+		kamera.global_position = to + tb * Vector3(-16.0, 5.5, -24.0)
+		kamera.look_at(to + Vector3(0, 2.0, 0), Vector3.UP)
+		await _bild(ordner, "welt-10-tankstelle")
+	if autos.size() > 1:
+		var hofauto: Node3D = autos[1]
+		kamera.global_position = hofauto.global_transform * Vector3(0.9, 1.6, 4.2)
+		kamera.look_at(hofauto.global_transform * Vector3(0, 1.0, 0.6), Vector3.UP)
+		await _bild(ordner, "welt-11-preisschild")
 	kamera_fest = false
 	var naehe := verkehr.in_der_naehe(Vector3(0, 0, 0), 200.0)
 	var fliesst := 0

@@ -191,6 +191,41 @@ static func rad(typ: Dictionary) -> Node3D:
 	return r
 
 
+## Preisschild hinter der Windschutzscheibe (Kap. 05b Nr. 34, AP68): weisse Karte mit grosser roter Preiszeile
+## (ohne Ziffern, 05 §3: kein kleiner Text im 3D-Raum), liegt schraeg auf dem Armaturenbrett. Lage im Modell (Front -Z).
+static func preisschild(typ: Dictionary) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	WeltRequisiten.kiste(st, Vector3(0.36, 0.26, 0.01), Vector3.ZERO, Color(0.96, 0.96, 0.93))
+	WeltRequisiten.kiste(st, Vector3(0.26, 0.08, 0.012), Vector3(0, 0.03, -0.001), Color(0.82, 0.12, 0.10))
+	WeltRequisiten.kiste(st, Vector3(0.24, 0.02, 0.012), Vector3(0, -0.05, -0.001), Color(0.25, 0.25, 0.27))
+	WeltRequisiten.kiste(st, Vector3(0.18, 0.02, 0.012), Vector3(0, -0.085, -0.001), Color(0.25, 0.25, 0.27))
+	var mi := MeshInstance3D.new()
+	mi.name = "Preisschild"  # text-ok: Knotenname
+	mi.mesh = st.commit()
+	var m := WeltRequisiten.material(0.6)
+	m.emission_enabled = true  # leicht hell, damit die Karte hinter dem getoenten Glas lesbar bleibt
+	m.emission = Color(0.25, 0.25, 0.24)
+	mi.material_override = m
+	# Auf der Windschutzscheibe, Beifahrerseite (+X), in deren Neigung; die Scheibe ist undurchsichtig getoent
+	var rs := float(typ["radstand"])
+	var rd := float(typ["raddurchmesser"])
+	var hu := float(typ["hoehe_unterbau"])
+	var kh := float(typ["hoehe"]) - hu
+	var bauform := str(typ.get("bauform", "limousine"))
+	var a_fuss := -rs * 0.5 + rd * 0.55
+	if bauform == "kastenwagen":
+		a_fuss = -float(typ["laenge"]) * 0.5 + 0.55
+	var lauf := kh * float(FORMEN.get(bauform, FORMEN["limousine"])["scheibe"])
+	var phi := atan2(lauf, kh)
+	var u := 0.28
+	var basis := Basis(Vector3.RIGHT, phi)
+	var aussen := basis * Vector3(0, 0, -1)
+	mi.transform = Transform3D(basis, Vector3(0.28, hu + kh * (1.0 - pow(1.0 - u, 1.3)), a_fuss + lauf * u) + aussen * 0.02)
+	mi.visibility_range_end = 60.0
+	return mi
+
+
 ## Einsteiger (kurz, Schraeg- oder Stufenheck bis 4,3 m): Stahl; Sport und grosse Wagen: viele Speichen; sonst fuenf.
 static func felgenstil(typ: Dictionary) -> String:
 	var L := float(typ["laenge"])

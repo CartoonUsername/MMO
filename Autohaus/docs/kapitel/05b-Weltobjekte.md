@@ -31,7 +31,7 @@
 | 13 | Gleisreste im Pflaster | zwei Stahlstreifen quer über Walbeker Straße und Rangiergasse | ⏳ |
 | 14 | Leitplanken | an der Landstraße nach Lindhafen und an Böschungen | ⏳ |
 | 15 | Kreisverkehr mit Mittelinsel | am Übergang Ratsbogen | ⏳ |
-| 16 | Tankstelle | gegenüber dem Hof (05 §7.4): Dach, Zapfsäulen, Kassenhäuschen | ⏳ |
+| 16 | Tankstelle | gegenüber dem Hof (05 §7.4): Dach, Zapfsäulen, Kassenhäuschen | ✅ (AP68) |
 | 17 | Waschanlage | neben der Tankstelle, Portal mit Bürsten | ⏳ |
 | 18 | Brückengeländer | an der Dornebrücke, grün gestrichen | ⏳ |
 | 19 | Fahrbahnschäden | Schlaglöcher und geflickte Risse im Hohlweg und in Walbek | ⏳ |
@@ -59,7 +59,7 @@
 | Nr. | Objekt | So soll es aussehen | Stand |
 |---|---|---|---|
 | 33 | Hof Dornegg | Pflaster, Hecke, Zaun, Wimpel, Schaufenster | ✅ (AP62) |
-| 34 | Preisschilder hinter der Windschutzscheibe | weiße Karte mit großer Zahl | ⏳ |
+| 34 | Preisschilder hinter der Windschutzscheibe | weiße Karte mit großer Zahl | ✅ (AP68: Karte auf der Windschutzscheibe, ohne Ziffern) |
 | 35 | Verkaufsraum innen | heller Boden, ein Auto auf Drehteller, Tresen | ⏳ |
 | 36 | Werkstatt Kessel gegenüber | offene Tore, Reifenstapel, Werkzeugwagen | ⏳ |
 | 37 | Nordkranz-Filiale | großer Glasbau, Fahnen in Kettenfarbe, viel Licht | ⏳ |
@@ -155,7 +155,7 @@
 ## Bauplan
 
 - **Runde 1 (AP63, gebaut 2026-12-01):** Nr. 4, 5, 6, 7, 21, 22, 23, 24, 57, 58 – Straßenmöbel und Land, alles als MultiMesh in 200-m-Kacheln. Gezählt im Weltlauf: 400 Linden, 102 Bänke mit Mülleimer, 450 Poller, 23 Haltestellen, 2 Ortstafeln, 66 Leitpfosten, 101 Strommasten, 144 Heuballen, dazu Zebrastreifen an den Kreuzungen.
-- **Runde 2 (AP65, gebaut 2026-12-01):** Satteldächer (153) auf Wohnhäusern in Seegrund, Oberdorne und teils Walbek, Attika (205) mit Dachtechnik (220) in Mitte und Lindhafen, Sockel an jedem Haus, 96 Hecken in Seegrund, 90 parkende Autos (Einfahrten, Walbeker Straße; Klassen je Region), 72 Schilder Fußgängerüberweg, Tempo-Schilder an den Ortseinfahrten, Baumkronen mit Kugelnormalen. Offen aus Runde 2: Tankstelle (16), Preisschilder (34).
+- **Runde 2 (AP65, gebaut 2026-12-01):** Satteldächer (153) auf Wohnhäusern in Seegrund, Oberdorne und teils Walbek, Attika (205) mit Dachtechnik (220) in Mitte und Lindhafen, Sockel an jedem Haus, 96 Hecken in Seegrund, 90 parkende Autos (Einfahrten, Walbeker Straße; Klassen je Region), 72 Schilder Fußgängerüberweg, Tempo-Schilder an den Ortseinfahrten, Baumkronen mit Kugelnormalen. Tankstelle (16) und Preisschilder (34) folgten in AP68.
 - **Runde 3:** Wahrzeichen (25, 39, 64), Walbek-Gewerbe (38, 40–44), Hafenkran.
 - **Runde 4:** Natur (78–85), Wasser-Shader, Felder und Zäune in Oberdorne.
 - **Runde 5:** Abend und Wetter (93–99), danach Ton (100).

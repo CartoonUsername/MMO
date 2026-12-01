@@ -333,6 +333,7 @@ func _orte(sprache: String) -> void:
 		ort_drehung[o["id"]] = winkel
 		if o["gebaeude"] == "hof":
 			_hof(mitte, winkel)
+			_hof_lage = [p, r, float(o["seite"]), float(s["breite"]) * 0.5]
 		else:
 			ort_gebaeude[o["id"]] = _gebaeude(mitte, Vector3(art["breite"], art["hoehe"], art["tiefe"]), winkel,
 				Color(art["farbe"][0], art["farbe"][1], art["farbe"][2]))
@@ -347,6 +348,86 @@ func _orte(sprache: String) -> void:
 		var v := Vector3(o["versatz"][0], o["versatz"][1], o["versatz"][2]).rotated(Vector3.UP, w)
 		ort_positionen[o["id"]] = haupt + v
 		statistik["orte"] += 1
+	if not _hof_lage.is_empty():
+		_tankstelle()
+
+
+## Tankstelle gegenueber dem Hof (Kap. 05 §7.4, Kap. 05b Nr. 16, AP68; Vorschlag Claude 2026-12-01): Dach ueber zwei
+## Zapfinseln, Kassenhaus mit Glasfront, Preismast ohne Ziffern; eigene Farben, keine echte Marke. Ein Mesh mit
+## Vertexfarben (ein Zeichenaufruf), dazu eine leuchtende Dachunterseite. Kollision fuer Saeulen, Inseln, Haus, Mast.
+var _hof_lage: Array = []
+const TANKSTELLE_GROESSE := Vector2(28.0, 22.0)
+const TANKE_GRUEN := Color(0.12, 0.50, 0.36)
+const TANKE_GELB := Color(0.95, 0.78, 0.22)
+
+
+func _tankstelle() -> void:
+	var p: Vector2 = _hof_lage[0]
+	var r: Vector2 = _hof_lage[1]
+	var seite: float = -float(_hof_lage[2])  # gegenueber
+	var halb: float = _hof_lage[3]
+	var rechts := Vector2(-r.y, r.x)
+	var mitte: Vector2 = p + r * 14.0 + rechts * seite * (halb + 3.0 + TANKSTELLE_GROESSE.y * 0.5)
+	if not _frei(mitte, 12.0):
+		return
+	var zur_strasse := (p + r * 14.0 - mitte).normalized()
+	var winkel := atan2(-zur_strasse.x, -zur_strasse.y)
+	var lage := Transform3D(Basis(Vector3.UP, winkel), Vector3(mitte.x, 0, mitte.y))
+	gebaeude_boxen.append([lage.origin, TANKSTELLE_GROESSE, winkel])
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var weiss := Color(0.92, 0.92, 0.90)
+	var grau := Color(0.55, 0.56, 0.58)
+	var glas := Color(0.16, 0.22, 0.28)
+	var kisten: Array = [
+		# [Groesse, Mitte, Farbe, Kollision]
+		[Vector3(TANKSTELLE_GROESSE.x, 0.06, TANKSTELLE_GROESSE.y), Vector3(0, 0.03, 0), Color(0.62, 0.62, 0.60), false],
+		[Vector3(16.0, 0.5, 9.0), Vector3(0, 5.15, -3.0), weiss, false],
+		[Vector3(16.2, 0.45, 9.2), Vector3(0, 4.75, -3.0), TANKE_GRUEN, false],
+		[Vector3(16.25, 0.1, 9.25), Vector3(0, 4.98, -3.0), TANKE_GELB, false],
+		[Vector3(12.0, 3.6, 6.0), Vector3(0, 1.8, 6.5), weiss, true],
+		[Vector3(12.3, 0.4, 6.3), Vector3(0, 3.8, 6.5), TANKE_GRUEN, false],
+		[Vector3(8.5, 2.2, 0.06), Vector3(-1.0, 1.4, 3.47), glas, false],
+		[Vector3(1.4, 2.3, 0.07), Vector3(4.2, 1.15, 3.47), Color(0.20, 0.24, 0.28), false],
+		[Vector3(1.4, 6.0, 0.4), Vector3(12.0, 3.0, -9.5), grau, true],
+		[Vector3(1.6, 1.4, 0.45), Vector3(12.0, 5.4, -9.5), TANKE_GRUEN, false],
+		[Vector3(1.3, 2.4, 0.46), Vector3(12.0, 3.5, -9.5), weiss, false],
+	]
+	for x in [-6.0, 6.0]:
+		for z in [-6.0, 0.0]:
+			kisten.append([Vector3(0.4, 4.6, 0.4), Vector3(x, 2.3, z), grau, true])
+	for x in [-3.2, 3.2]:
+		kisten.append([Vector3(1.0, 0.25, 4.0), Vector3(x, 0.13, -3.0), grau, true])
+		for z in [-4.2, -1.8]:
+			kisten.append([Vector3(0.6, 1.7, 0.45), Vector3(x, 1.1, z), weiss, false])
+			kisten.append([Vector3(0.62, 0.25, 0.47), Vector3(x, 1.65, z), TANKE_GRUEN, false])
+			kisten.append([Vector3(0.3, 0.2, 0.47), Vector3(x, 1.3, z), Color(0.08, 0.10, 0.12), false])
+	for zeile in 3:  # Preiszeilen am Mast: dunkle Balken, keine Ziffern
+		kisten.append([Vector3(1.0, 0.22, 0.47), Vector3(12.0, 2.7 + zeile * 0.55, -9.5), Color(0.10, 0.11, 0.12), false])
+	for k in kisten:
+		WeltRequisiten.kiste(st, k[0], k[1], k[2])
+		if k[3]:
+			_box_kollision(lage * (k[1] as Vector3), k[0], winkel)
+	var mi := MeshInstance3D.new()
+	mi.name = "Tankstelle"  # text-ok: Knotenname
+	mi.mesh = st.commit()
+	mi.material_override = WeltRequisiten.material(0.7)
+	mi.transform = lage
+	add_child(mi)
+	var licht := MeshInstance3D.new()  # leuchtende Unterseite des Dachs
+	var flaeche := PlaneMesh.new()
+	flaeche.size = Vector2(15.6, 8.6)
+	flaeche.flip_faces = true
+	licht.mesh = flaeche
+	var lm := StandardMaterial3D.new()
+	lm.albedo_color = Color(0.95, 0.95, 0.92)
+	lm.emission_enabled = true
+	lm.emission = Color(1.0, 0.98, 0.92)
+	lm.emission_energy_multiplier = 0.6
+	licht.material_override = lm
+	licht.transform = lage * Transform3D(Basis(), Vector3(0, 4.88, -3.0))
+	add_child(licht)
+	statistik["tankstelle"] = 1
 
 
 func _hof(mitte: Vector2, winkel: float) -> void:
