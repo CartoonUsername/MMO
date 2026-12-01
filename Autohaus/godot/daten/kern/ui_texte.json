@@ -51,7 +51,8 @@
     "rivalen",
     "erfolge",
     "auftraege",
-    "bau"
+    "bau",
+    "akte"
   ],
   "bildschirme": [
     "alle",
@@ -6426,6 +6427,103 @@
       "de": "Das war die Demo. Im vollen Spiel geht es hier weiter, dein Spielstand bleibt gespeichert.",
       "en": "That was the demo. The full game carries on from here, and your save is kept.",
       "bildschirm": "abschluss"
+    },
+    "akte.herkunft.zeile": {
+      "zaehlt": "alter",
+      "de": {
+        "one": "{quelle}, {alter} Jahr alt, {km} auf dem Tacho",
+        "other": "{quelle}, {alter} Jahre alt, {km} auf dem Tacho"
+      },
+      "en": {
+        "one": "{quelle}, {alter} year old, {km} on the clock",
+        "other": "{quelle}, {alter} years old, {km} on the clock"
+      },
+      "bildschirm": "besichtigung"
+    },
+    "akte.forderung.beschriftung": {
+      "de": "Forderung des Verkäufers",
+      "en": "Seller's asking price",
+      "bildschirm": "besichtigung"
+    },
+    "akte.marktwert.beschriftung": {
+      "de": "Marktwert heute",
+      "en": "Market value today",
+      "bildschirm": "besichtigung"
+    },
+    "akte.grenzpreis.beschriftung": {
+      "de": "Höchster sinnvoller Einkaufspreis",
+      "en": "Highest sensible buying price",
+      "bildschirm": "besichtigung"
+    },
+    "akte.anzeige.hinweis": {
+      "de": "Tippe eine Floskel an, um zu lesen, was sie meistens bedeutet.",
+      "en": "Tap a phrase to read what it usually means.",
+      "bildschirm": "besichtigung"
+    },
+    "akte.legende_gut.zeile": {
+      "de": "Haken: geprüft, ohne Befund",
+      "en": "Tick: checked, nothing found",
+      "bildschirm": "besichtigung"
+    },
+    "akte.legende_befund.zeile": {
+      "de": "Raute: Befund",
+      "en": "Diamond: defect found",
+      "bildschirm": "besichtigung"
+    },
+    "akte.legende_offen.zeile": {
+      "de": "Ring: noch nicht geprüft",
+      "en": "Ring: not checked yet",
+      "bildschirm": "besichtigung"
+    },
+    "akte.entscheidung.titel": {
+      "de": "Deine Entscheidung",
+      "en": "Your decision",
+      "bildschirm": "besichtigung"
+    },
+    "akte.handelsspanne.beschriftung": {
+      "de": "Handelsspanne",
+      "en": "Trade margin",
+      "bildschirm": "verhandlung"
+    },
+    "akte.bleibt_uebrig.beschriftung": {
+      "de": "Bleibt übrig",
+      "en": "Left over",
+      "bildschirm": "verhandlung"
+    },
+    "akte.preis.beschriftung": {
+      "de": "Dein Preis",
+      "en": "Your price",
+      "bildschirm": "verhandlung"
+    },
+    "akte.untergrenze.beschriftung": {
+      "de": "Deine Untergrenze",
+      "en": "Your floor price",
+      "bildschirm": "verhandlung"
+    },
+    "akte.kunde_bietet.beschriftung": {
+      "de": "Der Kunde bietet",
+      "en": "The customer offers",
+      "bildschirm": "verhandlung"
+    },
+    "akte.antworten.titel": {
+      "de": "Deine Antwort",
+      "en": "Your answer",
+      "bildschirm": "verhandlung"
+    },
+    "akte.budget.beschriftung": {
+      "de": "Budget des Kunden",
+      "en": "Customer's budget",
+      "bildschirm": "verhandlung"
+    },
+    "akte.du.beschriftung": {
+      "de": "Du",
+      "en": "You",
+      "bildschirm": "verhandlung"
+    },
+    "akte.kunde.beschriftung": {
+      "de": "Kunde",
+      "en": "Customer",
+      "bildschirm": "verhandlung"
     }
   }
 }

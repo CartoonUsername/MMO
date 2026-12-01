@@ -16,7 +16,7 @@ var fahrzeug_name := ""
 
 
 func _init() -> void:
-	breite = 1180.0
+	breite = 1200.0
 	hoehe = 680.0
 
 
@@ -39,54 +39,58 @@ func _zug(z: String, extra: Dictionary = {}) -> Dictionary:
 
 func zeichne() -> void:
 	leeren(inhalt)
+	inhalt.add_theme_constant_override("separation", 12)
 	var g: Variant = spiel.gespraech(gid)
 	if g == null:
 		schliesse()
 		return
 	var s: KernGespraech = g["spiel"]
-	inhalt.add_child(label(T.t("verhandlung.gespraech_kopf.titel", {"fahrzeug": fahrzeug_name}).to_upper(), 13, AKZENT))
+	inhalt.add_child(label(T.t("verhandlung.gespraech_kopf.titel", {"fahrzeug": fahrzeug_name}), 14, AKZENT))
 	if g["status"] != "offen":
 		var ende := {"abgeschlossen": T.t("verhandlung.verkauft_fuer.meldung", {"betrag": T.eur(KernKalkulation.cent(s.preis))}),
 			"kunde_abgesprungen": T.t("verhandlung.kunde_gegangen.meldung"), "gehen_gelassen": T.t("verhandlung.gehen_gelassen.meldung")}
-		inhalt.add_child(label(ende.get(g["status"], str(g["status"])), 20, GUT if g["status"] == "abgeschlossen" else SCHLECHT))
+		UI.karte(inhalt, GUT if g["status"] == "abgeschlossen" else SCHLECHT).add_child(
+			label(ende.get(g["status"], str(g["status"])), 20, TEXT))
 		_verlauf(inhalt)
 		knopf(zeile(), T.t("allgemein.schliessen.knopf"), schliesse)
 		return
 	var a := spiel.gespraech_ansicht(gid)
-	# A Kopf
-	var stufe := {}
-	for st in s.vd["stimmungsstufen"]:
-		if st["id"] == a["stimmung"]:
-			stufe = st
-	var kunde := typ_name(a["typ"]) if a["bedarf_ermittelt"] else T.t("verhandlung.kunde_unbekannt.beschriftung")
-	var punkte := "●".repeat(maxi(0, int(a["geduld"]))) + "○".repeat(maxi(0, int(a["geduld_start"]) - int(a["geduld"])))
-	inhalt.add_child(label(T.t("verhandlung.kopf.zeile", {"kunde": kunde, "stimmung": stufe.get("name_" + T.sprache,
-		stufe.get("name_de", "?")), "punkte": punkte}) + "  ·  " + T.t("verhandlung.geduld.zeile", {"anzahl": int(a["geduld"])}), 18))
-	# B C D in drei Spalten
+	_kopf(a, s)
+	# Mitte: links das Gespraech als Unterhaltung, rechts was der Kunde sucht und der Fahrzeugordner
 	var spalten := HBoxContainer.new()
-	spalten.add_theme_constant_override("separation", 20)
+	spalten.add_theme_constant_override("separation", 16)
 	inhalt.add_child(spalten)
-	var b := VBoxContainer.new()
-	b.custom_minimum_size.x = 470
-	spalten.add_child(b)
-	_gegenueber(b, a, s)
-	var c := VBoxContainer.new()
-	c.custom_minimum_size.x = 380
-	spalten.add_child(c)
-	c.add_child(label(T.t("verhandlung.verlauf.titel").to_upper(), 12, TEXT_LEISE))
-	_verlauf(c)
-	var d := VBoxContainer.new()
-	d.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	spalten.add_child(d)
-	d.add_child(label(T.t("verhandlung.belege.titel").to_upper(), 12, TEXT_LEISE))
+	var links := VBoxContainer.new()
+	links.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	links.add_theme_constant_override("separation", 8)
+	spalten.add_child(links)
+	_verlauf(links)
+	_einwand(links, a, s)
+	var rechts := VBoxContainer.new()
+	rechts.custom_minimum_size.x = 360
+	rechts.add_theme_constant_override("separation", 10)
+	spalten.add_child(rechts)
+	var wunsch := UI.karte(rechts, AKZENT)
+	wunsch.add_child(UI.abschnitt(T.t("verhandlung.kundenwunsch.beschriftung")))
+	var leitfeld := ("verhandlung.leitfeld_%s.zeile" % a["leitfeld"]) if a["bedarf_ermittelt"] else "verhandlung.leitfeld_offen.zeile"
+	wunsch.add_child(label(T.t(leitfeld), 15))
+	var ordner := UI.karte(rechts)
+	ordner.add_child(UI.abschnitt(T.t("verhandlung.belege.titel")))
+	var belege := GridContainer.new()  # zwei Spalten, damit der Handschlag ohne Scrollen sichtbar bleibt
+	belege.columns = 2
+	belege.add_theme_constant_override("h_separation", 12)
+	ordner.add_child(belege)
 	for beleg in a["belege"]:
 		var name_schluessel := "verhandlung.beleg_%s.beschriftung" % beleg["id"]  # alle Belege: test_texte.gd
-		d.add_child(label(T.t("verhandlung.beleg_vorhanden.zeile" if beleg["vorhanden"] else "verhandlung.beleg_fehlt.zeile",
-			{"beleg": T.t(name_schluessel)}), 13, TEXT if beleg["vorhanden"] else TEXT_LEISE, false))
-	inhalt.add_child(HSeparator.new())
-	# E Zuege
-	inhalt.add_child(label(T.t("verhandlung.zuege.titel").to_upper(), 12, TEXT_LEISE))
-	var e1 := zeile()
+		belege.add_child(label(T.t("verhandlung.beleg_vorhanden.zeile" if beleg["vorhanden"] else "verhandlung.beleg_fehlt.zeile",
+			{"beleg": T.t(name_schluessel)}), 12, TEXT if beleg["vorhanden"] else TEXT_LEISE, false))
+	# Zuege
+	var zuege := UI.karte(inhalt)
+	zuege.add_child(UI.abschnitt(T.t("verhandlung.zuege.titel")))
+	var e1 := HFlowContainer.new()
+	e1.add_theme_constant_override("h_separation", 8)
+	e1.add_theme_constant_override("v_separation", 8)
+	zuege.add_child(e1)
 	befehl_knopf(e1, T.t("verhandlung.bedarf.knopf"), _zug("bedarf"), not s.bedarf_ermittelt)
 	befehl_knopf(e1, T.t("verhandlung.zeigen.knopf"), _zug("praesentation"), not g.get("praesentiert", false))
 	var zg: Variant = a["naechste_zugabe"]
@@ -95,62 +99,94 @@ func zeichne() -> void:
 	else:
 		knopf(e1, T.t("verhandlung.keine_zugabe.knopf"), func(): pass, false)
 	befehl_knopf(e1, T.t("verhandlung.forderung.knopf"), _zug("forderung"), a["angebot_cent"] == null)
-	var e2 := zeile()
-	befehl_knopf(e2, T.t("verhandlung.annehmen.knopf"), _zug("annehmen"), a["angebot_cent"] != null)
-	befehl_knopf(e2, T.t("verhandlung.preis_halten.knopf"), _zug("halten"), a["angebot_cent"] != null)
-	var fin := knopf(e2, T.t("verhandlung.finanzierung.knopf"), func(): pass, false)
+	befehl_knopf(e1, T.t("verhandlung.annehmen.knopf"), _zug("annehmen"), a["angebot_cent"] != null)
+	befehl_knopf(e1, T.t("verhandlung.preis_halten.knopf"), _zug("halten"), a["angebot_cent"] != null)
+	var fin := knopf(e1, T.t("verhandlung.finanzierung.knopf"), func(): pass, false)
 	fin.tooltip_text = T.t("verhandlung.finanzierung_folgt.hinweis")
 	if g["lage"]["kunde"]["hat_altfahrzeug"] and s.bedarf_ermittelt:
 		_altwagen(g)
-	inhalt.add_child(HSeparator.new())
-	# F Rechnung und G Handschlag
-	inhalt.add_child(label(T.t("verhandlung.rechnung.titel").to_upper(), 12, TEXT_LEISE))
-	var f := zeile()
-	var rechnung := VBoxContainer.new()
-	rechnung.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	f.add_child(rechnung)
-	rechnung.add_child(label(T.t("verhandlung.abschluss_vorschau.zeile", {"preis": T.eur(int(a["preis_cent"])),
-		"spanne": T.eur(int(a["spanne_cent"])), "rest": T.eur(int(a["bleibt_cent"]))}), 15,
-		GUT if int(a["bleibt_cent"]) >= 0 else SCHLECHT))
-	rechnung.add_child(label(T.t("verhandlung.untergrenze.zeile", {"betrag": T.eur(int(a["untergrenze_cent"]))}), 14,
-		SCHLECHT if int(a["preis_cent"]) < int(a["untergrenze_cent"]) else TEXT_LEISE))
-	var handschlag := befehl_knopf(f, T.t("verhandlung.abschliessen.knopf"), _zug("abschliessen"))
-	handschlag.add_theme_font_size_override("font_size", 20)
-	befehl_knopf(f, T.t("verhandlung.gehen_lassen.knopf"), _zug("aufgeben"))
-	knopf(f, T.t("verhandlung.spaeter.knopf"), schliesse)
+	# Rechnung (V8: Handelsspanne und Bleibt uebrig nebeneinander) und Handschlag
+	var f := HBoxContainer.new()
+	f.add_theme_constant_override("separation", 10)
+	inhalt.add_child(f)
+	var bleibt := int(a["bleibt_cent"])
+	UI.kachel(f, T.eur(int(a["spanne_cent"])), T.t("akte.handelsspanne.beschriftung"), TEXT, 140)
+	UI.kachel(f, T.eur(bleibt), T.t("akte.bleibt_uebrig.beschriftung"), GUT if bleibt >= 0 else SCHLECHT, 140)
+	UI.kachel(f, T.eur(int(a["untergrenze_cent"])), T.t("akte.untergrenze.beschriftung"),
+		SCHLECHT if int(a["preis_cent"]) < int(a["untergrenze_cent"]) else TEXT_LEISE, 140)
+	var luecke := Control.new()
+	luecke.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	f.add_child(luecke)
+	var knoepfe := VBoxContainer.new()
+	knoepfe.alignment = BoxContainer.ALIGNMENT_CENTER
+	f.add_child(knoepfe)
+	var handschlag := befehl_knopf(knoepfe, T.t("verhandlung.abschliessen.knopf"), _zug("abschliessen"))
+	handschlag.add_theme_font_size_override("font_size", 22)
+	handschlag.custom_minimum_size = Vector2(240, 52)
+	var neben := zeile(knoepfe)
+	befehl_knopf(neben, T.t("verhandlung.gehen_lassen.knopf"), _zug("aufgeben"))
+	knopf(neben, T.t("verhandlung.spaeter.knopf"), schliesse)
 
 
-func _gegenueber(b: VBoxContainer, a: Dictionary, s: KernGespraech) -> void:
-	b.add_child(label(T.t("verhandlung.gegenueber.titel").to_upper(), 12, TEXT_LEISE))
-	var leitfeld := ("verhandlung.leitfeld_%s.zeile" % a["leitfeld"]) if a["bedarf_ermittelt"] else "verhandlung.leitfeld_offen.zeile"
-	b.add_child(label(T.t("verhandlung.kundenwunsch.beschriftung") + ": " + T.t(leitfeld), 14))
-	b.add_child(label(T.t("verhandlung.budget.zeile", {"von": T.eur(int(a["budget_von_cent"])),
-		"bis": T.eur(int(a["budget_bis_cent"]))}), 14))
-	var preis := T.t("verhandlung.preis.zeile", {"betrag": T.eur(int(a["preis_cent"]))})
+## Kopf: wer gegenuebersteht (Typ erst nach der Bedarfsfrage), Stimmung als Wort, Geduld als Balken und Zahl,
+## rechts Preis, Gebot und Budget als Kennzahlen.
+func _kopf(a: Dictionary, s: KernGespraech) -> void:
+	var z := HBoxContainer.new()
+	z.add_theme_constant_override("separation", 12)
+	inhalt.add_child(z)
+	var wer := VBoxContainer.new()
+	wer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	wer.add_theme_constant_override("separation", 6)
+	z.add_child(wer)
+	var stufe := {}
+	for st in s.vd["stimmungsstufen"]:
+		if st["id"] == a["stimmung"]:
+			stufe = st
+	var kunde := typ_name(a["typ"]) if a["bedarf_ermittelt"] else T.t("verhandlung.kunde_unbekannt.beschriftung")
+	wer.add_child(label(kunde, 24, TEXT, false))
+	var marken := HBoxContainer.new()
+	marken.add_theme_constant_override("separation", 10)
+	wer.add_child(marken)
+	UI.marke(marken, str(stufe.get("name_" + T.sprache, stufe.get("name_de", "?"))), AKZENT)
+	UI.segmente(marken, maxi(0, int(a["geduld"])), int(a["geduld_start"]))
+	marken.add_child(label(T.t("verhandlung.geduld.zeile", {"anzahl": int(a["geduld"])}), 13, TEXT_LEISE, false))
+	var preis := T.eur(int(a["preis_cent"]))
 	if s.nachlass > 0.0:
 		preis += "  (" + T.t("verhandlung.nachlass.zeile", {"betrag": T.eur(KernKalkulation.cent(s.nachlass))}) + ")"
+	UI.kachel(z, preis, T.t("akte.preis.beschriftung"), TEXT, 150)
 	if a["angebot_cent"] != null:
-		preis += "  ·  " + T.t("verhandlung.kunde_bietet.zeile", {"betrag": T.eur(int(a["angebot_cent"]))})
-	b.add_child(label(preis, 16))
+		UI.kachel(z, T.eur(int(a["angebot_cent"])), T.t("akte.kunde_bietet.beschriftung"), AKZENT, 150)
+	UI.kachel(z, T.eur(int(a["budget_von_cent"])) + " – " + T.eur(int(a["budget_bis_cent"])),
+		T.t("akte.budget.beschriftung"), TEXT_LEISE, 220)
+
+
+## Offener Einwand als Sprechblase des Kunden, darunter die Antworten als waehlbare Karten.
+func _einwand(box: VBoxContainer, a: Dictionary, s: KernGespraech) -> void:
 	var offen: Array = a["einwaende_offen"]
 	if offen.is_empty():
-		b.add_child(label(T.t("verhandlung.keine_einwaende.zeile"), 14, GUT))
+		box.add_child(label(T.t("verhandlung.keine_einwaende.zeile"), 14, GUT))
 		return
-	b.add_child(label(T.tn("verhandlung.einwaende_offen.zeile", offen.size()), 12, TEXT_LEISE))
 	var eid: String = offen[0]
 	var e: Dictionary = s.katalog[eid]
-	b.add_child(label(T.t("verhandlung.einwand_hart.zeile" if e["hart"] else "verhandlung.einwand.zeile",
-		{"text": e.get("text_" + T.sprache, e["text_de"])}), 16, AKZENT))
+	UI.sprechblase(box, T.t("akte.kunde.beschriftung"), T.t("verhandlung.einwand_hart.zeile" if e["hart"]
+		else "verhandlung.einwand.zeile", {"text": e.get("text_" + T.sprache, e["text_de"])}), false, AKZENT)
+	box.add_child(label(T.t("akte.antworten.titel") + "  ·  " + T.tn("verhandlung.einwaende_offen.zeile", offen.size()),
+		13, TEXT_LEISE))
+	var nr := 1
 	for o in e["antwortoptionen"]:
-		var k := befehl_knopf(b, str(o.get("text_" + T.sprache, o["text_de"])), _zug("antwort", {"option": o["id"]}),
-			s.option_waehlbar(o, eid))
+		var k := befehl_knopf(box, "%d   %s" % [nr, str(o.get("text_" + T.sprache, o["text_de"]))],
+			_zug("antwort", {"option": o["id"]}), s.option_waehlbar(o, eid))
 		k.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		k.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		k.add_theme_font_size_override("font_size", 14)
+		nr += 1
 	if not e["hart"]:
-		befehl_knopf(b, T.t("verhandlung.uebergehen.knopf"), _zug("uebergehen"))
+		var ueber := befehl_knopf(box, T.t("verhandlung.uebergehen.knopf"), _zug("uebergehen"))
+		ueber.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		ueber.add_theme_font_size_override("font_size", 14)
 
 
-## Verlauf aus dem Protokoll: Einwand, Antwort, ob es gewirkt hat; Zugaben, Gebote, Altwagen.
+## Verlauf aus dem Protokoll als Unterhaltung: Kunde links, du rechts, Wirkung und Gebote als leise Zwischenzeilen.
 func _verlauf(box: VBoxContainer) -> void:
 	var g: Dictionary = spiel.gespraech(gid)
 	var katalog: Dictionary = g["spiel"].katalog
@@ -161,22 +197,30 @@ func _verlauf(box: VBoxContainer) -> void:
 			continue
 		match e["id"]:
 			"einwand_vorweggenommen":
-				zeilen.append([T.t("verhandlung.verlauf_vorweg.zeile", {"text": _einwand_text(katalog, p["einwand"])}), GUT])
+				zeilen.append(["info", T.t("verhandlung.verlauf_vorweg.zeile", {"text": _einwand_text(katalog, p["einwand"])}), GUT])
 			"einwand_behandelt":
-				zeilen.append([T.t("verhandlung.verlauf_kunde.zeile", {"text": _einwand_text(katalog, p["einwand"])}), TEXT_LEISE])
-				zeilen.append([T.t("verhandlung.verlauf_du.zeile", {"text": _antwort_text(katalog, p["einwand"], p["antwort"])}), TEXT])
-				zeilen.append([T.t("verhandlung.verlauf_gewirkt.zeile" if p["erledigt"] else "verhandlung.verlauf_offen.zeile"),
+				zeilen.append(["kunde", "„%s“" % _einwand_text(katalog, p["einwand"]), TEXT])
+				zeilen.append(["du", "„%s“" % _antwort_text(katalog, p["einwand"], p["antwort"]), TEXT])
+				zeilen.append(["info", T.t("verhandlung.verlauf_gewirkt.zeile" if p["erledigt"] else "verhandlung.verlauf_offen.zeile"),
 					GUT if p["erledigt"] else WARNUNG])
 			"zugestaendnis_gemacht":
-				zeilen.append([T.t("verhandlung.verlauf_zugabe.zeile", {"betrag": T.eur(int(p["eigener_aufwand_eur"]) * 100)}), TEXT])
+				zeilen.append(["info", T.t("verhandlung.verlauf_zugabe.zeile", {"betrag": T.eur(int(p["eigener_aufwand_eur"]) * 100)}), TEXT_LEISE])
 			"gegenangebot_erhalten":
-				zeilen.append([T.t("verhandlung.verlauf_gebot.zeile", {"betrag": T.eur(int(p["preis_eur"]) * 100)}), TEXT_LEISE])
+				zeilen.append(["info", T.t("verhandlung.verlauf_gebot.zeile", {"betrag": T.eur(int(p["preis_eur"]) * 100)}), AKZENT])
 			"inzahlungnahme_angeboten":
-				zeilen.append([T.t("verhandlung.verlauf_altwagen.zeile", {"betrag": T.eur(int(p["angebot_eur"]) * 100)}), TEXT])
+				zeilen.append(["info", T.t("verhandlung.verlauf_altwagen.zeile", {"betrag": T.eur(int(p["angebot_eur"]) * 100)}), TEXT_LEISE])
 	if zeilen.is_empty():
 		box.add_child(label(T.t("verhandlung.verlauf_leer.zeile"), 13, TEXT_LEISE))
 	for z in zeilen.slice(maxi(0, zeilen.size() - 9)):
-		box.add_child(label(z[0], 13, z[1]))
+		match z[0]:
+			"kunde":
+				UI.sprechblase(box, T.t("akte.kunde.beschriftung"), z[1], false, z[2])
+			"du":
+				UI.sprechblase(box, T.t("akte.du.beschriftung"), z[1], true, z[2])
+			_:
+				var l := label(z[1], 12, z[2])
+				l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				box.add_child(l)
 
 
 func _einwand_text(katalog: Dictionary, eid: String) -> String:

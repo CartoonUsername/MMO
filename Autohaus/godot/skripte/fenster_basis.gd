@@ -113,6 +113,17 @@ func fahrzeug_text(f: Dictionary) -> String:
 		"km": T.km(int(f["km"]))})
 
 
+## Name eines Fahrzeugs fuer den Kopf der Akte: erfundene Marke und Segment (Datennamen, kein UI-Text).
+func fahrzeug_titel(f: Dictionary) -> String:
+	var marke: String = kanon["marken"].get(f["marke"], {}).get("name", f["marke"])
+	var seg: Dictionary = kanon["segmente"].get(f["segment"], {})
+	return marke + " " + str(seg.get("name_" + T.sprache, seg.get("name_de", f["segment"])))
+
+
+func fahrzeug_herkunft(f: Dictionary, quelle: String) -> String:
+	return T.t("akte.herkunft.zeile", {"quelle": quelle, "alter": int(f["alter_jahre"]), "km": T.km(int(f["km"]))})
+
+
 static func bauteil_name(bt: String) -> String:
 	var s := "fahrzeug.bauteil_%s.beschriftung" % bt  # alle Bauteile: test_texte.gd
 	return T.t(s)

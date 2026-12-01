@@ -11,6 +11,11 @@ var gemerkt := {}           ## Angebot -> true; nur Merkzettel der Oberflaeche, 
 var floskel_offen := ""     ## Floskel, deren Erklaerung gerade aufgeklappt ist
 
 
+func _init() -> void:
+	breite = 1200.0
+	hoehe = 660.0
+
+
 func oeffne(p_spiel: KernSpiel, p_kanon: Dictionary, angebot: String = "") -> void:
 	ansicht = "liste"
 	gewaehlt = angebot
@@ -32,7 +37,7 @@ func zeichne() -> void:
 # ------------------------------------------------------------------ Liste (4.1)
 func _liste() -> void:
 	var kopf := zeile()
-	kopf.add_child(label(T.t("boerse.uebersicht.titel").to_upper(), 15, AKZENT, false))
+	kopf.add_child(label(T.t("boerse.uebersicht.titel"), 18, AKZENT, false))
 	kopf.add_child(label(T.tn("boerse.angebote_heute.zeile", spiel.angebote.size()), 14, TEXT_LEISE, false))
 	kopf.add_child(label("%s: %s" % [T.t("boerse.tagesbudget.beschriftung"), T.eur(spiel.kasse_cent)], 14, TEXT_LEISE, false))
 	var schliessen := Control.new()
@@ -82,50 +87,63 @@ func _floskel(id: String) -> Dictionary:
 
 func _detail(box: VBoxContainer, info: Dictionary) -> void:
 	var a: Dictionary = KernSpiel._suche(spiel.angebote, gewaehlt)
-	box.add_child(label(fahrzeug_text(a["fahrzeug"]), 17))
-	# C Anzeige im Wortlaut; jede Floskel ist anklickbar und erklaert sich am Ort
-	box.add_child(label(T.t("boerse.anzeige.titel").to_upper(), 12, TEXT_LEISE))
+	box.add_theme_constant_override("separation", 12)
+	UI.kopf(box, fahrzeug_titel(a["fahrzeug"]), fahrzeug_herkunft(a["fahrzeug"], quelle_name(info["quelle"])))
+	_kacheln(box, info)
+	# C Anzeige im Wortlaut als Karte; jede Floskel ist anklickbar und erklaert sich am Ort
+	var anzeige := UI.karte(box, WARNUNG)
+	anzeige.add_child(UI.abschnitt(T.t("boerse.anzeige.titel")))
 	var floskeln := HFlowContainer.new()
-	box.add_child(floskeln)
+	anzeige.add_child(floskeln)
 	for fid in info["floskeln"]:
 		var fl := _floskel(fid)
 		var k := Button.new()
 		k.flat = true
 		k.text = "„%s“" % fl.get("text_" + T.sprache, fl.get("text_de", fid))
 		k.add_theme_color_override("font_color", WARNUNG)
+		k.add_theme_font_size_override("font_size", 16)
 		var id: String = fid
 		k.pressed.connect(func(): floskel_offen = "" if floskel_offen == id else id; zeichne())
 		floskeln.add_child(k)
 	if floskel_offen != "":
 		var fl := _floskel(floskel_offen)
-		box.add_child(label(T.t("boerse.floskel_bedeutung.zeile", {"floskel": fl.get("text_" + T.sprache, ""),
-			"bedeutung": fl.get("bedeutung_" + T.sprache, fl.get("bedeutung_de", ""))}), 13, TEXT_LEISE))
-	# D Grenzpreis, Forderung, Marktwert
-	box.add_child(label(T.t("boerse.grenzpreis.zeile", {"betrag": T.eur(maxi(0, int(info["grenze_cent"])))}), 16,
-		GUT if int(info["forderung_cent"]) <= int(info["grenze_cent"]) else SCHLECHT))
-	box.add_child(label(T.t("boerse.forderung_markt.zeile", {"forderung": T.eur(int(info["forderung_cent"])),
-		"marktwert": T.eur(int(info["marktwert_cent"]))}), 14, TEXT_LEISE))
+		anzeige.add_child(label(T.t("boerse.floskel_bedeutung.zeile", {"floskel": fl.get("text_" + T.sprache, ""),
+			"bedeutung": fl.get("bedeutung_" + T.sprache, fl.get("bedeutung_de", ""))}), 13, TEXT))
+	elif not (info["floskeln"] as Array).is_empty():
+		anzeige.add_child(label(T.t("akte.anzeige.hinweis"), 12, TEXT_LEISE))
 	# E genau ein sichtbares Risiko
 	var r: Variant = info["risiko"]
 	if r != null:
 		var schluessel := "boerse.risiko_%s.zeile" % r["art"]  # hu, preis, fern: test_texte.gd
 		if r["art"] == "hu" and int(r.get("monate", 0)) == 0:
 			schluessel = "boerse.risiko_hu_abgelaufen.zeile"
-		box.add_child(label(T.t(schluessel, {"monate": int(r.get("monate", 0))}), 14, SCHLECHT))
-	# F Quelle, Wegzeit, Pruefmoeglichkeit
-	box.add_child(label("%s  ·  %s" % [quelle_name(info["quelle"]), T.t("boerse.entfernung.zeile",
-		{"minuten": int(info["wegzeit_minuten"])})], 13, TEXT_LEISE))
+		UI.karte(box, SCHLECHT).add_child(label(T.t(schluessel, {"monate": int(r.get("monate", 0))}), 14, TEXT))
+	# F Wegzeit und Pruefmoeglichkeit
 	var moeglich := stufe_name("sichtpruefung")
 	if spiel.konfig.get("pruefstufen_getrennt", false) and not info["quelle"] in KernSpiel.OHNE_PROBEFAHRT:
 		moeglich += ", " + stufe_name("probefahrt")
-	box.add_child(label(T.t("boerse.pruefbar.zeile", {"stufen": moeglich}), 13, TEXT_LEISE))
-	# G drei Knoepfe, gleich gross
+	box.add_child(label(T.t("boerse.entfernung.zeile", {"minuten": int(info["wegzeit_minuten"])}) + ". " +
+		T.t("boerse.pruefbar.zeile", {"stufen": moeglich}), 13, TEXT_LEISE))
+	# G drei Knoepfe, die Besichtigung vorn
 	var g := zeile(box)
 	var aid := gewaehlt
+	var hin := knopf(g, T.t("boerse.besichtigen.knopf"), func(): ansicht = "besichtigung"; zeichne())
+	hin.add_theme_font_size_override("font_size", 17)
 	knopf(g, T.t("boerse.gemerkt.zeile") if gemerkt.has(aid) else T.t("boerse.merken.knopf"),
 		func(): gemerkt[aid] = true; zeichne(), not gemerkt.has(aid))
-	knopf(g, T.t("boerse.besichtigen.knopf"), func(): ansicht = "besichtigung"; zeichne())
 	befehl_knopf(g, T.t("boerse.ablehnen.knopf"), {"art": "ablehnen", "angebot": aid})
+
+
+## Drei Kennzahlen der Akte: Forderung, Marktwert, hoechster sinnvoller Einkaufspreis (gruen, wenn die Forderung
+## darunter liegt). Alle Werte aus angebot_info.
+func _kacheln(box: Control, info: Dictionary) -> void:
+	var z := HBoxContainer.new()
+	z.add_theme_constant_override("separation", 10)
+	box.add_child(z)
+	var passt := int(info["forderung_cent"]) <= int(info["grenze_cent"])
+	UI.kachel(z, T.eur(int(info["forderung_cent"])), T.t("akte.forderung.beschriftung"))
+	UI.kachel(z, T.eur(int(info["marktwert_cent"])), T.t("akte.marktwert.beschriftung"), TEXT_LEISE)
+	UI.kachel(z, T.eur(maxi(0, int(info["grenze_cent"]))), T.t("akte.grenzpreis.beschriftung"), GUT if passt else SCHLECHT)
 
 
 # ------------------------------------------------------------------ Besichtigung (4.2)
@@ -144,41 +162,61 @@ func _besichtigung() -> void:
 	var info := spiel.angebot_info(gewaehlt)
 	var f: Dictionary = a["fahrzeug"]
 	_vor_ort = vor_ort(a)
-	inhalt.add_child(label(T.t("besichtigung.kopf.titel", {"fahrzeug": fahrzeug_text(f),
-		"quelle": quelle_name(info["quelle"])}), 16, AKZENT))
+	inhalt.add_theme_constant_override("separation", 12)
+	# A Kopf der Akte mit Kennzahlen
+	var kopfzeile := HBoxContainer.new()
+	kopfzeile.add_theme_constant_override("separation", 16)
+	inhalt.add_child(kopfzeile)
+	var name_box := VBoxContainer.new()
+	name_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	kopfzeile.add_child(name_box)
+	UI.kopf(name_box, fahrzeug_titel(f), fahrzeug_herkunft(f, quelle_name(info["quelle"])))
+	_kacheln(kopfzeile, info)
 	if not _vor_ort:
-		var hin := zeile()
-		hin.add_child(label(T.t("besichtigung.nicht_vor_ort.zeile"), 14, WARNUNG, false))
-		befehl_knopf(hin, T.t("besichtigung.hinfahren.knopf"), {"art": "hinfahren", "angebot": a["id"]})
+		var hin := UI.karte(inhalt, WARNUNG)
+		var z := zeile(hin)
+		z.add_child(label(T.t("besichtigung.nicht_vor_ort.zeile"), 14, TEXT))
+		befehl_knopf(z, T.t("besichtigung.hinfahren.knopf"), {"art": "hinfahren", "angebot": a["id"]})
 	var spalten := HBoxContainer.new()
-	spalten.add_theme_constant_override("separation", 24)
+	spalten.add_theme_constant_override("separation", 14)
 	inhalt.add_child(spalten)
-	# B neun Baugruppen, drei Zustaende mit eigener Form (nicht nur Farbe)
-	var b := VBoxContainer.new()
-	b.custom_minimum_size.x = 300
-	spalten.add_child(b)
-	b.add_child(label(T.t("besichtigung.baugruppen.titel").to_upper(), 12, TEXT_LEISE))
+	# B Pruefplan: gezeichnetes Fahrzeug mit neun Markern, darunter dieselbe Auskunft als Text
+	var b := UI.karte(spalten)
+	(b.get_parent() as Control).custom_minimum_size.x = 350
+	(b.get_parent() as Control).size_flags_horizontal = Control.SIZE_FILL
+	b.add_child(UI.abschnitt(T.t("besichtigung.baugruppen.titel")))
+	var schema := Fahrzeugschema.new()
+	b.add_child(schema)
 	var hinweise: Array = []
 	var geprueft := spiel.geprueft_bauteile(a)
+	var stand := {}
+	var liste := GridContainer.new()
+	liste.columns = 2
+	liste.add_theme_constant_override("h_separation", 14)
+	b.add_child(liste)
 	for bt in KernBewertung.STANDARDZUSTAND:
 		var stufe := int(f["zustand"].get(bt, 2))
-		var text: String
+		var zeichen := "○"
 		var farbe := TEXT_LEISE
-		if not bt in geprueft:
-			text = "○  %s: %s" % [bauteil_name(bt), T.t("besichtigung.baugruppe_offen.zeile")]
-		elif stufe >= 3:
-			text = "◆  %s: %s" % [bauteil_name(bt), T.t("besichtigung.baugruppe_befund.zeile")]
+		stand[bt] = "offen"
+		if bt in geprueft and stufe >= 3:
+			zeichen = "◆"
 			farbe = SCHLECHT
+			stand[bt] = "befund"
 			hinweise.append(T.t("besichtigung.befund_hinweis.zeile", {"bauteil": bauteil_name(bt), "stufe": stufe}))
-		else:
-			text = "✓  %s: %s" % [bauteil_name(bt), T.t("besichtigung.baugruppe_ohne_befund.zeile")]
+		elif bt in geprueft:
+			zeichen = "✓"
 			farbe = GUT
-		b.add_child(label(text, 14, farbe, false))
+			stand[bt] = "gut"
+		liste.add_child(label(zeichen + "  " + bauteil_name(bt), 13, farbe, false))
+	schema.setze(stand)
+	b.add_child(label(T.t("akte.legende_gut.zeile") + ".  " + T.t("akte.legende_befund.zeile") + ".  " +
+		T.t("akte.legende_offen.zeile") + ".", 11, TEXT_LEISE))
 	# C Pruefschritte mit Kosten und Zeit
-	var c := VBoxContainer.new()
-	c.custom_minimum_size.x = 300
-	spalten.add_child(c)
-	c.add_child(label(T.t("besichtigung.pruefschritte.titel").to_upper(), 12, TEXT_LEISE))
+	var c := UI.karte(spalten)
+	(c.get_parent() as Control).custom_minimum_size.x = 320
+	(c.get_parent() as Control).size_flags_horizontal = Control.SIZE_FILL
+	c.add_child(UI.abschnitt(T.t("besichtigung.pruefschritte.titel")))
 	var stufen: Dictionary = spiel.modell["einkauf"]["pruefstufen"]
 	var minuten := {"sichtpruefung": int(spiel.konfig["sichtpruefung_minuten"])}
 	var getrennt: bool = spiel.konfig.get("pruefstufen_getrennt", false)
@@ -189,7 +227,10 @@ func _besichtigung() -> void:
 			"minuten": int(minuten[st])}) if minuten.has(st) else T.t("besichtigung.pruefschritt_kurz.zeile",
 			{"pruefschritt": stufe_name(st), "kosten": kosten})
 		if st == "sichtpruefung":
-			befehl_knopf(c, txt, {"art": "pruefen", "angebot": gewaehlt}, not a["geprueft"] and _vor_ort)
+			if a["geprueft"]:
+				c.add_child(label("✓  " + stufe_name(st), 13, GUT))
+			else:
+				befehl_knopf(c, txt, {"art": "pruefen", "angebot": gewaehlt}, _vor_ort)
 		elif st == "probefahrt" and getrennt:
 			_probefahrt_knoepfe(c, a)
 		elif getrennt:
@@ -200,33 +241,43 @@ func _besichtigung() -> void:
 		c.add_child(label(T.t("besichtigung.folgt_k9.hinweis"), 12, TEXT_LEISE))
 	if spiel.konfig.get("diagnose", false):
 		_diagnose_knoepfe(c, a)
-	# D was du weisst
+	for k in c.get_children():  # Pruefschritte als ruhige Liste: links, kleiner, mit Umbruch statt Ueberbreite
+		if k is Button:
+			k.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			k.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			k.add_theme_font_size_override("font_size", 14)
+	# D was du weisst: je Quelle eine Notizkarte mit eigenem Randstreifen
 	var d := VBoxContainer.new()
 	d.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	d.custom_minimum_size.x = 280
+	d.custom_minimum_size.x = 260
+	d.add_theme_constant_override("separation", 8)
 	spalten.add_child(d)
-	d.add_child(label(T.t("besichtigung.wissen.titel").to_upper(), 12, TEXT_LEISE))
+	d.add_child(UI.abschnitt(T.t("besichtigung.wissen.titel")))
 	if a["geprueft"]:
-		d.add_child(label(T.tn("besichtigung.hinweise_gefunden.zeile", hinweise.size()), 14))
+		var k := UI.karte(d, SCHLECHT if not hinweise.is_empty() else GUT)
+		k.add_child(label(T.tn("besichtigung.hinweise_gefunden.zeile", hinweise.size()), 14))
 		for h in hinweise:
-			d.add_child(label(h, 13, TEXT_LEISE))
-	for fid in info["floskeln"]:
-		d.add_child(label("„%s“" % _floskel(fid).get("text_" + T.sprache, fid), 13, WARNUNG))
+			k.add_child(label(h, 13, TEXT_LEISE))
+	if not (info["floskeln"] as Array).is_empty():
+		var k := UI.karte(d, WARNUNG)
+		for fid in info["floskeln"]:
+			k.add_child(label("„%s“" % _floskel(fid).get("text_" + T.sprache, fid), 13, WARNUNG))
 	if a.has("gutachten"):
-		_gutachten_zeigen(d, a["gutachten"])
+		_gutachten_zeigen(UI.karte(d, AKZENT), a["gutachten"])
 	if spiel.konfig.get("diagnose", false):
-		_betrugshinweise_zeigen(d, a)
-		_mangelhinweise_zeigen(d, a)
-	# E der eine Satz zur naechsten Stufe
+		_karte_wenn_inhalt(d, WARNUNG, func(k): _betrugshinweise_zeigen(k, a))
+		_karte_wenn_inhalt(d, WARNUNG, func(k): _mangelhinweise_zeigen(k, a))
+	# E, F, G: naechste Stufe, eigene Schaetzung, kaufen oder gehen in einer Leiste
+	var leiste := UI.karte(inhalt, AKZENT)
+	leiste.add_child(UI.abschnitt(T.t("akte.entscheidung.titel")))
 	var erreicht := spiel.pruefstufe(a)
 	var n := KernSpiel.naechste_pruefstufe(spiel.inspektion, int(info["marktwert_cent"]),
 		"sichtpruefung" if erreicht == "keine" else erreicht)
 	if not n.is_empty():
-		inhalt.add_child(label(T.t("besichtigung.naechste_stufe.zeile", {"pruefstufe": stufe_name(n["stufe"]),
+		leiste.add_child(label(T.t("besichtigung.naechste_stufe.zeile", {"pruefstufe": stufe_name(n["stufe"]),
 			"kosten": T.eur(int(n["kosten_cent"])), "schwelle": T.eur(int(n["schwelle_cent"])),
 			"wert": T.eur(int(info["marktwert_cent"]))}), 13, TEXT_LEISE))
-	# F eigene Schaetzung, G kaufen oder gehen
-	var fz := zeile()
+	var fz := zeile(leiste)
 	fz.add_child(label(T.t("besichtigung.schaetzung.frage"), 14, TEXT, false))
 	var feld := SpinBox.new()
 	feld.min_value = 0
@@ -238,11 +289,22 @@ func _besichtigung() -> void:
 	var aid := gewaehlt
 	knopf(fz, T.t("besichtigung.schaetzung_abgeben.knopf"),
 		func(): befehl.emit({"art": "schaetzen", "angebot": aid, "wert_cent": int(feld.value) * 100}))
-	var g := zeile()
-	befehl_knopf(g, T.t("besichtigung.kaufen.knopf", {"betrag": T.eur(int(a["forderung_cent"]))}),
+	var gz := zeile(leiste)
+	var kauf := befehl_knopf(gz, T.t("besichtigung.kaufen.knopf", {"betrag": T.eur(int(a["forderung_cent"]))}),
 		{"art": "kaufen", "angebot": aid, "preis_cent": int(a["forderung_cent"])}, _vor_ort)
-	knopf(g, T.t("besichtigung.verhandeln.knopf"), func(): pass, false)
-	knopf(g, T.t("besichtigung.gehen.knopf"), func(): ansicht = "liste"; zeichne())
+	kauf.add_theme_font_size_override("font_size", 17)
+	knopf(gz, T.t("besichtigung.verhandeln.knopf"), func(): pass, false)
+	knopf(gz, T.t("besichtigung.gehen.knopf"), func(): ansicht = "liste"; zeichne())
+
+
+## Karte nur dann zeigen, wenn die Fuellfunktion etwas hineinschreibt (Betrugs- und Mangelhinweise).
+func _karte_wenn_inhalt(d: VBoxContainer, streifen: Color, fuellen: Callable) -> void:
+	var k := UI.karte(d, streifen)
+	fuellen.call(k)
+	if k.get_child_count() == 0:
+		var p := k.get_parent()
+		d.remove_child(p)
+		p.queue_free()
 
 
 ## Diagnose (AP17): Stufe mit Bonus, Pruefroutinen in einem Gang, einzelne Pruefschritte aus K9.
@@ -289,7 +351,7 @@ func _betrugshinweise_zeigen(d: VBoxContainer, a: Dictionary) -> void:
 	var gefunden: Array = a.get("hinweise", [])
 	if gefunden.is_empty() and not a.has("betrug_erkannt"):
 		return
-	d.add_child(label(T.t("besichtigung.hinweise_betrug.titel").to_upper(), 12, TEXT_LEISE))
+	d.add_child(UI.abschnitt(T.t("besichtigung.hinweise_betrug.titel")))
 	var muster_daten := {}
 	for m in spiel.inspektion.get("betrugsmuster", []):
 		muster_daten[m["id"]] = m
@@ -313,7 +375,7 @@ func _mangelhinweise_zeigen(d: VBoxContainer, a: Dictionary) -> void:
 	var gefunden: Array = a.get("mangelhinweise", [])
 	if gefunden.is_empty():
 		return
-	d.add_child(label(T.t("besichtigung.hinweise_mangel.titel").to_upper(), 12, TEXT_LEISE))
+	d.add_child(UI.abschnitt(T.t("besichtigung.hinweise_mangel.titel")))
 	var texte := {}
 	for m in spiel.inspektion.get("mangelarten", []):
 		texte[m["id"]] = m
