@@ -7,7 +7,7 @@ signal geaendert
 
 func _init() -> void:
 	breite = 620.0
-	hoehe = 420.0
+	hoehe = 500.0
 
 
 func oeffne() -> void:
@@ -45,6 +45,12 @@ func zeichne() -> void:
 	var kurz := str(w["dialoge"]) != "ausfuehrlich"
 	knopf(z5, T.t("einstellung.dialoge_ausfuehrlich.option") if kurz else T.t("einstellung.dialoge_kurz.option"),
 		func(): _setze("dialoge", "ausfuehrlich" if kurz else "kurz"))
+	# F17: getrennte, ausdrueckliche Erlaubnis fuer die lokale Messdatei (Vorgabe aus, nichts wird gesendet)
+	inhalt.add_child(label(T.t("einstellung.messung.hinweis"), 12, TEXT_LEISE))
+	var z6 := zeile()
+	z6.add_child(label(T.t("einstellung.messung.beschriftung"), 15, TEXT, false))
+	knopf(z6, T.t("einstellung.an.option") if not w["messung_lokal"] else T.t("einstellung.aus.option"),
+		func(): _setze("messung_lokal", not w["messung_lokal"]))
 	knopf(zeile(), T.t("allgemein.schliessen.knopf"), schliesse)
 
 

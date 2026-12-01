@@ -97,6 +97,11 @@ func test_schluessel_der_handelsbildschirme() -> void:
 		pruefe_wahr(_hat("kundenwerkstatt.arbeit_%s.option" % arbeit), "Kundenarbeit " + arbeit)
 	for n in ["eigenkapital_cent", "verkaeufe", "ruf", "stellplaetze", "hebebuehnen", "personal", "standorte", "markenvertrag"]:
 		pruefe_wahr(_hat("rang.nachweis_%s.zeile" % n), "Rangnachweis " + n)
+	for st in ["erfuellt", "abgelehnt", "verfallen", "gescheitert"]:  # AP41 Auftragsbuch
+		pruefe_wahr(_hat(AuftraegeFenster.status_schluessel(st)), "Auftragsstatus " + st)
+	for anlass in ["weggekauft", "preisaktion", "preiskampf", ""]:  # Tagebuch Rivalen (AP39-Fix)
+		var szene: GDScript = load("res://szenen/spiel.gd")
+		pruefe_wahr(_hat(szene._rivale_schluessel(anlass)), "Rivalenzeile " + anlass)
 	for st in ["vertrag", "schon_vertrag", "rang_zu_niedrig", "zu_wenig_markenverkaeufe", "liquiditaet"]:
 		pruefe_wahr(_hat("marke.status_%s.zeile" % st), "Markenstatus " + st)
 	for produkt in KernSpiel.PRODUKTE:

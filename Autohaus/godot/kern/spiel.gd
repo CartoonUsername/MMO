@@ -159,6 +159,20 @@ const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbew
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
 	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
+	"markenvertrag": true, "saisonplanung": true, "rivalen": true, "betrugsmuster": true, "nebenquests": true}
+## Der Spielmodus vor den Nebenquests AP41 (bis 2026-12-01).
+const SPIELMODUS_V18 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
+	"markenvertrag": true, "saisonplanung": true, "rivalen": true, "betrugsmuster": true}
+## Nebenquests (AP41): ein angebotener Auftrag verfaellt nach so vielen Spieltagen (wie spiel_ref).
+const NEBENQUEST_ANGEBOT_SPIELTAGE := 7
+## Der Spielmodus vor den Betrugsmustern AP39 (bis 2026-12-01).
+const SPIELMODUS_V17 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
 	"markenvertrag": true, "saisonplanung": true, "rivalen": true}
 ## Der Spielmodus vor den Rivalen-Autohaeusern (bis Abend 2026-11-30).
 const SPIELMODUS_V16 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -270,6 +284,9 @@ var einkauf: Dictionary = _einkauf_neu()  ## Einkaufsauftrag und Pakete (AP33, k
 var kundenwerkstatt: Dictionary = _kundenwerkstatt_neu()  ## Kundenauftraege (AP34, konfig kundenwerkstatt)
 var marke: Dictionary = _marke_neu()  ## Markenvertrag und Neuwagen (AP36, konfig markenvertrag)
 var rivalen: Dictionary = _rivalen_neu()  ## Rivalen-Autohaeuser (AP38, konfig rivalen)
+var betrug_folgen: Array = []  ## spaete Folgen uebersehener Betrugsmuster (AP39, konfig betrugsmuster)
+var nebenquests: Dictionary = {}  ## Stand der Nebenquests (AP41, konfig nebenquests)
+var migrationen: Array = []  ## Migrationsberichte des Spielstands (AP42); nur Kopfdaten, kein Spielzustand
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
 var ruf_kaeufer := 0            ## Ruf bei Kaeufern in Punkten (0 = neutral)
 var diagnose: Dictionary = _diagnose_neu()  ## Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -388,6 +405,10 @@ func schnappschuss() -> Dictionary:
 		stand["marke"] = marke.duplicate(true)
 	if konfig.get("rivalen", false):
 		stand["rivalen"] = rivalen.duplicate(true)
+	if konfig.get("betrugsmuster", false):
+		stand["betrug_folgen"] = betrug_folgen.duplicate(true)
+	if konfig.get("nebenquests", false):
+		stand["nebenquests"] = nebenquests.duplicate(true)
 	return stand
 
 
@@ -445,6 +466,8 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.kundenwerkstatt = KernRechnen.ganzzahlig(stand["kundenwerkstatt"]) if stand.has("kundenwerkstatt") else _kundenwerkstatt_neu()
 	s.marke = KernRechnen.ganzzahlig(stand["marke"]) if stand.has("marke") else _marke_neu()
 	s.rivalen = KernRechnen.ganzzahlig(stand["rivalen"]) if stand.has("rivalen") else _rivalen_neu()
+	s.betrug_folgen = KernRechnen.ganzzahlig(stand["betrug_folgen"]) if stand.has("betrug_folgen") else []
+	s.nebenquests = KernRechnen.ganzzahlig(stand["nebenquests"]) if stand.has("nebenquests") else {}
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -558,10 +581,16 @@ func _neue_angebote() -> void:
 				and KernMarkt.gleichverteilt([seed, "unfall_verschwiegen", nr]) * UNFALL_ANTEIL_PROZENT \
 				< float(UNFALL_VERSCHWIEGEN_PROZENT.get(f["einkaufsquelle"], 0)):
 			f["unfall_offengelegt"] = false  # der Verkaeufer verschweigt ihn (K9 unfall_verschwiegen)
+		var muster := _betrug_erzeugen(f, nr) if konfig.get("betrugsmuster", false) else ""
 		var mw: float = KernBewertung.marktwert(f, tag, markt, modell, kanon)["marktwert_eur"]
 		var forderung := KernKalkulation.cent(_forderung(f, mw, nr, tag))
+		if muster == "fake_inserat_vorkasse":  # K9: weit unter Markt, damit es lockt
+			forderung = KernRechnen.teile_gerundet(KernKalkulation.cent(mw)
+				* int(KernAusbauDaten.BETRUG["regeln"]["fake_forderung_promille"]), 1000)
 		var a := {"id": "a%d" % nr, "fahrzeug": f, "forderung_cent": forderung,
 			"marktwert_cent": KernKalkulation.cent(mw), "geprueft": false}
+		if muster != "":
+			a["betrug"] = muster
 		angebote.append(a)
 		_schreibe("inserat_gesichtet", {"angebot": a["id"], "quelle": f["einkaufsquelle"], "fahrzeug": a["id"],
 			"preisforderung_eur": eur(forderung), "verkaeufertyp": f["einkaufsquelle"]})
@@ -671,6 +700,8 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _auslagern(b)
 		"rivalenangebot":
 			ergebnis = _rivalenangebot(b)
+		"nebenquest":
+			ergebnis = _nebenquest(b)
 		"angebot_besuchen":
 			ergebnis = _angebot_besuchen(b)
 		"spielfigur":
@@ -756,6 +787,11 @@ func _zeitbedarf(b: Dictionary) -> Array:
 		zeit = int(konfig["probefahrt_minuten"])
 	if art == "pruefschritt" and PRUEFSCHRITTE.has(b.get("schritt")):
 		zeit = int(PRUEFSCHRITTE[b["schritt"]]["minuten"])
+	elif art == "pruefschritt" and konfig.get("betrugsmuster", false) \
+			and KernAusbauDaten.BETRUG["schritte"].has(b.get("schritt")):
+		zeit = int(KernAusbauDaten.BETRUG["schritte"][b["schritt"]]["minuten"])
+		if b["schritt"] in ["inserat_lesen", "nachfrage_telefon"]:
+			weg = 0  # vom Schreibtisch aus
 	if art == "pruefroutine" and PRUEFROUTINEN.has(b.get("routine")):
 		var r: Dictionary = PRUEFROUTINEN[b["routine"]]
 		zeit = KernRechnen.teile_gerundet(int(r["minuten"]) * (100 - int(r["zeitgewinn_prozent"])), 100)
@@ -791,6 +827,70 @@ func _verkauf_am(tag_nr: int) -> Array:
 			roh += int(x["rohertrag_cent"])
 			bleibt += int(x["bleibt_uebrig_cent"])
 	return [roh, bleibt]
+
+
+# ------------------------------------------------------------------ Erfolgsbuch (K3, AP40, wie spiel_ref)
+## Nur lesen: Erfolge aendern nichts am Spiel und werden aus dem Protokoll abgeleitet (nach dem Laden sofort nachgetragen).
+func erfolge_ansicht(erfolge: Dictionary) -> Dictionary:
+	var nicht := _nicht_berechenbar()
+	var erreicht: Array = []
+	var nicht_auswertbar: Array = []
+	var verborgen_offen := 0
+	var gruppen := {}
+	var reihenfolge: Array = []
+	for g in erfolge["gruppen"]:
+		gruppen[g["id"]] = [0, 0]
+		reihenfolge.append(g["id"])
+	for e in erfolge["erfolge"]:
+		if not gruppen.has(e["gruppe"]):
+			gruppen[e["gruppe"]] = [0, 0]
+			reihenfolge.append(e["gruppe"])
+		gruppen[e["gruppe"]][1] += 1
+		var auswertbar := true
+		for st in _statistiken_in(e["bedingung"]):
+			if st in nicht or not statistiken.has(st):
+				auswertbar = false
+		if not auswertbar:
+			nicht_auswertbar.append(e["id"])
+			continue
+		if KernTrigger.erfuellt(e["bedingung"], protokoll.ereignisse, statistiken, spieltag()):
+			erreicht.append(e["id"])
+			gruppen[e["gruppe"]][0] += 1
+		elif e.get("verborgen", false):
+			verborgen_offen += 1
+	var liste: Array = []
+	for g in reihenfolge:
+		liste.append({"id": g, "erreicht": gruppen[g][0], "gesamt": gruppen[g][1]})
+	return {"erreicht": erreicht, "gesamt": (erfolge["erfolge"] as Array).size(), "verborgen_offen": verborgen_offen,
+		"nicht_auswertbar": nicht_auswertbar, "gruppen": liste}
+
+
+static func _statistiken_in(bed: Dictionary) -> Array:
+	var aus: Array = []
+	if bed.get("form", "") == "statistik":
+		aus.append(bed["statistik"])
+	for b in bed.get("bedingungen", []):
+		for x in _statistiken_in(b):
+			if not x in aus:
+				aus.append(x)
+	if bed.has("bedingung"):
+		for x in _statistiken_in(bed["bedingung"]):
+			if not x in aus:
+				aus.append(x)
+	return aus
+
+
+func _nicht_berechenbar() -> Array:
+	var aus: Array = []
+	for sid in statistiken:
+		var st: Dictionary = statistiken[sid]
+		var n: int = (st["aus_ereignissen"] as Array).size()
+		var art: String = st["art"]
+		var bezug: bool = st.get("bezug") != null and str(st.get("bezug")) != ""
+		if (art == "serie" and n != 2) or (art == "verhaeltnis" and not bezug and n != 2) \
+				or ((art == "summe" or art == "maximum") and not bezug):
+			aus.append(sid)
+	return aus
 
 
 func abendbericht(tag_nr: int) -> Dictionary:
@@ -890,6 +990,8 @@ func _pruefen(b: Dictionary) -> Dictionary:
 	var a: Variant = _suche(angebote, b.get("angebot"))
 	if a == null:
 		return {"ok": false, "grund": "angebot_unbekannt"}
+	if _fake_vor_ort(a, "sichtpruefung"):
+		return {"ok": true, "befunde": [], "hinweise": [], "zurueckgezogen": true}
 	var kosten := KernKalkulation.cent(float(modell["einkauf"]["pruefstufen"]["sichtpruefung"]["kosten_eur"]))
 	if kosten > kasse_cent:
 		return {"ok": false, "grund": "liquiditaet"}
@@ -946,6 +1048,8 @@ func _pruefauftrag(b: Dictionary) -> Dictionary:
 	var a: Variant = _suche(angebote, b.get("angebot"))
 	if a == null:
 		return {"ok": false, "grund": "angebot_unbekannt"}
+	if _fake_vor_ort(a, "pruefauftrag"):
+		return {"ok": true, "zurueckgezogen": true}
 	if not konfig["pruefstufen_getrennt"]:
 		return {"ok": false, "grund": "pruefauftrag_nicht_vorgesehen"}
 	var stufe := str(b.get("stufe", ""))
@@ -1777,7 +1881,8 @@ func _rivalen_tag() -> void:
 		if montag:
 			var beste: Variant = null
 			for a in _nach_nummer(angebote):
-				if not a["fahrzeug"]["segment"] in r["segmente"] or a.get("pruefauftrag", null) != null or a.get("besucht", false):
+				if not a["fahrzeug"]["segment"] in r["segmente"] or a.get("pruefauftrag", null) != null or a.get("besucht", false) \
+						or a.get("betrug", "") in ["fake_inserat_vorkasse", "papiere_gefaelscht"]:
 					continue
 				if int(a["forderung_cent"]) * 1000 > int(a["marktwert_cent"]) * (1000 - int(r["einkauf_marge_promille"])):
 					continue
@@ -3049,6 +3154,8 @@ func _angebot_besuchen(b: Dictionary) -> Dictionary:
 	var minuten := int(b.get("wegzeit_minuten", 0))
 	if minuten < 0:
 		return {"ok": false, "grund": "minuten_ungueltig"}
+	if _fake_vor_ort(a, "besichtigung"):
+		return {"ok": true, "zurueckgezogen": true}
 	a["besucht"] = true
 	_schreibe("besichtigung_vereinbart", {"angebot": a["id"], "ort": a["fahrzeug"]["einkaufsquelle"],
 		"tag": spieltag(), "wegzeit_minuten": minuten})
@@ -3228,6 +3335,8 @@ func _probefahrt(b: Dictionary) -> Dictionary:
 	var a: Variant = _suche(angebote, b.get("angebot"))
 	if a == null:
 		return {"ok": false, "grund": "angebot_unbekannt"}
+	if _fake_vor_ort(a, "probefahrt"):
+		return {"ok": true, "zurueckgezogen": true}
 	if not konfig["pruefstufen_getrennt"]:
 		return {"ok": false, "grund": "probefahrt_nicht_vorgesehen"}
 	if a.get("probefahrt", false):
@@ -3331,15 +3440,21 @@ static func betrug_offen(f: Dictionary) -> Array:
 
 static func _hinweis_art(hid: String) -> String:
 	var muster := hid.substr(0, hid.rfind("_"))
-	return BETRUGSHINWEISE[muster][hid.substr(hid.rfind("_") + 1).to_int() - 1][2]
+	return _hinweistabelle(muster)[hid.substr(hid.rfind("_") + 1).to_int() - 1][2]
+
+
+static func _hinweistabelle(muster: String) -> Array:
+	if BETRUGSHINWEISE.has(muster):
+		return BETRUGSHINWEISE[muster]
+	return KernAusbauDaten.BETRUG["muster"][muster]["hinweise"]
 
 
 func _hinweise_suchen(a: Dictionary, schritt: String) -> Array:
 	var f: Dictionary = a["fahrzeug"]
 	var nr := _nummer(a["id"])
 	var neu: Array = []
-	for muster in betrug_offen(f):
-		var liste: Array = BETRUGSHINWEISE[muster]
+	for muster in _muster_offen(a):
+		var liste: Array = _hinweistabelle(muster)
 		for i in liste.size():
 			var hid := "%s_%d" % [muster, i + 1]
 			if liste[i][0] != schritt or hid in a.get("hinweise", []):
@@ -3351,7 +3466,9 @@ func _hinweise_suchen(a: Dictionary, schritt: String) -> Array:
 				neu.append(hid)
 				_schreibe("hinweis_erkannt", {"fahrzeug": a["id"], "hinweis": hid, "art": liste[i][2],
 					"pruefschritt": schritt, "vor_kauf": true})
-	for muster in betrug_offen(f):
+	for muster in _muster_offen(a):
+		if a.get("zurueckgezogen", false):
+			break
 		var eigene: Array = []
 		var messbar := false
 		for h in a.get("hinweise", []):
@@ -3359,7 +3476,10 @@ func _hinweise_suchen(a: Dictionary, schritt: String) -> Array:
 				eigene.append(h)
 				if _hinweis_art(h) == "messbar":
 					messbar = true
-		if messbar or (muster == "unfall_verschwiegen" and eigene.size() >= 2):
+		if not BETRUGSHINWEISE.has(muster):  # AP39: ein messbarer Hinweis oder zwei Hinweise
+			if messbar or eigene.size() >= 2:
+				_betrug_nachgewiesen(a, muster, schritt)
+		elif messbar or (muster == "unfall_verschwiegen" and eigene.size() >= 2):
 			_betrug_nachgewiesen(a, muster, schritt)
 		elif muster == "tachomanipulation" and eigene.size() >= 2 and not a.get("verdacht_tacho", false):
 			a["verdacht_tacho"] = true
@@ -3368,6 +3488,9 @@ func _hinweise_suchen(a: Dictionary, schritt: String) -> Array:
 
 
 func _betrug_nachgewiesen(a: Dictionary, muster: String, schritt: String) -> void:
+	if not BETRUGSHINWEISE.has(muster):
+		_betrug_neu_nachgewiesen(a, muster)
+		return
 	var f: Dictionary = a["fahrzeug"]
 	var h: Dictionary = modell["historie"]
 	var faktor := 1.0
@@ -3392,6 +3515,205 @@ func _betrug_nachgewiesen(a: Dictionary, muster: String, schritt: String) -> voi
 	a["marktwert_cent"] = KernRechnen.teile_gerundet(int(a["marktwert_cent"]) * zehntausendstel, 10000)
 
 
+# ------------------------------------------------------------------ Nebenquests (K4, AP41, wie spiel_ref)
+func _nebenquests_tag() -> void:
+	var stufen: Array = []
+	for x in modell["fortschritt_referenz"]["stufen"]:
+		stufen.append(x["id"])
+	var spielbar: Array = quests.get("nebenquests_spielbar", [])
+	for q in quests["nebenquests"]:
+		var qid: String = q["id"]
+		if not nebenquests.has(qid):
+			if not qid in spielbar:
+				continue
+			var rang: int = stufen.find(q.get("rang_min", "")) if q.get("rang_min", "") in stufen else 0
+			if rang_index() < rang or not _erfuellt(q["freischaltung"]):
+				continue
+			nebenquests[qid] = {"status": "angeboten", "seit": spieltag(), "ab_nr": 0, "schritte": []}
+			_schreibe("auftrag_angeboten", {"auftrag": qid, "art": q["art"], "anlass": q["anlass_de"],
+				"auftraggeber": q["auftraggeber"], "frist_tage": int(q["dauer_spieltage"]), "praemie_eur": _nebenquest_praemie(q)})
+			continue
+		var z: Dictionary = nebenquests[qid]
+		if z["status"] == "angeboten":
+			if spieltag() - int(z["seit"]) >= NEBENQUEST_ANGEBOT_SPIELTAGE:
+				z["status"] = "verfallen"
+				_schreibe("auftrag_abgelehnt", {"auftrag": qid, "grund": "verfallen"})
+		elif z["status"] == "angenommen":
+			var seit: Array = []
+			for e in protokoll.ereignisse:
+				if int(e["nr"]) > int(z["ab_nr"]):
+					seit.append(e)
+			for i in (q["schritte"] as Array).size():
+				var st: Dictionary = q["schritte"][i]
+				if not st["id"] in z["schritte"] and KernTrigger.erfuellt(st["trigger"], seit, statistiken, spieltag()):
+					z["schritte"].append(st["id"])
+					_schreibe("auftragsschritt_erfuellt", {"auftrag": qid, "schritt": i + 1,
+						"von_schritten": (q["schritte"] as Array).size(), "fahrzeug": ""})
+			if KernTrigger.erfuellt(q["abschluss"], seit, statistiken, spieltag()):
+				z["status"] = "erfuellt"
+				var praemie := KernKalkulation.cent(float(_nebenquest_praemie(q)))
+				if praemie != 0:
+					_buche(praemie)
+				_schreibe("auftrag_erfuellt", {"auftrag": qid, "praemie_eur": eur(praemie),
+					"dauer_tage": spieltag() - int(z["seit"]), "reputationswirkung": "keine"})
+			elif spieltag() - int(z["seit"]) > int(q["dauer_spieltage"]):
+				z["status"] = "gescheitert"
+				_schreibe("auftrag_gescheitert", {"auftrag": qid, "grund": "frist", "folge": ""})
+
+
+static func _nebenquest_praemie(q: Dictionary) -> int:
+	return mini(int(q.get("belohnung_eur", 0)), int(q.get("belohnungsdeckel_eur", 0)))
+
+
+func _nebenquest(b: Dictionary) -> Dictionary:
+	if not konfig.get("nebenquests", false) or quests.is_empty():
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var qid := str(b.get("auftrag", ""))
+	if not nebenquests.has(qid) or nebenquests[qid]["status"] != "angeboten":
+		return {"ok": false, "grund": "nicht_angeboten"}
+	var z: Dictionary = nebenquests[qid]
+	var q: Dictionary = {}
+	for x in quests["nebenquests"]:
+		if x["id"] == qid:
+			q = x
+	if b.get("annehmen", false):
+		z["status"] = "angenommen"
+		z["seit"] = spieltag()
+		z["ab_nr"] = protokoll.ereignisse.size()
+		_schreibe("auftrag_angenommen", {"auftrag": qid, "frist_tage": int(q["dauer_spieltage"]), "tag": spieltag()})
+	else:
+		z["status"] = "abgelehnt"
+		_schreibe("auftrag_abgelehnt", {"auftrag": qid, "grund": "spieler"})
+	return {"ok": true}
+
+
+func nebenquests_ansicht() -> Dictionary:
+	var aus := {"angeboten": [], "laufend": [], "erledigt": []}
+	for q in quests.get("nebenquests", []):
+		if not nebenquests.has(q["id"]):
+			continue
+		var z: Dictionary = nebenquests[q["id"]]
+		var schritte: Array = []
+		for st in q["schritte"]:
+			schritte.append({"id": st["id"], "erfuellt": st["id"] in z["schritte"]})
+		var eintrag := {"id": q["id"], "status": z["status"], "seit": int(z["seit"]), "frist": int(q["dauer_spieltage"]),
+			"schritte": schritte, "praemie_eur": _nebenquest_praemie(q)}
+		if z["status"] == "angeboten":
+			aus["angeboten"].append(eintrag)
+		elif z["status"] == "angenommen":
+			aus["laufend"].append(eintrag)
+		else:
+			aus["erledigt"].append(eintrag)
+	return aus
+
+
+# ------------------------------------------------------------------ Betrugsmuster (K9, AP39, wie spiel_ref)
+func _betrug_erzeugen(f: Dictionary, nr: int) -> String:
+	if f.get("wasserschaden", false):
+		f["wasserschaden"] = false
+		return "wasserschaden"
+	var u := KernMarkt.gleichverteilt([seed, "betrugsmuster", nr]) * 100
+	var summe := 0
+	for m in ["papiere_gefaelscht", "strohmann_haendler", "fake_inserat_vorkasse"]:
+		summe += int(KernAusbauDaten.BETRUG["muster"][m]["haeufigkeit_prozent"].get(f["einkaufsquelle"], 0))
+		if u < summe:
+			return m
+	return ""
+
+
+func _muster_offen(a: Dictionary) -> Array:
+	var muster := betrug_offen(a["fahrzeug"])
+	if a.get("betrug", "") != "" and not a["betrug"] in a.get("betrug_erkannt", []):
+		muster.append(a["betrug"])
+	return muster
+
+
+func _fake_vor_ort(a: Dictionary, schritt: String) -> bool:
+	if not konfig.get("betrugsmuster", false) or a.get("betrug", "") != "fake_inserat_vorkasse" \
+			or "fake_inserat_vorkasse" in a.get("betrug_erkannt", []):
+		return false
+	_betrug_nachgewiesen(a, "fake_inserat_vorkasse", schritt)
+	return true
+
+
+func _betrug_neu_nachgewiesen(a: Dictionary, muster: String) -> void:
+	if not a.has("betrug_erkannt"):
+		a["betrug_erkannt"] = []
+	a["betrug_erkannt"].append(muster)
+	var eigene: Array = []
+	for h in a.get("hinweise", []):
+		if str(h).begins_with(muster + "_"):
+			eigene.append(h)
+	if muster == "wasserschaden":
+		a["fahrzeug"]["wasserschaden"] = true
+		var faktor := int(round(float(modell["historie"]["wasserschaden_faktor"]) * 10000.0))
+		a["forderung_cent"] = KernRechnen.teile_gerundet(int(a["forderung_cent"]) * faktor, 10000)
+		a["marktwert_cent"] = KernRechnen.teile_gerundet(int(a["marktwert_cent"]) * faktor, 10000)
+		_schreibe("wasserschaden_entdeckt", {"fahrzeug": a["id"], "hinweise": eigene, "tage_nach_kauf": 0})
+	elif muster == "strohmann_haendler":
+		var g: Dictionary = modell["gewaehrleistung"]
+		var satz := int(round(float(g["ruecklage_satz_vom_verkaufspreis"]) * 1000.0))
+		var nachlass := maxi(KernKalkulation.cent(float(g["ruecklage_min_eur"])), mini(KernKalkulation.cent(float(g["ruecklage_max_eur"])),
+			KernRechnen.teile_gerundet(int(a["forderung_cent"]) * satz, 1000)))
+		a["forderung_cent"] = maxi(0, int(a["forderung_cent"]) - nachlass)
+		_schreibe("angebot_angefragt", {"angebot": a["id"], "frage": "name_im_brief", "antwort_glaubwuerdig": false})
+	else:
+		if muster == "papiere_gefaelscht":
+			_schreibe("papiere_gefaelscht_entdeckt", {"fahrzeug": a["id"], "merkmal": "papiere_passen_nicht", "vor_kauf": true})
+			_schreibe("anzeige_erstattet", {"gegen": "verkaeufer", "sachverhalt": "urkundenfaelschung", "fahrzeug": a["id"]})
+		else:
+			_schreibe("fake_inserat_erkannt", {"angebot": a["id"], "indizien": eigene, "gemeldet": true})
+		a["zurueckgezogen"] = true
+		if a in angebote:
+			angebote.erase(a)
+
+
+func _betrug_folge_planen(fid: String, a: Dictionary) -> void:
+	var r: Dictionary = KernAusbauDaten.BETRUG["regeln"]
+	var spanne: Array = r["wasserschaden_spaetfolge_spieltage"] if a["betrug"] == "wasserschaden" else r["papiere_polizei_spieltage"]
+	var von := int(spanne[0])
+	var bis := int(spanne[1])
+	var tage := von + mini(bis - von, int(KernMarkt.gleichverteilt([seed, "betrug_folge", _nummer(a["id"])]) * (bis - von + 1)))
+	betrug_folgen.append({"fahrzeug": fid, "muster": a["betrug"], "kauftag": spieltag(), "spieltag": spieltag() + tage})
+
+
+func _betrug_tag() -> void:
+	var r: Dictionary = KernAusbauDaten.BETRUG["regeln"]
+	var rest: Array = []
+	for x in betrug_folgen:
+		if int(x["spieltag"]) > spieltag():
+			rest.append(x)
+			continue
+		var p: Variant = _suche(bestand, x["fahrzeug"])
+		var v: Variant = null
+		for w in verkauft:
+			if w["id"] == x["fahrzeug"]:
+				v = w
+				break
+		if p != null and _blockiert(p) != "":
+			var spaeter: Dictionary = x.duplicate(true)
+			spaeter["spieltag"] = spieltag() + 1
+			rest.append(spaeter)
+			continue
+		var tage := spieltag() - int(x["kauftag"])
+		if x["muster"] == "wasserschaden":
+			if p != null:
+				p["fahrzeug"]["wasserschaden"] = true
+			elif v != null:
+				_buche(-KernRechnen.teile_gerundet(int(v["vk_cent"]) * int(r["wasserschaden_reklamation_promille"]), 1000))
+				_ruf_aendern(int(r["wasserschaden_ruf"]), "wasserschaden", "wasserschaden_entdeckt")
+			_schreibe("wasserschaden_entdeckt", {"fahrzeug": x["fahrzeug"], "hinweise": [], "tage_nach_kauf": tage})
+		else:
+			if p != null:
+				bestand.erase(p)
+			elif v != null:
+				_buche(-int(v["vk_cent"]))
+				_ruf_aendern(int(r["papiere_ruf"]), "papiere_gefaelscht", "papiere_gefaelscht_entdeckt")
+			_schreibe("papiere_gefaelscht_entdeckt", {"fahrzeug": x["fahrzeug"], "merkmal": "fahndung", "vor_kauf": false})
+			_schreibe("anzeige_erstattet", {"gegen": "verkaeufer", "sachverhalt": "hehlerei", "fahrzeug": x["fahrzeug"]})
+	betrug_folgen = rest
+
+
 func _pruefschritt(b: Dictionary) -> Dictionary:
 	if not konfig.get("diagnose", false):
 		return {"ok": false, "grund": "nicht_vorgesehen"}
@@ -3399,18 +3721,29 @@ func _pruefschritt(b: Dictionary) -> Dictionary:
 	if a == null:
 		return {"ok": false, "grund": "angebot_unbekannt"}
 	var schritt := str(b.get("schritt", ""))
-	if not PRUEFSCHRITTE.has(schritt):
+	var betrug: bool = konfig.get("betrugsmuster", false)
+	var art: Variant = null
+	if PRUEFSCHRITTE.has(schritt):
+		art = PRUEFSCHRITTE[schritt]
+	elif betrug and KernAusbauDaten.BETRUG["schritte"].has(schritt):
+		art = KernAusbauDaten.BETRUG["schritte"][schritt]
+	if art == null:
 		return {"ok": false, "grund": "schritt_unbekannt"}
 	if schritt in a.get("schritte", []):
 		return {"ok": false, "grund": "schon_geprueft"}
-	if schritt in ["lackschichtmessung", "fehlerspeicher"] and a["fahrzeug"]["einkaufsquelle"] in OHNE_WERKSTATT:
+	var werkstatt: Array = ["lackschichtmessung", "fehlerspeicher", "unterbodenpruefung"] if betrug \
+		else ["lackschichtmessung", "fehlerspeicher"]
+	if schritt in werkstatt and a["fahrzeug"]["einkaufsquelle"] in OHNE_WERKSTATT:
 		return {"ok": false, "grund": "kein_zugriff"}
-	var kosten := KernKalkulation.cent(float(PRUEFSCHRITTE[schritt]["kosten_eur"]))
+	if betrug and not schritt in KernAusbauDaten.BETRUG["regeln"]["vor_ort_schritte_ohne_besuch"] \
+			and _fake_vor_ort(a, schritt):
+		return {"ok": true, "zurueckgezogen": true, "befunde": [], "hinweise": [], "kosten_cent": 0}
+	var kosten := KernKalkulation.cent(float(art["kosten_eur"]))
 	if kosten > kasse_cent:
 		return {"ok": false, "grund": "liquiditaet"}
 	if kosten != 0:
 		_buche(-kosten)
-	var r := _schritt_ausfuehren(a, schritt, PRUEFSCHRITTE[schritt]["treffer"])
+	var r := _schritt_ausfuehren(a, schritt, art["treffer"])
 	r["ok"] = true
 	r["kosten_cent"] = kosten
 	return r
@@ -3436,14 +3769,18 @@ func _schritt_ausfuehren(a: Dictionary, schritt: String, treffer: Dictionary) ->
 	if schritt == "papierpruefung":
 		_schreibe("papiere_geprueft", {"fahrzeug": a["id"], "dokumente": ["zb1", "zb2", "serviceheft", "hu_bericht"],
 			"widersprueche": hinweise.size(), "dauer_minuten": int(PRUEFSCHRITTE[schritt]["minuten"])})
-	elif PRUEFSCHRITTE.has(schritt):
+	elif schritt == "nachfrage_telefon":
+		_schreibe("angebot_angefragt", {"angebot": a["id"], "frage": "halter_historie_besichtigung",
+			"antwort_glaubwuerdig": hinweise.is_empty()})
+	elif PRUEFSCHRITTE.has(schritt) or KernAusbauDaten.BETRUG["schritte"].has(schritt):
 		var neu: Array = []
 		for m in a.get("betrug_erkannt", []):
 			if not m in vorher:
 				neu.append(m)
+		var sdef: Dictionary = PRUEFSCHRITTE[schritt] if PRUEFSCHRITTE.has(schritt) else KernAusbauDaten.BETRUG["schritte"][schritt]
 		_schreibe("gegenprobe_durchgefuehrt", {"fahrzeug": a["id"], "muster": neu[0] if not neu.is_empty() else "keins",
 			"mittel": schritt, "ergebnis": "nachgewiesen" if not neu.is_empty() else "unauffaellig",
-			"kosten_eur": int(PRUEFSCHRITTE[schritt]["kosten_eur"])})
+			"kosten_eur": int(sdef["kosten_eur"])})
 	return {"befunde": befunde, "hinweise": hinweise, "geprueft": _vereinige([], deckt)}
 
 
@@ -3460,6 +3797,8 @@ func _pruefroutine(b: Dictionary) -> Dictionary:
 	var a: Variant = _suche(angebote, b.get("angebot"))
 	if a == null:
 		return {"ok": false, "grund": "angebot_unbekannt"}
+	if _fake_vor_ort(a, "pruefroutine"):
+		return {"ok": true, "zurueckgezogen": true}
 	var routine := str(b.get("routine", ""))
 	if not PRUEFROUTINEN.has(routine):
 		return {"ok": false, "grund": "routine_unbekannt"}
@@ -3498,7 +3837,7 @@ func _diagnose_kauf(a: Dictionary) -> void:
 			maengel += 1
 			if bt in a.get("geprueft_bauteile", []):
 				erkannt += 1
-	var offen := betrug_offen(f)
+	var offen := _muster_offen(a)
 	var aufgedeckt: int = (a.get("betrug_erkannt", []) as Array).size()
 	var fenster: Array = (diagnose["fenster"] as Array).duplicate()
 	fenster.append([erkannt + aufgedeckt, maengel + aufgedeckt + offen.size()])
@@ -3560,6 +3899,12 @@ func _kaufen(b: Dictionary) -> Dictionary:
 		_schreibe("kauf_abgelehnt", {"angebot": a["id"], "grund": "schon_verkauft",
 			"geforderter_preis_eur": eur(int(a["forderung_cent"]))})
 		return {"ok": true, "gekauft": false, "grund": "schon_verkauft"}
+	if a.get("betrug", "") == "fake_inserat_vorkasse":
+		# K9: Zahlung ohne Besichtigung - das Geld ist weg, ein Auto gab es nie (vollstaendig vermeidbar)
+		angebote.erase(a)
+		_buche(-preis)
+		_schreibe("vorkasse_verloren", {"angebot": a["id"], "betrag_eur": eur(preis), "anzeige_erstattet": true})
+		return {"ok": true, "gekauft": false, "grund": "vorkasse_verloren"}
 	angebote.erase(a)
 	_buche(-preis)
 	if konfig.get("diagnose", false):
@@ -3577,6 +3922,8 @@ func _kaufen(b: Dictionary) -> Dictionary:
 	bestand.append({"id": fid, "fahrzeug": f, "ek_cent": preis, "reparatur_cent": 0, "standkosten_cent": 0,
 		"eingang_markttag": markttag, "inserat_cent": null, "angebot": a["id"], "_woche": 0})
 	markt.melde_kauf(f["segment"], markttag)
+	if a.get("betrug", "") in ["wasserschaden", "papiere_gefaelscht"] and not a["betrug"] in a.get("betrug_erkannt", []):
+		_betrug_folge_planen(fid, a)
 	var mw: int = a["marktwert_cent"]
 	_schreibe("fahrzeug_gekauft", {"fahrzeug": fid, "verkaeufer": a["id"], "quelle": f["einkaufsquelle"],
 		"kaufpreis_eur": eur(preis), "marktwert_eur": eur(mw),
@@ -3846,6 +4193,12 @@ func schritt() -> Array:
 	if neuer_spieltag and konfig.get("saisonplanung", false):
 		_lager_tag()
 		_marktwellen_tag()
+	# 2i. Spaete Folgen uebersehener Betrugsmuster (AP39)
+	if neuer_spieltag and konfig.get("betrugsmuster", false):
+		_betrug_tag()
+	# 2j. Nebenquests: anbieten, Schritte, Abschluss, Fristen (AP41)
+	if neuer_spieltag and konfig.get("nebenquests", false) and not quests.is_empty():
+		_nebenquests_tag()
 	# 2e. Mitarbeiter: Lohntage, Einarbeitung, Abgang, Lohn und Stimmung je Marktmonat (AP30)
 	if konfig.get("mitarbeiter", false):
 		_personal_tag()
@@ -4233,6 +4586,9 @@ func _entscheiden(b: Dictionary) -> Dictionary:
 	var o: Variant = _option(auftrag, entscheidung, wahl)
 	if o == null:
 		return {"ok": false, "grund": "option_unbekannt"}
+	if konfig.get("nebenquests", false) and auftrag.begins_with("nq_") \
+			and nebenquests.get(auftrag, {}).get("status", "") != "angenommen":
+		return {"ok": false, "grund": "auftrag_nicht_angenommen"}
 	var schluessel := auftrag + "." + entscheidung
 	if entscheidungen.has(schluessel):
 		return {"ok": false, "grund": "schon_entschieden"}

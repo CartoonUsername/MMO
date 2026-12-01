@@ -146,3 +146,62 @@ func test_hundert_abbrueche_ohne_verlust() -> void:
 			verloren += 1
 	pruefe_gleich(verloren, 0, "verlorene Spielstaende in 100 Abbruechen")
 	_leere(WURZEL)
+
+
+## AP42: der eingefrorene Stand im Schema 1 (Spielmodus vor den Rivalen) laedt, wird migriert und spielt weiter.
+func test_alter_stand_wird_migriert() -> void:
+	var text := FileAccess.get_file_as_string("res://tests/spielstaende/schema1.json")
+	var alt: Dictionary = JSON.parse_string(text)
+	pruefe_gleich(int(alt["schema"]), 1, "eingefroren im Schema 1")
+	var r := Spielstand.aus_text(text, modell, kanon_roh, quests, vd)
+	pruefe_wahr(r["ok"], "geladen %s" % [r.get("grund", "")])
+	if not r["ok"]:
+		return
+	var s: KernSpiel = r["spiel"]
+	pruefe_wahr(r["migriert"], "migriert")
+	pruefe_gleich(s.protokoll.pruefsumme(), str(alt["kopf"]["pruefsumme_protokoll"]), "Geschichte unveraendert")
+	pruefe_wahr(s.konfig.get("rivalen", false) and s.konfig.get("betrugsmuster", false), "neue Schalter an")
+	pruefe_gleich(s.migrationen.size(), 1, "ein Migrationsschritt")
+	pruefe_wahr("rivalen" in s.migrationen[0]["eingeschaltet"], "Bericht nennt die Rivalen")
+	_tage(s, 14)
+	pruefe_gleich(Spielstand.invarianten(s), "", "Invarianten nach 14 Tagen")
+	# Wieder speichern: jetzt Schema 2, beim Laden keine weitere Migration, der Bericht bleibt erhalten
+	var neu := Spielstand.aus_text(Spielstand.als_text(s, "alt", 2), modell, kanon_roh, quests, vd)
+	pruefe_wahr(neu["ok"] and not neu["migriert"], "Schema 2 laedt ohne Migration")
+	pruefe_gleich((neu["spiel"] as KernSpiel).migrationen.size(), 1, "Migrationsbericht bleibt")
+
+
+func test_invariante_verletzt_wird_abgelehnt() -> void:
+	var s := _neues_spiel()
+	_tage(s, 2)
+	var datei: Dictionary = JSON.parse_string(Spielstand.als_text(s, "platz_1", 1))
+	var doppelt: Dictionary = (datei["schnappschuss"]["bestand"][0] as Dictionary).duplicate(true)
+	datei["schnappschuss"]["bestand"].append(doppelt)
+	var r := Spielstand.aus_text(JSON.stringify(datei), modell, kanon_roh, quests, vd)
+	pruefe_gleich(r["grund"], "invariante_verletzt")
+	pruefe_gleich(r["invariante"], "fahrzeug_doppelt")
+
+
+## ap_telemetrie_absturz (F17): ohne Erlaubnis keine Messdatei, mit Erlaubnis eine Zeile je Eintrag; der Merker
+## erkennt ein nicht normal beendetes Spiel.
+func test_messung_nur_mit_erlaubnis_und_absturzmerker() -> void:
+	var vorher := Einstellungen.lade()
+	var datei := "user://test_messung/messung.jsonl"
+	_leere("user://test_messung")
+	Einstellungen.setze("messung_lokal", false)
+	pruefe_wahr(not Messung.notiere("probe", {"spieltag": 1}, datei), "ohne Erlaubnis nichts")
+	pruefe_wahr(not FileAccess.file_exists(datei), "keine Datei ohne Erlaubnis")
+	Einstellungen.setze("messung_lokal", true)
+	pruefe_wahr(Messung.notiere("probe", {"spieltag": 2}, datei), "mit Erlaubnis geschrieben")
+	var zeile: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(datei).strip_edges())
+	pruefe_gleich(int(zeile["spieltag"]), 2, "Inhalt")
+	Einstellungen.speichere(vorher)
+	var merker := "user://test_merker"
+	if FileAccess.file_exists(merker):
+		DirAccess.remove_absolute(merker)
+	var f := FileAccess.open(merker, FileAccess.WRITE)
+	f.store_string("x")
+	f.close()
+	pruefe_wahr(FileAccess.file_exists(merker), "Merker liegt wie nach einem Absturz")
+	Messung.sitzung_beenden(merker)
+	pruefe_wahr(not FileAccess.file_exists(merker), "normal beendet: Merker weg")

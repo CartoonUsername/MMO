@@ -261,14 +261,19 @@ func _diagnose_knoepfe(c: VBoxContainer, a: Dictionary) -> void:
 		else:
 			c.add_child(label(T.t("besichtigung.routine_gesperrt.zeile", {"routine": rname}), 12, TEXT_LEISE))
 	var schritte: Array = a.get("schritte", [])
-	for s in KernSpiel.PRUEFSCHRITTE:
-		var ps: Dictionary = KernSpiel.PRUEFSCHRITTE[s]
+	var alle: Dictionary = KernSpiel.PRUEFSCHRITTE.duplicate()
+	if spiel.konfig.get("betrugsmuster", false):  # AP39: Anzeige lesen, Nachfrage, Teppich, Unterboden
+		alle.merge(KernAusbauDaten.BETRUG["schritte"])
+	for s in alle:
+		var ps: Dictionary = alle[s]
 		var txt := T.t("besichtigung.pruefschritt.zeile", {"pruefschritt": _k9_name("pruefschritte", s),
 			"kosten": T.eur(KernKalkulation.cent(float(ps["kosten_eur"]))), "minuten": int(ps["minuten"])})
 		if s in schritte:
 			c.add_child(label("✓  " + txt, 13, GUT))
 		else:
-			befehl_knopf(c, txt, {"art": "pruefschritt", "angebot": a["id"], "schritt": s}, _vor_ort)
+			# Anzeige lesen und Nachfrage gehen vom Schreibtisch aus, alles andere nur vor Ort
+			var frei: bool = _vor_ort or s in ["inserat_lesen", "nachfrage_telefon"]
+			befehl_knopf(c, txt, {"art": "pruefschritt", "angebot": a["id"], "schritt": s}, frei)
 
 
 func _k9_name(liste: String, id: String) -> String:

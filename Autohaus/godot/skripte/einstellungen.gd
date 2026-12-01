@@ -5,7 +5,7 @@ extends RefCounted
 
 const PFAD := "user://einstellungen.cfg"
 const VORGABEN := {"sprache": "de", "lautstaerke": 0.8, "vollbild": false, "einstieg_uebersprungen": false,
-	"schriftgroesse": 1.0, "dialoge": "kurz"}
+	"schriftgroesse": 1.0, "dialoge": "kurz", "messung_lokal": false}
 
 
 static func lade(pfad: String = PFAD) -> Dictionary:

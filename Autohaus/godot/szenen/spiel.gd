@@ -43,6 +43,8 @@ var betrieb_fenster: BetriebFenster    ## AP31: ein Knopf fuer alle Betriebsbere
 var einkauf_fenster: EinkaufFenster    ## AP33: Einkaeufer und Pakete
 var kundenwerkstatt_fenster: KundenwerkstattFenster  ## AP34: Kundenauftraege
 var rang_fenster: RangFenster          ## AP35: Haendlerrang
+var erfolge_fenster: ErfolgeFenster    ## AP40: Erfolgsbuch
+var auftraege_fenster: AuftraegeFenster  ## AP41: Nebenquests
 var marke_fenster: MarkeFenster        ## AP36: Markenvertrag
 var kalender_fenster: MarktkalenderFenster  ## AP37: Saison, Marktwellen, Winterlager
 var rivalen_fenster: RivalenFenster    ## AP38: Rivalen-Autohaeuser
@@ -101,9 +103,11 @@ func _ready() -> void:
 	marke_fenster = MarkeFenster.new()
 	kalender_fenster = MarktkalenderFenster.new()
 	rivalen_fenster = RivalenFenster.new()
+	erfolge_fenster = ErfolgeFenster.new()
+	auftraege_fenster = AuftraegeFenster.new()
 	for f in [boerse_fenster, werkstatt_fenster, auszeichnen_fenster, ausbau_fenster, immobilien_fenster, zweig_fenster, personal_fenster,
 			verkauf_fenster, betrieb_fenster, einkauf_fenster, kundenwerkstatt_fenster, rang_fenster,
-			marke_fenster, kalender_fenster, rivalen_fenster]:
+			marke_fenster, kalender_fenster, rivalen_fenster, erfolge_fenster, auftraege_fenster]:
 		add_child(f)
 		f.befehl.connect(_auf_fenster_befehl.bind(f))
 		f.geschlossen.connect(_nach_fenster)
@@ -214,7 +218,7 @@ func _neues_spiel(seed: String) -> void:
 
 func _fenster_offen() -> bool:
 	for f in [fenster, gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster, abend_fenster, ausbau_fenster, immobilien_fenster, zweig_fenster, personal_fenster, verkauf_fenster, betrieb_fenster, einkauf_fenster,
-			kundenwerkstatt_fenster, rang_fenster, marke_fenster, kalender_fenster, rivalen_fenster]:
+			kundenwerkstatt_fenster, rang_fenster, marke_fenster, kalender_fenster, rivalen_fenster, erfolge_fenster, auftraege_fenster]:
 		if f != null and f.visible:
 			return true
 	return false
@@ -274,6 +278,9 @@ func _speichern() -> void:
 	if not r["ok"]:
 		meldung.text = T.t("allgemein.speichern_fehler.meldung", {"grund": str(r["grund"]).replace("_", " ")})
 		meldung.add_theme_color_override("font_color", SCHLECHT)
+	# Lokale Messdatei (F17), nur mit Erlaubnis: ein Eintrag je gespeichertem Abend, nur Spielgroessen
+	Messung.notiere("abend_gespeichert", {"spieltag": spiel.spieltag(), "kasse_cent": spiel.kasse_cent,
+		"kapitel": _laufendes_kapitel(), "bestand": spiel.bestand.size(), "verkauft": spiel.verkauft.size()})
 
 
 ## Probefahrt selbst fahren (Inhaberwunsch 2026-11-30): speichern, Auftrag ablegen, in die Welt. Zurueck kommt
@@ -936,6 +943,10 @@ const EREIGNIS_TEXT := {
 	"reklamation_eingegangen": "tagebuch.reklamation.zeile",
 	"reklamation_bearbeitet": "tagebuch.reklamation_erledigt.zeile",
 	"rivale_aufgetreten": "tagebuch.rivale.zeile",
+	"wasserschaden_entdeckt": "tagebuch.wasserschaden.zeile",
+	"papiere_gefaelscht_entdeckt": "tagebuch.papiere_gefaelscht.zeile",
+	"fake_inserat_erkannt": "tagebuch.fake_inserat.zeile",
+	"vorkasse_verloren": "tagebuch.vorkasse_verloren.zeile",
 	"kunde_erschienen": "tagebuch.kunde.zeile",
 	"verhandlung_geschlossen": "tagebuch.handschlag.zeile",
 	"kunde_abgesprungen": "tagebuch.kunde_weg.zeile",
@@ -953,6 +964,18 @@ const EREIGNIS_TEXT := {
 }
 
 
+static func _rivale_name(person: String) -> String:
+	for r in KernAusbauDaten.RIVALEN["rivalen"]:
+		if r["person"] == person or r["id"] == person:
+			return str(r["name"])
+	return str(KernAusbauDaten.RIVALEN["rivalen"][0]["name"])
+
+
+static func _rivale_schluessel(anlass: String) -> String:
+	return {"weggekauft": "tagebuch.rivale_weggekauft.zeile", "preisaktion": "tagebuch.rivale_preisaktion.zeile",
+		"preiskampf": "tagebuch.rivale_preiskampf.zeile"}.get(anlass, "tagebuch.rivale.zeile")
+
+
 func _zeige_protokoll() -> void:
 	var zeilen: Array = []
 	var ereignisse: Array = spiel.protokoll.ereignisse
@@ -966,8 +989,12 @@ func _zeige_protokoll() -> void:
 			wert = _name_von(str(p["interesse_fahrzeug"]))
 		if p.has("fahrzeug") and not p.has("wahl"):
 			wert = _name_von(str(p["fahrzeug"]))
+		var schluessel: String = EREIGNIS_TEXT[e["id"]]
+		if e["id"] == "rivale_aufgetreten":  # der Name des Rivalen und was er tut (vorher stand immer Nordkranz)
+			wert = _rivale_name(str(p.get("person", "")))
+			schluessel = _rivale_schluessel(str(p.get("anlass", "")))
 		zeilen.append("[color=#%s]%s[/color]  %s" % [TEXT_LEISE.to_html(false), T.t("tagebuch.tag.beschriftung", {"tag": int(e["tag"])}),
-			T.t(EREIGNIS_TEXT[e["id"]], {"wert": wert})])
+			T.t(schluessel, {"wert": wert})])
 		if zeilen.size() >= 16:
 			break
 	protokoll_text.text = "\n".join(zeilen)
@@ -984,10 +1011,11 @@ func _betrieb_oeffnen() -> void:
 			["verkaufsprodukte", "hof.verkauf.knopf", verkauf_fenster], ["einkauf", "hof.einkauf.knopf", einkauf_fenster],
 			["kundenwerkstatt", "hof.kundenwerkstatt.knopf", kundenwerkstatt_fenster],
 			["markenvertrag", "hof.marke.knopf", marke_fenster], ["saisonplanung", "hof.kalender.knopf", kalender_fenster],
-			["rivalen", "hof.rivalen.knopf", rivalen_fenster]]:
+			["rivalen", "hof.rivalen.knopf", rivalen_fenster], ["nebenquests", "hof.auftraege.knopf", auftraege_fenster]]:
 		if spiel.konfig.get(b[0], false):
 			var f: FensterBasis = b[2]
 			betrieb_fenster.bereiche.append([b[1], func(): f.call("oeffne", spiel, kanon)])
+	betrieb_fenster.bereiche.append(["hof.erfolge.knopf", func(): erfolge_fenster.oeffne(spiel, kanon)])  # AP40
 	betrieb_fenster.oeffne(spiel, kanon)
 
 
@@ -1167,6 +1195,12 @@ func _mache_bilder(ordner: String) -> void:
 	_betrieb_oeffnen()
 	await _bild(ordner, "spiel-24-betrieb-voll")
 	betrieb_fenster.schliesse()
+	erfolge_fenster.oeffne(spiel, kanon)
+	await _bild(ordner, "spiel-25-erfolge")
+	erfolge_fenster.schliesse()
+	auftraege_fenster.oeffne(spiel, kanon)
+	await _bild(ordner, "spiel-26-auftraege")
+	auftraege_fenster.schliesse()
 	print("SPIEL-FERTIG Tag=%d Kasse=%d Kapitel=%d Gesehen=%d Ereignisse=%d" % [spiel.spieltag(), spiel.kasse_cent,
 		_laufendes_kapitel(), spiel.gesehen.size(), spiel.protokoll.ereignisse.size()])
 	get_tree().quit()

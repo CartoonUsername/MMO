@@ -714,7 +714,7 @@
           ],
           "ergebnis": "F6 Standard umgesetzt",
           "status": "in_arbeit",
-          "stand": "2026-11-30 (AP17, Vorschlag Claude): Diagnose-Meisterschaft mit Stufen 1 bis 5 und Bonus, Betrugshinweise fuer Tachomanipulation und verschwiegenen Unfall aus K9 je Pruefschritt, Nachweis senkt die Forderung, einzelne Pruefschritte (Papiere, Historie, Lackschicht, Fehlerspeicher), Kurz- und Hausrunde; Replay diagnose. Offen: Mangelarten mit eigenen Hinweisen, die uebrigen vier Betrugsmuster, Unterbodenpruefung, Spieltest T2."
+          "stand": "2026-11-30 (AP17, Vorschlag Claude): Diagnose-Meisterschaft mit Stufen 1 bis 5 und Bonus, Betrugshinweise fuer Tachomanipulation und verschwiegenen Unfall aus K9 je Pruefschritt, Nachweis senkt die Forderung, einzelne Pruefschritte (Papiere, Historie, Lackschicht, Fehlerspeicher), Kurz- und Hausrunde; Replay diagnose. Offen: Mangelarten mit eigenen Hinweisen, die uebrigen vier Betrugsmuster, Unterbodenpruefung, Spieltest T2. 2026-12-01 (AP39): die vier uebrigen Betrugsmuster (Wasserschaden, gefaelschte Papiere, Strohmann, Scheinangebot mit Vorkasse), Pruefschritte Anzeige, Nachfrage, Teppich, Unterboden, spaete Folgen; Replay betrug. Offen: Mangelarten mit eigenen Hinweisen, Spieltest T2."
         },
         {
           "id": "ap_werkstatt_personal",
@@ -772,7 +772,9 @@
           "abhaengigkeiten": [
             "ap_spieltest_t2"
           ],
-          "ergebnis": "0 Sonderabfragen"
+          "ergebnis": "0 Sonderabfragen",
+          "status": "erledigt",
+          "stand": "2026-12-01 (AP40): Erfolgsbuch aus dem Protokoll mit dem Trigger-Grundgeruest, nachgetragen beim Laden, Fenster im Betrieb-Menue. Offen: Sammlungen, Serien und Bestleistungen als eigene Ansicht, Steam-Anbindung."
         },
         {
           "id": "ap_quests_akte",
@@ -789,7 +791,9 @@
           "abhaengigkeiten": [
             "ap_erfolgsbuch"
           ],
-          "ergebnis": "Rahmen fuer die ersten Stunden"
+          "ergebnis": "Rahmen fuer die ersten Stunden",
+          "status": "erledigt",
+          "stand": "2026-12-01 (AP41): Hauptquest-Akte 1 bis 6 als Kapitel mit Triggern (vorher gebaut), dazu die Auftrags-Engine fuer Nebenquests mit elf spielbaren Auftraegen, Fenster Auftraege, Replay nebenquests. Offen: die uebrigen 25 Nebenquests (fehlende Ereignisse)."
         },
         {
           "id": "ap_privatleben",
@@ -823,7 +827,9 @@
           "abhaengigkeiten": [
             "ap_inspektion_betrug"
           ],
-          "ergebnis": "Updates brechen keine Spielstaende"
+          "ergebnis": "Updates brechen keine Spielstaende",
+          "status": "erledigt",
+          "stand": "2026-12-01 (AP42): Schema 1 -> 2 mit Nachruesten neuer Schalter, Migrationsbericht, Invariantenpruefung beim Laden, eingefrorener Stand tests/spielstaende/schema1.json."
         },
         {
           "id": "ap_lasttest_balance",
@@ -842,7 +848,9 @@
             "ap_privatleben",
             "ap_ausbau_hof"
           ],
-          "ergebnis": "keine Geldquelle ohne Handlung"
+          "ergebnis": "keine Geldquelle ohne Handlung",
+          "status": "in_arbeit",
+          "stand": "2026-12-01 (AP43): tools/lasttest.py, drei Jahre stabil (Invarianten, Schnappschuss, 15-20 s je Seed). Befund: der ehrliche Bot geht in 4-5 von 5 Seeds im ersten Jahr pleite (Durchsatz zu gering, keine Kreditnutzung). Kalibrierung offen (Vorschlag in 06)."
         },
         {
           "id": "ap_spieltest_t4",
@@ -1279,7 +1287,9 @@
           "abhaengigkeiten": [
             "ap_demo_build"
           ],
-          "ergebnis": "Absturzrate messbar"
+          "ergebnis": "Absturzrate messbar",
+          "status": "erledigt",
+          "stand": "2026-12-01 (AP44): lokale Messdatei nur mit getrenntem Opt-in in den Einstellungen, Absturzmerker mit Hinweis im Hauptmenue, nichts wird gesendet."
         },
         {
           "id": "ap_balance_runde",

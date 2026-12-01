@@ -251,6 +251,9 @@ FORTSCHRITT = AUSBAU["fortschritt"]
 MARKENVERTRAG = FORTSCHRITT["markenvertrag"]
 # Rivalen-Autohaeuser (AP38): Zahlen in daten/rivalen.json.
 RIVALEN = AUSBAU["rivalen"]
+# Betrugsmuster (AP39): Wasserschaden, gefaelschte Papiere, Strohmann-Haendler und Scheinangebot mit Vorkasse aus K9
+# inspektion.json (Hinweise, Haeufigkeit je Quelle), ihre Pruefschritte und die Spielregeln (betrug_spielregeln).
+BETRUG = AUSBAU["betrug"]
 FEHLER = AUSBAU["fehler"]
 PERSONAL = {k: v for k, v in BF["personal"].items() if k not in ("einstellbar", "stimmungen", "stimmung_fehler_prozent",
                                                                   "vornamen", "nachnamen")}
@@ -339,13 +342,14 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               "zweigbetriebe": True, "mitarbeiter": True, "verkaufsprodukte": True,
               "inserate": True, "einkauf": True, "kundenwerkstatt": True,
               "rangaufstieg": True, "markenvertrag": True, "saisonplanung": True,
-              "rivalen": True}
+              "rivalen": True, "betrugsmuster": True, "nebenquests": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
 SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "ausbau", "immobilien", "zweigbetriebe",
                   "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf",
-                  "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung", "rivalen")
+                  "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung", "rivalen", "betrugsmuster",
+                  "nebenquests")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -369,6 +373,11 @@ SPIELMODUS_V13 = _modus_vor("rangaufstieg")         # Replay der Kundenwerkstatt
 SPIELMODUS_V14 = _modus_vor("markenvertrag")        # Replay des Haendlerrangs
 SPIELMODUS_V15 = _modus_vor("saisonplanung")        # Replay des Markenvertrags
 SPIELMODUS_V16 = _modus_vor("rivalen")              # Replay von Saison und Winterlager
+SPIELMODUS_V17 = _modus_vor("betrugsmuster")        # Replay der Rivalen
+SPIELMODUS_V18 = _modus_vor("nebenquests")          # Replay der Betrugsmuster
+# Nebenquests (AP41, K4): ein angebotener Auftrag verfaellt nach so vielen Spieltagen, wenn er nicht angenommen wird.
+# Vorschlag (Claude); die uebrigen Zahlen (Frist, Praemie, Deckel) stehen je Auftrag in quests.json.
+NEBENQUEST_ANGEBOT_SPIELTAGE = 7
 
 
 class Spiel:
@@ -422,6 +431,8 @@ class Spiel:
         self.kundenwerkstatt = self._kundenwerkstatt_neu()  # Kundenauftraege (AP34, konfig kundenwerkstatt)
         self.marke = self._marke_neu()  # Markenvertrag und Neuwagen (AP36, konfig markenvertrag)
         self.rivalen = self._rivalen_neu()  # Rivalen-Autohaeuser (AP38, konfig rivalen)
+        self.betrug_folgen: list[dict] = []  # spaete Folgen uebersehener Betrugsmuster (AP39, konfig betrugsmuster)
+        self.nebenquests: dict[str, dict] = {}  # Stand der Nebenquests (AP41, konfig nebenquests)
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.diagnose = self._diagnose_neu()  # Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -490,10 +501,15 @@ class Spiel:
                     P._gleichverteilt(self.seed, "unfall_verschwiegen", nr) * UNFALL_ANTEIL_PROZENT \
                     < UNFALL_VERSCHWIEGEN_PROZENT.get(f.einkaufsquelle, 0):
                 f.unfall_offengelegt = False  # der Verkaeufer verschweigt ihn (K9 unfall_verschwiegen)
+            muster = self._betrug_erzeugen(f, nr) if self.konfig.get("betrugsmuster", False) else ""
             mw = P.marktwert(f, tag, self.markt, modell=self.modell, kanon=self.kanon)["marktwert_eur"]
             forderung = cent(self._forderung(f, mw, nr, tag))
+            if muster == "fake_inserat_vorkasse":  # K9: weit unter Markt, damit es lockt
+                forderung = K.teile_gerundet(cent(mw) * int(BETRUG["regeln"]["fake_forderung_promille"]), 1000)
             a = {"id": f"a{nr}", "fahrzeug": vars(f), "forderung_cent": forderung,
                  "marktwert_cent": cent(mw), "geprueft": False}
+            if muster:
+                a["betrug"] = muster
             self.angebote.append(a)
             neu.append(self._schreibe("inserat_gesichtet", {
                 "angebot": a["id"], "quelle": f.einkaufsquelle, "fahrzeug": a["id"],
@@ -632,6 +648,8 @@ class Spiel:
             ergebnis = self._auslagern(b)
         elif art == "rivalenangebot":
             ergebnis = self._rivalenangebot(b)
+        elif art == "nebenquest":
+            ergebnis = self._nebenquest(b)
         elif art == "angebot_besuchen":
             ergebnis = self._angebot_besuchen(b)
         elif art == "spielfigur":
@@ -711,6 +729,10 @@ class Spiel:
             zeit = int(self.konfig["probefahrt_minuten"])
         if art == "pruefschritt" and b.get("schritt") in PRUEFSCHRITTE:
             zeit = int(PRUEFSCHRITTE[b["schritt"]]["minuten"])
+        elif art == "pruefschritt" and self.konfig.get("betrugsmuster", False) and b.get("schritt") in BETRUG["schritte"]:
+            zeit = int(BETRUG["schritte"][b["schritt"]]["minuten"])
+            if b["schritt"] in ("inserat_lesen", "nachfrage_telefon"):
+                weg = 0  # vom Schreibtisch aus
         if art == "pruefroutine" and b.get("routine") in PRUEFROUTINEN:
             r = PRUEFROUTINEN[b["routine"]]
             zeit = K.teile_gerundet(int(r["minuten"]) * (100 - int(r["zeitgewinn_prozent"])), 100)
@@ -737,6 +759,31 @@ class Spiel:
                 roh += x["rohertrag_cent"]
                 bleibt += x["bleibt_uebrig_cent"]
         return roh, bleibt
+
+    # ------------------------------------------------------------------ Erfolgsbuch (K3, AP40)
+    def erfolge_ansicht(self, erfolge: dict) -> dict:
+        """Welche Erfolge aus K3 (erfolge.json) das Protokoll erfuellt, ausgewertet mit dem Trigger-Grundgeruest (AP4).
+        Nur lesen: Erfolge aendern nichts am Spiel (K3 Leitplanke) und werden aus dem Protokoll abgeleitet - nach dem
+        Laden ist das Buch also sofort vollstaendig nachgetragen. Erfolge mit einer Statistik, die das Grundgeruest
+        nicht rechnet, gelten als nicht auswertbar."""
+        stat = {x["id"]: x for x in self.kanon_roh["statistiken"]}
+        nicht = set(K.nicht_berechenbar(self.kanon_roh))
+        ereignisse = self.protokoll.ereignisse
+        erreicht, offen_verborgen, nicht_auswertbar = [], 0, []
+        gruppen: dict[str, list[int]] = {g["id"]: [0, 0] for g in erfolge["gruppen"]}
+        for e in erfolge["erfolge"]:
+            gruppen.setdefault(e["gruppe"], [0, 0])[1] += 1
+            if _statistiken_in(e["bedingung"]) & (nicht | (set(_statistiken_in(e["bedingung"])) - set(stat))):
+                nicht_auswertbar.append(e["id"])
+                continue
+            if K.erfuellt(e["bedingung"], ereignisse, stat, self.spieltag):
+                erreicht.append(e["id"])
+                gruppen[e["gruppe"]][0] += 1
+            elif e.get("verborgen"):
+                offen_verborgen += 1
+        return {"erreicht": erreicht, "gesamt": len(erfolge["erfolge"]), "verborgen_offen": offen_verborgen,
+                "nicht_auswertbar": nicht_auswertbar,
+                "gruppen": [{"id": g, "erreicht": n[0], "gesamt": n[1]} for g, n in gruppen.items()]}
 
     def abendbericht(self, tag: int) -> dict:
         """Die fuenf Zahlen des Abends mit Vergleich, hoechstens eine Ursache, eine Vorschau und ein nahes Ziel.
@@ -815,6 +862,8 @@ class Spiel:
         a = self._suche(self.angebote, b.get("angebot"))
         if a is None:
             return {"ok": False, "grund": "angebot_unbekannt"}
+        if self._fake_vor_ort(a, "sichtpruefung"):
+            return {"ok": True, "befunde": [], "hinweise": [], "zurueckgezogen": True}
         kosten = cent(self.modell["einkauf"]["pruefstufen"]["sichtpruefung"]["kosten_eur"])
         if kosten > self.kasse_cent:
             return {"ok": False, "grund": "liquiditaet"}
@@ -864,6 +913,8 @@ class Spiel:
         a = self._suche(self.angebote, b.get("angebot"))
         if a is None:
             return {"ok": False, "grund": "angebot_unbekannt"}
+        if self._fake_vor_ort(a, "pruefauftrag"):
+            return {"ok": True, "zurueckgezogen": True}
         if not self.konfig["pruefstufen_getrennt"]:
             return {"ok": False, "grund": "pruefauftrag_nicht_vorgesehen"}
         stufe = b.get("stufe")
@@ -1596,7 +1647,8 @@ class Spiel:
             if montag:
                 beste = None
                 for a in sorted(self.angebote, key=lambda x: _nummer(x["id"])):
-                    if a["fahrzeug"]["segment"] not in r["segmente"] or a.get("pruefauftrag") or a.get("besucht"):
+                    if a["fahrzeug"]["segment"] not in r["segmente"] or a.get("pruefauftrag") or a.get("besucht") \
+                            or a.get("betrug") in ("fake_inserat_vorkasse", "papiere_gefaelscht"):
                         continue
                     if a["forderung_cent"] * 1000 > a["marktwert_cent"] * (1000 - r["einkauf_marge_promille"]):
                         continue
@@ -2734,6 +2786,8 @@ class Spiel:
         minuten = int(b.get("wegzeit_minuten", 0))
         if minuten < 0:
             return {"ok": False, "grund": "minuten_ungueltig"}
+        if self._fake_vor_ort(a, "besichtigung"):
+            return {"ok": True, "zurueckgezogen": True}
         a["besucht"] = True
         self._schreibe("besichtigung_vereinbart", {"angebot": a["id"], "ort": a["fahrzeug"]["einkaufsquelle"],
                                                    "tag": self.spieltag, "wegzeit_minuten": minuten})
@@ -2914,6 +2968,8 @@ class Spiel:
         a = self._suche(self.angebote, b.get("angebot"))
         if a is None:
             return {"ok": False, "grund": "angebot_unbekannt"}
+        if self._fake_vor_ort(a, "probefahrt"):
+            return {"ok": True, "zurueckgezogen": True}
         if not self.konfig["pruefstufen_getrennt"]:
             return {"ok": False, "grund": "probefahrt_nicht_vorgesehen"}
         if a.get("probefahrt"):
@@ -2967,8 +3023,8 @@ class Spiel:
         """Hinweise eines Pruefschritts auf Betrug (K9 betrugsmuster.hinweise): jeder ist mit seiner Erkennbarkeit
         plus Diagnosebonus sichtbar (fester Seed je Angebot und Hinweis). Danach: Verdacht oder Nachweis."""
         f, nr, neu = a["fahrzeug"], _nummer(a["id"]), []
-        for muster in self.betrug_offen(f):
-            for i, (s, erkennbar, art) in enumerate(BETRUGSHINWEISE[muster]):
+        for muster in self._muster_offen(a):
+            for i, (s, erkennbar, art) in enumerate(self._hinweistabelle(muster)):
                 hid = f"{muster}_{i + 1}"
                 if s != schritt or hid in a.get("hinweise", []):
                     continue
@@ -2977,10 +3033,16 @@ class Spiel:
                     neu.append(hid)
                     self._schreibe("hinweis_erkannt", {"fahrzeug": a["id"], "hinweis": hid, "art": art,
                                                        "pruefschritt": schritt, "vor_kauf": True})
-        for muster in self.betrug_offen(f):
+        for muster in self._muster_offen(a):
+            if a.get("zurueckgezogen"):
+                break
             eigene = [h for h in a.get("hinweise", []) if h.startswith(muster + "_")]
-            messbar = [h for h in eigene if BETRUGSHINWEISE[muster][int(h.rsplit("_", 1)[1]) - 1][2] == "messbar"]
-            if messbar or (muster == "unfall_verschwiegen" and len(eigene) >= 2):
+            tabelle = self._hinweistabelle(muster)
+            messbar = [h for h in eigene if tabelle[int(h.rsplit("_", 1)[1]) - 1][2] == "messbar"]
+            if muster not in BETRUGSHINWEISE:  # AP39: ein messbarer Hinweis oder zwei Hinweise
+                if messbar or len(eigene) >= 2:
+                    self._betrug_nachgewiesen(a, muster, schritt)
+            elif messbar or (muster == "unfall_verschwiegen" and len(eigene) >= 2):
                 self._betrug_nachgewiesen(a, muster, schritt)
             elif muster == "tachomanipulation" and len(eigene) >= 2 and not a.get("verdacht_tacho"):
                 a["verdacht_tacho"] = True
@@ -2991,6 +3053,9 @@ class Spiel:
     def _betrug_nachgewiesen(self, a: dict, muster: str, schritt: str) -> None:
         """Nachweis vor dem Kauf: das Fahrzeug gilt als offengelegt (Marktwert sinkt nach K1 historie), der
         Verkaeufer geht mit der Forderung im selben Verhaeltnis herunter. Vorschlag (Claude)."""
+        if muster not in BETRUGSHINWEISE:
+            self._betrug_neu_nachgewiesen(a, muster)
+            return
         f = a["fahrzeug"]
         h = self.modell["historie"]
         if muster == "tachomanipulation":
@@ -3011,6 +3076,202 @@ class Spiel:
         a["forderung_cent"] = K.teile_gerundet(a["forderung_cent"] * zehntausendstel, 10000)
         a["marktwert_cent"] = K.teile_gerundet(a["marktwert_cent"] * zehntausendstel, 10000)
 
+    # ------------------------------------------------------------------ Nebenquests (K4, AP41)
+    def _nebenquests_tag(self) -> None:
+        """Je Spieltag, in der Reihenfolge von quests.json: Angebot, sobald Rang und Freischaltung erfuellt sind;
+        nicht angenommene Angebote verfallen; bei angenommenen zaehlen Schritte und Abschluss nur mit Ereignissen
+        ab der Annahme; nach der Frist ist der Auftrag gescheitert. Vorschlag (Claude) nach K4."""
+        stufen = [x["id"] for x in self.modell["fortschritt_referenz"]["stufen"]]
+        ereignisse = self.protokoll.ereignisse
+        spielbar = self.quests.get("nebenquests_spielbar", [])
+        for q in self.quests["nebenquests"]:
+            qid = q["id"]
+            z = self.nebenquests.get(qid)
+            if z is None:
+                if qid not in spielbar:
+                    continue
+                rang = stufen.index(q["rang_min"]) if q.get("rang_min") in stufen else 0
+                if self.rang_index() < rang or not self._erfuellt(q["freischaltung"]):
+                    continue
+                self.nebenquests[qid] = {"status": "angeboten", "seit": self.spieltag, "ab_nr": 0, "schritte": []}
+                self._schreibe("auftrag_angeboten", {"auftrag": qid, "art": q["art"], "anlass": q["anlass_de"],
+                                                     "auftraggeber": q["auftraggeber"], "frist_tage": q["dauer_spieltage"],
+                                                     "praemie_eur": self._nebenquest_praemie(q)})
+            elif z["status"] == "angeboten":
+                if self.spieltag - z["seit"] >= NEBENQUEST_ANGEBOT_SPIELTAGE:
+                    z["status"] = "verfallen"
+                    self._schreibe("auftrag_abgelehnt", {"auftrag": qid, "grund": "verfallen"})
+            elif z["status"] == "angenommen":
+                seit = [e for e in ereignisse if e["nr"] > z["ab_nr"]]
+                for i, st in enumerate(q["schritte"]):
+                    if st["id"] not in z["schritte"] and K.erfuellt(st["trigger"], seit, self.statistiken, self.spieltag):
+                        z["schritte"].append(st["id"])
+                        self._schreibe("auftragsschritt_erfuellt", {"auftrag": qid, "schritt": i + 1,
+                                                                    "von_schritten": len(q["schritte"]), "fahrzeug": ""})
+                if K.erfuellt(q["abschluss"], seit, self.statistiken, self.spieltag):
+                    z["status"] = "erfuellt"
+                    praemie = cent(self._nebenquest_praemie(q))
+                    if praemie:
+                        self._buche(praemie)
+                    self._schreibe("auftrag_erfuellt", {"auftrag": qid, "praemie_eur": eur(praemie),
+                                                        "dauer_tage": self.spieltag - z["seit"], "reputationswirkung": "keine"})
+                elif self.spieltag - z["seit"] > int(q["dauer_spieltage"]):
+                    z["status"] = "gescheitert"
+                    self._schreibe("auftrag_gescheitert", {"auftrag": qid, "grund": "frist", "folge": ""})
+
+    @staticmethod
+    def _nebenquest_praemie(q: dict) -> int:
+        """Praemie in Euro, hoechstens der Belohnungsdeckel aus K4 (keine Geldquelle neben dem Handel)."""
+        return min(int(q.get("belohnung_eur", 0)), int(q.get("belohnungsdeckel_eur", 0)))
+
+    def _nebenquest(self, b: dict) -> dict:
+        """Ein angebotener Auftrag wird angenommen oder abgelehnt."""
+        if not self.konfig.get("nebenquests", False) or not self.quests:
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        qid = b.get("auftrag", "")
+        z = self.nebenquests.get(qid)
+        if z is None or z["status"] != "angeboten":
+            return {"ok": False, "grund": "nicht_angeboten"}
+        q = next(x for x in self.quests["nebenquests"] if x["id"] == qid)
+        if b.get("annehmen", False):
+            z.update(status="angenommen", seit=self.spieltag, ab_nr=len(self.protokoll.ereignisse))
+            self._schreibe("auftrag_angenommen", {"auftrag": qid, "frist_tage": q["dauer_spieltage"], "tag": self.spieltag})
+        else:
+            z["status"] = "abgelehnt"
+            self._schreibe("auftrag_abgelehnt", {"auftrag": qid, "grund": "spieler"})
+        return {"ok": True}
+
+    def nebenquests_ansicht(self) -> dict:
+        """Was das Auftragsbuch zeigt: offene Angebote, laufende Auftraege mit Schritten, erledigte. Nur lesen."""
+        aus = {"angeboten": [], "laufend": [], "erledigt": []}
+        for q in self.quests.get("nebenquests", []) if self.quests else []:
+            z = self.nebenquests.get(q["id"])
+            if z is None:
+                continue
+            eintrag = {"id": q["id"], "status": z["status"], "seit": z["seit"], "frist": int(q["dauer_spieltage"]),
+                       "schritte": [{"id": st["id"], "erfuellt": st["id"] in z["schritte"]} for st in q["schritte"]],
+                       "praemie_eur": self._nebenquest_praemie(q)}
+            if z["status"] == "angeboten":
+                aus["angeboten"].append(eintrag)
+            elif z["status"] == "angenommen":
+                aus["laufend"].append(eintrag)
+            else:
+                aus["erledigt"].append(eintrag)
+        return aus
+
+    # ------------------------------------------------------------------ Betrugsmuster (K9, AP39)
+    def _betrug_erzeugen(self, f, nr: int) -> str:
+        """Welches der vier Muster ohne eigenen Code-Pfad im Angebot steckt (eigener Zufallsstrom). Ein Wasserschaden
+        aus der Erzeugung (K1, 2 Prozent) wird verschwiegen: der Marktwert sieht ihn erst nach dem Nachweis."""
+        if f.wasserschaden:
+            f.wasserschaden = False
+            return "wasserschaden"
+        u = P._gleichverteilt(self.seed, "betrugsmuster", nr) * 100
+        summe = 0
+        for m in ("papiere_gefaelscht", "strohmann_haendler", "fake_inserat_vorkasse"):
+            summe += int(BETRUG["muster"][m]["haeufigkeit_prozent"].get(f.einkaufsquelle, 0))
+            if u < summe:
+                return m
+        return ""
+
+    def _muster_offen(self, a: dict) -> list[str]:
+        """Betrugsmuster eines Angebots, die noch nicht aufgedeckt sind: erst Tacho und Unfall, dann das AP39-Muster."""
+        muster = self.betrug_offen(a["fahrzeug"])
+        if a.get("betrug") and a["betrug"] not in a.get("betrug_erkannt", []):
+            muster.append(a["betrug"])
+        return muster
+
+    @staticmethod
+    def _hinweistabelle(muster: str) -> list:
+        if muster in BETRUGSHINWEISE:
+            return BETRUGSHINWEISE[muster]
+        return [tuple(h) for h in BETRUG["muster"][muster]["hinweise"]]
+
+    def _fake_vor_ort(self, a: dict, schritt: str) -> bool:
+        """Ein Scheinangebot fliegt bei jedem Schritt vor Ort auf: es gibt kein Auto zu sehen (K9 Sicherheit 100)."""
+        if not self.konfig.get("betrugsmuster", False) or a.get("betrug") != "fake_inserat_vorkasse" \
+                or "fake_inserat_vorkasse" in a.get("betrug_erkannt", []):
+            return False
+        self._betrug_nachgewiesen(a, "fake_inserat_vorkasse", schritt)
+        return True
+
+    def _betrug_neu_nachgewiesen(self, a: dict, muster: str) -> None:
+        """Nachweis vor dem Kauf (K9 folgen.vor_kauf_erkannt): Wasserschaden senkt Forderung und Marktwert um den
+        K1-Faktor, der Strohmann gibt die Gewaehrleistungsruecklage nach, gefaelschte Papiere und Scheinangebote
+        werden gemeldet und verschwinden aus der Liste."""
+        a.setdefault("betrug_erkannt", []).append(muster)
+        eigene = [h for h in a.get("hinweise", []) if h.startswith(muster + "_")]
+        if muster == "wasserschaden":
+            a["fahrzeug"]["wasserschaden"] = True
+            faktor = int(round(float(self.modell["historie"]["wasserschaden_faktor"]) * 10000))
+            a["forderung_cent"] = K.teile_gerundet(a["forderung_cent"] * faktor, 10000)
+            a["marktwert_cent"] = K.teile_gerundet(a["marktwert_cent"] * faktor, 10000)
+            self._schreibe("wasserschaden_entdeckt", {"fahrzeug": a["id"], "hinweise": eigene, "tage_nach_kauf": 0})
+        elif muster == "strohmann_haendler":
+            g = self.modell["gewaehrleistung"]
+            satz = int(round(float(g["ruecklage_satz_vom_verkaufspreis"]) * 1000))
+            nachlass = max(cent(g["ruecklage_min_eur"]), min(cent(g["ruecklage_max_eur"]),
+                                                             K.teile_gerundet(a["forderung_cent"] * satz, 1000)))
+            a["forderung_cent"] = max(0, a["forderung_cent"] - nachlass)
+            self._schreibe("angebot_angefragt", {"angebot": a["id"], "frage": "name_im_brief",
+                                                 "antwort_glaubwuerdig": False})
+        else:
+            if muster == "papiere_gefaelscht":
+                self._schreibe("papiere_gefaelscht_entdeckt", {"fahrzeug": a["id"], "merkmal": "papiere_passen_nicht",
+                                                               "vor_kauf": True})
+                self._schreibe("anzeige_erstattet", {"gegen": "verkaeufer", "sachverhalt": "urkundenfaelschung",
+                                                     "fahrzeug": a["id"]})
+            else:
+                self._schreibe("fake_inserat_erkannt", {"angebot": a["id"], "indizien": eigene, "gemeldet": True})
+            a["zurueckgezogen"] = True
+            if a in self.angebote:
+                self.angebote.remove(a)
+
+    def _betrug_folge_planen(self, fid: str, a: dict) -> None:
+        """Uebersehener Wasserschaden oder gefaelschte Papiere: die Folge kommt nach einer gestreuten Zahl Spieltage."""
+        r = BETRUG["regeln"]
+        von, bis = r["wasserschaden_spaetfolge_spieltage" if a["betrug"] == "wasserschaden" else "papiere_polizei_spieltage"]
+        tage = int(von) + min(int(bis) - int(von), int(P._gleichverteilt(self.seed, "betrug_folge", _nummer(a["id"]))
+                                                        * (int(bis) - int(von) + 1)))
+        self.betrug_folgen.append({"fahrzeug": fid, "muster": a["betrug"], "kauftag": self.spieltag,
+                                   "spieltag": self.spieltag + tage})
+
+    def _betrug_tag(self) -> None:
+        """Je Spieltag: faellige Folgen. Wasserschaden am Hof senkt den Wert (K1 Faktor), verkauft zahlt der Betrieb
+        einen Teil zurueck und verliert Ruf; gefaelschte Papiere: das Auto wird sichergestellt, verkauft zahlt der
+        Betrieb den Kaufpreis zurueck (K9 folgen.nach_kauf_entdeckt)."""
+        r = BETRUG["regeln"]
+        rest = []
+        for x in self.betrug_folgen:
+            if x["spieltag"] > self.spieltag:
+                rest.append(x)
+                continue
+            p = self._suche(self.bestand, x["fahrzeug"])
+            v = next((v for v in self.verkauft if v["id"] == x["fahrzeug"]), None)
+            if p is not None and self._blockiert(p):
+                rest.append(dict(x, spieltag=self.spieltag + 1))  # erst wenn das Auto frei ist
+                continue
+            tage = self.spieltag - x["kauftag"]
+            if x["muster"] == "wasserschaden":
+                if p is not None:
+                    p["fahrzeug"]["wasserschaden"] = True
+                elif v is not None:
+                    self._buche(-K.teile_gerundet(v["vk_cent"] * int(r["wasserschaden_reklamation_promille"]), 1000))
+                    self._ruf_aendern(int(r["wasserschaden_ruf"]), "wasserschaden", "wasserschaden_entdeckt")
+                self._schreibe("wasserschaden_entdeckt", {"fahrzeug": x["fahrzeug"], "hinweise": [],
+                                                          "tage_nach_kauf": tage})
+            else:
+                if p is not None:
+                    self.bestand.remove(p)
+                elif v is not None:
+                    self._buche(-v["vk_cent"])
+                    self._ruf_aendern(int(r["papiere_ruf"]), "papiere_gefaelscht", "papiere_gefaelscht_entdeckt")
+                self._schreibe("papiere_gefaelscht_entdeckt", {"fahrzeug": x["fahrzeug"], "merkmal": "fahndung",
+                                                               "vor_kauf": False})
+                self._schreibe("anzeige_erstattet", {"gegen": "verkaeufer", "sachverhalt": "hehlerei",
+                                                     "fahrzeug": x["fahrzeug"]})
+        self.betrug_folgen = rest
+
     def _pruefschritt(self, b: dict) -> dict:
         """Ein einzelner Pruefschritt am Angebot (K9 pruefschritte): Papiere, Historienabgleich, Lackschichtmessung,
         Fehlerspeicher. Bezahlt sofort, Ergebnis sofort; deckt Baugruppen und Betrugshinweise auf."""
@@ -3020,19 +3281,24 @@ class Spiel:
         if a is None:
             return {"ok": False, "grund": "angebot_unbekannt"}
         schritt = b.get("schritt")
-        if schritt not in PRUEFSCHRITTE:
+        betrug = self.konfig.get("betrugsmuster", False)
+        art = PRUEFSCHRITTE.get(schritt) or (BETRUG["schritte"].get(schritt) if betrug else None)
+        if art is None:
             return {"ok": False, "grund": "schritt_unbekannt"}
         if schritt in a.get("schritte", []):
             return {"ok": False, "grund": "schon_geprueft"}
-        if schritt in ("lackschichtmessung", "fehlerspeicher") and a["fahrzeug"]["einkaufsquelle"] in OHNE_WERKSTATT:
+        werkstatt = ("lackschichtmessung", "fehlerspeicher", "unterbodenpruefung") if betrug else \
+            ("lackschichtmessung", "fehlerspeicher")
+        if schritt in werkstatt and a["fahrzeug"]["einkaufsquelle"] in OHNE_WERKSTATT:
             return {"ok": False, "grund": "kein_zugriff"}
-        kosten = cent(PRUEFSCHRITTE[schritt]["kosten_eur"])
+        if betrug and schritt not in BETRUG["regeln"]["vor_ort_schritte_ohne_besuch"] and self._fake_vor_ort(a, schritt):
+            return {"ok": True, "zurueckgezogen": True, "befunde": [], "hinweise": [], "kosten_cent": 0}
+        kosten = cent(art["kosten_eur"])
         if kosten > self.kasse_cent:
             return {"ok": False, "grund": "liquiditaet"}
         if kosten:
             self._buche(-kosten)
-        return dict(self._schritt_ausfuehren(a, schritt, PRUEFSCHRITTE[schritt]["treffer"]), ok=True,
-                    kosten_cent=kosten)
+        return dict(self._schritt_ausfuehren(a, schritt, art["treffer"]), ok=True, kosten_cent=kosten)
 
     def _schritt_ausfuehren(self, a: dict, schritt: str, treffer: dict) -> dict:
         nr = _nummer(a["id"])
@@ -3046,11 +3312,15 @@ class Spiel:
         if schritt == "papierpruefung":
             self._schreibe("papiere_geprueft", {"fahrzeug": a["id"], "dokumente": ["zb1", "zb2", "serviceheft", "hu_bericht"],
                                                 "widersprueche": len(hinweise), "dauer_minuten": PRUEFSCHRITTE[schritt]["minuten"]})
-        elif schritt in PRUEFSCHRITTE:
+        elif schritt == "nachfrage_telefon":
+            self._schreibe("angebot_angefragt", {"angebot": a["id"], "frage": "halter_historie_besichtigung",
+                                                 "antwort_glaubwuerdig": not hinweise})
+        elif schritt in PRUEFSCHRITTE or schritt in BETRUG["schritte"]:
             neu = [m for m in a.get("betrug_erkannt", []) if m not in vorher]
             self._schreibe("gegenprobe_durchgefuehrt", {
                 "fahrzeug": a["id"], "muster": neu[0] if neu else "keins", "mittel": schritt,
-                "ergebnis": "nachgewiesen" if neu else "unauffaellig", "kosten_eur": PRUEFSCHRITTE[schritt]["kosten_eur"]})
+                "ergebnis": "nachgewiesen" if neu else "unauffaellig",
+                "kosten_eur": (PRUEFSCHRITTE.get(schritt) or BETRUG["schritte"][schritt])["kosten_eur"]})
         return {"befunde": befunde, "hinweise": hinweise, "geprueft": self._vereinige([], deckt)}
 
     def routine_frei(self, routine: str) -> bool:
@@ -3066,6 +3336,8 @@ class Spiel:
         a = self._suche(self.angebote, b.get("angebot"))
         if a is None:
             return {"ok": False, "grund": "angebot_unbekannt"}
+        if self._fake_vor_ort(a, "pruefroutine"):
+            return {"ok": True, "zurueckgezogen": True}
         routine = b.get("routine")
         if routine not in PRUEFROUTINEN:
             return {"ok": False, "grund": "routine_unbekannt"}
@@ -3099,7 +3371,7 @@ class Spiel:
         d, f = self.diagnose, a["fahrzeug"]
         maengel = [bt for bt in P.STANDARDZUSTAND if f["zustand"].get(bt, 2) >= 3]
         erkannt = [bt for bt in maengel if bt in a.get("geprueft_bauteile", [])]
-        offen = self.betrug_offen(f)
+        offen = self._muster_offen(a)
         aufgedeckt = list(a.get("betrug_erkannt", []))
         d["fenster"] = (d["fenster"] + [[len(erkannt) + len(aufgedeckt), len(maengel) + len(aufgedeckt) + len(offen)]])[-DIAGNOSE_FENSTER:]
         d["kaeufe"] += 1
@@ -3150,6 +3422,12 @@ class Spiel:
             self._schreibe("kauf_abgelehnt", {"angebot": a["id"], "grund": "schon_verkauft",
                                               "geforderter_preis_eur": eur(a["forderung_cent"])})
             return {"ok": True, "gekauft": False, "grund": "schon_verkauft"}
+        if a.get("betrug") == "fake_inserat_vorkasse":
+            # K9: Zahlung ohne Besichtigung - das Geld ist weg, ein Auto gab es nie (vollstaendig vermeidbar)
+            self.angebote.remove(a)
+            self._buche(-preis)
+            self._schreibe("vorkasse_verloren", {"angebot": a["id"], "betrag_eur": eur(preis), "anzeige_erstattet": True})
+            return {"ok": True, "gekauft": False, "grund": "vorkasse_verloren"}
         self.angebote.remove(a)
         self._buche(-preis)
         if self.konfig.get("diagnose", False):
@@ -3164,6 +3442,8 @@ class Spiel:
                              "standkosten_cent": 0, "eingang_markttag": self.markttag,
                              "inserat_cent": None, "angebot": a["id"], "_woche": 0})
         self.markt.melde_kauf(f["segment"], self.markttag)
+        if a.get("betrug") in ("wasserschaden", "papiere_gefaelscht") and a["betrug"] not in a.get("betrug_erkannt", []):
+            self._betrug_folge_planen(fid, a)
         mw = a["marktwert_cent"]
         self._schreibe("fahrzeug_gekauft", {
             "fahrzeug": fid, "verkaeufer": a["id"], "quelle": f["einkaufsquelle"], "kaufpreis_eur": eur(preis),
@@ -3405,6 +3685,12 @@ class Spiel:
         if neuer_spieltag and self.konfig.get("saisonplanung", False):
             self._lager_tag()
             self._marktwellen_tag()
+        # 2i. Spaete Folgen uebersehener Betrugsmuster (AP39)
+        if neuer_spieltag and self.konfig.get("betrugsmuster", False):
+            self._betrug_tag()
+        # 2j. Nebenquests: anbieten, Schritte, Abschluss, Fristen (AP41)
+        if neuer_spieltag and self.konfig.get("nebenquests", False) and self.quests:
+            self._nebenquests_tag()
         # 2e. Mitarbeiter: Lohntage, Einarbeitung, Abgang, Lohn und Stimmung je Marktmonat (AP30)
         if self.konfig.get("mitarbeiter", False):
             self._personal_tag()
@@ -3761,6 +4047,9 @@ class Spiel:
         o = self._option(auftrag, entscheidung, wahl)
         if o is None:
             return {"ok": False, "grund": "option_unbekannt"}
+        if self.konfig.get("nebenquests", False) and auftrag.startswith("nq_") \
+                and self.nebenquests.get(auftrag, {}).get("status") != "angenommen":
+            return {"ok": False, "grund": "auftrag_nicht_angenommen"}
         schluessel = f"{auftrag}.{entscheidung}"
         if schluessel in self.entscheidungen:
             return {"ok": False, "grund": "schon_entschieden"}
@@ -4339,6 +4628,10 @@ class Spiel:
             stand["marke"] = self.marke
         if self.konfig.get("rivalen", False):
             stand["rivalen"] = self.rivalen
+        if self.konfig.get("betrugsmuster", False):
+            stand["betrug_folgen"] = self.betrug_folgen
+        if self.konfig.get("nebenquests", False):
+            stand["nebenquests"] = self.nebenquests
         return copy.deepcopy(stand)
 
     @classmethod
@@ -4379,6 +4672,8 @@ class Spiel:
         s.kundenwerkstatt = stand.get("kundenwerkstatt", s._kundenwerkstatt_neu())
         s.marke = stand.get("marke", s._marke_neu())
         s.rivalen = stand.get("rivalen", s._rivalen_neu())
+        s.betrug_folgen = stand.get("betrug_folgen", [])
+        s.nebenquests = stand.get("nebenquests", {})
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])
@@ -4407,6 +4702,16 @@ class Spiel:
                               "reklamationen": self.reklamationen})
 
 
+def _statistiken_in(bed: dict) -> set:
+    """Alle Statistiken, die eine Erfolgsbedingung nennt (rekursiv)."""
+    aus = {bed["statistik"]} if bed.get("form") == "statistik" else set()
+    for b in bed.get("bedingungen", []):
+        aus |= _statistiken_in(b)
+    if "bedingung" in bed:
+        aus |= _statistiken_in(bed["bedingung"])
+    return aus
+
+
 # ---------------------------------------------------------------------- Lehrbuch-Bot
 
 def bot_befehle(spiel: Spiel) -> list[dict]:
@@ -4424,8 +4729,9 @@ def bot_befehle(spiel: Spiel) -> list[dict]:
                 befehle.append({"art": "pruefen", "angebot": a["id"]})
                 continue
             if a.get("hinweise") and not a.get("betrug_erkannt"):
-                offen = [s for s in PRUEFSCHRITTE if s not in a.get("schritte", [])
-                         and not (s in ("lackschichtmessung", "fehlerspeicher")
+                alle = list(PRUEFSCHRITTE) + (list(BETRUG["schritte"]) if spiel.konfig.get("betrugsmuster", False) else [])
+                offen = [s for s in alle if s not in a.get("schritte", [])
+                         and not (s in ("lackschichtmessung", "fehlerspeicher", "unterbodenpruefung")
                                   and a["fahrzeug"]["einkaufsquelle"] in OHNE_WERKSTATT)]
                 if offen:
                     befehle += [{"art": "pruefschritt", "angebot": a["id"], "schritt": s} for s in offen]

@@ -1006,7 +1006,7 @@ def rivalen(modell, kanon, quests, drehbuch, vd) -> dict:
     """Rivalen-Autohaeuser (AP38): 70 Spieltage Story-Bot; Rivalen kaufen montags Schnaeppchen weg, reagieren mit
     Preisaktionen auf gute Verkaeufe; das erste Ankaufangebot fuer einen Langsteher annehmen, das zweite ablehnen."""
     seed = "replay-rivalen"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+    konfig = dict(S.SPIELMODUS_V17, startkasse_cent=10_000_000)
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -1036,6 +1036,102 @@ def rivalen(modell, kanon, quests, drehbuch, vd) -> dict:
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), rivalen=s.rivalen_ansicht())}
 
 
+def betrug(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Betrugsmuster (AP39): 60 Spieltage Story-Bot. Vor dem Bot: das erste Scheinangebot ohne Besichtigung kaufen
+    (Vorkasse weg), das erste Angebot mit gefaelschten Papieren blind kaufen (die Polizei kommt spaeter), beim
+    Wasserschaden Teppich und Reserveradmulde pruefen, beim Strohmann nachfragen, beim zweiten Scheinangebot die
+    Anzeige lesen."""
+    seed = "replay-betrug"
+    konfig = dict(S.SPIELMODUS_V18, startkasse_cent=10_000_000)
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    erledigt: dict[str, int] = {}
+    for tag in range(60):
+        if not s.ist_ruhetag():
+            for a in sorted(list(s.angebote), key=lambda x: S._nummer(x["id"])):
+                m = a.get("betrug")
+                if m is None or a not in s.angebote or a.get("geprueft"):
+                    continue
+                n = erledigt.get(m, 0)
+                if m == "fake_inserat_vorkasse" and n == 0:
+                    tu({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
+                elif m == "fake_inserat_vorkasse" and n == 1:
+                    tu({"art": "pruefschritt", "angebot": a["id"], "schritt": "inserat_lesen"})
+                elif m == "papiere_gefaelscht" and n == 0 and not s.hof_voll():
+                    tu({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
+                elif m == "wasserschaden" and n < 2:
+                    tu({"art": "pruefschritt", "angebot": a["id"], "schritt": "innenraum_oeffnen"})
+                elif m == "strohmann_haendler" and n < 2:
+                    tu({"art": "pruefschritt", "angebot": a["id"], "schritt": "nachfrage_telefon"})
+                else:
+                    continue
+                erledigt[m] = n + 1
+        for _ in range(2):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    assert "vorkasse_verloren" in ids and "fake_inserat_erkannt" in ids, erledigt
+    assert any(e["id"] == "papiere_gefaelscht_entdeckt" and not e["parameter"]["vor_kauf"]
+               for e in s.protokoll.ereignisse), erledigt
+    assert "wasserschaden_entdeckt" in ids and "angebot_angefragt" in ids, erledigt
+    return {"name": "betrug", "beschreibung": "Vier Betrugsmuster aus K9: Vorkasse, Papiere, Wasserschaden, Strohmann "
+            "(AP39, 2026-12-01).", "seed": seed, "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), betrug_folgen=s.betrug_folgen,
+                                                      erfolge=s.erfolge_ansicht(_lade("erfolge")))}
+
+
+def nebenquests(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Nebenquests (AP41): 120 Spieltage Story-Bot mit Betrugsmustern. Jedes Angebot wird angenommen, ausser dem
+    zweiten (abgelehnt); sobald alle Schritte ohne Entscheidung erfuellt sind, waehlt der Spieler die erste Option."""
+    seed = "replay-nebenquests"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    gesehen = 0
+    for tag in range(120):
+        if not s.ist_ruhetag():
+            for qid, z in list(s.nebenquests.items()):
+                if z["status"] == "angeboten":
+                    gesehen += 1
+                    tu({"art": "nebenquest", "auftrag": qid, "annehmen": gesehen != 2})
+                elif z["status"] == "angenommen":
+                    q = next(x for x in quests["nebenquests"] if x["id"] == qid)
+                    offen = [st for st in q["schritte"] if st["id"] not in z["schritte"]
+                             and st["trigger"].get("ereignis") != "quest_entscheidung_getroffen"]
+                    if not offen:
+                        for e in q["entscheidungen"]:
+                            if f"{qid}.{e['id']}" not in s.entscheidungen:
+                                tu({"art": "entscheiden", "auftrag": qid, "entscheidung": e["id"],
+                                    "wahl": e["optionen"][0]["id"]})
+        for _ in range(2):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    status = {z["status"] for z in s.nebenquests.values()}
+    assert {"erfuellt", "abgelehnt"} <= status, s.nebenquests
+    return {"name": "nebenquests", "beschreibung": "Nebenquests aus K4: anbieten, annehmen, ablehnen, Schritte, "
+            "Entscheidung, Abschluss (AP41, 2026-12-01).", "seed": seed, "konfig": konfig, "mit_geschichte": True,
+            "markttage": s.markttag, "befehle": tu.befehle,
+            "pruefwerte": dict(pruefwerte(s), nebenquests=s.nebenquests_ansicht())}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -1062,7 +1158,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, betrug, nebenquests, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

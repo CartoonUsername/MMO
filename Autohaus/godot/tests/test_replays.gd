@@ -303,6 +303,33 @@ func test_rivalen() -> void:
 	soll.erase("rivalen")
 	_vergleiche(_pruefwerte(s), soll, "rivalen")
 
+
+func test_betrug() -> void:
+	# Betrugsmuster (AP39): Vorkasse, gefaelschte Papiere mit Polizei, Wasserschaden, Strohmann wie in Python.
+	var r := _replay("betrug")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.betrug_folgen, "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["betrug_folgen"]), "", true),
+		"offene Betrugsfolgen")
+	soll.erase("betrug_folgen")
+	# Erfolgsbuch (AP40): dieselben Erfolge aus demselben Protokoll wie in Python
+	var erfolge: Dictionary = lade_json("res://daten/kern/erfolge.json")
+	pruefe_gleich(JSON.stringify(s.erfolge_ansicht(erfolge), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["erfolge"]), "", true),
+		"Erfolgsbuch")
+	soll.erase("erfolge")
+	_vergleiche(_pruefwerte(s), soll, "betrug")
+
+
+func test_nebenquests() -> void:
+	# Nebenquests (AP41): Angebot, Annahme, Ablehnung, Schritte, Entscheidung und Abschluss wie in Python.
+	var r := _replay("nebenquests")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.nebenquests_ansicht(), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["nebenquests"]), "", true),
+		"Auftragsbuch")
+	soll.erase("nebenquests")
+	_vergleiche(_pruefwerte(s), soll, "nebenquests")
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

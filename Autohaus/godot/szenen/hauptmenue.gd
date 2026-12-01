@@ -72,6 +72,10 @@ func _baue() -> void:
 	mitte.add_child(spalte)
 	spalte.add_child(_label(T.t("hauptmenue.titel.zeile"), 40, Color(0.29, 0.64, 1.0)))
 	spalte.add_child(_label(T.t("hauptmenue.untertitel.zeile"), 15, Color(0.62, 0.68, 0.75)))
+	if Messung.absturz_erkannt():  # ap_telemetrie_absturz: das Spiel wurde letztes Mal nicht normal beendet
+		spalte.add_child(_label(T.t("hauptmenue.absturz.hinweis"), 14, Color(0.98, 0.84, 0.48)))
+		_knopf(T.t("hauptmenue.protokolle.knopf"), func(): OS.shell_open(Messung.protokollordner()))
+		Messung.absturz_gesehen()
 	var gen := Spielstand.aktuell(PLATZ)
 	if gen != "":
 		var e: Dictionary = Spielstand.manifest(PLATZ)["generationen"].get(gen, {})

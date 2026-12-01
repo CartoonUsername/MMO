@@ -25,6 +25,11 @@ func _ready() -> void:
 	T.lade(k("ui_texte"))  # Oberflaechentexte (ap_texte_tr)
 	for f in fehler:
 		push_error("Daten: " + f)
+	Messung.sitzung_beginnen()  # Absturzmerker (ap_telemetrie_absturz)
+
+
+func _exit_tree() -> void:
+	Messung.sitzung_beenden()
 
 
 ## Laedt die Kern-Kopie. Jede Datei muss im Manifest stehen und dessen Pruefsumme haben;

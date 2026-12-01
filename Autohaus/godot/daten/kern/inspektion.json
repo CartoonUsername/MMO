@@ -3797,5 +3797,36 @@
     "vollpruefung_kosten_eur": 595,
     "vollpruefung_dauer_minuten": 589,
     "_hinweis": "Nachgerechnet in tools/validate_inspektion.py; Abweichung ist ein Fehler."
+  },
+  "betrug_spielregeln": {
+    "_quelle": "AP39, Vorschlag (Claude, autorisiert nach CLAUDE.md) nach K9 betrugsmuster.folgen und R2 Abschnitt 20.4. Gilt mit dem Schalter betrugsmuster im Spielmodus.",
+    "_nachweis": "Ein Muster ist nachgewiesen mit einem messbaren Hinweis oder zwei Hinweisen. Ein Scheinangebot fliegt bei jedem Schritt vor Ort sofort auf (K9 gegenprobe sicherheit 100).",
+    "muster": [
+      "wasserschaden",
+      "papiere_gefaelscht",
+      "strohmann_haendler",
+      "fake_inserat_vorkasse"
+    ],
+    "fake_forderung_promille": 550,
+    "_fake_forderung": "K9 Hinweis: 40 Prozent und mehr unter vergleichbaren Angeboten.",
+    "vor_ort_schritte_ohne_besuch": [
+      "inserat_lesen",
+      "nachfrage_telefon",
+      "historienabgleich"
+    ],
+    "wasserschaden_spaetfolge_spieltage": [
+      14,
+      60
+    ],
+    "_wasserschaden_spaetfolge": "R2 Abschnitt 20.4: Korrosion, Schimmel und Kontaktfehler nach 14 bis 60 Tagen.",
+    "wasserschaden_reklamation_promille": 300,
+    "wasserschaden_ruf": -5,
+    "papiere_polizei_spieltage": [
+      3,
+      10
+    ],
+    "papiere_ruf": -8,
+    "_papiere": "Gestohlenes Fahrzeug: kein Eigentum. Steht es noch auf dem Hof, wird es sichergestellt; ist es verkauft, zahlt der Betrieb den Kaufpreis an den Kunden zurueck.",
+    "strohmann_nachlass": "K1 gewaehrleistung ruecklage_satz_vom_verkaufspreis mit ruecklage_min_eur und ruecklage_max_eur auf die Forderung"
   }
 }

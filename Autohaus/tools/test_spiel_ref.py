@@ -184,10 +184,10 @@ class Probefahrt(unittest.TestCase):
     def test_hausrunde_ist_fest_und_unvollstaendig(self):
         gesamt, getroffen = 0, 0
         for i in range(12):
-            s = S.Spiel(f"hausrunde-{i}", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+            s = S.Spiel(f"hausrunde-{i}", MODELL, KANON_KERN, dict(SPIELMODUS, betrugsmuster=False), QUESTS, VERHANDLUNG)
             a = self.angebot(s)
             r = s.befehl({"art": "probefahrt", "angebot": a["id"]})
-            zweit = S.Spiel(f"hausrunde-{i}", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+            zweit = S.Spiel(f"hausrunde-{i}", MODELL, KANON_KERN, dict(SPIELMODUS, betrugsmuster=False), QUESTS, VERHANDLUNG)
             b = self.angebot(zweit)
             self.assertEqual(zweit.befehl({"art": "probefahrt", "angebot": b["id"]})["geprueft"], r["geprueft"])
             gesamt += len(S.PROBEFAHRT_TREFFER)
@@ -215,7 +215,7 @@ class Pruefauftraege(unittest.TestCase):
     """Technikpruefung, Vollcheck und Gutachten am Angebot (2026-11-30, Vorschlag Claude)."""
 
     def spiel(self, seed="auftrag"):
-        return S.Spiel(seed, MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        return S.Spiel(seed, MODELL, KANON_KERN, dict(SPIELMODUS, betrugsmuster=False), QUESTS, VERHANDLUNG)
 
     def angebot(self, s):
         for _ in range(60):
@@ -2027,3 +2027,221 @@ class Rivalen(unittest.TestCase):
     def test_alter_modus(self):
         alt = S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V16), QUESTS, VERHANDLUNG)
         self.assertNotIn("rivalen", alt.schnappschuss())
+
+
+class Betrugsmuster(unittest.TestCase):
+    """AP39: Wasserschaden, gefaelschte Papiere, Strohmann-Haendler, Scheinangebot mit Vorkasse (K9)."""
+
+    def spiel(self, seed="betrug"):
+        s = S.Spiel(seed, MODELL, KANON_KERN, dict(SPIELMODUS, rivalen=False, wettbewerb=False, rangaufstieg=False),
+                    QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        return s
+
+    def finde(self, muster, seed="betrug", tage=120):
+        s = self.spiel(seed)
+        while s.spieltag < tage:
+            a = next((a for a in s.angebote if a.get("betrug") == muster), None)
+            if a is not None:
+                return s, a
+            s.schritt()
+        self.fail(f"kein Angebot mit {muster}")
+
+    def test_daten_aus_k9(self):
+        roh = json.load(open(os.path.join(os.path.dirname(HIER), "daten", "inspektion.json"), encoding="utf-8"))
+        bm = {b["id"]: b for b in roh["betrugsmuster"]}
+        for m in S.BETRUG["regeln"]["muster"]:
+            self.assertEqual([h[0] for h in S.BETRUG["muster"][m]["hinweise"]], [h["pruefschritt"] for h in bm[m]["hinweise"]])
+            self.assertGreaterEqual(len(bm[m]["hinweise"]), 2, "mindestens zwei erkennbare Hinweise")
+        self.assertIn("unterbodenpruefung", S.BETRUG["schritte"])
+
+    def test_ohne_schalter_kein_muster(self):
+        s = S.Spiel("betrug", MODELL, KANON_KERN, dict(S.SPIELMODUS_V17), QUESTS, VERHANDLUNG)
+        for _ in range(7 * 30):
+            s.schritt()
+        self.assertFalse(any(a.get("betrug") for a in s.angebote))
+        a = s.angebote[0]
+        self.assertEqual(s.befehl({"art": "pruefschritt", "angebot": a["id"], "schritt": "inserat_lesen"})["grund"],
+                         "schritt_unbekannt")
+
+    def test_scheinangebot_fliegt_vor_ort_auf(self):
+        s, a = self.finde("fake_inserat_vorkasse")
+        self.assertLess(a["forderung_cent"] * 1000, a["marktwert_cent"] * 600, "lockt mit Preis weit unter Markt")
+        r = s.befehl({"art": "pruefen", "angebot": a["id"]})
+        self.assertTrue(r["ok"] and r["zurueckgezogen"])
+        self.assertNotIn(a, s.angebote)
+        self.assertIn("fake_inserat_erkannt", [e["id"] for e in s.protokoll.ereignisse[-3:]])
+
+    def test_vorkasse_ohne_besichtigung_ist_weg(self):
+        s, a = self.finde("fake_inserat_vorkasse")
+        kasse, bestand = s.kasse_cent, len(s.bestand)
+        r = s.befehl({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
+        self.assertEqual(r["grund"], "vorkasse_verloren")
+        self.assertEqual(s.kasse_cent, kasse - a["forderung_cent"])
+        self.assertEqual(len(s.bestand), bestand)
+
+    def test_wasserschaden_nachweis_senkt_preis(self):
+        s, a = self.finde("wasserschaden")
+        self.assertFalse(a["fahrzeug"]["wasserschaden"], "verschwiegen: der Marktwert sieht ihn noch nicht")
+        vorher = a["forderung_cent"]
+        s._betrug_nachgewiesen(a, "wasserschaden", "innenraum_oeffnen")
+        self.assertTrue(a["fahrzeug"]["wasserschaden"])
+        self.assertEqual(a["forderung_cent"], S.K.teile_gerundet(vorher * 7000, 10000))
+
+    def test_wasserschaden_uebersehen_zeigt_sich_spaeter(self):
+        s, a = self.finde("wasserschaden")
+        s.befehl({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
+        fid = s.bestand[-1]["id"]
+        x = s.betrug_folgen[-1]
+        self.assertEqual(x["fahrzeug"], fid)
+        self.assertTrue(14 <= x["spieltag"] - x["kauftag"] <= 60)
+        while s.spieltag <= x["spieltag"]:
+            s.schritt()
+        p = s._suche(s.bestand, fid)
+        if p is not None:
+            self.assertTrue(p["fahrzeug"]["wasserschaden"])
+        self.assertTrue(any(e["id"] == "wasserschaden_entdeckt" and e["parameter"]["fahrzeug"] == fid
+                            for e in s.protokoll.ereignisse))
+
+    def test_gefaelschte_papiere_uebersehen_auto_weg(self):
+        s, a = self.finde("papiere_gefaelscht")
+        s.befehl({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
+        fid = s.bestand[-1]["id"]
+        x = s.betrug_folgen[-1]
+        self.assertTrue(3 <= x["spieltag"] - x["kauftag"] <= 10)
+        while s.spieltag <= x["spieltag"] + 2:
+            s.schritt()
+        self.assertIsNone(s._suche(s.bestand, fid), "sichergestellt")
+        self.assertTrue(any(e["id"] == "anzeige_erstattet" and e["parameter"]["fahrzeug"] == fid
+                            for e in s.protokoll.ereignisse))
+
+    def test_gefaelschte_papiere_vor_kauf_gemeldet(self):
+        s, a = self.finde("papiere_gefaelscht")
+        s._betrug_nachgewiesen(a, "papiere_gefaelscht", "papierpruefung")
+        self.assertNotIn(a, s.angebote)
+        self.assertEqual([e["id"] for e in s.protokoll.ereignisse[-2:]], ["papiere_gefaelscht_entdeckt", "anzeige_erstattet"])
+
+    def test_strohmann_gibt_ruecklage_nach(self):
+        s, a = self.finde("strohmann_haendler")
+        vorher = a["forderung_cent"]
+        s._betrug_nachgewiesen(a, "strohmann_haendler", "papierpruefung")
+        self.assertTrue(22_000 <= vorher - a["forderung_cent"] <= 60_000)
+
+    def test_zwei_hinweise_sind_ein_nachweis(self):
+        s, a = self.finde("strohmann_haendler")
+        a["hinweise"] = ["strohmann_haendler_1", "strohmann_haendler_2"]
+        s._hinweise_suchen(a, "inserat_lesen")
+        self.assertIn("strohmann_haendler", a["betrug_erkannt"])
+
+    def test_neue_pruefschritte(self):
+        s, a = self.finde("strohmann_haendler")
+        r = s.befehl({"art": "pruefschritt", "angebot": a["id"], "schritt": "nachfrage_telefon"})
+        self.assertTrue(r["ok"])
+        self.assertEqual(r["kosten_cent"], 0)
+        self.assertEqual(s.befehl({"art": "pruefschritt", "angebot": a["id"], "schritt": "nachfrage_telefon"})["grund"],
+                         "schon_geprueft")
+
+    def test_schnappschuss_mit_folgen(self):
+        s, a = self.finde("papiere_gefaelscht")
+        s.befehl({"art": "kaufen", "angebot": a["id"], "preis_cent": a["forderung_cent"]})
+        t = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(t.betrug_folgen, s.betrug_folgen)
+
+
+class Erfolgsbuch(unittest.TestCase):
+    """AP40: Erfolge aus K3 werden aus dem Protokoll abgeleitet (nur lesen, nach dem Laden nachgetragen)."""
+
+    ERFOLGE = json.load(open(os.path.join(os.path.dirname(HIER), "daten", "erfolge.json"), encoding="utf-8"))
+
+    def test_erster_erfolg_und_gruppen(self):
+        s = S.Spiel("erfolge", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s.schritt()
+        a = s.erfolge_ansicht(self.ERFOLGE)
+        self.assertIn("hof_angetreten", a["erreicht"])
+        self.assertEqual(a["gesamt"], len(self.ERFOLGE["erfolge"]))
+        self.assertEqual(sum(g["gesamt"] for g in a["gruppen"]), a["gesamt"])
+        self.assertEqual(sum(g["erreicht"] for g in a["gruppen"]), len(a["erreicht"]))
+
+    def test_aendert_nichts_und_nach_laden_gleich(self):
+        s, _ = S.spiele_bot("erfolge", 7 * 30, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG)
+        vorher = s.protokoll.pruefsumme()
+        a = s.erfolge_ansicht(self.ERFOLGE)
+        self.assertEqual(s.protokoll.pruefsumme(), vorher, "Erfolge schreiben nichts ins Protokoll")
+        t = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(t.erfolge_ansicht(self.ERFOLGE), a, "nach dem Laden sofort nachgetragen")
+        self.assertGreater(len(a["erreicht"]), 3)
+
+    def test_nicht_auswertbare_sind_benannt(self):
+        s = S.Spiel("erfolge", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        a = s.erfolge_ansicht(self.ERFOLGE)
+        self.assertLessEqual(len(a["nicht_auswertbar"]), 6)
+        self.assertFalse(set(a["nicht_auswertbar"]) & set(a["erreicht"]))
+
+
+class Nebenquests(unittest.TestCase):
+    """AP41: Nebenquests aus K4 anbieten, annehmen, Schritte, Abschluss, Frist."""
+
+    def spiel(self):
+        s = S.Spiel("nebenquests", MODELL, KANON_KERN, dict(SPIELMODUS, rivalen=False), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        return s
+
+    def test_spielbare_haben_nur_geschriebene_ereignisse(self):
+        import re
+        quelle = open(os.path.join(HIER, "spiel_ref.py"), encoding="utf-8").read()
+        geschrieben = set(re.findall(r'_schreibe\(\s*"([a-z_0-9]+)"', quelle))
+
+        def ereignisse(b, aus):
+            if b.get("form") == "ereignis":
+                aus.add(b["ereignis"])
+            for x in b.get("bedingungen", []):
+                ereignisse(x, aus)
+            if "bedingung" in b:
+                ereignisse(b["bedingung"], aus)
+            return aus
+        for q in QUESTS["nebenquests"]:
+            if q["id"] not in QUESTS["nebenquests_spielbar"]:
+                continue
+            noetig = ereignisse(q["abschluss"], set())
+            for st in q["schritte"]:
+                ereignisse(st["trigger"], noetig)
+            self.assertFalse(noetig - geschrieben, q["id"])
+
+    def test_angebot_annahme_und_abschluss(self):
+        s = self.spiel()
+        q = next(x for x in QUESTS["nebenquests"] if x["id"] == "nq_fake_inserate")
+        s._schreibe("fake_inserat_erkannt", {"angebot": "a1", "indizien": [], "gemeldet": True})
+        s._nebenquests_tag()
+        self.assertEqual(s.nebenquests["nq_fake_inserate"]["status"], "angeboten")
+        self.assertEqual(s.befehl({"art": "entscheiden", "auftrag": "nq_fake_inserate", "entscheidung": "melden",
+                                   "wahl": "melden"})["grund"], "auftrag_nicht_angenommen")
+        self.assertTrue(s.befehl({"art": "nebenquest", "auftrag": "nq_fake_inserate", "annehmen": True})["ok"])
+        s._nebenquests_tag()
+        self.assertEqual(s.nebenquests["nq_fake_inserate"]["status"], "angenommen", "alte Ereignisse zaehlen nicht")
+        s._schreibe("fake_inserat_erkannt", {"angebot": "a2", "indizien": [], "gemeldet": True})
+        s._nebenquests_tag()
+        self.assertEqual(s.nebenquests["nq_fake_inserate"]["status"], "erfuellt")
+        self.assertLessEqual(S.Spiel._nebenquest_praemie(q), q["belohnungsdeckel_eur"])
+
+    def test_verfallen_und_gescheitert(self):
+        s = self.spiel()
+        s._schreibe("fake_inserat_erkannt", {"angebot": "a1", "indizien": [], "gemeldet": True})
+        s._nebenquests_tag()
+        s.markttag += S.NEBENQUEST_ANGEBOT_SPIELTAGE * s.faktor
+        s._nebenquests_tag()
+        self.assertEqual(s.nebenquests["nq_fake_inserate"]["status"], "verfallen")
+        self.assertEqual(s.befehl({"art": "nebenquest", "auftrag": "nq_fake_inserate", "annehmen": True})["grund"],
+                         "nicht_angeboten")
+
+    def test_nicht_spielbare_werden_nicht_angeboten(self):
+        s = self.spiel()
+        for _ in range(7 * 60):
+            s.schritt()
+        self.assertTrue(set(s.nebenquests) <= set(QUESTS["nebenquests_spielbar"]))
+
+    def test_ohne_schalter_nichts(self):
+        s = S.Spiel("nebenquests", MODELL, KANON_KERN, dict(S.SPIELMODUS_V18), QUESTS, VERHANDLUNG)
+        for _ in range(7 * 30):
+            s.schritt()
+        self.assertEqual(s.nebenquests, {})
+        self.assertNotIn("nebenquests", s.schnappschuss())

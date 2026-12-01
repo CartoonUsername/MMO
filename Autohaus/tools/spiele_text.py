@@ -37,6 +37,10 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
   auftrag a3 technik|vollcheck|gutachten   Pruefauftrag (49/89/299 EUR), Ergebnis mit dem naechsten Tag
   schritt a3 papiere|historie|lack|fehler  Pruefschritt (0/15/29/25 EUR): Papiere, Historienabgleich,
                            Lackschichtmessung, Fehlerspeicher - deckt Betrug auf
+  schritt a3 anzeige|nachfrage|teppich|unterboden   weitere Schritte (0/0/0/20 EUR): Anzeige lesen und
+                           Nachfrage vom Schreibtisch, Teppich und Unterboden vor Ort (AP39)
+  auftraege                Nebenquests: Angebote, laufende und erledigte Auftraege (AP41)
+  auftrag nq_x annehmen|ablehnen   ein angebotenes Auftragsangebot beantworten
   routine a3 kurz|haus     Pruefroutine in einem Gang (Kurzrunde ab 10 Besichtigungen)
   diagnose                 Diagnosestufe, Bonus, Hinweisquote, Routinen
   figur Ada Dornegg [frau|herr|keine] [werkstatt|verkauf|kaufmann]   Spielfigur festlegen (nur am ersten Morgen)
@@ -115,6 +119,8 @@ class Textspiel:
             self.sag("  Geht nicht: " + str(r.get("grund", "?")).replace("_", " "))
         elif r.get("grund") == "schon_verkauft":
             self.sag("  Schon weg - ein anderer Haendler war schneller.")
+        elif r.get("grund") == "vorkasse_verloren":
+            self.sag("  Vorkasse ueberwiesen - und das Auto gab es nie. Das Geld ist weg.")
         elif gut:
             self.sag("  " + gut)
         return r
@@ -408,16 +414,31 @@ class Textspiel:
         elif c == "pruefen" and args:
             schluessel = "angebot" if args[0].startswith("a") else "fahrzeug"
             r = self.befehl({"art": "pruefen", schluessel: args[0]})
-            if r["ok"]:
+            if r.get("zurueckgezogen"):
+                self.sag("  Vor Ort ist kein Auto: ein Scheinangebot. Gemeldet.")
+            elif r["ok"]:
                 self.sag("  Befunde: " + (", ".join(r.get("befunde", [])) or "keine"))
                 self.hinweise(args[0])
         elif c == "schritt" and len(args) > 1:
             schritt = {"papiere": "papierpruefung", "historie": "historienabgleich", "lack": "lackschichtmessung",
-                       "fehler": "fehlerspeicher"}.get(args[1], args[1])
+                       "fehler": "fehlerspeicher", "anzeige": "inserat_lesen", "nachfrage": "nachfrage_telefon",
+                       "teppich": "innenraum_oeffnen", "unterboden": "unterbodenpruefung"}.get(args[1], args[1])
             r = self.befehl({"art": "pruefschritt", "angebot": args[0], "schritt": schritt})
-            if r["ok"]:
+            if r.get("zurueckgezogen"):
+                self.sag("  Vor Ort ist kein Auto: ein Scheinangebot. Gemeldet.")
+            elif r["ok"]:
                 self.sag(f"  {schritt} fuer {eur(r['kosten_cent'])} · Befunde: " + (", ".join(r["befunde"]) or "keine"))
                 self.hinweise(args[0])
+        elif c == "auftraege":
+            a = self.spiel.nebenquests_ansicht()
+            for art in ("angeboten", "laufend", "erledigt"):
+                for e in a[art]:
+                    erfuellt = sum(1 for x in e["schritte"] if x["erfuellt"])
+                    self.sag(f"  {e['id']}: {e['status']} ({erfuellt}/{len(e['schritte'])} Schritte)")
+            if not any(a.values()):
+                self.sag("  Keine Auftraege.")
+        elif c == "auftrag" and len(args) > 1:
+            self.befehl({"art": "nebenquest", "auftrag": args[0], "annehmen": args[1] == "annehmen"}, "Erledigt.")
         elif c == "routine" and len(args) > 1:
             r = self.befehl({"art": "pruefroutine", "angebot": args[0], "routine": args[1]})
             if r["ok"]:

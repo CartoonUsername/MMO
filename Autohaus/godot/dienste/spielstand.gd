@@ -14,7 +14,11 @@ extends RefCounted
 ## durchgespielten ab ("Neuladen spielt nichts aus", 04 Abschnitt 7).
 
 const FORMAT := "autohaus_spielstand"
-const SCHEMA := 1
+const SCHEMA := 2
+## Migrationen (AP42, Vorschlag Claude): je Schema-Schritt eine Funktion, die den Dateiinhalt eine Stufe hebt.
+## 1 -> 2: Schalter, die das Spiel seit dem Speichern dazubekommen hat, werden eingeschaltet (ihr Zustand beginnt
+## leer und wirkt erst ab jetzt). Was schon geschehen ist, bleibt unveraendert: das Protokoll und seine Pruefsumme.
+## Der alte Stand liegt eingefroren unter tests/spielstaende/schema1.json und muss jede kuenftige Migration bestehen.
 const WURZEL := "user://spielstaende"
 const BEHALTEN_NEUESTE := 5
 const BEHALTEN_MONATE := 3      ## je Spielmonat die letzte Generation, fuer so viele Monate
@@ -54,6 +58,7 @@ static func als_text(spiel: KernSpiel, platz: String, generation: int, daten_man
 	for k in spiel.kapitel:
 		kapitel = maxi(kapitel, int(k))
 	var datei := {"format": FORMAT, "schema": SCHEMA, "regelversion": str(spiel.modell.get("regelversion", "")),
+		"migrationen": spiel.migrationen,
 		"spielversion": str(ProjectSettings.get_setting("application/config/version", "0")),
 		"daten_manifest": daten_manifest, "seed": spiel.seed, "erstellt_spieltag": spiel.spieltag(),
 		"kopf": {"platz": platz, "generation": generation, "spieltag": spiel.spieltag(), "kasse_cent": spiel.kasse_cent,
@@ -70,13 +75,66 @@ static func aus_text(text: String, modell: Dictionary, kanon_roh: Dictionary, qu
 	if int(datei.get("schema", 0)) > SCHEMA:
 		return {"ok": false, "grund": "neuere_version"}
 	if str(datei.get("regelversion", "")) != str(modell.get("regelversion", "")):
-		return {"ok": false, "grund": "andere_regelversion"}  # Migration folgt mit ap_migration (M3)
+		return {"ok": false, "grund": "andere_regelversion"}  # eine neue Regelversion braucht eine eigene Migration
+	var schritte: Array = (datei.get("migrationen", []) as Array).duplicate(true)
+	while int(datei.get("schema", 1)) < SCHEMA:
+		var von := int(datei.get("schema", 1))
+		var bericht := migriere(datei, von)
+		bericht["von"] = von
+		bericht["nach"] = von + 1
+		schritte.append(bericht)
+		datei["schema"] = von + 1
 	var stand: Dictionary = datei["schnappschuss"]
 	stand["ereignisse"] = datei["protokoll"]
 	var spiel := KernSpiel.aus_schnappschuss(stand, modell, kanon_roh, quests, vd)
+	spiel.migrationen = schritte
 	if spiel.protokoll.pruefsumme() != str(datei["kopf"]["pruefsumme_protokoll"]):
 		return {"ok": false, "grund": "protokoll_beschaedigt"}
-	return {"ok": true, "spiel": spiel, "kopf": datei["kopf"]}
+	var verletzt := invarianten(spiel)
+	if verletzt != "":
+		return {"ok": false, "grund": "invariante_verletzt", "invariante": verletzt}
+	return {"ok": true, "spiel": spiel, "kopf": datei["kopf"], "migriert": schritte.size() > (datei.get("migrationen", []) as Array).size()}
+
+
+## Hebt den Dateiinhalt von Schema von auf von + 1 und berichtet, was geaendert wurde.
+static func migriere(datei: Dictionary, von: int) -> Dictionary:
+	if von == 1:
+		var konfig: Dictionary = datei["schnappschuss"]["konfig"]
+		var neu: Array = []
+		for schalter in KernSpiel.SPIELMODUS:
+			if KernSpiel.SPIELMODUS[schalter] is bool and KernSpiel.SPIELMODUS[schalter] and not konfig.has(schalter):
+				konfig[schalter] = true
+				neu.append(schalter)
+		return {"eingeschaltet": neu}
+	return {}
+
+
+## Pruefungen nach dem Laden (04 Abschnitt 9): ein Stand, der eine davon verletzt, wird nicht gespielt.
+## Rueckgabe: Name der verletzten Invariante oder "".
+static func invarianten(spiel: KernSpiel) -> String:
+	var ids := {}
+	for liste in [spiel.bestand, spiel.verkauft]:
+		for p in liste:
+			if ids.has(p["id"]):
+				return "fahrzeug_doppelt"
+			ids[p["id"]] = true
+	var hoechste := 0
+	for fid in ids:
+		if str(fid).begins_with("f"):
+			hoechste = maxi(hoechste, str(fid).substr(1).to_int())
+	if hoechste > int(spiel.zaehler.get("fahrzeug", 0)):
+		return "zaehler_fahrzeug"
+	var angebote := {}
+	for a in spiel.angebote:
+		if angebote.has(a["id"]):
+			return "angebot_doppelt"
+		angebote[a["id"]] = true
+	for w in spiel.werkstatt:
+		if spiel._suche(spiel.bestand, w["fahrzeug"]) == null and not str(w["fahrzeug"]).begins_with("c"):
+			return "werkstatt_ohne_fahrzeug"
+	if spiel.protokoll.ereignisse.size() > 0 and int(spiel.protokoll.ereignisse[-1]["markttag"]) > spiel.markttag:
+		return "protokoll_aus_der_zukunft"
+	return ""
 
 
 static func _schreibe_komprimiert(pfad: String, text: String) -> bool:
@@ -201,7 +259,7 @@ static func laden(platz: String, modell: Dictionary, kanon_roh: Dictionary, ques
 	r["generation"] = name
 	var log: Array = m.get("laufprotokoll", [])
 	log.append({"ereignis": "spiel_geladen", "spielstand": platz, "generation": name,
-		"regelversion": str(modell.get("regelversion", "")), "migration_notwendig": false})
+		"regelversion": str(modell.get("regelversion", "")), "migration_notwendig": bool(r.get("migriert", false))})
 	m["laufprotokoll"] = log.slice(maxi(0, log.size() - 50))
 	_schreibe_atomar(_ordner(platz, wurzel).path_join("manifest.json"), JSON.stringify(m, "  ", true))
 	return r

@@ -21,6 +21,8 @@ QUELLE = os.path.join(PROJEKT, "daten", "betrieb.json")
 FORTSCHRITT = os.path.join(PROJEKT, "daten", "fortschritt.json")
 RIVALEN = os.path.join(PROJEKT, "daten", "rivalen.json")
 BETRIEBSFUEHRUNG = os.path.join(PROJEKT, "daten", "betriebsfuehrung.json")
+INSPEKTION = os.path.join(PROJEKT, "daten", "inspektion.json")
+BAUGRUPPEN = ("motor", "getriebe", "karosserie", "fahrwerk", "bremsen", "reifen", "elektrik", "innenraum", "lack")
 ZIEL = os.path.join(PROJEKT, "godot", "kern", "wirtschaft", "ausbau_daten.gd")
 # Wirkungen, die der Kern rechnet; die uebrigen stehen in betrieb.json und kommen mit spaeteren Systemen.
 WIRKUNGEN = ("stellplaetze", "hebebuehnen", "kundenstrom_prozent", "grundstueck_qm")
@@ -85,7 +87,23 @@ def lade(pfad: str = QUELLE) -> dict:
     bf = json.load(open(BETRIEBSFUEHRUNG, encoding="utf-8"))
     betriebsfuehrung = {k: _ohne_kommentar(bf[k]) for k in
                         ("zweigbetrieb", "personal", "verkaufsprodukte", "inserate", "einkauf", "kundenwerkstatt")}
-    return {"stufen": stufen, "betriebsfuehrung": betriebsfuehrung, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
+    # Betrugsmuster (AP39): die vier Muster ohne eigenen Code-Pfad aus K9 inspektion.json, ihre Pruefschritte und die
+    # Spielregeln (betrug_spielregeln); Hinweise als [Pruefschritt, Erkennbarkeit, Art] in der Reihenfolge von K9
+    ins = json.load(open(INSPEKTION, encoding="utf-8"))
+    regeln = _ohne_kommentar(ins["betrug_spielregeln"])
+    bm = {b["id"]: b for b in ins["betrugsmuster"]}
+    muster = {m: {"hinweise": [[h["pruefschritt"], int(h["erkennbarkeit_prozent"]), h["art"]] for h in bm[m]["hinweise"]],
+                  "haeufigkeit_prozent": {k: int(v) for k, v in bm[m]["haeufigkeit_prozent"].items()}}
+              for m in regeln["muster"]}
+    # dazu die Unterbodenpruefung, die K9 fuer den verschwiegenen Unfall nennt (bis AP39 ohne eigenen Schritt)
+    gebraucht = sorted(({h[0] for m in muster.values() for h in m["hinweise"]} | {"unterbodenpruefung"})
+                       - {"sichtpruefung", "papierpruefung", "historienabgleich", "lackschichtmessung", "fehlerspeicher",
+                          "kaltstart", "probefahrt"})
+    schritte = {p["id"]: {"kosten_eur": int(p["kosten_eur"]), "minuten": int(p["dauer_minuten"]),
+                          "treffer": {bt: int(p["trefferwahrscheinlichkeit"]) for bt in BAUGRUPPEN if bt in p["deckt_auf"]}}
+                for p in ins["pruefschritte"] if p["id"] in gebraucht}
+    betrug = {"muster": muster, "schritte": schritte, "regeln": regeln}
+    return {"stufen": stufen, "betriebsfuehrung": betriebsfuehrung, "betrug": betrug, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
             "fortschritt": fortschritt, "rivalen": rivalen,
             "standorte": standorte, "hof_stellplatzkosten_zehntel": round(float(hof["stellplatzkosten_eur_je_markttag"]) * 10),
             "rollen": rollen, "lernen": lernen, "fehler": fehler}
@@ -111,6 +129,7 @@ def als_gdscript(d: dict) -> str:
     zeilen.append("const FORTSCHRITT := " + wert(d["fortschritt"]))
     zeilen.append("const RIVALEN := " + wert(d["rivalen"]))
     zeilen.append("const BETRIEBSFUEHRUNG := " + wert(d["betriebsfuehrung"]))
+    zeilen.append("const BETRUG := " + wert(d["betrug"]))
     return "\n".join(zeilen) + "\n"
 
 

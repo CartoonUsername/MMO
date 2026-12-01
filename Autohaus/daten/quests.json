@@ -6070,6 +6070,20 @@
       "belohnungsdeckel_eur": 526
     }
   ],
+  "nebenquests_spielbar": [
+    "nq_nachlass_nachbarin",
+    "nq_tacho_serie",
+    "nq_fake_inserate",
+    "nq_kuell_papiere",
+    "nq_elfi_lieferwagen",
+    "nq_tarek_eigener_wagen",
+    "nq_preiskampf",
+    "nq_geteilte_auktion",
+    "nq_jonas_abwerbung",
+    "nq_umweltzone_tausch",
+    "nq_jonas_kratzer"
+  ],
+  "_nebenquests_spielbar": "AP41, Vorschlag (Claude): nur diese Nebenquests bietet der Kern an, weil alle Ereignisse ihrer Schritte und ihres Abschlusses schon geschrieben werden (Test test_spiel_ref.Nebenquests prueft das). Die uebrigen kommen dazu, sobald ihre Ereignisse gebaut sind.",
   "figurenbeziehungen": {
     "achsen": [
       {

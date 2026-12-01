@@ -48,7 +48,9 @@
     "rang",
     "marke",
     "kalender",
-    "rivalen"
+    "rivalen",
+    "erfolge",
+    "auftraege"
   ],
   "bildschirme": [
     "alle",
@@ -3100,8 +3102,8 @@
       "bildschirm": "hof"
     },
     "tagebuch.rivale.zeile": {
-      "de": "Nordkranz tritt auf.",
-      "en": "Nordkranz makes a move.",
+      "de": "{wert} tritt auf.",
+      "en": "{wert} makes a move.",
       "bildschirm": "hof"
     },
     "tagebuch.schon_verkauft.zeile": {
@@ -6018,6 +6020,151 @@
       "de": "Ablehnen",
       "en": "Decline",
       "bildschirm": "rivalen"
+    },
+    "tagebuch.rivale_weggekauft.zeile": {
+      "de": "{wert} hat dir ein Angebot weggeschnappt.",
+      "en": "{wert} snapped up an offer before you.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.rivale_preisaktion.zeile": {
+      "de": "{wert} startet eine Preisaktion.",
+      "en": "{wert} starts a price campaign.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.rivale_preiskampf.zeile": {
+      "de": "{wert} senkt die Preise.",
+      "en": "{wert} cuts prices.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.wasserschaden.zeile": {
+      "de": "Wasserschaden entdeckt: {wert}.",
+      "en": "Flood damage found: {wert}.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.papiere_gefaelscht.zeile": {
+      "de": "Gefälschte Papiere: {wert}. Anzeige erstattet.",
+      "en": "Forged papers: {wert}. Reported to the police.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.fake_inserat.zeile": {
+      "de": "Scheinangebot erkannt und gemeldet.",
+      "en": "Fake listing spotted and reported.",
+      "bildschirm": "hof"
+    },
+    "tagebuch.vorkasse_verloren.zeile": {
+      "de": "Vorkasse weg: das Auto gab es nie.",
+      "en": "Advance payment lost: the car never existed.",
+      "bildschirm": "hof"
+    },
+    "erfolge.stand.zeile": {
+      "de": "{erreicht} von {gesamt} Erfolgen erreicht.",
+      "en": "{erreicht} of {gesamt} achievements earned.",
+      "bildschirm": "hof"
+    },
+    "erfolge.gruppe.zeile": {
+      "de": "{gruppe}: {erreicht} von {gesamt}",
+      "en": "{gruppe}: {erreicht} of {gesamt}",
+      "bildschirm": "hof"
+    },
+    "erfolge.verborgen.zeile": {
+      "de": "Dazu kommen {anzahl} verborgene Erfolge, die sich erst zeigen, wenn du sie erreichst.",
+      "en": "There are also {anzahl} hidden achievements that only show once you earn them.",
+      "bildschirm": "hof"
+    },
+    "erfolge.hinweis.zeile": {
+      "de": "Erfolge ändern nichts am Spiel: sie halten fest, was du getan hast.",
+      "en": "Achievements change nothing in the game: they record what you did.",
+      "bildschirm": "hof"
+    },
+    "hof.erfolge.knopf": {
+      "de": "Erfolgsbuch",
+      "en": "Achievements",
+      "bildschirm": "hof"
+    },
+    "erfolge.buch.titel": {
+      "de": "Erfolgsbuch",
+      "en": "Achievements",
+      "bildschirm": "hof"
+    },
+    "hof.auftraege.knopf": {
+      "de": "Aufträge",
+      "en": "Jobs",
+      "bildschirm": "hof"
+    },
+    "auftraege.buch.titel": {
+      "de": "Aufträge",
+      "en": "Jobs",
+      "bildschirm": "hof"
+    },
+    "auftraege.leer.zeile": {
+      "de": "Noch hat niemand etwas für dich. Aufträge kommen, wenn sich im Handel etwas ergibt.",
+      "en": "Nobody has anything for you yet. Jobs come up as your trading turns things up.",
+      "bildschirm": "hof"
+    },
+    "auftraege.frist.zeile": {
+      "de": "Frist nach Annahme: {tage} Spieltage. Unbeantwortet verfällt das Angebot nach einer Woche.",
+      "en": "Deadline after accepting: {tage} days. Unanswered, the offer lapses after a week.",
+      "bildschirm": "hof"
+    },
+    "auftraege.annehmen.knopf": {
+      "de": "Annehmen",
+      "en": "Accept",
+      "bildschirm": "hof"
+    },
+    "auftraege.ablehnen.knopf": {
+      "de": "Ablehnen",
+      "en": "Decline",
+      "bildschirm": "hof"
+    },
+    "auftraege.laufend.zeile": {
+      "de": "Noch {tage} Spieltage.",
+      "en": "{tage} days left.",
+      "bildschirm": "hof"
+    },
+    "auftraege.erledigt.titel": {
+      "de": "Erledigt",
+      "en": "Done",
+      "bildschirm": "hof"
+    },
+    "auftraege.status_erfuellt.zeile": {
+      "de": "{auftrag}: erfüllt.",
+      "en": "{auftrag}: completed.",
+      "bildschirm": "hof"
+    },
+    "auftraege.status_abgelehnt.zeile": {
+      "de": "{auftrag}: abgelehnt.",
+      "en": "{auftrag}: declined.",
+      "bildschirm": "hof"
+    },
+    "auftraege.status_verfallen.zeile": {
+      "de": "{auftrag}: nicht beantwortet, verfallen.",
+      "en": "{auftrag}: not answered, lapsed.",
+      "bildschirm": "hof"
+    },
+    "auftraege.status_gescheitert.zeile": {
+      "de": "{auftrag}: Frist verpasst.",
+      "en": "{auftrag}: deadline missed.",
+      "bildschirm": "hof"
+    },
+    "einstellung.messung.beschriftung": {
+      "de": "Spielverlauf auf diesem Rechner aufzeichnen",
+      "en": "Record play on this computer",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.messung.hinweis": {
+      "de": "Freiwillig: schreibt je Abend Spieltag, Kasse und Kapitel in eine Datei auf deinem Rechner. Es wird nichts gesendet.",
+      "en": "Optional: writes the day, cash and chapter to a file on your computer each evening. Nothing is sent anywhere.",
+      "bildschirm": "einstellung"
+    },
+    "hauptmenue.absturz.hinweis": {
+      "de": "Das Spiel wurde beim letzten Mal nicht normal beendet. Dein Spielstand vom letzten Abend ist gesichert.",
+      "en": "The game did not close normally last time. Your save from the last evening is safe.",
+      "bildschirm": "hauptmenue"
+    },
+    "hauptmenue.protokolle.knopf": {
+      "de": "Protokolle zeigen",
+      "en": "Show logs",
+      "bildschirm": "hauptmenue"
     }
   }
 }
