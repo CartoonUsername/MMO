@@ -401,3 +401,15 @@ func test_pythons_spielstand_laedt_in_godot() -> void:
 	_vergleiche(_pruefwerte(geladen), r["pruefwerte_schnappschuss"], "Python-Stand geladen")
 	pruefe_wahr(geladen.gespraeche.any(func(g): return g["status"] == "offen"), "ein Gespraech laeuft gerade")
 	_vergleiche(_pruefwerte(_spiele(r, geladen, int(r["schnappschuss_nach_befehl"]))), r["pruefwerte"], "Python-Stand weitergespielt")
+
+
+func test_rekorde() -> void:
+	# Bestleistungen und Serien (AUT-7) nach dem Betrugs-Replay wie in Python.
+	var r := _replay("rekorde")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	var erfolge: Dictionary = lade_json("res://daten/kern/erfolge.json")
+	pruefe_gleich(JSON.stringify(s.rekorde_ansicht(erfolge), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["rekorde"]), "", true),
+		"Bestleistungen und Serien")
+	soll.erase("rekorde")
+	_vergleiche(_pruefwerte(s), soll, "rekorde")

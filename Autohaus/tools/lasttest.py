@@ -91,7 +91,36 @@ def _kredit(s: S.Spiel) -> None:
         s.befehl({"art": "kredit_tilgen", "betrag_cent": s.kasse_cent - 2 * reserve})
 
 
-def spiele(seed: str, spieltage: int, konfig: dict | None = None, kredit: bool = False) -> dict:
+SAISON_SCHWELLE_PROMILLE = 1000  # Vorschlag (Claude): unter Durchschnitt der naechsten zwei Monate gilt als Tief
+SAISON_HOF_ANTEIL = 0.5  # im Tief haelt der Bot den Hof hoechstens halb voll
+
+
+def _saison_filter(s: S.Spiel, befehle: list[dict]) -> list[dict]:
+    """Saisonplanung des Bots (AUT-5, nur Messung, keine Spielregel): Liegt der Saisonfaktor eines Segments in den
+    naechsten zwei Monaten im Mittel unter dem Jahresmittel, kauft der Bot dieses Segment nur, solange der Hof
+    hoechstens halb voll ist. So bindet er im Wintertief kein Kapital in Autos, die lange stehen."""
+    grenze = s.stellplatz_grenze()
+    if grenze is None:
+        return befehle
+    kal = s.marktkalender()["segmente"]
+    am_hof = s.am_hof()
+    raus = []
+    for b in befehle:
+        if b["art"] != "kaufen":
+            raus.append(b)
+            continue
+        a = next((x for x in s.angebote if x["id"] == b["angebot"]), None)
+        seg = a["fahrzeug"]["segment"] if a else None
+        sp = kal.get(seg, {}).get("saison_promille", [1000, 1000, 1000])
+        tief = (sp[1] + sp[2]) / 2 < SAISON_SCHWELLE_PROMILLE
+        if tief and am_hof >= int(grenze) * SAISON_HOF_ANTEIL:
+            continue
+        am_hof += 1
+        raus.append(b)
+    return raus
+
+
+def spiele(seed: str, spieltage: int, konfig: dict | None = None, kredit: bool = False, saison: bool = False) -> dict:
     s = S.Spiel(seed, MODELL, KANON_KERN, dict(konfig if konfig is not None else S.SPIELMODUS), QUESTS, VERHANDLUNG)
     start = time.time()
     quartale, vorher, fix = [], {"db": 0, "umsatz": 0, "fix": 0, "zeit": start}, 0
@@ -108,7 +137,8 @@ def spiele(seed: str, spieltage: int, konfig: dict | None = None, kredit: bool =
                         _kredit(s)
                 S.bot_auktion(s, s.befehl)
                 for _ in range(3 if s.konfig.get("diagnose", False) else 1):
-                    for b in S.bot_befehle(s):
+                    bef = S.bot_befehle(s)
+                    for b in (_saison_filter(s, bef) if saison else bef):
                         s.befehl(b)
             S.bot_gespraech(s, s.befehl, False)
             for b in S.bot_nach_kauf(s):
@@ -146,11 +176,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seeds", nargs="*", default=["last-a", "last-b", "last-c"])
     ap.add_argument("--json", default="")
     ap.add_argument("--kredit", action="store_true", help="Bot nutzt die Kreditlinie (Messung, keine Regel)")
+    ap.add_argument("--saison", action="store_true", help="Bot plant Einkauf nach Saison (AUT-5, Messung, keine Regel)")
     a = ap.parse_args(argv)
     tage = int(a.jahre * SPIELTAGE_JE_JAHR)
     berichte, rot = [], 0
     for seed in a.seeds:
-        r = spiele(seed, tage, kredit=a.kredit)
+        r = spiele(seed, tage, kredit=a.kredit, saison=a.saison)
         berichte.append(r)
         im_band = ZIELBAND_PROZENT[0] <= r["umsatzrendite_prozent"] <= ZIELBAND_PROZENT[1]
         ok = im_band and not r["pleite"] and not r["invarianten"] and r["schnappschuss_gleich"]

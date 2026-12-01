@@ -2183,6 +2183,19 @@ class Erfolgsbuch(unittest.TestCase):
         self.assertEqual(t.erfolge_ansicht(self.ERFOLGE), a, "nach dem Laden sofort nachgetragen")
         self.assertGreater(len(a["erreicht"]), 3)
 
+    def test_rekorde_nur_lesen_und_nach_laden_gleich(self):
+        """AUT-7: Bestleistungen und Serien aus dem Protokoll, ohne Schreiben, nach dem Laden gleich."""
+        s, _ = S.spiele_bot("rekorde", 7 * 30, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG)
+        vorher = s.protokoll.pruefsumme()
+        r = s.rekorde_ansicht(self.ERFOLGE)
+        self.assertEqual(s.protokoll.pruefsumme(), vorher)
+        ids = [b["statistik"] for b in r["bestleistungen"]]
+        self.assertNotIn("beste_treffergenauigkeit", ids, "im_buch false")
+        self.assertTrue(any(b["wert"] is not None for b in r["bestleistungen"]))
+        self.assertTrue(all(x["beste"] >= 0 for x in r["serien"]))
+        t = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(t.rekorde_ansicht(self.ERFOLGE), r)
+
     def test_nicht_auswertbare_sind_benannt(self):
         s = S.Spiel("erfolge", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
         a = s.erfolge_ansicht(self.ERFOLGE)

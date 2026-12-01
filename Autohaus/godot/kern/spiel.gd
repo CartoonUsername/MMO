@@ -928,6 +928,25 @@ static func _statistiken_in(bed: Dictionary) -> Array:
 	return aus
 
 
+## Bestleistungen und Serien aus K3 (AUT-7), Spiegel von spiel_ref.rekorde_ansicht. Nur lesen.
+func rekorde_ansicht(erfolge: Dictionary) -> Dictionary:
+	var nicht := _nicht_berechenbar()
+	var best: Array = []
+	for b in erfolge["bestleistungen"]:
+		var sid: String = b["statistik"]
+		if not b.get("im_buch", true) or not statistiken.has(sid) or sid in nicht:
+			continue
+		best.append({"statistik": sid, "einheit": str(statistiken[sid].get("einheit", "")),
+			"wert": KernStatistik.wert(statistiken[sid], protokoll.ereignisse)})
+	var serien: Array = []
+	for r in erfolge["serien"]:
+		if not statistiken.has(r["id"]) or r["id"] in nicht:
+			continue
+		var w: Variant = KernStatistik.wert(statistiken[r["id"]], protokoll.ereignisse)
+		serien.append({"id": r["id"], "beste": 0 if w == null else int(w)})
+	return {"bestleistungen": best, "serien": serien}
+
+
 func _nicht_berechenbar() -> Array:
 	var aus: Array = []
 	for sid in statistiken:

@@ -20,6 +20,7 @@ func zeichne() -> void:
 	var erreicht: Array = a["erreicht"]
 	inhalt.add_child(label(T.t("erfolge.buch.titel"), 20, AKZENT))
 	inhalt.add_child(label(T.t("erfolge.stand.zeile", {"erreicht": erreicht.size(), "gesamt": int(a["gesamt"])}), 15))
+	_rekorde(daten)
 	var namen := {}
 	for g in daten["gruppen"]:
 		namen[g["id"]] = str(g.get("name_" + T.sprache, g["id"]))
@@ -42,3 +43,39 @@ func zeichne() -> void:
 		inhalt.add_child(label(T.t("erfolge.verborgen.zeile", {"anzahl": int(a["verborgen_offen"])}), 13, TEXT_LEISE))
 	inhalt.add_child(label(T.t("erfolge.hinweis.zeile"), 12, TEXT_LEISE))
 	knopf(zeile(), T.t("allgemein.schliessen.knopf"), schliesse)
+
+
+## Bestleistungen und laengste Serien (AUT-7, K3), aus spiel.rekorde_ansicht. Nur lesen.
+func _rekorde(daten: Dictionary) -> void:
+	var r := spiel.rekorde_ansicht(daten)
+	var namen := {}
+	for b in daten["bestleistungen"]:
+		namen[b["statistik"]] = str(b.get("name_" + T.sprache, b["statistik"]))
+	for s in daten["serien"]:
+		namen[s["id"]] = str(s.get("name_" + T.sprache, s["id"]))
+	inhalt.add_child(label(T.t("erfolge.bestleistungen.titel").to_upper(), 12, TEXT_LEISE))
+	for b in r["bestleistungen"]:
+		var name: String = namen.get(b["statistik"], b["statistik"])
+		if b["wert"] == null or int(b["wert"]) == 0:  # 0 ist kein Rekord
+			inhalt.add_child(label("○  " + T.t("erfolge.rekord_offen.zeile", {"name": name}), 13, TEXT_LEISE))
+			continue
+		inhalt.add_child(label("★  " + T.t("erfolge.rekord.zeile", {"name": name,
+			"wert": _wert(int(b["wert"]), str(b["einheit"]))}), 14, TEXT))
+	inhalt.add_child(label(T.t("erfolge.serien.titel").to_upper(), 12, TEXT_LEISE))
+	for s in r["serien"]:
+		var n := int(s["beste"])
+		inhalt.add_child(label(("★  " if n > 0 else "○  ") + T.t("erfolge.serie.zeile",
+			{"name": namen.get(s["id"], s["id"]), "anzahl": n}), 13, TEXT if n > 0 else TEXT_LEISE))
+
+
+static func _wert(w: int, einheit: String) -> String:
+	match einheit:
+		"eur":
+			return T.eur(w * 100)
+		"prozent":
+			return T.prozent(w)
+		"tage":
+			return T.t("erfolge.einheit_tage.zeile", {"anzahl": w})
+		"stufen":
+			return T.t("erfolge.einheit_stufe.zeile", {"wert": w})
+	return T.zahl(w)

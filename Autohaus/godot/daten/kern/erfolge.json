@@ -4955,7 +4955,9 @@
       "zaehlt_was_de": "Hoechste Treffergenauigkeit (100 minus Abweichung) einer einzelnen Schaetzung.",
       "zaehlt_was_en": "Highest accuracy (100 minus error) on a single appraisal.",
       "verlauf": true,
-      "begruendung": "Der Kanon fuehrt bewusst keine Statistikart 'minimum': kleine Abweichung wird als grosse Genauigkeit gezaehlt, damit jede Bestleistung ein Maximum ist und die Anzeige ueberall gleich gelesen wird."
+      "begruendung": "Der Kanon fuehrt bewusst keine Statistikart 'minimum': kleine Abweichung wird als grosse Genauigkeit gezaehlt, damit jede Bestleistung ein Maximum ist und die Anzeige ueberall gleich gelesen wird.",
+      "im_buch": false,
+      "_im_buch": "Vorschlag (Claude, 2026-12-01): die Statistik ist als Maximum der Abweichung definiert, also die schlechteste Schaetzung; bis die Statistik als Minimum gerechnet wird, steht sie nicht im Erfolgsbuch."
     },
     {
       "statistik": "hoechster_einzelrohertrag",

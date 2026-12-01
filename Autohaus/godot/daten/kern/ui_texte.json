@@ -6352,6 +6352,55 @@
       "de": "Noch nicht zu haben",
       "en": "Not on the market yet",
       "bildschirm": "welt"
+    },
+    "erfolge.bestleistungen.titel": {
+      "de": "Bestleistungen",
+      "en": "Personal bests",
+      "bildschirm": "hof"
+    },
+    "erfolge.serien.titel": {
+      "de": "Längste Serien",
+      "en": "Longest streaks",
+      "bildschirm": "hof"
+    },
+    "erfolge.rekord.zeile": {
+      "de": "{name}: Bestwert {wert}",
+      "en": "{name}: best so far {wert}",
+      "bildschirm": "hof"
+    },
+    "erfolge.rekord_offen.zeile": {
+      "de": "{name}: noch nichts gezählt",
+      "en": "{name}: nothing counted yet",
+      "bildschirm": "hof"
+    },
+    "erfolge.einheit_tage.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{anzahl} Markttag",
+        "other": "{anzahl} Markttage"
+      },
+      "en": {
+        "one": "{anzahl} market day",
+        "other": "{anzahl} market days"
+      },
+      "bildschirm": "hof"
+    },
+    "erfolge.einheit_stufe.zeile": {
+      "de": "Stufe {wert}",
+      "en": "Level {wert}",
+      "bildschirm": "hof"
+    },
+    "erfolge.serie.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{name}: {anzahl} in Folge",
+        "other": "{name}: {anzahl} in Folge"
+      },
+      "en": {
+        "one": "{name}: {anzahl} in a row",
+        "other": "{name}: {anzahl} in a row"
+      },
+      "bildschirm": "hof"
     }
   }
 }

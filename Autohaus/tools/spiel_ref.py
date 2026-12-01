@@ -824,6 +824,27 @@ class Spiel:
                 "nicht_auswertbar": nicht_auswertbar,
                 "gruppen": [{"id": g, "erreicht": n[0], "gesamt": n[1]} for g, n in gruppen.items()]}
 
+    def rekorde_ansicht(self, erfolge: dict) -> dict:
+        """Bestleistungen und Serien aus K3 (erfolge.json), aus dem Protokoll gerechnet (AUT-7). Nur lesen wie das
+        Erfolgsbuch. Bestleistung: Wert der Statistik oder None, solange nichts gezaehlt ist; Serie: laengste Kette.
+        Eintraege mit im_buch false und nicht berechenbare Statistiken fehlen."""
+        stat = {x["id"]: x for x in self.kanon_roh["statistiken"]}
+        nicht = set(K.nicht_berechenbar(self.kanon_roh))
+        ereignisse = self.protokoll.ereignisse
+        best = []
+        for b in erfolge["bestleistungen"]:
+            sid = b["statistik"]
+            if not b.get("im_buch", True) or sid not in stat or sid in nicht:
+                continue
+            best.append({"statistik": sid, "einheit": stat[sid].get("einheit", ""),
+                         "wert": K.statistik(stat[sid], ereignisse)})
+        serien = []
+        for r in erfolge["serien"]:
+            if r["id"] not in stat or r["id"] in nicht:
+                continue
+            serien.append({"id": r["id"], "beste": K.statistik(stat[r["id"]], ereignisse) or 0})
+        return {"bestleistungen": best, "serien": serien}
+
     def abendbericht(self, tag: int) -> dict:
         """Die fuenf Zahlen des Abends mit Vergleich, hoechstens eine Ursache, eine Vorschau und ein nahes Ziel.
         Nur lesen; tag ist der Spieltag, der gerade zu Ende ging. Vorschlag (Claude) zu 03 Abschnitt 5.3."""

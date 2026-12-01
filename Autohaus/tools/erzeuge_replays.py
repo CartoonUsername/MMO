@@ -1089,6 +1089,25 @@ def betrug(modell, kanon, quests, drehbuch, vd) -> dict:
                                                       erfolge=s.erfolge_ansicht(_lade("erfolge")))}
 
 
+def rekorde(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Bestleistungen und Serien (AUT-7): dieselben Befehle wie das Betrugs-Replay, geprueft wird rekorde_ansicht."""
+    r = betrug(modell, kanon, quests, drehbuch, vd)
+    s = S.Spiel(r["seed"], modell, kanon, dict(r["konfig"]), quests, vd)
+    i = 0
+    while s.markttag < r["markttage"]:
+        while i < len(r["befehle"]) and r["befehle"][i]["markttag"] == s.markttag:
+            s.befehl(r["befehle"][i]["befehl"])
+            i += 1
+        s.schritt()
+    assert s.protokoll.pruefsumme() == r["pruefwerte"]["pruefsumme"], "Nachspielen weicht ab"
+    a = s.rekorde_ansicht(_lade("erfolge"))
+    assert any(b["wert"] is not None for b in a["bestleistungen"]) and any(x["beste"] > 0 for x in a["serien"])
+    return {"name": "rekorde", "beschreibung": "Bestleistungen und Serien aus K3 nach dem Betrugs-Replay (AUT-7, "
+            "2026-12-01).", "seed": r["seed"], "konfig": r["konfig"], "mit_geschichte": True,
+            "markttage": r["markttage"], "befehle": r["befehle"],
+            "pruefwerte": dict(pruefwerte(s), rekorde=a)}
+
+
 def nebenquests(modell, kanon, quests, drehbuch, vd) -> dict:
     """Nebenquests (AP41): 120 Spieltage Story-Bot mit Betrugsmustern. Jedes Angebot wird angenommen, ausser dem
     zweiten (abgelehnt); sobald alle Schritte ohne Entscheidung erfuellt sind, waehlt der Spieler die erste Option."""
@@ -1245,7 +1264,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, betrug, nebenquests, standortbau, immobilienmarkt, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, betrug, nebenquests, standortbau, immobilienmarkt, rekorde, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
