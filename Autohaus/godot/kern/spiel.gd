@@ -179,6 +179,14 @@ const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbew
 	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
 	"markenvertrag": true, "saisonplanung": true, "rivalen": true, "betrugsmuster": true, "nebenquests": true,
 	"startkasse_cent": KernAusbauDaten.BETRIEBSFUEHRUNG["start"]["kasse_eur"] * 100, "standortbau": true,
+	"immobilienmarkt": true, "nebenquest_ereignisse": true}
+## Der Spielmodus vor den Ereignissen fuer Nebenquests AP53 (bis 2026-12-01).
+const SPIELMODUS_V22 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
+	"markenvertrag": true, "saisonplanung": true, "rivalen": true, "betrugsmuster": true, "nebenquests": true,
+	"startkasse_cent": KernAusbauDaten.BETRIEBSFUEHRUNG["start"]["kasse_eur"] * 100, "standortbau": true,
 	"immobilienmarkt": true}
 ## Der Spielmodus vor dem Immobilienmarkt AP50 (bis 2026-12-01).
 const SPIELMODUS_V21 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -298,6 +306,7 @@ var angebote: Array = []
 var bestand: Array = []
 var werkstatt: Array = []
 var verkauft: Array = []
+var _welt: Dictionary = {}  # Kalender fuer den Monatsabschluss (AP53)
 var zaehler := {"angebot": 0, "fahrzeug": 0, "auftrag": 0, "kunde": 0, "gespraech": 0, "los": 0}
 var _tagesbuch := {"einnahmen": 0, "ausgaben": 0}
 # Geschichte (K4), nur mit quests.json; ohne bleibt das Spiel reiner Handel.
@@ -354,6 +363,7 @@ func _init(p_seed: String, p_modell: Dictionary, kanon_roh: Dictionary, p_konfig
 	markt = KernMarkt.new(seed, modell, kanon)
 	standardmarkt = KernMarkt.new("autohaus", modell, kanon)
 	protokoll = KernProtokoll.new(kanon_roh)
+	_welt = {"welt": KernRechnen.ganzzahlig(kanon_roh["welt"])}
 	kasse_cent = int(konfig["startkasse_cent"])
 	quests = KernRechnen.ganzzahlig(p_quests)
 	for s in KernRechnen.ganzzahlig(kanon_roh.get("statistiken", [])):
@@ -1241,6 +1251,9 @@ func _hu_vorfuehren(b: Dictionary) -> Dictionary:
 				maengel.append(bt)
 		p["hu_nachpruefung_bis"] = markttag + NACHPRUEFUNG_FRIST_MARKTTAGE
 	_schreibe("hu_vorgefuehrt", {"fahrzeug": p["id"], "ort": HU_ORT, "kosten_eur": eur(kosten)})
+	if konfig.get("nebenquest_ereignisse", false):  # AP53
+		_schreibe("hu_ergebnis", {"fahrzeug": p["id"], "bestanden": bestanden, "maengel": maengel,
+			"nachpruefung_faellig": not bestanden, "km_stand_erfasst": int(f.get("km", 0))})
 	return {"ok": true, "bestanden": bestanden, "maengel": maengel, "kosten_cent": kosten, "nachpruefung": nach}
 
 
@@ -1363,6 +1376,7 @@ func _gebrauchtteil(b: Dictionary) -> Dictionary:
 		"lieferzeit_tage": 0, "herkunft": GEBRAUCHTTEIL["ort"]})
 	_schreibe("werkstattauftrag_erstellt", {"auftrag": wid, "fahrzeug": p["id"], "bauteil": bauteil,
 		"qualitaetsstufe": "gebrauchtteil", "kosten_geplant_eur": eur(int(a["kosten_cent"])), "dauer_geplant_stunden": int(a["stunden"])})
+	_werkstatt_begonnen(wid)
 	return {"ok": true, "auftrag": wid, "kosten_cent": int(a["kosten_cent"]), "markttage": int(a["markttage"])}
 
 
@@ -2252,6 +2266,8 @@ func _einlagern(b: Dictionary) -> Dictionary:
 	p["lager"] = {"seit_spieltag": spieltag(), "kosten_cent": 0}
 	_schreibe("fahrzeug_eingelagert", {"fahrzeug": p["id"], "einkaufspreis_eur": eur(int(p["ek_cent"])),
 		"geplante_spieltage": int(modell["winterlager"]["mindestdauer_spieltage"])})
+	if konfig.get("nebenquest_ereignisse", false):
+		_schreibe("fahrzeug_umgestellt", {"fahrzeug": p["id"], "von_ort": "hof", "nach_ort": "winterlager"})
 	return {"ok": true, "kosten_cent": kosten}
 
 
@@ -2269,6 +2285,8 @@ func _auslagern(b: Dictionary) -> Dictionary:
 	p.erase("lager")
 	_schreibe("fahrzeug_ausgelagert", {"fahrzeug": p["id"], "spieltage_im_lager": spieltag() - int(lager["seit_spieltag"]),
 		"lagerkosten_eur": eur(int(lager["kosten_cent"]))})
+	if konfig.get("nebenquest_ereignisse", false):
+		_schreibe("fahrzeug_umgestellt", {"fahrzeug": p["id"], "von_ort": "winterlager", "nach_ort": "hof"})
 	return {"ok": true}
 
 
@@ -3765,7 +3783,9 @@ func _nebenquests_tag() -> void:
 	var stufen: Array = []
 	for x in modell["fortschritt_referenz"]["stufen"]:
 		stufen.append(x["id"])
-	var spielbar: Array = quests.get("nebenquests_spielbar", [])
+	var spielbar: Array = quests.get("nebenquests_spielbar", []).duplicate()
+	if konfig.get("nebenquest_ereignisse", false):  # AP53
+		spielbar.append_array(quests.get("nebenquests_spielbar_ereignisse", []))
 	for q in quests["nebenquests"]:
 		var qid: String = q["id"]
 		if not nebenquests.has(qid):
@@ -4379,6 +4399,7 @@ func _reparieren(b: Dictionary) -> Dictionary:
 	werkstatt.append(auftrag)
 	_schreibe("werkstattauftrag_erstellt", {"auftrag": wid, "fahrzeug": p["id"], "bauteil": bauteil,
 		"qualitaetsstufe": qualitaet, "kosten_geplant_eur": eur(kosten), "dauer_geplant_stunden": stunden})
+	_werkstatt_begonnen(wid)
 	return {"ok": true, "auftrag": wid}
 
 
@@ -4412,6 +4433,8 @@ func schritt() -> Array:
 			_woche_abschliessen((spieltag() - 1) / 7)
 		if not quests.is_empty() and (spieltag() - 1) % 84 == 0:
 			_quartal_abschliessen((spieltag() - 1) / 84)
+		if not quests.is_empty() and konfig.get("nebenquest_ereignisse", false):
+			_buchhaltung_tag(spieltag() - 1)
 		_schreibe("marktzeit_fortgeschritten", {"tag": spieltag(), "markttage": faktor, "faktor": faktor})
 	var tag := _tag()
 	var laufend := 0
@@ -5238,6 +5261,9 @@ func _auktion_bieten(b: Dictionary) -> Dictionary:
 	if gewinnt and zuschlag + kommission + transport > kasse_cent:
 		return {"ok": false, "grund": "liquiditaet"}
 	los["status"] = "gewonnen" if gewinnt else "verloren"
+	if konfig.get("nebenquest_ereignisse", false):  # AP53
+		_schreibe("auktionsgebot_abgegeben", {"los": los["id"], "fahrzeug": los["id"],
+			"gebot_eur": eur(zuschlag if gewinnt else limit), "runde": 1})
 	_schreibe("auktionslimit_gesetzt", {"los": los["id"], "fahrzeug": los["id"], "limit_eur": eur(limit),
 		"grundlage": "eigene_rechnung"})
 	if los["bieter"] == "nordkranz":
@@ -5265,6 +5291,59 @@ func _auktion_bieten(b: Dictionary) -> Dictionary:
 	_schreibe("auktion_gewonnen", {"los": los["id"], "fahrzeug": fid, "zuschlag_eur": eur(zuschlag),
 		"kommission_eur": eur(kommission), "transport_eur": eur(transport)})
 	return {"ok": true, "gewonnen": true, "fahrzeug": fid}
+
+
+## AP53, Spiegel von spiel_ref._werkstatt_begonnen.
+func _werkstatt_begonnen(wid: String) -> void:
+	if konfig.get("nebenquest_ereignisse", false):
+		_schreibe("werkstattauftrag_begonnen", {"auftrag": wid, "mitarbeiter": "inhaber", "hebebuehne": 1, "tag": spieltag()})
+
+
+## AP53, Spiegel von spiel_ref._buchhaltung_tag: Liquiditaet, Bestandsaufnahme, Monatsabschluss aus dem Protokoll.
+func _buchhaltung_tag(tag_nr: int) -> void:
+	var letzt: Dictionary = {}
+	for i in range(protokoll.ereignisse.size() - 1, -1, -1):
+		if protokoll.ereignisse[i]["id"] == "tag_abgeschlossen":
+			letzt = protokoll.ereignisse[i]
+			break
+	_schreibe("liquiditaet_aktualisiert", {"tag": tag_nr, "liquiditaet_eur": eur(kasse_cent),
+		"veraenderung_eur": int(letzt["parameter"]["ergebnis_eur"]), "ursache": "tagesabschluss"})
+	var bindung := 0
+	var stand := 0
+	for p in bestand:
+		bindung += int(p["ek_cent"]) + int(p["reparatur_cent"])
+		stand += int(p["standkosten_cent"])
+	_schreibe("bestand_bewertet", {"tag": tag_nr, "fahrzeuge": bestand.size(), "bestandswert_eur": eur(bindung + stand),
+		"kapitalbindung_eur": eur(bindung)})
+	var je_monat := int(_welt["welt"]["kalender"]["tage_pro_monat"])
+	if tag_nr % je_monat != 0:
+		return
+	var beginn := tag_nr - je_monat + 1
+	var umsatz := 0
+	var roh := 0
+	var kosten := 0
+	var weg := {}
+	for i in range(protokoll.ereignisse.size() - 1, -1, -1):
+		var e: Dictionary = protokoll.ereignisse[i]
+		if int(e["tag"]) < beginn:
+			break
+		if int(e["tag"]) > tag_nr:
+			continue
+		if e["id"] == "fahrzeug_verkauft":
+			umsatz += int(e["parameter"]["verkaufspreis_eur"])
+			roh += int(e["parameter"]["rohertrag_eur"])
+			weg[e["parameter"]["fahrzeug"]] = true
+		elif e["id"] == "standkosten_verbucht":
+			kosten += int(e["parameter"]["betrag_eur"])
+	if konfig["fixkosten"]:
+		kosten += eur(fixkosten_je_markttag_cent() * faktor * je_monat)
+	var steuer := 0
+	for x in verkauft:
+		if weg.has(x["id"]):
+			steuer += int(x["steuer_cent"])
+	var d := KernKalender.datum(tag_nr, _welt, faktor)
+	_schreibe("monatsabschluss_erstellt", {"monat": d["monatsname"], "jahr": int(d["jahr"]), "umsatz_eur": umsatz,
+		"rohertrag_eur": roh, "kosten_eur": kosten, "steuer_eur": eur(steuer), "ergebnis_eur": roh - kosten, "fehler": 0})
 
 
 func _woche_abschliessen(woche: int) -> void:

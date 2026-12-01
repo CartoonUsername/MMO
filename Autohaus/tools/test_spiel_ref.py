@@ -335,8 +335,11 @@ class Ortsbesuche(unittest.TestCase):
         self.assertEqual(kasse - s.kasse_cent, 16300)
         self.assertGreater(wert(), vorher * 1.05, "ohne HU kostet ein Auto spuerbar Wert")
         self.assertEqual(s.befehl({"art": "hu_vorfuehren", "fahrzeug": p["id"]})["grund"], "hu_nicht_faellig")
-        e = s.protokoll.ereignisse[-1]
-        self.assertEqual((e["id"], e["parameter"]["ort"]), ("hu_vorgefuehrt", "pruefstelle_grauthal"))
+        e = next(x for x in reversed(s.protokoll.ereignisse) if x["id"] == "hu_vorgefuehrt")
+        self.assertEqual(e["parameter"]["ort"], "pruefstelle_grauthal")
+        if s.konfig.get("nebenquest_ereignisse", False):  # AP53: Ergebnis als eigenes Ereignis danach
+            self.assertEqual(s.protokoll.ereignisse[-1]["id"], "hu_ergebnis")
+            self.assertTrue(s.protokoll.ereignisse[-1]["parameter"]["bestanden"])
 
     def test_hu_durchgefallen_nennt_maengel_und_nachpruefung_kostet_20(self):
         s = self.spiel()
@@ -2225,12 +2228,30 @@ class Nebenquests(unittest.TestCase):
                 ereignisse(b["bedingung"], aus)
             return aus
         for q in QUESTS["nebenquests"]:
-            if q["id"] not in QUESTS["nebenquests_spielbar"]:
+            if q["id"] not in QUESTS["nebenquests_spielbar"] + QUESTS["nebenquests_spielbar_ereignisse"]:
                 continue
             noetig = ereignisse(q["abschluss"], set())
             for st in q["schritte"]:
                 ereignisse(st["trigger"], noetig)
             self.assertFalse(noetig - geschrieben, q["id"])
+
+    def test_ap53_ereignisse_nur_mit_schalter(self):
+        """AP53: neue Ereignisse und Auftraege nur mit nebenquest_ereignisse; der Monatsabschluss rechnet aus dem
+        Protokoll (Ergebnis = Rohertrag minus Kosten) und schreibt kein Geld."""
+        neu = {"liquiditaet_aktualisiert", "bestand_bewertet", "monatsabschluss_erstellt", "werkstattauftrag_begonnen",
+               "auktionsgebot_abgegeben", "hu_ergebnis", "fahrzeug_umgestellt"}
+        alt, _ = S.spiele_bot("ap53", 7 * 60, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG, konfig=dict(S.SPIELMODUS_V22))
+        self.assertFalse(neu & {e["id"] for e in alt.protokoll.ereignisse})
+        self.assertFalse(set(QUESTS["nebenquests_spielbar_ereignisse"]) & set(alt.nebenquests))
+        s, _ = S.spiele_bot("ap53", 7 * 60, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG)
+        monate = [e["parameter"] for e in s.protokoll.ereignisse if e["id"] == "monatsabschluss_erstellt"]
+        self.assertEqual(len(monate), 2)
+        for m in monate:
+            self.assertEqual(m["ergebnis_eur"], m["rohertrag_eur"] - m["kosten_eur"])
+        tage = [e for e in s.protokoll.ereignisse if e["id"] == "liquiditaet_aktualisiert"]
+        self.assertEqual(len(tage), s.spieltag - 1)
+        t = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(t.protokoll.pruefsumme(), s.protokoll.pruefsumme())
 
     def test_angebot_annahme_und_abschluss(self):
         s = self.spiel()
@@ -2262,7 +2283,7 @@ class Nebenquests(unittest.TestCase):
         s = self.spiel()
         for _ in range(7 * 60):
             s.schritt()
-        self.assertTrue(set(s.nebenquests) <= set(QUESTS["nebenquests_spielbar"]))
+        self.assertTrue(set(s.nebenquests) <= set(QUESTS["nebenquests_spielbar"] + QUESTS["nebenquests_spielbar_ereignisse"]))
 
     def test_ohne_schalter_nichts(self):
         s = S.Spiel("nebenquests", MODELL, KANON_KERN, dict(S.SPIELMODUS_V18), QUESTS, VERHANDLUNG)

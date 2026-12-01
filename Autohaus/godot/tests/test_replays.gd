@@ -413,3 +413,14 @@ func test_rekorde() -> void:
 		"Bestleistungen und Serien")
 	soll.erase("rekorde")
 	_vergleiche(_pruefwerte(s), soll, "rekorde")
+
+
+func test_nebenquest_ereignisse() -> void:
+	# Ereignisse fuer weitere Nebenquests (AP53): Liquiditaet, Bestand, Monatsabschluss, Auktionsgebot wie in Python.
+	var r := _replay("nebenquest_ereignisse")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.nebenquests_ansicht(), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["nebenquests"]), "", true),
+		"Auftragsbuch")
+	soll.erase("nebenquests")
+	_vergleiche(_pruefwerte(s), soll, "nebenquest_ereignisse")

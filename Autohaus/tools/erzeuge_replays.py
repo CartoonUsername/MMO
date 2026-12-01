@@ -1151,6 +1151,54 @@ def nebenquests(modell, kanon, quests, drehbuch, vd) -> dict:
             "pruefwerte": dict(pruefwerte(s), nebenquests=s.nebenquests_ansicht())}
 
 
+def nebenquest_ereignisse(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Ereignisse fuer Nebenquests (AP53): 90 Spieltage Story-Bot mit Auktionen im aktuellen Spielmodus. Jedes
+    Angebot wird angenommen und mit der ersten Option entschieden, sobald die uebrigen Schritte erfuellt sind."""
+    seed = "replay-nq-ereignisse"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    for tag in range(90):
+        if not s.ist_ruhetag():
+            for qid, z in list(s.nebenquests.items()):
+                if z["status"] == "angeboten":
+                    tu({"art": "nebenquest", "auftrag": qid, "annehmen": True})
+                elif z["status"] == "angenommen":
+                    q = next(x for x in quests["nebenquests"] if x["id"] == qid)
+                    offen = [st for st in q["schritte"] if st["id"] not in z["schritte"]
+                             and st["trigger"].get("ereignis") != "quest_entscheidung_getroffen"]
+                    if any(st["trigger"].get("ereignis") == "wertschaetzung_abgegeben" for st in offen) and s.angebote:
+                        a = s.angebote[0]  # der Spieler schaetzt das erste Angebot auf die Forderung
+                        tu({"art": "schaetzen", "angebot": a["id"], "wert_cent": a["forderung_cent"]})
+                    if not offen:
+                        for e in q["entscheidungen"]:
+                            if f"{qid}.{e['id']}" not in s.entscheidungen:
+                                tu({"art": "entscheiden", "auftrag": qid, "entscheidung": e["id"],
+                                    "wahl": e["optionen"][0]["id"]})
+        S.bot_auktion(s, tu)
+        for _ in range(2):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    ids = {e["id"] for e in s.protokoll.ereignisse}
+    assert {"monatsabschluss_erstellt", "auktionsgebot_abgegeben", "werkstattauftrag_begonnen",
+            "liquiditaet_aktualisiert", "bestand_bewertet"} <= ids, ids
+    neu = set(quests["nebenquests_spielbar_ereignisse"])
+    assert any(s.nebenquests.get(q, {}).get("status") == "erfuellt" for q in neu), s.nebenquests
+    return {"name": "nebenquest_ereignisse", "beschreibung": "Ereignisse fuer weitere Nebenquests: Liquiditaet, "
+            "Bestand, Monatsabschluss, Auktionsgebot, Werkstattbeginn (AP53, 2026-12-01).", "seed": seed,
+            "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag, "befehle": tu.befehle,
+            "pruefwerte": dict(pruefwerte(s), nebenquests=s.nebenquests_ansicht())}
+
+
 def standortbau(modell, kanon, quests, drehbuch, vd) -> dict:
     """Eigene Autohaeuser (AP48): 110 Spieltage Story-Bot. Tag 1: Baulücke Grauthal und Lagerplatz Walbek kaufen,
     erst ohne Eigentum (Halle Lindhafen) abgelehnt, dann ein Autohaus auf der Baulücke und ein Verkaufsplatz auf dem
@@ -1204,7 +1252,7 @@ def immobilienmarkt(modell, kanon, quests, drehbuch, vd) -> dict:
     Schotterplatz Lindhafen pachten, das ehemalige Autohaus Weidner zu frueh kaufen wollen (abgelehnt); ab Spieltag 60
     kaufen und als Verkaufsplatz nutzen wollen (Halle: abgelehnt), dann als Autohaus bauen."""
     seed = "replay-immobilienmarkt"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=100_000_000, rangaufstieg=False)
+    konfig = dict(S.SPIELMODUS_V22, startkasse_cent=100_000_000, rangaufstieg=False)
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -1264,7 +1312,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, betrug, nebenquests, standortbau, immobilienmarkt, rekorde, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, betrug, nebenquests, standortbau, immobilienmarkt, rekorde, nebenquest_ereignisse, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

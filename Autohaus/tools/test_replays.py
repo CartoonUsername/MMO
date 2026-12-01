@@ -41,12 +41,12 @@ class Replays(unittest.TestCase):
         self.assertEqual(sorted(REPLAYS), sorted(["erste_woche", "hundert_tage_bot", "pleite_mit_vorwarnung",
                                                   "probefahrt_woche", "pruefauftraege", "ortsbesuche", "weitere_orte",
                                                   "teilehof_spedition", "marktbeobachtung",
-                                                  "tagesuhr", "betrugs_bot", "abende", "diagnose", "zulassung_schrott", "spielfigur", "ausbau", "immobilien", "zweigbetriebe", "mitarbeiter", "verkaufsplus", "inserate", "einkauf", "kundenwerkstatt", "rang", "marke", "saison", "rivalen", "betrug", "nebenquests", "standortbau", "immobilienmarkt"]))
+                                                  "tagesuhr", "betrugs_bot", "abende", "diagnose", "zulassung_schrott", "spielfigur", "ausbau", "immobilien", "zweigbetriebe", "mitarbeiter", "verkaufsplus", "inserate", "einkauf", "kundenwerkstatt", "rang", "marke", "saison", "rivalen", "betrug", "nebenquests", "standortbau", "immobilienmarkt", "rekorde", "nebenquest_ereignisse"]))
 
     def test_alle_replays_ergeben_ihre_pruefwerte(self):
         for name, r in REPLAYS.items():
             with self.subTest(name):
-                soll = {k: v for k, v in r["pruefwerte"].items() if k not in ("berichte", "uhr_minuten", "ruf_kaeufer", "abendberichte", "diagnose", "ausbau", "immobilien", "zweig", "personal", "verkaufsplus", "inserate", "einkauf", "kundenwerkstatt", "rang", "marke", "kalender", "rivalen", "betrug_folgen", "erfolge", "nebenquests", "standortbau")}
+                soll = {k: v for k, v in r["pruefwerte"].items() if k not in ("berichte", "uhr_minuten", "ruf_kaeufer", "abendberichte", "diagnose", "ausbau", "immobilien", "zweig", "personal", "verkaufsplus", "inserate", "einkauf", "kundenwerkstatt", "rang", "marke", "kalender", "rivalen", "betrug_folgen", "erfolge", "nebenquests", "standortbau", "rekorde")}
                 self.assertEqual(R.pruefwerte(spiele(r)), soll)
 
     def test_pleite_kommt_mit_vorwarnung(self):

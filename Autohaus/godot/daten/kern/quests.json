@@ -6084,6 +6084,12 @@
     "nq_jonas_kratzer"
   ],
   "_nebenquests_spielbar": "AP41, Vorschlag (Claude): nur diese Nebenquests bietet der Kern an, weil alle Ereignisse ihrer Schritte und ihres Abschlusses schon geschrieben werden (Test test_spiel_ref.Nebenquests prueft das). Die uebrigen kommen dazu, sobald ihre Ereignisse gebaut sind.",
+  "nebenquests_spielbar_ereignisse": [
+    "nq_walters_privatwagen",
+    "nq_kuell_blindgebot",
+    "nq_sibel_andeutung"
+  ],
+  "_nebenquests_spielbar_ereignisse": "AP53, Vorschlag (Claude, 2026-12-01, Linear AUT-6): mit dem Schalter nebenquest_ereignisse schreibt der Kern liquiditaet_aktualisiert, bestand_bewertet, monatsabschluss_erstellt, hu_ergebnis, auktionsgebot_abgegeben, werkstattauftrag_begonnen und fahrzeug_umgestellt; damit sind diese drei Auftraege vollstaendig erreichbar. nq_betriebspruefung fehlt noch, weil ihre Freischaltung (Buchungsfehler, Bussgelder, eigene Taeuschungen) nie eintritt.",
   "figurenbeziehungen": {
     "achsen": [
       {

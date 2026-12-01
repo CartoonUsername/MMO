@@ -372,7 +372,7 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               "rivalen": True, "betrugsmuster": True, "nebenquests": True,
               # Startkapital (AP47): voller Hof braucht rund 60.000 EUR Umlaufvermoegen; Zahl in betriebsfuehrung.json
               "startkasse_cent": AD.lade()["betriebsfuehrung"]["start"]["kasse_eur"] * 100,
-              "standortbau": True, "immobilienmarkt": True}
+              "standortbau": True, "immobilienmarkt": True, "nebenquest_ereignisse": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
@@ -380,7 +380,7 @@ SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "au
                   "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf",
                   "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung", "rivalen", "betrugsmuster",
                   "nebenquests", "startkasse_cent", "standortbau",
-                  "immobilienmarkt")
+                  "immobilienmarkt", "nebenquest_ereignisse")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -409,6 +409,7 @@ SPIELMODUS_V18 = _modus_vor("nebenquests")          # Replay der Betrugsmuster
 SPIELMODUS_V19 = _modus_vor("startkasse_cent")      # Replay der Nebenquests (Startkasse 48.500 EUR aus KONFIG)
 SPIELMODUS_V20 = _modus_vor("standortbau")          # vor den eigenen Autohaeusern (AP48)
 SPIELMODUS_V21 = _modus_vor("immobilienmarkt")      # Replay der eigenen Autohaeuser
+SPIELMODUS_V22 = _modus_vor("nebenquest_ereignisse")  # Replay des Immobilienmarkts (AP50)
 # Nebenquests (AP41, K4): ein angebotener Auftrag verfaellt nach so vielen Spieltagen, wenn er nicht angenommen wird.
 # Vorschlag (Claude); die uebrigen Zahlen (Frist, Praemie, Deckel) stehen je Auftrag in quests.json.
 NEBENQUEST_ANGEBOT_SPIELTAGE = 7
@@ -1076,6 +1077,10 @@ class Spiel:
         else:
             p["hu_nachpruefung_bis"] = self.markttag + NACHPRUEFUNG_FRIST_MARKTTAGE
         self._schreibe("hu_vorgefuehrt", {"fahrzeug": p["id"], "ort": HU_ORT, "kosten_eur": eur(kosten)})
+        if self.konfig.get("nebenquest_ereignisse", False):  # AP53: Ergebnis als eigenes Ereignis (Kanon)
+            self._schreibe("hu_ergebnis", {"fahrzeug": p["id"], "bestanden": bestanden, "maengel": maengel,
+                                           "nachpruefung_faellig": not bestanden,
+                                           "km_stand_erfasst": int(f.get("km", 0))})
         return {"ok": True, "bestanden": bestanden, "maengel": maengel, "kosten_cent": kosten,
                 "nachpruefung": nach}
 
@@ -1202,6 +1207,7 @@ class Spiel:
         self._schreibe("werkstattauftrag_erstellt", {
             "auftrag": wid, "fahrzeug": p["id"], "bauteil": bauteil, "qualitaetsstufe": "gebrauchtteil",
             "kosten_geplant_eur": eur(a["kosten_cent"]), "dauer_geplant_stunden": a["stunden"]})
+        self._werkstatt_begonnen(wid)
         return {"ok": True, "auftrag": wid, "kosten_cent": a["kosten_cent"], "markttage": a["markttage"]}
 
     def marktbericht(self, ort: str) -> list[dict] | None:
@@ -1973,6 +1979,8 @@ class Spiel:
         p["lager"] = {"seit_spieltag": self.spieltag, "kosten_cent": 0}
         self._schreibe("fahrzeug_eingelagert", {"fahrzeug": p["id"], "einkaufspreis_eur": eur(p["ek_cent"]),
                                                 "geplante_spieltage": int(self.modell["winterlager"]["mindestdauer_spieltage"])})
+        if self.konfig.get("nebenquest_ereignisse", False):
+            self._schreibe("fahrzeug_umgestellt", {"fahrzeug": p["id"], "von_ort": "hof", "nach_ort": "winterlager"})
         return {"ok": True, "kosten_cent": kosten}
 
     def _auslagern(self, b: dict) -> dict:
@@ -1988,6 +1996,8 @@ class Spiel:
         lager = p.pop("lager")
         self._schreibe("fahrzeug_ausgelagert", {"fahrzeug": p["id"], "spieltage_im_lager": self.spieltag - lager["seit_spieltag"],
                                                 "lagerkosten_eur": eur(lager["kosten_cent"])})
+        if self.konfig.get("nebenquest_ereignisse", False):
+            self._schreibe("fahrzeug_umgestellt", {"fahrzeug": p["id"], "von_ort": "winterlager", "nach_ort": "hof"})
         return {"ok": True}
 
     def _lager_tag(self) -> None:
@@ -3299,6 +3309,8 @@ class Spiel:
         stufen = [x["id"] for x in self.modell["fortschritt_referenz"]["stufen"]]
         ereignisse = self.protokoll.ereignisse
         spielbar = self.quests.get("nebenquests_spielbar", [])
+        if self.konfig.get("nebenquest_ereignisse", False):  # AP53: mit den neuen Ereignissen spielbar
+            spielbar = spielbar + self.quests.get("nebenquests_spielbar_ereignisse", [])
         for q in self.quests["nebenquests"]:
             qid = q["id"]
             z = self.nebenquests.get(qid)
@@ -3839,6 +3851,7 @@ class Spiel:
         self._schreibe("werkstattauftrag_erstellt", {
             "auftrag": wid, "fahrzeug": p["id"], "bauteil": bauteil, "qualitaetsstufe": qualitaet,
             "kosten_geplant_eur": eur(kosten), "dauer_geplant_stunden": max(1, math.ceil(r["stunden"]))})
+        self._werkstatt_begonnen(wid)
         return {"ok": True, "auftrag": wid}
 
     def _inserieren(self, b: dict) -> dict:
@@ -3873,6 +3886,8 @@ class Spiel:
                 self._woche_abschliessen((self.spieltag - 1) // 7)
             if self.quests and (self.spieltag - 1) % 84 == 0:
                 self._quartal_abschliessen((self.spieltag - 1) // 84)
+            if self.quests and self.konfig.get("nebenquest_ereignisse", False):
+                self._buchhaltung_tag(self.spieltag - 1)
             self._schreibe("marktzeit_fortgeschritten", {"tag": self.spieltag, "markttage": self.faktor,
                                                          "faktor": self.faktor})
         tag = self._tag()
@@ -4695,6 +4710,9 @@ class Spiel:
         if gewinnt and zuschlag + kommission + transport > self.kasse_cent:
             return {"ok": False, "grund": "liquiditaet"}
         los["status"] = "gewonnen" if gewinnt else "verloren"
+        if self.konfig.get("nebenquest_ereignisse", False):  # AP53: das Gebot selbst (Kanon), eine Runde bis zum Limit
+            self._schreibe("auktionsgebot_abgegeben", {"los": los["id"], "fahrzeug": los["id"],
+                                                       "gebot_eur": eur(zuschlag if gewinnt else limit), "runde": 1})
         self._schreibe("auktionslimit_gesetzt", {"los": los["id"], "fahrzeug": los["id"], "limit_eur": eur(limit),
                                                  "grundlage": "eigene_rechnung"})
         if los["bieter"] == "nordkranz":
@@ -4718,6 +4736,49 @@ class Spiel:
         self._schreibe("auktion_gewonnen", {"los": los["id"], "fahrzeug": fid, "zuschlag_eur": eur(zuschlag),
                                             "kommission_eur": eur(kommission), "transport_eur": eur(transport)})
         return {"ok": True, "gewonnen": True, "fahrzeug": fid}
+
+    def _werkstatt_begonnen(self, wid: str) -> None:
+        """AP53: der Auftrag belegt sofort eine Hebebuehne (Kanon werkstattauftrag_begonnen). Vorschlag (Claude)."""
+        if self.konfig.get("nebenquest_ereignisse", False):
+            self._schreibe("werkstattauftrag_begonnen", {"auftrag": wid, "mitarbeiter": "inhaber", "hebebuehne": 1,
+                                                         "tag": self.spieltag})
+
+    def _buchhaltung_tag(self, tag: int) -> None:
+        """AP53, Vorschlag (Claude): nach jedem Spieltag Liquiditaet und Bestandsaufnahme, nach jedem Monat (28
+        Spieltage) der Monatsabschluss in fuenf Zeilen, gerechnet aus dem Protokoll dieses Monats. Kosten sind
+        Standkosten und Fixkosten des Betriebs; das Ergebnis ist Rohertrag minus Kosten. Nur Ereignisse, kein Geld."""
+        letzt = next(e for e in reversed(self.protokoll.ereignisse) if e["id"] == "tag_abgeschlossen")
+        self._schreibe("liquiditaet_aktualisiert", {"tag": tag, "liquiditaet_eur": eur(self.kasse_cent),
+                                                    "veraenderung_eur": letzt["parameter"]["ergebnis_eur"],
+                                                    "ursache": "tagesabschluss"})
+        bindung = sum(p["ek_cent"] + p["reparatur_cent"] for p in self.bestand)
+        self._schreibe("bestand_bewertet", {"tag": tag, "fahrzeuge": len(self.bestand),
+                                            "bestandswert_eur": eur(bindung + sum(p["standkosten_cent"] for p in self.bestand)),
+                                            "kapitalbindung_eur": eur(bindung)})
+        je_monat = int(self.kanon_roh["welt"]["kalender"]["tage_pro_monat"])
+        if tag % je_monat:
+            return
+        beginn = tag - je_monat + 1
+        umsatz = roh = kosten = 0
+        verkauft = set()
+        for e in reversed(self.protokoll.ereignisse):
+            if e["tag"] < beginn:
+                break
+            if e["tag"] > tag:
+                continue
+            if e["id"] == "fahrzeug_verkauft":
+                umsatz += int(e["parameter"]["verkaufspreis_eur"])
+                roh += int(e["parameter"]["rohertrag_eur"])
+                verkauft.add(e["parameter"]["fahrzeug"])
+            elif e["id"] == "standkosten_verbucht":
+                kosten += int(e["parameter"]["betrag_eur"])
+        if self.konfig["fixkosten"]:
+            kosten += eur(self.fixkosten_je_markttag_cent() * self.faktor * je_monat)
+        steuer = eur(sum(x["steuer_cent"] for x in self.verkauft if x["id"] in verkauft))
+        d = K.datum(tag, self.kanon_roh, self.faktor)
+        self._schreibe("monatsabschluss_erstellt", {"monat": d["monatsname"], "jahr": d["jahr"], "umsatz_eur": umsatz,
+                                                    "rohertrag_eur": roh, "kosten_eur": kosten, "steuer_eur": steuer,
+                                                    "ergebnis_eur": roh - kosten, "fehler": 0})
 
     def _woche_abschliessen(self, woche: int) -> None:
         w = self._wochenbuch
