@@ -26,7 +26,7 @@ func _ready() -> void:
 	for f in fehler:
 		push_error("Daten: " + f)
 	Messung.sitzung_beginnen()  # Absturzmerker (ap_telemetrie_absturz)
-	get_tree().root.theme = Farben.theme()  # Farbschema "Hof bei Abend" fuer alle Controls (ap_optik_slice)
+	get_tree().root.theme = Farben.theme()  # Farbschema Hof bei Abend fuer alle Controls (ap_optik_slice)
 
 
 func _exit_tree() -> void:
