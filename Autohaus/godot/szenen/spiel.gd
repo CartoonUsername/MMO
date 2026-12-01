@@ -9,13 +9,13 @@ extends Control
 ##   - ab Kapitel 4 oeffnet die Haendlerauktion Lindhafen einmal je Woche (K9).
 ## Darstellung nur lesend (Kapitel 04, 3.2): alle Aenderungen laufen ueber spiel.befehl().
 
-const HG := Color(0.055, 0.075, 0.105, 0.97)
-const HG_HELL := Color(0.10, 0.13, 0.17, 1.0)
-const TEXT := Color(0.90, 0.93, 0.97)
-const TEXT_LEISE := Color(0.62, 0.68, 0.75)
-const AKZENT := Color(0.29, 0.64, 1.0)
-const GUT := Color(0.42, 0.82, 0.52)
-const SCHLECHT := Color(0.95, 0.40, 0.38)
+const HG := Farben.GRUND
+const HG_HELL := Farben.GRUND_HELL
+const TEXT := Farben.TEXT
+const TEXT_LEISE := Farben.TEXT_LEISE
+const AKZENT := Farben.AKZENT
+const GUT := Farben.GUT
+const SCHLECHT := Farben.SCHLECHT
 
 var spiel: KernSpiel
 var quests: Dictionary
@@ -558,7 +558,7 @@ func _rahmen(titel: String, eltern: Control, anteil: float) -> VBoxContainer:
 func _baue_oberflaeche() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var hg := ColorRect.new()
-	hg.color = Color(0.13, 0.16, 0.20)
+	hg.color = Farben.GRUND_TIEF
 	hg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(hg)
 	var spalte := VBoxContainer.new()
@@ -579,14 +579,14 @@ func _baue_oberflaeche() -> void:
 	regel = _label("", 13, TEXT_LEISE)
 	kv.add_child(regel)
 	einstieg_leiste = PanelContainer.new()
-	var est := _stil(Color(0.16, 0.22, 0.30))
-	est.border_color = Color(0.98, 0.84, 0.48)
+	var est := _stil(Farben.GRUND_HELL)
+	est.border_color = Farben.HINWEIS
 	est.set_border_width_all(1)
 	einstieg_leiste.add_theme_stylebox_override("panel", est)
 	var ez := HBoxContainer.new()
 	ez.add_theme_constant_override("separation", 12)
 	einstieg_leiste.add_child(ez)
-	einstieg_text = _label("", 15, Color(0.98, 0.84, 0.48))
+	einstieg_text = _label("", 15, Farben.HINWEIS)
 	einstieg_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ez.add_child(einstieg_text)
 	var uebersprung := Button.new()

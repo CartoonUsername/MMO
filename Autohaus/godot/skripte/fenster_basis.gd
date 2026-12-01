@@ -7,13 +7,13 @@ extends CanvasLayer
 signal befehl(b: Dictionary)
 signal geschlossen
 
-const HG := Color(0.055, 0.075, 0.105, 0.98)
-const TEXT := Color(0.90, 0.93, 0.97)
-const TEXT_LEISE := Color(0.62, 0.68, 0.75)
-const AKZENT := Color(0.29, 0.64, 1.0)
-const GUT := Color(0.42, 0.82, 0.52)
-const SCHLECHT := Color(0.95, 0.40, 0.38)
-const WARNUNG := Color(0.95, 0.82, 0.45)
+const HG := Farben.GRUND
+const TEXT := Farben.TEXT
+const TEXT_LEISE := Farben.TEXT_LEISE
+const AKZENT := Farben.AKZENT
+const GUT := Farben.GUT
+const SCHLECHT := Farben.SCHLECHT
+const WARNUNG := Farben.WARNUNG
 
 var spiel: KernSpiel
 var kanon: Dictionary
@@ -35,7 +35,7 @@ func _ready() -> void:
 	rahmen.position = Vector2(-breite / 2.0, -hoehe / 2.0)
 	var stil := StyleBoxFlat.new()
 	stil.bg_color = HG
-	stil.set_corner_radius_all(10)
+	stil.set_corner_radius_all(4)
 	stil.set_content_margin_all(18)
 	stil.border_color = AKZENT
 	stil.set_border_width_all(2)

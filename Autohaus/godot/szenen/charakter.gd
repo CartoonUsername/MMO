@@ -6,9 +6,9 @@ extends Control
 
 const SPIEL := "res://szenen/spiel.tscn"
 const MENUE := "res://szenen/hauptmenue.tscn"
-const AKZENT := Color(0.29, 0.64, 1.0)
-const TEXT := Color(0.90, 0.93, 0.97)
-const LEISE := Color(0.62, 0.68, 0.75)
+const AKZENT := Farben.AKZENT
+const TEXT := Farben.TEXT
+const LEISE := Farben.TEXT_LEISE
 const LACKE := ["silber", "dunkelblau", "rot", "dunkelgruen", "schwarz", "beige"]
 const VORNAMEN := ["Ada", "Jule", "Mira", "Tom", "Ben", "Kai", "Lena", "Sami", "Noah", "Eda"]  # text-ok: Eigennamen
 
@@ -95,7 +95,7 @@ func _baue() -> void:
 		k.queue_free()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var hg := ColorRect.new()
-	hg.color = Color(0.10, 0.12, 0.16)
+	hg.color = Farben.GRUND_TIEF
 	hg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(hg)
 	var spalten := HBoxContainer.new()
@@ -165,7 +165,7 @@ func _baue() -> void:
 		b.add_theme_font_size_override("font_size", 17)
 		b.pressed.connect(k[1])
 		unten.add_child(b)
-	meldung = _label("", 14, Color(0.95, 0.40, 0.38))
+	meldung = _label("", 14, Farben.SCHLECHT)
 	links_rahmen.add_child(meldung)
 	_vorschau(spalten)
 

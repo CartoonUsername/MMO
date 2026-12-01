@@ -34,7 +34,7 @@ func _argument(name: String) -> String:
 	return ""
 
 
-func _label(text: String, groesse: int, farbe: Color = Color(0.90, 0.93, 0.97)) -> Label:
+func _label(text: String, groesse: int, farbe: Color = Farben.TEXT) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", groesse)
@@ -60,7 +60,7 @@ func _baue() -> void:
 		k.queue_free()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var hg := ColorRect.new()
-	hg.color = Color(0.10, 0.12, 0.16)
+	hg.color = Farben.GRUND_TIEF
 	hg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(hg)
 	var mitte := CenterContainer.new()
@@ -70,23 +70,23 @@ func _baue() -> void:
 	spalte.add_theme_constant_override("separation", 12)
 	spalte.custom_minimum_size.x = 420
 	mitte.add_child(spalte)
-	spalte.add_child(_label(T.t("hauptmenue.titel.zeile"), 40, Color(0.29, 0.64, 1.0)))
-	spalte.add_child(_label(T.t("hauptmenue.untertitel.zeile"), 15, Color(0.62, 0.68, 0.75)))
+	spalte.add_child(_label(T.t("hauptmenue.titel.zeile"), 40, Farben.AKZENT))
+	spalte.add_child(_label(T.t("hauptmenue.untertitel.zeile"), 15, Farben.TEXT_LEISE))
 	if Messung.absturz_erkannt():  # ap_telemetrie_absturz: das Spiel wurde letztes Mal nicht normal beendet
-		spalte.add_child(_label(T.t("hauptmenue.absturz.hinweis"), 14, Color(0.98, 0.84, 0.48)))
+		spalte.add_child(_label(T.t("hauptmenue.absturz.hinweis"), 14, Farben.HINWEIS))
 		_knopf(T.t("hauptmenue.protokolle.knopf"), func(): OS.shell_open(Messung.protokollordner()))
 		Messung.absturz_gesehen()
 	var gen := Spielstand.aktuell(PLATZ)
 	if gen != "":
 		var e: Dictionary = Spielstand.manifest(PLATZ)["generationen"].get(gen, {})
 		spalte.add_child(_label("%s: %s" % [T.t("wiedereinstieg.karte.titel"), T.t("hauptmenue.stand_tag.zeile",
-			{"tag": int(e.get("tag", 0))})], 15, Color(0.98, 0.84, 0.48)))
+			{"tag": int(e.get("tag", 0))})], 15, Farben.HINWEIS))
 		_knopf(T.t("hauptmenue.fortsetzen.knopf", {"tag": int(e.get("tag", 0))}), _weiter)
 	_knopf(T.t("hauptmenue.neues_spiel.knopf"), _neu_fragen)
 	_knopf(T.t("hauptmenue.spielstand_laden.knopf"), _laden_liste, gen != "")
 	_knopf(T.t("einstellung.uebersicht.titel"), func(): einstellungen_fenster.oeffne())
 	_knopf(T.t("hauptmenue.beenden.knopf"), func(): get_tree().quit())
-	meldung = _label("", 14, Color(0.95, 0.40, 0.38))
+	meldung = _label("", 14, Farben.SCHLECHT)
 	spalte.add_child(meldung)
 	einstellungen_fenster = EinstellungenFenster.new()
 	add_child(einstellungen_fenster)
@@ -130,7 +130,7 @@ func _frage(text: String, ja: Callable) -> void:
 func _laden_liste() -> void:
 	for k in spalte.get_children():
 		k.queue_free()
-	spalte.add_child(_label(T.t("hauptmenue.spielstand_laden.knopf"), 24, Color(0.29, 0.64, 1.0)))
+	spalte.add_child(_label(T.t("hauptmenue.spielstand_laden.knopf"), 24, Farben.AKZENT))
 	var gens: Dictionary = Spielstand.manifest(PLATZ)["generationen"]
 	var namen: Array = gens.keys()
 	namen.sort()

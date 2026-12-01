@@ -9,13 +9,13 @@ extends CanvasLayer
 
 signal fahrzeug_gewaehlt(id: String)
 
-const HG := Color(0.055, 0.075, 0.105, 0.93)
-const HG_HELL := Color(0.10, 0.13, 0.17, 0.95)
-const TEXT := Color(0.90, 0.93, 0.97)
-const TEXT_LEISE := Color(0.62, 0.68, 0.75)
-const AKZENT := Color(0.29, 0.64, 1.0)
-const GUT := Color(0.42, 0.82, 0.52)
-const SCHLECHT := Color(0.95, 0.40, 0.38)
+const HG := Farben.GRUND
+const HG_HELL := Farben.GRUND_HELL
+const TEXT := Farben.TEXT
+const TEXT_LEISE := Farben.TEXT_LEISE
+const AKZENT := Farben.AKZENT
+const GUT := Farben.GUT
+const SCHLECHT := Farben.SCHLECHT
 
 var kopf_links: Label
 var kopf_rechts: Label
@@ -250,7 +250,7 @@ func waehle(id: String) -> void:
 	gewaehlt = id
 	for z_id in zeilen:
 		var k: Button = zeilen[z_id]
-		k.add_theme_stylebox_override("normal", _stil(Color(0.16, 0.26, 0.40, 0.9)) if z_id == id else StyleBoxEmpty.new())
+		k.add_theme_stylebox_override("normal", _stil(Farben.GRUND_HELL) if z_id == id else StyleBoxEmpty.new())
 	_zeichne_karte(id)
 	fahrzeug_gewaehlt.emit(id)
 
@@ -303,7 +303,7 @@ func _zeichne_karte(id: String) -> void:
 		hinweis_text = T.t("fahrzeug.gute_spanne.hinweis")
 	if hinweis_text != "":
 		karte.add_child(HSeparator.new())
-		var h := _label(hinweis_text, 12, Color(0.95, 0.82, 0.45))
+		var h := _label(hinweis_text, 12, Farben.WARNUNG)
 		h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		h.custom_minimum_size = Vector2(420, 0)
 		karte.add_child(h)
@@ -352,14 +352,14 @@ func zeige_bilanz(an: bool) -> void:
 	_bilanzzeile(T.t("abschluss.nach_kosten.zeile"), Kalkulation.euro(w["erwarteter_deckungsbeitrag"]),
 		GUT if w["erwarteter_deckungsbeitrag"] > 0 else SCHLECHT)
 	_bilanzzeile(T.t("abschluss.schnitt.zeile"), Kalkulation.euro(w["db_schnitt"]))
-	_bilanzzeile(T.t("abschluss.noetige_verkaeufe.zeile"), T.t("abschluss.fahrzeuge_dezimal.zeile", {"wert": T.dezimal(w["noetige_verkaeufe_monat"])}), Color(0.95, 0.82, 0.45))
+	_bilanzzeile(T.t("abschluss.noetige_verkaeufe.zeile"), T.t("abschluss.fahrzeuge_dezimal.zeile", {"wert": T.dezimal(w["noetige_verkaeufe_monat"])}), Farben.WARNUNG)
 	bilanz.add_child(HSeparator.new())
 	# Beispiel aus V8 (INHABER-VORGABEN): 18.000-Euro-Fahrzeug, Standkosten nach K1 fuer die Warnschwelle.
 	var beispiel := Kalkulation.fuer_fahrzeug({"typ": "kompaktklasse", "baujahr": 2020, "km": 60000, "preis_eur": 18000,
 		"einkauf_eur": 15300, "standzeit_markttage": _warnung_markttage()})
 	var schluss := _label(T.t("abschluss.standzeit_lehre.hinweis", {"wert": T.eur(1800000), "markttage": _warnung_markttage(),
 		"tag": (_warnung_markttage() + 6) / 7, "kosten": Kalkulation.euro(beispiel["standkosten"])}) + " "
-		+ T.t("abschluss.spanne_lehre.hinweis"), 13, Color(0.95, 0.82, 0.45))
+		+ T.t("abschluss.spanne_lehre.hinweis"), 13, Farben.WARNUNG)
 	schluss.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	schluss.custom_minimum_size = Vector2(580, 0)
 	bilanz.add_child(schluss)
