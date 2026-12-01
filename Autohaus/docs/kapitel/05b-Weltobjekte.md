@@ -23,10 +23,10 @@
 | 5 | Leitpfosten | weiße Pfosten mit schwarzem Band alle 50 m an Straßen außerhalb der Orte | ✅ (AP63) |
 | 6 | Ortstafeln | gelbe Tafel an jeder Ortseinfahrt, beidseitig | ✅ (AP63) |
 | 7 | Bushaltestellen | Wartehäuschen aus Glas mit Dach, Haltestellenmast mit grünem Schild | ✅ (AP63) |
-| 8 | Verkehrsschilder | Tempo 50, Vorfahrt, Halteverbot an Kreuzungen | ⏳ |
+| 8 | Verkehrsschilder | Tempo 50, Vorfahrt, Halteverbot an Kreuzungen | ✅ teilweise (AP65: Fußgängerüberweg, Tempo an Ortseinfahrt) |
 | 9 | Ampeln | an den zwei großen Kreuzungen in Grauthal-Mitte | ⏳ |
 | 10 | Umweltzonen-Schild und Blitzer | am Mühlentor, „die Kamera“ aus der Weltbibel | ⏳ |
-| 11 | Parkende Autos am Straßenrand | in Walbek und Mitte, aus den Loft-Fahrzeugen | ⏳ |
+| 11 | Parkende Autos am Straßenrand | in Walbek und Mitte, aus den Loft-Fahrzeugen | ✅ (AP65: Einfahrten und Walbeker Straße) |
 | 12 | Parkbuchten und Parkstreifen | gepflasterte Buchten zwischen Straßenbäumen | ⏳ |
 | 13 | Gleisreste im Pflaster | zwei Stahlstreifen quer über Walbeker Straße und Rangiergasse | ⏳ |
 | 14 | Leitplanken | an der Landstraße nach Lindhafen und an Böschungen | ⏳ |
@@ -77,8 +77,8 @@
 
 | Nr. | Objekt | So soll es aussehen | Stand |
 |---|---|---|---|
-| 47 | Villen mit Satteldach | helle Häuser mit Ziegeldach statt Flachdachblöcken | ⏳ |
-| 48 | Hecken vor den Grundstücken | geschnittene Hecken entlang der Straßen | ⏳ |
+| 47 | Villen mit Satteldach | helle Häuser mit Ziegeldach statt Flachdachblöcken | ✅ (AP65: Satteldächer) |
+| 48 | Hecken vor den Grundstücken | geschnittene Hecken entlang der Straßen | ✅ (AP65) |
 | 49 | Kieseinfahrten | helle Kiesflächen vor Doppelgaragen | ⏳ |
 | 50 | Doppelgaragen | flache Garagen neben den Villen | ⏳ |
 | 51 | Bootsstege | Holzstege in den See | ⏳ |
@@ -155,7 +155,7 @@
 ## Bauplan
 
 - **Runde 1 (AP63, gebaut 2026-12-01):** Nr. 4, 5, 6, 7, 21, 22, 23, 24, 57, 58 – Straßenmöbel und Land, alles als MultiMesh in 200-m-Kacheln. Gezählt im Weltlauf: 400 Linden, 102 Bänke mit Mülleimer, 450 Poller, 23 Haltestellen, 2 Ortstafeln, 66 Leitpfosten, 101 Strommasten, 144 Heuballen, dazu Zebrastreifen an den Kreuzungen.
-- **Runde 2:** Tankstelle (16), Preisschilder (34), parkende Autos (11), Verkehrsschilder (8), Hecken und Villen in Seegrund (47, 48).
+- **Runde 2 (AP65, gebaut 2026-12-01):** Satteldächer (153) auf Wohnhäusern in Seegrund, Oberdorne und teils Walbek, Attika (205) mit Dachtechnik (220) in Mitte und Lindhafen, Sockel an jedem Haus, 96 Hecken in Seegrund, 90 parkende Autos (Einfahrten, Walbeker Straße; Klassen je Region), 72 Schilder Fußgängerüberweg, Tempo-Schilder an den Ortseinfahrten, Baumkronen mit Kugelnormalen. Offen aus Runde 2: Tankstelle (16), Preisschilder (34).
 - **Runde 3:** Wahrzeichen (25, 39, 64), Walbek-Gewerbe (38, 40–44), Hafenkran.
 - **Runde 4:** Natur (78–85), Wasser-Shader, Felder und Zäune in Oberdorne.
 - **Runde 5:** Abend und Wetter (93–99), danach Ton (100).

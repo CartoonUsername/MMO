@@ -10,7 +10,9 @@ const WEISS := Color(0.90, 0.90, 0.88)
 
 
 ## Teil eines Meshes mit Lage und Farbe in einen SurfaceTool kopieren (Dreiecke, Normalen mitgedreht).
-static func teil(st: SurfaceTool, form: PrimitiveMesh, lage: Transform3D, farbe: Color) -> void:
+## Mit `kugel_anteil` > 0 wird die Normale zur Richtung vom Punkt `kugel_mitte` hin gemischt (Kugelnormalen fuer Kronen).
+static func teil(st: SurfaceTool, form: PrimitiveMesh, lage: Transform3D, farbe: Color, kugel_mitte: Vector3 = Vector3.ZERO,
+		kugel_anteil: float = 0.0) -> void:
 	var a := form.get_mesh_arrays()
 	var ecken: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 	var normalen: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
@@ -18,8 +20,12 @@ static func teil(st: SurfaceTool, form: PrimitiveMesh, lage: Transform3D, farbe:
 	var folge: Array = Array(indizes) if indizes.size() > 0 else range(ecken.size())
 	for i in folge:
 		st.set_color(farbe)
-		st.set_normal((lage.basis * normalen[i]).normalized())
-		st.add_vertex(lage * ecken[i])
+		var p := lage * ecken[i]
+		var nrm := (lage.basis * normalen[i]).normalized()
+		if kugel_anteil > 0.0:
+			nrm = nrm.lerp((p - kugel_mitte).normalized(), kugel_anteil).normalized()
+		st.set_normal(nrm)
+		st.add_vertex(p)
 
 
 static func kiste(st: SurfaceTool, groesse: Vector3, mitte: Vector3, farbe: Color) -> void:
@@ -48,6 +54,37 @@ static func _neu() -> SurfaceTool:
 	return st
 
 
+## Wuerfel 1 x 1 x 1 mit weisser Vertexfarbe (Instanzfarbe gibt den Ton).
+static func einheitswuerfel() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3.ONE, Vector3.ZERO, Color.WHITE)
+	return _fertig(st)
+
+
+## Satteldach: Prisma, Grundflaeche 1 x 1 bei y = 0, First entlang X in Hoehe 1. Giebel in Hellgrau, Flaechen weiss.
+static func satteldach() -> ArrayMesh:
+	var st := _neu()
+	var a := Vector3(-0.5, 0, -0.5)
+	var b := Vector3(0.5, 0, -0.5)
+	var c := Vector3(0.5, 0, 0.5)
+	var d := Vector3(-0.5, 0, 0.5)
+	var f1 := Vector3(-0.5, 1, 0)
+	var f2 := Vector3(0.5, 1, 0)
+	for flaeche in [[a, f1, f2, b], [c, f2, f1, d]]:
+		var n: Vector3 = (flaeche[1] - flaeche[0]).cross(flaeche[3] - flaeche[0]).normalized()
+		for v in [flaeche[0], flaeche[1], flaeche[2], flaeche[0], flaeche[2], flaeche[3]]:
+			st.set_color(Color.WHITE)
+			st.set_normal(n)
+			st.add_vertex(v)
+	for giebel in [[a, d, f1], [b, f2, c]]:
+		var n: Vector3 = (giebel[1] - giebel[0]).cross(giebel[2] - giebel[0]).normalized()
+		for v in giebel:
+			st.set_color(Color(0.62, 0.60, 0.56))  # Giebel heller als die Ziegel
+			st.set_normal(n)
+			st.add_vertex(v)
+	return _fertig(st)
+
+
 ## Material fuer alle Requisiten: Albedo aus Vertex- mal Instanzfarbe.
 static func material(rauheit: float = 0.8) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -65,7 +102,7 @@ static func linde() -> ArrayMesh:
 	ball.radial_segments = 10
 	ball.rings = 6
 	for b in [[Vector3(0, 5.2, 0), 2.4], [Vector3(1.0, 4.6, 0.5), 1.8], [Vector3(-0.9, 4.7, -0.6), 1.9], [Vector3(0.2, 6.2, -0.2), 1.5]]:
-		teil(st, ball, Transform3D(Basis().scaled(Vector3.ONE * float(b[1]) * 2.0), b[0]), Color(0.27, 0.40, 0.20))
+		teil(st, ball, Transform3D(Basis().scaled(Vector3.ONE * float(b[1]) * 2.0), b[0]), Color(0.27, 0.40, 0.20), Vector3(0, 5.0, 0), 0.75)
 	return _fertig(st)
 
 
@@ -133,6 +170,27 @@ static func strommast() -> ArrayMesh:
 	kiste(st, Vector3(1.8, 0.12, 0.12), Vector3(0, 8.5, 0), Color(0.36, 0.28, 0.20))
 	for x in [-0.75, 0.75]:
 		walze(st, 0.05, 0.25, Transform3D(Basis(), Vector3(x, 8.7, 0)), Color(0.75, 0.75, 0.72), 6)
+	return _fertig(st)
+
+
+## Schild Fussgaengerueberweg (Nr. 8): blaues Quadrat mit weissem Dreieck auf Mast; Bildseite zeigt nach -Z.
+static func schild_fussgaenger() -> ArrayMesh:
+	var st := _neu()
+	walze(st, 0.035, 2.6, Transform3D(Basis(), Vector3(0, 1.3, 0.03)), Color(0.62, 0.63, 0.65), 6)
+	kiste(st, Vector3(0.6, 0.6, 0.03), Vector3(0, 2.3, 0), Color(0.10, 0.30, 0.65))
+	kiste(st, Vector3(0.36, 0.06, 0.035), Vector3(0, 2.15, -0.001), WEISS)
+	kiste(st, Vector3(0.24, 0.06, 0.035), Vector3(0, 2.27, -0.001), WEISS)
+	kiste(st, Vector3(0.12, 0.06, 0.035), Vector3(0, 2.39, -0.001), WEISS)
+	return _fertig(st)
+
+
+## Tempo-Schild (Nr. 8): runde Tafel mit rotem Rand auf Mast, ohne Ziffern (kein Text im 3D-Raum).
+static func schild_tempo() -> ArrayMesh:
+	var st := _neu()
+	walze(st, 0.035, 2.5, Transform3D(Basis(), Vector3(0, 1.25, 0.03)), Color(0.62, 0.63, 0.65), 6)
+	walze(st, 0.32, 0.03, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, 2.2, 0)), Color(0.80, 0.10, 0.10), 18)
+	walze(st, 0.24, 0.035, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, 2.2, -0.002)), WEISS, 18)
+	kiste(st, Vector3(0.20, 0.10, 0.036), Vector3(0, 2.2, -0.003), Color(0.12, 0.12, 0.12))
 	return _fertig(st)
 
 

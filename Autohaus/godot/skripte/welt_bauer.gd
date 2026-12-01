@@ -35,6 +35,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_fuellbebauung()
 	_strassenraum()
 	_requisiten()
+	_parkende_autos()
 	_baeume()
 	_regionsnamen(sprache)
 
@@ -517,6 +518,8 @@ func _fuellbebauung() -> void:
 					if not je_farbe.has(stufe):
 						je_farbe[stufe] = {"farbe": farbe, "lagen": []}
 					je_farbe[stufe]["lagen"].append([Transform3D(Basis(Vector3.UP, winkel).scaled(Vector3(br, h, tf)), Vector3(m.x, h * 0.5, m.y)), Vector3(br, h, tf), winkel, Vector3(m.x, h * 0.5, m.y)])
+					_haus_details.append({"m": m, "br": br, "tf": tf, "h": h, "winkel": winkel, "region": region,
+						"zur_strasse": -rechts * seite, "farbe": farbe})
 				d += float(beb["abstand"])
 	var wuerfel := BoxMesh.new()
 	wuerfel.size = Vector3.ONE
@@ -534,6 +537,153 @@ func _fuellbebauung() -> void:
 		mi.material_override = _shader_mat(FASSADE, je_farbe[stufe]["farbe"])  # Fenster auch an den Bloecken
 		add_child(mi)
 		statistik["gebaeude"] += lagen.size()
+	_hausdetails()
+
+
+## Hausdetails (Kap. 05b Runde 2, AP65; Vorschlag Claude 2026-12-01): Satteldach auf Wohnhaeusern in Seegrund,
+## Oberdorne und teils Walbek, Attika mit Dachaufbauten in Mitte und Lindhafen, Sockel an jedem Haus, Hecke vor den
+## Villen in Seegrund. Abwechslung aus einem Hash der Lage, nicht aus dem Weltzufall: Baeume und Haeuser bleiben, wo sie
+## waren. Je Art ein MultiMesh in Kacheln.
+var _haus_details: Array = []
+var _parkplaetze: Array = []  ## [Vector2, Winkel (Nase zur Strasse), Region]
+const PARK_REGIONEN := ["seegrund", "walbek", "oberdorne", "grauthal_mitte"]
+## Welche Klassen wo in der Einfahrt stehen (Weltbibel 01 §3: Nachfrage je Region); Gestaltung, keine Spielzahl.
+const PARK_TYPEN := {"seegrund": ["oberklasse", "cabrio_roadster", "suv_gelaendewagen", "obere_mittelklasse"],
+	"walbek": ["kleinwagen", "kleinstwagen", "transporter", "kompaktklasse"],
+	"oberdorne": ["suv_gelaendewagen", "mittelklasse", "kleinwagen", "transporter"],
+	"grauthal_mitte": ["kompaktklasse", "mittelklasse", "kleinstwagen", "oberklasse"]}
+const PARK_FARBEN := ["silber", "schwarz", "weiss", "dunkelblau", "rot", "grau", "gruen", "blau"]
+const PARK_HOECHSTENS := 90
+const SATTELDACH_REGIONEN := ["seegrund", "oberdorne"]
+const DACHFARBEN := [Color(0.50, 0.24, 0.17), Color(0.42, 0.20, 0.15), Color(0.26, 0.26, 0.28), Color(0.36, 0.30, 0.26)]
+
+
+static func _hash(p: Vector2, k: float) -> float:
+	return fposmod(sin(p.x * 12.9898 + p.y * 78.233 + k * 37.719) * 43758.5453, 1.0)
+
+
+func _hausdetails() -> void:
+	var dach: Array = []
+	var dach_farben: Array = []
+	var attika: Array = []
+	var attika_farben: Array = []
+	var aufbau: Array = []
+	var sockel: Array = []
+	var sockel_farben: Array = []
+	var hecke: Array = []
+	var hecke_farben: Array = []
+	for d in _haus_details:
+		var m: Vector2 = d["m"]
+		var br: float = d["br"]
+		var tf: float = d["tf"]
+		var h: float = d["h"]
+		var basis := Basis(Vector3.UP, float(d["winkel"]))
+		var region: String = d["region"]
+		var farbe: Color = d["farbe"]
+		sockel.append(Transform3D(basis.scaled(Vector3(br + 0.12, 0.8, tf + 0.12)), Vector3(m.x, 0.4, m.y)))
+		sockel_farben.append(farbe.darkened(0.45))
+		var sattel: bool = region in SATTELDACH_REGIONEN or (region == "walbek" and h < 9.0 and _hash(m, 1.0) < 0.5)
+		if sattel:
+			var lang := maxf(br, tf)
+			var kurz := minf(br, tf)
+			var dreh := basis if br >= tf else basis * Basis(Vector3.UP, PI * 0.5)
+			dach.append(Transform3D(dreh.scaled(Vector3(lang + 0.8, kurz * 0.38, kurz + 0.8)), Vector3(m.x, h, m.y)))
+			dach_farben.append(DACHFARBEN[int(_hash(m, 2.0) * DACHFARBEN.size()) % DACHFARBEN.size()])
+		else:
+			attika.append(Transform3D(basis.scaled(Vector3(br + 0.3, 0.6, tf + 0.3)), Vector3(m.x, h + 0.3, m.y)))
+			attika_farben.append(Color(0.30, 0.30, 0.32).lerp(farbe, 0.25))
+			for k in int(_hash(m, 3.0) * 3.0):  # Lueftung und Technik auf dem Flachdach
+				var off := Vector3((_hash(m, 4.0 + k) - 0.5) * br * 0.6, 0, (_hash(m, 7.0 + k) - 0.5) * tf * 0.6)
+				var g := Vector3(1.2 + _hash(m, 9.0 + k) * 2.0, 1.0 + _hash(m, 11.0 + k), 1.2 + _hash(m, 13.0 + k) * 1.5)
+				aufbau.append(Transform3D(basis.scaled(g), Vector3(m.x, h + g.y * 0.5, m.y) + basis * off))
+		if region in PARK_REGIONEN and _hash(m, 21.0) < 0.45:
+			# Auto in der Einfahrt neben dem Haus, Nase zur Strasse
+			var zs: Vector2 = d["zur_strasse"]
+			var entlang := Vector2(-zs.y, zs.x) * (1.0 if _hash(m, 22.0) < 0.5 else -1.0)
+			var q: Vector2 = m + entlang * (br * 0.5 + 1.8) + zs * (tf * 0.5 - 2.6)
+			_parkplaetze.append([q, atan2(zs.x, zs.y), region])
+		if region == "seegrund":
+			var s: Vector2 = d["zur_strasse"]
+			var q: Vector2 = m + s * (tf * 0.5 + 2.2)
+			hecke.append(Transform3D(basis.scaled(Vector3(br * 0.95, 1.2, 0.8)), Vector3(q.x, 0.6, q.y)))
+			hecke_farben.append(Color.from_hsv(0.27 + _hash(m, 5.0) * 0.05, 0.45, 0.30 + _hash(m, 6.0) * 0.08))
+	var mat := WeltRequisiten.material(0.9)
+	var wuerfel := WeltRequisiten.einheitswuerfel()
+	_kacheln("Haus_Sockel", wuerfel, sockel, sockel_farben, mat, 900.0)  # text-ok: Knotenname
+	_kacheln("Haus_Satteldach", WeltRequisiten.satteldach(), dach, dach_farben, mat, 5000.0)  # text-ok: Knotenname
+	_kacheln("Haus_Attika", wuerfel, attika, attika_farben, mat, 5000.0)  # text-ok: Knotenname
+	var grau: Array = []
+	for i in aufbau.size():
+		grau.append(Color(0.55, 0.56, 0.57))
+	_kacheln("Haus_Dachaufbau", wuerfel, aufbau, grau, mat, 700.0)  # text-ok: Knotenname
+	_kacheln("Haus_Hecke", wuerfel, hecke, hecke_farben, mat, 500.0)  # text-ok: Knotenname
+	statistik["hausdetails"] = {"satteldach": dach.size(), "attika": attika.size(), "dachaufbau": aufbau.size(), "hecke": hecke.size()}
+	_haus_details.clear()
+
+
+## Parkende Autos (Kap. 05b Nr. 11, AP65): in Einfahrten neben den Haeusern und am Rand der Walbeker Strasse, die
+## als einzige breit genug neben der Fahrspur ist. Je Klasse und Farbe ein gebackenes Vorbild; die Kopien teilen Meshes
+## und Materialien (Forward+ instanziert sie). Mit Kollision, ohne Regelwirkung.
+func _parkende_autos() -> void:
+	var typen: Dictionary = Daten.fahrzeuge.get("typen", {})
+	if typen.is_empty():
+		return
+	var lagen: Array = _parkplaetze.duplicate()
+	for s in karte["strassen"]:
+		if float(s["breite"]) < 14.0 or s.get("bruecke", false) or s.get("platz", false):
+			continue
+		var halb := float(s["breite"]) * 0.5
+		var seite := 1.0
+		var zaehler := 0
+		for schritt in _schritte(s["linie"], 6.5):
+			zaehler += 1
+			var p: Vector2 = schritt[0]
+			var r: Vector2 = schritt[1]
+			if _hash(p, 30.0) > 0.42 or _quert_strasse(p, s, karte["strassen"]) or not region_bei(p) in ORTSREGIONEN:
+				continue
+			var q: Vector2 = p + r.orthogonal() * seite * (halb - 1.05)
+			if _frei_von_laternen(q, 2.5) and _frei(q, 1.0):
+				lagen.append([q, atan2(r.x, r.y), region_bei(p)])
+			if zaehler % 9 == 0:
+				seite = -seite
+	var vorbilder := {}
+	var n := 0
+	for l in lagen:
+		if n >= PARK_HOECHSTENS:
+			break
+		var q: Vector2 = l[0]
+		if _im_wasser(q, 2.0) or _quert_strasse(q, {}, karte["strassen"]) and not _neben_strasse(q, 0.0):
+			continue
+		var auswahl: Array = PARK_TYPEN.get(l[2], PARK_TYPEN["walbek"])
+		var typ_id: String = auswahl[int(_hash(q, 31.0) * auswahl.size()) % auswahl.size()]
+		if not typen.has(typ_id):
+			typ_id = "kompaktklasse"
+		var farbe: String = PARK_FARBEN[int(_hash(q, 32.0) * PARK_FARBEN.size()) % PARK_FARBEN.size()]
+		var schluessel := typ_id + ":" + farbe
+		if not vorbilder.has(schluessel):
+			var m := FahrzeugModell.baue(typen[typ_id], Daten.farbe(farbe), {"schmutz": 0.25, "glanz": 0.55}, "", true)
+			FahrzeugModell.backe(m)
+			vorbilder[schluessel] = m
+		var kopie: Node3D = (vorbilder[schluessel] as Node3D).duplicate()
+		kopie.name = "Parkend_%d" % n  # text-ok: Knotenname
+		kopie.transform = Transform3D(Basis(Vector3.UP, float(l[1]) + PI), Vector3(q.x, 0.0, q.y))  # Modellfront -Z
+		_sichtweite(kopie, 160.0)
+		add_child(kopie)
+		var typ: Dictionary = typen[typ_id]
+		_box_kollision(Vector3(q.x, float(typ["hoehe"]) * 0.5, q.y), Vector3(float(typ["breite"]), float(typ["hoehe"]), float(typ["laenge"])), float(l[1]))
+		n += 1
+	for v in vorbilder.values():
+		(v as Node).free()
+	statistik["parkend"] = n
+	_parkplaetze.clear()
+
+
+static func _sichtweite(n: Node, weite: float) -> void:
+	if n is GeometryInstance3D:
+		var klein := n is MeshInstance3D and (n as MeshInstance3D).get_aabb().get_longest_axis_size() < 0.7
+		(n as GeometryInstance3D).visibility_range_end = 70.0 if klein else weite
+	for c in n.get_children():
+		_sichtweite(c, weite)
 
 
 ## Strassenraum in den Orten (Grafik Durchgang 3, Vorschlag Claude 2026-12-01): Gehweg mit Bordstein an beiden
@@ -625,7 +775,7 @@ var _rng_req := RandomNumberGenerator.new()
 func _requisiten() -> void:
 	_rng_req.seed = 20261201  # eigener Zufall: Baeume und Fuellbebauung bleiben, wo sie waren
 	var lagen := {"linde": [], "bank": [], "poller": [], "haltestelle": [], "ortstafel": [], "leitpfosten": [], "strommast": [],
-		"heuballen": []}
+		"heuballen": [], "schild_zebra": [], "schild_tempo": []}
 	var zebra := SurfaceTool.new()
 	zebra.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var leitungen := SurfaceTool.new()
@@ -659,9 +809,15 @@ func _requisiten() -> void:
 					var fuss: Vector2 = p + n * seite * (halb + 1.2)
 					var blick := Vector3(r.x, 0, r.y) * seite
 					lagen["ortstafel"].append(Transform3D(Basis.looking_at(-blick, Vector3.UP), Vector3(fuss.x, 0.0, fuss.y)))
+					var tempo: Vector2 = fuss + Vector2(r.x, r.y) * seite * 3.0
+					lagen["schild_tempo"].append(Transform3D(Basis.looking_at(-blick, Vector3.UP), Vector3(tempo.x, 0.0, tempo.y)))
 			# Zebrastreifen kurz vor und nach jeder Kreuzung in den Staedten
 			if not erster and kreuzung != war_kreuzung and region in ZEBRA_REGIONEN and not platz and not land:
-				_zebrastreifen(zebra, p - r * 3.5 if kreuzung else p + r * 1.5, r, halb)
+				var zp: Vector2 = p - r * 3.5 if kreuzung else p + r * 1.5
+				_zebrastreifen(zebra, zp, r, halb)
+				for seite: float in [-1.0, 1.0]:  # Schild Fussgaengerueberweg rechts vor dem Streifen, je Fahrtrichtung
+					var fuss: Vector2 = zp + r * (1.5 - seite * 2.2) + n * seite * (halb + 0.45)
+					lagen["schild_zebra"].append(Transform3D(Basis.looking_at(Vector3(r.x, 0, r.y) * seite, Vector3.UP), Vector3(fuss.x, GEHWEG_Y, fuss.y)))
 			erster = false
 			war_im_ort = im_ort
 			war_kreuzung = kreuzung
@@ -715,9 +871,10 @@ func _requisiten() -> void:
 	lagen["heuballen"] = _heuballen()
 	var formen := {"linde": WeltRequisiten.linde(), "bank": WeltRequisiten.bank(), "poller": WeltRequisiten.poller(),
 		"haltestelle": WeltRequisiten.haltestelle(), "ortstafel": WeltRequisiten.ortstafel(),
-		"leitpfosten": WeltRequisiten.leitpfosten(), "strommast": WeltRequisiten.strommast(), "heuballen": WeltRequisiten.heuballen()}
+		"leitpfosten": WeltRequisiten.leitpfosten(), "strommast": WeltRequisiten.strommast(), "heuballen": WeltRequisiten.heuballen(),
+		"schild_zebra": WeltRequisiten.schild_fussgaenger(), "schild_tempo": WeltRequisiten.schild_tempo()}
 	var sicht := {"linde": 600.0, "bank": 220.0, "poller": 200.0, "haltestelle": 350.0, "ortstafel": 350.0, "leitpfosten": 250.0,
-		"strommast": 700.0, "heuballen": 450.0}
+		"strommast": 700.0, "heuballen": 450.0, "schild_zebra": 200.0, "schild_tempo": 250.0}
 	var anzahl := {}
 	var mat := WeltRequisiten.material()
 	for art in lagen:
@@ -919,7 +1076,9 @@ func _baeume() -> void:
 	var krone_st := SurfaceTool.new()
 	krone_st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for b in [[Vector3(0, 0.05, 0), 0.52], [Vector3(0.24, -0.12, 0.12), 0.40], [Vector3(-0.2, -0.1, -0.16), 0.42], [Vector3(0.05, 0.28, -0.05), 0.34]]:
-		krone_st.append_from(ball, 0, Transform3D(Basis().scaled(Vector3.ONE * float(b[1]) * 2.0), b[0]))
+		# Kugelnormalen (Recherche R13): alle Ballen schattieren wie eine weiche Krone, ohne harte Naehte
+		WeltRequisiten.teil(krone_st, ball, Transform3D(Basis().scaled(Vector3.ONE * float(b[1]) * 2.0), b[0]), Color.WHITE,
+			Vector3(0, 0.0, 0), 0.75)
 	var krone := krone_st.commit()
 	for teil in [[stamm, Color(0.32, 0.24, 0.16)], [krone, Color(1, 1, 1)]]:
 		var mm := MultiMesh.new()
