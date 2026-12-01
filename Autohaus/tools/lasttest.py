@@ -80,7 +80,18 @@ def _summen(s: S.Spiel) -> dict:
     return {"roh": roh, "db": db, "umsatz": umsatz, "tage": tage, "n": len(s.verkauft)}
 
 
-def spiele(seed: str, spieltage: int, konfig: dict | None = None) -> dict:
+def _kredit(s: S.Spiel) -> None:
+    """Wie ein umsichtiger Haendler: unter der Reserve die Kreditlinie nutzen (60 Prozent des Bestandswerts, K1),
+    ueber der doppelten Reserve tilgen. Nur fuer die Messung, keine Spielregel."""
+    reserve = s.konfig["bot_reserve_cent"]
+    frei = s.kreditlinie_cent() - s.kreditschuld_cent()
+    if s.kasse_cent < reserve and frei >= 100_000:
+        s.befehl({"art": "kredit_aufnehmen", "betrag_cent": min(frei, 2 * reserve - s.kasse_cent)})
+    elif s.kredit and s.kasse_cent > 3 * reserve:
+        s.befehl({"art": "kredit_tilgen", "betrag_cent": s.kasse_cent - 2 * reserve})
+
+
+def spiele(seed: str, spieltage: int, konfig: dict | None = None, kredit: bool = False) -> dict:
     s = S.Spiel(seed, MODELL, KANON_KERN, dict(konfig if konfig is not None else S.SPIELMODUS), QUESTS, VERHANDLUNG)
     start = time.time()
     quartale, vorher, fix = [], {"db": 0, "umsatz": 0, "fix": 0, "zeit": start}, 0
@@ -93,6 +104,8 @@ def spiele(seed: str, spieltage: int, konfig: dict | None = None) -> dict:
                     s.befehl(b)
                 if not s.ist_ruhetag():
                     _nebenauftraege(s, s.befehl)
+                    if kredit:
+                        _kredit(s)
                 S.bot_auktion(s, s.befehl)
                 for _ in range(3 if s.konfig.get("diagnose", False) else 1):
                     for b in S.bot_befehle(s):
@@ -132,11 +145,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--jahre", type=float, default=3.0)
     ap.add_argument("--seeds", nargs="*", default=["last-a", "last-b", "last-c"])
     ap.add_argument("--json", default="")
+    ap.add_argument("--kredit", action="store_true", help="Bot nutzt die Kreditlinie (Messung, keine Regel)")
     a = ap.parse_args(argv)
     tage = int(a.jahre * SPIELTAGE_JE_JAHR)
     berichte, rot = [], 0
     for seed in a.seeds:
-        r = spiele(seed, tage)
+        r = spiele(seed, tage, kredit=a.kredit)
         berichte.append(r)
         im_band = ZIELBAND_PROZENT[0] <= r["umsatzrendite_prozent"] <= ZIELBAND_PROZENT[1]
         ok = im_band and not r["pleite"] and not r["invarianten"] and r["schnappschuss_gleich"]
