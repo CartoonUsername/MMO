@@ -1314,6 +1314,20 @@ class BauEngine(unittest.TestCase):
         import ausbau_daten as AD
         self.assertEqual(AD.main(["--pruefe"]), 0)
 
+    def test_betriebsfuehrung_aus_daten_mit_quelle(self):
+        """Datenschuld AP29 bis AP34: die Zahlen kommen aus daten/betriebsfuehrung.json, jeder Bereich mit _quelle."""
+        import json
+        import ausbau_daten as AD
+        bf = json.load(open(AD.BETRIEBSFUEHRUNG, encoding="utf-8"))
+        for bereich in ("zweigbetrieb", "personal", "verkaufsprodukte", "inserate", "einkauf", "kundenwerkstatt"):
+            self.assertTrue(bf[bereich].get("_quelle"), bereich)
+        self.assertEqual(S.HOFLEITUNG_EUR_MONAT, bf["zweigbetrieb"]["hofleitung_eur_monat"])
+        self.assertEqual(S.PERSONAL["aufschlag_prozent"], bf["personal"]["aufschlag_prozent"])
+        self.assertEqual(list(S.WERBUNG), bf["inserate"]["werbung"])
+        self.assertEqual(S.EINKAUF["paket_rabatt_promille"], bf["einkauf"]["paket_rabatt_promille"])
+        self.assertEqual(S.KUNDENARBEIT_TAGE, bf["kundenwerkstatt"]["arbeit_tage"])
+        self.assertEqual(S.BANK["mindest_verkaeufe"], bf["verkaufsprodukte"]["bank"]["mindest_verkaeufe"])
+
 
 class ImmobilienEngine(unittest.TestCase):
     """AP28: Grundstuecke kaufen, pachten, verpachten, verkaufen; Abstellplaetze, Beleihung, Grundsteuer."""

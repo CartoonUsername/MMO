@@ -92,44 +92,36 @@ const ZULASSUNG_ORT := "zulassungsstelle"
 const HAENDLERKENNZEICHEN := {"gebuehr_eur": 60, "versicherung_eur": 540, "marktmonate": 12}
 const SCHROTT_ORT := "schrottplatz_immen"
 ## Zweigbetriebe (wie spiel_ref, AP29): Standorte aus K10, Hofleitung je Marktmonat, Ueberfuehrung, Schwerpunkt.
-const HOFLEITUNG_EUR_MONAT := 4148
-const UEBERFUEHRUNG_EUR := 90
-const SCHWERPUNKT_PROMILLE := 1100
+## Zahlen aus daten/betriebsfuehrung.json (AP29 bis AP34), erzeugt nach KernAusbauDaten.
+const HOFLEITUNG_EUR_MONAT: int = KernAusbauDaten.BETRIEBSFUEHRUNG["zweigbetrieb"]["hofleitung_eur_monat"]
+const UEBERFUEHRUNG_EUR: int = KernAusbauDaten.BETRIEBSFUEHRUNG["zweigbetrieb"]["ueberfuehrung_eur"]
+const SCHWERPUNKT_PROMILLE: int = KernAusbauDaten.BETRIEBSFUEHRUNG["zweigbetrieb"]["schwerpunkt_promille"]
 ## Mitarbeiter (wie spiel_ref, AP30): einstellbare Rollen, Anzeige, Fristen, Lohnaufschlag, Material im Haus,
 ## Verkaeufer-Hebel (K1), Stimmung und Namen der Bewerber.
 ## Bank und Zusatzprodukte (wie spiel_ref, AP31).
-const BANK := {"ort": "regionalbank_grauthal", "mindest_verkaeufe": 5, "nachfrage_promille": 1080, "leasing_hoechstalter": 4,
-	"leasing_promille": 400, "laufzeiten": [36, 48, 60]}
-const ZUSATZ := {"zulassung": {"erloes_eur": [110, 110], "aufwand_promille": 300, "quote_promille": 600, "monate": []},
-	"winterraeder": {"erloes_eur": [480, 900], "aufwand_promille": 700, "quote_promille": 200, "monate": [10, 11, 12, 1, 2]}}
-const PRODUKTE := ["garantie", "zulassung", "winterraeder"]
+const BANK: Dictionary = KernAusbauDaten.BETRIEBSFUEHRUNG["verkaufsprodukte"]["bank"]
+const ZUSATZ: Dictionary = KernAusbauDaten.BETRIEBSFUEHRUNG["verkaufsprodukte"]["zusatz"]
+const PRODUKTE: Array = KernAusbauDaten.BETRIEBSFUEHRUNG["verkaufsprodukte"]["produkte"]
 ## Inserate und Werbung (wie spiel_ref, AP32).
-const INSERAT_KANAELE := ["hof", "onlineboerse", "anzeigenblatt"]
-const FOTOS := {"keine": {"anzahl": 0, "minuten": 0}, "handy": {"anzahl": 5, "minuten": 5},
-	"sorgfaeltig": {"anzahl": 12, "minuten": 15}, "profi": {"anzahl": 20, "minuten": 25}}
-const INSERAT_MINUTEN := {"grund": 5, "beschreibung": 10}
-const PROFI_PROMILLE := 1150
-const WERBUNG := [{"kosten_eur": 0, "promille": 0}, {"kosten_eur": 250, "promille": 50}, {"kosten_eur": 600, "promille": 100},
-	{"kosten_eur": 1200, "promille": 150}]
-const EINSTELLBAR := ["mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter", "einkaeufer"]
+const INSERAT_KANAELE: Array = KernAusbauDaten.BETRIEBSFUEHRUNG["inserate"]["kanaele"]
+const FOTOS: Dictionary = KernAusbauDaten.BETRIEBSFUEHRUNG["inserate"]["fotos"]
+const INSERAT_MINUTEN: Dictionary = KernAusbauDaten.BETRIEBSFUEHRUNG["inserate"]["minuten"]
+const PROFI_PROMILLE: int = KernAusbauDaten.BETRIEBSFUEHRUNG["inserate"]["profi_promille"]
+const WERBUNG: Array = KernAusbauDaten.BETRIEBSFUEHRUNG["inserate"]["werbung"]
+const EINSTELLBAR: Array = KernAusbauDaten.BETRIEBSFUEHRUNG["personal"]["einstellbar"]
 ## Einkaeufer und Paketkauf (wie spiel_ref, AP33).
 ## Kundenwerkstatt (wie spiel_ref, AP34).
 ## Markenvertrag (wie spiel_ref, AP36): Zahlen aus daten/fortschritt.json.
 const MARKENVERTRAG := KernAusbauDaten.FORTSCHRITT["markenvertrag"]
-const KUNDENARBEITEN := ["inspektion", "reifenwechsel", "bremsen", "hu_vorbereitung", "zahnriemen", "kupplung"]
-const KUNDENARBEIT_TAGE := {"inspektion": 1, "reifenwechsel": 1, "bremsen": 2, "hu_vorbereitung": 2, "zahnriemen": 3,
-	"kupplung": 4}
-const KUNDENWERKSTATT := {"streuung_prozent": [80, 120], "puffer_markttage": 7, "verspaetung_promille": 700}
-const EINKAUF := {"reserve_eur": 5000, "paket_min": 3, "paket_max": 5, "paket_rabatt_promille": 80, "paket_nummer": 2000000}
-const PERSONAL := {"anzeige_eur": 120, "bewerber_markttage": 14, "kuendigungsfrist_markttage": 28, "aufschlag_prozent": 22,
-	"material_prozent": 30, "verkaeufer_promille": 250, "verkaeufer_deckel_promille": 500,
-	"provision_prozent": 10, "provision_min_eur": 100, "max": {"werkstattmeister": 1, "verkaeufer": 2, "aufbereiter": 2}}
-const STIMMUNGEN := ["kuendigungsbereit", "unzufrieden", "neutral", "zufrieden", "begeistert"]
-const STIMMUNG_FEHLER_PROZENT := [150, 125, 100, 90, 80]
-const VORNAMEN := ["Anja", "Bernd", "Cem", "Dana", "Emil", "Frieda", "Gerrit", "Hilal", "Ivo", "Jana", "Kai", "Lotte",
-	"Mats", "Nele", "Ole", "Pia"]
-const NACHNAMEN := ["Albers", "Brink", "Claasen", "Dreyer", "Engel", "Focke", "Grote", "Hinz", "Iken", "Janssen", "Kruse",
-	"Lohmann", "Meinke", "Nolte", "Ortmann", "Petersen"]
+const KUNDENARBEITEN: Array = KernAusbauDaten.BETRIEBSFUEHRUNG["kundenwerkstatt"]["arbeiten"]
+const KUNDENARBEIT_TAGE: Dictionary = KernAusbauDaten.BETRIEBSFUEHRUNG["kundenwerkstatt"]["arbeit_tage"]
+const KUNDENWERKSTATT: Dictionary = KernAusbauDaten.BETRIEBSFUEHRUNG["kundenwerkstatt"]
+const EINKAUF: Dictionary = KernAusbauDaten.BETRIEBSFUEHRUNG["einkauf"]
+const PERSONAL: Dictionary = KernAusbauDaten.BETRIEBSFUEHRUNG["personal"]
+const STIMMUNGEN: Array = KernAusbauDaten.BETRIEBSFUEHRUNG["personal"]["stimmungen"]
+const STIMMUNG_FEHLER_PROZENT: Array = KernAusbauDaten.BETRIEBSFUEHRUNG["personal"]["stimmung_fehler_prozent"]
+const VORNAMEN: Array = KernAusbauDaten.BETRIEBSFUEHRUNG["personal"]["vornamen"]
+const NACHNAMEN: Array = KernAusbauDaten.BETRIEBSFUEHRUNG["personal"]["nachnamen"]
 const KALTSTART_TREFFER := {"motor": 65, "elektrik": 65}
 const PRUEFROUTINEN := {
 	"kurz": {"id": "routine_kurz", "besichtigungen": 10, "stufe": 1, "minuten": 28, "zeitgewinn_prozent": 25},

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Ausbaudaten fuer die Bau-Engine (AP26) aus daten/betrieb.json (K10), dazu daten/fortschritt.json (AP35).
+"""Ausbaudaten fuer die Bau-Engine (AP26) aus daten/betrieb.json (K10), dazu daten/fortschritt.json (AP35),
+rivalen.json (AP38) und betriebsfuehrung.json (AP29 bis AP34).
 
 Der Python-Kern (spiel_ref) liest sie hier; fuer den Godot-Kern, der keine Dateien lesen darf, schreibt
 dieses Skript dieselben Daten als Konstanten nach godot/kern/wirtschaft/ausbau_daten.gd.
@@ -19,9 +20,19 @@ PROJEKT = os.path.dirname(HIER)
 QUELLE = os.path.join(PROJEKT, "daten", "betrieb.json")
 FORTSCHRITT = os.path.join(PROJEKT, "daten", "fortschritt.json")
 RIVALEN = os.path.join(PROJEKT, "daten", "rivalen.json")
+BETRIEBSFUEHRUNG = os.path.join(PROJEKT, "daten", "betriebsfuehrung.json")
 ZIEL = os.path.join(PROJEKT, "godot", "kern", "wirtschaft", "ausbau_daten.gd")
 # Wirkungen, die der Kern rechnet; die uebrigen stehen in betrieb.json und kommen mit spaeteren Systemen.
 WIRKUNGEN = ("stellplaetze", "hebebuehnen", "kundenstrom_prozent", "grundstueck_qm")
+
+
+def _ohne_kommentar(v):
+    """Entfernt Schluessel mit Unterstrich (_quelle, _hinweis) rekursiv."""
+    if isinstance(v, dict):
+        return {k: _ohne_kommentar(w) for k, w in v.items() if not k.startswith("_")}
+    if isinstance(v, list):
+        return [_ohne_kommentar(w) for w in v]
+    return v
 
 
 def lade(pfad: str = QUELLE) -> dict:
@@ -70,7 +81,11 @@ def lade(pfad: str = QUELLE) -> dict:
     rv = json.load(open(RIVALEN, encoding="utf-8"))
     rivalen = {"rivalen": [{k: v for k, v in r.items() if not k.startswith("_")} for r in rv["rivalen"]],
                "ankauf": {k: v for k, v in rv["ankauf"].items() if not k.startswith("_")}}
-    return {"stufen": stufen, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
+    # Betriebsfuehrung (AP29 bis AP34, bis 2026-12-01 Konstanten im Kern): nur die Fachbereiche, ohne Kopf
+    bf = json.load(open(BETRIEBSFUEHRUNG, encoding="utf-8"))
+    betriebsfuehrung = {k: _ohne_kommentar(bf[k]) for k in
+                        ("zweigbetrieb", "personal", "verkaufsprodukte", "inserate", "einkauf", "kundenwerkstatt")}
+    return {"stufen": stufen, "betriebsfuehrung": betriebsfuehrung, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
             "fortschritt": fortschritt, "rivalen": rivalen,
             "standorte": standorte, "hof_stellplatzkosten_zehntel": round(float(hof["stellplatzkosten_eur_je_markttag"]) * 10),
             "rollen": rollen, "lernen": lernen, "fehler": fehler}
@@ -95,6 +110,7 @@ def als_gdscript(d: dict) -> str:
     zeilen.append("const FEHLER := " + wert(d["fehler"]))
     zeilen.append("const FORTSCHRITT := " + wert(d["fortschritt"]))
     zeilen.append("const RIVALEN := " + wert(d["rivalen"]))
+    zeilen.append("const BETRIEBSFUEHRUNG := " + wert(d["betriebsfuehrung"]))
     return "\n".join(zeilen) + "\n"
 
 

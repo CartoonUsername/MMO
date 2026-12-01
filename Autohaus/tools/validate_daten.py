@@ -108,6 +108,8 @@ LANDKARTE = (
      "zweck": "Haendlerrang als Fortschritt: Nachweise fuer den Aufstieg und Freischaltungen (AP35)"},
     {"datei": "rivalen.json", "pflicht": False, "kapitel": "06",
      "zweck": "Rivalen-Autohaeuser: Einkauf, Preisaktion, Ankaufangebote (AP38)"},
+    {"datei": "betriebsfuehrung.json", "pflicht": False, "kapitel": "06",
+     "zweck": "Zweigbetrieb, Personal, Verkaufsprodukte, Inserate, Einkauf, Kundenwerkstatt (AP29 bis AP34)"},
     {"datei": "assets.json", "pflicht": False, "kapitel": "05",
      "zweck": "Asset-Liste mit Meilenstein, Herkunft, Lizenz, Aufwand und Kosten"},
     {"datei": "meilensteine.json", "pflicht": False, "kapitel": "06",

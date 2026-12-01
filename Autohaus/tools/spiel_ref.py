@@ -187,9 +187,10 @@ SCHROTT_ORT = "schrottplatz_immen"
 # rotem Kennzeichen kostenlos) und eine Stunde. Repariert und aufbereitet wird nur am Hof.
 STANDORTE = AUSBAU["standorte"]
 HOF_STELLPLATZKOSTEN_ZEHNTEL = AUSBAU["hof_stellplatzkosten_zehntel"]
-HOFLEITUNG_EUR_MONAT = 4148
-UEBERFUEHRUNG_EUR = 90
-SCHWERPUNKT_PROMILLE = 1100
+BF = AUSBAU["betriebsfuehrung"]  # daten/betriebsfuehrung.json (AP29 bis AP34)
+HOFLEITUNG_EUR_MONAT = BF["zweigbetrieb"]["hofleitung_eur_monat"]
+UEBERFUEHRUNG_EUR = BF["zweigbetrieb"]["ueberfuehrung_eur"]
+SCHWERPUNKT_PROMILLE = BF["zweigbetrieb"]["schwerpunkt_promille"]
 # Mitarbeiter (AP30, K10 mitarbeiter, Inhaberwunsch V25; Vorschlag Claude): Stelle im Anzeiger ausschreiben (120 EUR),
 # 1 bis 3 Bewerber mit lesbarem Lebenslauf (Vorgaenge, Nacharbeiten, Vielfalt; keine verborgenen Werte), einstellen ab
 # Gehaltswunsch. Lohn je Marktmonat: Fixum anteilig nach Markttagen plus 22 Prozent Arbeitgeberaufschlag (K1), der
@@ -207,12 +208,10 @@ SCHWERPUNKT_PROMILLE = 1100
 # Garantie (K1 gewaehrleistung.garantieprodukt: 150 bis 600 EUR, 60 Prozent eigener Aufwand, 35 Prozent nehmen sie),
 # Zulassungsservice (K1 nebenkosten.zulassung_dienstleistung_eur 110 EUR, 30 Prozent Aufwand, 60 Prozent nehmen ihn),
 # Winterraeder von Oktober bis Februar (480 bis 900 EUR, 70 Prozent Aufwand, 20 Prozent). Ertrag immer nur mit Verkauf.
-BANK = {"ort": "regionalbank_grauthal", "mindest_verkaeufe": 5, "nachfrage_promille": 1080, "leasing_hoechstalter": 4,
-        "leasing_promille": 400, "laufzeiten": (36, 48, 60)}
-ZUSATZ = {"zulassung": {"erloes_eur": (110, 110), "aufwand_promille": 300, "quote_promille": 600, "monate": ()},
-          "winterraeder": {"erloes_eur": (480, 900), "aufwand_promille": 700, "quote_promille": 200,
-                           "monate": (10, 11, 12, 1, 2)}}
-PRODUKTE = ("garantie", "zulassung", "winterraeder")
+_VP = BF["verkaufsprodukte"]
+BANK = dict(_VP["bank"], laufzeiten=tuple(_VP["bank"]["laufzeiten"]))
+ZUSATZ = {k: dict(v, erloes_eur=tuple(v["erloes_eur"]), monate=tuple(v["monate"])) for k, v in _VP["zusatz"].items()}
+PRODUKTE = tuple(_VP["produkte"])
 # Inserate und Werbung (AP32, V26; Vorschlag Claude nach K1 verkaufswahrscheinlichkeit.sichtbarkeit): neu gekaufte Autos
 # stehen erst nur auf dem Hof, ohne Fotos und Beschreibung (Sichtbarkeit rund 0,16 gegen 1,0 beim Referenzinserat).
 # Das Inserat gestaltet der Spieler: Kanaele Hof, Onlineboerse (22 EUR je Marktmonat, K1), Anzeigenblatt (12 EUR);
@@ -220,14 +219,12 @@ PRODUKTE = ("garantie", "zulassung", "winterraeder")
 # mehr Anfragen, K10 fotoplatz); Beschreibung 10 Minuten, Grundaufwand 5: das Referenzinserat dauert 30 Minuten.
 # Werbung in drei Stufen je Marktmonat, anteilig nach Tagen: Anzeiger 250 EUR (+5 Prozent Kunden), Online-Hervorhebung
 # 600 EUR (+10), Kampagne 1.200 EUR (+15).
-INSERAT_KANAELE = ("hof", "onlineboerse", "anzeigenblatt")
-FOTOS = {"keine": {"anzahl": 0, "minuten": 0}, "handy": {"anzahl": 5, "minuten": 5},
-         "sorgfaeltig": {"anzahl": 12, "minuten": 15}, "profi": {"anzahl": 20, "minuten": 25}}
-INSERAT_MINUTEN = {"grund": 5, "beschreibung": 10}
-PROFI_PROMILLE = 1150
-WERBUNG = ({"kosten_eur": 0, "promille": 0}, {"kosten_eur": 250, "promille": 50}, {"kosten_eur": 600, "promille": 100},
-           {"kosten_eur": 1200, "promille": 150})
-EINSTELLBAR = ("mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter", "einkaeufer")
+INSERAT_KANAELE = tuple(BF["inserate"]["kanaele"])
+FOTOS = BF["inserate"]["fotos"]
+INSERAT_MINUTEN = BF["inserate"]["minuten"]
+PROFI_PROMILLE = BF["inserate"]["profi_promille"]
+WERBUNG = tuple(BF["inserate"]["werbung"])
+EINSTELLBAR = tuple(BF["personal"]["einstellbar"])
 # Einkaeufer und Paketkauf (AP33, V26; Vorschlag Claude nach K10 einkaeufer): der Einkaeufer arbeitet einen Auftrag ab
 # (Segmente, Hoechstpreis, Hoechst-km, Reserve auf dem Konto): Sichtpruefung, laesst sichtbare schwere Schaeden stehen,
 # kauft nur unter der Top-down-Grenze (K1), hoechstens 1 + Stufe/2 Autos je Spieltag, im Wettbewerb wie der Spieler.
@@ -240,11 +237,11 @@ EINSTELLBAR = ("mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter", "e
 # plus ein Spieltag; spaeter fertig heisst 30 Prozent Nachlass und Ruf bei Kaeufern -1. Fehler des Mechanikers wie bei
 # eigenen Autos: mit Meister Nacharbeit vor der Abholung, ohne Meister kommt der Kunde zurueck (Kosten, Ruf -1).
 # Ersetzt die Kostendeckungs-Pauschale freier Mechaniker aus AP30.
-KUNDENARBEITEN = ("inspektion", "reifenwechsel", "bremsen", "hu_vorbereitung", "zahnriemen", "kupplung")
-KUNDENARBEIT_TAGE = {"inspektion": 1, "reifenwechsel": 1, "bremsen": 2, "hu_vorbereitung": 2, "zahnriemen": 3,
-                     "kupplung": 4}
-KUNDENWERKSTATT = {"streuung_prozent": (80, 120), "puffer_markttage": 7, "verspaetung_promille": 700}
-EINKAUF = {"reserve_eur": 5000, "paket_min": 3, "paket_max": 5, "paket_rabatt_promille": 80, "paket_nummer": 2_000_000}
+KUNDENARBEITEN = tuple(BF["kundenwerkstatt"]["arbeiten"])
+KUNDENARBEIT_TAGE = BF["kundenwerkstatt"]["arbeit_tage"]
+KUNDENWERKSTATT = {k: (tuple(v) if isinstance(v, list) else v) for k, v in BF["kundenwerkstatt"].items()
+                   if k in ("streuung_prozent", "puffer_markttage", "verspaetung_promille")}
+EINKAUF = BF["einkauf"]
 ROLLEN = AUSBAU["rollen"]
 LERNEN = AUSBAU["lernen"]
 # Haendlerrang als Fortschritt (AP35): Nachweise und Freischaltungen aus daten/fortschritt.json, Eigenkapital,
@@ -255,16 +252,12 @@ MARKENVERTRAG = FORTSCHRITT["markenvertrag"]
 # Rivalen-Autohaeuser (AP38): Zahlen in daten/rivalen.json.
 RIVALEN = AUSBAU["rivalen"]
 FEHLER = AUSBAU["fehler"]
-PERSONAL = {"anzeige_eur": 120, "bewerber_markttage": 14, "kuendigungsfrist_markttage": 28, "aufschlag_prozent": 22,
-            "material_prozent": 30, "verkaeufer_promille": 250, "verkaeufer_deckel_promille": 500,
-            "provision_prozent": 10, "provision_min_eur": 100, "max": {"werkstattmeister": 1, "verkaeufer": 2,
-                                                                       "aufbereiter": 2}}
-STIMMUNGEN = ("kuendigungsbereit", "unzufrieden", "neutral", "zufrieden", "begeistert")
-STIMMUNG_FEHLER_PROZENT = (150, 125, 100, 90, 80)
-VORNAMEN = ("Anja", "Bernd", "Cem", "Dana", "Emil", "Frieda", "Gerrit", "Hilal", "Ivo", "Jana", "Kai", "Lotte",
-            "Mats", "Nele", "Ole", "Pia")
-NACHNAMEN = ("Albers", "Brink", "Claasen", "Dreyer", "Engel", "Focke", "Grote", "Hinz", "Iken", "Janssen", "Kruse",
-             "Lohmann", "Meinke", "Nolte", "Ortmann", "Petersen")
+PERSONAL = {k: v for k, v in BF["personal"].items() if k not in ("einstellbar", "stimmungen", "stimmung_fehler_prozent",
+                                                                  "vornamen", "nachnamen")}
+STIMMUNGEN = tuple(BF["personal"]["stimmungen"])
+STIMMUNG_FEHLER_PROZENT = tuple(BF["personal"]["stimmung_fehler_prozent"])
+VORNAMEN = tuple(BF["personal"]["vornamen"])
+NACHNAMEN = tuple(BF["personal"]["nachnamen"])
 # Einzelne Pruefschritte am Angebot (K9 pruefschritte: Kosten, Minuten, Baugruppen mit Trefferwahrscheinlichkeit).
 PRUEFSCHRITTE = {
     "papierpruefung": {"kosten_eur": 0, "minuten": 15, "treffer": {}},
