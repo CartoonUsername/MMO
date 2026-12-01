@@ -1,0 +1,1158 @@
+{
+ "appid": 1794680,
+ "anzeigename": "Vampire Survivors",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=1794680&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=1794680&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Vampire%20Survivors&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Vampire Survivors",
+ "aufloesung_treffer": [
+  {
+   "id": 1794680,
+   "name": "Vampire Survivors",
+   "typ": "app"
+  },
+  {
+   "id": 3265700,
+   "name": "Vampire Crawlers: The Turbo Wildcard from Vampire Survivors",
+   "typ": "app"
+  },
+  {
+   "id": 3210350,
+   "name": "Vampire Survivors: Ode to Castlevania",
+   "typ": "app"
+  },
+  {
+   "id": 2169090,
+   "name": "Vampire Survivors Soundtrack",
+   "typ": "app"
+  },
+  {
+   "id": 2887680,
+   "name": "Vampire Survivors: Operation Guns",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "Survive1Minute",
+     "percent": "97.8"
+    },
+    {
+     "name": "ReachLV5",
+     "percent": "97.2"
+    },
+    {
+     "name": "ReachLV10",
+     "percent": "95.4"
+    },
+    {
+     "name": "Destroy20Candles",
+     "percent": "95.3"
+    },
+    {
+     "name": "Survive10Minutes",
+     "percent": "93.5"
+    },
+    {
+     "name": "Eat5PotRoast",
+     "percent": "93.4"
+    },
+    {
+     "name": "FindAnOrologion",
+     "percent": "92.8"
+    },
+    {
+     "name": "Have6DifferentWeapons",
+     "percent": "92.7"
+    },
+    {
+     "name": "Defeat5000Enemies",
+     "percent": "90.9"
+    },
+    {
+     "name": "FindAVacuum",
+     "percent": "89.6"
+    },
+    {
+     "name": "FindARosary",
+     "percent": "88.8"
+    },
+    {
+     "name": "ReachLV20InMadForest",
+     "percent": "88.4"
+    },
+    {
+     "name": "GetHolyBookToLevel4",
+     "percent": "87.4"
+    },
+    {
+     "name": "FindAClover",
+     "percent": "87.1"
+    },
+    {
+     "name": "GetHolyWaterToLevel4",
+     "percent": "85.9"
+    },
+    {
+     "name": "GetMagicMissileToLevel7",
+     "percent": "84.7"
+    },
+    {
+     "name": "GetFireWandToLevel4",
+     "percent": "84.5"
+    },
+    {
+     "name": "Recover1000HP",
+     "percent": "84.0"
+    },
+    {
+     "name": "Survive20Minutes",
+     "percent": "84.0"
+    },
+    {
+     "name": "Survive5MinutesWithDiamond",
+     "percent": "83.0"
+    },
+    {
+     "name": "GetGarlicToLevel7",
+     "percent": "81.9"
+    },
+    {
+     "name": "GetLightningRingToLevel4",
+     "percent": "81.8"
+    },
+    {
+     "name": "Defeat3000Skeletons",
+     "percent": "81.2"
+    },
+    {
+     "name": "ReachLV40InLibrary",
+     "percent": "78.5"
+    },
+    {
+     "name": "EvolveMagicWand",
+     "percent": "78.1"
+    },
+    {
+     "name": "DefeatBossLibrary",
+     "percent": "77.6"
+    },
+    {
+     "name": "Survive5MinutesWithKnife",
+     "percent": "77.4"
+    },
+    {
+     "name": "GetRunetracerToLevel7",
+     "percent": "76.7"
+    },
+    {
+     "name": "Unlock3Hypers",
+     "percent": "76.4"
+    },
+    {
+     "name": "Defeat100KEnemies",
+     "percent": "74.4"
+    },
+    {
+     "name": "EvolveFireWand",
+     "percent": "73.3"
+    },
+    {
+     "name": "FindMilkyWayMap",
+     "percent": "72.3"
+    },
+    {
+     "name": "Unlock2Hypers",
+     "percent": "71.9"
+    },
+    {
+     "name": "EvolveAxe",
+     "percent": "71.9"
+    },
+    {
+     "name": "EvolveLightning",
+     "percent": "71.1"
+    },
+    {
+     "name": "Earn5000CoinsInASingleRun",
+     "percent": "70.0"
+    },
+    {
+     "name": "EvolveWhip",
+     "percent": "70.0"
+    },
+    {
+     "name": "GetPeachoneToLevel7",
+     "percent": "69.9"
+    },
+    {
+     "name": "Defeat3000Buers",
+     "percent": "69.8"
+    },
+    {
+     "name": "EvolveSantaWater",
+     "percent": "69.2"
+    },
+    {
+     "name": "FindGrimoire",
+     "percent": "68.8"
+    },
+    {
+     "name": "DefeatBossMadForest",
+     "percent": "68.8"
+    },
+    {
+     "name": "See50Items",
+     "percent": "68.3"
+    },
+    {
+     "name": "EvolveKingBible",
+     "percent": "68.1"
+    },
+    {
+     "name": "FindAStoneMask",
+     "percent": "68.1"
+    },
+    {
+     "name": "EvolveKnife",
+     "percent": "67.4"
+    },
+    {
+     "name": "EvolveGarlic",
+     "percent": "67.3"
+    },
+    {
+     "name": "EvolveCross",
+     "percent": "67.3"
+    },
+    {
+     "name": "DefeatBossPlant",
+     "percent": "62.6"
+    },
+    {
+     "name": "ReachLV60InDairyPlant",
+     "percent": "62.4"
+    },
+    {
+     "name": "FindGouda",
+     "percent": "61.4"
+    },
+    {
+     "name": "EvolveRunetracer",
+     "percent": "59.1"
+    },
+    {
+     "name": "Survive20MinutesWithCurse",
+     "percent": "58.5"
+    },
+    {
+     "name": "Unlock3Hypers_Correct",
+     "percent": "58.3"
+    },
+    {
+     "name": "See60Items",
+     "percent": "58.1"
+    },
+    {
+     "name": "FindCoffinStage3",
+     "percent": "57.4"
+    },
+    {
+     "name": "UniteBirds",
+     "percent": "56.5"
+    },
+    {
+     "name": "FindCoffinStage2",
+     "percent": "55.9"
+    },
+    {
+     "name": "GetPentagramToLevel7",
+     "percent": "55.8"
+    },
+    {
+     "name": "FindRandomazzoT06",
+     "percent": "55.3"
+    },
+    {
+     "name": "FindRandomazzo",
+     "percent": "55.3"
+    },
+    {
+     "name": "MOON14_FindNightSword",
+     "percent": "54.9"
+    },
+    {
+     "name": "FindSorceressTears",
+     "percent": "54.9"
+    },
+    {
+     "name": "DefeatBossTower",
+     "percent": "53.3"
+    },
+    {
+     "name": "FindCoffinStage1",
+     "percent": "52.2"
+    },
+    {
+     "name": "Survive20MinutesWithCross",
+     "percent": "50.9"
+    },
+    {
+     "name": "FindMagicBanger",
+     "percent": "49.7"
+    },
+    {
+     "name": "MOON01_FindCoffin",
+     "percent": "49.2"
+    },
+    {
+     "name": "Unlock4Hypers",
+     "percent": "49.2"
+    },
+    {
+     "name": "FOSC01_FindCoffin",
+     "percent": "48.9"
+    },
+    {
+     "name": "MOON02_Survive15Miang",
+     "percent": "48.7"
+    },
+    {
+     "name": "See70Items",
+     "percent": "48.5"
+    },
+    {
+     "name": "Survive15MinutesInMolise",
+     "percent": "48.0"
+    },
+    {
+     "name": "MOON18_FindMap_Moonspell",
+     "percent": "47.8"
+    },
+    {
+     "name": "MOON03_EvolveSilverWind",
+     "percent": "47.6"
+    },
+    {
+     "name": "Survive10MinutesWithGuns",
+     "percent": "47.6"
+    },
+    {
+     "name": "Survive15MinutesWithSong",
+     "percent": "47.5"
+    },
+    {
+     "name": "EvolvePentagram",
+     "percent": "47.3"
+    },
+    {
+     "name": "Survive15MinutesWithGuns",
+     "percent": "46.5"
+    },
+    {
+     "name": "FOSC22_FindMap_Foscari",
+     "percent": "45.8"
+    },
+    {
+     "name": "FindYellowSignS5",
+     "percent": "45.5"
+    },
+    {
+     "name": "FOSC20_DefeatBossLake",
+     "percent": "45.3"
+    },
+    {
+     "name": "MOON16_DefeatBossRuins",
+     "percent": "45.0"
+    },
+    {
+     "name": "Have6Evolutions",
+     "percent": "44.9"
+    },
+    {
+     "name": "MOON15_EvolveNightSword",
+     "percent": "43.6"
+    },
+    {
+     "name": "FindCoffinStage4",
+     "percent": "43.5"
+    },
+    {
+     "name": "FOSC03_GetStreamToLevel6",
+     "percent": "43.4"
+    },
+    {
+     "name": "Defeat3000Hydra",
+     "percent": "43.3"
+    },
+    {
+     "name": "FOSC04_GetStrikeToLevel6",
+     "percent": "43.1"
+    },
+    {
+     "name": "FOSC02_Survive15Eleanor",
+     "percent": "42.3"
+    },
+    {
+     "name": "MOON05_EvolveFourSeasons",
+     "percent": "42.2"
+    },
+    {
+     "name": "FOSC05_UniteSpells",
+     "percent": "42.0"
+    },
+    {
+     "name": "FindManyOrologions",
+     "percent": "41.5"
+    },
+    {
+     "name": "See80Items",
+     "percent": "40.9"
+    },
+    {
+     "name": "MOON07_EvolveSummonNight",
+     "percent": "40.3"
+    },
+    {
+     "name": "MOON04_Survive15Menya",
+     "percent": "39.7"
+    },
+    {
+     "name": "Survive15MinutesWithGatti",
+     "percent": "38.8"
+    },
+    {
+     "name": "EvolveGuns",
+     "percent": "38.7"
+    },
+    {
+     "name": "ReachLV100WithMortaccio",
+     "percent": "38.7"
+    },
+    {
+     "name": "DefeatBossChapel",
+     "percent": "38.5"
+    },
+    {
+     "name": "FindCoffinStage5",
+     "percent": "37.7"
+    },
+    {
+     "name": "Defeat3000Milk",
+     "percent": "37.4"
+    },
+    {
+     "name": "EvolveSongOfMana",
+     "percent": "37.3"
+    },
+    {
+     "name": "FOSC06_Survive15Viktor",
+     "percent": "37.2"
+    },
+    {
+     "name": "FOSC07_EvolveEskizzibur",
+     "percent": "37.0"
+    },
+    {
+     "name": "Survive30MinutesInGreenAcres",
+     "percent": "36.8"
+    },
+    {
+     "name": "GetTorroneToLevel9",
+     "percent": "36.5"
+    },
+    {
+     "name": "Survive30MinutesWithAxe",
+     "percent": "36.0"
+    },
+    {
+     "name": "MOON09_EvolveMirageRobe",
+     "percent": "35.8"
+    },
+    {
+     "name": "MOON06_Survive15Syuuto",
+     "percent": "35.6"
+    },
+    {
+     "name": "Unlock5Hypers",
+     "percent": "35.6"
+    },
+    {
+     "name": "BuyGlassMask",
+     "percent": "35.2"
+    },
+    {
+     "name": "See90Items",
+     "percent": "34.9"
+    },
+    {
+     "name": "ReachLV99WithPoppea",
+     "percent": "34.5"
+    },
+    {
+     "name": "FindYellowSign",
+     "percent": "34.4"
+    },
+    {
+     "name": "Survive15MinutesWithShadow",
+     "percent": "34.3"
+    },
+    {
+     "name": "ReachLV100WithCavallo",
+     "percent": "34.2"
+    },
+    {
+     "name": "Survive15MinutesInMoongolow",
+     "percent": "34.1"
+    },
+    {
+     "name": "ReachLV99WithPugnala",
+     "percent": "33.5"
+    },
+    {
+     "name": "EvolveGatti",
+     "percent": "32.9"
+    },
+    {
+     "name": "ReachLV99WithKroci",
+     "percent": "32.7"
+    },
+    {
+     "name": "FOSC09_EvolveFlashArrow",
+     "percent": "32.4"
+    },
+    {
+     "name": "FOSC08_Survive15Keira",
+     "percent": "32.2"
+    },
+    {
+     "name": "Survive30MinutesInBoneZone",
+     "percent": "31.7"
+    },
+    {
+     "name": "MOON08_Survive15BabiOnna",
+     "percent": "31.5"
+    },
+    {
+     "name": "ReachLV99WithLama",
+     "percent": "31.0"
+    },
+    {
+     "name": "EvolveShadow",
+     "percent": "30.4"
+    },
+    {
+     "name": "Survive15MinutesWithWind",
+     "percent": "30.2"
+    },
+    {
+     "name": "See100Items",
+     "percent": "29.8"
+    },
+    {
+     "name": "ReachLV99WithConcetta",
+     "percent": "29.6"
+    },
+    {
+     "name": "MOON10_Survive15McCoy",
+     "percent": "28.6"
+    },
+    {
+     "name": "FOSC14_EvolvePrismatic",
+     "percent": "28.3"
+    },
+    {
+     "name": "ReachLV99WithGiovanna",
+     "percent": "28.1"
+    },
+    {
+     "name": "ReachLV99WithImelda",
+     "percent": "27.5"
+    },
+    {
+     "name": "FindGGospel",
+     "percent": "27.4"
+    },
+    {
+     "name": "EvolveWind",
+     "percent": "27.4"
+    },
+    {
+     "name": "FOSC10_BreakSeal1",
+     "percent": "27.3"
+    },
+    {
+     "name": "ReachLV99WithGennaro",
+     "percent": "27.2"
+    },
+    {
+     "name": "DefeatBossChapel2",
+     "percent": "27.1"
+    },
+    {
+     "name": "ObtainTheInfiniteCorridor",
+     "percent": "26.6"
+    },
+    {
+     "name": "ReachLV99WithAntonio",
+     "percent": "26.3"
+    },
+    {
+     "name": "FOSC16_EvolveShadow",
+     "percent": "26.2"
+    },
+    {
+     "name": "ReachLV99WithPorta",
+     "percent": "26.2"
+    },
+    {
+     "name": "MOON11_Defeat100kVanya",
+     "percent": "26.1"
+    },
+    {
+     "name": "Defeat6000StageKillers",
+     "percent": "26.1"
+    },
+    {
+     "name": "FOSC15_Survive15Genevieve",
+     "percent": "26.0"
+    },
+    {
+     "name": "FOSC11_BreakSeal2",
+     "percent": "26.0"
+    },
+    {
+     "name": "ReachLV99WithDommario",
+     "percent": "26.0"
+    },
+    {
+     "name": "ObtainTheCrimsonShroud",
+     "percent": "25.9"
+    },
+    {
+     "name": "Survive31MinutesInLibrary",
+     "percent": "25.9"
+    },
+    {
+     "name": "MOON17_EvolveBubbles",
+     "percent": "25.7"
+    },
+    {
+     "name": "FindAntidote",
+     "percent": "25.2"
+    },
+    {
+     "name": "ReachLV99WithPoe",
+     "percent": "25.1"
+    },
+    {
+     "name": "ReachLV99WithPasqualina",
+     "percent": "25.1"
+    },
+    {
+     "name": "FOSC12_BreakSeal3",
+     "percent": "24.8"
+    },
+    {
+     "name": "MOON12_Defeat100kVadjouel",
+     "percent": "24.7"
+    },
+    {
+     "name": "SurviveUntilTheEndOfWhiteout",
+     "percent": "24.3"
+    },
+    {
+     "name": "FOSC13_Survive15Luminaire",
+     "percent": "24.2"
+    },
+    {
+     "name": "FindForbiddenScroll",
+     "percent": "24.2"
+    },
+    {
+     "name": "FOSC19_Defeat6kHorror",
+     "percent": "23.7"
+    },
+    {
+     "name": "FindManyRosaries",
+     "percent": "23.5"
+    },
+    {
+     "name": "FOSC21_DefeatBossAbyss",
+     "percent": "23.5"
+    },
+    {
+     "name": "Survive31MinutesInForest",
+     "percent": "23.5"
+    },
+    {
+     "name": "ReachLV99WithArca",
+     "percent": "23.2"
+    },
+    {
+     "name": "GetGlassFandangoToLevel7",
+     "percent": "23.1"
+    },
+    {
+     "name": "MOON13_Defeat6kWater",
+     "percent": "22.6"
+    },
+    {
+     "name": "FOSC17_Defeat100kGenevieve",
+     "percent": "22.4"
+    },
+    {
+     "name": "ReachLV99WithClerici",
+     "percent": "22.4"
+    },
+    {
+     "name": "FOSC18_Defeat6kFairy",
+     "percent": "22.1"
+    },
+    {
+     "name": "ObtainAllRelics",
+     "percent": "21.9"
+    },
+    {
+     "name": "ReachLV100WithOsole",
+     "percent": "21.8"
+    },
+    {
+     "name": "ReachLV99WithChristine",
+     "percent": "20.9"
+    },
+    {
+     "name": "Survive15MinutesInBossRash",
+     "percent": "20.7"
+    },
+    {
+     "name": "Survive31MinutesInTower",
+     "percent": "20.7"
+    },
+    {
+     "name": "ReachLV100WithRamba",
+     "percent": "20.5"
+    },
+    {
+     "name": "ObtainSeventhTrumpet",
+     "percent": "20.3"
+    },
+    {
+     "name": "ObtainGraciasMirror",
+     "percent": "20.2"
+    },
+    {
+     "name": "Survive31MinutesInDairyPlant",
+     "percent": "19.6"
+    },
+    {
+     "name": "EvolveBracelet",
+     "percent": "19.1"
+    },
+    {
+     "name": "GalloDivano",
+     "percent": "19.0"
+    },
+    {
+     "name": "Banish10Items",
+     "percent": "18.5"
+    },
+    {
+     "name": "EvolveGlassFandango",
+     "percent": "17.8"
+    },
+    {
+     "name": "FindAnArmaDio",
+     "percent": "16.8"
+    },
+    {
+     "name": "ReachLV100WithAmbrojoe",
+     "percent": "16.8"
+    },
+    {
+     "name": "EvolveAll",
+     "percent": "16.4"
+    },
+    {
+     "name": "FindManyChickens",
+     "percent": "15.8"
+    },
+    {
+     "name": "FindAtlas",
+     "percent": "15.8"
+    },
+    {
+     "name": "GreatestJubilee",
+     "percent": "14.5"
+    },
+    {
+     "name": "ReachLV80InverseForest",
+     "percent": "13.8"
+    },
+    {
+     "name": "ReachLV80InverseTower",
+     "percent": "13.4"
+    },
+    {
+     "name": "Survive20MinutesInLaborratory",
+     "percent": "13.2"
+    },
+    {
+     "name": "GetJavelinToLevel7",
+     "percent": "13.2"
+    },
+    {
+     "name": "Defeat100kWithSigma",
+     "percent": "13.2"
+    },
+    {
+     "name": "FindChaosMalachite",
+     "percent": "12.9"
+    },
+    {
+     "name": "FindApoplexy",
+     "percent": "12.9"
+    },
+    {
+     "name": "ReachLV80InverseLibrary",
+     "percent": "12.6"
+    },
+    {
+     "name": "CompleteCollection",
+     "percent": "12.2"
+    },
+    {
+     "name": "EvolveJavelin",
+     "percent": "12.0"
+    },
+    {
+     "name": "DefeatManyBats",
+     "percent": "11.8"
+    },
+    {
+     "name": "FindTrisection",
+     "percent": "11.5"
+    },
+    {
+     "name": "FindChaosRosalia",
+     "percent": "11.5"
+    },
+    {
+     "name": "FindMap_AstralStair",
+     "percent": "11.4"
+    },
+    {
+     "name": "HitManyEnemiesWithTrain",
+     "percent": "11.1"
+    },
+    {
+     "name": "DefeatShootingEnemies",
+     "percent": "10.8"
+    },
+    {
+     "name": "FindAParmAegis",
+     "percent": "10.8"
+    },
+    {
+     "name": "FindManyClovers",
+     "percent": "10.7"
+    },
+    {
+     "name": "Banish20Items",
+     "percent": "10.0"
+    },
+    {
+     "name": "FindChaosAltemanna",
+     "percent": "9.9"
+    },
+    {
+     "name": "FindManyGoldenFinger",
+     "percent": "9.6"
+    },
+    {
+     "name": "EvolveBattilia",
+     "percent": "9.2"
+    },
+    {
+     "name": "GetPhas3rToLevel7",
+     "percent": "9.2"
+    },
+    {
+     "name": "EvolvePhas3r",
+     "percent": "8.7"
+    },
+    {
+     "name": "Survive20MinutesInSpace54",
+     "percent": "8.6"
+    },
+    {
+     "name": "FindChickenClock",
+     "percent": "8.2"
+    },
+    {
+     "name": "FindBraveStory",
+     "percent": "8.2"
+    },
+    {
+     "name": "EvolveOfGaea",
+     "percent": "7.1"
+    },
+    {
+     "name": "CastForbiddenBox",
+     "percent": "6.6"
+    },
+    {
+     "name": "Survive20minutesInWestwoods",
+     "percent": "6.5"
+    },
+    {
+     "name": "GetMagiStoneToLevel7",
+     "percent": "6.4"
+    },
+    {
+     "name": "EvolveOfGaea_Fix",
+     "percent": "6.4"
+    },
+    {
+     "name": "Dark_06Darkasso",
+     "percent": "6.1"
+    },
+    {
+     "name": "ObtainDarkasso",
+     "percent": "6.1"
+    },
+    {
+     "name": "EvolveAmmoAppalate",
+     "percent": "6.0"
+    },
+    {
+     "name": "FindMasquerade",
+     "percent": "5.7"
+    },
+    {
+     "name": "FindKaromasMana",
+     "percent": "5.5"
+    },
+    {
+     "name": "EvolveMagiStone",
+     "percent": "5.2"
+    },
+    {
+     "name": "Banish40Items",
+     "percent": "5.2"
+    },
+    {
+     "name": "Defeat0EnemiesInCoop",
+     "percent": "4.8"
+    },
+    {
+     "name": "CompleteAdv_AGarlicParadise",
+     "percent": "4.3"
+    },
+    {
+     "name": "Dark_12Shemoon",
+     "percent": "3.9"
+    },
+    {
+     "name": "Dark_10Santa",
+     "percent": "3.8"
+    },
+    {
+     "name": "Dark_01SpaceDude",
+     "percent": "3.8"
+    },
+    {
+     "name": "ReachLV80InverseWarehouse",
+     "percent": "3.7"
+    },
+    {
+     "name": "Dark_21Robert",
+     "percent": "3.6"
+    },
+    {
+     "name": "FindRecycle",
+     "percent": "3.1"
+    },
+    {
+     "name": "FindChaosLazulia",
+     "percent": "3.1"
+    },
+    {
+     "name": "CompleteAdv_WorldOfLightAndDark",
+     "percent": "3.1"
+    },
+    {
+     "name": "Dark_03Gazebo",
+     "percent": "2.7"
+    },
+    {
+     "name": "Banish80Items",
+     "percent": "2.3"
+    },
+    {
+     "name": "Dark_13Chula",
+     "percent": "1.9"
+    },
+    {
+     "name": "CompleteAdv_ToEndAnIceAge",
+     "percent": "1.9"
+    },
+    {
+     "name": "Dark_18Challenge",
+     "percent": "1.8"
+    },
+    {
+     "name": "Dark_05Appunta",
+     "percent": "1.8"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Vampire Survivors",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "20. Okt. 2022"
+  },
+  "achievements": {
+   "total": 243,
+   "highlighted": [
+    {
+     "icon": "e3a90bb8e2cb0c4a81199ed0d174b11a01a426fe.jpg",
+     "localized_name": "Flügel",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Flügel",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1794680/e3a90bb8e2cb0c4a81199ed0d174b11a01a426fe.jpg"
+    },
+    {
+     "icon": "f16b40537a1b8417c00c1b92fd1ae0347b5adb2e.jpg",
+     "localized_name": "Krone",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Krone",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1794680/f16b40537a1b8417c00c1b92fd1ae0347b5adb2e.jpg"
+    },
+    {
+     "icon": "219e279c2fe7559d13aae15ac6117b56ed5a8eb9.jpg",
+     "localized_name": "Hohlherz",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Hohlherz",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1794680/219e279c2fe7559d13aae15ac6117b56ed5a8eb9.jpg"
+    },
+    {
+     "icon": "7b8919c85b4340e77d4f6b18b16c4c01c22347a3.jpg",
+     "localized_name": "Runensprüher",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Runensprüher",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1794680/7b8919c85b4340e77d4f6b18b16c4c01c22347a3.jpg"
+    },
+    {
+     "icon": "89cf55e47ee17d08050ee298a495f176addc362c.jpg",
+     "localized_name": "Taube",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Taube",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1794680/89cf55e47ee17d08050ee298a495f176addc362c.jpg"
+    },
+    {
+     "icon": "cbad0ceb81d394d62b3e7fdf1153914426918c07.jpg",
+     "localized_name": "Arca",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Arca",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1794680/cbad0ceb81d394d62b3e7fdf1153914426918c07.jpg"
+    },
+    {
+     "icon": "577e617702cbb9b5e8c85acf30b2f87f36090985.jpg",
+     "localized_name": "Armschiene",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Armschiene",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1794680/577e617702cbb9b5e8c85acf30b2f87f36090985.jpg"
+    },
+    {
+     "icon": "c798092d39e7200f19323ee67d354c20355a0b05.jpg",
+     "localized_name": "Kandelabrador",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Kandelabrador",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1794680/c798092d39e7200f19323ee67d354c20355a0b05.jpg"
+    },
+    {
+     "icon": "7f6b5da4c56f1f3240a139408f480ac3c94e3b2b.jpg",
+     "localized_name": "Porta",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Porta",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1794680/7f6b5da4c56f1f3240a139408f480ac3c94e3b2b.jpg"
+    },
+    {
+     "icon": "aab613221e2366c0b529cf5d28766e99c286dcfb.jpg",
+     "localized_name": "Verdoppler",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Verdoppler",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1794680/aab613221e2366c0b529cf5d28766e99c286dcfb.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "poncle"
+  ],
+  "publishers": [
+   "poncle"
+  ],
+  "genres": [
+   {
+    "id": "1",
+    "description": "Action"
+   },
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "3",
+    "description": "Rollenspiel"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 499,
+   "final": 499,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$4.99"
+  },
+  "dlc_anzahl": 9,
+  "categories": [
+   "Einzelspieler",
+   "Mehrspieler",
+   "Koop",
+   "Online-Koop",
+   "Steam-Errungenschaften",
+   "Volle Controllerunterstützung",
+   "Steam-Sammelkarten",
+   "Steam Cloud",
+   "Remote Play Together",
+   "Familienbibliothek"
+  ]
+ }
+}

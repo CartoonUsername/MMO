@@ -1,0 +1,238 @@
+{
+ "appid": 362620,
+ "anzeigename": "Software Inc.",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=362620&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=362620&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Software%20Inc&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Software Inc",
+ "aufloesung_treffer": [
+  {
+   "id": 362620,
+   "name": "Software Inc.",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "PLATINUM",
+     "percent": "7.8"
+    },
+    {
+     "name": "DEDICATION",
+     "percent": "2.3"
+    },
+    {
+     "name": "FPSEASON",
+     "percent": "1.7"
+    },
+    {
+     "name": "MORETIME",
+     "percent": "1.4"
+    },
+    {
+     "name": "COPYGOLD",
+     "percent": "0.6"
+    },
+    {
+     "name": "BUYOUTSTREAK",
+     "percent": "0.6"
+    },
+    {
+     "name": "LIFETIME",
+     "percent": "0.5"
+    },
+    {
+     "name": "FEATURECREEP",
+     "percent": "0.4"
+    },
+    {
+     "name": "POLICEDRONE",
+     "percent": "0.4"
+    },
+    {
+     "name": "SPIFFBREAK",
+     "percent": "0.4"
+    },
+    {
+     "name": "FIREPERISH",
+     "percent": "0.4"
+    },
+    {
+     "name": "EMPLOYEESUIT",
+     "percent": "0.3"
+    },
+    {
+     "name": "PROPERCOOP",
+     "percent": "0.2"
+    },
+    {
+     "name": "FULLMETA",
+     "percent": "0.2"
+    },
+    {
+     "name": "BUYPLAYER",
+     "percent": "0.1"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Software Inc.",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "1. Mai 2015"
+  },
+  "achievements": {
+   "total": 15,
+   "highlighted": [
+    {
+     "icon": "ee05816cd92f0787c90ce7e284d7956fb20d78e2.jpg",
+     "localized_name": "Let's go deeper",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Let's go deeper",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/362620/ee05816cd92f0787c90ce7e284d7956fb20d78e2.jpg"
+    },
+    {
+     "icon": "10a8f64a411e177a8338b397f9741bb59968db0a.jpg",
+     "localized_name": "This is fine",
+     "archived": 0,
+     "hidden": 0,
+     "name": "This is fine",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/362620/10a8f64a411e177a8338b397f9741bb59968db0a.jpg"
+    },
+    {
+     "icon": "0992098892642baec209d27383ea27dbf4aa8f6f.jpg",
+     "localized_name": "Need more time",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Need more time",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/362620/0992098892642baec209d27383ea27dbf4aa8f6f.jpg"
+    },
+    {
+     "icon": "61e73ec3210c59af4a00d555157cef72b54ecb66.jpg",
+     "localized_name": "A lifetime",
+     "archived": 0,
+     "hidden": 0,
+     "name": "A lifetime",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/362620/61e73ec3210c59af4a00d555157cef72b54ecb66.jpg"
+    },
+    {
+     "icon": "13ac1d99048b588701660e598f5d608668a8db4f.jpg",
+     "localized_name": "Frames per season",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Frames per season",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/362620/13ac1d99048b588701660e598f5d608668a8db4f.jpg"
+    },
+    {
+     "icon": "61f97722eec86106c10235fbc0abd2f73d1a0df1.jpg",
+     "localized_name": "Bad company",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Bad company",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/362620/61f97722eec86106c10235fbc0abd2f73d1a0df1.jpg"
+    },
+    {
+     "icon": "f9383de493f23a56552040ece4744f1373c08a4d.jpg",
+     "localized_name": "That's pretty spiffing",
+     "archived": 0,
+     "hidden": 0,
+     "name": "That's pretty spiffing",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/362620/f9383de493f23a56552040ece4744f1373c08a4d.jpg"
+    },
+    {
+     "icon": "2b745e9130e6337272d6a2921e77bb3657fffb24.jpg",
+     "localized_name": "Oh yeah!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Oh yeah!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/362620/2b745e9130e6337272d6a2921e77bb3657fffb24.jpg"
+    },
+    {
+     "icon": "541765eb1ae3198709de9f240f5b73fd6d6c8456.jpg",
+     "localized_name": "PvPayout",
+     "archived": 0,
+     "hidden": 0,
+     "name": "PvPayout",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/362620/541765eb1ae3198709de9f240f5b73fd6d6c8456.jpg"
+    },
+    {
+     "icon": "af757a4f7dc67e499daefb330f71badc80ac4cd8.jpg",
+     "localized_name": "Co-optimized",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Co-optimized",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/362620/af757a4f7dc67e499daefb330f71badc80ac4cd8.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Coredumping"
+  ],
+  "publishers": [
+   "Coredumping"
+  ],
+  "genres": [
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "2",
+    "description": "Strategie"
+   },
+   {
+    "id": "70",
+    "description": "Early Access"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 2299,
+   "final": 2299,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$22.99"
+  },
+  "dlc_anzahl": 0,
+  "categories": [
+   "Einzelspieler",
+   "Mehrspieler",
+   "PvP",
+   "Online-PvP",
+   "LAN-PvP",
+   "Koop",
+   "Online-Koop",
+   "LAN-Koop",
+   "Plattformübergreifender Mehrspieler",
+   "Steam-Errungenschaften",
+   "Steam Workshop",
+   "Anpassbare Textgröße",
+   "Kamerakomfort",
+   "Farbalternativen",
+   "Benutzerdefinierte Lautstärkeregelung",
+   "Einstellbarer Schwierigkeitsgrad",
+   "Spielbar ohne zeitgesteuerte Eingabe",
+   "Jederzeit speichern",
+   "Stereo-Sound",
+   "Surround-Sound",
+   "Steam Cloud",
+   "Familienbibliothek"
+  ]
+ }
+}

@@ -1,0 +1,2101 @@
+{
+ "appid": 3070070,
+ "kurzname": "TCG Card Shop Simulator",
+ "gruppe": "laden",
+ "abrufdatum": "2026-11-27",
+ "appdetails_http": 200,
+ "appdetails": {
+  "type": "game",
+  "name": "TCG Card Shop Simulator",
+  "steam_appid": 3070070,
+  "required_age": 0,
+  "is_free": false,
+  "controller_support": "full",
+  "detailed_description": "TCG Card Shop Simulator ist eine Sammelkarten-Shop-Simulation, in der du Booster-Packs verkaufst, um Geld zu verdienen und dein Kartengeschäft aufzubauen.<br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/9f8784083b81461a0fcc13442282745e.poster.avif?t=1793152078\" width=600 height=338 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/9f8784083b81461a0fcc13442282745e.webm?t=1793152078\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/9f8784083b81461a0fcc13442282745e.mp4?t=1793152078\" type=\"video/mp4\"></video></span><br><br>Verwalte deinen Shop:<br>Gestalte deinen eigenen TCG-Shop. Ordne Regale und Karten-Packs, um deinen Kunden ein reibungsloses und einfaches Einkaufserlebnis zu bieten.<br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/d5466d1f1cdfe40ab1203155d1cc72cc.poster.avif?t=1793152078\" width=600 height=338 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/d5466d1f1cdfe40ab1203155d1cc72cc.webm?t=1793152078\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/d5466d1f1cdfe40ab1203155d1cc72cc.mp4?t=1793152078\" type=\"video/mp4\"></video></span><br><br>Kartensammlung:<br>Öffne die Booster-Packs selbst und sammle die Karten. Finde seltene Karten und verkaufe sie, um ein Vermögen zu machen, oder behalte sie, um deine Kartensammlung zu vervollständigen.<br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/d05aad83593e0849a1f6904d4970e109.poster.avif?t=1793152078\" width=600 height=338 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/d05aad83593e0849a1f6904d4970e109.webm?t=1793152078\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/d05aad83593e0849a1f6904d4970e109.mp4?t=1793152078\" type=\"video/mp4\"></video></span><br><br>Spiel moderieren:<br>Lege dein Kartenspielformat und die Gebühr fest und lade Spieler zu Kartenspielen in deinen Shop ein. Achte darauf, dass dein Shop sauber und hygienisch ist, sonst verlassen ihn die Spieler womöglich!<br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/153eb4e293d32b366ea38984e8dec12c.poster.avif?t=1793152078\" width=600 height=338 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/153eb4e293d32b366ea38984e8dec12c.webm?t=1793152078\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/153eb4e293d32b366ea38984e8dec12c.mp4?t=1793152078\" type=\"video/mp4\"></video></span><br><br>Produkte bestellen:<br>Besorge dir verschiedene Booster-Packs und Kartenspielprodukte. Verfolge aktuelle Trends und passe dein Inventar an die sich ständig ändernden Bedürfnisse deiner Kunden an.<br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/5c4e1fbe14e8db61d596a6f0639f8ad6.poster.avif?t=1793152078\" width=600 height=338 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/5c4e1fbe14e8db61d596a6f0639f8ad6.webm?t=1793152078\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/5c4e1fbe14e8db61d596a6f0639f8ad6.mp4?t=1793152078\" type=\"video/mp4\"></video></span><br><br>Erweitere dein Geschäft:<br>Erziele Gewinne, die du in deinen Shop reinvestieren kannst. Erweitere deine Fläche, schalte neue Kartensets frei und rüste deine Einrichtungen auf, um noch mehr Kunden zu gewinnen und deinen Umsatz zu steigern.<br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/30e3f795b4191ced9c17ada5ed1190ab.poster.avif?t=1793152078\" width=600 height=338 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/30e3f795b4191ced9c17ada5ed1190ab.webm?t=1793152078\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/30e3f795b4191ced9c17ada5ed1190ab.mp4?t=1793152078\" type=\"video/mp4\"></video></span>",
+  "about_the_game": "TCG Card Shop Simulator ist eine Sammelkarten-Shop-Simulation, in der du Booster-Packs verkaufst, um Geld zu verdienen und dein Kartengeschäft aufzubauen.<br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/9f8784083b81461a0fcc13442282745e.poster.avif?t=1793152078\" width=600 height=338 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/9f8784083b81461a0fcc13442282745e.webm?t=1793152078\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/9f8784083b81461a0fcc13442282745e.mp4?t=1793152078\" type=\"video/mp4\"></video></span><br><br>Verwalte deinen Shop:<br>Gestalte deinen eigenen TCG-Shop. Ordne Regale und Karten-Packs, um deinen Kunden ein reibungsloses und einfaches Einkaufserlebnis zu bieten.<br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/d5466d1f1cdfe40ab1203155d1cc72cc.poster.avif?t=1793152078\" width=600 height=338 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/d5466d1f1cdfe40ab1203155d1cc72cc.webm?t=1793152078\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/d5466d1f1cdfe40ab1203155d1cc72cc.mp4?t=1793152078\" type=\"video/mp4\"></video></span><br><br>Kartensammlung:<br>Öffne die Booster-Packs selbst und sammle die Karten. Finde seltene Karten und verkaufe sie, um ein Vermögen zu machen, oder behalte sie, um deine Kartensammlung zu vervollständigen.<br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/d05aad83593e0849a1f6904d4970e109.poster.avif?t=1793152078\" width=600 height=338 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/d05aad83593e0849a1f6904d4970e109.webm?t=1793152078\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/d05aad83593e0849a1f6904d4970e109.mp4?t=1793152078\" type=\"video/mp4\"></video></span><br><br>Spiel moderieren:<br>Lege dein Kartenspielformat und die Gebühr fest und lade Spieler zu Kartenspielen in deinen Shop ein. Achte darauf, dass dein Shop sauber und hygienisch ist, sonst verlassen ihn die Spieler womöglich!<br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/153eb4e293d32b366ea38984e8dec12c.poster.avif?t=1793152078\" width=600 height=338 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/153eb4e293d32b366ea38984e8dec12c.webm?t=1793152078\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/153eb4e293d32b366ea38984e8dec12c.mp4?t=1793152078\" type=\"video/mp4\"></video></span><br><br>Produkte bestellen:<br>Besorge dir verschiedene Booster-Packs und Kartenspielprodukte. Verfolge aktuelle Trends und passe dein Inventar an die sich ständig ändernden Bedürfnisse deiner Kunden an.<br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/5c4e1fbe14e8db61d596a6f0639f8ad6.poster.avif?t=1793152078\" width=600 height=338 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/5c4e1fbe14e8db61d596a6f0639f8ad6.webm?t=1793152078\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/5c4e1fbe14e8db61d596a6f0639f8ad6.mp4?t=1793152078\" type=\"video/mp4\"></video></span><br><br>Erweitere dein Geschäft:<br>Erziele Gewinne, die du in deinen Shop reinvestieren kannst. Erweitere deine Fläche, schalte neue Kartensets frei und rüste deine Einrichtungen auf, um noch mehr Kunden zu gewinnen und deinen Umsatz zu steigern.<br><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/30e3f795b4191ced9c17ada5ed1190ab.poster.avif?t=1793152078\" width=600 height=338 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/30e3f795b4191ced9c17ada5ed1190ab.webm?t=1793152078\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/extras/30e3f795b4191ced9c17ada5ed1190ab.mp4?t=1793152078\" type=\"video/mp4\"></video></span>",
+  "short_description": "Eröffne deinen eigenen Kartenspielladen. Fülle deine Regale mit den neuesten Booster-Packs oder öffne die Kartenpakete und sammle die Karten für dich selbst. Lege deine Preise selbst fest, stelle Personal ein, veranstalte Events und erweitere deinen Kartenladen.",
+  "supported_languages": "Englisch, Französisch, Italienisch, Deutsch, Spanisch – Spanien, Japanisch, Koreanisch, Chinesisch (vereinfacht), Chinesisch (traditionell), Brasilianisches Portugiesisch, Portugiesisch – Portugal, Spanisch – Lateinamerika",
+  "reviews": "80% – OpenCritic<br>",
+  "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/b4f36532c943011a9f1600c2585ca7065ef5b1bb/header.jpg?t=1793152078",
+  "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/b3dae7c79dfb4381561d0ee466dde3d2f41246c8/capsule_231x87.jpg?t=1793152078",
+  "capsule_imagev5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/b3dae7c79dfb4381561d0ee466dde3d2f41246c8/capsule_184x69.jpg?t=1793152078",
+  "website": null,
+  "pc_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"><li><strong>Betriebssystem:</strong> Windows (64-bit) 10<br></li><li><strong>Prozessor:</strong> Intel Core i5-3550<br></li><li><strong>Arbeitsspeicher:</strong> 8 GB RAM<br></li><li><strong>Grafik:</strong> NVidia GeForce GTX 1050<br></li><li><strong>DirectX:</strong> Version 11<br></li><li><strong>Speicherplatz:</strong> 5 GB verfügbarer Speicherplatz</li></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"><li><strong>Betriebssystem:</strong> Windows (64-bit) 10<br></li><li><strong>Prozessor:</strong> Intel Core i5-6400<br></li><li><strong>Arbeitsspeicher:</strong> 8 GB RAM<br></li><li><strong>Grafik:</strong> NVidia GeForce GTX 1070<br></li><li><strong>DirectX:</strong> Version 11<br></li><li><strong>Speicherplatz:</strong> 5 GB verfügbarer Speicherplatz</li></ul>"
+  },
+  "mac_requirements": [],
+  "linux_requirements": [],
+  "legal_notice": "© 2024 OPNeon Games Sdn Bhd",
+  "developers": [
+   "OPNeon Games"
+  ],
+  "publishers": [
+   "OPNeon Games"
+  ],
+  "price_overview": {
+   "currency": "EUR",
+   "initial": 2049,
+   "final": 2049,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "20,49€"
+  },
+  "packages": [
+   1090962
+  ],
+  "package_groups": [
+   {
+    "name": "default",
+    "title": "TCG Card Shop Simulator kaufen",
+    "description": "",
+    "selection_text": "Kaufoption auswählen",
+    "save_text": "",
+    "display_type": 0,
+    "is_recurring_subscription": "false",
+    "subs": [
+     {
+      "packageid": 1090962,
+      "percent_savings_text": " ",
+      "percent_savings": 0,
+      "option_text": "TCG Card Shop Simulator - 20,49€",
+      "option_description": "",
+      "can_get_free_license": "0",
+      "is_free_license": false,
+      "price_in_cents_with_discount": 2049
+     }
+    ]
+   }
+  ],
+  "platforms": {
+   "windows": true,
+   "mac": false,
+   "linux": false
+  },
+  "categories": [
+   {
+    "id": 2,
+    "description": "Einzelspieler"
+   },
+   {
+    "id": 22,
+    "description": "Steam-Errungenschaften"
+   },
+   {
+    "id": 28,
+    "description": "Volle Controllerunterstützung"
+   },
+   {
+    "id": 29,
+    "description": "Steam-Sammelkarten"
+   },
+   {
+    "id": 67,
+    "description": "Kamerakomfort"
+   },
+   {
+    "id": 68,
+    "description": "Benutzerdefinierte Lautstärkeregelung"
+   },
+   {
+    "id": 74,
+    "description": "Spielbar ohne zeitgesteuerte Eingabe"
+   },
+   {
+    "id": 55,
+    "description": "Unterstützung für DUALSHOCK Controller"
+   },
+   {
+    "id": 57,
+    "description": "DualSense-Controllerunterstützung"
+   },
+   {
+    "id": 79,
+    "description": "Jederzeit speichern"
+   },
+   {
+    "id": 23,
+    "description": "Steam Cloud"
+   },
+   {
+    "id": 62,
+    "description": "Familienbibliothek"
+   }
+  ],
+  "genres": [
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 0,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_3f2209fd8ff2a2eabdaf76764769505a8031297c.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_3f2209fd8ff2a2eabdaf76764769505a8031297c.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 1,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/afca7f365bb6c9590a0b2d7038d78296d9497e1f/ss_afca7f365bb6c9590a0b2d7038d78296d9497e1f.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/afca7f365bb6c9590a0b2d7038d78296d9497e1f/ss_afca7f365bb6c9590a0b2d7038d78296d9497e1f.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 2,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/b0d2200e01a96a6e699dac98564bac109ca55186/ss_b0d2200e01a96a6e699dac98564bac109ca55186.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/b0d2200e01a96a6e699dac98564bac109ca55186/ss_b0d2200e01a96a6e699dac98564bac109ca55186.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 3,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/277018a212651833a34dc1246d5a79f43634d9ab/ss_277018a212651833a34dc1246d5a79f43634d9ab.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/277018a212651833a34dc1246d5a79f43634d9ab/ss_277018a212651833a34dc1246d5a79f43634d9ab.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 4,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/72fc67315a64add23487d0edc49eac44425c27e5/ss_72fc67315a64add23487d0edc49eac44425c27e5.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/72fc67315a64add23487d0edc49eac44425c27e5/ss_72fc67315a64add23487d0edc49eac44425c27e5.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 5,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/7a86303f9860d8e638d40c4559630b2ce4946de4/ss_7a86303f9860d8e638d40c4559630b2ce4946de4.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/7a86303f9860d8e638d40c4559630b2ce4946de4/ss_7a86303f9860d8e638d40c4559630b2ce4946de4.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 6,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/b9a673bc1721f749ef91cb4b437085dcf399896f/ss_b9a673bc1721f749ef91cb4b437085dcf399896f.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/b9a673bc1721f749ef91cb4b437085dcf399896f/ss_b9a673bc1721f749ef91cb4b437085dcf399896f.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 7,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_0d9a0f1633a9aaf57aa6244b9bef8cd4d1b3bbfe.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_0d9a0f1633a9aaf57aa6244b9bef8cd4d1b3bbfe.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 8,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ff1ce5336989835a4c5503a65a6d3e0b58f7cc69/ss_ff1ce5336989835a4c5503a65a6d3e0b58f7cc69.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ff1ce5336989835a4c5503a65a6d3e0b58f7cc69/ss_ff1ce5336989835a4c5503a65a6d3e0b58f7cc69.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 9,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_c9bb93cb3ac5195c47b5b9dc0cd3a890d1e08e10.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_c9bb93cb3ac5195c47b5b9dc0cd3a890d1e08e10.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 10,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_37fff747422e40f717a7d001891732f92b47e5d5.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_37fff747422e40f717a7d001891732f92b47e5d5.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 11,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_e04fce1ff4ea817b3776bd5bf5b8267ecfdf6d71.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_e04fce1ff4ea817b3776bd5bf5b8267ecfdf6d71.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 12,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/a99bf92632949fdec82f9570073d0550556131ee/ss_a99bf92632949fdec82f9570073d0550556131ee.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/a99bf92632949fdec82f9570073d0550556131ee/ss_a99bf92632949fdec82f9570073d0550556131ee.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 13,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_c6218a37f73019e150b95633a2097a4ebcb74212.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_c6218a37f73019e150b95633a2097a4ebcb74212.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 14,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_9ab8ea778e68265082d38af00c383f8fbd31a6c4.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_9ab8ea778e68265082d38af00c383f8fbd31a6c4.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 15,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_6094bbca62c63db1aa5be9f76e42b1595fa4f572.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_6094bbca62c63db1aa5be9f76e42b1595fa4f572.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 16,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/2dbd703e703a02660871773b36368a64aba82cc1/ss_2dbd703e703a02660871773b36368a64aba82cc1.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/2dbd703e703a02660871773b36368a64aba82cc1/ss_2dbd703e703a02660871773b36368a64aba82cc1.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 17,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_68a8bc808853030fb9b63f8793cb74bb8d6ef9e4.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_68a8bc808853030fb9b63f8793cb74bb8d6ef9e4.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 18,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_e30d2b36bffdd830097ddd447868dd475e2a7f82.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/ss_e30d2b36bffdd830097ddd447868dd475e2a7f82.1920x1080.jpg?t=1793152078"
+   },
+   {
+    "id": 19,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/58dd2d830d50a2b38316780df11400ab1a76181a/ss_58dd2d830d50a2b38316780df11400ab1a76181a.600x338.jpg?t=1793152078",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/58dd2d830d50a2b38316780df11400ab1a76181a/ss_58dd2d830d50a2b38316780df11400ab1a76181a.1920x1080.jpg?t=1793152078"
+   }
+  ],
+  "movies": [
+   {
+    "id": 257415293,
+    "name": "TCG Card Shop Simulator 1.0 Release Announcement",
+    "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257415293/0d412121034ee242806cedc2809055cc1c973804/movie_600x337.jpg?t=1788311690",
+    "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/3070070/1390304945/75cab3049664cab39743155f0b9acbbe03dee44a/1788309181/dash_av1.mpd?t=1788311690",
+    "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/3070070/1390304945/75cab3049664cab39743155f0b9acbbe03dee44a/1788309181/dash_h264.mpd?t=1788311690",
+    "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/3070070/1390304945/75cab3049664cab39743155f0b9acbbe03dee44a/1788309181/hls_264_master.m3u8?t=1788311690",
+    "highlight": true
+   },
+   {
+    "id": 257424601,
+    "name": "TCG Card Shop Simulator 1.0 Full Release Trailer",
+    "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257424601/f1e5f391715819ec01be3f78922b53cb564a0a1f/movie_600x337.jpg?t=1789404600",
+    "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/3070070/473183886/887dfaa163d972a09c449e48e40964923b18463c/1789384458/dash_av1.mpd?t=1789404600",
+    "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/3070070/473183886/887dfaa163d972a09c449e48e40964923b18463c/1789384458/dash_h264.mpd?t=1789404600",
+    "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/3070070/473183886/887dfaa163d972a09c449e48e40964923b18463c/1789384458/hls_264_master.m3u8?t=1789404600",
+    "highlight": true
+   },
+   {
+    "id": 257039617,
+    "name": "TCG Card Shop Simulator Early Gameplay Trailer",
+    "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257039617/b8e1f6f97922fdc69bcb7c6601db568430ac6ec8/movie_600x337.jpg?t=1760858932",
+    "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/3070070/729227/236fee4af4d4ef3792707a3af300e7c266bad48f/1750823386/dash_av1.mpd?t=1760858932",
+    "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/3070070/729227/236fee4af4d4ef3792707a3af300e7c266bad48f/1750823386/dash_h264.mpd?t=1760858932",
+    "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/3070070/729227/236fee4af4d4ef3792707a3af300e7c266bad48f/1750823386/hls_264_master.m3u8?t=1760858932",
+    "highlight": true
+   },
+   {
+    "id": 257365365,
+    "name": "TCG Card Shop Simulator - Playable TCG Coming Soon",
+    "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257365365/e79b803c7b1d8ff94b7780210b0eaecbef061095/movie_600x337.jpg?t=1782439852",
+    "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/3070070/1124884744/fd526baddc4f377962480d35fdff8f38cd3f6668/1782380755/dash_av1.mpd?t=1782439852",
+    "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/3070070/1124884744/fd526baddc4f377962480d35fdff8f38cd3f6668/1782380755/dash_h264.mpd?t=1782439852",
+    "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/3070070/1124884744/fd526baddc4f377962480d35fdff8f38cd3f6668/1782380755/hls_264_master.m3u8?t=1782439852",
+    "highlight": false
+   }
+  ],
+  "recommendations": {
+   "total": 50367
+  },
+  "achievements": {
+   "total": 50,
+   "highlighted": [
+    {
+     "icon": "67383521d99cfad64152d21597f14f78fa757799.jpg",
+     "localized_name": "Basis-Kartenbox",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Basis-Kartenbox",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/67383521d99cfad64152d21597f14f78fa757799.jpg"
+    },
+    {
+     "icon": "8a4d2705c7e244739b9d4a49b8ee12895feef9c7.jpg",
+     "localized_name": "Seltenes Kartenpack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Seltenes Kartenpack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/8a4d2705c7e244739b9d4a49b8ee12895feef9c7.jpg"
+    },
+    {
+     "icon": "584f54a94e141ccb12ff8030daec57f344586099.jpg",
+     "localized_name": "Episches Kartenpack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Episches Kartenpack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/584f54a94e141ccb12ff8030daec57f344586099.jpg"
+    },
+    {
+     "icon": "23b56cffd60086f5a40a5e75480ffac0d0cc18b0.jpg",
+     "localized_name": "Legendäres Kartenpack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Legendäres Kartenpack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/23b56cffd60086f5a40a5e75480ffac0d0cc18b0.jpg"
+    },
+    {
+     "icon": "86beb633a2a67a64c631f2bcb20660eb75124e7a.jpg",
+     "localized_name": "Basis-Schicksalspack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Basis-Schicksalspack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/86beb633a2a67a64c631f2bcb20660eb75124e7a.jpg"
+    },
+    {
+     "icon": "318d8dbdeca00dd0cf9d177d013aa2f493546087.jpg",
+     "localized_name": "Seltenes Schicksalspack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Seltenes Schicksalspack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/318d8dbdeca00dd0cf9d177d013aa2f493546087.jpg"
+    },
+    {
+     "icon": "b1bb2fa35e511c5d9ec3433e33e22a5a84fff3db.jpg",
+     "localized_name": "Episches Schicksalspack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Episches Schicksalspack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/b1bb2fa35e511c5d9ec3433e33e22a5a84fff3db.jpg"
+    },
+    {
+     "icon": "695982a282156867485dde9e3e4e2945523596a9.jpg",
+     "localized_name": "Legendäres Schicksalspack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Legendäres Schicksalspack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/695982a282156867485dde9e3e4e2945523596a9.jpg"
+    },
+    {
+     "icon": "9ece2a6d617927d686aab6f6f7ca4ba4ba77f92d.jpg",
+     "localized_name": "Etablierter Laden",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Etablierter Laden",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/9ece2a6d617927d686aab6f6f7ca4ba4ba77f92d.jpg"
+    },
+    {
+     "icon": "f712518e43f0f5a13607bf0b52f633a884d893b9.jpg",
+     "localized_name": "Angesehener Laden",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Angesehener Laden",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/f712518e43f0f5a13607bf0b52f633a884d893b9.jpg"
+    }
+   ]
+  },
+  "release_date": {
+   "coming_soon": false,
+   "date": "14. Sep. 2026"
+  },
+  "support_info": {
+   "url": "",
+   "email": "opneongameservice@gmail.com"
+  },
+  "background": "https://store.akamai.steamstatic.com/images/storepagebackground/app/3070070?t=1793152078",
+  "background_raw": "https://store.akamai.steamstatic.com/images/storepagebackground/app/3070070?t=1793152078",
+  "content_descriptors": {
+   "ids": [],
+   "notes": null
+  },
+  "ratings": {
+   "dejus": {
+    "rating_generated": "1",
+    "rating": "l",
+    "required_age": "0",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   },
+   "steam_germany": {
+    "rating_generated": "1",
+    "rating": "0",
+    "required_age": "0",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   }
+  }
+ },
+ "histogram_http": 200,
+ "histogram": {
+  "success": 1,
+  "results": {
+   "start_date": 1726358400,
+   "end_date": 1795737600,
+   "weeks": [],
+   "rollups": [
+    {
+     "date": 1725148800,
+     "recommendations_up": 6121,
+     "recommendations_down": 246
+    },
+    {
+     "date": 1727740800,
+     "recommendations_up": 13276,
+     "recommendations_down": 421
+    },
+    {
+     "date": 1730419200,
+     "recommendations_up": 8555,
+     "recommendations_down": 119
+    },
+    {
+     "date": 1733011200,
+     "recommendations_up": 3967,
+     "recommendations_down": 98
+    },
+    {
+     "date": 1735689600,
+     "recommendations_up": 1672,
+     "recommendations_down": 91
+    },
+    {
+     "date": 1738368000,
+     "recommendations_up": 864,
+     "recommendations_down": 36
+    },
+    {
+     "date": 1740787200,
+     "recommendations_up": 1172,
+     "recommendations_down": 73
+    },
+    {
+     "date": 1743465600,
+     "recommendations_up": 639,
+     "recommendations_down": 29
+    },
+    {
+     "date": 1746057600,
+     "recommendations_up": 496,
+     "recommendations_down": 46
+    },
+    {
+     "date": 1748736000,
+     "recommendations_up": 566,
+     "recommendations_down": 88
+    },
+    {
+     "date": 1751328000,
+     "recommendations_up": 656,
+     "recommendations_down": 109
+    },
+    {
+     "date": 1754006400,
+     "recommendations_up": 699,
+     "recommendations_down": 50
+    },
+    {
+     "date": 1756684800,
+     "recommendations_up": 767,
+     "recommendations_down": 43
+    },
+    {
+     "date": 1759276800,
+     "recommendations_up": 1018,
+     "recommendations_down": 72
+    },
+    {
+     "date": 1761955200,
+     "recommendations_up": 692,
+     "recommendations_down": 43
+    },
+    {
+     "date": 1764547200,
+     "recommendations_up": 619,
+     "recommendations_down": 34
+    },
+    {
+     "date": 1767225600,
+     "recommendations_up": 736,
+     "recommendations_down": 30
+    },
+    {
+     "date": 1769904000,
+     "recommendations_up": 471,
+     "recommendations_down": 34
+    },
+    {
+     "date": 1772323200,
+     "recommendations_up": 712,
+     "recommendations_down": 37
+    },
+    {
+     "date": 1775001600,
+     "recommendations_up": 516,
+     "recommendations_down": 39
+    },
+    {
+     "date": 1777593600,
+     "recommendations_up": 427,
+     "recommendations_down": 17
+    },
+    {
+     "date": 1780272000,
+     "recommendations_up": 620,
+     "recommendations_down": 48
+    },
+    {
+     "date": 1782864000,
+     "recommendations_up": 488,
+     "recommendations_down": 43
+    },
+    {
+     "date": 1785542400,
+     "recommendations_up": 514,
+     "recommendations_down": 33
+    },
+    {
+     "date": 1788220800,
+     "recommendations_up": 888,
+     "recommendations_down": 134
+    },
+    {
+     "date": 1790812800,
+     "recommendations_up": 556,
+     "recommendations_down": 62
+    },
+    {
+     "date": 1793491200,
+     "recommendations_up": 1893,
+     "recommendations_down": 39
+    }
+   ],
+   "rollup_type": "month",
+   "recent": [
+    {
+     "date": 1793232000,
+     "recommendations_up": 24,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1793318400,
+     "recommendations_up": 20,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1793404800,
+     "recommendations_up": 19,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1793491200,
+     "recommendations_up": 25,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1793577600,
+     "recommendations_up": 17,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1793664000,
+     "recommendations_up": 12,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1793750400,
+     "recommendations_up": 15,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1793836800,
+     "recommendations_up": 12,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1793923200,
+     "recommendations_up": 10,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1794009600,
+     "recommendations_up": 18,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1794096000,
+     "recommendations_up": 14,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1794182400,
+     "recommendations_up": 8,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1794268800,
+     "recommendations_up": 13,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1794355200,
+     "recommendations_up": 8,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1794441600,
+     "recommendations_up": 9,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794528000,
+     "recommendations_up": 19,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1794614400,
+     "recommendations_up": 10,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1794700800,
+     "recommendations_up": 12,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794787200,
+     "recommendations_up": 8,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1794873600,
+     "recommendations_up": 13,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1794960000,
+     "recommendations_up": 10,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1795046400,
+     "recommendations_up": 18,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795132800,
+     "recommendations_up": 11,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795219200,
+     "recommendations_up": 9,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795305600,
+     "recommendations_up": 5,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795392000,
+     "recommendations_up": 287,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1795478400,
+     "recommendations_up": 629,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1795564800,
+     "recommendations_up": 344,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1795651200,
+     "recommendations_up": 233,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1795737600,
+     "recommendations_up": 124,
+     "recommendations_down": 2
+    }
+   ]
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "news_http": 200,
+ "news": {
+  "appnews": {
+   "appid": 3070070,
+   "newsitems": [
+    {
+     "gid": "1847920302229083",
+     "title": "Ghostly Halloween Update 1.03",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302229083",
+     "is_external_url": true,
+     "author": "DarrenB_GG",
+     "contents": "The default branch now uses the new rendering method with the GPU issue fixed and optimizations implemented to help the game runs better. Materials and lighting have also been adjusted to bring the visuals as close as possible to the classic look.Spooky season is here at last and what better way to celebrate than to rip some pack and hunt down six new Ghost cards! There are now 24 new Ghost cards to hunt down and collect. Can you find them all before Halloween night?Bulk Boxes are now consolidated into generic versions to support all current and future card expansions. Along with this change, the new OG Bulk Box (Omega Grade) will be created when the total bulk card value exceeds $5,000. The Tetramon and Destiny Bulk Boxes will remain in game but will no longer appear in the price app or be available for creation.Ascension Card Box and Playmat (Halloween) are added in game, along with a new poster decoration featuring artwork by Bad Moon Art Studio.Full Changelist:Added Ascension Card Box, Playmat (Halloween), Halloween poster decoAdded six new Ghost cards (total 24 rare cards to collect)Consolidate Tetramon and Destiny Bulk Box into generic Bulk Box, make it ready for future card ...",
+     "feedlabel": "Community Announcements",
+     "date": 1793145765,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes",
+      "mod_reviewed",
+      "ModAct_1890460210_1793146766_0",
+      "ModAct_1890460210_1793148510_4",
+      "ModAct_1847323374_1793206451_4",
+      "ModAct_1827889981_1793293302_4",
+      "ModAct_1415716708_1793357564_4",
+      "mod_require_rereview"
+     ]
+    },
+    {
+     "gid": "1846018067932603",
+     "title": "🃏 TCG Card Shop Simulator + 📼 Retro Rewind - Video Store Simulator Bundle!!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067932603",
+     "is_external_url": true,
+     "author": "DarrenB_GG",
+     "contents": "We are thrilled to announce the TCG Card Shop Simulator x Retro Rewind: Video Store Simulator Bundle! Satisfy your management urges with the TCG x Retro Rewind bundle! Live out the collector's dream as you build your own card shop in TCG Card Shop Simulator, then time-travel back to the late 20th century and create the next generation of film buffs with Retro Rewind - Video Store Simulator!*Additionally, we would like to let you all know that we have been reading your bug reports and keeping up with your feedback post 1.0 launch, and we are actively working on them! Thank you for the continuous support, and do feel free to continue sharing with us ❤️Check out our bundle partner here!Follow us on our socials to stay up to date!⭐Twitter⭐Bluesky⭐Instagram⭐Tiktok⭐Youtube⭐Facebook",
+     "feedlabel": "Community Announcements",
+     "date": 1791536063,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "mod_reviewed",
+      "ModAct_1526778620_1791537362_0",
+      "mod_require_rereview"
+     ]
+    },
+    {
+     "gid": "1843481262702357",
+     "title": "🃏TCG Card Shop Simulator 1.0 Update🃏",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1843481262702357",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Hi everyone, Ding here.TCG Card Shop Simulator was made because I was bored out of my mind after burning out from solo mobile game development back in 2023. I felt aimless and wasn't sure what to do with my life.I'm not sure if I hit some kind of boredom limit, but one day I thought to myself, \"Let's see if I can publish a PC game on Steam and make some cool Steam Trading Cards, always wanted to try it. And it would be nice if I can open an infinite amount of TCG card packs in the game, real ones are so expensive!\". And what's more fitting than the TCG tycoon game I already had on mobile? I just needed to make it work for the PC platform. From then on, I was a madman. I worked on it everyday and spent at least 90 hours every week for 6 months. And on 15 September 2024, I managed to launch TCG Card Shop Simulator on Steam Early Access, a month earlier than what I've planned. I had no big expectations or plans for it other than making the Steam Trading Cards work, but I would have been really happy if it sold 100,000 copies in a year (it somehow sold that amount in just 3 days!)The roadmap was something for me to aim for after the Early Access launch, so I wouldn't suddenly stop with...",
+     "feedlabel": "Community Announcements",
+     "date": 1789404700,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "mod_reviewed",
+      "ModAct_1827889981_1789410148_0",
+      "ModAct_1827889981_1789411425_4",
+      "ModAct_1434278705_1789458236_4",
+      "ModAct_1751692459_1789625946_4",
+      "mod_require_rereview"
+     ]
+    },
+    {
+     "gid": "1843481262701187",
+     "title": "TCG Card Shop Simulator 1.0 Update FAQ",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1843481262701187",
+     "is_external_url": true,
+     "author": "DarrenB_GG",
+     "contents": "Hello everyone! With TCG Card Shop Simulator 1.0 coming out very soon, we decided to answer your frequently asked questions!Will the save files carry over?Yes, your save files will be carried over from 0.70. You don't need to start a new save file!Will you be able to play Tetramon with other players?Right now, it is only built for you to play against other NPCs. There are no plans for multiplayer in the near future.There are other items in the roadmap that are not part of the 1.0 update. What will happen to them?Unfortunately, the playable TCG update took a bit more time and effort than initially expected. The other items within the roadmap will be added in future updates!Any future plans for updates post 1.0?Yes, there are future plans for updates after 1.0. Don't worry, this is not the final update for TCG Card Shop Simulator!Is there any optimization added into 1.0?Yes, model and memory usage optimization has been worked on for 1.0. Players can expect a smoother, less buggy experience with TCG Card Shop Simulator!When are you releasing the patch notes for 1.0?The full patch notes will drop on the day of release, with a special message from the developer.Will there be any cross s...",
+     "feedlabel": "Community Announcements",
+     "date": 1789378706,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1840944183782637",
+     "title": "🃏TCG Card Shop Simulator 1.0 Release Date Announcement🃏",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1840944183782637",
+     "is_external_url": true,
+     "author": "DarrenB_GG",
+     "contents": "Hello shop keepers! TCG Card Shop Simulator will be launching in 1.0 on September 15th! We'd like to take this time to say thank you to all of you for supporting TCG Card Shop Simulator throughout its 2 year journey in Early Access! Through all the decks ripped open, stink spraying, store furnishing, accidental mooning and more! This wouldn't have been possible without all of your support, so THANK YOU ",
+     "feedlabel": "Community Announcements",
+     "date": 1786816870,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "mod_reviewed",
+      "ModAct_1847323374_1786817417_0",
+      "mod_require_rereview"
+     ]
+    },
+    {
+     "gid": "1836506165551050",
+     "title": "Steam Summer Sale: TCG Card Shop Simulator is back again with another 40% Sale!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1836506165551050",
+     "is_external_url": true,
+     "author": "DarrenB_GG",
+     "contents": "Hello everyone!TCG Card Shop Simulator is part of Steam Summer Sale at 40% off!It's the summer season 🔆 It's hot outside, bugs are swarming, and ice creams are melting faster than you can eat them! It's the perfect time to kick back, stay cool at home, and prepare your TCG card shop for the 1.0 launch of the game later this year!Just a reminder that with the 1.0 update later this year, we will be increasing the price of the game as its leaving Early Access so best grab it now!Get it NOW and become the world's number 1 TCG Card Shop owner: Be sure to follow us on our socials to stay updated!⭐Twitter⭐Bluesky⭐Instagram⭐Tiktok⭐Youtube⭐Facebook",
+     "feedlabel": "Community Announcements",
+     "date": 1782408350,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1835236783571439",
+     "title": "Big Sale Time: TCG Card Shop Simulator is 40% OFF for the Week!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1835236783571439",
+     "is_external_url": true,
+     "author": "DarrenB_GG",
+     "contents": "Hey all! TCG Card Shop Simulator will have its biggest sale yet at 40% OFF from Monday June 15th until Sunday June 21st!  With the 1.0 launch coming, this will be our final BIG sale for TCG Card Shop Simulator. We're also increasing the game price once the full game is released to reflect the additional content we're adding, so now's the best time to grab a copy!Get it NOW and become the world's number 1 TCG Card Shop owner: Be sure to follow us on our socials to stay updated!⭐Twitter⭐Bluesky⭐Instagram⭐Tiktok⭐Youtube⭐Facebook",
+     "feedlabel": "Community Announcements",
+     "date": 1781543112,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1834602721197979",
+     "title": "TCG Card Shop Simulator is part of Southeast Asian Games Showcase!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1834602721197979",
+     "is_external_url": true,
+     "author": "DarrenB_GG",
+     "contents": "The Summer Game Fest season is here and we're excited to announce that we're part of the Southeast Asian Game Showcase! We're delighted to have the opportunity to represent Malaysia in this amazing showcase. Thank you very much for all your support with this game. ❤️ We don't have any surprise \"unique\" NPCs to share, but we do have something to share about our upcoming update! Check out our new trailer here! And be sure to watch till the end for a surprise... 👀 Check out TCG Card Shop Simulator; out now on Early Access!Be sure to follow us on our socials to stay updated!⭐Twitter⭐Bluesky⭐Instagram⭐Tiktok⭐Youtube⭐Facebook",
+     "feedlabel": "Community Announcements",
+     "date": 1780904148,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1833968530900737",
+     "title": "Cool off with TCG Card Shop Simulator at BIG Summer Showcase 2026!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1833968530900737",
+     "is_external_url": true,
+     "author": "DarrenB_GG",
+     "contents": "The summer heat is here and it's time to cool off indoors by playing TCG Card Shop Simulator during Clemmy Games' Best Indie Games Summer Showcase!☀️ Be sure to stay cool, stay hydrated, and spray the summer stink away👃 Check out TCG Card Shop Simulator; out now on Early Access!Be sure to follow us on our socials to stay updated!⭐Twitter⭐Bluesky⭐Instagram⭐Tiktok⭐Youtube⭐Facebook ",
+     "feedlabel": "Community Announcements",
+     "date": 1780412416,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1830797770232058",
+     "title": "Early access build 0.70.3",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1830797770232058",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Fix bug - tournament save/load bug causing naked customer to appearFix bug - ending the day while tournament has not ended will cause pairing data to be wrongFix bug - when getting new Tournament Prize Shelf, the pairing screen is not disabledEarly access build 0.70.3Fix bug - sometimes error when starting new game",
+     "feedlabel": "Community Announcements",
+     "date": 1776911614,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes",
+      "mod_reviewed",
+      "ModAct_1809568072_1776912509_0",
+      "mod_require_rereview"
+     ]
+    },
+    {
+     "gid": "1828441623104502",
+     "title": "TCG Card Shop Simulator is Part of Indie Jam 2026 Steam Event!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1828441623104502",
+     "is_external_url": true,
+     "author": "Hotel Receptionist",
+     "contents": "We're excited to announce that we are 'going back' home to Malaysia and will be a part of a Malaysian Indie game showcase, Indie Jam organized by The Magic Rain!  Mark your calendar and don't miss out on exciting indie game announcements from Southeast Asia! 📅 Saturday, March 28🕗8PM GMT+8📍The Magic Rain YouTube Thank you so much for the support as always, we're always reading and noting down all the feedback!",
+     "feedlabel": "Community Announcements",
+     "date": 1774616760,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1827626365754507",
+     "title": "Early access build 0.70 - Tournament Update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1827626365754507",
+     "is_external_url": true,
+     "author": "DarrenB_GG",
+     "contents": "Attention potential shop owners TCG Card Shop Simulator is on sale for 20%! In addition to that, we are introducing a new update, the Tournament Update! Host your own tournament in your shop by getting the new Tournament Prize Shelf furniture. Be sure set your tables up with table numbers, pick out your prizes to giveaway and charge an entrance fee for the participants to make a few extra dollars! As part of the Tournament Update, we are also introducing a Camera feature built into the game's phone. You can now snap photos of your shop or even the new tournament participants! Here's the full list of new features in v0.70New item in MY DIY: Tournament Prize Shelf.Players can host their own tournament in the \"Tournament\" app of the phone.Players can host a tournament size between 8-32 participants.You can select your own prizes to be given out to the 1st, 2nd, 3rd and top 8 participants.Set your own entry fee based on the prizes worth!Set up your tables in the store with a Table number to make sure the participants can play.Live update of the participant's match rates and stats when the tournament starts.At the end of the Tournament, winners will gather around in front of the Tournam...",
+     "feedlabel": "Community Announcements",
+     "date": 1773939918,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1826992588601078",
+     "title": "TCG Card Shop Simulator Art Contest",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1826992588601078",
+     "is_external_url": true,
+     "author": "DarrenB_GG",
+     "contents": "Thank you everyone for the support of this game! As a way to say our thanks, we want to invite you guys to join a mini Art Contest where the Top 5 Most Voted artwork will be added to the game as Poster decoration (with proper credits to the artist)! To join the Art Contest or for more information, be sure to join our Discord ❤️https://bit.ly/tcgdiscordSpecial Tetramon artwork done by OPNeon",
+     "feedlabel": "Community Announcements",
+     "date": 1773656562,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1825727806720681",
+     "title": "TCG Card Shop Simulator Is A Part of Best Indie Games Spring Showcase 2026!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1825727806720681",
+     "is_external_url": true,
+     "author": "DarrenB_GG",
+     "contents": "We're excited to announce that we will be participating in the Best Indie Game Spring Showcase! Become the proud owner of a local card game store. Stock up your shelves with booster packs and card accessories, hire employees to help your operation, and host games for people to play in. Open up your extra booster packs and find valuable cards to sell off or keep for yourself! Oh and don't forget the deodorant! TCG Card Shop Simulator is out now on Early Access! ",
+     "feedlabel": "Community Announcements",
+     "date": 1772553935,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1825727806707639",
+     "title": "Makeship Plushie Campaign Extension",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1825727806707639",
+     "is_external_url": true,
+     "author": "DarrenB_GG",
+     "contents": "Okay so we had a short chat with the Makeship peps and they've given us a 1-Week extension to the Lupup & Dracunix plushie so be sure to get them before they are gone forever! ❤️‍🩹 We are close to reaching our goal. Your support means a lot everyone (I want to bring them home with me) 🙏 https://www.makeship.com/shop/creator/opneon-games",
+     "feedlabel": "Community Announcements",
+     "date": 1772114429,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1825727806703412",
+     "title": "Upcoming Update - Tournament",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1825727806703412",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "https://clan.fastly.steamstatic.com/images/45081570/6ba6d2fa323f8f6c807d190d5381eee9802d7f4e.jpg Hey everyone, a quick update on what's coming soon. I've been working on the tournament feature and it should be ready in a few weeks. This new feature will allow you host your own tournament in the shop for up to 32 customers and you’ll be able to choose your own prizes for the winners. Hope to finish this soon!",
+     "feedlabel": "Community Announcements",
+     "date": 1771985233,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1823825466501110",
+     "title": "New Lupup and Dracunix Plushies!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1823825466501110",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "https://clan.fastly.steamstatic.com/images/45081570/71c4d6477ff8c7b8f1e4564e4e980bb82e454d9c.jpg We're back with another set of plushies with our amazing partner Makeship! 🥰 As voted by you guys in our Discord server, we have Lupup and Dracunix plushies and it will be out for 3 weeks 🥳 Be sure to get yours now! https://www.makeship.com/shop/creator/opneon-games https://clan.fastly.steamstatic.com/images/45081570/d573933fe6b0bcc631ef1d6e5bc1a1c9e931a4b3.png",
+     "feedlabel": "Community Announcements",
+     "date": 1770435654,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1821288646583643",
+     "title": "Early access build 0.66.6",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1821288646583643",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Bulk Donation Box and Card Storage Shelf can now hold up to 216 card types instead of 30 Added \"Remove All Card\" function at quick fill screen Quick fill price limit increased from $1000 to $5000 Raised height of Corner Shelf and Box Shelf to prevent big-sized items from clipping through Raised height of Card Storage Shelf to match height of Corner Shelf and Box Shelf Fix bug - Quick fill not selecting black Ghost cards Fix bug - worker with \"Set Price\" as secondary task will keep going back to rest point after setting price once Early access build 0.66.7 Fix bug - play table collider has empty space between each other Fix bug - customers looking for cards only are not entering shop if there is no card table Early access build 0.66.8 Prevent card grade to go over 10 (possible cause of game freezing after opening Card Storage Shelf screen) Separated Bulk Donation Box and Card Storage Shelf's quick fill setting",
+     "feedlabel": "Community Announcements",
+     "date": 1768100433,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1821288646578042",
+     "title": "Early access build 0.66.5",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1821288646578042",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Early access build 0.66.1 Fix bug - adjusting tooltips setting during gameplay does not make it appear/disappear until the player interacts Fix bug - unable to put certain item on Tetramon Shelf (example - Nocti plushie) Fix bug - difficult to put or take item from a few of Tetramon Shelf's compartments Early access build 0.66.2 Fix bug - worker not setting card price after customer bought it and new card is displayed Early access build 0.66.3 Make worker with \"Set Price\" task to also set card price Early access build 0.66.4 Fix bug - worker that is manning counter stops working when secondary task is set Fix bug - worker that is manning counter cause other worker to stack on same counter when secondary task is set Early access build 0.66.5 Added toggle option to enable/disable set card price for both \"Set Price\" and \"Restock Card\" task Tweaked worker's skill speed boost from 8% to 7% each level Fix bug - losing cards that failed to get placed though quick fill Fix bug - checkout counter's change is floating on air Fix bug - customer that wants to buy cards only ended up buying tons of items instead of cards Fix bug - Wall Display Case 3X2 missing deco bonus multiplier https://clan...",
+     "feedlabel": "Community Announcements",
+     "date": 1767851089,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1819386365124741",
+     "title": "Early access build 0.66 - Workers Skill Level, Bonus and More",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1819386365124741",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "https://clan.fastly.steamstatic.com/images/45081570/97bb7e948b7e951d4099eae5c5d0831a08c930cd.jpg Added worker's skill level system. Worker's skill will improve the more they do the same task, each skill level will boost task speed by 8% https://clan.fastly.steamstatic.com/images/45081570/d0e4b7f6ad35a3d48aff87e95d82eea46cc606b2.jpg Added ability to pay bonus to workers which will boost their task speed and morale temporarily https://clan.fastly.steamstatic.com/images/45081570/99d297d4f886af5b24902f28ef2c2e4399a29ddc.jpg Added new worker task - Restock Card https://clan.fastly.steamstatic.com/images/45081570/33555e5559e71b8f3c3a8ef1984cf2efcca6f1f1.jpg Added Card Storage Shelf https://clan.fastly.steamstatic.com/images/45081570/873db0c163f103af3de586b40ed012435df28b7f.jpg Card Storage Shelf is required in order for workers to restock card. Cards can be placed in it for workers to take them out, display it for sale and set the card price. You can also use it as personal card storage by not allowing workers to take from it https://clan.fastly.steamstatic.com/images/45081570/e40ff2b37b229c652c39f2dba3a3e92bc49e619a.jpg Added Quick Fill function for Card Storage Shelf and Bulk Donation ...",
+     "feedlabel": "Community Announcements",
+     "date": 1767668972,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1819386365089604",
+     "title": "Upcoming Update - Workers Update and New Shelf",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1819386365089604",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Hey everyone! Quick update before the holidays🎄 I’m currently working on a few features for the next update, but since I’ll be heading into holiday break soon, the update will most likely land around early/mid January. One of the most requested features is finally on the way. Workers being able to restock cards for you! It’s still WIP, but it’s really happening soon. I’m also experimenting with worker's bonus system, where you can pay extra to temporarily boost their speed. And maybe even convince them to stay late? And based on your suggestions, I will be adding a \"Quick Fill\" function for the Bulk Donation Box, which will be similar to the Workbench's slider to make filling it up easier and faster. So far, I’ve finished some new shelf types (corner shelf and cylinder shelf), it will be coming together with the next update. However, I couldn’t resist teasing them so check out the screenshot below :) And that’s all for now, I’ll be wrapping things up after I’m back from this holiday break. I wish everyone an amazing holiday and a Happy New Year! ːMinstarː🎉 https://clan.fastly.steamstatic.com/images/45081570/3dfdfe26ce44461302939ec33a39e22c7ef4434c.jpg ",
+     "feedlabel": "Community Announcements",
+     "date": 1766061469,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1817483467042544",
+     "title": "Early access build 0.65.4",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1817483467042544",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Update workers to re-check primary task each time they finish one instance of secondary task Changed customer reviews for shop lighting to only start after 6PM Tweak customer to take lesser cards from Bulk Donation Box Fix bug - able to put graded card into Bulk Donation Box Fix bug - evening BGM not playing Early access build 0.65.5 Fix bug - package box stuck to worker when day end Fix bug - duplicate sfx when set primary/secondary task Fix bug - worker unable to get item from warehouse shelf if there is secondary task Early access build 0.65.6 Fix bug - worker that is manning counter will go back rest point constantly if they have secondary task Early access build 0.65.7 Fix bug - worker not coming back the next day if game is saved at end of day Early access build 0.65.8 Fix worker related bugs Optimization - Displayed graded card will show simplified version of the case when further away Early access build 0.65.9 Fix bug - worker not showing up next day if saved at night Fix bug - graded card case showing wrong shader sometimes Fix bug - simplified version of graded card case show up when not supposed to",
+     "feedlabel": "Community Announcements",
+     "date": 1764483304,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1817483467041190",
+     "title": "Early access build 0.65 - Workers Update and Bulk Donation Box",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1817483467041190",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "https://clan.akamai.steamstatic.com/images/45081570/aa4d98d38eb2d7bb0a3a0b5711ed02a1e7cf042d.jpg Added Bulk Donation Box https://clan.akamai.steamstatic.com/images/45081570/7bbb8d97cf0b01f56dd52b6f33682d3e402c3c3e.jpg Customer will walk by to grab anything inside and will have a high chance to leave good review https://clan.akamai.steamstatic.com/images/45081570/b5318636cf28589345cac7c38d420d9cc7bc5d8a.jpg Added new worker tasks - Refill Scent & Refill Pack Machine https://clan.akamai.steamstatic.com/images/45081570/fb4a94af71b684a6e3eefd62a3c61a9e7e967021.jpg https://clan.akamai.steamstatic.com/images/45081570/6bfabbda1e1d67e7ba1d479c92a9e0534328dd9e.jpg Added secondary task option for workers, they will now execute the secondary task once their primary task is done https://clan.akamai.steamstatic.com/images/45081570/ff1d6cc365917962830356c70ade1c0df57b6c04.jpg Increased effect of store rating on play table's XP gain When customer sit down at Play Table, allow new customer to spawn immediately Update customer to search for Play Table game better, will prioritize table that is waiting for game to start Added new customer reviews for Bulk Donation Box and shop lighting at night Chan...",
+     "feedlabel": "Community Announcements",
+     "date": 1764411138,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1815580768412393",
+     "title": "Branch to rollback to 0.62",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1815580768412393",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Due to the recent 0.63 update, a lot of mods are broken. For mod users who want to rollback to version 0.62 where the mods are working, you can do so via Steam beta branch 0.62. If your save file cannot be loaded or it says \"Shelf data not loaded correctly.\" even after removing the mods, it means your current save is not compatible with version 0.63 anymore due to data modified by the mods. You can either rollback to version 0.62, or wait for the mods to be updated. Note : 0.62 branch will not be updated and will not have features from version 0.63 and above https://clan.akamai.steamstatic.com/images/45081570/40de9d74f0953c9137c80fc212caa5b4fe5af8b6.jpg",
+     "feedlabel": "Community Announcements",
+     "date": 1762834552,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1815580768315748",
+     "title": "Early access build 0.63",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1815580768315748",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Added UG Bulk Box Workbench max price increased from $5 to $20 Workbench able to key in price using keyboard or gamepad's virtual keyboard Workers will now pick box from warehouse shelf with the fewest item first when restocking Added popup prompt when throwing away graded card package box Added tooltip for disabling auto snap Backend - streamlined card code to make future card creation easier (no visual change currently) Fix bug - graded card case's noisy texture Fix bug - customer trade will sometimes crash Fix bug - play table accessory are not showing if only the \"big box\" license is unlocked Fix bug - when moving Play Table or Workbench, the collision can push you Early access build 0.63.1 Fix bug - can't mouse over cards you received from the pack opener to see the value",
+     "feedlabel": "Community Announcements",
+     "date": 1762576980,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1814309641433410",
+     "title": "Early access build 0.62.3",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1814309641433410",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Slightly increased price tag and warehouse tag image size Raised warehouse shelf's height slightly to make bottom label more readable After placing item or card on shelf, only allow customer to take it after 3 seconds Customer will not take item or card while you are setting price for it Fix bug - unable to adjust the bottom most price tag if player is too close to it Fix bug - close phone quickly after scanner is purchased, will be stuck in locked screen Small announcement about the plushie, I have received the profit sharing from Makeship amounting to about $10k dollars and have donated all of it to Malaysian SLE Association. For those who bought the plushie, thank you very much for supporting! Can't wait for them to arrive :)",
+     "feedlabel": "Community Announcements",
+     "date": 1761199134,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1813674389084994",
+     "title": "Early access build 0.62 - Scanner Order",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1813674389084994",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "https://clan.fastly.steamstatic.com/images/45081570/eba043ba41f13af431f9ad08c506f2b016bbc807.jpg Added stock scanner for easy restocking, access it via the phone's new scanner app Warehouse shelf is changed to be one sided only (more space!) Warehouse shelf's labels are shifted down Increased purchase box count limit from 100 to 500 when adding restock order Optimization - reduced loading time and lag when spawning many boxes of items Optimization - tweak card detail display distance Optimization - added a limit on only allowing 2000 package boxes to exist in the scene (newly ordered product box that exceeds the limit will be stored and only spawn when existing package box is cleared) Fix bug - stuck when opening card pack during lag spike Fix bug - on game load, the worker's task is reset if saved at end of day Early access build 0.62.1 Fix bug - warehouse scanned small box item, but it ordered big box item Fix bug - scanner didn't count item inside box on warehouse shelf Fix bug - worker data's migration fix for 0.62 update Early access build 0.62.2 Added setting to adjust package boxes spawn limit",
+     "feedlabel": "Community Announcements",
+     "date": 1761011119,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1813041031355776",
+     "title": "Upcoming Update - Scanner Order",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1813041031355776",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "https://clan.fastly.steamstatic.com/images/45081570/21632044e71d56264a54c2139779ccc15bc0e642.jpg Hey everyone, just a little update on what's coming soon. Thanks to all your suggestions and feedback, I'm currently working on a scanner feature to make reordering products easier, hoping to get it ready in a week or two. It will be a mid-late game feature that requires certain amount of money to unlock. On a different note, I'm happy to share that all the plushies are fully funded, thank you so much to everyone who bought one and supported the campaign! Honestly, I originally just wanted the plushies for myself and my family, so for the 10% profit share from the Makeship plushies, I’ll be donating it all to charity. Big thanks to Makeship as well for making such cute Tetramon plushies and turning this into a reality! https://clan.fastly.steamstatic.com/images/45081570/693741ed4823ffb6f5555c27e2f163d1dbdd6df1.jpg Hope to finish the update soon, stay tuned!",
+     "feedlabel": "Community Announcements",
+     "date": 1760406436,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1811772772633018",
+     "title": "Early access build 0.61.5",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1811772772633018",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Card grading submission will now remember the last service type selection Able to key in how many boxes of item to order when restocking Limit purchase box count to 100 when adding restock order Fix bug - stuck at restock screen after backing from virtual keyboard Patched Unity CVE-2025-59489 vulnerability",
+     "feedlabel": "Community Announcements",
+     "date": 1759829131,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1811138915538786",
+     "title": "(0.61) Real-Life Tetramon Plushies!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1811138915538786",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "https://clan.akamai.steamstatic.com/images/45081570/bf5faf5db040e6441827deb93f5b49f038e4502f.gif Hey everyone, the limited-time Tetramon plushies by Makeship are now available for preorder! Preorder campaign will be open for 22 days to get your very own Pigni, Minstar, Nanomite and Nocti plush! It's a joy to partner with Makeship to bring these Tetramon plushies from the game into the real world, I always wanted to display them on my shelf at home and now you can too :D Check them out here! https://clan.fastly.steamstatic.com/images/45081570/5fcfe1b2f4291f3cf8d47e74b31ee6ab1e0a157b.jpg Here are some highlights for this update: (Please see the full changelist at the bottom) https://clan.akamai.steamstatic.com/images/45081570/36ccac2698dd469e6c7456147c0a4fa2cfbfe173.jpg Added 2X2 Cabinet, EVO Blazoar Statue and EVO Kingstar Statue https://clan.akamai.steamstatic.com/images/45081570/7f849b8ceefe98d09408ff4b289c03b2e00a9d6c.jpg Added Big Wall Display Cases and basic colored ceiling, floor, and wall materials https://clan.akamai.steamstatic.com/images/45081570/8fa6001dcea59a56e1acd8a9434dff045778b356.jpg Added Card Projector. You can put it up on the wall and put any card on the device,...",
+     "feedlabel": "Community Announcements",
+     "date": 1758591118,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1810503566530860",
+     "title": "One year anniversary and upcoming update!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1810503566530860",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Hey everyone, I can't believe how fast time passed while I've been busy working on the updates. TCG Card Shop Simulator has officially been on Steam Early Access for one whole year! I want to take a quick moment to say a huge THANK YOU to everyone for your support and being part of my solo dev journey. Your feedback, bug reports, and encouragement have really helped me make the game into something far more polished than it was a year ago! A quick look back at just how far we’ve come together: https://clan.akamai.steamstatic.com/images/45081570/506517a539d4ca316bf8cfb27725df30c4a7e4be.jpg The journey has been long, but it’s far from over. The biggest feature still on the roadmap is the playable card game. It may be the final boss on the roadmap, but I’ve been actively playtesting with physical prototypes, exploring mechanics, and refining the design. It’s not quite ready yet, and will probably take quite a while until it's up to standard, but I’m just as excited as you are to see it added to the game! https://clan.akamai.steamstatic.com/images/45081570/5aa09d4e8abdb47bf79eeabe9629771ee78fdfc1.jpg Next week, there will be an update that comes with some QoL improvements, Steam achieve...",
+     "feedlabel": "Community Announcements",
+     "date": 1757900488,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1808601382502611",
+     "title": "Early access build 0.60 - Card Grading",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1808601382502611",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Special thanks to the studio involved in this update: ThunderRoar Studio Hi everyone, card grading is finally here, along with a few additional updates and bug fixes! https://clan.fastly.steamstatic.com/images/45081570/898286cea96bf33600e3b1752f2e6d8e755c3b73.jpg You can now send cards for grading via The Cardinal's Grading app on the phone. Select up to 8 cards to be graded in a package and wait for them to be sent back. The grading time and price will depend on the service type you choose. https://clan.fastly.steamstatic.com/images/45081570/9e1edb0552eea49cd7208d3a2a763c3c92620af0.jpg You can view your graded card in a special album. To access the album, sort it using \"Graded\" button. Graded card's pricing can be viewed in the price graph screen, select a specific grade to see its market price. https://clan.fastly.steamstatic.com/images/45081570/42b393b3f458b06d9690d7a28fbc8cec5af34edc.jpg Added Pack Opener Machines https://clan.fastly.steamstatic.com/images/45081570/40528476f8b935ebbe53829ba609612304070f5a.jpg You can buy these machines at MY DIY. Feed card packs into the machine and it will open the card packs automatically for you. Different machine will have different capacit...",
+     "feedlabel": "Community Announcements",
+     "date": 1755932215,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1806064758733323",
+     "title": "Upcoming Update - Card Grading",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1806064758733323",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Hey everyone, it's been quite a while since the last update on TCG Card Shop Simulator. I apologize for the silence and I understand the frustration of not seeing any news on Steam. I want to be clear here and say that I will only make official announcements on Steam when I feel fully confident and ready on new update. That said, rest assured I'm still working solely on this game. The next update will focus on card grading. It's taking longer than expected as there's just a lot of things to adjust and I want to avoid breaking existing features. However, most of the important functions are already in place. I plan to get the update done and tested by end of August, or latest by early September.✅ Completed:Graded card caseCard textures to show imperfectionsGraded card pricingAlbum just for storing graded cards🔧 Still in progress:Sending cards to be gradedGrading card website/appPrice graph for graded cardsThank you for your patience and continued support!",
+     "feedlabel": "Community Announcements",
+     "date": 1753694982,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1794830910993281",
+     "title": "Early access build 0.52 - Shop Decoration",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1794830910993281",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Special thanks to the studio involved in this update: ThunderRoar Studio Hi everyone, I'm excited to announce a new update that allows you to further personalize your card shop with a variety of customizable features! https://clan.cloudflare.steamstatic.com/images/45081570/f2d7ab3325aedac9b8b5ebcc1335d3fb3e59a1c6.jpg You can now modify the materials for the walls, floor, and ceiling of your card shop. And decorations like posters, statues, plants, etc are available for you to purchase and place within your shop. Make your shop stand out with these decorations and you might attract more customers to come and visit! https://clan.cloudflare.steamstatic.com/images/45081570/27805eb8e100cab72798129c4e98387c1419c608.jpg For even more flexibility, you can also place decorations outside your shop (within a certain range). https://clan.cloudflare.steamstatic.com/images/45081570/9b28faecdbb77051b876401feb7414d1891e2c4b.jpg A new app, Hobby DECO, has been added to the in-game phone. You can buy all the shop decorations on the app. https://clan.cloudflare.steamstatic.com/images/45081570/dd1ee3193201dc87b95fa99d74676cad2e717832.jpg All purchased decorations will be automatically stored inside yo...",
+     "feedlabel": "Community Announcements",
+     "date": 1742803975,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1793384379534910",
+     "title": "Upcoming Update - Shop Decoration and Customization",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1793384379534910",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "https://clan.fastly.steamstatic.com/images/45081570/262ec0efd9496b1bd35668bc5ed69ad113d473af.jpg Hey everyone, the next update will be shop decoration, and I'm working hard alongside other 3D artists to get it finished. This feature is taking quite some time as there really are a lot of decoration assets to create, but rest assured, it will be coming very soon—most likely by the end of March or, at the latest, early April. In this upcoming update, you'll be able to customize your shop with new floor, wall, and ceiling textures, as well as decorate your shop with items like posters and more. Can't wait to get this update done and see what kind of card shop you will be creating :)",
+     "feedlabel": "Community Announcements",
+     "date": 1741700329,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1789039014456465",
+     "title": "(0.51) TCG Card Shop Simulator X Ultra PRO",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1789039014456465",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "https://clan.fastly.steamstatic.com/images/45081570/09177265c633d2226aeba8b10b04499c0d1506da.jpg In collaboration with Ultra PRO International, real life accessories (sleeves, toploaders, binders, playmats, and more) have been added as sellable items in TCG Card Shop Simulator in this update! Thank you to Ultra PRO for the opportunity to add actual products into the game as a free update, I have personally used their products to protect my cards in style for many years so it's wild to see them in the game. Ultra PRO products can be restocked within the Table Top Geek's website in the game. Please check out https://ultrapro.com/ to protect your real life collectibles and follow their socials @UltraPROIntl https://clan.fastly.steamstatic.com/images/45081570/441171d8ed5fcdab4737540001269e942fbf920a.jpg Changelist: Added 12 new Ultra PRO products in Table Top Geek's website Added 10 more shop expansions for Shop Lot A Added 6 more shop expansions for Shop Lot B Updated localization text Fix bug - Shop Lot B's floor has wrong collider height Fix bug - customer asking for item that doesn't exists like Comic volume 14",
+     "feedlabel": "Community Announcements",
+     "date": 1737357656,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1785321795729987",
+     "title": "Upcoming Update - Shop Expansion and New Items",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1785321795729987",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Hey everyone, I am currently working on new shop expansion and adding new items for the next update. However, the update will only be finished by next month (most likely late January) as I will be taking a break for the rest of December. Been working on the game non stop for way too long, it's time for me to rest and recharge so as not to burnout. Don't worry, I will be back in full swing after the holidays :)",
+     "feedlabel": "Community Announcements",
+     "date": 1733738718,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "1784506359202807",
+     "title": "Early access build 0.50.4",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1784506359202807",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Updated Cashier Counter to be able to turn on/off checkout and card trading Fix bug - customer sell card and then buy back same card on Card Table",
+     "feedlabel": "Community Announcements",
+     "date": 1733300722,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1784506359003078",
+     "title": "Early access build 0.50.3",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1784506359003078",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Updated Workbench and card pack texture Updated timer to pause on all customers that are waiting to trade while you are in a trade, take your time to haggle Fix bug - customer trading same Ghost card Fix bug - crash after clicking \"Let Me Think\" button and go back to the person trying to trade",
+     "feedlabel": "Community Announcements",
+     "date": 1732774342,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1783872412132280",
+     "title": "Early access build 0.50.2",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1783872412132280",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Added \"Let Me Think\" button when trading to be able to exit the trade and come back to it later Show card's market price when customer is selling it Show amount of card in album for the card that the customer is offering Slightly lowered customer's chance to initiate card trading or selling Updated card image resolution from 512 to 1024 Fix bug - customer trading same Ghost card",
+     "feedlabel": "Community Announcements",
+     "date": 1732597604,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1783872412002697",
+     "title": "Early access build 0.50.1",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1783872412002697",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Tweaked customer's ask price when selling card to be lower Tweaked customer's chance to initiate card trading or selling to be lower Tweaked customer to have higher chance to sell card rather than trade card Customer looking to sell or trade card will go away automatically after 1hr in game time Fix bug - customer stop trading after a few days Fix bug - customer initiate card trading at boxed up Cashier Counter",
+     "feedlabel": "Community Announcements",
+     "date": 1732249441,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1783872411964086",
+     "title": "Early access build 0.50 - Customers Trade Cards",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1783872411964086",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Special thanks to the artists involved in this update: Trevor Woodham, Alfianzer Customer will now sell or trade card with you https://clan.fastly.steamstatic.com/images/45081570/baa92e388e8c00151114a3cead527d4c0f13477f.jpg -Customer will stand beside the Checkout Counter and ask to sell or trade card. A red exclamation mark will appear above their head, interact with the customer to start the process. The higher your shop level, the higher the chance that customer will ask to sell or trade card with you. Added worker's new task \"Set Price\" https://clan.fastly.steamstatic.com/images/45081570/38be41ec8f666375881fe95350fa5636a0c18758.jpg -You are now able to ask worker to set item and card price. They will go through all the items or cards and update the pricing accordingly. The same item's price will only be updated once each day by the worker. https://clan.fastly.steamstatic.com/images/45081570/40919d8e16a46c4c25504232b26d67e46aa2bca7.jpg Added new Tetramon cards Updated a few Tetramon artwork Fix bug - wrong total card value displayed when opening packs Fix bug - shelf data not loading correctly due to mod Fix bug - item name in customer's text popup is not translated Fix bug - cu...",
+     "feedlabel": "Community Announcements",
+     "date": 1732149353,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "6146943657174015521",
+     "title": "Upcoming Update - Customers Trade Cards",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6146943657174015521",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Hey everyone, the next update will be taking a longer time as I am adding a new feature on the roadmap, \"customers trade cards\". I want to make it so that customers will have a chance to sell or trade cards with you at the shop. Hoping to get this done in two weeks time, and a few extra days for testing",
+     "feedlabel": "Community Announcements",
+     "date": 1730689075,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "6212245217911936186",
+     "title": "Early access build 0.49.2",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6212245217911936186",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Updated save load to use JSON Minor update on a texture Fix bug - shelf data not loading correctly due to mod",
+     "feedlabel": "Community Announcements",
+     "date": 1730080199,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6212245217911906900",
+     "title": "Early access build 0.49.1",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6212245217911906900",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Fix bug - show wrong total card collected amount in album Fix bug - spamming enter key while going next day may sometimes jump to the next day twice Fix bug - play mat or accessories customer uses should only be selected from licenses unlocked Fix text typo",
+     "feedlabel": "Community Announcements",
+     "date": 1730000019,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6212245217911878709",
+     "title": "Early access build 0.49",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6212245217911878709",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "https://clan.fastly.steamstatic.com/images/45081570/e622fc1ff61485c785b80d09035867b814f518b5.jpg Customer will now use playmat and other accessories when playing at Play Table Customer that played at Play Table will have higher chance to look for single cards to buy Added Play Table shop exp bonus that is affected by store rating and shop level Added \"Others\" category at TCG Price screen, and removed the \"All\" button Last customer in checkout queue will look for other Checkout Counter with shorter line Will automatically backup auto save file to an empty manual save slot when loading manual save, this is to prevent players from losing their auto save file accidentally Fix bug - customer unable to find path to Play Table at corner Fix bug - collision not disabled when moving Checkout Counter Fix bug - Wide Shelf model's normal is reversed",
+     "feedlabel": "Community Announcements",
+     "date": 1729921985,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6212245217911767485",
+     "title": "Steam Global Top Sellers for week of 15 Oct — 22 October 2024",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/SteamDB/6212245217911767485",
+     "is_external_url": true,
+     "author": "SteamDB",
+     "contents": "<a href=\"https://steamdb.info/topsellers/2024W43/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\"> </a> * <a href=\"https://steamdb.info/app/1790600/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">DRAGON BALL: Sparking! ZERO</a>; * <a href=\"https://steamdb.info/app/1675200/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">Steam Deck</a>; * <a href=\"https://steamdb.info/app/3097560/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">Liar's Bar</a>; * <a href=\"https://steamdb.info/app/2669320/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">EA SPORTS FC™ 25</a>; * <a href=\"https://steamdb.info/app/221100/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">DayZ</a>; * <a href=\"https://steamdb.info/app/2933620/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">Call of Duty®: Black Ops 6</a>; * <a href=\"https://steamdb.info/app/1063730/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">New World: Aeternum</a>; * <a href=\"https://steamdb.info/app/3070070/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">TCG Card Shop Simulator</a>; * <a href=\"https://steamdb.info/app/2968040/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">DayZ Frostline</a>; * <a href=\"https://steamdb.info/app/427520/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">Factorio</a>; <i>* excluding free to play games</i> <a href=\"https://steamdb.info/topsellers/2024W43/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">View top 100 on SteamDB</a>",
+     "feedlabel": "SteamDB",
+     "date": 1729587600,
+     "feedname": "SteamDB",
+     "feed_type": 0,
+     "appid": 221100
+    },
+    {
+     "gid": "6212244583192716569",
+     "title": "Early access build 0.48",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6212244583192716569",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Special thanks to the artists involved in this update: GIGANTICBRUSH, Liz Steele https://clan.fastly.steamstatic.com/images/45081570/7c8671fbb37a98fc72edfc0fd7babd779d63ff83.jpg Added Katengu Ghost card Added 3 new comic books to restock Added 4 new play mats to restock Added Sort button at restock screen, and removed the \"All\" button Added new language Portuguese (Brazil) Updated customer to only look for a limited amount of item types, no need to stock all item types in shop Updated Litspire artwork Slightly lowered customer want specific item chance Fix bug - customer stuck on top of curb or staircase Fix bug - wrong card effect text",
+     "feedlabel": "Community Announcements",
+     "date": 1729569905,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "6212244583170590372",
+     "title": "Early access build 0.47",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6212244583170590372",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Special thanks to the artists involved in this update: Alfianzer, Trevor Woodham, Busby, Cheka, Jaimeppah, Stevie Miller, Trevor Woodham, Toastytwigs Added new Tetramon card Terradrakon https://clan.akamai.steamstatic.com/images/45081570/240eeb242e07e3e01513908c3edd5210ecb42939.jpg Added Tetramon comic books in accessory category https://clan.akamai.steamstatic.com/images/45081570/6f4578fc7ed9984c19661108ff98e9e7483bf690.jpg Workbench now able to create Bulk Box with different grades depending on total value in the box https://clan.akamai.steamstatic.com/images/45081570/cbefee35caafe330bf7b4f96b30f1da973c79156.jpg Increased shop exp gained from scanning higher level items on cashier counter Updated Workbench max price from $1 to $5, added minimum price slider Updated customer review logic Updated a few Tetramon artwork Removed CAD & AUD 50c and replaced it with 1c Fix bug - customer not looking for specific item in shop Fix bug - customer popup text's price is not following currency conversion Fix bug - unable to open customer review app Fix bug - controller sometimes unable to close menu screen Fix bug - controller menu navigation not reset between menu screens Patch 0.47.1 Revert...",
+     "feedlabel": "Community Announcements",
+     "date": 1729045505,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "6212244583169942817",
+     "title": "Steam Global Top Sellers for week of 8 Oct — 15 October 2024",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/SteamDB/6212244583169942817",
+     "is_external_url": true,
+     "author": "SteamDB",
+     "contents": "<a href=\"https://steamdb.info/topsellers/2024W42/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\"> </a> * <a href=\"https://steamdb.info/app/1790600/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">DRAGON BALL: Sparking! ZERO</a>; * <a href=\"https://steamdb.info/app/2679460/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">Metaphor: ReFantazio</a>; * <a href=\"https://steamdb.info/app/2669320/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">EA SPORTS FC™ 25</a>; * <a href=\"https://steamdb.info/app/2124490/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">SILENT HILL 2</a>; * <a href=\"https://steamdb.info/app/1675200/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">Steam Deck</a>; * <a href=\"https://steamdb.info/app/2344520/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">Diablo® IV</a>; * <a href=\"https://steamdb.info/app/413150/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">Stardew Valley</a>; * <a href=\"https://steamdb.info/app/3097560/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">Liar's Bar</a>; * <a href=\"https://steamdb.info/app/1222140/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">Detroit: Become Human</a>; * <a href=\"https://steamdb.info/app/3070070/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">TCG Card Shop Simulator</a>; <i>* excluding free to play games</i> <a href=\"https://steamdb.info/topsellers/2024W42/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">View top 100 on SteamDB</a>",
+     "feedlabel": "SteamDB",
+     "date": 1728982800,
+     "feedname": "SteamDB",
+     "feed_type": 0,
+     "appid": 413150
+    },
+    {
+     "gid": "6360862737590767737",
+     "title": "Early access build 0.46",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6360862737590767737",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Added actual total number of cards text when sorting by Duplicates, it will not show at all if you only have 1 card Added potential fix for memory leak during pack opening Updated customer's Play Table pathfinding linking to prevent getting blocked or stuck Updated worker to find the closest Trash Bin to discard boxes Updated auto cleanser collider Fix bug - Trash Bin unable to snap when moving Fix bug - Trash Bin is missing \"Move\" tooltip Fix bug - black and white Ghost card sharing same price tag when put on display Fix bug - Decimite Figurine wrong spelling Fix bug - Katengu card effect wrong spelling Fix bug - wrong card number sequences in album Fix bug - customer at play table showing shopping bag",
+     "feedlabel": "Community Announcements",
+     "date": 1728447054,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6350729003513159920",
+     "title": "Steam Global Top Sellers for week of 1 Oct — 8 October 2024",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/SteamDB/6350729003513159920",
+     "is_external_url": true,
+     "author": "SteamDB",
+     "contents": "<a href=\"https://steamdb.info/topsellers/2024W41/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\"> </a> * <a href=\"https://steamdb.info/app/1790600/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">DRAGON BALL: Sparking! ZERO</a>; * <a href=\"https://steamdb.info/app/2669320/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">EA SPORTS FC™ 25</a>; * <a href=\"https://steamdb.info/app/2124490/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">SILENT HILL 2</a>; * <a href=\"https://steamdb.info/app/1675200/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">Steam Deck</a>; * <a href=\"https://steamdb.info/app/2183900/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">Warhammer 40,000: Space Marine 2</a>; * <a href=\"https://steamdb.info/app/2344520/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">Diablo® IV</a>; * <a href=\"https://steamdb.info/app/2358720/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">Black Myth: Wukong</a>; * <a href=\"https://steamdb.info/app/3138340/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">THRONE AND LIBERTY - Celebration Pack: Gold</a>; * <a href=\"https://steamdb.info/app/3070070/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">TCG Card Shop Simulator</a>; * <a href=\"https://steamdb.info/app/252490/charts/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">Rust</a>; <i>* excluding free to play games</i> <a href=\"https://steamdb.info/topsellers/2024W41/?utm_source=Steam&utm_medium=Steam&utm_campaign=SteamRSS\">View top 100 on SteamDB</a>",
+     "feedlabel": "SteamDB",
+     "date": 1728378000,
+     "feedname": "SteamDB",
+     "feed_type": 0,
+     "appid": 252490
+    },
+    {
+     "gid": "6350729003507841658",
+     "title": "Early access build 0.45",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6350729003507841658",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "https://clan.akamai.steamstatic.com/images/45081570/138d6a276fdd67d6a492296b430346555cb411e1.jpg Added customer review app Added Trash Bin in MY DIY furniture shop Auto Scent G500 will now clean the smelly customer in 1 spray instead of 2 Updated Duplicates sorting to not the show card in album if you only have 1 (Example - you have 2 same cards in the album, if you sort by Duplicates, it will only show 1 card. If you only have 1 card in the album, sorting by Duplicates will hide that card) Fix bug - empty tank in auto cleanser not removed Fix bug - customer able to teleport into play table eventhough entrance is blocked Fix bug - after loading game, customer may become smelly at play table randomly Note : Please update the game to this version if your game has weird text issue. This is due to update to the localization text to be separated into different categories to make future translation easier. Sorry for the issue caused.",
+     "feedlabel": "Community Announcements",
+     "date": 1728284495,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "6350729003496199054",
+     "title": "Early access build 0.44",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6350729003496199054",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Able to take Workbench's stored Bulk Box while holding box Show door area guideline when moving furniture Customer will now complain if the shop entrance is blocked Fix bug - worker gone next day after telling them to rest Fix bug - customer give less money than required during checkout Fix bug - customer unable to queue if checkout counter is placed near and facing Shop Lot B wall 0.44.1 patch notes: Worker will ignore boxes that are too high, to prevent them getting stuck Fix bug - worker not going back to rest point when there is nothing to restock Fix bug - daily report stat not updated properly when customer is stuck in shop",
+     "feedlabel": "Community Announcements",
+     "date": 1728008492,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6350729003492254547",
+     "title": "Early access build 0.43",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6350729003492254547",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Added a prompt to switch album when getting the first Ghost card Updated Warehouse Shelf's label to be removeable Updated Auto Cleanser model to be smaller Fix bug - worker not appearing after being hired Fix bug - boxed up Workbench not loading Bulk Boxes stored on it Fix bug - Customer will queue through wall in Shop Lot B when checking out Fix bug - worker going back to rest point when restocking eventhough there is still task to do Fix bug - card foil not displaying correctly when taking it from album Fix bug - cards not sorted correctly in album when switching expansion",
+     "feedlabel": "Community Announcements",
+     "date": 1727915028,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6350729003488870372",
+     "title": "Early access build 0.42",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6350729003488870372",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Updated customer and worker waypoint seeking method to fix getting stuck issue Updated AUD conversion rate to 2 Fix bug - unable to place shelf near shop window Fix bug - bulk box not reducing card amount correctly Fix bug - credit card can't key in more than 1m Yen",
+     "feedlabel": "Community Announcements",
+     "date": 1727834828,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6339469370198816977",
+     "title": "(0.41) TCG Card Shop Simulator X Speedrobo Games",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6339469370198816977",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "https://clan.akamai.steamstatic.com/images/45081570/98e824bd3a10c01f7ce21130c7d6a3dc1cb2feb0.jpg In collaboration with Speedrobo Games, actual real-life board games are added as sellable items in TCG Card Shop Simulator in this update! Restock Speedrobo board games and sell it in your shop, and if you are interested in the actual board games, visit their website at https://speedrobogames.com/ Early access build 0.41 changelist: Added new restocking website Table Top Geek Added new currency CAD, AUD, MYR in setting Added put/take item tooltip for Workbench Added a scaled up popup of total price when checking out with credit card Updated Workbench collision Updated Shop Lot B collider to prevent furniture clipping into wall Updated Auto Cleanser collision to be smaller as it will block customer path if stacked at entrance Worker will not take box that is opened by player, but will take any closed box Scaled up some text for Steam Deck as it's too small to read Fix bug - workers not dropping box when day has ended, causing the box to be stuck with them Fix bug - workers able to take box that is stored on boxed up warehouse shelf Fix bug - duplicated tooltip when hovering over multiple...",
+     "feedlabel": "Community Announcements",
+     "date": 1727754917,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "6339469370185349474",
+     "title": "Early access build 0.40",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6339469370185349474",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Able to store bulk boxes on Workbench Some workers will go back home at 9pm sharp Updated black outline of the text on cash register and credit card screen to be more subtle Fix bug - worker not restocking if asked to fill up shelf without label Fix bug - loading empty save file will get stuck in loading screen",
+     "feedlabel": "Community Announcements",
+     "date": 1727435704,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6339469370181062324",
+     "title": "Early access build 0.39",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6339469370181062324",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Added Steam Trading Cards Added black outline to the text on cash register and credit card screen Auto Cleanser will deplete the Cleanser with lowest fill amount first Worker manning the cash register will not leave until all customers has left the shop Customer will not queue up at empty Checkout Counter unless there is no choice Updated Checkout Counter collider to prevent box getting stuck on it Updated and fixed missing translation text in a few places Fix bug - worker stuck if interact after 9pm Fix bug - worker will keep going back to rest point before restocking Fix bug - worker will now store the box on warehouse shelf at end of day before going back Fix bug - Destiny and Ghost cards value is not changing Fix bug - cleanser spray can't affect customer when spraying from the top Fix bug - box not respawning when out of bound at certain places Fix bug - package box outline is missing when highlighted Small patch: Added some safety check for loading and saving",
+     "feedlabel": "Community Announcements",
+     "date": 1727334121,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6339469370176931556",
+     "title": "Big THANK YOU for 400,000 downloads!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6339469370176931556",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "https://clan.akamai.steamstatic.com/images/45081570/95e7643954ed96c8a24a0ca09b9e506aece78acb.jpg TCG Card Shop Simulator is supposed to launch today but I managed to do it 10 days earlier, the game has reached more than 400,000 downloads already eventhough it's still in Early Access! I'm extremely grateful for the support of all the players toward the game/myself, and this made me even more pumped to continue developing this project into a better game! Again, thank you to everyone who has given feedback and bug reports through Discord, Steam Community or email. With your help and support, I'm confident that it will help bring this game to a better state one small step at a time :D",
+     "feedlabel": "Community Announcements",
+     "date": 1727236224,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "6341720536519996769",
+     "title": "Early access build 0.38",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6341720536519996769",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Added pack opening speed option in setting Added black outline to the money guide text when giving change Automatically rearrange boxes on warehouse shelf, box with the lowest item count will be taken first Workers will finish their job even after day has ended Fix bug - workers not putting box back on warehouse shelf after restocking Fix bug - daily report screen showing wrong total play table time Optimize packaging box model",
+     "feedlabel": "Community Announcements",
+     "date": 1727162481,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6341720536514461588",
+     "title": "Fascinating new TCG shop simulator doing extraordinarily on Steam",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PCGamesN/6341720536514461588",
+     "is_external_url": true,
+     "author": "editor@pcgamesn.com",
+     "contents": "When I was seven, I tore up a Winged Dragon of Ra Yu-Gi-Oh! card. I was moping at the top of the stairs, upset with my brother about <em>something</em>. When his back was turned I ripped the card in half, treating the now-unplayable Egyptian God card as recompense for whatever slight he'd bestowed upon me. I remember this story all these years later because it fills me with regret, and while we have another Winged Dragon of Ra we play with today, I often wonder how much that un-ripped card is worth. Steam's newest simulation hit, <strong>TCG Card Shop Simulator</strong>, answers that exact question by letting you run a store yourself - and it's exploding on Steam. <a href=\"https://www.pcgamesn.com/tcg-card-shop-simulator/steam-success\">Read the rest of the story...</a> RELATED LINKS: <a href=\"https://www.pcgamesn.com/tcg-card-shop-simulator/steam\">New Steam management sim gives you full control of a TCG shop</a> ",
+     "feedlabel": "PCGamesN",
+     "date": 1727029389,
+     "feedname": "PCGamesN",
+     "feed_type": 0,
+     "appid": 3070070
+    },
+    {
+     "gid": "6341720536513675895",
+     "title": "Early access build 0.37",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6341720536513675895",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Added more auto backup save files Added Shop Lot B close entrance sign Changed currency name from RMB to CNY Fix bug - workers not restocking item Fix bug - error when loading items in hand Fix bug - cash register showing wrong item amount on screen Fix bug - achievement not registering as done Fix bug - Wide Shelf wrong description Fix bug - if Shop Lot B entrance is closed, workers will not be able to enter from the front Fix bug - restocker throwing box on ground and not putting it on warehouse shelf",
+     "feedlabel": "Community Announcements",
+     "date": 1727012643,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6341720536505931558",
+     "title": "Early access build 0.36",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6341720536505931558",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Workers that are restocking will not fill shelf space that has no label, unless instructed to Certain workers will now arrive earlier at the start of new day Added 2 new card album sorting method - Duplicates and Total Value Fix bug - total number of customers that played in the shop is not reset in new game Fix bug - package box that is out of bound at certain place is not respawning Fix bug - worker data is not saved correctly Fix bug - Wide Shelf has wrong description Fix bug - wrong total value shown when opening card pack",
+     "feedlabel": "Community Announcements",
+     "date": 1726829061,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6341720536501624175",
+     "title": "Early access build 0.35",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6341720536501624175",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Will automatically return to main menu without saving if there's error when loading furniture data Lowered smelly customer spawn chance and capped smelly customer spawn count Fix bug - customer still taking items from shelf even after ending the day (after Daily Report shows up) Fix bug - worker data not saving and loading properly, making them not appearing even after hired Fix bug - customer not queuing properly at second cashier counter when worker is manning them Fix bug - customer sometimes loop around the shelves when they can't find items they want Fix bug - get Basic Card Box tutorial not hidden after unlocking it Fix bug - RMB rounding issue during checkout Fix bug - worker cant give 0.01 RMB",
+     "feedlabel": "Community Announcements",
+     "date": 1726726976,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6341720536498725336",
+     "title": "Early access build 0.34",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6341720536498725336",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Note : Due to difficulty debugging the loading and restocking bug, I have added a log file in the save folder, if anyone faces item disappear after loading, customer not appearing or package box not appearing bug, please exit the game, go to C:\\Users\\\\AppData\\LocalLow\\OPNeonGames\\Card Shop Simulator and send the DebugLog.txt file over to opneongame@gmail.com for me to check, thanks! Added toggle to disable VSync in setting screen Prevent bulk box creating process if there's no space to store it anywhere Worker will now prioritize restocking shelf space with label first before filling up the empty space without label Adjusted Play Table collider, you can now stand between chairs for tightly packed Play Tables Adjusted setting screen UI scaling to enable side buttons access for screen resolution issue Customer will only leave due to smell if he/she is within certain range of the smelly customer Fix bug - customer unable to find the items they want eventhough it's on the shelf Fix bug - customer cannot walk to play table at corner Fix bug - infinite/NaN showing on average cost price Fix bug - unlocking shop lot B expansion not affecting customer's max money Fix bug - box that clipped ...",
+     "feedlabel": "Community Announcements",
+     "date": 1726658255,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6250522009530442278",
+     "title": "Early access build 0.33",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6250522009530442278",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Added PS4/PS5 controller support Fix bug - hire worker Steam achievement not receiving properly Fix bug - putting in empty Cleanser into Auto Cleanser will make it stuck Fix bug - worker can't give change at cashier with some of the currency setting Fix bug - controller unable to use A & B button to scan item, accept cash, add/remove change Fix bug - controller unable to use R2 button to finish checkout Fix bug - wrong Destiny bulk box texture Fix bug - shop level achievement not unlocking Fix bug - D20 Dice material got weird color Fix bug - average cost of deck box become really high Lowered RMB conversion rate from 3 to 2.5 to prevent decimal rounding issue",
+     "feedlabel": "Community Announcements",
+     "date": 1726556764,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6250522009527896044",
+     "title": "New Steam management sim gives you full control of a TCG shop",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PCGamesN/6250522009527896044",
+     "is_external_url": true,
+     "author": "editor@pcgamesn.com",
+     "contents": "Trading card games are too expensive these days. I recently got back into Magic The Gathering, and the prospect of spending anywhere above $5 for a booster pack makes me physically recoil in fear. You can get better value for your money, but then you're spending an unholy amount of cash on physical cards. Still, nothing beats going into your local shop, browsing the new sets on offer, and playing a couple of games. But if you've always wanted to run your own TCG shop, or get the thrill of opening boosters without spending inordinate amounts of cash, the newly released <strong>TCG Card Shop Simulator</strong> is answering the call. <a href=\"https://www.pcgamesn.com/tcg-card-shop-simulator/steam\">Read the rest of the story...</a> ",
+     "feedlabel": "PCGamesN",
+     "date": 1726495402,
+     "feedname": "PCGamesN",
+     "feed_type": 0,
+     "appid": 3070070
+    },
+    {
+     "gid": "6250522009527648080",
+     "title": "Early access build 0.32",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6250522009527648080",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Base rent amount reduced from $100 to $50 per day Play table event fee increased from $5 to $7 per hour for Standard Play table event fee increased from $5 to $8 per hour for Pauper Respawn package box if fall out of bound or stuck in locked shop lot B Fix bug - warehouse shelf's label not saved Fix bug - wrong item amount displayed in restock screen Fix bug - SFX volume off but still hear footstep sound Fix bug - auto cleanser cannot detect smelly customer that enters from shop lot B Fix bug - manual save not working properly when overwriting existing save with different shop Fix bug - customer looking for item that cannot be unlocked at current shop level Fix bug - sell and unbox are mapped to the same button on controller",
+     "feedlabel": "Community Announcements",
+     "date": 1726490531,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6250522009526588473",
+     "title": "Early access build 0.31",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6250522009526588473",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Today's patch: Reduced rent amount for shop expansions from extra $50 to $20 per expansion Added function to sell furniture, box it up and press C to sell for half price Bug fix - ghost card displaying wrong price when opening pack Bug fix - play table customer stuck and unable to progress to next day Bug fix - workbench stuck when bundling Bug fix - customer getting invisible item on shelf and unable to scan it on checkout Bug fix - missing tooltip for auto cleanser Yesterday's patches, sorry I didn't post any patch note as I need to fix various bugs quickly: Added disable controller setting Bug fix - controller movement even if no controller plugged in Bug fix - wrong total card value displayed when opening packs Bug fix - changed tutorial text from Card Shelf to Card Table Bug fix - AZERTY keyboard detecting movement in wrong keys Bug fix - auto save not working properly Bug fix - cashier counter disappear after load game Spawn cashier counter if none is present in shop Note : auto save bug should be fixed in the previous update, let me know if you are still facing this issue after updating Also, I'm still trying to fix a bug where package item did not arrive when finishing chec...",
+     "feedlabel": "Community Announcements",
+     "date": 1726465424,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "6250522009523840619",
+     "title": "Early Access Is Launched!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6250522009523840619",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Hey everyone, it's a little more than a month since the release of prologue version, and now the early access version is finally ready! I've been working extra hard everyday to add more content for the launch, and here are the list of features that are added in the early access version: Note : Prologue save file will not transfer over to the full version as there are too many changes and data is not compatible anymore -Total of 77 items to unlock and sell in your card shop -Total of 21 furniture, including workbench, personal shelf, card display and auto spray -Shop lot B able to be fully unlocked and expanded (it's a shop extension where you can place anything, not just warehouse shelf) -Total of 2714 cards to collect from Tetramon Base, Destiny and Ghost expansions -Added workbench to bundle bulk cards, sell them on the shelf like regular item -Added artists name on the cards, a big thank you to all the artists in this project -Added auto snap function when moving table and shelves -Total of 8 employees to help your store -Added full controller support -Added keybinding setting -Added 40 Steam achievements -Added Steam cloud save -Added save/load game slots -Added option settings...",
+     "feedlabel": "Community Announcements",
+     "date": 1726400283,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "5875594803674383729",
+     "title": "Early Access Launch - 25th September 2024",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5875594803674383729",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Hi everyone, after much consideration and planning, I've decided to launch TCG Card Shop Simulator next month on September 25 as early access. The reason for launching much earlier is so that I can involve the players more in the development process during early access, and it will be much more efficient without updating both the main game and the prologue version. After launching the prologue version, I received a lot of players feedback and I'm much clearer on what features to add or to focus on during development, and I hope to continue with this update and feedback cycle during early access. The early access launch next month will include fully unlocked and updated gameplay content, with more than 2500 cards to collect! However, the features listed on the roadmap will not be available in the game yet, they will only be added through future updates. During early access, I aim to update the game at least once each month and hopefully with many feedback and updates, the game will progressively evolves into what everyone wanted to play. Do wishlist the game if you want to be notified as soon as the game launch on September 25: https://store.steampowered.com/app/3070070/TCG_Card_Sho...",
+     "feedlabel": "Community Announcements",
+     "date": 1723643312,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070
+    },
+    {
+     "gid": "5875594803673936997",
+     "title": "Prologue build 0.27",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5875594803673936997",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Add able to exit cash register by moving Fix bug - Anguifish card will not display in album if sorted by number Fix bug - set game event UI bug out on certain screen aspect ratio Fix bug - player can press credit card when employee is checking out credit card customer",
+     "feedlabel": "Community Announcements",
+     "date": 1723632735,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "5963414363408374338",
+     "title": "Prologue build 0.26",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963414363408374338",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Add move and place box function Starting money increased from 500 to 1000 Shop expansion rent amount lowered by half Item license unlock price decreased Customer more likely to find play table with other players Fix bug - play table fee can be set to any amount when customer is queuing Fix bug - after buying furniture, tooltip icon will appear Fix bug - customer always holding shopping bag after finish playing game Fix bug - hold spray button and exit spray mode, spray will not stop Fix bug - spam ready cleanser button and hold right click on shelf get multiple cleanser added to hand",
+     "feedlabel": "Community Announcements",
+     "date": 1723547035,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "5963414363397894756",
+     "title": "Prologue build 0.25",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963414363397894756",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Add arrow keys for movement Tweak daily price change amount Add customer popup text if they don't have enough money Customer have wants and will only buy items they looking for Warehouse Shelf cost lowered from 2000 to 1200 Checkout counter cost increased from 1200 to 2000 Fix bug - item floating on shelf Fix bug - customer stuck at shelf Fix bug - putting item on shelf from hand will not count towards the tutorial task ",
+     "feedlabel": "Community Announcements",
+     "date": 1723298615,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "5963414363394190196",
+     "title": "Prologue build 0.24",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963414363394190196",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Add sprint function by holding Shift key Tweak higher chance for customers to play at play table Update item's price change to have a limit Able to input both , or . as decimal when setting price Able to press Q to call customer to stop play, then Q again to move table Fix bug - German \"Setting\" translation error Fix bug - customer go through window to sit on play table Fix bug - some customer clothing disappear at certain view angle Fix bug - open close sign display wrongly after loading game ",
+     "feedlabel": "Community Announcements",
+     "date": 1723210790,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "5963414363386478405",
+     "title": "Prologue build 0.23",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963414363386478405",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Add AZERTY keyboard option Able to use comma key as decimal in checkout credit card screen Updated card foil shader Fix bug - item sometimes fall from counter Fix bug - card in customer's bag not hidden when loading game Fix bug - customer sometimes exit shop without paying",
+     "feedlabel": "Community Announcements",
+     "date": 1723027941,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "5963413728348840831",
+     "title": "Playtest build 0.22",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963413728348840831",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Add new foil shader Customer will react to being sprayed Fix bug - salary bill not added properly Fix bug - box dropped from warehouse shelf when loading",
+     "feedlabel": "Community Announcements",
+     "date": 1722842738,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "5963413728333431688",
+     "title": "Playtest build 0.21",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963413728333431688",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "-Add rent and bill -Add hire staff function, only 1 available currently -Add language setting and rough translation (auto translation) -Update foil card's brightness and color -Warehouse shelf lower shop level requirement from 15 to 10 -Cash counter increase shop level requirement from 10 to 15",
+     "feedlabel": "Community Announcements",
+     "date": 1722477462,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "5963413094357489598",
+     "title": "Playtest build 0.20",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963413094357489598",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "-Fix bug - unable to start new game properly -Fix bug - restock amount display wrongly -Fix bug - put box on warehouse shelf but unable to take it out until restart -Fix bug - warehouse shelf tag should not be able to set price -Fix bug - right click warehouse shelf while holding opened box will bug out -Fix bug - right click while holding item will make warehouse shelf price tag gone -Fix bug - when holding item and look at box, highlight won't turn off when look at another box",
+     "feedlabel": "Community Announcements",
+     "date": 1722131972,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "5963413094345617094",
+     "title": "Playtest build 0.17",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963413094345617094",
+     "is_external_url": true,
+     "author": "opneongameservice",
+     "contents": "Savefile clear/restart notice : I am very sorry about this but the previous save file will be lost in this update due to a major change in save load method, the new save load method should work better and more stable from now on. Thank you to the play testers for taking your time to play the beta test and writing feedbacks, all the comments and suggestions from you are very helpful in making the game better! Not all feedback are addressed in this update yet and will be done in later updates, but most of the high priority feedback should be in this update already. Do check it out! Changelist : -Added camera FOV slider in setting -Changed camera FOV to be higher by default -Open phone button changed from F to Tab -Able to put item straight from hand back into box -Able to press Esc to exit phone screen -Able to use keypad number in credit card screen -Add a simplified method to access manage event screen =(left click on play table) -Add a simplified method to put card on shelf =(left clicking on card display will open up album automatically, select any card and it will be put on display) -Decrease higher rarity card border chance -Add option to restock small package of Deckbox -Smell...",
+     "feedlabel": "Community Announcements",
+     "date": 1721850576,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3070070,
+     "tags": [
+      "patchnotes"
+     ]
+    }
+   ],
+   "count": 81
+  }
+ },
+ "achievements_http": 200,
+ "achievements": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "ACH_UnlockBasicCardBox",
+     "percent": "92.7"
+    },
+    {
+     "name": "ACH_ShopLevel1",
+     "percent": "92.4"
+    },
+    {
+     "name": "ACH_UnlockRareCardPack",
+     "percent": "87.3"
+    },
+    {
+     "name": "ACH_CardCollector1",
+     "percent": "83.9"
+    },
+    {
+     "name": "ACH_CustomerPlay1",
+     "percent": "81.5"
+    },
+    {
+     "name": "ACH_OpenPack1",
+     "percent": "76.0"
+    },
+    {
+     "name": "ACH_SmellyClean1",
+     "percent": "73.2"
+    },
+    {
+     "name": "ACH_SellCard1",
+     "percent": "70.4"
+    },
+    {
+     "name": "ACH_UnlockEpicCardPack",
+     "percent": "69.7"
+    },
+    {
+     "name": "ACH_Worker1",
+     "percent": "66.2"
+    },
+    {
+     "name": "ACH_ShopExpansion1",
+     "percent": "66.0"
+    },
+    {
+     "name": "ACH_Profit1",
+     "percent": "65.6"
+    },
+    {
+     "name": "ACH_ShopLevel2",
+     "percent": "56.0"
+    },
+    {
+     "name": "ACH_FullArtFoil",
+     "percent": "52.6"
+    },
+    {
+     "name": "ACH_UnlockLegendCardPack",
+     "percent": "50.6"
+    },
+    {
+     "name": "ACH_SmellyClean2",
+     "percent": "44.6"
+    },
+    {
+     "name": "ACH_UnlockShopLotB",
+     "percent": "43.2"
+    },
+    {
+     "name": "ACH_CardCollector2",
+     "percent": "43.1"
+    },
+    {
+     "name": "ACH_OpenPack2",
+     "percent": "41.6"
+    },
+    {
+     "name": "ACH_UnlockDestinyBasicPack",
+     "percent": "38.7"
+    },
+    {
+     "name": "ACH_ShopExpansion2",
+     "percent": "35.5"
+    },
+    {
+     "name": "ACH_CustomerPlay2",
+     "percent": "35.4"
+    },
+    {
+     "name": "ACH_Checkout",
+     "percent": "32.8"
+    },
+    {
+     "name": "ACH_UnlockDestinyRarePack",
+     "percent": "30.8"
+    },
+    {
+     "name": "ACH_SellCard2",
+     "percent": "24.0"
+    },
+    {
+     "name": "ACH_Profit2",
+     "percent": "23.4"
+    },
+    {
+     "name": "ACH_Worker2",
+     "percent": "22.5"
+    },
+    {
+     "name": "ACH_UnlockDestinyEpicPack",
+     "percent": "22.1"
+    },
+    {
+     "name": "ACH_ShopLevel3",
+     "percent": "20.2"
+    },
+    {
+     "name": "ACH_GhostFoil",
+     "percent": "19.6"
+    },
+    {
+     "name": "ACH_ShopExpansion3",
+     "percent": "17.4"
+    },
+    {
+     "name": "ACH_UnlockDestinyLegendPack",
+     "percent": "17.0"
+    },
+    {
+     "name": "ACH_SellCard3",
+     "percent": "15.0"
+    },
+    {
+     "name": "ACH_CardCollector3",
+     "percent": "14.4"
+    },
+    {
+     "name": "ACH_GradingGem1",
+     "percent": "13.3"
+    },
+    {
+     "name": "ACH_Profit3",
+     "percent": "13.0"
+    },
+    {
+     "name": "ACH_CustomerPlay3",
+     "percent": "12.1"
+    },
+    {
+     "name": "ACH_OpenPack3",
+     "percent": "12.0"
+    },
+    {
+     "name": "ACH_Worker3",
+     "percent": "9.1"
+    },
+    {
+     "name": "ACH_CardCollector4",
+     "percent": "7.0"
+    },
+    {
+     "name": "ACH_ShopLevel4",
+     "percent": "6.7"
+    },
+    {
+     "name": "ACH_GradingGem2",
+     "percent": "3.5"
+    },
+    {
+     "name": "ACH_UnlockAscensionPack",
+     "percent": "3.0"
+    },
+    {
+     "name": "ACH_OpenPack4",
+     "percent": "2.4"
+    },
+    {
+     "name": "ACH_BorderlessFullArtFoil",
+     "percent": "2.1"
+    },
+    {
+     "name": "ACH_CardCollector5",
+     "percent": "1.7"
+    },
+    {
+     "name": "ACH_GradingGold",
+     "percent": "1.5"
+    },
+    {
+     "name": "ACH_GradingCollector",
+     "percent": "1.5"
+    },
+    {
+     "name": "ACH_GradingGem3",
+     "percent": "0.6"
+    },
+    {
+     "name": "ACH_TCGDuel",
+     "percent": "0.3"
+    }
+   ]
+  }
+ }
+}

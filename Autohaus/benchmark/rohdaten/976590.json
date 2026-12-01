@@ -1,0 +1,321 @@
+{
+ "appid": 976590,
+ "anzeigename": "Bus Simulator 21 Next Stop",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=976590&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=976590&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Bus%20Simulator%2021&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Bus Simulator 21",
+ "aufloesung_treffer": [
+  {
+   "id": 976590,
+   "name": "Bus Simulator 21 Next Stop",
+   "typ": "app"
+  },
+  {
+   "id": 2392580,
+   "name": "Bus Simulator 21 Next Stop - Season Pass",
+   "typ": "app"
+  },
+  {
+   "id": 1486590,
+   "name": "Bus Simulator 21 Next Stop - VDL Bus Pack",
+   "typ": "app"
+  },
+  {
+   "id": 1485720,
+   "name": "Bus Simulator 21 Next Stop - MAN Bus Pack",
+   "typ": "app"
+  },
+  {
+   "id": 1704440,
+   "name": "Bus Simulator 21 Next Stop - Ebusco Bus Pack",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "buyFirstBus",
+     "percent": "59.7"
+    },
+    {
+     "name": "finishAMissionInAngelShores",
+     "percent": "58.5"
+    },
+    {
+     "name": "finishTutorialInAngelShores",
+     "percent": "56.0"
+    },
+    {
+     "name": "customizeBus",
+     "percent": "54.0"
+    },
+    {
+     "name": "createRoute",
+     "percent": "52.5"
+    },
+    {
+     "name": "catchFareDodger",
+     "percent": "49.0"
+    },
+    {
+     "name": "takeOverBusThroughRouteMenu",
+     "percent": "48.6"
+    },
+    {
+     "name": "wakeUpSleepingPassenger",
+     "percent": "45.6"
+    },
+    {
+     "name": "levelUpBusStop",
+     "percent": "33.0"
+    },
+    {
+     "name": "driveRouteWith5StarRating",
+     "percent": "27.4"
+    },
+    {
+     "name": "driveRouteWithoutPenalties",
+     "percent": "25.0"
+    },
+    {
+     "name": "unlockTransitStation",
+     "percent": "21.4"
+    },
+    {
+     "name": "balancedRouteWith10Stops",
+     "percent": "18.2"
+    },
+    {
+     "name": "buyFirstBendyBus",
+     "percent": "16.5"
+    },
+    {
+     "name": "finishMission10InAngelShores",
+     "percent": "13.4"
+    },
+    {
+     "name": "changeTimetableValue",
+     "percent": "13.0"
+    },
+    {
+     "name": "buyFirstDoubleDeckerBus",
+     "percent": "6.2"
+    },
+    {
+     "name": "finishAMissionInSeasideValley",
+     "percent": "5.8"
+    },
+    {
+     "name": "finishMission20InAngelShores",
+     "percent": "5.5"
+    },
+    {
+     "name": "have10BusesOfSameModel",
+     "percent": "4.9"
+    },
+    {
+     "name": "findACollectibleInAngelShores",
+     "percent": "4.1"
+    },
+    {
+     "name": "unlockBusStopInEveryDistrict",
+     "percent": "3.4"
+    },
+    {
+     "name": "finishMission30InAngelShores",
+     "percent": "3.2"
+    },
+    {
+     "name": "driveALot",
+     "percent": "2.9"
+    },
+    {
+     "name": "chargeEBus",
+     "percent": "1.9"
+    },
+    {
+     "name": "use10DecalsOnABus",
+     "percent": "1.8"
+    },
+    {
+     "name": "findTheHauntedHouseInAngelShores",
+     "percent": "1.5"
+    },
+    {
+     "name": "findSamInGoldIsland",
+     "percent": "1.3"
+    },
+    {
+     "name": "finishAllMissionsInAngelShores",
+     "percent": "1.3"
+    },
+    {
+     "name": "finishAllMissionsInSeasideValley",
+     "percent": "1.1"
+    },
+    {
+     "name": "find10CollectiblesInAngelShores",
+     "percent": "1.1"
+    },
+    {
+     "name": "findAllCollectiblesInAngelShores",
+     "percent": "1.0"
+    },
+    {
+     "name": "findSamInEclipseBay",
+     "percent": "0.9"
+    },
+    {
+     "name": "findFiveCollectiblesInSeasideValley",
+     "percent": "0.8"
+    },
+    {
+     "name": "finishAllMissionsInAngelShoresAndSeasideValley",
+     "percent": "0.8"
+    },
+    {
+     "name": "buyAllBaseGameBuses",
+     "percent": "0.8"
+    },
+    {
+     "name": "findAllCollectiblesInSeasideValley",
+     "percent": "0.7"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Bus Simulator 21 Next Stop",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "7. Sep. 2021"
+  },
+  "achievements": {
+   "total": 37,
+   "highlighted": [
+    {
+     "icon": "575f401cafbc1bd31e0764f85e24231ad5bf127c.jpg",
+     "localized_name": "Willkommen in Angel Shores!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Willkommen in Angel Shores!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/976590/575f401cafbc1bd31e0764f85e24231ad5bf127c.jpg"
+    },
+    {
+     "icon": "332297e382f85ce136497062060f1735d8a35336.jpg",
+     "localized_name": "Neues, glänzendes Spielzeug",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Neues, glänzendes Spielzeug",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/976590/332297e382f85ce136497062060f1735d8a35336.jpg"
+    },
+    {
+     "icon": "f7be233b3383121f0fd47390357d673dd0a1bd88.jpg",
+     "localized_name": "Bitte einsteigen!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Bitte einsteigen!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/976590/f7be233b3383121f0fd47390357d673dd0a1bd88.jpg"
+    },
+    {
+     "icon": "6373bfbe9ddbb816aa7b94436158a3e51e7f691f.jpg",
+     "localized_name": "Für Geschmack gibt's keine Kostenstelle",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Für Geschmack gibt's keine Kostenstelle",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/976590/6373bfbe9ddbb816aa7b94436158a3e51e7f691f.jpg"
+    },
+    {
+     "icon": "6aa8bf4c067ae0f9c90a938be8209dc79196b05f.jpg",
+     "localized_name": "Lose Enden verknüpfen",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Lose Enden verknüpfen",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/976590/6aa8bf4c067ae0f9c90a938be8209dc79196b05f.jpg"
+    },
+    {
+     "icon": "4500e1970588fd07c646c45e65ac9b12eb74c859.jpg",
+     "localized_name": "Anhalten, losfahren",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Anhalten, losfahren",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/976590/4500e1970588fd07c646c45e65ac9b12eb74c859.jpg"
+    },
+    {
+     "icon": "25dbf25d59ce61c73f9b95633c45ba26daed8e47.jpg",
+     "localized_name": "Man muss sich auch mal verbiegen können",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Man muss sich auch mal verbiegen können",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/976590/25dbf25d59ce61c73f9b95633c45ba26daed8e47.jpg"
+    },
+    {
+     "icon": "85695e72dff0c7768e67faae105f77f8e772d78b.jpg",
+     "localized_name": "Zweimal so viel Spaß",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Zweimal so viel Spaß",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/976590/85695e72dff0c7768e67faae105f77f8e772d78b.jpg"
+    },
+    {
+     "icon": "7cb665be8b3c29bbbdb8f88d47129c92c7c83e25.jpg",
+     "localized_name": "Inseltourismus",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Inseltourismus",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/976590/7cb665be8b3c29bbbdb8f88d47129c92c7c83e25.jpg"
+    },
+    {
+     "icon": "43133ac988764787a38cc637007df7af153ab822.jpg",
+     "localized_name": "Ein neuer Job",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Ein neuer Job",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/976590/43133ac988764787a38cc637007df7af153ab822.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "stillalive studios"
+  ],
+  "publishers": [
+   "astragon Entertainment"
+  ],
+  "genres": [
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 2499,
+   "final": 749,
+   "discount_percent": 70,
+   "initial_formatted": "$24.99",
+   "final_formatted": "$7.49"
+  },
+  "dlc_anzahl": 19,
+  "categories": [
+   "Einzelspieler",
+   "Mehrspieler",
+   "Koop",
+   "Online-Koop",
+   "Steam-Errungenschaften",
+   "Volle Controllerunterstützung",
+   "Steam-Sammelkarten",
+   "Steam Cloud",
+   "Familienbibliothek"
+  ]
+ }
+}

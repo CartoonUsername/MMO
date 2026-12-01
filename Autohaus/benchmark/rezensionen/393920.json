@@ -1,0 +1,850 @@
+{
+ "appid": 393920,
+ "kurzname": "Auto Dealership Tycoon",
+ "gruppe": "autohandel",
+ "abrufdatum": "2026-11-27",
+ "appdetails_http": 200,
+ "appdetails": null,
+ "histogram_http": 200,
+ "histogram": {
+  "success": 1,
+  "results": {
+   "start_date": 1445558400,
+   "end_date": 1785715200,
+   "weeks": [],
+   "rollups": [
+    {
+     "date": 1443657600,
+     "recommendations_up": 38,
+     "recommendations_down": 28
+    },
+    {
+     "date": 1446336000,
+     "recommendations_up": 15,
+     "recommendations_down": 9
+    },
+    {
+     "date": 1448928000,
+     "recommendations_up": 2,
+     "recommendations_down": 6
+    },
+    {
+     "date": 1451606400,
+     "recommendations_up": 4,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1454284800,
+     "recommendations_up": 3,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1456790400,
+     "recommendations_up": 3,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1462060800,
+     "recommendations_up": 1,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1464739200,
+     "recommendations_up": 0,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1467331200,
+     "recommendations_up": 1,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1470009600,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1472688000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1475280000,
+     "recommendations_up": 1,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1477958400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1480550400,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1483228800,
+     "recommendations_up": 3,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1485907200,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1488326400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1491004800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1496275200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1498867200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1504224000,
+     "recommendations_up": 0,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1506816000,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1509494400,
+     "recommendations_up": 1,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1512086400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1514764800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1517443200,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1519862400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1530403200,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1533081600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1535760000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1541030400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1548979200,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1551398400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1554076800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1556668800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1559347200,
+     "recommendations_up": 1,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1561939200,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1577836800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1583020800,
+     "recommendations_up": 0,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1585699200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1588291200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1590969600,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1606780800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1614556800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1617235200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1630454400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1648771200,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1661990400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1669852800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1698796800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1711929600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1733011200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785542400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    }
+   ],
+   "rollup_type": "month",
+   "recent": [
+    {
+     "date": 1783209600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1783296000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1783382400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1783468800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1783555200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1783641600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1783728000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1783814400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1783900800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1783987200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784073600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784160000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784246400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784332800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784419200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784505600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784592000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784678400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784764800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784851200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784937600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785024000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785110400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785196800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785283200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785369600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785456000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785542400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785628800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1785715200,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    }
+   ]
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "news_http": 200,
+ "news": {
+  "appnews": {
+   "appid": 393920,
+   "newsitems": [
+    {
+     "gid": "5631194088577848343",
+     "title": "Untitled",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5631194088577848343",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "Auto World Tycoon is now available here on Steam, Android or PS4. Android: https://play.google.com/store/apps/details?id=net.Diggidy.AutoWorldTycoon PC (Steam): https://store.steampowered.com/app/1510730/Auto_World_Tycoon/ PS4: https://store.playstation.com/en-us/product/UP3995-CUSA27451_00-6562745039215501 Auto World Tycoon is a tycoon game based in real-time. Purchase Auto Dealerships new or used, exotics or motorcycles, commercial or brand name, the choice is yours. Start small with used cars, gas stations and car washes as you work your way towards owning giant Auto Malls.",
+     "feedlabel": "Community Announcements",
+     "date": 1647384848,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920
+    },
+    {
+     "gid": "4249665521683199007",
+     "title": "Our latest game Lunch Truck Tycoon 2 has released!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521683199007",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "http://store.steampowered.com/app/660120/Lunch_Truck_Tycoon_2/ Explore an Open World Simulation Tycoon game that puts you in control of a lonely Lunch Truck. Expand your franchise and become the Grandmaster of Lunch Island. Win all 12 competitions, earn the trophies for all 6 regions, and find all of the hidden gems. Dynamic Economy Story Mode Crafting Upgrade your Truck and much more… ",
+     "feedlabel": "Community Announcements",
+     "date": 1519136632,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920,
+     "tags": [
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "3263292409710851539",
+     "title": "Our latest game Lunch Truck Tycoon 2 has released!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3263292409710851539",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "http://store.steampowered.com/app/660120/Lunch_Truck_Tycoon_2/ Explore an Open World Simulation Tycoon game that puts you in control of a lonely Lunch Truck. Expand your franchise and become the Grandmaster of Lunch Island. Win all 12 competitions, earn the trophies for all 6 regions, and find all of the hidden gems. Dynamic Economy Story Mode Crafting Upgrade your Truck and much more… ",
+     "feedlabel": "Community Announcements",
+     "date": 1519136632,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920
+    },
+    {
+     "gid": "377536659006905384",
+     "title": "Changelog 2.0.0",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/377536659006905384",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "First, we want to thank everybody for their support! Its been an exciting first month and we are happy to release version 2.0! 3 New Brands, 10 New Cars: Fundai to compete with Yotoya Hevy middle of the pack brand Innie to compete with GEW New Brand Market Share: Yotoya: 20% Fundai: 19% Dub: 15% Vord: 13% Hevy: 12% GEW: 9% Innie: 8% Leanza: 4% 2 more Special Characters: Including the Inspector! More NPC’s New lot size for 200 cars Increase used car lot to 36 Bug fix - Owned dealers CSR can go above 100 and below 0 Bug fix – Customers still came in when you didn’t own a license",
+     "feedlabel": "Community Announcements",
+     "date": 1448288930,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920
+    },
+    {
+     "gid": "4249665521683199119",
+     "title": "Changelog 2.0.0",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521683199119",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "First, we want to thank everybody for their support! Its been an exciting first month and we are happy to release version 2.0! 3 New Brands, 10 New Cars: Fundai to compete with Yotoya Hevy middle of the pack brand Innie to compete with GEW New Brand Market Share: Yotoya: 20% Fundai: 19% Dub: 15% Vord: 13% Hevy: 12% GEW: 9% Innie: 8% Leanza: 4% 2 more Special Characters: Including the Inspector! More NPC’s New lot size for 200 cars Increase used car lot to 36 Bug fix - Owned dealers CSR can go above 100 and below 0 Bug fix – Customers still came in when you didn’t own a license",
+     "feedlabel": "Community Announcements",
+     "date": 1448288930,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "378661646681318498",
+     "title": "The Upcoming Version 2.0 Release",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/378661646681318498",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "First, this release will be FREE for all current users! What to expect in the 2.0 Release 3 New Brands, 10 New Cars: Fundai to compete with Yotoya Hevy middle of the pack brand Innie to compete with GEW New Brand Market Share: Yotoya: 20% Fundai: 19% Dub: 15% Vord: 13% Hevy: 12% GEW: 9% Innie: 8% Leanza: 4% 2 more Special Characters: Including the Inspector! More NPC’s New lot size for 200 cars Increase used car lot to 36",
+     "feedlabel": "Community Announcements",
+     "date": 1447277577,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920
+    },
+    {
+     "gid": "4249665521683199242",
+     "title": "The Upcoming Version 2.0 Release",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521683199242",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "First, this release will be FREE for all current users! What to expect in the 2.0 Release 3 New Brands, 10 New Cars: Fundai to compete with Yotoya Hevy middle of the pack brand Innie to compete with GEW New Brand Market Share: Yotoya: 20% Fundai: 19% Dub: 15% Vord: 13% Hevy: 12% GEW: 9% Innie: 8% Leanza: 4% 2 more Special Characters: Including the Inspector! More NPC’s New lot size for 200 cars Increase used car lot to 36",
+     "feedlabel": "Community Announcements",
+     "date": 1447277577,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "378661012848082715",
+     "title": "Changelog 1.1.6.0",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/378661012848082715",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "• Increased the amount of purchasable dealers to 6, added a separate screen to view your other dealers.",
+     "feedlabel": "Community Announcements",
+     "date": 1446836623,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920
+    },
+    {
+     "gid": "4249665521683199348",
+     "title": "Changelog 1.1.6.0",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521683199348",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "• Increased the amount of purchasable dealers to 6, added a separate screen to view your other dealers.",
+     "feedlabel": "Community Announcements",
+     "date": 1446836623,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "378660375690491638",
+     "title": "Lots of Additions Since Launch!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/378660375690491638",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "• Game Ending, 250 turns, as well as a side objective of $1 Million • Zelp! Check your daily reviews on Zelp! Customer Feedback and Reviews • 3 Day Weather Forecast • CSR changes • New game starting option, start with just cash • Updated Manual And lots of other tweaks and improvements! Plus, Open Beta for all game owners!",
+     "feedlabel": "Community Announcements",
+     "date": 1446559162,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920
+    },
+    {
+     "gid": "4249665521683199464",
+     "title": "Lots of Additions Since Launch!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521683199464",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "• Game Ending, 250 turns, as well as a side objective of $1 Million • Zelp! Check your daily reviews on Zelp! Customer Feedback and Reviews • 3 Day Weather Forecast • CSR changes • New game starting option, start with just cash • Updated Manual And lots of other tweaks and improvements! Plus, Open Beta for all game owners!",
+     "feedlabel": "Community Announcements",
+     "date": 1446559162,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920,
+     "tags": [
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "378660375687166113",
+     "title": "Changelog 1.1.5.0 & 1.1.4.0",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/378660375687166113",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "Changelog 1.1.5.0 • Bug fix – offered trade-ins when the used car license is not owned • Bug fix – used cars would still come in for service without owning used car license Changelog 1.1.4.0 • Bug fix – Finance screen, NPC dealers for purchase are never created • Reduced how fast the Zelp page scrolls • Zelp feedback added for special characters • The quality of new hires is now based on your CSR",
+     "feedlabel": "Community Announcements",
+     "date": 1446479647,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920
+    },
+    {
+     "gid": "4249665521683199578",
+     "title": "Changelog 1.1.5.0 & 1.1.4.0",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521683199578",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "Changelog 1.1.5.0 • Bug fix – offered trade-ins when the used car license is not owned • Bug fix – used cars would still come in for service without owning used car license Changelog 1.1.4.0 • Bug fix – Finance screen, NPC dealers for purchase are never created • Reduced how fast the Zelp page scrolls • Zelp feedback added for special characters • The quality of new hires is now based on your CSR",
+     "feedlabel": "Community Announcements",
+     "date": 1446479647,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "378660375676800657",
+     "title": "Changelog 1.1.3.0",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/378660375676800657",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "Changelog 1.1.3.0 • Small visual changes • Zelp scrolling = page up/page down Changelog 1.1.0.0 • Game Ending, 250 turns = Dealer Worth, as well as a side objective of $1 million dollars = turns. • Zelp is now live! Check your daily reviews on Zelp! Customer Feedback and Reviews, aka Logs! • 3 Day weather forecast, presented by Zelp • CSR will not go below 0 now • New game starting option, start with just cash. ",
+     "feedlabel": "Community Announcements",
+     "date": 1446231798,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920
+    },
+    {
+     "gid": "4249665521683199686",
+     "title": "Changelog 1.1.3.0",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521683199686",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "Changelog 1.1.3.0 • Small visual changes • Zelp scrolling = page up/page down Changelog 1.1.0.0 • Game Ending, 250 turns = Dealer Worth, as well as a side objective of $1 million dollars = turns. • Zelp is now live! Check your daily reviews on Zelp! Customer Feedback and Reviews, aka Logs! • 3 Day weather forecast, presented by Zelp • CSR will not go below 0 now • New game starting option, start with just cash. ",
+     "feedlabel": "Community Announcements",
+     "date": 1446231798,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "371904442469685511",
+     "title": "Changelog 1.0.10.0",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/371904442469685511",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "Changelog 1.0.10.0 • Bug fixed – car stopping point in the garage Changelog 1.0.9.0 • Bug fixed – Pink Lady/Man in the White Hat sometimes caused game to crash • Bug fixed - trade-ins popped up when the used car lot was full • Enable screenshots F12 • Increased game speed, there is a 3 step fast forward now • Added switch to full screen throughout the game • Will no longer lose a CSR point on a no sale when playing on Easy. Hard will remain as it was. ",
+     "feedlabel": "Community Announcements",
+     "date": 1445973941,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920
+    },
+    {
+     "gid": "4249665521683199786",
+     "title": "Changelog 1.0.10.0",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521683199786",
+     "is_external_url": true,
+     "author": "DiggidyNet",
+     "contents": "Changelog 1.0.10.0 • Bug fixed – car stopping point in the garage Changelog 1.0.9.0 • Bug fixed – Pink Lady/Man in the White Hat sometimes caused game to crash • Bug fixed - trade-ins popped up when the used car lot was full • Enable screenshots F12 • Increased game speed, there is a 3 step fast forward now • Added switch to full screen throughout the game • Will no longer lose a CSR point on a no sale when playing on Easy. Hard will remain as it was. ",
+     "feedlabel": "Community Announcements",
+     "date": 1445973941,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 393920,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    }
+   ],
+   "count": 17
+  }
+ },
+ "achievements_http": 200,
+ "achievements": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "ACH_csr_60",
+     "percent": "58.4"
+    },
+    {
+     "name": "ACH_dealer_worth_300000",
+     "percent": "57.3"
+    },
+    {
+     "name": "ACH_daily_profit_5000",
+     "percent": "55.1"
+    },
+    {
+     "name": "ACH_cars_sold_50",
+     "percent": "54.1"
+    },
+    {
+     "name": "ACH_serv_jobs_100",
+     "percent": "54.0"
+    },
+    {
+     "name": "ACH_csr_50",
+     "percent": "46.9"
+    },
+    {
+     "name": "ACH_cars_sold_100",
+     "percent": "45.8"
+    },
+    {
+     "name": "ACH_turns_50",
+     "percent": "43.6"
+    },
+    {
+     "name": "ACH_daily_profit_10000",
+     "percent": "40.1"
+    },
+    {
+     "name": "ACH_dealer_worth_500000",
+     "percent": "38.5"
+    },
+    {
+     "name": "ACH_cars_sold_250",
+     "percent": "35.3"
+    },
+    {
+     "name": "ACH_dealer_worth_750000",
+     "percent": "33.1"
+    },
+    {
+     "name": "ACH_turns_100",
+     "percent": "32.2"
+    },
+    {
+     "name": "ACH_serv_jobs_500",
+     "percent": "31.2"
+    },
+    {
+     "name": "ACH_dealer_worth_1000000",
+     "percent": "30.5"
+    },
+    {
+     "name": "ACH_csr_80",
+     "percent": "29.8"
+    },
+    {
+     "name": "ACH_cars_sold_500",
+     "percent": "28.4"
+    },
+    {
+     "name": "ACH_daily_profit_25000",
+     "percent": "28.2"
+    },
+    {
+     "name": "ACH_daily_profit_30000",
+     "percent": "26.6"
+    },
+    {
+     "name": "ACH_csr_90",
+     "percent": "25.5"
+    },
+    {
+     "name": "ACH_daily_profit_35000",
+     "percent": "25.3"
+    },
+    {
+     "name": "ACH_daily_profit_40000",
+     "percent": "24.2"
+    },
+    {
+     "name": "ACH_building_5",
+     "percent": "24.2"
+    },
+    {
+     "name": "ACH_cars_sold_750",
+     "percent": "24.2"
+    },
+    {
+     "name": "ACH_csr_100",
+     "percent": "23.2"
+    },
+    {
+     "name": "ACH_serv_jobs_1000",
+     "percent": "21.8"
+    },
+    {
+     "name": "ACH_cars_sold_1000",
+     "percent": "20.9"
+    },
+    {
+     "name": "ACH_serv_jobs_1500",
+     "percent": "15.5"
+    },
+    {
+     "name": "ACH_turns_250",
+     "percent": "9.4"
+    },
+    {
+     "name": "ACH_end_game_easy",
+     "percent": "7.5"
+    },
+    {
+     "name": "ACH_end_game_hard",
+     "percent": "2.0"
+    },
+    {
+     "name": "ACH_turns_500",
+     "percent": "1.6"
+    }
+   ]
+  }
+ }
+}

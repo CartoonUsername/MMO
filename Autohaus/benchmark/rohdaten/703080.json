@@ -1,0 +1,331 @@
+{
+ "appid": 703080,
+ "anzeigename": "Planet Zoo",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=703080&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=703080&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Planet%20Zoo&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Planet Zoo",
+ "aufloesung_treffer": [
+  {
+   "id": 3219030,
+   "name": "Planet Zoo 2",
+   "typ": "app"
+  },
+  {
+   "id": 703080,
+   "name": "Planet Zoo",
+   "typ": "app"
+  },
+  {
+   "id": 4515770,
+   "name": "Planet Zoo 2: Bonus Content Pack",
+   "typ": "app"
+  },
+  {
+   "id": 4515760,
+   "name": "Planet Zoo 2: Deluxe Upgrade Pack",
+   "typ": "app"
+  },
+  {
+   "id": 1471590,
+   "name": "Planet Zoo: Aquatic Pack",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "Game_Startup",
+     "percent": "98.3"
+    },
+    {
+     "name": "Animal_AdoptAny",
+     "percent": "82.7"
+    },
+    {
+     "name": "Game_StaffMaxLevel",
+     "percent": "80.9"
+    },
+    {
+     "name": "Animal_Hero",
+     "percent": "65.5"
+    },
+    {
+     "name": "Campaign_AnyBronze",
+     "percent": "63.2"
+    },
+    {
+     "name": "Animal_LionBearTigerPresent",
+     "percent": "55.3"
+    },
+    {
+     "name": "Campaign_AnySilver",
+     "percent": "52.8"
+    },
+    {
+     "name": "Animal_ReleaseAny",
+     "percent": "45.1"
+    },
+    {
+     "name": "Campaign_AnyGold",
+     "percent": "44.7"
+    },
+    {
+     "name": "Animal_Birth",
+     "percent": "43.0"
+    },
+    {
+     "name": "Game_ManyUniqueEnrichments",
+     "percent": "35.3"
+    },
+    {
+     "name": "Franchise_FirstFranchise",
+     "percent": "33.1"
+    },
+    {
+     "name": "Animal_ManyBirth",
+     "percent": "26.4"
+    },
+    {
+     "name": "Franchise_ResearchAnimalAny",
+     "percent": "20.7"
+    },
+    {
+     "name": "Exhibit_AllItems",
+     "percent": "19.4"
+    },
+    {
+     "name": "Franchise_ThreeKeeperRoster",
+     "percent": "18.2"
+    },
+    {
+     "name": "Animal_ManyHighWelfare",
+     "percent": "17.4"
+    },
+    {
+     "name": "Animal_Albino",
+     "percent": "16.8"
+    },
+    {
+     "name": "Game_ZoopediaComplete",
+     "percent": "15.7"
+    },
+    {
+     "name": "Franchise_Loans",
+     "percent": "15.3"
+    },
+    {
+     "name": "Game_TrackLength",
+     "percent": "14.6"
+    },
+    {
+     "name": "Game_BarrierLength",
+     "percent": "12.2"
+    },
+    {
+     "name": "Franchise_Education",
+     "percent": "10.2"
+    },
+    {
+     "name": "Animal_CircleOfLife",
+     "percent": "10.0"
+    },
+    {
+     "name": "Animal_ReleaseManyEndangered",
+     "percent": "7.8"
+    },
+    {
+     "name": "Franchise_Community",
+     "percent": "5.3"
+    },
+    {
+     "name": "Animal_HighGenetic",
+     "percent": "5.2"
+    },
+    {
+     "name": "Campaign_AdoptStoryElephant",
+     "percent": "5.1"
+    },
+    {
+     "name": "Campaign_AllBronze",
+     "percent": "2.3"
+    },
+    {
+     "name": "Animal_DiverseBabyElephants",
+     "percent": "2.0"
+    },
+    {
+     "name": "Campaign_AllSilver",
+     "percent": "1.6"
+    },
+    {
+     "name": "Campaign_AllGold",
+     "percent": "1.4"
+    },
+    {
+     "name": "Franchise_AllBiome",
+     "percent": "1.1"
+    },
+    {
+     "name": "Franchise_ManyFranchise",
+     "percent": "1.1"
+    },
+    {
+     "name": "Franchise_AllContinent",
+     "percent": "0.8"
+    },
+    {
+     "name": "Campaign_AllGold_Hard",
+     "percent": "0.4"
+    },
+    {
+     "name": "Campaign_AllSilver_Hard",
+     "percent": "0.4"
+    },
+    {
+     "name": "Campaign_AllBronze_Hard",
+     "percent": "0.4"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Planet Zoo",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "5. Nov. 2019"
+  },
+  "achievements": {
+   "total": 38,
+   "highlighted": [
+    {
+     "icon": "97135bb49b923c24440ce89c361880012961cd54.jpg",
+     "localized_name": "Willkommen bei Planet Zoo!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Willkommen bei Planet Zoo!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/703080/97135bb49b923c24440ce89c361880012961cd54.jpg"
+    },
+    {
+     "icon": "f90618c447218e92ce7bbb4aca7e93cf1ef4f166.jpg",
+     "localized_name": "Bronzepreis",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Bronzepreis",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/703080/f90618c447218e92ce7bbb4aca7e93cf1ef4f166.jpg"
+    },
+    {
+     "icon": "b92a5f53495d284199e3b6438743ef0dc90d05b7.jpg",
+     "localized_name": "Silberpreis",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Silberpreis",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/703080/b92a5f53495d284199e3b6438743ef0dc90d05b7.jpg"
+    },
+    {
+     "icon": "ece2ece6eb84fd84bfafc3f9aa5f5db357b1786a.jpg",
+     "localized_name": "Goldpreis",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Goldpreis",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/703080/ece2ece6eb84fd84bfafc3f9aa5f5db357b1786a.jpg"
+    },
+    {
+     "icon": "2b548b7a5db0955b05653df48d62315b3398e42e.jpg",
+     "localized_name": "Karriere abgeschlossen",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Karriere abgeschlossen",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/703080/2b548b7a5db0955b05653df48d62315b3398e42e.jpg"
+    },
+    {
+     "icon": "7bd4f2ff5de4a6082a9fa30e8e3b1d9424ccafe8.jpg",
+     "localized_name": "Karriere-Level abgeschlossen - Silber",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Karriere-Level abgeschlossen - Silber",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/703080/7bd4f2ff5de4a6082a9fa30e8e3b1d9424ccafe8.jpg"
+    },
+    {
+     "icon": "d337235158bb326498c81e5609c961c5a9fb8b08.jpg",
+     "localized_name": "Karriere abgeschlossen - Gold",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Karriere abgeschlossen - Gold",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/703080/d337235158bb326498c81e5609c961c5a9fb8b08.jpg"
+    },
+    {
+     "icon": "f0542d7ef612a07cb11fb77979b49f744603dc72.jpg",
+     "localized_name": "Franchise-Zoo",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Franchise-Zoo",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/703080/f0542d7ef612a07cb11fb77979b49f744603dc72.jpg"
+    },
+    {
+     "icon": "33538e72d69c9273d30c7bdbd11e21deea510e98.jpg",
+     "localized_name": "Globaler Zoo",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Globaler Zoo",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/703080/33538e72d69c9273d30c7bdbd11e21deea510e98.jpg"
+    },
+    {
+     "icon": "9daf350b092303045cfad8eec1267b796823a114.jpg",
+     "localized_name": "Einmal um den Block",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Einmal um den Block",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/703080/9daf350b092303045cfad8eec1267b796823a114.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Frontier Developments"
+  ],
+  "publishers": [
+   "Frontier Developments"
+  ],
+  "genres": [
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "2",
+    "description": "Strategie"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 5499,
+   "final": 1649,
+   "discount_percent": 70,
+   "initial_formatted": "$54.99",
+   "final_formatted": "$16.49"
+  },
+  "dlc_anzahl": 22,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Steam-Sammelkarten",
+   "Steam Workshop",
+   "Steam Cloud",
+   "HDR verfügbar",
+   "Familienbibliothek"
+  ]
+ }
+}

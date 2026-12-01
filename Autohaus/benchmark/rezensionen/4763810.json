@@ -1,0 +1,180 @@
+{
+ "appid": 4763810,
+ "kurzname": "Used Car Dealer Simulator",
+ "gruppe": "autohandel",
+ "abrufdatum": "2026-11-27",
+ "appdetails_http": 200,
+ "appdetails": {
+  "type": "game",
+  "name": "Used Car Dealer Simulator",
+  "steam_appid": 4763810,
+  "required_age": 0,
+  "is_free": false,
+  "dlc": [
+   5267510
+  ],
+  "detailed_description": "<p class=\"bb_paragraph\" ><strong>Used Car Dealer Simulator</strong> is a car trading and business simulation game where you buy used cars, inspect deals, negotiate prices, sell vehicles, and grow your own car dealership from a small lot into a successful auto business.</p><h2 class=\"bb_tag\" >About This Game</h2><p class=\"bb_paragraph\" ><strong>Used Car Dealer Simulator</strong> puts you in charge of your own used car dealership. Start with a small car lot, search for profitable vehicles, buy low, sell high, and build your reputation as a smart car dealer.</p><p class=\"bb_paragraph\" >Every car is an opportunity. Check the market, compare prices, prepare your vehicles for sale, and make the right deals to keep your business growing. From budget cars to more valuable rides, your goal is simple: turn used cars into profit.</p><p class=\"bb_paragraph\" >Manage your dealership, improve your lot, attract customers, and become the go-to place for anyone looking to buy or sell a car.</p><h2 class=\"bb_tag\" >Features</h2><p class=\"bb_paragraph\" ><strong>Buy and sell used cars</strong> <br>Find cars at the right price, add them to your dealership, and sell them for profit.</p><p class=\"bb_paragraph\" ><strong>Run your own car dealership</strong> <br>Manage your car lot, organize your vehicles, and grow your business step by step.</p><p class=\"bb_paragraph\" ><strong>Negotiate and make deals</strong> <br>Every sale matters. Choose the right price and try to get the best value from every customer.</p><p class=\"bb_paragraph\" ><strong>Upgrade your business</strong> <br>Expand your dealership, improve your garage, and unlock better opportunities as you progress.</p><p class=\"bb_paragraph\" ><strong>Car trading simulation</strong> <br>Experience the core loop of buying, pricing, selling, and scaling a used car business.</p><p class=\"bb_paragraph\" ><strong>Daylight car lot atmosphere</strong> <br>Enjoy a bright, colorful dealership environment with cars, sale signs, and a classic auto business feeling.</p>",
+  "about_the_game": "<p class=\"bb_paragraph\" ><strong>Used Car Dealer Simulator</strong> is a car trading and business simulation game where you buy used cars, inspect deals, negotiate prices, sell vehicles, and grow your own car dealership from a small lot into a successful auto business.</p><h2 class=\"bb_tag\" >About This Game</h2><p class=\"bb_paragraph\" ><strong>Used Car Dealer Simulator</strong> puts you in charge of your own used car dealership. Start with a small car lot, search for profitable vehicles, buy low, sell high, and build your reputation as a smart car dealer.</p><p class=\"bb_paragraph\" >Every car is an opportunity. Check the market, compare prices, prepare your vehicles for sale, and make the right deals to keep your business growing. From budget cars to more valuable rides, your goal is simple: turn used cars into profit.</p><p class=\"bb_paragraph\" >Manage your dealership, improve your lot, attract customers, and become the go-to place for anyone looking to buy or sell a car.</p><h2 class=\"bb_tag\" >Features</h2><p class=\"bb_paragraph\" ><strong>Buy and sell used cars</strong> <br>Find cars at the right price, add them to your dealership, and sell them for profit.</p><p class=\"bb_paragraph\" ><strong>Run your own car dealership</strong> <br>Manage your car lot, organize your vehicles, and grow your business step by step.</p><p class=\"bb_paragraph\" ><strong>Negotiate and make deals</strong> <br>Every sale matters. Choose the right price and try to get the best value from every customer.</p><p class=\"bb_paragraph\" ><strong>Upgrade your business</strong> <br>Expand your dealership, improve your garage, and unlock better opportunities as you progress.</p><p class=\"bb_paragraph\" ><strong>Car trading simulation</strong> <br>Experience the core loop of buying, pricing, selling, and scaling a used car business.</p><p class=\"bb_paragraph\" ><strong>Daylight car lot atmosphere</strong> <br>Enjoy a bright, colorful dealership environment with cars, sale signs, and a classic auto business feeling.</p>",
+  "short_description": "Buy and sell used cars Find cars at the right price, add them to your dealership, and sell them for profit. Run your own car dealership Manage your car lot, organize your vehicles, and grow your business step by step.",
+  "supported_languages": "Englisch<strong>*</strong><br><strong>*</strong>Sprachen mit voller Audiounterstützung",
+  "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4763810/03a98eb7f519e390e6ef4d896d3f7657ec247611/header.jpg?t=1795722445",
+  "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4763810/25046bd795f6683b6ae4eb7ba6c65a0fd5ca0007/capsule_231x87.jpg?t=1795722445",
+  "capsule_imagev5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4763810/25046bd795f6683b6ae4eb7ba6c65a0fd5ca0007/capsule_184x69.jpg?t=1795722445",
+  "website": null,
+  "pc_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"><li><strong>Betriebssystem:</strong> Windows10<br></li><li><strong>Prozessor:</strong> i5 10400h<br></li><li><strong>Arbeitsspeicher:</strong> 8 GB RAM<br></li><li><strong>Grafik:</strong> GTX 1060<br></li><li><strong>Speicherplatz:</strong> 10 GB verfügbarer Speicherplatz</li></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"><li><strong>Betriebssystem:</strong> Windows 11<br></li><li><strong>Prozessor:</strong> i5 11400h<br></li><li><strong>Arbeitsspeicher:</strong> 16 GB RAM<br></li><li><strong>Grafik:</strong> GTX 3060<br></li><li><strong>Speicherplatz:</strong> 10 GB verfügbarer Speicherplatz</li></ul>"
+  },
+  "mac_requirements": [],
+  "linux_requirements": [],
+  "developers": [
+   "Lotwise Games"
+  ],
+  "publishers": [
+   "Lotwise Games"
+  ],
+  "demos": [
+   {
+    "appid": 5267510,
+    "description": ""
+   }
+  ],
+  "package_groups": [],
+  "platforms": {
+   "windows": true,
+   "mac": false,
+   "linux": false
+  },
+  "categories": [
+   {
+    "id": 2,
+    "description": "Einzelspieler"
+   },
+   {
+    "id": 74,
+    "description": "Spielbar ohne zeitgesteuerte Eingabe"
+   },
+   {
+    "id": 62,
+    "description": "Familienbibliothek"
+   }
+  ],
+  "genres": [
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 0,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4763810/17ecee771862892454d658ab402ef309fd1923f7/ss_17ecee771862892454d658ab402ef309fd1923f7.600x338.jpg?t=1795722445",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4763810/17ecee771862892454d658ab402ef309fd1923f7/ss_17ecee771862892454d658ab402ef309fd1923f7.1920x1080.jpg?t=1795722445"
+   },
+   {
+    "id": 1,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4763810/4a6fa244aa3c4dfd110cac5ed41a55a91ec3376b/ss_4a6fa244aa3c4dfd110cac5ed41a55a91ec3376b.600x338.jpg?t=1795722445",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4763810/4a6fa244aa3c4dfd110cac5ed41a55a91ec3376b/ss_4a6fa244aa3c4dfd110cac5ed41a55a91ec3376b.1920x1080.jpg?t=1795722445"
+   },
+   {
+    "id": 2,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4763810/fb314e6a323af269c4f3a05f7e056b6163e21ab6/ss_fb314e6a323af269c4f3a05f7e056b6163e21ab6.600x338.jpg?t=1795722445",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4763810/fb314e6a323af269c4f3a05f7e056b6163e21ab6/ss_fb314e6a323af269c4f3a05f7e056b6163e21ab6.1920x1080.jpg?t=1795722445"
+   },
+   {
+    "id": 3,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4763810/06262bab4847262b3c857597bdbdaef686ba790c/ss_06262bab4847262b3c857597bdbdaef686ba790c.600x338.jpg?t=1795722445",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4763810/06262bab4847262b3c857597bdbdaef686ba790c/ss_06262bab4847262b3c857597bdbdaef686ba790c.1920x1080.jpg?t=1795722445"
+   },
+   {
+    "id": 4,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4763810/f26baf3cf637f0651066545728ab52903ea9cd9f/ss_f26baf3cf637f0651066545728ab52903ea9cd9f.600x338.jpg?t=1795722445",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4763810/f26baf3cf637f0651066545728ab52903ea9cd9f/ss_f26baf3cf637f0651066545728ab52903ea9cd9f.1920x1080.jpg?t=1795722445"
+   }
+  ],
+  "movies": [
+   {
+    "id": 257524520,
+    "name": "GameVideo",
+    "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257524520/5d3bdd7e84cc1fbdee6465f2ed1249a65f3db8e6/movie_600x337.jpg?t=1795722444",
+    "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/4763810/797198884/bd28dcf54d2931c4bdd42b0e2958cc6392dbcc11/1795722218/dash_av1.mpd?t=1795722444",
+    "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/4763810/797198884/bd28dcf54d2931c4bdd42b0e2958cc6392dbcc11/1795722218/dash_h264.mpd?t=1795722444",
+    "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/4763810/797198884/bd28dcf54d2931c4bdd42b0e2958cc6392dbcc11/1795722218/hls_264_master.m3u8?t=1795722444",
+    "highlight": true
+   }
+  ],
+  "release_date": {
+   "coming_soon": true,
+   "date": "2027"
+  },
+  "support_info": {
+   "url": "www.Deepframegames.com",
+   "email": "chefinteractive@gmail.com"
+  },
+  "background": "https://store.akamai.steamstatic.com/images/storepagebackground/app/4763810?t=1795722445",
+  "background_raw": "https://store.akamai.steamstatic.com/images/storepagebackground/app/4763810?t=1795722445",
+  "content_descriptors": {
+   "ids": [],
+   "notes": null
+  },
+  "ratings": {
+   "dejus": {
+    "rating_generated": "1",
+    "rating": "l",
+    "required_age": "0",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   },
+   "steam_germany": {
+    "rating_generated": "1",
+    "rating": "0",
+    "required_age": "0",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   }
+  }
+ },
+ "histogram_http": 200,
+ "histogram": {
+  "success": 1,
+  "results": {
+   "start_date": "1830240000",
+   "end_date": "1830240000",
+   "weeks": [],
+   "rollup_type": "week",
+   "recent": []
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "news_http": 200,
+ "news": {
+  "appnews": {
+   "appid": 4763810,
+   "newsitems": [
+    {
+     "gid": "1846018067929630",
+     "title": "Free Used Car Dealer Simulator keys: claim now, play on launch day",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067929630",
+     "is_external_url": true,
+     "author": "Rhyne",
+     "contents": "Hello everyone!Used Car Dealer Simulator isn't out yet, but you can already grab a free Steam key on SteamGameKey, a new site where developers hand keys straight to players.How to get your keyOpen the link at the bottom of this postSign in with your Steam account (no sign-up form, no email)Open the case and your key appears right awayActivate it on Steam and the game unlocks in your library on launch dayOne key per Steam account, while keys last.And don't forget to add it to your wishlist so you know the moment it launches!Get your free key on SteamGameKey",
+     "feedlabel": "Community Announcements",
+     "date": 1791465327,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 4763810
+    }
+   ],
+   "count": 1
+  }
+ },
+ "achievements_http": 403,
+ "achievements": null
+}

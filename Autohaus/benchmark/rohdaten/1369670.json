@@ -1,0 +1,278 @@
+{
+ "appid": 1369670,
+ "anzeigename": "Motor Town: Behind The Wheel",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=1369670&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=1369670&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Motor%20Town%20Behind%20The%20Wheel&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Motor Town Behind The Wheel",
+ "aufloesung_treffer": [
+  {
+   "id": 1369670,
+   "name": "Motor Town: Behind The Wheel",
+   "typ": "app"
+  },
+  {
+   "id": 1737040,
+   "name": "Motor Town : Behind The Wheel Demo",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "CARGO_DELIVERY_10",
+     "percent": "60.5"
+    },
+    {
+     "name": "ODOMETER_100KM",
+     "percent": "43.6"
+    },
+    {
+     "name": "CARGO_DELIVERY_100",
+     "percent": "40.2"
+    },
+    {
+     "name": "GARBAGE_DELIVERY_10",
+     "percent": "25.8"
+    },
+    {
+     "name": "NUM_OWN_VEHICLES_10",
+     "percent": "25.0"
+    },
+    {
+     "name": "GARBAGE_DELIVERY_100",
+     "percent": "15.1"
+    },
+    {
+     "name": "CARGO_DELIVERY_1000",
+     "percent": "12.0"
+    },
+    {
+     "name": "ODOMETER_1000KM",
+     "percent": "11.2"
+    },
+    {
+     "name": "NUM_OWN_VEHICLES_30",
+     "percent": "7.9"
+    },
+    {
+     "name": "RESCUE_10",
+     "percent": "6.3"
+    },
+    {
+     "name": "GHOST_HUNT_100",
+     "percent": "6.2"
+    },
+    {
+     "name": "DRAGSTRIP_RUN_1",
+     "percent": "4.5"
+    },
+    {
+     "name": "GARBAGE_DELIVERY_500",
+     "percent": "3.0"
+    },
+    {
+     "name": "LAP_ANSAN_WITH_FORMULA_SCM_1",
+     "percent": "2.7"
+    },
+    {
+     "name": "DRAGSTRIP_RUN_10",
+     "percent": "1.5"
+    },
+    {
+     "name": "VEHICLE_DELIVERY_100",
+     "percent": "1.5"
+    },
+    {
+     "name": "REACTION_TIME_0_1",
+     "percent": "0.9"
+    },
+    {
+     "name": "TOWING_100",
+     "percent": "0.7"
+    },
+    {
+     "name": "CARGO_DELIVERY_10000",
+     "percent": "0.6"
+    },
+    {
+     "name": "ODOMETER_10000KM",
+     "percent": "0.6"
+    },
+    {
+     "name": "STRANGETHING_1",
+     "percent": "0.4"
+    },
+    {
+     "name": "GARBAGE_DELIVERY_5000A",
+     "percent": "0.3"
+    },
+    {
+     "name": "LAP_ANSAN_WITH_FORMULA_SCM_100",
+     "percent": "0.3"
+    },
+    {
+     "name": "DRAGSTRIP_RUN_100",
+     "percent": "0.2"
+    },
+    {
+     "name": "DRAGSTRIP_RUN_500",
+     "percent": "0.1"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Motor Town: Behind The Wheel",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "17. Dez. 2021"
+  },
+  "achievements": {
+   "total": 25,
+   "highlighted": [
+    {
+     "icon": "a3767804b25d91196df70e827816f3d69d4e469d.jpg",
+     "localized_name": "Own 10 Vehicles",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Own 10 Vehicles",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1369670/a3767804b25d91196df70e827816f3d69d4e469d.jpg"
+    },
+    {
+     "icon": "252972a80a61ae341a01a4793941dcf0e83cd8f4.jpg",
+     "localized_name": "Own 30 Vehicles",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Own 30 Vehicles",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1369670/252972a80a61ae341a01a4793941dcf0e83cd8f4.jpg"
+    },
+    {
+     "icon": "e2f5a25dfaae303c21f74d5aa565a34b94976af8.jpg",
+     "localized_name": "Odometer 100Km",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Odometer 100Km",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1369670/e2f5a25dfaae303c21f74d5aa565a34b94976af8.jpg"
+    },
+    {
+     "icon": "c23031b7c655a96d8cac9dc232c87cbbf047b7cb.jpg",
+     "localized_name": "Odometer 1000Km",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Odometer 1000Km",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1369670/c23031b7c655a96d8cac9dc232c87cbbf047b7cb.jpg"
+    },
+    {
+     "icon": "14ce1c3dd594643b79e8b8c6e007a17f0845c07c.jpg",
+     "localized_name": "Odometer 10000Km",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Odometer 10000Km",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1369670/14ce1c3dd594643b79e8b8c6e007a17f0845c07c.jpg"
+    },
+    {
+     "icon": "dfdc905bed01af4cfe6a0d94ddd2dcbeee7ed711.jpg",
+     "localized_name": "Tow 100 Vehicles",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Tow 100 Vehicles",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1369670/dfdc905bed01af4cfe6a0d94ddd2dcbeee7ed711.jpg"
+    },
+    {
+     "icon": "5c344e62071c4895ae8e29ef56b936f542996648.jpg",
+     "localized_name": "Rescue 10 Vehicles",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Rescue 10 Vehicles",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1369670/5c344e62071c4895ae8e29ef56b936f542996648.jpg"
+    },
+    {
+     "icon": "a99937728c7642020f43411ee56f89b21e0676c1.jpg",
+     "localized_name": "Delivery 100 Vehicles",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Delivery 100 Vehicles",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1369670/a99937728c7642020f43411ee56f89b21e0676c1.jpg"
+    },
+    {
+     "icon": "a1f60f657cbb537092dc60fd0977c3e8fdd0dd74.jpg",
+     "localized_name": "Hunt 100 Ghost",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Hunt 100 Ghost",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1369670/a1f60f657cbb537092dc60fd0977c3e8fdd0dd74.jpg"
+    },
+    {
+     "icon": "d39c34b53d95212812eb84177255a1077451f2c1.jpg",
+     "localized_name": "Ansan 100 Lap - Formula SCM",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Ansan 100 Lap - Formula SCM",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1369670/d39c34b53d95212812eb84177255a1077451f2c1.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "P3 Games"
+  ],
+  "publishers": [
+   "P3 Games"
+  ],
+  "genres": [
+   {
+    "id": "25",
+    "description": "Abenteuer"
+   },
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "9",
+    "description": "Rennspiele"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "70",
+    "description": "Early Access"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1999,
+   "final": 1999,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$19.99"
+  },
+  "dlc_anzahl": 0,
+  "categories": [
+   "Einzelspieler",
+   "Mehrspieler",
+   "PvP",
+   "Online-PvP",
+   "Koop",
+   "Online-Koop",
+   "Teilweise Controllerunterstützung",
+   "Steam Cloud",
+   "Familienbibliothek"
+  ]
+ }
+}

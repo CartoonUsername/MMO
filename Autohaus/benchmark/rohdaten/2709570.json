@@ -1,0 +1,386 @@
+{
+ "appid": 2709570,
+ "anzeigename": "Supermarket Together",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=2709570&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=2709570&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Supermarket%20Together&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Supermarket Together",
+ "aufloesung_treffer": [
+  {
+   "id": 2709570,
+   "name": "Supermarket Together",
+   "typ": "app"
+  },
+  {
+   "id": 3146530,
+   "name": "Supermarket Together - The Cool Pack",
+   "typ": "app"
+  },
+  {
+   "id": 5095460,
+   "name": "Supermarket Empire Together",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "1_RestockerA",
+     "percent": "42.1"
+    },
+    {
+     "name": "10_CashierA",
+     "percent": "41.6"
+    },
+    {
+     "name": "7_CustomersA",
+     "percent": "27.0"
+    },
+    {
+     "name": "11_CashierB",
+     "percent": "25.6"
+    },
+    {
+     "name": "35_Taxes",
+     "percent": "23.8"
+    },
+    {
+     "name": "4_RecyclerA",
+     "percent": "19.0"
+    },
+    {
+     "name": "2_RestockerB",
+     "percent": "16.2"
+    },
+    {
+     "name": "13_CleanerA",
+     "percent": "13.4"
+    },
+    {
+     "name": "12_CashierC",
+     "percent": "13.1"
+    },
+    {
+     "name": "8_CustomersB",
+     "percent": "11.5"
+    },
+    {
+     "name": "20_GoodEarnings",
+     "percent": "8.7"
+    },
+    {
+     "name": "22_DecorationsA",
+     "percent": "8.6"
+    },
+    {
+     "name": "36_Responsible",
+     "percent": "8.4"
+    },
+    {
+     "name": "40_RepairA",
+     "percent": "4.9"
+    },
+    {
+     "name": "16_CorrectChange",
+     "percent": "4.9"
+    },
+    {
+     "name": "23_DecorationsB",
+     "percent": "4.7"
+    },
+    {
+     "name": "5_RecyclerB",
+     "percent": "4.7"
+    },
+    {
+     "name": "28_Consequences",
+     "percent": "4.6"
+    },
+    {
+     "name": "14_CleanerB",
+     "percent": "3.8"
+    },
+    {
+     "name": "41_RepairB",
+     "percent": "3.7"
+    },
+    {
+     "name": "21_CheckoutMoney",
+     "percent": "3.6"
+    },
+    {
+     "name": "18_CollectProducts",
+     "percent": "3.3"
+    },
+    {
+     "name": "3_RestockerC",
+     "percent": "3.1"
+    },
+    {
+     "name": "29_SalesA",
+     "percent": "2.9"
+    },
+    {
+     "name": "24_DecorationsC",
+     "percent": "2.9"
+    },
+    {
+     "name": "42_DearCustomers",
+     "percent": "2.5"
+    },
+    {
+     "name": "37_OnlineServiceA",
+     "percent": "2.5"
+    },
+    {
+     "name": "31_CardboardBaler",
+     "percent": "2.5"
+    },
+    {
+     "name": "32_Bales",
+     "percent": "2.4"
+    },
+    {
+     "name": "0_Millionaire",
+     "percent": "2.4"
+    },
+    {
+     "name": "17_DutyGuard",
+     "percent": "2.3"
+    },
+    {
+     "name": "9_CustomersC",
+     "percent": "2.2"
+    },
+    {
+     "name": "43_FireExtinguisher",
+     "percent": "1.9"
+    },
+    {
+     "name": "6_RecyclerC",
+     "percent": "1.6"
+    },
+    {
+     "name": "38_OnlineServiceB",
+     "percent": "1.5"
+    },
+    {
+     "name": "39_OnlineBenefit",
+     "percent": "1.3"
+    },
+    {
+     "name": "34_CannotResist",
+     "percent": "1.2"
+    },
+    {
+     "name": "33_HiddenCat",
+     "percent": "1.2"
+    },
+    {
+     "name": "26_SurveillanceB",
+     "percent": "1.2"
+    },
+    {
+     "name": "46_Manufacturing",
+     "percent": "1.0"
+    },
+    {
+     "name": "25_SurveillanceA",
+     "percent": "0.9"
+    },
+    {
+     "name": "15_CleanerC",
+     "percent": "0.9"
+    },
+    {
+     "name": "30_SalesB",
+     "percent": "0.8"
+    },
+    {
+     "name": "19_CatPetting",
+     "percent": "0.7"
+    },
+    {
+     "name": "45_SuperFood",
+     "percent": "0.4"
+    },
+    {
+     "name": "44_BystanderConvert",
+     "percent": "0.4"
+    },
+    {
+     "name": "27_Demolition",
+     "percent": "0.4"
+    },
+    {
+     "name": "49_HiddenCatPlaza",
+     "percent": "0.2"
+    },
+    {
+     "name": "47_MRecipes",
+     "percent": "0.2"
+    },
+    {
+     "name": "52_SixAtATime",
+     "percent": "0.1"
+    },
+    {
+     "name": "50_EnigmaCube",
+     "percent": "0.1"
+    },
+    {
+     "name": "54_HiddenCatBigOne",
+     "percent": "0.0"
+    },
+    {
+     "name": "53_MiniVacuum",
+     "percent": "0.0"
+    },
+    {
+     "name": "51_SodiumOverdose",
+     "percent": "0.0"
+    },
+    {
+     "name": "48_DemolitionPlaza",
+     "percent": "0.0"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Supermarket Together",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "9. Aug. 2024"
+  },
+  "achievements": {
+   "total": 55,
+   "highlighted": [
+    {
+     "icon": "2311be3b0dfe7de83b70faaa6c3b7831eb7c1c80.jpg",
+     "localized_name": "Millionaire's Holiday",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Millionaire's Holiday",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2709570/2311be3b0dfe7de83b70faaa6c3b7831eb7c1c80.jpg"
+    },
+    {
+     "icon": "752d1339eda712d920b26925cdeae89471e8c936.jpg",
+     "localized_name": "Basic Restocker",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Basic Restocker",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2709570/752d1339eda712d920b26925cdeae89471e8c936.jpg"
+    },
+    {
+     "icon": "ab16610850b6fbf7a2fdcb4da0e1cafb0a076708.jpg",
+     "localized_name": "Advanced Restocker",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Advanced Restocker",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2709570/ab16610850b6fbf7a2fdcb4da0e1cafb0a076708.jpg"
+    },
+    {
+     "icon": "e596f604610e7d580cf657f033ebce0f27ae216f.jpg",
+     "localized_name": "Master Restocker",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Master Restocker",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2709570/e596f604610e7d580cf657f033ebce0f27ae216f.jpg"
+    },
+    {
+     "icon": "15ec5dbef1254bbbf5894e35650b60ca6a29dcd4.jpg",
+     "localized_name": "Basic Recycler",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Basic Recycler",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2709570/15ec5dbef1254bbbf5894e35650b60ca6a29dcd4.jpg"
+    },
+    {
+     "icon": "bb54587111f2cc6f654380310c0e92ad1abe6e26.jpg",
+     "localized_name": "Advanced Recycler",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Advanced Recycler",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2709570/bb54587111f2cc6f654380310c0e92ad1abe6e26.jpg"
+    },
+    {
+     "icon": "7f4e06eedbc5078d5d989d46f83147be20509c69.jpg",
+     "localized_name": "Expert Recycler",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Expert Recycler",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2709570/7f4e06eedbc5078d5d989d46f83147be20509c69.jpg"
+    },
+    {
+     "icon": "8dd9a1f9b2ed28ff4b90daa4ed20a75af79ed87f.jpg",
+     "localized_name": "Some Success",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Some Success",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2709570/8dd9a1f9b2ed28ff4b90daa4ed20a75af79ed87f.jpg"
+    },
+    {
+     "icon": "17d1854159be53614ccbc6e881c0b35b8bb9c4c6.jpg",
+     "localized_name": "This Is Rolling",
+     "archived": 0,
+     "hidden": 0,
+     "name": "This Is Rolling",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2709570/17d1854159be53614ccbc6e881c0b35b8bb9c4c6.jpg"
+    },
+    {
+     "icon": "ade80ad43365308b854477539a19509b98acedec.jpg",
+     "localized_name": "Sky High",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Sky High",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2709570/ade80ad43365308b854477539a19509b98acedec.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "DeadDevsTellNoLies"
+  ],
+  "publishers": [
+   "DeadDevsTellNoLies"
+  ],
+  "genres": [
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "37",
+    "description": "Kostenlos spielbar"
+   }
+  ],
+  "price_overview": null,
+  "dlc_anzahl": 1,
+  "categories": [
+   "Einzelspieler",
+   "Mehrspieler",
+   "Koop",
+   "Online-Koop",
+   "Steam-Errungenschaften",
+   "Steam Cloud",
+   "Familienbibliothek"
+  ]
+ }
+}

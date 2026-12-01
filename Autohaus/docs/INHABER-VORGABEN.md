@@ -1,0 +1,60 @@
+# Vorgaben des Projektinhabers (verbindlich)
+
+Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt hat. Sie hat Vorrang vor allen Vorschlägen in den Kapiteln. Jeder Agent, der am Konzept arbeitet, liest sie zuerst. Nichts hier darf ohne ausdrückliche Zustimmung des Inhabers geändert werden.
+
+| Nr | Datum | Vorgabe | Status |
+|---|---|---|---|
+| V1 | 2026-11-27 | Nächstes Projekt: Autohändler-Simulation für Steam/PC, Einzelspieler zuerst. | bestätigt |
+| V2 | 2026-11-27 | Prototyp mit Platzhalter-Optik, spielbarer Kern zuerst. | bestätigt |
+| V3 | 2026-11-27 | Engine: Godot 4. | bestätigt |
+| V4 | 2026-11-27 | Erfundene Marken statt Lizenzen, angelehnt an reale Vorbilder, aber eigenständig. | bestätigt |
+| V5 | 2026-11-27 | Erfolge, auch zum Privatleben der Spielfigur; Nebenquests; Hauptquest; neue passende Funktionen. | bestätigt |
+| V6 | 2026-11-27 | Starker Sog ("Suchtfaktor") über Erfolge, Fortschritt und Meisterschaft — ausdrücklich **nicht** über Glücksspiel. | bestätigt |
+| V7 | 2026-11-27 | Realistische Preise und Verkäufe. | bestätigt |
+| V8 | 2026-11-27 | **Handelsspanne: rund 10 Prozent je Fahrzeug ist der realistische Normalfall. Steuern und Abgaben fallen an und gehören ins Modell.** Die niedrige Branchenrendite von 1,0 bis 1,4 Prozent vom Umsatz ist das Ergebnis **nach** allen Kosten, nicht die Spanne je Auto. Beide Ebenen müssen im Spiel getrennt sichtbar sein. | bestätigt |
+| V9 | 2026-11-27 | **Verkaufen und Verhandeln müssen deutlich realistischer sein als in den Vorbildern.** Kein Schieberegler-Feilschen und kein Ja/Nein-Rätsel, sondern ein nachvollziehbares Gespräch: echte Einwände, Argumente mit Belegen (Historie, Gutachten, Vergleichspreise), Zugeständnisse statt nur Preisnachlass, Inzahlungnahme, Finanzierung, Abschluss und Nachbetreuung. Grundlage ist der echte Ablauf im Autohaus (R2), nicht das, was die Konkurrenzspiele daraus gemacht haben. | bestätigt |
+| V10 | 2026-11-29 | **Offene Welt: die ganze Region Grauthal befahrbar, mit selbst fahrbaren Autos und schöneren Fahrzeugmodellen** („wir machen erstmal weiter mit der open world und den autos“; Auswahl: „Ganze Region Grauthal“, „Beides“). Entscheidet F2 (Perspektive) und F3 (freies Fahren) aus `ENTSCHEIDUNGEN-OFFEN.md` zugunsten von Variante C. | bestätigt |
+| V11 | 2026-11-30 | **Verkehr in der Region Grauthal** („mach weiter mit Verkehr“). Umsetzung, Dichte, Tempi und Vorfahrtregel sind Vorschlag (Claude), in `daten/weltkarte.json` → `verkehr` einstellbar. | bestätigt |
+| V12 | 2026-11-30 | **Probefahrt als Prüfstufe** („mach weiter mit der Probefahrt als Prüfstufe“). Umsetzung (getrennte Prüfstufen, Hausrunde mit Trefferwahrscheinlichkeit, selbst gefahrene Prüfliste, Kurzzeitkennzeichen ohne HU) ist Vorschlag (Claude). | bestätigt |
+| V13 | 2026-11-30 | **Weitere Prüfstufen: Technikprüfung, Vollcheck und Gutachten am Angebot** („mach weiter mit den weiteren Prüfstufen“). Umsetzung (Wartezeit, gehaltene Angebote, Schutz vor dem schnelleren Händler, Gutachten deckt Unfall und Tacho auf) ist Vorschlag (Claude). | bestätigt |
+| V14 | 2026-11-30 | **Fahren zu Orten mit Spielwirkung** („mach weiter mit dem Fahren zu Orten mit Spielwirkung“). Auswahl der vier Orte (Prüfstelle: HU; Aufbereitung Walbek; Auktionshalle Lindhafen: selbst angereist; Kfz-Innung: Antrag) und ihre Regeln sind Vorschlag (Claude). | bestätigt |
+| V15 | 2026-11-30 | **Weitere Orte: Werkstatt Kessel, Reifenhaus Jandt, Lackiererei Brauch, Regionalbank Grauthal** („mach weiter mit weiteren Orten“). Auswahl und Regeln sind Vorschlag (Claude). | bestätigt |
+| V16 | 2026-11-30 | **Noch mehr Orte: Teilehof Grasnick und Speditionshof am Hafenbecken** („mach weiter“ nach der Frage, ob noch mehr Orte kommen sollen). Regeln sind Vorschlag (Claude). | bestätigt |
+| V17 | 2026-11-30 | **Marktbeobachtung bei Nordkranz und Autohaus Lenkeit** („mach weiter“ nach der Frage, ob die Marktbeobachtung als Nächstes kommen soll). Segmente, Preisfaktoren und Referenzauto sind Vorschlag (Claude). | bestätigt |
+| V18 | 2026-11-30 | **Wegzeit als Kostenfaktor: Tagesuhr von 7 bis 19 Uhr** („mach weiter“ nach der Frage, ob die Wegzeit als Nächstes kommen soll). Minuten je Handlung, Öffnungszeit und 1 Sekunde Fahrt = 1 Spielminute sind Vorschlag (Claude), einstellbar. | bestätigt |
+| V19 | 2026-11-30 | **Dialoge kürzer** („Die Dialoge sind außerdem zu lange. such im internet wie man die story/dialoge perfekt einbaut“). Umsetzung nach Recherche in `docs/DIALOGREGELN.md`: Kurzfassung im Spiel (eine Zeile, höchstens rund zwei Zeilen Text, Regie und Ortsbeschreibung weg), Langfassung bleibt nachlesbar und in den Einstellungen wählbar. | bestätigt |
+| V20 | 2026-11-30 | **Als konfigurierbarer Charakter starten und selbst fahren** („der muss zum händler fahren, außerdem soll er als charakter starten den man vorher auch konfigurieren kann“; Rückfrage beantwortet: zum Hof **und** zum Verkäufer fahren; einstellbar sind Name, Aussehen, Herkunft und Startauto). | bestätigt |
+| V21 | 2026-11-30 | **Gesichter und Name in Dialogen** („mach weiter mit den Gesichtern und dem Namen in Dialogen“). Stellen im Drehbuch, Du/Sie je Figur und Briefanrede sind Vorschlag (Claude). | bestätigt |
+| V22 | 2026-11-30 | **Fahrphysik-Engine und Lauf-Engine** („ne mit fahrphysik engine, laufengine etc.“). Motordaten je Segment, Gänge, Bremswerte und Lauftempo sind Vorschlag (Claude), gegen echte Größen gemessen. | bestätigt |
+| V23 | 2026-11-30 | **Bau-Engine für Gebäude und Immobilien-/Grundstücks-Engine „sehr gut“** (Nachricht während der Arbeit an V22). | bestätigt; umgesetzt als AP26–AP28 (Vorschlag Claude) |
+| V24 | 2026-11-30 | **„mach weiter mit den Zweigbetrieben“** | bestätigt; umgesetzt als AP29 (Vorschlag Claude: K10-Standorte, kostendeckend unter Hofleitung) |
+| V25 | 2026-11-30 | **„mach weiter mit den Mitarbeitern“** | bestätigt; umgesetzt als AP30 (Vorschlag Claude: vier Rollen nach K10, Lohn nach K1, Kundenaufträge höchstens kostendeckend) |
+| V26 | 2026-11-30 | **Richtung Autohaus-Simulator, kein Lebenssimulator; „bis alle Punkte durchziehen“**: Verkauf (Finanzierung, Zusatzprodukte, Inserate), Einkauf (Einkäufer, Paketkauf), Kundenwerkstatt, Händlerrang, Markenvertrag, Saison, Rivalen; Privatleben und Mitarbeiter-Alltag klein halten. | bestätigt; umgesetzt ab AP31 (Vorschlag Claude) |
+
+## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
+
+Zwei Kennzahlen, die nicht verwechselt werden dürfen:
+
+1. **Rohertrag (Handelsspanne) je Fahrzeug:** 10 bis 18 Prozent vom Verkaufspreis (R1, Abschnitt 3.1 und 5.6). Das ist die Zahl, die der Spieler bei jedem Verkauf sieht.
+2. **Umsatzrendite des Betriebs:** 1,0 bis 1,4 Prozent (R1, Abschnitt 3.3). Das ist, was nach Steuern, Standkosten, Löhnen, Miete und Gewährleistung übrig bleibt.
+
+Beispiel, das im Kapitel K1 als Musterrechnung stehen soll (Platzhalterzahlen, Herkunft R1/R2):
+
+| Posten | Betrag | Herkunft |
+|---|---|---|
+| Verkaufspreis | 18.000 € | |
+| Einkaufspreis | 15.300 € | |
+| **Rohertrag (15 %)** | **2.700 €** | R1: 10–18 % Zielrohertrag |
+| Differenzbesteuerung (19/119 der Marge) | − 431 € | R2, § 25a UStG |
+| Standkosten (56 Tage × 25 €) | − 1.400 € | R1: Standzeit und Standkosten |
+| Aufbereitung und kleine Reparatur | − 400 € | R1/R2, Platzhalter |
+| Gewährleistungsrücklage | − 150 € | R2, Platzhalter |
+| **Deckungsbeitrag je Fahrzeug** | **≈ 320 €** | |
+| davon Anteil an Löhnen, Miete, Werbung, Versicherung | − 140 € | Platzhalter |
+| **Gewinn je Fahrzeug** | **≈ 180 € (1,0 % vom Umsatz)** | passt zu R1, Abschnitt 3.3 |
+
+Daraus folgen drei Regeln für das Spiel:
+
+1. **Die Standzeit ist der wichtigste Hebel**, nicht der Aufschlag: Jeder Tag kostet rund 25 Euro, 56 Tage fressen die halbe Marge. Schneller verkaufen schlägt teurer verkaufen.
+2. **Steuern und Abgaben sind sichtbare Spielelemente**, keine unsichtbare Pauschale: Differenzbesteuerung (19/119 der Marge, nicht des Verkaufspreises), Gewerbesteuer, Versicherung, Werkstattkosten mit realem Stundensatz (R2: 202 Euro Mechanik, 220 Euro Lack, Stand 2024).
+3. **Zwei Zahlen in der Oberfläche:** je Verkauf der Rohertrag (das Erfolgserlebnis) und am Abend die Betriebsbilanz nach allen Kosten (die ehrliche Wahrheit). Der Spieler soll genau diesen Unterschied lernen — das ist der Kern des Spiels und zugleich das, was die Vorbilder nicht zeigen.

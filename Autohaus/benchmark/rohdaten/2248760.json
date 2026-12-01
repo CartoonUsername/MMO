@@ -1,0 +1,409 @@
+{
+ "appid": 2248760,
+ "anzeigename": "Car For Sale Simulator",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=2248760&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=2248760&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Car%20For%20Sale%20Simulator&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Car For Sale Simulator",
+ "aufloesung_treffer": [
+  {
+   "id": 2248760,
+   "name": "Car For Sale Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 2285360,
+   "name": "Car For Sale Simulator 2023 Demo",
+   "typ": "app"
+  },
+  {
+   "id": 3400450,
+   "name": "Car For Sale Simulator - Japanese Pack",
+   "typ": "app"
+  },
+  {
+   "id": 2679810,
+   "name": "Car For Sale Simulator - Super Sports DLC",
+   "typ": "app"
+  },
+  {
+   "id": 3400430,
+   "name": "Car For Sale Simulator - PickUp & SUV",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "fraud",
+     "percent": "88.4"
+    },
+    {
+     "name": "buycar_1",
+     "percent": "87.9"
+    },
+    {
+     "name": "sellcar_1",
+     "percent": "82.4"
+    },
+    {
+     "name": "repaircar_1",
+     "percent": "80.0"
+    },
+    {
+     "name": "bargain_1",
+     "percent": "75.8"
+    },
+    {
+     "name": "bargain_10",
+     "percent": "71.0"
+    },
+    {
+     "name": "paintcar_1",
+     "percent": "69.8"
+    },
+    {
+     "name": "tuningcar_1",
+     "percent": "67.5"
+    },
+    {
+     "name": "buycar_10",
+     "percent": "63.7"
+    },
+    {
+     "name": "driift_start",
+     "percent": "62.1"
+    },
+    {
+     "name": "sellcar_10",
+     "percent": "61.5"
+    },
+    {
+     "name": "towcar_1",
+     "percent": "60.9"
+    },
+    {
+     "name": "decoration_1",
+     "percent": "59.4"
+    },
+    {
+     "name": "tuningcar_10",
+     "percent": "58.9"
+    },
+    {
+     "name": "hireEmployee",
+     "percent": "58.0"
+    },
+    {
+     "name": "bargain_50",
+     "percent": "57.9"
+    },
+    {
+     "name": "repaircar_10",
+     "percent": "56.8"
+    },
+    {
+     "name": "washcar_1",
+     "percent": "55.9"
+    },
+    {
+     "name": "bargain_100",
+     "percent": "49.9"
+    },
+    {
+     "name": "changePlateNumber",
+     "percent": "48.8"
+    },
+    {
+     "name": "expertise_1",
+     "percent": "47.7"
+    },
+    {
+     "name": "decoration_10",
+     "percent": "46.5"
+    },
+    {
+     "name": "drift_start2",
+     "percent": "46.3"
+    },
+    {
+     "name": "buyahouse",
+     "percent": "46.1"
+    },
+    {
+     "name": "buycar_50",
+     "percent": "45.1"
+    },
+    {
+     "name": "sellcar_50",
+     "percent": "44.0"
+    },
+    {
+     "name": "officeUG_2",
+     "percent": "43.1"
+    },
+    {
+     "name": "paintcar_10",
+     "percent": "42.0"
+    },
+    {
+     "name": "tuningcar_50",
+     "percent": "41.0"
+    },
+    {
+     "name": "gascar_1",
+     "percent": "40.8"
+    },
+    {
+     "name": "dragRace_1Race",
+     "percent": "39.5"
+    },
+    {
+     "name": "decoration_100",
+     "percent": "35.1"
+    },
+    {
+     "name": "officeUG_3",
+     "percent": "34.2"
+    },
+    {
+     "name": "dragRace_1Win",
+     "percent": "34.0"
+    },
+    {
+     "name": "buycar_100",
+     "percent": "30.5"
+    },
+    {
+     "name": "tuningcar_100",
+     "percent": "30.4"
+    },
+    {
+     "name": "sellcar_100",
+     "percent": "28.6"
+    },
+    {
+     "name": "repaircar_50",
+     "percent": "28.5"
+    },
+    {
+     "name": "auction_1PutCar",
+     "percent": "20.8"
+    },
+    {
+     "name": "sellmetal_10",
+     "percent": "18.0"
+    },
+    {
+     "name": "paintcar_50",
+     "percent": "17.8"
+    },
+    {
+     "name": "washcar_10",
+     "percent": "14.6"
+    },
+    {
+     "name": "dragRace_10Race",
+     "percent": "13.5"
+    },
+    {
+     "name": "repaircar_100",
+     "percent": "12.9"
+    },
+    {
+     "name": "dragRace_10Win",
+     "percent": "11.6"
+    },
+    {
+     "name": "busted",
+     "percent": "10.5"
+    },
+    {
+     "name": "dragRace_1WinCar",
+     "percent": "9.5"
+    },
+    {
+     "name": "gascar_10",
+     "percent": "8.7"
+    },
+    {
+     "name": "paintcar_100",
+     "percent": "8.7"
+    },
+    {
+     "name": "stole_1car",
+     "percent": "6.8"
+    },
+    {
+     "name": "gascar_50",
+     "percent": "4.6"
+    },
+    {
+     "name": "sellmetal_100",
+     "percent": "4.3"
+    },
+    {
+     "name": "gascar_100",
+     "percent": "4.3"
+    },
+    {
+     "name": "washcar_50",
+     "percent": "2.0"
+    },
+    {
+     "name": "auction_10PutCar",
+     "percent": "1.7"
+    },
+    {
+     "name": "washcar_100",
+     "percent": "1.0"
+    },
+    {
+     "name": "stole_10car",
+     "percent": "0.9"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Car For Sale Simulator",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "1. Nov. 2024"
+  },
+  "achievements": {
+   "total": 57,
+   "highlighted": [
+    {
+     "icon": "ae0ab4b174fc057a43380eb7f3a6e5385bb297cb.jpg",
+     "localized_name": "First Sale",
+     "archived": 0,
+     "hidden": 0,
+     "name": "First Sale",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2248760/ae0ab4b174fc057a43380eb7f3a6e5385bb297cb.jpg"
+    },
+    {
+     "icon": "ae0ab4b174fc057a43380eb7f3a6e5385bb297cb.jpg",
+     "localized_name": "Sell 10 Cars",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Sell 10 Cars",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2248760/ae0ab4b174fc057a43380eb7f3a6e5385bb297cb.jpg"
+    },
+    {
+     "icon": "106e94fac29fc781a25c418db89bb0afe46b991a.jpg",
+     "localized_name": "Sell 50 Cars",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Sell 50 Cars",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2248760/106e94fac29fc781a25c418db89bb0afe46b991a.jpg"
+    },
+    {
+     "icon": "61f21abdca1d7dfdf1c7c442fbd6badc53420521.jpg",
+     "localized_name": "Sell 100 Cars",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Sell 100 Cars",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2248760/61f21abdca1d7dfdf1c7c442fbd6badc53420521.jpg"
+    },
+    {
+     "icon": "1e4040c78bbae80409e2b039dd154a3814c52795.jpg",
+     "localized_name": "First Purchase",
+     "archived": 0,
+     "hidden": 0,
+     "name": "First Purchase",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2248760/1e4040c78bbae80409e2b039dd154a3814c52795.jpg"
+    },
+    {
+     "icon": "1e4040c78bbae80409e2b039dd154a3814c52795.jpg",
+     "localized_name": "Buy 10 Cars",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Buy 10 Cars",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2248760/1e4040c78bbae80409e2b039dd154a3814c52795.jpg"
+    },
+    {
+     "icon": "7f72007b45b041e6e6bffc1b92c84e907d149505.jpg",
+     "localized_name": "Buy 50 cars",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Buy 50 cars",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2248760/7f72007b45b041e6e6bffc1b92c84e907d149505.jpg"
+    },
+    {
+     "icon": "02632c0a8ccbd812e9ef2c0ec11ab99aeea03af6.jpg",
+     "localized_name": "Buy 100 cars",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Buy 100 cars",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2248760/02632c0a8ccbd812e9ef2c0ec11ab99aeea03af6.jpg"
+    },
+    {
+     "icon": "78e46ee6b2d3e5098db3222c3a1c7eec1283108c.jpg",
+     "localized_name": "First Car repair",
+     "archived": 0,
+     "hidden": 0,
+     "name": "First Car repair",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2248760/78e46ee6b2d3e5098db3222c3a1c7eec1283108c.jpg"
+    },
+    {
+     "icon": "78e46ee6b2d3e5098db3222c3a1c7eec1283108c.jpg",
+     "localized_name": "Fix 10 Cars",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Fix 10 Cars",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2248760/78e46ee6b2d3e5098db3222c3a1c7eec1283108c.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Red Axe Games"
+  ],
+  "publishers": [
+   "Red Axe Games"
+  ],
+  "genres": [
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1699,
+   "final": 1359,
+   "discount_percent": 20,
+   "initial_formatted": "$16.99",
+   "final_formatted": "$13.59"
+  },
+  "dlc_anzahl": 5,
+  "categories": [
+   "Einzelspieler",
+   "Mehrspieler",
+   "Steam-Errungenschaften",
+   "Steam-Sammelkarten",
+   "Unterstützung für DUALSHOCK Controller",
+   "Unterstützung für DUALSHOCK Controller",
+   "DualSense-Controllerunterstützung",
+   "DualSense-Controllerunterstützung",
+   "Teilweise Controllerunterstützung",
+   "Steam Cloud",
+   "Statistiken",
+   "Steam-Bestenlisten",
+   "Familienbibliothek"
+  ]
+ }
+}

@@ -1,0 +1,322 @@
+{
+ "appid": 682990,
+ "anzeigename": "Drug Dealer Simulator",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=682990&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=682990&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Drug%20Dealer%20Simulator&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Drug Dealer Simulator",
+ "aufloesung_treffer": [
+  {
+   "id": 682990,
+   "name": "Drug Dealer Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 1708850,
+   "name": "Drug Dealer Simulator 2",
+   "typ": "app"
+  },
+  {
+   "id": 3169480,
+   "name": "Drug Dealer Simulator 2: Casino DLC",
+   "typ": "app"
+  },
+  {
+   "id": 3385220,
+   "name": "Drug Dealer Simulator 2: White Xmas Free DLC",
+   "typ": "app"
+  },
+  {
+   "id": 3064210,
+   "name": "Drug Dealer Simulator 2: New Life - A Comic Book Prequel",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "CAUGHT-BY-POLICE",
+     "percent": "33.0"
+    },
+    {
+     "name": "FLEE-POLICE",
+     "percent": "30.8"
+    },
+    {
+     "name": "GET-DEALER-1",
+     "percent": "29.6"
+    },
+    {
+     "name": "GET-ADDICT-1",
+     "percent": "27.5"
+    },
+    {
+     "name": "LEVEL-10",
+     "percent": "25.6"
+    },
+    {
+     "name": "EARN-10K",
+     "percent": "19.5"
+    },
+    {
+     "name": "SELL-1KG",
+     "percent": "19.5"
+    },
+    {
+     "name": "GET-GANG",
+     "percent": "16.5"
+    },
+    {
+     "name": "LAUNDER-START",
+     "percent": "15.4"
+    },
+    {
+     "name": "LEVEL-36",
+     "percent": "11.2"
+    },
+    {
+     "name": "1-OD",
+     "percent": "11.1"
+    },
+    {
+     "name": "TURN-OFF-POWER",
+     "percent": "10.6"
+    },
+    {
+     "name": "PATHO-STORY",
+     "percent": "9.3"
+    },
+    {
+     "name": "FIND-WHISTLEBLOWER",
+     "percent": "8.8"
+    },
+    {
+     "name": "DEALER-LVL-10",
+     "percent": "8.3"
+    },
+    {
+     "name": "EARN-100K",
+     "percent": "8.0"
+    },
+    {
+     "name": "SELL-2137",
+     "percent": "7.4"
+    },
+    {
+     "name": "BUILD-LAB-1",
+     "percent": "6.0"
+    },
+    {
+     "name": "HACK-ANTENNAS",
+     "percent": "5.7"
+    },
+    {
+     "name": "PATROL-MISSED-DRUGS",
+     "percent": "5.4"
+    },
+    {
+     "name": "LEVEL-69",
+     "percent": "3.8"
+    },
+    {
+     "name": "UNLOCK-ALL-AREAS",
+     "percent": "3.5"
+    },
+    {
+     "name": "BUILD-VILLA-1",
+     "percent": "3.3"
+    },
+    {
+     "name": "RENT-ALL-HIDEOUTS",
+     "percent": "3.2"
+    },
+    {
+     "name": "ESCAPE-DEA",
+     "percent": "3.1"
+    },
+    {
+     "name": "6-OD",
+     "percent": "2.2"
+    },
+    {
+     "name": "BUILD-ALL-LAB-TYPES",
+     "percent": "2.0"
+    },
+    {
+     "name": "LAUNDER-MAX",
+     "percent": "1.8"
+    },
+    {
+     "name": "LEVEL-100",
+     "percent": "1.6"
+    },
+    {
+     "name": "EARN-1MIL",
+     "percent": "1.5"
+    },
+    {
+     "name": "BUILD-ALL-VILLAS",
+     "percent": "1.0"
+    },
+    {
+     "name": "LONGTIME-CLIENT",
+     "percent": "1.0"
+    },
+    {
+     "name": "FRODO-WE-DESERVE",
+     "percent": "1.0"
+    },
+    {
+     "name": "909-OD",
+     "percent": "0.6"
+    },
+    {
+     "name": "107-OD",
+     "percent": "0.6"
+    },
+    {
+     "name": "SELL-1000KG",
+     "percent": "0.6"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Drug Dealer Simulator",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "16. Apr. 2020"
+  },
+  "achievements": {
+   "total": 36,
+   "highlighted": [
+    {
+     "icon": "b7ad5ca468921160d73e32599eb7d4ac5d140e0b.jpg",
+     "localized_name": "Sell 1kg of drugs",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Sell 1kg of drugs",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/682990/b7ad5ca468921160d73e32599eb7d4ac5d140e0b.jpg"
+    },
+    {
+     "icon": "90f9e28a798bb97e4e2434aa8e58333ae1433d62.jpg",
+     "localized_name": "Heavyweight champion",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Heavyweight champion",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/682990/90f9e28a798bb97e4e2434aa8e58333ae1433d62.jpg"
+    },
+    {
+     "icon": "9b75c51c32c3c430fca65aa4f0e21f4b42856ef3.jpg",
+     "localized_name": "Pocket money",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Pocket money",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/682990/9b75c51c32c3c430fca65aa4f0e21f4b42856ef3.jpg"
+    },
+    {
+     "icon": "8d04daf326ad0d21b209a6e795a3765c913f92ed.jpg",
+     "localized_name": "Now we're talkin'",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Now we're talkin'",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/682990/8d04daf326ad0d21b209a6e795a3765c913f92ed.jpg"
+    },
+    {
+     "icon": "e2eb5446a9f6025a5ee7c8209c4c884c12afd00d.jpg",
+     "localized_name": "My name is Jeff",
+     "archived": 0,
+     "hidden": 0,
+     "name": "My name is Jeff",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/682990/e2eb5446a9f6025a5ee7c8209c4c884c12afd00d.jpg"
+    },
+    {
+     "icon": "8f98556a2f426101d915a223507637908f7d52fa.jpg",
+     "localized_name": "Keep it clean",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Keep it clean",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/682990/8f98556a2f426101d915a223507637908f7d52fa.jpg"
+    },
+    {
+     "icon": "32582cf18722a8b0dcc56693ae07689a5ec0dee6.jpg",
+     "localized_name": "You know what capitalism is?",
+     "archived": 0,
+     "hidden": 0,
+     "name": "You know what capitalism is?",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/682990/32582cf18722a8b0dcc56693ae07689a5ec0dee6.jpg"
+    },
+    {
+     "icon": "7ffa8181b4a1aedab668d4ee71ca82418a098782.jpg",
+     "localized_name": "A-hole new world",
+     "archived": 0,
+     "hidden": 0,
+     "name": "A-hole new world",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/682990/7ffa8181b4a1aedab668d4ee71ca82418a098782.jpg"
+    },
+    {
+     "icon": "de9b1238db177c46d55ab062199acb13304b8ccb.jpg",
+     "localized_name": "Reach end game",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Reach end game",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/682990/de9b1238db177c46d55ab062199acb13304b8ccb.jpg"
+    },
+    {
+     "icon": "6cbca4b331cd0da2349055ec9d513ee6147466c7.jpg",
+     "localized_name": "Nice.",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Nice.",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/682990/6cbca4b331cd0da2349055ec9d513ee6147466c7.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Byterunners"
+  ],
+  "publishers": [
+   "Movie Games S.A."
+  ],
+  "genres": [
+   {
+    "id": "1",
+    "description": "Action"
+   },
+   {
+    "id": "25",
+    "description": "Abenteuer"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1999,
+   "final": 1999,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$19.99"
+  },
+  "dlc_anzahl": 0,
+  "categories": [
+   "Einzelspieler",
+   "Familienbibliothek"
+  ]
+ }
+}

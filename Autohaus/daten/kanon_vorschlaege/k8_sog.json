@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "regelversion": "autohaus_regeln_v1",
+ "stand": "2026-11-28",
+ "kapitel": "K8",
+ "_hinweis": "Ergaenzungen des Kapitels K8 (Sog, Meisterschaft und Langzeitmotivation) zum Kanon. Status: Vorschlag (Claude). Nur neue Ereignisse und Statistiken fuer optionale Herausforderungen, Hall-of-Fame-Vorschlaege und den Vergleich 'damals und heute'. Kein bestehender Eintrag wird geaendert.",
+ "ereignisse": [
+  {
+   "id": "herausforderung_angenommen",
+   "bereich": "meisterschaft_sammlung",
+   "beschreibung": "Der Spieler nimmt eine optionale Herausforderung aus dem Katalog in daten/sog.json an; ab hier zaehlt der Versuch.",
+   "parameter": {
+    "herausforderung": "id",
+    "tag": "ganzzahl",
+    "hilfen_aus": "liste"
+   }
+  },
+  {
+   "id": "herausforderung_bestanden",
+   "bereich": "meisterschaft_sammlung",
+   "beschreibung": "Die Bedingung einer angenommenen Herausforderung ist erfuellt, ohne dass ihre Regel gebrochen wurde.",
+   "parameter": {
+    "herausforderung": "id",
+    "dauer_tage": "dauer_tage",
+    "tag": "ganzzahl"
+   }
+  },
+  {
+   "id": "herausforderung_zurueckgelegt",
+   "bereich": "meisterschaft_sammlung",
+   "beschreibung": "Ein Versuch endet ohne Folgen: vom Spieler zurueckgelegt oder durch Regelbruch beendet. Die Herausforderung kann sofort neu angenommen werden.",
+   "parameter": {
+    "herausforderung": "id",
+    "grund": "aufzaehlung",
+    "ausloeser": "id"
+   }
+  },
+  {
+   "id": "hall_of_fame_vorgeschlagen",
+   "bereich": "rekorde",
+   "beschreibung": "Das Spiel schlaegt ein Geschaeft fuer die Hall of Fame vor; der Spieler nimmt an oder lehnt folgenlos ab.",
+   "parameter": {
+    "fahrzeug": "id",
+    "kriterium": "id",
+    "angenommen": "wahrheitswert",
+    "ersetzt": "id"
+   }
+  },
+  {
+   "id": "damals_heute_gezeigt",
+   "bereich": "meisterschaft_sammlung",
+   "beschreibung": "Die Vergleichskarte 'damals und heute' stellt die ersten zwanzig Vorgaenge eines Bereichs neben die letzten zwanzig.",
+   "parameter": {
+    "bereich": "id",
+    "damals_wert": "dezimal",
+    "heute_wert": "dezimal",
+    "anlass": "aufzaehlung"
+   }
+  }
+ ],
+ "statistiken": [
+  {
+   "id": "herausforderungen_angenommen",
+   "beschreibung": "Angenommene Versuche optionaler Herausforderungen.",
+   "bereich": "meisterschaft_sammlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "herausforderung_angenommen"
+   ]
+  },
+  {
+   "id": "herausforderungen_bestanden",
+   "beschreibung": "Bestandene optionale Herausforderungen (jede Herausforderung zaehlt einmal je Bestehen).",
+   "bereich": "meisterschaft_sammlung",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "herausforderung_bestanden"
+   ]
+  },
+  {
+   "id": "hall_of_fame_vorschlaege",
+   "beschreibung": "Vom Spiel vorgeschlagene Hall-of-Fame-Eintraege, angenommen oder nicht.",
+   "bereich": "rekorde",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "hall_of_fame_vorgeschlagen"
+   ]
+  }
+ ]
+}

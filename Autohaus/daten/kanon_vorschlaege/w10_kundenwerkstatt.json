@@ -1,0 +1,19 @@
+{
+  "kapitel": "W1",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-30",
+  "_kennung": "w10_kundenwerkstatt",
+  "_status": "Vorschlag (Claude). Ergaenzt den Kanon, aendert nichts darin.",
+  "_hinweis": "AP34 Kundenwerkstatt (Inhaberwunsch V26, K1 servicegeschaeft). Fehler und Vorgaenge nutzen die Kanon-Ereignisse mitarbeiter_fehler, arbeitsvorgang_verbucht und reputation_geaendert; neu ist der Weg eines Kundenauftrags.",
+  "ereignisse": [
+    {"id": "kundenauftrag_angefragt", "bereich": "werkstatt", "beschreibung": "Ein Kunde fragt eine Arbeit in der Werkstatt an.",
+     "parameter": {"auftrag": "id", "arbeit": "aufzaehlung", "markttage": "ganzzahl", "erloes_eur": "betrag_eur"}},
+    {"id": "kundenauftrag_angenommen", "bereich": "werkstatt", "beschreibung": "Der Auftrag wird mit Abholtermin angenommen.",
+     "parameter": {"auftrag": "id", "arbeit": "aufzaehlung", "frist_tag": "ganzzahl"}},
+    {"id": "kundenauftrag_abgelehnt", "bereich": "werkstatt", "beschreibung": "Die Anfrage wird abgelehnt.",
+     "parameter": {"auftrag": "id", "arbeit": "aufzaehlung"}},
+    {"id": "kundenauftrag_abgeschlossen", "bereich": "werkstatt", "beschreibung": "Der Kunde holt ab und zahlt; zu spaet fertig kostet Nachlass und Ruf.",
+     "parameter": {"auftrag": "id", "arbeit": "aufzaehlung", "erloes_eur": "betrag_eur", "puenktlich": "wahrheitswert"}}
+  ]
+}

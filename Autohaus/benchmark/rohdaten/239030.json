@@ -1,0 +1,214 @@
+{
+ "appid": 239030,
+ "anzeigename": "Papers, Please",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=239030&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=239030&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Papers%20Please&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Papers Please",
+ "aufloesung_treffer": [
+  {
+   "id": 239030,
+   "name": "Papers, Please",
+   "typ": "app"
+  },
+  {
+   "id": 804320,
+   "name": "Papers, Please - The Short Film",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "ACH_TOKEN_OBRISTAN",
+     "percent": "57.4"
+    },
+    {
+     "name": "ACH_TOKEN_ANTEGRIA",
+     "percent": "39.6"
+    },
+    {
+     "name": "ACH_TOKEN_ARSTOTZKA",
+     "percent": "36.6"
+    },
+    {
+     "name": "ACH_END_TURNEDOVEREZICDOCS",
+     "percent": "22.0"
+    },
+    {
+     "name": "ACH_TOKEN_KOLECHIA",
+     "percent": "17.2"
+    },
+    {
+     "name": "ACH_TOKEN_IMPOR",
+     "percent": "16.9"
+    },
+    {
+     "name": "ACH_END_KILLEDTARGET",
+     "percent": "15.0"
+    },
+    {
+     "name": "ACH_TOKEN_UNITEDFED",
+     "percent": "14.7"
+    },
+    {
+     "name": "ACH_END_IGNOREEZIC",
+     "percent": "10.3"
+    },
+    {
+     "name": "ACH_END_HELPEZICHOLDFIRE",
+     "percent": "8.9"
+    },
+    {
+     "name": "ACH_APT_CLASS5",
+     "percent": "8.4"
+    },
+    {
+     "name": "ACH_TOKEN_REPUBLIA",
+     "percent": "8.2"
+    },
+    {
+     "name": "ACH_END_ESCAPE",
+     "percent": "7.4"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Papers, Please",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "8. Aug. 2013"
+  },
+  "achievements": {
+   "total": 13,
+   "highlighted": [
+    {
+     "icon": "0d9cec4794f72f318ea0e615dba433dfebcfb1e9.jpg",
+     "localized_name": "Antegria Token",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Antegria Token",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239030/0d9cec4794f72f318ea0e615dba433dfebcfb1e9.jpg"
+    },
+    {
+     "icon": "5336f24aab660949526e3b727a240ae145f2ba5d.jpg",
+     "localized_name": "Republia Token",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Republia Token",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239030/5336f24aab660949526e3b727a240ae145f2ba5d.jpg"
+    },
+    {
+     "icon": "3b50a7d28adfe668e7ce81ec04fb393dea035037.jpg",
+     "localized_name": "Impor Token",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Impor Token",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239030/3b50a7d28adfe668e7ce81ec04fb393dea035037.jpg"
+    },
+    {
+     "icon": "d46363f56859035e5468bb931ca96e3a4be453b8.jpg",
+     "localized_name": "Obristan Token",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Obristan Token",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239030/d46363f56859035e5468bb931ca96e3a4be453b8.jpg"
+    },
+    {
+     "icon": "6813d1f3493cf061f8b56e77e2d5a8d0b1a57efd.jpg",
+     "localized_name": "Kolechia Token",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Kolechia Token",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239030/6813d1f3493cf061f8b56e77e2d5a8d0b1a57efd.jpg"
+    },
+    {
+     "icon": "b3406db7b2a28fa312f2132941011050f5b3d78e.jpg",
+     "localized_name": "Arstotzka Token",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Arstotzka Token",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239030/b3406db7b2a28fa312f2132941011050f5b3d78e.jpg"
+    },
+    {
+     "icon": "acd4a680d7b9248e6033ac0c3ed0a58951a9d1cf.jpg",
+     "localized_name": "United Federation Token",
+     "archived": 0,
+     "hidden": 0,
+     "name": "United Federation Token",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239030/acd4a680d7b9248e6033ac0c3ed0a58951a9d1cf.jpg"
+    },
+    {
+     "icon": "7ef6a715cac98b7de183e24090688914a3e6d19b.jpg",
+     "localized_name": "Too Honest",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Too Honest",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239030/7ef6a715cac98b7de183e24090688914a3e6d19b.jpg"
+    },
+    {
+     "icon": "3f2a5150872b7d7ce64a647e10573d6a4201f932.jpg",
+     "localized_name": "Hired Rifle",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Hired Rifle",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239030/3f2a5150872b7d7ce64a647e10573d6a4201f932.jpg"
+    },
+    {
+     "icon": "4c6bf0252c7f320a7a1ac594cbddcebc0a4246fc.jpg",
+     "localized_name": "Member of the Order",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Member of the Order",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239030/4c6bf0252c7f320a7a1ac594cbddcebc0a4246fc.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Lucas Pope"
+  ],
+  "publishers": [
+   "3909"
+  ],
+  "genres": [
+   {
+    "id": "25",
+    "description": "Abenteuer"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 999,
+   "final": 999,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$9.99"
+  },
+  "dlc_anzahl": 0,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Steam-Sammelkarten",
+   "Steam Cloud",
+   "Statistiken",
+   "Steam-Bestenlisten",
+   "Remote Play auf Smartphones",
+   "Remote Play auf Tablets",
+   "Familienbibliothek"
+  ]
+ }
+}

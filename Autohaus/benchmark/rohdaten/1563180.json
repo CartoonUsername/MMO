@@ -1,0 +1,260 @@
+{
+ "appid": 1563180,
+ "anzeigename": "Internet Cafe Simulator 2",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=1563180&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=1563180&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Internet%20Cafe%20Simulator%202&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Internet Cafe Simulator 2",
+ "aufloesung_treffer": [
+  {
+   "id": 1563180,
+   "name": "Internet Cafe Simulator 2",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "NEW_ACHIEVEMENT_1_5",
+     "percent": "85.1"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_15",
+     "percent": "80.3"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_11",
+     "percent": "63.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_6",
+     "percent": "61.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_1",
+     "percent": "55.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_13",
+     "percent": "48.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_3",
+     "percent": "45.3"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_4",
+     "percent": "43.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_10",
+     "percent": "40.8"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_8",
+     "percent": "38.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_12",
+     "percent": "37.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_14",
+     "percent": "34.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_18",
+     "percent": "30.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_0",
+     "percent": "28.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_22",
+     "percent": "20.1"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_19",
+     "percent": "19.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_16",
+     "percent": "19.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_9",
+     "percent": "11.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_2",
+     "percent": "8.6"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_20",
+     "percent": "6.6"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_17",
+     "percent": "6.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_7",
+     "percent": "6.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_21",
+     "percent": "4.9"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Internet Cafe Simulator 2",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "7. Jan. 2022"
+  },
+  "achievements": {
+   "total": 23,
+   "highlighted": [
+    {
+     "icon": "0edf749f7310170dcfc3f94b34121f894258a445.jpg",
+     "localized_name": "Richest",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Richest",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/0edf749f7310170dcfc3f94b34121f894258a445.jpg"
+    },
+    {
+     "icon": "4c068f5c7e9d89d1175ca5f8bde93d9ba3e3a709.jpg",
+     "localized_name": "Thief",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Thief",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/4c068f5c7e9d89d1175ca5f8bde93d9ba3e3a709.jpg"
+    },
+    {
+     "icon": "2fae1e3dc5ebdc9ef87ae892e088dd4a3377916f.jpg",
+     "localized_name": "Cracker",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Cracker",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/2fae1e3dc5ebdc9ef87ae892e088dd4a3377916f.jpg"
+    },
+    {
+     "icon": "273dbbda456431351c7a606b05a7a0c6cb0c97cd.jpg",
+     "localized_name": "Game Lover",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Game Lover",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/273dbbda456431351c7a606b05a7a0c6cb0c97cd.jpg"
+    },
+    {
+     "icon": "738848a0f6e0b612c5dfc694baf3598b981c2f00.jpg",
+     "localized_name": "Mining",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Mining",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/738848a0f6e0b612c5dfc694baf3598b981c2f00.jpg"
+    },
+    {
+     "icon": "47d1938268da796075c8942a81e6c0aa6405e2dd.jpg",
+     "localized_name": "Fighter",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Fighter",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/47d1938268da796075c8942a81e6c0aa6405e2dd.jpg"
+    },
+    {
+     "icon": "5c9ba882afffb0d7f21c5de0808893b7678a6cd8.jpg",
+     "localized_name": "Police investigation",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Police investigation",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/5c9ba882afffb0d7f21c5de0808893b7678a6cd8.jpg"
+    },
+    {
+     "icon": "99007b35f7c559b5152db0947bb36befd8ed958f.jpg",
+     "localized_name": "MMO's Golem",
+     "archived": 0,
+     "hidden": 0,
+     "name": "MMO's Golem",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/99007b35f7c559b5152db0947bb36befd8ed958f.jpg"
+    },
+    {
+     "icon": "bbde0d186f10e5d0d1c6ebdc328aaa1d1c04e0a4.jpg",
+     "localized_name": "Blackjack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Blackjack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/bbde0d186f10e5d0d1c6ebdc328aaa1d1c04e0a4.jpg"
+    },
+    {
+     "icon": "8bfcc0427a5873e4de25396b79cf70d697452bdf.jpg",
+     "localized_name": "Reporter",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Reporter",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/8bfcc0427a5873e4de25396b79cf70d697452bdf.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Cheesecake Dev"
+  ],
+  "publishers": [
+   "Cheesecake Dev"
+  ],
+  "genres": [
+   {
+    "id": "1",
+    "description": "Action"
+   },
+   {
+    "id": "25",
+    "description": "Abenteuer"
+   },
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "2",
+    "description": "Strategie"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1999,
+   "final": 1999,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$19.99"
+  },
+  "dlc_anzahl": 0,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Steam-Sammelkarten",
+   "Familienbibliothek"
+  ]
+ }
+}

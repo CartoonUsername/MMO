@@ -1,0 +1,376 @@
+{
+ "appid": 3070070,
+ "anzeigename": "TCG Card Shop Simulator",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=3070070&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=3070070&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=TCG%20Card%20Shop%20Simulator&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "TCG Card Shop Simulator",
+ "aufloesung_treffer": [
+  {
+   "id": 3070070,
+   "name": "TCG Card Shop Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 3103840,
+   "name": "TCG Card Shop Simulator: Prologue",
+   "typ": "app"
+  },
+  {
+   "id": 3083940,
+   "name": "TCG Card Shop Simulator Demo",
+   "typ": "app"
+  },
+  {
+   "id": 3972970,
+   "name": "Super Egg & TCG Card Shop Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 5289430,
+   "name": "Super Egg & TCG Card Shop Simulator Demo",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "ACH_UnlockBasicCardBox",
+     "percent": "92.7"
+    },
+    {
+     "name": "ACH_ShopLevel1",
+     "percent": "92.4"
+    },
+    {
+     "name": "ACH_UnlockRareCardPack",
+     "percent": "87.3"
+    },
+    {
+     "name": "ACH_CardCollector1",
+     "percent": "83.9"
+    },
+    {
+     "name": "ACH_CustomerPlay1",
+     "percent": "81.5"
+    },
+    {
+     "name": "ACH_OpenPack1",
+     "percent": "76.0"
+    },
+    {
+     "name": "ACH_SmellyClean1",
+     "percent": "73.2"
+    },
+    {
+     "name": "ACH_SellCard1",
+     "percent": "70.4"
+    },
+    {
+     "name": "ACH_UnlockEpicCardPack",
+     "percent": "69.8"
+    },
+    {
+     "name": "ACH_Worker1",
+     "percent": "66.2"
+    },
+    {
+     "name": "ACH_ShopExpansion1",
+     "percent": "66.0"
+    },
+    {
+     "name": "ACH_Profit1",
+     "percent": "65.6"
+    },
+    {
+     "name": "ACH_ShopLevel2",
+     "percent": "56.0"
+    },
+    {
+     "name": "ACH_FullArtFoil",
+     "percent": "52.6"
+    },
+    {
+     "name": "ACH_UnlockLegendCardPack",
+     "percent": "50.6"
+    },
+    {
+     "name": "ACH_SmellyClean2",
+     "percent": "44.6"
+    },
+    {
+     "name": "ACH_UnlockShopLotB",
+     "percent": "43.2"
+    },
+    {
+     "name": "ACH_CardCollector2",
+     "percent": "43.1"
+    },
+    {
+     "name": "ACH_OpenPack2",
+     "percent": "41.6"
+    },
+    {
+     "name": "ACH_UnlockDestinyBasicPack",
+     "percent": "38.7"
+    },
+    {
+     "name": "ACH_ShopExpansion2",
+     "percent": "35.5"
+    },
+    {
+     "name": "ACH_CustomerPlay2",
+     "percent": "35.4"
+    },
+    {
+     "name": "ACH_Checkout",
+     "percent": "32.8"
+    },
+    {
+     "name": "ACH_UnlockDestinyRarePack",
+     "percent": "30.8"
+    },
+    {
+     "name": "ACH_SellCard2",
+     "percent": "23.9"
+    },
+    {
+     "name": "ACH_Profit2",
+     "percent": "23.3"
+    },
+    {
+     "name": "ACH_Worker2",
+     "percent": "22.5"
+    },
+    {
+     "name": "ACH_UnlockDestinyEpicPack",
+     "percent": "22.0"
+    },
+    {
+     "name": "ACH_ShopLevel3",
+     "percent": "20.1"
+    },
+    {
+     "name": "ACH_GhostFoil",
+     "percent": "19.6"
+    },
+    {
+     "name": "ACH_ShopExpansion3",
+     "percent": "17.3"
+    },
+    {
+     "name": "ACH_UnlockDestinyLegendPack",
+     "percent": "16.9"
+    },
+    {
+     "name": "ACH_SellCard3",
+     "percent": "14.9"
+    },
+    {
+     "name": "ACH_CardCollector3",
+     "percent": "14.3"
+    },
+    {
+     "name": "ACH_GradingGem1",
+     "percent": "13.2"
+    },
+    {
+     "name": "ACH_Profit3",
+     "percent": "12.9"
+    },
+    {
+     "name": "ACH_CustomerPlay3",
+     "percent": "12.1"
+    },
+    {
+     "name": "ACH_OpenPack3",
+     "percent": "12.0"
+    },
+    {
+     "name": "ACH_Worker3",
+     "percent": "9.0"
+    },
+    {
+     "name": "ACH_CardCollector4",
+     "percent": "6.9"
+    },
+    {
+     "name": "ACH_ShopLevel4",
+     "percent": "6.7"
+    },
+    {
+     "name": "ACH_GradingGem2",
+     "percent": "3.5"
+    },
+    {
+     "name": "ACH_UnlockAscensionPack",
+     "percent": "2.9"
+    },
+    {
+     "name": "ACH_OpenPack4",
+     "percent": "2.4"
+    },
+    {
+     "name": "ACH_BorderlessFullArtFoil",
+     "percent": "2.0"
+    },
+    {
+     "name": "ACH_CardCollector5",
+     "percent": "1.6"
+    },
+    {
+     "name": "ACH_GradingGold",
+     "percent": "1.5"
+    },
+    {
+     "name": "ACH_GradingCollector",
+     "percent": "1.5"
+    },
+    {
+     "name": "ACH_GradingGem3",
+     "percent": "0.6"
+    },
+    {
+     "name": "ACH_TCGDuel",
+     "percent": "0.2"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "TCG Card Shop Simulator",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "14. Sep. 2026"
+  },
+  "achievements": {
+   "total": 50,
+   "highlighted": [
+    {
+     "icon": "67383521d99cfad64152d21597f14f78fa757799.jpg",
+     "localized_name": "Basis-Kartenbox",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Basis-Kartenbox",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/67383521d99cfad64152d21597f14f78fa757799.jpg"
+    },
+    {
+     "icon": "8a4d2705c7e244739b9d4a49b8ee12895feef9c7.jpg",
+     "localized_name": "Seltenes Kartenpack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Seltenes Kartenpack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/8a4d2705c7e244739b9d4a49b8ee12895feef9c7.jpg"
+    },
+    {
+     "icon": "584f54a94e141ccb12ff8030daec57f344586099.jpg",
+     "localized_name": "Episches Kartenpack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Episches Kartenpack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/584f54a94e141ccb12ff8030daec57f344586099.jpg"
+    },
+    {
+     "icon": "23b56cffd60086f5a40a5e75480ffac0d0cc18b0.jpg",
+     "localized_name": "Legendäres Kartenpack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Legendäres Kartenpack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/23b56cffd60086f5a40a5e75480ffac0d0cc18b0.jpg"
+    },
+    {
+     "icon": "86beb633a2a67a64c631f2bcb20660eb75124e7a.jpg",
+     "localized_name": "Basis-Schicksalspack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Basis-Schicksalspack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/86beb633a2a67a64c631f2bcb20660eb75124e7a.jpg"
+    },
+    {
+     "icon": "318d8dbdeca00dd0cf9d177d013aa2f493546087.jpg",
+     "localized_name": "Seltenes Schicksalspack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Seltenes Schicksalspack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/318d8dbdeca00dd0cf9d177d013aa2f493546087.jpg"
+    },
+    {
+     "icon": "b1bb2fa35e511c5d9ec3433e33e22a5a84fff3db.jpg",
+     "localized_name": "Episches Schicksalspack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Episches Schicksalspack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/b1bb2fa35e511c5d9ec3433e33e22a5a84fff3db.jpg"
+    },
+    {
+     "icon": "695982a282156867485dde9e3e4e2945523596a9.jpg",
+     "localized_name": "Legendäres Schicksalspack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Legendäres Schicksalspack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/695982a282156867485dde9e3e4e2945523596a9.jpg"
+    },
+    {
+     "icon": "9ece2a6d617927d686aab6f6f7ca4ba4ba77f92d.jpg",
+     "localized_name": "Etablierter Laden",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Etablierter Laden",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/9ece2a6d617927d686aab6f6f7ca4ba4ba77f92d.jpg"
+    },
+    {
+     "icon": "f712518e43f0f5a13607bf0b52f633a884d893b9.jpg",
+     "localized_name": "Angesehener Laden",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Angesehener Laden",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/3070070/f712518e43f0f5a13607bf0b52f633a884d893b9.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "OPNeon Games"
+  ],
+  "publishers": [
+   "OPNeon Games"
+  ],
+  "genres": [
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1999,
+   "final": 1999,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$19.99"
+  },
+  "dlc_anzahl": 0,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Volle Controllerunterstützung",
+   "Steam-Sammelkarten",
+   "Kamerakomfort",
+   "Benutzerdefinierte Lautstärkeregelung",
+   "Spielbar ohne zeitgesteuerte Eingabe",
+   "Unterstützung für DUALSHOCK Controller",
+   "DualSense-Controllerunterstützung",
+   "Jederzeit speichern",
+   "Steam Cloud",
+   "Familienbibliothek"
+  ]
+ }
+}

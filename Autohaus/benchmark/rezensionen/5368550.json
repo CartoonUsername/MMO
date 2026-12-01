@@ -1,0 +1,210 @@
+{
+ "appid": 5368550,
+ "kurzname": "CFSS DLC (5368550)",
+ "gruppe": "dlc",
+ "abrufdatum": "2026-11-27",
+ "appdetails_http": 200,
+ "appdetails": {
+  "type": "dlc",
+  "name": "Car For Sale Simulator - Commercial Vehicles Pack",
+  "steam_appid": 5368550,
+  "required_age": 0,
+  "is_free": false,
+  "detailed_description": "<h2 class=\"bb_tag\" ><strong>Commercial Vehicles Pack: Baue dein Geschäft aus</strong></h2><p class=\"bb_paragraph\" >Erweitere dein Autohaus mit dem Commercial Vehicles Pack über gewöhnliche Pkw hinaus. Dieser DLC bringt eine neue Auswahl an Nutzfahrzeugen ins Spiel und sorgt für mehr Vielfalt und neue Möglichkeiten in deinem Fahrzeughandel.</p><p class=\"bb_paragraph\" >Entdecke Nutzfahrzeuge auf dem Markt, verhandele die besten Preise und bringe sie in dein Autohaus. Repariere, verbessere und individualisiere sie und bereite sie auf ihren nächsten Besitzer vor, während du dein Fahrzeugangebot erweiterst.</p><h2 class=\"bb_tag\" ><strong>DLC-Inhalte</strong></h2><ul class=\"bb_ul\"><li><p class=\"bb_paragraph\" ><strong>Neue Nutzfahrzeuge:</strong> Erweitere deinen Bestand mit einer neuen Auswahl an Fahrzeugen für gewerbliche und praktische Einsatzzwecke.</p></li><li><p class=\"bb_paragraph\" ><strong>Mehr Handelsmöglichkeiten:</strong> Finde Nutzfahrzeuge auf dem Markt, verhandele ihre Preise und verwandle die richtigen Einkäufe in profitable Verkäufe.</p></li><li><p class=\"bb_paragraph\" ><strong>Reparieren und individualisieren:</strong> Setze deine gekauften Fahrzeuge instand und passe sie an, bevor du sie zum Verkauf anbietest.</p></li><li><p class=\"bb_paragraph\" ><strong>Erweitere dein Autohaus:</strong> Sorge für mehr Abwechslung in deinem Showroom und baue dein Geschäft mit einer völlig neuen Fahrzeugkategorie weiter aus.</p></li></ul><p class=\"bb_paragraph\" >Egal, ob du deinen Bestand abwechslungsreicher gestalten oder einfach etwas anderes als klassische Pkw handeln möchtest: Das Commercial Vehicles Pack bringt eine neue Seite des Fahrzeugmarktes in Car For Sale Simulator.</p><p class=\"bb_paragraph\" ><i>Du musst Car For Sale Simulator besitzen, um diesen Inhalt nutzen zu können.</i></p>",
+  "about_the_game": "<h2 class=\"bb_tag\" ><strong>Commercial Vehicles Pack: Baue dein Geschäft aus</strong></h2><p class=\"bb_paragraph\" >Erweitere dein Autohaus mit dem Commercial Vehicles Pack über gewöhnliche Pkw hinaus. Dieser DLC bringt eine neue Auswahl an Nutzfahrzeugen ins Spiel und sorgt für mehr Vielfalt und neue Möglichkeiten in deinem Fahrzeughandel.</p><p class=\"bb_paragraph\" >Entdecke Nutzfahrzeuge auf dem Markt, verhandele die besten Preise und bringe sie in dein Autohaus. Repariere, verbessere und individualisiere sie und bereite sie auf ihren nächsten Besitzer vor, während du dein Fahrzeugangebot erweiterst.</p><h2 class=\"bb_tag\" ><strong>DLC-Inhalte</strong></h2><ul class=\"bb_ul\"><li><p class=\"bb_paragraph\" ><strong>Neue Nutzfahrzeuge:</strong> Erweitere deinen Bestand mit einer neuen Auswahl an Fahrzeugen für gewerbliche und praktische Einsatzzwecke.</p></li><li><p class=\"bb_paragraph\" ><strong>Mehr Handelsmöglichkeiten:</strong> Finde Nutzfahrzeuge auf dem Markt, verhandele ihre Preise und verwandle die richtigen Einkäufe in profitable Verkäufe.</p></li><li><p class=\"bb_paragraph\" ><strong>Reparieren und individualisieren:</strong> Setze deine gekauften Fahrzeuge instand und passe sie an, bevor du sie zum Verkauf anbietest.</p></li><li><p class=\"bb_paragraph\" ><strong>Erweitere dein Autohaus:</strong> Sorge für mehr Abwechslung in deinem Showroom und baue dein Geschäft mit einer völlig neuen Fahrzeugkategorie weiter aus.</p></li></ul><p class=\"bb_paragraph\" >Egal, ob du deinen Bestand abwechslungsreicher gestalten oder einfach etwas anderes als klassische Pkw handeln möchtest: Das Commercial Vehicles Pack bringt eine neue Seite des Fahrzeugmarktes in Car For Sale Simulator.</p><p class=\"bb_paragraph\" ><i>Du musst Car For Sale Simulator besitzen, um diesen Inhalt nutzen zu können.</i></p>",
+  "short_description": "Erweitere dein Autohaus mit dem Commercial Vehicles Pack! Entdecke eine neue Auswahl an Nutzfahrzeugen, füge sie deinem Bestand hinzu, repariere und individualisiere sie. Verwandle jeden Handel in eine neue Geschäftsmöglichkeit.",
+  "fullgame": {
+   "appid": "2248760",
+   "name": "Car For Sale Simulator"
+  },
+  "supported_languages": "Englisch, Türkisch, Französisch, Italienisch, Deutsch, Spanisch – Spanien, Japanisch, Russisch, Arabisch, Brasilianisches Portugiesisch, Dänisch, Niederländisch, Finnisch, Chinesisch (traditionell), Polnisch, Ungarisch, Norwegisch, Portugiesisch – Portugal, Ukrainisch, Griechisch, Tschechisch, Schwedisch",
+  "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/2eeee42195448db7450c8365be8a7605184644f3/header.jpg?t=1792620619",
+  "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/dc58fdccf59d25ec2086c7948fb2b679e9135c4e/capsule_231x87.jpg?t=1792620619",
+  "capsule_imagev5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/dc58fdccf59d25ec2086c7948fb2b679e9135c4e/capsule_184x69.jpg?t=1792620619",
+  "website": null,
+  "pc_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus<br></li><li><strong>Betriebssystem:</strong> Windows (64-bit) 10<br></li><li><strong>Prozessor:</strong> Intel Core i5-2500 @ 3,3 GHz (4 CPUs)<br></li><li><strong>Grafik:</strong> NVidia GeForce RTX 2060</li></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus</li></ul>"
+  },
+  "mac_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "linux_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "developers": [
+   "Red Axe Games"
+  ],
+  "publishers": [
+   "Red Axe Games"
+  ],
+  "package_groups": [],
+  "platforms": {
+   "windows": true,
+   "mac": false,
+   "linux": false
+  },
+  "categories": [
+   {
+    "id": 2,
+    "description": "Einzelspieler"
+   },
+   {
+    "id": 1,
+    "description": "Mehrspieler"
+   },
+   {
+    "id": 21,
+    "description": "Zusatzinhalte"
+   },
+   {
+    "id": 22,
+    "description": "Steam-Errungenschaften"
+   },
+   {
+    "id": 29,
+    "description": "Steam-Sammelkarten"
+   },
+   {
+    "id": 55,
+    "description": "Unterstützung für DUALSHOCK Controller"
+   },
+   {
+    "id": 56,
+    "description": "Unterstützung für DUALSHOCK Controller"
+   },
+   {
+    "id": 57,
+    "description": "DualSense-Controllerunterstützung"
+   },
+   {
+    "id": 58,
+    "description": "DualSense-Controllerunterstützung"
+   },
+   {
+    "id": 18,
+    "description": "Teilweise Controllerunterstützung"
+   },
+   {
+    "id": 23,
+    "description": "Steam Cloud"
+   },
+   {
+    "id": 15,
+    "description": "Statistiken"
+   },
+   {
+    "id": 25,
+    "description": "Steam-Bestenlisten"
+   },
+   {
+    "id": 62,
+    "description": "Familienbibliothek"
+   }
+  ],
+  "genres": [
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 0,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/54602df12c24bc9e54126f2a3e3a59ba9bcce0b8/ss_54602df12c24bc9e54126f2a3e3a59ba9bcce0b8.600x338.jpg?t=1792620619",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/54602df12c24bc9e54126f2a3e3a59ba9bcce0b8/ss_54602df12c24bc9e54126f2a3e3a59ba9bcce0b8.1920x1080.jpg?t=1792620619"
+   },
+   {
+    "id": 1,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/acb69983dc5b92e2818c1f52d159feef5164ee0f/ss_acb69983dc5b92e2818c1f52d159feef5164ee0f.600x338.jpg?t=1792620619",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/acb69983dc5b92e2818c1f52d159feef5164ee0f/ss_acb69983dc5b92e2818c1f52d159feef5164ee0f.1920x1080.jpg?t=1792620619"
+   },
+   {
+    "id": 2,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/50717e0b2876e5e48eb780a52e960cfd14ae191f/ss_50717e0b2876e5e48eb780a52e960cfd14ae191f.600x338.jpg?t=1792620619",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/50717e0b2876e5e48eb780a52e960cfd14ae191f/ss_50717e0b2876e5e48eb780a52e960cfd14ae191f.1920x1080.jpg?t=1792620619"
+   },
+   {
+    "id": 3,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/1176d3f0e4d08ed0f9702c540770415ff63690c1/ss_1176d3f0e4d08ed0f9702c540770415ff63690c1.600x338.jpg?t=1792620619",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/1176d3f0e4d08ed0f9702c540770415ff63690c1/ss_1176d3f0e4d08ed0f9702c540770415ff63690c1.1920x1080.jpg?t=1792620619"
+   },
+   {
+    "id": 4,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/bd0bc6ef3a38cb1275150870970ab6130c7cfc74/ss_bd0bc6ef3a38cb1275150870970ab6130c7cfc74.600x338.jpg?t=1792620619",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/bd0bc6ef3a38cb1275150870970ab6130c7cfc74/ss_bd0bc6ef3a38cb1275150870970ab6130c7cfc74.1920x1080.jpg?t=1792620619"
+   },
+   {
+    "id": 5,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/6dc8bde6a1e9ff3a590d8ed2d01ee09ca3250b51/ss_6dc8bde6a1e9ff3a590d8ed2d01ee09ca3250b51.600x338.jpg?t=1792620619",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/6dc8bde6a1e9ff3a590d8ed2d01ee09ca3250b51/ss_6dc8bde6a1e9ff3a590d8ed2d01ee09ca3250b51.1920x1080.jpg?t=1792620619"
+   },
+   {
+    "id": 6,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/baf92ff2dd21054d7eead5ff932c84b8c6353a3d/ss_baf92ff2dd21054d7eead5ff932c84b8c6353a3d.600x338.jpg?t=1792620619",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/baf92ff2dd21054d7eead5ff932c84b8c6353a3d/ss_baf92ff2dd21054d7eead5ff932c84b8c6353a3d.1920x1080.jpg?t=1792620619"
+   },
+   {
+    "id": 7,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/460f69663dc207aa0fdbebcb426863c9c86cadab/ss_460f69663dc207aa0fdbebcb426863c9c86cadab.600x338.jpg?t=1792620619",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/460f69663dc207aa0fdbebcb426863c9c86cadab/ss_460f69663dc207aa0fdbebcb426863c9c86cadab.1920x1080.jpg?t=1792620619"
+   }
+  ],
+  "release_date": {
+   "coming_soon": true,
+   "date": "Bald verfügbar"
+  },
+  "support_info": {
+   "url": "http://redaxegames.com/",
+   "email": "contact@redaxegames.com"
+  },
+  "background": "https://store.akamai.steamstatic.com/images/storepagebackground/app/5368550?t=1792620619",
+  "background_raw": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5368550/bde8d60b972bed9d5783c47634a3e5f54f625b97/page_bg_raw.jpg?t=1792620619",
+  "content_descriptors": {
+   "ids": [],
+   "notes": null
+  },
+  "ratings": {
+   "dejus": {
+    "rating": "l"
+   },
+   "steam_germany": {
+    "rating_generated": "1",
+    "rating": "12",
+    "required_age": "12",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   }
+  }
+ },
+ "histogram_http": 200,
+ "histogram": {
+  "success": 1,
+  "results": {
+   "start_date": null,
+   "end_date": null,
+   "weeks": [],
+   "rollup_type": "week",
+   "recent": []
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "news_http": 200,
+ "news": {
+  "appnews": {
+   "appid": 5368550,
+   "newsitems": [],
+   "count": 0
+  }
+ },
+ "achievements_http": 403,
+ "achievements": null
+}

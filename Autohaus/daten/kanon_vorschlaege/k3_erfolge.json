@@ -1,0 +1,138 @@
+{
+  "kapitel": "K3",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-27",
+  "_hinweis": "Ergaenzungen des Kapitels K3 (Erfolge, Sammlungen und Meisterschaft) zum Kanon. STATUS: Vorschlag (Claude, autorisiert nach CLAUDE.md). Diese Datei aendert den Kanon NICHT, sie ergaenzt ihn nach den Regeln aus docs/kapitel/00-Kanon.md Abschnitt 14. Erlaubte Schluessel sind nur ereignisse, statistiken, personen und orte; hier werden nur ereignisse und statistiken gebraucht. Begruendung je Eintrag steht im Feld _begruendung und ausfuehrlich in docs/kapitel/K3-Erfolge-und-Sammlungen.md Abschnitt 14.",
+  "_abgrenzung": "Nicht in dieser Datei: die Erfolgsliste selbst, die Sammelachsen, die Meisterschaftsstufen und die Tages- und Wochenziele. Die stehen in daten/erfolge.json und zeigen von dort auf die IDs des Kanons. Keine Zahl in dieser Datei legt eine Balance fest.",
+  "_sparsamkeit": "Sechs Ereignisse und sechs Statistiken, keines davon doppelt zum Kanon. Jedes ist Voraussetzung fuer eine Bedingung, eine Albumstufe, eine Serie oder eine Messung in daten/erfolge.json; tools/validate_erfolge.py prueft genau das und meldet jede ungenutzte Ergaenzung.",
+  "ereignisse": [
+    {
+      "id": "wochenziel_gestellt",
+      "bereich": "quests",
+      "beschreibung": "Ein Wochenziel aus dem eigenen Bestand wird angeboten; es laeuft ueber sieben Spieltage und verfaellt ohne Strafe (kein Echtzeitfenster).",
+      "parameter": {
+        "ziel": "id",
+        "aus_bestand": "wahrheitswert",
+        "woche": "ganzzahl",
+        "beschreibung": "text"
+      },
+      "_begruendung": "Der Kanon kennt tagesziel_gestellt und quartalsziel_gesetzt, aber keine Wochenebene. R10 Abschnitt 1.4 hat Tages- und Wochenziele getrennt gemessen (47,6 Prozent gegen 39,1 Prozent Beteiligung); ohne eigenes Ereignis kann die Wochenebene nicht gezaehlt und nicht geprueft werden. Die Woche ist ausserdem die Ebene, auf der die Standzeit sichtbar wird (7 Spieltage = 49 Markttage)."
+    },
+    {
+      "id": "wochenziel_erreicht",
+      "bereich": "quests",
+      "beschreibung": "Ein Wochenziel ist erfuellt. Nichtfuellen hat keine Folge: das Ziel wird nur nicht gezaehlt.",
+      "parameter": {
+        "ziel": "id",
+        "woche": "ganzzahl",
+        "tag": "ganzzahl"
+      },
+      "_begruendung": "Gegenstueck zu tagesziel_erreicht. Traegt die Statistiken wochenziele_erreicht und serie_wochenziele und damit den Spaetspiel-Erfolg eigene_regel in daten/erfolge.json."
+    },
+    {
+      "id": "albumfeld_aufgewertet",
+      "bereich": "meisterschaft_sammlung",
+      "beschreibung": "Ein belegtes Albumfeld erreicht eine hoehere Zustandsstufe (notiert, gehandelt, tadellos, ausgestellt). Herabstufen gibt es nicht: die beste je erreichte Stufe bleibt stehen.",
+      "parameter": {
+        "achse": "id",
+        "feld": "id",
+        "fahrzeug": "id",
+        "stufe_alt": "ganzzahl",
+        "stufe_neu": "ganzzahl"
+      },
+      "_begruendung": "Der Kanon hat albumfeld_gefuellt, und das ist eine Ja-Nein-Angabe. Die Aufgabe verlangt Zustandsstufen je Einlagestelle, und R9 W2/W3 verlangt kleine Schritte statt grosser Spruenge: vier Stufen je Feld geben 76 Felder mal vier kleine Schritte statt 76 Alles-oder-nichts-Haken. Ohne dieses Ereignis waere die Zustandsstufe eine Anzeige ohne Historie und damit nicht nachtragbar."
+    },
+    {
+      "id": "erfolgsgruppe_abgeschlossen",
+      "bereich": "meisterschaft_sammlung",
+      "beschreibung": "Alle Erfolge einer Gruppe sind erreicht. Gruppen sind die zwoelf Abschnitte des Erfolgsbuchs und zugleich die Steam-Erfolgs-Sets.",
+      "parameter": {
+        "gruppe": "id",
+        "erfolge": "ganzzahl",
+        "tag": "ganzzahl"
+      },
+      "_begruendung": "R3 Abschnitt 7 Gegenmittel 10 verlangt einen Meta-Erfolg je Set und ausdruecklich keinen globalen Perfektionszwang. Ein Meta-Erfolg braucht einen Anlass; erfolg_freigeschaltet allein kann ihn nicht liefern, weil es nichts ueber die Gruppe weiss. Mit diesem Ereignis kann der Abschluss-Erfolg 11 von 12 Gruppen verlangen - und damit ohne eine einzige Taeuschung erreichbar bleiben."
+    },
+    {
+      "id": "sammlerfahrzeug_freigegeben",
+      "bereich": "meisterschaft_sammlung",
+      "beschreibung": "Ein ausgestelltes Sammlerfahrzeug geht zurueck in den Verkauf; das gebundene Kapital wird frei. Gegenstueck zu museumsstueck_aufgenommen.",
+      "parameter": {
+        "fahrzeug": "id",
+        "achse": "id",
+        "gebundenes_kapital_eur": "betrag_eur",
+        "markttage_ausgestellt": "ganzzahl",
+        "grund": "aufzaehlung"
+      },
+      "_begruendung": "Die Aufgabe fragt, was ein Sammlerfahrzeug im Spiel wert ist, weil es Kapital blockiert. Das ist nur dann eine echte Entscheidung, wenn sie umkehrbar ist und wenn das Umkehren gezaehlt wird. Der Kanon kennt nur den Weg hinein (museumsstueck_aufgenommen mit entgangener_erloes_eur). Grund ist eine Aufzaehlung: liquiditaet, kundenwunsch, platzbedarf, besseres_stueck."
+    },
+    {
+      "id": "ziel_abgewaehlt",
+      "bereich": "quests",
+      "beschreibung": "Der Spieler blendet ein Ziel oder einen Erfolg dauerhaft aus. Keine Folge im Spiel; die Abwahl wird nur gezaehlt, damit die Zielauswahl sie beruecksichtigt.",
+      "parameter": {
+        "ziel": "id",
+        "art": "aufzaehlung",
+        "grund": "aufzaehlung"
+      },
+      "_begruendung": "Der Kanon hat erfolg_ausgeblendet, aber nichts fuer Tages-, Wochen- und Quartalsziele. 'Ohne Pflichtgefuehl' ist nur dann pruefbar, wenn Abwahl eine erfasste, folgenlose Handlung ist (R3 Abschnitt 8.5 'Ausblenden statt aufgeben'; R10 Abschnitt I.3). Art ist eine Aufzaehlung: tagesziel, wochenziel, quartalsziel, erfolgsgruppe."
+    }
+  ],
+  "statistiken": [
+    {
+      "id": "wochenziele_erreicht",
+      "beschreibung": "Erfuellte Wochenziele.",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "bereich": "quests",
+      "aus_ereignissen": ["wochenziel_erreicht"],
+      "_begruendung": "Zaehlgrundlage der Wochenebene; benutzt vom Spaetspiel-Erfolg eigene_regel."
+    },
+    {
+      "id": "serie_wochenziele",
+      "beschreibung": "Laengste Kette von Spielwochen mit erreichtem Wochenziel. Ein Abbruch loescht die Bestlaenge nicht.",
+      "einheit": "stueck",
+      "art": "serie",
+      "bereich": "quests",
+      "aus_ereignissen": ["wochenziel_erreicht"],
+      "_begruendung": "Die dreizehnte Serie neben den zwoelf des Kanons. Sie misst Selbstvergleich auf der Wochenebene, weil die Standzeit erst dort sichtbar wird; die Regeln fuer Abbruch stehen in daten/erfolge.json unter serien."
+    },
+    {
+      "id": "albumfelder_in_bestzustand",
+      "beschreibung": "Albumfelder, die die hoechste Zustandsstufe erreicht haben (ausgestellt).",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "bereich": "meisterschaft_sammlung",
+      "aus_ereignissen": ["albumfeld_aufgewertet"],
+      "_begruendung": "Macht die Zustandsstufen der Einlagestellen zaehlbar; benutzt vom Sammlungserfolg album_tadellos. Ohne diese Statistik waere die Stufe eine Anzeige ohne Bedingungssprache."
+    },
+    {
+      "id": "erfolgsgruppen_abgeschlossen",
+      "beschreibung": "Vollstaendig abgeschlossene Erfolgsgruppen (Steam-Sets).",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "bereich": "meisterschaft_sammlung",
+      "aus_ereignissen": ["erfolgsgruppe_abgeschlossen"],
+      "_begruendung": "Traegt den einzigen Meta-Erfolg des Katalogs (alles_abgehakt, 11 von 12 Gruppen). Bewusst keine Prozentzahl: R3 Abschnitt 7 Gegenmittel 10 verbietet die globale Vollstaendigkeitsanzeige."
+    },
+    {
+      "id": "sammlerfahrzeuge_freigegeben",
+      "beschreibung": "Ausgestellte Sammlerfahrzeuge, die wieder in den Verkauf gegeben wurden.",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "bereich": "meisterschaft_sammlung",
+      "aus_ereignissen": ["sammlerfahrzeug_freigegeben"],
+      "_begruendung": "Gegenzahl zu museumsstuecke und museum_verzicht: erst zusammen zeigen die drei Zahlen, ob die Sammlung eine Abwaegung oder eine Falle ist. Benutzt vom Sammlungserfolg kapital_schlaegt_sammlung."
+    },
+    {
+      "id": "ziele_abgewaehlt",
+      "beschreibung": "Vom Spieler dauerhaft ausgeblendete Ziele (ohne Folge im Spiel).",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "bereich": "quests",
+      "aus_ereignissen": ["ziel_abgewaehlt"],
+      "_begruendung": "Messgroesse fuer das Qualitaetsziel 'Ziele ohne Pflichtgefuehl'. Steigt die Abwahlquote einer Zielart ueber den Zielwert in daten/erfolge.json, ist die Zielart falsch gebaut und nicht der Spieler faul."
+    }
+  ]
+}

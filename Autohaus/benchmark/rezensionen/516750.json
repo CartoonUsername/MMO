@@ -1,0 +1,2468 @@
+{
+ "appid": 516750,
+ "kurzname": "My Summer Car",
+ "gruppe": "werkstatt",
+ "abrufdatum": "2026-11-27",
+ "appdetails_http": 200,
+ "appdetails": {
+  "type": "game",
+  "name": "My Summer Car",
+  "steam_appid": 516750,
+  "required_age": 0,
+  "is_free": false,
+  "detailed_description": "<strong>MY SUMMER CAR</strong> is the ultimate car owning, building, fixing, tuning, maintenance AND permadeath life survival simulator. You start the game with hundreds of loose parts and assemble both car and engine. Not only you need to maintain your car, but yourself as well. Sausages, beer and sleeping will do just fine. <br><br>If everything goes well, you have a working car which you can use for various 1990's Finnish countryside summer activities. Basically doing stupid things under influence of alcohol. After you have gathered extra money from various random jobs, you can start to tune and upgrade the car with parts ordered via snail mail. You can turn the car into a obnoxious bass-boom disco machine.... or into a rally car to participate rally competitions... or just fix it into perfect factory condition. Of course car also needs to pass the inspection or you might get into trouble with police. <br><br>Not only you have access to one car, but also several other cars and vehicles which you can use. (Mostly useful to get groceries and for towing the project car from some ditch, again). <br><br>Warning, this game is not for fainted heart. Severe car fever is required to play this properly due to it's meticulous approach on car building. <br><br><ul class=\"bb_ul\"><li>Full car assembly with over hundred parts <br></li><li>Detailed driving and engine simulation <br></li><li>Various other vehicles, cars and boat to use and drive <br></li><li>Dozens of kilometers worth of dirt and paved roads with AI traffic <br></li><li>Random paying jobs to cover food, beverage and fuel expenses <br></li><li>Rally event to participate in <br></li><li>Permanent death <br></li><li>Sauna bathing<br></li><li>90's Finnish summer! <br></li><li>Support for steering wheel and shifter controllers <br></li><li>Much more!</li></ul>",
+  "about_the_game": "<strong>MY SUMMER CAR</strong> is the ultimate car owning, building, fixing, tuning, maintenance AND permadeath life survival simulator. You start the game with hundreds of loose parts and assemble both car and engine. Not only you need to maintain your car, but yourself as well. Sausages, beer and sleeping will do just fine. <br><br>If everything goes well, you have a working car which you can use for various 1990's Finnish countryside summer activities. Basically doing stupid things under influence of alcohol. After you have gathered extra money from various random jobs, you can start to tune and upgrade the car with parts ordered via snail mail. You can turn the car into a obnoxious bass-boom disco machine.... or into a rally car to participate rally competitions... or just fix it into perfect factory condition. Of course car also needs to pass the inspection or you might get into trouble with police. <br><br>Not only you have access to one car, but also several other cars and vehicles which you can use. (Mostly useful to get groceries and for towing the project car from some ditch, again). <br><br>Warning, this game is not for fainted heart. Severe car fever is required to play this properly due to it's meticulous approach on car building. <br><br><ul class=\"bb_ul\"><li>Full car assembly with over hundred parts <br></li><li>Detailed driving and engine simulation <br></li><li>Various other vehicles, cars and boat to use and drive <br></li><li>Dozens of kilometers worth of dirt and paved roads with AI traffic <br></li><li>Random paying jobs to cover food, beverage and fuel expenses <br></li><li>Rally event to participate in <br></li><li>Permanent death <br></li><li>Sauna bathing<br></li><li>90's Finnish summer! <br></li><li>Support for steering wheel and shifter controllers <br></li><li>Much more!</li></ul>",
+  "short_description": "My Summer Car is the ultimate car owning, building, fixing, tuning, maintenance AND permadeath life survival simulator. You start the game with hundreds of loose parts and assemble both car and engine.",
+  "supported_languages": "Englisch",
+  "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/header.jpg?t=1736372299",
+  "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/capsule_231x87.jpg?t=1736372299",
+  "capsule_imagev5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/capsule_184x69.jpg?t=1736372299",
+  "website": "http://www.amistech.com/msc",
+  "pc_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus<br></li><li><strong>Betriebssystem *:</strong> 64bit versions of Windows 7, Windows 8, Windows 10<br></li><li><strong>Prozessor:</strong> +3 GHZ dual core processor<br></li><li><strong>Arbeitsspeicher:</strong> 6 GB RAM<br></li><li><strong>Grafik:</strong> Nvidia GTX 960 or AMD equivalent<br></li><li><strong>DirectX:</strong> Version 9.0<br></li><li><strong>Speicherplatz:</strong> 1 GB verfügbarer Speicherplatz<br></li><li><strong>Soundkarte:</strong> DirectX Compatible Soundcard<br></li><li><strong>Zusätzliche Anmerkungen:</strong> High CPU single core performance required</li></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus<br></li><li><strong>Betriebssystem *:</strong> 64bit versions of Windows 7, Windows 8, Windows 10<br></li><li><strong>Prozessor:</strong> Intel Core i5 or AMD equivalent<br></li><li><strong>Arbeitsspeicher:</strong> 8 GB RAM<br></li><li><strong>Grafik:</strong> Nvidia GTX 1070 or AMD equivalent<br></li><li><strong>DirectX:</strong> Version 9.0<br></li><li><strong>Speicherplatz:</strong> 1 GB verfügbarer Speicherplatz<br></li><li><strong>Soundkarte:</strong> DirectX Compatible Soundcard<br></li><li><strong>Zusätzliche Anmerkungen:</strong> High CPU single core performance required</li></ul>"
+  },
+  "mac_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "linux_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "developers": [
+   "Amistech Games"
+  ],
+  "publishers": [
+   "Amistech Games"
+  ],
+  "price_overview": {
+   "currency": "EUR",
+   "initial": 1499,
+   "final": 1499,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "14,99€"
+  },
+  "packages": [
+   120856
+  ],
+  "package_groups": [
+   {
+    "name": "default",
+    "title": "My Summer Car kaufen",
+    "description": "",
+    "selection_text": "Kaufoption auswählen",
+    "save_text": "",
+    "display_type": 0,
+    "is_recurring_subscription": "false",
+    "subs": [
+     {
+      "packageid": 120856,
+      "percent_savings_text": " ",
+      "percent_savings": 0,
+      "option_text": "My Summer Car - 14,99€",
+      "option_description": "",
+      "can_get_free_license": "0",
+      "is_free_license": false,
+      "price_in_cents_with_discount": 1499
+     }
+    ]
+   }
+  ],
+  "platforms": {
+   "windows": true,
+   "mac": false,
+   "linux": false
+  },
+  "categories": [
+   {
+    "id": 2,
+    "description": "Einzelspieler"
+   },
+   {
+    "id": 22,
+    "description": "Steam-Errungenschaften"
+   },
+   {
+    "id": 29,
+    "description": "Steam-Sammelkarten"
+   },
+   {
+    "id": 18,
+    "description": "Teilweise Controllerunterstützung"
+   },
+   {
+    "id": 23,
+    "description": "Steam Cloud"
+   },
+   {
+    "id": 62,
+    "description": "Familienbibliothek"
+   }
+  ],
+  "genres": [
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "9",
+    "description": "Rennspiele"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 0,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_8e4bee8eac58c980c6d8476f848fdb89a80186c6.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_8e4bee8eac58c980c6d8476f848fdb89a80186c6.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 1,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_4310893aa75878f8150dfb0b8e794372a2117ba2.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_4310893aa75878f8150dfb0b8e794372a2117ba2.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 2,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_141c2252c2e5376acab010da2f9029cae61ed520.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_141c2252c2e5376acab010da2f9029cae61ed520.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 3,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_ac925ffc6279649e52f816e28bde83da05c8b8e2.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_ac925ffc6279649e52f816e28bde83da05c8b8e2.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 4,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_9545d776eb5ef265dd882dc08b7c4e38df46878c.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_9545d776eb5ef265dd882dc08b7c4e38df46878c.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 5,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_dbe7c4077396f0960c33b0f26c39feb6c4cfded0.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_dbe7c4077396f0960c33b0f26c39feb6c4cfded0.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 6,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_36119dd8a5667bf63c06654868f8a909927915a4.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_36119dd8a5667bf63c06654868f8a909927915a4.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 7,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_5b4b9dba801dbd7dab3ae1a5a936301e07a7ca4c.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_5b4b9dba801dbd7dab3ae1a5a936301e07a7ca4c.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 8,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_6546e5dd102a3f870d76b2cb83a1d8f812978a28.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_6546e5dd102a3f870d76b2cb83a1d8f812978a28.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 9,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_db969a159e3493351060a22d7917f630a7b7bcd2.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_db969a159e3493351060a22d7917f630a7b7bcd2.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 10,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_054fac5b897614bc39a30262c627d271b076e934.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_054fac5b897614bc39a30262c627d271b076e934.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 11,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_e2371f3acbb66b6194be818b3ef1b16f8694d54e.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_e2371f3acbb66b6194be818b3ef1b16f8694d54e.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 12,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_3680ef8dc941ee939bb0bcb26dc389d01f3b00ea.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_3680ef8dc941ee939bb0bcb26dc389d01f3b00ea.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 13,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_90226ca3a3d0e15a5f501ae80efab14ede34284e.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_90226ca3a3d0e15a5f501ae80efab14ede34284e.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 14,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_aaaf1e023eec3efa0d2545b9eb259f4935c22dd3.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_aaaf1e023eec3efa0d2545b9eb259f4935c22dd3.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 15,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_37c12e80de9677d99076636b17c2a95f31741fb1.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_37c12e80de9677d99076636b17c2a95f31741fb1.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 16,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_56ac2d9cdb5bee76ba289b201ee8d182b560cbbb.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_56ac2d9cdb5bee76ba289b201ee8d182b560cbbb.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 17,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_b425b0726693a7345279b05b5dd3d7bea83d8d10.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_b425b0726693a7345279b05b5dd3d7bea83d8d10.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 18,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_87803de7e5ca300adbfb02baf1268ff92902ed67.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_87803de7e5ca300adbfb02baf1268ff92902ed67.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 19,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_6280e4a439aa6db95392fbf778c6a80eea669ef8.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_6280e4a439aa6db95392fbf778c6a80eea669ef8.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 20,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_326adfcb45ddc01c03da8c98d42eeea44f33ed60.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_326adfcb45ddc01c03da8c98d42eeea44f33ed60.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 21,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_cd7b35f875f3d1500f3c57433cb5cda1b218e62d.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_cd7b35f875f3d1500f3c57433cb5cda1b218e62d.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 22,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_220c55e2f6fda7ea431facd99e4d1f1abeb89e50.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_220c55e2f6fda7ea431facd99e4d1f1abeb89e50.1920x1080.jpg?t=1736372299"
+   },
+   {
+    "id": 23,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_f1d0ad98f8bd24a26022484e77adb0a2b7fd72ab.600x338.jpg?t=1736372299",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/ss_f1d0ad98f8bd24a26022484e77adb0a2b7fd72ab.1920x1080.jpg?t=1736372299"
+   }
+  ],
+  "movies": [
+   {
+    "id": 257086001,
+    "name": "Release Trailer",
+    "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257086001/e532afd306a6779283a8b4b4bf3299495f9745cb/movie_600x337.jpg?t=1736372220",
+    "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/516750/806857/2a583e0d006be5103146202d84f0eb6820c564e0/1750540387/dash_av1.mpd?t=1736372220",
+    "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/516750/806857/2a583e0d006be5103146202d84f0eb6820c564e0/1750540387/dash_h264.mpd?t=1736372220",
+    "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/516750/806857/2a583e0d006be5103146202d84f0eb6820c564e0/1750540387/hls_264_master.m3u8?t=1736372220",
+    "highlight": true
+   },
+   {
+    "id": 256673105,
+    "name": "Early Access Gameplay Trailer",
+    "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256673105/movie.293x165.jpg?t=1736372224",
+    "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/516750/77432/9e8f07bb2d279863a730d5aa621389f07771a068/1750540385/dash_av1.mpd?t=1736372224",
+    "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/516750/77432/9e8f07bb2d279863a730d5aa621389f07771a068/1750540385/dash_h264.mpd?t=1736372224",
+    "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/516750/77432/9e8f07bb2d279863a730d5aa621389f07771a068/1750540385/hls_264_master.m3u8?t=1736372224",
+    "highlight": true
+   },
+   {
+    "id": 256672343,
+    "name": "Greenlight Trailer",
+    "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256672343/movie.293x165.jpg?t=1736372228",
+    "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/516750/76038/cb5a5ec20164c6c78936a433c2c3f387d533ba96/1750540385/dash_av1.mpd?t=1736372228",
+    "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/516750/76038/cb5a5ec20164c6c78936a433c2c3f387d533ba96/1750540385/dash_h264.mpd?t=1736372228",
+    "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/516750/76038/cb5a5ec20164c6c78936a433c2c3f387d533ba96/1750540385/hls_264_master.m3u8?t=1736372228",
+    "highlight": false
+   }
+  ],
+  "recommendations": {
+   "total": 110379
+  },
+  "achievements": {
+   "total": 77,
+   "highlighted": [
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Party time",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Party time",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Finnish wedding",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Finnish wedding",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "436cd367da534737357fe22ee14da658960e9794.jpg",
+     "localized_name": "Rusting fast",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Rusting fast",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/436cd367da534737357fe22ee14da658960e9794.jpg"
+    },
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Full of crap",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Full of crap",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Case solved",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Case solved",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Working man's Saturday",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Working man's Saturday",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Golden steam",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Golden steam",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Dakar rally",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Dakar rally",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg",
+     "localized_name": "Poor people go away",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Poor people go away",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/579d0b76ac888a43b9fc44c44015ee513deb8e3a.jpg"
+    },
+    {
+     "icon": "436cd367da534737357fe22ee14da658960e9794.jpg",
+     "localized_name": "Thank you government",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Thank you government",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/516750/436cd367da534737357fe22ee14da658960e9794.jpg"
+    }
+   ]
+  },
+  "release_date": {
+   "coming_soon": false,
+   "date": "8. Jan. 2025"
+  },
+  "support_info": {
+   "url": "",
+   "email": "support@amistech.com"
+  },
+  "background": "https://store.akamai.steamstatic.com/images/storepagebackground/app/516750?t=1736372299",
+  "background_raw": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516750/page_bg_raw.jpg?t=1736372299",
+  "content_descriptors": {
+   "ids": [
+    5
+   ],
+   "notes": "This game might include scenes of pedestrians being ran over by a car. There might be also scenes of Player or NPC dying in a car crash with visible blood.\r\n\r\nDepending on Player choices, there might be a scene of finding a NPC that has committed a suicide.\r\n\r\nGame features frequent scenes of tobacco and alcohol usage. Player interactions with those substances are optional.\r\n\r\nGame features a lot of swearing in Finnish, and swear words in optional English subtitles. "
+  },
+  "ratings": {
+   "dejus": {
+    "rating_generated": "1",
+    "rating": "16",
+    "required_age": "16",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": "Violência\nTemas sensíveis\nLinguagem imprópria"
+   },
+   "steam_germany": {
+    "rating_generated": "1",
+    "rating": "16",
+    "required_age": "16",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": "Selbstmord\nAlkohol / Tabak\nDerbe Sprache"
+   }
+  }
+ },
+ "histogram_http": 200,
+ "histogram": {
+  "success": 1,
+  "results": {
+   "start_date": 1477267200,
+   "end_date": 1795737600,
+   "weeks": [],
+   "rollups": [
+    {
+     "date": 1475280000,
+     "recommendations_up": 996,
+     "recommendations_down": 78
+    },
+    {
+     "date": 1477958400,
+     "recommendations_up": 1842,
+     "recommendations_down": 112
+    },
+    {
+     "date": 1480550400,
+     "recommendations_up": 453,
+     "recommendations_down": 82
+    },
+    {
+     "date": 1483228800,
+     "recommendations_up": 449,
+     "recommendations_down": 73
+    },
+    {
+     "date": 1485907200,
+     "recommendations_up": 344,
+     "recommendations_down": 54
+    },
+    {
+     "date": 1488326400,
+     "recommendations_up": 299,
+     "recommendations_down": 35
+    },
+    {
+     "date": 1491004800,
+     "recommendations_up": 311,
+     "recommendations_down": 49
+    },
+    {
+     "date": 1493596800,
+     "recommendations_up": 224,
+     "recommendations_down": 31
+    },
+    {
+     "date": 1496275200,
+     "recommendations_up": 323,
+     "recommendations_down": 44
+    },
+    {
+     "date": 1498867200,
+     "recommendations_up": 326,
+     "recommendations_down": 33
+    },
+    {
+     "date": 1501545600,
+     "recommendations_up": 334,
+     "recommendations_down": 34
+    },
+    {
+     "date": 1504224000,
+     "recommendations_up": 255,
+     "recommendations_down": 29
+    },
+    {
+     "date": 1506816000,
+     "recommendations_up": 300,
+     "recommendations_down": 28
+    },
+    {
+     "date": 1509494400,
+     "recommendations_up": 864,
+     "recommendations_down": 30
+    },
+    {
+     "date": 1512086400,
+     "recommendations_up": 329,
+     "recommendations_down": 33
+    },
+    {
+     "date": 1514764800,
+     "recommendations_up": 255,
+     "recommendations_down": 35
+    },
+    {
+     "date": 1517443200,
+     "recommendations_up": 256,
+     "recommendations_down": 18
+    },
+    {
+     "date": 1519862400,
+     "recommendations_up": 218,
+     "recommendations_down": 21
+    },
+    {
+     "date": 1522540800,
+     "recommendations_up": 204,
+     "recommendations_down": 16
+    },
+    {
+     "date": 1525132800,
+     "recommendations_up": 158,
+     "recommendations_down": 18
+    },
+    {
+     "date": 1527811200,
+     "recommendations_up": 161,
+     "recommendations_down": 16
+    },
+    {
+     "date": 1530403200,
+     "recommendations_up": 168,
+     "recommendations_down": 16
+    },
+    {
+     "date": 1533081600,
+     "recommendations_up": 214,
+     "recommendations_down": 31
+    },
+    {
+     "date": 1535760000,
+     "recommendations_up": 162,
+     "recommendations_down": 16
+    },
+    {
+     "date": 1538352000,
+     "recommendations_up": 164,
+     "recommendations_down": 27
+    },
+    {
+     "date": 1541030400,
+     "recommendations_up": 901,
+     "recommendations_down": 11
+    },
+    {
+     "date": 1543622400,
+     "recommendations_up": 201,
+     "recommendations_down": 20
+    },
+    {
+     "date": 1546300800,
+     "recommendations_up": 187,
+     "recommendations_down": 21
+    },
+    {
+     "date": 1548979200,
+     "recommendations_up": 184,
+     "recommendations_down": 18
+    },
+    {
+     "date": 1551398400,
+     "recommendations_up": 167,
+     "recommendations_down": 21
+    },
+    {
+     "date": 1554076800,
+     "recommendations_up": 189,
+     "recommendations_down": 28
+    },
+    {
+     "date": 1556668800,
+     "recommendations_up": 208,
+     "recommendations_down": 37
+    },
+    {
+     "date": 1559347200,
+     "recommendations_up": 494,
+     "recommendations_down": 25
+    },
+    {
+     "date": 1561939200,
+     "recommendations_up": 550,
+     "recommendations_down": 33
+    },
+    {
+     "date": 1564617600,
+     "recommendations_up": 176,
+     "recommendations_down": 31
+    },
+    {
+     "date": 1567296000,
+     "recommendations_up": 122,
+     "recommendations_down": 18
+    },
+    {
+     "date": 1569888000,
+     "recommendations_up": 344,
+     "recommendations_down": 30
+    },
+    {
+     "date": 1572566400,
+     "recommendations_up": 1470,
+     "recommendations_down": 40
+    },
+    {
+     "date": 1575158400,
+     "recommendations_up": 1076,
+     "recommendations_down": 42
+    },
+    {
+     "date": 1577836800,
+     "recommendations_up": 794,
+     "recommendations_down": 42
+    },
+    {
+     "date": 1580515200,
+     "recommendations_up": 597,
+     "recommendations_down": 37
+    },
+    {
+     "date": 1583020800,
+     "recommendations_up": 837,
+     "recommendations_down": 61
+    },
+    {
+     "date": 1585699200,
+     "recommendations_up": 900,
+     "recommendations_down": 43
+    },
+    {
+     "date": 1588291200,
+     "recommendations_up": 799,
+     "recommendations_down": 50
+    },
+    {
+     "date": 1590969600,
+     "recommendations_up": 667,
+     "recommendations_down": 52
+    },
+    {
+     "date": 1593561600,
+     "recommendations_up": 585,
+     "recommendations_down": 30
+    },
+    {
+     "date": 1596240000,
+     "recommendations_up": 556,
+     "recommendations_down": 30
+    },
+    {
+     "date": 1598918400,
+     "recommendations_up": 542,
+     "recommendations_down": 36
+    },
+    {
+     "date": 1601510400,
+     "recommendations_up": 635,
+     "recommendations_down": 35
+    },
+    {
+     "date": 1604188800,
+     "recommendations_up": 876,
+     "recommendations_down": 31
+    },
+    {
+     "date": 1606780800,
+     "recommendations_up": 750,
+     "recommendations_down": 41
+    },
+    {
+     "date": 1609459200,
+     "recommendations_up": 889,
+     "recommendations_down": 57
+    },
+    {
+     "date": 1612137600,
+     "recommendations_up": 755,
+     "recommendations_down": 44
+    },
+    {
+     "date": 1614556800,
+     "recommendations_up": 837,
+     "recommendations_down": 47
+    },
+    {
+     "date": 1617235200,
+     "recommendations_up": 838,
+     "recommendations_down": 66
+    },
+    {
+     "date": 1619827200,
+     "recommendations_up": 685,
+     "recommendations_down": 52
+    },
+    {
+     "date": 1622505600,
+     "recommendations_up": 568,
+     "recommendations_down": 44
+    },
+    {
+     "date": 1625097600,
+     "recommendations_up": 740,
+     "recommendations_down": 45
+    },
+    {
+     "date": 1627776000,
+     "recommendations_up": 759,
+     "recommendations_down": 54
+    },
+    {
+     "date": 1630454400,
+     "recommendations_up": 645,
+     "recommendations_down": 53
+    },
+    {
+     "date": 1633046400,
+     "recommendations_up": 851,
+     "recommendations_down": 62
+    },
+    {
+     "date": 1635724800,
+     "recommendations_up": 777,
+     "recommendations_down": 38
+    },
+    {
+     "date": 1638316800,
+     "recommendations_up": 682,
+     "recommendations_down": 38
+    },
+    {
+     "date": 1640995200,
+     "recommendations_up": 979,
+     "recommendations_down": 61
+    },
+    {
+     "date": 1643673600,
+     "recommendations_up": 783,
+     "recommendations_down": 59
+    },
+    {
+     "date": 1646092800,
+     "recommendations_up": 707,
+     "recommendations_down": 64
+    },
+    {
+     "date": 1648771200,
+     "recommendations_up": 671,
+     "recommendations_down": 48
+    },
+    {
+     "date": 1651363200,
+     "recommendations_up": 687,
+     "recommendations_down": 55
+    },
+    {
+     "date": 1654041600,
+     "recommendations_up": 720,
+     "recommendations_down": 49
+    },
+    {
+     "date": 1656633600,
+     "recommendations_up": 704,
+     "recommendations_down": 72
+    },
+    {
+     "date": 1659312000,
+     "recommendations_up": 997,
+     "recommendations_down": 79
+    },
+    {
+     "date": 1661990400,
+     "recommendations_up": 902,
+     "recommendations_down": 49
+    },
+    {
+     "date": 1664582400,
+     "recommendations_up": 694,
+     "recommendations_down": 55
+    },
+    {
+     "date": 1667260800,
+     "recommendations_up": 912,
+     "recommendations_down": 48
+    },
+    {
+     "date": 1669852800,
+     "recommendations_up": 1196,
+     "recommendations_down": 79
+    },
+    {
+     "date": 1672531200,
+     "recommendations_up": 1207,
+     "recommendations_down": 75
+    },
+    {
+     "date": 1675209600,
+     "recommendations_up": 940,
+     "recommendations_down": 70
+    },
+    {
+     "date": 1677628800,
+     "recommendations_up": 830,
+     "recommendations_down": 54
+    },
+    {
+     "date": 1680307200,
+     "recommendations_up": 687,
+     "recommendations_down": 54
+    },
+    {
+     "date": 1682899200,
+     "recommendations_up": 729,
+     "recommendations_down": 50
+    },
+    {
+     "date": 1685577600,
+     "recommendations_up": 787,
+     "recommendations_down": 66
+    },
+    {
+     "date": 1688169600,
+     "recommendations_up": 810,
+     "recommendations_down": 77
+    },
+    {
+     "date": 1690848000,
+     "recommendations_up": 1160,
+     "recommendations_down": 67
+    },
+    {
+     "date": 1693526400,
+     "recommendations_up": 921,
+     "recommendations_down": 46
+    },
+    {
+     "date": 1696118400,
+     "recommendations_up": 850,
+     "recommendations_down": 66
+    },
+    {
+     "date": 1698796800,
+     "recommendations_up": 1709,
+     "recommendations_down": 78
+    },
+    {
+     "date": 1701388800,
+     "recommendations_up": 2083,
+     "recommendations_down": 136
+    },
+    {
+     "date": 1704067200,
+     "recommendations_up": 2100,
+     "recommendations_down": 137
+    },
+    {
+     "date": 1706745600,
+     "recommendations_up": 1658,
+     "recommendations_down": 101
+    },
+    {
+     "date": 1709251200,
+     "recommendations_up": 1542,
+     "recommendations_down": 118
+    },
+    {
+     "date": 1711929600,
+     "recommendations_up": 1481,
+     "recommendations_down": 107
+    },
+    {
+     "date": 1714521600,
+     "recommendations_up": 1440,
+     "recommendations_down": 100
+    },
+    {
+     "date": 1717200000,
+     "recommendations_up": 1364,
+     "recommendations_down": 85
+    },
+    {
+     "date": 1719792000,
+     "recommendations_up": 1299,
+     "recommendations_down": 101
+    },
+    {
+     "date": 1722470400,
+     "recommendations_up": 1505,
+     "recommendations_down": 111
+    },
+    {
+     "date": 1725148800,
+     "recommendations_up": 1547,
+     "recommendations_down": 116
+    },
+    {
+     "date": 1727740800,
+     "recommendations_up": 1534,
+     "recommendations_down": 79
+    },
+    {
+     "date": 1730419200,
+     "recommendations_up": 1547,
+     "recommendations_down": 87
+    },
+    {
+     "date": 1733011200,
+     "recommendations_up": 1788,
+     "recommendations_down": 88
+    },
+    {
+     "date": 1735689600,
+     "recommendations_up": 3064,
+     "recommendations_down": 269
+    },
+    {
+     "date": 1738368000,
+     "recommendations_up": 1608,
+     "recommendations_down": 100
+    },
+    {
+     "date": 1740787200,
+     "recommendations_up": 1379,
+     "recommendations_down": 92
+    },
+    {
+     "date": 1743465600,
+     "recommendations_up": 1042,
+     "recommendations_down": 74
+    },
+    {
+     "date": 1746057600,
+     "recommendations_up": 1138,
+     "recommendations_down": 86
+    },
+    {
+     "date": 1748736000,
+     "recommendations_up": 1181,
+     "recommendations_down": 81
+    },
+    {
+     "date": 1751328000,
+     "recommendations_up": 1630,
+     "recommendations_down": 150
+    },
+    {
+     "date": 1754006400,
+     "recommendations_up": 1470,
+     "recommendations_down": 82
+    },
+    {
+     "date": 1756684800,
+     "recommendations_up": 1464,
+     "recommendations_down": 83
+    },
+    {
+     "date": 1759276800,
+     "recommendations_up": 1295,
+     "recommendations_down": 76
+    },
+    {
+     "date": 1761955200,
+     "recommendations_up": 5546,
+     "recommendations_down": 106
+    },
+    {
+     "date": 1764547200,
+     "recommendations_up": 1945,
+     "recommendations_down": 81
+    },
+    {
+     "date": 1767225600,
+     "recommendations_up": 2916,
+     "recommendations_down": 217
+    },
+    {
+     "date": 1769904000,
+     "recommendations_up": 1379,
+     "recommendations_down": 96
+    },
+    {
+     "date": 1772323200,
+     "recommendations_up": 1083,
+     "recommendations_down": 81
+    },
+    {
+     "date": 1775001600,
+     "recommendations_up": 1017,
+     "recommendations_down": 66
+    },
+    {
+     "date": 1777593600,
+     "recommendations_up": 1083,
+     "recommendations_down": 80
+    },
+    {
+     "date": 1780272000,
+     "recommendations_up": 1030,
+     "recommendations_down": 75
+    },
+    {
+     "date": 1782864000,
+     "recommendations_up": 1090,
+     "recommendations_down": 70
+    },
+    {
+     "date": 1785542400,
+     "recommendations_up": 1191,
+     "recommendations_down": 79
+    },
+    {
+     "date": 1788220800,
+     "recommendations_up": 842,
+     "recommendations_down": 57
+    },
+    {
+     "date": 1790812800,
+     "recommendations_up": 970,
+     "recommendations_down": 58
+    },
+    {
+     "date": 1793491200,
+     "recommendations_up": 770,
+     "recommendations_down": 51
+    }
+   ],
+   "rollup_type": "month",
+   "recent": [
+    {
+     "date": 1793232000,
+     "recommendations_up": 34,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1793318400,
+     "recommendations_up": 29,
+     "recommendations_down": 5
+    },
+    {
+     "date": 1793404800,
+     "recommendations_up": 32,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1793491200,
+     "recommendations_up": 41,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1793577600,
+     "recommendations_up": 39,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1793664000,
+     "recommendations_up": 30,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793750400,
+     "recommendations_up": 20,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1793836800,
+     "recommendations_up": 23,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1793923200,
+     "recommendations_up": 23,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1794009600,
+     "recommendations_up": 42,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1794096000,
+     "recommendations_up": 42,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1794182400,
+     "recommendations_up": 29,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1794268800,
+     "recommendations_up": 21,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794355200,
+     "recommendations_up": 22,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1794441600,
+     "recommendations_up": 25,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1794528000,
+     "recommendations_up": 32,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1794614400,
+     "recommendations_up": 37,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1794700800,
+     "recommendations_up": 42,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1794787200,
+     "recommendations_up": 22,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1794873600,
+     "recommendations_up": 10,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1794960000,
+     "recommendations_up": 22,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1795046400,
+     "recommendations_up": 18,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1795132800,
+     "recommendations_up": 19,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1795219200,
+     "recommendations_up": 31,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1795305600,
+     "recommendations_up": 34,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1795392000,
+     "recommendations_up": 36,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1795478400,
+     "recommendations_up": 30,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795564800,
+     "recommendations_up": 34,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1795651200,
+     "recommendations_up": 31,
+     "recommendations_down": 5
+    },
+    {
+     "date": 1795737600,
+     "recommendations_up": 15,
+     "recommendations_down": 1
+    }
+   ]
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "news_http": 200,
+ "news": {
+  "appnews": {
+   "appid": 516750,
+   "newsitems": [
+    {
+     "gid": "1811138915483564",
+     "title": "Minor bug fixes",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1811138915483564",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "-FIxed issues with Alternator and Starter hotwiring -Fixed AI boat waypoints -Fixed Katiska logic getting stuck when trying to catch nonexistent fish",
+     "feedlabel": "Community Announcements",
+     "date": 1758443576,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1809869180152126",
+     "title": "UPDATE 08.09.2025",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1809869180152126",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "v.250908-01 08.09.2025 -Added missing hit sound effect when hitting Suski -Made Thunderstorms less severe on average -Teimo now closes Cash register machine if player pees inside the store -Fixed bug with Indicators flashing even when Fenders and Rear Lights were removed -Fixed issue with Grandma walking back to Church after taking her back to home -If Graveyard is full, subsequential Grave stones are spawned to forest nearby -Some store prices keep increasing until Player delivers enough Store product adverts -Windshield Tax Sticker is now required for passenger cars -Garbage Barrel and Lantern does not burn under water anymore -Fixed issue with Subwoofers sometimes being active even when removed -Alternator and Starter installations can now cause electric shock if Battery is not disconnected -Dance Hall Fighter pulls out a Knife if he loses his cap -Fixed a bug during save load with Block resetting back to Hoist if it was broken off earlier -Funeral candles are now spawned at the Players fatal crash site -Fixed bug with AI Beer truck spawning and sometimes getting stuck -Highway AI cars should be now able to avoid stationary Player vehicles Have fun everybody! :)",
+     "feedlabel": "Community Announcements",
+     "date": 1757306063,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1789039014469169",
+     "title": "Patch v.250120-01",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1789039014469169",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "20.01.2025 -Fixed bug with Waste Well owners not always present after ordering the job -Due the Waste Well fix, player might now sometimes get full pay for partial full well -Fixed bug with being able to cash out Lottery ticket remotely -Prevented hitchhiking Granny from begin to speaking if Player is too far away -Fixed buggy vehicle Odometers, unfortunately readings are now reset",
+     "feedlabel": "Community Announcements",
+     "date": 1737389761,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1788311419014726",
+     "title": "After almost a decade, punishing building sim My Summer Car hits Steam 1.0",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PCGamesN/1788311419014726",
+     "is_external_url": true,
+     "author": "editor@pcgamesn.com",
+     "contents": "What were you doing in 2016? I was in my second year of university, diligently writing essays about witches in Scotland and drinking far too much bad coffee. But elsewhere in 2016, Amistech Games released <strong>My Summer Car</strong> in early access, a vehicle-building sim with a permadeath twist. With a website straight out of the '90s and a nostalgic vibe that I'm absolutely obsessed with, after a decade in early access 1.0 is finally here, and the game has skyrocketed up the Steam charts as a result. <a href=\"https://www.pcgamesn.com/my-summer-car/steam-1-0\">Read the rest of the story...</a> RELATED LINKS: <a href=\"https://www.pcgamesn.com/summer-game-fest-2021-schedule\">Summer Game Fest 2021 will be \"condensed\" to \"less than one month\"</a> <a href=\"https://www.pcgamesn.com/my-summer-car/my-summer-car-lets-play\">Watch us play the utterly unhinged but maybe possibly brilliant My Summer Car</a> ",
+     "feedlabel": "PCGamesN",
+     "date": 1736425763,
+     "feedname": "PCGamesN",
+     "feed_type": 0,
+     "appid": 516750
+    },
+    {
+     "gid": "1786573930972625",
+     "title": "UPDATE 30.12.2024",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1786573930972625",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "v.241230-01 -Made Police checkpoint areas safer -Fixed a bug with inverted Handbrake button -Added randomizer for Waste Well levels when receiving Truck keys -Added a splat effect to the Helmet when getting hit by a Bee -Attempt to improve Truck collision safety -Highway AI cars now toggle between Hi and Lo beams at dark hours -Added check and penalty for taking a \"flying start\" in Rally -Added tire explosion sound and increased the volume of flat tire rolling -Increased Moped fuel consumption -Fixed bug with Teimo charging player for breaking windows even when Player is not around -Fleetari will now take Ferndale and keys back if Player keeps it for too long -Wasp can now come in if House doors are being kept open -Pub door now closes and locks up automatically when Pub closes -Fixed issue with Poker machine getting unattached when using the towing rope -Added voice lines to Cousin -Cousin might now end up as your cellmate -Fixed bug with Pistons sometimes turning invisible at certain wear state By this update the game is transitioning away from Early Access. Even after \"official 1.0\" release game will get important patches and changes whenever necessary. But expect no major featu...",
+     "feedlabel": "Community Announcements",
+     "date": 1735566101,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "4224939386890972197",
+     "title": "Game is now updated to support DX11!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4224939386890972197",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "10.01.2022 -Converted game to support DX11 -Small bug fixes and adjustments Public main version of the game is now DX11 compatible. It might increase performance on some systems. Older DX9 version will come available as an option if there is a need for such version.",
+     "feedlabel": "Community Announcements",
+     "date": 1641824624,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "4022264629314519481",
+     "title": "UPDATE 20.08.2021",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4022264629314519481",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "20.08.2021 -Fixed possible issue with Sewage wells not always registering the Hose -Fixed bug with Oilpan leaking infinitely -Fixed bug with Wood Carrier automatically picking up Firewood -Added TV to Jail",
+     "feedlabel": "Community Announcements",
+     "date": 1629454863,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "4516534149055559856",
+     "title": "UPDATE 12.08.2021",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4516534149055559856",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "12.08.2021 -Fixed bug with going back to Jail if saving with 0 days left -Fixed bug with Valve adjustment screws jumping to incorrect setting when adjusting -Valve screw rotations also now match the adjustment -Adjusted highway AI vehicles driving behaviour -Added overtaking and (some) braking abilities to Bus -Fixed bug with getting caught in Police checkpoint while being a passenger in AI car -Made Truck steering worse with bump steer and general looseness of the front axle",
+     "feedlabel": "Community Announcements",
+     "date": 1628778290,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "4074045244010463607",
+     "title": "UPDATE 24.04.2021",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4074045244010463607",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "24.04.2021 -Grandma now pays less if you have a prison tattoo -Increased tolerance of grandma not hitting the car soon after getting out -Phone cannot be answered with helmet on or if both hands are in use -Fixed wrecked AI cars toggling driving lights on and off -Hitting and knocking down a NPC is now considered attempted manslaughter -Made Satsuma fuel gauge to react ignition ACC mode -Fixed visual bug with Pistons sometimes missing correct mesh -Fixed imprecise two day jail sentence after driving over a rally spectator -Fixed issue with not being able to light a grill after rain -Fixed Ferndale automatic 2nd gear mode so it changes correctly from first to second",
+     "feedlabel": "Community Announcements",
+     "date": 1619254288,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "4023377846274320228",
+     "title": "UPDATE 01.04.2021",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4023377846274320228",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "And here we go again :D -Fixed a bug with some vehicles getting stuck in ground upon loading -Fixed a bug with looping Farmer speech while Player not being around -Player now gets out of Jail between hours 06-18 instead middle of the night -If Player passes out from drunkenness while having active Jail sentence he is transported back to Jail -Fixed bug with dying sentenced Player (non-mortal mode) spawning back to Graveyard instead of Jail -Getting ten(10) or more days worth of Jail sentence grants ugly tattoos to Player hands -Fixed bug not being able to dispose used car Light Bulbs -Player can now open the Arrest Warrant and see the details of crimes committed -Fixed bug with Bus not being able to run over roaming pedestrians -Fixed bug with Satsuma, Gifu and Ruscko where sleeping broke the Driving Mode -Fixed looping audio bug with Suski -Fixed issue with Kuski not being able to keep up the provoked speeding -Increased power of Ferndale -Fixed Player money rounding error -Fixed graphical glitch with car mirrors -Increased mosquito sound but made it appear only during evening/night time -Fixed bug with Block purchase at repair shop -Fixed bug with Police sometimes not de-spawning...",
+     "feedlabel": "Community Announcements",
+     "date": 1617263718,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "4051520458184780703",
+     "title": "Summer Game Fest 2021 will be \"condensed\" to \"less than one month\"",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PCGamesN/4051520458184780703",
+     "is_external_url": true,
+     "author": "editor@pcgamesn.com",
+     "contents": "Friends, I gotta tell you - I was not prepared for today, February 8, to be the day we all start talking about E3-style game events for 2021. <a href=\"https://www.pcgamesn.com/epic-spring-showcase\">Epic's running its own announcement stream this week</a>, <a href=\"https://www.pcgamesn.com/e3-2021-date\">E3 proper is reportedly back on the menu</a>, and now Geoff Keighley is starting to tease plans for this year's Summer Game Fest. The length of Summer Game Fest 2021 will be \"less than one month\", Keighley says on Twitter. Last year's SGF began in May and concluded in August, and fans of a more traditional, E3-style blast of news found the slower rollout less exciting. Keighley says \"last year was very challenging with COVID\" - hence the spread on those announcements - and adds that \"we're looking to make it more condensed\" this time around. SGF 2020 kicked off with the reveal of an Unreal Engine 5 demo, and included everything from updates on Riot's numerous new game projects to traditional, E3-style press conferences from EA, Ubisoft, Microsoft, and Sony and new announcement roundups from smaller publishers and media outlets. The months (and months) of coverage concluded with Gamescom Opening Night Live. <a href=\"https://www.pcgamesn.com/summer-game-fest-2021-schedule\">Read the rest of the story...</a> RELATED LINKS: <a href=\"https://www.pcgamesn.com/my-summer-car/my-summer-car-lets-play\">Watch us play the utterly unhinged but mayb...</a>",
+     "feedlabel": "PCGamesN",
+     "date": 1612817820,
+     "feedname": "PCGamesN",
+     "feed_type": 0,
+     "appid": 516750
+    },
+    {
+     "gid": "3516698970132268702",
+     "title": "The 10 best cars in videogames",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/rps/3516698970132268702",
+     "is_external_url": true,
+     "author": "contact@rockpapershotgun.com (Brendan Caldwell)",
+     "contents": "<a href=\"https://assets.rockpapershotgun.com/images/2020/07/best-cars-list-halo-5.jpg\"> </a> <em><a href=\"https://www.rockpapershotgun.com/tag/one-off-the-list/\">One Off The List</a> is our weekly list feature. Is there something you think doesn&rsquo;t deserve to be on this list? Comment with your reasons why, and next week it may be struck off.</em> From an early age, humans know that if they want to be taken seriously, they must learn how to deliver a convincing car noise. Vrrrrummm, they might say. Or perhaps: brrrrrr-bp-brrr. These are the nascent efforts of the budding speed freak, and they must be respected. But once again the realm of videogames encroaches upon the germinal life of the human with pitiless velocity. Car games put a stop to make-believe noise, and introduce fully realised cars on a screen, ready for the racing, shiny bonnets and vrrrrummm noises included. Thus, the imagination dies, and these, the 10 best cars in PC games, are born. Beep beep. <a href=\"https://www.rockpapershotgun.com/2020/07/10/the-10-best-cars-in-videogames/#more-854755\" class=\"more-link\"> (more&hellip;) </a> ",
+     "feedlabel": "Rock, Paper, Shotgun",
+     "date": 1594396806,
+     "feedname": "rps",
+     "feed_type": 0,
+     "appid": 252950
+    },
+    {
+     "gid": "3157533729855169109",
+     "title": "The 10 sunniest getaways in PC games",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/rps/3157533729855169109",
+     "is_external_url": true,
+     "author": "contact@rockpapershotgun.com (Brendan Caldwell)",
+     "contents": "<a href=\"https://assets.rockpapershotgun.com/images/2020/05/sunny-getaways-list-2b-hitman.jpg\"> </a> <em><a href=\"https://www.rockpapershotgun.com/tag/one-off-the-list/\">One Off The List</a> is our weekly list feature. Is there something you think doesn&rsquo;t deserve to be on this list? Comment with your reasons why, and next week it may be struck off.</em> Wow. Look at that summer sun slapping the face of the planet, like a big 12-hour camera flash. So hot, so clear-skied. A blessed day of walks in the park, trips to the beach, picnics by the litter bins. What a glorious day for wasps it is out there. Let&rsquo;s all go to the&hellip; Oh right. Forget I said anything. Go back inside, lock the doors, and consider some of these perfect virtual holiday destinations. Please, trust us with your fake vacation. After all, what is a games journalist but a sort of really dodgy travel agent? <a href=\"https://www.rockpapershotgun.com/2020/06/05/the-10-sunniest-getaways-in-pc-games/#more-837979\" class=\"more-link\"> (more&hellip;) </a> ",
+     "feedlabel": "Rock, Paper, Shotgun",
+     "date": 1591344035,
+     "feedname": "rps",
+     "feed_type": 0,
+     "appid": 236870
+    },
+    {
+     "gid": "3142896212092326924",
+     "title": "UPDATE 29.05.2020",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3142896212092326924",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "This game is gearing towards final stages of the development and this will be one of the last major Changelogs. There will still be updates about small things; finalizing unfinished features, adding some various small stuff, and most importantly fixing as much bugs and annoyances as possible. Those things will be still seen first in Experimental Test Branch. And I guess it is safe to say that work has already been started with snowy sequel, My Winter Car :D WARNING: This is big update, so prepare for some changes and make sure to re-adjust your game settings as they are reset. -Fixed a bug with Suski -Fixed incorrect dyno HP measurement -Added used engine parts seller to Rally Parc Ferme area that operates during rally weekend -Fixed issue with Drag timing giving incorrect Red-light results -Adjusted Satsuma high-rev performance (work in progress) -Wristwatch guy might now try to get his watch back -Fixed bug with Suski and Jokke sometimes getting in to player's car together -Fixed issues with car mirror images being on while not using the car -Splitted Rally into Junior Cup and Amateur Cup with different challenge and prices -Fixed bug with Rally SS2 giving incorrect 60sec time pe...",
+     "feedlabel": "Community Announcements",
+     "date": 1590756376,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "2592316573861843697",
+     "title": "UPDATE 23.12.2019",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2592316573861843697",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "Also remember to visit Fleetari repair shop during Christmas from 24 to 26th day to get -75% off from the service brochure! Very generous offer!!! ːsteamhappyː -Added drag racing with AI drivers -Lätänen (driver) is now boss of the bus -Added dynamometer to Fleetari repair shop -Added linelock to Ferndale (Activated with \"Boost\" button) -Added side skirts to the fiberglass body kit -Added interior light to tractor -Added tool cart to repair shop -Added rear working lights to Truck -Added car Antenna set to Parts Magazine (are required to filter out the radio static noise) -Added Exhaust Dual Tip to Parts Magazine -Added Kickstand to Moped -Adjusted fuel calculations for some vehicles -Fixed issue with house pee stains appearing when not urinating at home Very Happy Holidays to you all and we see again in 2020!",
+     "feedlabel": "Community Announcements",
+     "date": 1577107486,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "3657414904091244288",
+     "title": "UPDATE 15.11.2019",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3657414904091244288",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Fixed bug with Slotmachine sometimes flying off the map boundaries -Fixed bug with AI rally cars not stopping racing after rally is over -Added helmet -You might now get bumblebee into your eye when driving a moped without a helmet -Rally participation now requires Helmet -Satsuma is now decorated with official Suvi-Sprint number sticker when registering for rally -Post orders and AD delivery payment can't be picked up any more outside store opening hours -Added lottery -Made fixes, adjustments and hopefully optimization to bunch of car parts -Fixed few bugs with motor hoist and engine installation -Added Digging Bar to bend back broken suspension mounts (Only Fleetari repair shop can do perfect job) -Fixed object in hand velocity issues when letting off at speed (Thanks Fredrik!) -Running over a cop with a car makes player now instantly wanted -You can now change Flywheel without taking the Gearbox out -Fixed issue with Parts Magazine orders sometimes delivering empty order -Fixed Satsuma hazards -Player gets now fined for not using a helmet when driving a moped -Fixed some traffic fine calculation errors -Urine now accumulates if player keeps urinating on the house floor -Disabl...",
+     "feedlabel": "Community Announcements",
+     "date": 1573811797,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "3556075649737260537",
+     "title": "UPDATE 20.08.2019",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3556075649737260537",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Adjusted and fixed Bus schedules and added timetables at the bus stops -Car doors will now lock to open position when opened to full angle -Shopping bag contents are now being saved, no more exploding open during load! -Racing Muffler can be now spray painted -Worn down Satsuma Starter might now refuse to turn -Fixed Headgasket smoke sometimes getting stuck after replacing the Headgasket -Map and environment changes -Changed driving head bob to three different settings -Computer now reads DIR-command -Added setting for HDR, default OFF -Removed one useless bolt from the Brake Lining assembly -Added visual leaks to help to diagnose car problems -Broken Store windows are now being saved, and temporarily replaced with plywood -Decreased Pistons and Crankshaft wear rate -Added Water wells around the map -Junk car locations are now randomized -Added fourth hidden junker car -Added rack to Moped that can hold one or more objects (max 30 kg) -Added two more CD's for player imported songs (CD's won't spawn in the game if they are empty) -Added visual wear to the Pistons -Made house fire smoke higher so player can see it from greater distance -Fixed bug with police officer not showing a st...",
+     "feedlabel": "Community Announcements",
+     "date": 1566304016,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "2405396896208227983",
+     "title": "UPDATE 9.5.2019",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2405396896208227983",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "READ THIS: You do not have full access to the Van and Truck at the beginning of the game. The vehicles now belong to your Uncle, and depending on your progress they become available to you. Eventually you will have a full access. Be creative how to deal with the limitation! You can always pick strawberries :D Old saves should work, but it is always recommended to start a new save because of some current big changes in the game. WARNING: Vehicle key-data and BBS telephone number has been reset! WARNING: Your engine part wear values has been reset! -Cigarettes now burn also when not inhaling -Subsequent store purchases now spawn into separate shopping bags instead of one -Removed button operated handbrake feature from Truck and Tractor -Added new job where you can share store adverts for Teimo (activates every Friday) -Fixed bug with rims spawning back to store if their package was not opened before saving -Fixed graphical glitches with the lake -Decreased Satsuma high-RPM performance -Changed AFR calculations, when you now see your fuel mixture and revs fluctuating it will be normal -Exhaust smoke turns now white if you have failing Head Gasket -Default Fleetari discount is now 10%,...",
+     "feedlabel": "Community Announcements",
+     "date": 1557398792,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "2417769111294179049",
+     "title": "UPDATE 23.12.2018 and Happy Holidays!!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2417769111294179049",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "23.12.2018 -Changed Truck engine sounds -Added driving animations to bus driver and drunk driver -Added speedometer to drunk driver's car -Added rain hitting windshields and functional windscreen wipers to all driveable vehicles -Closing car doors and windows now properly dampens outside ambient sounds -Adjusted Truck and Tractor engine characteristics -Fixed bug with Rally giving incorrect 60sec penalty after Saturday stage -Fixed bug with Fleetari Windshield installation -Fixed wood chopping exploit -Added interior light to Van -Added many missing sound effects, work still in progress -Coffee cooks quicker now -Fixed Van interior colliders -Front spoilers can now detach upon impact -Made card game betting easier -Fixed issue with clocks going out of sync in some circumstances -Septic well owners are now available only when their wells are full -Drunk guy now pays money of his lift based on how quickly player gets him home -Fixed bug with Drunk guy where he calls about lift but then is not present at the bus stop -Fixed some bugs with the Police -Police should not give you a fine anymore for AI cars running over officers, unless you are close proximity to the victim -Fixed Van spe...",
+     "feedlabel": "Community Announcements",
+     "date": 1545566306,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "2403127338426141116",
+     "title": "UPDATE 24.10.2018",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2403127338426141116",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "Very happy two-year release anniversary! It has been great time and the game has expanded a lot more than it was ever planned to. Hopefully one day we see the actual finished game :D We are so glad that you have supported us and the game for all these years, truly heart warming :) 24.10.2018 WARNING: Your Fan Belt might be gone, go buy a new one from Teimo -Fixed bug with rear shock absorbers not going in after first removing them -Added telephone bills -You can now grill food on top of a hot Satsuma engine -Added purchasable computer -Spawn point after death is now at the gate of the graveyard -Alternator Belts (prev. Fan Belt) can be now stocked -Weather is now being saved -Driving lights can be now toggled off by keeping Beam Mode button pressed down -Changed how driving light modes are used in Satsuma -Added Marker Lights to Parts Magazine -Added seatbelts to Ferndale -Fixed bug with Rally where it was not possible to register for a new event if player abandoned previous rally after Saturday stage -Spark plugs have now also visual indication about their condition -Added Wristwatch (you need to fight for it!) -Added roll down windows to every vehicle, but not for passenger sides...",
+     "feedlabel": "Community Announcements",
+     "date": 1540403898,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "2444779293768752489",
+     "title": "UPDATE 18.08.2018",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2444779293768752489",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "WARNING 1: Valve adjustments have changed, be careful not to rev the car until you or Fleetari has fixed it! WARNING 2: Satsuma 3d model has changed, so delete your meshsave.txt file to avoid graphical glitches -Fixed issue (again) with in-game clock not working correctly when sleeping -Fixed issue with front wheel alignment resetting into incorrect angle upon every game load -Fixed issue with Teimo sometimes heading back to home right after opening the store -Fixed several bugs with tires when they were replaced by Fleetari while installed to the car -Car should now slide less when on top of a Floor Jack -Fixed issue with battery terminals self-tightening the bolts in some cases -Fixed FPS slowdown issue when having random objects under Satsuma wheels -Fixed free fuelling exploit -Increased useful battery life when running engine without working Alternator -Highway traffic is now more randomized -Decreased possibility of AI car veering off to oncoming lane towards Player -Added Fuel Oil pump to Teimo store, note that it is in most cases illegal to use Fuel Oil as Diesel alternative -Fuel prices are now subject to change -Player does not die from fatigue anymore, instead getting sl...",
+     "feedlabel": "Community Announcements",
+     "date": 1534590809,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "2394103650902724483",
+     "title": "UPDATE 30.04.2018 (Now 64bit!)",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2394103650902724483",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "This game has now been updated to 64bit version. It means better memory usage and possibly increases performance on some systems. However if you have troubles running the 64bit version, also 32bit version is available. You can enable it from Steam settings, more info here: https://steamcommunity.com/sharedfiles/filedetails/?id=182912431 ------------------ WARNING 1: All your Spark Plugs have been removed, buy new ones from store WARNING 2: Your car Batteries have reset their position and state -Fixed Ferndale transmission issues, added better turbine simulation, increased power and brakes, changed style -Fixed Satsuma brake balance bug -Decreased rate of brake fluid leak -Added electric wiring work for Satsuma -Battery can now detach in crashes or hard hits -Engine can be now ran without Battery if Alternator is fine and connected -Added Amplifier for car sound system, if you have already bought set of Subwoofers the Amp will spawn at Teimo's store -Installing roll cage now removes floor mats -Added wearable and replaceable Spark Plugs which can be bought from store -Fleetari can now do the tire job even if tires are installed to car, tires that are left inside his office are prior...",
+     "feedlabel": "Community Announcements",
+     "date": 1525096669,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "2361446846770050715",
+     "title": "UPDATE 23.02.2018",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2361446846770050715",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "23.02.2018 WARNING 1: All your bought Batteries, Fire Extinguishers and Oil Filters have reset back to Teimo's store WARNING 2: Because of bug fix your Clutch Cover Plate will spawn back to garage. You can however install it back just through the engine block without having to disassemble anything. WARNING 3: Make sure your Camshaft position is aligned before starting the engine! -Added kWh gauge to house -Added strawberry field for picking strawberries -Increased battery charger charging speed -Adjusted wheel rotation inertias for Satsuma, Hayosiko, Ruscko and Ferndale -Adjusted performance characteristics of above vehicles -Seating angle is now reset when entering Driving Mode -Teimo now uses bicycle to travel to work -Store is now open from 10 to 20, and both are closed on Sundays -Added functional interior light and properly illuminated gauges for Satsuma -Changed Rally in to a two day event with two special stages -Moved Rally results tents to school yard -Added Rally spectators -Adjusted oil dipstick indicator, full oil level is now shown close to MAX -Added Racing Flywheel that decreases engine mass and inertia -Decreased engine shaking when using standard Flywheel -Added wa...",
+     "feedlabel": "Community Announcements",
+     "date": 1519397483,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686689602",
+     "title": "UPDATE 23.02.2018",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686689602",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "23.02.2018 WARNING 1: All your bought Batteries, Fire Extinguishers and Oil Filters have reset back to Teimo's store WARNING 2: Because of bug fix your Clutch Cover Plate will spawn back to garage. You can however install it back just through the engine block without having to disassemble anything. WARNING 3: Make sure your Camshaft position is aligned before starting the engine! -Added kWh gauge to house -Added strawberry field for picking strawberries -Increased battery charger charging speed -Adjusted wheel rotation inertias for Satsuma, Hayosiko, Ruscko and Ferndale -Adjusted performance characteristics of above vehicles -Seating angle is now reset when entering Driving Mode -Teimo now uses bicycle to travel to work -Store is now open from 10 to 20, and both are closed on Sundays -Added functional interior light and properly illuminated gauges for Satsuma -Changed Rally in to a two day event with two special stages -Moved Rally results tents to school yard -Added Rally spectators -Adjusted oil dipstick indicator, full oil level is now shown close to MAX -Added Racing Flywheel that decreases engine mass and inertia -Decreased engine shaking when using standard Flywheel -Added wa...",
+     "feedlabel": "Community Announcements",
+     "date": 1519397483,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "2356940714982115811",
+     "title": "Have You Played My Summer Car?",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/rps/2356940714982115811",
+     "is_external_url": true,
+     "author": "contact@rockpapershotgun.com (Brendan Caldwell)",
+     "contents": "<a href=\"https://www.rockpapershotgun.com/tag/have-you-played/\">Have You Played?</a> <em>is an endless stream of game retrospectives. One a day, every day, perhaps for all time.</em> <a href=\"https://www.rockpapershotgun.com/tag/my-summer-car/\">My Summer Car</a> has excellent patch notes. Here are some examples: * <em>Player can now drown when too drunk</em>; * <em>Adjusted targeting of piss</em>; * <em>Sleeping with cigarette can start a fire</em>; * <em>You can now drink from jail cell WC bowl</em>; * <em>Added moped (do not try to drive moped inside another vehicle, YOU WILL DIE)</em>; <a href=\"https://www.rockpapershotgun.com/2018/01/25/have-you-played-my-summer-car/#more-506571\" class=\"more-link\">(more&hellip;)</a> ",
+     "feedlabel": "Rock, Paper, Shotgun",
+     "date": 1516894234,
+     "feedname": "rps",
+     "feed_type": 0,
+     "appid": 516750
+    },
+    {
+     "gid": "2152021858915498437",
+     "title": "UPDATE 05.12.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2152021858915498437",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "Happy 100th year of independence to Finland! Only Finland could have brought you this game as it is ːsteammockingː 05.12.2017 -Added oil contamination simulation -Added oil dipstick to check out oil level and quality -Added Oil Filters to Teimo store -Added rudimentary aerodynamic lift to Satsuma, makes the car more unstable at high speeds -Made Satsuma glove box functional -Losing and winning in card game now affects Stress -Added seatbelts to Satsuma, Hayosiko and Gifu -Not using seatbelts is now traffic infraction -Gifu windshield can be now broken -Fixed car radio stereo effect -Added tire wear and puncture -Every tire can be now installed freely to any corner of the car -Added more aftermarket wheels to the parts catalogue -Adjusted Satsuma cooling efficiency and fuel consumption -Electric sauna stove cools down faster now -Fixed Fleetari issues with engine adjustments/tuning and rim painting -Added custom song CD which can be played with car CD player (max. 15 songs) -Decreased Satsuma braking performance -Added possible destructive house fire -Moved Parts Magazine to garage table -Player can now drown when too drunk -Sleeping with cigarette can start a fire -Satsuma handbrak...",
+     "feedlabel": "Community Announcements",
+     "date": 1512506196,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686689722",
+     "title": "UPDATE 05.12.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686689722",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "Happy 100th year of independence to Finland! Only Finland could have brought you this game as it is ːsteammockingː 05.12.2017 -Added oil contamination simulation -Added oil dipstick to check out oil level and quality -Added Oil Filters to Teimo store -Added rudimentary aerodynamic lift to Satsuma, makes the car more unstable at high speeds -Made Satsuma glove box functional -Losing and winning in card game now affects Stress -Added seatbelts to Satsuma, Hayosiko and Gifu -Not using seatbelts is now traffic infraction -Gifu windshield can be now broken -Fixed car radio stereo effect -Added tire wear and puncture -Every tire can be now installed freely to any corner of the car -Added more aftermarket wheels to the parts catalogue -Adjusted Satsuma cooling efficiency and fuel consumption -Electric sauna stove cools down faster now -Fixed Fleetari issues with engine adjustments/tuning and rim painting -Added custom song CD which can be played with car CD player (max. 15 songs) -Decreased Satsuma braking performance -Added possible destructive house fire -Moved Parts Magazine to garage table -Player can now drown when too drunk -Sleeping with cigarette can start a fire -Satsuma handbrak...",
+     "feedlabel": "Community Announcements",
+     "date": 1512506196,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "2152021858900866242",
+     "title": "Podcast: Our most anticipated games of 2018",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/rps/2152021858900866242",
+     "is_external_url": true,
+     "author": "contact@rockpapershotgun.com (Brendan Caldwell)",
+     "contents": "What do you mean there&#8217;s a whole month of 2017 left? Well, the disembodied mouths of the RPS podcast, the <a href=\"https://www.rockpapershotgun.com/tag/the-rps-electronic-wireless-show/\">Electronic Wireless Show</a>, are tired of waiting. This week the team look at some of the most exciting upcoming games of 2018. Adam is looking forward to smashing big robots with other, bigger robots in <a href=\"https://www.rockpapershotgun.com/tag/battletech/\">Battletech</a>. Matt wants to make trousers from dinosaur skin in <a href=\"https://www.rockpapershotgun.com/tag/monster-hunter-world/\">Monster Hunter World</a>. And Brendan forgot all about how much he&#8217;s excited by surreal isometric detective game <a href=\"https://www.rockpapershotgun.com/tag/no-truce-with-the-furies/\">No Truce With The Furies</a>. We&#8217;ve also got some chat about Viking strategy game <a href=\"https://www.rockpapershotgun.com/tag/northgard/\">Northgard</a> and yet more love for FTL follow-up <a href=\"https://www.rockpapershotgun.com/tag/into-the-breach/\">Into The Breach</a>. Plus, our Patch Adam quiz is back! <a href=\"https://www.rockpapershotgun.com/2017/12/01/podcast-most-anticipated-pc-games-of-2018/#more-498517\" class=\"more-link\">(more&hellip;)</a> ",
+     "feedlabel": "Rock, Paper, Shotgun",
+     "date": 1512154821,
+     "feedname": "rps",
+     "feed_type": 0,
+     "appid": 379430
+    },
+    {
+     "gid": "3111284858387987834",
+     "title": "UPDATE 24.10.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3111284858387987834",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "Today is 24th of October is My Summer Car one year release anniversary! It has been great ride and the game has been received much, much better we ever could thought of! Thanks to you :) Although we are still not out of Early Access, the game has progressed a lot during past year. So, let's just keep doing what we have done and hopefully finish this game some day :) For \"birthday\", here is a large update! Surprise included ːsteammockingː 24.10.2017 -Fixed bug with pikes not spawning correctly if trap was in hand -Fixed issue with starter status not properly checked when starting the engine -Changed min and max mixture setting limits for all the carburettors -Adjusted Tractor and Flatbed weights, should perform better now -Adjusted tractor physics and performance -Satsuma clock now only works when installed with car battery -Slowed down Alternator charging rate -Fixed truck steering help setting issues -Added detailed car battery condition simulation -Car batteries can be bought from store (original battery now in bad condition) -Traveling with a Bus does not trigger traffic offences any more -Fixed bug with not being able to get out of Driving Mode if Racing Harness was removed whi...",
+     "feedlabel": "Community Announcements",
+     "date": 1508825452,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686689842",
+     "title": "UPDATE 24.10.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686689842",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "Today is 24th of October is My Summer Car one year release anniversary! It has been great ride and the game has been received much, much better we ever could thought of! Thanks to you :) Although we are still not out of Early Access, the game has progressed a lot during past year. So, let's just keep doing what we have done and hopefully finish this game some day :) For \"birthday\", here is a large update! Surprise included ːsteammockingː 24.10.2017 -Fixed bug with pikes not spawning correctly if trap was in hand -Fixed issue with starter status not properly checked when starting the engine -Changed min and max mixture setting limits for all the carburettors -Adjusted Tractor and Flatbed weights, should perform better now -Adjusted tractor physics and performance -Satsuma clock now only works when installed with car battery -Slowed down Alternator charging rate -Fixed truck steering help setting issues -Added detailed car battery condition simulation -Car batteries can be bought from store (original battery now in bad condition) -Traveling with a Bus does not trigger traffic offences any more -Fixed bug with not being able to get out of Driving Mode if Racing Harness was removed whi...",
+     "feedlabel": "Community Announcements",
+     "date": 1508825452,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "patchnotes",
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "2095718613781297180",
+     "title": "UPDATE 04.09.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2095718613781297180",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Fixed issue with previous jail data not resetting properly when taking a new game -Added another amis car to race around Peräjärvi roads -Made amis cars speeds faster at highway -Fixed fuel tank's fuel line nut being accessible with ratchet -Fixed money owner from spawning at certain locations -Changed the way how chasing police cars tailgate the player -Fish can be now grilled in fire and eaten, unprepared fish goes rotten -Added shower, sauna does not clean you any more but swimming does -Added stress -Added smoking -Changed system how hand usage is checked to avoid visual mutation glitches -Prevented pissing while driving a vehicle -Fixed issue with engine not losing its oil in case of major Block or Oilpan damage -Added three achievements -Added high-performance Racing Carburettors -Adjusted choke -Added N2O kit (Nitrous system) -Optimized Bolt materials, let us know if there are hidden or odd coloured bolts -Changes in control assignments, you might need to RE-BIND YOUR CONTROLS -Added engine shake animation -Added symptom for badly worn Crankshaft, engine shakes a lot and power is lost -Added symptom for badly worn Head gasket, engine will spit out some steam and lose coolan...",
+     "feedlabel": "Community Announcements",
+     "date": 1504543013,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686689962",
+     "title": "UPDATE 04.09.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686689962",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Fixed issue with previous jail data not resetting properly when taking a new game -Added another amis car to race around Peräjärvi roads -Made amis cars speeds faster at highway -Fixed fuel tank's fuel line nut being accessible with ratchet -Fixed money owner from spawning at certain locations -Changed the way how chasing police cars tailgate the player -Fish can be now grilled in fire and eaten, unprepared fish goes rotten -Added shower, sauna does not clean you any more but swimming does -Added stress -Added smoking -Changed system how hand usage is checked to avoid visual mutation glitches -Prevented pissing while driving a vehicle -Fixed issue with engine not losing its oil in case of major Block or Oilpan damage -Added three achievements -Added high-performance Racing Carburettors -Adjusted choke -Added N2O kit (Nitrous system) -Optimized Bolt materials, let us know if there are hidden or odd coloured bolts -Changes in control assignments, you might need to RE-BIND YOUR CONTROLS -Added engine shake animation -Added symptom for badly worn Crankshaft, engine shakes a lot and power is lost -Added symptom for badly worn Head gasket, engine will spit out some steam and lose coolan...",
+     "feedlabel": "Community Announcements",
+     "date": 1504543013,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "2093463643466112953",
+     "title": "UPDATE 31.07.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2093463643466112953",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "Also remember this: https://steamcommunity.com/app/516750/discussions/2/1458455461497273517/ -Fixed repair shop not being open at Fridays and being open at Sundays -Fixed issue with Block replacement being successful even when the engine was not disassembled -Made a closure for the life story lines of \"kilju guy\" -Player colliding with the car should not make any dents to it any more -Optimized death screen magazine and added few more death screens -Fixed issue with replacement parts getting stuck at the counter -Added NPC tests -Car inspection shop now follows opening hours -Added Ratchet Tool set for faster bolt fastening, available from parts magazine -Changed the system how Spark Plug fastening is handled, let us know if you experience issues -Added working fireplace to cottage and house -Improved Yellow car driving capabilities around the village, should not spin out so much now -Smoothed out some bumpy dirt road sections -Added footsteps sounds -Added garbage disposal pit at landfill site to get rid of garbage (destroys items bought from store that are empty) -Fixed issue where player could grab the car seat while in Driving Mode -Cops now enforce 80km/h speed limit for Truck...",
+     "feedlabel": "Community Announcements",
+     "date": 1501498083,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686690065",
+     "title": "UPDATE 31.07.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686690065",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "Also remember this: https://steamcommunity.com/app/516750/discussions/2/1458455461497273517/ -Fixed repair shop not being open at Fridays and being open at Sundays -Fixed issue with Block replacement being successful even when the engine was not disassembled -Made a closure for the life story lines of \"kilju guy\" -Player colliding with the car should not make any dents to it any more -Optimized death screen magazine and added few more death screens -Fixed issue with replacement parts getting stuck at the counter -Added NPC tests -Car inspection shop now follows opening hours -Added Ratchet Tool set for faster bolt fastening, available from parts magazine -Changed the system how Spark Plug fastening is handled, let us know if you experience issues -Added working fireplace to cottage and house -Improved Yellow car driving capabilities around the village, should not spin out so much now -Smoothed out some bumpy dirt road sections -Added footsteps sounds -Added garbage disposal pit at landfill site to get rid of garbage (destroys items bought from store that are empty) -Fixed issue where player could grab the car seat while in Driving Mode -Cops now enforce 80km/h speed limit for Truck...",
+     "feedlabel": "Community Announcements",
+     "date": 1501498083,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "3044845282405975469",
+     "title": "UPDATE 20.06.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/3044845282405975469",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "20.06.2017 -Added engine spare parts to Fleetari for instant purchase -Fixed issue with some pistons not breaking off properly in case of failure -Fixed issue with timing cover removal -Fixed issue with radiator fan animation -Made Headgasket wear little slower -Added disclaimer and theme music to the main menu -Increased the required force for suspension failure -Fixed issue with hitch-hiking drunk kilju guy not triggering his life stories correctly -Repair shop is now fully closed outside of working times -Pistons will now lose their power when the condition goes under 10%, total breakdown at 0% -Added music mute button to main menu -Fixed Satsuma radio players getting stuck if car ACC was shut off This update came much earlier it was supposed to because it has some important fixes considering upcoming Summer Sale. Again if there is a need for quick fixes, such will happen :)",
+     "feedlabel": "Community Announcements",
+     "date": 1497976979,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686690173",
+     "title": "UPDATE 20.06.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686690173",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "20.06.2017 -Added engine spare parts to Fleetari for instant purchase -Fixed issue with some pistons not breaking off properly in case of failure -Fixed issue with timing cover removal -Fixed issue with radiator fan animation -Made Headgasket wear little slower -Added disclaimer and theme music to the main menu -Increased the required force for suspension failure -Fixed issue with hitch-hiking drunk kilju guy not triggering his life stories correctly -Repair shop is now fully closed outside of working times -Pistons will now lose their power when the condition goes under 10%, total breakdown at 0% -Added music mute button to main menu -Fixed Satsuma radio players getting stuck if car ACC was shut off This update came much earlier it was supposed to because it has some important fixes considering upcoming Summer Sale. Again if there is a need for quick fixes, such will happen :)",
+     "feedlabel": "Community Announcements",
+     "date": 1497976979,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "1904306757827036965",
+     "title": "UPDATE 29.05.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1904306757827036965",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Fleetari does NOT fix the whole engine any more, ONLY broken individual parts (I forgot to add this to earlier changelog...) -Made a fix for the moped an player scaling problems -Fixed issue with \"Rusting Fast\" achievement where it was possible to trigger it with train crash -Fixed parts order wait time not resetting properly -Made changes to \"starter helper\" to prevent Van and Moped from exploding at certain situations -Added wear and eventual failure simulation for some of the engine parts and gearbox, condition at game start is randomized -Added possibility for total suspension failure, affects also the assembly phase -Water Pump and Alternator operating friction is now calculated into total engine friction -Added radiator fan sound -Adjusted conditions of when Fleetari calls about the vandalism job -Changed the logic how items are spawned after load, should help with the items getting all messed up -Added Satsuma gear grinding for missed shifts (works only in H-shifter mode with manual clutch) -Fixed Gifu reverse gear ratios -Made it little less probable for exhaust pipes to fall of during game load -Added fix for ForceFeedbackPlugin that should prevent application crash if FF...",
+     "feedlabel": "Community Announcements",
+     "date": 1496076427,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686690287",
+     "title": "UPDATE 29.05.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686690287",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Fleetari does NOT fix the whole engine any more, ONLY broken individual parts (I forgot to add this to earlier changelog...) -Made a fix for the moped an player scaling problems -Fixed issue with \"Rusting Fast\" achievement where it was possible to trigger it with train crash -Fixed parts order wait time not resetting properly -Made changes to \"starter helper\" to prevent Van and Moped from exploding at certain situations -Added wear and eventual failure simulation for some of the engine parts and gearbox, condition at game start is randomized -Added possibility for total suspension failure, affects also the assembly phase -Water Pump and Alternator operating friction is now calculated into total engine friction -Added radiator fan sound -Adjusted conditions of when Fleetari calls about the vandalism job -Changed the logic how items are spawned after load, should help with the items getting all messed up -Added Satsuma gear grinding for missed shifts (works only in H-shifter mode with manual clutch) -Fixed Gifu reverse gear ratios -Made it little less probable for exhaust pipes to fall of during game load -Added fix for ForceFeedbackPlugin that should prevent application crash if FF...",
+     "feedlabel": "Community Announcements",
+     "date": 1496076427,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "1858141774319232781",
+     "title": "In their haste to make soulslikes , devs have forgotten what makes Dark Souls unique its level design",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/rps/1858141774319232781",
+     "is_external_url": true,
+     "author": "contact@rockpapershotgun.com (Brendan Caldwell)",
+     "contents": "I finally completed <a href=\"https://www.rockpapershotgun.com/tag/dark-souls-iii/\">Dark Souls III</a> last week, a world that I have been dipping in and out of between bouts of listlessness since its release in April last year. It didn t grip me like the first revered <a href=\"https://www.rockpapershotgun.com/tag/dark-souls\">Dark Souls</a>, but it still made me sad to know it was all over. Where could I go now for my Souls fix? The answer, it turns out, is loads of places. The games industry is quietly reverberating with the series influence. From small games boasting <a href=\"https://www.rockpapershotgun.com/2017/04/20/dead-cells-is-a-soulslike-but-also-a-roguevania-sorry/\"> souls-like combat</a>, to bigger games doing weird things with <a href=\"https://www.rockpapershotgun.com/tag/nier-automata/\">death and player messages</a>. Meanwhile, our PlayStation brethren got <a href=\"https://www.playstation.com/en-us/games/nioh-ps4/\">Nioh</a>, which took the pocket full o souls idea and simply renamed them Amrita . There is a popular complaint that everything in the industry is now being compared to Dark Souls, and it&#8217;s easy to forget that games embraced <a href=\"https://www.rockpapershotgun.com/tag/vvvvvv/\">difficulty</a> and <a href=\"https://www.rockpapershotgun.com/tag/Pathologic/\">strangeness</a> long before the Bed of Chaos made you weep with frustration. Nevertheless, the mechanics and the tone of Miyazaki s magnum opus is leaking into games everywhere. That there&#8217;s an influx of Soulsian disciples out there isn t a problem to me. My problem is that they are learning all the wrong lessons. At least, they are neglecting the most important one. But first let...",
+     "feedlabel": "Rock, Paper, Shotgun",
+     "date": 1493064028,
+     "feedname": "rps",
+     "feed_type": 0,
+     "appid": 231200
+    },
+    {
+     "gid": "75841595763002940",
+     "title": "UPDATE 17.04.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/75841595763002940",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Fixed bug in handbrake that caused the inspection to fail every time -Fixed problems with drinking and handling of Juice cans -Fixed ODDITY with the Fleetari not being able to trigger his revenge, works now -Made the duration much longer before Fleetari starts calling about his car -Made a settings toggle for AI skidmarks -Fixed unlimited sugar bug with Kilju bucket -Fixed bug with passing out at the cottage -Leveled the terrain at Peräjärvi and home pier to stop vehicles sliding into the lake -Added moped (do not try to drive moped inside another vehicle, YOU WILL DIE) -Added visual damage to Head Gasket to help diagnose destroyed Head Gasket -Fixed issue with being able to drive Ferndale from rear seat -Fixed a delay in fuelling process -Fixed a bug where truck did not check the fuel level when starting the engine -Added glovebox hatch and gas cap for Satsuma -Fixed bug with steering wheel bolt referencing to distributor... don't ask :D -Added more voice acting for Teimo -Adjusted targeting of piss -Added 2-stroke fuel to Teimo's shop -Boat consumes fuel now -Added more Achievements and made distinctive icons for permadeath-only Achievements -Made swamp deeper right next to the ...",
+     "feedlabel": "Community Announcements",
+     "date": 1492458372,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686690406",
+     "title": "UPDATE 17.04.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686690406",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Fixed bug in handbrake that caused the inspection to fail every time -Fixed problems with drinking and handling of Juice cans -Fixed ODDITY with the Fleetari not being able to trigger his revenge, works now -Made the duration much longer before Fleetari starts calling about his car -Made a settings toggle for AI skidmarks -Fixed unlimited sugar bug with Kilju bucket -Fixed bug with passing out at the cottage -Leveled the terrain at Peräjärvi and home pier to stop vehicles sliding into the lake -Added moped (do not try to drive moped inside another vehicle, YOU WILL DIE) -Added visual damage to Head Gasket to help diagnose destroyed Head Gasket -Fixed issue with being able to drive Ferndale from rear seat -Fixed a delay in fuelling process -Fixed a bug where truck did not check the fuel level when starting the engine -Added glovebox hatch and gas cap for Satsuma -Fixed bug with steering wheel bolt referencing to distributor... don't ask :D -Added more voice acting for Teimo -Adjusted targeting of piss -Added 2-stroke fuel to Teimo's shop -Boat consumes fuel now -Added more Achievements and made distinctive icons for permadeath-only Achievements -Made swamp deeper right next to the ...",
+     "feedlabel": "Community Announcements",
+     "date": 1492458372,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "75839063731624015",
+     "title": "UPDATE 20.03.2017 - TRAIN!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/75839063731624015",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Added train // No, you cannot travel with it, but you can crash with it.",
+     "feedlabel": "Community Announcements",
+     "date": 1490010928,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686690520",
+     "title": "UPDATE 20.03.2017 - TRAIN!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686690520",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Added train // No, you cannot travel with it, but you can crash with it.",
+     "feedlabel": "Community Announcements",
+     "date": 1490010928,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "75838332271222106",
+     "title": "UPDATE 13.03.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/75838332271222106",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-New version of the \"Push\" system, should work better while being less glitchy (or not!) -Fixed issue where player was at risk of dying after riding with the drunk driver -Fixed issue where yellow car driver did not begin to drive -Fixed occasional double pricing of bought fuel -Force feedback should work for all vehicles now -Ability to brew Kilju and use Juice cans as storing containers -Ability to sell Kilju for the drunk lifter when he is at home -Drunk lifter now tells you his life story when you are giving him a ride -Player can now sleep on Satsuma rear seat -Added Intro -Swamp area makes your vehicles stuck now -Alternator and Oil filter cannot be moved by hand if Tool-mode is selected -Adjusted timing of Fleetari calling about his car -Fixed issue with Fleetari services repair time -Added longer rear coil springs as an option -Fixed bug where rear trail arms could be detached while wheels stayed in place -Fixed bug with some of the fluid indicators getting stuck when closing the caps -Added customizable rear window sticker -Fixed possible bus spawning issue -Disabling HUD (F2) now also disables the crosshair -When passing out at the cottage island, player will wake up at t...",
+     "feedlabel": "Community Announcements",
+     "date": 1489413920,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686690634",
+     "title": "UPDATE 13.03.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686690634",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-New version of the \"Push\" system, should work better while being less glitchy (or not!) -Fixed issue where player was at risk of dying after riding with the drunk driver -Fixed issue where yellow car driver did not begin to drive -Fixed occasional double pricing of bought fuel -Force feedback should work for all vehicles now -Ability to brew Kilju and use Juice cans as storing containers -Ability to sell Kilju for the drunk lifter when he is at home -Drunk lifter now tells you his life story when you are giving him a ride -Player can now sleep on Satsuma rear seat -Added Intro -Swamp area makes your vehicles stuck now -Alternator and Oil filter cannot be moved by hand if Tool-mode is selected -Adjusted timing of Fleetari calling about his car -Fixed issue with Fleetari services repair time -Added longer rear coil springs as an option -Fixed bug where rear trail arms could be detached while wheels stayed in place -Fixed bug with some of the fluid indicators getting stuck when closing the caps -Added customizable rear window sticker -Fixed possible bus spawning issue -Disabling HUD (F2) now also disables the crosshair -When passing out at the cottage island, player will wake up at t...",
+     "feedlabel": "Community Announcements",
+     "date": 1489413920,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "75835160701221422",
+     "title": "UPDATE 05.02.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/75835160701221422",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Fan belt can be now purchased also when it is lost -Store items are now re-stocked only at game load -Decreased power of truck engine -Made truck parking brake fail when strong force is applied -Player can now sleep in the truck and on the junk sofa found in landfill -Sleep is now activated with Use button (default F) -Added driver and voice over for the yellow car -Added map features, railroad (no trains YET) and sports ground -Added bus player can travel with -Added cottage with wooden Sauna -Fixed issue with controller deadzone settings not saving -Slower generation of fatigue when running -Drunk driver of the small green car can now die -Ability to buy coffee from the Pub, decreases fatigue -Fixed issue with Christmas lights draining the battery even when shut off -Fleetari wants his Ferndale car back now (I advice you to return it) -Fixed bug where detached Starter motor did not enable trigger for assembly -Fixed materials for all the bolts, let us know if there are pink bolts -Random graphics work -Random adjustments and fixes //This update has a lot changes in it so prepare for some unforeseen issues. But don't worry, we will do a quickfix update if something game breaking ...",
+     "feedlabel": "Community Announcements",
+     "date": 1486317762,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686690748",
+     "title": "UPDATE 05.02.2017",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686690748",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Fan belt can be now purchased also when it is lost -Store items are now re-stocked only at game load -Decreased power of truck engine -Made truck parking brake fail when strong force is applied -Player can now sleep in the truck and on the junk sofa found in landfill -Sleep is now activated with Use button (default F) -Added driver and voice over for the yellow car -Added map features, railroad (no trains YET) and sports ground -Added bus player can travel with -Added cottage with wooden Sauna -Fixed issue with controller deadzone settings not saving -Slower generation of fatigue when running -Drunk driver of the small green car can now die -Ability to buy coffee from the Pub, decreases fatigue -Fixed issue with Christmas lights draining the battery even when shut off -Fleetari wants his Ferndale car back now (I advice you to return it) -Fixed bug where detached Starter motor did not enable trigger for assembly -Fixed materials for all the bolts, let us know if there are pink bolts -Random graphics work -Random adjustments and fixes //This update has a lot changes in it so prepare for some unforeseen issues. But don't worry, we will do a quickfix update if something game breaking ...",
+     "feedlabel": "Community Announcements",
+     "date": 1486317762,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "91593954395445979",
+     "title": "Happy Holidays!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/91593954395445979",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "We wanted just to say that it has been great 2016! The reception for the game has been overwhelming, much more we ever anticipated. Thank you everybody for playing, liking and supporting the game. It means a lot. It means you like what we are doing and we like to (and can!) keep doing it ːsteamhappyː No timeline for next update currently, but somewhere early next year. Now it is time for holidays. And speaking of holidays, don't forget to visit your second home at Peräjärvi ;) https://www.youtube.com/watch?v=_p-BxTo_r6o Greetings, Amistech Games team",
+     "feedlabel": "Community Announcements",
+     "date": 1482506669,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686690859",
+     "title": "Happy Holidays!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686690859",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "We wanted just to say that it has been great 2016! The reception for the game has been overwhelming, much more we ever anticipated. Thank you everybody for playing, liking and supporting the game. It means a lot. It means you like what we are doing and we like to (and can!) keep doing it ːsteamhappyː No timeline for next update currently, but somewhere early next year. Now it is time for holidays. And speaking of holidays, don't forget to visit your second home at Peräjärvi ;) https://www.youtube.com/watch?v=_p-BxTo_r6o Greetings, Amistech Games team",
+     "feedlabel": "Community Announcements",
+     "date": 1482506669,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "91593398114561214",
+     "title": "UPDATE 19.12.2016",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/91593398114561214",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Fixed issue where some parts spawn back to store after removal and save -Fixed issue where steering wheel could be installed without steering column and the wheel got lost -Possible fix for add-on gauges shattering the windshield after windshield repair -Jumping now resets any crouching position back to standing position -Added car upgrades; racing tachometer, bucket seat, 4-point harness, roll cage and rally steering wheel -Rally participation now requires installed safety gear -You can now properly enter rally only with Satsuma car -Fixed wrong name in rear left fender flare -Added spark plug wrench for tightening spark plugs -Made shopping bag rigid to solve bag instability issues -All vehicles now die when they enter water, no permanent damage however -Added separate setting for sun shadows and interior light shadows -Fixed issue where engine simulation did not care whether pistons were bolted or not -Fixed infamous \"death bump\" of the home road -Changed spawn positions of some AI cars so that they don't spawn too obviously -Added attempt to block lake side short cut route -Green menace driver has been removed, RIP :( -Added first version of AI car that can be driven with / ra...",
+     "feedlabel": "Community Announcements",
+     "date": 1482181941,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686690983",
+     "title": "UPDATE 19.12.2016",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686690983",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Fixed issue where some parts spawn back to store after removal and save -Fixed issue where steering wheel could be installed without steering column and the wheel got lost -Possible fix for add-on gauges shattering the windshield after windshield repair -Jumping now resets any crouching position back to standing position -Added car upgrades; racing tachometer, bucket seat, 4-point harness, roll cage and rally steering wheel -Rally participation now requires installed safety gear -You can now properly enter rally only with Satsuma car -Fixed wrong name in rear left fender flare -Added spark plug wrench for tightening spark plugs -Made shopping bag rigid to solve bag instability issues -All vehicles now die when they enter water, no permanent damage however -Added separate setting for sun shadows and interior light shadows -Fixed issue where engine simulation did not care whether pistons were bolted or not -Fixed infamous \"death bump\" of the home road -Changed spawn positions of some AI cars so that they don't spawn too obviously -Added attempt to block lake side short cut route -Green menace driver has been removed, RIP :( -Added first version of AI car that can be driven with / ra...",
+     "feedlabel": "Community Announcements",
+     "date": 1482181941,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "91591419809175632",
+     "title": "UPDATE 24.11.2016",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/91591419809175632",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Radio OGG song import is now done in Main Menu for hopefully to help game loading issues -House light states are now saved -Sewage job darts/orders are now saved -Fixed Air Filter bolts -Added two odd jobs to do for Fleetari Repair Shop, vandalism and transporting of junk cars -Any items that drop into sewage well should re-spawn at the Landfill site -Portable Car Jack can be used only when it is placed on ground -Physics optimization; some car part collisions are now disabled after they are bolted tight -Fixed issue where telephone breaks down if mr. Fleetari tries to call from repair shop -Fixed gear indicator for boat -Fixed issue with front spoiler assemblies -Fixed issue with Satsuma loosing its tire grip when loading the game on top of asphalt surface -Made fur dices as optional accessory -Fixed spawning of third halfshaft -Police spawning is now randomized -Local radio station updated; more songs, more programs, more random -Fixed issue where post order sheet is not always available after getting a call and then save/loading the game // There might be issue where Air Filter gets stuck when trying to remove it... My suggestion is to buy Racing Carbs and throw the whole stock...",
+     "feedlabel": "Community Announcements",
+     "date": 1479993518,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686691099",
+     "title": "UPDATE 24.11.2016",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686691099",
+     "is_external_url": true,
+     "author": "Toplessgun",
+     "contents": "-Radio OGG song import is now done in Main Menu for hopefully to help game loading issues -House light states are now saved -Sewage job darts/orders are now saved -Fixed Air Filter bolts -Added two odd jobs to do for Fleetari Repair Shop, vandalism and transporting of junk cars -Any items that drop into sewage well should re-spawn at the Landfill site -Portable Car Jack can be used only when it is placed on ground -Physics optimization; some car part collisions are now disabled after they are bolted tight -Fixed issue where telephone breaks down if mr. Fleetari tries to call from repair shop -Fixed gear indicator for boat -Fixed issue with front spoiler assemblies -Fixed issue with Satsuma loosing its tire grip when loading the game on top of asphalt surface -Made fur dices as optional accessory -Fixed spawning of third halfshaft -Police spawning is now randomized -Local radio station updated; more songs, more programs, more random -Fixed issue where post order sheet is not always available after getting a call and then save/loading the game // There might be issue where Air Filter gets stuck when trying to remove it... My suggestion is to buy Racing Carbs and throw the whole stock...",
+     "feedlabel": "Community Announcements",
+     "date": 1479993518,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "182787402058821351",
+     "title": "UPDATE 08.11.2016",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/182787402058821351",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "-Fixed some colliders at landfill site and home -Fixed Racing Radiator which floats after removal -Fixed adjustment issue with valves, where valve states were not correctly reset -Fixes in firewood chopping exploit -Made gesture animations independent from FOV setting -Fixed issue with installation of dashboard covers -Possible fix for Windshield shattering after Windshield repair at the car repair shop -Added optional gear indicator showing current gear selected -Made door usage easier for Truck, Van, Tractor and Muscle car -Added hitchhike opportunity with the small green car -Previously purchased parts cannot be re-ordered from the Parts Catalog -Price of postal order is now calculated from parts *actually* delivered -Changed mechanism how sewage well death is triggered -Fixed issue with how car body parts paint types were saved -Fixed issue where Police did not give ticket for speeding in some situations -Fixed fueling-saving-loading exploit -Fixed bootlid issue -Fixed erroneous Hood bolts, check your hood it is probably detached now! -Fixed issue of bolts becoming unscrewed after having a damage and then quitting without saving -Increased tire grip for Truck -Added \"night-TV\",...",
+     "feedlabel": "Community Announcements",
+     "date": 1478621266,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686691210",
+     "title": "UPDATE 08.11.2016",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686691210",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "-Fixed some colliders at landfill site and home -Fixed Racing Radiator which floats after removal -Fixed adjustment issue with valves, where valve states were not correctly reset -Fixes in firewood chopping exploit -Made gesture animations independent from FOV setting -Fixed issue with installation of dashboard covers -Possible fix for Windshield shattering after Windshield repair at the car repair shop -Added optional gear indicator showing current gear selected -Made door usage easier for Truck, Van, Tractor and Muscle car -Added hitchhike opportunity with the small green car -Previously purchased parts cannot be re-ordered from the Parts Catalog -Price of postal order is now calculated from parts *actually* delivered -Changed mechanism how sewage well death is triggered -Fixed issue with how car body parts paint types were saved -Fixed issue where Police did not give ticket for speeding in some situations -Fixed fueling-saving-loading exploit -Fixed bootlid issue -Fixed erroneous Hood bolts, check your hood it is probably detached now! -Fixed issue of bolts becoming unscrewed after having a damage and then quitting without saving -Increased tire grip for Truck -Added \"night-TV\",...",
+     "feedlabel": "Community Announcements",
+     "date": 1478621266,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "182787402056000982",
+     "title": "Premature Evaluation: My Summer Car",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/rps/182787402056000982",
+     "is_external_url": true,
+     "author": "contact@rockpapershotgun.com (Brendan Caldwell)",
+     "contents": "<em>Every Monday we abandon Brendan in an empty shack in the countryside with only disassembled bits and pieces of an early access game to entertain himself with. This week, the brake lights and hubcaps of <a href=\"https://www.rockpapershotgun.com/tag/my-summer-car/\">My Summer Car</a> .</em> I ve woken up in the toilet again. It s pitch black outside and I am almost starving. I fumble around in the dark of the house, looking for the light switches and hoping that they work. Nothing in this game is reliable. Thankfully, they light up. I wobble outside and find the light in the garage. Pieces of metal are strewn on the floor, arranged randomly around a half-assembled engine. I have no idea what I am doing. I am so, so hungry. I slouch back into the house, into the kitchen, and open the fridge. It is completely barren. I suddenly remember that I have already eaten my only packet of sausages. &#8230; ",
+     "feedlabel": "Rock, Paper, Shotgun",
+     "date": 1478552409,
+     "feedname": "rps",
+     "feed_type": 0,
+     "appid": 446020
+    },
+    {
+     "gid": "212060165309534910",
+     "title": "Steam Charts: Now That s What I Call PC Gaming",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/rps/212060165309534910",
+     "is_external_url": true,
+     "author": "contact@rockpapershotgun.com (Alec Meer)",
+     "contents": "An altogether healthier chart than we&#8217;ve had over <a href=\"https://www.rockpapershotgun.com/tag/charts/\">the last few weeks</a>, even if the usual ghosts continue to haunt it. That was a spooky halloween reference. It&#8217;s probably still Halloween in Tazmania or something. Even if it&#8217;s not, there&#8217;s definitely a hungover guy in a vomit-smeared David S. Pumpkins costume shambling down a street somewhere. &#8230; ",
+     "feedlabel": "Rock, Paper, Shotgun",
+     "date": 1478001031,
+     "feedname": "rps",
+     "feed_type": 0,
+     "appid": 730
+    },
+    {
+     "gid": "212060165302805241",
+     "title": "UPDATE 30.10.2016",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/212060165302805241",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "30.10.2016 -Added re-spawner for vehicles, if they drop out of the map they should spawn at their original starting locations -Made double check to reset spark plugs if they still get stuck -Increased strength of the crap hose -Fixed issue with stolen fuel getting saved too early -Made brute force parking brake to the truck, it won't slide anymore when parking brake is applied -Some player character stats are now reset after death -Changed Satsuma gear shift audio from 2D to 3D -Made flies appear little later at the dirtiness scale -Swimming also reduces dirtiness now -Starter help added to Van, Tractor and Truck for players who use Auto Clutch -Fixed gears being shifted while not in Driving Mode -Adjusted Tractor parking brake",
+     "feedlabel": "Community Announcements",
+     "date": 1477841516,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686691321",
+     "title": "UPDATE 30.10.2016",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686691321",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "30.10.2016 -Added re-spawner for vehicles, if they drop out of the map they should spawn at their original starting locations -Made double check to reset spark plugs if they still get stuck -Increased strength of the crap hose -Fixed issue with stolen fuel getting saved too early -Made brute force parking brake to the truck, it won't slide anymore when parking brake is applied -Some player character stats are now reset after death -Changed Satsuma gear shift audio from 2D to 3D -Made flies appear little later at the dirtiness scale -Swimming also reduces dirtiness now -Starter help added to Van, Tractor and Truck for players who use Auto Clutch -Fixed gears being shifted while not in Driving Mode -Adjusted Tractor parking brake",
+     "feedlabel": "Community Announcements",
+     "date": 1477841516,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "212060165296469633",
+     "title": "UPDATE 28.10.2016",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/212060165296469633",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "28.10.2016 -Possible fix for phantom hit-and-run death -Towing rope cannot be attached to same car -Dead player spawns now back at home -Added 'Mortal' text to player HUD to indicate whether permadeath is ON (to debug if there is issue in the main menu selection) -Removed underlying save encryption to possibly help save/load issues (I suggest to backup saves just in case) -Added running, default button is 'Left Shift' -Truck crap hose will detach itself if too much force is applied, should help truck NOT to launch into stratosphere -Changed Repair Shop order duration to time instead of date to avoid bug that caused way too long delivery times -Fixed issue with front wheel brake nuts not saving their state correctly -Fixed issue with clutch assembly where 'clutch cover plate' became stuck on to 'flywheel' -Fixed spark plug assembly issue, check your spark plugs just in case -Made truck stop moving when player moves in the cockpit -Dart gets now removed from the map after job is done -Another fix for pouring fluids, should work correctly now -Increased efficiency of mosquito spray",
+     "feedlabel": "Community Announcements",
+     "date": 1477690029,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686691424",
+     "title": "UPDATE 28.10.2016",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686691424",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "28.10.2016 -Possible fix for phantom hit-and-run death -Towing rope cannot be attached to same car -Dead player spawns now back at home -Added 'Mortal' text to player HUD to indicate whether permadeath is ON (to debug if there is issue in the main menu selection) -Removed underlying save encryption to possibly help save/load issues (I suggest to backup saves just in case) -Added running, default button is 'Left Shift' -Truck crap hose will detach itself if too much force is applied, should help truck NOT to launch into stratosphere -Changed Repair Shop order duration to time instead of date to avoid bug that caused way too long delivery times -Fixed issue with front wheel brake nuts not saving their state correctly -Fixed issue with clutch assembly where 'clutch cover plate' became stuck on to 'flywheel' -Fixed spark plug assembly issue, check your spark plugs just in case -Made truck stop moving when player moves in the cockpit -Dart gets now removed from the map after job is done -Another fix for pouring fluids, should work correctly now -Increased efficiency of mosquito spray",
+     "feedlabel": "Community Announcements",
+     "date": 1477690029,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "patchnotes",
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "212060165286080905",
+     "title": "Thank you fans!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/212060165286080905",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "The reception for this game has been so positive, honestly surpassing all our expectations! Launch seemed to go pretty smoothly and you are enjoying the game so far. That was very good, because it gave us these few days to just relax and be happy :) For the next update we are planning to include various bug fixes, gameplay adjustments and other improvements that you have pointed out at the forums. Then it is time to get back to actual content development again, more difficult, fun and stupid stuff! :D Thank you all, you are the best and the community has been great! See you at the forums! ːsteamhappyː",
+     "feedlabel": "Community Announcements",
+     "date": 1477441653,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750
+    },
+    {
+     "gid": "4249665521686691524",
+     "title": "Thank you fans!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4249665521686691524",
+     "is_external_url": true,
+     "author": "Amistech Games",
+     "contents": "The reception for this game has been so positive, honestly surpassing all our expectations! Launch seemed to go pretty smoothly and you are enjoying the game so far. That was very good, because it gave us these few days to just relax and be happy :) For the next update we are planning to include various bug fixes, gameplay adjustments and other improvements that you have pointed out at the forums. Then it is time to get back to actual content development again, more difficult, fun and stupid stuff! :D Thank you all, you are the best and the community has been great! See you at the forums! ːsteamhappyː",
+     "feedlabel": "Community Announcements",
+     "date": 1477441653,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 516750,
+     "tags": [
+      "auto_migrated",
+      "hide_library_overview",
+      "hide_library_detail"
+     ]
+    },
+    {
+     "gid": "234577531165407222",
+     "title": "My Summer Car Veers Into Early Access Next Week",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/rps/234577531165407222",
+     "is_external_url": true,
+     "author": "contact@rockpapershotgun.com (Alice O'Connor)",
+     "contents": "<a href=\"https://www.rockpapershotgun.com/tag/my-summer-car/\">My Summer Car</a> , the drunk cousin of <a href=\"https://www.rockpapershotgun.com/tag/jalopy/\">Jalopy</a>, is coming to Steam Early Access next week. It&#8217;s a driving game and life simulator about building, fixing, and driving your own car, while also larking about and trying not to die in Finnish countryside of 1995. So sure, you can take your car apart and fine-tune it to win races, and you can also find a job to pay for beer then get smashed and die drunk in a ditch. That&#8217;s the full spectrum of &#8217;90s Finnish rural life as I understand it. &#8230; ",
+     "feedlabel": "Rock, Paper, Shotgun",
+     "date": 1477045030,
+     "feedname": "rps",
+     "feed_type": 0,
+     "appid": 516750
+    }
+   ],
+   "count": 64
+  }
+ },
+ "achievements_http": 200,
+ "achievements": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "PERMADEATH",
+     "percent": "73.8"
+    },
+    {
+     "name": "COWARD",
+     "percent": "69.0"
+    },
+    {
+     "name": "ULTIMATE_SURVIVOR",
+     "percent": "51.9"
+    },
+    {
+     "name": "PARTY_TIME",
+     "percent": "43.9"
+    },
+    {
+     "name": "AND_IT_IS_GONE",
+     "percent": "36.8"
+    },
+    {
+     "name": "IT_RUNS",
+     "percent": "35.9"
+    },
+    {
+     "name": "JONNE",
+     "percent": "33.6"
+    },
+    {
+     "name": "A_TRUE_HILLBILLY",
+     "percent": "30.5"
+    },
+    {
+     "name": "POOR_PEOPLE_GO_AWAY",
+     "percent": "30.5"
+    },
+    {
+     "name": "CASE_SOLVED",
+     "percent": "29.4"
+    },
+    {
+     "name": "WELCOME_TO_FINLAND",
+     "percent": "25.7"
+    },
+    {
+     "name": "FINNISH_WEDDING",
+     "percent": "21.1"
+    },
+    {
+     "name": "MAGIC_PORTAL",
+     "percent": "20.7"
+    },
+    {
+     "name": "100KM",
+     "percent": "19.3"
+    },
+    {
+     "name": "GOLDEN_STEAM",
+     "percent": "17.2"
+    },
+    {
+     "name": "AN_IDIOT",
+     "percent": "16.3"
+    },
+    {
+     "name": "MONEY_WELL_SPENT",
+     "percent": "15.4"
+    },
+    {
+     "name": "GRAND_THEFT_TEIMO",
+     "percent": "15.0"
+    },
+    {
+     "name": "GRANNYS_LITTLE_HELPER",
+     "percent": "14.9"
+    },
+    {
+     "name": "RESPONSIBLE_CITIZEN",
+     "percent": "13.9"
+    },
+    {
+     "name": "YEAST_FEST",
+     "percent": "13.5"
+    },
+    {
+     "name": "YOU_HAVE_A_NEW_FRIEND",
+     "percent": "12.7"
+    },
+    {
+     "name": "OUT_OF_JAIL",
+     "percent": "12.6"
+    },
+    {
+     "name": "MR_KILJU",
+     "percent": "11.3"
+    },
+    {
+     "name": "DAKAR_RALLY",
+     "percent": "10.9"
+    },
+    {
+     "name": "PC_MASTER_RACE",
+     "percent": "9.6"
+    },
+    {
+     "name": "SHOCK_POINT",
+     "percent": "8.9"
+    },
+    {
+     "name": "WORKING_MANS_SATURDAY",
+     "percent": "8.2"
+    },
+    {
+     "name": "FINNISH_SUMMER",
+     "percent": "6.6"
+    },
+    {
+     "name": "DALTON_OF_PERAJARVI",
+     "percent": "5.8"
+    },
+    {
+     "name": "1000KM",
+     "percent": "5.3"
+    },
+    {
+     "name": "GT_SATSUMA",
+     "percent": "5.0"
+    },
+    {
+     "name": "FULL_OF_CRAP",
+     "percent": "4.8"
+    },
+    {
+     "name": "100KG",
+     "percent": "4.5"
+    },
+    {
+     "name": "KELATAXI",
+     "percent": "4.4"
+    },
+    {
+     "name": "PIMPED",
+     "percent": "3.9"
+    },
+    {
+     "name": "TOTAL_IDIOT",
+     "percent": "3.8"
+    },
+    {
+     "name": "AMISAUTO",
+     "percent": "3.5"
+    },
+    {
+     "name": "THUNDER_RINGS",
+     "percent": "3.4"
+    },
+    {
+     "name": "SMOKING_KILLS",
+     "percent": "3.2"
+    },
+    {
+     "name": "FEEL_ALIVE",
+     "percent": "3.2"
+    },
+    {
+     "name": "JACKPOT",
+     "percent": "2.6"
+    },
+    {
+     "name": "THANK_YOU_GOVERNMENT",
+     "percent": "2.3"
+    },
+    {
+     "name": "RUSTING_FAST",
+     "percent": "2.3"
+    },
+    {
+     "name": "CANT_STOP_SMOKING_NOW",
+     "percent": "2.1"
+    },
+    {
+     "name": "TOO_MUCH_POWER",
+     "percent": "1.9"
+    },
+    {
+     "name": "THANK_YOU_FOR_PLAYING",
+     "percent": "1.9"
+    },
+    {
+     "name": "10000KM",
+     "percent": "1.9"
+    },
+    {
+     "name": "METHANOL_MAN",
+     "percent": "1.8"
+    },
+    {
+     "name": "DRAG",
+     "percent": "1.7"
+    },
+    {
+     "name": "STRAWBERRYPRO",
+     "percent": "1.5"
+    },
+    {
+     "name": "DARWIN_AWARD",
+     "percent": "1.5"
+    },
+    {
+     "name": "386_PIENO",
+     "percent": "1.4"
+    },
+    {
+     "name": "LOTTERY_WINNER",
+     "percent": "1.3"
+    },
+    {
+     "name": "386_FISHGAME",
+     "percent": "1.2"
+    },
+    {
+     "name": "KIDDY_CHAMP",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_WILDVEST",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_SORMILKI",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_GAUNTLET",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_RAPULA",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_WORLDMAN",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_MASSACRE",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_FILOSOFI",
+     "percent": "1.1"
+    },
+    {
+     "name": "FINNISH_SISU",
+     "percent": "1.1"
+    },
+    {
+     "name": "FIRST_LOSER",
+     "percent": "1.1"
+    },
+    {
+     "name": "FLYING_FINN",
+     "percent": "1.1"
+    },
+    {
+     "name": "386_RALLY95",
+     "percent": "1.0"
+    },
+    {
+     "name": "386_JOULU",
+     "percent": "1.0"
+    },
+    {
+     "name": "386_GRILLI",
+     "percent": "1.0"
+    },
+    {
+     "name": "386_INVAPASI",
+     "percent": "1.0"
+    },
+    {
+     "name": "386_ALLIKKO",
+     "percent": "1.0"
+    },
+    {
+     "name": "386_JFKRACE",
+     "percent": "1.0"
+    },
+    {
+     "name": "HANNES_KOLEHMAINEN",
+     "percent": "1.0"
+    },
+    {
+     "name": "SLIDING_SWEDE",
+     "percent": "1.0"
+    },
+    {
+     "name": "POKERIREETI",
+     "percent": "0.9"
+    },
+    {
+     "name": "386_PROPILKKI",
+     "percent": "0.9"
+    },
+    {
+     "name": "386_ALCO",
+     "percent": "0.3"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,355 @@
+class_name BoerseFenster
+extends FensterBasis
+## Einkaufsboerse und Besichtigung (03 Abschnitte 4.1 und 4.2). Zwei Ansichten in einem Fenster:
+## "liste" (A Kopf, B Angebote, C Anzeige im Wortlaut, D Grenzpreis, E ein Risiko, F Quelle, G drei Knoepfe) und
+## "besichtigung" (A Fahrzeug, B neun Baugruppen, C Pruefschritte, D Hinweise, E naechste Stufe, F Schaetzung, G Kaufen).
+## Alle Zahlen kommen aus dem Kern (angebot_info, Kalkulation); hier wird nichts gerechnet.
+
+var ansicht := "liste"
+var gewaehlt := ""
+var gemerkt := {}           ## Angebot -> true; nur Merkzettel der Oberflaeche, keine Spielregel
+var floskel_offen := ""     ## Floskel, deren Erklaerung gerade aufgeklappt ist
+
+
+func oeffne(p_spiel: KernSpiel, p_kanon: Dictionary, angebot: String = "") -> void:
+	ansicht = "liste"
+	gewaehlt = angebot
+	floskel_offen = ""
+	zeige(p_spiel, p_kanon)
+
+
+func zeichne() -> void:
+	leeren(inhalt)
+	if gewaehlt != "" and spiel.angebot_info(gewaehlt).is_empty():
+		gewaehlt = ""      # gekauft, verworfen oder schon weg
+		ansicht = "liste"
+	if ansicht == "besichtigung" and gewaehlt != "":
+		_besichtigung()
+	else:
+		_liste()
+
+
+# ------------------------------------------------------------------ Liste (4.1)
+func _liste() -> void:
+	var kopf := zeile()
+	kopf.add_child(label(T.t("boerse.uebersicht.titel").to_upper(), 15, AKZENT, false))
+	kopf.add_child(label(T.tn("boerse.angebote_heute.zeile", spiel.angebote.size()), 14, TEXT_LEISE, false))
+	kopf.add_child(label("%s: %s" % [T.t("boerse.tagesbudget.beschriftung"), T.eur(spiel.kasse_cent)], 14, TEXT_LEISE, false))
+	var schliessen := Control.new()
+	schliessen.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	kopf.add_child(schliessen)
+	knopf(kopf, T.t("allgemein.schliessen.knopf"), schliesse)
+	if spiel.angebote.is_empty():
+		inhalt.add_child(label(T.t("boerse.leer.hinweis"), 15, TEXT_LEISE))
+		return
+	var spalten := HBoxContainer.new()
+	spalten.add_theme_constant_override("separation", 16)
+	inhalt.add_child(spalten)
+	var links := VBoxContainer.new()
+	links.custom_minimum_size.x = 440
+	spalten.add_child(links)
+	for a in spiel.angebote:
+		var info := spiel.angebot_info(a["id"])
+		var k := Button.new()
+		k.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		k.toggle_mode = true
+		k.button_pressed = a["id"] == gewaehlt
+		k.text = ("★ " if gemerkt.has(a["id"]) else "") + T.t("boerse.listenzeile.zeile", {"quelle": quelle_name(info["quelle"]),
+			"fahrzeug": fahrzeug_text(a["fahrzeug"]), "preis": T.eur(int(a["forderung_cent"]))})
+		if a.has("pruefauftrag"):
+			k.text += "  ·  " + T.t("boerse.in_pruefung.zeile")
+		elif not (a.get("pruefstufen", []) as Array).is_empty():
+			k.text += "  ·  " + T.t("boerse.pruefergebnis.zeile")
+		var aid: String = a["id"]
+		k.pressed.connect(func(): gewaehlt = aid; floskel_offen = ""; zeichne())
+		links.add_child(k)
+	var rechts := VBoxContainer.new()
+	rechts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rechts.add_theme_constant_override("separation", 6)
+	spalten.add_child(rechts)
+	if gewaehlt == "":
+		rechts.add_child(label(T.t("boerse.keine_auswahl.hinweis"), 15, TEXT_LEISE))
+		return
+	_detail(rechts, spiel.angebot_info(gewaehlt))
+
+
+func _floskel(id: String) -> Dictionary:
+	for f in spiel.inspektion.get("anzeigenfloskeln", []):
+		if f["id"] == id:
+			return f
+	return {}
+
+
+func _detail(box: VBoxContainer, info: Dictionary) -> void:
+	var a: Dictionary = KernSpiel._suche(spiel.angebote, gewaehlt)
+	box.add_child(label(fahrzeug_text(a["fahrzeug"]), 17))
+	# C Anzeige im Wortlaut; jede Floskel ist anklickbar und erklaert sich am Ort
+	box.add_child(label(T.t("boerse.anzeige.titel").to_upper(), 12, TEXT_LEISE))
+	var floskeln := HFlowContainer.new()
+	box.add_child(floskeln)
+	for fid in info["floskeln"]:
+		var fl := _floskel(fid)
+		var k := Button.new()
+		k.flat = true
+		k.text = "„%s“" % fl.get("text_" + T.sprache, fl.get("text_de", fid))
+		k.add_theme_color_override("font_color", WARNUNG)
+		var id: String = fid
+		k.pressed.connect(func(): floskel_offen = "" if floskel_offen == id else id; zeichne())
+		floskeln.add_child(k)
+	if floskel_offen != "":
+		var fl := _floskel(floskel_offen)
+		box.add_child(label(T.t("boerse.floskel_bedeutung.zeile", {"floskel": fl.get("text_" + T.sprache, ""),
+			"bedeutung": fl.get("bedeutung_" + T.sprache, fl.get("bedeutung_de", ""))}), 13, TEXT_LEISE))
+	# D Grenzpreis, Forderung, Marktwert
+	box.add_child(label(T.t("boerse.grenzpreis.zeile", {"betrag": T.eur(maxi(0, int(info["grenze_cent"])))}), 16,
+		GUT if int(info["forderung_cent"]) <= int(info["grenze_cent"]) else SCHLECHT))
+	box.add_child(label(T.t("boerse.forderung_markt.zeile", {"forderung": T.eur(int(info["forderung_cent"])),
+		"marktwert": T.eur(int(info["marktwert_cent"]))}), 14, TEXT_LEISE))
+	# E genau ein sichtbares Risiko
+	var r: Variant = info["risiko"]
+	if r != null:
+		var schluessel := "boerse.risiko_%s.zeile" % r["art"]  # hu, preis, fern: test_texte.gd
+		if r["art"] == "hu" and int(r.get("monate", 0)) == 0:
+			schluessel = "boerse.risiko_hu_abgelaufen.zeile"
+		box.add_child(label(T.t(schluessel, {"monate": int(r.get("monate", 0))}), 14, SCHLECHT))
+	# F Quelle, Wegzeit, Pruefmoeglichkeit
+	box.add_child(label("%s  ·  %s" % [quelle_name(info["quelle"]), T.t("boerse.entfernung.zeile",
+		{"minuten": int(info["wegzeit_minuten"])})], 13, TEXT_LEISE))
+	var moeglich := stufe_name("sichtpruefung")
+	if spiel.konfig.get("pruefstufen_getrennt", false) and not info["quelle"] in KernSpiel.OHNE_PROBEFAHRT:
+		moeglich += ", " + stufe_name("probefahrt")
+	box.add_child(label(T.t("boerse.pruefbar.zeile", {"stufen": moeglich}), 13, TEXT_LEISE))
+	# G drei Knoepfe, gleich gross
+	var g := zeile(box)
+	var aid := gewaehlt
+	knopf(g, T.t("boerse.gemerkt.zeile") if gemerkt.has(aid) else T.t("boerse.merken.knopf"),
+		func(): gemerkt[aid] = true; zeichne(), not gemerkt.has(aid))
+	knopf(g, T.t("boerse.besichtigen.knopf"), func(): ansicht = "besichtigung"; zeichne())
+	befehl_knopf(g, T.t("boerse.ablehnen.knopf"), {"art": "ablehnen", "angebot": aid})
+
+
+# ------------------------------------------------------------------ Besichtigung (4.2)
+## AP22: Ansehen, Probe fahren und Kaufen gehen erst vor Ort. Ohne Besuch: Onlineauktion und Import (nur
+## Fotos), Inzahlungnahme (das Auto steht schon auf dem Hof).
+const OHNE_BESUCH := ["onlineauktion", "import", "inzahlungnahme"]
+var _vor_ort := true
+
+
+static func vor_ort(a: Dictionary) -> bool:
+	return a.get("besucht", false) or a["fahrzeug"]["einkaufsquelle"] in OHNE_BESUCH
+
+
+func _besichtigung() -> void:
+	var a: Dictionary = KernSpiel._suche(spiel.angebote, gewaehlt)
+	var info := spiel.angebot_info(gewaehlt)
+	var f: Dictionary = a["fahrzeug"]
+	_vor_ort = vor_ort(a)
+	inhalt.add_child(label(T.t("besichtigung.kopf.titel", {"fahrzeug": fahrzeug_text(f),
+		"quelle": quelle_name(info["quelle"])}), 16, AKZENT))
+	if not _vor_ort:
+		var hin := zeile()
+		hin.add_child(label(T.t("besichtigung.nicht_vor_ort.zeile"), 14, WARNUNG, false))
+		befehl_knopf(hin, T.t("besichtigung.hinfahren.knopf"), {"art": "hinfahren", "angebot": a["id"]})
+	var spalten := HBoxContainer.new()
+	spalten.add_theme_constant_override("separation", 24)
+	inhalt.add_child(spalten)
+	# B neun Baugruppen, drei Zustaende mit eigener Form (nicht nur Farbe)
+	var b := VBoxContainer.new()
+	b.custom_minimum_size.x = 300
+	spalten.add_child(b)
+	b.add_child(label(T.t("besichtigung.baugruppen.titel").to_upper(), 12, TEXT_LEISE))
+	var hinweise: Array = []
+	var geprueft := spiel.geprueft_bauteile(a)
+	for bt in KernBewertung.STANDARDZUSTAND:
+		var stufe := int(f["zustand"].get(bt, 2))
+		var text: String
+		var farbe := TEXT_LEISE
+		if not bt in geprueft:
+			text = "○  %s: %s" % [bauteil_name(bt), T.t("besichtigung.baugruppe_offen.zeile")]
+		elif stufe >= 3:
+			text = "◆  %s: %s" % [bauteil_name(bt), T.t("besichtigung.baugruppe_befund.zeile")]
+			farbe = SCHLECHT
+			hinweise.append(T.t("besichtigung.befund_hinweis.zeile", {"bauteil": bauteil_name(bt), "stufe": stufe}))
+		else:
+			text = "✓  %s: %s" % [bauteil_name(bt), T.t("besichtigung.baugruppe_ohne_befund.zeile")]
+			farbe = GUT
+		b.add_child(label(text, 14, farbe, false))
+	# C Pruefschritte mit Kosten und Zeit
+	var c := VBoxContainer.new()
+	c.custom_minimum_size.x = 300
+	spalten.add_child(c)
+	c.add_child(label(T.t("besichtigung.pruefschritte.titel").to_upper(), 12, TEXT_LEISE))
+	var stufen: Dictionary = spiel.modell["einkauf"]["pruefstufen"]
+	var minuten := {"sichtpruefung": int(spiel.konfig["sichtpruefung_minuten"])}
+	var getrennt: bool = spiel.konfig.get("pruefstufen_getrennt", false)
+	for st in (["sichtpruefung", "probefahrt", "technikpruefung", "vollcheck", "gutachten"] if getrennt
+			else ["sichtpruefung", "probefahrt", "technikpruefung", "vollcheck"]):
+		var kosten := T.eur(KernKalkulation.cent(float(stufen[st]["kosten_eur"])))
+		var txt := T.t("besichtigung.pruefschritt.zeile", {"pruefschritt": stufe_name(st), "kosten": kosten,
+			"minuten": int(minuten[st])}) if minuten.has(st) else T.t("besichtigung.pruefschritt_kurz.zeile",
+			{"pruefschritt": stufe_name(st), "kosten": kosten})
+		if st == "sichtpruefung":
+			befehl_knopf(c, txt, {"art": "pruefen", "angebot": gewaehlt}, not a["geprueft"] and _vor_ort)
+		elif st == "probefahrt" and getrennt:
+			_probefahrt_knoepfe(c, a)
+		elif getrennt:
+			_auftrag_knopf(c, a, st, kosten)
+		else:
+			knopf(c, txt, func(): pass, false)
+	if not getrennt:
+		c.add_child(label(T.t("besichtigung.folgt_k9.hinweis"), 12, TEXT_LEISE))
+	if spiel.konfig.get("diagnose", false):
+		_diagnose_knoepfe(c, a)
+	# D was du weisst
+	var d := VBoxContainer.new()
+	d.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	d.custom_minimum_size.x = 280
+	spalten.add_child(d)
+	d.add_child(label(T.t("besichtigung.wissen.titel").to_upper(), 12, TEXT_LEISE))
+	if a["geprueft"]:
+		d.add_child(label(T.tn("besichtigung.hinweise_gefunden.zeile", hinweise.size()), 14))
+		for h in hinweise:
+			d.add_child(label(h, 13, TEXT_LEISE))
+	for fid in info["floskeln"]:
+		d.add_child(label("„%s“" % _floskel(fid).get("text_" + T.sprache, fid), 13, WARNUNG))
+	if a.has("gutachten"):
+		_gutachten_zeigen(d, a["gutachten"])
+	if spiel.konfig.get("diagnose", false):
+		_betrugshinweise_zeigen(d, a)
+	# E der eine Satz zur naechsten Stufe
+	var erreicht := spiel.pruefstufe(a)
+	var n := KernSpiel.naechste_pruefstufe(spiel.inspektion, int(info["marktwert_cent"]),
+		"sichtpruefung" if erreicht == "keine" else erreicht)
+	if not n.is_empty():
+		inhalt.add_child(label(T.t("besichtigung.naechste_stufe.zeile", {"pruefstufe": stufe_name(n["stufe"]),
+			"kosten": T.eur(int(n["kosten_cent"])), "schwelle": T.eur(int(n["schwelle_cent"])),
+			"wert": T.eur(int(info["marktwert_cent"]))}), 13, TEXT_LEISE))
+	# F eigene Schaetzung, G kaufen oder gehen
+	var fz := zeile()
+	fz.add_child(label(T.t("besichtigung.schaetzung.frage"), 14, TEXT, false))
+	var feld := SpinBox.new()
+	feld.min_value = 0
+	feld.max_value = 500000
+	feld.step = 50
+	feld.value = int(a.get("schaetzung_cent", 0)) / 100
+	feld.custom_minimum_size.x = 130
+	fz.add_child(feld)
+	var aid := gewaehlt
+	knopf(fz, T.t("besichtigung.schaetzung_abgeben.knopf"),
+		func(): befehl.emit({"art": "schaetzen", "angebot": aid, "wert_cent": int(feld.value) * 100}))
+	var g := zeile()
+	befehl_knopf(g, T.t("besichtigung.kaufen.knopf", {"betrag": T.eur(int(a["forderung_cent"]))}),
+		{"art": "kaufen", "angebot": aid, "preis_cent": int(a["forderung_cent"])}, _vor_ort)
+	knopf(g, T.t("besichtigung.verhandeln.knopf"), func(): pass, false)
+	knopf(g, T.t("besichtigung.gehen.knopf"), func(): ansicht = "liste"; zeichne())
+
+
+## Diagnose (AP17): Stufe mit Bonus, Pruefroutinen in einem Gang, einzelne Pruefschritte aus K9.
+func _diagnose_knoepfe(c: VBoxContainer, a: Dictionary) -> void:
+	var dg := spiel.diagnose_ansicht()
+	var stufen: Array = spiel.inspektion.get("meisterschaft", {}).get("stufen", [])
+	var name := str(stufen[int(dg["stufe"]) - 1].get("name_" + T.sprache, "")) if stufen.size() >= int(dg["stufe"]) else ""
+	c.add_child(label(T.t("besichtigung.diagnose.zeile", {"stufe": dg["stufe"], "name": name, "bonus": dg["bonus"]}),
+		12, AKZENT))
+	for r in KernSpiel.PRUEFROUTINEN:
+		var routine: Dictionary = KernSpiel.PRUEFROUTINEN[r]
+		var rname := _k9_name("pruefroutinen", routine["id"])
+		if spiel.routine_frei(r):
+			befehl_knopf(c, T.t("besichtigung.routine.zeile", {"routine": rname, "minuten": KernRechnen.teile_gerundet(
+				int(routine["minuten"]) * (100 - int(routine["zeitgewinn_prozent"])), 100)}),
+				{"art": "pruefroutine", "angebot": a["id"], "routine": r}, not a["geprueft"] and _vor_ort)
+		else:
+			c.add_child(label(T.t("besichtigung.routine_gesperrt.zeile", {"routine": rname}), 12, TEXT_LEISE))
+	var schritte: Array = a.get("schritte", [])
+	for s in KernSpiel.PRUEFSCHRITTE:
+		var ps: Dictionary = KernSpiel.PRUEFSCHRITTE[s]
+		var txt := T.t("besichtigung.pruefschritt.zeile", {"pruefschritt": _k9_name("pruefschritte", s),
+			"kosten": T.eur(KernKalkulation.cent(float(ps["kosten_eur"]))), "minuten": int(ps["minuten"])})
+		if s in schritte:
+			c.add_child(label("✓  " + txt, 13, GUT))
+		else:
+			befehl_knopf(c, txt, {"art": "pruefschritt", "angebot": a["id"], "schritt": s}, _vor_ort)
+
+
+func _k9_name(liste: String, id: String) -> String:
+	for x in spiel.inspektion.get(liste, []):
+		if x["id"] == id:
+			return str(x.get("name_" + T.sprache, id))
+	return id
+
+
+## Hinweise auf Betrug (K9 betrugsmuster): Text aus inspektion.json, Historienabgleich aus den UI-Texten.
+func _betrugshinweise_zeigen(d: VBoxContainer, a: Dictionary) -> void:
+	var gefunden: Array = a.get("hinweise", [])
+	if gefunden.is_empty() and not a.has("betrug_erkannt"):
+		return
+	d.add_child(label(T.t("besichtigung.hinweise_betrug.titel").to_upper(), 12, TEXT_LEISE))
+	var muster_daten := {}
+	for m in spiel.inspektion.get("betrugsmuster", []):
+		muster_daten[m["id"]] = m
+	for hid in gefunden:
+		var muster: String = hid.substr(0, hid.rfind("_"))
+		var i: int = hid.substr(hid.rfind("_") + 1).to_int() - 1
+		var liste: Array = muster_daten.get(muster, {}).get("hinweise", [])
+		var text := str(liste[i].get("text_" + T.sprache, hid)) if i < liste.size() else T.t(
+			"besichtigung.hinweis_historie_tacho.zeile" if muster == "tachomanipulation" else "besichtigung.hinweis_historie_unfall.zeile")
+		d.add_child(label("▲  " + text, 13, WARNUNG))
+	for m in a.get("betrug_erkannt", []):
+		d.add_child(label(T.t("besichtigung.betrug_nachgewiesen.zeile", {"muster": str(muster_daten.get(m, {}).get(
+			"name_" + T.sprache, m))}), 13, GUT))
+	if a.get("verdacht_tacho", false) and not "tachomanipulation" in a.get("betrug_erkannt", []):
+		d.add_child(label(T.t("besichtigung.verdacht_tacho.zeile"), 13, WARNUNG))
+
+
+## Probefahrt (Inhaberwunsch 2026-11-30): selbst fahren in der Welt oder die Runde des Verkaeufers uebernehmen.
+## "probefahrt_selbst" ist kein Kernbefehl: die Spielszene speichert und oeffnet die Welt mit diesem Auto.
+func _probefahrt_knoepfe(c: VBoxContainer, a: Dictionary) -> void:
+	if a.get("probefahrt", false):
+		c.add_child(label("✓  " + T.t("besichtigung.probefahrt_erledigt.zeile"), 13, GUT))
+		return
+	if a["fahrzeug"]["einkaufsquelle"] in KernSpiel.OHNE_PROBEFAHRT:
+		c.add_child(label(T.t("besichtigung.keine_probefahrt.zeile"), 13, TEXT_LEISE))
+		return
+	befehl_knopf(c, T.t("besichtigung.pruefschritt.zeile", {"pruefschritt": T.t("besichtigung.probefahrt.knopf"),
+		"kosten": T.eur(0), "minuten": int(spiel.konfig["probefahrt_minuten"])}),
+		{"art": "probefahrt_selbst", "angebot": a["id"]}, _vor_ort)
+	c.add_child(label(T.t("besichtigung.selbst_fahren.hinweis"), 12, TEXT_LEISE))
+	befehl_knopf(c, T.t("besichtigung.befund_ohne_fahren.knopf"), {"art": "probefahrt", "angebot": a["id"]}, _vor_ort)
+	c.add_child(label(T.t("besichtigung.ohne_fahren.hinweis"), 12, TEXT_LEISE))
+	if not a["fahrzeug"].get("hu_gueltig", true):
+		c.add_child(label(T.t("besichtigung.probefahrt_kosten.zeile", {"kosten": T.eur(KernKalkulation.cent(
+			float(spiel.modell["nebenkosten"]["kurzzeitkennzeichen_eur"])))}), 12, WARNUNG))
+
+
+## Technikpruefung, Vollcheck, Gutachten (2026-11-30): ein Knopf je Stufe, oder ihr Stand.
+func _auftrag_knopf(c: VBoxContainer, a: Dictionary, st: String, kosten: String) -> void:
+	if st in a.get("pruefstufen", []):
+		c.add_child(label("✓  " + T.t("besichtigung.auftrag_erledigt.zeile", {"pruefschritt": stufe_name(st)}), 13, GUT))
+	elif a.has("pruefauftrag") and a["pruefauftrag"]["stufe"] == st:
+		c.add_child(label("…  " + T.t("besichtigung.auftrag_laeuft.zeile", {"pruefschritt": stufe_name(st)}), 13, WARNUNG))
+	elif KernSpiel.PRUEFSTUFEN_FOLGE.find(spiel.pruefstufe(a)) > KernSpiel.PRUEFSTUFEN_FOLGE.find(st):
+		pass  # eine gruendlichere Stufe ist schon erledigt; diese braucht es nicht mehr
+	elif a["fahrzeug"]["einkaufsquelle"] in KernSpiel.OHNE_WERKSTATT:
+		knopf(c, T.t("besichtigung.pruefschritt_kurz.zeile", {"pruefschritt": stufe_name(st), "kosten": kosten}),
+			func(): pass, false)
+		if st == "gutachten":
+			c.add_child(label(T.t("besichtigung.kein_zugriff.zeile"), 12, TEXT_LEISE))
+	else:
+		befehl_knopf(c, T.t("besichtigung.auftrag.knopf", {"pruefschritt": stufe_name(st), "kosten": kosten}),
+			{"art": "pruefauftrag", "angebot": a["id"], "stufe": st}, not a.has("pruefauftrag"))
+
+
+func _gutachten_zeigen(d: VBoxContainer, g: Dictionary) -> void:
+	d.add_child(label(T.t("besichtigung.gutachten.titel", {"note": int(g["zustandsnote"])}), 14, AKZENT))
+	var auffaellig := false
+	for m in g["maengel"]:
+		var s := str(m)
+		if s.begins_with("unfall_"):
+			var art := "besichtigung.unfall_%s.option" % s.trim_prefix("unfall_")  # alle Arten: test_texte.gd
+			d.add_child(label(T.t("besichtigung.gutachten_unfall.zeile", {"art": T.t(art)}), 13, SCHLECHT))
+			auffaellig = true
+		elif s == "tachomanipulation":
+			d.add_child(label(T.t("besichtigung.gutachten_tacho.zeile"), 13, SCHLECHT))
+			auffaellig = true
+	if not auffaellig:
+		d.add_child(label(T.t("besichtigung.gutachten_sauber.zeile"), 13, GUT))

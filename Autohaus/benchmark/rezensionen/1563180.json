@@ -1,0 +1,993 @@
+{
+ "appid": 1563180,
+ "kurzname": "Internet Cafe Simulator 2",
+ "gruppe": "laden",
+ "abrufdatum": "2026-11-27",
+ "appdetails_http": 200,
+ "appdetails": {
+  "type": "game",
+  "name": "Internet Cafe Simulator 2",
+  "steam_appid": 1563180,
+  "required_age": 0,
+  "is_free": false,
+  "detailed_description": "<span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/b4bb0ec54633ff4913e02476562f7102.poster.avif?t=1794413285\" width=600 height=150 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/b4bb0ec54633ff4913e02476562f7102.webm?t=1794413285\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/b4bb0ec54633ff4913e02476562f7102.mp4?t=1794413285\" type=\"video/mp4\"></video></span><br>Das zweite Spiel der Serie enthält viel detailliertere und andere neue Mechaniken.<br>Bauen Sie ein tolles Internet-Café. Lassen Sie nicht zu, dass Straßenschläger und Gangster Ihr Geld nehmen. Sie können sogar eine Bombe in Ihr Café werfen.<br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/a903e5fa58afe31d373ec4c4dd54cc39.poster.avif?t=1794413285\" width=600 height=150 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/a903e5fa58afe31d373ec4c4dd54cc39.webm?t=1794413285\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/a903e5fa58afe31d373ec4c4dd54cc39.mp4?t=1794413285\" type=\"video/mp4\"></video></span><br>An regnerischen Tagen können Sie mehr Kunden anziehen. Erhöhen Sie die Fähigkeiten, die Sie aus dem Technologiebaum entwickeln möchten. Wirst du ein Geschäftswunder oder ein Schläger, der sein Café beschützt?<br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/c7c78b19509452ae5e6f2f9ea5024528.poster.avif?t=1794413285\" width=600 height=150 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/c7c78b19509452ae5e6f2f9ea5024528.webm?t=1794413285\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/c7c78b19509452ae5e6f2f9ea5024528.mp4?t=1794413285\" type=\"video/mp4\"></video></span><br>Du musst Geld verdienen, um die Schulden deines Bruders zu begleichen!<br>Halten Sie Wachen. Bereiten Sie Mahlzeiten für Ihre Kunden zu. Installieren Sie Generatoren für Stromausfälle.<br>Computer verbessern. Kaufen Sie Spiellizenzen. Kunden begeistern. Verwandle eine Ruine in ein tolles Café.<br>Als anständiger Mensch kann er normal vorgehen. Oder Sie könnten in völlig illegale Geschäfte verwickelt werden.<br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/8756c6ba6bebf57273f1a82cdd87f4df.poster.avif?t=1794413285\" width=600 height=150 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/8756c6ba6bebf57273f1a82cdd87f4df.webm?t=1794413285\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/8756c6ba6bebf57273f1a82cdd87f4df.mp4?t=1794413285\" type=\"video/mp4\"></video></span><br>Stellen Sie Mitarbeiter für Ihr Café ein und behandeln Sie sie gut.<br><strong>Denken Sie daran, der Kunde hat immer Recht!</strong><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/cded50009e230e8d156bc23955dbd7b1.poster.avif?t=1794413285\" width=600 height=82 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/cded50009e230e8d156bc23955dbd7b1.webm?t=1794413285\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/cded50009e230e8d156bc23955dbd7b1.mp4?t=1794413285\" type=\"video/mp4\"></video></span>",
+  "about_the_game": "<span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/b4bb0ec54633ff4913e02476562f7102.poster.avif?t=1794413285\" width=600 height=150 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/b4bb0ec54633ff4913e02476562f7102.webm?t=1794413285\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/b4bb0ec54633ff4913e02476562f7102.mp4?t=1794413285\" type=\"video/mp4\"></video></span><br>Das zweite Spiel der Serie enthält viel detailliertere und andere neue Mechaniken.<br>Bauen Sie ein tolles Internet-Café. Lassen Sie nicht zu, dass Straßenschläger und Gangster Ihr Geld nehmen. Sie können sogar eine Bombe in Ihr Café werfen.<br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/a903e5fa58afe31d373ec4c4dd54cc39.poster.avif?t=1794413285\" width=600 height=150 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/a903e5fa58afe31d373ec4c4dd54cc39.webm?t=1794413285\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/a903e5fa58afe31d373ec4c4dd54cc39.mp4?t=1794413285\" type=\"video/mp4\"></video></span><br>An regnerischen Tagen können Sie mehr Kunden anziehen. Erhöhen Sie die Fähigkeiten, die Sie aus dem Technologiebaum entwickeln möchten. Wirst du ein Geschäftswunder oder ein Schläger, der sein Café beschützt?<br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/c7c78b19509452ae5e6f2f9ea5024528.poster.avif?t=1794413285\" width=600 height=150 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/c7c78b19509452ae5e6f2f9ea5024528.webm?t=1794413285\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/c7c78b19509452ae5e6f2f9ea5024528.mp4?t=1794413285\" type=\"video/mp4\"></video></span><br>Du musst Geld verdienen, um die Schulden deines Bruders zu begleichen!<br>Halten Sie Wachen. Bereiten Sie Mahlzeiten für Ihre Kunden zu. Installieren Sie Generatoren für Stromausfälle.<br>Computer verbessern. Kaufen Sie Spiellizenzen. Kunden begeistern. Verwandle eine Ruine in ein tolles Café.<br>Als anständiger Mensch kann er normal vorgehen. Oder Sie könnten in völlig illegale Geschäfte verwickelt werden.<br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/8756c6ba6bebf57273f1a82cdd87f4df.poster.avif?t=1794413285\" width=600 height=150 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/8756c6ba6bebf57273f1a82cdd87f4df.webm?t=1794413285\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/8756c6ba6bebf57273f1a82cdd87f4df.mp4?t=1794413285\" type=\"video/mp4\"></video></span><br>Stellen Sie Mitarbeiter für Ihr Café ein und behandeln Sie sie gut.<br><strong>Denken Sie daran, der Kunde hat immer Recht!</strong><br><span class=\"bb_img_ctn\"><video class=\"bb_img\" autoplay muted loop playsinline poster=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/cded50009e230e8d156bc23955dbd7b1.poster.avif?t=1794413285\" width=600 height=82 ><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/cded50009e230e8d156bc23955dbd7b1.webm?t=1794413285\" type=\"video/webm; codecs=vp9\"><source src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/extras/cded50009e230e8d156bc23955dbd7b1.mp4?t=1794413285\" type=\"video/mp4\"></video></span>",
+  "short_description": "Internet Cafe Simulator 2 ist ein äußerst umfassendes und detailliertes Internet-Café-Business-Simulationsspiel.",
+  "supported_languages": "Englisch, Französisch, Deutsch, Spanisch – Spanien, Chinesisch (vereinfacht), Japanisch, Polnisch, Portugiesisch – Portugal, Russisch, Türkisch, Koreanisch",
+  "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/header.jpg?t=1794413285",
+  "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/capsule_231x87.jpg?t=1794413285",
+  "capsule_imagev5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/capsule_184x69.jpg?t=1794413285",
+  "website": null,
+  "pc_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"><li><strong>Betriebssystem *:</strong> Windows 7<br></li><li><strong>Prozessor:</strong> 2 GHz Dual Core CPU<br></li><li><strong>Arbeitsspeicher:</strong> 4 GB RAM<br></li><li><strong>Grafik:</strong> Intel HD Graphics 4000 or better<br></li><li><strong>Speicherplatz:</strong> 7 GB verfügbarer Speicherplatz</li></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"><li><strong>Betriebssystem:</strong> Windows 10<br></li><li><strong>Prozessor:</strong> 2.5 GHz Dual Core CPU<br></li><li><strong>Arbeitsspeicher:</strong> 6 GB RAM<br></li><li><strong>Grafik:</strong> Geforce GTX 970/Radeon RX470 or better<br></li><li><strong>Speicherplatz:</strong> 7 GB verfügbarer Speicherplatz</li></ul>"
+  },
+  "mac_requirements": [],
+  "linux_requirements": [],
+  "developers": [
+   "Cheesecake Dev"
+  ],
+  "publishers": [
+   "Cheesecake Dev"
+  ],
+  "price_overview": {
+   "currency": "EUR",
+   "initial": 1950,
+   "final": 1950,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "19,50€"
+  },
+  "packages": [
+   552171,
+   673137
+  ],
+  "package_groups": [
+   {
+    "name": "default",
+    "title": "Internet Cafe Simulator 2 kaufen",
+    "description": "",
+    "selection_text": "Kaufoption auswählen",
+    "save_text": "",
+    "display_type": 0,
+    "is_recurring_subscription": "false",
+    "subs": [
+     {
+      "packageid": 552171,
+      "percent_savings_text": " ",
+      "percent_savings": 0,
+      "option_text": "Internet Cafe Simulator 2 - 19,50€",
+      "option_description": "",
+      "can_get_free_license": "0",
+      "is_free_license": false,
+      "price_in_cents_with_discount": 1950
+     },
+     {
+      "packageid": 673137,
+      "percent_savings_text": " ",
+      "percent_savings": 0,
+      "option_text": "Internet Cafe Simulator 2 - Commercial License - 19,50€",
+      "option_description": "",
+      "can_get_free_license": "0",
+      "is_free_license": false,
+      "price_in_cents_with_discount": 1950
+     }
+    ]
+   }
+  ],
+  "platforms": {
+   "windows": true,
+   "mac": false,
+   "linux": false
+  },
+  "categories": [
+   {
+    "id": 2,
+    "description": "Einzelspieler"
+   },
+   {
+    "id": 22,
+    "description": "Steam-Errungenschaften"
+   },
+   {
+    "id": 29,
+    "description": "Steam-Sammelkarten"
+   },
+   {
+    "id": 62,
+    "description": "Familienbibliothek"
+   }
+  ],
+  "genres": [
+   {
+    "id": "1",
+    "description": "Action"
+   },
+   {
+    "id": "25",
+    "description": "Abenteuer"
+   },
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "2",
+    "description": "Strategie"
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 0,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/ss_ff45ed78f3f7dc6c433505468af3c1adbc255abc.600x338.jpg?t=1794413285",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/ss_ff45ed78f3f7dc6c433505468af3c1adbc255abc.1920x1080.jpg?t=1794413285"
+   },
+   {
+    "id": 1,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/ss_305a761bba7752cac71abc211de6ecdcd1ba5fc3.600x338.jpg?t=1794413285",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/ss_305a761bba7752cac71abc211de6ecdcd1ba5fc3.1920x1080.jpg?t=1794413285"
+   },
+   {
+    "id": 2,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/ss_afdb6f9f988fb5cdf0cb693a9af59c38ae075a41.600x338.jpg?t=1794413285",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/ss_afdb6f9f988fb5cdf0cb693a9af59c38ae075a41.1920x1080.jpg?t=1794413285"
+   },
+   {
+    "id": 3,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/ss_75ac8c8fcc30a59ff7a6bb19aec690915cb01764.600x338.jpg?t=1794413285",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/ss_75ac8c8fcc30a59ff7a6bb19aec690915cb01764.1920x1080.jpg?t=1794413285"
+   },
+   {
+    "id": 4,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/ss_3503de18df462f4b9ff998748762968b957fcb87.600x338.jpg?t=1794413285",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/ss_3503de18df462f4b9ff998748762968b957fcb87.1920x1080.jpg?t=1794413285"
+   },
+   {
+    "id": 5,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/ss_41c867d5be1dbc740d0e9998ea312297e581c71b.600x338.jpg?t=1794413285",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/ss_41c867d5be1dbc740d0e9998ea312297e581c71b.1920x1080.jpg?t=1794413285"
+   },
+   {
+    "id": 6,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/ss_d73d496291214def0e474d253f4c912fda17502a.600x338.jpg?t=1794413285",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1563180/ss_d73d496291214def0e474d253f4c912fda17502a.1920x1080.jpg?t=1794413285"
+   }
+  ],
+  "movies": [
+   {
+    "id": 256861728,
+    "name": "Trailer",
+    "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256861728/movie.293x165.jpg?t=1637690044",
+    "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/1563180/419263/e9356b6725f224702afa9fc3ca8b1b3ccbfc9a39/1750701574/dash_av1.mpd?t=1637690044",
+    "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/1563180/419263/e9356b6725f224702afa9fc3ca8b1b3ccbfc9a39/1750701574/dash_h264.mpd?t=1637690044",
+    "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/1563180/419263/e9356b6725f224702afa9fc3ca8b1b3ccbfc9a39/1750701574/hls_264_master.m3u8?t=1637690044",
+    "highlight": true
+   }
+  ],
+  "recommendations": {
+   "total": 12389
+  },
+  "achievements": {
+   "total": 23,
+   "highlighted": [
+    {
+     "icon": "0edf749f7310170dcfc3f94b34121f894258a445.jpg",
+     "localized_name": "Richest",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Richest",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/0edf749f7310170dcfc3f94b34121f894258a445.jpg"
+    },
+    {
+     "icon": "4c068f5c7e9d89d1175ca5f8bde93d9ba3e3a709.jpg",
+     "localized_name": "Thief",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Thief",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/4c068f5c7e9d89d1175ca5f8bde93d9ba3e3a709.jpg"
+    },
+    {
+     "icon": "2fae1e3dc5ebdc9ef87ae892e088dd4a3377916f.jpg",
+     "localized_name": "Cracker",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Cracker",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/2fae1e3dc5ebdc9ef87ae892e088dd4a3377916f.jpg"
+    },
+    {
+     "icon": "273dbbda456431351c7a606b05a7a0c6cb0c97cd.jpg",
+     "localized_name": "Game Lover",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Game Lover",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/273dbbda456431351c7a606b05a7a0c6cb0c97cd.jpg"
+    },
+    {
+     "icon": "738848a0f6e0b612c5dfc694baf3598b981c2f00.jpg",
+     "localized_name": "Mining",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Mining",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/738848a0f6e0b612c5dfc694baf3598b981c2f00.jpg"
+    },
+    {
+     "icon": "47d1938268da796075c8942a81e6c0aa6405e2dd.jpg",
+     "localized_name": "Fighter",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Fighter",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/47d1938268da796075c8942a81e6c0aa6405e2dd.jpg"
+    },
+    {
+     "icon": "5c9ba882afffb0d7f21c5de0808893b7678a6cd8.jpg",
+     "localized_name": "Police investigation",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Police investigation",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/5c9ba882afffb0d7f21c5de0808893b7678a6cd8.jpg"
+    },
+    {
+     "icon": "99007b35f7c559b5152db0947bb36befd8ed958f.jpg",
+     "localized_name": "MMO's Golem",
+     "archived": 0,
+     "hidden": 0,
+     "name": "MMO's Golem",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/99007b35f7c559b5152db0947bb36befd8ed958f.jpg"
+    },
+    {
+     "icon": "bbde0d186f10e5d0d1c6ebdc328aaa1d1c04e0a4.jpg",
+     "localized_name": "Blackjack",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Blackjack",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/bbde0d186f10e5d0d1c6ebdc328aaa1d1c04e0a4.jpg"
+    },
+    {
+     "icon": "8bfcc0427a5873e4de25396b79cf70d697452bdf.jpg",
+     "localized_name": "Reporter",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Reporter",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1563180/8bfcc0427a5873e4de25396b79cf70d697452bdf.jpg"
+    }
+   ]
+  },
+  "release_date": {
+   "coming_soon": false,
+   "date": "7. Jan. 2022"
+  },
+  "support_info": {
+   "url": "",
+   "email": "zappzappinfo@gmail.com"
+  },
+  "background": "https://store.akamai.steamstatic.com/images/storepagebackground/app/1563180?t=1794413285",
+  "background_raw": "https://store.akamai.steamstatic.com/images/storepagebackground/app/1563180?t=1794413285",
+  "content_descriptors": {
+   "ids": [
+    1,
+    2,
+    5
+   ],
+   "notes": "Armed, unarmed fight,\r\nStrip club\r\n"
+  },
+  "ratings": {
+   "dejus": {
+    "rating": "14",
+    "descriptors": "Conteúdo sexual\r\nLinguagem imprópria\r\nViolência",
+    "use_age_gate": "true",
+    "required_age": "14"
+   },
+   "steam_germany": {
+    "rating_generated": "1",
+    "rating": "16",
+    "required_age": "16",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": "Sexuelle Inhalte\nGewalt\nDerbe Sprache"
+   }
+  }
+ },
+ "histogram_http": 200,
+ "histogram": {
+  "success": 1,
+  "results": {
+   "start_date": 1641513600,
+   "end_date": 1795737600,
+   "weeks": [],
+   "rollups": [
+    {
+     "date": 1640995200,
+     "recommendations_up": 1841,
+     "recommendations_down": 718
+    },
+    {
+     "date": 1643673600,
+     "recommendations_up": 838,
+     "recommendations_down": 324
+    },
+    {
+     "date": 1646092800,
+     "recommendations_up": 569,
+     "recommendations_down": 274
+    },
+    {
+     "date": 1648771200,
+     "recommendations_up": 293,
+     "recommendations_down": 164
+    },
+    {
+     "date": 1651363200,
+     "recommendations_up": 124,
+     "recommendations_down": 55
+    },
+    {
+     "date": 1654041600,
+     "recommendations_up": 139,
+     "recommendations_down": 57
+    },
+    {
+     "date": 1656633600,
+     "recommendations_up": 191,
+     "recommendations_down": 64
+    },
+    {
+     "date": 1659312000,
+     "recommendations_up": 221,
+     "recommendations_down": 118
+    },
+    {
+     "date": 1661990400,
+     "recommendations_up": 118,
+     "recommendations_down": 35
+    },
+    {
+     "date": 1664582400,
+     "recommendations_up": 105,
+     "recommendations_down": 33
+    },
+    {
+     "date": 1667260800,
+     "recommendations_up": 669,
+     "recommendations_down": 66
+    },
+    {
+     "date": 1669852800,
+     "recommendations_up": 205,
+     "recommendations_down": 59
+    },
+    {
+     "date": 1672531200,
+     "recommendations_up": 269,
+     "recommendations_down": 93
+    },
+    {
+     "date": 1675209600,
+     "recommendations_up": 155,
+     "recommendations_down": 51
+    },
+    {
+     "date": 1677628800,
+     "recommendations_up": 157,
+     "recommendations_down": 58
+    },
+    {
+     "date": 1680307200,
+     "recommendations_up": 171,
+     "recommendations_down": 66
+    },
+    {
+     "date": 1682899200,
+     "recommendations_up": 130,
+     "recommendations_down": 33
+    },
+    {
+     "date": 1685577600,
+     "recommendations_up": 134,
+     "recommendations_down": 50
+    },
+    {
+     "date": 1688169600,
+     "recommendations_up": 301,
+     "recommendations_down": 111
+    },
+    {
+     "date": 1690848000,
+     "recommendations_up": 307,
+     "recommendations_down": 78
+    },
+    {
+     "date": 1693526400,
+     "recommendations_up": 98,
+     "recommendations_down": 42
+    },
+    {
+     "date": 1696118400,
+     "recommendations_up": 112,
+     "recommendations_down": 37
+    },
+    {
+     "date": 1698796800,
+     "recommendations_up": 143,
+     "recommendations_down": 38
+    },
+    {
+     "date": 1701388800,
+     "recommendations_up": 117,
+     "recommendations_down": 26
+    },
+    {
+     "date": 1704067200,
+     "recommendations_up": 146,
+     "recommendations_down": 43
+    },
+    {
+     "date": 1706745600,
+     "recommendations_up": 98,
+     "recommendations_down": 33
+    },
+    {
+     "date": 1709251200,
+     "recommendations_up": 130,
+     "recommendations_down": 38
+    },
+    {
+     "date": 1711929600,
+     "recommendations_up": 112,
+     "recommendations_down": 39
+    },
+    {
+     "date": 1714521600,
+     "recommendations_up": 150,
+     "recommendations_down": 78
+    },
+    {
+     "date": 1717200000,
+     "recommendations_up": 84,
+     "recommendations_down": 26
+    },
+    {
+     "date": 1719792000,
+     "recommendations_up": 184,
+     "recommendations_down": 85
+    },
+    {
+     "date": 1722470400,
+     "recommendations_up": 98,
+     "recommendations_down": 40
+    },
+    {
+     "date": 1725148800,
+     "recommendations_up": 76,
+     "recommendations_down": 30
+    },
+    {
+     "date": 1727740800,
+     "recommendations_up": 92,
+     "recommendations_down": 16
+    },
+    {
+     "date": 1730419200,
+     "recommendations_up": 74,
+     "recommendations_down": 27
+    },
+    {
+     "date": 1733011200,
+     "recommendations_up": 115,
+     "recommendations_down": 37
+    },
+    {
+     "date": 1735689600,
+     "recommendations_up": 97,
+     "recommendations_down": 36
+    },
+    {
+     "date": 1738368000,
+     "recommendations_up": 102,
+     "recommendations_down": 32
+    },
+    {
+     "date": 1740787200,
+     "recommendations_up": 83,
+     "recommendations_down": 22
+    },
+    {
+     "date": 1743465600,
+     "recommendations_up": 92,
+     "recommendations_down": 26
+    },
+    {
+     "date": 1746057600,
+     "recommendations_up": 45,
+     "recommendations_down": 19
+    },
+    {
+     "date": 1748736000,
+     "recommendations_up": 37,
+     "recommendations_down": 16
+    },
+    {
+     "date": 1751328000,
+     "recommendations_up": 79,
+     "recommendations_down": 32
+    },
+    {
+     "date": 1754006400,
+     "recommendations_up": 55,
+     "recommendations_down": 27
+    },
+    {
+     "date": 1756684800,
+     "recommendations_up": 51,
+     "recommendations_down": 13
+    },
+    {
+     "date": 1759276800,
+     "recommendations_up": 57,
+     "recommendations_down": 24
+    },
+    {
+     "date": 1761955200,
+     "recommendations_up": 42,
+     "recommendations_down": 21
+    },
+    {
+     "date": 1764547200,
+     "recommendations_up": 54,
+     "recommendations_down": 14
+    },
+    {
+     "date": 1767225600,
+     "recommendations_up": 61,
+     "recommendations_down": 17
+    },
+    {
+     "date": 1769904000,
+     "recommendations_up": 51,
+     "recommendations_down": 24
+    },
+    {
+     "date": 1772323200,
+     "recommendations_up": 58,
+     "recommendations_down": 26
+    },
+    {
+     "date": 1775001600,
+     "recommendations_up": 49,
+     "recommendations_down": 13
+    },
+    {
+     "date": 1777593600,
+     "recommendations_up": 53,
+     "recommendations_down": 21
+    },
+    {
+     "date": 1780272000,
+     "recommendations_up": 34,
+     "recommendations_down": 12
+    },
+    {
+     "date": 1782864000,
+     "recommendations_up": 64,
+     "recommendations_down": 21
+    },
+    {
+     "date": 1785542400,
+     "recommendations_up": 29,
+     "recommendations_down": 14
+    },
+    {
+     "date": 1788220800,
+     "recommendations_up": 37,
+     "recommendations_down": 25
+    },
+    {
+     "date": 1790812800,
+     "recommendations_up": 50,
+     "recommendations_down": 28
+    },
+    {
+     "date": 1793491200,
+     "recommendations_up": 29,
+     "recommendations_down": 10
+    }
+   ],
+   "rollup_type": "month",
+   "recent": [
+    {
+     "date": 1793232000,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1793318400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793404800,
+     "recommendations_up": 4,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793491200,
+     "recommendations_up": 2,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1793577600,
+     "recommendations_up": 2,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1793664000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793750400,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1793836800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793923200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794009600,
+     "recommendations_up": 3,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1794096000,
+     "recommendations_up": 2,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1794182400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794268800,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794355200,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794441600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794528000,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794614400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794700800,
+     "recommendations_up": 3,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794787200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794873600,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794960000,
+     "recommendations_up": 2,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1795046400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795132800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1795219200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795305600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1795392000,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795478400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795564800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795651200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795737600,
+     "recommendations_up": 2,
+     "recommendations_down": 1
+    }
+   ]
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "news_http": 200,
+ "news": {
+  "appnews": {
+   "appid": 1563180,
+   "newsitems": [
+    {
+     "gid": "1849192144179552",
+     "title": "Internet Cafe Simulator 3",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144179552",
+     "is_external_url": true,
+     "author": "CheesecakeDev",
+     "contents": "Hello everyone,Thank you for playing Internet Cafe Simulator 2 and supporting us over the years. We’ll be offering everyone who owns the game a loyalty discount on Internet Cafe Simulator 3.The Steam page for Internet Cafe Simulator 3 is now live. You can take a look at the first screenshots and add the game to your wishlist.What would you like to see in the new game? We’d love to hear your ideas on the Steam forums. Your feedback has helped shape the series, and we’ll keep drawing on your suggestions as we work on Internet Cafe Simulator 3.",
+     "feedlabel": "Community Announcements",
+     "date": 1794417100,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 1563180
+    },
+    {
+     "gid": "4353300134239601200",
+     "title": "The Cabin Update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4353300134239601200",
+     "is_external_url": true,
+     "author": "CheesecakeDev",
+     "contents": "{STEAM_CLAN_IMAGE}/39947795/76de03e06c20fbabbcceb53b8145c05011fb7e42.png Hello everyone, today we are releasing our new update. {STEAM_CLAN_IMAGE}/39947795/2d274fc40bc8696f655b8773624b2396c10b2d30.png We have added a new web page inside the game and you can buy a new shop from here. {STEAM_CLAN_IMAGE}/39947795/939d98004b4666af53eced807a05e7c413b93b15.png You can customize this shop you bought from the computer in it. {STEAM_CLAN_IMAGE}/39947795/93d179aed6f119ae1b5a74fbe4a0e02f7b1db520.png Here you can customize the content of the cabins you have purchased and recruit new employees. {STEAM_CLAN_IMAGE}/39947795/b4987a1c11464c0662fda63145148c23ae3ef052.png Customers spend their time in the cabins as they wish and pay you. https://store.steampowered.com/app/1563180/Internet_Cafe_Simulator_2/ ",
+     "feedlabel": "Community Announcements",
+     "date": 1649681664,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 1563180
+    },
+    {
+     "gid": "4259848535827344309",
+     "title": "New achievements and game settings",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4259848535827344309",
+     "is_external_url": true,
+     "author": "CheesecakeDev",
+     "contents": "{STEAM_CLAN_IMAGE}/39947795/21a7cc39527c4535c52a4d28cba5b2f1dbab2189.png Hello, you can change your current game settings while creating a new game or from within the game. You can turn off some features that adversely affect our game experience. {STEAM_CLAN_IMAGE}/39947795/9b54337b3cd6fc92c8592d04bd66d456e6857755.png Added new achievements to the game. Achievement descriptions will be updated soon. Made some minor bug fixes. Minor fixes for in-game economy.",
+     "feedlabel": "Community Announcements",
+     "date": 1647518557,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 1563180
+    },
+    {
+     "gid": "4246335832512501678",
+     "title": "The Hobo Update",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4246335832512501678",
+     "is_external_url": true,
+     "author": "CheesecakeDev",
+     "contents": "{STEAM_CLAN_IMAGE}/39947795/76de03e06c20fbabbcceb53b8145c05011fb7e42.png Hello everyone, Thank you very much for your support, here are the ones added with the first content update of Internet Cafe Simulator 2. *The game now uses a new save system and so unfortunately the old game saves have been deleted. **On some computers the old save system does not work properly. We created a new save system, but we could not integrate the old save system into it. We apologize to you all for this. We spent a lot of time on it, but we couldn't transfer it properly. In our tests, we saw that the new save system works very well. Your save file is now here: AppData\\LocalLow\\Cheesecake Dev\\Internet Cafe Simulator 2\\save-data.save Discord: https://discord.gg/Fue8XtE {STEAM_CLAN_IMAGE}/39947795/ece7f193140311c935b62ff4a0467a2b0b808d42.png A character has been added to the game that provides you with new quests. A new website has been added to the game. You can purchase some enhancements from this website. Like illegal cafe commentary and police activity. Now the Police is coming to inspect the cafe. A feature where you can automatically accept incoming requests has been added to the game. {STEAM_CLAN...",
+     "feedlabel": "Community Announcements",
+     "date": 1645812179,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 1563180,
+     "tags": [
+      "workshop"
+     ]
+    },
+    {
+     "gid": "4224939386888340149",
+     "title": "New Content Update?",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4224939386888340149",
+     "is_external_url": true,
+     "author": "CheesecakeDev",
+     "contents": "{STEAM_CLAN_IMAGE}/39947795/0dd6fa3ee76a682505977fdc6382f9b682efa81c.png Hello everyone, Thank you very much for buying the game and supporting us. Instead of improving the game with small updates, we preferred to progress with big updates. When a big content update comes, you will be able to play the game again and have a different experience. But for this we need some time. Content will be available for free here when it's ready. There will be no DLC. If there is a critical bug, we can make a quick update to fix it. If you have ideas about the game, you can send it to us on discord. We've already taken note of a lot of great ideas. Major update date: February 25 Discord: https://discord.gg/Fue8XtE",
+     "feedlabel": "Community Announcements",
+     "date": 1641762173,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 1563180
+    },
+    {
+     "gid": "4224939386887023744",
+     "title": "Hotfix v1.0.6",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4224939386887023744",
+     "is_external_url": true,
+     "author": "CheesecakeDev",
+     "contents": "{STEAM_CLAN_IMAGE}/39947795/76de03e06c20fbabbcceb53b8145c05011fb7e42.png -Fixed a bug in a mini-game in Kawaii. -Alarm volume lowered -Fixed collision issue with Camel prime. -Fixed the issue of selling bags to the seller for a higher price. -Fixed inventory locking issue when delivering food to customers. -The position of the jug is now reset from the option menu. -Fixed some translation errors. -Miner revenues were rearranged. It's more profitable now. -Crack operations are now easier. -Fruit slot bonus game spin count has been reduced. -Fixed a bug that prevents customers from entering the cafe in some cases. -Warcry money bug fixed. -I worked on some people's save file corruption issue. New saved will no longer be deleted.",
+     "feedlabel": "Community Announcements",
+     "date": 1641730933,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 1563180,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "4224939386883230754",
+     "title": "Hotfix v1.0.3",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4224939386883230754",
+     "is_external_url": true,
+     "author": "CheesecakeDev",
+     "contents": "{STEAM_CLAN_IMAGE}/39947795/76de03e06c20fbabbcceb53b8145c05011fb7e42.png -Slot machine bug fixed. -Fixed a bug in the game Kawai. -Fixed a resolution bug related to widescreens. -Fixed a bug that occurred when purchasing an automatic door. -Fixed a bug that occurred while delivering food to the customer. -A model in the game has been replaced with a new one. -Motion blur can now be turned off. -The overall probability of computers getting burned has been reduced. Quality computers burn less than bad computers. -Computers that are not connected to power no longer light up. -The probability of occurrence of thieves and explosions has been reduced. -Fruit slot uncommon bug fixed. -Fixed an area on the map that caused instant fps drops.",
+     "feedlabel": "Community Announcements",
+     "date": 1641640914,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 1563180,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "4224939386880597754",
+     "title": "Out Now!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4224939386880597754",
+     "is_external_url": true,
+     "author": "CheesecakeDev",
+     "contents": "{STEAM_CLAN_IMAGE}/39947795/37c32340f6797f2d731faeed81e8563ac3578f68.gif Discord: https://discord.gg/Fue8XtE Hello everyone, we are finally publishing the internet cafe simulator 2 that we have developed for a long time. We are very happy for this and very curious about the feedback. It's the game we've been working on for the longest time and I'm letting you know that we will continue to work on it. Internet cafe simulator 1 owners can take advantage of loyalty discount. Thank you for buying our games and supporting us so far. We wouldn't have gotten to this point if you didn't support us. You are amazing ",
+     "feedlabel": "Community Announcements",
+     "date": 1641578437,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 1563180
+    },
+    {
+     "gid": "4227187225811211769",
+     "title": "Trailer and release date",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/4227187225811211769",
+     "is_external_url": true,
+     "author": "CheesecakeDev",
+     "contents": "Hiːsteamhappyː, according to our plans, we will be able to publish internet cafe simulator 2 on the date we specify. We have published a trailer showing some of the mechanics to be found in the game. Internet cafe simulator 1 owners will be able to have the 2nd game with an extra discount. Don't forget to add it to the wish list.ːsteamthumbsupː https://store.steampowered.com/app/1563180/Internet_Cafe_Simulator_2/",
+     "feedlabel": "Community Announcements",
+     "date": 1637690207,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 1563180
+    }
+   ],
+   "count": 9
+  }
+ },
+ "achievements_http": 200,
+ "achievements": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "NEW_ACHIEVEMENT_1_5",
+     "percent": "85.1"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_15",
+     "percent": "80.3"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_11",
+     "percent": "63.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_6",
+     "percent": "61.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_1",
+     "percent": "55.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_13",
+     "percent": "48.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_3",
+     "percent": "45.3"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_4",
+     "percent": "43.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_10",
+     "percent": "40.8"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_8",
+     "percent": "38.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_12",
+     "percent": "37.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_14",
+     "percent": "34.9"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_18",
+     "percent": "30.0"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_0",
+     "percent": "28.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_22",
+     "percent": "20.1"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_19",
+     "percent": "19.5"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_16",
+     "percent": "19.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_9",
+     "percent": "11.2"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_2",
+     "percent": "8.6"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_20",
+     "percent": "6.6"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_17",
+     "percent": "6.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_7",
+     "percent": "6.4"
+    },
+    {
+     "name": "NEW_ACHIEVEMENT_1_21",
+     "percent": "4.9"
+    }
+   ]
+  }
+ }
+}

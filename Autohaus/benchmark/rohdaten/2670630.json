@@ -1,0 +1,240 @@
+{
+ "appid": 2670630,
+ "anzeigename": "Supermarket Simulator",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=2670630&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=2670630&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Supermarket%20Simulator&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Supermarket Simulator",
+ "aufloesung_treffer": [
+  {
+   "id": 2670630,
+   "name": "Supermarket Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 1532910,
+   "name": "Supermarket Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 4156580,
+   "name": "Weed Supermarket Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 4199610,
+   "name": "Supermarket Simulator - Vending Machine DLC",
+   "typ": "app"
+  },
+  {
+   "id": 2772560,
+   "name": "Supermarket Simulator: Prologue",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "50_CHECKOUTS",
+     "percent": "91.5"
+    },
+    {
+     "name": "100_CHECKOUTS",
+     "percent": "87.9"
+    },
+    {
+     "name": "4_LICENCES",
+     "percent": "29.9"
+    },
+    {
+     "name": "DOOR_NAME",
+     "percent": "26.3"
+    },
+    {
+     "name": "TAKE_LOAN",
+     "percent": "25.7"
+    },
+    {
+     "name": "PAY_LOAN",
+     "percent": "21.3"
+    },
+    {
+     "name": "PLAY_MUSIC",
+     "percent": "17.2"
+    },
+    {
+     "name": "PAINT_WALLS",
+     "percent": "14.0"
+    },
+    {
+     "name": "PAINT_FLOORS",
+     "percent": "11.4"
+    },
+    {
+     "name": "HIRE_RESTOCKER",
+     "percent": "10.0"
+    },
+    {
+     "name": "FRONT_STYLE",
+     "percent": "8.3"
+    },
+    {
+     "name": "PURCHASED_ALL_SECTIONS",
+     "percent": "4.7"
+    },
+    {
+     "name": "DOOR_POSITION",
+     "percent": "3.7"
+    },
+    {
+     "name": "CATEGORY_SIGN",
+     "percent": "3.5"
+    },
+    {
+     "name": "HIRE_CASHIER",
+     "percent": "3.1"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Supermarket Simulator",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "19. Jun. 2025"
+  },
+  "achievements": {
+   "total": 15,
+   "highlighted": [
+    {
+     "icon": "323735de0e5bad50839eb9ffc0f10aa06647cea7.jpg",
+     "localized_name": "Hardworking Cashier",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Hardworking Cashier",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2670630/323735de0e5bad50839eb9ffc0f10aa06647cea7.jpg"
+    },
+    {
+     "icon": "c3142bac3be6462fdce3c074180f0353e83bc838.jpg",
+     "localized_name": "You need a cashier",
+     "archived": 0,
+     "hidden": 0,
+     "name": "You need a cashier",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2670630/c3142bac3be6462fdce3c074180f0353e83bc838.jpg"
+    },
+    {
+     "icon": "5ad56e8c8f682ea972b7ec1e033107440aa0d245.jpg",
+     "localized_name": "The greatest!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "The greatest!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2670630/5ad56e8c8f682ea972b7ec1e033107440aa0d245.jpg"
+    },
+    {
+     "icon": "4b46137a8286c2275df192a48b0a5e3800ddeb8a.jpg",
+     "localized_name": "Good for Eye",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Good for Eye",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2670630/4b46137a8286c2275df192a48b0a5e3800ddeb8a.jpg"
+    },
+    {
+     "icon": "4c90b2ffe74ce1ab98541d1462cb694c9980dbbc.jpg",
+     "localized_name": "These Floors Are Made For Walking",
+     "archived": 0,
+     "hidden": 0,
+     "name": "These Floors Are Made For Walking",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2670630/4c90b2ffe74ce1ab98541d1462cb694c9980dbbc.jpg"
+    },
+    {
+     "icon": "a7c318ff2a2a0f0583f6d0dbe6bdf2044a363449.jpg",
+     "localized_name": "That's a Big Change",
+     "archived": 0,
+     "hidden": 0,
+     "name": "That's a Big Change",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2670630/a7c318ff2a2a0f0583f6d0dbe6bdf2044a363449.jpg"
+    },
+    {
+     "icon": "c8b7688d00e6ca6dd3cbb2f0d2b71905dfb8c910.jpg",
+     "localized_name": "Looking Good",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Looking Good",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2670630/c8b7688d00e6ca6dd3cbb2f0d2b71905dfb8c910.jpg"
+    },
+    {
+     "icon": "910f2b86468f38f403d8d31b38cc2fea0ccdef39.jpg",
+     "localized_name": "And the best store in town is...",
+     "archived": 0,
+     "hidden": 0,
+     "name": "And the best store in town is...",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2670630/910f2b86468f38f403d8d31b38cc2fea0ccdef39.jpg"
+    },
+    {
+     "icon": "d4c507705c4e8142759fd1ef7ea51982f4dfc09a.jpg",
+     "localized_name": "You Want It? We Got It!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "You Want It? We Got It!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2670630/d4c507705c4e8142759fd1ef7ea51982f4dfc09a.jpg"
+    },
+    {
+     "icon": "b8ba9bd808ede7cfdd16878f46cbf5ff1404a9fb.jpg",
+     "localized_name": "CEO of Organization",
+     "archived": 0,
+     "hidden": 0,
+     "name": "CEO of Organization",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/2670630/b8ba9bd808ede7cfdd16878f46cbf5ff1404a9fb.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Nokta Games"
+  ],
+  "publishers": [
+   "Nokta Games"
+  ],
+  "genres": [
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1999,
+   "final": 1999,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$19.99"
+  },
+  "dlc_anzahl": 6,
+  "categories": [
+   "Einzelspieler",
+   "Mehrspieler",
+   "Koop",
+   "Online-Koop",
+   "Steam-Errungenschaften",
+   "Volle Controllerunterstützung",
+   "Steam Cloud",
+   "Familienbibliothek"
+  ]
+ }
+}

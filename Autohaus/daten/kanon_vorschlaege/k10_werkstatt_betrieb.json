@@ -1,0 +1,760 @@
+{
+ "version": 1,
+ "regelversion": "autohaus_regeln_v1",
+ "stand": "2026-11-27",
+ "kapitel": "K10",
+ "_hinweis": "Ergaenzungen des Kapitels K10 (Werkstatt, Aufbereitung, Mitarbeiter und Ausbau) zum Kanon. Status: Vorschlag (Claude). Die Datei ergaenzt nur Listen und ueberschreibt keinen Kanon-Eintrag; sie fuegt KEINE Personen hinzu, weil der Kanon hoechstens 18 erlaubt und 18 vergeben sind. Zahlen und Formeln stehen ausdruecklich nicht hier, sondern in daten/betrieb.json. Hinweis zur Technik: jede Schnittstelle traegt zusaetzlich zum Feld 'name' ein gleichlautendes Feld 'id', weil tools/kanon_lib.py in lade_kanon auf jedem ergaenzten Eintrag ein 'id' verlangt, seine eigene ID-Pruefung fuer 'schnittstellen' aber 'name' auswertet. Das ist eine Unstimmigkeit in kanon_lib und dort zu beheben.",
+ "statistik_einheiten": [
+  {
+   "id": "stunden",
+   "bedeutung": "Arbeitsstunden"
+  },
+  {
+   "id": "qm",
+   "bedeutung": "Quadratmeter Flaeche"
+  }
+ ],
+ "reparatur_qualitaetsstufen": [
+  {
+   "id": "nachbau",
+   "name_de": "Nachbauteil",
+   "name_en": "Aftermarket part",
+   "hinweis": "Teurer als das Gebrauchtteil, billiger als das Neuteil; haelt laenger als gebraucht und ist in der Historie belegbar. Der Kanon kannte bisher nur notloesung, standard (Gebrauchtteil) und neuteil - damit fehlte die Stufe, die ein freier Betrieb am haeufigsten waehlt."
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "teilequalitaet_gewaehlt",
+   "bereich": "werkstatt",
+   "beschreibung": "Fuer einen Auftrag wird die Teilequalitaet festgelegt; Haltbarkeit und Offenlegungspflicht stehen dabei sichtbar daneben.",
+   "parameter": {
+    "auftrag": "id",
+    "fahrzeug": "id",
+    "bauteil": "id",
+    "qualitaetsstufe": "aufzaehlung",
+    "kosten_eur": "betrag_eur",
+    "haltbarkeit_markttage": "ganzzahl",
+    "offenlegungspflichtig": "wahrheitswert"
+   }
+  },
+  {
+   "id": "pfusch_aufgefallen",
+   "bereich": "werkstatt",
+   "beschreibung": "Eine Notloesung geht kaputt - die Spaetfolge einer billigen Reparatur, mit Datum und Verursacher.",
+   "parameter": {
+    "fahrzeug": "id",
+    "bauteil": "id",
+    "markttage_nach_reparatur": "ganzzahl",
+    "innerhalb_beweislast": "wahrheitswert",
+    "entdeckt_durch": "aufzaehlung",
+    "kosten_eur": "betrag_eur"
+   }
+  },
+  {
+   "id": "smart_repair_durchgefuehrt",
+   "bereich": "werkstatt",
+   "beschreibung": "Smart Repair hebt den Eindruck, ohne die Technik zu aendern und ohne die Offenlegungspflicht zu beruehren.",
+   "parameter": {
+    "fahrzeug": "id",
+    "bauteil": "id",
+    "art": "aufzaehlung",
+    "kosten_eur": "betrag_eur",
+    "dauer_stunden": "dezimal",
+    "stufe_vorher": "ganzzahl",
+    "stufe_nachher": "ganzzahl",
+    "aufdeckbar_ab_pruefstufe": "id"
+   }
+  },
+  {
+   "id": "nacharbeit_angeordnet",
+   "bereich": "werkstatt",
+   "beschreibung": "Die Qualitaetsfreigabe faellt durch; der Auftrag geht zurueck an den Arbeitsplatz.",
+   "parameter": {
+    "auftrag": "id",
+    "mitarbeiter": "id",
+    "grund": "aufzaehlung",
+    "zusatzkosten_eur": "betrag_eur",
+    "zusatzstunden": "dezimal"
+   }
+  },
+  {
+   "id": "hu_vorbereitung_durchgefuehrt",
+   "bereich": "werkstatt",
+   "beschreibung": "Vor der Vorfuehrung werden die ueblichen Durchfallpunkte geprueft und behoben.",
+   "parameter": {
+    "fahrzeug": "id",
+    "geprueft": "liste",
+    "behoben": "liste",
+    "kosten_eur": "betrag_eur",
+    "dauer_stunden": "dezimal",
+    "durchfallquote_vorher": "prozent",
+    "durchfallquote_nachher": "prozent"
+   }
+  },
+  {
+   "id": "teil_aus_lager_entnommen",
+   "bereich": "werkstatt",
+   "beschreibung": "Ein Teil kommt aus dem eigenen Lager; die Lieferzeit entfaellt, die Kapitalbindung sinkt.",
+   "parameter": {
+    "teil": "text",
+    "bauteil": "id",
+    "fahrzeug": "id",
+    "lagerwert_eur": "betrag_eur",
+    "ersparte_lieferzeit_tage": "dauer_tage"
+   }
+  },
+  {
+   "id": "kundenauftrag_werkstatt_angenommen",
+   "bereich": "werkstatt",
+   "beschreibung": "Die Werkstatt arbeitet an einem fremden Fahrzeug. Die Erloesseite gehoert zu K6; hier zaehlt die belegte Kapazitaet.",
+   "parameter": {
+    "auftrag": "id",
+    "kunde": "id",
+    "umfang": "aufzaehlung",
+    "erloes_eur": "betrag_eur",
+    "stunden": "dezimal",
+    "arbeitsplatz": "aufzaehlung"
+   }
+  },
+  {
+   "id": "arbeitsplatz_gebaut",
+   "bereich": "ausbau",
+   "beschreibung": "Ein Arbeitsplatz entsteht: Hebebuehne, Diagnose, Montage, Waschplatz, Aufbereitung oder Fotoplatz.",
+   "parameter": {
+    "arbeitsplatz": "aufzaehlung",
+    "art": "aufzaehlung",
+    "kosten_eur": "betrag_eur",
+    "dauer_tage": "dauer_tage",
+    "flaeche_qm": "dezimal",
+    "gebaeude": "aufzaehlung"
+   }
+  },
+  {
+   "id": "ausbau_geplant",
+   "bereich": "ausbau",
+   "beschreibung": "Eine Ausbaustufe wird geplant. Vorher stehen Kosten, Bauzeit, Platzbedarf, der Kapazitaetsausfall waehrend des Baus und die neue Fixkostendeckung sichtbar nebeneinander.",
+   "parameter": {
+    "stufe": "aufzaehlung",
+    "kosten_eur": "betrag_eur",
+    "dauer_tage": "dauer_tage",
+    "flaeche_qm": "dezimal",
+    "freie_flaeche_qm": "dezimal",
+    "fixkosten_neu_eur": "betrag_eur",
+    "noetige_verkaeufe_neu": "dezimal"
+   }
+  },
+  {
+   "id": "ausbau_abgeschlossen",
+   "bereich": "ausbau",
+   "beschreibung": "Eine Ausbaustufe ist fertig und am Hof zu sehen.",
+   "parameter": {
+    "stufe": "aufzaehlung",
+    "kosten_eur": "betrag_eur",
+    "dauer_tage": "dauer_tage",
+    "sichtbare_veraenderung": "text",
+    "belegte_flaeche_prozent": "prozent"
+   }
+  },
+  {
+   "id": "flaeche_erschoepft",
+   "bereich": "ausbau",
+   "beschreibung": "Das Grundstueck ist voll; weiter geht es nur mit Zukauf, Umzug oder einem zweiten Standort.",
+   "parameter": {
+    "freie_flaeche_qm": "dezimal",
+    "gewuenschte_stufe": "aufzaehlung",
+    "alternativen": "liste"
+   }
+  },
+  {
+   "id": "grundstueck_zugekauft",
+   "bereich": "ausbau",
+   "beschreibung": "Flaeche wird dazugekauft; die teuerste Einzelentscheidung des Ausbaus.",
+   "parameter": {
+    "flaeche_qm": "dezimal",
+    "kosten_eur": "betrag_eur",
+    "dauer_tage": "dauer_tage",
+    "neue_gesamtflaeche_qm": "dezimal"
+   }
+  },
+  {
+   "id": "aufgabe_delegiert",
+   "bereich": "mitarbeiter",
+   "beschreibung": "Eine Aufgabe geht dauerhaft an jemand anderen - erst nachdem der Spieler sie selbst gemacht hat. Sie verschwindet damit aus seiner Tagesliste.",
+   "parameter": {
+    "mitarbeiter": "id",
+    "aufgabe": "aufzaehlung",
+    "dauerhaft": "wahrheitswert",
+    "vorgemacht_mal": "ganzzahl",
+    "entscheidungsrahmen_eur": "betrag_eur"
+   }
+  },
+  {
+   "id": "delegation_zurueckgenommen",
+   "bereich": "mitarbeiter",
+   "beschreibung": "Der Spieler holt eine delegierte Aufgabe zurueck. Das ist jederzeit moeglich und kostet nichts.",
+   "parameter": {
+    "mitarbeiter": "id",
+    "aufgabe": "aufzaehlung",
+    "grund": "aufzaehlung"
+   }
+  },
+  {
+   "id": "bewerbungsgespraech_gefuehrt",
+   "bereich": "mitarbeiter",
+   "beschreibung": "Ein Gespraech mit Lebenslauf, Nachfragen und optionaler Probearbeit; der Lebenslauf ist eine Arbeitshistorie und laesst sich lesen wie eine Fahrzeughistorie.",
+   "parameter": {
+    "bewerber": "id",
+    "rolle": "id",
+    "fragen": "liste",
+    "arbeitshistorie_geprueft": "wahrheitswert",
+    "luecken_gefunden": "ganzzahl",
+    "probearbeit": "wahrheitswert"
+   }
+  },
+  {
+   "id": "krankmeldung_eingegangen",
+   "bereich": "mitarbeiter",
+   "beschreibung": "Ein Mitarbeiter faellt aus; Auftraege muessen umgeplant werden.",
+   "parameter": {
+    "mitarbeiter": "id",
+    "tage": "dauer_tage",
+    "betroffene_auftraege": "id_liste",
+    "ersatz": "aufzaehlung"
+   }
+  },
+  {
+   "id": "mitarbeiterkonflikt_entstanden",
+   "bereich": "mitarbeiter",
+   "beschreibung": "Zwei Mitarbeiter geraten aneinander; die Ursache ist benannt und loesbar.",
+   "parameter": {
+    "konflikt": "id",
+    "beteiligte": "id_liste",
+    "ursache": "aufzaehlung",
+    "wirkung": "aufzaehlung"
+   }
+  },
+  {
+   "id": "mitarbeiterkonflikt_geloest",
+   "bereich": "mitarbeiter",
+   "beschreibung": "Der Konflikt ist beigelegt - durch eine Entscheidung des Spielers, nicht von selbst.",
+   "parameter": {
+    "konflikt": "id",
+    "beteiligte": "id_liste",
+    "loesung": "aufzaehlung",
+    "kosten_eur": "betrag_eur",
+    "markttage_offen": "ganzzahl"
+   }
+  },
+  {
+   "id": "arbeitszeit_verbucht",
+   "bereich": "mitarbeiter",
+   "beschreibung": "Die Arbeitszeit eines Markttages wird gebucht: produktiv, unproduktiv, Ueberstunden.",
+   "parameter": {
+    "mitarbeiter": "id",
+    "markttag": "ganzzahl",
+    "produktive_stunden": "dezimal",
+    "unproduktive_stunden": "dezimal",
+    "ueberstunden": "dezimal"
+   }
+  },
+  {
+   "id": "fixkostendeckung_berechnet",
+   "bereich": "finanzen",
+   "beschreibung": "Die Rechnung, die das Kapitel traegt: wie viele Fahrzeuge dieser Marktmonat braucht, nur um die Fixkosten zu decken - und wie viele davon die Werkstatt schon getragen hat.",
+   "parameter": {
+    "marktmonat": "ganzzahl",
+    "fixkosten_eur": "betrag_eur",
+    "deckungsbeitrag_je_fahrzeug_eur": "betrag_eur",
+    "werkstattbeitrag_eur": "betrag_eur",
+    "werkstattanteil": "prozent",
+    "noetige_verkaeufe": "dezimal",
+    "tatsaechliche_verkaeufe": "dezimal",
+    "gedeckt": "wahrheitswert"
+   }
+  },
+  {
+   "id": "liquiditaetskrise_ueberwunden",
+   "bereich": "finanzen",
+   "beschreibung": "Der Betrieb kommt aus der Enge heraus, ohne zahlungsunfaehig zu werden; die Massnahmen stehen im Protokoll.",
+   "parameter": {
+    "tiefster_stand_eur": "betrag_eur",
+    "massnahmen": "liste",
+    "dauer_tage": "dauer_tage",
+    "ursache": "aufzaehlung"
+   }
+  }
+ ],
+ "statistiken": [
+  {
+   "id": "teilequalitaet_neuteil_anteil",
+   "beschreibung": "Anteil der Auftraege, die mit einem Neuteil ausgefuehrt wurden.",
+   "bereich": "werkstatt",
+   "einheit": "prozent",
+   "art": "verhaeltnis",
+   "aus_ereignissen": [
+    "teilequalitaet_gewaehlt"
+   ]
+  },
+  {
+   "id": "pfuschfaelle",
+   "beschreibung": "Notloesungen, die nach dem Verkauf kaputtgegangen sind.",
+   "bereich": "werkstatt",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "pfusch_aufgefallen"
+   ]
+  },
+  {
+   "id": "pfuschquote",
+   "beschreibung": "Anteil der eingebauten Notloesungen, die aufgefallen sind.",
+   "bereich": "werkstatt",
+   "einheit": "prozent",
+   "art": "verhaeltnis",
+   "aus_ereignissen": [
+    "notloesung_eingebaut",
+    "pfusch_aufgefallen"
+   ]
+  },
+  {
+   "id": "smart_repairs",
+   "beschreibung": "Durchgefuehrte Smart-Repair-Arbeiten.",
+   "bereich": "werkstatt",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "smart_repair_durchgefuehrt"
+   ]
+  },
+  {
+   "id": "nacharbeiten",
+   "beschreibung": "Angeordnete Nacharbeiten.",
+   "bereich": "werkstatt",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "nacharbeit_angeordnet"
+   ]
+  },
+  {
+   "id": "nacharbeitsquote",
+   "beschreibung": "Anteil der Auftraege, die nachgearbeitet werden mussten.",
+   "bereich": "werkstatt",
+   "einheit": "prozent",
+   "art": "verhaeltnis",
+   "aus_ereignissen": [
+    "werkstattauftrag_abgeschlossen",
+    "nacharbeit_angeordnet"
+   ]
+  },
+  {
+   "id": "serie_auftraege_ohne_nacharbeit",
+   "beschreibung": "Laengste Kette abgeschlossener Auftraege ohne Nacharbeit.",
+   "bereich": "werkstatt",
+   "einheit": "stueck",
+   "art": "serie",
+   "aus_ereignissen": [
+    "werkstattauftrag_abgeschlossen",
+    "nacharbeit_angeordnet"
+   ]
+  },
+  {
+   "id": "hu_vorbereitungen",
+   "beschreibung": "Fahrzeuge, die vor der Vorfuehrung geprueft und nachgebessert wurden.",
+   "bereich": "werkstatt",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "hu_vorbereitung_durchgefuehrt"
+   ]
+  },
+  {
+   "id": "produktive_stunden",
+   "beschreibung": "Summe der produktiven Arbeitsstunden aller Mitarbeiter.",
+   "bereich": "mitarbeiter",
+   "einheit": "stunden",
+   "art": "summe",
+   "aus_ereignissen": [
+    "arbeitszeit_verbucht"
+   ]
+  },
+  {
+   "id": "produktivitaetsquote",
+   "beschreibung": "Anteil produktiver an allen gebuchten Arbeitsstunden.",
+   "bereich": "mitarbeiter",
+   "einheit": "prozent",
+   "art": "verhaeltnis",
+   "aus_ereignissen": [
+    "arbeitszeit_verbucht"
+   ]
+  },
+  {
+   "id": "teileentnahmen_aus_lager",
+   "beschreibung": "Teile, die aus dem eigenen Lager kamen statt bestellt zu werden.",
+   "bereich": "werkstatt",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "teil_aus_lager_entnommen"
+   ]
+  },
+  {
+   "id": "ersparte_lieferzeit",
+   "beschreibung": "Durch das eigene Lager eingesparte Liefertage - also eingesparte Standtage.",
+   "bereich": "werkstatt",
+   "einheit": "tage",
+   "art": "summe",
+   "aus_ereignissen": [
+    "teil_aus_lager_entnommen"
+   ]
+  },
+  {
+   "id": "werkstatterloes_fremde_fahrzeuge",
+   "beschreibung": "Erloes aus Auftraegen an fremden Fahrzeugen.",
+   "bereich": "werkstatt",
+   "einheit": "eur",
+   "art": "summe",
+   "aus_ereignissen": [
+    "kundenauftrag_werkstatt_angenommen"
+   ]
+  },
+  {
+   "id": "arbeitsplaetze_gebaut",
+   "beschreibung": "Gebaute Arbeitsplaetze aller Arten.",
+   "bereich": "ausbau",
+   "einheit": "stueck",
+   "art": "summe",
+   "aus_ereignissen": [
+    "arbeitsplatz_gebaut"
+   ]
+  },
+  {
+   "id": "ausbaustufen_abgeschlossen",
+   "beschreibung": "Fertiggestellte Ausbaustufen.",
+   "bereich": "ausbau",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "ausbau_abgeschlossen"
+   ]
+  },
+  {
+   "id": "bebaute_flaeche",
+   "beschreibung": "Belegte Flaeche aller Standorte zusammen.",
+   "bereich": "ausbau",
+   "einheit": "qm",
+   "art": "summe",
+   "aus_ereignissen": [
+    "ausbau_abgeschlossen"
+   ]
+  },
+  {
+   "id": "bestgenutzte_flaeche_prozent",
+   "beschreibung": "Hoechster je erreichter Anteil belegter Flaeche am Grundstueck.",
+   "bereich": "ausbau",
+   "einheit": "prozent",
+   "art": "maximum",
+   "aus_ereignissen": [
+    "ausbau_abgeschlossen"
+   ]
+  },
+  {
+   "id": "zugekaufte_flaeche",
+   "beschreibung": "Insgesamt zugekaufte Grundstuecksflaeche.",
+   "bereich": "ausbau",
+   "einheit": "qm",
+   "art": "summe",
+   "aus_ereignissen": [
+    "grundstueck_zugekauft"
+   ]
+  },
+  {
+   "id": "ausbauplanungen_verworfen",
+   "beschreibung": "Geplante Ausbaustufen, die nach der Deckungsrechnung nicht gebaut wurden.",
+   "bereich": "ausbau",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "ausbau_geplant",
+    "ausbau_abgeschlossen"
+   ]
+  },
+  {
+   "id": "delegierte_aufgaben",
+   "beschreibung": "Dauerhaft an Mitarbeiter uebergebene Aufgaben.",
+   "bereich": "mitarbeiter",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "aufgabe_delegiert"
+   ]
+  },
+  {
+   "id": "delegationsanteil",
+   "beschreibung": "Anteil der Tagesaufgaben, die nicht mehr der Spieler selbst macht.",
+   "bereich": "mitarbeiter",
+   "einheit": "prozent",
+   "art": "verhaeltnis",
+   "aus_ereignissen": [
+    "aufgabe_delegiert",
+    "aufgabe_zugewiesen"
+   ]
+  },
+  {
+   "id": "delegationen_zurueckgenommen",
+   "beschreibung": "Zurueckgeholte Aufgaben.",
+   "bereich": "mitarbeiter",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "delegation_zurueckgenommen"
+   ]
+  },
+  {
+   "id": "bewerbungsgespraeche",
+   "beschreibung": "Gefuehrte Bewerbungsgespraeche.",
+   "bereich": "mitarbeiter",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "bewerbungsgespraech_gefuehrt"
+   ]
+  },
+  {
+   "id": "luecken_im_lebenslauf_gefunden",
+   "beschreibung": "Im Gespraech aufgedeckte Luecken und Widersprueche in Lebenslaeufen.",
+   "bereich": "mitarbeiter",
+   "einheit": "stueck",
+   "art": "summe",
+   "aus_ereignissen": [
+    "bewerbungsgespraech_gefuehrt"
+   ]
+  },
+  {
+   "id": "krankheitstage_mitarbeiter",
+   "beschreibung": "Summe der krankheitsbedingten Ausfalltage.",
+   "bereich": "mitarbeiter",
+   "einheit": "tage",
+   "art": "summe",
+   "aus_ereignissen": [
+    "krankmeldung_eingegangen"
+   ]
+  },
+  {
+   "id": "urlaubstage_gewaehrt",
+   "beschreibung": "Genehmigte Urlaubstage.",
+   "bereich": "mitarbeiter",
+   "einheit": "tage",
+   "art": "summe",
+   "aus_ereignissen": [
+    "urlaub_genehmigt"
+   ]
+  },
+  {
+   "id": "konflikte_entstanden",
+   "beschreibung": "Entstandene Konflikte zwischen Mitarbeitern.",
+   "bereich": "mitarbeiter",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "mitarbeiterkonflikt_entstanden"
+   ]
+  },
+  {
+   "id": "konflikte_geloest",
+   "beschreibung": "Beigelegte Konflikte.",
+   "bereich": "mitarbeiter",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "mitarbeiterkonflikt_geloest"
+   ]
+  },
+  {
+   "id": "serie_marktmonate_fixkosten_gedeckt",
+   "beschreibung": "Laengste Kette von Marktmonaten, in denen die Fixkosten gedeckt waren.",
+   "bereich": "finanzen",
+   "einheit": "monate",
+   "art": "serie",
+   "aus_ereignissen": [
+    "fixkostendeckung_berechnet"
+   ]
+  },
+  {
+   "id": "hoechster_werkstattanteil",
+   "beschreibung": "Hoechster Anteil der Werkstatt am Deckungsbeitrag eines Marktmonats.",
+   "bereich": "finanzen",
+   "einheit": "prozent",
+   "art": "maximum",
+   "aus_ereignissen": [
+    "fixkostendeckung_berechnet"
+   ]
+  },
+  {
+   "id": "liquiditaetskrisen_ueberwunden",
+   "beschreibung": "Ueberwundene Liquiditaetsengen ohne Zahlungsunfaehigkeit.",
+   "bereich": "finanzen",
+   "einheit": "stueck",
+   "art": "zaehler",
+   "aus_ereignissen": [
+    "liquiditaetskrise_ueberwunden"
+   ]
+  }
+ ],
+ "orte": [
+  {
+   "id": "zweigbetrieb_grauthal",
+   "name": "Zweigbetrieb Grauthal-Mitte",
+   "region": "grauthal_mitte",
+   "art": "eigenes",
+   "funktion": "Zweiter Hof in der Innenstadt: hoechste Nachfrage und hoechste Preise, aber teuerste Flaeche und ein kleines Grundstueck. Laeuft unter Hofleitung kostendeckend, nie gewinnbringend.",
+   "personen": []
+  },
+  {
+   "id": "zweigbetrieb_oberdorne",
+   "name": "Zweigbetrieb Oberdorne",
+   "region": "oberdorne",
+   "art": "eigenes",
+   "funktion": "Dritter Hof im laendlichen Umland: billigste und reichlichste Flaeche, niedrigste Nachfrage, Allrad im Winter und Anschluss an den Klassikerkreis. Laeuft unter Hofleitung kostendeckend.",
+   "personen": []
+  }
+ ],
+ "schnittstellen": [
+  {
+   "id": "werkstattkapazitaet",
+   "name": "werkstattkapazitaet",
+   "kapitel": "K10",
+   "parameter": [
+    {
+     "name": "tag",
+     "typ": "tag"
+    },
+    {
+     "name": "arbeitsplatzart",
+     "typ": "aufzaehlung"
+    }
+   ],
+   "rueckgabe": "Freie und belegte Arbeitsplaetze dieser Art, die wartenden Fahrzeuge und die Wartezeit in Markttagen bis zum naechsten freien Platz.",
+   "hinweis": "Deterministisch aus Auftragsbuch, Arbeitsplaetzen und Mitarbeiterkapazitaet. Kein Zufall."
+  },
+  {
+   "id": "reparaturplan",
+   "name": "reparaturplan",
+   "kapitel": "K10",
+   "parameter": [
+    {
+     "name": "fahrzeug",
+     "typ": "objekt"
+    },
+    {
+     "name": "befunde",
+     "typ": "liste"
+    },
+    {
+     "name": "budget_eur",
+     "typ": "betrag_eur"
+    }
+   ],
+   "rueckgabe": "Vorschlag fuer die Auftragsliste: je Mangel eine Reparaturart mit Qualitaetsstufe, Kosten, Stunden, Haltbarkeit in Markttagen und Offenlegungsfolge.",
+   "hinweis": "Die Kosten kommen aus K1 reparaturkosten; K10 liefert nur Aufteilung, Qualitaetsstufen und Reihenfolge."
+  },
+  {
+   "id": "aufbereitungsplan",
+   "name": "aufbereitungsplan",
+   "kapitel": "K10",
+   "parameter": [
+    {
+     "name": "fahrzeug",
+     "typ": "objekt"
+    },
+    {
+     "name": "marktwert_eur",
+     "typ": "betrag_eur"
+    }
+   ],
+   "rueckgabe": "Die moeglichen Schritte mit Kosten, Stunden, Wirkung auf Eindruck und Standzeit, dazu die Angabe, ab welchem Kostenanteil am Marktwert der Schritt unwirtschaftlich wird.",
+   "hinweis": "Ruft K1 aufbereitungswirkung fuer die Preiswirkung auf. Aufbereitung veraendert nie die Technik."
+  },
+  {
+   "id": "mitarbeiterfehlerrisiko",
+   "name": "mitarbeiterfehlerrisiko",
+   "kapitel": "K10",
+   "parameter": [
+    {
+     "name": "mitarbeiter",
+     "typ": "id"
+    },
+    {
+     "name": "vorgang",
+     "typ": "aufzaehlung"
+    }
+   ],
+   "rueckgabe": "Fehlerwahrscheinlichkeit je Fehlerart mit den Ursachen, die sie treiben: Fertigkeitsstufe, Stimmung, fehlender Arbeitsplatz, laufende Einarbeitung.",
+   "hinweis": "Jede Ursache ist vorher sichtbar. Kein Fehler ohne vorher erkennbare Ursache."
+  },
+  {
+   "id": "delegationsrahmen",
+   "name": "delegationsrahmen",
+   "kapitel": "K10",
+   "parameter": [
+    {
+     "name": "mitarbeiter",
+     "typ": "id"
+    },
+    {
+     "name": "aufgabe",
+     "typ": "aufzaehlung"
+    }
+   ],
+   "rueckgabe": "Was dieser Mitarbeiter bei dieser Aufgabe selbstaendig entscheiden darf, was Freigabe braucht und was ihm ausdruecklich verboten ist.",
+   "hinweis": "Der Rahmen wird vom Spieler gesetzt. Was er nicht setzt, bleibt beim Standard der Rolle."
+  },
+  {
+   "id": "ausbaukosten",
+   "name": "ausbaukosten",
+   "kapitel": "K10",
+   "parameter": [
+    {
+     "name": "stufe",
+     "typ": "aufzaehlung"
+    },
+    {
+     "name": "standort",
+     "typ": "id"
+    }
+   ],
+   "rueckgabe": "Kosten, Bauzeit in Spieltagen, Platzbedarf, Kapazitaetsausfall waehrend des Baus, Veraenderung der laufenden Kosten und die sichtbare Veraenderung am Hof.",
+   "hinweis": "Wird vor jeder Ausbauentscheidung angezeigt, zusammen mit der neuen Fixkostendeckung."
+  },
+  {
+   "id": "fixkostendeckung",
+   "name": "fixkostendeckung",
+   "kapitel": "K10",
+   "parameter": [
+    {
+     "name": "ausbaustand",
+     "typ": "aufzaehlung"
+    },
+    {
+     "name": "deckungsbeitrag_je_fahrzeug_eur",
+     "typ": "betrag_eur"
+    }
+   ],
+   "rueckgabe": "Fixkosten je Marktmonat, Beitrag der Werkstatt und die Zahl der Fahrzeuge, die noch verkauft werden muss, um auf null zu kommen.",
+   "hinweis": "Eine einzige Division, bewusst nachrechenbar: Fixkosten geteilt durch Deckungsbeitrag je Fahrzeug."
+  },
+  {
+   "id": "flaechenbilanz",
+   "name": "flaechenbilanz",
+   "kapitel": "K10",
+   "parameter": [
+    {
+     "name": "standort",
+     "typ": "id"
+    }
+   ],
+   "rueckgabe": "Grundstuecksflaeche, Gebaeudegrundflaeche, belegte Aussenflaeche, freie Flaeche und die Innennutzung je Gebaeude - und welche Ausbaustufen damit noch moeglich sind.",
+   "hinweis": "Die Flaeche ist die harte Wachstumsgrenze des Standorts."
+  }
+ ]
+}

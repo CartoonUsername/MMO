@@ -1,0 +1,368 @@
+{
+ "appid": 413150,
+ "anzeigename": "Stardew Valley",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=413150&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=413150&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Stardew%20Valley&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Stardew Valley",
+ "aufloesung_treffer": [
+  {
+   "id": 413150,
+   "name": "Stardew Valley",
+   "typ": "app"
+  },
+  {
+   "id": 440820,
+   "name": "Stardew Valley Soundtrack",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "a0",
+     "percent": "62.6"
+    },
+    {
+     "name": "24",
+     "percent": "57.6"
+    },
+    {
+     "name": "1",
+     "percent": "55.4"
+    },
+    {
+     "name": "27",
+     "percent": "49.5"
+    },
+    {
+     "name": "2",
+     "percent": "44.4"
+    },
+    {
+     "name": "28",
+     "percent": "44.3"
+    },
+    {
+     "name": "Achievement_TheBottom",
+     "percent": "43.1"
+    },
+    {
+     "name": "25",
+     "percent": "42.8"
+    },
+    {
+     "name": "18",
+     "percent": "42.7"
+    },
+    {
+     "name": "Achievement_SingularTalent",
+     "percent": "40.9"
+    },
+    {
+     "name": "6",
+     "percent": "40.4"
+    },
+    {
+     "name": "20",
+     "percent": "37.7"
+    },
+    {
+     "name": "32",
+     "percent": "33.3"
+    },
+    {
+     "name": "3",
+     "percent": "32.5"
+    },
+    {
+     "name": "7",
+     "percent": "32.1"
+    },
+    {
+     "name": "29",
+     "percent": "31.1"
+    },
+    {
+     "name": "11",
+     "percent": "28.8"
+    },
+    {
+     "name": "19",
+     "percent": "26.9"
+    },
+    {
+     "name": "Achievement_LocalLegend",
+     "percent": "22.8"
+    },
+    {
+     "name": "21",
+     "percent": "22.8"
+    },
+    {
+     "name": "12",
+     "percent": "22.5"
+    },
+    {
+     "name": "37",
+     "percent": "18.8"
+    },
+    {
+     "name": "Achievement_MasterOfTheFiveWays",
+     "percent": "18.1"
+    },
+    {
+     "name": "40",
+     "percent": "17.5"
+    },
+    {
+     "name": "13",
+     "percent": "16.4"
+    },
+    {
+     "name": "9",
+     "percent": "13.6"
+    },
+    {
+     "name": "38",
+     "percent": "13.0"
+    },
+    {
+     "name": "15",
+     "percent": "12.4"
+    },
+    {
+     "name": "30",
+     "percent": "11.7"
+    },
+    {
+     "name": "4",
+     "percent": "11.7"
+    },
+    {
+     "name": "36",
+     "percent": "9.8"
+    },
+    {
+     "name": "42",
+     "percent": "8.5"
+    },
+    {
+     "name": "Achievement_FullHouse",
+     "percent": "7.6"
+    },
+    {
+     "name": "5",
+     "percent": "7.3"
+    },
+    {
+     "name": "16",
+     "percent": "7.2"
+    },
+    {
+     "name": "Achievement_Joja",
+     "percent": "6.9"
+    },
+    {
+     "name": "41",
+     "percent": "6.2"
+    },
+    {
+     "name": "26",
+     "percent": "4.8"
+    },
+    {
+     "name": "Achievement_Stardrop",
+     "percent": "4.4"
+    },
+    {
+     "name": "39",
+     "percent": "4.3"
+    },
+    {
+     "name": "Achievement_KeeperOfTheMysticRings",
+     "percent": "4.3"
+    },
+    {
+     "name": "34",
+     "percent": "4.0"
+    },
+    {
+     "name": "35",
+     "percent": "3.4"
+    },
+    {
+     "name": "31",
+     "percent": "3.3"
+    },
+    {
+     "name": "17",
+     "percent": "3.3"
+    },
+    {
+     "name": "22",
+     "percent": "2.5"
+    },
+    {
+     "name": "44",
+     "percent": "2.3"
+    },
+    {
+     "name": "Achievement_PrairieKing",
+     "percent": "1.8"
+    },
+    {
+     "name": "Achievement_FectorsChallenge",
+     "percent": "1.3"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Stardew Valley",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "26. Feb. 2016"
+  },
+  "achievements": {
+   "total": 49,
+   "highlighted": [
+    {
+     "icon": "dac82a85ceb1493bb2155d41890b4a6099f5eaa5.jpg",
+     "localized_name": "Grünschnabel",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Grünschnabel",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/413150/dac82a85ceb1493bb2155d41890b4a6099f5eaa5.jpg"
+    },
+    {
+     "icon": "2a5c84271214a05435ea1c7a60bacc1cbbc5fa5a.jpg",
+     "localized_name": "Cowboy",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Cowboy",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/413150/2a5c84271214a05435ea1c7a60bacc1cbbc5fa5a.jpg"
+    },
+    {
+     "icon": "b81de530e1de874a4add0b690d372df3ffc44ea2.jpg",
+     "localized_name": "Heimstätter",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Heimstätter",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/413150/b81de530e1de874a4add0b690d372df3ffc44ea2.jpg"
+    },
+    {
+     "icon": "f96dbf78eebf05e027d1ca2fb25296a7db8f2036.jpg",
+     "localized_name": "Millionär",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Millionär",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/413150/f96dbf78eebf05e027d1ca2fb25296a7db8f2036.jpg"
+    },
+    {
+     "icon": "0db49d4d468db3597bdbbd5c42296de05b02dc5d.jpg",
+     "localized_name": "Legende",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Legende",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/413150/0db49d4d468db3597bdbbd5c42296de05b02dc5d.jpg"
+    },
+    {
+     "icon": "2ea2e98c122084b05cc8a0b60bf8c08050a10cfb.jpg",
+     "localized_name": "Eine vollständige Sammlung",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Eine vollständige Sammlung",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/413150/2ea2e98c122084b05cc8a0b60bf8c08050a10cfb.jpg"
+    },
+    {
+     "icon": "73b81a2c4c59bfdf3d87bab03cb2932b4953fe18.jpg",
+     "localized_name": "Ein neuer Freund",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Ein neuer Freund",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/413150/73b81a2c4c59bfdf3d87bab03cb2932b4953fe18.jpg"
+    },
+    {
+     "icon": "da975460e6ca17e1cf397d598d4eb9c65502f786.jpg",
+     "localized_name": "Beste Freunde",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Beste Freunde",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/413150/da975460e6ca17e1cf397d598d4eb9c65502f786.jpg"
+    },
+    {
+     "icon": "c0330b9f16d6491c4ac9569270d9edce2ce3cd7a.jpg",
+     "localized_name": "Der beliebte Bauer",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Der beliebte Bauer",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/413150/c0330b9f16d6491c4ac9569270d9edce2ce3cd7a.jpg"
+    },
+    {
+     "icon": "dafe0ceff688bebb1c8554cbfa478e9826eb7074.jpg",
+     "localized_name": "Cliquen",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Cliquen",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/413150/dafe0ceff688bebb1c8554cbfa478e9826eb7074.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "ConcernedApe"
+  ],
+  "publishers": [
+   "ConcernedApe"
+  ],
+  "genres": [
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "3",
+    "description": "Rollenspiel"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1499,
+   "final": 1499,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$14.99"
+  },
+  "dlc_anzahl": 1,
+  "categories": [
+   "Einzelspieler",
+   "Mehrspieler",
+   "Koop",
+   "Online-Koop",
+   "LAN-Koop",
+   "Koop-Spiele mit geteiltem Bildschirm",
+   "Geteilter Bildschirm",
+   "Steam-Errungenschaften",
+   "Volle Controllerunterstützung",
+   "Steam-Sammelkarten",
+   "Steam Cloud",
+   "Remote Play auf Smartphones",
+   "Remote Play auf Tablets",
+   "Remote Play Together",
+   "Familienbibliothek"
+  ]
+ }
+}

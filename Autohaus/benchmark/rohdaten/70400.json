@@ -1,0 +1,67 @@
+{
+ "appid": 70400,
+ "anzeigename": "Recettear: An Item Shop's Tale",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=70400&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=70400&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Recettear%20An%20Item%20Shop%27s%20Tale&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Recettear An Item Shop's Tale",
+ "aufloesung_treffer": [
+  {
+   "id": 70400,
+   "name": "Recettear: An Item Shop's Tale",
+   "typ": "app"
+  },
+  {
+   "id": 70410,
+   "name": "Recettear: An Item Shop's Tale - Demo",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": "HTTPError: HTTP Error 403: Forbidden",
+  "store": null
+ },
+ "rohdaten_quoten": null,
+ "rohdaten_store_auszug": {
+  "name": "Recettear: An Item Shop's Tale",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "15. Okt. 2010"
+  },
+  "achievements": null,
+  "developers": [
+   "EasyGameStation"
+  ],
+  "publishers": [
+   "Carpe Fulgur LLC"
+  ],
+  "genres": [
+   {
+    "id": "3",
+    "description": "Rollenspiel"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1999,
+   "final": 1999,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$19.99"
+  },
+  "dlc_anzahl": 0,
+  "categories": [
+   "Einzelspieler",
+   "Teilweise Controllerunterstützung",
+   "Familienbibliothek"
+  ]
+ }
+}

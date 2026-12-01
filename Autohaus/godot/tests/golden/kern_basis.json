@@ -1,0 +1,6371 @@
+{
+ "_hinweis": "ERZEUGT von tools/erzeuge_golden.py aus tools/kern_ref.py. Nicht von Hand aendern.",
+ "zufall": [
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 0,
+   "zaehler": 0,
+   "u": 0.84704
+  },
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 0,
+   "zaehler": 3,
+   "u": 0.2723752
+  },
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 1,
+   "zaehler": 0,
+   "u": 0.8110121
+  },
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 1,
+   "zaehler": 3,
+   "u": 0.9672307
+  },
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 7,
+   "zaehler": 0,
+   "u": 0.6994213
+  },
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 7,
+   "zaehler": 3,
+   "u": 0.6649574
+  },
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 2351,
+   "zaehler": 0,
+   "u": 0.8356614
+  },
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 2351,
+   "zaehler": 3,
+   "u": 0.3645265
+  },
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 0,
+   "zaehler": 0,
+   "u": 0.9795925
+  },
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 0,
+   "zaehler": 3,
+   "u": 0.9964563
+  },
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 1,
+   "zaehler": 0,
+   "u": 0.6497598
+  },
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 1,
+   "zaehler": 3,
+   "u": 0.8274921
+  },
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 7,
+   "zaehler": 0,
+   "u": 0.6360192
+  },
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 7,
+   "zaehler": 3,
+   "u": 0.3033908
+  },
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 2351,
+   "zaehler": 0,
+   "u": 0.6785916
+  },
+  {
+   "seed": "autohaus",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 2351,
+   "zaehler": 3,
+   "u": 0.126306
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 0,
+   "zaehler": 0,
+   "u": 0.6364651
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 0,
+   "zaehler": 3,
+   "u": 0.0463613
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 1,
+   "zaehler": 0,
+   "u": 0.6461196
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 1,
+   "zaehler": 3,
+   "u": 0.5136632
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 7,
+   "zaehler": 0,
+   "u": 0.0675625
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 7,
+   "zaehler": 3,
+   "u": 0.8574887
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 2351,
+   "zaehler": 0,
+   "u": 0.7348546
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 2351,
+   "zaehler": 3,
+   "u": 0.2653105
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 0,
+   "zaehler": 0,
+   "u": 0.6693542
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 0,
+   "zaehler": 3,
+   "u": 0.7665374
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 1,
+   "zaehler": 0,
+   "u": 0.6201721
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 1,
+   "zaehler": 3,
+   "u": 0.9475524
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 7,
+   "zaehler": 0,
+   "u": 0.2743749
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 7,
+   "zaehler": 3,
+   "u": 0.0537523
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 2351,
+   "zaehler": 0,
+   "u": 0.1873965
+  },
+  {
+   "seed": "autohaus",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 2351,
+   "zaehler": 3,
+   "u": 0.5115097
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 0,
+   "zaehler": 0,
+   "u": 0.855962
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 0,
+   "zaehler": 3,
+   "u": 0.6571316
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 1,
+   "zaehler": 0,
+   "u": 0.5451546
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 1,
+   "zaehler": 3,
+   "u": 0.4176161
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 7,
+   "zaehler": 0,
+   "u": 0.5905645
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 7,
+   "zaehler": 3,
+   "u": 0.7950202
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 2351,
+   "zaehler": 0,
+   "u": 0.9210349
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 2351,
+   "zaehler": 3,
+   "u": 0.1513581
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 0,
+   "zaehler": 0,
+   "u": 0.356129
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 0,
+   "zaehler": 3,
+   "u": 0.5368827
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 1,
+   "zaehler": 0,
+   "u": 0.5469826
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 1,
+   "zaehler": 3,
+   "u": 0.2912015
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 7,
+   "zaehler": 0,
+   "u": 0.7511008
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 7,
+   "zaehler": 3,
+   "u": 0.739231
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 2351,
+   "zaehler": 0,
+   "u": 0.3725745
+  },
+  {
+   "seed": "autohaus",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 2351,
+   "zaehler": 3,
+   "u": 0.1505558
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 0,
+   "zaehler": 0,
+   "u": 0.412418
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 0,
+   "zaehler": 3,
+   "u": 0.1188504
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 1,
+   "zaehler": 0,
+   "u": 0.9583297
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 1,
+   "zaehler": 3,
+   "u": 0.1570181
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 7,
+   "zaehler": 0,
+   "u": 0.8199228
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 7,
+   "zaehler": 3,
+   "u": 0.9082245
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 2351,
+   "zaehler": 0,
+   "u": 0.9038816
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "kompaktklasse",
+   "tag": 2351,
+   "zaehler": 3,
+   "u": 0.8072602
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 0,
+   "zaehler": 0,
+   "u": 0.8226001
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 0,
+   "zaehler": 3,
+   "u": 0.1368979
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 1,
+   "zaehler": 0,
+   "u": 0.9364093
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 1,
+   "zaehler": 3,
+   "u": 0.6342027
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 7,
+   "zaehler": 0,
+   "u": 0.7171063
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 7,
+   "zaehler": 3,
+   "u": 0.4594686
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 2351,
+   "zaehler": 0,
+   "u": 0.5713255
+  },
+  {
+   "seed": "golden",
+   "strom": "markt",
+   "anlass": "f-17",
+   "tag": 2351,
+   "zaehler": 3,
+   "u": 0.2103991
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 0,
+   "zaehler": 0,
+   "u": 0.7988548
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 0,
+   "zaehler": 3,
+   "u": 0.3092989
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 1,
+   "zaehler": 0,
+   "u": 0.3249193
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 1,
+   "zaehler": 3,
+   "u": 0.2841176
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 7,
+   "zaehler": 0,
+   "u": 0.8426029
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 7,
+   "zaehler": 3,
+   "u": 0.2839015
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 2351,
+   "zaehler": 0,
+   "u": 0.7762628
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "kompaktklasse",
+   "tag": 2351,
+   "zaehler": 3,
+   "u": 0.8826803
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 0,
+   "zaehler": 0,
+   "u": 0.4065724
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 0,
+   "zaehler": 3,
+   "u": 0.3778717
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 1,
+   "zaehler": 0,
+   "u": 0.5415545
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 1,
+   "zaehler": 3,
+   "u": 0.2675755
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 7,
+   "zaehler": 0,
+   "u": 0.2348776
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 7,
+   "zaehler": 3,
+   "u": 0.4348145
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 2351,
+   "zaehler": 0,
+   "u": 0.6310838
+  },
+  {
+   "seed": "golden",
+   "strom": "angebote",
+   "anlass": "f-17",
+   "tag": 2351,
+   "zaehler": 3,
+   "u": 0.4759018
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 0,
+   "zaehler": 0,
+   "u": 0.5610711
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 0,
+   "zaehler": 3,
+   "u": 0.1660183
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 1,
+   "zaehler": 0,
+   "u": 0.817213
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 1,
+   "zaehler": 3,
+   "u": 0.3710003
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 7,
+   "zaehler": 0,
+   "u": 0.1651436
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 7,
+   "zaehler": 3,
+   "u": 0.5009517
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 2351,
+   "zaehler": 0,
+   "u": 0.9729209
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "kompaktklasse",
+   "tag": 2351,
+   "zaehler": 3,
+   "u": 0.5051547
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 0,
+   "zaehler": 0,
+   "u": 0.3817602
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 0,
+   "zaehler": 3,
+   "u": 0.7093852
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 1,
+   "zaehler": 0,
+   "u": 0.6683328
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 1,
+   "zaehler": 3,
+   "u": 0.6746067
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 7,
+   "zaehler": 0,
+   "u": 0.4556177
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 7,
+   "zaehler": 3,
+   "u": 0.0239643
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 2351,
+   "zaehler": 0,
+   "u": 0.9147356
+  },
+  {
+   "seed": "golden",
+   "strom": "kunden",
+   "anlass": "f-17",
+   "tag": 2351,
+   "zaehler": 3,
+   "u": 0.3417966
+  }
+ ],
+ "kalender": [
+  {
+   "spieltag": 1,
+   "markttag": 0,
+   "jahr": 1,
+   "monat": 10,
+   "monatsname": "oktober",
+   "tag_im_monat": 1,
+   "woche_im_monat": 1,
+   "wochentag": "montag",
+   "jahreszeit": "herbst"
+  },
+  {
+   "spieltag": 2,
+   "markttag": 7,
+   "jahr": 1,
+   "monat": 10,
+   "monatsname": "oktober",
+   "tag_im_monat": 2,
+   "woche_im_monat": 1,
+   "wochentag": "dienstag",
+   "jahreszeit": "herbst"
+  },
+  {
+   "spieltag": 7,
+   "markttag": 42,
+   "jahr": 1,
+   "monat": 10,
+   "monatsname": "oktober",
+   "tag_im_monat": 7,
+   "woche_im_monat": 1,
+   "wochentag": "sonntag",
+   "jahreszeit": "herbst"
+  },
+  {
+   "spieltag": 8,
+   "markttag": 49,
+   "jahr": 1,
+   "monat": 10,
+   "monatsname": "oktober",
+   "tag_im_monat": 8,
+   "woche_im_monat": 2,
+   "wochentag": "montag",
+   "jahreszeit": "herbst"
+  },
+  {
+   "spieltag": 28,
+   "markttag": 189,
+   "jahr": 1,
+   "monat": 10,
+   "monatsname": "oktober",
+   "tag_im_monat": 28,
+   "woche_im_monat": 4,
+   "wochentag": "sonntag",
+   "jahreszeit": "herbst"
+  },
+  {
+   "spieltag": 29,
+   "markttag": 196,
+   "jahr": 1,
+   "monat": 11,
+   "monatsname": "november",
+   "tag_im_monat": 1,
+   "woche_im_monat": 1,
+   "wochentag": "montag",
+   "jahreszeit": "herbst"
+  },
+  {
+   "spieltag": 57,
+   "markttag": 392,
+   "jahr": 1,
+   "monat": 12,
+   "monatsname": "dezember",
+   "tag_im_monat": 1,
+   "woche_im_monat": 1,
+   "wochentag": "montag",
+   "jahreszeit": "winter"
+  },
+  {
+   "spieltag": 85,
+   "markttag": 588,
+   "jahr": 1,
+   "monat": 1,
+   "monatsname": "januar",
+   "tag_im_monat": 1,
+   "woche_im_monat": 1,
+   "wochentag": "montag",
+   "jahreszeit": "winter"
+  },
+  {
+   "spieltag": 113,
+   "markttag": 784,
+   "jahr": 1,
+   "monat": 2,
+   "monatsname": "februar",
+   "tag_im_monat": 1,
+   "woche_im_monat": 1,
+   "wochentag": "montag",
+   "jahreszeit": "winter"
+  },
+  {
+   "spieltag": 168,
+   "markttag": 1169,
+   "jahr": 1,
+   "monat": 3,
+   "monatsname": "maerz",
+   "tag_im_monat": 28,
+   "woche_im_monat": 4,
+   "wochentag": "sonntag",
+   "jahreszeit": "fruehjahr"
+  },
+  {
+   "spieltag": 336,
+   "markttag": 2345,
+   "jahr": 1,
+   "monat": 9,
+   "monatsname": "september",
+   "tag_im_monat": 28,
+   "woche_im_monat": 4,
+   "wochentag": "sonntag",
+   "jahreszeit": "herbst"
+  },
+  {
+   "spieltag": 337,
+   "markttag": 2352,
+   "jahr": 2,
+   "monat": 10,
+   "monatsname": "oktober",
+   "tag_im_monat": 1,
+   "woche_im_monat": 1,
+   "wochentag": "montag",
+   "jahreszeit": "herbst"
+  },
+  {
+   "spieltag": 673,
+   "markttag": 4704,
+   "jahr": 3,
+   "monat": 10,
+   "monatsname": "oktober",
+   "tag_im_monat": 1,
+   "woche_im_monat": 1,
+   "wochentag": "montag",
+   "jahreszeit": "herbst"
+  },
+  {
+   "spieltag": 1000,
+   "markttag": 6993,
+   "jahr": 3,
+   "monat": 9,
+   "monatsname": "september",
+   "tag_im_monat": 20,
+   "woche_im_monat": 3,
+   "wochentag": "samstag",
+   "jahreszeit": "herbst"
+  }
+ ],
+ "rundung": [
+  {
+   "a": 5,
+   "b": 2,
+   "ergebnis": 3
+  },
+  {
+   "a": -5,
+   "b": 2,
+   "ergebnis": -3
+  },
+  {
+   "a": 7,
+   "b": 3,
+   "ergebnis": 2
+  },
+  {
+   "a": -7,
+   "b": 3,
+   "ergebnis": -2
+  },
+  {
+   "a": 4,
+   "b": 2,
+   "ergebnis": 2
+  },
+  {
+   "a": 0,
+   "b": 9,
+   "ergebnis": 0
+  },
+  {
+   "a": 123456789,
+   "b": 1000,
+   "ergebnis": 123457
+  },
+  {
+   "a": -1,
+   "b": 2,
+   "ergebnis": -1
+  },
+  {
+   "a": 1,
+   "b": 2,
+   "ergebnis": 1
+  },
+  {
+   "a": 15,
+   "b": 10,
+   "ergebnis": 2
+  },
+  {
+   "a": 25,
+   "b": 10,
+   "ergebnis": 3
+  },
+  {
+   "a": -25,
+   "b": 10,
+   "ergebnis": -3
+  }
+ ],
+ "kanonisch": [
+  {
+   "wert": {
+    "b": 1,
+    "a": [
+     true,
+     null,
+     "x\"y\\z"
+    ]
+   },
+   "text": "{\"a\":[true,null,\"x\\\"y\\\\z\"],\"b\":1}"
+  },
+  {
+   "wert": [],
+   "text": "[]"
+  },
+  {
+   "wert": {},
+   "text": "{}"
+  },
+  {
+   "wert": "äöü ß",
+   "text": "\"äöü ß\""
+  },
+  {
+   "wert": -17,
+   "text": "-17"
+  },
+  {
+   "wert": {
+    "n": {
+     "z": 0,
+     "a": false
+    }
+   },
+   "text": "{\"n\":{\"a\":false,\"z\":0}}"
+  }
+ ],
+ "protokoll": {
+  "ereignisse": [
+   {
+    "nr": 1,
+    "tag": 1,
+    "markttag": 0,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_3",
+     "gebot_eur": 18871,
+     "los": "los_4",
+     "runde": 24
+    }
+   },
+   {
+    "nr": 2,
+    "tag": 1,
+    "markttag": 0,
+    "id": "probefahrt_durchgefuehrt",
+    "parameter": {
+     "auffaelligkeiten": "auffaelligkeiten_2",
+     "fahrzeug": "fahrzeug_2",
+     "mit": "mit_4",
+     "zweck": "a"
+    }
+   },
+   {
+    "nr": 3,
+    "tag": 1,
+    "markttag": 0,
+    "id": "fahrzeug_verkauft",
+    "parameter": {
+     "differenzbesteuerung": true,
+     "einkaufspreis_eur": 24538,
+     "fahrzeug": "fahrzeug_4",
+     "kanal": {
+      "id": "flottenvertrag",
+      "name_de": "Flottenvertrag",
+      "name_en": "Fleet contract"
+     },
+     "kunde": "kunde_2",
+     "markttage": 22,
+     "rohertrag_eur": 9023,
+     "standtage": 38,
+     "verkaufspreis_eur": 1174
+    }
+   },
+   {
+    "nr": 4,
+    "tag": 1,
+    "markttag": 0,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 1611,
+     "einnahmen_eur": 5983,
+     "ergebnis_eur": 1209,
+     "liquiditaet_eur": 13249,
+     "tag": 18
+    }
+   },
+   {
+    "nr": 5,
+    "tag": 2,
+    "markttag": 7,
+    "id": "wertschaetzung_aufgeloest",
+    "parameter": {
+     "abweichung_prozent": 1674,
+     "fahrzeug": "fahrzeug_4",
+     "geschaetzter_wert_eur": 15069,
+     "marktwert_eur": 1449
+    }
+   },
+   {
+    "nr": 6,
+    "tag": 2,
+    "markttag": 7,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_4",
+     "forderung_eur": 13277,
+     "grund": "c",
+     "kunde": "kunde_4",
+     "reklamation": "reklamation_0",
+     "tage_nach_verkauf": "tage_nach_verkauf_2"
+    }
+   },
+   {
+    "nr": 7,
+    "tag": 2,
+    "markttag": 7,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_4",
+     "kommission_eur": 6474,
+     "los": "los_4",
+     "transport_eur": 3302,
+     "zuschlag_eur": 6826
+    }
+   },
+   {
+    "nr": 8,
+    "tag": 2,
+    "markttag": 7,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_0",
+     "fahrzeug": "fahrzeug_1",
+     "preisforderung_eur": 11067,
+     "quelle": {
+      "id": "bekanntenkreis",
+      "name_de": "Tipp aus dem Bekanntenkreis",
+      "name_en": "Tip-off from an acquaintance",
+      "_begruendung": "Vom Inhaberauftrag verlangt. Traegt die Personenketten aus R4 und die Fundliste aus R9 (M16: Hinweise statt Wuerfel); haengt am Ruf in der Nachbarschaft, nicht am Geld.",
+      "_herkunft": "k9_einkauf_inspektion.json"
+     },
+     "verkaeufertyp": "verkaeufertyp_1"
+    }
+   },
+   {
+    "nr": 9,
+    "tag": 2,
+    "markttag": 7,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 7469,
+     "einnahmen_eur": 8874,
+     "ergebnis_eur": 7585,
+     "liquiditaet_eur": 17822,
+     "tag": 34
+    }
+   },
+   {
+    "nr": 10,
+    "tag": 3,
+    "markttag": 14,
+    "id": "probefahrt_durchgefuehrt",
+    "parameter": {
+     "auffaelligkeiten": "auffaelligkeiten_2",
+     "fahrzeug": "fahrzeug_4",
+     "mit": "mit_3",
+     "zweck": "a"
+    }
+   },
+   {
+    "nr": 11,
+    "tag": 3,
+    "markttag": 14,
+    "id": "beschwerde_oeffentlich",
+    "parameter": {
+     "kanal": {
+      "id": "anzeigenblatt",
+      "name_de": "Anzeigenblatt",
+      "name_en": "Local paper"
+     },
+     "kunde": "kunde_3",
+     "reichweite": "a",
+     "thema": "c"
+    }
+   },
+   {
+    "nr": 12,
+    "tag": 3,
+    "markttag": 14,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 24957,
+     "einnahmen_eur": 24259,
+     "ergebnis_eur": 5883,
+     "liquiditaet_eur": 20317,
+     "tag": 32
+    }
+   },
+   {
+    "nr": 13,
+    "tag": 4,
+    "markttag": 21,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 1374,
+     "fahrzeug": "fahrzeug_3",
+     "kaufpreis_eur": 5958,
+     "marktwert_eur": 24416,
+     "quelle": {
+      "id": "insolvenzposten",
+      "name_de": "Insolvenzposten",
+      "name_en": "Insolvency lot"
+     },
+     "tag": 18,
+     "verkaeufer": "verkaeufer_0"
+    }
+   },
+   {
+    "nr": 14,
+    "tag": 4,
+    "markttag": 21,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_1",
+     "fahrzeug": "fahrzeug_4",
+     "preisforderung_eur": 13943,
+     "quelle": {
+      "id": "onlineauktion",
+      "name_de": "Onlineauktion",
+      "name_en": "Online auction",
+      "_begruendung": "Eigene Quelle neben der Saalauktion, weil Blindgebot und Sofortkauf dort stattfinden (R2 Abschnitt 11) und weil keine Besichtigung moeglich ist. Das ist ein anderes Entscheidungsproblem als die Haendlerauktion mit Besichtigungstag.",
+      "_herkunft": "k9_einkauf_inspektion.json"
+     },
+     "verkaeufertyp": "verkaeufertyp_0"
+    }
+   },
+   {
+    "nr": 15,
+    "tag": 4,
+    "markttag": 21,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 11888,
+     "einnahmen_eur": 23482,
+     "ergebnis_eur": 10417,
+     "liquiditaet_eur": 14847,
+     "tag": 17
+    }
+   },
+   {
+    "nr": 16,
+    "tag": 5,
+    "markttag": 28,
+    "id": "fahrzeug_verkauft",
+    "parameter": {
+     "differenzbesteuerung": false,
+     "einkaufspreis_eur": 16909,
+     "fahrzeug": "fahrzeug_0",
+     "kanal": {
+      "id": "anzeigenblatt",
+      "name_de": "Anzeigenblatt",
+      "name_en": "Local paper"
+     },
+     "kunde": "kunde_2",
+     "markttage": 27,
+     "rohertrag_eur": 11059,
+     "standtage": 34,
+     "verkaufspreis_eur": 22245
+    }
+   },
+   {
+    "nr": 17,
+    "tag": 5,
+    "markttag": 28,
+    "id": "fahrzeug_verkauft",
+    "parameter": {
+     "differenzbesteuerung": true,
+     "einkaufspreis_eur": 17171,
+     "fahrzeug": "fahrzeug_4",
+     "kanal": {
+      "id": "hof",
+      "name_de": "Hof und Schauraum",
+      "name_en": "Yard and showroom"
+     },
+     "kunde": "kunde_0",
+     "markttage": 0,
+     "rohertrag_eur": 9910,
+     "standtage": 21,
+     "verkaufspreis_eur": 14631
+    }
+   },
+   {
+    "nr": 18,
+    "tag": 5,
+    "markttag": 28,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 15313,
+     "einnahmen_eur": 3370,
+     "ergebnis_eur": 4067,
+     "liquiditaet_eur": 2282,
+     "tag": 36
+    }
+   },
+   {
+    "nr": 19,
+    "tag": 6,
+    "markttag": 35,
+    "id": "beschwerde_oeffentlich",
+    "parameter": {
+     "kanal": {
+      "id": "hof",
+      "name_de": "Hof und Schauraum",
+      "name_en": "Yard and showroom"
+     },
+     "kunde": "kunde_3",
+     "reichweite": "c",
+     "thema": "b"
+    }
+   },
+   {
+    "nr": 20,
+    "tag": 6,
+    "markttag": 35,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_0",
+     "forderung_eur": 15877,
+     "grund": "c",
+     "kunde": "kunde_0",
+     "reklamation": "reklamation_4",
+     "tage_nach_verkauf": "tage_nach_verkauf_1"
+    }
+   },
+   {
+    "nr": 21,
+    "tag": 6,
+    "markttag": 35,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 16113,
+     "einnahmen_eur": 3761,
+     "ergebnis_eur": 4792,
+     "liquiditaet_eur": 7086,
+     "tag": 21
+    }
+   },
+   {
+    "nr": 22,
+    "tag": 7,
+    "markttag": 42,
+    "id": "probefahrt_durchgefuehrt",
+    "parameter": {
+     "auffaelligkeiten": "auffaelligkeiten_3",
+     "fahrzeug": "fahrzeug_2",
+     "mit": "mit_2",
+     "zweck": "b"
+    }
+   },
+   {
+    "nr": 23,
+    "tag": 7,
+    "markttag": 42,
+    "id": "beschwerde_oeffentlich",
+    "parameter": {
+     "kanal": {
+      "id": "anzeigenblatt",
+      "name_de": "Anzeigenblatt",
+      "name_en": "Local paper"
+     },
+     "kunde": "kunde_4",
+     "reichweite": "a",
+     "thema": "b"
+    }
+   },
+   {
+    "nr": 24,
+    "tag": 7,
+    "markttag": 42,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_3",
+     "kommission_eur": 12260,
+     "los": "los_0",
+     "transport_eur": 20152,
+     "zuschlag_eur": 18893
+    }
+   },
+   {
+    "nr": 25,
+    "tag": 7,
+    "markttag": 42,
+    "id": "fahrzeug_verkauft",
+    "parameter": {
+     "differenzbesteuerung": true,
+     "einkaufspreis_eur": 24430,
+     "fahrzeug": "fahrzeug_4",
+     "kanal": {
+      "id": "flottenvertrag",
+      "name_de": "Flottenvertrag",
+      "name_en": "Fleet contract"
+     },
+     "kunde": "kunde_1",
+     "markttage": 4,
+     "rohertrag_eur": 1096,
+     "standtage": 19,
+     "verkaufspreis_eur": 4965
+    }
+   },
+   {
+    "nr": 26,
+    "tag": 7,
+    "markttag": 42,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 15560,
+     "einnahmen_eur": 8543,
+     "ergebnis_eur": 16029,
+     "liquiditaet_eur": 22645,
+     "tag": 24
+    }
+   },
+   {
+    "nr": 27,
+    "tag": 8,
+    "markttag": 49,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_0",
+     "kommission_eur": 6755,
+     "los": "los_0",
+     "transport_eur": 18524,
+     "zuschlag_eur": 21381
+    }
+   },
+   {
+    "nr": 28,
+    "tag": 8,
+    "markttag": 49,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 4561,
+     "einnahmen_eur": 9814,
+     "ergebnis_eur": 20718,
+     "liquiditaet_eur": 22785,
+     "tag": 19
+    }
+   },
+   {
+    "nr": 29,
+    "tag": 9,
+    "markttag": 56,
+    "id": "wertschaetzung_aufgeloest",
+    "parameter": {
+     "abweichung_prozent": 1385,
+     "fahrzeug": "fahrzeug_2",
+     "geschaetzter_wert_eur": 630,
+     "marktwert_eur": 15805
+    }
+   },
+   {
+    "nr": 30,
+    "tag": 9,
+    "markttag": 56,
+    "id": "fahrzeug_verkauft",
+    "parameter": {
+     "differenzbesteuerung": false,
+     "einkaufspreis_eur": 16997,
+     "fahrzeug": "fahrzeug_0",
+     "kanal": {
+      "id": "flottenvertrag",
+      "name_de": "Flottenvertrag",
+      "name_en": "Fleet contract"
+     },
+     "kunde": "kunde_1",
+     "markttage": 16,
+     "rohertrag_eur": 23215,
+     "standtage": 20,
+     "verkaufspreis_eur": 12708
+    }
+   },
+   {
+    "nr": 31,
+    "tag": 9,
+    "markttag": 56,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_3",
+     "forderung_eur": 24130,
+     "grund": "c",
+     "kunde": "kunde_4",
+     "reklamation": "reklamation_0",
+     "tage_nach_verkauf": "tage_nach_verkauf_0"
+    }
+   },
+   {
+    "nr": 32,
+    "tag": 9,
+    "markttag": 56,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 15655,
+     "einnahmen_eur": 686,
+     "ergebnis_eur": 5794,
+     "liquiditaet_eur": 12310,
+     "tag": 16
+    }
+   },
+   {
+    "nr": 33,
+    "tag": 10,
+    "markttag": 63,
+    "id": "fahrzeug_verkauft",
+    "parameter": {
+     "differenzbesteuerung": false,
+     "einkaufspreis_eur": 7870,
+     "fahrzeug": "fahrzeug_0",
+     "kanal": {
+      "id": "anzeigenblatt",
+      "name_de": "Anzeigenblatt",
+      "name_en": "Local paper"
+     },
+     "kunde": "kunde_3",
+     "markttage": 10,
+     "rohertrag_eur": 5109,
+     "standtage": 8,
+     "verkaufspreis_eur": 6557
+    }
+   },
+   {
+    "nr": 34,
+    "tag": 10,
+    "markttag": 63,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 15765,
+     "einnahmen_eur": 19202,
+     "ergebnis_eur": 7116,
+     "liquiditaet_eur": 535,
+     "tag": 3
+    }
+   },
+   {
+    "nr": 35,
+    "tag": 11,
+    "markttag": 70,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_1",
+     "fahrzeug": "fahrzeug_2",
+     "preisforderung_eur": 13445,
+     "quelle": {
+      "id": "haendlerkollege",
+      "name_de": "Haendlerkollege",
+      "name_en": "Trade purchase"
+     },
+     "verkaeufertyp": "verkaeufertyp_4"
+    }
+   },
+   {
+    "nr": 36,
+    "tag": 11,
+    "markttag": 70,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 11660,
+     "einnahmen_eur": 17027,
+     "ergebnis_eur": 12009,
+     "liquiditaet_eur": 4228,
+     "tag": 13
+    }
+   },
+   {
+    "nr": 37,
+    "tag": 12,
+    "markttag": 77,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 1939,
+     "fahrzeug": "fahrzeug_1",
+     "kaufpreis_eur": 6881,
+     "marktwert_eur": 4738,
+     "quelle": {
+      "id": "haendlerkollege",
+      "name_de": "Haendlerkollege",
+      "name_en": "Trade purchase"
+     },
+     "tag": 4,
+     "verkaeufer": "verkaeufer_1"
+    }
+   },
+   {
+    "nr": 38,
+    "tag": 12,
+    "markttag": 77,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_2",
+     "gebot_eur": 9029,
+     "los": "los_1",
+     "runde": 20
+    }
+   },
+   {
+    "nr": 39,
+    "tag": 12,
+    "markttag": 77,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_3",
+     "fahrzeug": "fahrzeug_0",
+     "preisforderung_eur": 6991,
+     "quelle": {
+      "id": "insolvenzposten",
+      "name_de": "Insolvenzposten",
+      "name_en": "Insolvency lot"
+     },
+     "verkaeufertyp": "verkaeufertyp_3"
+    }
+   },
+   {
+    "nr": 40,
+    "tag": 12,
+    "markttag": 77,
+    "id": "probefahrt_durchgefuehrt",
+    "parameter": {
+     "auffaelligkeiten": "auffaelligkeiten_4",
+     "fahrzeug": "fahrzeug_0",
+     "mit": "mit_2",
+     "zweck": "b"
+    }
+   },
+   {
+    "nr": 41,
+    "tag": 12,
+    "markttag": 77,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 1854,
+     "einnahmen_eur": 23775,
+     "ergebnis_eur": 3870,
+     "liquiditaet_eur": 1205,
+     "tag": 19
+    }
+   },
+   {
+    "nr": 42,
+    "tag": 13,
+    "markttag": 84,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_3",
+     "kommission_eur": 979,
+     "los": "los_1",
+     "transport_eur": 14308,
+     "zuschlag_eur": 13304
+    }
+   },
+   {
+    "nr": 43,
+    "tag": 13,
+    "markttag": 84,
+    "id": "wertschaetzung_aufgeloest",
+    "parameter": {
+     "abweichung_prozent": 1687,
+     "fahrzeug": "fahrzeug_1",
+     "geschaetzter_wert_eur": 18116,
+     "marktwert_eur": 16080
+    }
+   },
+   {
+    "nr": 44,
+    "tag": 13,
+    "markttag": 84,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "gebot_eur": 6180,
+     "los": "los_2",
+     "runde": 18
+    }
+   },
+   {
+    "nr": 45,
+    "tag": 13,
+    "markttag": 84,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 5133,
+     "einnahmen_eur": 14710,
+     "ergebnis_eur": 17025,
+     "liquiditaet_eur": 2475,
+     "tag": 17
+    }
+   },
+   {
+    "nr": 46,
+    "tag": 14,
+    "markttag": 91,
+    "id": "fahrzeug_verkauft",
+    "parameter": {
+     "differenzbesteuerung": false,
+     "einkaufspreis_eur": 1350,
+     "fahrzeug": "fahrzeug_2",
+     "kanal": {
+      "id": "onlineboerse",
+      "name_de": "Onlineboerse",
+      "name_en": "Online marketplace"
+     },
+     "kunde": "kunde_3",
+     "markttage": 29,
+     "rohertrag_eur": 11537,
+     "standtage": 37,
+     "verkaufspreis_eur": 11222
+    }
+   },
+   {
+    "nr": 47,
+    "tag": 14,
+    "markttag": 91,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 23042,
+     "einnahmen_eur": 24338,
+     "ergebnis_eur": 3835,
+     "liquiditaet_eur": 13998,
+     "tag": 21
+    }
+   },
+   {
+    "nr": 48,
+    "tag": 15,
+    "markttag": 98,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_4",
+     "kommission_eur": 20047,
+     "los": "los_1",
+     "transport_eur": 10516,
+     "zuschlag_eur": 4777
+    }
+   },
+   {
+    "nr": 49,
+    "tag": 15,
+    "markttag": 98,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "kommission_eur": 18322,
+     "los": "los_3",
+     "transport_eur": 6046,
+     "zuschlag_eur": 4244
+    }
+   },
+   {
+    "nr": 50,
+    "tag": 15,
+    "markttag": 98,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 620,
+     "fahrzeug": "fahrzeug_4",
+     "kaufpreis_eur": 9145,
+     "marktwert_eur": 11832,
+     "quelle": {
+      "id": "zeitungsanzeige",
+      "name_de": "Zeitungsanzeige",
+      "name_en": "Newspaper advert",
+      "_begruendung": "Vom Inhaberauftrag ausdruecklich als eigene Quelle verlangt. Unterscheidet sich vom Privatinserat durch sehr wenige Angaben (kein Pflichtfeldsatz, keine Fotos), dafuer kaum Konkurrenz: der Informationsmangel ist die Spielmechanik.",
+      "_herkunft": "k9_einkauf_inspektion.json"
+     },
+     "tag": 13,
+     "verkaeufer": "verkaeufer_2"
+    }
+   },
+   {
+    "nr": 51,
+    "tag": 15,
+    "markttag": 98,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 1042,
+     "einnahmen_eur": 21738,
+     "ergebnis_eur": 20439,
+     "liquiditaet_eur": 23169,
+     "tag": 8
+    }
+   },
+   {
+    "nr": 52,
+    "tag": 16,
+    "markttag": 105,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_0",
+     "forderung_eur": 5796,
+     "grund": "a",
+     "kunde": "kunde_0",
+     "reklamation": "reklamation_3",
+     "tage_nach_verkauf": "tage_nach_verkauf_1"
+    }
+   },
+   {
+    "nr": 53,
+    "tag": 16,
+    "markttag": 105,
+    "id": "probefahrt_durchgefuehrt",
+    "parameter": {
+     "auffaelligkeiten": "auffaelligkeiten_4",
+     "fahrzeug": "fahrzeug_0",
+     "mit": "mit_3",
+     "zweck": "c"
+    }
+   },
+   {
+    "nr": 54,
+    "tag": 16,
+    "markttag": 105,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 17299,
+     "einnahmen_eur": 6420,
+     "ergebnis_eur": 2784,
+     "liquiditaet_eur": 8436,
+     "tag": 27
+    }
+   },
+   {
+    "nr": 55,
+    "tag": 17,
+    "markttag": 112,
+    "id": "probefahrt_durchgefuehrt",
+    "parameter": {
+     "auffaelligkeiten": "auffaelligkeiten_2",
+     "fahrzeug": "fahrzeug_4",
+     "mit": "mit_3",
+     "zweck": "a"
+    }
+   },
+   {
+    "nr": 56,
+    "tag": 17,
+    "markttag": 112,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 1922,
+     "einnahmen_eur": 5032,
+     "ergebnis_eur": 15582,
+     "liquiditaet_eur": 16999,
+     "tag": 9
+    }
+   },
+   {
+    "nr": 57,
+    "tag": 18,
+    "markttag": 119,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_4",
+     "kommission_eur": 4499,
+     "los": "los_4",
+     "transport_eur": 7651,
+     "zuschlag_eur": 995
+    }
+   },
+   {
+    "nr": 58,
+    "tag": 18,
+    "markttag": 119,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_0",
+     "kommission_eur": 18659,
+     "los": "los_4",
+     "transport_eur": 17220,
+     "zuschlag_eur": 20484
+    }
+   },
+   {
+    "nr": 59,
+    "tag": 18,
+    "markttag": 119,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 1332,
+     "einnahmen_eur": 7752,
+     "ergebnis_eur": 16559,
+     "liquiditaet_eur": 17932,
+     "tag": 6
+    }
+   },
+   {
+    "nr": 60,
+    "tag": 19,
+    "markttag": 126,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 684,
+     "fahrzeug": "fahrzeug_2",
+     "kaufpreis_eur": 15144,
+     "marktwert_eur": 18728,
+     "quelle": {
+      "id": "behoerdenverkauf",
+      "name_de": "Behoerdenverkauf",
+      "name_en": "Public authority sale"
+     },
+     "tag": 24,
+     "verkaeufer": "verkaeufer_1"
+    }
+   },
+   {
+    "nr": 61,
+    "tag": 19,
+    "markttag": 126,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_0",
+     "kommission_eur": 5552,
+     "los": "los_4",
+     "transport_eur": 21143,
+     "zuschlag_eur": 13599
+    }
+   },
+   {
+    "nr": 62,
+    "tag": 19,
+    "markttag": 126,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 18941,
+     "einnahmen_eur": 14433,
+     "ergebnis_eur": 17627,
+     "liquiditaet_eur": 19713,
+     "tag": 4
+    }
+   },
+   {
+    "nr": 63,
+    "tag": 20,
+    "markttag": 133,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 140,
+     "fahrzeug": "fahrzeug_0",
+     "kaufpreis_eur": 6614,
+     "marktwert_eur": 16162,
+     "quelle": {
+      "id": "import",
+      "name_de": "Import",
+      "name_en": "Import"
+     },
+     "tag": 33,
+     "verkaeufer": "verkaeufer_3"
+    }
+   },
+   {
+    "nr": 64,
+    "tag": 20,
+    "markttag": 133,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_3",
+     "forderung_eur": 9060,
+     "grund": "a",
+     "kunde": "kunde_0",
+     "reklamation": "reklamation_0",
+     "tage_nach_verkauf": "tage_nach_verkauf_4"
+    }
+   },
+   {
+    "nr": 65,
+    "tag": 20,
+    "markttag": 133,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_2",
+     "gebot_eur": 10686,
+     "los": "los_2",
+     "runde": 12
+    }
+   },
+   {
+    "nr": 66,
+    "tag": 20,
+    "markttag": 133,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 16456,
+     "einnahmen_eur": 24383,
+     "ergebnis_eur": 23572,
+     "liquiditaet_eur": 2432,
+     "tag": 26
+    }
+   },
+   {
+    "nr": 67,
+    "tag": 21,
+    "markttag": 140,
+    "id": "beschwerde_oeffentlich",
+    "parameter": {
+     "kanal": {
+      "id": "hof",
+      "name_de": "Hof und Schauraum",
+      "name_en": "Yard and showroom"
+     },
+     "kunde": "kunde_4",
+     "reichweite": "b",
+     "thema": "b"
+    }
+   },
+   {
+    "nr": 68,
+    "tag": 21,
+    "markttag": 140,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 1128,
+     "fahrzeug": "fahrzeug_4",
+     "kaufpreis_eur": 4696,
+     "marktwert_eur": 12570,
+     "quelle": {
+      "id": "privatinserat",
+      "name_de": "Privatinserat",
+      "name_en": "Private listing"
+     },
+     "tag": 0,
+     "verkaeufer": "verkaeufer_2"
+    }
+   },
+   {
+    "nr": 69,
+    "tag": 21,
+    "markttag": 140,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_0",
+     "kommission_eur": 10519,
+     "los": "los_2",
+     "transport_eur": 18507,
+     "zuschlag_eur": 18656
+    }
+   },
+   {
+    "nr": 70,
+    "tag": 21,
+    "markttag": 140,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_4",
+     "forderung_eur": 10762,
+     "grund": "c",
+     "kunde": "kunde_2",
+     "reklamation": "reklamation_0",
+     "tage_nach_verkauf": "tage_nach_verkauf_0"
+    }
+   },
+   {
+    "nr": 71,
+    "tag": 21,
+    "markttag": 140,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 5858,
+     "einnahmen_eur": 14718,
+     "ergebnis_eur": 754,
+     "liquiditaet_eur": 3216,
+     "tag": 4
+    }
+   },
+   {
+    "nr": 72,
+    "tag": 22,
+    "markttag": 147,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_4",
+     "gebot_eur": 14807,
+     "los": "los_4",
+     "runde": 26
+    }
+   },
+   {
+    "nr": 73,
+    "tag": 22,
+    "markttag": 147,
+    "id": "probefahrt_durchgefuehrt",
+    "parameter": {
+     "auffaelligkeiten": "auffaelligkeiten_4",
+     "fahrzeug": "fahrzeug_2",
+     "mit": "mit_4",
+     "zweck": "c"
+    }
+   },
+   {
+    "nr": 74,
+    "tag": 22,
+    "markttag": 147,
+    "id": "beschwerde_oeffentlich",
+    "parameter": {
+     "kanal": {
+      "id": "onlineboerse",
+      "name_de": "Onlineboerse",
+      "name_en": "Online marketplace"
+     },
+     "kunde": "kunde_3",
+     "reichweite": "c",
+     "thema": "b"
+    }
+   },
+   {
+    "nr": 75,
+    "tag": 22,
+    "markttag": 147,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 16415,
+     "einnahmen_eur": 17754,
+     "ergebnis_eur": 13607,
+     "liquiditaet_eur": 13332,
+     "tag": 18
+    }
+   },
+   {
+    "nr": 76,
+    "tag": 23,
+    "markttag": 154,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 1892,
+     "fahrzeug": "fahrzeug_4",
+     "kaufpreis_eur": 9657,
+     "marktwert_eur": 2183,
+     "quelle": {
+      "id": "haendlerauktion",
+      "name_de": "Haendlerauktion",
+      "name_en": "Dealer auction"
+     },
+     "tag": 6,
+     "verkaeufer": "verkaeufer_2"
+    }
+   },
+   {
+    "nr": 77,
+    "tag": 23,
+    "markttag": 154,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_2",
+     "forderung_eur": 23746,
+     "grund": "c",
+     "kunde": "kunde_4",
+     "reklamation": "reklamation_1",
+     "tage_nach_verkauf": "tage_nach_verkauf_0"
+    }
+   },
+   {
+    "nr": 78,
+    "tag": 23,
+    "markttag": 154,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 2353,
+     "einnahmen_eur": 14625,
+     "ergebnis_eur": 5659,
+     "liquiditaet_eur": 8761,
+     "tag": 11
+    }
+   },
+   {
+    "nr": 79,
+    "tag": 24,
+    "markttag": 161,
+    "id": "fahrzeug_verkauft",
+    "parameter": {
+     "differenzbesteuerung": false,
+     "einkaufspreis_eur": 1335,
+     "fahrzeug": "fahrzeug_4",
+     "kanal": {
+      "id": "anzeigenblatt",
+      "name_de": "Anzeigenblatt",
+      "name_en": "Local paper"
+     },
+     "kunde": "kunde_2",
+     "markttage": 29,
+     "rohertrag_eur": 2134,
+     "standtage": 23,
+     "verkaufspreis_eur": 1473
+    }
+   },
+   {
+    "nr": 80,
+    "tag": 24,
+    "markttag": 161,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 3276,
+     "einnahmen_eur": 24614,
+     "ergebnis_eur": 4441,
+     "liquiditaet_eur": 16116,
+     "tag": 24
+    }
+   },
+   {
+    "nr": 81,
+    "tag": 25,
+    "markttag": 168,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_0",
+     "gebot_eur": 6453,
+     "los": "los_3",
+     "runde": 23
+    }
+   },
+   {
+    "nr": 82,
+    "tag": 25,
+    "markttag": 168,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 24220,
+     "einnahmen_eur": 9698,
+     "ergebnis_eur": 24110,
+     "liquiditaet_eur": 11961,
+     "tag": 0
+    }
+   },
+   {
+    "nr": 83,
+    "tag": 26,
+    "markttag": 175,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "forderung_eur": 9062,
+     "grund": "a",
+     "kunde": "kunde_1",
+     "reklamation": "reklamation_1",
+     "tage_nach_verkauf": "tage_nach_verkauf_0"
+    }
+   },
+   {
+    "nr": 84,
+    "tag": 26,
+    "markttag": 175,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_1",
+     "fahrzeug": "fahrzeug_1",
+     "preisforderung_eur": 18018,
+     "quelle": {
+      "id": "zeitungsanzeige",
+      "name_de": "Zeitungsanzeige",
+      "name_en": "Newspaper advert",
+      "_begruendung": "Vom Inhaberauftrag ausdruecklich als eigene Quelle verlangt. Unterscheidet sich vom Privatinserat durch sehr wenige Angaben (kein Pflichtfeldsatz, keine Fotos), dafuer kaum Konkurrenz: der Informationsmangel ist die Spielmechanik.",
+      "_herkunft": "k9_einkauf_inspektion.json"
+     },
+     "verkaeufertyp": "verkaeufertyp_4"
+    }
+   },
+   {
+    "nr": 85,
+    "tag": 26,
+    "markttag": 175,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 6975,
+     "einnahmen_eur": 9565,
+     "ergebnis_eur": 4366,
+     "liquiditaet_eur": 5458,
+     "tag": 18
+    }
+   },
+   {
+    "nr": 86,
+    "tag": 27,
+    "markttag": 182,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 606,
+     "fahrzeug": "fahrzeug_2",
+     "kaufpreis_eur": 11904,
+     "marktwert_eur": 13106,
+     "quelle": {
+      "id": "inzahlungnahme",
+      "name_de": "Inzahlungnahme",
+      "name_en": "Trade-in"
+     },
+     "tag": 11,
+     "verkaeufer": "verkaeufer_1"
+    }
+   },
+   {
+    "nr": 87,
+    "tag": 27,
+    "markttag": 182,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_0",
+     "forderung_eur": 6245,
+     "grund": "b",
+     "kunde": "kunde_0",
+     "reklamation": "reklamation_0",
+     "tage_nach_verkauf": "tage_nach_verkauf_0"
+    }
+   },
+   {
+    "nr": 88,
+    "tag": 27,
+    "markttag": 182,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 1094,
+     "fahrzeug": "fahrzeug_4",
+     "kaufpreis_eur": 2868,
+     "marktwert_eur": 21135,
+     "quelle": {
+      "id": "leasingrueckgabe",
+      "name_de": "Leasingruecklauf",
+      "name_en": "Lease return"
+     },
+     "tag": 9,
+     "verkaeufer": "verkaeufer_0"
+    }
+   },
+   {
+    "nr": 89,
+    "tag": 27,
+    "markttag": 182,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 10967,
+     "einnahmen_eur": 7900,
+     "ergebnis_eur": 1353,
+     "liquiditaet_eur": 2246,
+     "tag": 19
+    }
+   },
+   {
+    "nr": 90,
+    "tag": 28,
+    "markttag": 189,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_1",
+     "fahrzeug": "fahrzeug_1",
+     "preisforderung_eur": 4112,
+     "quelle": {
+      "id": "inzahlungnahme",
+      "name_de": "Inzahlungnahme",
+      "name_en": "Trade-in"
+     },
+     "verkaeufertyp": "verkaeufertyp_1"
+    }
+   },
+   {
+    "nr": 91,
+    "tag": 28,
+    "markttag": 189,
+    "id": "probefahrt_durchgefuehrt",
+    "parameter": {
+     "auffaelligkeiten": "auffaelligkeiten_0",
+     "fahrzeug": "fahrzeug_1",
+     "mit": "mit_3",
+     "zweck": "b"
+    }
+   },
+   {
+    "nr": 92,
+    "tag": 28,
+    "markttag": 189,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "forderung_eur": 7933,
+     "grund": "c",
+     "kunde": "kunde_3",
+     "reklamation": "reklamation_1",
+     "tage_nach_verkauf": "tage_nach_verkauf_4"
+    }
+   },
+   {
+    "nr": 93,
+    "tag": 28,
+    "markttag": 189,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 5344,
+     "einnahmen_eur": 1577,
+     "ergebnis_eur": 21421,
+     "liquiditaet_eur": 1055,
+     "tag": 25
+    }
+   },
+   {
+    "nr": 94,
+    "tag": 29,
+    "markttag": 196,
+    "id": "fahrzeug_verkauft",
+    "parameter": {
+     "differenzbesteuerung": true,
+     "einkaufspreis_eur": 6286,
+     "fahrzeug": "fahrzeug_4",
+     "kanal": {
+      "id": "hof",
+      "name_de": "Hof und Schauraum",
+      "name_en": "Yard and showroom"
+     },
+     "kunde": "kunde_1",
+     "markttage": 4,
+     "rohertrag_eur": 24737,
+     "standtage": 23,
+     "verkaufspreis_eur": 21588
+    }
+   },
+   {
+    "nr": 95,
+    "tag": 29,
+    "markttag": 196,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_0",
+     "gebot_eur": 14746,
+     "los": "los_4",
+     "runde": 18
+    }
+   },
+   {
+    "nr": 96,
+    "tag": 29,
+    "markttag": 196,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 507,
+     "einnahmen_eur": 9132,
+     "ergebnis_eur": 20705,
+     "liquiditaet_eur": 7643,
+     "tag": 2
+    }
+   },
+   {
+    "nr": 97,
+    "tag": 30,
+    "markttag": 203,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_0",
+     "forderung_eur": 1753,
+     "grund": "a",
+     "kunde": "kunde_4",
+     "reklamation": "reklamation_1",
+     "tage_nach_verkauf": "tage_nach_verkauf_0"
+    }
+   },
+   {
+    "nr": 98,
+    "tag": 30,
+    "markttag": 203,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 15930,
+     "einnahmen_eur": 18772,
+     "ergebnis_eur": 10782,
+     "liquiditaet_eur": 7796,
+     "tag": 34
+    }
+   },
+   {
+    "nr": 99,
+    "tag": 31,
+    "markttag": 210,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_4",
+     "gebot_eur": 13298,
+     "los": "los_4",
+     "runde": 19
+    }
+   },
+   {
+    "nr": 100,
+    "tag": 31,
+    "markttag": 210,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_3",
+     "fahrzeug": "fahrzeug_3",
+     "preisforderung_eur": 9262,
+     "quelle": {
+      "id": "bekanntenkreis",
+      "name_de": "Tipp aus dem Bekanntenkreis",
+      "name_en": "Tip-off from an acquaintance",
+      "_begruendung": "Vom Inhaberauftrag verlangt. Traegt die Personenketten aus R4 und die Fundliste aus R9 (M16: Hinweise statt Wuerfel); haengt am Ruf in der Nachbarschaft, nicht am Geld.",
+      "_herkunft": "k9_einkauf_inspektion.json"
+     },
+     "verkaeufertyp": "verkaeufertyp_1"
+    }
+   },
+   {
+    "nr": 101,
+    "tag": 31,
+    "markttag": 210,
+    "id": "probefahrt_durchgefuehrt",
+    "parameter": {
+     "auffaelligkeiten": "auffaelligkeiten_3",
+     "fahrzeug": "fahrzeug_3",
+     "mit": "mit_0",
+     "zweck": "a"
+    }
+   },
+   {
+    "nr": 102,
+    "tag": 31,
+    "markttag": 210,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 13117,
+     "einnahmen_eur": 18307,
+     "ergebnis_eur": 3621,
+     "liquiditaet_eur": 6049,
+     "tag": 7
+    }
+   },
+   {
+    "nr": 103,
+    "tag": 32,
+    "markttag": 217,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_3",
+     "fahrzeug": "fahrzeug_0",
+     "preisforderung_eur": 3774,
+     "quelle": {
+      "id": "inzahlungnahme",
+      "name_de": "Inzahlungnahme",
+      "name_en": "Trade-in"
+     },
+     "verkaeufertyp": "verkaeufertyp_0"
+    }
+   },
+   {
+    "nr": 104,
+    "tag": 32,
+    "markttag": 217,
+    "id": "probefahrt_durchgefuehrt",
+    "parameter": {
+     "auffaelligkeiten": "auffaelligkeiten_4",
+     "fahrzeug": "fahrzeug_2",
+     "mit": "mit_1",
+     "zweck": "a"
+    }
+   },
+   {
+    "nr": 105,
+    "tag": 32,
+    "markttag": 217,
+    "id": "beschwerde_oeffentlich",
+    "parameter": {
+     "kanal": {
+      "id": "onlineboerse",
+      "name_de": "Onlineboerse",
+      "name_en": "Online marketplace"
+     },
+     "kunde": "kunde_0",
+     "reichweite": "b",
+     "thema": "b"
+    }
+   },
+   {
+    "nr": 106,
+    "tag": 32,
+    "markttag": 217,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_3",
+     "gebot_eur": 22729,
+     "los": "los_0",
+     "runde": 24
+    }
+   },
+   {
+    "nr": 107,
+    "tag": 32,
+    "markttag": 217,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 12689,
+     "einnahmen_eur": 18083,
+     "ergebnis_eur": 3002,
+     "liquiditaet_eur": 21605,
+     "tag": 2
+    }
+   },
+   {
+    "nr": 108,
+    "tag": 33,
+    "markttag": 224,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_2",
+     "kommission_eur": 24804,
+     "los": "los_2",
+     "transport_eur": 21514,
+     "zuschlag_eur": 16594
+    }
+   },
+   {
+    "nr": 109,
+    "tag": 33,
+    "markttag": 224,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 18248,
+     "einnahmen_eur": 23838,
+     "ergebnis_eur": 10842,
+     "liquiditaet_eur": 17342,
+     "tag": 32
+    }
+   },
+   {
+    "nr": 110,
+    "tag": 34,
+    "markttag": 231,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_4",
+     "fahrzeug": "fahrzeug_0",
+     "preisforderung_eur": 20564,
+     "quelle": {
+      "id": "haendlerauktion",
+      "name_de": "Haendlerauktion",
+      "name_en": "Dealer auction"
+     },
+     "verkaeufertyp": "verkaeufertyp_3"
+    }
+   },
+   {
+    "nr": 111,
+    "tag": 34,
+    "markttag": 231,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_3",
+     "kommission_eur": 21560,
+     "los": "los_2",
+     "transport_eur": 7778,
+     "zuschlag_eur": 3067
+    }
+   },
+   {
+    "nr": 112,
+    "tag": 34,
+    "markttag": 231,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 19083,
+     "einnahmen_eur": 6305,
+     "ergebnis_eur": 15531,
+     "liquiditaet_eur": 16875,
+     "tag": 28
+    }
+   },
+   {
+    "nr": 113,
+    "tag": 35,
+    "markttag": 238,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_3",
+     "fahrzeug": "fahrzeug_4",
+     "preisforderung_eur": 21689,
+     "quelle": {
+      "id": "leasingrueckgabe",
+      "name_de": "Leasingruecklauf",
+      "name_en": "Lease return"
+     },
+     "verkaeufertyp": "verkaeufertyp_1"
+    }
+   },
+   {
+    "nr": 114,
+    "tag": 35,
+    "markttag": 238,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 1017,
+     "fahrzeug": "fahrzeug_3",
+     "kaufpreis_eur": 23394,
+     "marktwert_eur": 21553,
+     "quelle": {
+      "id": "behoerdenverkauf",
+      "name_de": "Behoerdenverkauf",
+      "name_en": "Public authority sale"
+     },
+     "tag": 27,
+     "verkaeufer": "verkaeufer_0"
+    }
+   },
+   {
+    "nr": 115,
+    "tag": 35,
+    "markttag": 238,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "kommission_eur": 20165,
+     "los": "los_1",
+     "transport_eur": 9960,
+     "zuschlag_eur": 3522
+    }
+   },
+   {
+    "nr": 116,
+    "tag": 35,
+    "markttag": 238,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 17609,
+     "einnahmen_eur": 929,
+     "ergebnis_eur": 11445,
+     "liquiditaet_eur": 23583,
+     "tag": 18
+    }
+   },
+   {
+    "nr": 117,
+    "tag": 36,
+    "markttag": 245,
+    "id": "wertschaetzung_aufgeloest",
+    "parameter": {
+     "abweichung_prozent": 1294,
+     "fahrzeug": "fahrzeug_1",
+     "geschaetzter_wert_eur": 3661,
+     "marktwert_eur": 4422
+    }
+   },
+   {
+    "nr": 118,
+    "tag": 36,
+    "markttag": 245,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_3",
+     "fahrzeug": "fahrzeug_3",
+     "preisforderung_eur": 13456,
+     "quelle": {
+      "id": "zeitungsanzeige",
+      "name_de": "Zeitungsanzeige",
+      "name_en": "Newspaper advert",
+      "_begruendung": "Vom Inhaberauftrag ausdruecklich als eigene Quelle verlangt. Unterscheidet sich vom Privatinserat durch sehr wenige Angaben (kein Pflichtfeldsatz, keine Fotos), dafuer kaum Konkurrenz: der Informationsmangel ist die Spielmechanik.",
+      "_herkunft": "k9_einkauf_inspektion.json"
+     },
+     "verkaeufertyp": "verkaeufertyp_0"
+    }
+   },
+   {
+    "nr": 119,
+    "tag": 36,
+    "markttag": 245,
+    "id": "probefahrt_durchgefuehrt",
+    "parameter": {
+     "auffaelligkeiten": "auffaelligkeiten_1",
+     "fahrzeug": "fahrzeug_3",
+     "mit": "mit_1",
+     "zweck": "c"
+    }
+   },
+   {
+    "nr": 120,
+    "tag": 36,
+    "markttag": 245,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 1379,
+     "einnahmen_eur": 13610,
+     "ergebnis_eur": 14424,
+     "liquiditaet_eur": 5475,
+     "tag": 30
+    }
+   },
+   {
+    "nr": 121,
+    "tag": 37,
+    "markttag": 252,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_1",
+     "fahrzeug": "fahrzeug_1",
+     "preisforderung_eur": 22509,
+     "quelle": {
+      "id": "zeitungsanzeige",
+      "name_de": "Zeitungsanzeige",
+      "name_en": "Newspaper advert",
+      "_begruendung": "Vom Inhaberauftrag ausdruecklich als eigene Quelle verlangt. Unterscheidet sich vom Privatinserat durch sehr wenige Angaben (kein Pflichtfeldsatz, keine Fotos), dafuer kaum Konkurrenz: der Informationsmangel ist die Spielmechanik.",
+      "_herkunft": "k9_einkauf_inspektion.json"
+     },
+     "verkaeufertyp": "verkaeufertyp_1"
+    }
+   },
+   {
+    "nr": 122,
+    "tag": 37,
+    "markttag": 252,
+    "id": "wertschaetzung_aufgeloest",
+    "parameter": {
+     "abweichung_prozent": 2620,
+     "fahrzeug": "fahrzeug_1",
+     "geschaetzter_wert_eur": 2355,
+     "marktwert_eur": 1248
+    }
+   },
+   {
+    "nr": 123,
+    "tag": 37,
+    "markttag": 252,
+    "id": "fahrzeug_verkauft",
+    "parameter": {
+     "differenzbesteuerung": false,
+     "einkaufspreis_eur": 15485,
+     "fahrzeug": "fahrzeug_2",
+     "kanal": {
+      "id": "flottenvertrag",
+      "name_de": "Flottenvertrag",
+      "name_en": "Fleet contract"
+     },
+     "kunde": "kunde_4",
+     "markttage": 23,
+     "rohertrag_eur": 22281,
+     "standtage": 23,
+     "verkaufspreis_eur": 14118
+    }
+   },
+   {
+    "nr": 124,
+    "tag": 37,
+    "markttag": 252,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_0",
+     "gebot_eur": 12242,
+     "los": "los_4",
+     "runde": 1
+    }
+   },
+   {
+    "nr": 125,
+    "tag": 37,
+    "markttag": 252,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 19995,
+     "einnahmen_eur": 23020,
+     "ergebnis_eur": 1755,
+     "liquiditaet_eur": 13021,
+     "tag": 12
+    }
+   },
+   {
+    "nr": 126,
+    "tag": 38,
+    "markttag": 259,
+    "id": "probefahrt_durchgefuehrt",
+    "parameter": {
+     "auffaelligkeiten": "auffaelligkeiten_0",
+     "fahrzeug": "fahrzeug_4",
+     "mit": "mit_2",
+     "zweck": "b"
+    }
+   },
+   {
+    "nr": 127,
+    "tag": 38,
+    "markttag": 259,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "gebot_eur": 14640,
+     "los": "los_1",
+     "runde": 17
+    }
+   },
+   {
+    "nr": 128,
+    "tag": 38,
+    "markttag": 259,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 24050,
+     "einnahmen_eur": 24442,
+     "ergebnis_eur": 14900,
+     "liquiditaet_eur": 14813,
+     "tag": 5
+    }
+   },
+   {
+    "nr": 129,
+    "tag": 39,
+    "markttag": 266,
+    "id": "wertschaetzung_aufgeloest",
+    "parameter": {
+     "abweichung_prozent": 2181,
+     "fahrzeug": "fahrzeug_0",
+     "geschaetzter_wert_eur": 5743,
+     "marktwert_eur": 15353
+    }
+   },
+   {
+    "nr": 130,
+    "tag": 39,
+    "markttag": 266,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_4",
+     "kommission_eur": 20894,
+     "los": "los_4",
+     "transport_eur": 10765,
+     "zuschlag_eur": 19262
+    }
+   },
+   {
+    "nr": 131,
+    "tag": 39,
+    "markttag": 266,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_2",
+     "fahrzeug": "fahrzeug_4",
+     "preisforderung_eur": 10901,
+     "quelle": {
+      "id": "leasingrueckgabe",
+      "name_de": "Leasingruecklauf",
+      "name_en": "Lease return"
+     },
+     "verkaeufertyp": "verkaeufertyp_3"
+    }
+   },
+   {
+    "nr": 132,
+    "tag": 39,
+    "markttag": 266,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 5920,
+     "einnahmen_eur": 15763,
+     "ergebnis_eur": 15963,
+     "liquiditaet_eur": 2963,
+     "tag": 32
+    }
+   },
+   {
+    "nr": 133,
+    "tag": 40,
+    "markttag": 273,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "forderung_eur": 10347,
+     "grund": "c",
+     "kunde": "kunde_3",
+     "reklamation": "reklamation_3",
+     "tage_nach_verkauf": "tage_nach_verkauf_1"
+    }
+   },
+   {
+    "nr": 134,
+    "tag": 40,
+    "markttag": 273,
+    "id": "wertschaetzung_aufgeloest",
+    "parameter": {
+     "abweichung_prozent": 2497,
+     "fahrzeug": "fahrzeug_4",
+     "geschaetzter_wert_eur": 5223,
+     "marktwert_eur": 19864
+    }
+   },
+   {
+    "nr": 135,
+    "tag": 40,
+    "markttag": 273,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 1482,
+     "einnahmen_eur": 13727,
+     "ergebnis_eur": 7257,
+     "liquiditaet_eur": 5344,
+     "tag": 15
+    }
+   },
+   {
+    "nr": 136,
+    "tag": 41,
+    "markttag": 280,
+    "id": "wertschaetzung_aufgeloest",
+    "parameter": {
+     "abweichung_prozent": 1206,
+     "fahrzeug": "fahrzeug_0",
+     "geschaetzter_wert_eur": 13627,
+     "marktwert_eur": 755
+    }
+   },
+   {
+    "nr": 137,
+    "tag": 41,
+    "markttag": 280,
+    "id": "fahrzeug_verkauft",
+    "parameter": {
+     "differenzbesteuerung": false,
+     "einkaufspreis_eur": 24358,
+     "fahrzeug": "fahrzeug_3",
+     "kanal": {
+      "id": "hof",
+      "name_de": "Hof und Schauraum",
+      "name_en": "Yard and showroom"
+     },
+     "kunde": "kunde_3",
+     "markttage": 30,
+     "rohertrag_eur": 11235,
+     "standtage": 9,
+     "verkaufspreis_eur": 22647
+    }
+   },
+   {
+    "nr": 138,
+    "tag": 41,
+    "markttag": 280,
+    "id": "wertschaetzung_aufgeloest",
+    "parameter": {
+     "abweichung_prozent": 1968,
+     "fahrzeug": "fahrzeug_1",
+     "geschaetzter_wert_eur": 18057,
+     "marktwert_eur": 20104
+    }
+   },
+   {
+    "nr": 139,
+    "tag": 41,
+    "markttag": 280,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "forderung_eur": 18291,
+     "grund": "b",
+     "kunde": "kunde_4",
+     "reklamation": "reklamation_1",
+     "tage_nach_verkauf": "tage_nach_verkauf_4"
+    }
+   },
+   {
+    "nr": 140,
+    "tag": 41,
+    "markttag": 280,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 10658,
+     "einnahmen_eur": 7540,
+     "ergebnis_eur": 13915,
+     "liquiditaet_eur": 15694,
+     "tag": 30
+    }
+   },
+   {
+    "nr": 141,
+    "tag": 42,
+    "markttag": 287,
+    "id": "probefahrt_durchgefuehrt",
+    "parameter": {
+     "auffaelligkeiten": "auffaelligkeiten_2",
+     "fahrzeug": "fahrzeug_4",
+     "mit": "mit_0",
+     "zweck": "a"
+    }
+   },
+   {
+    "nr": 142,
+    "tag": 42,
+    "markttag": 287,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 2746,
+     "einnahmen_eur": 630,
+     "ergebnis_eur": 7226,
+     "liquiditaet_eur": 23294,
+     "tag": 31
+    }
+   },
+   {
+    "nr": 143,
+    "tag": 43,
+    "markttag": 294,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 454,
+     "fahrzeug": "fahrzeug_4",
+     "kaufpreis_eur": 22816,
+     "marktwert_eur": 9789,
+     "quelle": {
+      "id": "nachlass",
+      "name_de": "Nachlass",
+      "name_en": "Estate sale"
+     },
+     "tag": 11,
+     "verkaeufer": "verkaeufer_3"
+    }
+   },
+   {
+    "nr": 144,
+    "tag": 43,
+    "markttag": 294,
+    "id": "wertschaetzung_aufgeloest",
+    "parameter": {
+     "abweichung_prozent": 1536,
+     "fahrzeug": "fahrzeug_4",
+     "geschaetzter_wert_eur": 7329,
+     "marktwert_eur": 10797
+    }
+   },
+   {
+    "nr": 145,
+    "tag": 43,
+    "markttag": 294,
+    "id": "fahrzeug_verkauft",
+    "parameter": {
+     "differenzbesteuerung": true,
+     "einkaufspreis_eur": 16955,
+     "fahrzeug": "fahrzeug_2",
+     "kanal": {
+      "id": "flottenvertrag",
+      "name_de": "Flottenvertrag",
+      "name_en": "Fleet contract"
+     },
+     "kunde": "kunde_3",
+     "markttage": 24,
+     "rohertrag_eur": 24283,
+     "standtage": 5,
+     "verkaufspreis_eur": 8923
+    }
+   },
+   {
+    "nr": 146,
+    "tag": 43,
+    "markttag": 294,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 7955,
+     "einnahmen_eur": 21638,
+     "ergebnis_eur": 16991,
+     "liquiditaet_eur": 10650,
+     "tag": 12
+    }
+   },
+   {
+    "nr": 147,
+    "tag": 44,
+    "markttag": 301,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_3",
+     "gebot_eur": 18959,
+     "los": "los_1",
+     "runde": 15
+    }
+   },
+   {
+    "nr": 148,
+    "tag": 44,
+    "markttag": 301,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 1431,
+     "fahrzeug": "fahrzeug_4",
+     "kaufpreis_eur": 18565,
+     "marktwert_eur": 11305,
+     "quelle": {
+      "id": "leasingrueckgabe",
+      "name_de": "Leasingruecklauf",
+      "name_en": "Lease return"
+     },
+     "tag": 11,
+     "verkaeufer": "verkaeufer_1"
+    }
+   },
+   {
+    "nr": 149,
+    "tag": 44,
+    "markttag": 301,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_2",
+     "gebot_eur": 20452,
+     "los": "los_0",
+     "runde": 32
+    }
+   },
+   {
+    "nr": 150,
+    "tag": 44,
+    "markttag": 301,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 13043,
+     "einnahmen_eur": 16775,
+     "ergebnis_eur": 652,
+     "liquiditaet_eur": 2767,
+     "tag": 33
+    }
+   },
+   {
+    "nr": 151,
+    "tag": 45,
+    "markttag": 308,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_4",
+     "kommission_eur": 8918,
+     "los": "los_3",
+     "transport_eur": 20096,
+     "zuschlag_eur": 20784
+    }
+   },
+   {
+    "nr": 152,
+    "tag": 45,
+    "markttag": 308,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 1365,
+     "fahrzeug": "fahrzeug_0",
+     "kaufpreis_eur": 7928,
+     "marktwert_eur": 15764,
+     "quelle": {
+      "id": "bekanntenkreis",
+      "name_de": "Tipp aus dem Bekanntenkreis",
+      "name_en": "Tip-off from an acquaintance",
+      "_begruendung": "Vom Inhaberauftrag verlangt. Traegt die Personenketten aus R4 und die Fundliste aus R9 (M16: Hinweise statt Wuerfel); haengt am Ruf in der Nachbarschaft, nicht am Geld.",
+      "_herkunft": "k9_einkauf_inspektion.json"
+     },
+     "tag": 35,
+     "verkaeufer": "verkaeufer_1"
+    }
+   },
+   {
+    "nr": 153,
+    "tag": 45,
+    "markttag": 308,
+    "id": "beschwerde_oeffentlich",
+    "parameter": {
+     "kanal": {
+      "id": "onlineboerse",
+      "name_de": "Onlineboerse",
+      "name_en": "Online marketplace"
+     },
+     "kunde": "kunde_1",
+     "reichweite": "c",
+     "thema": "a"
+    }
+   },
+   {
+    "nr": 154,
+    "tag": 45,
+    "markttag": 308,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 5116,
+     "einnahmen_eur": 12661,
+     "ergebnis_eur": 4248,
+     "liquiditaet_eur": 4257,
+     "tag": 10
+    }
+   },
+   {
+    "nr": 155,
+    "tag": 46,
+    "markttag": 315,
+    "id": "beschwerde_oeffentlich",
+    "parameter": {
+     "kanal": {
+      "id": "hof",
+      "name_de": "Hof und Schauraum",
+      "name_en": "Yard and showroom"
+     },
+     "kunde": "kunde_2",
+     "reichweite": "c",
+     "thema": "c"
+    }
+   },
+   {
+    "nr": 156,
+    "tag": 46,
+    "markttag": 315,
+    "id": "beschwerde_oeffentlich",
+    "parameter": {
+     "kanal": {
+      "id": "grosshandel",
+      "name_de": "Grosshandel und Export",
+      "name_en": "Wholesale and export"
+     },
+     "kunde": "kunde_0",
+     "reichweite": "b",
+     "thema": "c"
+    }
+   },
+   {
+    "nr": 157,
+    "tag": 46,
+    "markttag": 315,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 2499,
+     "fahrzeug": "fahrzeug_1",
+     "kaufpreis_eur": 10414,
+     "marktwert_eur": 9373,
+     "quelle": {
+      "id": "bekanntenkreis",
+      "name_de": "Tipp aus dem Bekanntenkreis",
+      "name_en": "Tip-off from an acquaintance",
+      "_begruendung": "Vom Inhaberauftrag verlangt. Traegt die Personenketten aus R4 und die Fundliste aus R9 (M16: Hinweise statt Wuerfel); haengt am Ruf in der Nachbarschaft, nicht am Geld.",
+      "_herkunft": "k9_einkauf_inspektion.json"
+     },
+     "tag": 37,
+     "verkaeufer": "verkaeufer_4"
+    }
+   },
+   {
+    "nr": 158,
+    "tag": 46,
+    "markttag": 315,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_4",
+     "forderung_eur": 20235,
+     "grund": "b",
+     "kunde": "kunde_4",
+     "reklamation": "reklamation_1",
+     "tage_nach_verkauf": "tage_nach_verkauf_3"
+    }
+   },
+   {
+    "nr": 159,
+    "tag": 46,
+    "markttag": 315,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 8833,
+     "einnahmen_eur": 13790,
+     "ergebnis_eur": 20468,
+     "liquiditaet_eur": 23399,
+     "tag": 25
+    }
+   },
+   {
+    "nr": 160,
+    "tag": 47,
+    "markttag": 322,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "forderung_eur": 20865,
+     "grund": "a",
+     "kunde": "kunde_4",
+     "reklamation": "reklamation_3",
+     "tage_nach_verkauf": "tage_nach_verkauf_4"
+    }
+   },
+   {
+    "nr": 161,
+    "tag": 47,
+    "markttag": 322,
+    "id": "wertschaetzung_aufgeloest",
+    "parameter": {
+     "abweichung_prozent": 2149,
+     "fahrzeug": "fahrzeug_1",
+     "geschaetzter_wert_eur": 3510,
+     "marktwert_eur": 3615
+    }
+   },
+   {
+    "nr": 162,
+    "tag": 47,
+    "markttag": 322,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 23688,
+     "einnahmen_eur": 20565,
+     "ergebnis_eur": 7555,
+     "liquiditaet_eur": 15407,
+     "tag": 7
+    }
+   },
+   {
+    "nr": 163,
+    "tag": 48,
+    "markttag": 329,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 660,
+     "fahrzeug": "fahrzeug_0",
+     "kaufpreis_eur": 17584,
+     "marktwert_eur": 20628,
+     "quelle": {
+      "id": "privatinserat",
+      "name_de": "Privatinserat",
+      "name_en": "Private listing"
+     },
+     "tag": 25,
+     "verkaeufer": "verkaeufer_3"
+    }
+   },
+   {
+    "nr": 164,
+    "tag": 48,
+    "markttag": 329,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "gebot_eur": 23023,
+     "los": "los_3",
+     "runde": 11
+    }
+   },
+   {
+    "nr": 165,
+    "tag": 48,
+    "markttag": 329,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 18933,
+     "einnahmen_eur": 7208,
+     "ergebnis_eur": 17696,
+     "liquiditaet_eur": 5128,
+     "tag": 7
+    }
+   },
+   {
+    "nr": 166,
+    "tag": 49,
+    "markttag": 336,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "kommission_eur": 2656,
+     "los": "los_0",
+     "transport_eur": 18706,
+     "zuschlag_eur": 3474
+    }
+   },
+   {
+    "nr": 167,
+    "tag": 49,
+    "markttag": 336,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 19909,
+     "einnahmen_eur": 14885,
+     "ergebnis_eur": 5331,
+     "liquiditaet_eur": 1946,
+     "tag": 9
+    }
+   },
+   {
+    "nr": 168,
+    "tag": 50,
+    "markttag": 343,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "gebot_eur": 22098,
+     "los": "los_0",
+     "runde": 32
+    }
+   },
+   {
+    "nr": 169,
+    "tag": 50,
+    "markttag": 343,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_0",
+     "forderung_eur": 21658,
+     "grund": "c",
+     "kunde": "kunde_2",
+     "reklamation": "reklamation_4",
+     "tage_nach_verkauf": "tage_nach_verkauf_2"
+    }
+   },
+   {
+    "nr": 170,
+    "tag": 50,
+    "markttag": 343,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 9314,
+     "einnahmen_eur": 2965,
+     "ergebnis_eur": 24411,
+     "liquiditaet_eur": 22741,
+     "tag": 32
+    }
+   },
+   {
+    "nr": 171,
+    "tag": 51,
+    "markttag": 350,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_2",
+     "kommission_eur": 22873,
+     "los": "los_0",
+     "transport_eur": 12890,
+     "zuschlag_eur": 12881
+    }
+   },
+   {
+    "nr": 172,
+    "tag": 51,
+    "markttag": 350,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_4",
+     "kommission_eur": 24585,
+     "los": "los_4",
+     "transport_eur": 19131,
+     "zuschlag_eur": 8435
+    }
+   },
+   {
+    "nr": 173,
+    "tag": 51,
+    "markttag": 350,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "gebot_eur": 17021,
+     "los": "los_1",
+     "runde": 3
+    }
+   },
+   {
+    "nr": 174,
+    "tag": 51,
+    "markttag": 350,
+    "id": "fahrzeug_verkauft",
+    "parameter": {
+     "differenzbesteuerung": true,
+     "einkaufspreis_eur": 13709,
+     "fahrzeug": "fahrzeug_2",
+     "kanal": {
+      "id": "onlineboerse",
+      "name_de": "Onlineboerse",
+      "name_en": "Online marketplace"
+     },
+     "kunde": "kunde_0",
+     "markttage": 19,
+     "rohertrag_eur": 13967,
+     "standtage": 6,
+     "verkaufspreis_eur": 14671
+    }
+   },
+   {
+    "nr": 175,
+    "tag": 51,
+    "markttag": 350,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 17665,
+     "einnahmen_eur": 14020,
+     "ergebnis_eur": 18574,
+     "liquiditaet_eur": 14848,
+     "tag": 6
+    }
+   },
+   {
+    "nr": 176,
+    "tag": 52,
+    "markttag": 357,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 2010,
+     "fahrzeug": "fahrzeug_3",
+     "kaufpreis_eur": 2982,
+     "marktwert_eur": 10527,
+     "quelle": {
+      "id": "nachlass",
+      "name_de": "Nachlass",
+      "name_en": "Estate sale"
+     },
+     "tag": 18,
+     "verkaeufer": "verkaeufer_4"
+    }
+   },
+   {
+    "nr": 177,
+    "tag": 52,
+    "markttag": 357,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_2",
+     "forderung_eur": 3990,
+     "grund": "a",
+     "kunde": "kunde_1",
+     "reklamation": "reklamation_3",
+     "tage_nach_verkauf": "tage_nach_verkauf_1"
+    }
+   },
+   {
+    "nr": 178,
+    "tag": 52,
+    "markttag": 357,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_4",
+     "gebot_eur": 23980,
+     "los": "los_0",
+     "runde": 24
+    }
+   },
+   {
+    "nr": 179,
+    "tag": 52,
+    "markttag": 357,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 13933,
+     "einnahmen_eur": 19782,
+     "ergebnis_eur": 17676,
+     "liquiditaet_eur": 3639,
+     "tag": 8
+    }
+   },
+   {
+    "nr": 180,
+    "tag": 53,
+    "markttag": 364,
+    "id": "fahrzeug_verkauft",
+    "parameter": {
+     "differenzbesteuerung": false,
+     "einkaufspreis_eur": 6657,
+     "fahrzeug": "fahrzeug_2",
+     "kanal": {
+      "id": "stammkunde",
+      "name_de": "Stammkunde und Empfehlung",
+      "name_en": "Repeat customer and referral"
+     },
+     "kunde": "kunde_3",
+     "markttage": 2,
+     "rohertrag_eur": 15682,
+     "standtage": 9,
+     "verkaufspreis_eur": 714
+    }
+   },
+   {
+    "nr": 181,
+    "tag": 53,
+    "markttag": 364,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "forderung_eur": 8121,
+     "grund": "b",
+     "kunde": "kunde_1",
+     "reklamation": "reklamation_2",
+     "tage_nach_verkauf": "tage_nach_verkauf_0"
+    }
+   },
+   {
+    "nr": 182,
+    "tag": 53,
+    "markttag": 364,
+    "id": "wertschaetzung_aufgeloest",
+    "parameter": {
+     "abweichung_prozent": 774,
+     "fahrzeug": "fahrzeug_3",
+     "geschaetzter_wert_eur": 14375,
+     "marktwert_eur": 11761
+    }
+   },
+   {
+    "nr": 183,
+    "tag": 53,
+    "markttag": 364,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 16593,
+     "einnahmen_eur": 24740,
+     "ergebnis_eur": 17644,
+     "liquiditaet_eur": 21484,
+     "tag": 23
+    }
+   },
+   {
+    "nr": 184,
+    "tag": 54,
+    "markttag": 371,
+    "id": "auktionsgebot_abgegeben",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "gebot_eur": 13266,
+     "los": "los_0",
+     "runde": 13
+    }
+   },
+   {
+    "nr": 185,
+    "tag": 54,
+    "markttag": 371,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 13754,
+     "einnahmen_eur": 20872,
+     "ergebnis_eur": 7372,
+     "liquiditaet_eur": 20570,
+     "tag": 30
+    }
+   },
+   {
+    "nr": 186,
+    "tag": 55,
+    "markttag": 378,
+    "id": "beschwerde_oeffentlich",
+    "parameter": {
+     "kanal": {
+      "id": "onlineboerse",
+      "name_de": "Onlineboerse",
+      "name_en": "Online marketplace"
+     },
+     "kunde": "kunde_4",
+     "reichweite": "b",
+     "thema": "b"
+    }
+   },
+   {
+    "nr": 187,
+    "tag": 55,
+    "markttag": 378,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_3",
+     "forderung_eur": 13877,
+     "grund": "b",
+     "kunde": "kunde_2",
+     "reklamation": "reklamation_4",
+     "tage_nach_verkauf": "tage_nach_verkauf_0"
+    }
+   },
+   {
+    "nr": 188,
+    "tag": 55,
+    "markttag": 378,
+    "id": "fahrzeug_verkauft",
+    "parameter": {
+     "differenzbesteuerung": false,
+     "einkaufspreis_eur": 18096,
+     "fahrzeug": "fahrzeug_2",
+     "kanal": {
+      "id": "grosshandel",
+      "name_de": "Grosshandel und Export",
+      "name_en": "Wholesale and export"
+     },
+     "kunde": "kunde_3",
+     "markttage": 13,
+     "rohertrag_eur": 7330,
+     "standtage": 38,
+     "verkaufspreis_eur": 18852
+    }
+   },
+   {
+    "nr": 189,
+    "tag": 55,
+    "markttag": 378,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 15897,
+     "einnahmen_eur": 9092,
+     "ergebnis_eur": 21928,
+     "liquiditaet_eur": 16030,
+     "tag": 18
+    }
+   },
+   {
+    "nr": 190,
+    "tag": 56,
+    "markttag": 385,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_0",
+     "forderung_eur": 8626,
+     "grund": "a",
+     "kunde": "kunde_4",
+     "reklamation": "reklamation_4",
+     "tage_nach_verkauf": "tage_nach_verkauf_2"
+    }
+   },
+   {
+    "nr": 191,
+    "tag": 56,
+    "markttag": 385,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_4",
+     "fahrzeug": "fahrzeug_4",
+     "preisforderung_eur": 7095,
+     "quelle": {
+      "id": "bekanntenkreis",
+      "name_de": "Tipp aus dem Bekanntenkreis",
+      "name_en": "Tip-off from an acquaintance",
+      "_begruendung": "Vom Inhaberauftrag verlangt. Traegt die Personenketten aus R4 und die Fundliste aus R9 (M16: Hinweise statt Wuerfel); haengt am Ruf in der Nachbarschaft, nicht am Geld.",
+      "_herkunft": "k9_einkauf_inspektion.json"
+     },
+     "verkaeufertyp": "verkaeufertyp_1"
+    }
+   },
+   {
+    "nr": 192,
+    "tag": 56,
+    "markttag": 385,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_4",
+     "kommission_eur": 5832,
+     "los": "los_0",
+     "transport_eur": 18940,
+     "zuschlag_eur": 12692
+    }
+   },
+   {
+    "nr": 193,
+    "tag": 56,
+    "markttag": 385,
+    "id": "fahrzeug_gekauft",
+    "parameter": {
+     "abschlag_prozent": 1945,
+     "fahrzeug": "fahrzeug_3",
+     "kaufpreis_eur": 4695,
+     "marktwert_eur": 17865,
+     "quelle": {
+      "id": "behoerdenverkauf",
+      "name_de": "Behoerdenverkauf",
+      "name_en": "Public authority sale"
+     },
+     "tag": 17,
+     "verkaeufer": "verkaeufer_2"
+    }
+   },
+   {
+    "nr": 194,
+    "tag": 56,
+    "markttag": 385,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 15764,
+     "einnahmen_eur": 19694,
+     "ergebnis_eur": 1239,
+     "liquiditaet_eur": 2740,
+     "tag": 30
+    }
+   },
+   {
+    "nr": 195,
+    "tag": 57,
+    "markttag": 392,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_3",
+     "fahrzeug": "fahrzeug_0",
+     "preisforderung_eur": 13908,
+     "quelle": {
+      "id": "bekanntenkreis",
+      "name_de": "Tipp aus dem Bekanntenkreis",
+      "name_en": "Tip-off from an acquaintance",
+      "_begruendung": "Vom Inhaberauftrag verlangt. Traegt die Personenketten aus R4 und die Fundliste aus R9 (M16: Hinweise statt Wuerfel); haengt am Ruf in der Nachbarschaft, nicht am Geld.",
+      "_herkunft": "k9_einkauf_inspektion.json"
+     },
+     "verkaeufertyp": "verkaeufertyp_3"
+    }
+   },
+   {
+    "nr": 196,
+    "tag": 57,
+    "markttag": 392,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 7669,
+     "einnahmen_eur": 7829,
+     "ergebnis_eur": 11659,
+     "liquiditaet_eur": 15615,
+     "tag": 21
+    }
+   },
+   {
+    "nr": 197,
+    "tag": 58,
+    "markttag": 399,
+    "id": "inserat_gesichtet",
+    "parameter": {
+     "angebot": "angebot_4",
+     "fahrzeug": "fahrzeug_0",
+     "preisforderung_eur": 24418,
+     "quelle": {
+      "id": "nachlass",
+      "name_de": "Nachlass",
+      "name_en": "Estate sale"
+     },
+     "verkaeufertyp": "verkaeufertyp_0"
+    }
+   },
+   {
+    "nr": 198,
+    "tag": 58,
+    "markttag": 399,
+    "id": "reklamation_eingegangen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_3",
+     "forderung_eur": 24587,
+     "grund": "a",
+     "kunde": "kunde_3",
+     "reklamation": "reklamation_3",
+     "tage_nach_verkauf": "tage_nach_verkauf_1"
+    }
+   },
+   {
+    "nr": 199,
+    "tag": 58,
+    "markttag": 399,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 23161,
+     "einnahmen_eur": 8839,
+     "ergebnis_eur": 2465,
+     "liquiditaet_eur": 3010,
+     "tag": 13
+    }
+   },
+   {
+    "nr": 200,
+    "tag": 59,
+    "markttag": 406,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_1",
+     "kommission_eur": 10046,
+     "los": "los_2",
+     "transport_eur": 19510,
+     "zuschlag_eur": 21446
+    }
+   },
+   {
+    "nr": 201,
+    "tag": 59,
+    "markttag": 406,
+    "id": "probefahrt_durchgefuehrt",
+    "parameter": {
+     "auffaelligkeiten": "auffaelligkeiten_1",
+     "fahrzeug": "fahrzeug_2",
+     "mit": "mit_1",
+     "zweck": "a"
+    }
+   },
+   {
+    "nr": 202,
+    "tag": 59,
+    "markttag": 406,
+    "id": "probefahrt_durchgefuehrt",
+    "parameter": {
+     "auffaelligkeiten": "auffaelligkeiten_4",
+     "fahrzeug": "fahrzeug_3",
+     "mit": "mit_3",
+     "zweck": "a"
+    }
+   },
+   {
+    "nr": 203,
+    "tag": 59,
+    "markttag": 406,
+    "id": "auktion_gewonnen",
+    "parameter": {
+     "fahrzeug": "fahrzeug_0",
+     "kommission_eur": 2559,
+     "los": "los_2",
+     "transport_eur": 19426,
+     "zuschlag_eur": 17196
+    }
+   },
+   {
+    "nr": 204,
+    "tag": 59,
+    "markttag": 406,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 8045,
+     "einnahmen_eur": 19203,
+     "ergebnis_eur": 10514,
+     "liquiditaet_eur": 7850,
+     "tag": 31
+    }
+   },
+   {
+    "nr": 205,
+    "tag": 60,
+    "markttag": 413,
+    "id": "beschwerde_oeffentlich",
+    "parameter": {
+     "kanal": {
+      "id": "grosshandel",
+      "name_de": "Grosshandel und Export",
+      "name_en": "Wholesale and export"
+     },
+     "kunde": "kunde_1",
+     "reichweite": "a",
+     "thema": "b"
+    }
+   },
+   {
+    "nr": 206,
+    "tag": 60,
+    "markttag": 413,
+    "id": "tag_abgeschlossen",
+    "parameter": {
+     "ausgaben_eur": 21199,
+     "einnahmen_eur": 17903,
+     "ergebnis_eur": 23259,
+     "liquiditaet_eur": 8823,
+     "tag": 15
+    }
+   }
+  ],
+  "pruefsumme": "75b52da02b784ff09b26b9d4b60a10e8d1d9a3fc9730cff707ca83ece102a768"
+ },
+ "statistik": {
+  "abende_ausgeruht": 0,
+  "abende_gearbeitet": 0,
+  "abende_mit_menschen": 0,
+  "abkuerzungen_genutzt": 0,
+  "abschlussblaetter_gefaltet": 0,
+  "abschlussquote": null,
+  "albumfelder_gefuellt": 0,
+  "albumfelder_in_bestzustand": 0,
+  "albumsets_abgeschlossen": 0,
+  "altlasten_bereinigt": 0,
+  "anfragen_eingegangen": 0,
+  "anfragen_verfallen": 0,
+  "angebote_gesichtet": 16,
+  "angebote_ohne_verhandlung": 0,
+  "antriebe_gehandelt": 15,
+  "arbeitsvorgaenge": 0,
+  "argumente_wirksam": 0,
+  "aufbereitungen": 0,
+  "aufbereitungen_unter_drei_tagen": 0,
+  "aufbereitungskosten": 0,
+  "auftraege_abgelehnt": 0,
+  "auftraege_angeboten": 0,
+  "auftraege_angenommen": 0,
+  "auftraege_erfuellt": 0,
+  "auftraege_gescheitert": 0,
+  "auftragserfuellungsquote": null,
+  "auftragspraemien": 0,
+  "auktionen_besucht": 0,
+  "auktionen_gewonnen": 21,
+  "auktionsgebote": 18,
+  "auktionslimits_gesetzt": 0,
+  "auktionsquote": 11667,
+  "ausbaukosten": 0,
+  "ausbauplanungen_verworfen": 0,
+  "ausbaustufen_abgeschlossen": 0,
+  "ausgestellte_sammlerfahrzeuge": 0,
+  "auszeichnungen": 0,
+  "baujahrzehnte_gehandelt": 17,
+  "bedarfsermittlungen": 0,
+  "bedingungen_gestellt": 0,
+  "begruendungslisten_gesehen": 0,
+  "belegung_mittel": 8824,
+  "beratungen": 0,
+  "besichtigungen_durchgefuehrt": 0,
+  "beste_hinweisquote": null,
+  "beste_standzeitersparnis": 30,
+  "beste_treffergenauigkeit": 2620,
+  "beste_zb_treffergenauigkeit": null,
+  "bester_einkaufsabschlag": 2499,
+  "bester_monatsgewinn": null,
+  "bester_quartalsgewinn": null,
+  "bester_verhandlungsgewinn": null,
+  "bestes_wochenlage_perzentil": null,
+  "bestleistungen_aufgestellt": 0,
+  "besucher": 0,
+  "bewerbungsgespraeche": 0,
+  "bewertungen": 0,
+  "beziehungen_abgekuehlt": 0,
+  "beziehungsstufen_erreicht": 0,
+  "bildschirmwechsel": 0,
+  "buchungsfehler": 0,
+  "bussgelder": 0,
+  "chronikeintraege": 0,
+  "delegationen_zurueckgenommen": 0,
+  "delegationsanteil": null,
+  "delegierte_aufgaben": 0,
+  "delegierte_gespraeche": 0,
+  "diagnosen_bestaetigt": 0,
+  "diagnosetreffer_quote": null,
+  "ehrlichkeitsquote": 0,
+  "eigene_taeuschungen": 0,
+  "eigene_urlaubstage": 0,
+  "eigene_ziele_gesetzt": 0,
+  "einkauf_auktion": 0,
+  "einkauf_import": 0,
+  "einkauf_privat": 0,
+  "einkaufsgrenzen_berechnet": 0,
+  "einkaufsvolumen": 181245,
+  "einladungen_abgelehnt": 0,
+  "einwaende_behandelt": 0,
+  "einwaende_erhalten": 0,
+  "einwaende_mit_beleg_entkraeftet": 0,
+  "einwaende_mit_preis_erledigt": 0,
+  "einwaende_vorweggenommen": 0,
+  "empfehlungen": 0,
+  "entnahme_kuerzungen": 0,
+  "enzyklopaedieeintraege": 0,
+  "erfolge_ausgeblendet": 0,
+  "erfolge_freigeschaltet": 0,
+  "erfolgsgruppen_abgeschlossen": 0,
+  "erkannte_problemjahrgaenge": 0,
+  "fahrzeuge_gekauft": 17,
+  "fahrzeuge_ueber_neunzig_tagen": 0,
+  "fahrzeuge_verkauft": 15,
+  "fahrzeuge_vor_verwertung_bewahrt": 0,
+  "fake_inserate_erkannt": 0,
+  "fertigkeitsstufen_mitarbeiter": 0,
+  "fertigkeitsstufen_spieler": 0,
+  "finanzierungen_vermittelt": 0,
+  "finanzierungsprovision": 0,
+  "flottenfahrzeuge_geliefert": 0,
+  "forderungen_ueberfaellig": 0,
+  "fortbildungen_abgeschlossen": 0,
+  "fundstuecke": 0,
+  "garantiefaelle": 0,
+  "garantiekosten": 0,
+  "gefaelschte_papiere_erkannt": 0,
+  "gegenproben_durchgefuehrt": 0,
+  "grosshandel_verlust": 0,
+  "gutachten_beauftragt": 0,
+  "hall_of_fame_eintraege": 0,
+  "hall_of_fame_vorschlaege": 0,
+  "hebebuehnen": 0,
+  "herausforderungen_angenommen": 0,
+  "herausforderungen_bestanden": 0,
+  "hilfetexte_geoeffnet": 0,
+  "hinweise_erkannt": 0,
+  "hinweise_genutzt": 0,
+  "hinweise_uebersehen": 0,
+  "hinweisquote": null,
+  "historien_geschlossen": 0,
+  "historienfaelle_geloest": 0,
+  "historienluecken_gefunden": 0,
+  "hobbyabende": 0,
+  "hoechste_beziehungsstufe": null,
+  "hoechste_restschuld": null,
+  "hoechste_wohnstufe": null,
+  "hoechster_einzelrohertrag": 24737,
+  "hoechster_entscheidungsanteil": null,
+  "hoechster_ruf_kaeufer": null,
+  "hoechster_spielabschnitt": null,
+  "hoechster_tagesumsatz": 24740,
+  "hoechster_verkaufspreis": 22647,
+  "hofalbumfotos": 0,
+  "hu_vorbereitungen": 0,
+  "hu_vorfuehrungen": 0,
+  "inzahlungnahme_volumen": 0,
+  "inzahlungnahmen": 0,
+  "jahresereignisse_erlebt": 0,
+  "kaeufe_abgelehnt": 0,
+  "kapitel_abgeschlossen": 0,
+  "karosserieformen_gehandelt": 0,
+  "konflikte_entstanden": 0,
+  "konflikte_geloest": 0,
+  "kredite_aufgenommen": 0,
+  "kreditzinsen": 0,
+  "krisenhilfen_erhalten": 0,
+  "kuendigungen": 0,
+  "kultmodelle_gehandelt": 0,
+  "kunden_abgesprungen": 0,
+  "kunden_gehen_gelassen": 0,
+  "kunden_wiedergekommen": 0,
+  "kundenkartei_eintraege": 0,
+  "kundentypen_erkannt": 0,
+  "lagerumschlag": null,
+  "lebensereignisse": 0,
+  "leerlaufphasen": 0,
+  "liegengelassener_erloes": 0,
+  "limitueberschreitungen": 0,
+  "liquiditaetskrisen_ueberwunden": 0,
+  "liquiditaetsvorschauen_geoeffnet": 0,
+  "liquiditaetswarnungen": 0,
+  "maengel_behoben": 0,
+  "maengel_entdeckt": 0,
+  "maengel_offengelegt": 0,
+  "maengel_verschwiegen": 0,
+  "marken_gehandelt": 15,
+  "markttage": 0,
+  "mehrfachinteresse_entscheidungen": 0,
+  "messen_besucht": 0,
+  "mietkosten": 0,
+  "mitarbeiter_eingestellt": 0,
+  "mitarbeiterfehler": 0,
+  "mittlere_abweichung_marktwert": null,
+  "mittlere_bewertung": null,
+  "mittlere_durchlaufzeit": null,
+  "mittlere_reaktionszeit": null,
+  "mittlere_schaetzabweichung": 1748,
+  "mittlere_standtage": 17,
+  "mittlere_zb_schaetzabweichung": null,
+  "mittlerer_einkaufsabschlag": 1227,
+  "modelle_gehandelt": 0,
+  "modelle_mit_vollstaendigem_wissen": 0,
+  "monate_mit_gewinn": 0,
+  "museum_verzicht": 0,
+  "museumsstuecke": 0,
+  "nacharbeiten": 0,
+  "nacharbeitsquote": null,
+  "neue_entscheidungsarten": 0,
+  "notloesungen": 0,
+  "papierpruefungen": 0,
+  "personalkosten": 0,
+  "pfuschfaelle": 0,
+  "pfuschquote": null,
+  "presseberichte": 0,
+  "privatausgaben_summe": 0,
+  "privateinlagen_summe": 0,
+  "privatwagen_behalten": 0,
+  "privatwagen_kilometer": 0,
+  "probefahrten": 15,
+  "projektwagen_fertig": 0,
+  "pruefchecklisten_voll": 0,
+  "pruefkosten_gesamt": 0,
+  "pruefroutinen_angewendet": 0,
+  "pruefungen_sicht": 0,
+  "pruefungen_technik": 0,
+  "pruefungen_vollcheck": 0,
+  "pruefzeit_gesamt": 0,
+  "quartalsziele_erreicht": 0,
+  "quest_entscheidungen": 0,
+  "reklamationen": 21,
+  "reklamationen_km_stand": 0,
+  "reklamationen_technik": 0,
+  "reklamationen_unfall": 0,
+  "reklamationen_zufrieden_geloest": 0,
+  "reklamationsquote": 14000,
+  "reparaturkosten": 0,
+  "rivalenbegegnungen": 0,
+  "rohertrag": 192598,
+  "ruecktritte": 0,
+  "sammlerfahrzeuge_freigegeben": 0,
+  "schiedsstellenfaelle": 0,
+  "schnellverkaeufe": 0,
+  "schnellverkauf_verzicht": 0,
+  "schriftliche_zusagen": 0,
+  "segmente_gehandelt": 15,
+  "serie_auftraege_ohne_nacharbeit": 0,
+  "serie_auktionen_im_limit": 0,
+  "serie_besichtigungen_ohne_uebersehenen_hinweis": 0,
+  "serie_betrug_vor_kauf_erkannt": 17,
+  "serie_kundentyp_richtig_erkannt": 0,
+  "serie_tage_ohne_beschwerde": 14,
+  "serie_tage_ohne_liquiditaetswarnung": 60,
+  "serie_tagesziele": 0,
+  "serie_verhandlungen_ohne_nachlass": 0,
+  "serie_verkaeufe_ohne_reklamation": 2,
+  "smart_repairs": 0,
+  "spieltage": 60,
+  "stadtfeste_besucht": 0,
+  "stammkunden": 0,
+  "stammkunden_verloren": 0,
+  "standkosten_gesamt": 0,
+  "standkosten_je_verkauf": 0,
+  "stellplaetze": 0,
+  "steuern_gezahlt": 0,
+  "szenarien_gespielt": 0,
+  "szenen_gespielt": 0,
+  "tachomanipulationen_erkannt": 0,
+  "taeuschungen_aufgedeckt": 0,
+  "tage_erschoepft": 0,
+  "tagesabschluesse_gelesen": 0,
+  "tagesziele_erreicht": 0,
+  "teile_nicht_lieferbar": 0,
+  "teileentnahmen_aus_lager": 0,
+  "termine_fuer_menschen_abgesagt": 0,
+  "treffen": 0,
+  "uebungsgespraeche": 0,
+  "umsatz": 176488,
+  "umsatzrendite": null,
+  "umzuege": 0,
+  "unfallschaeden_erkannt": 0,
+  "verborgene_maengel_aufgetreten": 0,
+  "verhandlungen": 0,
+  "verhandlungen_erschoepft": 0,
+  "verhandlungen_gescheitert": 0,
+  "verhandlungen_geschlossen": 0,
+  "verhandlungen_ohne_nachlass": 0,
+  "verhandlungserfolgsquote": null,
+  "verkaeufe_differenzbesteuert": 6,
+  "verkaeufe_grosshandel": 0,
+  "verkaeufe_mit_offenlegung": 0,
+  "verkuerzte_gewaehrleistungen": 0,
+  "vorkasse_verluste": 0,
+  "warnzeichen_erkannt": 0,
+  "wasserschaeden_erkannt": 0,
+  "werkstattauftraege": 0,
+  "werkstattkapazitaet_erschoepft_tage": 0,
+  "wertschaetzungen": 0,
+  "wettbewerber_schneller_anzahl": 0,
+  "widersprueche_in_papieren_gefunden": 0,
+  "wiedereinstiege": 0,
+  "wiederkommer_mit_termin": 0,
+  "wochenenden_frei": 0,
+  "wochenlagen_gespielt": 0,
+  "wochenziele_erreicht": 0,
+  "zb_schaetzungen": 0,
+  "zeitraffer_halte": 0,
+  "zertifikate": 0,
+  "ziele_abgewaehlt": 0,
+  "zugestaendnisse_gegeben": 0,
+  "zusagen_gebrochen": 0,
+  "zusatzgeschaeft_deckungsbeitrag": 0,
+  "zusatzgeschaefte_angeboten": 0,
+  "zusatzprodukte_erloes": 0,
+  "zusatzprodukte_verkauft": 0,
+  "zweigbetriebe": 0
+ },
+ "statistik_nicht_berechenbar": [
+  "arbeitsplaetze_gebaut",
+  "bebaute_flaeche",
+  "belegquote_einwaende",
+  "bestgenutzte_flaeche_prozent",
+  "ersparte_lieferzeit",
+  "fahrzeuge_ueber_90_markttage",
+  "handelsspanne_mittel",
+  "hoechster_haendlerrang",
+  "hoechster_werkstattanteil",
+  "hu_durchfallquote",
+  "inhaberentnahme_gesamt",
+  "krankheitstage_mitarbeiter",
+  "luecken_im_lebenslauf_gefunden",
+  "produktive_stunden",
+  "produktivitaetsquote",
+  "rohertrag_mittel",
+  "schaetzfehler_mittel",
+  "serie_abende_ohne_arbeit",
+  "serie_aufbereitung_schnell",
+  "serie_einwaende_ohne_nachlass",
+  "serie_marktmonate_fixkosten_gedeckt",
+  "serie_monate_mit_gewinn",
+  "serie_problemjahrgaenge_vor_dem_kauf",
+  "serie_schaetzungen_unter_fuenf_prozent",
+  "serie_tage_ausgeruht",
+  "serie_tage_im_plus",
+  "serie_wochenziele",
+  "serie_zb_schaetzungen_unter_fuenf_prozent",
+  "standtage_mittel",
+  "teilequalitaet_neuteil_anteil",
+  "urlaubstage_gewaehrt",
+  "vorzeichen_erkannt_quote",
+  "warnzeichen_treffer_quote",
+  "werkstatt_deckungsbeitrag",
+  "werkstatterloes_fremde_fahrzeuge",
+  "zugekaufte_flaeche",
+  "zusatzgeschaeft_abschlussquote"
+ ],
+ "heute": 60,
+ "bedingungen": [
+  {
+   "name": "kanon:ereignis",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "fahrzeug_gekauft",
+    "filter": {
+     "quelle": "haendlerauktion"
+    },
+    "anzahl": 10
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "kanon:statistik",
+   "bedingung": {
+    "form": "statistik",
+    "statistik": "mittlere_schaetzabweichung",
+    "max": 5
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "kanon:und",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 50
+     },
+     {
+      "form": "statistik",
+      "statistik": "ruecktritte",
+      "max": 0
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "kanon:oder",
+   "bedingung": {
+    "form": "oder",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "zertifikat_erworben",
+      "filter": {
+       "zertifikat": "klassikerbetrieb"
+      }
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "albumset_abgeschlossen",
+      "filter": {
+       "achse": "baujahrzehnte"
+      }
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "kanon:folge",
+   "bedingung": {
+    "form": "folge",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "historienluecke_gefunden"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "tachomanipulation_nachgewiesen",
+      "filter": {
+       "vor_kauf": true
+      }
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "kanon:zeitfenster",
+   "bedingung": {
+    "form": "zeitfenster",
+    "tage": 1,
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "fahrzeug_verkauft",
+     "anzahl": 3
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "kanon:nicht",
+   "bedingung": {
+    "form": "nicht",
+    "bedingung": {
+     "form": "ereignis",
+     "ereignis": "mangel_verschwiegen"
+    }
+   },
+   "erfuellt": true
+  },
+  {
+   "name": "kanon:Einstiegserfolg, soll fast jeder erreich",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "fahrzeug_verkauft",
+    "anzahl": 1
+   },
+   "erfuellt": true
+  },
+  {
+   "name": "kanon:Menge nur mit Qualitaetsbedingung (R8 K.",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 50
+     },
+     {
+      "form": "statistik",
+      "statistik": "reklamationen",
+      "max": 0
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "kanon:Selbstbegrenzung im Privatleben, ein Qua",
+   "bedingung": {
+    "form": "zeitfenster",
+    "tage": 84,
+    "bedingung": {
+     "form": "statistik",
+     "statistik": "verhandlungen_erschoepft",
+     "max": 0
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "kanon:Ehrlicher Weg, ohne Mengen-Grind",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "ehrlichkeitsquote",
+      "min": 100
+     },
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 25
+     },
+     {
+      "form": "nicht",
+      "bedingung": {
+       "form": "ereignis",
+       "ereignis": "eigene_taeuschung_begangen"
+      }
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:hof_angetreten",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "hof_uebernommen"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:erste_schaetzung",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "wertschaetzung_abgegeben"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:erstes_fahrzeug_gekauft",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "fahrzeug_gekauft"
+   },
+   "erfuellt": true
+  },
+  {
+   "name": "erfolg:erstes_inserat",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "fahrzeug_inseriert"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:erste_rechnung",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "einkaufsgrenze_berechnet"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:erster_verkauf",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "fahrzeug_verkauft"
+   },
+   "erfuellt": true
+  },
+  {
+   "name": "erfolg:erster_tagesabschluss",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "tag_abgeschlossen"
+   },
+   "erfuellt": true
+  },
+  {
+   "name": "erfolg:erste_offenlegung",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "offenlegung_vollstaendig"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:handel_acht_sauber",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 8
+     },
+     {
+      "form": "statistik",
+      "statistik": "reklamationen",
+      "max": 0
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:handel_sechzehn_ohne_ruecktritt",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 16
+     },
+     {
+      "form": "statistik",
+      "statistik": "ruecktritte",
+      "max": 0
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:handel_fuenfundzwanzig_ehrlich",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 25
+     },
+     {
+      "form": "statistik",
+      "statistik": "ehrlichkeitsquote",
+      "min": 90
+     },
+     {
+      "form": "statistik",
+      "statistik": "reklamationsquote",
+      "max": 10
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:einkauf_acht_unter_markt",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_gekauft",
+      "min": 8
+     },
+     {
+      "form": "statistik",
+      "statistik": "mittlerer_einkaufsabschlag",
+      "min": 5
+     }
+    ]
+   },
+   "erfuellt": true
+  },
+  {
+   "name": "erfolg:einkauf_sechzehn_wachsam",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_gekauft",
+      "min": 16
+     },
+     {
+      "form": "statistik",
+      "statistik": "serie_betrug_vor_kauf_erkannt",
+      "min": 10
+     }
+    ]
+   },
+   "erfuellt": true
+  },
+  {
+   "name": "erfolg:einkauf_fuenfundzwanzig_treffsicher",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_gekauft",
+      "min": 25
+     },
+     {
+      "form": "statistik",
+      "statistik": "mittlere_schaetzabweichung",
+      "max": 8
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:standzeit_schlaegt_aufschlag",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 15
+     },
+     {
+      "form": "statistik",
+      "statistik": "mittlere_standtage",
+      "max": 40
+     }
+    ]
+   },
+   "erfuellt": true
+  },
+  {
+   "name": "erfolg:langsteher_gerettet",
+   "bedingung": {
+    "form": "folge",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "standtage_schwelle_erreicht",
+      "filter": {
+       "schwelle": 90
+      }
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "fahrzeug_verkauft"
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:kein_grosshandel",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 25
+     },
+     {
+      "form": "statistik",
+      "statistik": "verkaeufe_grosshandel",
+      "max": 0
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:verhandlung_acht_bei_kraeften",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "verhandlungen_geschlossen",
+      "min": 8
+     },
+     {
+      "form": "statistik",
+      "statistik": "verhandlungen_erschoepft",
+      "max": 0
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:verhandlung_sechzehn_erfolgreich",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "verhandlungen_geschlossen",
+      "min": 16
+     },
+     {
+      "form": "statistik",
+      "statistik": "verhandlungserfolgsquote",
+      "min": 60
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:verhandlung_fuenfundzwanzig_ohne_nachlass",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "verhandlungen_geschlossen",
+      "min": 25
+     },
+     {
+      "form": "statistik",
+      "statistik": "serie_verhandlungen_ohne_nachlass",
+      "min": 5
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:zum_schild_verkauft",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "verhandlung_ohne_nachlass_gewonnen"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:winterreifen_statt_nachlass",
+   "bedingung": {
+    "form": "folge",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "zugestaendnis_gemacht"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "verhandlung_ohne_nachlass_gewonnen"
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:papier_schlaegt_bauchgefuehl",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "argument_vorgebracht",
+    "anzahl": 5,
+    "filter": {
+     "belegt_durch": "gutachten"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:gespraech_gedreht",
+   "bedingung": {
+    "form": "folge",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "stimmung_gewechselt"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "verhandlung_geschlossen"
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:grenze_gelesen",
+   "bedingung": {
+    "form": "folge",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "schmerzgrenze_erreicht"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "verhandlung_ohne_nachlass_gewonnen"
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:diagnose_acht_pruefungen",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "pruefungen_technik",
+      "min": 8
+     },
+     {
+      "form": "statistik",
+      "statistik": "diagnosetreffer_quote",
+      "min": 50
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:diagnose_sechzehn_pruefungen",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "pruefungen_technik",
+      "min": 16
+     },
+     {
+      "form": "statistik",
+      "statistik": "diagnosetreffer_quote",
+      "min": 65
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:diagnose_fuenfundzwanzig_pruefungen",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "pruefungen_technik",
+      "min": 25
+     },
+     {
+      "form": "statistik",
+      "statistik": "diagnosetreffer_quote",
+      "min": 80
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:vor_dem_handschlag",
+   "bedingung": {
+    "form": "folge",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "mangel_entdeckt"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "kauf_abgelehnt"
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:die_luecke",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "historienluecke_gefunden"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:zurueckgedreht",
+   "bedingung": {
+    "form": "folge",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "historienluecke_gefunden"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "tachomanipulation_nachgewiesen",
+      "filter": {
+       "vor_kauf": true
+      }
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:ohne_gutachter",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "unfallschaeden_erkannt",
+      "min": 3
+     },
+     {
+      "form": "statistik",
+      "statistik": "gutachten_beauftragt",
+      "max": 0
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:salz_und_schlamm",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "wasserschaden_entdeckt"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:gibt_es_nicht",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "fake_inserat_erkannt"
+     },
+     {
+      "form": "nicht",
+      "bedingung": {
+       "form": "ereignis",
+       "ereignis": "vorkasse_verloren"
+      }
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:haken_dran",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "werkstattauftrag_abgeschlossen",
+    "filter": {
+     "nacharbeit_noetig": false
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:plakette",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "hu_ergebnis",
+    "filter": {
+     "bestanden": true
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:zwanzig_ohne_notloesung",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "werkstattauftraege",
+      "min": 20
+     },
+     {
+      "form": "statistik",
+      "statistik": "notloesungen",
+      "max": 0
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:notloesung_offengelegt",
+   "bedingung": {
+    "form": "folge",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "notloesung_eingebaut"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "mangel_offengelegt"
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:trotzdem_fertig",
+   "bedingung": {
+    "form": "folge",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "teil_nicht_lieferbar"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "werkstattauftrag_abgeschlossen"
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:buehne_steht_nie_still",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "werkstattauftraege",
+      "min": 30
+     },
+     {
+      "form": "statistik",
+      "statistik": "mittlere_durchlaufzeit",
+      "max": 3
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:platz_acht",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "stellplatz_gebaut"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:zweite_buehne",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "hebebuehne_gebaut"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:nicht_mehr_allein",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "mitarbeiter_eingestellt"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:rang_fachhaendler",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "haendlerrang_erreicht",
+    "filter": {
+     "rang": "fachhaendler"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:rang_haus_mit_namen",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "haendlerrang_erreicht",
+    "filter": {
+     "rang": "haus_mit_namen"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:erstes_zertifikat",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "zertifikat_erworben"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:schuldenfrei",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "kredit_abgeloest"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:nie_knapp_geworden",
+   "bedingung": {
+    "form": "statistik",
+    "statistik": "serie_tage_ohne_liquiditaetswarnung",
+    "min": 84
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:erste_seite",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "albumfeld_gefuellt"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:ein_set_voll",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "albumset_abgeschlossen"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:acht_jahrzehnte",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "albumset_abgeschlossen",
+    "filter": {
+     "achse": "baujahrzehnte"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:alle_acht_marken",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "albumset_abgeschlossen",
+    "filter": {
+     "achse": "markensammlung"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:von_klein_bis_oberklasse",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "albumset_abgeschlossen",
+    "filter": {
+     "achse": "segmentsammlung"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:nicht_zu_verkaufen",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "museumsstueck_aufgenommen"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:dem_hinweis_gefolgt",
+   "bedingung": {
+    "form": "folge",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "fundliste_hinweis_erhalten"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "fundstueck_gefunden"
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:halbes_nachschlagewerk",
+   "bedingung": {
+    "form": "statistik",
+    "statistik": "enzyklopaedieeintraege",
+    "min": 32
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:kapital_schlaegt_sammlung",
+   "bedingung": {
+    "form": "statistik",
+    "statistik": "sammlerfahrzeuge_freigegeben",
+    "min": 1
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:album_tadellos",
+   "bedingung": {
+    "form": "statistik",
+    "statistik": "albumfelder_in_bestzustand",
+    "min": 12
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:besser_als_letzte_woche",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "wertschaetzungen",
+      "min": 40
+     },
+     {
+      "form": "statistik",
+      "statistik": "mittlere_schaetzabweichung",
+      "max": 6
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:der_blick",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "diagnosen_bestaetigt",
+      "min": 40
+     },
+     {
+      "form": "statistik",
+      "statistik": "diagnosetreffer_quote",
+      "min": 85
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:aktenleser",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "historienfaelle_geloest",
+      "min": 5
+     },
+     {
+      "form": "statistik",
+      "statistik": "historien_geschlossen",
+      "min": 10
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:fuenfzig_mal_nichts_verschwiegen",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 50
+     },
+     {
+      "form": "statistik",
+      "statistik": "ehrlichkeitsquote",
+      "min": 100
+     },
+     {
+      "form": "nicht",
+      "bedingung": {
+       "form": "ereignis",
+       "ereignis": "eigene_taeuschung_begangen"
+      }
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:ein_prozent",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 40
+     },
+     {
+      "form": "statistik",
+      "statistik": "umsatzrendite",
+      "min": 1
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:fuenfundzwanzig_ohne_rueckfrage",
+   "bedingung": {
+    "form": "statistik",
+    "statistik": "serie_verkaeufe_ohne_reklamation",
+    "min": 25
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:sieben_hebel",
+   "bedingung": {
+    "form": "statistik",
+    "statistik": "fertigkeitsstufen_spieler",
+    "min": 21
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:nichts_uebersehen",
+   "bedingung": {
+    "form": "statistik",
+    "statistik": "serie_betrug_vor_kauf_erkannt",
+    "min": 25
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:erster_feierabend",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "abend_entschieden",
+    "filter": {
+     "wahl": "ausruhen"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:am_kuechentisch",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "person_getroffen"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:werkstatt_bleibt_zu",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "wochenende_freigenommen"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:alte_freunde",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "beziehungsstufe_erreicht",
+    "filter": {
+     "stufe": 3
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:der_bleibt",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "privatwagen_behalten"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:quartal_bei_kraeften",
+   "bedingung": {
+    "form": "zeitfenster",
+    "tage": 84,
+    "bedingung": {
+     "form": "statistik",
+     "statistik": "verhandlungen_erschoepft",
+     "max": 0
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:zuhause",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "wohnung_gewechselt"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:menschen_vor_geschaeft",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "termin_abgesagt"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:kapitel_eins",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "kapitel_abgeschlossen",
+    "filter": {
+     "kapitel": 1
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:erste_akte",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "altlast_bereinigt"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:kapitel_drei",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "kapitel_abgeschlossen",
+    "filter": {
+     "kapitel": 3
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:vera_halm",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "rivale_aufgetreten"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:nein_gesagt",
+   "bedingung": {
+    "form": "folge",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "rivalenangebot_erhalten"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "wegwahl_getroffen",
+      "filter": {
+       "weg": "unabhaengig"
+      }
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:weggabelung",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "wegwahl_getroffen"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:epilog",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "epilog_erreicht"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:kleiner_rost",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "mangel_verschwiegen"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:haelt_schon",
+   "bedingung": {
+    "form": "folge",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "notloesung_eingebaut"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "mangel_verschwiegen"
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:nie_erwischt",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "eigene_taeuschungen",
+      "min": 10
+     },
+     {
+      "form": "statistik",
+      "statistik": "taeuschungen_aufgedeckt",
+      "max": 0
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:zwei_zucker",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "person_getroffen",
+    "anzahl": 5,
+    "filter": {
+     "person": "bruno_kessel"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:einmal_an_den_nachbarn",
+   "bedingung": {
+    "form": "folge",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "fahrzeug_verkauft"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "kunde_empfohlen"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "fahrzeug_verkauft"
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:einmal_reingefallen",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "vorkasse_verloren"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:wiedersehen",
+   "bedingung": {
+    "form": "folge",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "fahrzeug_verkauft"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "inserat_gesichtet"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "fahrzeug_gekauft"
+     }
+    ]
+   },
+   "erfuellt": true
+  },
+  {
+   "name": "erfolg:zweiter_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "zweigbetrieb_eroeffnet"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:eigene_regel",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "eigene_ziele_gesetzt",
+      "min": 1
+     },
+     {
+      "form": "statistik",
+      "statistik": "wochenziele_erreicht",
+      "min": 12
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:obere_haelfte",
+   "bedingung": {
+    "form": "statistik",
+    "statistik": "bestes_wochenlage_perzentil",
+    "min": 50
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:zweites_geschaeftsjahr",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "spieljahr_abgeschlossen",
+    "anzahl": 2
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:alles_abgehakt",
+   "bedingung": {
+    "form": "statistik",
+    "statistik": "erfolgsgruppen_abgeschlossen",
+    "min": 11
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "erfolg:institution",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "haendlerrang_erreicht",
+    "filter": {
+     "rang": "institution"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "akt:akt_1",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "hof_uebernommen"
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "akt:akt_2",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "kapitel_abgeschlossen",
+    "filter": {
+     "kapitel": 1
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "akt:akt_3",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "kapitel_abgeschlossen",
+    "filter": {
+     "kapitel": 2
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "akt:akt_4",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "kapitel_abgeschlossen",
+      "filter": {
+       "kapitel": 3
+      }
+     },
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 10
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "akt:akt_5",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "kapitel_abgeschlossen",
+    "filter": {
+     "kapitel": 4
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "akt:akt_6",
+   "bedingung": {
+    "form": "folge",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "wegwahl_getroffen"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "quartal_abgeschlossen"
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_hochzeitsauto",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "jahresereignis_begonnen",
+      "filter": {
+       "kennung": "einkaufsfenster_winter"
+      }
+     },
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 3
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_hanne_billig",
+   "bedingung": {
+    "form": "oder",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "kapitel_abgeschlossen",
+      "filter": {
+       "kapitel": 2
+      }
+     },
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 6
+     }
+    ]
+   },
+   "erfuellt": true
+  },
+  {
+   "name": "quest:nq_hanne_zuverlaessig",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "auftrag_erfuellt",
+      "filter": {
+       "auftrag": "nq_hanne_billig"
+      }
+     },
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 15
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_jonas_mutterauto",
+   "bedingung": {
+    "form": "oder",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "auftrag_erfuellt",
+      "filter": {
+       "auftrag": "nq_jonas_kratzer"
+      }
+     },
+     {
+      "form": "statistik",
+      "statistik": "werkstattauftraege",
+      "min": 8
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_scheune_schartenhof",
+   "bedingung": {
+    "form": "oder",
+    "bedingungen": [
+     {
+      "form": "und",
+      "bedingungen": [
+       {
+        "form": "ereignis",
+        "ereignis": "jahresereignis_begonnen",
+        "filter": {
+         "kennung": "scheunenfundtag"
+        }
+       },
+       {
+        "form": "ereignis",
+        "ereignis": "beziehungsstufe_erreicht",
+        "filter": {
+         "person": "norbert_sahm",
+         "stufe": 1
+        }
+       }
+      ]
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "fundliste_hinweis_erhalten",
+      "filter": {
+       "quelle": "norbert_sahm"
+      }
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_bruno_werkstattwagen",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "beziehungsstufe_erreicht",
+    "filter": {
+     "person": "bruno_kessel",
+     "stufe": 2
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_nachlass_nachbarin",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "beziehungsstufe_erreicht",
+      "filter": {
+       "person": "greta_dornegg",
+       "stufe": 1
+      }
+     },
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 5
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_walters_privatwagen",
+   "bedingung": {
+    "form": "oder",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "kapitel_abgeschlossen",
+      "filter": {
+       "kapitel": 1
+      }
+     },
+     {
+      "form": "statistik",
+      "statistik": "spieltage",
+      "min": 10
+     }
+    ]
+   },
+   "erfuellt": true
+  },
+  {
+   "name": "quest:nq_tacho_serie",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "gutachten_erhalten",
+    "anzahl": 3
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_fake_inserate",
+   "bedingung": {
+    "form": "oder",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "fake_inserat_erkannt"
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "vorkasse_verloren"
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_teichmann_kette",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "quest_entscheidung_getroffen",
+    "filter": {
+     "auftrag": "akt_3",
+     "entscheidung": "teichmann",
+     "wahl": "anerkennen"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_kuell_papiere",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "auktion_gewonnen",
+    "anzahl": 2
+   },
+   "erfuellt": true
+  },
+  {
+   "name": "quest:nq_elfi_lieferwagen",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "jahresereignis_begonnen",
+    "filter": {
+     "kennung": "allradwochen_oberdorne"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_tarek_eigener_wagen",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "person_getroffen",
+    "anzahl": 2,
+    "filter": {
+     "person": "tarek_sonnberg"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_hafenfest_hof",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "jahresereignis_begonnen",
+    "filter": {
+     "kennung": "hafenfest_walbek"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_preiskampf",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "rivale_aufgetreten",
+    "filter": {
+     "anlass": "preiskampf"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_geteilte_auktion",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "auktion_betreten",
+      "anzahl": 2
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "rivale_aufgetreten",
+      "filter": {
+       "anlass": "auktion"
+      }
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_kuell_blindgebot",
+   "bedingung": {
+    "form": "oder",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "kapitel_abgeschlossen",
+      "filter": {
+       "kapitel": 4
+      }
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "auktion_betreten",
+      "anzahl": 3
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_kurzzeitkennzeichen",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "uebergabe_durchgefuehrt",
+    "anzahl": 8
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_umweltzone_tausch",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "jahresereignis_begonnen",
+    "filter": {
+     "kennung": "umweltzonenpruefung"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_betriebspruefung",
+   "bedingung": {
+    "form": "oder",
+    "bedingungen": [
+     {
+      "form": "statistik",
+      "statistik": "buchungsfehler",
+      "min": 3
+     },
+     {
+      "form": "statistik",
+      "statistik": "eigene_taeuschungen",
+      "min": 2
+     },
+     {
+      "form": "statistik",
+      "statistik": "bussgelder",
+      "min": 1
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_serie_ein_satz",
+   "bedingung": {
+    "form": "oder",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "kapitel_abgeschlossen",
+      "filter": {
+       "kapitel": 2
+      }
+     },
+     {
+      "form": "statistik",
+      "statistik": "fahrzeuge_verkauft",
+      "min": 8
+     }
+    ]
+   },
+   "erfuellt": true
+  },
+  {
+   "name": "quest:nq_leserbrief",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "auftrag_erfuellt",
+      "filter": {
+       "auftrag": "nq_serie_ein_satz"
+      }
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "beschwerde_oeffentlich"
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_offene_hebebuehne",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "jahresereignis_begonnen",
+    "filter": {
+     "kennung": "hebebuehnentag"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_jonas_kratzer",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "aufbereitung_abgeschlossen",
+    "anzahl": 3
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_jonas_pruefung",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "auftrag_erfuellt",
+    "filter": {
+     "auftrag": "nq_jonas_kratzer"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_tarek_lehrzeit",
+   "bedingung": {
+    "form": "und",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "auftrag_erfuellt",
+      "filter": {
+       "auftrag": "nq_tarek_eigener_wagen"
+      }
+     },
+     {
+      "form": "ereignis",
+      "ereignis": "beziehungsstufe_erreicht",
+      "filter": {
+       "person": "tarek_sonnberg",
+       "stufe": 2
+      }
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_coupe_herkunft",
+   "bedingung": {
+    "form": "oder",
+    "bedingungen": [
+     {
+      "form": "ereignis",
+      "ereignis": "kapitel_abgeschlossen",
+      "filter": {
+       "kapitel": 2
+      }
+     },
+     {
+      "form": "statistik",
+      "statistik": "papierpruefungen",
+      "min": 4
+     }
+    ]
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_coupe_erstbesitzer",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "auftrag_erfuellt",
+    "filter": {
+     "auftrag": "nq_coupe_herkunft"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_coupe_restaurierung",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "quest_entscheidung_getroffen",
+    "filter": {
+     "auftrag": "nq_coupe_erstbesitzer",
+     "entscheidung": "zustand",
+     "wahl": "restaurieren"
+    }
+   },
+   "erfuellt": false
+  },
+  {
+   "name": "quest:nq_coupe_heimkehr",
+   "bedingung": {
+    "form": "ereignis",
+    "ereignis": "auftrag_erfuellt",
+    "filter": {
+     "auftrag": "nq_coupe_restaurierung"
+    }
+   },
+   "erfuellt": false
+  }
+ ],
+ "bedingungen_ausgelassen": [
+  "kanon:Koennen statt Zeit: zehn Schaetzungen in",
+  "erfolg:drei_tage_fertig",
+  "erfolg:fuenf_prozent",
+  "quest:nq_hanne_rahmenvertrag",
+  "quest:nq_paula_flotte",
+  "quest:nq_lenkeit_zwoelf_plaetze",
+  "quest:nq_jonas_abwerbung",
+  "quest:nq_sibel_andeutung"
+ ]
+}

@@ -1,0 +1,3483 @@
+{
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-28",
+  "kapitel": "K6",
+  "titel": "Spielschleifen, Tagesablauf und Tempo",
+  "status": "Vorschlag (Claude, autorisiert nach CLAUDE.md). Alle Zahlen sind Platzhalter mit Herkunft oder Schaetzung.",
+  "_hinweis": "Taktgeber des Spiels: Tagesphasen, Rhythmen (Woche, Monat, Quartal, Jahr), Freischaltreihenfolge mit Zeitpunkt und Bedingung, Zielstapel, Haltekurven, Leerlaufregeln, Spielabschnitte und Schwierigkeitsgrade. Beschreibung in docs/kapitel/K6-Spielschleifen.md, Pruefung mit tools/validate_pacing.py. Minuten sind Planwerte beim Standardtempo; sie sind nie Bedingung (keine Echtzeitfenster, Kanon trigger_schema).",
+  "_benutzt_kanon": [
+    "ereignisse",
+    "statistiken",
+    "haendlerraenge",
+    "reputationsachsen",
+    "haertegrade",
+    "schnittstellen",
+    "personen",
+    "erholungszustaende",
+    "welt.kalender",
+    "welt.marktzeit"
+  ],
+  "_ergaenzt_kanon": "daten/kanon_vorschlaege/k6_spielschleifen.json (5 Ereignisse, 4 Statistiken)",
+  "_v8_hinweis": "Zielwerte fuer Geld folgen V8 (Handelsspanne rund 10 bis 18 Prozent je Fahrzeug, Umsatzrendite rund 1 Prozent), nicht den Simulationswerten aus K1 17.1, die als zu hoch gemeldet sind.",
+  "zeitmodell": {
+    "_quelle": "Kanon welt.kalender (7-Tage-Woche, Sonntag Ruhetag, 28-Tage-Monat), Kanon welt.marktzeit (Faktor 7), 03 Abschnitt 13 (10 Minuten je Spieltag, Bereich 3 bis 30; erster Tag 15 Minuten)",
+    "minuten_erster_tag": 15,
+    "minuten_normaltag": 10,
+    "minuten_ruhetag": 4,
+    "_ruhetag": "Vorschlag K6: Der Sonntag ist kurz (Wochenabschluss, Privatleben, Planung, kein Kundenverkehr). Samstag ist normal geoeffnet, Kanon welt.kalender.samstag_optional erlaubt das Schliessen.",
+    "ruhetag_jeder_wievielte_tag": 7,
+    "minuten_je_spieltag_bereich": [
+      3,
+      30
+    ],
+    "marktzeit_faktor": 7,
+    "phasenanteile_prozent": {
+      "morgen": 20,
+      "tag": 65,
+      "abend": 15
+    },
+    "abgeleitet_minuten": {
+      "spielwoche": 64,
+      "spielmonat": 256,
+      "quartal": 768,
+      "spieljahr": 3072
+    },
+    "_abgeleitet": "Woche = 6 x 10 + 4 Minuten. Monat = 4 Wochen. Quartal = 12 Wochen, Jahr = 48 Wochen (ohne die 5 Zusatzminuten des ersten Tages). Der Pruefer rechnet das nach."
+  },
+  "basis_ereignisse": {
+    "_regel": "Ereignisse, die ohne Freischaltung von Anfang an eintreten koennen, weil sie vom Kalender oder vom Spielstart ausgeloest werden. Alles andere muss eine Freischaltung in 'liefert_ereignisse' nennen, bevor eine Bedingung es benutzen darf.",
+    "ereignisse": [
+      "spiel_begonnen",
+      "spielfigur_angelegt",
+      "haertegrad_gesetzt",
+      "privatleben_modus_gesetzt",
+      "tag_begonnen",
+      "phase_gewechselt",
+      "tag_abgeschlossen",
+      "marktzeit_fortgeschritten",
+      "zeit_pausiert",
+      "spielstand_gespeichert",
+      "einstellung_geaendert",
+      "liquiditaet_aktualisiert",
+      "kreditrate_gezahlt",
+      "versicherung_gezahlt",
+      "bildschirm_gewechselt",
+      "hilfetext_geoeffnet",
+      "entscheidungsanteil_gemessen",
+      "neue_entscheidungsart_eingefuehrt",
+      "leerlauf_erkannt",
+      "jahresereignis_begonnen",
+      "jahresereignis_beendet"
+    ]
+  },
+  "tagesphasen": [
+    {
+      "id": "morgen",
+      "aufgabe": "entscheiden",
+      "name_de": "Morgen",
+      "name_en": "Morning",
+      "auftrag_de": "Entscheiden, womit der Tag verbracht wird.",
+      "auftrag_en": "Decide how the day will be spent.",
+      "tag1_von_minute": 0.0,
+      "tag1_bis_minute": 1.5,
+      "ende": "auf_bestaetigung",
+      "entscheidungen": [
+        {
+          "id": "angebot_waehlen",
+          "text_de": "Welches der 5 bis 8 Angebote ansehen (im Einstieg 3)?",
+          "text_en": "Which of the 5 to 8 offers to view (3 in the intro)?",
+          "kapitel": "K9",
+          "ereignis": "inserat_gesichtet",
+          "ab_freischaltung": "einkaufsboerse"
+        },
+        {
+          "id": "bestand_ordnen",
+          "text_de": "Welcher Wagen zuerst verkauft, welcher repariert wird",
+          "text_en": "Which car is sold first, which is repaired",
+          "kapitel": "K4",
+          "ereignis": "bestand_bewertet",
+          "ab_freischaltung": "bestandsaufnahme"
+        },
+        {
+          "id": "werkstattbrett_ordnen",
+          "text_de": "Werkstattbrett fuer die naechsten Markttage ordnen",
+          "text_en": "Arrange the workshop board for the coming market days",
+          "kapitel": "K10",
+          "ereignis": "werkstattauftrag_begonnen",
+          "ab_freischaltung": "werkstattbrett"
+        },
+        {
+          "id": "auftrag_annehmen",
+          "text_de": "Brief oder Anruf: Auftrag annehmen, spaeter, ablehnen",
+          "text_en": "Letter or call: accept, later, decline a job",
+          "kapitel": "K4",
+          "ereignis": "auftrag_angenommen",
+          "ab_freischaltung": "erste_nebenquest"
+        },
+        {
+          "id": "marktbewegung_nutzen",
+          "text_de": "Auf die angekuendigte Marktbewegung reagieren",
+          "text_en": "React to the announced market move",
+          "kapitel": "K1",
+          "ereignis": "marktursache_begonnen",
+          "ab_freischaltung": "marktbewegung"
+        },
+        {
+          "id": "tagesziel_waehlen",
+          "text_de": "Tagesziel annehmen oder abwaehlen",
+          "text_en": "Accept or deselect the day goal",
+          "kapitel": "K3",
+          "ereignis": "tagesziel_gestellt",
+          "ab_freischaltung": "tagesziel"
+        },
+        {
+          "id": "zahltag_planen",
+          "text_de": "Liquiditaetsvorschau: Zahltag vorbereiten",
+          "text_en": "Liquidity preview: prepare for pay day",
+          "kapitel": "K6",
+          "ereignis": "liquiditaetsvorschau_geoeffnet",
+          "ab_freischaltung": "liquiditaetsvorschau"
+        }
+      ],
+      "rueckmeldung_de": "Morgenbrief mit hoechstens fuenf Zeilen, in zehn Sekunden gelesen (03 Abschnitt 5.1).",
+      "rueckmeldung_en": "Morning brief with at most five lines, read in ten seconds (03 section 5.1)."
+    },
+    {
+      "id": "tag",
+      "aufgabe": "umsetzen",
+      "name_de": "Tag",
+      "name_en": "Day",
+      "auftrag_de": "Die Entscheidung umsetzen und Kunden lesen.",
+      "auftrag_en": "Carry out the decision and read the customers.",
+      "tag1_von_minute": 1.5,
+      "tag1_bis_minute": 13.0,
+      "ende": "auf_bestaetigung",
+      "entscheidungen": [
+        {
+          "id": "pruefen_weiter",
+          "text_de": "Weiter pruefen oder aufhoeren",
+          "text_en": "Keep inspecting or stop",
+          "kapitel": "K9",
+          "ereignis": "sichtpruefung_durchgefuehrt",
+          "ab_freischaltung": "sichtpruefung"
+        },
+        {
+          "id": "einkauf_verhandeln",
+          "text_de": "Mangel ansprechen oder Preis druecken",
+          "text_en": "Raise the defect or push the price",
+          "kapitel": "K2",
+          "ereignis": "argument_vorgebracht",
+          "ab_freischaltung": "einkaufsgespraech"
+        },
+        {
+          "id": "teil_waehlen",
+          "text_de": "Notloesung, Standard oder Neuteil",
+          "text_en": "Makeshift, standard or new part",
+          "kapitel": "K10",
+          "ereignis": "teilequalitaet_gewaehlt",
+          "ab_freischaltung": "teilequalitaet"
+        },
+        {
+          "id": "preis_setzen",
+          "text_de": "Preis gegen die Marktspanne setzen",
+          "text_en": "Set the price against the market range",
+          "kapitel": "K1",
+          "ereignis": "preisschild_gesetzt",
+          "ab_freischaltung": "auszeichnen"
+        },
+        {
+          "id": "kunde_fuehren",
+          "text_de": "Fragen, Beleg, Zugabe im Verkaufsgespraech",
+          "text_en": "Questions, evidence, extras in the sales talk",
+          "kapitel": "K2",
+          "ereignis": "einwand_behandelt",
+          "ab_freischaltung": "kundengespraech"
+        },
+        {
+          "id": "inzahlung_bewerten",
+          "text_de": "Inzahlungnahme annehmen, bewerten, ablehnen",
+          "text_en": "Accept, value or decline a trade-in",
+          "kapitel": "K2",
+          "ereignis": "inzahlungnahme_angeboten",
+          "ab_freischaltung": "inzahlungnahme"
+        },
+        {
+          "id": "raffen_oder_parallel",
+          "text_de": "Zeitraffer oder parallel einkaufen",
+          "text_en": "Fast-forward or buy in parallel",
+          "kapitel": "K6",
+          "ereignis": "zeitraffer_gestartet",
+          "ab_freischaltung": "zeitraffer"
+        },
+        {
+          "id": "langsteher_handeln",
+          "text_de": "Langsteher: senken, umstellen, aufbereiten, halten",
+          "text_en": "Long-stander: cut, move, recondition, hold",
+          "kapitel": "K1",
+          "ereignis": "preis_gesenkt",
+          "ab_freischaltung": "langsteher"
+        },
+        {
+          "id": "reklamation_loesen",
+          "text_de": "Reklamation: Kulanz, Reparatur, Gutachter, Ablehnung",
+          "text_en": "Complaint: goodwill, repair, surveyor, refusal",
+          "kapitel": "K2",
+          "ereignis": "reklamation_bearbeitet",
+          "ab_freischaltung": "reklamation"
+        }
+      ],
+      "rueckmeldung_de": "Ereignisleiste statt Fenster; Zeitraffer haelt bei jeder Entscheidung (03 Abschnitt 5.2).",
+      "rueckmeldung_en": "Event bar instead of pop-ups; fast-forward stops at every decision (03 section 5.2)."
+    },
+    {
+      "id": "abend",
+      "aufgabe": "verstehen",
+      "name_de": "Abend",
+      "name_en": "Evening",
+      "auftrag_de": "Verstehen, was heute passiert ist, und sich auf morgen freuen.",
+      "auftrag_en": "Understand what happened today and look forward to tomorrow.",
+      "tag1_von_minute": 13.0,
+      "tag1_bis_minute": 15.0,
+      "ende": "auf_bestaetigung",
+      "entscheidungen": [
+        {
+          "id": "abend_verbringen",
+          "text_de": "Arbeiten, ausruhen oder jemanden treffen",
+          "text_en": "Work, rest or meet someone",
+          "kapitel": "K5",
+          "ereignis": "abend_entschieden",
+          "ab_freischaltung": "abendentscheidung"
+        },
+        {
+          "id": "weiter_oder_aufhoeren",
+          "text_de": "Weiter oder an einem guten Punkt aufhoeren",
+          "text_en": "Continue or stop at a good point",
+          "kapitel": "03",
+          "ereignis": "spielstand_gespeichert",
+          "ab_freischaltung": "guter_ausstieg"
+        },
+        {
+          "id": "ausbau_bestellen",
+          "text_de": "Ausbauschritt bestellen oder Geld im Bestand lassen",
+          "text_en": "Order an expansion step or keep money in stock",
+          "kapitel": "K10",
+          "ereignis": "ausbau_geplant",
+          "ab_freischaltung": "erster_ausbau"
+        },
+        {
+          "id": "wochenziel_waehlen",
+          "text_de": "Am Sonntag: Wochenziel fuer die naechste Woche",
+          "text_en": "On Sunday: weekly goal for next week",
+          "kapitel": "K3",
+          "ereignis": "wochenziel_gestellt",
+          "ab_freischaltung": "wochenabschluss"
+        },
+        {
+          "id": "sammlung_entscheiden",
+          "text_de": "Wagen fuer die Sammlung behalten oder verkaufen",
+          "text_en": "Keep a car for the collection or sell it",
+          "kapitel": "K3",
+          "ereignis": "museumsstueck_aufgenommen",
+          "ab_freischaltung": "sammlung_behalten"
+        }
+      ],
+      "rueckmeldung_de": "Fuenf Zahlen mit Vergleich und einem Ursachensatz, eine Vorschau, ein nahes Ziel (03 Abschnitt 5.3).",
+      "rueckmeldung_en": "Five figures with comparison and one cause sentence, one preview, one near goal (03 section 5.3)."
+    }
+  ],
+  "rhythmen": [
+    {
+      "id": "woche",
+      "spieltage": 7,
+      "ausloeser": "woche_abgeschlossen",
+      "erste_freischaltung": "wochenabschluss",
+      "name_de": "Spielwoche",
+      "name_en": "Game week",
+      "inhalt_de": "Betriebsbilanz der Woche (Rohertrag gegen Ergebnis nach allen Kosten), Wochenziel, Privatleben am Sonntag.",
+      "inhalt_en": "Weekly operating statement (gross profit against result after all costs), weekly goal, private life on Sunday.",
+      "entscheidungen": [
+        {
+          "id": "wochenziel",
+          "text_de": "Wochenziel waehlen oder keins",
+          "text_en": "Choose a weekly goal or none",
+          "kapitel": "K3",
+          "ereignis": "wochenziel_gestellt",
+          "ab_freischaltung": "wochenabschluss"
+        }
+      ]
+    },
+    {
+      "id": "monat",
+      "spieltage": 28,
+      "ausloeser": "monat_abgeschlossen",
+      "erste_freischaltung": "monatsabschluss",
+      "name_de": "Spielmonat",
+      "name_en": "Game month",
+      "inhalt_de": "Monatsabschluss mit Steuer (Differenzbesteuerung je Verkauf, Gewerbesteuer-Vorauszahlung), Inhaberentnahme, Ausbauplanung.",
+      "inhalt_en": "Month-end close with tax (margin scheme per sale, trade tax prepayment), owner's drawing, expansion planning.",
+      "entscheidungen": [
+        {
+          "id": "entnahme",
+          "text_de": "Entnahme und Ruecklage festlegen",
+          "text_en": "Set drawing and reserve",
+          "kapitel": "K5",
+          "ereignis": "inhaberentnahme_geaendert",
+          "ab_freischaltung": "monatsabschluss"
+        }
+      ]
+    },
+    {
+      "id": "quartal",
+      "spieltage": 84,
+      "ausloeser": "quartal_abgeschlossen",
+      "erste_freischaltung": "quartalsabschluss",
+      "name_de": "Quartal",
+      "name_en": "Quarter",
+      "inhalt_de": "Quartalsabschluss mit Umsatzrendite (Ziel rund 1 Prozent, V8), Ertragsteuer, Quartalsziel mit einer neuen Regel.",
+      "inhalt_en": "Quarter close with return on sales (target about 1 percent, V8), income tax, quarterly goal with one new rule.",
+      "entscheidungen": [
+        {
+          "id": "quartalsziel",
+          "text_de": "Schwerpunkt des naechsten Quartals",
+          "text_en": "Focus of the next quarter",
+          "kapitel": "K3",
+          "ereignis": "quartalsziel_gesetzt",
+          "ab_freischaltung": "quartalsabschluss"
+        }
+      ]
+    },
+    {
+      "id": "jahr",
+      "spieltage": 336,
+      "ausloeser": "spieljahr_abgeschlossen",
+      "erste_freischaltung": "jahresabschluss",
+      "name_de": "Spieljahr",
+      "name_en": "Game year",
+      "inhalt_de": "Jahresrueckblick, Chronik, Bestleistungen; Spezialisierung und Entnahme fuer das naechste Jahr.",
+      "inhalt_en": "Annual review, chronicle, personal bests; specialisation and drawing for the next year.",
+      "entscheidungen": [
+        {
+          "id": "jahresplan",
+          "text_de": "Spezialisierung fuer das naechste Jahr pruefen",
+          "text_en": "Review the specialisation for next year",
+          "kapitel": "K10",
+          "ereignis": "spezialisierung_gewaehlt",
+          "ab_freischaltung": "jahresabschluss"
+        }
+      ]
+    }
+  ],
+  "freischaltungen": [
+    {
+      "id": "hof_uebernahme",
+      "minute": 0.0,
+      "spieltag": 1,
+      "phase": "morgen",
+      "art": "anzeige",
+      "neu_de": "Hof, Kopfleiste mit Tag und Kasse, Gretas Zettel",
+      "neu_en": "Yard, header with day and cash, Greta's note",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "spiel_begonnen"
+      },
+      "liefert_ereignisse": [
+        "hof_uebernommen",
+        "kapitel_begonnen",
+        "brief_gelesen"
+      ],
+      "voraussetzungen": [],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "hof_angetreten"
+        },
+        {
+          "datei": "quests",
+          "id": "akt_1"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "03",
+      "quelle": "03 Abschnitt 12 (Onboarding-Minutenplan), hier nur als Anker"
+    },
+    {
+      "id": "einkaufsboerse",
+      "minute": 0.5,
+      "spieltag": 1,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Anzeigenliste mit drei Angeboten, Preislabel, Grenzpreis",
+      "neu_en": "Listing board with three offers, price label, ceiling",
+      "entscheidung_de": "Welches Angebot sehe ich mir an?",
+      "entscheidung_en": "Which offer do I look at?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "hof_uebernommen"
+      },
+      "liefert_ereignisse": [
+        "inserat_gesichtet",
+        "angebot_angefragt",
+        "besichtigung_vereinbart"
+      ],
+      "voraussetzungen": [
+        "hof_uebernahme"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K9",
+      "quelle": "03 Abschnitt 12 (Onboarding-Minutenplan), hier nur als Anker"
+    },
+    {
+      "id": "sichtpruefung",
+      "minute": 1.5,
+      "spieltag": 1,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Baugruppenliste mit Befund, kostenlose Sichtpruefung",
+      "neu_en": "Assembly list with findings, free visual check",
+      "entscheidung_de": "Weiter pruefen oder nicht?",
+      "entscheidung_en": "Keep inspecting or not?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "besichtigung_vereinbart"
+      },
+      "liefert_ereignisse": [
+        "sichtpruefung_durchgefuehrt",
+        "mangel_entdeckt",
+        "hinweis_erkannt",
+        "hinweis_uebersehen",
+        "besichtigung_abgeschlossen"
+      ],
+      "voraussetzungen": [
+        "einkaufsboerse"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K9",
+      "quelle": "03 Abschnitt 12 (Onboarding-Minutenplan), hier nur als Anker"
+    },
+    {
+      "id": "eigene_schaetzung",
+      "minute": 2.5,
+      "spieltag": 1,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Eigene Schaetzung vor dem Marktwert, daraus die Einkaufsgrenze",
+      "neu_en": "Own estimate before the market value, then the purchase ceiling",
+      "entscheidung_de": "Was ist der Wagen wert, und wie viel darf er hoechstens kosten?",
+      "entscheidung_en": "What is the car worth, and what may it cost at most?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "sichtpruefung_durchgefuehrt"
+      },
+      "liefert_ereignisse": [
+        "wertschaetzung_abgegeben",
+        "einkaufsgrenze_berechnet"
+      ],
+      "voraussetzungen": [
+        "sichtpruefung"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "erste_schaetzung"
+        },
+        {
+          "datei": "erfolge",
+          "id": "erste_rechnung"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K1",
+      "quelle": "03 Abschnitt 12 (Grenzpreis 0:30) und K3 erste_schaetzung (Minute vier); K6 setzt den Zeitpunkt"
+    },
+    {
+      "id": "einkaufsgespraech",
+      "minute": 3.0,
+      "spieltag": 1,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Gespraechsfenster: Stimmung als Wort, Beleg als Argument",
+      "neu_en": "Conversation window: mood as a word, evidence as argument",
+      "entscheidung_de": "Mangel ansprechen oder Preis druecken?",
+      "entscheidung_en": "Raise the defect or push the price?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "sichtpruefung_durchgefuehrt"
+      },
+      "liefert_ereignisse": [
+        "verhandlung_begonnen",
+        "angebot_gemacht",
+        "gegenangebot_erhalten",
+        "argument_vorgebracht",
+        "stimmung_gewechselt",
+        "schmerzgrenze_erreicht",
+        "verhandlung_gescheitert"
+      ],
+      "voraussetzungen": [
+        "sichtpruefung"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K2",
+      "quelle": "03 Abschnitt 12 (Onboarding-Minutenplan), hier nur als Anker"
+    },
+    {
+      "id": "kauf",
+      "minute": 4.5,
+      "spieltag": 1,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Kauf mit Rueckmeldung, Fahrzeugakte, 'gebunden' in der Kopfleiste",
+      "neu_en": "Purchase with feedback, vehicle file, 'tied up' in the header",
+      "entscheidung_de": "Zuschlagen oder ablehnen?",
+      "entscheidung_en": "Close the deal or walk away?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "verhandlung_begonnen"
+      },
+      "liefert_ereignisse": [
+        "fahrzeug_gekauft",
+        "kauf_abgelehnt"
+      ],
+      "voraussetzungen": [
+        "einkaufsgespraech"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "erstes_fahrzeug_gekauft"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K9",
+      "quelle": "03 Abschnitt 12 (Onboarding-Minutenplan), hier nur als Anker"
+    },
+    {
+      "id": "teilequalitaet",
+      "minute": 5.0,
+      "spieltag": 1,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Auftragszettel mit Teilequalitaet, Kosten und Dauer vorher",
+      "neu_en": "Job ticket with part quality, cost and duration up front",
+      "entscheidung_de": "Notloesung, Standard oder Neuteil?",
+      "entscheidung_en": "Makeshift, standard or new part?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "fahrzeug_gekauft"
+      },
+      "liefert_ereignisse": [
+        "werkstattauftrag_erstellt",
+        "teilequalitaet_gewaehlt",
+        "werkstattauftrag_begonnen",
+        "werkstattauftrag_abgeschlossen",
+        "mangel_behoben",
+        "notloesung_eingebaut",
+        "teil_bestellt"
+      ],
+      "voraussetzungen": [
+        "kauf"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "haken_dran"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K10",
+      "quelle": "03 Abschnitt 12 (Onboarding-Minutenplan), hier nur als Anker"
+    },
+    {
+      "id": "auszeichnen",
+      "minute": 6.5,
+      "spieltag": 1,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Die zwei Ebenen: Handelsspanne und 'Bleibt uebrig'; Standkosten heute",
+      "neu_en": "The two levels: trade margin and 'what is left'; standing cost today",
+      "entscheidung_de": "Welcher Preis, gemessen an der Marktspanne?",
+      "entscheidung_en": "Which price, against the market range?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "fahrzeug_gekauft"
+      },
+      "liefert_ereignisse": [
+        "preisschild_gesetzt",
+        "fahrzeug_inseriert",
+        "fahrzeug_ausgezeichnet",
+        "inseratstext_verfasst",
+        "standtagsschwelle_erreicht",
+        "standtage_schwelle_erreicht",
+        "standkosten_verbucht"
+      ],
+      "voraussetzungen": [
+        "kauf"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "erstes_inserat"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K1",
+      "quelle": "03 Abschnitt 12 (Onboarding-Minutenplan), hier nur als Anker"
+    },
+    {
+      "id": "zeitraffer",
+      "minute": 8.0,
+      "spieltag": 1,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Zeitraffer mit Halt, Marktuhr",
+      "neu_en": "Fast-forward with automatic stop, market clock",
+      "entscheidung_de": "Raffen oder parallel weiter einkaufen?",
+      "entscheidung_en": "Fast-forward or keep buying in parallel?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "fahrzeug_inseriert"
+      },
+      "liefert_ereignisse": [
+        "zeitraffer_gestartet",
+        "zeitraffer_angehalten",
+        "spieltempo_geaendert"
+      ],
+      "voraussetzungen": [
+        "auszeichnen"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K6",
+      "quelle": "03 Abschnitt 12 (Onboarding-Minutenplan), hier nur als Anker"
+    },
+    {
+      "id": "kundengespraech",
+      "minute": 9.0,
+      "spieltag": 1,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Kundenkarte, Einwand, Zugabe statt Rabatt",
+      "neu_en": "Customer card, objection, extra instead of discount",
+      "entscheidung_de": "Welche Fragen, welcher Beleg, welche Zugabe?",
+      "entscheidung_en": "Which questions, which evidence, which extra?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "fahrzeug_inseriert"
+      },
+      "liefert_ereignisse": [
+        "kunde_erschienen",
+        "bedarf_ermittelt",
+        "kundentyp_erkannt",
+        "beratung_durchgefuehrt",
+        "probefahrt_durchgefuehrt",
+        "einwand_vorgebracht",
+        "einwand_behandelt",
+        "zugestaendnis_gemacht",
+        "abschlussfrage_gestellt",
+        "kunde_abgesprungen",
+        "kundenwunsch_aufgenommen"
+      ],
+      "voraussetzungen": [
+        "auszeichnen"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K2",
+      "quelle": "03 Abschnitt 12 (Onboarding-Minutenplan), hier nur als Anker"
+    },
+    {
+      "id": "offenlegung",
+      "minute": 9.5,
+      "spieltag": 1,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Offenlegung als Beleg statt als Risiko",
+      "neu_en": "Disclosure as evidence rather than risk",
+      "entscheidung_de": "Den Reifenbefund nennen und belegen, oder nicht?",
+      "entscheidung_en": "State and document the tyre finding, or not?",
+      "bedingung": {
+        "form": "folge",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "mangel_entdeckt"
+          },
+          {
+            "form": "ereignis",
+            "ereignis": "kunde_erschienen"
+          }
+        ]
+      },
+      "liefert_ereignisse": [
+        "mangel_offengelegt",
+        "offenlegung_vollstaendig",
+        "mangel_verschwiegen"
+      ],
+      "voraussetzungen": [
+        "kundengespraech",
+        "sichtpruefung"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "erste_offenlegung"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K2",
+      "quelle": "03 Abschnitt 12 (9:00-11:00 'Beleg vorlegen'), hier als eigene Entscheidung benannt"
+    },
+    {
+      "id": "inzahlungnahme",
+      "minute": 11.0,
+      "spieltag": 1,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Neue Entscheidungsart: Inzahlungnahme",
+      "neu_en": "New kind of decision: trade-in",
+      "entscheidung_de": "Annehmen, zu welchem Wert, oder ablehnen?",
+      "entscheidung_en": "Accept, at what value, or decline?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "kunde_erschienen"
+      },
+      "liefert_ereignisse": [
+        "inzahlungnahme_angeboten",
+        "inzahlungnahme_abgeschlossen"
+      ],
+      "voraussetzungen": [
+        "kundengespraech"
+      ],
+      "verweise": [
+        {
+          "datei": "inspektion",
+          "id": "inzahlungnahme"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K2",
+      "quelle": "03 Abschnitt 12 (Onboarding-Minutenplan), hier nur als Anker"
+    },
+    {
+      "id": "erster_verkauf",
+      "minute": 12.0,
+      "spieltag": 1,
+      "phase": "tag",
+      "art": "anzeige",
+      "neu_de": "Handschlag mit vollem Juice; Rohertrag fliegt zur Kasse, darunter 'Bleibt uebrig'",
+      "neu_en": "Handshake with full feedback; gross profit flies to the till, 'what is left' below",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "einwand_behandelt"
+      },
+      "liefert_ereignisse": [
+        "verhandlung_geschlossen",
+        "verhandlung_ohne_nachlass_gewonnen",
+        "fahrzeug_verkauft",
+        "kaufvertrag_geschlossen",
+        "uebergabe_durchgefuehrt",
+        "albumfeld_gefuellt",
+        "albumset_abgeschlossen",
+        "bewertung_erhalten",
+        "reputation_geaendert",
+        "schaetzung_bestaetigt",
+        "wertschaetzung_aufgeloest"
+      ],
+      "voraussetzungen": [
+        "kundengespraech"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "erster_verkauf"
+        },
+        {
+          "datei": "erfolge",
+          "id": "erste_seite"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K2",
+      "quelle": "03 Abschnitt 12 (Onboarding-Minutenplan), hier nur als Anker"
+    },
+    {
+      "id": "erstes_ziel",
+      "minute": 12.5,
+      "spieltag": 1,
+      "phase": "tag",
+      "art": "anzeige",
+      "neu_de": "Erstes Ziel mit Restweg, Balken nicht bei null",
+      "neu_en": "First goal with remaining steps, bar not at zero",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "fahrzeug_verkauft"
+      },
+      "liefert_ereignisse": [
+        "zielstapel_aktualisiert",
+        "erfolg_fortschritt",
+        "erfolg_freigeschaltet"
+      ],
+      "voraussetzungen": [
+        "erster_verkauf"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K3",
+      "quelle": "03 Abschnitt 12 (Onboarding-Minutenplan), hier nur als Anker"
+    },
+    {
+      "id": "abendentscheidung",
+      "minute": 13.0,
+      "spieltag": 1,
+      "phase": "abend",
+      "art": "entscheidung",
+      "neu_de": "Abendabschluss: fuenf Zahlen mit Ursache, eine Vorschau, eine Privatentscheidung",
+      "neu_en": "Evening close: five figures with cause, one preview, one private choice",
+      "entscheidung_de": "Arbeiten, ausruhen oder Greta treffen?",
+      "entscheidung_en": "Work, rest or meet Greta?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "phase_gewechselt",
+        "filter": {
+          "nach_phase": "abend"
+        }
+      },
+      "liefert_ereignisse": [
+        "abend_entschieden",
+        "erholung_veraendert",
+        "person_getroffen",
+        "szene_gespielt",
+        "beziehungsstufe_erreicht",
+        "tagesabschluss_gelesen",
+        "chronikeintrag_privat"
+      ],
+      "voraussetzungen": [],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "erster_tagesabschluss"
+        },
+        {
+          "datei": "erfolge",
+          "id": "erster_feierabend"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K5",
+      "quelle": "03 Abschnitt 12 (Onboarding-Minutenplan), hier nur als Anker"
+    },
+    {
+      "id": "guter_ausstieg",
+      "minute": 14.5,
+      "spieltag": 1,
+      "phase": "abend",
+      "art": "entscheidung",
+      "neu_de": "Guter Ausstiegspunkt mit Autospeicherung; Vorschau nennt etwas Neues",
+      "neu_en": "Good stopping point with autosave; preview names something new",
+      "entscheidung_de": "Weiter oder aufhoeren?",
+      "entscheidung_en": "Continue or stop?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "tag_abgeschlossen"
+      },
+      "liefert_ereignisse": [
+        "wiedereinstiegskarte_gezeigt",
+        "spiel_geladen"
+      ],
+      "voraussetzungen": [
+        "abendentscheidung"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "03",
+      "quelle": "03 Abschnitt 12 (Onboarding-Minutenplan), hier nur als Anker"
+    },
+    {
+      "id": "morgenbrief",
+      "minute": 15.0,
+      "spieltag": 2,
+      "phase": "morgen",
+      "art": "anzeige",
+      "neu_de": "Wiedereinstiegs- oder Morgenkarte: Post, Marktbericht, heute fertig, wer etwas will, Tagesziel",
+      "neu_en": "Return or morning card: mail, market report, done today, who wants something, day goal",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "tag_begonnen",
+        "filter": {
+          "tag": 2
+        }
+      },
+      "liefert_ereignisse": [
+        "marktbericht_gelesen",
+        "marktbericht_erstellt",
+        "person_hat_angerufen"
+      ],
+      "voraussetzungen": [
+        "guter_ausstieg"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "03",
+      "quelle": "K6"
+    },
+    {
+      "id": "bestandsaufnahme",
+      "minute": 16.0,
+      "spieltag": 2,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Die vier geerbten Wagen als Bestand mit Zustandsform",
+      "neu_en": "The four inherited cars as stock with condition shapes",
+      "entscheidung_de": "Welcher geerbte Wagen wird zuerst verkauft, welcher erst repariert?",
+      "entscheidung_en": "Which inherited car is sold first, which is repaired first?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "tag_begonnen",
+        "filter": {
+          "tag": 2
+        }
+      },
+      "liefert_ereignisse": [
+        "bestand_bewertet",
+        "fahrzeug_umgestellt"
+      ],
+      "voraussetzungen": [
+        "morgenbrief"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K4",
+      "quelle": "K6"
+    },
+    {
+      "id": "historienluecke",
+      "minute": 18.0,
+      "spieltag": 2,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Historienluecke des eingetauschten Wagens (Vorschau von Tag 1 eingeloest)",
+      "neu_en": "History gap of the traded-in car (Day 1 preview paid off)",
+      "entscheidung_de": "Luecke klaeren (Papiere, Anruf beim Vorbesitzer) oder offen ausweisen und verkaufen?",
+      "entscheidung_en": "Clear up the gap (papers, call the previous owner) or declare it openly and sell?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "inzahlungnahme_abgeschlossen"
+      },
+      "liefert_ereignisse": [
+        "papiere_geprueft",
+        "historienluecke_gefunden",
+        "historie_geschlossen"
+      ],
+      "voraussetzungen": [
+        "inzahlungnahme"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "die_luecke"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K9",
+      "quelle": "K6"
+    },
+    {
+      "id": "werkstattbrett",
+      "minute": 19.5,
+      "spieltag": 2,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Werkstattbrett mit einer Buehne und dem Fremdauftrag bei Kessel (Delegationsstufe 1)",
+      "neu_en": "Workshop board with one lift and the outside job at Kessel's (delegation level 1)",
+      "entscheidung_de": "Welcher Wagen zuerst auf die Buehne, und geht einer fuer 60 bis 480 Euro nach gegenueber?",
+      "entscheidung_en": "Which car goes on the lift first, and does one go across the road for 60 to 480 euros?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "werkstattauftrag_erstellt"
+      },
+      "liefert_ereignisse": [
+        "fremdwerkstatt_beauftragt",
+        "werkstattkapazitaet_erschoepft"
+      ],
+      "voraussetzungen": [
+        "teilequalitaet"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K10",
+      "quelle": "K6"
+    },
+    {
+      "id": "wiederholen",
+      "minute": 21.0,
+      "spieltag": 2,
+      "phase": "tag",
+      "art": "abkuerzung",
+      "neu_de": "'Letzten Vorgang wiederholen' ab dem dritten gleichen Vorgang",
+      "neu_en": "'Repeat last action' from the third identical action",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "sichtpruefung_durchgefuehrt",
+        "anzahl": 3
+      },
+      "liefert_ereignisse": [
+        "abkuerzung_genutzt",
+        "sammelaktion_ausgefuehrt"
+      ],
+      "voraussetzungen": [
+        "sichtpruefung"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "03",
+      "quelle": "K6"
+    },
+    {
+      "id": "behoerdenversteigerung",
+      "minute": 22.0,
+      "spieltag": 2,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Schriftliches Gebot bei der Versteigerung des Bauhofs (Behoerdenverkauf, feste Termine)",
+      "neu_en": "Sealed bid at the council depot sale (public authority sale, fixed dates)",
+      "entscheidung_de": "Mitbieten, und bis zu welchem Limit?",
+      "entscheidung_en": "Bid, and up to which limit?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "marktbericht_gelesen"
+      },
+      "liefert_ereignisse": [
+        "auktion_betreten",
+        "auktionslimit_gesetzt",
+        "auktionsgebot_abgegeben",
+        "auktion_gewonnen",
+        "auktion_verloren"
+      ],
+      "voraussetzungen": [
+        "morgenbrief"
+      ],
+      "verweise": [
+        {
+          "datei": "inspektion",
+          "id": "behoerdenverkauf"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K9",
+      "quelle": "03 Abschnitt 12 Ausblick ('erste Auktion an Tag 2') gegen K9 (Haendlerauktion erst ab Kleinhaendler): aufgeloest ueber den Behoerdenverkauf, der von Anfang an offen ist"
+    },
+    {
+      "id": "erster_ausbau",
+      "minute": 24.0,
+      "spieltag": 2,
+      "phase": "abend",
+      "art": "entscheidung",
+      "neu_de": "Erster Ausbauschritt mit Vorher/Nachher am Hof",
+      "neu_en": "First expansion step with before/after at the yard",
+      "entscheidung_de": "Achter Stellplatz fuer 180 Euro, Hofschild fuer 900 Euro, oder das Geld in Bestand?",
+      "entscheidung_en": "Eighth bay for 180 euros, yard sign for 900 euros, or the money into stock?",
+      "bedingung": {
+        "form": "statistik",
+        "statistik": "fahrzeuge_verkauft",
+        "min": 1
+      },
+      "liefert_ereignisse": [
+        "ausbau_geplant",
+        "ausbau_abgeschlossen",
+        "stellplatz_gebaut",
+        "schild_aufgestellt"
+      ],
+      "voraussetzungen": [
+        "erster_verkauf"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "platz_acht"
+        },
+        {
+          "datei": "betrieb",
+          "id": "achter_ausstellungsplatz"
+        },
+        {
+          "datei": "betrieb",
+          "id": "hofschild_strasse"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K10",
+      "quelle": "K6"
+    },
+    {
+      "id": "fake_inserat",
+      "minute": 31.0,
+      "spieltag": 3,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Erstes Betrugsmuster in der Boerse: zu billig, nur Vorkasse",
+      "neu_en": "First fraud pattern in the listings: too cheap, prepayment only",
+      "entscheidung_de": "Nachfragen, melden oder zahlen?",
+      "entscheidung_en": "Ask, report or pay?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "inserat_gesichtet",
+        "anzahl": 8
+      },
+      "liefert_ereignisse": [
+        "warnzeichen_im_inserat_erkannt",
+        "fake_inserat_erkannt",
+        "vorkasse_verloren",
+        "anzeige_erstattet"
+      ],
+      "voraussetzungen": [
+        "einkaufsboerse"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "gibt_es_nicht"
+        },
+        {
+          "datei": "erfolge",
+          "id": "einmal_reingefallen"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K9",
+      "quelle": "K6"
+    },
+    {
+      "id": "aufbereitung",
+      "minute": 33.0,
+      "spieltag": 3,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Aufbereitungspakete mit Preiswirkung vorher",
+      "neu_en": "Reconditioning packages with price effect shown up front",
+      "entscheidung_de": "Paket keine, Basis, Standard oder Premium?",
+      "entscheidung_en": "Package none, basic, standard or premium?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "fahrzeug_gekauft"
+      },
+      "liefert_ereignisse": [
+        "aufbereitung_begonnen",
+        "aufbereitung_abgeschlossen",
+        "fotos_erstellt"
+      ],
+      "voraussetzungen": [
+        "kauf"
+      ],
+      "verweise": [
+        {
+          "datei": "betrieb",
+          "id": "standard"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K10",
+      "quelle": "K6"
+    },
+    {
+      "id": "erste_nebenquest",
+      "minute": 36.0,
+      "spieltag": 4,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Erster Nebenauftrag aus der Post (Fake-Inserate im Viertel)",
+      "neu_en": "First side job from the mail (fake listings in the quarter)",
+      "entscheidung_de": "Auftrag annehmen, spaeter oder ablehnen (folgenlos)?",
+      "entscheidung_en": "Accept the job, later, or decline (no penalty)?",
+      "bedingung": {
+        "form": "oder",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "fake_inserat_erkannt"
+          },
+          {
+            "form": "ereignis",
+            "ereignis": "vorkasse_verloren"
+          }
+        ]
+      },
+      "liefert_ereignisse": [
+        "auftrag_angeboten",
+        "auftrag_angenommen",
+        "auftrag_abgelehnt",
+        "auftragsschritt_erfuellt",
+        "auftrag_erfuellt",
+        "quest_entscheidung_getroffen"
+      ],
+      "voraussetzungen": [
+        "fake_inserat"
+      ],
+      "verweise": [
+        {
+          "datei": "quests",
+          "id": "nq_fake_inserate"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K4",
+      "quelle": "K6"
+    },
+    {
+      "id": "marktbewegung",
+      "minute": 41.0,
+      "spieltag": 4,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Erste Marktbewegung mit Ursache, am Vorabend angekuendigt",
+      "neu_en": "First market move with a cause, announced the evening before",
+      "entscheidung_de": "Vorbereiten: Kombis halten, Kleinwagen nachkaufen oder nichts tun?",
+      "entscheidung_en": "Prepare: hold estates, buy small cars, or do nothing?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "marktbericht_gelesen"
+      },
+      "liefert_ereignisse": [
+        "marktursache_begonnen",
+        "marktursache_beendet"
+      ],
+      "voraussetzungen": [
+        "morgenbrief"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K1",
+      "quelle": "K6"
+    },
+    {
+      "id": "ehrlich_oder_still",
+      "minute": 43.0,
+      "spieltag": 4,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Moralische Entscheidung mit benanntem Risiko: ein Mangel, den der Kunde nicht findet",
+      "neu_en": "Moral decision with a named risk: a defect the customer will not find",
+      "entscheidung_de": "Offenlegen und Preis halten, Preis anpassen oder verschweigen?",
+      "entscheidung_en": "Disclose and hold the price, adjust the price, or stay silent?",
+      "bedingung": {
+        "form": "folge",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "notloesung_eingebaut"
+          },
+          {
+            "form": "ereignis",
+            "ereignis": "kunde_erschienen"
+          }
+        ]
+      },
+      "liefert_ereignisse": [
+        "eigene_taeuschung_begangen",
+        "gewaehrleistung_verkuerzt_vereinbart"
+      ],
+      "voraussetzungen": [
+        "teilequalitaet",
+        "kundengespraech"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "kleiner_rost"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K2",
+      "quelle": "K6"
+    },
+    {
+      "id": "aushilfe_jonas",
+      "minute": 46.0,
+      "spieltag": 5,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Jonas als Aushilfe halbtags (Delegationsstufe 2), jederzeit beendbar",
+      "neu_en": "Jonas as half-day help (delegation level 2), can end any time",
+      "entscheidung_de": "Jonas fuer 70 Euro je Markttag an den Waschplatz, oder selbst machen?",
+      "entscheidung_en": "Jonas at the wash bay for 70 euros per market day, or do it yourself?",
+      "bedingung": {
+        "form": "statistik",
+        "statistik": "aufbereitungen",
+        "min": 1
+      },
+      "liefert_ereignisse": [
+        "aufgabe_delegiert",
+        "delegation_zurueckgenommen",
+        "aufgabe_zugewiesen",
+        "arbeitsvorgang_verbucht"
+      ],
+      "voraussetzungen": [
+        "aufbereitung"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K10",
+      "quelle": "K6"
+    },
+    {
+      "id": "onlineanfrage",
+      "minute": 51.0,
+      "spieltag": 5,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Erste Anfrage ueber die Onlineboerse mit Reaktionszeit",
+      "neu_en": "First enquiry via the online marketplace, with response time",
+      "entscheidung_de": "Sofort antworten, Termin anbieten oder liegen lassen?",
+      "entscheidung_en": "Answer now, offer an appointment, or leave it?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "fahrzeug_inseriert"
+      },
+      "liefert_ereignisse": [
+        "anfrage_eingegangen",
+        "anfrage_beantwortet",
+        "anfrage_verfallen",
+        "kunde_wiedergekommen"
+      ],
+      "voraussetzungen": [
+        "auszeichnen"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K2",
+      "quelle": "K6"
+    },
+    {
+      "id": "liquiditaetsvorschau",
+      "minute": 56.0,
+      "spieltag": 6,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Liquiditaetsvorschau: erster Zahltag (Rate, Miete, Loehne je Marktmonat) im Vorlauf",
+      "neu_en": "Liquidity preview: first pay day (instalment, rent, wages per market month) ahead",
+      "entscheidung_de": "Bestand schneller drehen, Einkauf verschieben oder Puffer halten?",
+      "entscheidung_en": "Turn stock faster, delay buying, or keep a buffer?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "liquiditaet_aktualisiert"
+      },
+      "liefert_ereignisse": [
+        "liquiditaetsvorschau_geoeffnet",
+        "liquiditaetswarnung",
+        "miete_gezahlt",
+        "lohn_gezahlt",
+        "ruecklage_gebildet"
+      ],
+      "voraussetzungen": [
+        "kauf"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K6",
+      "quelle": "K6"
+    },
+    {
+      "id": "technikpruefung",
+      "minute": 59.0,
+      "spieltag": 6,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Zweite Pruefstufe: Technikpruefung kostet 60 Minuten und Geld",
+      "neu_en": "Second inspection level: technical check costs 60 minutes and money",
+      "entscheidung_de": "Technikpruefung bezahlen oder der Sichtpruefung trauen?",
+      "entscheidung_en": "Pay for the technical check or trust the visual check?",
+      "bedingung": {
+        "form": "statistik",
+        "statistik": "besichtigungen_durchgefuehrt",
+        "min": 4
+      },
+      "liefert_ereignisse": [
+        "technikpruefung_durchgefuehrt",
+        "diagnose_bestaetigt",
+        "diagnose_widerlegt"
+      ],
+      "voraussetzungen": [
+        "sichtpruefung"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K9",
+      "quelle": "K6"
+    },
+    {
+      "id": "zusatzgeschaeft",
+      "minute": 62.0,
+      "spieltag": 6,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Zusatzgeschaeft im Abschluss (Garantie, Winterradsatz, Zulassung)",
+      "neu_en": "Add-on business at closing (warranty, winter wheels, registration)",
+      "entscheidung_de": "Anbieten oder den Abschluss nicht belasten?",
+      "entscheidung_en": "Offer it, or keep the closing clean?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "verhandlung_geschlossen"
+      },
+      "liefert_ereignisse": [
+        "zusatzgeschaeft_angeboten",
+        "zusatzprodukt_verkauft"
+      ],
+      "voraussetzungen": [
+        "erster_verkauf"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K2",
+      "quelle": "K6"
+    },
+    {
+      "id": "wochenabschluss",
+      "minute": 68.5,
+      "spieltag": 7,
+      "phase": "abend",
+      "art": "entscheidung",
+      "neu_de": "Sonntag: Wochenabschluss mit Betriebsbilanz (Rohertrag gegen Ergebnis nach allen Kosten)",
+      "neu_en": "Sunday: weekly close with operating statement (gross profit against result after all costs)",
+      "entscheidung_de": "Welches Wochenziel fuer Woche 2?",
+      "entscheidung_en": "Which weekly goal for week 2?",
+      "bedingung": {
+        "form": "statistik",
+        "statistik": "spieltage",
+        "min": 6
+      },
+      "liefert_ereignisse": [
+        "woche_abgeschlossen",
+        "wochenziel_gestellt",
+        "wochenziel_erreicht",
+        "kapitel_abgeschlossen"
+      ],
+      "voraussetzungen": [
+        "abendentscheidung"
+      ],
+      "verweise": [
+        {
+          "datei": "quests",
+          "id": "a1_erste_woche"
+        },
+        {
+          "datei": "erfolge",
+          "id": "wz_fuenf_verkaeufe"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K3",
+      "quelle": "K6"
+    },
+    {
+      "id": "akt_zwei",
+      "minute": 70.0,
+      "spieltag": 8,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Akt 2 'Die Luecke in den Papieren': Historienakte je Fahrzeug",
+      "neu_en": "Act 2 'The Gap in the Papers': history file per car",
+      "entscheidung_de": "Wagen vier: Ilkas Bitte erfuellen oder die Papiere selbst klaeren?",
+      "entscheidung_en": "Car four: grant Ilka's request or clear the papers yourself?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "kapitel_abgeschlossen",
+        "filter": {
+          "kapitel": 1
+        }
+      },
+      "liefert_ereignisse": [
+        "altlast_entdeckt",
+        "gutachten_beauftragt",
+        "gutachten_erhalten"
+      ],
+      "voraussetzungen": [
+        "wochenabschluss"
+      ],
+      "verweise": [
+        {
+          "datei": "quests",
+          "id": "akt_2"
+        },
+        {
+          "datei": "erfolge",
+          "id": "kapitel_eins"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K4",
+      "quelle": "K6"
+    },
+    {
+      "id": "tagesziel",
+      "minute": 70.5,
+      "spieltag": 8,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Tagesziel aus dem laufenden Bestand, abwaehlbar",
+      "neu_en": "Day goal from current stock, can be deselected",
+      "entscheidung_de": "Tagesziel annehmen oder abwaehlen?",
+      "entscheidung_en": "Accept or deselect the day goal?",
+      "bedingung": {
+        "form": "statistik",
+        "statistik": "spieltage",
+        "min": 7
+      },
+      "liefert_ereignisse": [
+        "tagesziel_gestellt",
+        "tagesziel_erreicht",
+        "ziel_abgewaehlt"
+      ],
+      "voraussetzungen": [
+        "erstes_ziel"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "tz_ein_verkauf"
+        },
+        {
+          "datei": "erfolge",
+          "id": "tz_offenlegung"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K3",
+      "quelle": "K6"
+    },
+    {
+      "id": "langsteher",
+      "minute": 76.0,
+      "spieltag": 8,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Erster Wagen ueber 30 Markttage: Standkosten als Uhr",
+      "neu_en": "First car past 30 market days: standing cost as a clock",
+      "entscheidung_de": "Preis senken, umstellen, aufbereiten oder halten?",
+      "entscheidung_en": "Cut the price, move it, recondition it, or hold?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "standtagsschwelle_erreicht"
+      },
+      "liefert_ereignisse": [
+        "preis_gesenkt",
+        "inseratspreis_geaendert",
+        "fahrzeug_an_grosshandel_abgegeben",
+        "grosshandel_abgegeben",
+        "schnellverkauf_genutzt"
+      ],
+      "voraussetzungen": [
+        "auszeichnen"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "langsteher_gerettet"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K1",
+      "quelle": "K6"
+    },
+    {
+      "id": "nebenquest_walter",
+      "minute": 80.0,
+      "spieltag": 9,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Nebenauftrag 'Walters Privatwagen' aus Kapitel 1",
+      "neu_en": "Side job 'Walter's own car' after chapter 1",
+      "entscheidung_de": "Den Wagen behalten, verkaufen oder Greta fragen?",
+      "entscheidung_en": "Keep the car, sell it, or ask Greta?",
+      "bedingung": {
+        "form": "oder",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "kapitel_abgeschlossen",
+            "filter": {
+              "kapitel": 1
+            }
+          },
+          {
+            "form": "statistik",
+            "statistik": "spieltage",
+            "min": 10
+          }
+        ]
+      },
+      "liefert_ereignisse": [
+        "privatwagen_behalten",
+        "privatwagen_genutzt"
+      ],
+      "voraussetzungen": [
+        "wochenabschluss"
+      ],
+      "verweise": [
+        {
+          "datei": "quests",
+          "id": "nq_walters_privatwagen"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K4",
+      "quelle": "K6"
+    },
+    {
+      "id": "gutachten",
+      "minute": 83.0,
+      "spieltag": 9,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Externes Gutachten (180 Minuten, Marktzeit parallel)",
+      "neu_en": "External survey (180 minutes, runs in market time)",
+      "entscheidung_de": "Gutachten bezahlen oder selbst weiterpruefen?",
+      "entscheidung_en": "Pay for a survey or keep inspecting yourself?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "historienluecke_gefunden"
+      },
+      "liefert_ereignisse": [
+        "gegenprobe_durchgefuehrt"
+      ],
+      "voraussetzungen": [
+        "akt_zwei",
+        "historienluecke"
+      ],
+      "verweise": [
+        {
+          "datei": "quests",
+          "id": "a2_gutachten"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K9",
+      "quelle": "K6"
+    },
+    {
+      "id": "pruefroutine_kurz",
+      "minute": 87.0,
+      "spieltag": 9,
+      "phase": "tag",
+      "art": "abkuerzung",
+      "neu_de": "Pruefroutine 'Kurzrunde' in einem Klick ab zehn Besichtigungen",
+      "neu_en": "Inspection routine 'short round' in one click from ten viewings",
+      "bedingung": {
+        "form": "statistik",
+        "statistik": "besichtigungen_durchgefuehrt",
+        "min": 10
+      },
+      "liefert_ereignisse": [
+        "pruefroutine_angewendet"
+      ],
+      "voraussetzungen": [
+        "technikpruefung"
+      ],
+      "verweise": [
+        {
+          "datei": "inspektion",
+          "id": "routine_kurz"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K9",
+      "quelle": "K6"
+    },
+    {
+      "id": "nachlass_nachbarin",
+      "minute": 90.0,
+      "spieltag": 10,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Neue Einkaufsquelle Nachlass ueber Greta",
+      "neu_en": "New purchase source: estate sale via Greta",
+      "entscheidung_de": "Was ist der Wagen der Verstorbenen wert, und wie viel Ruecksicht nimmst du?",
+      "entscheidung_en": "What is the late neighbour's car worth, and how much consideration do you show?",
+      "bedingung": {
+        "form": "und",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "beziehungsstufe_erreicht",
+            "filter": {
+              "person": "greta_dornegg",
+              "stufe": 1
+            }
+          },
+          {
+            "form": "statistik",
+            "statistik": "fahrzeuge_verkauft",
+            "min": 5
+          }
+        ]
+      },
+      "liefert_ereignisse": [
+        "termin_abgesagt"
+      ],
+      "voraussetzungen": [
+        "abendentscheidung"
+      ],
+      "verweise": [
+        {
+          "datei": "quests",
+          "id": "nq_nachlass_nachbarin"
+        },
+        {
+          "datei": "inspektion",
+          "id": "nachlass"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K4",
+      "quelle": "K6"
+    },
+    {
+      "id": "hu_vorbereitung",
+      "minute": 95.0,
+      "spieltag": 10,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "HU-Vorbereitung mit Durchfallquote vorher und nachher",
+      "neu_en": "Inspection preparation with failure rate before and after",
+      "entscheidung_de": "Vorbereiten, so vorfuehren oder ohne frische HU verkaufen?",
+      "entscheidung_en": "Prepare, present as is, or sell without a fresh inspection?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "werkstattauftrag_abgeschlossen",
+        "anzahl": 3
+      },
+      "liefert_ereignisse": [
+        "hu_vorbereitung_durchgefuehrt",
+        "hu_vorgefuehrt",
+        "hu_ergebnis"
+      ],
+      "voraussetzungen": [
+        "teilequalitaet"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "plakette"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K10",
+      "quelle": "K6"
+    },
+    {
+      "id": "kreditlinie",
+      "minute": 100.0,
+      "spieltag": 11,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Kreditlinie der Regionalbank fuer einen groesseren Einkauf",
+      "neu_en": "Regional bank credit line for a larger purchase",
+      "entscheidung_de": "Die Linie ziehen, und fuer welchen Wagen, oder aus eigener Kasse bleiben?",
+      "entscheidung_en": "Draw on the line, for which car, or stay within own cash?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "liquiditaetsvorschau_geoeffnet"
+      },
+      "liefert_ereignisse": [
+        "kredit_angefragt",
+        "kredit_gewaehrt",
+        "kredit_abgelehnt",
+        "kreditlinie_bewegt"
+      ],
+      "voraussetzungen": [
+        "liquiditaetsvorschau"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "nicht_in_haertegraden": [
+        "jahr_eins"
+      ],
+      "kapitel": "K1",
+      "quelle": "K6"
+    },
+    {
+      "id": "reklamation",
+      "minute": 106.0,
+      "spieltag": 11,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Erste Reklamation eines verkauften Wagens (Nachbetreuung ohne Akt 3)",
+      "neu_en": "First complaint about a sold car (after-sales without act 3)",
+      "entscheidung_de": "Kulanz, Reparatur, Gutachter oder sachlich ablehnen?",
+      "entscheidung_en": "Goodwill, repair, surveyor, or decline factually?",
+      "bedingung": {
+        "form": "statistik",
+        "statistik": "fahrzeuge_verkauft",
+        "min": 4
+      },
+      "liefert_ereignisse": [
+        "reklamation_eingegangen",
+        "reklamation_bearbeitet",
+        "reklamation_zufrieden_geloest",
+        "gewaehrleistungsfall_geprueft",
+        "garantiefall_eingetreten"
+      ],
+      "voraussetzungen": [
+        "erster_verkauf"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K2",
+      "quelle": "K4 akt_3 funktionen.nachverkauf_kartei kommt auch ohne Geschichte ueber 'reklamation_eingegangen'"
+    },
+    {
+      "id": "mehrfachinteresse",
+      "minute": 111.0,
+      "spieltag": 12,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Zwei Interessenten fuer denselben Wagen",
+      "neu_en": "Two interested buyers for the same car",
+      "entscheidung_de": "Wem verkaufen, wen vertroesten, und mit welcher Bedingung?",
+      "entscheidung_en": "Whom to sell to, whom to put off, and on what condition?",
+      "bedingung": {
+        "form": "statistik",
+        "statistik": "besucher",
+        "min": 12
+      },
+      "liefert_ereignisse": [
+        "mehrfachinteresse_entschieden",
+        "bedingung_gestellt",
+        "kunde_gehen_gelassen"
+      ],
+      "voraussetzungen": [
+        "kundengespraech"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K2",
+      "quelle": "K6"
+    },
+    {
+      "id": "sammlung_behalten",
+      "minute": 118.0,
+      "spieltag": 12,
+      "phase": "abend",
+      "art": "entscheidung",
+      "neu_de": "Album: der erste Wagen, den man behalten moechte",
+      "neu_en": "Album: the first car you would like to keep",
+      "entscheidung_de": "Fuer die Sammlung behalten (gebundenes Kapital) oder verkaufen?",
+      "entscheidung_en": "Keep it for the collection (tied-up capital) or sell it?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "albumfeld_gefuellt",
+        "anzahl": 3
+      },
+      "liefert_ereignisse": [
+        "museumsstueck_aufgenommen",
+        "sammlerfahrzeug_freigegeben",
+        "dekoration_platziert",
+        "enzyklopaedieeintrag_freigeschaltet"
+      ],
+      "voraussetzungen": [
+        "erster_verkauf"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "nicht_zu_verkaufen"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K3",
+      "quelle": "K6"
+    },
+    {
+      "id": "akt_drei",
+      "minute": 164.0,
+      "spieltag": 18,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Akt 3 'Der Kunde, der wiederkommt': Nachverkauf, Ruf im Viertel, die Kette unterbietet",
+      "neu_en": "Act 3 'The Customer Who Comes Back': after-sales, local reputation, the chain undercuts",
+      "entscheidung_de": "Vorgang Teichmann: anerkennen oder bestreiten?",
+      "entscheidung_en": "The Teichmann case: acknowledge or dispute?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "kapitel_abgeschlossen",
+        "filter": {
+          "kapitel": 2
+        }
+      },
+      "liefert_ereignisse": [
+        "rivale_aufgetreten",
+        "altlast_bereinigt",
+        "beschwerde_oeffentlich",
+        "kunde_empfohlen",
+        "stammkunde_gewonnen"
+      ],
+      "voraussetzungen": [
+        "akt_zwei"
+      ],
+      "verweise": [
+        {
+          "datei": "quests",
+          "id": "akt_3"
+        },
+        {
+          "datei": "erfolge",
+          "id": "vera_halm"
+        },
+        {
+          "datei": "erfolge",
+          "id": "erste_akte"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K4",
+      "quelle": "K6"
+    },
+    {
+      "id": "preiskampf",
+      "minute": 187.0,
+      "spieltag": 20,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Nordkranz unterbietet gezielt (Nebenauftrag Preiskampf)",
+      "neu_en": "Nordkranz undercuts on purpose (side job price war)",
+      "entscheidung_de": "Mitgehen, ausweichen oder mit Belegen halten?",
+      "entscheidung_en": "Match, sidestep, or hold with evidence?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "rivale_aufgetreten",
+        "filter": {
+          "anlass": "preiskampf"
+        }
+      },
+      "liefert_ereignisse": [
+        "kundenstrom_geaendert"
+      ],
+      "voraussetzungen": [
+        "akt_drei"
+      ],
+      "verweise": [
+        {
+          "datei": "quests",
+          "id": "nq_preiskampf"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K4",
+      "quelle": "K6"
+    },
+    {
+      "id": "monatsabschluss",
+      "minute": 260.6,
+      "spieltag": 28,
+      "phase": "abend",
+      "art": "entscheidung",
+      "neu_de": "Erster Monatsabschluss mit Steuer und Inhaberentnahme",
+      "neu_en": "First month-end close with tax and owner's drawing",
+      "entscheidung_de": "Entnahme knapp, ueblich oder grosszuegig, und welche Ruecklage?",
+      "entscheidung_en": "Drawing tight, usual or generous, and which reserve?",
+      "bedingung": {
+        "form": "statistik",
+        "statistik": "spieltage",
+        "min": 27
+      },
+      "liefert_ereignisse": [
+        "monat_abgeschlossen",
+        "monatsabschluss_erstellt",
+        "steuer_abgefuehrt",
+        "inhaberentnahme_geaendert"
+      ],
+      "voraussetzungen": [
+        "wochenabschluss"
+      ],
+      "verweise": [],
+      "haendlerrang": "hinterhof",
+      "kapitel": "K1",
+      "quelle": "K6"
+    },
+    {
+      "id": "rang_kleinhaendler",
+      "minute": 280.0,
+      "spieltag": 30,
+      "phase": "abend",
+      "art": "anzeige",
+      "neu_de": "Rang Kleinhaendler: Haendlerauktion, Leasingruecklaeufer, Festanstellung",
+      "neu_en": "Rank small dealer: dealer auction, lease returns, permanent hires",
+      "bedingung": {
+        "form": "und",
+        "bedingungen": [
+          {
+            "form": "statistik",
+            "statistik": "fahrzeuge_verkauft",
+            "min": 25
+          },
+          {
+            "form": "statistik",
+            "statistik": "reklamationsquote",
+            "max": 20
+          },
+          {
+            "form": "statistik",
+            "statistik": "albumsets_abgeschlossen",
+            "min": 1
+          }
+        ]
+      },
+      "liefert_ereignisse": [
+        "haendlerrang_erreicht",
+        "spielabschnitt_erreicht"
+      ],
+      "voraussetzungen": [
+        "reklamation",
+        "sammlung_behalten"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "ein_set_voll"
+        }
+      ],
+      "haendlerrang": "hinterhof",
+      "erreicht_rang": "kleinhaendler",
+      "kapitel": "K3",
+      "quelle": "K3 Abschnitt 9.1 (drei Nachweise); Zeitpunkt Vorschlag K6 gegen K1 17.1 (174 Spieltage), siehe K6 Abschnitt 12"
+    },
+    {
+      "id": "festanstellung",
+      "minute": 282.0,
+      "spieltag": 31,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Festanstellung mit Bewerbungsgespraech (Delegationsstufe 3)",
+      "neu_en": "Permanent hire with job interview (delegation level 3)",
+      "entscheidung_de": "Wen einstellen, nach welcher Arbeitshistorie, zu welchem Gehalt?",
+      "entscheidung_en": "Whom to hire, based on which work history, at what salary?",
+      "bedingung": {
+        "form": "statistik",
+        "statistik": "hoechster_haendlerrang",
+        "min": 2
+      },
+      "liefert_ereignisse": [
+        "stelle_ausgeschrieben",
+        "bewerbung_erhalten",
+        "bewerbungsgespraech_gefuehrt",
+        "mitarbeiter_eingestellt",
+        "mitarbeiter_eingearbeitet",
+        "fertigkeit_gewachsen"
+      ],
+      "voraussetzungen": [
+        "rang_kleinhaendler"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "nicht_mehr_allein"
+        }
+      ],
+      "haendlerrang": "kleinhaendler",
+      "nicht_in_haertegraden": [
+        "jahr_eins"
+      ],
+      "kapitel": "K10",
+      "quelle": "K6"
+    },
+    {
+      "id": "akt_vier",
+      "minute": 302.0,
+      "spieltag": 33,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Akt 4 'Der Rivale': Haendlerauktion Lindhafen mit Gegenspieler und Limit",
+      "neu_en": "Act 4 'The Rival': Lindhafen dealer auction against a rival, with a limit",
+      "entscheidung_de": "Kuells Doppelrolle: mitspielen, aufdecken oder ignorieren?",
+      "entscheidung_en": "Kuell's double role: play along, expose, or ignore?",
+      "bedingung": {
+        "form": "und",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "kapitel_abgeschlossen",
+            "filter": {
+              "kapitel": 3
+            }
+          },
+          {
+            "form": "statistik",
+            "statistik": "fahrzeuge_verkauft",
+            "min": 10
+          }
+        ]
+      },
+      "liefert_ereignisse": [
+        "rivalenangebot_erhalten"
+      ],
+      "voraussetzungen": [
+        "akt_drei",
+        "rang_kleinhaendler"
+      ],
+      "verweise": [
+        {
+          "datei": "quests",
+          "id": "akt_4"
+        },
+        {
+          "datei": "inspektion",
+          "id": "haendlerauktion"
+        },
+        {
+          "datei": "erfolge",
+          "id": "kapitel_drei"
+        }
+      ],
+      "haendlerrang": "kleinhaendler",
+      "kapitel": "K4",
+      "quelle": "K6"
+    },
+    {
+      "id": "akt_fuenf",
+      "minute": 410.0,
+      "spieltag": 45,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Akt 5 'Das Angebot': die grosse Wegwahl",
+      "neu_en": "Act 5 'The Offer': the big choice of path",
+      "entscheidung_de": "Franchise-Standort von Nordkranz oder unabhaengig mit Zertifikat?",
+      "entscheidung_en": "Nordkranz franchise site or independent with certification?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "kapitel_abgeschlossen",
+        "filter": {
+          "kapitel": 4
+        }
+      },
+      "liefert_ereignisse": [
+        "wegwahl_getroffen",
+        "spezialisierung_gewaehlt"
+      ],
+      "voraussetzungen": [
+        "akt_vier"
+      ],
+      "verweise": [
+        {
+          "datei": "quests",
+          "id": "akt_5"
+        },
+        {
+          "datei": "erfolge",
+          "id": "weggabelung"
+        }
+      ],
+      "haendlerrang": "kleinhaendler",
+      "kapitel": "K4",
+      "quelle": "K6"
+    },
+    {
+      "id": "erstes_zertifikat",
+      "minute": 507.0,
+      "spieltag": 55,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Zertifikat 'Geprueftes Haus' als Pruefung statt Zaehler",
+      "neu_en": "Certificate 'Certified house' as an exam, not a counter",
+      "entscheidung_de": "Zur Pruefung anmelden, oder erst die Offenlegungsquote sichern?",
+      "entscheidung_en": "Apply for the exam, or first secure the disclosure rate?",
+      "bedingung": {
+        "form": "statistik",
+        "statistik": "verkaeufe_mit_offenlegung",
+        "min": 20
+      },
+      "liefert_ereignisse": [
+        "zertifizierung_geprueft",
+        "zertifikat_erworben"
+      ],
+      "voraussetzungen": [
+        "offenlegung"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "erstes_zertifikat"
+        }
+      ],
+      "haendlerrang": "kleinhaendler",
+      "kapitel": "K3",
+      "quelle": "K6"
+    },
+    {
+      "id": "rang_fachhaendler",
+      "minute": 576.0,
+      "spieltag": 62,
+      "phase": "abend",
+      "art": "anzeige",
+      "neu_de": "Rang Fachhaendler: Flottenkunden, Finanzierungsvermittlung",
+      "neu_en": "Rank specialist dealer: fleet customers, finance brokerage",
+      "bedingung": {
+        "form": "und",
+        "bedingungen": [
+          {
+            "form": "statistik",
+            "statistik": "hoechster_haendlerrang",
+            "min": 2
+          },
+          {
+            "form": "statistik",
+            "statistik": "reklamationsquote",
+            "max": 10
+          },
+          {
+            "form": "statistik",
+            "statistik": "mittlere_schaetzabweichung",
+            "max": 10
+          },
+          {
+            "form": "statistik",
+            "statistik": "zertifikate",
+            "min": 1
+          }
+        ]
+      },
+      "liefert_ereignisse": [
+        "haendlerrang_erreicht"
+      ],
+      "voraussetzungen": [
+        "erstes_zertifikat"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "rang_fachhaendler"
+        }
+      ],
+      "haendlerrang": "kleinhaendler",
+      "erreicht_rang": "fachhaendler",
+      "kapitel": "K3",
+      "quelle": "K6"
+    },
+    {
+      "id": "finanzierung",
+      "minute": 578.6,
+      "spieltag": 63,
+      "phase": "tag",
+      "art": "entscheidung",
+      "neu_de": "Finanzierungsvermittlung im Abschluss (einmalige Provision)",
+      "neu_en": "Finance brokerage at closing (one-off commission)",
+      "entscheidung_de": "Finanzierung anbieten, Laufzeit und Anzahlung waehlen, oder bar bleiben?",
+      "entscheidung_en": "Offer finance, choose term and down payment, or stay cash?",
+      "bedingung": {
+        "form": "statistik",
+        "statistik": "hoechster_haendlerrang",
+        "min": 3
+      },
+      "liefert_ereignisse": [
+        "finanzierung_vermittelt",
+        "leasing_vermittelt",
+        "flottenvertrag_geschlossen"
+      ],
+      "voraussetzungen": [
+        "rang_fachhaendler"
+      ],
+      "verweise": [],
+      "haendlerrang": "fachhaendler",
+      "kapitel": "K2",
+      "quelle": "K6"
+    },
+    {
+      "id": "quartalsabschluss",
+      "minute": 772.6,
+      "spieltag": 84,
+      "phase": "abend",
+      "art": "entscheidung",
+      "neu_de": "Erster Quartalsabschluss mit Ertragsteuer und Quartalsziel",
+      "neu_en": "First quarter close with income tax and a quarterly goal",
+      "entscheidung_de": "Welcher Schwerpunkt fuer das naechste Quartal (eine neue Regel, keine hoehere Zahl)?",
+      "entscheidung_en": "Which focus for the next quarter (a new rule, not a higher number)?",
+      "bedingung": {
+        "form": "statistik",
+        "statistik": "spieltage",
+        "min": 83
+      },
+      "liefert_ereignisse": [
+        "quartal_abgeschlossen",
+        "quartalsziel_gesetzt",
+        "quartalsziel_abgerechnet",
+        "ertragsteuer_gezahlt"
+      ],
+      "voraussetzungen": [
+        "monatsabschluss"
+      ],
+      "verweise": [],
+      "haendlerrang": "fachhaendler",
+      "kapitel": "K3",
+      "quelle": "K6"
+    },
+    {
+      "id": "akt_sechs",
+      "minute": 774.0,
+      "spieltag": 85,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Akt 6 'Abrechnung': Folgen der Wahl im ersten Quartal danach",
+      "neu_en": "Act 6 'Settling Up': consequences of the choice in the following quarter",
+      "entscheidung_de": "Deryas Portraet: zulassen, mitgestalten oder ablehnen?",
+      "entscheidung_en": "Derya's portrait: allow, shape it, or decline?",
+      "bedingung": {
+        "form": "folge",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "wegwahl_getroffen"
+          },
+          {
+            "form": "ereignis",
+            "ereignis": "quartal_abgeschlossen"
+          }
+        ]
+      },
+      "liefert_ereignisse": [
+        "pressebericht_erschienen",
+        "epilog_erreicht",
+        "kampagne_abgeschlossen"
+      ],
+      "voraussetzungen": [
+        "akt_fuenf",
+        "quartalsabschluss"
+      ],
+      "verweise": [
+        {
+          "datei": "quests",
+          "id": "akt_6"
+        },
+        {
+          "datei": "erfolge",
+          "id": "epilog"
+        }
+      ],
+      "haendlerrang": "fachhaendler",
+      "kapitel": "K4",
+      "quelle": "K6"
+    },
+    {
+      "id": "wochenlage",
+      "minute": 878.0,
+      "spieltag": 96,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Wochenlage mit festem Startwert, freiwillig, ausserhalb der Kampagne",
+      "neu_en": "Weekly scenario with a fixed seed, optional, outside the campaign",
+      "entscheidung_de": "Die Lage dieser Woche spielen, und mit welchem Schwerpunkt?",
+      "entscheidung_en": "Play this week's scenario, and with which focus?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "epilog_erreicht"
+      },
+      "liefert_ereignisse": [
+        "wochenlage_begonnen",
+        "wochenlage_abgeschlossen",
+        "szenario_gestartet",
+        "szenario_beendet"
+      ],
+      "voraussetzungen": [
+        "akt_sechs"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "obere_haelfte"
+        }
+      ],
+      "haendlerrang": "fachhaendler",
+      "kapitel": "K3",
+      "quelle": "K6"
+    },
+    {
+      "id": "eigenes_ziel",
+      "minute": 896.0,
+      "spieltag": 97,
+      "phase": "abend",
+      "art": "entscheidung",
+      "neu_de": "Eigenes Ziel mit eigener Regel aus dem Katalog der Kennzahlen",
+      "neu_en": "Own goal with an own rule from the catalogue of figures",
+      "entscheidung_de": "Welche Regel setzt du dir selbst?",
+      "entscheidung_en": "Which rule do you set yourself?",
+      "bedingung": {
+        "form": "ereignis",
+        "ereignis": "epilog_erreicht"
+      },
+      "liefert_ereignisse": [
+        "eigenes_ziel_gesetzt"
+      ],
+      "voraussetzungen": [
+        "akt_sechs"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "eigene_regel"
+        }
+      ],
+      "haendlerrang": "fachhaendler",
+      "kapitel": "K3",
+      "quelle": "K6"
+    },
+    {
+      "id": "rang_vertragspartner",
+      "minute": 2318.0,
+      "spieltag": 253,
+      "phase": "abend",
+      "art": "anzeige",
+      "neu_de": "Rang Vertragspartner: Vertragswerkstatt, Garantieprodukte",
+      "neu_en": "Rank contract partner: contract workshop, warranty products",
+      "bedingung": {
+        "form": "und",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "quartal_abgeschlossen",
+            "anzahl": 3
+          },
+          {
+            "form": "statistik",
+            "statistik": "hoechster_ruf_kaeufer",
+            "min": 60
+          },
+          {
+            "form": "statistik",
+            "statistik": "zertifikate",
+            "min": 2
+          }
+        ]
+      },
+      "liefert_ereignisse": [
+        "haendlerrang_erreicht"
+      ],
+      "voraussetzungen": [
+        "quartalsabschluss",
+        "rang_fachhaendler"
+      ],
+      "verweise": [],
+      "haendlerrang": "fachhaendler",
+      "erreicht_rang": "vertragspartner",
+      "kapitel": "K3",
+      "quelle": "K6"
+    },
+    {
+      "id": "rang_spezialist",
+      "minute": 2752.0,
+      "spieltag": 300,
+      "phase": "abend",
+      "art": "anzeige",
+      "neu_de": "Rang Spezialist: Spaetspiel, Import, Oldtimerkreis, Zweigbetrieb mit Hofleitung",
+      "neu_en": "Rank specialist house: late game, import, classic circle, branch with yard manager",
+      "bedingung": {
+        "form": "und",
+        "bedingungen": [
+          {
+            "form": "statistik",
+            "statistik": "hoechster_haendlerrang",
+            "min": 4
+          },
+          {
+            "form": "statistik",
+            "statistik": "fahrzeuge_verkauft",
+            "min": 100
+          },
+          {
+            "form": "statistik",
+            "statistik": "ehrlichkeitsquote",
+            "min": 80
+          },
+          {
+            "form": "ereignis",
+            "ereignis": "spezialisierung_gewaehlt"
+          }
+        ]
+      },
+      "liefert_ereignisse": [
+        "haendlerrang_erreicht",
+        "spielabschnitt_erreicht"
+      ],
+      "voraussetzungen": [
+        "rang_vertragspartner"
+      ],
+      "verweise": [],
+      "haendlerrang": "vertragspartner",
+      "erreicht_rang": "spezialist",
+      "kapitel": "K3",
+      "quelle": "K6"
+    },
+    {
+      "id": "zweigbetrieb",
+      "minute": 2758.0,
+      "spieltag": 302,
+      "phase": "morgen",
+      "art": "entscheidung",
+      "neu_de": "Zweigbetrieb mit Hofleitung (Delegationsstufe 5), laeuft nur kostendeckend",
+      "neu_en": "Branch with a yard manager (delegation level 5), only breaks even",
+      "entscheidung_de": "Wo, mit wem als Hofleitung, und was bleibt deine eigene Entscheidung?",
+      "entscheidung_en": "Where, with whom as yard manager, and what stays your own decision?",
+      "bedingung": {
+        "form": "statistik",
+        "statistik": "hoechster_haendlerrang",
+        "min": 5
+      },
+      "liefert_ereignisse": [
+        "zweigbetrieb_eroeffnet",
+        "standort_eroeffnet"
+      ],
+      "voraussetzungen": [
+        "rang_spezialist"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "zweiter_hof"
+        }
+      ],
+      "haendlerrang": "spezialist",
+      "nicht_in_haertegraden": [
+        "jahr_eins"
+      ],
+      "kapitel": "K10",
+      "quelle": "K10 Delegationsstufe 5 und K1 fortschritt_referenz (Stufe 5: zwei Standorte) gegen K3 9.1 (Zweigbetrieb erst ab Haus mit Namen); K6 folgt K10/K1, offen"
+    },
+    {
+      "id": "jahresabschluss",
+      "minute": 3076.6,
+      "spieltag": 336,
+      "phase": "abend",
+      "art": "entscheidung",
+      "neu_de": "Erster Jahresabschluss mit Jahresrueckblick und Chronik",
+      "neu_en": "First year-end close with annual review and chronicle",
+      "entscheidung_de": "Welche Spezialisierung pruefst du fuer Jahr 2, und welche Entnahme?",
+      "entscheidung_en": "Which specialisation do you review for year 2, and which drawing?",
+      "bedingung": {
+        "form": "statistik",
+        "statistik": "spieltage",
+        "min": 335
+      },
+      "liefert_ereignisse": [
+        "spieljahr_abgeschlossen",
+        "jahresrueckblick_erstellt"
+      ],
+      "voraussetzungen": [
+        "quartalsabschluss"
+      ],
+      "verweise": [],
+      "haendlerrang": "spezialist",
+      "kapitel": "K3",
+      "quelle": "K6"
+    },
+    {
+      "id": "rang_haus_mit_namen",
+      "minute": 3480.0,
+      "spieltag": 380,
+      "phase": "abend",
+      "art": "anzeige",
+      "neu_de": "Rang Haus mit Namen: Presse arbeitet zu, Nachlassauftraege",
+      "neu_en": "Rank house with a name: press comes to you, estate commissions",
+      "bedingung": {
+        "form": "und",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "pressebericht_erschienen"
+          },
+          {
+            "form": "statistik",
+            "statistik": "stammkunden",
+            "min": 20
+          },
+          {
+            "form": "statistik",
+            "statistik": "albumsets_abgeschlossen",
+            "min": 4
+          }
+        ]
+      },
+      "liefert_ereignisse": [
+        "haendlerrang_erreicht",
+        "auszeichnung_erhalten"
+      ],
+      "voraussetzungen": [
+        "rang_spezialist"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "rang_haus_mit_namen"
+        }
+      ],
+      "haendlerrang": "spezialist",
+      "erreicht_rang": "haus_mit_namen",
+      "kapitel": "K3",
+      "quelle": "K6"
+    },
+    {
+      "id": "rang_institution",
+      "minute": 6158.0,
+      "spieltag": 673,
+      "phase": "abend",
+      "art": "anzeige",
+      "neu_de": "Rang Institution: Ende der Leiter",
+      "neu_en": "Rank institution: top of the ladder",
+      "bedingung": {
+        "form": "und",
+        "bedingungen": [
+          {
+            "form": "ereignis",
+            "ereignis": "spieljahr_abgeschlossen",
+            "anzahl": 2
+          },
+          {
+            "form": "statistik",
+            "statistik": "zertifikate",
+            "min": 5
+          },
+          {
+            "form": "statistik",
+            "statistik": "hoechster_ruf_kaeufer",
+            "min": 70
+          }
+        ]
+      },
+      "liefert_ereignisse": [
+        "haendlerrang_erreicht"
+      ],
+      "voraussetzungen": [
+        "rang_haus_mit_namen",
+        "jahresabschluss"
+      ],
+      "verweise": [
+        {
+          "datei": "erfolge",
+          "id": "institution"
+        },
+        {
+          "datei": "erfolge",
+          "id": "zweites_geschaeftsjahr"
+        }
+      ],
+      "haendlerrang": "haus_mit_namen",
+      "erreicht_rang": "institution",
+      "kapitel": "K3",
+      "quelle": "K6"
+    }
+  ],
+  "abschnitte_erste_zwei_stunden": {
+    "_regel": "In jedem 15-Minuten-Abschnitt der ersten zwei Stunden wird mindestens eine neue Entscheidungsart freigeschaltet (Art 'entscheidung'), in jedem Haertegrad. Der Kipppunkt-Abschnitt verlangt mindestens zwei (F1, R10 O.2).",
+    "mindestens_neue_entscheidungen": 1,
+    "kipppunkt": {
+      "von_minute": 12,
+      "bis_minute": 18,
+      "mindestens_neue_entscheidungen": 2,
+      "_quelle": "Inhaber-Aufnahme 17:46 Minuten, 7 von 10 'nervt'-Marker nach Minute 12 (R10 O.2); F1 offen"
+    },
+    "abschnitte": [
+      {
+        "von_minute": 0,
+        "bis_minute": 15,
+        "spieltage": "1",
+        "thema_de": "Erster Kreislauf: kaufen, pruefen, reparieren, auszeichnen, verkaufen (03)",
+        "thema_en": "First loop: buy, inspect, repair, price, sell (03)"
+      },
+      {
+        "von_minute": 15,
+        "bis_minute": 30,
+        "spieltage": "2-3",
+        "thema_de": "Tag 2 ist anders: Erbe ordnen, Historienluecke, Versteigerung, erster Ausbau",
+        "thema_en": "Day 2 is different: sort the inheritance, history gap, public sale, first expansion"
+      },
+      {
+        "von_minute": 30,
+        "bis_minute": 45,
+        "spieltage": "3-4",
+        "thema_de": "Betrug und Moral: Fake-Inserat, erste Nebenquest, Marktbewegung, Offenlegung",
+        "thema_en": "Fraud and ethics: fake listing, first side job, market move, disclosure"
+      },
+      {
+        "von_minute": 45,
+        "bis_minute": 60,
+        "spieltage": "5-6",
+        "thema_de": "Der Betrieb atmet: Aushilfe, Onlineanfrage, erster Zahltag, zweite Pruefstufe",
+        "thema_en": "The business breathes: helper, online enquiry, first pay day, second inspection level"
+      },
+      {
+        "von_minute": 60,
+        "bis_minute": 75,
+        "spieltage": "6-8",
+        "thema_de": "Erste Woche: Zusatzgeschaeft, Wochenabschluss, Akt 2, Tagesziele",
+        "thema_en": "First week: add-on business, weekly close, act 2, day goals"
+      },
+      {
+        "von_minute": 75,
+        "bis_minute": 90,
+        "spieltage": "8-9",
+        "thema_de": "Standzeit als Uhr: Langsteher, Gutachten, Walters Wagen, Pruefroutine",
+        "thema_en": "Standing time as a clock: long-stander, survey, Walter's car, routine"
+      },
+      {
+        "von_minute": 90,
+        "bis_minute": 105,
+        "spieltage": "10-11",
+        "thema_de": "Menschen und Geld: Nachlass ueber Greta, HU-Vorbereitung, Kreditlinie",
+        "thema_en": "People and money: estate via Greta, inspection prep, credit line"
+      },
+      {
+        "von_minute": 105,
+        "bis_minute": 120,
+        "spieltage": "11-12",
+        "thema_de": "Nachverkauf und Sammlung: Reklamation, zwei Interessenten, behalten oder verkaufen",
+        "thema_en": "After-sales and collection: complaint, two buyers, keep or sell"
+      }
+    ]
+  },
+  "zielstapel": {
+    "_quelle": "R9 M28 und Abschnitt 6.5; erfolge.json ziele_tag_woche.regeln; R10 Regeln 6 bis 9",
+    "regeln": [
+      "Immer genau drei Ziele sichtbar: ein kurzes, ein mittleres, ein langes. Nie vier, nie null.",
+      "Mindestens eines der drei ist ueber 50 Prozent fertig.",
+      "Ziele kommen aus den endlichen Katalogen (Quests, Tages- und Wochenziele, Meisterschaftsstufen, Rangnachweise). Die Auswahl waehlt aus, sie erzeugt nie.",
+      "Nach einem Rueckschlag rueckt bevorzugt ein kurzes Ziel nach (Rueckschlaege wirken zwei- bis dreimal so stark).",
+      "Unter 50 Prozent 'drei von acht geschafft', ab 50 Prozent 'noch zwei bis ...'. Restweg in Stueck und Worten.",
+      "Jedes Ziel ist abwaehlbar (ziel_abgewaehlt), folgenlos; ein abgewaehltes Ziel kommt erst nach sieben Spieltagen wieder.",
+      "Keine Geldbelohnung fuer Ziele; ein erreichtes Ziel schreibt einen Chronikeintrag."
+    ],
+    "abwahl_sperre_spieltage": 7,
+    "mindestens_ueber_halb": 1,
+    "plaetze": [
+      {
+        "id": "kurz",
+        "horizont_spieltage": [
+          1,
+          3
+        ],
+        "name_de": "Kurz",
+        "name_en": "Short",
+        "quellen": [
+          "erfolge.ziele_tag_woche.tagesziele",
+          "quests.hauptquest.akte.aufgaben",
+          "quests.nebenquests"
+        ],
+        "beispiel_de": "Noch 1 Verkauf bis 'Zwei der geerbten Fahrzeuge verkaufen'",
+        "beispiel_en": "1 more sale to 'Sell two of the inherited cars'"
+      },
+      {
+        "id": "mittel",
+        "horizont_spieltage": [
+          4,
+          21
+        ],
+        "name_de": "Mittel",
+        "name_en": "Medium",
+        "quellen": [
+          "quests.hauptquest.akte",
+          "quests.nebenquests",
+          "erfolge.ziele_tag_woche.wochenziele",
+          "erfolge.meisterschaftsstufen"
+        ],
+        "beispiel_de": "Akt 2: 2 von 4 Aufgaben geschafft",
+        "beispiel_en": "Act 2: 2 of 4 tasks done"
+      },
+      {
+        "id": "lang",
+        "horizont_spieltage": [
+          22,
+          400
+        ],
+        "name_de": "Lang",
+        "name_en": "Long",
+        "quellen": [
+          "kanon.haendlerraenge",
+          "quests.hauptquest.akte",
+          "erfolge.meisterschaftsstufen"
+        ],
+        "beispiel_de": "Kleinhaendler: 2 von 3 Nachweisen",
+        "beispiel_en": "Small dealer: 2 of 3 proofs"
+      }
+    ],
+    "beispiele": [
+      {
+        "minute": 12.5,
+        "kurz": {
+          "datei": "quests",
+          "id": "a1_zwei_verkaeufe"
+        },
+        "mittel": {
+          "datei": "quests",
+          "id": "akt_1"
+        },
+        "lang": {
+          "datei": "kanon",
+          "id": "kleinhaendler"
+        }
+      },
+      {
+        "minute": 30,
+        "kurz": {
+          "datei": "quests",
+          "id": "a1_bestand"
+        },
+        "mittel": {
+          "datei": "quests",
+          "id": "akt_1"
+        },
+        "lang": {
+          "datei": "kanon",
+          "id": "kleinhaendler"
+        }
+      },
+      {
+        "minute": 60,
+        "kurz": {
+          "datei": "quests",
+          "id": "a1_erste_woche"
+        },
+        "mittel": {
+          "datei": "quests",
+          "id": "nq_fake_inserate"
+        },
+        "lang": {
+          "datei": "kanon",
+          "id": "kleinhaendler"
+        }
+      },
+      {
+        "minute": 90,
+        "kurz": {
+          "datei": "erfolge",
+          "id": "tz_ein_verkauf"
+        },
+        "mittel": {
+          "datei": "quests",
+          "id": "akt_2"
+        },
+        "lang": {
+          "datei": "kanon",
+          "id": "kleinhaendler"
+        }
+      },
+      {
+        "minute": 120,
+        "kurz": {
+          "datei": "erfolge",
+          "id": "tz_offenlegung"
+        },
+        "mittel": {
+          "datei": "quests",
+          "id": "nq_nachlass_nachbarin"
+        },
+        "lang": {
+          "datei": "kanon",
+          "id": "kleinhaendler"
+        }
+      },
+      {
+        "minute": 600,
+        "kurz": {
+          "datei": "erfolge",
+          "id": "wz_fuenf_verkaeufe"
+        },
+        "mittel": {
+          "datei": "quests",
+          "id": "akt_5"
+        },
+        "lang": {
+          "datei": "kanon",
+          "id": "vertragspartner"
+        }
+      }
+    ]
+  },
+  "haltekurven": [
+    {
+      "id": "nie_angefangen",
+      "von_minute": 0,
+      "bis_minute": 3,
+      "zielwert_prozent": 89,
+      "messung_erfolg": "hof_angetreten",
+      "befund_de": "Im Median holen nur 76,3 Prozent der Besitzer den haeufigsten Erfolg; ein Viertel faengt nie richtig an (R7 3.4). Hauptvorbild: 88,4 Prozent.",
+      "befund_en": "At the median only 76.3 percent of owners get the most common achievement; a quarter never really start (R7 3.4). Main reference game: 88.4 percent.",
+      "gegenmassnahme_de": "Bild auf dem Hof in unter 30 Sekunden, kein Logo-Zwang, der erste Erfolg verlangt nur Hinsehen (03 Abschnitt 12).",
+      "gegenmassnahme_en": "Yard on screen in under 30 seconds, no forced logos, the first achievement only asks you to look (03 section 12)."
+    },
+    {
+      "id": "zweite_runde",
+      "von_minute": 5,
+      "bis_minute": 12,
+      "zielwert_prozent": 71,
+      "messung_erfolg": "erster_verkauf",
+      "befund_de": "Wiederholung ohne Entscheidung verliert: Waschen minus 74 Prozent bis zur zehnten Wiederholung, Haltequote 73 bis 75 Prozent vom ersten zum zehnten Durchlauf (R10 O.2, R6).",
+      "befund_en": "Repetition without a decision loses players: washing minus 74 percent by the tenth repeat, retention 73 to 75 percent from first to tenth run (R10 O.2, R6).",
+      "gegenmassnahme_de": "Keine Handlung wiederholt sich in den ersten 15 Minuten ohne neue Wendung; Waschen ist keine eigene Handlung, sondern Teil des Aufbereitungspakets.",
+      "gegenmassnahme_en": "No action repeats in the first 15 minutes without a new twist; washing is not an action of its own but part of the reconditioning package."
+    },
+    {
+      "id": "kipppunkt",
+      "von_minute": 12,
+      "bis_minute": 18,
+      "zielwert_prozent": 69,
+      "messung_erfolg": "erster_tagesabschluss",
+      "befund_de": "Beim Inhaber kippt die Stimmung nach Minute 12: 7 von 10 'nervt'-Markern liegen danach (R10 O.2). Hypothese: Ende der Neuheit bei unerreichbarem naechstem Ziel. Ursache offen (F1).",
+      "befund_en": "For the owner the mood turns after minute 12: 7 of 10 'annoying' markers come after it (R10 O.2). Hypothesis: novelty ends while the next goal is out of reach. Cause open (F1).",
+      "gegenmassnahme_de": "Inzahlungnahme in Minute 11, erstes Ziel in Minute 12:30, Privatentscheidung in Minute 13, Tag 2 beginnt mit einer anderen Lage (Historienluecke, Versteigerung).",
+      "gegenmassnahme_en": "Trade-in at minute 11, first goal at 12:30, private choice at minute 13, day 2 opens with a different situation (history gap, public sale)."
+    },
+    {
+      "id": "erste_vergroesserung",
+      "von_minute": 18,
+      "bis_minute": 30,
+      "zielwert_prozent": 66,
+      "messung_erfolg": "platz_acht",
+      "befund_de": "Ausbau hinter der Wand: die erste sichtbare Vergroesserung liegt in Vergleichsspielen so spaet, dass sie nur 3,1 bzw. 18,6 Prozent erreichen (R10 Regel 14).",
+      "befund_en": "Expansion behind a wall: in comparable games the first visible expansion comes so late that only 3.1 or 18.6 percent reach it (R10 rule 14).",
+      "gegenmassnahme_de": "Achter Stellplatz fuer 180 Euro an Tag 2, Vorher/Nachher am echten Hof (K10 Ausbaustufe achter_ausstellungsplatz).",
+      "gegenmassnahme_en": "Eighth bay for 180 euros on day 2, before/after at the real yard (K10 expansion step)."
+    },
+    {
+      "id": "erste_stunde",
+      "von_minute": 30,
+      "bis_minute": 70,
+      "zielwert_prozent": 56,
+      "messung_erfolg": "kapitel_eins",
+      "befund_de": "Pflichtarbeit in der ersten Stunde kostet am meisten (R10 Regel 11); nur das Kerngeschaeft haelt (R7 7.6 Punkt 4).",
+      "befund_en": "Chores in the first hour cost the most (R10 rule 11); only the core business retains (R7 7.6 point 4).",
+      "gegenmassnahme_de": "Jeder 15-Minuten-Abschnitt bringt eine neue Entscheidungsart; Aushilfe in Minute 47 nimmt die Pflichtarbeit ab; Kapitel 1 endet mit der ersten Woche.",
+      "gegenmassnahme_en": "Every 15-minute block brings a new kind of decision; the helper at minute 47 takes over chores; chapter 1 ends with the first week."
+    },
+    {
+      "id": "delegationswand",
+      "von_minute": 70,
+      "bis_minute": 300,
+      "zielwert_prozent": 54,
+      "messung_erfolg": "nicht_mehr_allein",
+      "befund_de": "Den ersten Mitarbeiter erreichen im Vergleichsspiel 3,1 Prozent (K10 Befund 2).",
+      "befund_en": "In the comparison game 3.1 percent reach the first employee (K10 finding 2).",
+      "gegenmassnahme_de": "Delegation in fuenf Stufen: Fremdauftrag ab Tag 2, Aushilfe ab Minute 47, Festanstellung mit dem Rang Kleinhaendler (K10 Abschnitt 6).",
+      "gegenmassnahme_en": "Delegation in five steps: outside job from day 2, helper from minute 47, permanent hire with the small dealer rank (K10 section 6)."
+    },
+    {
+      "id": "erstmal_phase_ende",
+      "von_minute": 120,
+      "bis_minute": 600,
+      "zielwert_prozent": 52,
+      "messung_erfolg": "vera_halm",
+      "befund_de": "Im Hauptvorbild sind alle 17 Erstmal-Aktionen nach wenigen Stunden erledigt; danach gibt es keine zweite Fortschrittsform, die Quote sickert glatt weg (R7 7.4 und 7.6).",
+      "befund_en": "In the main reference game all 17 first-time actions are done within a few hours; there is no second form of progress, the rate drains away smoothly (R7 7.4 and 7.6).",
+      "gegenmassnahme_de": "Akte 2 bis 5 mit je einer neuen Regel, Nebenquest-Ketten, Meisterschaftsstufen mit spuerbarer Wirkung, Rang Kleinhaendler um Stunde 5.",
+      "gegenmassnahme_en": "Acts 2 to 5, each with a new rule, side quest chains, mastery stages with a noticeable effect, small dealer rank around hour 5."
+    },
+    {
+      "id": "zaehlleitern",
+      "von_minute": 180,
+      "bis_minute": 1800,
+      "zielwert_prozent": 32,
+      "messung_erfolg": "rang_fachhaendler",
+      "befund_de": "Die letzte Stufe einer Zaehlserie erreichen im Median nur 23,9 Prozent derer, die die erste haben (R7 1 Punkt 3).",
+      "befund_en": "At the median only 23.9 percent of those who reach the first step of a counter series reach the last (R7 1 point 3).",
+      "gegenmassnahme_de": "Hoechstens drei Stufen, nie ueber 25 Wiederholungen, jede Menge mit Qualitaetsbedingung; Raenge verlangen drei verschiedene Nachweise (K3 9.1).",
+      "gegenmassnahme_en": "At most three steps, never more than 25 repeats, every quantity with a quality condition; ranks require three different proofs (K3 9.1)."
+    },
+    {
+      "id": "kampagnenende",
+      "von_minute": 400,
+      "bis_minute": 1000,
+      "zielwert_prozent": 22,
+      "messung_erfolg": "weggabelung",
+      "befund_de": "Ein Kampagnenende sehen im Genre 4 bis 30 Prozent; Planannahme 15 bis 25 (R9 1.3, Schaetzung).",
+      "befund_en": "In the genre 4 to 30 percent see the end of a campaign; planning assumption 15 to 25 (R9 1.3, estimate).",
+      "gegenmassnahme_de": "Sechs Akte, die Wegwahl im fuenften, nichts Wichtiges dahinter; jede Funktion eines Akts kommt auch ohne Geschichte (quests.json ohne_geschichte_ueber).",
+      "gegenmassnahme_en": "Six acts, the path choice in the fifth, nothing important beyond; every feature of an act also comes without the story (quests.json)."
+    },
+    {
+      "id": "resteliste",
+      "von_minute": 800,
+      "bis_minute": 3000,
+      "zielwert_prozent": 16,
+      "messung_erfolg": "epilog",
+      "befund_de": "Ab Erfolg 38 von 57 wird das Hauptvorbild zur Resteliste aus Nebensystemen (R7 7.4).",
+      "befund_en": "From achievement 38 of 57 the main reference game turns into a leftover list of side systems (R7 7.4).",
+      "gegenmassnahme_de": "Quartalsziele mit je einer neuen Regel, Wochenlage mit festem Startwert, eigene Ziele, Zweigbetrieb als Prestige-Ersatz.",
+      "gegenmassnahme_en": "Quarterly goals each with a new rule, weekly scenario with fixed seed, own goals, a branch instead of prestige reset."
+    },
+    {
+      "id": "endgame_grind",
+      "von_minute": 2700,
+      "bis_minute": 3600,
+      "zielwert_prozent": 9,
+      "messung_erfolg": "zweiter_hof",
+      "befund_de": "Der Inhaber steht bei 72 Prozent der Erfolge nach 62,8 Stunden; 13 der 16 fehlenden sind Grind-Stufen (R7 7.5).",
+      "befund_en": "The owner stands at 72 percent of achievements after 62.8 hours; 13 of the 16 missing ones are grind steps (R7 7.5).",
+      "gegenmassnahme_de": "Kein Erfolg ist eine reine Wiederholung; seltenster Erfolg nicht unter 3 Prozent; Spaetspiel mit Zweigbetrieb und Wochenlagen statt Zaehlern.",
+      "gegenmassnahme_en": "No achievement is pure repetition; rarest achievement not below 3 percent; late game with branches and weekly scenarios instead of counters."
+    },
+    {
+      "id": "spitze",
+      "von_minute": 3600,
+      "bis_minute": 7000,
+      "zielwert_prozent": 3,
+      "messung_erfolg": "institution",
+      "befund_de": "Der seltenste Erfolg guter Vorbilder liegt um 4,4 Prozent im Median (R7 1 Punkt 6).",
+      "befund_en": "The rarest achievement of good reference games sits around 4.4 percent at the median (R7 1 point 6).",
+      "gegenmassnahme_de": "Die Spitze ist Koennen und Ausdauer ohne Wiederholung: zwei Spieljahre, fuenf Zertifikate, Ruf ueber 70.",
+      "gegenmassnahme_en": "The top is skill and stamina without repetition: two game years, five certificates, reputation above 70."
+    }
+  ],
+  "taktgeber": {
+    "liquiditaet": {
+      "schnittstelle": "liquiditaetsvorschau",
+      "_quelle": "Kanon schnittstellen.liquiditaetsvorschau (K6); K1 finanzierung.liquiditaetswarnschwelle_marktmonate 1,0; K10: Loehne, Miete und Raten je Marktmonat = 28 Markttage = 4 Spieltage",
+      "zahltag_alle_spieltage": 4,
+      "vorschau_tage_standard": 7,
+      "warnschwelle": "fixkosten_eines_marktmonats",
+      "anzeige_de": "Kopfleiste 'Kasse in sieben Tagen' mit dem naechsten Zahltag; Abendzahl 3 im Tagesabschluss.",
+      "anzeige_en": "Header 'cash in seven days' with the next pay day; evening figure 3 in the day close.",
+      "wirkt_auf_de": "Einkauf (wie viel darf ich binden), Preis (schneller drehen), Kredit (Linie ziehen), Werkstatt (Fremdauftrag oder warten).",
+      "wirkt_auf_en": "Buying (how much may I tie up), price (turn faster), credit (draw on the line), workshop (outside job or wait).",
+      "ereignisse": [
+        "liquiditaetsvorschau_geoeffnet",
+        "liquiditaetswarnung",
+        "zahlungsunfaehigkeit_eingetreten",
+        "liquiditaetskrise_ueberwunden"
+      ]
+    },
+    "kundenstrom": {
+      "schnittstelle": "kundenstrom",
+      "_quelle": "Kanon schnittstellen.kundenstrom (K6); Deckel aus K1 exploitschutz.kundenstrom_deckel_je_spieltag; Spannen Schaetzung K6",
+      "treiber": [
+        "reputation",
+        "bestand",
+        "lage",
+        "saison",
+        "presse",
+        "verkaufskanaele"
+      ],
+      "_treiber": "Ruf bei Kaeufern, Zahl und Mischung des Bestands, Region, Saisonfaktor, Presseberichte, genutzte Kanaele. Nie Zufall allein; Zufall nur ueber den Seed und mit benannter Ursache.",
+      "besucher_je_spieltag": {
+        "hinterhof": [
+          2,
+          6
+        ],
+        "kleinhaendler": [
+          4,
+          10
+        ],
+        "fachhaendler": [
+          7,
+          16
+        ],
+        "vertragspartner": [
+          10,
+          24
+        ],
+        "spezialist": [
+          14,
+          32
+        ],
+        "haus_mit_namen": [
+          18,
+          42
+        ],
+        "institution": [
+          24,
+          55
+        ]
+      },
+      "_besucher": "Untergrenze Schaetzung K6, Obergrenze = K1-Deckel. Im Einstieg (Tag 1) genau ein Kunde.",
+      "anzeige_de": "Kunden als Figuren am Hof und als Eintrag in der Ereignisleiste; im Morgenbrief 'Wer etwas will'.",
+      "anzeige_en": "Customers as figures in the yard and as entries in the event bar; 'who wants something' in the morning brief.",
+      "ereignisse": [
+        "kunde_erschienen",
+        "anfrage_eingegangen",
+        "kundenstrom_geaendert"
+      ]
+    }
+  },
+  "reputation": [
+    {
+      "reputationsachse": "kaeufer",
+      "schnittstelle": "reputationswirkung",
+      "wirkung_de": "Mehr und besser vorbereitete Besucher (kundenstrom), mehr Empfehlungen und Wiederkaeufe, weniger harte Einwaende.",
+      "wirkung_en": "More and better prepared visitors (customer flow), more referrals and repeat buys, fewer hard objections.",
+      "sichtbar_de": "Sterne und ein Satz im Abendabschluss, wenn sich etwas bewegt hat.",
+      "sichtbar_en": "Stars and one sentence in the evening close when it moved."
+    },
+    {
+      "reputationsachse": "verkaeufer",
+      "schnittstelle": "reputationswirkung",
+      "wirkung_de": "Private Verkaeufer rufen zuerst bei dir an; mehr Angebote im Morgenbrief, ehrlichere Antworten auf Nachfragen.",
+      "wirkung_en": "Private sellers call you first; more offers in the morning brief, more honest answers to questions.",
+      "sichtbar_de": "Zeile in der Einkaufsboerse 'ruft zuerst dich an'.",
+      "sichtbar_en": "Line in the listings 'calls you first'."
+    },
+    {
+      "reputationsachse": "branche",
+      "schnittstelle": "reputationswirkung",
+      "wirkung_de": "Zugang zu Haendlerkollegen und Insolvenzposten, fairere Auktionsrunden, Tipps zu Marktbewegungen.",
+      "wirkung_en": "Access to fellow dealers and insolvency lots, fairer auction rounds, tips on market moves.",
+      "sichtbar_de": "Kontakte im Telefonbuch werden freigeschaltet.",
+      "sichtbar_en": "Contacts in the phone book are unlocked."
+    },
+    {
+      "reputationsachse": "behoerde",
+      "schnittstelle": "reputationswirkung",
+      "wirkung_de": "Weniger Pruefungen und Auflagen, schnellere Zulassung; bei schlechtem Ruf Betriebspruefung (nq_betriebspruefung).",
+      "wirkung_en": "Fewer audits and conditions, faster registration; with a poor standing a tax audit (nq_betriebspruefung).",
+      "sichtbar_de": "Dauer der Zulassung im Auftragszettel.",
+      "sichtbar_en": "Registration time on the job ticket."
+    }
+  ],
+  "_reputation_regeln": "Ruf wirkt nie auf Preise oder Marktwerte (Leitplanke 'gleiche Funktionen fuer alle'), sondern auf Zugang, Menge und Art der Begegnungen. Rufverlust wirkt zwei- bis dreimal so stark und steht deshalb nie allein: immer mit einem erreichbaren Weg zurueck (R10 Regel 6).",
+  "zeitraffer": {
+    "_quelle": "03 Abschnitt 5.2 und 8; R10 Regeln 19 und 20",
+    "stufen_faktor": [
+      2,
+      4,
+      8
+    ],
+    "haelt_bei_ereignissen": [
+      "kunde_erschienen",
+      "anfrage_eingegangen",
+      "werkstattauftrag_abgeschlossen",
+      "teil_nicht_lieferbar",
+      "gutachten_erhalten",
+      "reklamation_eingegangen",
+      "liquiditaetswarnung",
+      "person_hat_angerufen",
+      "standtagsschwelle_erreicht",
+      "mitarbeiter_fehler",
+      "krankmeldung_eingegangen",
+      "auftrag_angeboten"
+    ],
+    "regeln": [
+      "Zeitraffer laeuft nur, solange keine Entscheidung offen ist, und haelt bei jedem Ereignis dieser Liste.",
+      "Pause ist in jeder Ansicht verfuegbar und friert Markt-, Werkstatt- und Privatzeit gleichzeitig ein.",
+      "Waehrend der Pause bleiben alle Ansichten bedienbar (planen, lesen, vergleichen), nur nichts laeuft weiter.",
+      "Es gibt kein Echtzeit-Warten: alles, was dauert (Werkstatt, Gutachten, Transport), laeuft in Marktzeit parallel.",
+      "Nie Warten ohne Entscheidung: haelt der Zeitraffer nicht an, weil nichts passiert, greift eine Leerlaufregel."
+    ],
+    "max_sekunden_ohne_entscheidung": 30
+  },
+  "leerlaufregeln": [
+    {
+      "id": "alles_inseriert_kein_kunde",
+      "phase": "tag",
+      "schwelle_sekunden": 20,
+      "lage_de": "Alle Wagen stehen ausgezeichnet auf dem Hof, kein Kunde in Sicht.",
+      "lage_en": "All cars are priced in the yard, no customer in sight.",
+      "massnahme_de": "Zeitraffer bis zum naechsten Ereignis anbieten und daneben die Boerse mit einem neuen Angebot oeffnen.",
+      "massnahme_en": "Offer fast-forward to the next event and open the listings with a new offer next to it.",
+      "angebotene_entscheidungen": [
+        "einkaufsboerse",
+        "zeitraffer",
+        "onlineanfrage"
+      ]
+    },
+    {
+      "id": "kasse_leer_werkstatt_voll",
+      "phase": "tag",
+      "schwelle_sekunden": 20,
+      "lage_de": "Kein Geld fuer den naechsten Einkauf, die Buehne ist belegt.",
+      "lage_en": "No money for the next purchase, the lift is busy.",
+      "massnahme_de": "Liquiditaetsvorschau oeffnen; Fremdauftrag, Langsteher-Entscheidung oder Grosshandel als Wege zeigen.",
+      "massnahme_en": "Open the liquidity preview; show outside job, long-stander decision or wholesale as ways out.",
+      "angebotene_entscheidungen": [
+        "liquiditaetsvorschau",
+        "werkstattbrett",
+        "langsteher"
+      ]
+    },
+    {
+      "id": "warten_auf_rueckkehr",
+      "phase": "tag",
+      "schwelle_sekunden": 20,
+      "lage_de": "Gutachten, Teil oder Fremdauftrag ist unterwegs.",
+      "lage_en": "Survey, part or outside job is under way.",
+      "massnahme_de": "Rueckkehrzeit in Marktzeit anzeigen, Zeitraffer mit Halt anbieten, parallel Angebote pruefen lassen.",
+      "massnahme_en": "Show return time in market time, offer fast-forward with stop, let the player check offers in parallel.",
+      "angebotene_entscheidungen": [
+        "zeitraffer",
+        "einkaufsboerse"
+      ]
+    },
+    {
+      "id": "hof_voll",
+      "phase": "morgen",
+      "schwelle_sekunden": 20,
+      "lage_de": "Alle Stellplaetze belegt, der Einkauf ist gesperrt.",
+      "lage_en": "All bays are taken, buying is blocked.",
+      "massnahme_de": "Kein Sperrfenster, sondern drei Wege: Preis senken, Ausbau, Grosshandel.",
+      "massnahme_en": "No blocking dialog, but three ways: cut price, expand, wholesale.",
+      "angebotene_entscheidungen": [
+        "langsteher",
+        "erster_ausbau"
+      ]
+    },
+    {
+      "id": "sonntag",
+      "phase": "abend",
+      "schwelle_sekunden": 20,
+      "lage_de": "Ruhetag: der Hof ist zu, kein Kundenverkehr.",
+      "lage_en": "Rest day: the yard is closed, no customers.",
+      "massnahme_de": "Der Sonntag dauert 4 Minuten: Wochenabschluss, Wochenziel, eine Privatentscheidung. Wer will, oeffnet den Samstag oder ueberspringt den Sonntag.",
+      "massnahme_en": "Sunday lasts 4 minutes: weekly close, weekly goal, one private choice. Players may open on Saturday or skip Sunday.",
+      "angebotene_entscheidungen": [
+        "wochenabschluss",
+        "abendentscheidung"
+      ]
+    },
+    {
+      "id": "abend_ohne_neues",
+      "phase": "abend",
+      "schwelle_sekunden": 15,
+      "lage_de": "Der Tag war ruhig, die Zahlen haben sich kaum bewegt.",
+      "lage_en": "The day was quiet, the figures barely moved.",
+      "massnahme_de": "Abendabschluss in einer Zeile, direkt die Privatentscheidung und die Vorschau.",
+      "massnahme_en": "Evening close in one line, straight to the private choice and the preview.",
+      "angebotene_entscheidungen": [
+        "abendentscheidung",
+        "guter_ausstieg"
+      ]
+    },
+    {
+      "id": "saisonflaute",
+      "phase": "tag",
+      "schwelle_sekunden": 20,
+      "lage_de": "Wenig Nachfrage im Segment (z. B. Cabrio im Winter).",
+      "lage_en": "Little demand in the segment (e.g. convertible in winter).",
+      "massnahme_de": "Marktbericht nennt die Ursache und das Einkaufsfenster; Werkstatt, Pruefung und Einkauf zu Winterpreisen werden angeboten.",
+      "massnahme_en": "Market report names the cause and the buying window; workshop, inspection and buying at winter prices are offered.",
+      "angebotene_entscheidungen": [
+        "marktbewegung",
+        "einkaufsboerse",
+        "hu_vorbereitung"
+      ]
+    },
+    {
+      "id": "alles_delegiert",
+      "phase": "tag",
+      "schwelle_sekunden": 30,
+      "lage_de": "Mitarbeiter erledigen alles, der Spieler schaut zu (Mittel- und Spaetspiel).",
+      "lage_en": "Staff do everything, the player watches (mid and late game).",
+      "massnahme_de": "Chef-Entscheidungen bleiben beim Spieler (Offenlegung, Kredit, grosse Einkaeufe, Personal); jede Delegation ist zuruecknehmbar; Zweigbetrieb und Wochenlage als neue Aufgaben.",
+      "massnahme_en": "Owner decisions stay with the player (disclosure, credit, big purchases, staff); every delegation can be taken back; branch and weekly scenario as new tasks.",
+      "angebotene_entscheidungen": [
+        "festanstellung",
+        "zweigbetrieb",
+        "wochenlage"
+      ]
+    },
+    {
+      "id": "kein_ziel_nach_kampagne",
+      "phase": "abend",
+      "schwelle_sekunden": 15,
+      "lage_de": "Nach dem Epilog ist der Zielstapel duenn.",
+      "lage_en": "After the epilogue the goal stack is thin.",
+      "massnahme_de": "Quartalsziel, Wochenlage und eigenes Ziel fuellen die drei Plaetze; der Katalog ist endlich, aber nie leer.",
+      "massnahme_en": "Quarterly goal, weekly scenario and own goal fill the three slots; the catalogue is finite but never empty.",
+      "angebotene_entscheidungen": [
+        "quartalsabschluss",
+        "wochenlage",
+        "eigenes_ziel"
+      ]
+    }
+  ],
+  "spielabschnitte": [
+    {
+      "id": "fruehspiel",
+      "stufe": 1,
+      "raenge": [
+        "hinterhof"
+      ],
+      "stunden": [
+        0,
+        5
+      ],
+      "spieltage": [
+        1,
+        30
+      ],
+      "bestand_fahrzeuge": [
+        4,
+        8
+      ],
+      "zusatzplaetze_ohne_rang": 1,
+      "_zusatzplaetze": "achter_ausstellungsplatz (betrieb.json, 180 Euro) braucht keinen Rang",
+      "hebebuehnen": [
+        1,
+        1
+      ],
+      "mitarbeiter": [
+        0,
+        0
+      ],
+      "akte": [
+        "akt_1",
+        "akt_2",
+        "akt_3"
+      ],
+      "kern_de": "Lernen, was ein Auto wirklich kostet: Pruefen, Schaetzen, Standzeit, die zwei Zahlen. Aushilfe statt Personal.",
+      "kern_en": "Learn what a car really costs: inspecting, estimating, standing time, the two figures. A helper instead of staff."
+    },
+    {
+      "id": "mittelspiel",
+      "stufe": 2,
+      "raenge": [
+        "kleinhaendler",
+        "fachhaendler",
+        "vertragspartner"
+      ],
+      "stunden": [
+        5,
+        45
+      ],
+      "spieltage": [
+        30,
+        300
+      ],
+      "bestand_fahrzeuge": [
+        8,
+        36
+      ],
+      "hebebuehnen": [
+        1,
+        3
+      ],
+      "mitarbeiter": [
+        1,
+        4
+      ],
+      "akte": [
+        "akt_4",
+        "akt_5",
+        "akt_6"
+      ],
+      "kern_de": "Den Betrieb fuehren: Auktion mit Limit, Personal und Delegation, Wegwahl, Zertifikate, Quartale mit rund 1 Prozent Umsatzrendite.",
+      "kern_en": "Run the business: auction with a limit, staff and delegation, path choice, certificates, quarters at about 1 percent return on sales."
+    },
+    {
+      "id": "spaetspiel",
+      "stufe": 3,
+      "raenge": [
+        "spezialist",
+        "haus_mit_namen",
+        "institution"
+      ],
+      "stunden": [
+        45,
+        120
+      ],
+      "spieltage": [
+        300,
+        800
+      ],
+      "bestand_fahrzeuge": [
+        36,
+        108
+      ],
+      "hebebuehnen": [
+        3,
+        9
+      ],
+      "mitarbeiter": [
+        4,
+        15
+      ],
+      "akte": [],
+      "kern_de": "Ein Haus mit Namen: Spezialisierung, Zweigbetriebe, die nur kostendeckend laufen, Wochenlagen, eigene Regeln, Sammlung.",
+      "kern_en": "A house with a name: specialisation, branches that only break even, weekly scenarios, own rules, collection."
+    }
+  ],
+  "_spielabschnitte_quelle": "Raenge Kanon; Stellplaetze und Hebebuehnen je Standort K1 fortschritt_referenz und betrieb.json ausbaustaende (Spaetspiel bis drei Standorte); Stunden und Spieltage Vorschlag K6 aus der Freischaltreihenfolge.",
+  "schwierigkeitsgrade": [
+    {
+      "haertegrad": "ruhig",
+      "standard": false,
+      "name_de": "Ruhig",
+      "name_en": "Relaxed",
+      "regeln": {
+        "liquiditaetswarnung_vorlauf_spieltage": 8,
+        "zahlungsunfaehigkeit_folge": "sanierung",
+        "kredit_erlaubt": true,
+        "kredit_frist_mit_scheitern": false,
+        "festanstellung_erlaubt": true,
+        "reklamation_gewicht": 0.5,
+        "kundengeduld_faktor": 1.25,
+        "feste_startlage": false,
+        "erfolge_moeglich": true
+      },
+      "kurz_de": "Keine Fristen mit Verlust, Warnung acht Spieltage vorher, Reklamationen halb gewichtet.",
+      "kurz_en": "No deadlines with loss, warning eight game days ahead, complaints weighted half."
+    },
+    {
+      "haertegrad": "standard",
+      "standard": true,
+      "name_de": "Standard",
+      "name_en": "Standard",
+      "regeln": {
+        "liquiditaetswarnung_vorlauf_spieltage": 5,
+        "zahlungsunfaehigkeit_folge": "sanierung_einmal_je_jahr",
+        "kredit_erlaubt": true,
+        "kredit_frist_mit_scheitern": false,
+        "festanstellung_erlaubt": true,
+        "reklamation_gewicht": 1.0,
+        "kundengeduld_faktor": 1.0,
+        "feste_startlage": false,
+        "erfolge_moeglich": true
+      },
+      "kurz_de": "Zinsdruck ohne Scheitern, Warnung fuenf Spieltage vorher, volle Reklamationsgewichtung.",
+      "kurz_en": "Interest pressure without failure, warning five game days ahead, full complaint weight."
+    },
+    {
+      "haertegrad": "haendler",
+      "standard": false,
+      "name_de": "Haendler",
+      "name_en": "Dealer",
+      "regeln": {
+        "liquiditaetswarnung_vorlauf_spieltage": 3,
+        "zahlungsunfaehigkeit_folge": "spielende_mit_rueckblick",
+        "kredit_erlaubt": true,
+        "kredit_frist_mit_scheitern": true,
+        "festanstellung_erlaubt": true,
+        "reklamation_gewicht": 1.0,
+        "kundengeduld_faktor": 0.85,
+        "feste_startlage": false,
+        "erfolge_moeglich": true
+      },
+      "kurz_de": "Kreditfrist mit Scheitern, Warnung drei Spieltage vorher, Kunden geduldiger nur bei guten Belegen.",
+      "kurz_en": "Loan deadline with failure, warning three game days ahead, customers less patient without good evidence."
+    },
+    {
+      "haertegrad": "jahr_eins",
+      "standard": false,
+      "name_de": "Jahr eins",
+      "name_en": "Year one",
+      "regeln": {
+        "liquiditaetswarnung_vorlauf_spieltage": 3,
+        "zahlungsunfaehigkeit_folge": "spielende_mit_rueckblick",
+        "kredit_erlaubt": false,
+        "kredit_frist_mit_scheitern": false,
+        "festanstellung_erlaubt": false,
+        "reklamation_gewicht": 1.0,
+        "kundengeduld_faktor": 1.0,
+        "feste_startlage": true,
+        "erfolge_moeglich": true
+      },
+      "kurz_de": "Szenario: kein Kredit, keine Festanstellung (Aushilfe erlaubt), feste Startlage mit Seed, ein Spieljahr.",
+      "kurz_en": "Scenario: no credit, no permanent staff (helper allowed), fixed start with seed, one game year."
+    }
+  ],
+  "_schwierigkeit_regeln": [
+    "Ein Haertegrad aendert nie Preisformel, Marktwerte oder die Rechnung der Kunden-KI (Leitplanke: gleiche Funktionen fuer alle). Er aendert Fristen, Vorwarnung, Folgen und Gewichte.",
+    "Kein Haertegrad sperrt Erfolge; jeder Erfolg ist in jedem Haertegrad erreichbar, ausser er verlangt ausdruecklich eine gesperrte Funktion.",
+    "Der Haertegrad ist jederzeit nach unten wechselbar, nach oben nur beim Spielbeginn (Ereignis haertegrad_gesetzt mit abweichungen)."
+  ],
+  "offene_punkte": [
+    "K1 17.1 rechnet 174 Spieltage bis Kleinhaendler; K6 plant Spieltag 30 (K3-Nachweise). Abstimmung mit K8 und Playtest.",
+    "K3 erfolge.json zeitpunkte nennen 'Stunde 1 bis 3 = erster Spielmonat' und 'Stunde 10 bis 30 = erstes Spieljahr'; bei 10 Minuten je Spieltag sind das 4,3 und 51 Stunden.",
+    "Erfolg nicht_mehr_allein (Stunde 1 bis 3) gegen K10 (Festanstellung ab Kleinhaendler): nach K6-Plan Stunde 4,7.",
+    "Erfolg zweites_geschaeftsjahr (Stunde 30 bis 60) ist bei 10 Minuten je Spieltag fruehestens um Stunde 102 erreichbar.",
+    "Zweigbetrieb: K10/K1 ab Spezialist, K3 9.1 ab Haus mit Namen. K6 folgt K10/K1.",
+    "Erste Auktion an Tag 2 (03) gegen Haendlerauktion ab Kleinhaendler (K9): K6 nutzt den Behoerdenverkauf.",
+    "Akt 4 (Auktion Lindhafen, rang_min hinterhof) gegen K9 (Haendlerauktion ab Kleinhaendler): im K6-Plan kommt der Rang vorher; ohne Rang braucht Akt 4 eine Gastkarte."
+  ]
+}

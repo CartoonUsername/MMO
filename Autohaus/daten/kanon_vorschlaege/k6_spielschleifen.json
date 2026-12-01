@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-28",
+  "kapitel": "K6 - Spielschleifen, Tagesablauf und Tempo",
+  "_kennung": "k6_spielschleifen",
+  "_status": "Vorschlag (Claude, autorisiert nach CLAUDE.md). Ergaenzt den Kanon, aendert nichts darin.",
+  "_hinweis": "Ereignisse und Statistiken, mit denen die Tempo- und Leerlaufregeln aus docs/kapitel/K6-Spielschleifen.md und daten/pacing.json messbar werden: Zeitraffer mit Halt, erkannter Leerlauf, Wechsel des Spielabschnitts, geoeffnete Liquiditaetsvorschau. Begruendung je Eintrag steht in K6 Abschnitt 15. Schreibweise wie im Kanon: ASCII, Umlaute als ae/oe/ue/ss.",
+  "_abgrenzung": "Nicht in dieser Datei: Tagesphasen, Freischaltreihenfolge, Zielstapel-Regeln, Haltekurven und Schwierigkeitsgrade - die stehen in daten/pacing.json. Keine neue Person, kein neuer Ort.",
+  "ereignisse": [
+    {
+      "id": "zeitraffer_gestartet",
+      "bereich": "zeit",
+      "beschreibung": "Der Spieler schaltet den Zeitraffer ein. Der Zeitraffer laeuft nur, solange keine Entscheidung offen ist.",
+      "parameter": {"tag": "ganzzahl", "phase": "aufzaehlung", "faktor": "dezimal"}
+    },
+    {
+      "id": "zeitraffer_angehalten",
+      "bereich": "zeit",
+      "beschreibung": "Der Zeitraffer haelt an, weil ein Ereignis eine Entscheidung verlangt oder der Spieler ihn loslaesst. 'grund_ereignis' nennt die Kanon-ID des ausloesenden Ereignisses.",
+      "parameter": {"tag": "ganzzahl", "grund_ereignis": "id", "entscheidung_offen": "wahrheitswert", "geraffte_markttage": "ganzzahl"}
+    },
+    {
+      "id": "leerlauf_erkannt",
+      "bereich": "meta",
+      "beschreibung": "Das Spiel erkennt eine Lage ohne offene Entscheidung (Regel aus daten/pacing.json leerlaufregeln) und bietet die dort genannte Massnahme an. Misst, wo das Spiel den Spieler warten laesst.",
+      "parameter": {"tag": "ganzzahl", "phase": "aufzaehlung", "regel": "id", "sekunden_ohne_entscheidung": "ganzzahl", "massnahme_angenommen": "wahrheitswert"}
+    },
+    {
+      "id": "spielabschnitt_erreicht",
+      "bereich": "zeit",
+      "beschreibung": "Der Betrieb wechselt in einen neuen Spielabschnitt (Fruehspiel, Mittelspiel, Spaetspiel nach daten/pacing.json spielabschnitte). Ausgeloest vom Haendlerrang, nie von der Spielzeit.",
+      "parameter": {"abschnitt": "aufzaehlung", "stufe": "ganzzahl", "haendlerrang": "aufzaehlung", "spieltag": "ganzzahl"}
+    },
+    {
+      "id": "liquiditaetsvorschau_geoeffnet",
+      "bereich": "finanzen",
+      "beschreibung": "Der Spieler oeffnet die Liquiditaetsvorschau oder sie oeffnet sich, weil ein Zahltag innerhalb des Vorlaufs des Haertegrads liegt. Grundlage fuer die faire Vorwarnung vor der einzigen Verlustbedingung.",
+      "parameter": {"tag": "ganzzahl", "vorschau_tage": "ganzzahl", "tiefster_stand_eur": "betrag_eur", "warnschwelle_eur": "betrag_eur", "anlass": "aufzaehlung"}
+    }
+  ],
+  "statistiken": [
+    {
+      "id": "zeitraffer_halte",
+      "beschreibung": "Wie oft der Zeitraffer wegen einer offenen Entscheidung angehalten hat.",
+      "bereich": "zeit",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["zeitraffer_angehalten"]
+    },
+    {
+      "id": "leerlaufphasen",
+      "beschreibung": "Erkannte Lagen ohne offene Entscheidung. Zielwert in den ersten zwei Stunden: hoechstens eine je Spieltag (K6 Abschnitt 10).",
+      "bereich": "meta",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["leerlauf_erkannt"]
+    },
+    {
+      "id": "liquiditaetsvorschauen_geoeffnet",
+      "beschreibung": "Wie oft der Spieler die Liquiditaetsvorschau geoeffnet hat oder sie ihm gezeigt wurde.",
+      "bereich": "finanzen",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["liquiditaetsvorschau_geoeffnet"]
+    },
+    {
+      "id": "hoechster_spielabschnitt",
+      "beschreibung": "Hoechster erreichter Spielabschnitt (1 Fruehspiel, 2 Mittelspiel, 3 Spaetspiel).",
+      "bereich": "zeit",
+      "einheit": "stufen",
+      "art": "maximum",
+      "aus_ereignissen": ["spielabschnitt_erreicht"],
+      "bezug": "stufe"
+    }
+  ]
+}

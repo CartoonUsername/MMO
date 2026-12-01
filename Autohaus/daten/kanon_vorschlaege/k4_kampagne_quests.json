@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-28",
+  "kapitel": "K4 – Kampagne, Nebenquests und Geschichte",
+  "_hinweis": "Ergaenzungen des Kapitels K4 (docs/kapitel/K4-Kampagne-und-Quests.md) zum Kanon. Diese Datei aendert nichts am Kanon, sie fuegt nur hinzu, was daten/quests.json braucht und was fehlte: vier Ereignisse und drei Statistiken. Alles andere (auftrag_angeboten bis auftrag_erfuellt, kapitel_begonnen, kapitel_abgeschlossen, wegwahl_getroffen, altlast_entdeckt, szene_gespielt, beziehungsstufe_erreicht, beziehung_abgekuehlt) steht schon im Kanon und wird nur benutzt. Status: Vorschlag (Claude). Schreibweise wie im Kanon: ASCII, Umlaute als ae/oe/ue/ss.",
+  "_begruendung": "Ohne quest_entscheidung_getroffen koennte keine Freischaltung von einer frueheren Wahl abhaengen, und das Pruefskript koennte nicht nachweisen, dass eine Entscheidung wirklich eine Folge hat. Ohne figurenachse_geaendert waere die Figurenbeziehung (K4 Abschnitt 5) nur Text und nicht aus der Historie pruefbar (Architektur 04 Regel 5). fahrzeug_vor_verwertung_bewahrt traegt die Questart Rettung, krisenhilfe_erhalten macht die einmalige Hilfe einer Figur in der Krise zaehlbar und damit begrenzbar.",
+  "ereignisse": [
+    {
+      "id": "quest_entscheidung_getroffen",
+      "bereich": "quests",
+      "beschreibung": "Der Spieler hat in einem Akt der Hauptgeschichte oder in einer Nebenquest eine der Entscheidungen aus daten/quests.json getroffen. 'auftrag' ist die Quest- oder Akt-ID, 'entscheidung' die ID der Entscheidung, 'wahl' die ID der gewaehlten Moeglichkeit. 'rueckholbar' ist false, wenn die Folge dauerhaft ist (K4 Abschnitt 6).",
+      "parameter": {
+        "auftrag": "id",
+        "entscheidung": "id",
+        "wahl": "aufzaehlung",
+        "rueckholbar": "wahrheitswert"
+      }
+    },
+    {
+      "id": "figurenachse_geaendert",
+      "bereich": "quests",
+      "beschreibung": "Eine Beziehungsachse einer Figur (vertrauen, naehe, respekt, verbindlichkeit) hat sich um eine Stufe veraendert. 'ursache' ist die ID des ausloesenden Ereignisses. Achsen sinken nie durch Pausen oder verstrichene Zeit, nur durch Handlungen (K4 Abschnitt 5.4).",
+      "parameter": {
+        "person": "id",
+        "achse": "aufzaehlung",
+        "von": "ganzzahl",
+        "nach": "ganzzahl",
+        "ursache": "id"
+      }
+    },
+    {
+      "id": "fahrzeug_vor_verwertung_bewahrt",
+      "bereich": "quests",
+      "beschreibung": "Ein Fahrzeug, das schon fuer Schrottplatz, Teileverwertung oder Grosshandelsabgabe bestimmt war, wurde uebernommen und wieder fahrbereit gemacht oder bewahrt. Traegt die Questart Rettung.",
+      "parameter": {
+        "fahrzeug": "id",
+        "ort": "id",
+        "auftrag": "id",
+        "kosten_eur": "betrag_eur"
+      }
+    },
+    {
+      "id": "krisenhilfe_erhalten",
+      "bereich": "quests",
+      "beschreibung": "Eine Figur hat in einer Liquiditaets- oder Betriebskrise einmalig geholfen (Zahlungsaufschub, Rahmen ohne Buergschaft, Leihfahrzeug, Notreparatur). Jede Figur hilft hoechstens einmal je Spieljahr; der Wert steht in 'wert_eur' und ist im Belohnungsdeckel von K4 mitgerechnet.",
+      "parameter": {
+        "person": "id",
+        "hilfe": "aufzaehlung",
+        "wert_eur": "betrag_eur",
+        "tag": "tag"
+      }
+    }
+  ],
+  "statistiken": [
+    {
+      "id": "quest_entscheidungen",
+      "beschreibung": "Getroffene Entscheidungen in Hauptgeschichte und Nebenquests. Dient Chronik und Epilog, nicht der Balance.",
+      "bereich": "quests",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": [
+        "quest_entscheidung_getroffen"
+      ]
+    },
+    {
+      "id": "fahrzeuge_vor_verwertung_bewahrt",
+      "beschreibung": "Fahrzeuge, die vor Schrottplatz, Teileverwertung oder Grosshandelsabgabe bewahrt wurden.",
+      "bereich": "quests",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": [
+        "fahrzeug_vor_verwertung_bewahrt"
+      ]
+    },
+    {
+      "id": "krisenhilfen_erhalten",
+      "beschreibung": "Wie oft Figuren in einer Krise einmalig geholfen haben.",
+      "bereich": "quests",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": [
+        "krisenhilfe_erhalten"
+      ]
+    }
+  ]
+}

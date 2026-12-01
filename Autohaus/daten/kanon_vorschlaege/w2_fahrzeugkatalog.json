@@ -1,0 +1,151 @@
+{
+  "kapitel": "W2",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-27",
+  "_hinweis": "Ergaenzungen des Fahrzeugkatalogs (Aufgabe W2) zum Kanon. Diese Datei aendert den Kanon nicht, sie ergaenzt ihn nach den Regeln aus docs/kapitel/00-Kanon.md Abschnitt 14. Begruendung je Eintrag steht hier im Feld _begruendung und ausfuehrlich in docs/kapitel/02-Fahrzeugkatalog.md Abschnitt 7 und 8.",
+  "_status": "Vorschlag (Claude, autorisiert nach CLAUDE.md). Keine Zahl in dieser Datei legt eine Balance fest; Zahlen stehen in daten/fahrzeuge.json.",
+  "_nicht_moeglich": "Der Hochvolt-Batteriemangel braucht kein neues Bauteil: kanon.bauteile ist auf 9 Eintraege festgelegt (tools/kanon_lib.py MINDESTMENGEN). Der Mangel haengt deshalb am Bauteil 'elektrik' und steht als zusatz_maengel in daten/fahrzeuge.json. Vorschlag an den Kanon: 'batterie_kapazitaet_gefallen' bei bauteile[elektrik].typische_maengel ergaenzen.",
+
+  "ereignisse": [
+    {
+      "id": "modell_erstmals_gehandelt",
+      "bereich": "meisterschaft_sammlung",
+      "beschreibung": "Ein Modell des Fahrzeugkatalogs wird zum ersten Mal gekauft oder verkauft. Schaltet den Enzyklopaedieeintrag frei.",
+      "parameter": {
+        "modell": "id",
+        "marke": "id",
+        "segment": "id",
+        "baujahr": "ganzzahl",
+        "tag": "ganzzahl"
+      },
+      "_begruendung": "Der Kanon hat 'enzyklopaedieeintrag_freigeschaltet', aber kein Ereignis, das sagt WANN ein Modell neu ist. Ohne diesen Anlass kann die Enzyklopaedie sich nicht durch Arbeit fuellen (R9 M14) und die Sammelachsen koennen nicht zaehlen, welche Marken, Segmente und Jahrzehnte der Spieler schon beruehrt hat."
+    },
+    {
+      "id": "modellwissen_vervollstaendigt",
+      "bereich": "meisterschaft_sammlung",
+      "beschreibung": "Alle typischen Maengel eines Modells wurden mindestens einmal selbst gefunden oder behoben. Der Enzyklopaedieeintrag ist vollstaendig und nuetzt beim naechsten Kauf.",
+      "parameter": {
+        "modell": "id",
+        "maengel_gesehen": "ganzzahl",
+        "markttage_gebraucht": "dauer_tage"
+      },
+      "_begruendung": "Das ist der Unterschied zwischen Sammeln von Zahlen und Sammeln von Wissen (R9 M14, Rang 11 der Top 25). Ohne eigenes Ereignis waere 'Wissen vollstaendig' nur eine abgeleitete Anzeige und kein Anlass fuer Erfolg, Quest oder Albumfeld."
+    },
+    {
+      "id": "problemjahrgang_erkannt",
+      "bereich": "meisterschaft_sammlung",
+      "beschreibung": "Ein Problemjahrgang oder eine Problemgeneration wird erkannt - vor dem Kauf oder danach.",
+      "parameter": {
+        "modell": "id",
+        "jahr": "ganzzahl",
+        "vor_dem_kauf": "wahrheitswert",
+        "quelle": "aufzaehlung"
+      },
+      "_begruendung": "Koennen messbar machen, statt Zeit zu messen (R9 M07 und M10, Rang 1 und 2). 'vor_dem_kauf' trennt Wissen von Nachsicht: nur wer vorher erkennt, hat etwas gelernt. Die Generationen im Katalog (zum Beispiel nuvolt_ostral) sind genau dafuer da."
+    },
+    {
+      "id": "kultmodell_ausgestellt",
+      "bereich": "meisterschaft_sammlung",
+      "beschreibung": "Ein Sammlerfahrzeug wird im Schauraum ausgestellt statt verkauft. Es ist damit aus dem Handel und bindet Kapital.",
+      "parameter": {
+        "modell": "id",
+        "fahrzeug": "id",
+        "ort": "id",
+        "gebundenes_kapital_eur": "betrag_eur"
+      },
+      "_begruendung": "R9 M13: Ausstellen statt verkaufen ist eine echte Abwaegung zwischen Geld und Sammlung. Ohne Ereignis mit gebundenem Kapital waere es eine folgenlose Dekoration."
+    }
+  ],
+
+  "statistiken": [
+    {
+      "id": "modelle_gehandelt",
+      "beschreibung": "Verschiedene Modelle des Katalogs, mit denen gehandelt wurde.",
+      "bereich": "meisterschaft_sammlung",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["modell_erstmals_gehandelt"],
+      "_begruendung": "Der Kanon zaehlt marken_gehandelt, segmente_gehandelt, antriebe_gehandelt und baujahrzehnte_gehandelt - aber nicht die Modelle selbst. Das ist die Grundzahl der Enzyklopaedie (64 moegliche)."
+    },
+    {
+      "id": "karosserieformen_gehandelt",
+      "beschreibung": "Verschiedene Karosserieformen, mit denen gehandelt wurde.",
+      "bereich": "meisterschaft_sammlung",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["modell_erstmals_gehandelt"],
+      "_begruendung": "Die Sammelachse 'karosserieformen' steht im Kanon (10 Felder), die Zahl dazu fehlte."
+    },
+    {
+      "id": "modelle_mit_vollstaendigem_wissen",
+      "beschreibung": "Modelle, deren typische Maengel alle einmal selbst gesehen wurden.",
+      "bereich": "meisterschaft_sammlung",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["modellwissen_vervollstaendigt"],
+      "_begruendung": "Macht den Unterschied zwischen 'schon mal gehandelt' und 'kenne ich' sichtbar - die Kennzahl der Meisterschaft im Katalog."
+    },
+    {
+      "id": "kultmodelle_gehandelt",
+      "beschreibung": "Verschiedene Kultmodelle, mit denen gehandelt wurde.",
+      "bereich": "meisterschaft_sammlung",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["modell_erstmals_gehandelt"],
+      "_begruendung": "Eigene Zahl fuer die kleine Sammelachse 'kultmodelle'. Bewusst klein gehalten (R9 W2: viele kleine Sets statt einer grossen Leiter)."
+    },
+    {
+      "id": "erkannte_problemjahrgaenge",
+      "beschreibung": "Problemjahrgaenge, die vor dem Kauf erkannt wurden.",
+      "bereich": "meisterschaft_sammlung",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["problemjahrgang_erkannt"],
+      "filter": {"vor_dem_kauf": true},
+      "_begruendung": "Die eine Zahl, die Koennen misst statt Fleiss. Gegenstueck zu den 82 bis 89 Prozent Mengenzaehlern beim Vorbild (R7 Abschnitt 1)."
+    },
+    {
+      "id": "serie_problemjahrgaenge_vor_dem_kauf",
+      "beschreibung": "Laufende Serie von Einkaeufen, bei denen kein Problemjahrgang uebersehen wurde.",
+      "bereich": "meisterschaft_sammlung",
+      "einheit": "stueck",
+      "art": "serie",
+      "aus_ereignissen": ["problemjahrgang_erkannt"],
+      "_begruendung": "R9 M23: eine Serie, die nichts wegnimmt. Der Abbruch loescht die Bestmarke nicht, weil Rueckschlaege zwei- bis dreimal staerker wirken als Fortschritt (R8 D.2)."
+    },
+    {
+      "id": "ausgestellte_sammlerfahrzeuge",
+      "beschreibung": "Fahrzeuge, die im Schauraum ausgestellt und damit aus dem Handel genommen sind.",
+      "bereich": "meisterschaft_sammlung",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": ["kultmodell_ausgestellt"],
+      "_begruendung": "Macht gebundenes Kapital sichtbar. Die Leitplanke 'keine unendliche passive Geldquelle' gilt auch umgekehrt: Sammeln darf Geld kosten, aber sichtbar."
+    }
+  ],
+
+  "albumachsen": [
+    {
+      "id": "markensammlung",
+      "name_de": "Ein Fahrzeug je Marke",
+      "name_en": "One car per brand",
+      "felder": 8,
+      "_begruendung": "Die einfachste Sammelachse und die erste, die ein Spieler von allein versteht. Acht Felder, alle fuellbar, keine Luecke ohne Weg (R9 M12)."
+    },
+    {
+      "id": "segmentsammlung",
+      "name_de": "Ein Fahrzeug je Segment",
+      "name_en": "One car per segment",
+      "felder": 10,
+      "_begruendung": "Zehn Felder, eines je Kanon-Segment. Die Achse zwingt zum Ausprobieren: Oberklasse und Sportwagen kauft niemand freiwillig in den ersten Spielstunden."
+    },
+    {
+      "id": "kultmodelle",
+      "name_de": "Kultmodelle",
+      "name_en": "Cult models",
+      "felder": 4,
+      "_begruendung": "Bewusst klein: vier Kultmodelle im Katalog (berghauer_trutz, nirako_shirano, valtor_orventa, torrek_falkar). Erweiterungen bekommen eigene Sets, nicht mehr Felder in diesem (R3 Gefahr 7, R9 M65)."
+    }
+  ]
+}

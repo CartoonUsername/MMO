@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-28",
+  "kapitel": "K5 - Privatleben, Erholung und Charakter",
+  "_hinweis": "Ergaenzungen des Kapitels K5 (docs/kapitel/K5-Privatleben.md, daten/privatleben.json) zum Kanon. Die Datei aendert nichts am Kanon, sie fuegt nur hinzu, was die Privatleben-Regeln und die Privatleben-Erfolge brauchen und was in daten/kanon.json fehlte: zwoelf Ereignisse, neun Statistiken und zwei Orte. Keine neue Person - das Figurenbudget (hoechstens 18) ist mit der Weltbibel ausgeschoepft. Status: Vorschlag (Claude, autorisiert nach CLAUDE.md). Schreibweise wie im Kanon: ASCII, Umlaute als ae/oe/ue/ss.",
+  "_abgrenzung": "Nicht in dieser Datei: Wohnstufen, Erholungsuebergaenge, Beziehungen, Hobbys, Privatausgaben und Erfolge - die stehen in daten/privatleben.json. Hier stehen nur die IDs, auf die sich Bedingungen nach trigger_schema stuetzen.",
+  "ereignisse": [
+    {
+      "id": "spielfigur_angelegt",
+      "bereich": "meta",
+      "beschreibung": "Die Spielfigur ist beim Spielbeginn angelegt: Anrede, Vorgeschichte, Ankunftswagen. Aendert Woerter und Szenen, nie Zahlen oder Fertigkeiten (Leitplanke 6).",
+      "parameter": {"anrede": "aufzaehlung", "herkunft": "aufzaehlung", "ankunftswagen": "aufzaehlung"}
+    },
+    {
+      "id": "wohnstufe_erreicht",
+      "bereich": "privatleben",
+      "beschreibung": "Eine Wohnstufe aus daten/privatleben.json ist bezogen oder fertig ausgebaut. Ergaenzt 'wohnung_gewechselt' um den Ausbau am selben Ort, der kein Umzug ist.",
+      "parameter": {"stufe": "id", "stufe_nr": "ganzzahl", "ort": "id", "kosten_eur": "betrag_eur"}
+    },
+    {
+      "id": "privatausgabe_getaetigt",
+      "bereich": "privatleben",
+      "beschreibung": "Geld aus der Privatkasse ist fuer etwas Privates ausgegeben. Jede Privatausgabe kostet nur, keine bringt Geld zurueck (privatleben.json, privatausgaben[].geld_rueckfluss_eur ist immer 0).",
+      "parameter": {"ausgabe": "id", "kosten_eur": "betrag_eur", "person": "id"}
+    },
+    {
+      "id": "inhaberentnahme_geaendert",
+      "bereich": "finanzen",
+      "beschreibung": "Der Inhaber setzt seine Entnahme aus dem Betrieb neu fest (knapp, ueblich, grosszuegig). Bruecke zwischen Betriebsbilanz (K1, K10) und Privatkasse (K5).",
+      "parameter": {"von_eur": "betrag_eur", "nach_eur": "betrag_eur", "richtung": "aufzaehlung", "anlass": "aufzaehlung"}
+    },
+    {
+      "id": "privateinlage_geleistet",
+      "bereich": "finanzen",
+      "beschreibung": "Erspartes aus der Privatkasse fliesst als Einlage in den Betrieb zurueck. Nullsumme: es wird nur verschoben, nie vermehrt.",
+      "parameter": {"betrag_eur": "betrag_eur", "anlass": "aufzaehlung"}
+    },
+    {
+      "id": "eigener_urlaub_genommen",
+      "bereich": "privatleben",
+      "beschreibung": "Die Spielfigur ist ein oder mehrere Spieltage weg. Der Hof laeuft mit Vertretung oder bleibt zu; Standkosten laufen in beiden Faellen weiter.",
+      "parameter": {"spieltage": "dauer_tage", "ziel": "aufzaehlung", "vertretung": "id", "kosten_eur": "betrag_eur"}
+    },
+    {
+      "id": "einladung_abgelehnt",
+      "bereich": "privatleben",
+      "beschreibung": "Eine Figur hat eingeladen oder um etwas gebeten, und die Spielfigur hat abgesagt oder nicht reagiert. Grundlage fuer 'beziehung_abgekuehlt' - nie die blosse Zeit, immer eine Entscheidung.",
+      "parameter": {"person": "id", "anlass": "aufzaehlung", "zugunsten_von": "aufzaehlung"}
+    },
+    {
+      "id": "privatwagen_abgegeben",
+      "bereich": "privatleben",
+      "beschreibung": "Ein behaltener Privatwagen geht zurueck in den Bestand des Betriebs - zum Buchwert abzueglich Wertverlust, nie mit Gewinn.",
+      "parameter": {"fahrzeug": "id", "grund": "aufzaehlung", "wertverlust_eur": "betrag_eur"}
+    },
+    {
+      "id": "dienstwagen_festgelegt",
+      "bereich": "privatleben",
+      "beschreibung": "Ein Fahrzeug aus dem Bestand bleibt Betriebsvermoegen und wird privat mitgefahren. Kapital bleibt gebunden, die Privatnutzung kostet die Privatkasse.",
+      "parameter": {"fahrzeug": "id", "listenneupreis_eur": "betrag_eur", "gebundenes_kapital_eur": "betrag_eur"}
+    },
+    {
+      "id": "projektwagen_fertiggestellt",
+      "bereich": "privatleben",
+      "beschreibung": "Ein privater Projektwagen ist nach Feierabenden fertig. Er bleibt privat; ein spaeterer Verkauf laeuft nur ueber den Betrieb zum Buchwert.",
+      "parameter": {"fahrzeug": "id", "abende": "ganzzahl", "helfer": "id", "teilekosten_eur": "betrag_eur"}
+    },
+    {
+      "id": "hofalbumfoto_eingeklebt",
+      "bereich": "privatleben",
+      "beschreibung": "Ein Foto kommt in das Fotoalbum des Hofs, das Greta seit 1998 fuehrt. Reine Chronik: kein Inseratefoto, keine Wirkung auf Verkauf.",
+      "parameter": {"fahrzeug": "id", "anlass": "aufzaehlung", "person": "id"}
+    },
+    {
+      "id": "lebensweg_entschieden",
+      "bereich": "privatleben",
+      "beschreibung": "Die Spaetspiel-Entscheidung ueber den eigenen Weg: weitermachen, uebergeben, verkaufen oder sich auf die Klassiker zurueckziehen. Getrennt vom Kampagnen-Epilog (epilog_erreicht).",
+      "parameter": {"weg": "aufzaehlung", "nachfolger": "id", "spieljahr": "ganzzahl"}
+    }
+  ],
+  "statistiken": [
+    {"id": "privatausgaben_summe", "bereich": "privatleben", "beschreibung": "Summe aller Privatausgaben. Steht in der Lebenshistorie, nicht in der Geschaeftsbilanz.", "art": "summe", "einheit": "eur", "aus_ereignissen": ["privatausgabe_getaetigt"], "bezug": "kosten_eur"},
+    {"id": "privateinlagen_summe", "bereich": "finanzen", "beschreibung": "Summe des Ersparten, das in den Betrieb zurueckgeflossen ist.", "art": "summe", "einheit": "eur", "aus_ereignissen": ["privateinlage_geleistet"], "bezug": "betrag_eur"},
+    {"id": "hoechste_wohnstufe", "bereich": "privatleben", "beschreibung": "Hoechste erreichte Wohnstufe (Nummer aus privatleben.json).", "art": "maximum", "einheit": "stufen", "aus_ereignissen": ["wohnstufe_erreicht"], "bezug": "stufe_nr"},
+    {"id": "privatwagen_kilometer", "bereich": "privatleben", "beschreibung": "Privat gefahrene Kilometer mit dem eigenen Wagen - Grundlage des Wertverlusts.", "art": "summe", "einheit": "km", "aus_ereignissen": ["privatwagen_genutzt"], "bezug": "km"},
+    {"id": "projektwagen_fertig", "bereich": "privatleben", "beschreibung": "Fertiggestellte private Projektwagen.", "art": "zaehler", "einheit": "stueck", "aus_ereignissen": ["projektwagen_fertiggestellt"]},
+    {"id": "hofalbumfotos", "bereich": "privatleben", "beschreibung": "Fotos im Hofalbum, das die Spielfigur von Greta uebernommen hat.", "art": "zaehler", "einheit": "stueck", "aus_ereignissen": ["hofalbumfoto_eingeklebt"]},
+    {"id": "eigene_urlaubstage", "bereich": "privatleben", "beschreibung": "Spieltage, an denen die Spielfigur im Urlaub war.", "art": "summe", "einheit": "tage", "aus_ereignissen": ["eigener_urlaub_genommen"], "bezug": "spieltage"},
+    {"id": "einladungen_abgelehnt", "bereich": "privatleben", "beschreibung": "Abgesagte oder unbeantwortete Einladungen und Bitten von Figuren.", "art": "zaehler", "einheit": "stueck", "aus_ereignissen": ["einladung_abgelehnt"]},
+    {"id": "entnahme_kuerzungen", "bereich": "finanzen", "beschreibung": "Wie oft der Inhaber seine Entnahme gesenkt hat.", "art": "zaehler", "einheit": "stueck", "aus_ereignissen": ["inhaberentnahme_geaendert"], "filter": {"richtung": "gesenkt"}}
+  ],
+  "personen": [],
+  "orte": [
+    {"id": "haus_birkenhang", "name": "Haus am Birkenhang", "region": "seegrund", "art": "privat", "funktion": "Hoechste Wohnstufe: eigenes Reihenendhaus mit Doppelgarage, in der ein Projektwagen stehen kann. Weit weg vom Hof, nah am Wasser.", "personen": []},
+    {"id": "uebungsplatz_flugfeld", "name": "Uebungsplatz am alten Flugfeld", "region": "oberdorne", "art": "geschaeft", "funktion": "Verkehrsuebungsplatz mit Kreisbahn auf dem alten Flugfeld: Fahrsicherheitstraining und freie Fahrtage. Hobby 'rennstreckentag', nie ein Verkaufsort.", "personen": []}
+  ]
+}

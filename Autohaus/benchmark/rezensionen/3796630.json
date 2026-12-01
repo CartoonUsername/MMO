@@ -1,0 +1,554 @@
+{
+ "appid": 3796630,
+ "kurzname": "Metawork - Antique Shop Simulator",
+ "gruppe": "laden",
+ "abrufdatum": "2026-11-27",
+ "appdetails_http": 200,
+ "appdetails": {
+  "type": "game",
+  "name": "Metawork - Antique Shop Simulator",
+  "steam_appid": 3796630,
+  "required_age": 0,
+  "is_free": false,
+  "detailed_description": "<h2 class=\"bb_tag\" >Über das Spiel</h2><p class=\"bb_paragraph\" >Willkommen bei <strong>Antique Shop Simulator</strong>, einer tiefgründigen und immersiven Tycoon-Erfahrung, in der du dein Vermächtnis als Meister-Antiquitätenhändler aufbaust. Von bescheidenen Anfängen in einem kleinen, staubigen Laden bis hin zum Besitz eines exklusiven Showrooms voller seltener Schätze – jede Entscheidung prägt deinen Weg.</p><h2 class=\"bb_tag\" >Führe dein eigenes Antiquitätengeschäft</h2><p class=\"bb_paragraph\" >Beginne mit einem einfachen Laden und arbeite dich hoch, indem du Secondhand-Artikel, seltene Sammlerstücke und wertvolle Antiquitäten kaufst und verkaufst. Du brauchst ein gutes Auge für Qualität und einen scharfen Geschäftssinn. Behalte den Zustand der Objekte im Blick, recherchiere ihre Geschichte und triff durchdachte Entscheidungen – verkaufen oder restaurieren für mehr Gewinn?</p><h2 class=\"bb_tag\" >Vergessene Schätze restaurieren</h2><p class=\"bb_paragraph\" >Manche Antiquitäten sind in schlechtem Zustand, doch unter dem Staub könnte ein echtes Juwel verborgen sein. Nutze deine Werkstatt, um Möbel, alte Elektronik, Vintage-Dekorationen und vieles mehr zu reinigen, zu reparieren und wiederherzustellen. Steigere ihren Wert und ziehe zahlungskräftige Sammler an.</p><h2 class=\"bb_tag\" >Entdecke und erweitere</h2><p class=\"bb_paragraph\" >Schalte neue Gebiete auf der Karte frei – von Nachlassverkäufen auf dem Land bis hin zu geheimen Lagerhaus-Auktionen in der Stadt. Diese Orte bieten neue Warentypen, seltene Objekte und wertvolle Geschäftsmöglichkeiten. Wenn dein Unternehmen wächst, investiere in einen größeren Laden, stelle Personal ein und optimiere deine Abläufe, um der steigenden Nachfrage gerecht zu werden.</p><h2 class=\"bb_tag\" >Dynamische Kundeninteraktionen</h2><p class=\"bb_paragraph\" >Jeden Tag betreten unterschiedliche Kunden deinen Laden: Sammler, Touristen, Schnäppchenjäger und exzentrische Schatzsucher. Lies ihr Verhalten, verhandle geschickt und passe deine Angebote individuell an. Manche bringen sogar Sonderaufträge oder risikoreiche Angebote mit sich, die deinen Ruf maßgeblich beeinflussen können.</p><h2 class=\"bb_tag\" >Baue deinen Ruf auf</h2><p class=\"bb_paragraph\" >Im Antiquitätenhandel spricht sich Qualität schnell herum. Biete exzellenten Service, tätige kluge Geschäfte und erfülle Sonderwünsche, um dir einen Namen zu machen. Ein guter Ruf bringt mehr Kunden, bessere Angebote und exklusive Gelegenheiten.</p><h2 class=\"bb_tag\" >Schütze dein Geschäft</h2><p class=\"bb_paragraph\" >Nicht jede Aufmerksamkeit ist positiv. Je erfolgreicher dein Laden wird, desto attraktiver wirst du für Diebe. Schütze deine Sammlung durch moderne Sicherheitssysteme, Wachpersonal und Überwachungskameras. Schon ein einziger Diebstahl kann dich Wochen zurückwerfen – bleib wachsam!</p><h2 class=\"bb_tag\" >Features</h2><ul class=\"bb_ul\"><li><p class=\"bb_paragraph\" >Kaufe, restauriere und verkaufe Hunderte einzigartiger Antiquitäten</p></li><li><p class=\"bb_paragraph\" >Entdecke neue Gebiete mit seltenen Funden und exklusiven Angeboten</p></li><li><p class=\"bb_paragraph\" >Rüste dein Geschäft auf und gestalte es individuell</p></li><li><p class=\"bb_paragraph\" >Interagiere mit dynamischen Kunden und verhandle clever</p></li><li><p class=\"bb_paragraph\" >Restauriere Gegenstände mit detaillierten Werkzeugen und Werkstatt-Mechaniken</p></li><li><p class=\"bb_paragraph\" >Schütze deinen Laden mit Sicherheitskameras und Wachleuten</p></li><li><p class=\"bb_paragraph\" >Baue deinen Ruf aus und schalte neue Geschäftsmöglichkeiten frei</p></li></ul>",
+  "about_the_game": "<h2 class=\"bb_tag\" >Über das Spiel</h2><p class=\"bb_paragraph\" >Willkommen bei <strong>Antique Shop Simulator</strong>, einer tiefgründigen und immersiven Tycoon-Erfahrung, in der du dein Vermächtnis als Meister-Antiquitätenhändler aufbaust. Von bescheidenen Anfängen in einem kleinen, staubigen Laden bis hin zum Besitz eines exklusiven Showrooms voller seltener Schätze – jede Entscheidung prägt deinen Weg.</p><h2 class=\"bb_tag\" >Führe dein eigenes Antiquitätengeschäft</h2><p class=\"bb_paragraph\" >Beginne mit einem einfachen Laden und arbeite dich hoch, indem du Secondhand-Artikel, seltene Sammlerstücke und wertvolle Antiquitäten kaufst und verkaufst. Du brauchst ein gutes Auge für Qualität und einen scharfen Geschäftssinn. Behalte den Zustand der Objekte im Blick, recherchiere ihre Geschichte und triff durchdachte Entscheidungen – verkaufen oder restaurieren für mehr Gewinn?</p><h2 class=\"bb_tag\" >Vergessene Schätze restaurieren</h2><p class=\"bb_paragraph\" >Manche Antiquitäten sind in schlechtem Zustand, doch unter dem Staub könnte ein echtes Juwel verborgen sein. Nutze deine Werkstatt, um Möbel, alte Elektronik, Vintage-Dekorationen und vieles mehr zu reinigen, zu reparieren und wiederherzustellen. Steigere ihren Wert und ziehe zahlungskräftige Sammler an.</p><h2 class=\"bb_tag\" >Entdecke und erweitere</h2><p class=\"bb_paragraph\" >Schalte neue Gebiete auf der Karte frei – von Nachlassverkäufen auf dem Land bis hin zu geheimen Lagerhaus-Auktionen in der Stadt. Diese Orte bieten neue Warentypen, seltene Objekte und wertvolle Geschäftsmöglichkeiten. Wenn dein Unternehmen wächst, investiere in einen größeren Laden, stelle Personal ein und optimiere deine Abläufe, um der steigenden Nachfrage gerecht zu werden.</p><h2 class=\"bb_tag\" >Dynamische Kundeninteraktionen</h2><p class=\"bb_paragraph\" >Jeden Tag betreten unterschiedliche Kunden deinen Laden: Sammler, Touristen, Schnäppchenjäger und exzentrische Schatzsucher. Lies ihr Verhalten, verhandle geschickt und passe deine Angebote individuell an. Manche bringen sogar Sonderaufträge oder risikoreiche Angebote mit sich, die deinen Ruf maßgeblich beeinflussen können.</p><h2 class=\"bb_tag\" >Baue deinen Ruf auf</h2><p class=\"bb_paragraph\" >Im Antiquitätenhandel spricht sich Qualität schnell herum. Biete exzellenten Service, tätige kluge Geschäfte und erfülle Sonderwünsche, um dir einen Namen zu machen. Ein guter Ruf bringt mehr Kunden, bessere Angebote und exklusive Gelegenheiten.</p><h2 class=\"bb_tag\" >Schütze dein Geschäft</h2><p class=\"bb_paragraph\" >Nicht jede Aufmerksamkeit ist positiv. Je erfolgreicher dein Laden wird, desto attraktiver wirst du für Diebe. Schütze deine Sammlung durch moderne Sicherheitssysteme, Wachpersonal und Überwachungskameras. Schon ein einziger Diebstahl kann dich Wochen zurückwerfen – bleib wachsam!</p><h2 class=\"bb_tag\" >Features</h2><ul class=\"bb_ul\"><li><p class=\"bb_paragraph\" >Kaufe, restauriere und verkaufe Hunderte einzigartiger Antiquitäten</p></li><li><p class=\"bb_paragraph\" >Entdecke neue Gebiete mit seltenen Funden und exklusiven Angeboten</p></li><li><p class=\"bb_paragraph\" >Rüste dein Geschäft auf und gestalte es individuell</p></li><li><p class=\"bb_paragraph\" >Interagiere mit dynamischen Kunden und verhandle clever</p></li><li><p class=\"bb_paragraph\" >Restauriere Gegenstände mit detaillierten Werkzeugen und Werkstatt-Mechaniken</p></li><li><p class=\"bb_paragraph\" >Schütze deinen Laden mit Sicherheitskameras und Wachleuten</p></li><li><p class=\"bb_paragraph\" >Baue deinen Ruf aus und schalte neue Geschäftsmöglichkeiten frei</p></li></ul>",
+  "short_description": "Führen Sie Ihr eigenes Antiquitätengeschäft: Kaufen, restaurieren und verkaufen Sie seltene Gegenstände. Erweitern Sie Ihr Geschäft, schalten Sie neue Bereiche frei und schützen Sie Ihren Laden vor Dieben!",
+  "supported_languages": "Englisch<strong>*</strong>, Französisch, Italienisch, Deutsch, Spanisch – Spanien, Polnisch, Portugiesisch – Portugal, Russisch, Türkisch, Tschechisch, Chinesisch (vereinfacht), Japanisch<br><strong>*</strong>Sprachen mit voller Audiounterstützung",
+  "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/f2e6f86959c560ea0253184e3d315a904c6166a6/header.jpg?t=1755586900",
+  "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/82a483871035895bea41ef1669526a32996bb42a/capsule_231x87.jpg?t=1755586900",
+  "capsule_imagev5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/82a483871035895bea41ef1669526a32996bb42a/capsule_184x69.jpg?t=1755586900",
+  "website": "https://flugames.com/",
+  "pc_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus<br></li><li><strong>Betriebssystem:</strong> Microsoft Windows 10/11 64-bit<br></li><li><strong>Prozessor:</strong> Intel Core i3 3.0 GHz or Ryzen 5 3000<br></li><li><strong>Arbeitsspeicher:</strong> 8 GB RAM<br></li><li><strong>Grafik:</strong> GeForce GTX 970 / Radeon RX 570<br></li><li><strong>DirectX:</strong> Version 11<br></li><li><strong>Speicherplatz:</strong> 3 GB verfügbarer Speicherplatz<br></li><li><strong>Soundkarte:</strong> DirectX compatible<br></li><li><strong>Zusätzliche Anmerkungen:</strong> Requires a 64-bit processor and operating system</li></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus<br></li><li><strong>Betriebssystem:</strong> Microsoft Windows 10/11 64-bit<br></li><li><strong>Prozessor:</strong> Intel Core i7 3.5 Ghz or Ryzen 7 5000 or higher<br></li><li><strong>Arbeitsspeicher:</strong> 16 GB RAM<br></li><li><strong>Grafik:</strong> GeForce RTX 3070 / Radeon RX 6800<br></li><li><strong>DirectX:</strong> Version 11<br></li><li><strong>Speicherplatz:</strong> 3 GB verfügbarer Speicherplatz<br></li><li><strong>Soundkarte:</strong> DirectX compatible<br></li><li><strong>Zusätzliche Anmerkungen:</strong> Requires a 64-bit processor and operating system</li></ul>"
+  },
+  "mac_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "linux_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "developers": [
+   "Flugames"
+  ],
+  "publishers": [
+   "Flugames"
+  ],
+  "demos": [
+   {
+    "appid": 3813880,
+    "description": ""
+   }
+  ],
+  "price_overview": {
+   "currency": "EUR",
+   "initial": 1279,
+   "final": 1279,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "12,79€"
+  },
+  "packages": [
+   1335428
+  ],
+  "package_groups": [
+   {
+    "name": "default",
+    "title": "Metawork - Antique Shop Simulator kaufen",
+    "description": "",
+    "selection_text": "Kaufoption auswählen",
+    "save_text": "",
+    "display_type": 0,
+    "is_recurring_subscription": "false",
+    "subs": [
+     {
+      "packageid": 1335428,
+      "percent_savings_text": " ",
+      "percent_savings": 0,
+      "option_text": "Metawork - Antique Shop Simulator - 12,79€",
+      "option_description": "",
+      "can_get_free_license": "0",
+      "is_free_license": false,
+      "price_in_cents_with_discount": 1279
+     }
+    ]
+   }
+  ],
+  "platforms": {
+   "windows": true,
+   "mac": false,
+   "linux": false
+  },
+  "categories": [
+   {
+    "id": 2,
+    "description": "Einzelspieler"
+   },
+   {
+    "id": 78,
+    "description": "Einstellbarer Schwierigkeitsgrad"
+   },
+   {
+    "id": 74,
+    "description": "Spielbar ohne zeitgesteuerte Eingabe"
+   },
+   {
+    "id": 79,
+    "description": "Jederzeit speichern"
+   },
+   {
+    "id": 62,
+    "description": "Familienbibliothek"
+   }
+  ],
+  "genres": [
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "2",
+    "description": "Strategie"
+   },
+   {
+    "id": "70",
+    "description": "Early Access"
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 0,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/7c35efe3032557941718c742e6ca294ad2d9118f/ss_7c35efe3032557941718c742e6ca294ad2d9118f.600x338.jpg?t=1755586900",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/7c35efe3032557941718c742e6ca294ad2d9118f/ss_7c35efe3032557941718c742e6ca294ad2d9118f.1920x1080.jpg?t=1755586900"
+   },
+   {
+    "id": 1,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/cab833229ddeb6112135ae46345a9a120d77b75f/ss_cab833229ddeb6112135ae46345a9a120d77b75f.600x338.jpg?t=1755586900",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/cab833229ddeb6112135ae46345a9a120d77b75f/ss_cab833229ddeb6112135ae46345a9a120d77b75f.1920x1080.jpg?t=1755586900"
+   },
+   {
+    "id": 2,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/e050939a954f5a2cb401fa6ac9bcd08a85556623/ss_e050939a954f5a2cb401fa6ac9bcd08a85556623.600x338.jpg?t=1755586900",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/e050939a954f5a2cb401fa6ac9bcd08a85556623/ss_e050939a954f5a2cb401fa6ac9bcd08a85556623.1920x1080.jpg?t=1755586900"
+   },
+   {
+    "id": 3,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/3c6b8d95e8bb1c4ee4769ab193d9c940a83756ad/ss_3c6b8d95e8bb1c4ee4769ab193d9c940a83756ad.600x338.jpg?t=1755586900",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/3c6b8d95e8bb1c4ee4769ab193d9c940a83756ad/ss_3c6b8d95e8bb1c4ee4769ab193d9c940a83756ad.1920x1080.jpg?t=1755586900"
+   },
+   {
+    "id": 4,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/9ec95be207ae31d7e82cd1bd789de58d9c6fce09/ss_9ec95be207ae31d7e82cd1bd789de58d9c6fce09.600x338.jpg?t=1755586900",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/9ec95be207ae31d7e82cd1bd789de58d9c6fce09/ss_9ec95be207ae31d7e82cd1bd789de58d9c6fce09.1920x1080.jpg?t=1755586900"
+   },
+   {
+    "id": 5,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/8cd7313612f5e6f6f911b4e2f557a01ae49a9b79/ss_8cd7313612f5e6f6f911b4e2f557a01ae49a9b79.600x338.jpg?t=1755586900",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/8cd7313612f5e6f6f911b4e2f557a01ae49a9b79/ss_8cd7313612f5e6f6f911b4e2f557a01ae49a9b79.1920x1080.jpg?t=1755586900"
+   },
+   {
+    "id": 6,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/25e669f2c3d35e42fa29ea80fbca25501f0be91a/ss_25e669f2c3d35e42fa29ea80fbca25501f0be91a.600x338.jpg?t=1755586900",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/25e669f2c3d35e42fa29ea80fbca25501f0be91a/ss_25e669f2c3d35e42fa29ea80fbca25501f0be91a.1920x1080.jpg?t=1755586900"
+   },
+   {
+    "id": 7,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/8edc314195fc833eb5fc735f2df1cff47ad6db3a/ss_8edc314195fc833eb5fc735f2df1cff47ad6db3a.600x338.jpg?t=1755586900",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/8edc314195fc833eb5fc735f2df1cff47ad6db3a/ss_8edc314195fc833eb5fc735f2df1cff47ad6db3a.1920x1080.jpg?t=1755586900"
+   },
+   {
+    "id": 8,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/bb5b1aa3835c0c942c4d53f5d96c7e55135aad01/ss_bb5b1aa3835c0c942c4d53f5d96c7e55135aad01.600x338.jpg?t=1755586900",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/bb5b1aa3835c0c942c4d53f5d96c7e55135aad01/ss_bb5b1aa3835c0c942c4d53f5d96c7e55135aad01.1920x1080.jpg?t=1755586900"
+   },
+   {
+    "id": 9,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/5ef470ab8d11dfeba189ee313a631b9306894119/ss_5ef470ab8d11dfeba189ee313a631b9306894119.600x338.jpg?t=1755586900",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/5ef470ab8d11dfeba189ee313a631b9306894119/ss_5ef470ab8d11dfeba189ee313a631b9306894119.1920x1080.jpg?t=1755586900"
+   },
+   {
+    "id": 10,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/cf0d3890c3121927758e7c45338eaf9cca5a5fcc/ss_cf0d3890c3121927758e7c45338eaf9cca5a5fcc.600x338.jpg?t=1755586900",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/cf0d3890c3121927758e7c45338eaf9cca5a5fcc/ss_cf0d3890c3121927758e7c45338eaf9cca5a5fcc.1920x1080.jpg?t=1755586900"
+   },
+   {
+    "id": 11,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/1f3a9edc937c40296c35e811560174c215629dd7/ss_1f3a9edc937c40296c35e811560174c215629dd7.600x338.jpg?t=1755586900",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/1f3a9edc937c40296c35e811560174c215629dd7/ss_1f3a9edc937c40296c35e811560174c215629dd7.1920x1080.jpg?t=1755586900"
+   },
+   {
+    "id": 12,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/4228ba8daf1716067c99271b8361d8fab93d165f/ss_4228ba8daf1716067c99271b8361d8fab93d165f.600x338.jpg?t=1755586900",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/4228ba8daf1716067c99271b8361d8fab93d165f/ss_4228ba8daf1716067c99271b8361d8fab93d165f.1920x1080.jpg?t=1755586900"
+   },
+   {
+    "id": 13,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/540de20742d91659b1904cab5d86a4efe653c7eb/ss_540de20742d91659b1904cab5d86a4efe653c7eb.600x338.jpg?t=1755586900",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/540de20742d91659b1904cab5d86a4efe653c7eb/ss_540de20742d91659b1904cab5d86a4efe653c7eb.1920x1080.jpg?t=1755586900"
+   },
+   {
+    "id": 14,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/f6be14e5299e4bead15fca24196e92e8bc2df595/ss_f6be14e5299e4bead15fca24196e92e8bc2df595.600x338.jpg?t=1755586900",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/f6be14e5299e4bead15fca24196e92e8bc2df595/ss_f6be14e5299e4bead15fca24196e92e8bc2df595.1920x1080.jpg?t=1755586900"
+   }
+  ],
+  "movies": [
+   {
+    "id": 257182727,
+    "name": "Trailer",
+    "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257182727/0c61a3cc78b34431a6f8f3a3ee9187a50e953cf6/movie_600x337.jpg?t=1755102638",
+    "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/3796630/519184255/59ceaa0139def2e726c0c89aba06e06298792d38/1755100815/dash_av1.mpd?t=1755102638",
+    "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/3796630/519184255/59ceaa0139def2e726c0c89aba06e06298792d38/1755100815/dash_h264.mpd?t=1755102638",
+    "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/3796630/519184255/59ceaa0139def2e726c0c89aba06e06298792d38/1755100815/hls_264_master.m3u8?t=1755102638",
+    "highlight": true
+   }
+  ],
+  "release_date": {
+   "coming_soon": false,
+   "date": "16. Aug. 2025"
+  },
+  "support_info": {
+   "url": "https://flugames.com",
+   "email": "fmc7879@gmail.com"
+  },
+  "background": "https://store.akamai.steamstatic.com/images/storepagebackground/app/3796630?t=1755586900",
+  "background_raw": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3796630/2f401c1028e5bae78f4f09d563bcd10787752311/page_bg_raw.jpg?t=1755586900",
+  "content_descriptors": {
+   "ids": [],
+   "notes": null
+  },
+  "ratings": {
+   "dejus": {
+    "rating_generated": "1",
+    "rating": "l",
+    "required_age": "0",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   },
+   "steam_germany": {
+    "rating_generated": "1",
+    "rating": "0",
+    "required_age": "0",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   },
+   "igrs": {
+    "rating_generated": "1",
+    "rating": "3",
+    "required_age": "0",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   }
+  }
+ },
+ "histogram_http": 200,
+ "histogram": {
+  "success": 1,
+  "results": {
+   "start_date": 1755302400,
+   "end_date": 1775865600,
+   "weeks": [],
+   "rollups": [
+    {
+     "date": 1755302400,
+     "recommendations_up": 1,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1755907200,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1756512000,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1757116800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1758326400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1758931200,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1760745600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1766793600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1769817600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1775865600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    }
+   ],
+   "rollup_type": "week",
+   "recent": [
+    {
+     "date": 1773360000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1773446400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1773532800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1773619200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1773705600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1773792000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1773878400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1773964800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1774051200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1774137600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1774224000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1774310400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1774396800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1774483200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1774569600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1774656000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1774742400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1774828800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1774915200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1775001600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1775088000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1775174400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1775260800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1775347200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1775433600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1775520000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1775606400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1775692800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1775779200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1775865600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    }
+   ]
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "news_http": 200,
+ "news": {
+  "appnews": {
+   "appid": 3796630,
+   "newsitems": [
+    {
+     "gid": "1809869180158856",
+     "title": "Update 0.1.4",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1809869180158856",
+     "is_external_url": true,
+     "author": "Fero",
+     "contents": "The camera angle was pulled back. Minor errors were fixed. Translations were made more natural. ",
+     "feedlabel": "Community Announcements",
+     "date": 1757324456,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3796630,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1808601382537205",
+     "title": "Update 0.1.3",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1808601382537205",
+     "is_external_url": true,
+     "author": "Fero",
+     "contents": "Daily Progress System Added Minor Bugs Fixed Billing System Improved and Simplified Fixed Employee Registration Issue Removed Level System – Now Progress is Daily ",
+     "feedlabel": "Community Announcements",
+     "date": 1756024941,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3796630,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1808061939512771",
+     "title": "Update 0.1.1",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1808061939512771",
+     "is_external_url": true,
+     "author": "Fero",
+     "contents": "Fixed an issue where newly purchased shops would disappear. Fixed the bodyguard problem in shops. Thieves are now easier to chase away. Fixed the bug where the antique hunter kept bringing free items. Minor bugs have been fixed. ",
+     "feedlabel": "Community Announcements",
+     "date": 1755636243,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3796630,
+     "tags": [
+      "patchnotes"
+     ]
+    },
+    {
+     "gid": "1802354289602991",
+     "title": "Demo Now Available – Step into the World of Antique Trading!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1802354289602991",
+     "is_external_url": true,
+     "author": "fmc",
+     "contents": "We're thrilled to announce that the demo of Metawork: Antique Shop Simulator is now live on Steam!In this sneak peek, you’ll get the chance to: 🕰️ Run your own antique store 💼 Buy, restore, and sell unique historical items 🔍 Discover the stories behind each piece 💬 Interact with customers and build your reputationThis is just the beginning! Your feedback will help us fine-tune the full game. Try the demo now and let us know what you think.💡 Don’t forget to add the game to your Wishlist and join our community!",
+     "feedlabel": "Community Announcements",
+     "date": 1749838384,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3796630
+    },
+    {
+     "gid": "1801617199532652",
+     "title": "Coming Soon: Metawork – Antique Shop Simulator!",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1801617199532652",
+     "is_external_url": true,
+     "author": "fmc",
+     "contents": "Metawork – Antique Shop Simulator is launching soon! In this unique simulation experience, you’ll step into the shoes of an antique shop owner, where every item holds a story and every sale shapes your legacy.Explore forgotten treasures, uncover the hidden histories behind each object, and grow your business through smart trades and customer interactions. Every shelf tells a tale, and every artifact has a soul.🛠️ Design and customize your shop 🔍 Discover rare antiques 🧾 Buy low, sell high to earn profit 📖 Unravel the stories behind forgotten objects🎮 Don’t forget to follow us on Steam: Step into the world of antiques — history is waiting for you. ⏳",
+     "feedlabel": "Community Announcements",
+     "date": 1749496688,
+     "feedname": "steam_community_announcements",
+     "feed_type": 1,
+     "appid": 3796630
+    }
+   ],
+   "count": 5
+  }
+ },
+ "achievements_http": 403,
+ "achievements": null
+}

@@ -1,0 +1,405 @@
+{
+ "appid": 1139980,
+ "anzeigename": "Travellers Rest",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=1139980&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=1139980&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Travellers%20Rest&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Travellers Rest",
+ "aufloesung_treffer": [
+  {
+   "id": 1139980,
+   "name": "Travellers Rest",
+   "typ": "app"
+  },
+  {
+   "id": 1371830,
+   "name": "Travellers Rest Soundtrack",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "Ach_29",
+     "percent": "53.1"
+    },
+    {
+     "name": "Ach_14",
+     "percent": "50.7"
+    },
+    {
+     "name": "Ach_15",
+     "percent": "50.1"
+    },
+    {
+     "name": "Ach_3",
+     "percent": "49.4"
+    },
+    {
+     "name": "Ach_18",
+     "percent": "46.5"
+    },
+    {
+     "name": "Ach_1",
+     "percent": "35.6"
+    },
+    {
+     "name": "Ach_4",
+     "percent": "34.7"
+    },
+    {
+     "name": "Ach_11",
+     "percent": "32.6"
+    },
+    {
+     "name": "Ach_19",
+     "percent": "31.0"
+    },
+    {
+     "name": "Ach_30",
+     "percent": "29.9"
+    },
+    {
+     "name": "Ach_24",
+     "percent": "29.3"
+    },
+    {
+     "name": "Ach_22",
+     "percent": "28.4"
+    },
+    {
+     "name": "Ach_7",
+     "percent": "25.5"
+    },
+    {
+     "name": "Ach_32",
+     "percent": "25.0"
+    },
+    {
+     "name": "Ach_35",
+     "percent": "23.5"
+    },
+    {
+     "name": "Ach_31",
+     "percent": "21.3"
+    },
+    {
+     "name": "Ach_25",
+     "percent": "21.2"
+    },
+    {
+     "name": "Ach_20",
+     "percent": "20.2"
+    },
+    {
+     "name": "Ach_5",
+     "percent": "19.2"
+    },
+    {
+     "name": "Ach_46",
+     "percent": "18.9"
+    },
+    {
+     "name": "Ach_12",
+     "percent": "18.2"
+    },
+    {
+     "name": "Ach_37",
+     "percent": "18.1"
+    },
+    {
+     "name": "Ach_23",
+     "percent": "17.2"
+    },
+    {
+     "name": "Ach_10",
+     "percent": "17.0"
+    },
+    {
+     "name": "Ach_6",
+     "percent": "15.7"
+    },
+    {
+     "name": "Ach_2",
+     "percent": "15.4"
+    },
+    {
+     "name": "Ach_36",
+     "percent": "13.0"
+    },
+    {
+     "name": "Ach_28",
+     "percent": "13.0"
+    },
+    {
+     "name": "Ach_38",
+     "percent": "12.8"
+    },
+    {
+     "name": "Ach_16",
+     "percent": "12.0"
+    },
+    {
+     "name": "Ach_47",
+     "percent": "11.8"
+    },
+    {
+     "name": "Ach_43",
+     "percent": "11.3"
+    },
+    {
+     "name": "Ach_42",
+     "percent": "10.9"
+    },
+    {
+     "name": "Ach_26",
+     "percent": "9.6"
+    },
+    {
+     "name": "Ach_39",
+     "percent": "8.8"
+    },
+    {
+     "name": "Ach_13",
+     "percent": "7.9"
+    },
+    {
+     "name": "Ach_41",
+     "percent": "7.6"
+    },
+    {
+     "name": "Ach_40",
+     "percent": "7.3"
+    },
+    {
+     "name": "Ach_9",
+     "percent": "7.3"
+    },
+    {
+     "name": "Ach_52",
+     "percent": "6.9"
+    },
+    {
+     "name": "Ach_48",
+     "percent": "6.4"
+    },
+    {
+     "name": "Ach_53",
+     "percent": "4.6"
+    },
+    {
+     "name": "Ach_44",
+     "percent": "4.3"
+    },
+    {
+     "name": "Ach_21",
+     "percent": "4.1"
+    },
+    {
+     "name": "Ach_45",
+     "percent": "3.4"
+    },
+    {
+     "name": "Ach_8",
+     "percent": "3.3"
+    },
+    {
+     "name": "Ach_49",
+     "percent": "2.7"
+    },
+    {
+     "name": "Ach_34",
+     "percent": "2.5"
+    },
+    {
+     "name": "Ach_17",
+     "percent": "2.4"
+    },
+    {
+     "name": "Ach_54",
+     "percent": "2.2"
+    },
+    {
+     "name": "Ach_27",
+     "percent": "1.9"
+    },
+    {
+     "name": "Ach_50",
+     "percent": "0.6"
+    },
+    {
+     "name": "Ach_33",
+     "percent": "0.6"
+    },
+    {
+     "name": "Ach_51",
+     "percent": "0.4"
+    },
+    {
+     "name": "Ach_55",
+     "percent": "0.3"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Travellers Rest",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "28. Jul. 2020"
+  },
+  "achievements": {
+   "total": 55,
+   "highlighted": [
+    {
+     "icon": "45aef3de96bc3d6ce5157e099845575d88823bce.jpg",
+     "localized_name": "Small Business Owner",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Small Business Owner",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1139980/45aef3de96bc3d6ce5157e099845575d88823bce.jpg"
+    },
+    {
+     "icon": "c7616719f4cab3b93f70d34544a3603d6dd1d181.jpg",
+     "localized_name": "Business Owner",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Business Owner",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1139980/c7616719f4cab3b93f70d34544a3603d6dd1d181.jpg"
+    },
+    {
+     "icon": "10396879b252a1de9d9fc98a1f5dd7e1f695e3e4.jpg",
+     "localized_name": "Master Brewer",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Master Brewer",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1139980/10396879b252a1de9d9fc98a1f5dd7e1f695e3e4.jpg"
+    },
+    {
+     "icon": "6b26256aacda8eaea8de37936b06257160a80a25.jpg",
+     "localized_name": "Clean as a whistle!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Clean as a whistle!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1139980/6b26256aacda8eaea8de37936b06257160a80a25.jpg"
+    },
+    {
+     "icon": "4d682d7aa665e38478697dea25a07e853f174b25.jpg",
+     "localized_name": "Carnivore",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Carnivore",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1139980/4d682d7aa665e38478697dea25a07e853f174b25.jpg"
+    },
+    {
+     "icon": "8bfd9df3a175de8b834b5ca561971ec7db4528c3.jpg",
+     "localized_name": "Herbivore",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Herbivore",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1139980/8bfd9df3a175de8b834b5ca561971ec7db4528c3.jpg"
+    },
+    {
+     "icon": "c9322136d3475be8265625af464b4829d74e43c8.jpg",
+     "localized_name": "Purfect!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Purfect!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1139980/c9322136d3475be8265625af464b4829d74e43c8.jpg"
+    },
+    {
+     "icon": "e3a0a3132107c507da9966770be255faa34440da.jpg",
+     "localized_name": "Early Bird",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Early Bird",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1139980/e3a0a3132107c507da9966770be255faa34440da.jpg"
+    },
+    {
+     "icon": "57392226c368fd9f1799b1c078c807a292de557c.jpg",
+     "localized_name": "Eggs-plosion",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Eggs-plosion",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1139980/57392226c368fd9f1799b1c078c807a292de557c.jpg"
+    },
+    {
+     "icon": "b287a89b4958ff6cdbc6228eca5e778d2fdb8e87.jpg",
+     "localized_name": "Praise corn!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Praise corn!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1139980/b287a89b4958ff6cdbc6228eca5e778d2fdb8e87.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Isolated Games"
+  ],
+  "publishers": [
+   "Isolated Games",
+   "IndieArk"
+  ],
+  "genres": [
+   {
+    "id": "25",
+    "description": "Abenteuer"
+   },
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "3",
+    "description": "Rollenspiel"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "70",
+    "description": "Early Access"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1799,
+   "final": 1799,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$17.99"
+  },
+  "dlc_anzahl": 1,
+  "categories": [
+   "Einzelspieler",
+   "Mehrspieler",
+   "Koop",
+   "Online-Koop",
+   "Koop-Spiele mit geteiltem Bildschirm",
+   "Geteilter Bildschirm",
+   "Steam-Errungenschaften",
+   "Volle Controllerunterstützung",
+   "Unterstützung für DUALSHOCK Controller",
+   "Unterstützung für DUALSHOCK Controller",
+   "DualSense-Controllerunterstützung",
+   "DualSense-Controllerunterstützung",
+   "Steam Cloud",
+   "Remote Play Together",
+   "Familienbibliothek"
+  ]
+ }
+}

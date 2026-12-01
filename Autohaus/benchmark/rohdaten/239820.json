@@ -1,0 +1,303 @@
+{
+ "appid": 239820,
+ "anzeigename": "Game Dev Tycoon",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=239820&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=239820&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Game%20Dev%20Tycoon&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Game Dev Tycoon",
+ "aufloesung_treffer": [
+  {
+   "id": 239820,
+   "name": "Game Dev Tycoon",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "supporter",
+     "percent": "97.9"
+    },
+    {
+     "name": "goodCombo",
+     "percent": "96.4"
+    },
+    {
+     "name": "engine100K",
+     "percent": "84.3"
+    },
+    {
+     "name": "hireSomeoneFamous",
+     "percent": "73.1"
+    },
+    {
+     "name": "cult",
+     "percent": "71.1"
+    },
+    {
+     "name": "professional",
+     "percent": "70.8"
+    },
+    {
+     "name": "gold",
+     "percent": "70.2"
+    },
+    {
+     "name": "diversity",
+     "percent": "69.0"
+    },
+    {
+     "name": "engine500K",
+     "percent": "60.7"
+    },
+    {
+     "name": "platinum",
+     "percent": "57.6"
+    },
+    {
+     "name": "engine1M",
+     "percent": "49.8"
+    },
+    {
+     "name": "versatile",
+     "percent": "48.6"
+    },
+    {
+     "name": "fullHouse",
+     "percent": "48.4"
+    },
+    {
+     "name": "writersBlock",
+     "percent": "40.9"
+    },
+    {
+     "name": "diamond",
+     "percent": "37.6"
+    },
+    {
+     "name": "finishedGame",
+     "percent": "37.3"
+    },
+    {
+     "name": "perfectGame",
+     "percent": "32.3"
+    },
+    {
+     "name": "legend",
+     "percent": "27.7"
+    },
+    {
+     "name": "cake",
+     "percent": "21.1"
+    },
+    {
+     "name": "inception",
+     "percent": "20.6"
+    },
+    {
+     "name": "fanboy",
+     "percent": "14.9"
+    },
+    {
+     "name": "easterEggs",
+     "percent": "12.2"
+    },
+    {
+     "name": "perfectGame11",
+     "percent": "11.1"
+    },
+    {
+     "name": "unobtainium",
+     "percent": "8.7"
+    },
+    {
+     "name": "lvl1EasterEgg",
+     "percent": "8.5"
+    },
+    {
+     "name": "admirer",
+     "percent": "6.0"
+    },
+    {
+     "name": "lvl2Poster2",
+     "percent": "5.8"
+    },
+    {
+     "name": "lvl4Poster1",
+     "percent": "4.8"
+    },
+    {
+     "name": "lvl2Poster1",
+     "percent": "4.4"
+    },
+    {
+     "name": "lvl3Poster1",
+     "percent": "3.9"
+    },
+    {
+     "name": "lvl3Poster2",
+     "percent": "3.8"
+    },
+    {
+     "name": "lvl4Poster2",
+     "percent": "3.5"
+    },
+    {
+     "name": "piracyLevel2",
+     "percent": "3.4"
+    },
+    {
+     "name": "lvl4Poster3",
+     "percent": "3.3"
+    },
+    {
+     "name": "againstAllOdds",
+     "percent": "1.6"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Game Dev Tycoon",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "29. Aug. 2013"
+  },
+  "achievements": {
+   "total": 35,
+   "highlighted": [
+    {
+     "icon": "4201a5e6c5b40efbbeb727ce2b4aef34e4500796.jpg",
+     "localized_name": "Admirer",
+     "archived": 0,
+     "hidden": 1,
+     "name": "Admirer",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239820/4201a5e6c5b40efbbeb727ce2b4aef34e4500796.jpg"
+    },
+    {
+     "icon": "aee165a65fd24791bf80ad1c3cabb3605e8f87a0.jpg",
+     "localized_name": "Good Judgement",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Good Judgement",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239820/aee165a65fd24791bf80ad1c3cabb3605e8f87a0.jpg"
+    },
+    {
+     "icon": "3feca99fc3e23fdabc1ff3836f8b9eb6cddfa5a2.jpg",
+     "localized_name": "Cult Status",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Cult Status",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239820/3feca99fc3e23fdabc1ff3836f8b9eb6cddfa5a2.jpg"
+    },
+    {
+     "icon": "ce62f1db0f396b3f75fc17ae822138b9c9afc56f.jpg",
+     "localized_name": "100K Engine",
+     "archived": 0,
+     "hidden": 0,
+     "name": "100K Engine",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239820/ce62f1db0f396b3f75fc17ae822138b9c9afc56f.jpg"
+    },
+    {
+     "icon": "d045672f8871fbfdf1ee59834c6e1d0b7564de80.jpg",
+     "localized_name": "500K Engine",
+     "archived": 0,
+     "hidden": 0,
+     "name": "500K Engine",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239820/d045672f8871fbfdf1ee59834c6e1d0b7564de80.jpg"
+    },
+    {
+     "icon": "5d4647c46a615188bac236e5a9206072c89ea291.jpg",
+     "localized_name": "1M Engine",
+     "archived": 0,
+     "hidden": 0,
+     "name": "1M Engine",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239820/5d4647c46a615188bac236e5a9206072c89ea291.jpg"
+    },
+    {
+     "icon": "e1a3694b3f1a3887de53de87048db607b7777e38.jpg",
+     "localized_name": "Gold",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Gold",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239820/e1a3694b3f1a3887de53de87048db607b7777e38.jpg"
+    },
+    {
+     "icon": "7e239cc27aa4ca352fa66b762a7304ec36133834.jpg",
+     "localized_name": "Platinum",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Platinum",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239820/7e239cc27aa4ca352fa66b762a7304ec36133834.jpg"
+    },
+    {
+     "icon": "0c0ca8e9fdb8c971094de8accede52337390703e.jpg",
+     "localized_name": "Diamond",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Diamond",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239820/0c0ca8e9fdb8c971094de8accede52337390703e.jpg"
+    },
+    {
+     "icon": "512659454191c768ca8ae42d312f942d1bec23bd.jpg",
+     "localized_name": "Unobtainium (seriously?)",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Unobtainium (seriously?)",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/239820/512659454191c768ca8ae42d312f942d1bec23bd.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Greenheart Games 💚"
+  ],
+  "publishers": [
+   "Greenheart Games 💚"
+  ],
+  "genres": [
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   },
+   {
+    "id": "2",
+    "description": "Strategie"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 999,
+   "final": 399,
+   "discount_percent": 60,
+   "initial_formatted": "$9.99",
+   "final_formatted": "$3.99"
+  },
+  "dlc_anzahl": 0,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Steam-Sammelkarten",
+   "Steam Workshop",
+   "Steam Cloud",
+   "Remote Play auf Tablets",
+   "Familienbibliothek"
+  ]
+ }
+}

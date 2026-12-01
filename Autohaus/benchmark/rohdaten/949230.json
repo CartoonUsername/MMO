@@ -1,0 +1,346 @@
+{
+ "appid": 949230,
+ "anzeigename": "Cities: Skylines II",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=949230&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=949230&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Cities%20Skylines&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Cities Skylines",
+ "aufloesung_treffer": [
+  {
+   "id": 255710,
+   "name": "Cities: Skylines",
+   "typ": "app"
+  },
+  {
+   "id": 949230,
+   "name": "Cities: Skylines II",
+   "typ": "app"
+  },
+  {
+   "id": 2313323,
+   "name": "Cities: Skylines - 90's Pop Radio",
+   "typ": "app"
+  },
+  {
+   "id": 2225940,
+   "name": "Cities: Skylines - 80's Movies Tunes",
+   "typ": "app"
+  },
+  {
+   "id": 2144483,
+   "name": "Cities: Skylines - 80's Downtown Beat",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "ACH_MYFIRSTCITY",
+     "percent": "72.3"
+    },
+    {
+     "name": "ACH_STRENGTHTHROUGHDIVERSITY",
+     "percent": "56.5"
+    },
+    {
+     "name": "ACH_ROYALFLUSH",
+     "percent": "55.1"
+    },
+    {
+     "name": "ACH_ALLSMILES",
+     "percent": "42.4"
+    },
+    {
+     "name": "ACH_THEEXPLORER",
+     "percent": "35.9"
+    },
+    {
+     "name": "ACH_MAKINGAMARK",
+     "percent": "32.9"
+    },
+    {
+     "name": "ACH_NOWTHEYREALLASHTREES",
+     "percent": "32.1"
+    },
+    {
+     "name": "ACH_OUTFORASPIN",
+     "percent": "30.8"
+    },
+    {
+     "name": "ACH_GROUNDSKEEPER",
+     "percent": "29.1"
+    },
+    {
+     "name": "ACH_COLOSSALGARDENER",
+     "percent": "28.2"
+    },
+    {
+     "name": "ACH_EXECUTIVEDECISION",
+     "percent": "26.9"
+    },
+    {
+     "name": "ACH_HAPPYTOBEOFSERVICE",
+     "percent": "25.3"
+    },
+    {
+     "name": "ACH_THEDEEPEND",
+     "percent": "25.2"
+    },
+    {
+     "name": "ACH_THESIZEOFGOLFBALLS",
+     "percent": "25.1"
+    },
+    {
+     "name": "ACH_FOURSEASONS",
+     "percent": "22.2"
+    },
+    {
+     "name": "ACH_THEARCHITECT",
+     "percent": "21.0"
+    },
+    {
+     "name": "ACH_ALITTLEBITOFTLC",
+     "percent": "20.9"
+    },
+    {
+     "name": "ACH_TOPOFTHECLASS",
+     "percent": "19.8"
+    },
+    {
+     "name": "ACH_UPANDAWAY",
+     "percent": "16.7"
+    },
+    {
+     "name": "ACH_SIXFIGURES",
+     "percent": "16.2"
+    },
+    {
+     "name": "ACH_EVERYTHINGTHELIGHTTOUCHES",
+     "percent": "15.8"
+    },
+    {
+     "name": "ACH_ZEROEMISSION",
+     "percent": "15.5"
+    },
+    {
+     "name": "ACH_SIMPLYIRRESISTIBLE",
+     "percent": "15.0"
+    },
+    {
+     "name": "ACH_GOANYWHERE",
+     "percent": "13.3"
+    },
+    {
+     "name": "ACH_SQUASHERDOWNER",
+     "percent": "11.2"
+    },
+    {
+     "name": "ACH_THEINSPECTOR",
+     "percent": "10.5"
+    },
+    {
+     "name": "ACH_WELCOMEONEANDALL",
+     "percent": "8.4"
+    },
+    {
+     "name": "ACH_SNAPSHOT",
+     "percent": "7.8"
+    },
+    {
+     "name": "ACH_CALLINGTHESHOTS",
+     "percent": "7.6"
+    },
+    {
+     "name": "ACH_KEYTOTHECITY",
+     "percent": "6.7"
+    },
+    {
+     "name": "ACH_THELASTMILEMARKER",
+     "percent": "6.1"
+    },
+    {
+     "name": "ACH_SPIDERWEBBING",
+     "percent": "2.8"
+    },
+    {
+     "name": "ACH_WIDEVARIETY",
+     "percent": "2.7"
+    },
+    {
+     "name": "ACH_ADIFFERENTPLATFORMER",
+     "percent": "2.2"
+    },
+    {
+     "name": "ACH_HOWMUCHISTHEFISH",
+     "percent": "2.0"
+    },
+    {
+     "name": "ACH_SHIPIT",
+     "percent": "1.8"
+    },
+    {
+     "name": "ACH_ONEOFEVERYTHING",
+     "percent": "1.7"
+    },
+    {
+     "name": "ACH_ITSPRONOUNCEDKEY",
+     "percent": "1.3"
+    },
+    {
+     "name": "ACH_CARTOGRAPHY",
+     "percent": "1.3"
+    },
+    {
+     "name": "ACH_THISISNOTMYHAPPYPLACE",
+     "percent": "0.9"
+    },
+    {
+     "name": "ACH_DRAWMELIKEONEOFYOURLIFTBRIDGES",
+     "percent": "0.7"
+    },
+    {
+     "name": "ACH_PIERFECT",
+     "percent": "0.6"
+    },
+    {
+     "name": "ACH_IMADETHIS",
+     "percent": "0.5"
+    },
+    {
+     "name": "ACH_YOULITTLESTALKER",
+     "percent": "0.4"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Cities: Skylines II",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "24. Okt. 2023"
+  },
+  "achievements": {
+   "total": 44,
+   "highlighted": [
+    {
+     "icon": "ae8903eed8cb5f081a8febc59874b54590eb64ca.jpg",
+     "localized_name": "Meine erste Stadt",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Meine erste Stadt",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949230/ae8903eed8cb5f081a8febc59874b54590eb64ca.jpg"
+    },
+    {
+     "icon": "0f39199cae0148522f0c12f2c5febb4daa0a8802.jpg",
+     "localized_name": "Der Kontrolleur",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Der Kontrolleur",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949230/0f39199cae0148522f0c12f2c5febb4daa0a8802.jpg"
+    },
+    {
+     "icon": "52d712afaaa6332533c5749653b5875e4bc9b7b2.jpg",
+     "localized_name": "Stets zu Diensten",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Stets zu Diensten",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949230/52d712afaaa6332533c5749653b5875e4bc9b7b2.jpg"
+    },
+    {
+     "icon": "e8bc4380e2418c454713ed8c5b8ee6f8d028981f.jpg",
+     "localized_name": "Royal Flush",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Royal Flush",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949230/e8bc4380e2418c454713ed8c5b8ee6f8d028981f.jpg"
+    },
+    {
+     "icon": "c0aba4570271895422af06c24aacc83e08faa44a.jpg",
+     "localized_name": "Schlüssel zur Stadt",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Schlüssel zur Stadt",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949230/c0aba4570271895422af06c24aacc83e08faa44a.jpg"
+    },
+    {
+     "icon": "aa7a385e8fcf9db15916a780432d97680632d6ad.jpg",
+     "localized_name": "Sechsstellig",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Sechsstellig",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949230/aa7a385e8fcf9db15916a780432d97680632d6ad.jpg"
+    },
+    {
+     "icon": "589dc270fbc79ef3df1696822193335a355c787e.jpg",
+     "localized_name": "Überallhin",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Überallhin",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949230/589dc270fbc79ef3df1696822193335a355c787e.jpg"
+    },
+    {
+     "icon": "b6b9a01ccf5ade23e664707e41a2661be039caa2.jpg",
+     "localized_name": "So groß wie Golfbälle!",
+     "archived": 0,
+     "hidden": 0,
+     "name": "So groß wie Golfbälle!",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949230/b6b9a01ccf5ade23e664707e41a2661be039caa2.jpg"
+    },
+    {
+     "icon": "2d38ff30c753c7d12fbbb2410c8c481b02cef4b1.jpg",
+     "localized_name": "Eine Runde Karussell",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Eine Runde Karussell",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949230/2d38ff30c753c7d12fbbb2410c8c481b02cef4b1.jpg"
+    },
+    {
+     "icon": "0c5893dd705ff016be2a19a7759473f6b8bcf6bc.jpg",
+     "localized_name": "Asche zu Asche",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Asche zu Asche",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/949230/0c5893dd705ff016be2a19a7759473f6b8bcf6bc.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Iceflake Studios",
+   "Colossal Order"
+  ],
+  "publishers": [
+   "Paradox Interactive"
+  ],
+  "genres": [
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 4999,
+   "final": 4999,
+   "discount_percent": 0,
+   "initial_formatted": "",
+   "final_formatted": "$49.99"
+  },
+  "dlc_anzahl": 30,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Volle Controllerunterstützung",
+   "Steam Cloud",
+   "Familienbibliothek"
+  ]
+ }
+}

@@ -1,0 +1,197 @@
+{
+  "kapitel": "03",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-27",
+  "_kennung": "u1_bedienkonzept",
+  "_status": "Vorschlag (Claude). Ergaenzt den Kanon, aendert nichts darin.",
+  "_hinweis": "Ereignisse und Statistiken, mit denen die Ziele des Bedienkonzepts messbar werden: Leerlaufanteil, Abkuerzungsnutzung, Lesedauer des Tagesabschlusses, fehlende Textschluessel. Ohne diese Ereignisse bleiben die Zielwerte in docs/kapitel/03-Bedienkonzept.md Behauptungen. Begruendung je Eintrag steht dort in Abschnitt 14.",
+  "ereignisse": [
+    {
+      "id": "bildschirm_gewechselt",
+      "bereich": "meta",
+      "beschreibung": "Der Spieler wechselt von einer Ansicht in eine andere. Grundlage fuer die Messung der Klickwege.",
+      "parameter": {
+        "tag": "ganzzahl",
+        "von_bildschirm": "aufzaehlung",
+        "nach_bildschirm": "aufzaehlung",
+        "ueber_tastenkuerzel": "wahrheitswert"
+      }
+    },
+    {
+      "id": "wiedereinstiegskarte_gezeigt",
+      "bereich": "meta",
+      "beschreibung": "Beim Laden eines Spielstands wird die fuenfzeilige Wiedereinstiegskarte gezeigt.",
+      "parameter": {
+        "tag": "ganzzahl",
+        "offene_punkte": "ganzzahl",
+        "uebersprungen": "wahrheitswert"
+      }
+    },
+    {
+      "id": "tagesabschluss_gelesen",
+      "bereich": "zeit",
+      "beschreibung": "Der Spieler schliesst die Abendbilanz. Dauer und Ueberspringen werden mitgefuehrt, weil die Bilanz kein Tor sein darf.",
+      "parameter": {
+        "tag": "ganzzahl",
+        "dauer_sekunden": "ganzzahl",
+        "uebersprungen": "wahrheitswert"
+      }
+    },
+    {
+      "id": "hilfetext_geoeffnet",
+      "bereich": "meta",
+      "beschreibung": "Der Spieler oeffnet eine Erklaerung an der Stelle, an der sie gebraucht wird. Haeufig geoeffnete Erklaerungen zeigen unklare Zahlen.",
+      "parameter": {
+        "schluessel": "text",
+        "bildschirm": "aufzaehlung"
+      }
+    },
+    {
+      "id": "abkuerzung_genutzt",
+      "bereich": "meta",
+      "beschreibung": "Der Spieler nutzt eine Abkuerzung fuer einen bereits bekannten Vorgang, etwa das Wiederholen des letzten Vorgangs.",
+      "parameter": {
+        "vorgang": "aufzaehlung",
+        "bildschirm": "aufzaehlung",
+        "ueber_tastenkuerzel": "wahrheitswert"
+      }
+    },
+    {
+      "id": "sammelaktion_ausgefuehrt",
+      "bereich": "meta",
+      "beschreibung": "Ein Vorgang wird auf mehrere ausgewaehlte Fahrzeuge zugleich angewandt, statt ihn mehrfach zu klicken.",
+      "parameter": {
+        "vorgang": "aufzaehlung",
+        "anzahl": "ganzzahl"
+      }
+    },
+    {
+      "id": "schnellverkauf_genutzt",
+      "bereich": "verkauf",
+      "beschreibung": "Ein Fahrzeug wird ohne Verhandlung an den Grosshandel abgegeben, mit sichtbarem Abschlag. Der Routinefall in einem Schritt.",
+      "parameter": {
+        "fahrzeug": "id",
+        "abschlag": "prozent",
+        "standtage": "ganzzahl"
+      }
+    },
+    {
+      "id": "entscheidungsanteil_gemessen",
+      "bereich": "meta",
+      "beschreibung": "Am Ende eines Spieltags wird der Anteil der Sekunden mit einer offenen Entscheidung protokolliert. Gegenstueck zum Leerlauf.",
+      "parameter": {
+        "tag": "ganzzahl",
+        "anteil": "prozent",
+        "entscheidungen": "ganzzahl"
+      }
+    },
+    {
+      "id": "neue_entscheidungsart_eingefuehrt",
+      "bereich": "meta",
+      "beschreibung": "Eine Entscheidungsart erscheint zum ersten Mal im Spielverlauf, zum Beispiel Inzahlungnahme oder Gutachten. Traegt das Ziel 'neue Entscheidungsart bis Minute 14'.",
+      "parameter": {
+        "art": "aufzaehlung",
+        "spielminute": "ganzzahl",
+        "tag": "ganzzahl"
+      }
+    },
+    {
+      "id": "fehlender_textschluessel_erkannt",
+      "bereich": "meta",
+      "beschreibung": "Die Oberflaeche verlangt einen Textschluessel, den die Sprachdatei nicht kennt. Im Entwicklungsbau ein harter Fehler, nie eine stille Ersatzausgabe in der Fremdsprache.",
+      "parameter": {
+        "schluessel": "text",
+        "sprache": "aufzaehlung",
+        "bildschirm": "aufzaehlung"
+      }
+    }
+  ],
+  "statistiken": [
+    {
+      "id": "bildschirmwechsel",
+      "beschreibung": "Wechsel zwischen Ansichten. Steigt die Zahl je Verkauf, sind die Wege zu lang.",
+      "bereich": "meta",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": [
+        "bildschirm_gewechselt"
+      ]
+    },
+    {
+      "id": "abkuerzungen_genutzt",
+      "beschreibung": "Genutzte Abkuerzungen fuer bekannte Vorgaenge.",
+      "bereich": "meta",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": [
+        "abkuerzung_genutzt",
+        "sammelaktion_ausgefuehrt"
+      ]
+    },
+    {
+      "id": "hilfetexte_geoeffnet",
+      "beschreibung": "Geoeffnete Erklaerungen. Haeufung an einer Zahl heisst: die Zahl ist nicht selbsterklaerend.",
+      "bereich": "meta",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": [
+        "hilfetext_geoeffnet"
+      ]
+    },
+    {
+      "id": "hoechster_entscheidungsanteil",
+      "beschreibung": "Bester gemessener Anteil der Zeit mit offener Entscheidung an einem Spieltag. Positiv gerichtet, weil der Kanon keine Art 'minimum' kennt.",
+      "bereich": "meta",
+      "einheit": "prozent",
+      "art": "maximum",
+      "aus_ereignissen": [
+        "entscheidungsanteil_gemessen"
+      ],
+      "bezug": "anteil"
+    },
+    {
+      "id": "tagesabschluesse_gelesen",
+      "beschreibung": "Vollstaendig gelesene Abendbilanzen, ohne Ueberspringen.",
+      "bereich": "zeit",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": [
+        "tagesabschluss_gelesen"
+      ],
+      "filter": {
+        "uebersprungen": false
+      }
+    },
+    {
+      "id": "wiedereinstiege",
+      "beschreibung": "Gezeigte Wiedereinstiegskarten, also Sitzungen nach einer Pause.",
+      "bereich": "meta",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": [
+        "wiedereinstiegskarte_gezeigt"
+      ]
+    },
+    {
+      "id": "schnellverkaeufe",
+      "beschreibung": "Fahrzeuge, die ohne Verhandlung an den Grosshandel gingen.",
+      "bereich": "verkauf",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": [
+        "schnellverkauf_genutzt"
+      ]
+    },
+    {
+      "id": "neue_entscheidungsarten",
+      "beschreibung": "Zum ersten Mal gezeigte Entscheidungsarten. Misst, ob das Spiel in der ersten Stunde wirklich Neues liefert.",
+      "bereich": "meta",
+      "einheit": "stueck",
+      "art": "zaehler",
+      "aus_ereignissen": [
+        "neue_entscheidungsart_eingefuehrt"
+      ]
+    }
+  ]
+}

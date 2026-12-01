@@ -1,0 +1,15 @@
+{
+  "kapitel": "W1",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-30",
+  "_kennung": "w5_zweigbetriebe",
+  "_status": "Vorschlag (Claude). Ergaenzt den Kanon, aendert nichts darin.",
+  "_hinweis": "AP29 Zweigbetriebe (K10 standorte, Inhaberwunsch V24): Bau und Eroeffnung nutzen die K10-Ereignisse ausbau_geplant und zweigbetrieb_eroeffnet. Neu sind das Umstellen eines Autos zwischen Hof und Zweigbetrieb und die Monatsabrechnung der Hofleitung (Leitplanke: kostendeckend, nie gewinnbringend). Zahlen in tools/spiel_ref.py.",
+  "ereignisse": [
+    {"id": "fahrzeug_ueberstellt", "bereich": "ausbau", "beschreibung": "Ein Auto wird zwischen Hof und Zweigbetrieb umgestellt (selbst gefahren, mit rotem Kennzeichen oder per Ueberfuehrung).",
+     "parameter": {"fahrzeug": "id", "von": "id", "nach": "id", "kosten_eur": "betrag_eur"}},
+    {"id": "zweigbetrieb_abgerechnet", "bereich": "finanzen", "beschreibung": "Am Ende des Marktmonats wird das Gehalt der Hofleitung je offenem Zweigbetrieb gebucht.",
+     "parameter": {"standorte": "ganzzahl", "kosten_eur": "betrag_eur", "fahrzeuge": "ganzzahl"}}
+  ]
+}

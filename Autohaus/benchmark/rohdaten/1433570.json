@@ -1,0 +1,434 @@
+{
+ "appid": 1433570,
+ "anzeigename": "Car Detailing Simulator",
+ "abrufdatum": "2026-11-27",
+ "quellen": {
+  "quoten": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=1433570&format=json",
+  "store": "https://store.steampowered.com/api/appdetails?appids=1433570&l=german",
+  "aufloesung": "https://store.steampowered.com/api/storesearch/?term=Car%20Detailing%20Simulator&l=german&cc=de"
+ },
+ "aufloesung_suchbegriff": "Car Detailing Simulator",
+ "aufloesung_treffer": [
+  {
+   "id": 1433570,
+   "name": "Car Detailing Simulator",
+   "typ": "app"
+  },
+  {
+   "id": 1661270,
+   "name": "Car Detailing Simulator: Prologue",
+   "typ": "app"
+  },
+  {
+   "id": 1802260,
+   "name": "Car Detailing Simulator - AMMO NYC DLC",
+   "typ": "app"
+  },
+  {
+   "id": 2161870,
+   "name": "Car Detailing Simulator - Track Day DLC",
+   "typ": "app"
+  },
+  {
+   "id": 2527890,
+   "name": "Car Detailing Simulator VR",
+   "typ": "app"
+  }
+ ],
+ "fehler": {
+  "quoten": null,
+  "store": null
+ },
+ "rohdaten_quoten": {
+  "achievementpercentages": {
+   "achievements": [
+    {
+     "name": "USE_FOAM",
+     "percent": "95.1"
+    },
+    {
+     "name": "USE_PRESSURE_WASHER",
+     "percent": "93.7"
+    },
+    {
+     "name": "USE_RAG",
+     "percent": "92.2"
+    },
+    {
+     "name": "USE_WINDOW_SPRAY",
+     "percent": "89.9"
+    },
+    {
+     "name": "USE_VACUUM",
+     "percent": "89.3"
+    },
+    {
+     "name": "USE_SEAT_SPRAY",
+     "percent": "88.0"
+    },
+    {
+     "name": "BUY_ONE_TOOLKIT",
+     "percent": "82.3"
+    },
+    {
+     "name": "BUY_BODY_TOOLKIT",
+     "percent": "82.3"
+    },
+    {
+     "name": "FINISH_TUTORIAL",
+     "percent": "79.9"
+    },
+    {
+     "name": "TAKE_PHOTO",
+     "percent": "78.9"
+    },
+    {
+     "name": "OPEN_MEMORY",
+     "percent": "76.6"
+    },
+    {
+     "name": "WASH_1_CAR",
+     "percent": "76.3"
+    },
+    {
+     "name": "BUY_FINISH_TOOLKIT",
+     "percent": "74.8"
+    },
+    {
+     "name": "USE_FLASHLIGHT",
+     "percent": "73.1"
+    },
+    {
+     "name": "USE_HAND_POLISHER",
+     "percent": "72.4"
+    },
+    {
+     "name": "FIX_SCRATCHES",
+     "percent": "71.2"
+    },
+    {
+     "name": "GET_2_REP",
+     "percent": "69.7"
+    },
+    {
+     "name": "BUY_GARAGE_UPGRADE",
+     "percent": "66.2"
+    },
+    {
+     "name": "BUY_WHEEL_TOOLKIT",
+     "percent": "66.0"
+    },
+    {
+     "name": "BUY_WINDOW_TOOLKIT",
+     "percent": "65.7"
+    },
+    {
+     "name": "USE_SOFT_BRUSH",
+     "percent": "64.6"
+    },
+    {
+     "name": "USE_WIDE_BRUSH",
+     "percent": "64.6"
+    },
+    {
+     "name": "BUY_SEAT_TOOLKIT",
+     "percent": "63.5"
+    },
+    {
+     "name": "USE_SAND_PAPER",
+     "percent": "61.5"
+    },
+    {
+     "name": "BUY_INTERIOR_TOOLKIT",
+     "percent": "61.2"
+    },
+    {
+     "name": "FIX_SEAT",
+     "percent": "54.4"
+    },
+    {
+     "name": "USE_TRASH_CAN",
+     "percent": "42.1"
+    },
+    {
+     "name": "FIX_TRASH",
+     "percent": "42.0"
+    },
+    {
+     "name": "LONG_SESSION",
+     "percent": "40.4"
+    },
+    {
+     "name": "RETURN_DIRTY",
+     "percent": "39.4"
+    },
+    {
+     "name": "GET_5_REP",
+     "percent": "34.3"
+    },
+    {
+     "name": "WASH_10_CARS",
+     "percent": "31.7"
+    },
+    {
+     "name": "BUY_ALL_TOOLKITS",
+     "percent": "30.9"
+    },
+    {
+     "name": "FIND_UNIQUE",
+     "percent": "27.7"
+    },
+    {
+     "name": "USE_PAINT_METER",
+     "percent": "27.0"
+    },
+    {
+     "name": "USE_SMALL_BRUSH",
+     "percent": "26.8"
+    },
+    {
+     "name": "USE_AUTOMATIC_POLISHER",
+     "percent": "26.7"
+    },
+    {
+     "name": "USE_SPONGE",
+     "percent": "25.9"
+    },
+    {
+     "name": "REPAIR_GARAGE",
+     "percent": "21.1"
+    },
+    {
+     "name": "BUY_GARAGE",
+     "percent": "21.0"
+    },
+    {
+     "name": "BUY_SHED_CAR",
+     "percent": "20.9"
+    },
+    {
+     "name": "BUY_ALL_UPGRADES",
+     "percent": "16.0"
+    },
+    {
+     "name": "GET_10_REP",
+     "percent": "14.6"
+    },
+    {
+     "name": "PRESSURE_WASHER_TIME",
+     "percent": "13.6"
+    },
+    {
+     "name": "SEE_CREDITS",
+     "percent": "11.4"
+    },
+    {
+     "name": "SELL_LOWER_PRICE",
+     "percent": "10.6"
+    },
+    {
+     "name": "STAIRS_RIDE",
+     "percent": "9.5"
+    },
+    {
+     "name": "FINISH_GAME",
+     "percent": "8.1"
+    },
+    {
+     "name": "BUY_AUTO_SALON",
+     "percent": "7.1"
+    },
+    {
+     "name": "WASH_50_CARS",
+     "percent": "6.0"
+    },
+    {
+     "name": "GET_15_REP",
+     "percent": "4.7"
+    },
+    {
+     "name": "CAR_1_MINUTE",
+     "percent": "4.2"
+    },
+    {
+     "name": "WATER_COMPUTER",
+     "percent": "3.6"
+    },
+    {
+     "name": "FIX_UFO",
+     "percent": "2.2"
+    },
+    {
+     "name": "WASH_100_CARS",
+     "percent": "1.9"
+    },
+    {
+     "name": "MAKE_MONEY",
+     "percent": "1.7"
+    },
+    {
+     "name": "FIND_TURTLE",
+     "percent": "1.6"
+    },
+    {
+     "name": "FIX_BODY",
+     "percent": "1.6"
+    },
+    {
+     "name": "OVERTIME",
+     "percent": "1.3"
+    },
+    {
+     "name": "FIX_INTERIOR",
+     "percent": "1.3"
+    },
+    {
+     "name": "FIX_WHEELS",
+     "percent": "1.2"
+    },
+    {
+     "name": "FIX_WINDOWS",
+     "percent": "1.2"
+    },
+    {
+     "name": "WASH_500_CARS",
+     "percent": "1.1"
+    }
+   ]
+  }
+ },
+ "rohdaten_store_auszug": {
+  "name": "Car Detailing Simulator",
+  "type": "game",
+  "release_date": {
+   "coming_soon": false,
+   "date": "13. Apr. 2022"
+  },
+  "achievements": {
+   "total": 63,
+   "highlighted": [
+    {
+     "icon": "8b118b926b1538fb2d4a6b75216798c84f8c8ee8.jpg",
+     "localized_name": "Bodylicious",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Bodylicious",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1433570/8b118b926b1538fb2d4a6b75216798c84f8c8ee8.jpg"
+    },
+    {
+     "icon": "ddc35bdfa31f25046c20d36d3cd27e0fb08058ab.jpg",
+     "localized_name": "Wheels of steel",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Wheels of steel",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1433570/ddc35bdfa31f25046c20d36d3cd27e0fb08058ab.jpg"
+    },
+    {
+     "icon": "90b789636f70f589b1aeea2c894486562f3d6fd7.jpg",
+     "localized_name": "Interior is important",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Interior is important",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1433570/90b789636f70f589b1aeea2c894486562f3d6fd7.jpg"
+    },
+    {
+     "icon": "27204b82c59d56c374750d239a1cc97c65689b96.jpg",
+     "localized_name": "Man in the mirror",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Man in the mirror",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1433570/27204b82c59d56c374750d239a1cc97c65689b96.jpg"
+    },
+    {
+     "icon": "d8a568a912a5a04f7b885ebac26b71ccd3c0b126.jpg",
+     "localized_name": "Shine bright like a diamond",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Shine bright like a diamond",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1433570/d8a568a912a5a04f7b885ebac26b71ccd3c0b126.jpg"
+    },
+    {
+     "icon": "fe470e86d8b031cb86eaedea990e423c70afcfbc.jpg",
+     "localized_name": "Backstreet seats",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Backstreet seats",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1433570/fe470e86d8b031cb86eaedea990e423c70afcfbc.jpg"
+    },
+    {
+     "icon": "6e5d50aa567af53c79a1deb856ef327a10ec0d94.jpg",
+     "localized_name": "Foam first, lunch second",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Foam first, lunch second",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1433570/6e5d50aa567af53c79a1deb856ef327a10ec0d94.jpg"
+    },
+    {
+     "icon": "169e4182ce07f6427a286001aff6314a47fad53e.jpg",
+     "localized_name": "Power of pressure",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Power of pressure",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1433570/169e4182ce07f6427a286001aff6314a47fad53e.jpg"
+    },
+    {
+     "icon": "dcb5e7851479e178f1699ce71a10f37cfbaf8a33.jpg",
+     "localized_name": "Round, round, baby",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Round, round, baby",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1433570/dcb5e7851479e178f1699ce71a10f37cfbaf8a33.jpg"
+    },
+    {
+     "icon": "6a71c951eed14a6d068c5c986f77cdfb86b1b453.jpg",
+     "localized_name": "Burnish the tarnish",
+     "archived": 0,
+     "hidden": 0,
+     "name": "Burnish the tarnish",
+     "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/1433570/6a71c951eed14a6d068c5c986f77cdfb86b1b453.jpg"
+    }
+   ]
+  },
+  "developers": [
+   "Games Incubator",
+   "GameFormatic S.A."
+  ],
+  "publishers": [
+   "Games Incubator",
+   "PlayWay S.A."
+  ],
+  "genres": [
+   {
+    "id": "4",
+    "description": "Gelegenheitsspiele"
+   },
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "9",
+    "description": "Rennspiele"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "price_overview": {
+   "currency": "USD",
+   "initial": 1599,
+   "final": 175,
+   "discount_percent": 89,
+   "initial_formatted": "$15.99",
+   "final_formatted": "$1.75"
+  },
+  "dlc_anzahl": 2,
+  "categories": [
+   "Einzelspieler",
+   "Steam-Errungenschaften",
+   "Volle Controllerunterstützung",
+   "Familienbibliothek"
+  ]
+ }
+}

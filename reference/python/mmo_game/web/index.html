@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMO Testclient</title>
+<style>
+:root{--bg:#10141a;--panel:#1a212b;--line:#2b3644;--fg:#e6edf3;--dim:#8b98a8;--acc:#4aa3ff;--bad:#ff6b6b;--ok:#5fd68a;--warn:#ffc857}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif}
+#login{max-width:340px;margin:12vh auto;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+#login h1{margin:0 0 4px;font-size:20px}
+input,button{font:inherit;color:var(--fg);background:#0e1218;border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+#login input{width:100%;margin:6px 0}
+button{cursor:pointer}button:hover{border-color:var(--acc)}button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;margin-top:8px}.row button{flex:1}
+#err{color:var(--bad);min-height:20px;margin-top:8px}
+.dim{color:var(--dim)}
+#game{display:none;grid-template-columns:minmax(0,1fr) 320px;gap:10px;padding:10px;height:100vh}
+@media(max-width:900px){#game{grid-template-columns:1fr;height:auto}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+#left{display:flex;flex-direction:column;gap:10px;min-height:0}
+canvas{width:100%;height:calc(100vh - 110px);min-height:360px;background:#0b0f14;border-radius:6px;display:block}
+#right{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
+h2{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.bar{height:10px;background:#0e1218;border-radius:5px;overflow:hidden;margin:2px 0 6px}.bar i{display:block;height:100%;background:var(--ok)}
+.bar.st i{background:var(--warn)}.bar.en i{background:var(--bad)}
+#tele{min-height:44px;color:var(--warn)}
+#log{height:150px;overflow:auto;font:12px/1.35 ui-monospace,monospace;white-space:pre-wrap}
+#log .e{color:var(--bad)}#log .g{color:var(--ok)}
+table{width:100%;border-collapse:collapse}td{padding:2px 0}td:last-child{text-align:right}
+.hint{font-size:12px;color:var(--dim)}
+#cvwrap{position:relative}
+#hud{position:absolute;left:12px;top:12px;width:230px;pointer-events:none;text-shadow:0 1px 2px #000}
+#hud .bar{height:14px;margin:2px 0 4px;border:1px solid #000a}#hud .lbl{font-size:12px;display:flex;justify-content:space-between}
+#skillbar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:96%}
+.slot{position:relative;width:62px;height:62px;border:2px solid #3a4658;border-radius:8px;background:rgba(14,18,24,.88);overflow:hidden;cursor:pointer;user-select:none;padding:0}
+.slot:hover{border-color:var(--acc)}
+.slot .k{position:absolute;left:4px;top:2px;font:bold 11px ui-monospace,monospace;color:#cfe3ff}
+.slot .ic{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:24px;line-height:28px}
+.slot .nm{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:10px;color:#dfe6ee;white-space:nowrap}
+.slot .co{position:absolute;right:4px;top:2px;font-size:10px;color:#ffd166}
+.slot .cd{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(0,0,0,.65)}
+.slot .cdt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:bold 16px system-ui;color:#fff;text-shadow:0 1px 3px #000}
+.slot.off{opacity:.45;filter:grayscale(.6)}.slot.low{border-color:#8a4b2a}.slot.press{border-color:#fff;transform:scale(.94)}
+.slot.attack{border-color:#a9503f}.slot.defense{border-color:#3f78a9}.slot.control{border-color:#8f5fc0}.slot.support{border-color:#3fa96a}
+#chv h3{margin:8px 0 2px;font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+#chv .k{display:flex;justify-content:space-between;gap:8px;font-size:13px}#chv .k b{font-weight:600}
+#chv .bar{margin:1px 0 4px}#chv .bar.nd i{background:var(--acc)}
+.win select,.win input{width:100%;margin:2px 0;padding:5px 8px}
+.win .row{margin-top:4px}.win .row2{display:flex;gap:6px}.win .row2>*{flex:1;min-width:0}
+.win ul{list-style:none;margin:4px 0;padding:0}.win li{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:2px 0;border-bottom:1px solid var(--line)}
+.win li span{min-width:0;overflow-wrap:anywhere}.win li .b{display:flex;gap:4px;flex:none}.win li button{padding:2px 7px}
+.win .msg{min-height:18px;font-size:12px}.win .msg.e{color:var(--bad)}.win .msg.g{color:var(--ok)}
+details.win>summary{cursor:pointer;margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+</style>
+</head>
+<body>
+<div id="login">
+  <h1>MMO Testclient</h1>
+  <div class="dim">Platzhalter-Spielstand · nur zum Testen</div>
+  <input id="acc" placeholder="Kontoname" autocomplete="username" maxlength="32">
+  <input id="pw" type="password" placeholder="Passwort (mind. 8 Zeichen)" autocomplete="current-password" maxlength="128">
+  <div class="row"><button id="bLogin">Anmelden</button><button id="bReg">Konto anlegen</button></div>
+  <div id="err" role="alert"></div>
+</div>
+
+<div id="game">
+  <div id="left">
+    <div class="panel"><div id="cvwrap"><canvas id="cv"></canvas>
+      <div id="hud"><div class="lbl"><span id="hudName"></span><span id="hudHp"></span></div><div class="bar"><i id="hudHpBar" style="background:var(--ok)"></i></div><div class="lbl"><span>Ausdauer</span><span id="hudSt"></span></div><div class="bar st"><i id="hudStBar"></i></div></div>
+      <div id="skillbar"></div></div>
+      <div class="row"><button id="bGather">Sammeln (E)</button><button id="bDungeon" style="display:none">Dungeon betreten</button></div>
+      <div class="hint">Kampf: Skills mit Tasten 1–9/0 oder Klick auf die Leiste · Leertaste = Ausweichen · Gegner im Kampf anklicken = Ziel wählen · Bewegen: Mausklick auf den Boden (oder WASD/Pfeile) · Sammelpunkt anklicken = hinlaufen und sammeln · Gegner anklicken = hinlaufen und kämpfen · Sammeln: E · Kampf: Tasten 1–9 oder Knöpfe · Gegner in der Nähe starten den Kampf von selbst.</div></div>
+  </div>
+  <div id="right">
+    <div class="panel"><h2>Figur</h2><div id="me"></div>
+      <div id="hpwrap" style="display:none">LP <span id="hptxt"></span><div class="bar"><i id="hp"></i></div>Ausdauer <span id="sttxt"></span><div class="bar st"><i id="st"></i></div></div></div>
+    <details class="panel win" id="wChar" open><summary>Charakter</summary><div id="chv" class="hint">Lade …</div>
+      <div id="chClass" class="row2"></div><div id="charMsg" class="msg" role="status"></div></details>
+    <div class="panel" id="fightpanel" style="display:none"><h2>Kampf</h2><div id="opps"></div><div id="tele"></div></div>
+    <div class="panel"><h2>Inventar</h2><table id="inv"></table><div class="hint">Verkaufen an den Händler: Klick auf „verkaufen“.</div></div>
+    <details class="panel win" id="wElem"><summary>Elemente</summary>
+      <div class="hint">Jedes Element lässt sich frei mit jedem anderen kombinieren (36 Paare, 84 Dreier). Was eine Kombination bedeutet, hängt von deiner Klasse ab. Beschreibungen sind Entwürfe.</div>
+      <div class="row2"><select id="eA"></select><select id="eB"></select><select id="eC"></select></div>
+      <div id="eOut" class="hint" style="margin-top:6px"></div></details>
+    <details class="panel win" id="wParty"><summary>Gruppe</summary>
+      <div id="partyView" class="hint">Keine Gruppe.</div><ul id="partyInv"></ul>
+      <div class="row2"><button id="pForm">Gründen</button><button id="pLeave">Verlassen</button><button id="pDisband">Auflösen</button></div>
+      <div class="row2"><input id="pTarget" placeholder="Figur einladen" maxlength="32"><button id="pInvite">Einladen</button></div>
+      <div id="partyMsg" class="msg" role="status"></div></details>
+    <details class="panel win" id="wTrade"><summary>Handel</summary>
+      <div class="hint">Angebote an andere Spieler. Ware bzw. Münzen werden bis zur Antwort hinterlegt. Preis gilt für die ganze Menge.</div>
+      <h2>Eingehend</h2><ul id="offIn"></ul><h2>Ausgehend</h2><ul id="offOut"></ul>
+      <div class="row2"><input id="tTo" placeholder="An Figur" maxlength="32"><select id="tSide"><option value="sell">Ich verkaufe</option><option value="buy">Ich kaufe</option></select></div>
+      <input id="tItem" list="itemKeys" placeholder="Ware, z. B. iron_ore@standard" maxlength="64"><datalist id="itemKeys"></datalist>
+      <div class="row2"><input id="tQty" type="number" min="1" value="1" placeholder="Menge"><input id="tPrice" type="number" min="1" value="10" placeholder="Preis gesamt"></div>
+      <button id="tSend" style="width:100%;margin-top:4px">Angebot senden</button>
+      <div id="tradeMsg" class="msg" role="status"></div></details>
+    <details class="panel win" id="wMarket"><summary>Markt</summary>
+      <div class="hint">Kauf- und Verkaufsaufträge zwischen Spielern sowie ein NPC-Händler für einfache Waren. Preise schwanken mit Ereignissen in der Welt.</div>
+      <div id="newsBox" class="hint"></div>
+      <div class="row2"><select id="mItem"></select><select id="mGrade"></select></div>
+      <button id="mQuote" style="width:100%">Kurs abfragen</button><div id="mInfo" class="hint"></div>
+      <div class="row2"><select id="mSide"><option value="buy">Kaufen</option><option value="sell">Verkaufen</option></select><input id="mQty" type="number" min="1" value="1"><input id="mPrice" type="number" min="1" value="1"></div>
+      <div class="row2"><button id="mPlace">Auftrag platzieren</button><button id="mMakerBuy">Vom Händler kaufen</button><button id="mMakerSell">An Händler verkaufen</button></div>
+      <h2>Meine Aufträge</h2><ul id="mOrders"></ul><div id="marketMsg" class="msg" role="status"></div></details>
+    <details class="panel win" id="wCo"><summary>Firma</summary>
+      <div class="hint">Gründe ein Unternehmen, stelle Leute an, lasse produzieren und eröffne Filialen. Filialen kosten laufend Geld; ist die Leitung länger offline, läuft nur begrenzte Routineproduktion weiter. Zahlen sind Entwürfe.</div>
+      <div id="coBox"></div><div id="coMsg" class="msg" role="status"></div></details>
+    <details class="panel win" id="wTown"><summary>Siedlung</summary>
+      <div class="hint">Kaufe ein Grundstück, baue Haus oder Geschäft und hilf mit, Straßen, Mauern, einen Hafen oder ein Rathaus für den ganzen Ort zu bauen. Grundstücke kosten täglich Steuer; wer sie sieben Tage nicht zahlt, verliert das Grundstück (das Lager kommt zurück zu dir). Zahlen sind Entwürfe.</div>
+      <div id="townBox"></div><div id="townMsg" class="msg" role="status"></div></details>
+    <details class="panel win" id="wTech"><summary>Forschung</summary>
+      <div class="hint">Jede Siedlung erforscht selbst. Wer eine Technik zuerst fertigstellt, wird als Erfinder geehrt und hat zwei Wochen Vorsprung; andere können eine Lizenz kaufen oder später günstig übernehmen. Spätere Epochen sind gesperrt, bis die Welt dort ist. Zahlen und Namen sind Entwürfe.</div>
+      <div id="techBox"></div><div id="techMsg" class="msg" role="status"></div></details>
+    <details class="panel win" id="wGuild"><summary>Gilde</summary>
+      <div class="hint">Eine Gilde ist freiwillig: gemeinsame Kasse, ein Gildenhaus (mehr Mitglieder) und Punkte für gemeinsame Siege. Nichts Grundlegendes hängt an einer Gilde. Zahlen sind Entwürfe.</div>
+      <div id="guildBox"></div><div id="guildMsg" class="msg" role="status"></div></details>
+    <details class="panel win" id="wChron"><summary>Chronik und Ruhm</summary>
+      <div class="hint">Die Weltchronik hält Erstleistungen fest. Titel sind Anerkennung; sie sperren keine Inhalte für andere.</div>
+      <div id="chronBox"></div><div id="chronMsg" class="msg" role="status"></div></details>
+    <details class="panel win" id="wGear"><summary>Ausrüstung</summary>
+      <div class="hint">Getragene Stücke verändern Schaden, Schutz, Ausweichkosten und Lauftempo – schwere Rüstung schützt mehr, macht aber langsamer. Das Aussehen (Transmog) ist von den Werten getrennt. Zahlen sind Entwürfe.</div>
+      <div id="gearBox"></div><div id="gearMsg" class="msg" role="status"></div></details>
+    <details class="panel win" id="wEcho"><summary>Kampfechos</summary>
+      <div class="hint">Kampfechos tragen Kampftraditionen. Aktivieren bindet sie an dich; Resonanz +0 bis +30 kostet Material und Münzen, ein Fehlschlag zerstört nie das Echo, ab Stufe 10 kann die Stufe sinken (Schutzstein verhindert das). Zahlen sind Entwürfe.</div>
+      <div id="echoBox"></div><div id="echoMsg" class="msg" role="status"></div></details>
+    <details class="panel win" id="wCraft"><summary>Herstellen</summary>
+      <div class="hint">Rezepte (Platzhalter, nicht alle sofort verfügbar – manche brauchen Entdeckungen oder Berufsstufe).</div>
+      <select id="cRecipe"></select><div id="cInfo" class="hint"></div>
+      <div class="row2"><select id="cGrade"><option value="rough">Grob</option><option value="standard" selected>Standard</option><option value="select">Auserlesen</option></select><input id="cQty" type="number" min="1" max="20" value="1"></div>
+      <button id="cGo" style="width:100%;margin-top:4px">Herstellen</button>
+      <div id="craftMsg" class="msg" role="status"></div></details>
+    <div class="panel"><h2>Ereignisse</h2><div id="log"></div></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let ws=null,seq=0,pending=new Map(),map=null,state=null,me=null,fight=null,teleNow=null,dir=[0,0],joined=false,maxHp={},sessionToken=null;
+const COLORS={grass:"#27422b",road:"#5b4f3a",mud:"#4a3a2a",water:"#1f4a73",rock:"#555a62"};
+
+function log(t,c){const d=$("log"),e=document.createElement("div");if(c)e.className=c;e.textContent=t;d.appendChild(e);while(d.childNodes.length>200)d.removeChild(d.firstChild);d.scrollTop=d.scrollHeight}
+function send(o){if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))}
+function callNoChar(cmd){return new Promise((res,rej)=>{const id="c"+(++seq);pending.set(id,res);send({v:1,id,cmd,args:{}});setTimeout(()=>{if(pending.delete(id))rej(new Error("Zeitüberschreitung"))},8000)})}
+function callRaw(cmd,args){return new Promise((res,rej)=>{const id="c"+(++seq);pending.set(id,res);send({v:1,id,cmd,args});setTimeout(()=>{if(pending.delete(id))rej(new Error("Zeitüberschreitung"))},8000)})}
+function call(cmd,args){return new Promise((res,rej)=>{const id="c"+(++seq);pending.set(id,res);send({v:1,id,cmd,args:{char:me,...args}});setTimeout(()=>{if(pending.delete(id))rej(new Error("Zeitüberschreitung"))},8000)})}
+
+function connect(register){
+  const account=$("acc").value.trim(),password=$("pw").value;$("err").textContent="";
+  if(!account||!password){$("err").textContent="Name und Passwort eingeben.";return}
+  ws=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/ws");
+  let welcomed=false;
+  ws.onopen=()=>ws.send(JSON.stringify({cmd:register?"register":"hello",account,password}));
+  ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch{return}
+    if(m.ev==="welcome"){welcomed=true;me=m.characters[0];sessionToken=m.token;start();return}
+    if(m.ev==="error"&&!welcomed){$("err").textContent=errText(m);return}
+    onMessage(m)};
+  ws.onclose=()=>{if(welcomed){log("Verbindung getrennt – Seite neu laden.","e");document.querySelectorAll(".slot").forEach(b=>b.classList.add("off"))}else if(!$("err").textContent)$("err").textContent="Verbindung fehlgeschlagen."};
+}
+function errText(m){return ({auth_failed:"Name oder Passwort falsch.",account_exists:"Konto existiert schon.",weak_password:"Passwort zu kurz (mind. 8 Zeichen).",locked:"Zu viele Fehlversuche – später erneut.",rate_limited:"Zu viele Versuche.",server_full:"Server voll.",bad_request:m.message||"Ungültige Eingabe."})[m.code]||(m.message||m.code)}
+
+async function start(){
+  $("login").style.display="none";$("game").style.display="grid";
+  const m=await call("game.map",{});map=m.result;
+  const j=await call("game.join",{});if(!j.ok){log("Beitritt abgelehnt: "+j.error.message,"e");return}
+  joined=true;state=j.result;syncEnts();refreshInv();refreshKit();wireWins();
+}
+function onMessage(m){
+  if(m.id&&pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id);return}
+  switch(m.ev){
+    case"state":state=m;if(!m.you.fight&&fight)endFightUi();syncEnts();hud();break;
+    case"fight_start":fight={id:m.fight,opp:m.opponents,abilities:m.abilities,you:m.you,party:m.party,eids:m.enemy_ids||[],target:null,view:null};if(m.kit){kit=m.kit;buildBar()};maxHp={};lastHp=null;lastOpp=[];beep(300,.15,"triangle");$("fightpanel").style.display="block";
+      log("Kampf gegen "+m.opponents.join(", ")+(m.party.length>1?" (Gruppe: "+m.party.join(", ")+")":""),"g");break;
+    case"fight":if(fight){fight.view=m;const mp=m.players[fight.you];if(mp)syncCooldowns(mp);fightUi();fightFx(m)}break;
+    case"telegraph":teleNow=m;if(m.kind!=="basic")log("⚠ "+m.ability+" ("+m.kind+") in "+m.ticks+" Ticks – Antworten: "+(m.answers||[]).join("/"));tele();break;
+    case"enemy_event":log("· "+m.type+(m.ability?" "+m.ability:"")+(m.outcome?" → "+m.outcome:""));if(m.type!=="phase")teleNow=null,tele();break;
+    case"fight_left":log("Kampf verlassen ("+(m.reason==="defeat"?"besiegt":"geflohen")+")","e");endFightUi();refreshInv();break;
+    case"fight_end":log("Kampfende: "+m.outcome+" ("+m.ticks+" Ticks)"+(m.loot?" · Beute: "+JSON.stringify(m.loot):"")+(m.loot_factor?" · Faktor "+JSON.stringify(m.loot_factor):""),m.outcome==="victory"?"g":"e");showGains(m.gains);endFightUi();refreshInv();break;
+    case"economy_event":log("📰 "+m.headline+" (bis Tag "+m.until+")","g");if($("wMarket").open)refreshMarket().catch(()=>{});break;
+    case"plot_forfeit":log("⚠ Grundstück "+m.n+" in "+m.site+" ist verfallen (Steuer nicht gezahlt); Lager zurückgegeben","b");if($("wTown").open)refreshTown().catch(()=>{});break;
+    case"tech":log("🔬 "+m.site+" kennt jetzt "+m.tech+(m.first?" – Weltneuheit! Entdecker: "+m.pioneer:""),"g");if($("wTech").open)refreshTech().catch(()=>{});break;
+    case"guild_chat":log("💬 ["+m.tag+"] "+m.char+": "+m.text,"g");if($("wGuild")&&$("wGuild").open)refreshGuild().catch(()=>{});break;
+    case"chronicle":log("📜 Weltchronik: "+m.chars.join(", ")+" – "+m.name,"g");if($("wChron").open)refreshChron().catch(()=>{});break;
+    case"region":log((m.warning?"⚠ ":"")+"Region: "+m.name+" – Gefahr "+m.danger+"/5, empfohlen ab Stufe "+m.level+(m.warning?" (sehr gefährlich, aber begehbar)":""),m.warning?"e":"g");break;
+    case"region_blocked":log("🔒 "+m.name+": "+m.reason,"e");break;
+    case"world_boss":log("🌍 Weltboss "+m.name+(m.state==="spawned"?" ist erschienen"+(m.region?" in "+m.region:"")+"!":" wurde besiegt"+((m.by||[]).length?" von "+m.by.join(", "):"")+"!"),"g");beep(m.state==="spawned"?330:660,.2,"sawtooth");break;
+    case"world_boss_chest":log("🎁 Weltboss-Kiste: "+Object.entries(m.items).map(([k,v])=>v+"× "+k.split("@")[0]).join(", "),"g");refreshInv();break;
+    case"dungeon":log(m.state==="entered"?"🕳 Dungeon "+m.name+" betreten ("+m.stages+" Etappen, Gruppe: "+m.party.join(", ")+")":m.state==="stage"?"🕳 Etappe "+m.stage+"/"+m.stages+": "+m.title:m.state==="chest"?"🎁 Dungeon-Kiste: "+Object.entries(m.items).map(([k,v])=>v+"× "+k.split("@")[0]).join(", "):m.state==="guild_chest"?"🏰 Gildenkasse: "+Object.entries(m.items).map(([k,v])=>v+"× "+k.split("@")[0]).join(", "):m.state==="cleared"?"✅ Dungeon abgeschlossen: "+m.name:"❌ Dungeon beendet ("+m.state+")",m.state==="failed"?"e":"g");if(m.state==="chest")refreshInv();break;
+    case"poi":log("🔎 Hinweis gefunden: "+m.name,"g");floatText((ents.get("me")||{x:0}).x,(ents.get("me")||{y:0}).y,"🔎 "+m.name,"#ffd166");refreshWins();beep(880,.1,"triangle");break;
+    case"notify":log("Nachricht: "+notifyText(m.item));refreshWins();refreshInv();break;
+    case"error":log("Fehler: "+(m.message||m.code),"e");break;
+  }
+}
+
+// ---------- Fenster: Gruppe, Handel, Herstellen (nur Anzeige und Absichten; der Server entscheidet) ----------
+const RECIPES={iron_ingot:["Eisenbarren",{iron_ore:2},1],iron_blade:["Eisenklinge",{iron_ingot:2,charcoal:1},1],healing_salve:["Heilsalbe",{healing_herb:2,clean_water:1},2],
+  frostglass:["Frostglas",{glass_sand:3,frost_lily:1},1],wooden_beam:["Holzbalken",{timber:2},1],bread:["Brot",{flour:2},2],shadow_lantern:["Schattenlaterne",{shade_essence:1,glass_sand:2},1]};
+const ERR={rejected:"Nicht möglich",rejected_by_rules:"Regeln lassen das nicht zu",rate_limited:"Zu schnell – kurz warten",forbidden:"Nicht erlaubt",bad_request:"Ungültige Eingabe",unknown_session:"Sitzung abgelaufen – neu anmelden",server_error:"Serverfehler – später erneut"};
+function errMsg(r){const e=r&&r.error;return e?(e.message&&e.code==="rejected"?e.message:(ERR[e.code]||e.message||e.code)):"Keine Antwort"}
+function setMsg(id,t,ok){const e=$(id);e.textContent=t;e.className="msg "+(ok?"g":"e")}
+async function act(msgId,cmd,args,okText){let r;try{r=await call(cmd,args)}catch(e){setMsg(msgId,e.message,false);return null}
+  setMsg(msgId,r.ok?okText:errMsg(r),r.ok);refreshWins();if(r.ok)refreshInv();return r}
+function li(text,btns){const l=document.createElement("li"),s=document.createElement("span"),b=document.createElement("div");s.textContent=text;b.className="b";
+  for(const [t,f] of btns){const x=document.createElement("button");x.textContent=t;x.onclick=f;b.appendChild(x)}l.append(s,b);return l}
+async function refreshParty(){
+  const p=await call("query.party",{}),iv=await call("query.party_invites",{});if(!p.ok)return;
+  const v=p.result,box=$("partyView");box.textContent="";
+  $("pForm").disabled=!!v;$("pLeave").disabled=!v;$("pDisband").disabled=!(v&&v.leader===me);$("pInvite").disabled=!v;
+  if(!v)box.textContent="Keine Gruppe.";else{
+    const h=document.createElement("div");h.textContent="Anführer: "+v.leader+" · Beute: "+v.loot;box.appendChild(h);
+    const ul=document.createElement("ul");for(const m of v.members)ul.appendChild(li(m+(m===v.leader?" ★":""),
+      v.leader===me&&m!==me?[["Kick",()=>act("partyMsg","party.kick",{member:m},m+" entfernt")],["Anführer",()=>act("partyMsg","party.promote",{member:m},m+" ist Anführer")]]:[]));box.appendChild(ul)}
+  const l=$("partyInv");l.textContent="";if(iv.ok)for(const i of iv.result)l.appendChild(li("Einladung von "+i.from,
+    [["Annehmen",()=>act("partyMsg","party.accept",{invite:i.id},"Gruppe beigetreten")],["Ablehnen",()=>act("partyMsg","party.decline",{invite:i.id},"Abgelehnt")]]));
+}
+function offerText(o){return (o.side==="sell"?o.from+" verkauft ":o.from+" kauft ")+o.qty+" × "+o.item_key.replace("@"," · ")+" für "+o.price+" Münzen → "+o.to+" (bis Tag "+o.expires+")"}
+async function refreshTrade(){
+  const r=await call("query.offers",{});if(!r.ok)return;const a=$("offIn"),b=$("offOut");a.textContent="";b.textContent="";
+  if(!r.result.incoming.length)a.appendChild(li("–",[]));if(!r.result.outgoing.length)b.appendChild(li("–",[]));
+  for(const o of r.result.incoming)a.appendChild(li(offerText(o),[["Annehmen",()=>act("tradeMsg","trade.accept",{offer:o.id},"Angenommen")],["Ablehnen",()=>act("tradeMsg","trade.decline",{offer:o.id},"Abgelehnt")]]));
+  for(const o of r.result.outgoing)b.appendChild(li(offerText(o),[["Zurückziehen",()=>act("tradeMsg","trade.cancel",{offer:o.id},"Zurückgezogen")]]));
+}
+const SLOT_NAME={weapon:"Waffe",offhand:"Nebenhand",chest:"Brust",feet:"Füße"},WEIGHT_NAME={light:"leicht",medium:"mittel",heavy:"schwer"};
+const EFF_NAME={light_damage_permille:"leichter Schaden",heavy_damage_permille:"schwerer Schaden",damage_taken_permille:"erlittener Schaden",block_damage_permille:"Schaden beim Blocken",dodge_cost_delta:"Ausweichkosten",move_permille:"Lauftempo"};
+function effTxt(e){return Object.entries(e).map(([k,v])=>(EFF_NAME[k]||k)+" "+(k==="dodge_cost_delta"?(v>0?"+":"")+v:(v>=1000?"+":"")+((v-1000)/10)+" %")).join(", ")||"keine"}
+async function refreshGear(){
+  const r=await call("query.equipment",{});if(!r.ok){$("gearBox").textContent=errMsg(r);return}
+  const v=r.result,box=$("gearBox");box.textContent="";sect(box,"Getragen");
+  for(const s of v.slots){const w=v.worn[s],row=el("div","","k");row.append(el("span",SLOT_NAME[s]||s),el("b",w?w.name+" ("+w.grade+", "+WEIGHT_NAME[w.weight]+")":"–"));box.appendChild(row);
+    if(w){box.appendChild(el("div",w.style,"hint"));const b=el("button","Ablegen");b.onclick=async()=>{await act("gearMsg","equip.remove",{slot:s},"Abgelegt");refreshGear()};box.appendChild(b)}}
+  kv(box,"Gesamtwirkung",effTxt(v.effects));
+  const sets=Object.values(v.sets||{});if(sets.length){sect(box,"Sets");for(const st of sets){box.appendChild(el("div",st.name+" ("+st.worn.length+"/"+st.pieces.length+")","k"));
+    for(const b of st.bonuses)box.appendChild(el("div","  "+(b.active?"✔ ":"○ ")+b.pieces+" Teile: "+effTxt(b.effects),b.active?"":"hint"))}}
+  sect(box,"Im Gepäck");if(!v.bag.length)box.appendChild(el("div","Keine Ausrüstung im Gepäck – Gegner lassen manchmal Stücke fallen.","hint"));
+  for(const it of v.bag){box.appendChild(el("div",it.name+" ×"+it.qty+" ("+it.grade+", "+WEIGHT_NAME[it.weight]+", "+(SLOT_NAME[it.slot]||it.slot)+") – "+effTxt(it.effects)+(it.min_level>1?" · ab Stufe "+it.min_level:"")+(it.classes?" · "+it.classes.map(k=>CLASS_NAME[k]||k).join("/"):""),"hint"));
+    const b=el("button","Anlegen");b.onclick=async()=>{await act("gearMsg","equip.wear",{item_key:it.key},"Angelegt");refreshGear()};box.appendChild(b)}
+  sect(box,"Aussehen (Transmog)");
+  if(!v.wardrobe.length)box.appendChild(el("div","Trage Stücke, um ihr Aussehen freizuschalten.","hint"));
+  for(const s of v.slots){const opts=v.wardrobe.filter(x=>x.slot===s);if(!opts.length)continue;const sel=document.createElement("select");
+    sel.appendChild(new Option((SLOT_NAME[s]||s)+": Aussehen = getragenes Stück",""));for(const o of opts)sel.appendChild(new Option((SLOT_NAME[s]||s)+": "+o.name,o.item));sel.value=v.look[s]||"";
+    sel.onchange=async()=>{const a={slot:s};if(sel.value)a.item=sel.value;await act("gearMsg","equip.look",a,"Aussehen gesetzt");refreshGear()};box.appendChild(sel)}
+}
+// ---------- Siedlung: Grundstücke und Gemeinschaftsprojekte (Anzeige und Absichten) ----------
+const FX_NAME={move_permille:"Bewegung",fee_discount_permille:"Gebührenrabatt Markt",raid_defence_permille:"Mauer: Steuerrabatt",stash_bonus:"Lagerbonus",trade_reach:"Handelsreichweite",plot_limit_bonus:"Mehr Grundstücke"};
+async function refreshTown(){
+  const r=await call("query.settlements",{});if(!r.ok){$("townBox").textContent=errMsg(r);return}
+  const v=r.result,box=$("townBox");box.textContent="";kv(box,"Münzen",v.coins);kv(box,"Meine Grundstücke",v.mine.length+"/"+v.plot_limit);kv(box,"Gebührenrabatt Markt",(v.fee_discount_permille/10)+" %");if(v.order_bonus)kv(box,"Zusätzliche Orders (Hafen)","+"+v.order_bonus);
+  const done=async(cmd,args,ok)=>{await callAct("townMsg",cmd,Object.assign({char:me},args),ok);refreshTown()};
+  if((v.sales_in||[]).length){sect(box,"Kaufangebote an dich");for(const o of v.sales_in){const [site,n]=o.plot.split(":");box.appendChild(li("Grundstück "+o.plot+" von "+o.seller+" für "+o.price+" Münzen (bis Tag "+(o.day+v.sale_days)+")",[["Kaufen",()=>{if(confirm("Grundstück "+o.plot+" für "+o.price+" Münzen kaufen?"))done("plot.accept_sale",{site,n:parseInt(n,10)},"Gekauft")}]]))}}
+  if((v.sales_open||[]).length){sect(box,"Offene Grundstücksangebote");for(const o of v.sales_open){const [site,n]=o.plot.split(":");box.appendChild(li("Grundstück "+o.plot+" von "+o.seller+" für "+o.price+" Münzen (bis Tag "+(o.day+v.sale_days)+")",[["Kaufen",()=>{if(confirm("Grundstück "+o.plot+" für "+o.price+" Münzen kaufen?"))done("plot.accept_sale",{site,n:parseInt(n,10)},"Gekauft")}]]))}}
+  for(const s of v.sites){sect(box,s.name+" · "+s.region+(s.stage?" · "+s.stage:""));
+    if(!s.open){const b=el("button","Ort gründen ("+s.found_cost+" Münzen)");b.onclick=()=>{const n=prompt("Name der Siedlung (3–24 Zeichen)");if(n)done("settlement.found",{site:s.id,name:n},"Ort gegründet")};box.appendChild(b);continue}
+    const fx=Object.entries(s.effects).filter(([,x])=>x).map(([k,x])=>k==="trade_reach"?"Hafen: +"+x*v.orders_per_reach+" offene Orders":(FX_NAME[k]||k)+" "+(k.endsWith("_permille")?(x/10)+" %":x)).join(" · ");if(fx)box.appendChild(el("div","Wirkung: "+fx,"hint"));
+    for(const p of s.plots){const mine=p.owner===me;
+      const acts=[];if(mine){const bl=v.buildings;for(const k of Object.keys(bl)){if(p.building&&p.building!==k)continue;acts.push([(p.building?"Ausbauen: ":"Bauen: ")+bl[k].name,()=>done("plot.build",{site:s.id,n:p.n,building:k},"Gebaut")])}
+        if(p.building)acts.push(["Einlagern",()=>{const k=prompt("Ware (z. B. timber@standard)");const q=parseInt(prompt("Menge"),10);if(k&&q)done("plot.stash_in",{site:s.id,n:p.n,item_key:k,qty:q},"Eingelagert")}],["Auslagern",()=>{const k=prompt("Ware");const q=parseInt(prompt("Menge"),10);if(k&&q)done("plot.stash_out",{site:s.id,n:p.n,item_key:k,qty:q},"Ausgelagert")}]);
+        const so=(v.sales_out||[]).find(o=>o.plot===s.id+":"+p.n);
+        if(so)acts.push(["Angebot zurückziehen",()=>done("plot.cancel_sale",{site:s.id,n:p.n},"Angebot zurückgezogen")]);
+        else if(v.sale_fee_permille)acts.push(["Verkaufen",()=>{const b=prompt("An wen (Figurenname)? Leer lassen = offenes Angebot für alle");if(b===null)return;const pr=parseInt(prompt("Preis in Münzen ("+(v.sale_fee_permille/10)+" % Gebühr trägt der Verkäufer)"),10);if(pr>=0)done("plot.sell",b.trim()?{site:s.id,n:p.n,buyer:b.trim(),price:pr}:{site:s.id,n:p.n,price:pr},"Angebot erstellt")}]);
+        acts.push(["Aufgeben",()=>{if(confirm("Grundstück aufgeben? Gebäude gehen verloren."))done("plot.abandon",{site:s.id,n:p.n},"Aufgegeben")}])}
+      box.appendChild(li("Nr. "+p.n+" ("+p.size+") · "+(mine?"mein":p.owner)+(p.building?" · "+p.building+" Stufe "+p.level+" · Lager "+p.used+"/"+p.capacity:"")+(p.unpaid?" · ⚠ Steuer offen "+p.unpaid+" Tage":""),acts))}
+    for(const p of s.free_plots)box.appendChild(li("Frei: Nr. "+p.n+" ("+p.size+") für "+p.price,[["Kaufen",()=>done("plot.buy",{site:s.id,n:p.n},"Gekauft")]]));
+    for(const [id,pr] of Object.entries(s.projects)){const need=pr.next?Object.entries(pr.next).map(([k,x])=>k.split("@")[0]+" "+x.have+"/"+x.need).join(", "):"fertig";
+      const acts=pr.next?[["Beitragen",()=>{const k=prompt("Was? Münzen: coin@gold, sonst z. B. timber@standard",Object.keys(pr.next)[0]);const q=parseInt(prompt("Menge"),10);if(k&&q)done("project.contribute",k==="coin@gold"?{site:s.id,project:id,coins:q}:{site:s.id,project:id,item_key:k,qty:q},"Beigetragen")}]]:[];
+      box.appendChild(li(pr.name+" Stufe "+pr.level+"/"+pr.max+" · "+need+(pr.requires_tech?(pr.tech_known?" · Technik "+pr.requires_tech+" ✔":" · ⚠ braucht Technik "+pr.requires_tech+" (Forschung)"):""),acts))}}
+}
+// ---------- Forschung (Anzeige und Absichten) ----------
+async function refreshTech(){
+  const r=await call("query.research",{});if(!r.ok){$("techBox").textContent=errMsg(r);return}
+  const v=r.result,box=$("techBox");box.textContent="";kv(box,"Weltepoche",v.epoch.name);if(v.titles.length)kv(box,"Titel",v.titles.join(", "));
+  const done=async(cmd,args,ok)=>{await callAct("techMsg",cmd,Object.assign({char:me},args),ok);refreshTech()};
+  const sites=v.my_sites;if(!sites.length)box.appendChild(el("div","Du brauchst ein Grundstück in einer Siedlung, um mitzuforschen.","hint"));
+  for(const [id,t] of Object.entries(v.techs)){sect(box,t.name+(t.locked?" 🔒 spätere Epoche":""));
+    box.appendChild(el("div",t.unlocks+" · Dauer "+t.days+" Tage"+(t.requires.length?" · benötigt "+t.requires.join(", "):""),"hint"));
+    if(t.pioneer)box.appendChild(el("div","Entdecker: "+t.pioneer.char+" ("+t.pioneer.site+", Tag "+t.pioneer.day+")"+(t.pioneer.lead_active?" · Vorsprung bis Tag "+t.pioneer.lead_until:""),"hint"));
+    if(t.known_in.length)box.appendChild(el("div","Bekannt in: "+t.known_in.join(", "),"hint"));
+    if(!t.locked)for(const s of sites){if(t.known_in.includes(s))continue;
+      const run=v.running.find(x=>x.site===s&&x.tech===id);
+      if(!run){box.appendChild(li(s+": Forschung beginnen (Kosten "+Object.entries(t.cost_now).map(([k,x])=>x+" "+k.split("@")[0]).join(", ")+")",[["Beginnen",()=>done("research.start",{site:s,tech:id},"Forschung begonnen")]]));continue}
+      const need=Object.entries(run.need).map(([k,x])=>k.split("@")[0]+" "+x.have+"/"+x.need).join(", ");
+      const acts=[];if(run.done_day===null){acts.push(["Beitragen",()=>{const k=prompt("Was? Münzen: coin@gold, sonst z. B. timber@standard",Object.keys(run.need)[0]);const q=parseInt(prompt("Menge"),10);if(k&&q)done("research.contribute",k==="coin@gold"?{site:s,tech:id,coins:q}:{site:s,tech:id,item_key:k,qty:q},"Beigetragen")}]);
+        if(t.pioneer&&!run.licensed&&run.permille===1000)acts.push(["Lizenz kaufen ("+v.license_price+")",()=>done("research.license",{site:s,tech:id},"Lizenz gekauft")])}
+      box.appendChild(li(s+": "+(run.done_day===null?need:"Forschung läuft, fertig an Tag "+run.done_day),acts))}}
+  if(v.history.length)box.appendChild(el("div","Chronik: "+v.history.map(h=>"Tag "+h.day+" "+(h.kind==="discovery"?h.tech+" in "+h.site:"Epoche "+h.epoch)).join(" · "),"hint"))
+}
+// ---------- Gilde, Chronik, Ruhm (Anzeige und Absichten) ----------
+async function refreshGuild(){
+  const r=await call("query.guild",{});if(!r.ok){$("guildBox").textContent=errMsg(r);return}
+  const v=r.result,box=$("guildBox");box.textContent="";kv(box,"Münzen",v.coins);
+  const done=async(cmd,args,ok)=>{await callAct("guildMsg",cmd,Object.assign({char:me},args),ok);refreshGuild()};
+  for(const i of v.invites)box.appendChild(li("Einladung: "+i.name+" ["+i.tag+"]",[["Annehmen",()=>done("guild.accept",{guild:i.id},"Beigetreten")],["Ablehnen",()=>done("guild.decline",{guild:i.id},"Abgelehnt")]]));
+  const g=v.mine;
+  if(!g){const a=el("div","","row2"),n=textInput("Gildenname"),tg=textInput("Kürzel"),b=el("button","Gründen ("+v.found_cost+")");b.onclick=()=>done("guild.found",{name:n.value.trim(),tag:tg.value.trim()},"Gilde gegründet");a.append(n,tg,b);box.appendChild(a);
+    sect(box,"Gilden der Welt");for(const x of v.directory)box.appendChild(el("div",x.name+" ["+x.tag+"] · "+x.members+" Mitglieder · "+x.points+" Punkte","hint"));return}
+  sect(box,g.name+" ["+g.tag+"] · "+g.role);kv(box,"Punkte",g.points);kv(box,"Mitglieder",g.members.length+"/"+g.capacity);
+  const lead=g.role==="leader",off=lead||g.role==="officer";
+  sect(box,"Gildenchat");for(const m of (g.chat||[]).slice(-12))box.appendChild(el("div","Tag "+m.day+" · "+m.char+": "+m.text,"hint"));
+  {const row=el("div","","row2"),inp=textInput("Nachricht (bis 64 Zeichen)");inp.maxLength=64;const sb=el("button","Senden");
+   const send=()=>{const t=inp.value.trim();if(t)done("guild.say",{text:t},"Gesendet")};sb.onclick=send;inp.onkeydown=e=>{if(e.key==="Enter")send()};row.append(inp,sb);box.appendChild(row)}
+  for(const m of g.members){const acts=[];
+    if(lead&&m.char!==me){acts.push([m.role==="officer"?"Zum Mitglied":"Zum Offizier",()=>done("guild.role",{target:m.char,role:m.role==="officer"?"member":"officer"},"Rolle geändert")],["Leitung übergeben",()=>{if(confirm("Leitung an "+m.char+" übergeben?"))done("guild.role",{target:m.char,role:"leader"},"Übergeben")}])}
+    if(off&&m.char!==me&&m.role!=="leader"&&(lead||m.role==="member")){const mu=(g.muted||[]).includes(m.char);acts.push([mu?"Stumm aufheben":"Stummschalten",()=>done("guild.mute",{target:m.char,on:!mu},mu?"Stumm aufgehoben":"Stummgeschaltet")])}
+    if(off&&m.char!==me&&m.role!=="leader")acts.push(["Entfernen",()=>{if(confirm(m.char+" entfernen?"))done("guild.kick",{target:m.char},"Entfernt")}]);
+    box.appendChild(li(m.char+" ("+m.role+") · Beitrag "+m.contributed+((g.muted||[]).includes(m.char)?" · 🔇 stumm":""),acts))}
+  if(off){const a=el("div","","row2"),n=textInput("Figur einladen"),b=el("button","Einladen");b.onclick=()=>done("guild.invite",{target:n.value.trim()},"Eingeladen");a.append(n,b);box.appendChild(a)}
+  sect(box,"Gildenhaus Stufe "+g.house.level+"/"+g.house.max);
+  if(g.house.next){box.appendChild(li(Object.entries(g.house.next).map(([k,x])=>k.split("@")[0]+" "+x.have+"/"+x.need).join(", "),[["Beitragen",()=>{const k=prompt("Was? Münzen: coin@gold, sonst z. B. timber@standard",Object.keys(g.house.next)[0]);const q=parseInt(prompt("Menge"),10);if(k&&q)done("guild.contribute",k==="coin@gold"?{coins:q}:{item_key:k,qty:q},"Beigetragen")}]]))}
+  if(g.research){sect(box,"Gildenforschung");const act=g.research.active;
+    for(const tc of g.research.techs){const eff=Object.entries(tc.effect).map(([k,x])=>({raid_entries:"+"+x+" Raid-Zutritt/Tag",member_cap:"+"+x+" Mitglieder",raid_treasury_permille:"+"+(x/10)+" % Raid-Kasse"})[k]||k).join(", "),cost=Object.entries(tc.cost).map(([k,x])=>x+" "+k.split("@")[0]).join(", ");
+      const st=tc.status==="done"?"erforscht":tc.status==="active"?"läuft bis Tag "+act.ready_day:"offen";
+      const btns=(off&&tc.status==="open"&&!act)?[["Erforschen",()=>{if(confirm(tc.name+" aus der Gildenkasse erforschen? Kosten: "+cost))done("guild.research",{tech:tc.id},"Forschung gestartet")}]]:[];
+      box.appendChild(li(tc.name+" ("+eff+") · "+cost+" · "+tc.days+" Tage · "+st,btns))}}
+  if(g.treasury){sect(box,"Kasse");for(const [k,q] of Object.entries(g.treasury))kv(box,k,q)}
+  const d=el("div","","row2"),ik=textInput("Ware, z. B. coin@gold"),iq=numInput("Menge",100),bd=el("button","Einzahlen");bd.onclick=()=>done("guild.stash",{item_key:ik.value.trim(),qty:parseInt(iq.value,10)||0},"Eingezahlt");d.append(ik,iq,bd);box.appendChild(d);
+  if(off){const w=el("button","Auszahlen");w.onclick=()=>done("guild.take",{item_key:ik.value.trim(),qty:parseInt(iq.value,10)||0},"Ausgezahlt");box.appendChild(w)}
+  const lv=el("button",lead?"Gilde auflösen":"Gilde verlassen");lv.onclick=()=>{if(confirm(lead?"Gilde auflösen? Die Kasse geht an dich.":"Gilde verlassen?"))done(lead?"guild.disband":"guild.leave",{},"Erledigt")};box.appendChild(lv)
+}
+const CHRON_TXT={masterpiece_first:e=>"fertigte als Erste ein Meisterstück: "+e.data.name,settlement_founded:e=>"gründete die Siedlung "+e.data.name,tech_discovered:e=>"entdeckte als Erste die Technik "+e.data.name,epoch:e=>"Die Welt tritt ein ins "+e.data.name,guild_founded:e=>"gründete die Gilde "+e.data.name,boss_defeated:e=>"besiegte als Erste "+e.data.name,dungeon_cleared:e=>"bezwang als Erste "+e.data.name,raid_cleared:e=>"bezwang als Erste den Raid "+e.data.name};
+async function refreshChron(){
+  const box=$("chronBox");box.textContent="";
+  const p=await call("query.prestige",{});if(p.ok){kv(box,"Ruhmpunkte",p.result.points);const ts=p.result.titles.map(t=>t.name).concat(p.result.research_titles);box.appendChild(el("div","Titel: "+(ts.length?ts.join(", "):"noch keine"),"hint"));
+    if(p.result.display)kv(box,"Angezeigter Titel",p.result.display);
+    if(p.result.titles.length){const row=el("div","","hint");row.appendChild(document.createTextNode("Anzeigetitel wählen: "));
+      for(const t of p.result.titles){const bt=el("button",(t.id===p.result.chosen?"✔ ":"")+t.name);bt.onclick=async()=>{await act("chronMsg","title.choose",{title:t.id},"Titel gewählt");refreshChron()};row.appendChild(bt)}
+      if(p.result.chosen){const bt=el("button","Titel ablegen");bt.onclick=async()=>{await act("chronMsg","title.choose",{},"Titel abgelegt");refreshChron()};row.appendChild(bt)}
+      box.appendChild(row)}}
+  const c=await callRaw("query.chronicle",{limit:20});if(!c.ok){box.appendChild(el("div",errMsg(c)));return}
+  sect(box,"Weltchronik ("+c.result.total+")");
+  for(const e of c.result.entries)box.appendChild(el("div","Tag "+e.day+": "+(e.chars.length?e.chars.join(", ")+" ":"")+(CHRON_TXT[e.kind]?CHRON_TXT[e.kind](e):e.kind),"hint"));
+  if(!c.result.entries.length)box.appendChild(el("div","Noch nichts verzeichnet.","hint"))
+}
+// ---------- Markt und Firma (nur Anzeige und Absichten; der Server entscheidet) ----------
+let marketInit=false;
+function itemKey(){return $("mItem").value+"@"+$("mGrade").value}
+async function initMarket(){
+  const r=await call("query.market",{});if(!r.ok)return;const m=r.result;
+  if(!marketInit){marketInit=true;for(const k of Object.keys(m.items))$("mItem").appendChild(new Option(k,k));for(const g of m.grades)$("mGrade").appendChild(new Option(g,g));$("mGrade").value="standard";
+    $("mQuote").onclick=quoteIt;$("mItem").onchange=$("mGrade").onchange=()=>{$("mInfo").textContent=""};
+    $("mPlace").onclick=async()=>{await act("marketMsg","market.place",{side:$("mSide").value,item_key:itemKey(),qty:parseInt($("mQty").value,10)||0,price:parseInt($("mPrice").value,10)||0},"Auftrag platziert");refreshMarket()};
+    $("mMakerBuy").onclick=async()=>{await act("marketMsg","maker.buy",{item_key:itemKey(),qty:parseInt($("mQty").value,10)||0},"Gekauft");refreshMarket()};
+    $("mMakerSell").onclick=async()=>{await act("marketMsg","maker.sell",{item_key:itemKey(),qty:parseInt($("mQty").value,10)||0},"Verkauft");refreshMarket()}}
+  const ul=$("mOrders");ul.textContent="";
+  ul.appendChild(li("Gebühr beim Verkauf: "+(m.fee_permille/10)+" %"+(m.fee_discount_permille?" − "+(m.fee_discount_permille/10)+" % Rabatt (Marktplatz)":"")+" · Aufträge "+m.orders.length+"/"+m.max_open_orders,[]));
+  if(!m.orders.length)ul.appendChild(li("Keine offenen Aufträge",[]));
+  for(const o of m.orders)ul.appendChild(li((o.side==="buy"?"Kauf ":"Verkauf ")+o.remaining+"× "+o.item_key+" zu "+o.price,[["Zurückziehen",async()=>{await act("marketMsg","market.cancel",{order:o.id},"Zurückgezogen");refreshMarket()}]]));
+  const w=await callRaw("game.world",{char:me});const nb=$("newsBox");nb.textContent="";
+  if(w.ok&&(w.result.economy_news||[]).length)for(const n of w.result.economy_news)nb.appendChild(el("div","📰 "+n.headline+" (bis Tag "+n.until+")","hint"));else nb.textContent="Keine besonderen Marktnachrichten."
+}
+async function quoteIt(){const r=await callRaw("query.market_quote",{item_key:itemKey()});if(!r.ok){$("mInfo").textContent=errMsg(r);return}
+  const q=r.result;$("mInfo").textContent="Referenz "+q.reference+" · Kauf bis "+(q.best_bid??"–")+" · Verkauf ab "+(q.best_ask??"–")+" · zuletzt "+(q.last??"–")+(q.maker_buys_at!==undefined?" · Händler kauft für "+q.maker_buys_at+", verkauft für "+q.maker_sells_at:"");$("mPrice").value=q.reference}
+async function refreshMarket(){await initMarket()}
+function coRow(box,label,val){kv(box,label,val)}
+function numInput(ph,val){const i=document.createElement("input");i.type="number";i.min="1";i.value=val;i.placeholder=ph;return i}
+function textInput(ph){const i=document.createElement("input");i.placeholder=ph;i.maxLength=64;return i}
+async function refreshCo(){
+  const r=await call("query.my_companies",{});if(!r.ok){$("coBox").textContent=errMsg(r);return}
+  const v=r.result,box=$("coBox");box.textContent="";kv(box,"Münzen",v.coins);
+  if(!v.companies.length){box.appendChild(el("div","Du gehörst noch keiner Firma an.","hint"))}
+  for(const c of v.companies){sect(box,"Firma "+c.id.split("-co-")[1]);
+    kv(box,"Kasse",c.balance);kv(box,"Unternehmensstufe / Ruf",c.level+" / "+c.reputation);kv(box,"Gebäude",c.building_level+"/"+c.max_building_level+" · Lager "+c.used+"/"+c.capacity+" · Linien "+c.lines);
+    if(!c.branches.owner_active)box.appendChild(el("div","⚠ Die Leitung war länger offline: es läuft nur "+c.branches.offline_lines+" Auftrag weiter.","hint"));
+    sect(box,"Personal ("+c.employees.length+"/"+c.max_employees+")");
+    for(const e of c.employees){const row=el("div","","k");row.append(el("span",e.char+" ("+e.status+")"),el("b",e.wage+"/Tag · Zufriedenheit "+e.satisfaction));box.appendChild(row);
+      if(c.can_manage){const b=el("button","Entlassen");b.onclick=async()=>{if(!confirm(e.char+" entlassen?"))return;await callAct("coMsg","company.fire",{actor:me,company:c.id,char:e.char},"Entlassen");refreshCo()};box.appendChild(b)}}
+    if(c.can_manage){
+      const r1=el("div","","row2"),n=textInput("Figur anstellen"),wg=numInput("Lohn",30),hb=el("button","Anstellen");hb.onclick=async()=>{await callAct("coMsg","company.hire",{actor:me,company:c.id,char:n.value.trim(),wage:parseInt(wg.value,10)||0},"Angestellt");refreshCo()};r1.append(n,wg,hb);box.appendChild(r1);
+      if(c.building_level<c.max_building_level){const ub=el("button","Gebäude ausbauen");ub.onclick=async()=>{await callAct("coMsg","company.upgrade",{actor:me,company:c.id},"Ausgebaut");refreshCo()};box.appendChild(ub)}
+      sect(box,"Lager");for(const [k,q] of Object.entries(c.stock))coRow(box,k,q);
+      const r2=el("div","","row2"),ik=textInput("Ware, z. B. iron_ore@standard"),iq=numInput("Menge",10),bi=el("button","Einlagern"),bo=el("button","Auslagern"),bs=el("button","An NPC verkaufen");
+      bi.onclick=async()=>{await callAct("coMsg","production.stock_in",{actor:me,company:c.id,item_key:ik.value.trim(),qty:parseInt(iq.value,10)||0},"Eingelagert");refreshCo()};
+      bo.onclick=async()=>{await callAct("coMsg","production.stock_out",{actor:me,company:c.id,item_key:ik.value.trim(),qty:parseInt(iq.value,10)||0},"Ausgelagert");refreshCo()};
+      bs.onclick=async()=>{await callAct("coMsg","production.sell",{actor:me,company:c.id,item_key:ik.value.trim(),qty:parseInt(iq.value,10)||0},"Verkauft");refreshCo()};
+      r2.append(ik,iq);box.appendChild(r2);const r2b=el("div","","row2");r2b.append(bi,bo,bs);box.appendChild(r2b);
+      sect(box,"Produktion");for(const j of c.jobs){box.appendChild(li(j.recipe+" · "+j.worker+" · "+j.done+"/"+j.batches+(j.stalled?" (wartet)":""),[["Abbrechen",async()=>{await callAct("coMsg","production.cancel",{actor:me,company:c.id,job:j.id},"Abgebrochen");refreshCo()}]]))}
+      const r3=el("div","","row2"),sr=document.createElement("select"),sw=document.createElement("select"),sb=numInput("Chargen",1),sg=document.createElement("select"),go=el("button","Starten");
+      for(const x of v.recipes)sr.appendChild(new Option(x,x));for(const e of c.employees)sw.appendChild(new Option(e.char,e.char));for(const g of ["rough","standard","select"])sg.appendChild(new Option(g,g));sg.value="standard";
+      go.onclick=async()=>{await callAct("coMsg","production.start",{actor:me,company:c.id,worker:sw.value,recipe:sr.value,batches:parseInt(sb.value,10)||0,grade:sg.value},"Produktion gestartet");refreshCo()};
+      r3.append(sr,sw);box.appendChild(r3);const r3b=el("div","","row2");r3b.append(sb,sg,go);box.appendChild(r3b);
+      const B=c.branches;sect(box,"Filialen ("+B.branches.length+"/"+B.limit+")");
+      for(const b of B.branches){const bl=[["Schließen",async()=>{if(!confirm("Filiale schließen?"))return;await callAct("coMsg","company.branch_close",{actor:me,company:c.id,branch:b.id},"Geschlossen");refreshCo()}]];
+        if(b.status==="dormant")bl.unshift(["Wieder öffnen ("+B.reopen_cost+")",async()=>{await callAct("coMsg","company.branch_reopen",{actor:me,company:c.id,branch:b.id},"Geöffnet");refreshCo()}]);
+        box.appendChild(li(b.region+" · "+(b.status==="open"?"offen":"ruhend (Kasse leer)"),bl))}
+      const r4=el("div","","row2"),rs=document.createElement("select"),ob=el("button","Filiale eröffnen ("+B.open_cost+")");for(const x of B.regions)rs.appendChild(new Option(x,x));
+      ob.onclick=async()=>{if(!confirm("Filiale eröffnen? Kosten "+B.open_cost+", danach "+B.upkeep_per_day+"/Tag."))return;await callAct("coMsg","company.branch_open",{actor:me,company:c.id,region:rs.value},"Filiale eröffnet");refreshCo()};
+      r4.append(rs,ob);box.appendChild(r4)}
+    if(c.log.length)box.appendChild(el("div","Zuletzt: "+c.log.map(x=>"Tag "+x.day+" "+x.kind).join(" · "),"hint"))}
+  const fr=el("div","","row2"),cap=numInput("Startkapital",v.capital_min),fb=el("button","Firma gründen");cap.min=String(v.capital_min);
+  fb.onclick=async()=>{if(!confirm("Firma mit "+cap.value+" Münzen Startkapital gründen?"))return;await act("coMsg","company.found",{capital:parseInt(cap.value,10)||0},"Firma gegründet");refreshCo()};fr.append(cap,fb);box.appendChild(fr)
+}
+async function callAct(msgId,cmd,args,okText){let r;try{r=await callRaw(cmd,args)}catch(e){setMsg(msgId,e.message,false);return null}
+  setMsg(msgId,r.ok?okText:errMsg(r),r.ok);refreshInv();return r}
+function newRid(){return "r"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+async function refreshEcho(){
+  const r=await call("query.echoes",{});if(!r.ok){$("echoBox").textContent=errMsg(r);return}
+  const v=r.result,box=$("echoBox");box.textContent="";const inv=(await call("query.inventory",{})).result||{};
+  const have=k=>inv[k]||0;kv(box,"Resonanzstaub / Schutzsteine / Siegel",have(v.items.dust)+" / "+have(v.items.protect)+" / "+have(v.items.seal));
+  const cb=v.combat;if(cb){const FX={heavy_damage_permille:"Wuchtschlag",light_damage_permille:"Hieb",damage_taken_permille:"erlittener Schaden",block_damage_permille:"Blockschaden",dodge_cost_delta:"Ausweichkosten"};
+    const parts=Object.entries(cb.effects).map(([k,x])=>k.endsWith("permille")?(FX[k]||k)+" "+(x>=1000?"+":"")+((x-1000)/10).toFixed(1).replace(".",",")+" %":(FX[k]||k)+" "+x);
+    sect(box,"Wirkung im Kampf");box.appendChild(el("div",parts.length?parts.join(" · "):"Keine ausgerüstete Tradition mit Resonanz.","hint"));if(cb.abilities.length)kv(box,"Freigeschaltete Fähigkeiten",cb.abilities.join(", "))}
+  if(!v.echoes.length)box.appendChild(el("div","Noch kein Kampfecho – besiege starke Gegner (z. B. den Alpha-Wolf).","hint"));
+  const lo=v.loadout;
+  for(const e of v.echoes){sect(box,e.name+" +"+e.resonance);
+    barRow(box,e.band.name,e.resonance,v.max_resonance,"nd");
+    box.appendChild(el("div",e.text+(e.element?" ["+(ELEM_NAME[e.element]||e.element)+"]":"")+" · Klassen: "+(e.classes?e.classes.map(k=>CLASS_NAME[k]||k).join(", "):"alle")+" · "+(e.activated?(e.bound?"gebunden":"aktiviert, handelbar"):"unaktiviert, handelbar"),"hint"));
+    const slot=lo.main===e.id?"Haupttradition":lo.hybrid.includes(e.id)?"Hybrid":null;if(slot)kv(box,"Ausgerüstet",slot);
+    const row=el("div","","row2");const btn=(t,f)=>{const b=el("button",t);b.onclick=f;row.appendChild(b)};
+    if(!e.bound)btn("Aktivieren",async()=>{if(!confirm("„"+e.name+"“ aktivieren? Es wird an deinen Charakter gebunden und ist erst mit einem Resonanzsiegel wieder handelbar."))return;await act("echoMsg","echo.activate",{echo:e.id},"Aktiviert");refreshEcho()});
+    if(e.bound&&!slot){btn("Haupt",async()=>{await act("echoMsg","echo.equip",{echo:e.id,role:"main"},"Ausgerüstet");refreshEcho()});btn("Hybrid",async()=>{await act("echoMsg","echo.equip",{echo:e.id,role:"hybrid"},"Ausgerüstet");refreshEcho()})}
+    if(slot)btn("Ablegen",async()=>{await act("echoMsg","echo.unequip",{echo:e.id},"Abgelegt");refreshEcho()});
+    if(e.bound&&!slot)btn("Lösen (Siegel)",async()=>{if(!confirm("Resonanzsiegel einsetzen? Das Echo wird wieder handelbar, die Stufe bleibt."))return;await act("echoMsg","echo.release",{echo:e.id},"Handelbar");refreshEcho()});
+    box.appendChild(row);
+    if(e.bound&&e.next){box.appendChild(el("div","Nächste Stufe: Chance "+e.next.chance_permille/10+" % · Kosten "+e.next.cost.dust+" Staub + "+e.next.cost.coins+" Münzen"+(e.next.drop_risk?" · Risiko: Stufenverlust bei Fehlschlag":""),"hint"));
+      const r2=el("div","","row2"),up=el("button","Verbessern"),pr=el("button","Mit Schutzstein");
+      up.onclick=async()=>{const x=await act("echoMsg","echo.upgrade",{echo:e.id,request_id:newRid()},"");if(x&&x.ok){const q=x.result;setMsg("echoMsg",q.success?"Erfolg! Stufe +"+q.after:"Fehlschlag"+(q.after<q.before?" – Stufe sinkt auf +"+q.after:""),q.success)}refreshEcho()};
+      pr.onclick=async()=>{const x=await act("echoMsg","echo.upgrade",{echo:e.id,protect:true,request_id:newRid()},"");if(x&&x.ok){const q=x.result;setMsg("echoMsg",q.success?"Erfolg! Stufe +"+q.after:"Fehlschlag"+(q.protected?" – Schutzstein bewahrt die Stufe":""),q.success)}refreshEcho()};
+      r2.append(up,pr);box.appendChild(r2)}
+    if(e.tradable&&!e.listing){const r3=el("div","","row2"),pi=el("input");pi.type="number";pi.min="1";pi.value="1000";const b=el("button","Anbieten");
+      b.onclick=async()=>{await act("echoMsg","echo.list",{echo:e.id,price:parseInt(pi.value,10)||0},"Angeboten");refreshEcho()};r3.append(pi,b);box.appendChild(r3)}
+    if(e.listing){const b=el("button","Angebot zurückziehen");b.onclick=async()=>{await act("echoMsg","echo.cancel",{listing:e.listing},"Zurückgezogen");refreshEcho()};box.appendChild(b)}}
+  const ms=Object.entries(v.mastery);if(ms.length){sect(box,"Persönliche Meisterschaft");for(const [k,m] of ms)kv(box,k,"Stufe "+m.level+" ("+m.points+")")}
+  if(v.market.length){sect(box,"Angebote anderer");for(const m of v.market){const row=el("div","","row2");row.append(el("span",m.echo.name+" +"+m.echo.resonance+" · "+m.price+" Münzen"));
+    const b=el("button","Kaufen");b.onclick=async()=>{if(!confirm(m.echo.name+" +"+m.echo.resonance+" für "+m.price+" Münzen kaufen?"))return;await act("echoMsg","echo.buy",{listing:m.id},"Gekauft");refreshEcho()};row.appendChild(b);box.appendChild(row)}}
+}
+function refreshWins(){if($("wMarket")&&$("wMarket").open)refreshMarket().catch(()=>{});if($("wCo")&&$("wCo").open)refreshCo().catch(()=>{});if($("wTown")&&$("wTown").open)refreshTown().catch(()=>{});if($("wTech")&&$("wTech").open)refreshTech().catch(()=>{});if($("wGuild")&&$("wGuild").open)refreshGuild().catch(()=>{});if($("wChron")&&$("wChron").open)refreshChron().catch(()=>{});if($("wGear")&&$("wGear").open)refreshGear().catch(()=>{});if($("wEcho")&&$("wEcho").open)refreshEcho().catch(()=>{});if($("wChar").open)refreshChar().catch(()=>{});if($("wParty").open)refreshParty().catch(()=>{});if($("wTrade").open)refreshTrade().catch(()=>{})}
+function buildCraft(){
+  const s=$("cRecipe");for(const [id,[n]] of Object.entries(RECIPES)){const o=document.createElement("option");o.value=id;o.textContent=n;s.appendChild(o)}
+  const info=()=>{const [n,inp,out]=RECIPES[s.value];$("cInfo").textContent="Zutaten je Stück: "+Object.entries(inp).map(([k,v])=>v+" × "+k).join(", ")+" → "+out+" ×"};
+  s.onchange=info;info();
+  $("cGo").onclick=()=>act("craftMsg","craft",{recipe:s.value,qty:Math.max(1,Math.floor(+$("cQty").value||1)),grade:$("cGrade").value},"Hergestellt");
+}
+function wireWins(){
+  buildCraft();
+  $("pForm").onclick=()=>act("partyMsg","party.form",{},"Gruppe gegründet");
+  $("pLeave").onclick=()=>act("partyMsg","party.leave",{},"Gruppe verlassen");
+  $("pDisband").onclick=()=>act("partyMsg","party.disband",{},"Gruppe aufgelöst");
+  $("pInvite").onclick=()=>{const t=$("pTarget").value.trim();if(!t){setMsg("partyMsg","Figurname eingeben.",false);return}act("partyMsg","party.invite",{target:t},"Einladung an "+t+" gesendet")};
+  $("tSend").onclick=()=>{const to=$("tTo").value.trim(),item=$("tItem").value.trim(),qty=Math.floor(+$("tQty").value),price=Math.floor(+$("tPrice").value);
+    if(!to||!item||!(qty>0)||!(price>0)){setMsg("tradeMsg","Figur, Ware, Menge und Preis ausfüllen.",false);return}
+    act("tradeMsg","trade.offer",{to,side:$("tSide").value,item_key:item,qty,price},"Angebot gesendet")};
+  refreshChar().catch(()=>{});initElem().catch(()=>{});loadWorld().catch(()=>{});$("bDungeon").onclick=async()=>{const id=nearDungeon();if(!id)return;const r=await call("game.dungeon_enter",{dungeon:id});if(!r.ok)log("Dungeon: "+errMsg(r),"e")};$("wChar").ontoggle=refreshWins;$("wEcho").ontoggle=refreshWins;$("wGear").ontoggle=refreshWins;$("wMarket").ontoggle=refreshWins;$("wCo").ontoggle=refreshWins;$("wTown").ontoggle=refreshWins;$("wTech").ontoggle=refreshWins;$("wGuild").ontoggle=refreshWins;$("wChron").ontoggle=refreshWins;$("wParty").ontoggle=refreshWins;$("wTrade").ontoggle=refreshWins;setInterval(refreshWins,6000);
+}
+const NOTE={"plot.sale_offered":"Kaufangebot für ein Grundstück","plot.sold":"Grundstück verkauft","plot.sale_cancelled":"Grundstücksangebot zurückgezogen","plot.sale_expired":"Grundstücksangebot abgelaufen","trade.offer_received":"Neues Handelsangebot","trade.offer_accepted":"Handelsangebot angenommen","trade.offer_declined":"Handelsangebot abgelehnt","trade.offer_cancelled":"Handelsangebot zurückgezogen","trade.offer_expired":"Handelsangebot abgelaufen","party.invited":"Gruppeneinladung","party.joined":"Jemand ist der Gruppe beigetreten","party.left":"Jemand hat die Gruppe verlassen"};
+function notifyText(i){const k=i&&(i.kind||i.type);return (NOTE[k]||k||"Nachricht")+(i&&i.data?" "+JSON.stringify(i.data):"")}
+
+// ---------- Charakter-Fenster: zeigt die serverseitig berechnete Entwicklung (query.character) ----------
+const CLASS_NAME={warrior:"Krieger",shaman_alchemist:"Schamane/Alchemist",archer:"Bogenschütze"};
+const ELEM_NAME={fire:"Feuer",water:"Wasser",shadow:"Schatten",light:"Licht",wind:"Wind",earth:"Erde",electric:"Elektro",ice:"Eis",nature:"Natur"};
+const PROF_NAME={smithing:"Schmiedekunst",alchemy:"Alchemie",farming:"Landwirtschaft",mining:"Bergbau",construction:"Bau",woodworking:"Holzverarbeitung",trade:"Handel",logistics:"Logistik",research:"Forschung",architecture:"Architektur",engineering:"Ingenieurwesen"};
+const DIR_NAME={strength:"Kraft",precision:"Präzision",mobility:"Mobilität",control:"Kontrolle",defense:"Verteidigung",support:"Unterstützung"};
+const FORM_NAME={human:"Mensch",ember_kin:"Glutblut",umbral_kin:"Schattenblut",stone_born:"Steingeboren",tide_walker:"Gezeitenwandler",grove_warden:"Hainwächter",twilight_kin:"Zwielichtblut"};
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function kv(box,k,v){const d=el("div","","k");d.append(el("span",k),el("b",String(v)));box.appendChild(d)}
+function barRow(box,label,val,max,cls){kv(box,label,val);const b=el("div","","bar "+(cls||""));const i=el("i");i.style.width=Math.min(100,100*val/Math.max(1,max))+"%";b.appendChild(i);box.appendChild(b)}
+function sect(box,t){box.appendChild(el("h3",t))}
+const DISC_NAME={old_shrine_map:"Karte zum alten Schrein",iron_folding:"Eisenfaltung",frostglass_recipe:"Frostglas-Rezept",windrider_glider:"Windreiter-Gleiter"};
+const MILE={"identity.created":"Als Mensch geboren","identity.class_chosen":d=>"Grundklasse: "+(CLASS_NAME[d.base_class]||d.base_class),"identity.level_reached":d=>"Stufe "+d.level+" erreicht","element.attuned":d=>"Element geprägt: "+(ELEM_NAME[d.element]||d.element),
+  "essence.trial_passed":d=>"Prüfung bestanden: "+(FORM_NAME[d.form]||d.form),"essence.decision_made":"Wesensentscheidung getroffen","essence.adopted":d=>"Wesensform angenommen: "+(FORM_NAME[d.form]||d.form),
+  "discovery.made":d=>"Entdeckung: "+d.discovery_id,"discovery.learned":d=>"Gelernt: "+d.discovery_id,"economy.company_founded":"Firma gegründet","economy.company_closed":"Firma geschlossen","economy.career_changed":d=>"Laufbahn: "+(d.role||""),
+  "combat.first_victory":d=>"Erster Sieg gegen "+(d.opponent_type||"?"),"crafting.first_craft":d=>"Erstmals hergestellt: "+d.recipe_id};
+function mileText(m){const f=MILE[m.type];return typeof f==="function"?f(m.data):(f||m.type)}
+function renderStory(box,c){const L=c.layers&&c.layers.life_story;if(!L)return;sect(box,"Lebensgeschichte");
+  const list=L.milestones.slice(-10).reverse();for(const m of list){const d=el("div",mileText(m),"hint");d.title="Ereignis #"+m.seq;box.appendChild(d)}
+  if(L.milestones.length>10)box.appendChild(el("div","… und "+(L.milestones.length-10)+" frühere","hint"));
+  const n=L.counts;box.appendChild(el("div","Kämpfe "+n.encounters+" · Herstellungen "+n.crafts+" · Handel "+n.trades+" · Beweise "+n.evidence,"hint"))}
+
+// ---------- Element-Katalog (AP 4a): Kombinationen und klassenabhängige Umsetzung ----------
+let elCat=null;
+function comboHtml(c,cls,box){const t=el("div","","");t.appendChild(el("b",c.names.join(" + ")));box.appendChild(t);
+  for(const d of c.domains)box.appendChild(el("div","• "+d.name+(d.weight>1?" ×"+d.weight:"")+" – Gegenspiel: "+d.counterplay));
+  for(const [k,v] of Object.entries(c.variants)){const w=el("div","","");w.appendChild(el("b",(CLASS_NAME[k]||k)+": "));w.appendChild(document.createTextNode(v.join("; ")));if(k===cls)w.style.color="var(--ok)";box.appendChild(w)}}
+async function initElem(){
+  const r=await callNoChar("query.element_catalog");if(!r.ok)return;elCat=r.result;
+  for(const id of ["eA","eB","eC"]){const sel=$(id);sel.textContent="";const o0=el("option",id==="eC"?"(drittes Element, selten)":"– Element –");o0.value="";sel.appendChild(o0);
+    for(const [k,v] of Object.entries(elCat.elements)){const o=el("option",v.name);o.value=k;sel.appendChild(o)};sel.onchange=showElem}
+}
+async function showElem(){
+  const sel=["eA","eB","eC"].map(i=>$(i).value).filter(Boolean),box=$("eOut");box.textContent="";if(!elCat)return;
+  if(sel.length<2){box.textContent="Wähle zwei Elemente.";return}
+  if(new Set(sel).size!==sel.length){box.textContent="Jedes Element nur einmal.";return}
+  const key=[...sel].sort().join("+"),list=sel.length===2?elCat.pairs:elCat.triples,c=list.find(x=>x.key===key);if(!c)return;
+  const ch=await call("query.character",{});comboHtml(c,ch.ok?ch.result.identity.base_class:null,box);
+  if(sel.length===3)box.appendChild(el("div","Dreifachkombinationen sind seltene Endgame-Entwicklung (drei geprägte Elemente, hohe Stufe).","hint"))}
+async function refreshChar(){
+  const r=await call("query.character",{});if(!r.ok){$("chv").textContent=errMsg(r);return}
+  const c=r.result,box=$("chv");box.textContent="";const id=c.identity;
+  sect(box,"Identität");kv(box,"Klasse",id.base_class?CLASS_NAME[id.base_class]||id.base_class:"noch keine gewählt");kv(box,"Stufe",id.level+" (EP "+id.xp+")");kv(box,"Wesen",FORM_NAME[c.essence.form]||c.essence.form+(c.essence.form==="human"?"":" (dauerhaft)"));
+  const cl=$("chClass");cl.textContent="";
+  if(!id.base_class){for(const k of c.classes){const b=el("button",CLASS_NAME[k]||k);b.onclick=async()=>{if(!confirm("Grundklasse „"+(CLASS_NAME[k]||k)+"“ wählen? Das ist dauerhaft."))return;await act("charMsg","character.choose_class",{base_class:k},"Klasse gewählt");refreshChar()};cl.appendChild(b)}}
+  const aff=Object.entries(c.elements.affinity).filter(([,v])=>v>0);sect(box,"Elemente");
+  if(!aff.length)box.appendChild(el("div","Noch keine Prägung – Elemente entstehen aus deinen Handlungen (Kampf, Herstellen, Entdecken).","hint"));
+  for(const [k,v] of aff.sort((a,b)=>b[1]-a[1])){barRow(box,(ELEM_NAME[k]||k)+(c.elements.attuned.includes(k)?" ✔ geprägt":""),v,100,"nd");
+    if(v>=100&&!c.elements.attuned.includes(k)){const b=el("button","Prägen: "+(ELEM_NAME[k]||k));b.onclick=async()=>{if(!confirm("Element „"+(ELEM_NAME[k]||k)+"“ dauerhaft prägen?"))return;await act("charMsg","game.attune",{element:k},"Element geprägt");refreshChar()};box.appendChild(b)}}
+  const em=await call("game.elements",{});if(em.ok&&em.result.attuned.length){sect(box,"Kampfzauber (Elementmanagement)");for(const k of em.result.attuned)kv(box,ELEM_NAME[k]||k,(SKILL[em.result.casts[k]]||[em.result.casts[k]])[0]);for(const [cmd,els] of Object.entries(em.result.combos||{})){kv(box,els.map(e=>ELEM_NAME[e]||e).join(" + "),skillOf(cmd)[0]+" ("+(els.length===3?"Dreier":"Paar")+")");const rt=riderText((em.result.combo_riders||{})[cmd],em.result.ticks_per_second);if(rt)box.appendChild(el("div","   "+rt,"hint"))}
+    box.appendChild(el("div","Im Kampf kostet der Wechsel zu einem anderen Element "+(em.result.switch_ticks/10).toFixed(1)+" s; derselbe Zauber geht sofort wieder (nach Abklingzeit).","hint"));refreshKit().catch(()=>{})}
+  const pr=Object.entries(c.professions);sect(box,"Berufe");
+  if(!pr.length)box.appendChild(el("div","Noch keine Berufserfahrung – stelle etwas her (Fenster Herstellen).","hint"));
+  for(const [k,v] of pr.sort((a,b)=>b[1]-a[1])){kv(box,PROF_NAME[k]||k,v+" EP");const pd=(c.profession_detail||{})[k];
+    if(pd){for(const [bid,b] of Object.entries(pd.branches))if(b.points>0)barRow(box,"  Zweig: "+b.name+" (Stufe "+b.level+")",b.points,b.next||b.points,"nd");
+      if(pd.chosen){const cb=pd.branches[pd.chosen];kv(box,"  Aktiver Zweig",cb?cb.name:pd.chosen)}
+      if(v>0){const row=el("div","","hint");row.appendChild(document.createTextNode("  "+(c.specialization?(pd.chosen?"Zweig wechseln ("+c.specialization.cost_change+" Münzen, Sperre "+c.specialization.cooldown_days+" Tage): ":"Zweig wählen (erste Wahl "+(c.specialization.cost_first?c.specialization.cost_first+" Münzen":"kostenlos")+", +"+(c.specialization.focus_xp_permille/10)+" % EP"+(c.specialization.focus_quality?", +"+c.specialization.focus_quality+" Gütepunkte":"")+" auf seine Rezepte): "):"Zweigwahl in dieser Regelversion nicht verfügbar. ")));
+        for(const [bid,b] of Object.entries(pd.branches)){if(bid===pd.chosen)continue;const bt=el("button",b.name);bt.onclick=async()=>{if(!confirm("Zweig „"+b.name+"“ für "+(PROF_NAME[k]||k)+" wählen?"))return;await act("charMsg","profession.specialize",{profession:k,branch:bid},"Zweig gewählt");refreshChar()};row.appendChild(bt)}
+        box.appendChild(row)}
+      if(pd.masterpieces.length)kv(box,"  Meisterstücke",pd.masterpieces.join(", "));
+      if(v>0&&pd.masterpiece_goals.length)box.appendChild(el("div","  Ziel Meisterstück (beste Güte): "+pd.masterpiece_goals.join(", "),"hint"))}}
+  const dirs=Object.entries(c.combat.directions||{});sect(box,"Kampfentwicklung");
+  if(!dirs.length)box.appendChild(el("div","Noch keine Kampferfahrung – kämpfe gegen Gegner.","hint"));
+  for(const [k,v] of dirs.sort((a,b)=>b[1]-a[1]))kv(box,DIR_NAME[k]||k,v);
+  const ab=Object.entries(c.combat.abilities||{});if(ab.length){sect(box,"Fähigkeiten (Plätze: "+c.combat.loadout_slots+")");
+    for(const [k,v] of ab)kv(box,((c.ability_defs||{})[k]||{}).name||k,(v.missing&&v.missing.length)?"gesperrt ("+v.missing.length+" offen)":(v.equipped?"ausgerüstet":"freigeschaltet"))}
+  renderEssence(box,c);
+  const dl=Object.entries(c.discoveries||{});if(dl.length){sect(box,"Entdeckungen");for(const [id,pr] of dl){
+    const row=el("div","","k");row.append(el("span",DISC_NAME[id]||id),el("b",pr.known?"entdeckt":pr.evidence.length+"/"+pr.evidence_needed+" Hinweise"));box.appendChild(row);
+    if(pr.ready&&!pr.known){const b=el("button","Abschließen: "+(DISC_NAME[id]||id));b.onclick=async()=>{await act("charMsg","discovery.complete",{discovery:id},"Entdeckt!");refreshChar()};box.appendChild(b)}}}
+  if((c.combinations||[]).length){sect(box,"Deine Kombinationen");for(const k of c.combinations)comboHtml(k,c.identity.base_class,box)}
+  renderStory(box,c);
+  sect(box,"Wissen");kv(box,"Rezepte",c.knowledge.recipes.length);kv(box,"Entdeckungen",c.knowledge.discoveries.length);kv(box,"Techniken",c.knowledge.techniques.length);
+  const ec=c.economy||{};if(ec.trades||ec.companies_open)kv(box,"Handel / Firmen",(ec.trades||0)+" / "+(ec.companies_open||0));
+}
+function renderEssence(box,c){
+  const pv=c.essence_preview||{};sect(box,"Wesenspfad");
+  if(!pv.forms){box.appendChild(el("div","Wesenspfad nicht verfügbar.","hint"));return}
+  box.appendChild(el("div",pv.warning,"hint"));
+  for(const d of pv.decisions||[]){const row=el("div","","k");row.append(el("span",d.name),el("b",d.chosen?(d.options[d.chosen]||d.chosen):(d.available?"offen":"ab Stufe "+d.min_level)));box.appendChild(row);
+    if(!d.chosen&&d.available){box.appendChild(el("div",d.text,"hint"));for(const [o,lab] of Object.entries(d.options)){const b=el("button",lab);
+      b.onclick=async()=>{if(!confirm("„"+d.name+"“: "+lab+"? Diese Entscheidung ist endgültig."))return;await act("charMsg","essence.decide",{decision:d.id,choice:o},"Entscheidung getroffen");refreshChar()};box.appendChild(b)}}}
+  for(const f of pv.forms){if(f.status==="secret")continue;
+    const row=el("div","","k");row.append(el("span",f.name),el("b",({adopted:"angenommen",trial_passed:"Prüfung bestanden",eligible:"Prüfung möglich",locked_in:"–",progress:f.score+"/"+f.threshold})[f.status]||f.status));box.appendChild(row);
+    if(f.status==="locked_in")continue;
+    box.appendChild(el("div",f.text+" Vorteile: "+Object.entries(f.advantages).map(([k,v])=>k+" +"+v/10+"%").join(", ")+". Nachteile: "+Object.entries(f.disadvantages).map(([k,v])=>k+" −"+v/10+"%").join(", ")+". "+f.tradeoff+(f.min_level>1&&!f.level_ok?" Benötigt Stufe "+f.min_level+".":""),"hint"));
+    if(f.status==="eligible"){const b=el("button","Prüfung ablegen: "+f.name);b.onclick=async()=>{await act("charMsg","essence.trial",{form:f.id},"Prüfung bestanden");refreshChar()};box.appendChild(b)}
+    if(f.status==="trial_passed"){const b=el("button","Dauerhaft annehmen: "+f.name);b.onclick=async()=>{
+      if(!confirm("Wesensform „"+f.name+"“ DAUERHAFT annehmen?\nVorteile: "+Object.entries(f.advantages).map(([k,v])=>k+" +"+v/10+"%").join(", ")+"\nNachteile: "+Object.entries(f.disadvantages).map(([k,v])=>k+" −"+v/10+"%").join(", ")+"\nDas kann nicht rückgängig gemacht werden."))return;
+      await act("charMsg","essence.adopt",{form:f.id,ack:"adopt:"+f.id},"Wesensform angenommen");refreshChar()};box.appendChild(b)}}
+}
+function showGains(g){if(g&&g.gear&&Object.keys(g.gear).length)log("Fund: "+Object.entries(g.gear).map(([k,v])=>v+"× "+k.split("@")[0]).join(", ")+" (Fenster Ausrüstung)","g");if(g&&g.echo){const e=g.echo,p=[];if((e.echoes||[]).length)p.push("NEUES KAMPFECHO: "+e.echoes.join(", ")+" (Fenster Kampfechos)");
+  if(e.items)p.push("Resonanzmaterial: "+Object.entries(e.items).map(([k,v])=>"+"+v+" "+k.split("@")[0]).join(", "));if(e.mastery)p.push("+"+e.mastery+" Meisterschaft");log("Echo: "+p.join(" · "),"g");if($("wEcho").open)refreshEcho().catch(()=>{})}
+  if(!g||!(g.xp||Object.keys(g.elements||{}).length))return;const parts=[];if(g.xp)parts.push("+"+g.xp+" EP");
+  for(const [k,v] of Object.entries(g.elements||{}))parts.push("+"+v+" "+(ELEM_NAME[k]||k));log("Entwicklung: "+parts.join(" · ")+(g.level?" · STUFE "+g.level+"!":""),"g");
+  const m=ents.get("me");if(m){if(g.xp)floatText(m.x,m.y,"+"+g.xp+" EP","#9fd3ff");if(g.level)floatText(m.x,m.y-60,"Stufe "+g.level+"!","#ffd166")}refreshChar().catch(()=>{})}
+function endFightUi(){fight=null;cdState={};busyUntil=0;stamNow=kitStamina;stunnedNow=false;teleNow=null;$("fightpanel").style.display="none";$("hpwrap").style.display="none"}
+function hud(){if(!state)return;const y=state.you;$("me").textContent=y.char+" · Tag "+state.day+" · Tick "+state.tick+" · Gelände: "+y.ground+" · Pos "+Math.round(y.pos[0]/100)+","+Math.round(y.pos[1]/100)+" m"+(y.region?" · "+y.region.name+" (Gefahr "+y.region.danger+"/5, empf. Stufe "+y.region.level+")":"")+(y.dungeon?" · Dungeon "+y.dungeon.name+" "+y.dungeon.stage+"/"+y.dungeon.stages:"");dungeonBtn()}
+let worldInfo=null;
+async function loadWorld(){const r=await call("game.world",{});if(r.ok)worldInfo=r.result}
+function nearDungeon(){if(!worldInfo||!state||state.you.fight||state.you.dungeon)return null;for(const[id,d]of Object.entries(worldInfo.dungeons)){if(Math.hypot(d.entrance[0]-state.you.pos[0],d.entrance[1]-state.you.pos[1])<=d.radius)return id}return null}
+function dungeonBtn(){const id=nearDungeon(),b=$("bDungeon");b.style.display=id?"":"none";if(id)b.textContent=(worldInfo.dungeons[id].raid?"Gildenraid betreten: ":"Dungeon betreten: ")+worldInfo.dungeons[id].name}
+function tele(){const t=teleNow;$("tele").textContent=t?"⚠ "+t.ability+" – wirkt in "+t.ticks+" Ticks. Antwort: "+(t.answers||[]).join(", "):""}
+function fightUi(){
+  const v=fight.view,o=$("opps");o.textContent="";
+  v.opponents.forEach((e,i)=>{const k=fight.opp[i]||"?";maxHp[i]=Math.max(maxHp[i]||0,e.hp);
+    const d=document.createElement("div");d.textContent=(i+1)+". "+k+(e.alive?"":" ✝")+(e.casting?" ✦"+e.casting.ability:"")+(e.shield?" 🛡":"")+(e.hasted?" ⚡":"");
+    const b=document.createElement("div");b.className="bar en";const f=document.createElement("i");f.style.width=(maxHp[i]?100*e.hp/maxHp[i]:0)+"%";b.appendChild(f);o.append(d,b)});
+  const p=v.players[fight.you];if(p){$("hpwrap").style.display="block";$("hptxt").textContent=p.hp+"/"+p.max_hp+(p.stunned?" · betäubt":"")+(p.slowed?" · verlangsamt":"")+(p.burning?" · brennt":"");
+    $("hp").style.width=(100*p.hp/Math.max(1,p.max_hp))+"%";$("sttxt").textContent=String(p.stamina);$("st").style.width=Math.min(100,p.stamina)+"%"}
+}
+// ---------- Skill-Leiste (AP 1): Tasten, Abklingzeiten, Ausdauer, Effekte. Der Server entscheidet; der Client zeigt und sendet Absichten ----------
+const SKILL={light:["Hieb","⚔"],heavy:["Wuchtschlag","🔨"],stun:["Betäuben","💫"],slow:["Verlangsamen","❄"],cast_ember:["Glutstoß","🔥"],heal:["Heilen","✚"],shield:["Schutz","🛡"],
+  dash:["Satz","💨"],veil:["Schleier","🌑"],focus_surge:["Fokus","✨"],sweep:["Rundumschlag","⟳"],dodge:["Ausweichen","↯"],block:["Blocken","◧"],flee:["Fliehen","🏃"]};
+Object.assign(SKILL,{cast_water:["Wasserschwall","💧"],cast_earth:["Felsbrocken","🪨"],cast_nature:["Dornenranke","🌿"],cast_electric:["Blitzschlag","⚡"],cast_ice:["Eissplitter","🧊"],cast_wind:["Windstoß","🌪"],cast_light:["Lichtlanze","☀"],cast_shadow:["Schattenpfeil","☾"]});
+function riderText(rd,tps){if(!rd)return"";const sec=t=>(t/tps).toFixed(1).replace(".",",")+" s",o=[];
+  if(rd.slow_ticks)o.push("Verlangsamung "+sec(rd.slow_ticks));if(rd.mitigate)o.push("Schutz −"+(100-rd.mitigate.damage_permille/10)+" % Schaden für "+sec(rd.mitigate.ticks));
+  if(rd.stamina)o.push("+"+rd.stamina+" Ausdauer");if(rd.evade_ticks)o.push("Ausweichfenster "+sec(rd.evade_ticks));
+  if(rd.dot_permille)o.push("Schaden über Zeit "+(rd.dot_permille/10)+" %");if(rd.stagger_ticks)o.push("Gegner taumelt "+sec(rd.stagger_ticks));return o.join(" · ")}
+function skillOf(cmd){if(SKILL[cmd])return SKILL[cmd];if(cmd.startsWith("combo_")){const p=cmd.slice(6).split("_");return[p.map(e=>ELEM_NAME[e]||e).join("+"),p.length===3?"✹":"✦"]}return[cmd,"•"]}
+const ELEM_COLOR={ember:"#ff7a2f",water:"#4aa8ff",earth:"#a07850",nature:"#5fd68a",electric:"#ffe14a",ice:"#9fe8ff",wind:"#cfe8e0",light:"#fff3b0",shadow:"#8a5fd6"};
+const SLOT_KEYS=["1","2","3","4","5","6","7","8","9","0","q","r","f","g","z","x","c","v"];
+let kit=[],kitStamina=100,cdState={},busyUntil=0,stamNow=100,stunnedNow=false,fx=[];
+async function refreshKit(){const r=await call("game.kit",{});if(r.ok){kit=r.result.commands;kitStamina=r.result.stamina_max;buildBar()}}
+function buildBar(){
+  const w=$("skillbar");w.textContent="";
+  kit.forEach((c,i)=>{const [n,ic]=skillOf(c.cmd),b=document.createElement("button");b.className="slot "+c.kind;b.id="slot-"+c.cmd;
+    b.title=n+" · Ausdauer "+c.cost+" · Abklingzeit "+(c.cooldown/10).toFixed(1)+" s · Sperre "+(c.busy/10).toFixed(1)+" s";
+    b.innerHTML='<span class="k"></span><span class="co"></span><span class="ic"></span><span class="nm"></span><span class="cd"></span><span class="cdt"></span>';
+    b.querySelector(".k").textContent=SLOT_KEYS[i]||"";b.querySelector(".co").textContent=c.cost?String(c.cost):"";b.querySelector(".ic").textContent=ic;b.querySelector(".nm").textContent=n;
+    b.onclick=()=>useSkill(c.cmd);w.appendChild(b)});
+}
+function updateBar(){
+  const now=performance.now();
+  for(const c of kit){const b=$("slot-"+c.cmd);if(!b)continue;
+    const cd=Math.max(0,((cdState[c.cmd]||0)-now)/100),busy=Math.max(0,(busyUntil-now)/100),rem=Math.max(cd,c.cmd==="flee"?0:busy),tot=Math.max(c.cooldown,c.busy,1);
+    const noSt=c.cost>stamNow,ready=!!fight&&rem<=0&&!noSt&&(!stunnedNow||c.cmd==="flee");
+    b.classList.toggle("off",!fight||(!ready&&rem>0));b.classList.toggle("low",!!fight&&noSt&&rem<=0);
+    b.querySelector(".cd").style.height=(fight&&rem>0?Math.min(100,100*rem/tot):0)+"%";b.querySelector(".cdt").textContent=fight&&rem>0?(rem/10).toFixed(1):""}
+  const hp=fight&&fight.view&&fight.view.players[fight.you];
+  $("hudName").textContent=me||"";$("hudHp").textContent=hp?hp.hp+" / "+hp.max_hp+(hp.stunned?" · betäubt":hp.slowed?" · verlangsamt":hp.burning?" · brennt":""):"";
+  $("hudHpBar").style.width=hp?(100*hp.hp/Math.max(1,hp.max_hp))+"%":"100%";$("hudSt").textContent=String(Math.round(stamNow));$("hudStBar").style.width=Math.min(100,100*stamNow/kitStamina)+"%";
+}
+function syncCooldowns(p){const now=performance.now();stamNow=p.stamina;stunnedNow=!!p.stunned;busyUntil=now+(p.busy||0)*100;
+  const c={};for(const [k,v] of Object.entries(p.cooldowns||{}))c[k]=now+v*100;cdState=c}
+function spawnFx(cmd){
+  const m=ents.get("me");if(!m)return;const t=fightTargetEnt();
+  fx.push({cmd,x:m.x,y:m.y,tx:t?t.x:m.x+(m.fx||0)*100,ty:t?t.y:m.y+(m.fy||1)*100,age:0,dur:cmd==="heavy"?.55:cmd==="sweep"?.5:.4})}
+async function useSkill(cmd){
+  if(!fight){log("Skills nur im Kampf – laufe zu einem Gegner.");return}
+  const c=kit.find(x=>x.cmd===cmd);if(!c)return;const now=performance.now();
+  if(((cdState[cmd]||0)>now)||(cmd!=="flee"&&busyUntil>now)){return}
+  if(c.cost>stamNow){floatText(ents.get("me").x,ents.get("me").y,"Keine Ausdauer","#ffc857");return}
+  const b=$("slot-"+cmd);if(b){b.classList.add("press");setTimeout(()=>b.classList.remove("press"),120)}
+  const r=await call("game.fight",{input:cmd});
+  if(!r.ok){log("Befehl "+(SKILL[cmd]?SKILL[cmd][0]:cmd)+": "+errMsg(r),"e");return}
+  cdState[cmd]=now+c.cooldown*100;busyUntil=now+c.busy*100;stamNow=Math.max(0,stamNow-c.cost);spawnFx(cmd);beep(({heavy:200,light:520,stun:700,slow:380,cast_ember:260,heal:760,shield:600,dash:900,dodge:640,block:300,sweep:240})[cmd]||450,.07,"square")}
+async function fightCmd(c){return useSkill(c)}
+function fightEnemyEnts(){if(!fight)return[];return fight.eids.map(id=>ents.get("e:"+id)||null)}
+function fightTargetEnt(){const l=fightEnemyEnts();const i=fight&&fight.target!=null?fight.target:0;return l[i]||l.find(Boolean)||null}
+async function pickTarget(w){const l=fightEnemyEnts();let bi=-1,bd=1e18;l.forEach((e,i)=>{if(!e)return;const d=Math.hypot(e.x-w.x,e.y-w.y);if(d<Math.max(90,40/w.k)&&d<bd){bd=d;bi=i}});
+  if(bi<0)return false;if(bi>=6)return true;const r=await call("game.fight",{input:"target_"+(bi+1)});if(r.ok){fight.target=bi;beep(500,.04,"triangle")}else log("Zielwahl: "+errMsg(r),"e");return true}
+function drawFx(g,sx,sy,k,dt){
+  const K=k*1.8;
+  for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.age+=dt;if(f.age>f.dur){fx.splice(i,1);continue}const u=f.age/f.dur,X=sx(f.x),Y=sy(f.y),TX=sx(f.tx),TY=sy(f.ty),a=1-u;g.save();g.globalAlpha=a;g.lineWidth=4;
+    const ang=Math.atan2(TY-Y,TX-X);
+    const ec=f.cmd.startsWith("cast_")&&f.cmd!=="cast_ember"?ELEM_COLOR[f.cmd.slice(5)]:null;switch(ec?"cast_elem":f.cmd){
+      case"light":g.strokeStyle="#fff";g.beginPath();g.arc(X,Y,70*K,ang-.9+u*1.8,ang-.3+u*1.8);g.stroke();break;
+      case"heavy":g.strokeStyle="#ffb347";g.lineWidth=8;g.beginPath();g.arc(X,Y,95*K,ang-1.2+u*2.4,ang-.4+u*2.4);g.stroke();break;
+      case"sweep":g.strokeStyle="#ffd166";g.lineWidth=6;g.beginPath();g.arc(X,Y,(60+u*140)*K,0,7);g.stroke();break;
+      case"stun":g.fillStyle="#d9b8ff";g.font="bold 26px system-ui";g.textAlign="center";g.fillText("✦",TX,TY-40*K-u*20);g.strokeStyle="#c79bff";g.beginPath();g.arc(TX,TY,(30+u*60)*K,0,7);g.stroke();break;
+      case"slow":g.strokeStyle="#7fd6ff";g.beginPath();g.arc(TX,TY,(30+u*70)*K,0,7);g.stroke();break;
+      case"cast_ember":{const px=X+(TX-X)*Math.min(1,u*1.6),py=Y+(TY-Y)*Math.min(1,u*1.6);g.fillStyle="#ff7a2f";g.beginPath();g.arc(px,py,14*K+4,0,7);g.fill();g.fillStyle="#ffd166";g.beginPath();g.arc(px,py,6*K+2,0,7);g.fill();break}
+      case"cast_elem":{const px=X+(TX-X)*Math.min(1,u*1.6),py=Y+(TY-Y)*Math.min(1,u*1.6);g.fillStyle=ec;g.beginPath();g.arc(px,py,14*K+4,0,7);g.fill();g.strokeStyle="#fff";g.lineWidth=2;g.beginPath();g.arc(px,py,8*K+2,0,7);g.stroke();break}
+      case"heal":g.strokeStyle="#5fd68a";g.beginPath();g.arc(X,Y,(40+u*50)*K,0,7);g.stroke();g.fillStyle="#5fd68a";g.font="bold 22px system-ui";g.textAlign="center";g.fillText("+",X,Y-50*K-u*30);break;
+      case"shield":g.strokeStyle="#6ab7ff";g.lineWidth=5;g.beginPath();g.arc(X,Y,55*K,0,7);g.stroke();break;
+      case"block":g.strokeStyle="#9fb4cc";g.lineWidth=7;g.beginPath();g.arc(X,Y,50*K,ang-.8,ang+.8);g.stroke();break;
+      case"dodge":case"dash":g.strokeStyle="#ffffff";g.setLineDash([6,6]);g.beginPath();g.arc(X,Y,(35+u*55)*K,0,7);g.stroke();break;
+      case"veil":g.fillStyle="rgba(40,30,70,.5)";g.beginPath();g.arc(X,Y,60*K,0,7);g.fill();break;
+      default:g.strokeStyle="#fff";g.beginPath();g.arc(X,Y,(30+u*40)*K,0,7);g.stroke()}
+    g.restore()}
+}
+function drawFightOverlays(g,sx,sy,k,ph){
+  if(!fight||!fight.view)return;const v=fight.view,l=fightEnemyEnts();
+  v.opponents.forEach((o,i)=>{const e=l[i];if(!e||!o.alive)return;const X=sx(e.x),Y=sy(e.y),R=Math.max(10,((TYPE[e.type]||{r:55}).r)*k),w=Math.max(46,R*2.2),mx=maxHp[i]||o.hp,fr=Math.max(0,Math.min(1,o.hp/Math.max(1,mx)));
+    g.fillStyle="rgba(0,0,0,.7)";g.fillRect(X-w/2-1,Y-R-24,w+2,9);g.fillStyle=o.shield?"#6ab7ff":"#e0473c";g.fillRect(X-w/2,Y-R-23,w*fr,7);
+    g.fillStyle="#fff";g.font="10px system-ui";g.textAlign="center";g.fillText(o.hp+"",X,Y-R-30);
+    if(fight.target===i||(fight.target==null&&i===0)){g.strokeStyle="#ffd166";g.lineWidth=2;g.setLineDash([5,4]);g.beginPath();g.arc(X,Y,R+10,0,7);g.stroke();g.setLineDash([])}
+    if(o.casting){const tot=Math.max(1,(teleNow&&teleNow.ticks)||20),fr2=Math.max(0,Math.min(1,1-o.casting.ticks/tot));g.fillStyle="rgba(0,0,0,.7)";g.fillRect(X-w/2-1,Y-R-40,w+2,8);g.fillStyle="#ffc857";g.fillRect(X-w/2,Y-R-39,w*fr2,6);
+      g.fillStyle="#ffc857";g.font="bold 11px system-ui";g.fillText("✦ "+o.casting.ability,X,Y-R-46);g.strokeStyle="rgba(255,90,60,"+(.4+.4*Math.sin(ph*10))+")";g.lineWidth=3;g.beginPath();g.arc(X,Y,R+14+fr2*30,0,7);g.stroke()}});
+  const my=ents.get("me"),p=v.players[fight.you];
+  if(my&&p){const X=sx(my.x),Y=sy(my.y),R=45*k,w=60,fr=Math.max(0,Math.min(1,p.hp/Math.max(1,p.max_hp)));g.fillStyle="rgba(0,0,0,.7)";g.fillRect(X-w/2-1,Y-R-24,w+2,9);g.fillStyle="#4cd37b";g.fillRect(X-w/2,Y-R-23,w*fr,7);
+    if(p.stunned){g.fillStyle="#d9b8ff";g.font="bold 16px system-ui";g.textAlign="center";g.fillText("✦ betäubt ✦",X,Y-R-34)}}
+  fight.party.forEach((n,i)=>{if(i===fight.you)return;const pl=v.players[i],en=ents.get("p:"+n);if(!pl||!en)return;const X=sx(en.x),Y=sy(en.y),R=45*k,w=54,fr=Math.max(0,Math.min(1,pl.hp/Math.max(1,pl.max_hp)));g.fillStyle="rgba(0,0,0,.7)";g.fillRect(X-w/2-1,Y-R-24,w+2,8);g.fillStyle="#4cd37b";g.fillRect(X-w/2,Y-R-23,w*fr,6)});
+}
+async function refreshInv(){if(typeof refreshChar==="function"&&$("wChar")&&$("wChar").open)refreshChar().catch(()=>{});
+  const r=await call("query.inventory",{});const t=$("inv");t.textContent="";if(!r.ok)return;const dl=$("itemKeys");if(dl){dl.textContent="";for(const k of Object.keys(r.result)){if(k.startsWith("coin@"))continue;const o=document.createElement("option");o.value=k;dl.appendChild(o)}}
+  for(const [k,n] of Object.entries(r.result).sort()){
+    const tr=document.createElement("tr"),a=document.createElement("td"),b=document.createElement("td");a.textContent=k.replace("@"," · ")+" × "+n;
+    if(!k.startsWith("coin@")){const s=document.createElement("button");s.textContent="verkaufen";s.onclick=async()=>{const x=await call("maker.sell",{item_key:k,qty:n});log(x.ok?"Verkauft: "+k+" × "+n+" → "+JSON.stringify(x.result):"Verkauf: "+x.error.message,x.ok?"g":"e");refreshInv()};b.appendChild(s)}
+    tr.append(a,b);t.appendChild(tr)}
+}
+async function gather(id){
+  if(!state||fight)return;const my=state.you.pos;
+  const n=state.nodes.filter(n=>n.ready&&(!id||n.id===id)).sort((a,b)=>d2(a.pos,my)-d2(b.pos,my))[0];
+  if(!n){log("Kein bereiter Sammelpunkt in Sicht.");return}
+  const r=await call("game.gather",{node:n.id});log(r.ok?"Gesammelt: "+r.result.item+" × "+r.result.qty+(r.result.gains?" · +"+r.result.gains.xp+" "+(PROF_NAME[r.result.gains.profession]||r.result.gains.profession):""):"Sammeln: "+r.error.message,r.ok?"g":"e");if(r.ok){refreshInv();beep(660,.12,"triangle");const m=ents.get("me");if(m)floatText(m.x,m.y,"+"+r.result.qty+" "+r.result.item.split("@")[0],"#ffd166")}
+}
+const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;
+
+// ---------- Darstellung (nur Anzeige; alles Wichtige entscheidet der Server) ----------
+const VIEW_H=2800,TICKS_PER_DAY=6000;           // sichtbare Höhe in cm; Tageslänge nur für die Tönung (Platzhalter wie im Server)
+const ents=new Map(),floaters=[];let cam={x:500,y:500},flash=0,lastHp=null,lastOpp=[],banner=null,audio=null;
+const TYPE={wolf:{c:"#8b8f96",r:55,n:"Wolf"},alpha_wolf:{c:"#c9ccd3",r:75,n:"Alpha-Wolf"},wolf_pup:{c:"#a9adb4",r:38,n:"Welpe"},bear:{c:"#7a4a22",r:95,n:"Höhlenbär"},
+  wisp_healer:{c:"#7fe7ff",r:45,n:"Irrlicht"},bog_witch:{c:"#8d5fc0",r:60,n:"Moorhexe"},stone_warden:{c:"#78808c",r:95,n:"Steinwächter"},shadow_hunter:{c:"#2b2540",r:60,n:"Schattenjäger"},
+  totem_caller:{c:"#b7793c",r:60,n:"Totemrufer"},stone_imp:{c:"#9a6f5a",r:42,n:"Steinwichtel"},stone_heart_colossus:{c:"#5e6672",r:150,n:"Steinherz-Koloss"}};
+const ITEM={iron_ore:["#b0b7c3","Erz"],healing_herb:["#58d36e","Kraut"],clean_water:["#5ab6ff","Wasser"]};
+function hash(a,b){let h=(a*374761393+b*668265263)|0;h=(h^(h>>>13))*1274126177|0;return((h^(h>>>16))>>>0)/4294967295}
+function beep(f,d,t){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=t||"sine";o.frequency.value=f;g.gain.value=.05;g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch{}}
+function floatText(x,y,t,c){floaters.push({x,y,t,c,age:0})}
+function syncEnts(){
+  if(!state)return;const seen=new Set();
+  const up=(id,kind,p,extra)=>{seen.add(id);let e=ents.get(id);if(!e){e={x:p[0],y:p[1],fx:0,fy:1};ents.set(id,e)}e.tx=p[0];e.ty=p[1];e.kind=kind;Object.assign(e,extra);};
+  up("me","me",state.you.pos,{name:state.you.char,fight:!!state.you.fight});
+  for(const p of state.players)up("p:"+p.char,"player",p.pos,{name:p.title?p.char+" · "+p.title:p.char,fight:p.fight});
+  for(const e of state.enemies)if(e.alive)up("e:"+e.id,"enemy",e.pos,{type:e.type,st:e.state,fight:e.fight});
+  for(const n of state.nodes)up("n:"+n.id,"node",n.pos,{item:n.item.split("@")[0],ready:n.ready});
+  for(const k of [...ents.keys()])if(!seen.has(k))ents.delete(k);
+}
+function fightFx(v){
+  const me=v.players[fight.you];
+  if(me){if(lastHp!==null&&me.hp<lastHp){const d=lastHp-me.hp;flash=1;beep(120,.2,"sawtooth");const m=ents.get("me");if(m)floatText(m.x,m.y,"-"+d,"#ff6b6b")}lastHp=me.hp}
+  const tgt=fightEnemyEnts();
+  v.opponents.forEach((o,i)=>{const p=lastOpp[i];if(p!==undefined&&o.hp<p){beep(420,.08,"square");const t=tgt[i];if(t)floatText(t.x,t.y-40*(i%2),"-"+(p-o.hp),"#ffd166")}if(p!==undefined&&o.hp>p){const t=tgt[i];if(t)floatText(t.x,t.y,"+"+(o.hp-p),"#5fd68a")}});
+  lastOpp=v.opponents.map(o=>o.hp);
+}
+let cvW=0,cvH=0,dpr=1,lastT=0;
+function fit(){const cv=$("cv");dpr=Math.min(2,window.devicePixelRatio||1);const w=cv.clientWidth,h=cv.clientHeight;if(w!==cvW||h!==cvH||cv.width!==Math.round(w*dpr)){cvW=w;cvH=h;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}}
+function frame(t){
+  requestAnimationFrame(frame);const dt=Math.min(.1,(t-lastT)/1000||0);lastT=t;if(!map||!state)return;fit();
+  const cv=$("cv"),g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
+  for(const e of ents.values()){const dx=e.tx-e.x,dy=e.ty-e.y,a=Math.min(1,dt*10);if(Math.hypot(dx,dy)>1){e.fx=dx;e.fy=dy}e.x+=dx*a;e.y+=dy*a}
+  const me=ents.get("me")||{x:500,y:500};cam.x+=(me.x-cam.x)*Math.min(1,dt*6);cam.y+=(me.y-cam.y)*Math.min(1,dt*6);
+  const k=cvH/VIEW_H,W=cvW,H=cvH,sx=x=>(x-cam.x)*k+W/2,sy=y=>(y-cam.y)*k+H/2;
+  g.fillStyle="#17331c";g.fillRect(0,0,W,H);
+  g.fillStyle=COLORS[map.default]||"#27422b";g.fillRect(sx(0),sy(0),map.w*k,map.h*k);
+  // Gras-Büschel (feste Pseudozufallspunkte je Rasterzelle)
+  const x0=Math.floor((cam.x-W/2/k)/150),x1=Math.ceil((cam.x+W/2/k)/150),y0=Math.floor((cam.y-H/2/k)/150),y1=Math.ceil((cam.y+H/2/k)/150);
+  for(const r of map.regions){g.fillStyle=COLORS[r.kind]||"#444";const[a,b,c,d]=r.rect;g.fillRect(sx(a),sy(b),(c-a)*k,(d-b)*k)}
+  g.strokeStyle="rgba(120,200,120,.35)";g.lineWidth=1;g.beginPath();
+  for(let i=x0;i<=x1;i++)for(let j=y0;j<=y1;j++){if(hash(i,j)<.55)continue;const px=(i+hash(j,i))*150,py=(j+hash(i+7,j))*150;if(px<0||py<0||px>map.w||py>map.h)continue;if(terrainAt(px,py)!=="grass")continue;const X=sx(px),Y=sy(py);g.moveTo(X,Y);g.lineTo(X-2,Y-6);g.moveTo(X,Y);g.lineTo(X+3,Y-5)}
+  g.stroke();
+  const ph=t/1000;                                   // Wasser-Glitzern
+  for(const r of map.regions)if(r.kind==="water"){const[a,b,c,d]=r.rect;g.save();g.beginPath();g.rect(sx(a),sy(b),(c-a)*k,(d-b)*k);g.clip();g.strokeStyle="rgba(255,255,255,.16)";for(let yy=b;yy<d;yy+=120){g.beginPath();for(let xx=a;xx<c;xx+=60)g.lineTo(sx(xx),sy(yy)+Math.sin(ph*1.5+xx/90+yy/40)*3);g.stroke()}g.restore()}
+  const list=[...ents.values()].filter(e=>e.kind!=="node").sort((a,b)=>a.y-b.y);
+  for(const o of map.obstacles){const X=sx(o.at[0]),Y=sy(o.at[1]),R=o.r*k;if(X<-R||Y<-R||X>W+R||Y>H+R)continue;
+    g.fillStyle="rgba(0,0,0,.3)";g.beginPath();g.ellipse(X+R*.15,Y+R*.35,R,R*.55,0,0,7);g.fill();
+    if(hash(o.at[0],o.at[1])<.5){g.fillStyle="#5b3a1e";g.fillRect(X-R*.12,Y-R*.2,R*.24,R*.6);g.fillStyle="#2f6b3a";g.beginPath();g.arc(X,Y-R*.5,R*.85,0,7);g.fill();g.fillStyle="#3b8248";g.beginPath();g.arc(X-R*.2,Y-R*.65,R*.5,0,7);g.fill()}
+    else{g.fillStyle="#6b7079";g.beginPath();g.ellipse(X,Y,R,R*.75,0,0,7);g.fill();g.fillStyle="#8b919b";g.beginPath();g.ellipse(X-R*.25,Y-R*.25,R*.45,R*.3,0,0,7);g.fill()}}
+  for(const e of ents.values())if(e.kind==="node"){const X=sx(e.x),Y=sy(e.y),[c,n]=ITEM[e.item]||["#ffc857",e.item];
+    g.globalAlpha=e.ready?1:.35;g.fillStyle="rgba(0,0,0,.3)";g.beginPath();g.ellipse(X,Y+8,14,6,0,0,7);g.fill();g.fillStyle=c;g.beginPath();g.moveTo(X,Y-14);g.lineTo(X+11,Y);g.lineTo(X,Y+8);g.lineTo(X-11,Y);g.closePath();g.fill();
+    if(e.ready){g.strokeStyle="rgba(255,255,255,"+(.4+.3*Math.sin(ph*3))+")";g.lineWidth=2;g.stroke()}g.globalAlpha=1;g.fillStyle="#dfe6ee";g.font="11px system-ui";g.textAlign="center";g.fillText(n,X,Y+22)}
+  for(const e of list){const X=sx(e.x),Y=sy(e.y),T=e.kind==="enemy"?(TYPE[e.type]||{c:"#c0392b",r:55,n:e.type}):{c:e.kind==="me"?"#4aa3ff":"#5fd68a",r:45,n:e.name},R=Math.max(8,T.r*k);
+    g.fillStyle="rgba(0,0,0,.35)";g.beginPath();g.ellipse(X,Y+R*.7,R*1.05,R*.45,0,0,7);g.fill();
+    if(e.fight){g.strokeStyle="rgba(255,159,67,"+(.5+.4*Math.sin(ph*6))+")";g.lineWidth=3;g.beginPath();g.arc(X,Y,R+6,0,7);g.stroke()}
+    if(e.kind==="enemy"&&e.st==="chase"){g.fillStyle="#ff4d4d";g.font="bold 16px system-ui";g.textAlign="center";g.fillText("!",X,Y-R-18)}
+    const bob=Math.sin(ph*8+e.x)*(Math.hypot(e.tx-e.x,e.ty-e.y)>2?2:0);
+    g.fillStyle=T.c;g.beginPath();g.arc(X,Y+bob,R,0,7);g.fill();g.lineWidth=2;g.strokeStyle="rgba(0,0,0,.45)";g.stroke();
+    const fl=Math.hypot(e.fx,e.fy)||1,ex=e.fx/fl,ey=e.fy/fl;g.fillStyle="#fff";g.beginPath();g.arc(X+ex*R*.45-ey*R*.28,Y+bob+ey*R*.45+ex*R*.28,R*.17,0,7);g.arc(X+ex*R*.45+ey*R*.28,Y+bob+ey*R*.45-ex*R*.28,R*.17,0,7);g.fill();
+    g.fillStyle="#000";g.beginPath();g.arc(X+ex*R*.55-ey*R*.28,Y+bob+ey*R*.55+ex*R*.28,R*.08,0,7);g.arc(X+ex*R*.55+ey*R*.28,Y+bob+ey*R*.55-ex*R*.28,R*.08,0,7);g.fill();
+    g.fillStyle=e.kind==="enemy"?"#ffb3b3":"#e6edf3";g.font="12px system-ui";g.textAlign="center";g.fillText(T.n||"",X,Y-R-6)}
+  for(let i=floaters.length-1;i>=0;i--){const f=floaters[i];f.age+=dt;if(f.age>1.1){floaters.splice(i,1);continue}g.globalAlpha=1-f.age/1.1;g.fillStyle=f.c;g.font="bold 18px system-ui";g.textAlign="center";g.fillText(f.t,sx(f.x),sy(f.y)-60*k*1.2-f.age*40);g.globalAlpha=1}
+  drawFx(g,sx,sy,k*1.0,dt);drawFightOverlays(g,sx,sy,k,ph);updateBar();
+  // Tageszeit-Tönung
+  const phase=((state.tick%TICKS_PER_DAY)/TICKS_PER_DAY),dark=Math.max(0,.5-.5*Math.cos(phase*2*Math.PI)-.25)*.7;if(dark>0){g.fillStyle="rgba(8,12,40,"+dark.toFixed(3)+")";g.fillRect(0,0,W,H)}
+  if(flash>0){g.fillStyle="rgba(255,60,60,"+(flash*.35)+")";g.fillRect(0,0,W,H);flash=Math.max(0,flash-dt*3)}
+  if(teleNow&&fight){g.fillStyle="rgba(20,10,0,.75)";g.fillRect(W/2-250,10,500,38);g.fillStyle="#ffc857";g.font="bold 15px system-ui";g.textAlign="center";g.fillText("⚠ "+teleNow.ability+" – Antwort: "+(teleNow.answers||[]).join(" / "),W/2,34)}
+  if(target&&!fight){const X=sx(target.x),Y=sy(target.y);g.strokeStyle="rgba(255,255,255,"+(.5+.4*Math.sin(ph*6))+")";g.lineWidth=2;g.beginPath();g.ellipse(X,Y,14,7,0,0,7);g.stroke()}
+  // Minikarte
+  const MW=130,MH=130*map.h/map.w,mx=W-MW-10,my=H-MH-10,mk=MW/map.w;g.fillStyle="rgba(10,14,20,.8)";g.fillRect(mx-2,my-2,MW+4,MH+4);g.fillStyle=COLORS[map.default]||"#27422b";g.fillRect(mx,my,MW,MH);
+  for(const r of map.regions){g.fillStyle=COLORS[r.kind]||"#444";const[a,b,c,d]=r.rect;g.fillRect(mx+a*mk,my+b*mk,(c-a)*mk,(d-b)*mk)}
+  for(const e of ents.values()){g.fillStyle=e.kind==="me"?"#4aa3ff":e.kind==="player"?"#5fd68a":e.kind==="enemy"?"#ff5c5c":"#ffc857";g.fillRect(mx+e.x*mk-1.5,my+e.y*mk-1.5,3,3)}
+}
+function terrainAt(x,y){let k=map.default;for(const r of map.regions){const[a,b,c,d]=r.rect;if(x>=a&&x<=c&&y>=b&&y<=d)k=r.kind}return k}
+function draw(){}
+requestAnimationFrame(frame);
+
+// ---------- Klick-Bewegung (wie in vielen Online-Spielen): Boden, Sammelpunkt oder Gegner anklicken ----------
+// Der Client schickt nur Richtungen; Tempo, Hindernisse und Reichweiten entscheidet weiter der Server.
+let target=null,lastMove=[0,0];
+const ARRIVE_GROUND=100,ARRIVE_NODE=170,ARRIVE_WP=110,CELL=60;     // cm; Sammelreichweite des Servers ist größer (Platzhalter 250)
+// Wegfindung nur zur Darstellung/Steuerung: A* auf einem Raster über der Karte (game.map). Der Server prüft jeden Schritt trotzdem selbst.
+let grid=null;
+function terrainKind(x,y){let k=map.default;for(const r of map.regions){const[a,b,c,d]=r.rect;if(x>=a&&x<=c&&y>=b&&y<=d)k=r.kind}return k}
+function freeAt(x,y){const R=(map.player_radius||40)+30;if(x<R||y<R||x>map.w-R||y>map.h-R)return false;
+  for(const[dx,dy]of[[0,0],[R,0],[-R,0],[0,R],[0,-R]])if(!(map.kinds[terrainKind(x+dx,y+dy)]>0))return false;
+  for(const o of map.obstacles){const r=o.r+R;if((o.at[0]-x)**2+(o.at[1]-y)**2<r*r)return false}return true}
+function buildGrid(){const W=Math.ceil(map.w/CELL),H=Math.ceil(map.h/CELL),ok=new Uint8Array(W*H);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++)ok[j*W+i]=freeAt(i*CELL+CELL/2,j*CELL+CELL/2)?1:0;grid={W,H,ok}}
+function lineFree(a,b){const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/25);for(let i=1;i<=n;i++){if(!freeAt(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n))return false}return true}
+function findPath(from,to){
+  if(!grid)buildGrid();const{W,H,ok}=grid,ci=(x)=>Math.max(0,Math.min(W-1,Math.floor(x/CELL))),cj=(y)=>Math.max(0,Math.min(H-1,Math.floor(y/CELL)));
+  const near=(x,y)=>{let i=ci(x),j=cj(y);if(ok[j*W+i])return j*W+i;for(let r=1;r<8;r++)for(let dj=-r;dj<=r;dj++)for(let di=-r;di<=r;di++){const a=i+di,b=j+dj;if(a>=0&&b>=0&&a<W&&b<H&&ok[b*W+a])return b*W+a}return -1};
+  const s0=near(from[0],from[1]),g0=near(to[0],to[1]);if(s0<0||g0<0)return null;
+  if(lineFree(from,to))return[to];
+  const gi=g0%W,gj=(g0-gi)/W,h=(n)=>{const i=n%W,j=(n-i)/W;return Math.hypot(i-gi,j-gj)};
+  const gsc=new Float32Array(W*H).fill(1e9),par=new Int32Array(W*H).fill(-1),closed=new Uint8Array(W*H),heap=[[h(s0),s0]];gsc[s0]=0;
+  const push=(it)=>{heap.push(it);let c=heap.length-1;while(c>0){const q=(c-1)>>1;if(heap[q][0]<=heap[c][0])break;[heap[q],heap[c]]=[heap[c],heap[q]];c=q}};
+  const pop=()=>{const t=heap[0],l=heap.pop();if(heap.length){heap[0]=l;let c=0;for(;;){let m=c,a=2*c+1,b=a+1;if(a<heap.length&&heap[a][0]<heap[m][0])m=a;if(b<heap.length&&heap[b][0]<heap[m][0])m=b;if(m===c)break;[heap[m],heap[c]]=[heap[c],heap[m]];c=m}}return t};
+  let found=false;
+  while(heap.length){const[,n]=pop();if(closed[n])continue;closed[n]=1;if(n===g0){found=true;break}const i=n%W,j=(n-i)/W;
+    for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const a=i+di,b=j+dj;if(a<0||b<0||a>=W||b>=H)continue;const m=b*W+a;if(!ok[m]||closed[m])continue;
+      if(di&&dj&&(!ok[j*W+a]||!ok[b*W+i]))continue;const g=gsc[n]+(di&&dj?1.414:1);if(g<gsc[m]){gsc[m]=g;par[m]=n;push([g+h(m),m])}}}
+  if(!found)return null;
+  const cells=[];for(let n=g0;n!==-1;n=par[n])cells.push(n);cells.reverse();
+  const pts=cells.map(n=>{const i=n%W;return[i*CELL+CELL/2,(n-i)/W*CELL+CELL/2]});pts.push(to);
+  const out=[];let anchor=from,k=0;                                  // Sichtlinien-Glättung: nur die nötigen Eckpunkte behalten
+  while(k<pts.length){let far=k;for(let t=pts.length-1;t>k;t--){if(lineFree(anchor,pts[t])){far=t;break}}out.push(pts[far]);anchor=pts[far];k=far+1}
+  return out}
+function setTarget(t){target=t;t.path=null;t.pi=0;t.stuck={t:performance.now(),d:1e9};t.repath=0;t.fails=0}
+function stopWalk(){target=null;if(lastMove[0]||lastMove[1]){lastMove=[0,0];dir=[0,0];if(joined)call("game.move",{dx:0,dy:0}).catch(()=>{})}}
+function steer(){
+  if(!joined||!state||!target||!map)return;
+  if(fight){target=null;return}
+  const me=state.you.pos,now=performance.now();let tx=target.x,ty=target.y;
+  if(target.kind==="enemy"){const e=state.enemies.find(x=>x.id===target.id&&x.alive);if(!e){stopWalk();return}tx=e.pos[0];ty=e.pos[1]}
+  const dist=Math.hypot(tx-me[0],ty-me[1]),arrive=target.kind==="ground"?ARRIVE_GROUND:ARRIVE_NODE;
+  if(dist<=arrive){const t=target;stopWalk();if(t.kind==="node")gather(t.id);return}
+  if(!target.path||(target.kind==="enemy"&&now>target.repath)){
+    const p=findPath(me,[tx,ty]);if(!p){stopWalk();log("Dorthin führt kein Weg.","e");return}
+    target.path=p;target.pi=0;target.repath=now+800}
+  let wp=target.path[target.pi];while(target.pi<target.path.length-1&&Math.hypot(wp[0]-me[0],wp[1]-me[1])<=ARRIVE_WP){wp=target.path[++target.pi]}
+  const dx=wp[0]-me[0],dy=wp[1]-me[1],wd=Math.hypot(dx,dy);
+  if(target.pi===target.path.length-1&&wd<=ARRIVE_WP&&target.kind==='ground'){stopWalk();return}
+  if(wd<target.stuck.d-20){target.stuck={t:now,d:wd}}else if(now-target.stuck.t>1500){
+    if(target.fails++>=1){stopWalk();log("Weg blockiert.");return}target.path=null;target.stuck={t:now,d:1e9};return}
+  const m=Math.max(Math.abs(dx),Math.abs(dy)),nd=[Math.abs(dx)>Math.max(25,m*.3)?Math.sign(dx):0,Math.abs(dy)>Math.max(25,m*.3)?Math.sign(dy):0];
+  if(nd[0]!==lastMove[0]||nd[1]!==lastMove[1]){lastMove=nd;dir=nd;call("game.move",{dx:nd[0],dy:nd[1]}).then(r=>{if(!r.ok&&target){log("Bewegen: "+errMsg(r),"e");target=null}}).catch(()=>{})}
+}
+setInterval(steer,100);
+function canvasToWorld(ev){const cv=$("cv"),r=cv.getBoundingClientRect(),k=cvH/VIEW_H;return{x:cam.x+(ev.clientX-r.left-cvW/2)/k,y:cam.y+(ev.clientY-r.top-cvH/2)/k,k}}
+function onCanvasClick(ev){
+  if(!joined||!state||!map)return;if(fight){pickTarget(canvasToWorld(ev));return}
+  const w=canvasToWorld(ev),pick=40/w.k;     // 40 Bildschirm-Pixel Klicktoleranz
+  let best=null,bd=1e18;
+  for(const e of state.enemies)if(e.alive){const d=Math.hypot(e.pos[0]-w.x,e.pos[1]-w.y);if(d<Math.max(pick,(TYPE[e.type]||{r:55}).r)&&d<bd){bd=d;best={kind:"enemy",id:e.id,x:e.pos[0],y:e.pos[1]}}}
+  if(!best)for(const n of state.nodes){const d=Math.hypot(n.pos[0]-w.x,n.pos[1]-w.y);if(d<pick&&d<bd){bd=d;best={kind:"node",id:n.id,x:n.pos[0],y:n.pos[1]}}}
+  if(!best)best={kind:"ground",x:Math.max(0,Math.min(map.w,w.x)),y:Math.max(0,Math.min(map.h,w.y))};
+  held.clear();setTarget(best);lastMove=[9,9];steer();floaters.push({x:best.x,y:best.y,t:best.kind==="ground"?"✕":best.kind==="node"?"⛏":"⚔",c:"#ffffff",age:0})
+}
+const KEYDIR={w:[0,-1],arrowup:[0,-1],s:[0,1],arrowdown:[0,1],a:[-1,0],arrowleft:[-1,0],d:[1,0],arrowright:[1,0]};
+const held=new Set();
+function recalc(){let x=0,y=0;for(const k of held){x+=KEYDIR[k][0];y+=KEYDIR[k][1]}x=Math.sign(x);y=Math.sign(y);if(x!==dir[0]||y!==dir[1]){dir=[x,y];if(joined&&!fight)call("game.move",{dx:x,dy:y}).catch(()=>{})}}
+addEventListener("keydown",e=>{if(!joined||/INPUT/.test(e.target.tagName))return;const k=e.key.toLowerCase();
+  if(KEYDIR[k]){e.preventDefault();if(target){target=null;lastMove=[0,0]}held.add(k);recalc()}
+  else if(k==="e"&&!e.repeat)gather();
+  else if(k===" "){e.preventDefault();if(!e.repeat)useSkill("dodge")}
+  else if(SLOT_KEYS.includes(k)&&!e.repeat){const c=kit[SLOT_KEYS.indexOf(k)];if(c)useSkill(c.cmd)}});
+addEventListener("keyup",e=>{const k=e.key.toLowerCase();if(held.delete(k))recalc()});
+addEventListener("blur",()=>{held.clear();recalc()});
+$("cv").addEventListener("click",onCanvasClick);$("bGather").onclick=()=>gather();$("cv").style.cursor="pointer";
+$("bLogin").onclick=()=>connect(false);$("bReg").onclick=()=>connect(true);
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")connect(false)});
+</script>
+</body>
+</html>

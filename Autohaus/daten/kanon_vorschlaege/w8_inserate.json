@@ -1,0 +1,19 @@
+{
+  "kapitel": "W1",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-30",
+  "_kennung": "w8_inserate",
+  "_status": "Vorschlag (Claude). Ergaenzt den Kanon, aendert nichts darin.",
+  "_hinweis": "AP32 Inserate und Werbung (Inhaberwunsch V26). Fotos nutzen das Kanon-Ereignis fotos_erstellt; neu sind das Gestalten eines Inserats, die Werbestufe und ihre Abrechnung sowie die Inseratsgebuehren der Boersen (K1 nebenkosten.inseratsgebuehr_eur_je_marktmonat).",
+  "ereignisse": [
+    {"id": "inserat_gestaltet", "bereich": "verkauf", "beschreibung": "Kanaele, Fotos und Beschreibung eines Inserats werden festgelegt.",
+     "parameter": {"fahrzeug": "id", "kanaele": "liste", "fotos": "aufzaehlung", "beschreibung": "wahrheitswert"}},
+    {"id": "werbung_geaendert", "bereich": "verkauf", "beschreibung": "Die Werbestufe des Hofs wird geaendert.",
+     "parameter": {"stufe": "ganzzahl", "kosten_eur_je_monat": "betrag_eur"}},
+    {"id": "werbung_abgerechnet", "bereich": "finanzen", "beschreibung": "Die Werbung wird anteilig nach Markttagen abgerechnet.",
+     "parameter": {"stufe": "ganzzahl", "markttage": "ganzzahl", "betrag_eur": "betrag_eur"}},
+    {"id": "inseratsgebuehren_gezahlt", "bereich": "finanzen", "beschreibung": "Am Ende des Marktmonats werden die Gebuehren der Boersen und des Anzeigenblatts gezahlt.",
+     "parameter": {"fahrzeuge": "ganzzahl", "betrag_eur": "betrag_eur"}}
+  ]
+}

@@ -1,0 +1,386 @@
+extends Testfall
+## Region Grauthal (F2/F3): Fahrzeugmodell, Fahrparameter aus dem Zustand, Geometrie der Weltkarte.
+
+var typen: Dictionary
+var karte: Dictionary
+
+
+func _init() -> void:
+	typen = lade_json("res://daten/fahrzeuge_graubox.json")["typen"]
+	karte = lade_json("res://daten/kern/weltkarte.json")
+
+
+func test_glaettung_bleibt_in_form() -> void:
+	var roh := Karosserie.profil_aus_massen(typen["mittelklasse"], "limousine")
+	var weich := FahrzeugModell.glaetten(roh)
+	pruefe_gleich(weich.size(), FahrzeugModell.STUETZSTELLEN)
+	pruefe_nahe(float(weich[0]["z"]), -0.5, 1e-6, "Front")
+	pruefe_nahe(float(weich[-1]["z"]), 0.5, 1e-6, "Heck")
+	for i in weich.size():
+		pruefe_wahr(float(weich[i]["oben"]) > float(weich[i]["unten"]), "oben ueber unten bei %d" % i)
+		if i > 0:
+			pruefe_wahr(float(weich[i]["z"]) > float(weich[i - 1]["z"]), "z steigt bei %d" % i)
+
+
+func test_jeder_typ_ergibt_ein_modell() -> void:
+	for t in typen:
+		var m := FahrzeugModell.baue(typen[t], Color.RED, {}, "", true)
+		pruefe_wahr(m.get_node_or_null("Karosserie") != null, "Karosserie " + t)
+		pruefe_wahr(m.get_node_or_null("Fenster") != null, "Fenster " + t)
+		pruefe_gleich(m.get_children().filter(func(k): return k.name.begins_with("Rad_")).size(), 4, "vier Raeder " + t)
+		m.free()
+
+
+func test_maengel_wirken_auf_die_fahrt() -> void:
+	var gut := FahrbaresAuto.erzeuge(typen["kompaktklasse"], Color.WHITE, {"bremsen": 2, "motor": 2, "reifen": 2}, "gut")
+	var schlecht := FahrbaresAuto.erzeuge(typen["kompaktklasse"], Color.WHITE, {"bremsen": 4, "motor": 5, "reifen": 5, "fahrwerk": 4}, "schlecht")
+	pruefe_nahe(schlecht.max_bremse / gut.max_bremse, 0.45, 1e-6, "Bremsen Stufe 4")
+	pruefe_nahe(schlecht.max_kraft / gut.max_kraft, 0.4, 1e-6, "Motor Stufe 5")
+	var rad_gut: VehicleWheel3D = gut.get_children().filter(func(k): return k is VehicleWheel3D)[0]
+	var rad_schlecht: VehicleWheel3D = schlecht.get_children().filter(func(k): return k is VehicleWheel3D)[0]
+	pruefe_nahe(rad_schlecht.wheel_friction_slip / rad_gut.wheel_friction_slip, 0.5, 1e-6, "Reifen Stufe 5")
+	pruefe_wahr(rad_schlecht.suspension_stiffness < rad_gut.suspension_stiffness, "Fahrwerk weicher")
+	pruefe_gleich(gut.get_children().filter(func(k): return k is VehicleWheel3D).size(), 4)
+	pruefe_nahe(gut.mass, float(typen["kompaktklasse"]["leergewicht_kg"]), 1e-6, "Masse aus dem Katalog")
+	gut.free()
+	schlecht.free()
+
+
+func test_punkt_auf_linie() -> void:
+	var r := WeltBauer.punkt_auf_linie([[0, 0], [10, 0], [10, 10]], 0.75)
+	pruefe_wahr((r[0] as Vector2).is_equal_approx(Vector2(10, 5)), "drei Viertel der Strecke")
+	pruefe_wahr((r[1] as Vector2).is_equal_approx(Vector2(0, 1)), "Richtung nach Sueden")
+	pruefe_nahe(WeltBauer.abstand_zur_linie(Vector2(5, 3), [[0, 0], [10, 0]]), 3.0, 1e-6)
+	pruefe_wahr(WeltBauer.im_polygon(Vector2(1, 1), [[0, 0], [2, 0], [2, 2], [0, 2]]))
+
+
+func test_karte_hat_alle_orte() -> void:
+	var welt: Dictionary = lade_json("res://daten/kern/welt.json")
+	pruefe_gleich(karte["orte"].size(), welt["orte"].size(), "32 Orte")
+
+
+# ------------------------------------------------------------------ Verkehr (Inhaberwunsch 2026-11-30)
+func test_strassennetz_zusammenhaengend_mit_kreuzungen() -> void:
+	var netz := Strassennetz.aus_karte(karte)
+	pruefe_wahr(netz.knoten.size() > 30, "Knoten: %d" % netz.knoten.size())
+	pruefe_gleich(netz.erreichbar_von(0), netz.knoten.size(), "jeder Knoten erreichbar")
+	var mitte := -1
+	for i in netz.knoten.size():
+		if (netz.knoten[i] as Vector2).distance_to(Vector2(0, 0)) < 1.0:
+			mitte = i
+	pruefe_wahr(mitte >= 0, "Kreuzung an der Dornebruecke (0, 0)")
+	pruefe_gleich(netz.grad(mitte), 4, "Bruecke, Muehlentor nach Nord und Sued, Ratsbogen")
+	pruefe_wahr(netz.kanten.all(func(k): return k["strasse"] != "hohlweg_schartenhof"), "Feldweg ohne Verkehr")
+	# Rechtsverkehr: nach Norden fahrend (-z) liegt die Spur oestlich (+x) der Mittellinie
+	var e := -1
+	for i in netz.kanten.size():
+		if netz.kanten[i]["strasse"] == "muehlentor" and (netz.kanten[i]["richtung"] as Vector2).y < -0.9:
+			e = i
+	pruefe_wahr(e >= 0 and netz.spurpunkt(e, 5.0).x > 0.0, "rechte Spur")
+
+
+func test_verkehr_faehrt_spurtreu_und_ohne_zusammenstoss() -> void:
+	var sim := VerkehrSim.new(Strassennetz.aus_karte(karte), 7)
+	sim.verteile(34)
+	pruefe_gleich(sim.autos.size(), 34)
+	var dt := 1.0 / 30.0
+	var spur_summe := 0.0
+	var proben := 0
+	var zu_nah := 0
+	var weg := 0.0
+	for schritt in 30 * 120:
+		sim.schritt(dt)
+		if schritt % 15 != 0:
+			continue
+		for i in sim.autos.size():
+			spur_summe += sim.spurfehler(i)
+			proben += 1
+			weg += float(sim.autos[i]["v"]) * dt * 15.0
+			for j in range(i + 1, sim.autos.size()):
+				if (sim.autos[i]["pos"] as Vector2).distance_to(sim.autos[j]["pos"]) < 2.0:
+					zu_nah += 1
+	var mittel_spur := spur_summe / proben
+	var mittel_tempo := weg / (sim.autos.size() * 120.0)
+	print("    Verkehr: Spurfehler %.2f m, Tempo %.1f m/s, zu nah %d" % [mittel_spur, mittel_tempo, zu_nah])
+	pruefe_wahr(mittel_spur < 0.05, "spurtreu: %.2f m" % mittel_spur)
+	pruefe_wahr(mittel_tempo > 4.0, "Verkehr fliesst: %.1f m/s" % mittel_tempo)
+	pruefe_gleich(zu_nah, 0, "keine zwei Autos ineinander")
+
+
+func test_verkehr_haelt_vor_dem_spielerauto() -> void:
+	var netz := Strassennetz.aus_karte(karte)
+	var sim := VerkehrSim.new(netz, 3)
+	var e := -1
+	for i in netz.kanten.size():
+		if netz.kanten[i]["strasse"] == "verbindung_landstrasse_lindhafen" and float(netz.kanten[i]["laenge"]) > 300.0:
+			e = i
+			break
+	pruefe_wahr(e >= 0, "lange Landstrassenkante")
+	sim.autos.append({"pos": netz.spurpunkt(e, 10.0), "richtung": netz.kanten[e]["richtung"], "v": 15.0, "route": [e],
+		"s": 10.0, "halte": -1, "wartet": 0.0, "fragt": -1, "wende": -1.0})
+	sim._route_auffuellen(sim.autos[0])
+	var hindernis := netz.spurpunkt(e, 120.0)
+	for i in 30 * 30:
+		sim.schritt(1.0 / 30.0, [[hindernis, -(netz.kanten[e]["richtung"] as Vector2)]])
+	var abstand := (sim.autos[0]["pos"] as Vector2).distance_to(hindernis)
+	pruefe_wahr(float(sim.autos[0]["v"]) < 0.2, "steht")
+	pruefe_wahr(abstand > 4.6 and abstand < 12.0, "haelt Abstand: %.1f m" % abstand)
+
+
+func test_ampel_haelt_bei_rot() -> void:
+	var netz := Strassennetz.aus_karte(karte)
+	var sim := VerkehrSim.new(netz, 5)
+	pruefe_wahr(sim.ampeln.size() >= 2, "Ampeln an breiten Kreuzungen: %d" % sim.ampeln.size())
+	# eine Zufahrt mit Ampel suchen, die mindestens 60 m lang ist
+	var e := -1
+	for i in netz.kanten.size():
+		if sim.ampeln.has(netz.kanten[i]["nach"]) and float(netz.kanten[i]["laenge"]) > 60.0:
+			e = i
+			break
+	pruefe_wahr(e >= 0, "Zufahrt zu einer Ampel")
+	var knoten: int = netz.kanten[e]["nach"]
+	# Uhr so stellen, dass die Zufahrt gerade rot hat und lange rot bleibt
+	var takt := VerkehrSim.AMPEL_GRUEN_S + VerkehrSim.AMPEL_ALLE_ROT_S
+	sim.zeit = 0.0 if sim.ampel_rot(knoten, e) else takt
+	pruefe_wahr(sim.ampel_rot(knoten, e), "rot")
+	var start := float(netz.kanten[e]["laenge"]) - 45.0
+	sim.autos.append({"pos": netz.spurpunkt(e, start), "richtung": netz.kanten[e]["richtung"], "v": 8.0, "route": [e],
+		"s": start, "halte": -1, "wartet": 0.0, "fragt": -1, "wende": -1.0})
+	sim._route_auffuellen(sim.autos[0])
+	for i in 30 * 15:
+		sim.schritt(1.0 / 30.0)
+	var rest := float(netz.kanten[e]["laenge"]) - float(sim.autos[0]["s"])
+	pruefe_gleich(int(sim.autos[0]["route"][0]), e, "noch vor der Kreuzung")
+	pruefe_wahr(float(sim.autos[0]["v"]) < 0.2, "steht an der Ampel")
+	pruefe_wahr(rest > 6.0 and rest < 12.0, "an der Haltelinie: %.1f m" % rest)
+	pruefe_wahr(bool(sim.autos[0]["bremst"]), "Bremslicht an")
+	# bei Gruen faehrt es los
+	for i in 30 * 30:
+		sim.schritt(1.0 / 30.0)
+	pruefe_wahr(int(sim.autos[0]["route"][0]) != e, "faehrt bei Gruen weiter")
+
+
+func test_verkehr_mit_ampeln_ohne_stau() -> void:
+	var sim := VerkehrSim.new(Strassennetz.aus_karte(karte), 9)
+	sim.verteile(40)
+	var dt := 1.0 / 30.0
+	var zu_nah := 0
+	var weg := 0.0
+	var lange_steher := 0
+	var stand: Array = []
+	stand.resize(sim.autos.size())
+	stand.fill(0.0)
+	for schritt in 30 * 600:
+		sim.schritt(dt)
+		for i in sim.autos.size():
+			weg += float(sim.autos[i]["v"]) * dt
+			stand[i] = float(stand[i]) + dt if float(sim.autos[i]["v"]) < 0.1 else 0.0
+			if float(stand[i]) > 120.0:
+				lange_steher += 1
+				stand[i] = 0.0
+		if schritt % 15 == 0:
+			for i in sim.autos.size():
+				for j in range(i + 1, sim.autos.size()):
+					if (sim.autos[i]["pos"] as Vector2).distance_to(sim.autos[j]["pos"]) < 2.0:
+						zu_nah += 1
+	var tempo := weg / (sim.autos.size() * 600.0)
+	print("    Verkehr mit Ampeln (10 min): Tempo %.1f m/s, zu nah %d, ueber 2 min stehend %d" % [tempo, zu_nah, lange_steher])
+	pruefe_gleich(zu_nah, 0, "keine zwei Autos ineinander")
+	pruefe_gleich(lange_steher, 0, "kein Stau ueber 2 Minuten")
+	pruefe_wahr(tempo > 3.5, "Verkehr fliesst: %.1f m/s" % tempo)
+
+
+func test_rempler_haelt_den_wagen_an() -> void:
+	var sim := VerkehrSim.new(Strassennetz.aus_karte(karte), 4)
+	sim.verteile(5)
+	sim.autos[0]["v"] = 10.0
+	pruefe_wahr(sim.rempler(0, 6.0), "Rempler zaehlt")
+	pruefe_wahr(not sim.rempler(0, 6.0), "nicht doppelt")
+	sim.schritt(1.0)
+	pruefe_gleich(float(sim.autos[0]["v"]), 0.0, "steht")
+	pruefe_wahr(sim.warnblinker(0), "Warnblinker an")
+	for i in 10:
+		sim.schritt(1.0)
+	pruefe_wahr(not sim.warnblinker(0), "faehrt wieder")
+
+
+func test_verkehr_bleibt_um_das_spielerauto() -> void:
+	var sim := VerkehrSim.new(Strassennetz.aus_karte(karte), 11)
+	var hof := Vector2(-660, 0)
+	sim.verteile(40, hof, 40.0, 450.0)
+	pruefe_gleich(sim.autos.size(), 40, "40 Autos um den Hof")
+	pruefe_wahr(sim.autos.all(func(a): return (a["pos"] as Vector2).distance_to(hof) <= 450.0), "alle im Umkreis")
+	# Der Spieler ist in der Stadtmitte: alle Autos tauchen dort im Umkreis wieder auf
+	var mitte := Vector2(0, -200)
+	var versetzt := sim.halte_im_umkreis(mitte, 450.0)
+	pruefe_wahr(versetzt >= 15, "versetzt: %d" % versetzt)  # die uebrigen liegen schon im neuen Umkreis
+	var drin := sim.autos.filter(func(a): return (a["pos"] as Vector2).distance_to(mitte) <= 510.0).size()
+	pruefe_gleich(drin, 40, "alle im neuen Umkreis")
+	for i in 30 * 30:
+		sim.schritt(1.0 / 30.0)
+	for i in sim.autos.size():
+		for j in range(i + 1, sim.autos.size()):
+			pruefe_wahr((sim.autos[i]["pos"] as Vector2).distance_to(sim.autos[j]["pos"]) > 2.0, "kein Zusammenstoss %d/%d" % [i, j])
+
+
+# ------------------------------------------------------------------ Probefahrt als Pruefstufe (2026-11-30)
+func test_probefahrt_liste_prueft_was_gefahren_wird() -> void:
+	var l := ProbefahrtListe.new()
+	pruefe_gleich(l.erledigt_fuer_kern(), [], "nur der Kaltstart")
+	pruefe_wahr(l.erledigt.has("elektrik"))
+	var dt := 1.0 / 60.0
+	# anfahren aus dem Stand bis 55 km/h mit Gas: Getriebe
+	for i in 60 * 7:
+		l.schritt(dt, minf(55.0, i * dt * 12.0), 1.0, 0.0, 0.0)
+	pruefe_wahr(l.erledigt.has("getriebe"), "Getriebe")
+	pruefe_wahr(l.erledigt.has("motor"), "Motor: Vollgas ueber 30 km/h laenger als 4 s")
+	pruefe_wahr(not l.erledigt.has("fahrwerk"), "noch nicht ueber 60")
+	# geradeaus mit 70, aber mit Lenken: zaehlt nicht
+	for i in 60 * 8:
+		l.schritt(dt, 70.0, 0.5, 0.0, 0.6)
+	pruefe_wahr(not l.erledigt.has("fahrwerk"), "Kurvenfahrt ist kein Fahrwerkstest")
+	for i in 60 * 7:
+		l.schritt(dt, 70.0, 0.5, 0.0, 0.0)
+	pruefe_wahr(l.erledigt.has("fahrwerk"), "Fahrwerk")
+	# sanftes Bremsen zaehlt nicht, Vollbremsung aus 70 schon
+	for i in 60 * 2:
+		l.schritt(dt, 70.0, 0.0, 0.4, 0.0)
+	pruefe_wahr(not l.erledigt.has("bremsen"), "sanft gebremst")
+	for i in 60:
+		l.schritt(dt, 70.0 - i, 0.0, 1.0, 0.0)
+	pruefe_wahr(l.erledigt.has("bremsen"), "Vollbremsung")
+	pruefe_gleich(l.erledigt_fuer_kern(), ["getriebe", "motor", "bremsen", "fahrwerk"])
+	pruefe_wahr(l.zaehlt(), "Strecke: %d m" % int(l.strecke_m))
+	var kurz := ProbefahrtListe.new()
+	kurz.schritt(1.0, 36.0, 1.0, 0.0, 0.0)
+	pruefe_wahr(not kurz.zaehlt(), "10 Meter zaehlen nicht")
+
+
+func test_probefahrt_auftrag_uebergabe() -> void:
+	ProbefahrtAuftrag.starte("a7", {"segment": "kompaktklasse"}, "Testwagen")
+	pruefe_wahr(ProbefahrtAuftrag.laeuft())
+	var l := ProbefahrtListe.new()
+	l.strecke_m = 120.0
+	ProbefahrtAuftrag.beende(l)
+	pruefe_wahr(ProbefahrtAuftrag.wartet_auf_kern())
+	pruefe_gleich(ProbefahrtAuftrag.ergebnis, null, "zu kurz: nichts geprueft")
+	ProbefahrtAuftrag.starte("a7", {}, "")
+	l.strecke_m = 800.0
+	l.erledigt["bremsen"] = true
+	ProbefahrtAuftrag.beende(l)
+	pruefe_gleich(ProbefahrtAuftrag.ergebnis, ["bremsen"])
+	ProbefahrtAuftrag.leeren()
+	pruefe_wahr(not ProbefahrtAuftrag.wartet_auf_kern() and not ProbefahrtAuftrag.laeuft())
+
+
+func test_szenenskripte_laden() -> void:
+	# Die Szenen laufen im Testlaeufer nicht; so faellt wenigstens ein Syntaxfehler auf.
+	for pfad in ["res://szenen/welt.gd", "res://szenen/spiel.gd", "res://skripte/boerse_fenster.gd",
+			"res://szenen/hauptmenue.gd", "res://skripte/pause_fenster.gd", "res://skripte/einstellungen_fenster.gd",
+			"res://skripte/abend_fenster.gd", "res://szenen/charakter.gd", "res://skripte/drehbuch_fenster.gd"]:
+		var s: GDScript = load(pfad)
+		pruefe_wahr(s != null and s.can_instantiate(), pfad)
+
+
+# ------------------------------------------------------------------ Einstieg und Einstellungen (M2)
+func test_einstieg_folgt_dem_protokoll() -> void:
+	pruefe_gleich(Einstieg.stand([])["schritt"]["id"], "greta", "Anfang")
+	var e: Array = [{"id": "szene_gespielt", "parameter": {}}]
+	pruefe_gleich(Einstieg.stand(e)["schritt"]["id"], "geerbte")
+	e.append({"id": "sichtpruefung_durchgefuehrt", "parameter": {"fahrzeug": "a3"}})
+	pruefe_gleich(Einstieg.stand(e)["schritt"]["id"], "geerbte", "ein Angebot zaehlt nicht als geerbter Wagen")
+	e.append({"id": "sichtpruefung_durchgefuehrt", "parameter": {"fahrzeug": "f1"}})
+	pruefe_gleich(Einstieg.stand(e)["schritt"]["id"], "auszeichnen")
+	pruefe_gleich(Einstieg.stand(e)["erledigt"], 3, "greta, geerbte und angebot (in beliebiger Reihenfolge)")
+	for eid in ["fahrzeug_inseriert", "fahrzeug_gekauft", "tag_abgeschlossen", "verhandlung_geschlossen", "hu_vorgefuehrt"]:
+		e.append({"id": eid, "parameter": {}})
+	pruefe_wahr(Einstieg.stand(e)["schritt"].is_empty(), "alles erledigt")
+	pruefe_gleich(Einstieg.stand(e)["erledigt"], Einstieg.SCHRITTE.size())
+
+
+func test_einstellungen_speichern_und_laden() -> void:
+	var pfad := "user://test_einstellungen.cfg"
+	pruefe_gleich(Einstellungen.lade(pfad + ".fehlt")["sprache"], "de", "Vorgabe ohne Datei")
+	Einstellungen.setze("lautstaerke", 0.3, pfad)
+	Einstellungen.setze("einstieg_uebersprungen", true, pfad)
+	var w := Einstellungen.lade(pfad)
+	pruefe_nahe(float(w["lautstaerke"]), 0.3, 1e-6)
+	pruefe_wahr(w["einstieg_uebersprungen"])
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(pfad))
+
+
+func test_backen_spart_flaechen_und_teilt_materialien() -> void:
+	var a := FahrzeugModell.baue(typen["kompaktklasse"], Color.RED, {}, "", true)
+	var b := FahrzeugModell.baue(typen["mittelklasse"], Color.RED, {}, "", true)
+	var vorher := FahrzeugModell.flaechen(a)
+	FahrzeugModell.backe(a)
+	FahrzeugModell.backe(b)
+	var nachher := FahrzeugModell.flaechen(a)
+	pruefe_wahr(nachher * 2 < vorher, "Flaechen: %d statt %d" % [nachher, vorher])
+	pruefe_gleich(a.get_children().filter(func(k): return k.name.begins_with("Rad_")).size(), 4, "Raeder bleiben drehbar")
+	var ma: Mesh = a.get_node("Gebacken").mesh
+	var mb: Mesh = b.get_node("Gebacken").mesh
+	var geteilt := 0
+	for i in ma.get_surface_count():
+		for j in mb.get_surface_count():
+			if ma.surface_get_material(i) == mb.surface_get_material(j):
+				geteilt += 1
+	pruefe_wahr(geteilt >= 3, "gleiche Materialien geteilt: %d" % geteilt)
+	var aabb_vorher := FahrzeugModell.baue(typen["kompaktklasse"], Color.RED, {}, "", false)
+	pruefe_wahr(a.get_node("Gebacken").get_aabb().size.z > float(typen["kompaktklasse"]["laenge"]) * 0.9, "Form bleibt")
+	aabb_vorher.free()
+	a.free()
+	b.free()
+
+
+func test_spielfigur_modell() -> void:
+	# AP20: die Figur steht auf dem Boden, ist rund 1,8 m gross und nimmt die Farben aus den Paletten.
+	var f := Spielfigur.baue({"haut": 3, "haar": 7, "kleidung": 2})
+	var oben := 0.0
+	for k in f.find_children("*", "MeshInstance3D", true, false):
+		var m := k as MeshInstance3D
+		var gelenk := (m.get_parent() as Node3D).position.y if m.get_parent() != f else 0.0
+		oben = maxf(oben, gelenk + m.position.y + m.get_aabb().size.y * 0.5)
+	pruefe_wahr(f.get_node_or_null("Bein_L") != null and f.get_node_or_null("Arm_R") != null, "Gelenke fuer die Geh-Animation")
+	Spielfigur.bewege(f, PI * 0.5, 1.0)
+	pruefe_wahr(absf((f.get_node("Bein_L") as Node3D).rotation.x) > 0.5, "Bein schwingt")
+	pruefe_wahr(oben > 1.7 and oben < 1.9, "Groesse %.2f m" % oben)
+	pruefe_gleich(Spielfigur.farbe(Spielfigur.HAAR, 99), Spielfigur.HAAR[-1], "Index wird begrenzt")
+	f.free()
+
+
+func test_vor_ort_erst_nach_besuch() -> void:
+	# AP22: ansehen und kaufen erst nach der Fahrt zum Verkaeufer; Fotos-Quellen und Inzahlungnahme ohne Fahrt.
+	var a := {"fahrzeug": {"einkaufsquelle": "privatinserat"}}
+	pruefe_wahr(not BoerseFenster.vor_ort(a), "Privatinserat: erst hinfahren")
+	a["besucht"] = true
+	pruefe_wahr(BoerseFenster.vor_ort(a), "nach dem Besuch")
+	for q in ["onlineauktion", "import", "inzahlungnahme"]:
+		pruefe_wahr(BoerseFenster.vor_ort({"fahrzeug": {"einkaufsquelle": q}}), q)
+
+
+func test_antrieb_rechnet_wie_ein_auto() -> void:
+	# AP24: Drehmomentkurve, Leistungsgrenze, Schalten und Hoechstgeschwindigkeit je Segment.
+	var a := Antrieb.fuer("kompaktklasse", 0.62)
+	pruefe_nahe(a.drehmoment(3000.0), 250.0, 1e-6, "volles Drehmoment in der Mitte")
+	pruefe_wahr(a.drehmoment(1000.0) < 200.0, "unten weniger Drehmoment")
+	var omega := 5800.0 * TAU / 60.0
+	pruefe_wahr(a.drehmoment(5800.0) * omega <= 96000.0 + 1.0, "oben durch die Leistung begrenzt")
+	pruefe_gleich(a.drehmoment(6400.0), 0.0, "Begrenzer")
+	a.gang = 1
+	var geschaltet := false
+	for i in 600:
+		geschaltet = a.schritt(1.0 / 60.0, 15.0, 1.0, false) or geschaltet
+	pruefe_wahr(geschaltet and a.gang >= 2, "bei 54 km/h aus dem ersten Gang hochgeschaltet: %d" % a.gang)
+	a.schritt(1.0, 0.0, 1.0, true)
+	pruefe_gleich(a.gang, -1, "steht, S gedrueckt: Rueckwaertsgang")
+	for seg in Antrieb.SEGMENTE:
+		var x := Antrieb.fuer(seg, 0.62)
+		var kmh := x.vmax(1300.0) * 3.6
+		pruefe_wahr(kmh > 140.0 and kmh < 280.0, "%s: %d km/h" % [seg, int(kmh)])
+	pruefe_gleich(Antrieb.segment_von(typen["transporter"]), "transporter")
+	var gut := FahrbaresAuto.erzeuge(typen["kompaktklasse"], Color.WHITE, {}, "gut")
+	var zaeh := FahrbaresAuto.erzeuge(typen["kompaktklasse"], Color.WHITE, {"getriebe": 5}, "zaeh")
+	pruefe_wahr(zaeh.antrieb.schaltzeit > gut.antrieb.schaltzeit * 5.0, "Getriebe Stufe 5 schaltet zaeh")
+	gut.free()
+	zaeh.free()

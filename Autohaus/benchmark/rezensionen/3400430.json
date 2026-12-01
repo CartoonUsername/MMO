@@ -1,0 +1,453 @@
+{
+ "appid": 3400430,
+ "kurzname": "CFSS DLC (3400430)",
+ "gruppe": "dlc",
+ "abrufdatum": "2026-11-27",
+ "appdetails_http": 200,
+ "appdetails": {
+  "type": "dlc",
+  "name": "Car For Sale Simulator - PickUp & SUV",
+  "steam_appid": 3400430,
+  "required_age": 0,
+  "is_free": false,
+  "detailed_description": "<h2 class=\"bb_tag\" ><strong>Willkommen in Ihrer Traumgalerie für PickUp &amp; SUV</strong></h2><p class=\"bb_paragraph\" >Treten Sie ein in die Welt von Luxus, Power und Vielseitigkeit. In dieser speziellen Galerie bringen wir die begehrtesten Segmente des modernen Fahrens zusammen. Diese sorgfältig ausgewählte Kollektion wurde entwickelt, um den Bedürfnissen aller Fahrer gerecht zu werden – egal, ob Sie Abenteuer unter harten Offroad-Bedingungen suchen, familienfreundlichen Komfort priorisieren oder einen prestigeträchtigen Stil in der Stadt präsentieren möchten.</p><h2 class=\"bb_tag\" ><strong>Luxus, Komfort und Stadtprestige</strong></h2><p class=\"bb_paragraph\" >Lernen Sie unsere Modelle kennen, die die perfekte Mischung aus Eleganz und Kraft repräsentieren. Moderne Silhouetten mit Linien im Coupé-Stil, silberne Oberflächen und ikonische Kühlergrill-Designs ziehen im Stadtverkehr alle Blicke auf sich. Große Innenräume, die den Gipfel des Full-Size-Luxus bieten, schaffen eine Premium-Komfortzone für Familien und Führungskräfte.</p><h2 class=\"bb_tag\" ><strong>Sportliches Design und dynamische Performance</strong></h2><p class=\"bb_paragraph\" >Für diejenigen, die keine Angst haben, mutig aufzutreten, sticht der sportliche Teil unserer Kollektion hervor. Ausgestattet mit aggressiven Designlinien und stilvollen verdunkelten Details sind diese Modelle ideal für alle, die Abenteuer auf stilvolle Weise erleben möchten. Diese Fahrzeuge sind sowohl optisch beeindruckend als auch leistungsorientiert.</p><h2 class=\"bb_tag\" ><strong>Offroad-Dominanz und unaufhaltsame Kraft</strong></h2><p class=\"bb_paragraph\" >Gehen Sie an die Grenzen mit unseren robusten Modellen, die entwickelt wurden, um die härtesten Bedingungen der Natur zu meistern. Ikonische kastenförmige Designs und traditioneller Offroad-Charakter verbinden sich mit moderner Zuverlässigkeit. Charakteristische Farbtöne wie Grün und Orange unterstreichen ihre Fähigkeit, sich auf jedem Untergrund zu beweisen.</p><h2 class=\"bb_tag\" ><strong>PickUp &amp; SUV-Paket für ein perfektes Erlebnis</strong></h2><p class=\"bb_paragraph\" >Dieses Paket bietet eine einzigartige Gelegenheit, Ihr Autogeschäft auf die nächste Stufe zu heben oder das vielseitigste Fahrzeug für Ihren Lebensstil zu finden. Bereichern Sie Ihre Galerie mit dieser Kollektion, in der Qualität, Volumen und Leistung verschmelzen.</p>",
+  "about_the_game": "<h2 class=\"bb_tag\" ><strong>Willkommen in Ihrer Traumgalerie für PickUp &amp; SUV</strong></h2><p class=\"bb_paragraph\" >Treten Sie ein in die Welt von Luxus, Power und Vielseitigkeit. In dieser speziellen Galerie bringen wir die begehrtesten Segmente des modernen Fahrens zusammen. Diese sorgfältig ausgewählte Kollektion wurde entwickelt, um den Bedürfnissen aller Fahrer gerecht zu werden – egal, ob Sie Abenteuer unter harten Offroad-Bedingungen suchen, familienfreundlichen Komfort priorisieren oder einen prestigeträchtigen Stil in der Stadt präsentieren möchten.</p><h2 class=\"bb_tag\" ><strong>Luxus, Komfort und Stadtprestige</strong></h2><p class=\"bb_paragraph\" >Lernen Sie unsere Modelle kennen, die die perfekte Mischung aus Eleganz und Kraft repräsentieren. Moderne Silhouetten mit Linien im Coupé-Stil, silberne Oberflächen und ikonische Kühlergrill-Designs ziehen im Stadtverkehr alle Blicke auf sich. Große Innenräume, die den Gipfel des Full-Size-Luxus bieten, schaffen eine Premium-Komfortzone für Familien und Führungskräfte.</p><h2 class=\"bb_tag\" ><strong>Sportliches Design und dynamische Performance</strong></h2><p class=\"bb_paragraph\" >Für diejenigen, die keine Angst haben, mutig aufzutreten, sticht der sportliche Teil unserer Kollektion hervor. Ausgestattet mit aggressiven Designlinien und stilvollen verdunkelten Details sind diese Modelle ideal für alle, die Abenteuer auf stilvolle Weise erleben möchten. Diese Fahrzeuge sind sowohl optisch beeindruckend als auch leistungsorientiert.</p><h2 class=\"bb_tag\" ><strong>Offroad-Dominanz und unaufhaltsame Kraft</strong></h2><p class=\"bb_paragraph\" >Gehen Sie an die Grenzen mit unseren robusten Modellen, die entwickelt wurden, um die härtesten Bedingungen der Natur zu meistern. Ikonische kastenförmige Designs und traditioneller Offroad-Charakter verbinden sich mit moderner Zuverlässigkeit. Charakteristische Farbtöne wie Grün und Orange unterstreichen ihre Fähigkeit, sich auf jedem Untergrund zu beweisen.</p><h2 class=\"bb_tag\" ><strong>PickUp &amp; SUV-Paket für ein perfektes Erlebnis</strong></h2><p class=\"bb_paragraph\" >Dieses Paket bietet eine einzigartige Gelegenheit, Ihr Autogeschäft auf die nächste Stufe zu heben oder das vielseitigste Fahrzeug für Ihren Lebensstil zu finden. Bereichern Sie Ihre Galerie mit dieser Kollektion, in der Qualität, Volumen und Leistung verschmelzen.</p>",
+  "short_description": "Willkommen in Ihrer Traumgalerie für Pickups und SUV 🚙",
+  "fullgame": {
+   "appid": "2248760",
+   "name": "Car For Sale Simulator"
+  },
+  "supported_languages": "Englisch, Türkisch, Französisch, Italienisch, Deutsch, Spanisch – Spanien, Japanisch, Russisch, Arabisch, Brasilianisches Portugiesisch, Dänisch, Niederländisch, Finnisch, Chinesisch (traditionell), Polnisch, Ungarisch, Norwegisch, Portugiesisch – Portugal, Ukrainisch, Griechisch, Tschechisch, Schwedisch",
+  "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/9476b15ece3de9a1b31c24a7fa26537c35ff86de/header.jpg?t=1787816871",
+  "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/f42e7aae19732f2e16fe54044159da9f3cdee37a/capsule_231x87.jpg?t=1787816871",
+  "capsule_imagev5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/f42e7aae19732f2e16fe54044159da9f3cdee37a/capsule_184x69.jpg?t=1787816871",
+  "website": null,
+  "pc_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus<br></li><li><strong>Betriebssystem:</strong> -<br></li><li><strong>Prozessor:</strong> -<br></li><li><strong>Grafik:</strong> -<br></li><li><strong>Soundkarte:</strong> -<br></li><li><strong>VR-Unterstützung:</strong> -<br></li><li><strong>Zusätzliche Anmerkungen:</strong> -</li></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus<br></li><li><strong>Betriebssystem:</strong> -<br></li><li><strong>Prozessor:</strong> -<br></li><li><strong>Grafik:</strong> -<br></li><li><strong>Soundkarte:</strong> -<br></li><li><strong>VR-Unterstützung:</strong> -<br></li><li><strong>Zusätzliche Anmerkungen:</strong> -</li></ul>"
+  },
+  "mac_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "linux_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "developers": [
+   "Red Axe Games"
+  ],
+  "price_overview": {
+   "currency": "EUR",
+   "initial": 299,
+   "final": 239,
+   "discount_percent": 20,
+   "initial_formatted": "2,99€",
+   "final_formatted": "2,39€"
+  },
+  "packages": [
+   1202984
+  ],
+  "package_groups": [
+   {
+    "name": "default",
+    "title": "Car For Sale Simulator - PickUp & SUV kaufen",
+    "description": "",
+    "selection_text": "Kaufoption auswählen",
+    "save_text": "",
+    "display_type": 0,
+    "is_recurring_subscription": "false",
+    "subs": [
+     {
+      "packageid": 1202984,
+      "percent_savings_text": "-20% ",
+      "percent_savings": 0,
+      "option_text": "Car For Sale Simulator 2023 - PickUp & SUV - <span class=\"discount_original_price\">2,99€</span> 2,39€",
+      "option_description": "",
+      "can_get_free_license": "0",
+      "is_free_license": false,
+      "price_in_cents_with_discount": 239
+     }
+    ]
+   }
+  ],
+  "platforms": {
+   "windows": true,
+   "mac": false,
+   "linux": false
+  },
+  "categories": [
+   {
+    "id": 2,
+    "description": "Einzelspieler"
+   },
+   {
+    "id": 1,
+    "description": "Mehrspieler"
+   },
+   {
+    "id": 9,
+    "description": "Koop"
+   },
+   {
+    "id": 38,
+    "description": "Online-Koop"
+   },
+   {
+    "id": 48,
+    "description": "LAN-Koop"
+   },
+   {
+    "id": 21,
+    "description": "Zusatzinhalte"
+   },
+   {
+    "id": 22,
+    "description": "Steam-Errungenschaften"
+   },
+   {
+    "id": 29,
+    "description": "Steam-Sammelkarten"
+   },
+   {
+    "id": 55,
+    "description": "Unterstützung für DUALSHOCK Controller"
+   },
+   {
+    "id": 56,
+    "description": "Unterstützung für DUALSHOCK Controller"
+   },
+   {
+    "id": 57,
+    "description": "DualSense-Controllerunterstützung"
+   },
+   {
+    "id": 58,
+    "description": "DualSense-Controllerunterstützung"
+   },
+   {
+    "id": 18,
+    "description": "Teilweise Controllerunterstützung"
+   },
+   {
+    "id": 23,
+    "description": "Steam Cloud"
+   },
+   {
+    "id": 15,
+    "description": "Statistiken"
+   },
+   {
+    "id": 25,
+    "description": "Steam-Bestenlisten"
+   },
+   {
+    "id": 62,
+    "description": "Familienbibliothek"
+   }
+  ],
+  "genres": [
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 0,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/db8e88067e222af1ab2aefda6f3bf42b161e323b/ss_db8e88067e222af1ab2aefda6f3bf42b161e323b.600x338.jpg?t=1787816871",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/db8e88067e222af1ab2aefda6f3bf42b161e323b/ss_db8e88067e222af1ab2aefda6f3bf42b161e323b.1920x1080.jpg?t=1787816871"
+   },
+   {
+    "id": 1,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/6bd05afb2ac1ce8a19b2d6984e5126deb6c0192e/ss_6bd05afb2ac1ce8a19b2d6984e5126deb6c0192e.600x338.jpg?t=1787816871",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/6bd05afb2ac1ce8a19b2d6984e5126deb6c0192e/ss_6bd05afb2ac1ce8a19b2d6984e5126deb6c0192e.1920x1080.jpg?t=1787816871"
+   },
+   {
+    "id": 2,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/9a78ae239f4f67c5ec1248720dc3c551c79f7e64/ss_9a78ae239f4f67c5ec1248720dc3c551c79f7e64.600x338.jpg?t=1787816871",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/9a78ae239f4f67c5ec1248720dc3c551c79f7e64/ss_9a78ae239f4f67c5ec1248720dc3c551c79f7e64.1920x1080.jpg?t=1787816871"
+   },
+   {
+    "id": 3,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/7f691e23cd294723d28791d90353f2fb8c452000/ss_7f691e23cd294723d28791d90353f2fb8c452000.600x338.jpg?t=1787816871",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/7f691e23cd294723d28791d90353f2fb8c452000/ss_7f691e23cd294723d28791d90353f2fb8c452000.1920x1080.jpg?t=1787816871"
+   },
+   {
+    "id": 4,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/a8382cc8cc8be78b268b63807aa5cedd748ad51b/ss_a8382cc8cc8be78b268b63807aa5cedd748ad51b.600x338.jpg?t=1787816871",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/a8382cc8cc8be78b268b63807aa5cedd748ad51b/ss_a8382cc8cc8be78b268b63807aa5cedd748ad51b.1920x1080.jpg?t=1787816871"
+   },
+   {
+    "id": 5,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/2f917c426f03fe643b0d586d8f3d2c52dc0334a8/ss_2f917c426f03fe643b0d586d8f3d2c52dc0334a8.600x338.jpg?t=1787816871",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/2f917c426f03fe643b0d586d8f3d2c52dc0334a8/ss_2f917c426f03fe643b0d586d8f3d2c52dc0334a8.1920x1080.jpg?t=1787816871"
+   },
+   {
+    "id": 6,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/953e79bc7dc6a1708ea35cd1d1a2133ea3e77c52/ss_953e79bc7dc6a1708ea35cd1d1a2133ea3e77c52.600x338.jpg?t=1787816871",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/953e79bc7dc6a1708ea35cd1d1a2133ea3e77c52/ss_953e79bc7dc6a1708ea35cd1d1a2133ea3e77c52.1920x1080.jpg?t=1787816871"
+   },
+   {
+    "id": 7,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/089676977008daede4dddb367cbc1fc8a8dcf003/ss_089676977008daede4dddb367cbc1fc8a8dcf003.600x338.jpg?t=1787816871",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/089676977008daede4dddb367cbc1fc8a8dcf003/ss_089676977008daede4dddb367cbc1fc8a8dcf003.1920x1080.jpg?t=1787816871"
+   },
+   {
+    "id": 8,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/715802d2950247b7a154c27d69b33aaf65316bd9/ss_715802d2950247b7a154c27d69b33aaf65316bd9.600x338.jpg?t=1787816871",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/715802d2950247b7a154c27d69b33aaf65316bd9/ss_715802d2950247b7a154c27d69b33aaf65316bd9.1920x1080.jpg?t=1787816871"
+   }
+  ],
+  "release_date": {
+   "coming_soon": false,
+   "date": "10. Dez. 2025"
+  },
+  "support_info": {
+   "url": "http://redaxegames.com/",
+   "email": "contact@redaxegames.com"
+  },
+  "background": "https://store.akamai.steamstatic.com/images/storepagebackground/app/3400430?t=1787816871",
+  "background_raw": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400430/7b7d8ad8f5ff28c475112fef7a2c6fadd19afb6d/page_bg_raw.jpg?t=1787816871",
+  "content_descriptors": {
+   "ids": [],
+   "notes": null
+  },
+  "ratings": {
+   "dejus": {
+    "rating": "l"
+   },
+   "steam_germany": {
+    "rating_generated": "1",
+    "rating": "12",
+    "required_age": "12",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   },
+   "igrs": {
+    "rating_generated": "1",
+    "rating": "3",
+    "required_age": "3",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": "Interaksi Daring"
+   }
+  }
+ },
+ "histogram_http": 200,
+ "histogram": {
+  "success": 1,
+  "results": {
+   "start_date": 1765411200,
+   "end_date": 1791072000,
+   "weeks": [],
+   "rollups": [
+    {
+     "date": 1765411200,
+     "recommendations_up": 4,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1766620800,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1770854400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1775692800,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1776902400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1784764800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790812800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    }
+   ],
+   "rollup_type": "week",
+   "recent": [
+    {
+     "date": 1788566400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1788652800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1788739200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1788825600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1788912000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1788998400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1789084800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1789171200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1789257600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1789344000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1789430400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1789516800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1789603200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1789689600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1789776000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1789862400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1789948800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790035200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790121600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790208000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790294400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790380800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790467200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790553600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790640000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790726400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790812800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790899200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790985600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1791072000,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    }
+   ]
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "news_http": 200,
+ "news": {
+  "appnews": {
+   "appid": 3400430,
+   "newsitems": [],
+   "count": 0
+  }
+ },
+ "achievements_http": 403,
+ "achievements": null
+}

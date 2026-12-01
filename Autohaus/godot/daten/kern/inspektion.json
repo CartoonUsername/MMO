@@ -1,0 +1,3801 @@
+{
+  "kapitel": "K9",
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-11-27",
+  "_hinweis": "Einkauf, Inspektion und Maengeldiagnose des Spiels 'Autohaus' (Arbeitstitel). Diese Datei legt fest, WELCHE Pruefschritte es gibt, WELCHE Maengel sie aufdecken koennen und WORAN man sie vorher erkennt. Sie legt NICHT fest, was ein konkretes Fahrzeug kostet (das rechnet K1 aus daten/preismodell.json) und nicht, welcher Mangel an welchem Modell auftritt (das steht in daten/fahrzeuge.json).",
+  "_status": "Vorschlag (Claude, autorisiert nach CLAUDE.md). ALLE ZAHLEN SIND PLATZHALTER. Jede Zahl nennt ihre Herkunft: belegt (Quelle in R1, R2, R11, R12 oder eigene WebSearch vom 2026-11-27), abgeleitet (aus daten/fahrzeuge.json oder daten/preismodell.json gerechnet) oder Schaetzung (ausdruecklich benannt).",
+  "_verbindlich": "Fairnessregel: Jeder Mangel hat mindestens einen Hinweis, der vor dem Kauf wahrnehmbar ist, und mindestens einen Pruefschritt, der ihn bestaetigt. Jedes Betrugsmuster hat mindestens drei Hinweise und eine Gegenprobe. Es gibt keinen Mangel, der nur durch Zufall oder nur nach dem Kauf erkennbar ist (R2 Abschnitt 20.4).",
+  "quellen": {
+    "preise_und_kosten": "R1 (Gebrauchtwagenpreise), K1 daten/preismodell.json",
+    "praxis_und_recht": "R2 (Haendlerpraxis und Recht), Abschnitte 6 bis 9, 11, 12, 17, 20.2 und 20.4",
+    "verkaufsgespraech": "R11 (Verkaufsgespraech in der Praxis), Abschnitt 8",
+    "meisterschaft": "R9 (Mechanikenkatalog), M06 bis M11, M14, M16, M20, M23",
+    "tempo": "R10 (Tagesstruktur und Feedback), Abschnitte K und K.1",
+    "floskeln": "Eigene WebSearch vom 2026-11-27: ADAC, AutoBild, carvertical.com, anwaltonline.com (OLG Muenchen), Europaeisches Verbraucherzentrum, bussgeldkatalog.org. Belegstaerke je Eintrag in anzeigenfloskeln[].belegstaerke.",
+    "fehlt": "Dauern der Pruefschritte sind in keiner Quelle belegt (R2 Abschnitt 8 nennt das ausdruecklich als Luecke). Wertminderungen je Einzelmangel sind nirgends quantifiziert. Die Tachomanipulationsquote bleibt offener Parameter (R1 Abschnitt 5.8, Spanne 2 bis 30 Prozent)."
+  },
+  "lesarten": {
+    "erkennbarkeit_prozent": "Wahrscheinlichkeit, dass der Hinweis im zugehoerigen Pruefschritt ueberhaupt angezeigt wird, bevor die Diagnosestufe des Spielers hinzugerechnet wird. Formel: p_sichtbar = min(97, erkennbarkeit_prozent + diagnosebonus(bauteil) + bedingungsbonus). Der Wert ist nie ein Wuerfel ueber den Mangel selbst, sondern ueber die Anzeige des Hinweises.",
+    "diagnosebonus": "Aus der Meisterschaftsleiste 'diagnose' (Kanon meisterschaftsbereiche): Stufe 1 bis 5 ergibt 0, 6, 12, 18, 24 Prozentpunkte; je Bauteil zusaetzlich bis 10 Punkte aus der Enzyklopaedie (R9 M14: Wissen, das nuetzt). Schaetzung, in Balancetests zu pruefen.",
+    "bedingungsbonus": "Tageslicht und trockenes Wetter +10, Dunkelheit oder Regen -20 (R11 Abschnitt 8: nur bei Tageslicht und trockenem Wetter besichtigen). Kaltstart nur am Morgen moeglich. Erschoepfung (Kanon erholungszustaende) -10 bis -20 - das ist die einzige Stelle, an der das Privatleben in die Diagnose wirkt (K5 Schnittstelle privatleben_wirkung).",
+    "trefferwahrscheinlichkeit": "Zuverlaessigkeit des Pruefschritts auf das, was er abdeckt: Anteil der vorhandenen Maengel seiner Baugruppen, die er sicher als Befund ausgibt. Was er nicht abdeckt, findet er nie - das ist der Unterschied zwischen 'nicht gefunden' und 'nicht geprueft', und er steht so in der Oberflaeche.",
+    "preisfaktor_bereich": "Faktor auf den Marktwert aus K1 (Schnittstelle marktwert). 0,75 heisst: typische Forderung liegt bei 75 Prozent des Marktwerts. Abgeleitet aus K1 einkauf.abschlag_erwartet als 1 minus Abschlag plus/minus Streuung.",
+    "maengelrisiko": "Faktor auf die Mangelwahrscheinlichkeit aus daten/fahrzeuge.json (dort wahrscheinlichkeit_lesart). 1,0 ist der Katalogwert. Gezogen wird einmal bei der Erzeugung des Fahrzeugs aus dem Seed.",
+    "verdeckter_anteil_prozent": "Anteil der Maengel, die ohne den passenden Pruefschritt nicht einmal als Hinweis auftauchen. Hoch bei Onlineauktion und Import, weil dort nicht besichtigt wird."
+  },
+  "hinweisarten": [
+    {
+      "id": "sichtbar",
+      "name_de": "Sichtbar",
+      "name_en": "Visible",
+      "bedeutung": "Mit den Augen am Fahrzeug zu finden, oft nur bei Tageslicht und trockenem Wetter (R11 Abschnitt 8)."
+    },
+    {
+      "id": "hoerbar",
+      "name_de": "Hoerbar",
+      "name_en": "Audible",
+      "bedeutung": "Nur mit laufendem Motor oder in Fahrt zu hoeren; Radio aus, Fenster auf."
+    },
+    {
+      "id": "fahrverhalten",
+      "name_de": "Im Fahrverhalten",
+      "name_en": "In the way it drives",
+      "bedeutung": "Nur auf der Probefahrt zu spueren: Lenkung, Bremsweg, Schaltvorgang, Spurtreue."
+    },
+    {
+      "id": "geruch",
+      "name_de": "Geruch",
+      "name_en": "Smell",
+      "bedeutung": "Nase im Innenraum und am Motorraum. Der einzige Hinweis, den keine Politur verdeckt."
+    },
+    {
+      "id": "papier",
+      "name_de": "Im Papier",
+      "name_en": "In the paperwork",
+      "bedeutung": "Zulassungsbescheinigung, Serviceheft, HU-Berichte, Rechnungen - und vor allem das, was dort fehlt."
+    },
+    {
+      "id": "messbar",
+      "name_de": "Messbar",
+      "name_en": "Measurable",
+      "bedeutung": "Nur mit Geraet: Lackschichtmessung, Fehlerspeicher, Batterietest, Bremsenpruefstand."
+    },
+    {
+      "id": "tastbar",
+      "name_de": "Tastbar",
+      "name_en": "By touch",
+      "bedeutung": "Mit der Hand zu finden: Spiel am Rad, feuchte Daemmung, Kante hinter dem Radlauf."
+    }
+  ],
+  "schweregrade": [
+    {
+      "id": "kosmetisch",
+      "stufe": 1,
+      "name_de": "Kosmetisch",
+      "name_en": "Cosmetic",
+      "bedeutung": "Nur Eindruck und Preis, keine Technik. Aufbereitung hilft, Politur ersetzt nichts."
+    },
+    {
+      "id": "leicht",
+      "stufe": 2,
+      "name_de": "Leicht",
+      "name_en": "Minor",
+      "bedeutung": "Kleine Reparatur, kein Risiko fuer den Kunden; fuer die HU meist unkritisch."
+    },
+    {
+      "id": "mittel",
+      "stufe": 3,
+      "name_de": "Mittel",
+      "name_en": "Moderate",
+      "bedeutung": "Spuerbare Reparatur, Offenlegung im Verkaufsgespraech sinnvoll."
+    },
+    {
+      "id": "schwer",
+      "stufe": 4,
+      "name_de": "Schwer",
+      "name_en": "Major",
+      "bedeutung": "Reparatur kann die ganze Marge fressen; Entscheidung Reparieren oder Weitergeben."
+    },
+    {
+      "id": "sicherheitsrelevant",
+      "stufe": 5,
+      "name_de": "Sicherheitsrelevant",
+      "name_en": "Safety-critical",
+      "bedeutung": "Darf nicht verkauft werden, ohne behoben oder ausdruecklich offengelegt zu sein; faellt bei der HU durch."
+    }
+  ],
+  "pruefschritte": [
+    {
+      "id": "inserat_lesen",
+      "name_de": "Anzeige lesen",
+      "name_en": "Read the listing",
+      "kosten_eur": 0,
+      "dauer_minuten": 3,
+      "kanon_pruefstufe": null,
+      "deckt_auf": [
+        "papiere",
+        "floskeln",
+        "betrug"
+      ],
+      "trefferwahrscheinlichkeit": 55,
+      "voraussetzung": null,
+      "beschreibung": "Die Anzeige ist die erste Informationsquelle: Pflichtangaben, Fotos, Formulierungen, Luecken. Kostet nichts und entscheidet, welche Besichtigung sich lohnt.",
+      "zeigt": "Warnzeichen aus den Floskeln, fehlende Pflichtangaben, Preis gegen Markt, Widerspruch zwischen Text und Fotos.",
+      "quelle": "R2 Abschnitt 17 (Indizien von Fake-Inseraten); WebSearch 2026-11-27 (AutoBild, ADAC, carVertical - siehe Kapitel Abschnitt 3)"
+    },
+    {
+      "id": "nachfrage_telefon",
+      "name_de": "Nachfrage beim Verkaeufer",
+      "name_en": "Ask the seller",
+      "kosten_eur": 0,
+      "dauer_minuten": 6,
+      "kanon_pruefstufe": null,
+      "deckt_auf": [
+        "papiere",
+        "betrug",
+        "floskeln"
+      ],
+      "trefferwahrscheinlichkeit": 45,
+      "voraussetzung": null,
+      "beschreibung": "Drei Fragen am Telefon: Wie viele Halter, warum der Verkauf, liegen Serviceheft und HU-Berichte vor? Nicht die Antwort zaehlt, sondern ob sie zur Anzeige passt.",
+      "zeigt": "Ausweichende Antworten, Floskeln statt Auskunft, Weigerung bei Besichtigung oder Papieren.",
+      "quelle": "ADAC (ausweichende Antworten als Warnzeichen), WebSearch 2026-11-27; Kanon-Ereignis angebot_angefragt"
+    },
+    {
+      "id": "sichtpruefung",
+      "name_de": "Sichtpruefung",
+      "name_en": "Visual inspection",
+      "kosten_eur": 0,
+      "dauer_minuten": 20,
+      "kanon_pruefstufe": "sichtpruefung",
+      "deckt_auf": [
+        "karosserie",
+        "lack",
+        "reifen",
+        "bremsen",
+        "innenraum"
+      ],
+      "trefferwahrscheinlichkeit": 70,
+      "voraussetzung": "Besichtigungstermin; bei Dunkelheit oder Regen 20 Prozentpunkte weniger",
+      "beschreibung": "Einmal rundherum, in die Radlaeufe, auf die Spaltmasse, in den Innenraum. Kostet nur Zeit und findet den groessten Teil der teuren Oberflaechenschaeden.",
+      "zeigt": "Rost, Unfallspuren, Spaltmasse, Lackzustand, Reifenalter und Profil, Verschleiss im Innenraum.",
+      "quelle": "Kanon pruefstufen.sichtpruefung; Kosten und Dauer K1 (preismodell.json einkauf.pruefstufen: 0 EUR)"
+    },
+    {
+      "id": "innenraum_oeffnen",
+      "name_de": "Teppich und Reserveradmulde",
+      "name_en": "Carpet and spare wheel well",
+      "kosten_eur": 0,
+      "dauer_minuten": 10,
+      "kanon_pruefstufe": "sichtpruefung",
+      "deckt_auf": [
+        "innenraum",
+        "elektrik",
+        "karosserie",
+        "geruch"
+      ],
+      "trefferwahrscheinlichkeit": 75,
+      "voraussetzung": "Der Verkaeufer muss es erlauben; eine Weigerung ist selbst ein Hinweis",
+      "beschreibung": "Teppich anheben, Daemmung druecken, Reserveradmulde oeffnen, an den Sitzschienen entlangfahren. Der Schritt, der Hochwasserfahrzeuge auffliegen laesst.",
+      "zeigt": "Feuchtigkeit und Schlammrand unter der Daemmung, Rost an Sitzschienen, muffiger Geruch, Wasserflecken.",
+      "quelle": "R2 Abschnitt 17 (Quellen 100, 101: Feuchtigkeit in Teppich, Daemmung, Reserveradmulde, Rost an Sitzschienen)"
+    },
+    {
+      "id": "kaltstart",
+      "name_de": "Kaltstart",
+      "name_en": "Cold start",
+      "kosten_eur": 0,
+      "dauer_minuten": 5,
+      "kanon_pruefstufe": "probefahrt",
+      "deckt_auf": [
+        "motor",
+        "elektrik"
+      ],
+      "trefferwahrscheinlichkeit": 65,
+      "voraussetzung": "Fahrzeug darf nicht vorgewaermt sein - deshalb Termin am Morgen vereinbaren",
+      "beschreibung": "Der billigste Technikhinweis des Spiels: der erste Start eines kalten Motors. Ein vorgewaermter Motor verschweigt genau das, was man hoeren will.",
+      "zeigt": "Startverhalten, blauer oder weisser Rauch, Kettenrasseln in den ersten Sekunden, Ladekontrolle, Fehlerlampen.",
+      "quelle": "ADAC (Floskel 'der wurde ein paar Tage nicht gefahren' als Ausrede fuer schlechtes Anspringen), WebSearch 2026-11-27"
+    },
+    {
+      "id": "probefahrt",
+      "name_de": "Probefahrt",
+      "name_en": "Test drive",
+      "kosten_eur": 0,
+      "dauer_minuten": 30,
+      "kanon_pruefstufe": "probefahrt",
+      "deckt_auf": [
+        "getriebe",
+        "fahrwerk",
+        "bremsen",
+        "motor"
+      ],
+      "trefferwahrscheinlichkeit": 75,
+      "voraussetzung": "Zulassung oder Kurzzeitkennzeichen (90 EUR, K1 nebenkosten); mindestens 30 Minuten gemischte Strecke",
+      "beschreibung": "Selbst fahren, nicht mitfahren. Radio aus, Fenster auf, eine Vollbremsung auf freier Strecke, einmal Kopfsteinpflaster, einmal Landstrasse.",
+      "zeigt": "Schaltrucken, Kupplung, Poltern, Spurtreue, Bremsweg und Rubbeln, Leistung und Laufruhe unter Last.",
+      "quelle": "Kanon pruefstufen.probefahrt; R11 Abschnitt 8 (mindestens 30 Minuten, gemischte Strecke, selbst fahren)"
+    },
+    {
+      "id": "papierpruefung",
+      "name_de": "Papiere gegeneinander lesen",
+      "name_en": "Cross-read the documents",
+      "kosten_eur": 0,
+      "dauer_minuten": 15,
+      "kanon_pruefstufe": null,
+      "deckt_auf": [
+        "papiere",
+        "historie",
+        "betrug"
+      ],
+      "trefferwahrscheinlichkeit": 80,
+      "voraussetzung": "Der Verkaeufer legt ZB I und II, Serviceheft und HU-Berichte vor",
+      "beschreibung": "Zulassungsbescheinigung, Serviceheft, HU-Berichte und Rechnungen nebeneinander. Nicht einzeln lesen, sondern gegeneinander: Daten, Kilometerstaende, Halterzahl, Schluessel.",
+      "zeigt": "Widersprueche in Kilometerstaenden, Luecken zwischen Belegen, mehr Halter als angegeben, beschaedigtes Rubbelfeld, Verkaeufer nicht in der ZB II.",
+      "quelle": "R2 Abschnitt 7 (ZB II nennt nur zwei Halter, HU-Staende seit Mai 2018, Rubbelfeld pruefbar)"
+    },
+    {
+      "id": "historienabgleich",
+      "name_de": "Historienabgleich",
+      "name_en": "History check",
+      "kosten_eur": 15,
+      "dauer_minuten": 10,
+      "kanon_pruefstufe": null,
+      "deckt_auf": [
+        "historie",
+        "betrug",
+        "papiere"
+      ],
+      "trefferwahrscheinlichkeit": 70,
+      "voraussetzung": "Fahrzeugidentnummer vom Fahrzeug, nicht aus der Anzeige",
+      "beschreibung": "Abfrage der gespeicherten Lebensdaten zur Fahrzeugidentnummer. Zeigt, was andere eingetragen haben - und schweigt ueber alles, was niemand eingetragen hat.",
+      "zeigt": "Gemeldete Kilometerstaende, Vorhalterzahl, eingetragene Schadenfaelle, Herkunftsland.",
+      "quelle": "R2 Abschnitt 17 (VIN-Historie kann Bergungs- oder Hochwassertitel zeigen, Quelle 99); Preis ist Schaetzung (Spielpreis)"
+    },
+    {
+      "id": "lackschichtmessung",
+      "name_de": "Lackschichtmessung",
+      "name_en": "Paint thickness measurement",
+      "kosten_eur": 29,
+      "dauer_minuten": 15,
+      "kanon_pruefstufe": "vollcheck",
+      "deckt_auf": [
+        "lack",
+        "karosserie"
+      ],
+      "trefferwahrscheinlichkeit": 90,
+      "voraussetzung": "Messgeraet im Betrieb (einmalige Anschaffung) oder Pruefstelle",
+      "beschreibung": "Schichtdicke an allen Blechteilen. Zwei Werte reichen: der Werkswert und der Wert daneben. Wo die Zahl springt, ist gearbeitet worden.",
+      "zeigt": "Nachlackierung, Spachtel, ersetzte Teile, Umfang eines Unfallschadens.",
+      "quelle": "R2 Abschnitt 8 (TUEV NORD Gebrauchtwagencheck 89 EUR mit Lackschichtmessung, 80 Pruefpunkte); Einzelpreis Schaetzung (TUEV Rheinland Proficheck 29,90 EUR als Anker)"
+    },
+    {
+      "id": "fehlerspeicher",
+      "name_de": "Fehlerspeicher auslesen",
+      "name_en": "Read the fault memory",
+      "kosten_eur": 25,
+      "dauer_minuten": 15,
+      "kanon_pruefstufe": "vollcheck",
+      "deckt_auf": [
+        "elektrik",
+        "motor",
+        "getriebe",
+        "betrug"
+      ],
+      "trefferwahrscheinlichkeit": 85,
+      "voraussetzung": "Diagnosegeraet im Betrieb; bei Fahrzeugen vor Baujahr 1996 nicht moeglich",
+      "beschreibung": "Fehlerspeicher und Wartungsintervallspeicher. Ein geloeschter Speicher ist kein Freibrief, sondern eine Frage: wer hat ihn geloescht und wann?",
+      "zeigt": "Gespeicherte Fehler, Sensorprobleme, geloeschte Speicher, Kilometerstaende aus Steuergeraeten gegen den Tacho.",
+      "quelle": "R2 Abschnitt 8 (Fehlerspeicher und Tachoabgleich als Zusatzleistung); WebSearch 2026-11-27 (Vergleich Steuergeraetestaende gegen Tacho)"
+    },
+    {
+      "id": "unterbodenpruefung",
+      "name_de": "Unterbodenpruefung auf der Hebebuehne",
+      "name_en": "Underbody inspection on the lift",
+      "kosten_eur": 20,
+      "dauer_minuten": 25,
+      "kanon_pruefstufe": "technikpruefung",
+      "deckt_auf": [
+        "karosserie",
+        "bremsen",
+        "fahrwerk",
+        "motor",
+        "getriebe"
+      ],
+      "trefferwahrscheinlichkeit": 85,
+      "voraussetzung": "Eigene Hebebuehne oder Werkstatttermin; beim Privatverkaeufer nur mit dessen Zustimmung",
+      "beschreibung": "Das Auto von unten. Zwanzig Euro Werkstattzeit, die mehr aufdecken als jede Politur verdecken kann.",
+      "zeigt": "Rost an Traegern und Schwellern, feuchte Stellen, Oelverlust, korrodierte Bremsleitungen, Spiel in Querlenkern, Schweissnaehte nach Unfall.",
+      "quelle": "R2 Abschnitt 13 (Werkstattzeit); Dauer und Preis Schaetzung aus eigenem Stundensatz 55 EUR (K1 reparatur.stundensatz_eur.eigene_werkstatt)"
+    },
+    {
+      "id": "technikpruefung",
+      "name_de": "Technikpruefung",
+      "name_en": "Technical check",
+      "kosten_eur": 49,
+      "dauer_minuten": 60,
+      "kanon_pruefstufe": "technikpruefung",
+      "deckt_auf": [
+        "motor",
+        "getriebe",
+        "fahrwerk",
+        "bremsen"
+      ],
+      "trefferwahrscheinlichkeit": 85,
+      "voraussetzung": "Werkstatttermin; Fahrzeug muss zur Werkstatt gebracht werden",
+      "beschreibung": "Technikcheck bei einer Pruefstelle: Motor, Getriebe, Fahrwerk, Bremsen, mit schriftlichem Befund.",
+      "zeigt": "Alle technischen Maengel der vier Hauptbaugruppen, ausser verdeckter Elektronik und Historie.",
+      "quelle": "K1 preismodell.json einkauf.pruefstufen.technikpruefung (49 EUR, 1 Markttag); Anker R2 Abschnitt 8 (DEKRA Technik-Check ab 49 EUR)"
+    },
+    {
+      "id": "batterietest_hv",
+      "name_de": "Hochvoltbatterie pruefen",
+      "name_en": "High-voltage battery test",
+      "kosten_eur": 69,
+      "dauer_minuten": 45,
+      "kanon_pruefstufe": "vollcheck",
+      "deckt_auf": [
+        "elektrik"
+      ],
+      "trefferwahrscheinlichkeit": 90,
+      "voraussetzung": "Zertifikat hochvolt_schein (Kanon) oder Fremdwerkstatt; nur bei elektro, vollhybrid, plugin_hybrid",
+      "beschreibung": "Zustandsbericht der Antriebsbatterie. Bei Elektrofahrzeugen die einzige Zahl, die ueber den Wert entscheidet.",
+      "zeigt": "Restkapazitaet, Zellabweichungen, Ladehistorie, Hinweise auf Feuchtigkeitsschaden.",
+      "quelle": "R2 Abschnitt 8 (Batterietest als Zusatzleistung), R1 Abschnitt 2.5 (Batteriezustand als Kaufhemmnis); Preis Schaetzung"
+    },
+    {
+      "id": "vollcheck",
+      "name_de": "Werkstatt-Vollcheck",
+      "name_en": "Full workshop check",
+      "kosten_eur": 89,
+      "dauer_minuten": 150,
+      "kanon_pruefstufe": "vollcheck",
+      "deckt_auf": [
+        "motor",
+        "getriebe",
+        "karosserie",
+        "fahrwerk",
+        "bremsen",
+        "reifen",
+        "elektrik",
+        "innenraum",
+        "lack"
+      ],
+      "trefferwahrscheinlichkeit": 92,
+      "voraussetzung": "Werkstatttermin, ein Markttag Durchlauf",
+      "beschreibung": "Achtzig Pruefpunkte mit Bericht, Lackschichtmessung und Fehlerspeicher. Deckt alle neun Baugruppen ab, aber nicht die Papierlage.",
+      "zeigt": "Alle Maengel an allen Baugruppen, einschliesslich verdeckter Elektronik.",
+      "quelle": "K1 preismodell.json einkauf.pruefstufen.vollcheck (89 EUR, 1 Markttag); R2 Abschnitt 8 (TUEV NORD 89 EUR, 80 Pruefpunkte)"
+    },
+    {
+      "id": "gutachten",
+      "name_de": "Gutachten",
+      "name_en": "Expert appraisal",
+      "kosten_eur": 299,
+      "dauer_minuten": 180,
+      "kanon_pruefstufe": "gutachten",
+      "deckt_auf": [
+        "motor",
+        "getriebe",
+        "karosserie",
+        "fahrwerk",
+        "bremsen",
+        "reifen",
+        "elektrik",
+        "innenraum",
+        "lack",
+        "historie",
+        "papiere",
+        "betrug"
+      ],
+      "trefferwahrscheinlichkeit": 97,
+      "voraussetzung": "Termin bei der Sachverstaendigen, drei Markttage Wartezeit",
+      "beschreibung": "Das volle Programm mit Zustandsnote, Unfallspurenanalyse und merkantilem Minderwert. Teuer, langsam, und bei teuren Fahrzeugen trotzdem die billigste Entscheidung.",
+      "zeigt": "Alles, was die anderen Schritte zeigen, plus Historienbewertung, Unfallumfang und schriftlich verwertbarer Minderwert.",
+      "quelle": "K1 preismodell.json einkauf.pruefstufen.gutachten (299 EUR, 3 Markttage); R2 Abschnitt 8 (ADAC Premium bis 299 EUR)"
+    }
+  ],
+  "pruefroutinen": [
+    {
+      "id": "routine_kurz",
+      "name_de": "Kurzrunde",
+      "name_en": "Quick round",
+      "schritte": [
+        "inserat_lesen",
+        "sichtpruefung",
+        "kaltstart"
+      ],
+      "freischaltung": "ab 10 eigenen Besichtigungen",
+      "zeitgewinn_prozent": 25,
+      "hinweis": "Ein Klick statt drei. Gefunden werden nur Hinweise, deren Erkennbarkeit ueber der eigenen Diagnosestufe liegt - die Routine ersetzt Klicks, nicht Koennen."
+    },
+    {
+      "id": "routine_standard",
+      "name_de": "Hausrunde",
+      "name_en": "House round",
+      "schritte": [
+        "inserat_lesen",
+        "sichtpruefung",
+        "innenraum_oeffnen",
+        "kaltstart",
+        "probefahrt",
+        "papierpruefung"
+      ],
+      "freischaltung": "ab 30 Besichtigungen und Diagnosestufe 3",
+      "zeitgewinn_prozent": 35,
+      "hinweis": "Die Runde, die ein erfahrener Einkaeufer immer gleich abspult. Alles kostenlos, zusammen 83 Minuten statt 128."
+    },
+    {
+      "id": "routine_voll",
+      "name_de": "Grosse Runde",
+      "name_en": "Full round",
+      "schritte": [
+        "inserat_lesen",
+        "sichtpruefung",
+        "innenraum_oeffnen",
+        "kaltstart",
+        "probefahrt",
+        "papierpruefung",
+        "historienabgleich",
+        "lackschichtmessung",
+        "fehlerspeicher",
+        "unterbodenpruefung"
+      ],
+      "freischaltung": "ab Haendlerrang fachhaendler, eigene Hebebuehne und Messgeraet",
+      "zeitgewinn_prozent": 40,
+      "hinweis": "Fuer Fahrzeuge ueber der Pruefgrenze aus Abschnitt 9. Kostet 89 EUR Material und Werkstattzeit, nicht 492 EUR wie die Einzelschritte am Markt."
+    }
+  ],
+  "mangelarten": [
+    {
+      "id": "motor_oelverlust",
+      "bauteil": "motor",
+      "mangel": "oelverlust",
+      "name_de": "Motor: Oelverlust",
+      "schwere": "mittel",
+      "reparaturkosten_spanne": {
+        "von": 260,
+        "bis": 5400,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 21 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 260 bis 5400 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 3,
+        "bis": 9,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "technikpruefung",
+      "bestaetigt_durch": [
+        "fehlerspeicher",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 21,
+      "lehrsatz_de": "Oel am Boden ist ein Hinweis, Oel am Motor ein Befund: erst der Blick von unten sagt, ob Dichtung oder Dichtflaeche.",
+      "lehrsatz_en": "Oil on the ground is a clue, oil on the engine is a finding: only the view from below says whether it is a seal or a sealing surface.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "Dunkle, feuchte Spur am Motorblock; auf dem Stellplatz ein Fleck, der nicht vom Nachbarn ist.",
+          "text_en": "A dark, damp trail on the engine block; a stain on the parking space that is not the neighbour's."
+        },
+        {
+          "art": "geruch",
+          "pruefschritt": "kaltstart",
+          "erkennbarkeit_prozent": 45,
+          "text_de": "Nach dem Start riecht es verbrannt - Oel auf dem heissen Abgaskruemmer.",
+          "text_en": "After starting there is a burnt smell: oil on the hot exhaust manifold."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "unterbodenpruefung",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Von unten ist die Quelle eindeutig zu sehen und von Unterbodenschutz zu unterscheiden.",
+          "text_en": "From below the source is clearly visible and can be told apart from underbody sealant."
+        }
+      ],
+      "name_en": "Engine: Oil leak"
+    },
+    {
+      "id": "motor_steuerkette_laengung",
+      "bauteil": "motor",
+      "mangel": "steuerkette_laengung",
+      "name_de": "Motor: Steuerkette gelaengt",
+      "schwere": "schwer",
+      "reparaturkosten_spanne": {
+        "von": 950,
+        "bis": 1700,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 1 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 950 bis 1700 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 8,
+        "bis": 18,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "technikpruefung",
+      "bestaetigt_durch": [
+        "fehlerspeicher",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 1,
+      "lehrsatz_de": "Die Kette rasselt in den ersten drei Sekunden nach dem Kaltstart - danach schweigt sie. Wer mit warmem Motor prueft, hoert nichts.",
+      "lehrsatz_en": "The chain rattles in the first three seconds after a cold start and then goes quiet. Anyone testing a warm engine hears nothing.",
+      "hinweise": [
+        {
+          "art": "hoerbar",
+          "pruefschritt": "kaltstart",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Metallisches Rasseln in den ersten Sekunden, das mit steigender Drehzahl verschwindet.",
+          "text_en": "Metallic rattling in the first few seconds that disappears as revs rise."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 40,
+          "text_de": "Problemjahrgang des Modells im Katalog, kein Kettenwechsel in den Rechnungen.",
+          "text_en": "The model's known problem year in the catalogue, and no chain replacement in the invoices."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "fehlerspeicher",
+          "erkennbarkeit_prozent": 75,
+          "text_de": "Eingetragene Abweichung der Nockenwellenposition, auch wenn keine Lampe leuchtet.",
+          "text_en": "A recorded camshaft position deviation, even with no warning light on."
+        }
+      ],
+      "name_en": "Engine: Stretched timing chain"
+    },
+    {
+      "id": "motor_turbolader_schaden",
+      "bauteil": "motor",
+      "mangel": "turbolader_schaden",
+      "name_de": "Motor: Turbolader beschaedigt",
+      "schwere": "schwer",
+      "reparaturkosten_spanne": {
+        "von": 1100,
+        "bis": 3800,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 7 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 1100 bis 3800 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 9,
+        "bis": 20,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "technikpruefung",
+      "bestaetigt_durch": [
+        "fehlerspeicher",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 7,
+      "lehrsatz_de": "Ein Turbo stirbt angekuendigt: Pfeifen, blauer Rauch, Oelverbrauch. Drei Hinweise, zwei davon kostenlos.",
+      "lehrsatz_en": "A turbo dies with notice: whistling, blue smoke, oil consumption. Three clues, two of them free.",
+      "hinweise": [
+        {
+          "art": "hoerbar",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 65,
+          "text_de": "Sirren oder Pfeifen beim Beschleunigen, das zur Drehzahl passt, nicht zur Geschwindigkeit.",
+          "text_en": "A whine or whistle under acceleration that follows engine speed, not road speed."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Blauer Rauch beim Gasgeben nach Schubphase; oelige Spur im Ansaugschlauch.",
+          "text_en": "Blue smoke when accelerating after coasting; an oily trace in the intake hose."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "technikpruefung",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Ladedruck unter Soll, Spiel an der Welle des Laders.",
+          "text_en": "Boost pressure below target and play in the turbocharger shaft."
+        }
+      ],
+      "name_en": "Engine: Damaged turbocharger"
+    },
+    {
+      "id": "motor_kuehlwasserverlust",
+      "bauteil": "motor",
+      "mangel": "kuehlwasserverlust",
+      "name_de": "Motor: Kuehlwasserverlust",
+      "schwere": "schwer",
+      "reparaturkosten_spanne": {
+        "von": 520,
+        "bis": 3400,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 5 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 520 bis 3400 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 7,
+        "bis": 16,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "technikpruefung",
+      "bestaetigt_durch": [
+        "fehlerspeicher",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 5,
+      "lehrsatz_de": "Kuehlwasser verschwindet nie ohne Grund. Suesslicher Geruch plus weisser Rauch ist die teure Kombination.",
+      "lehrsatz_en": "Coolant never disappears without a reason. A sweet smell plus white smoke is the expensive combination.",
+      "hinweise": [
+        {
+          "art": "geruch",
+          "pruefschritt": "kaltstart",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "Suesslicher Geruch im Motorraum, feuchte Spuren am Ausgleichsbehaelter.",
+          "text_en": "A sweet smell in the engine bay and damp traces at the expansion tank."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 50,
+          "text_de": "Kalkraender am Behaelter, brauner Schlamm im Deckel, Stand unter Minimum.",
+          "text_en": "Chalky rims on the tank, brown sludge in the cap, level below minimum."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 65,
+          "text_de": "Weisser Rauch, der nach dem Warmlaufen nicht verschwindet; Temperaturanzeige wandert.",
+          "text_en": "White smoke that does not clear once warm; the temperature gauge drifts."
+        }
+      ],
+      "name_en": "Engine: Coolant loss"
+    },
+    {
+      "id": "motor_unrunder_lauf",
+      "bauteil": "motor",
+      "mangel": "unrunder_lauf",
+      "name_de": "Motor: Unrunder Lauf",
+      "schwere": "mittel",
+      "reparaturkosten_spanne": {
+        "von": 300,
+        "bis": 5600,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 8 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 300 bis 5600 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 5,
+        "bis": 12,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "technikpruefung",
+      "bestaetigt_durch": [
+        "fehlerspeicher",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 8,
+      "lehrsatz_de": "Unrunder Lauf ist der Sammelbegriff: Zuendung, Einspritzung oder Verdichtung. Der Fehlerspeicher sagt, welcher Zylinder.",
+      "lehrsatz_en": "Rough running is a collective term: ignition, injection or compression. The fault memory says which cylinder.",
+      "hinweise": [
+        {
+          "art": "hoerbar",
+          "pruefschritt": "kaltstart",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Der Motor schuettelt im Standgas, die Drehzahl pendelt.",
+          "text_en": "The engine shakes at idle and the revs hunt."
+        },
+        {
+          "art": "fahrverhalten",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Ruckeln bei gleichmaessiger Fahrt, Leistungsloch bei Teillast.",
+          "text_en": "Juddering at steady speed and a flat spot under part load."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "fehlerspeicher",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Zylinderbezogene Fehler, Laufunruhewerte ausserhalb der Toleranz.",
+          "text_en": "Cylinder-specific faults and misfire counts outside tolerance."
+        }
+      ],
+      "name_en": "Engine: Rough running"
+    },
+    {
+      "id": "getriebe_kupplung_verschlissen",
+      "bauteil": "getriebe",
+      "mangel": "kupplung_verschlissen",
+      "name_de": "Getriebe: Kupplung verschlissen",
+      "schwere": "schwer",
+      "reparaturkosten_spanne": {
+        "von": 700,
+        "bis": 3600,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 9 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 700 bis 3600 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 6,
+        "bis": 14,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "probefahrt",
+      "bestaetigt_durch": [
+        "probefahrt",
+        "fehlerspeicher",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 9,
+      "lehrsatz_de": "Die Kupplung verraet sich am Schleifpunkt, nicht am Geraeusch: wo der Punkt liegt, sagt alles.",
+      "lehrsatz_en": "A clutch gives itself away by its engagement point, not by noise: where the point sits tells you everything.",
+      "hinweise": [
+        {
+          "art": "fahrverhalten",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Schleifpunkt sehr hoch, Drehzahl steigt beim Beschleunigen schneller als das Tempo.",
+          "text_en": "A very high engagement point; revs rise faster than road speed under acceleration."
+        },
+        {
+          "art": "geruch",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 50,
+          "text_de": "Stechender Geruch nach Anfahren am Berg.",
+          "text_en": "A sharp smell after pulling away uphill."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 35,
+          "text_de": "Laufleistung weit ueber dem Wechselintervall, kein Kupplungswechsel belegt.",
+          "text_en": "Mileage well past the replacement interval with no clutch change documented."
+        }
+      ],
+      "name_en": "Transmission: Worn clutch"
+    },
+    {
+      "id": "getriebe_schaltrucken",
+      "bauteil": "getriebe",
+      "mangel": "schaltrucken",
+      "name_de": "Getriebe: Schaltrucken",
+      "schwere": "mittel",
+      "reparaturkosten_spanne": {
+        "von": 640,
+        "bis": 2400,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 5 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 640 bis 2400 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 4,
+        "bis": 10,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "probefahrt",
+      "bestaetigt_durch": [
+        "probefahrt",
+        "fehlerspeicher",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 5,
+      "lehrsatz_de": "Ein Schaltruck beim Handschalter heisst meist Lager oder Synchronring - billig im Teil, teuer in der Arbeit.",
+      "lehrsatz_en": "A jolt when shifting a manual usually means a bearing or synchroniser ring: cheap in parts, expensive in labour.",
+      "hinweise": [
+        {
+          "art": "fahrverhalten",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 75,
+          "text_de": "Der zweite Gang kratzt beim schnellen Schalten, der Hebel hakt.",
+          "text_en": "Second gear crunches when shifted quickly and the lever snags."
+        },
+        {
+          "art": "hoerbar",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Singen im Lastbetrieb, das beim Auskuppeln aufhoert.",
+          "text_en": "A singing noise under load that stops when the clutch is pressed."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "unterbodenpruefung",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "Feuchter Film am Getriebegehaeuse, Oelstand nicht pruefbar.",
+          "text_en": "A damp film on the gearbox casing and no checkable oil level."
+        }
+      ],
+      "name_en": "Transmission: Shifting jolt"
+    },
+    {
+      "id": "getriebe_automatik_ruckelt",
+      "bauteil": "getriebe",
+      "mangel": "automatik_ruckelt",
+      "name_de": "Getriebe: Automatik ruckelt",
+      "schwere": "schwer",
+      "reparaturkosten_spanne": {
+        "von": 1300,
+        "bis": 6200,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 7 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 1300 bis 6200 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 8,
+        "bis": 18,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "probefahrt",
+      "bestaetigt_durch": [
+        "probefahrt",
+        "fehlerspeicher",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 7,
+      "lehrsatz_de": "Automatikgetriebe muessen warm geprueft werden. Zwei Minuten Rollen reichen nicht - erst nach zehn Minuten zeigt sich der Fehler.",
+      "lehrsatz_en": "Automatic gearboxes must be tested warm. Two minutes of rolling is not enough: the fault shows only after ten minutes.",
+      "hinweise": [
+        {
+          "art": "fahrverhalten",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Harter Schlag beim Hochschalten, langes Suchen zwischen zwei Stufen.",
+          "text_en": "A hard thump when shifting up and long hunting between two ratios."
+        },
+        {
+          "art": "fahrverhalten",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "Nach zehn Minuten Fahrt wird das Ruckeln deutlicher, nicht schwaecher.",
+          "text_en": "After ten minutes of driving the juddering gets stronger, not weaker."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "fehlerspeicher",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Eintraege zu Wandlerschlupf oder Getriebeoeltemperatur.",
+          "text_en": "Entries for converter slip or gearbox oil temperature."
+        }
+      ],
+      "name_en": "Transmission: Juddering automatic"
+    },
+    {
+      "id": "getriebe_oelverlust",
+      "bauteil": "getriebe",
+      "mangel": "oelverlust",
+      "name_de": "Getriebe: Oelverlust",
+      "schwere": "mittel",
+      "reparaturkosten_spanne": {
+        "von": 280,
+        "bis": 1400,
+        "herkunft": "Schaetzung (Vorschlag Claude): kein Modell in daten/fahrzeuge.json fuehrt diesen Mangel; Kosten aus vergleichbaren Maengeln derselben Baugruppe abgeleitet"
+      },
+      "wertminderung_prozent": {
+        "von": 4,
+        "bis": 10,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "technikpruefung",
+      "bestaetigt_durch": [
+        "fehlerspeicher",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 0,
+      "lehrsatz_de": "Oelverlust am Getriebe ist leiser als am Motor: kein Geruch, nur ein Film. Nur von unten zu finden.",
+      "lehrsatz_en": "An oil leak at the gearbox is quieter than at the engine: no smell, just a film. Only findable from below.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "unterbodenpruefung",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Oelfilm an der Glocke oder am Simmerring der Antriebswelle.",
+          "text_en": "An oil film on the bell housing or the driveshaft seal."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 35,
+          "text_de": "Tropfenspur auf dem Stellplatz, weiter hinten als beim Motor.",
+          "text_en": "A drip trail on the parking space, further back than for the engine."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 30,
+          "text_de": "Werkstattnotiz 'Undichtigkeit beobachten' ohne Folgerechnung.",
+          "text_en": "A workshop note saying 'monitor leak' with no follow-up invoice."
+        }
+      ],
+      "name_en": "Transmission: Oil leak"
+    },
+    {
+      "id": "karosserie_rost_radlauf",
+      "bauteil": "karosserie",
+      "mangel": "rost_radlauf",
+      "name_de": "Karosserie: Rost am Radlauf",
+      "schwere": "mittel",
+      "reparaturkosten_spanne": {
+        "von": 380,
+        "bis": 5200,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 18 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 380 bis 5200 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 5,
+        "bis": 15,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "innenraum_oeffnen",
+        "lackschichtmessung",
+        "unterbodenpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 18,
+      "lehrsatz_de": "Rost am Radlauf blueht von innen. Was aussen zwei Zentimeter gross ist, ist innen eine Handflaeche.",
+      "lehrsatz_en": "Wheel-arch rust blooms from the inside. What is two centimetres across outside is a palm-sized area inside.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Blasen im Lack an der Radlaufkante, Kante blaettert.",
+          "text_en": "Blisters in the paint along the wheel-arch lip, with the lip flaking."
+        },
+        {
+          "art": "tastbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Hinter dem Radlauf gibt das Blech unter dem Daumen nach.",
+          "text_en": "Behind the wheel arch the metal gives under your thumb."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "unterbodenpruefung",
+          "erkennbarkeit_prozent": 90,
+          "text_de": "Von innen ist der wahre Umfang zu sehen, oft dreifach so gross.",
+          "text_en": "From the inside the true extent is visible, often three times as large."
+        }
+      ],
+      "name_en": "Body: Rust on the wheel arch"
+    },
+    {
+      "id": "karosserie_rost_unterboden",
+      "bauteil": "karosserie",
+      "mangel": "rost_unterboden",
+      "name_de": "Karosserie: Rost am Unterboden",
+      "schwere": "schwer",
+      "reparaturkosten_spanne": {
+        "von": 600,
+        "bis": 14000,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 11 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 600 bis 14000 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 10,
+        "bis": 30,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "technikpruefung",
+      "bestaetigt_durch": [
+        "lackschichtmessung",
+        "unterbodenpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 11,
+      "lehrsatz_de": "Unterbodenrost entscheidet ueber Reparatur oder Verschrottung. Frischer Unterbodenschutz ist ein Warnzeichen, kein Pluspunkt.",
+      "lehrsatz_en": "Underbody rust decides between repair and scrapping. Fresh underbody sealant is a warning sign, not a plus.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "unterbodenpruefung",
+          "erkennbarkeit_prozent": 90,
+          "text_de": "Aufgeplatzte Naehte an Schwellern und Traegern, blaetternde Schichten.",
+          "text_en": "Split seams at sills and members, with flaking layers."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 40,
+          "text_de": "Frischer schwarzer Unterbodenschutz an einem alten Auto - jemand hat etwas zugedeckt.",
+          "text_en": "Fresh black underbody sealant on an old car: someone has covered something up."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 45,
+          "text_de": "HU-Bericht nennt 'beginnende Korrosion tragende Teile' als geringen Mangel.",
+          "text_en": "The inspection report lists 'incipient corrosion on load-bearing parts' as a minor defect."
+        }
+      ],
+      "name_en": "Body: Rust on the underbody"
+    },
+    {
+      "id": "karosserie_spaltmass_abweichung",
+      "bauteil": "karosserie",
+      "mangel": "spaltmass_abweichung",
+      "name_de": "Karosserie: Spaltmass weicht ab",
+      "schwere": "mittel",
+      "reparaturkosten_spanne": {
+        "von": 350,
+        "bis": 2800,
+        "herkunft": "Schaetzung (Vorschlag Claude): kein Modell in daten/fahrzeuge.json fuehrt diesen Mangel; Kosten aus vergleichbaren Maengeln derselben Baugruppe abgeleitet"
+      },
+      "wertminderung_prozent": {
+        "von": 6,
+        "bis": 18,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "innenraum_oeffnen",
+        "lackschichtmessung",
+        "unterbodenpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 0,
+      "lehrsatz_de": "Spaltmasse luegen nicht. Ungleiche Spalte an einer Fahrzeugseite sind der erste und billigste Unfallhinweis.",
+      "lehrsatz_en": "Panel gaps do not lie. Uneven gaps on one side of the car are the first and cheapest accident clue.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 75,
+          "text_de": "Der Spalt an der Motorhaube ist links breiter als rechts; eine Tuer schliesst schwerer.",
+          "text_en": "The bonnet gap is wider on the left than on the right and one door shuts harder."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "lackschichtmessung",
+          "erkennbarkeit_prozent": 90,
+          "text_de": "Schichtdicke springt genau an den Teilen, deren Spalt abweicht.",
+          "text_en": "Paint thickness jumps exactly on the panels whose gaps deviate."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "unterbodenpruefung",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Schweissnaht oder Richtspuren am Laengstraeger, Serienpunkte fehlen.",
+          "text_en": "A weld seam or straightening marks on the chassis rail, with factory spot welds missing."
+        }
+      ],
+      "name_en": "Body: Panel gap deviation"
+    },
+    {
+      "id": "karosserie_unfallspuren",
+      "bauteil": "karosserie",
+      "mangel": "unfallspuren",
+      "name_de": "Karosserie: Unfallspuren",
+      "schwere": "schwer",
+      "reparaturkosten_spanne": {
+        "von": 800,
+        "bis": 6500,
+        "herkunft": "Schaetzung (Vorschlag Claude): kein Modell in daten/fahrzeuge.json fuehrt diesen Mangel; Kosten aus vergleichbaren Maengeln derselben Baugruppe abgeleitet"
+      },
+      "wertminderung_prozent": {
+        "von": 8,
+        "bis": 25,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "innenraum_oeffnen",
+        "lackschichtmessung",
+        "unterbodenpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 0,
+      "lehrsatz_de": "Ein deklarierter Unfall kostet Prozente, ein verschwiegener kostet den Ruf. Spuren findet man, Papiere beweisen.",
+      "lehrsatz_en": "A declared accident costs percentages, a concealed one costs your reputation. Traces are found, papers prove.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Ueberspruehte Dichtungen, Farbnebel im Tuerrahmen, neue Schrauben an alten Teilen.",
+          "text_en": "Overspray on seals, paint mist in the door frame, new bolts on old parts."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "lackschichtmessung",
+          "erkennbarkeit_prozent": 90,
+          "text_de": "Schichtdicke weit ueber Werkswert an mehreren benachbarten Teilen.",
+          "text_en": "Paint thickness far above factory value on several adjacent panels."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "historienabgleich",
+          "erkennbarkeit_prozent": 65,
+          "text_de": "Eingetragener Schadenfall oder Lackarbeiten in den Rechnungen.",
+          "text_en": "A recorded damage event or paint work in the invoices."
+        }
+      ],
+      "name_en": "Body: Accident traces"
+    },
+    {
+      "id": "karosserie_nachlackierung",
+      "bauteil": "karosserie",
+      "mangel": "nachlackierung",
+      "name_de": "Karosserie: Nachlackierung",
+      "schwere": "kosmetisch",
+      "reparaturkosten_spanne": {
+        "von": 0,
+        "bis": 0,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 2 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 0 bis 0 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 2,
+        "bis": 8,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "innenraum_oeffnen",
+        "lackschichtmessung",
+        "unterbodenpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 2,
+      "lehrsatz_de": "Nachlackierung allein ist kein Mangel - sie ist eine Frage: warum? Erst die Antwort entscheidet ueber den Preis.",
+      "lehrsatz_en": "Repainting alone is not a defect, it is a question: why? Only the answer decides the price.",
+      "hinweise": [
+        {
+          "art": "messbar",
+          "pruefschritt": "lackschichtmessung",
+          "erkennbarkeit_prozent": 92,
+          "text_de": "Ein Teil mit deutlich hoeherer Schichtdicke als die Nachbarteile.",
+          "text_en": "One panel with clearly higher paint thickness than its neighbours."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "Orangenhaut, Farbnebel an Gummis, leichte Farbkante im Tuerfalz.",
+          "text_en": "Orange peel, paint mist on rubbers, a faint colour edge in the door shut."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 40,
+          "text_de": "Lackrechnung ohne zugehoerige Schadenmeldung.",
+          "text_en": "A paint invoice with no matching damage report."
+        }
+      ],
+      "name_en": "Body: Repainted panel"
+    },
+    {
+      "id": "fahrwerk_stossdaempfer_muede",
+      "bauteil": "fahrwerk",
+      "mangel": "stossdaempfer_muede",
+      "name_de": "Fahrwerk: Stossdaempfer muede",
+      "schwere": "mittel",
+      "reparaturkosten_spanne": {
+        "von": 420,
+        "bis": 1400,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 10 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 420 bis 1400 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 3,
+        "bis": 8,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "probefahrt",
+      "bestaetigt_durch": [
+        "probefahrt",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 10,
+      "lehrsatz_de": "Muede Daempfer zeigen sich am Reifen, bevor man sie spuert: Wellenmuster im Profil.",
+      "lehrsatz_en": "Tired dampers show on the tyre before you feel them: a wave pattern in the tread.",
+      "hinweise": [
+        {
+          "art": "fahrverhalten",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Das Auto schwingt nach einer Bodenwelle zweimal nach.",
+          "text_en": "The car bounces twice after a bump."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "Wellenformiges Abriebmuster auf dem Reifen, feuchter Daempferkolben.",
+          "text_en": "A wavy wear pattern on the tyre and a damp damper piston."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "technikpruefung",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Daempferpruefstand unter Grenzwert, Seitenunterschied ueber 20 Prozent.",
+          "text_en": "Damper test below the limit, with over 20 per cent difference between sides."
+        }
+      ],
+      "name_en": "Suspension: Tired dampers"
+    },
+    {
+      "id": "fahrwerk_querlenker_spiel",
+      "bauteil": "fahrwerk",
+      "mangel": "querlenker_spiel",
+      "name_de": "Fahrwerk: Spiel im Querlenker",
+      "schwere": "sicherheitsrelevant",
+      "reparaturkosten_spanne": {
+        "von": 420,
+        "bis": 1500,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 6 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 420 bis 1500 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 4,
+        "bis": 10,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "probefahrt",
+      "bestaetigt_durch": [
+        "probefahrt",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 6,
+      "lehrsatz_de": "Spiel im Querlenker ist der klassische HU-Durchfaller: billig im Teil, sicher im Befund.",
+      "lehrsatz_en": "Play in a wishbone is the classic inspection failure: cheap in parts, certain in diagnosis.",
+      "hinweise": [
+        {
+          "art": "hoerbar",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 65,
+          "text_de": "Dumpfes Klacken beim Ueberfahren von Querrillen, nicht drehzahlabhaengig.",
+          "text_en": "A dull clunk over transverse ridges, unrelated to engine speed."
+        },
+        {
+          "art": "tastbar",
+          "pruefschritt": "unterbodenpruefung",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Am aufgebockten Rad laesst sich der Lenker mit der Hand bewegen.",
+          "text_en": "With the wheel raised, the wishbone moves by hand."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 50,
+          "text_de": "Letzter HU-Bericht nennt 'Spiel in der Achsfuehrung' als geringen Mangel.",
+          "text_en": "The last inspection report lists 'play in the axle linkage' as a minor defect."
+        }
+      ],
+      "name_en": "Suspension: Play in the wishbone"
+    },
+    {
+      "id": "fahrwerk_poltern",
+      "bauteil": "fahrwerk",
+      "mangel": "poltern",
+      "name_de": "Fahrwerk: Poltern im Fahrwerk",
+      "schwere": "mittel",
+      "reparaturkosten_spanne": {
+        "von": 380,
+        "bis": 5200,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 8 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 380 bis 5200 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 3,
+        "bis": 9,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "probefahrt",
+      "bestaetigt_durch": [
+        "probefahrt",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 8,
+      "lehrsatz_de": "Poltern ist ein Hinweis, kein Mangel. Die Diagnose unterscheidet Koppelstange (billig) von Federbein (teuer).",
+      "lehrsatz_en": "A knocking noise is a clue, not a defect. Diagnosis separates a cheap drop link from an expensive strut.",
+      "hinweise": [
+        {
+          "art": "hoerbar",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Poltern vorn links auf schlechter Strasse, bei langsamer Fahrt deutlicher.",
+          "text_en": "Knocking at the front left on rough roads, clearer at low speed."
+        },
+        {
+          "art": "tastbar",
+          "pruefschritt": "unterbodenpruefung",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Koppelstange hat Spiel, Gummilager eingerissen.",
+          "text_en": "The drop link has play and the rubber bush is cracked."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "technikpruefung",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Befund benennt das Bauteil - erst damit ist die Kostenschaetzung belastbar.",
+          "text_en": "The report names the component: only then is the cost estimate reliable."
+        }
+      ],
+      "name_en": "Suspension: Knocking suspension"
+    },
+    {
+      "id": "fahrwerk_achsvermessung_noetig",
+      "bauteil": "fahrwerk",
+      "mangel": "achsvermessung_noetig",
+      "name_de": "Fahrwerk: Achsvermessung noetig",
+      "schwere": "leicht",
+      "reparaturkosten_spanne": {
+        "von": 160,
+        "bis": 320,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 1 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 160 bis 320 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 1,
+        "bis": 4,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "probefahrt",
+      "bestaetigt_durch": [
+        "probefahrt",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 1,
+      "lehrsatz_de": "Schiefstand kostet 160 Euro Vermessung oder 600 Euro Reifen. Wer den Reifen liest, zahlt das Erste.",
+      "lehrsatz_en": "Misalignment costs 160 euros for a measurement or 600 euros in tyres. Those who read the tyre pay the former.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Innenkante eines Vorderreifens deutlich staerker abgefahren.",
+          "text_en": "The inner edge of a front tyre is noticeably more worn."
+        },
+        {
+          "art": "fahrverhalten",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 65,
+          "text_de": "Das Auto zieht bei losgelassenem Lenkrad zur Seite, Lenkrad steht schief.",
+          "text_en": "The car pulls to one side with hands off and the steering wheel sits crooked."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "technikpruefung",
+          "erkennbarkeit_prozent": 90,
+          "text_de": "Vermessungsprotokoll mit Spur- und Sturzwerten ausserhalb der Toleranz.",
+          "text_en": "An alignment printout with toe and camber outside tolerance."
+        }
+      ],
+      "name_en": "Suspension: Alignment needed"
+    },
+    {
+      "id": "bremsen_scheiben_riefen",
+      "bauteil": "bremsen",
+      "mangel": "scheiben_riefen",
+      "name_de": "Bremsen: Riefen in den Bremsscheiben",
+      "schwere": "mittel",
+      "reparaturkosten_spanne": {
+        "von": 300,
+        "bis": 4800,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 28 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 300 bis 4800 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 2,
+        "bis": 6,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "probefahrt",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 28,
+      "lehrsatz_de": "Scheiben und Belaege sind der haeufigste Posten des Spiels. Zwei Minuten Sichtpruefung ersparen eine Ueberraschung.",
+      "lehrsatz_en": "Discs and pads are the most common item in the game. Two minutes of visual inspection save a surprise.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Deutliche Riefen und ein fuehlbarer Rand aussen an der Scheibe.",
+          "text_en": "Clear scoring and a palpable lip on the outer edge of the disc."
+        },
+        {
+          "art": "fahrverhalten",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Rubbeln im Lenkrad beim Bremsen aus hoher Geschwindigkeit.",
+          "text_en": "Judder through the steering wheel when braking from high speed."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "technikpruefung",
+          "erkennbarkeit_prozent": 90,
+          "text_de": "Scheibenstaerke unter Mindestmass.",
+          "text_en": "Disc thickness below the minimum."
+        }
+      ],
+      "name_en": "Brakes: Scored brake discs"
+    },
+    {
+      "id": "bremsen_belaege_duenn",
+      "bauteil": "bremsen",
+      "mangel": "belaege_duenn",
+      "name_de": "Bremsen: Bremsbelaege duenn",
+      "schwere": "leicht",
+      "reparaturkosten_spanne": {
+        "von": 160,
+        "bis": 520,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 6 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 160 bis 520 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 1,
+        "bis": 4,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "probefahrt",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 6,
+      "lehrsatz_de": "Duenne Belaege sind kein Drama, sondern eine Kalkulationszeile - solange man sie vor dem Kauf sieht.",
+      "lehrsatz_en": "Thin pads are no drama, just a line in the calculation, as long as you see them before buying.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 75,
+          "text_de": "Belagstaerke durch die Felge erkennbar unter zwei Millimeter.",
+          "text_en": "Pad thickness visible through the wheel at under two millimetres."
+        },
+        {
+          "art": "hoerbar",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "Schleifgeraeusch beim leichten Bremsen, Warnlampe erloschen.",
+          "text_en": "A grinding noise under light braking with the warning light off."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "technikpruefung",
+          "erkennbarkeit_prozent": 90,
+          "text_de": "Messwert im Befund, beide Achsen getrennt.",
+          "text_en": "A measured value in the report, listed separately per axle."
+        }
+      ],
+      "name_en": "Brakes: Thin brake pads"
+    },
+    {
+      "id": "bremsen_leitung_korrodiert",
+      "bauteil": "bremsen",
+      "mangel": "leitung_korrodiert",
+      "name_de": "Bremsen: Bremsleitung korrodiert",
+      "schwere": "sicherheitsrelevant",
+      "reparaturkosten_spanne": {
+        "von": 300,
+        "bis": 2400,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 8 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 300 bis 2400 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 3,
+        "bis": 10,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "technikpruefung",
+      "bestaetigt_durch": [
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 8,
+      "lehrsatz_de": "Korrodierte Bremsleitungen sind der Grund, warum die Hebebuehne zwanzig Euro kostet und nicht zweihundert.",
+      "lehrsatz_en": "Corroded brake lines are why the lift costs twenty euros rather than two hundred.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "unterbodenpruefung",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Blaetternde Leitungen am Unterboden, Flugrost an den Verschraubungen.",
+          "text_en": "Flaking lines along the underbody and surface rust at the fittings."
+        },
+        {
+          "art": "fahrverhalten",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 45,
+          "text_de": "Pedal gibt bei langem Druck leicht nach.",
+          "text_en": "The pedal gives slightly under sustained pressure."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "HU-Bericht nennt Korrosion an Bremsleitungen - der naechste Termin wird teuer.",
+          "text_en": "The inspection report notes corrosion on brake lines: the next test will be expensive."
+        }
+      ],
+      "name_en": "Brakes: Corroded brake line"
+    },
+    {
+      "id": "bremsen_ungleich_bremsend",
+      "bauteil": "bremsen",
+      "mangel": "ungleich_bremsend",
+      "name_de": "Bremsen: Ungleiche Bremswirkung",
+      "schwere": "sicherheitsrelevant",
+      "reparaturkosten_spanne": {
+        "von": 380,
+        "bis": 760,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 1 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 380 bis 760 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 3,
+        "bis": 9,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "probefahrt",
+      "bestaetigt_durch": [
+        "probefahrt",
+        "unterbodenpruefung",
+        "technikpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 1,
+      "lehrsatz_de": "Ungleiche Bremswirkung spuert man in einer Vollbremsung - genau dafuer gehoert eine in jede Probefahrt.",
+      "lehrsatz_en": "Uneven braking is felt in one emergency stop, which is exactly why every test drive needs one.",
+      "hinweise": [
+        {
+          "art": "fahrverhalten",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Das Auto zieht bei kraeftiger Bremsung zur Seite.",
+          "text_en": "The car pulls to one side under hard braking."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 50,
+          "text_de": "Eine Scheibe deutlich rostiger als die gegenueberliegende - der Sattel klemmt.",
+          "text_en": "One disc noticeably rustier than the opposite one: the caliper is sticking."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "technikpruefung",
+          "erkennbarkeit_prozent": 92,
+          "text_de": "Bremsenpruefstand zeigt Seitenabweichung ueber dem Grenzwert.",
+          "text_en": "The brake test bench shows side deviation above the limit."
+        }
+      ],
+      "name_en": "Brakes: Uneven braking"
+    },
+    {
+      "id": "reifen_profil_gering",
+      "bauteil": "reifen",
+      "mangel": "profil_gering",
+      "name_de": "Reifen: Profiltiefe gering",
+      "schwere": "leicht",
+      "reparaturkosten_spanne": {
+        "von": 280,
+        "bis": 720,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 3 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 280 bis 720 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 1,
+        "bis": 3,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 3,
+      "lehrsatz_de": "Profil ist die einzige Zahl, die jeder Kunde selbst nachmessen kann. Darum nie darueber verhandeln, sondern vorher ersetzen.",
+      "lehrsatz_en": "Tread depth is the one figure every customer can measure. So never haggle about it, replace it beforehand.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Profiltiefe an der Verschleissanzeige, unter 3 Millimeter sichtbar flach.",
+          "text_en": "Tread depth at the wear indicator, visibly flat below 3 millimetres."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Unterschiedliche Tiefe links und rechts derselben Achse.",
+          "text_en": "Different depths on the left and right of the same axle."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 40,
+          "text_de": "HU-Bericht mit Hinweis auf Mindestprofil.",
+          "text_en": "An inspection report noting minimum tread depth."
+        }
+      ],
+      "name_en": "Tyres: Low tread depth"
+    },
+    {
+      "id": "reifen_alter_ueberschritten",
+      "bauteil": "reifen",
+      "mangel": "alter_ueberschritten",
+      "name_de": "Reifen: Reifenalter ueberschritten",
+      "schwere": "mittel",
+      "reparaturkosten_spanne": {
+        "von": 300,
+        "bis": 3200,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 8 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 300 bis 3200 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 2,
+        "bis": 5,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 8,
+      "lehrsatz_de": "Vier Zahlen auf der Flanke entscheiden: ein Reifen mit 8 Jahren ist unverkaeuflich, auch mit vollem Profil.",
+      "lehrsatz_en": "Four digits on the sidewall decide it: an eight-year-old tyre is unsellable, even with full tread.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "DOT-Nummer auf der Flanke nennt Woche und Jahr; feine Risse zwischen den Profilbloecken.",
+          "text_en": "The DOT code on the sidewall gives week and year; fine cracks between the tread blocks."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Viel Profil bei hohem Fahrzeugalter - der Reifen ist alt, nicht neu.",
+          "text_en": "Plenty of tread on an old car: the tyre is old, not new."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 30,
+          "text_de": "Keine Reifenrechnung in den Unterlagen, Fahrzeug 10 Jahre alt.",
+          "text_en": "No tyre invoice in the documents on a ten-year-old car."
+        }
+      ],
+      "name_en": "Tyres: Tyre age exceeded"
+    },
+    {
+      "id": "reifen_ungleiche_paarung",
+      "bauteil": "reifen",
+      "mangel": "ungleiche_paarung",
+      "name_de": "Reifen: Ungleiche Reifenpaarung",
+      "schwere": "mittel",
+      "reparaturkosten_spanne": {
+        "von": 420,
+        "bis": 760,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 1 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 420 bis 760 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 2,
+        "bis": 6,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 1,
+      "lehrsatz_de": "Verschiedene Marken auf einer Achse heissen: hier wurde am falschen Ende gespart. Das gilt auch fuer alles andere am Auto.",
+      "lehrsatz_en": "Different brands on one axle mean somebody saved at the wrong end, and that usually applies to the rest of the car too.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Zwei verschiedene Hersteller oder Profile auf einer Achse.",
+          "text_en": "Two different makes or tread patterns on one axle."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 65,
+          "text_de": "Unterschiedliche Reifengroesse oder Tragfaehigkeitsindex gegen die Papiere.",
+          "text_en": "A tyre size or load index that differs from the documents."
+        },
+        {
+          "art": "fahrverhalten",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 40,
+          "text_de": "Unruhiges Geradeauslaufverhalten bei Nasse.",
+          "text_en": "Unsettled straight-line behaviour in the wet."
+        }
+      ],
+      "name_en": "Tyres: Mismatched tyres"
+    },
+    {
+      "id": "reifen_einseitiger_verschleiss",
+      "bauteil": "reifen",
+      "mangel": "einseitiger_verschleiss",
+      "name_de": "Reifen: Einseitiger Reifenverschleiss",
+      "schwere": "mittel",
+      "reparaturkosten_spanne": {
+        "von": 480,
+        "bis": 2100,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 7 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 480 bis 2100 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 2,
+        "bis": 6,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 7,
+      "lehrsatz_de": "Einseitiger Verschleiss ist nie ein Reifenproblem, sondern immer ein Fahrwerksproblem. Zwei Posten, nicht einer.",
+      "lehrsatz_en": "One-sided wear is never a tyre problem, it is always a suspension problem: two items, not one.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Innen- oder Aussenkante abgefahren, Rest des Profils gut.",
+          "text_en": "The inner or outer edge is worn while the rest of the tread is fine."
+        },
+        {
+          "art": "fahrverhalten",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "Lenkrad steht bei Geradeausfahrt schief.",
+          "text_en": "The steering wheel sits crooked when driving straight."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "technikpruefung",
+          "erkennbarkeit_prozent": 88,
+          "text_de": "Achsvermessung bestaetigt die Ursache; ohne sie ist der neue Reifen in 10.000 km wieder hin.",
+          "text_en": "Alignment confirms the cause; without it the new tyre is ruined again in 10,000 km."
+        }
+      ],
+      "name_en": "Tyres: One-sided tyre wear"
+    },
+    {
+      "id": "elektrik_fehlerspeicher_eintraege",
+      "bauteil": "elektrik",
+      "mangel": "fehlerspeicher_eintraege",
+      "name_de": "Elektrik und Elektronik: Eintraege im Fehlerspeicher",
+      "schwere": "mittel",
+      "reparaturkosten_spanne": {
+        "von": 200,
+        "bis": 1100,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 10 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 200 bis 1100 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 3,
+        "bis": 9,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "vollcheck",
+      "bestaetigt_durch": [
+        "fehlerspeicher",
+        "batterietest_hv",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 10,
+      "lehrsatz_de": "Ein leerer Fehlerspeicher an einem alten Auto ist unwahrscheinlich. Geloescht ist nicht behoben.",
+      "lehrsatz_en": "An empty fault memory in an old car is unlikely. Cleared is not repaired.",
+      "hinweise": [
+        {
+          "art": "messbar",
+          "pruefschritt": "fehlerspeicher",
+          "erkennbarkeit_prozent": 90,
+          "text_de": "Mehrere gespeicherte Fehler, teils mit Zaehlerstand.",
+          "text_en": "Several stored faults, some with occurrence counters."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "kaltstart",
+          "erkennbarkeit_prozent": 45,
+          "text_de": "Kontrollleuchte geht nach dem Start zu schnell aus oder bleibt dunkel - Lampe entfernt.",
+          "text_en": "A warning light goes out too quickly after starting or stays dark: the bulb has been removed."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "fehlerspeicher",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Speicher auffaellig frisch geloescht, Betriebsstunden seit Loeschung sehr niedrig.",
+          "text_en": "The memory was cleared suspiciously recently, with very few operating hours since."
+        }
+      ],
+      "name_en": "Electrics and electronics: Entries in the fault memory"
+    },
+    {
+      "id": "elektrik_fensterheber_defekt",
+      "bauteil": "elektrik",
+      "mangel": "fensterheber_defekt",
+      "name_de": "Elektrik und Elektronik: Fensterheber defekt",
+      "schwere": "leicht",
+      "reparaturkosten_spanne": {
+        "von": 130,
+        "bis": 560,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 7 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 130 bis 560 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 1,
+        "bis": 4,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "innenraum_oeffnen",
+        "kaltstart",
+        "fehlerspeicher",
+        "batterietest_hv",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 7,
+      "lehrsatz_de": "Jeder Schalter einmal druecken kostet zwei Minuten. Mehrere defekte Verbraucher auf einer Seite deuten auf Wasser.",
+      "lehrsatz_en": "Pressing every switch once costs two minutes. Several dead consumers on one side point to water.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Fensterheber bewegt sich nicht oder nur ruckelnd.",
+          "text_en": "The window does not move, or only in jerks."
+        },
+        {
+          "art": "hoerbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Motor summt, Scheibe bleibt stehen - Seilzug gerissen.",
+          "text_en": "The motor hums but the glass stays put: the cable has snapped."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "fehlerspeicher",
+          "erkennbarkeit_prozent": 65,
+          "text_de": "Eintraege im Komfortsteuergeraet, oft zusammen mit Tuermodul.",
+          "text_en": "Entries in the comfort control unit, often together with the door module."
+        }
+      ],
+      "name_en": "Electrics and electronics: Faulty window lift"
+    },
+    {
+      "id": "elektrik_sensorfehler",
+      "bauteil": "elektrik",
+      "mangel": "sensorfehler",
+      "name_de": "Elektrik und Elektronik: Sensorfehler",
+      "schwere": "mittel",
+      "reparaturkosten_spanne": {
+        "von": 220,
+        "bis": 3200,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 26 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 220 bis 3200 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 4,
+        "bis": 11,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "vollcheck",
+      "bestaetigt_durch": [
+        "fehlerspeicher",
+        "batterietest_hv",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 26,
+      "lehrsatz_de": "Ein Sensor kostet 60 Euro, die Suche danach 180. Der Fehlerspeicher verkuerzt die Suche, nicht die Reparatur.",
+      "lehrsatz_en": "A sensor costs 60 euros, finding it costs 180. The fault memory shortens the search, not the repair.",
+      "hinweise": [
+        {
+          "art": "messbar",
+          "pruefschritt": "fehlerspeicher",
+          "erkennbarkeit_prozent": 88,
+          "text_de": "Eindeutiger Fehlercode mit Bauteilbezeichnung.",
+          "text_en": "A clear fault code naming the component."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "kaltstart",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "Warnleuchte bleibt an oder kommt nach wenigen Minuten wieder.",
+          "text_en": "A warning light stays on or returns after a few minutes."
+        },
+        {
+          "art": "fahrverhalten",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 45,
+          "text_de": "Assistenzsystem meldet Ausfall, Notlauf bei Teillast.",
+          "text_en": "An assistance system reports a failure and the car goes into limp mode under part load."
+        }
+      ],
+      "name_en": "Electrics and electronics: Sensor fault"
+    },
+    {
+      "id": "elektrik_batterie_schwach",
+      "bauteil": "elektrik",
+      "mangel": "batterie_schwach",
+      "name_de": "Elektrik und Elektronik: Starterbatterie schwach",
+      "schwere": "leicht",
+      "reparaturkosten_spanne": {
+        "von": 110,
+        "bis": 340,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 6 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 110 bis 340 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 1,
+        "bis": 3,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "innenraum_oeffnen",
+        "kaltstart",
+        "fehlerspeicher",
+        "batterietest_hv",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 6,
+      "lehrsatz_de": "Eine schwache Starterbatterie ist billig - aber sie verdeckt andere Fehler, weil Steuergeraete spinnen.",
+      "lehrsatz_en": "A weak starter battery is cheap, but it masks other faults because control units misbehave.",
+      "hinweise": [
+        {
+          "art": "hoerbar",
+          "pruefschritt": "kaltstart",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Der Anlasser dreht traege, Innenlicht dunkelt beim Starten ab.",
+          "text_en": "The starter turns sluggishly and the interior light dims when cranking."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Baudatum der Batterie ueber sechs Jahre, Pole korrodiert.",
+          "text_en": "The battery is over six years old with corroded terminals."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "fehlerspeicher",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Unterspannungsfehler in mehreren Steuergeraeten gleichzeitig.",
+          "text_en": "Undervoltage faults in several control units at once."
+        }
+      ],
+      "name_en": "Electrics and electronics: Weak starter battery"
+    },
+    {
+      "id": "elektrik_feuchtigkeitsschaden",
+      "bauteil": "elektrik",
+      "mangel": "feuchtigkeitsschaden",
+      "name_de": "Elektrik und Elektronik: Feuchtigkeitsschaden",
+      "schwere": "schwer",
+      "reparaturkosten_spanne": {
+        "von": 220,
+        "bis": 1900,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 9 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 220 bis 1900 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 10,
+        "bis": 30,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "vollcheck",
+      "bestaetigt_durch": [
+        "fehlerspeicher",
+        "batterietest_hv",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": true,
+      "modelle_im_katalog": 9,
+      "lehrsatz_de": "Feuchtigkeit in der Elektrik ist der Hinweis mit der groessten Hebelwirkung: dahinter steckt oft ein Wasserschaden.",
+      "lehrsatz_en": "Moisture in the electrics is the clue with the greatest leverage: a water-damaged car often hides behind it.",
+      "hinweise": [
+        {
+          "art": "geruch",
+          "pruefschritt": "innenraum_oeffnen",
+          "erkennbarkeit_prozent": 75,
+          "text_de": "Muffiger Geruch, der nach wenigen Minuten im geschlossenen Auto stark wird.",
+          "text_en": "A musty smell that becomes strong after a few minutes in the closed car."
+        },
+        {
+          "art": "tastbar",
+          "pruefschritt": "innenraum_oeffnen",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Daemmung unter dem Teppich feucht, Reserveradmulde mit Schlammrand.",
+          "text_en": "The insulation under the carpet is damp and the spare wheel well has a silt line."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "fehlerspeicher",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Mehrere nicht zusammenhaengende Steuergeraete melden Fehler.",
+          "text_en": "Several unrelated control units report faults."
+        }
+      ],
+      "name_en": "Electrics and electronics: Moisture damage"
+    },
+    {
+      "id": "innenraum_sitzwange_durchgesessen",
+      "bauteil": "innenraum",
+      "mangel": "sitzwange_durchgesessen",
+      "name_de": "Innenraum: Sitzwange durchgesessen",
+      "schwere": "kosmetisch",
+      "reparaturkosten_spanne": {
+        "von": 120,
+        "bis": 1600,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 14 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 120 bis 1600 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 2,
+        "bis": 6,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "innenraum_oeffnen",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 14,
+      "lehrsatz_de": "Die Sitzwange ist der ehrlichste Kilometerzaehler des Autos - sie laesst sich nicht zurueckdrehen.",
+      "lehrsatz_en": "The seat bolster is the car's most honest odometer: it cannot be wound back.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Linke Wange des Fahrersitzes durchgesessen, Naht offen.",
+          "text_en": "The left bolster of the driver's seat is collapsed with an open seam."
+        },
+        {
+          "art": "tastbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 65,
+          "text_de": "Polster gibt deutlich tiefer nach als auf dem Beifahrersitz.",
+          "text_en": "The cushion gives noticeably deeper than on the passenger seat."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 45,
+          "text_de": "Verschleiss passt nicht zum angegebenen Kilometerstand - weiter pruefen.",
+          "text_en": "The wear does not match the stated mileage: keep checking."
+        }
+      ],
+      "name_en": "Interior: Collapsed seat bolster"
+    },
+    {
+      "id": "innenraum_geruch",
+      "bauteil": "innenraum",
+      "mangel": "geruch",
+      "name_de": "Innenraum: Geruch im Innenraum",
+      "schwere": "mittel",
+      "reparaturkosten_spanne": {
+        "von": 90,
+        "bis": 820,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 4 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 90 bis 820 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 3,
+        "bis": 10,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "innenraum_oeffnen",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 4,
+      "lehrsatz_de": "Geruch ist der einzige Mangel, den Aufbereitung nur verdeckt. Ein Duftbaum am Spiegel ist ein Hinweis, keine Ausstattung.",
+      "lehrsatz_en": "Smell is the one defect that reconditioning merely masks. An air freshener on the mirror is a clue, not a feature.",
+      "hinweise": [
+        {
+          "art": "geruch",
+          "pruefschritt": "innenraum_oeffnen",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Rauch, Tier oder Schimmel, deutlich bei geschlossenen Tueren.",
+          "text_en": "Smoke, animal or mould, clearly noticeable with the doors closed."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Mehrere Duftbaeume, Brandspuren an Verkleidung, gelber Film auf der Innenscheibe.",
+          "text_en": "Several air fresheners, burn marks on trim, a yellow film on the inside of the glass."
+        },
+        {
+          "art": "tastbar",
+          "pruefschritt": "innenraum_oeffnen",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "Himmel oder Teppich klebt; Schimmelflecken unter den Matten.",
+          "text_en": "The headliner or carpet is tacky, with mould spots under the mats."
+        }
+      ],
+      "name_en": "Interior: Smell in the cabin"
+    },
+    {
+      "id": "innenraum_flecken",
+      "bauteil": "innenraum",
+      "mangel": "flecken",
+      "name_de": "Innenraum: Flecken im Innenraum",
+      "schwere": "kosmetisch",
+      "reparaturkosten_spanne": {
+        "von": 90,
+        "bis": 940,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 10 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 90 bis 940 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 1,
+        "bis": 5,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "innenraum_oeffnen",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 10,
+      "lehrsatz_de": "Flecken sind der billigste Hebel im Einkauf: 130 Euro Innenaufbereitung gegen mehrere Prozent Preisabschlag.",
+      "lehrsatz_en": "Stains are the cheapest lever when buying: 130 euros of interior work against several per cent off the price.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 90,
+          "text_de": "Flecken auf Sitz, Teppich oder Himmel.",
+          "text_en": "Stains on seats, carpet or headliner."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "innenraum_oeffnen",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Unter den Fussmatten ist der Teppich dunkler als daneben.",
+          "text_en": "Under the mats the carpet is darker than beside them."
+        },
+        {
+          "art": "geruch",
+          "pruefschritt": "innenraum_oeffnen",
+          "erkennbarkeit_prozent": 50,
+          "text_de": "Flecken mit Geruch sind kein Schmutz, sondern Feuchtigkeit.",
+          "text_en": "Stains with a smell are not dirt, they are moisture."
+        }
+      ],
+      "name_en": "Interior: Stains in the cabin"
+    },
+    {
+      "id": "innenraum_lenkrad_abgegriffen",
+      "bauteil": "innenraum",
+      "mangel": "lenkrad_abgegriffen",
+      "name_de": "Innenraum: Lenkrad abgegriffen",
+      "schwere": "kosmetisch",
+      "reparaturkosten_spanne": {
+        "von": 120,
+        "bis": 560,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 4 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 120 bis 560 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 2,
+        "bis": 6,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "innenraum_oeffnen",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 4,
+      "lehrsatz_de": "Lenkrad, Pedalgummis und Schaltknauf muessen zum Kilometerstand passen. Drei Teile, eine Aussage.",
+      "lehrsatz_en": "Steering wheel, pedal rubbers and gear knob must match the mileage. Three parts, one statement.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Leder am Lenkradkranz glatt poliert oder aufgerissen.",
+          "text_en": "The leather on the wheel rim is polished smooth or split."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Pedalgummis durchgescheuert, Schaltknauf blank - bei angeblich 80.000 km.",
+          "text_en": "Pedal rubbers worn through and the gear knob shiny, on a supposed 80,000 km."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "Auffaellig neues Lenkrad in einem alten Innenraum.",
+          "text_en": "A suspiciously new steering wheel in an old interior."
+        }
+      ],
+      "name_en": "Interior: Worn steering wheel"
+    },
+    {
+      "id": "innenraum_verkleidung_lose",
+      "bauteil": "innenraum",
+      "mangel": "verkleidung_lose",
+      "name_de": "Innenraum: Verkleidung lose",
+      "schwere": "leicht",
+      "reparaturkosten_spanne": {
+        "von": 70,
+        "bis": 3400,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 10 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 70 bis 3400 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 1,
+        "bis": 4,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "innenraum_oeffnen",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 10,
+      "lehrsatz_de": "Lose Verkleidung heisst: hier war schon jemand. Die Frage ist, was er gesucht hat.",
+      "lehrsatz_en": "Loose trim means someone has been here before. The question is what they were looking for.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Spaltmass im Innenraum ungleich, Clips fehlen, Schrauben haben Werkzeugspuren.",
+          "text_en": "Uneven interior gaps, missing clips, tool marks on screws."
+        },
+        {
+          "art": "hoerbar",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 65,
+          "text_de": "Klappern auf schlechter Strasse, das aus dem Innenraum kommt.",
+          "text_en": "Rattling from inside the cabin on rough roads."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "innenraum_oeffnen",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Hinter der Verkleidung fehlt Daemmung oder liegt ein Kabel frei.",
+          "text_en": "Behind the trim insulation is missing or a cable lies exposed."
+        }
+      ],
+      "name_en": "Interior: Loose trim"
+    },
+    {
+      "id": "lack_kratzer",
+      "bauteil": "lack",
+      "mangel": "kratzer",
+      "name_de": "Lack: Kratzer im Lack",
+      "schwere": "kosmetisch",
+      "reparaturkosten_spanne": {
+        "von": 150,
+        "bis": 880,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 7 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 150 bis 880 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 1,
+        "bis": 4,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "lackschichtmessung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 7,
+      "lehrsatz_de": "Kratzer sind der haeufigste Verhandlungshebel und der billigste Posten: Politur 120 Euro, Wirkung bis acht Prozent.",
+      "lehrsatz_en": "Scratches are the most common negotiating lever and the cheapest item: 120 euros of polishing, up to eight per cent effect.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 90,
+          "text_de": "Kratzer im Klarlack, bei schraegem Licht deutlich.",
+          "text_en": "Scratches in the clear coat, clearly visible in raking light."
+        },
+        {
+          "art": "tastbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Mit dem Fingernagel fuehlbar - dann reicht Politur nicht.",
+          "text_en": "Catchable with a fingernail: then polishing is not enough."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "lackschichtmessung",
+          "erkennbarkeit_prozent": 75,
+          "text_de": "Schichtdicke an der Stelle vermindert - schon einmal poliert.",
+          "text_en": "Reduced paint thickness at that spot: already polished once."
+        }
+      ],
+      "name_en": "Paint: Scratches in the paint"
+    },
+    {
+      "id": "lack_steinschlag",
+      "bauteil": "lack",
+      "mangel": "steinschlag",
+      "name_de": "Lack: Steinschlag",
+      "schwere": "kosmetisch",
+      "reparaturkosten_spanne": {
+        "von": 160,
+        "bis": 2600,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 6 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 160 bis 2600 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 1,
+        "bis": 5,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "lackschichtmessung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 6,
+      "lehrsatz_de": "Steinschlag an der Front ist Autobahn-Geschichte: viele Kilometer, wenig Stadt. Das passt oder passt nicht zum Tacho.",
+      "lehrsatz_en": "Stone chipping at the front is motorway history: many kilometres, little city. That either matches the odometer or it does not.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Dichter Steinschlag an Haube und Frontschuerze.",
+          "text_en": "Dense stone chipping on bonnet and front apron."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 65,
+          "text_de": "Erste Rostpunkte in den Einschlaegen.",
+          "text_en": "First rust spots in the chips."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 40,
+          "text_de": "Steinschlagbild passt nicht zur angegebenen Laufleistung.",
+          "text_en": "The chipping pattern does not match the stated mileage."
+        }
+      ],
+      "name_en": "Paint: Stone chipping"
+    },
+    {
+      "id": "lack_matt",
+      "bauteil": "lack",
+      "mangel": "matt",
+      "name_de": "Lack: Lack matt",
+      "schwere": "kosmetisch",
+      "reparaturkosten_spanne": {
+        "von": 170,
+        "bis": 720,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 4 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 170 bis 720 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 2,
+        "bis": 7,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "lackschichtmessung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 4,
+      "lehrsatz_de": "Matter Lack ist bei Einschichtlack Alter, nicht Vernachlaessigung. Politur hilft - eine Saison lang.",
+      "lehrsatz_en": "Dull paint on single-stage finishes is age, not neglect. Polishing helps, for one season.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 90,
+          "text_de": "Lack stumpf, keine Spiegelung, Dach und Haube am staerksten.",
+          "text_en": "Dull paint with no reflection, worst on roof and bonnet."
+        },
+        {
+          "art": "tastbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "Oberflaeche fuehlt sich kreidig an, Finger hinterlaesst Spur.",
+          "text_en": "The surface feels chalky and a finger leaves a trace."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 30,
+          "text_de": "Modell mit Einschichtlack im Katalog, kein Garagenplatz in der Historie.",
+          "text_en": "A single-stage paint model in the catalogue with no garage in its history."
+        }
+      ],
+      "name_en": "Paint: Dull paint"
+    },
+    {
+      "id": "lack_farbabweichung",
+      "bauteil": "lack",
+      "mangel": "farbabweichung",
+      "name_de": "Lack: Farbabweichung",
+      "schwere": "leicht",
+      "reparaturkosten_spanne": {
+        "von": 0,
+        "bis": 0,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 2 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 0 bis 0 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 2,
+        "bis": 8,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "lackschichtmessung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 2,
+      "lehrsatz_de": "Farbabweichung zwischen zwei Teilen heisst: Teil getauscht oder lackiert. Beides ist eine Frage wert.",
+      "lehrsatz_en": "A colour difference between two panels means a panel was swapped or painted. Both deserve a question.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 75,
+          "text_de": "Farbunterschied bei Tageslicht, Metalliceffekt steht anders.",
+          "text_en": "A colour difference in daylight, with the metallic flake oriented differently."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "lackschichtmessung",
+          "erkennbarkeit_prozent": 90,
+          "text_de": "Schichtdicke springt genau an der Farbkante.",
+          "text_en": "Paint thickness jumps exactly at the colour edge."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 45,
+          "text_de": "Farbcode in den Papieren passt nicht zum Teil.",
+          "text_en": "The paint code in the documents does not match the panel."
+        }
+      ],
+      "name_en": "Paint: Colour mismatch"
+    },
+    {
+      "id": "lack_beule",
+      "bauteil": "lack",
+      "mangel": "beule",
+      "name_de": "Lack: Beule",
+      "schwere": "kosmetisch",
+      "reparaturkosten_spanne": {
+        "von": 240,
+        "bis": 980,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 4 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 240 bis 980 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 1,
+        "bis": 5,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "sichtpruefung",
+      "bestaetigt_durch": [
+        "sichtpruefung",
+        "lackschichtmessung",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 4,
+      "lehrsatz_de": "Eine Beule ohne Lackschaden kostet 240 Euro Drueckarbeit; eine mit Lackschaden das Dreifache. Der Unterschied ist von zwei Metern sichtbar.",
+      "lehrsatz_en": "A dent without paint damage costs 240 euros of paintless repair; one with paint damage three times that. The difference is visible from two metres.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Delle in Tuer oder Kotfluegel, Spiegelung bricht.",
+          "text_en": "A dent in a door or wing that breaks the reflection."
+        },
+        {
+          "art": "tastbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Kante der Delle scharf - dann ist der Lack gerissen.",
+          "text_en": "The dent edge is sharp: then the paint has cracked."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "lackschichtmessung",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Schichtdicke erhoeht - die Delle wurde schon einmal gespachtelt.",
+          "text_en": "Increased paint thickness: the dent has been filled before."
+        }
+      ],
+      "name_en": "Paint: Dent"
+    },
+    {
+      "id": "elektrik_batterie_kapazitaet_gefallen",
+      "bauteil": "elektrik",
+      "mangel": "batterie_kapazitaet_gefallen",
+      "name_de": "Elektrik und Elektronik: Hochvoltbatterie mit Kapazitaetsverlust",
+      "schwere": "schwer",
+      "reparaturkosten_spanne": {
+        "von": 1600,
+        "bis": 19000,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 16 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 1600 bis 19000 EUR"
+      },
+      "wertminderung_prozent": {
+        "von": 12,
+        "bis": 35,
+        "herkunft": "Schaetzung (Vorschlag Claude), abgeleitet aus Schwere und Reparaturkosten; keine Quelle nennt Wertminderungen je Einzelmangel"
+      },
+      "pruefbar_ab_stufe": "vollcheck",
+      "bestaetigt_durch": [
+        "fehlerspeicher",
+        "batterietest_hv",
+        "vollcheck",
+        "gutachten"
+      ],
+      "hu_relevant": false,
+      "modelle_im_katalog": 16,
+      "lehrsatz_de": "Beim Elektrofahrzeug ist der Batteriebericht der halbe Fahrzeugwert. Ohne Bericht kauft man eine Zahl, die man nicht kennt.",
+      "lehrsatz_en": "In an electric car the battery report is half the value. Without it you are buying a number you do not know.",
+      "hinweise": [
+        {
+          "art": "messbar",
+          "pruefschritt": "batterietest_hv",
+          "erkennbarkeit_prozent": 92,
+          "text_de": "Zustandsbericht nennt Restkapazitaet und Zellabweichung.",
+          "text_en": "The condition report gives remaining capacity and cell deviation."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "probefahrt",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Angezeigte Reichweite bricht unter Last schnell ein, Ladeleistung bleibt niedrig.",
+          "text_en": "Indicated range drops quickly under load and charging power stays low."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 50,
+          "text_de": "Ladehistorie mit haeufigem Schnellladen, kein Batteriezertifikat.",
+          "text_en": "A charging history full of fast charging and no battery certificate."
+        }
+      ],
+      "name_en": "Electrics and electronics: High-voltage battery capacity loss"
+    }
+  ],
+  "betrugsmuster": [
+    {
+      "id": "tachomanipulation",
+      "name_de": "Tachomanipulation",
+      "name_en": "Odometer tampering",
+      "kanon_ereignisse": [
+        "tachomanipulation_vermutet",
+        "tachomanipulation_nachgewiesen"
+      ],
+      "haeufigkeit_prozent": {
+        "privatinserat": 12,
+        "zeitungsanzeige": 14,
+        "haendlerauktion": 2,
+        "onlineauktion": 4,
+        "inzahlungnahme": 8,
+        "insolvenzposten": 3,
+        "behoerdenverkauf": 1,
+        "leasingrueckgabe": 1,
+        "haendlerkollege": 3,
+        "import": 16,
+        "nachlass": 4,
+        "bekanntenkreis": 2
+      },
+      "quelle_haeufigkeit": "K1 preismodell.json historie.tachomanipulation (privatinserat 12, haendlerauktion 2, inzahlungnahme 8, leasingrueckgabe 1); R2 Abschnitt 20.4 setzt 0,12. Quellenlage 1,99 bis 30 Prozent (R1 Abschnitt 2.8), keine Zahl belastbar. Die uebrigen Quellen sind Schaetzung, Import am hoechsten, weil dort keine HU-Staende vorliegen.",
+      "hinweise": [
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 75,
+          "text_de": "Der Kilometerstand im letzten HU-Bericht ist hoeher als der am Tacho.",
+          "text_en": "The mileage in the last inspection report is higher than the one on the odometer."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 65,
+          "text_de": "Lenkrad, Pedalgummis und Fahrersitz sind deutlich staerker abgenutzt, als 80.000 km erklaeren.",
+          "text_en": "Steering wheel, pedal rubbers and driver's seat are far more worn than 80,000 km would explain."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Im Serviceheft fehlen zwei Jahre, und danach steigt der Stand langsamer als vorher.",
+          "text_en": "Two years are missing from the service book, and afterwards the reading rises more slowly than before."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "fehlerspeicher",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Ein zweites Steuergeraet nennt einen anderen Kilometerstand als das Kombiinstrument.",
+          "text_en": "A second control unit reports a different mileage from the instrument cluster."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 45,
+          "text_de": "Auffaellig neues Lenkrad oder neue Pedalgummis in einem sonst gebrauchten Innenraum.",
+          "text_en": "A suspiciously new steering wheel or new pedal rubbers in an otherwise used interior."
+        }
+      ],
+      "gegenprobe": {
+        "name_de": "HU-Staende und Steuergeraete gegeneinander",
+        "name_en": "Inspection records against control units",
+        "pruefschritte": [
+          "papierpruefung",
+          "fehlerspeicher",
+          "historienabgleich"
+        ],
+        "kosten_eur": 40,
+        "sicherheit_prozent": 90,
+        "was_sie_zeigt": "Drei unabhaengige Quellen fuer denselben Kilometerstand. Zwei genuegen fuer den Nachweis; eine allein ist nur ein Verdacht.",
+        "quelle": "R2 Abschnitt 17 (Pruefweg: Abgleich mit Fahrzeughistorie und HU-Kilometerstaenden, Quelle 95); HU-Staende seit Mai 2018 (R2 Abschnitt 7)"
+      },
+      "folgen": {
+        "vor_kauf_erkannt": "Kauf ablehnen oder zum Wert des echten Stands verhandeln; Ereignis tachomanipulation_nachgewiesen mit vor_kauf true, Statistik tachomanipulationen_erkannt.",
+        "nach_kauf_entdeckt": "Marktwert faellt auf den Faktor 0,8 (K1 historie.tachomanipulation.faktor_nach_nachweis); Rueckabwicklung gegen den Verkaeufer moeglich, kostet Zeit.",
+        "selbst_verschwiegen": "Ereignis eigene_taeuschung_begangen; bei Aufdeckung Rueckgabe, Bussgeld und Ruf bei Kaeufern und Behoerden. Paragraf 22b StVG ist auch ohne Taeuschungsabsicht erfuellt (R2 Abschnitt 17) - im Spiel als Wirkung, nicht als Paragraf."
+      }
+    },
+    {
+      "id": "unfall_verschwiegen",
+      "name_de": "Verschwiegener Unfallschaden",
+      "name_en": "Concealed accident damage",
+      "kanon_ereignisse": [
+        "unfallschaden_verschwiegen_entdeckt"
+      ],
+      "haeufigkeit_prozent": {
+        "privatinserat": 10,
+        "zeitungsanzeige": 11,
+        "haendlerauktion": 6,
+        "onlineauktion": 8,
+        "inzahlungnahme": 9,
+        "insolvenzposten": 7,
+        "behoerdenverkauf": 3,
+        "leasingrueckgabe": 4,
+        "haendlerkollege": 5,
+        "import": 14,
+        "nachlass": 5,
+        "bekanntenkreis": 3
+      },
+      "quelle_haeufigkeit": "R2 Abschnitt 20.4 (betrug.unfall_verschwiegen.rate 0,10); zweithaeufigster Streitgrund der Schiedsstellen (R2 Abschnitt 18). Staffelung je Quelle ist Schaetzung.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Spaltmasse auf einer Seite ungleich, eine Tuer schliesst schwerer.",
+          "text_en": "Uneven panel gaps on one side and a door that shuts harder."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "lackschichtmessung",
+          "erkennbarkeit_prozent": 90,
+          "text_de": "Schichtdicke an mehreren benachbarten Teilen weit ueber Werkswert.",
+          "text_en": "Paint thickness far above factory value on several adjacent panels."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "unterbodenpruefung",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Richtspuren oder frische Schweissnaht am Laengstraeger, Serienschweisspunkte fehlen.",
+          "text_en": "Straightening marks or a fresh weld on the chassis rail, with factory spot welds missing."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "Im Vertrag steht nur 'unfallfrei laut Vorbesitzer' - ein Pauschalhinweis, der nichts zusichert.",
+          "text_en": "The contract only says 'accident-free according to the previous owner', a blanket note that guarantees nothing."
+        }
+      ],
+      "gegenprobe": {
+        "name_de": "Lackschichtmessung rundum plus Unterboden",
+        "name_en": "Paint thickness all round plus underbody",
+        "pruefschritte": [
+          "lackschichtmessung",
+          "unterbodenpruefung",
+          "gutachten"
+        ],
+        "kosten_eur": 49,
+        "sicherheit_prozent": 92,
+        "was_sie_zeigt": "Umfang und Lage der Reparatur. Erst der Umfang entscheidet, ob es eine Bagatelle ist (Reparaturkosten unter 750 EUR) oder ein offenbarungspflichtiger Schaden.",
+        "quelle": "R2 Abschnitt 2 und 20.3 (Bagatellgrenze 750 EUR als Schaetzung, Pauschalhinweis wirkt nicht); R1 Abschnitt 2.7 (merkantiler Minderwert rund 10 Prozent der Reparaturkosten)"
+      },
+      "folgen": {
+        "vor_kauf_erkannt": "Preis um den Unfallfaktor verhandeln (K1 historie.unfall_deklariert: 0,92 bis 0,75 je Schwere) oder ablehnen.",
+        "nach_kauf_entdeckt": "Dauerhafter Wertabschlag; der Schaden muss beim Weiterverkauf angegeben werden. Nicht behebbar durch Reparatur (R2 Abschnitt 20.3).",
+        "selbst_verschwiegen": "Hoechstes Reklamationsrisiko des Spiels: Rueckabwicklung auch nach Monaten, Ruf bei Kaeufern faellt zweistellig."
+      }
+    },
+    {
+      "id": "wasserschaden",
+      "name_de": "Hochwasserfahrzeug",
+      "name_en": "Flood-damaged car",
+      "kanon_ereignisse": [
+        "wasserschaden_entdeckt"
+      ],
+      "haeufigkeit_prozent": {
+        "privatinserat": 3,
+        "zeitungsanzeige": 3,
+        "haendlerauktion": 2,
+        "onlineauktion": 5,
+        "inzahlungnahme": 2,
+        "insolvenzposten": 6,
+        "behoerdenverkauf": 1,
+        "leasingrueckgabe": 0,
+        "haendlerkollege": 2,
+        "import": 9,
+        "nachlass": 1,
+        "bekanntenkreis": 1
+      },
+      "quelle_haeufigkeit": "R2 Abschnitt 20.4 (betrug.wasserschaden.rate 0,03); Import und Insolvenzposten hoeher, weil dort Herkunft und Vorgeschichte am schlechtesten belegt sind (Schaetzung).",
+      "hinweise": [
+        {
+          "art": "geruch",
+          "pruefschritt": "innenraum_oeffnen",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Muffiger Geruch, der bei geschlossenen Tueren nach Minuten staerker wird.",
+          "text_en": "A musty smell that grows stronger after a few minutes with the doors closed."
+        },
+        {
+          "art": "tastbar",
+          "pruefschritt": "innenraum_oeffnen",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Daemmung unter dem Teppich feucht, Schlammrand in der Reserveradmulde, Rost an den Sitzschienen.",
+          "text_en": "Damp insulation under the carpet, a silt line in the spare wheel well, rust on the seat rails."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 65,
+          "text_de": "Mehrere elektrische Verbraucher fallen aus: Fensterheber, Spiegel, Tuerschloss, Infotainment.",
+          "text_en": "Several electrical consumers fail: windows, mirrors, door locks, infotainment."
+        },
+        {
+          "art": "messbar",
+          "pruefschritt": "fehlerspeicher",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Fehler in Steuergeraeten, die technisch nichts miteinander zu tun haben.",
+          "text_en": "Faults in control units that have nothing technically to do with each other."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "historienabgleich",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "Herkunft aus einer Hochwasserregion, Ummeldung kurz nach dem Ereignis, Halterwechsel in Folge.",
+          "text_en": "Origin in a flood region, re-registration shortly after the event, owners changing in quick succession."
+        }
+      ],
+      "gegenprobe": {
+        "name_de": "Teppich heraus, Reserveradmulde auf, Fehlerspeicher lesen",
+        "name_en": "Carpet out, spare wheel well open, read the fault memory",
+        "pruefschritte": [
+          "innenraum_oeffnen",
+          "fehlerspeicher"
+        ],
+        "kosten_eur": 25,
+        "sicherheit_prozent": 88,
+        "was_sie_zeigt": "Feuchtigkeit, Schlamm und Korrosion an Stellen, die eine Aufbereitung nicht erreicht. Der Verkaeufer, der das verweigert, hat die Frage schon beantwortet.",
+        "quelle": "R2 Abschnitt 17 (Quellen 99 bis 102: Erkennungsmerkmale, Spaetfolgen, Offenlegungspflicht)"
+      },
+      "folgen": {
+        "vor_kauf_erkannt": "Finger weg, ausser als bewusster Teileposten. Faktor 0,7 auf den Marktwert (K1 historie.wasserschaden_faktor) deckt die Spaetfolgen nicht.",
+        "nach_kauf_entdeckt": "Korrosion, Schimmel und Kontaktfehler zeigen sich nach 14 bis 60 Tagen (R2 Abschnitt 20.4) - also nach dem Verkauf an den eigenen Kunden.",
+        "selbst_verschwiegen": "Ein Wasserschaden muss angegeben werden (R2 Abschnitt 17, Quelle 102). Verschwiegen trifft es alle drei Rufachsen gleichzeitig."
+      }
+    },
+    {
+      "id": "papiere_gefaelscht",
+      "name_de": "Gefaelschte Fahrzeugpapiere",
+      "name_en": "Forged vehicle documents",
+      "kanon_ereignisse": [
+        "papiere_gefaelscht_entdeckt"
+      ],
+      "haeufigkeit_prozent": {
+        "privatinserat": 2,
+        "zeitungsanzeige": 3,
+        "haendlerauktion": 0,
+        "onlineauktion": 2,
+        "inzahlungnahme": 1,
+        "insolvenzposten": 1,
+        "behoerdenverkauf": 0,
+        "leasingrueckgabe": 0,
+        "haendlerkollege": 1,
+        "import": 5,
+        "nachlass": 1,
+        "bekanntenkreis": 0
+      },
+      "quelle_haeufigkeit": "R2 Abschnitt 20.4 (betrug.papiere.rate 0,02); Import hoeher wegen auslaendischer Dokumente (Schaetzung).",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Das Sicherheitsfeld der Zulassungsbescheinigung Teil II ist beschaedigt oder schon freigerubbelt.",
+          "text_en": "The security field on part II of the registration document is damaged or already scratched open."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 65,
+          "text_de": "Papiere sehen fuer ein zehn Jahre altes Auto auffaellig neu aus, Schreibfehler im Formular.",
+          "text_en": "The documents look suspiciously new for a ten-year-old car, with spelling mistakes in the form."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 75,
+          "text_de": "Die Fahrzeugidentnummer am Fahrzeug stimmt nicht mit der in den Papieren ueberein.",
+          "text_en": "The vehicle identification number on the car does not match the one in the documents."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "historienabgleich",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Zur Fahrzeugidentnummer sind andere Daten gespeichert als die Papiere nennen.",
+          "text_en": "The data stored for the identification number differs from what the documents say."
+        }
+      ],
+      "gegenprobe": {
+        "name_de": "Nummer am Fahrzeug gegen Papiere, Ausweis gegen ZB II",
+        "name_en": "Number on the car against the documents, ID against part II",
+        "pruefschritte": [
+          "sichtpruefung",
+          "papierpruefung",
+          "historienabgleich"
+        ],
+        "kosten_eur": 15,
+        "sicherheit_prozent": 85,
+        "was_sie_zeigt": "Drei Namen muessen zusammenpassen: der am Fahrzeug, der im Papier, der im Ausweis. Passt einer nicht, ist das Geschaeft beendet.",
+        "quelle": "R2 Abschnitt 7 (Rubbelfeld, Teil II als Eigentumsnachweis); WebSearch 2026-11-27 (carVertical: Ausweis zeigen lassen, Papiere auffaellig neu, Fahrzeug nur mit beiden Schluesseln und allen Dokumenten uebernehmen)"
+      },
+      "folgen": {
+        "vor_kauf_erkannt": "Sofort abbrechen und melden (Ereignis anzeige_erstattet). Ruf bei Behoerden steigt.",
+        "nach_kauf_entdeckt": "Im schlimmsten Fall ist das Fahrzeug gestohlen: kein Eigentum, kein Geld, Anzeige. Der haerteste Rueckschlag des Spiels - und einer, der drei vorab erkennbare Hinweise hatte.",
+        "selbst_verschwiegen": "Weiterverkauf mit gefaelschten Papieren ist im Spiel moeglich und beendet bei Aufdeckung den Betrieb (Gewerbeuntersagung). Kein Zufall: es braucht drei uebersehene Hinweise."
+      }
+    },
+    {
+      "id": "strohmann_haendler",
+      "name_de": "Haendler als Privatverkaeufer (Strohmann)",
+      "name_en": "Dealer posing as a private seller",
+      "kanon_ereignisse": [
+        "angebot_angefragt",
+        "fake_inserat_erkannt"
+      ],
+      "haeufigkeit_prozent": {
+        "privatinserat": 8,
+        "zeitungsanzeige": 10,
+        "haendlerauktion": 0,
+        "onlineauktion": 3,
+        "inzahlungnahme": 0,
+        "insolvenzposten": 2,
+        "behoerdenverkauf": 0,
+        "leasingrueckgabe": 0,
+        "haendlerkollege": 0,
+        "import": 6,
+        "nachlass": 4,
+        "bekanntenkreis": 1
+      },
+      "quelle_haeufigkeit": "R11 Abschnitt 8 (Haendler erkennen, die als Privatverkaeufer auftreten: rote Kennzeichen, Verkaeufer nicht im Brief); Haeufigkeit ist Schaetzung, keine Quelle nennt eine Quote.",
+      "hinweise": [
+        {
+          "art": "papier",
+          "pruefschritt": "papierpruefung",
+          "erkennbarkeit_prozent": 75,
+          "text_de": "Der Verkaeufer steht nicht in der Zulassungsbescheinigung Teil II - er verkauft 'fuer einen Bekannten'.",
+          "text_en": "The seller is not named in part II of the registration document: he is selling 'for a friend'."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "sichtpruefung",
+          "erkennbarkeit_prozent": 70,
+          "text_de": "Rote Haendlerkennzeichen am Fahrzeug, mehrere Autos am selben Ort, Werkstattrechnungen auf einen Gewerbenamen.",
+          "text_en": "Trade plates on the car, several cars at the same place, workshop invoices in a company name."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "inserat_lesen",
+          "erkennbarkeit_prozent": 60,
+          "text_de": "Dieselbe Telefonnummer taucht in mehreren Anzeigen auf; Formulierungen wie 'Verkauf im Auftrag'.",
+          "text_en": "The same phone number appears in several listings; wording such as 'selling on behalf of the owner'."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "nachfrage_telefon",
+          "erkennbarkeit_prozent": 55,
+          "text_de": "Auf die Frage nach dem Namen im Brief kommt eine Erklaerung statt einer Antwort.",
+          "text_en": "Asked about the name in the registration document, you get an explanation instead of an answer."
+        }
+      ],
+      "gegenprobe": {
+        "name_de": "Name im Brief gegen Ausweis, Nummer gegen andere Anzeigen",
+        "name_en": "Name in the document against ID, number against other listings",
+        "pruefschritte": [
+          "papierpruefung",
+          "inserat_lesen"
+        ],
+        "kosten_eur": 0,
+        "sicherheit_prozent": 80,
+        "was_sie_zeigt": "Wer verkauft, haftet. Ein Gewerbetreibender, der als Privatmann verkauft, will den Gewaehrleistungsausschluss - das ist der ganze Sinn der Masche.",
+        "quelle": "R11 Abschnitt 8 (Quelle 71); R2 Abschnitt 2 (Haendler kann Gewaehrleistung nicht ausschliessen, privat schon)"
+      },
+      "folgen": {
+        "vor_kauf_erkannt": "Entweder Gewaehrleistung verlangen oder den Preis um die Risikoruecklage senken. Kein Grund zum Abbruch - ein Grund zum Nachrechnen.",
+        "nach_kauf_entdeckt": "Der Verkaeufer ist weg, der Mangel bleibt. Die Ruecklage aus K1 gewaehrleistung ist dann das, was uebrig ist.",
+        "selbst_verschwiegen": "Der Spieler selbst darf nicht als Privatmann verkaufen: als Gewerbetreibender haftet er immer (Ereignis gewaehrleistungsfall_geprueft)."
+      }
+    },
+    {
+      "id": "fake_inserat_vorkasse",
+      "name_de": "Scheinangebot mit Vorkasse",
+      "name_en": "Fake listing with advance payment",
+      "kanon_ereignisse": [
+        "fake_inserat_erkannt",
+        "vorkasse_verloren"
+      ],
+      "haeufigkeit_prozent": {
+        "privatinserat": 5,
+        "zeitungsanzeige": 2,
+        "haendlerauktion": 0,
+        "onlineauktion": 7,
+        "inzahlungnahme": 0,
+        "insolvenzposten": 8,
+        "behoerdenverkauf": 0,
+        "leasingrueckgabe": 0,
+        "haendlerkollege": 0,
+        "import": 10,
+        "nachlass": 0,
+        "bekanntenkreis": 0
+      },
+      "quelle_haeufigkeit": "R2 Abschnitt 20.4 (betrug.inserat_fake.rate 0,05 der Online-Angebote); 'Insolvenzmasse' ist eine belegte aktuelle Masche (R2 Abschnitt 17, Quelle 104), darum beim Insolvenzposten hoeher.",
+      "hinweise": [
+        {
+          "art": "sichtbar",
+          "pruefschritt": "inserat_lesen",
+          "erkennbarkeit_prozent": 85,
+          "text_de": "Der Preis liegt weit unter Markt - 40 Prozent und mehr unter vergleichbaren Angeboten.",
+          "text_en": "The price is far below market: 40 per cent or more under comparable offers."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "inserat_lesen",
+          "erkennbarkeit_prozent": 75,
+          "text_de": "Keine Besichtigung moeglich, Fahrzeug 'steht noch im Ausland', Versand per Spedition.",
+          "text_en": "No viewing possible, the car is 'still abroad', delivery by freight forwarder."
+        },
+        {
+          "art": "papier",
+          "pruefschritt": "nachfrage_telefon",
+          "erkennbarkeit_prozent": 80,
+          "text_de": "Zahlung auf ein Treuhand- oder Auslandskonto, Reservierungsgebuehr vor der Besichtigung.",
+          "text_en": "Payment to an escrow or foreign account, a reservation fee before any viewing."
+        },
+        {
+          "art": "sichtbar",
+          "pruefschritt": "inserat_lesen",
+          "erkennbarkeit_prozent": 65,
+          "text_de": "Nur E-Mail-Kontakt, kein oder falsches Impressum, Fotos aus einer anderen Anzeige.",
+          "text_en": "Email contact only, no or a fake imprint, photos taken from another listing."
+        }
+      ],
+      "gegenprobe": {
+        "name_de": "Besichtigung verlangen, Zahlung erst bei Uebergabe",
+        "name_en": "Insist on a viewing, pay only on handover",
+        "pruefschritte": [
+          "nachfrage_telefon",
+          "inserat_lesen"
+        ],
+        "kosten_eur": 0,
+        "sicherheit_prozent": 100,
+        "was_sie_zeigt": "Die einzige Gegenprobe im Spiel, die sicher wirkt: wer nicht besichtigen laesst, verkauft nichts. Ohne Vorkasse ist der Schaden null.",
+        "quelle": "R2 Abschnitt 17 (Quellen 103 bis 105: Treuhandkonto als sicheres Betrugszeichen, Vorkasse heisst Geld weg); WebSearch 2026-11-27 (ADAC: Angebot zu gut um wahr zu sein; dpa/tmn: Fahrzeug steht nicht am angegebenen Ort)"
+      },
+      "folgen": {
+        "vor_kauf_erkannt": "Melden (Ereignis fake_inserat_erkannt mit gemeldet true); Ruf in der Branche steigt, der Betrueger verschwindet aus der Marktliste.",
+        "nach_kauf_entdeckt": "Bei Zahlung ohne Besichtigung ist das Geld zu 100 Prozent verloren (R2 Abschnitt 20.4). Deshalb ist dieser Rueckschlag im Spiel vollstaendig vermeidbar.",
+        "selbst_verschwiegen": "Nicht spielbar: der Spieler kann keine Scheinangebote einstellen. Ausdrueckliche Leitplanke."
+      }
+    }
+  ],
+  "einkaufsquellen": [
+    {
+      "id": "privatinserat",
+      "name_de": "Privatinserat",
+      "name_en": "Private listing",
+      "preisfaktor_bereich": [
+        0.675,
+        0.875
+      ],
+      "maengelrisiko": 1.0,
+      "verdeckter_anteil_prozent": 35,
+      "auswahlgroesse_je_marktwoche": [
+        6,
+        30
+      ],
+      "freischaltung": "von Anfang an",
+      "zeitaufwand_minuten": [
+        60,
+        150
+      ],
+      "gewaehrleistung": "keine (Privatverkauf, Ausschluss zulaessig)",
+      "besichtigung": "ja, beim Verkaeufer; Weg und Wartezeit zaehlen",
+      "typische_falle": "Der sture Verkaeufer mit dem Portalpreis; und der Haendler, der sich als Privatmann ausgibt.",
+      "quelle": "K1 preismodell.json einkauf.abschlag_erwartet.privatinserat 0,225 mit Streuung 0,10 (R1 Abschnitt 5.3, R2 Abschnitt 9: 15 bis 35 Prozent unter Haendlerverkauf)"
+    },
+    {
+      "id": "zeitungsanzeige",
+      "name_de": "Zeitungsanzeige",
+      "name_en": "Newspaper advert",
+      "preisfaktor_bereich": [
+        0.55,
+        0.9
+      ],
+      "maengelrisiko": 1.15,
+      "verdeckter_anteil_prozent": 55,
+      "auswahlgroesse_je_marktwoche": [
+        1,
+        5
+      ],
+      "freischaltung": "von Anfang an",
+      "zeitaufwand_minuten": [
+        70,
+        170
+      ],
+      "gewaehrleistung": "keine",
+      "besichtigung": "ja, meist in der Region; oft ohne Fotos vorab",
+      "typische_falle": "Vier Zeilen Text, kein Foto: man faehrt hin und sieht erst dort, was man hat. Dafuer steht man allein davor.",
+      "quelle": "Eigene Quelle (Vorschlag Claude). Preisspanne breiter als beim Privatinserat, weil weniger Vergleich und weniger Konkurrenz; keine Quelle nennt Zahlen fuer Printanzeigen."
+    },
+    {
+      "id": "haendlerauktion",
+      "name_de": "Haendlerauktion",
+      "name_en": "Dealer auction",
+      "preisfaktor_bereich": [
+        0.684,
+        0.884
+      ],
+      "maengelrisiko": 1.1,
+      "verdeckter_anteil_prozent": 45,
+      "auswahlgroesse_je_marktwoche": [
+        4,
+        46
+      ],
+      "freischaltung": "Haendlerrang kleinhaendler und Gewerbenachweis",
+      "zeitaufwand_minuten": [
+        180,
+        300
+      ],
+      "gewaehrleistung": "keine (B2B)",
+      "besichtigung": "Besichtigungstag vor der Auktion, keine Probefahrt",
+      "typische_falle": "Kommission 250 EUR plus 1 Prozent und Transport kommen obendrauf - der Zuschlag ist nicht der Einkaufspreis.",
+      "quelle": "K1 einkauf.abschlag_erwartet.haendlerauktion 0,216 und auktion_je_marktwoche_je_rang (4 bis 46); R2 Abschnitt 11 (Kommission ab 250 EUR, rund 300 EUR bei 10.000 EUR Zuschlag)"
+    },
+    {
+      "id": "onlineauktion",
+      "name_de": "Onlineauktion",
+      "name_en": "Online auction",
+      "preisfaktor_bereich": [
+        0.62,
+        0.88
+      ],
+      "maengelrisiko": 1.25,
+      "verdeckter_anteil_prozent": 70,
+      "auswahlgroesse_je_marktwoche": [
+        10,
+        60
+      ],
+      "freischaltung": "Haendlerrang kleinhaendler",
+      "zeitaufwand_minuten": [
+        20,
+        40
+      ],
+      "gewaehrleistung": "keine; Zustandsbericht des Anbieters",
+      "besichtigung": "nein - nur Fotos und Zustandsbericht",
+      "typische_falle": "Blindgebot ohne Besichtigung: der Zustandsbericht nennt nie alles. Wer hier ohne Abschlag fuer Unwissen rechnet, verliert.",
+      "quelle": "R2 Abschnitt 11 (Blind Bid bei AUTOproff und Carwow, Quelle 69; eCarsTrade Kommission ab 250 EUR); Zahlen Schaetzung"
+    },
+    {
+      "id": "insolvenzposten",
+      "name_de": "Insolvenzposten",
+      "name_en": "Insolvency lot",
+      "preisfaktor_bereich": [
+        0.576,
+        0.776
+      ],
+      "maengelrisiko": 1.3,
+      "verdeckter_anteil_prozent": 60,
+      "auswahlgroesse_je_marktwoche": [
+        0,
+        3
+      ],
+      "freischaltung": "Ruf in der Branche, Kontakt zum Insolvenzverwalter (Figur aus der Weltbibel)",
+      "zeitaufwand_minuten": [
+        120,
+        240
+      ],
+      "gewaehrleistung": "keine, Verkauf wie besehen",
+      "besichtigung": "ja, aber nur an einem Termin und ohne Probefahrt",
+      "typische_falle": "Posten statt Einzelfahrzeug: man kauft auch die zwei Autos mit, die niemand will. Und die Masche 'Insolvenzmasse' ist ein beliebter Betrugsrahmen.",
+      "quelle": "K1 einkauf.abschlag_erwartet.insolvenzposten 0,324; R2 Abschnitt 17 (angebliche Insolvenzmassen als aktuelle Masche, Quelle 104)"
+    },
+    {
+      "id": "behoerdenverkauf",
+      "name_de": "Behoerdenverkauf",
+      "name_en": "Public authority sale",
+      "preisfaktor_bereich": [
+        0.612,
+        0.812
+      ],
+      "maengelrisiko": 0.9,
+      "verdeckter_anteil_prozent": 30,
+      "auswahlgroesse_je_marktwoche": [
+        0,
+        4
+      ],
+      "freischaltung": "von Anfang an, aber feste Termine",
+      "zeitaufwand_minuten": [
+        90,
+        180
+      ],
+      "gewaehrleistung": "keine; dafuer Wartungsunterlagen vollstaendig",
+      "besichtigung": "ja, zu festen Zeiten; kein Verhandeln",
+      "typische_falle": "Hohe Laufleistung, lueckenlose Historie - die Rechnung geht nur auf, wenn man Standzeit und Zielgruppe kennt.",
+      "quelle": "K1 einkauf.abschlag_erwartet.behoerdenverkauf 0,288; Kanon verkaeufertypen.behoerdenverkauf"
+    },
+    {
+      "id": "leasingrueckgabe",
+      "name_de": "Leasingruecklauf",
+      "name_en": "Lease return",
+      "preisfaktor_bereich": [
+        0.72,
+        0.92
+      ],
+      "maengelrisiko": 0.75,
+      "verdeckter_anteil_prozent": 20,
+      "auswahlgroesse_je_marktwoche": [
+        0,
+        12
+      ],
+      "freischaltung": "Haendlerrang fachhaendler und Liquiditaetsnachweis",
+      "zeitaufwand_minuten": [
+        60,
+        120
+      ],
+      "gewaehrleistung": "keine; Rueckgabeprotokoll liegt bei",
+      "besichtigung": "Posten, Besichtigung am Standort",
+      "typische_falle": "Junge Fahrzeuge binden viel Kapital. Drei Leasingruecklaeufer koennen die Liquiditaet reissen, bevor der erste verkauft ist.",
+      "quelle": "K1 einkauf.abschlag_erwartet.leasingrueckgabe 0,18; R2 Abschnitt 10 (Restwert vertraglich fixiert)"
+    },
+    {
+      "id": "haendlerkollege",
+      "name_de": "Haendlerkollege",
+      "name_en": "Trade purchase",
+      "preisfaktor_bereich": [
+        0.792,
+        0.992
+      ],
+      "maengelrisiko": 0.85,
+      "verdeckter_anteil_prozent": 25,
+      "auswahlgroesse_je_marktwoche": [
+        0,
+        6
+      ],
+      "freischaltung": "Ruf in der Branche ab Stufe 3",
+      "zeitaufwand_minuten": [
+        30,
+        60
+      ],
+      "gewaehrleistung": "Regelbesteuerung moeglich, Vorsteuerabzug",
+      "besichtigung": "ja, kollegial und schnell",
+      "typische_falle": "Der Kollege kennt den Marktwert genauso gut. Spanne klein, Risiko klein - gut fuer Liquiditaet, schlecht fuer Rendite.",
+      "quelle": "K1 einkauf.abschlag_erwartet.haendlerkollege 0,108 und steuern.regelbesteuerung_moeglich_bei"
+    },
+    {
+      "id": "import",
+      "name_de": "Import",
+      "name_en": "Import",
+      "preisfaktor_bereich": [
+        0.702,
+        0.902
+      ],
+      "maengelrisiko": 1.35,
+      "verdeckter_anteil_prozent": 65,
+      "auswahlgroesse_je_marktwoche": [
+        2,
+        20
+      ],
+      "freischaltung": "Zertifikat importhandel (Kanon)",
+      "zeitaufwand_minuten": [
+        120,
+        300
+      ],
+      "gewaehrleistung": "keine; COC entscheidet ueber den Aufwand",
+      "besichtigung": "selten vor Ort - meist nur Fotos und ein Vermittler",
+      "typische_falle": "Keine HU-Staende, keine deutschen Belege: genau die beiden Gegenproben gegen Tachobetrug fehlen. Dazu Transport 100 bis 1.200 EUR und Pruefkosten 150 oder 350 EUR.",
+      "quelle": "K1 einkauf.abschlag_erwartet.import 0,198 und nebenkosten (import_pruefkosten_mit_coc_eur 150, ohne 350); R2 Abschnitt 12"
+    },
+    {
+      "id": "inzahlungnahme",
+      "name_de": "Inzahlungnahme",
+      "name_en": "Trade-in",
+      "preisfaktor_bereich": [
+        0.612,
+        0.812
+      ],
+      "maengelrisiko": 1.0,
+      "verdeckter_anteil_prozent": 30,
+      "auswahlgroesse_je_marktwoche": [
+        0,
+        5
+      ],
+      "freischaltung": "ergibt sich aus Verkaufsgespraechen (K2)",
+      "zeitaufwand_minuten": [
+        20,
+        45
+      ],
+      "gewaehrleistung": "keine; der Kunde haftet nicht",
+      "besichtigung": "ja, auf dem eigenen Hof - der bequemste Pruefort des Spiels",
+      "typische_falle": "Die Anrechnung ist Teil des Verkaufspreises: wer zu viel anrechnet, verschenkt die Marge am Neuverkauf. Unter 9.000 EUR Marktwert faellt der Faktor steil (K1 kleinbetrag_abschlag_max).",
+      "quelle": "K1 einkauf.abschlag_erwartet.inzahlungnahme 0,288 und kleinbetrag_grenze_eur 9000; R2 Abschnitt 9 (bei 3.000-EUR-Fahrzeugen oft nur die Haelfte)"
+    },
+    {
+      "id": "nachlass",
+      "name_de": "Nachlass",
+      "name_en": "Estate sale",
+      "preisfaktor_bereich": [
+        0.63,
+        0.83
+      ],
+      "maengelrisiko": 1.2,
+      "verdeckter_anteil_prozent": 40,
+      "auswahlgroesse_je_marktwoche": [
+        0,
+        2
+      ],
+      "freischaltung": "Ruf in der Nachbarschaft oder Hinweis aus dem Bekanntenkreis",
+      "zeitaufwand_minuten": [
+        90,
+        200
+      ],
+      "gewaehrleistung": "keine",
+      "besichtigung": "ja, meist in einer Garage; Papiere im Karton",
+      "typische_falle": "Standschaden: wenig Kilometer, aber Reifen, Bremsen, Dichtungen und Tank sind hin. Und der Erbe weiss nicht, was er hat - das ist Gelegenheit und Verantwortung zugleich.",
+      "quelle": "K1 einkauf.abschlag_erwartet.nachlass 0,27; Kanon verkaeufertypen.unwissender_erbe; WebSearch 2026-11-27 (AutoBild zu Standschaeden: Reifen, Fahrwerk, Rost von innen)"
+    },
+    {
+      "id": "bekanntenkreis",
+      "name_de": "Tipp aus dem Bekanntenkreis",
+      "name_en": "Tip-off from an acquaintance",
+      "preisfaktor_bereich": [
+        0.62,
+        0.82
+      ],
+      "maengelrisiko": 0.8,
+      "verdeckter_anteil_prozent": 15,
+      "auswahlgroesse_je_marktwoche": [
+        0,
+        2
+      ],
+      "freischaltung": "Beziehungsstufe 2 zu einer Figur aus dem Privatleben (K5)",
+      "zeitaufwand_minuten": [
+        40,
+        90
+      ],
+      "gewaehrleistung": "keine - aber eine Beziehung, die haftet",
+      "besichtigung": "ja, ohne Zeitdruck und mit Vorgeschichte aus erster Hand",
+      "typische_falle": "Kein Mangel am Auto, sondern am Verhaeltnis: wer den Bekannten zu hart drueckt, verliert die Quelle. Der Ruf in der Nachbarschaft ist hier der Preis.",
+      "quelle": "Eigene Quelle (Vorschlag Claude), getragen von R4 (Personenketten) und R9 M16 (Fundliste mit Hinweisen statt Wuerfeln)"
+    }
+  ],
+  "anzeigenfloskeln": [
+    {
+      "id": "bastlerfahrzeug",
+      "text_de": "Bastlerfahrzeug",
+      "text_en": "Project car / for tinkerers",
+      "bedeutung_de": "Soll die Haftung ausschliessen. Gerichte lesen das Wort gegen den Rest der Anzeige: wer ein fahrbereites Auto beschreibt und es 'Bastlerfahrzeug' nennt, schliesst die Haftung nicht aus. Beim sehr niedrigen Preis darf man dagegen auf erhebliche Maengel schliessen.",
+      "bedeutung_en": "A liability dodge. Courts read the word against the rest of the advert: describing a working car and calling it a project car does not exclude liability. At a very low price, however, serious defects may be assumed.",
+      "belegstaerke": "A",
+      "quelle": "OLG Muenchen, 20 Jahre altes Fahrzeug fuer 10.500 EUR (anwaltonline.com, WebSearch 2026-11-27)",
+      "warnstaerke_prozent": 80
+    },
+    {
+      "id": "zum_ausschlachten",
+      "text_de": "Zum Ausschlachten / Schrottwagen / ohne Garantie",
+      "text_en": "For parts / scrap / sold without warranty",
+      "bedeutung_de": "Vertragsformeln, mit denen Verkaeufer die Maengelhaftung vermeiden wollen. Meist heisst es wirklich: nur noch als Teilespender brauchbar.",
+      "bedeutung_en": "Contract formulas sellers use to avoid liability for defects. Usually it really does mean: only usable as a parts donor.",
+      "belegstaerke": "B",
+      "quelle": "Europaeisches Verbraucherzentrum (ecc.fi), WebSearch 2026-11-27",
+      "warnstaerke_prozent": 85
+    },
+    {
+      "id": "gekauft_wie_gesehen",
+      "text_de": "Gekauft wie gesehen",
+      "text_en": "Bought as seen",
+      "bedeutung_de": "Schliesst nur die Haftung fuer Maengel aus, die bei einer ueblichen Besichtigung erkennbar waren. Versteckte Maengel bleiben beim Verkaeufer - und bei arglistigem Verschweigen hilft die Klausel ihm gar nicht.",
+      "bedeutung_en": "Only excludes liability for defects that a normal inspection would have revealed. Hidden defects stay with the seller, and the clause does not help at all in cases of deliberate concealment.",
+      "belegstaerke": "C",
+      "quelle": "carvertical.com (gekauft wie gesehen), R11 Abschnitt 8 Quelle 29, WebSearch 2026-11-27",
+      "warnstaerke_prozent": 70
+    },
+    {
+      "id": "km_laut_tacho",
+      "text_de": "Kilometerstand laut Tacho / abgelesen",
+      "text_en": "Mileage as per odometer",
+      "bedeutung_de": "Der Verkaeufer sagt zu, dass die Zahl auf dem Tacho steht - nicht, dass sie stimmt. Genau dafuer ist die Formulierung da.",
+      "bedeutung_en": "The seller warrants that the number is on the odometer, not that it is correct. That is exactly what the wording is for.",
+      "belegstaerke": "B",
+      "quelle": "ADAC: Verkaeufer bestaetigt den Stand nur 'laut Tacho' (WebSearch 2026-11-27)",
+      "warnstaerke_prozent": 90
+    },
+    {
+      "id": "scheckheftgepflegt",
+      "text_de": "Scheckheftgepflegt",
+      "text_en": "Full service history",
+      "bedeutung_de": "Erlaubt ist das Wort nur, wenn alle Wartungen nach Herstellervorgabe erfolgt sind und keine Inspektion fehlt. Es heisst nicht, dass auch alle faelligen Arbeiten gemacht wurden; fehlt beim Haendlerkauf das Original-Scheckheft, muss er darauf hinweisen. Gefaelschte Hefte sind ein bekannter Trick.",
+      "bedeutung_en": "The term is only permissible if every service was done to the manufacturer's schedule with no inspection missed. It does not mean all due work was carried out; if the original service book is missing in a dealer sale, the dealer must say so. Forged books are a known trick.",
+      "belegstaerke": "B",
+      "quelle": "ADAC und bussgeldkatalog.org (WebSearch 2026-11-27)",
+      "warnstaerke_prozent": 65
+    },
+    {
+      "id": "patina",
+      "text_de": "Patina",
+      "text_en": "Patina",
+      "bedeutung_de": "Bei echten Klassikern ein Pluspunkt - inzwischen aber ein missbrauchter Begriff: oft wird Verschleiss oder Vernachlaessigung als Charme verkauft.",
+      "bedeutung_en": "A genuine plus on real classics, but by now a misused term: wear or neglect is often sold as charm.",
+      "belegstaerke": "B",
+      "quelle": "Dekra-Sachverstaendiger Carsten Braeuer in AutoBild: 'Auch der Begriff Patina wird inzwischen missbraucht' (WebSearch 2026-11-27)",
+      "warnstaerke_prozent": 60
+    },
+    {
+      "id": "stand_jahre_abgemeldet",
+      "text_de": "Stand x Jahre abgemeldet in der Garage",
+      "text_en": "Stood deregistered in a garage for x years",
+      "bedeutung_de": "Klingt beruhigend, ist das Gegenteil: Stehen schadet dem Auto. Reifen nutzen einseitig ab, das Fahrwerk setzt sich, Benzinmotoren rosten von innen.",
+      "bedeutung_en": "Sounds reassuring, is the opposite: standing harms a car. Tyres wear on one side, the suspension settles, petrol engines rust from inside.",
+      "belegstaerke": "B",
+      "quelle": "AutoBild: eines der schlimmsten Dinge, die man in ein Inserat schreiben kann (WebSearch 2026-11-27)",
+      "warnstaerke_prozent": 55
+    },
+    {
+      "id": "steht_noch_im_ausland",
+      "text_de": "Fahrzeug steht noch in ..., Versand per Spedition",
+      "text_en": "Car is still located in ..., shipped by freight",
+      "bedeutung_de": "Das Auto ist nicht da, wo die Anzeige steht. Bei ehrlichen Angeboten bedeutet das Transportkosten, bei unehrlichen ist es der Vorwand, der die Besichtigung verhindert.",
+      "bedeutung_en": "The car is not where the advert says. In honest offers that means transport costs; in dishonest ones it is the pretext that prevents a viewing.",
+      "belegstaerke": "B",
+      "quelle": "AutoBild und dpa/tmn ueber ADAC: Fahrzeug steht unter einem Vorwand an einem anderen Ort (WebSearch 2026-11-27)",
+      "warnstaerke_prozent": 75
+    },
+    {
+      "id": "tuev_kein_problem",
+      "text_de": "TUEV sollte kein Problem sein / fahrbereit",
+      "text_en": "Should pass the test without trouble / roadworthy",
+      "bedeutung_de": "Eine Aussage ohne Pruefung. Unklare Formulierungen dieser Art koennen irrefuehrend sein, wenn sich spaeter erhebliche Maengel zeigen - und rund jedes fuenfte Fahrzeug faellt mit erheblichen Maengeln durch.",
+      "bedeutung_en": "A statement without a test. Vague wording of this kind can be misleading if serious defects turn up later, and roughly one car in five fails with serious defects.",
+      "belegstaerke": "C",
+      "quelle": "carvertical.com (WebSearch 2026-11-27); Durchfallquote rund 20 Prozent: R2 Abschnitt 6",
+      "warnstaerke_prozent": 70
+    },
+    {
+      "id": "laeuft_einwandfrei",
+      "text_de": "Laeuft einwandfrei / gepflegter Zustand",
+      "text_en": "Runs perfectly / well-kept condition",
+      "bedeutung_de": "Bewertung ohne Belege. Kaeuferratgeber empfehlen ausdruecklich, solchen Floskeln zu misstrauen, wenn keine Servicehistorie dabei liegt.",
+      "bedeutung_en": "An assessment without evidence. Buyer guides explicitly advise distrusting such phrases when no service history comes with them.",
+      "belegstaerke": "B",
+      "quelle": "R11 Abschnitt 8 Quelle 71",
+      "warnstaerke_prozent": 60
+    },
+    {
+      "id": "bei_modellen_immer_so",
+      "text_de": "Das ist bei diesen Modellen immer so",
+      "text_en": "They are all like that",
+      "bedeutung_de": "Eine Floskel als Antwort auf eine konkrete Frage. Der ADAC nennt genau das als Warnzeichen - ebenso den Verkaeufer, der zur schnellen Entscheidung draengt.",
+      "bedeutung_en": "A platitude in answer to a specific question. The ADAC names exactly this as a warning sign, along with a seller who pushes for a quick decision.",
+      "belegstaerke": "B",
+      "quelle": "ADAC (WebSearch 2026-11-27)",
+      "warnstaerke_prozent": 65
+    },
+    {
+      "id": "paar_tage_nicht_gefahren",
+      "text_de": "Der wurde ein paar Tage nicht gefahren",
+      "text_en": "It has not been driven for a few days",
+      "bedeutung_de": "Die Standardausrede fuer schlechtes Anspringen. Belegt als Beispiel fuer eine banale Floskel auf eine konkrete Frage.",
+      "bedeutung_en": "The standard excuse for a hard start. Documented as an example of a banal platitude answering a specific question.",
+      "belegstaerke": "B",
+      "quelle": "ADAC-Checkliste Gebrauchtwagenkauf (WebSearch 2026-11-27)",
+      "warnstaerke_prozent": 60
+    },
+    {
+      "id": "unfallfrei_laut_vorbesitzer",
+      "text_de": "Unfallfrei laut Vorbesitzer",
+      "text_en": "Accident-free according to the previous owner",
+      "bedeutung_de": "Eine Zusicherung, die niemandem gehoert. Zusagen wie 'unfallfrei' muessen schriftlich in den Vertrag; ein Pauschalhinweis wirkt nicht.",
+      "bedeutung_en": "A warranty that belongs to nobody. Statements like 'accident-free' must be written into the contract; a blanket note has no effect.",
+      "belegstaerke": "A",
+      "quelle": "R2 Abschnitt 2 und 20.3 (Quelle 11, Pauschalhinweis wirkt nicht); ADAC: schriftlich in den Vertrag",
+      "warnstaerke_prozent": 80
+    },
+    {
+      "id": "preis_weit_unter_markt",
+      "text_de": "Preis weit unter Markt / Schnaeppchen, nur schnell",
+      "text_en": "Price far below market / bargain, be quick",
+      "bedeutung_de": "Das klarste Betrugszeichen im ganzen Markt. Ist ein Angebot zu gut, um wahr zu sein, ist es meistens Betrug; haeufig verbunden mit Reservierungsgebuehr oder Vorkasse.",
+      "bedeutung_en": "The clearest fraud signal in the whole market. If an offer is too good to be true it usually is fraud, often combined with a reservation fee or advance payment.",
+      "belegstaerke": "B",
+      "quelle": "ADAC und R2 Abschnitt 17 (Quellen 103 bis 105)",
+      "warnstaerke_prozent": 90
+    },
+    {
+      "id": "treuhandkonto",
+      "text_de": "Zahlung ueber Treuhandkonto / Reservierungsgebuehr",
+      "text_en": "Payment via escrow account / reservation fee",
+      "bedeutung_de": "Gilt als sicheres Betrugszeichen. Vorkasse heisst in diesen Faellen: gezahlt, nicht geliefert, Geld weg.",
+      "bedeutung_en": "Counts as a certain sign of fraud. In these cases advance payment means paid, not delivered, money gone.",
+      "belegstaerke": "A",
+      "quelle": "R2 Abschnitt 17 (Quelle 105, Stufe A)",
+      "warnstaerke_prozent": 95
+    },
+    {
+      "id": "insolvenzmasse",
+      "text_de": "Fahrzeug aus Insolvenzmasse",
+      "text_en": "Car from an insolvency estate",
+      "bedeutung_de": "Als Rahmen fuer Scheinangebote belegt, teils mit vorgetaeuschten Anwaltskanzleien. Echte Insolvenzposten gibt es - die laufen aber ueber einen namentlich bekannten Verwalter mit Besichtigungstermin.",
+      "bedeutung_en": "Documented as a frame for fake offers, sometimes with fake law firms. Real insolvency lots exist, but they run through a named administrator with a viewing appointment.",
+      "belegstaerke": "B",
+      "quelle": "R2 Abschnitt 17 (Quelle 104)",
+      "warnstaerke_prozent": 70
+    },
+    {
+      "id": "verkauf_im_auftrag",
+      "text_de": "Verkauf im Auftrag / fuer einen Bekannten",
+      "text_en": "Selling on behalf of a friend",
+      "bedeutung_de": "Der Verkaeufer steht nicht im Brief. Das kann harmlos sein - oder der Versuch, als Gewerbetreibender die Gewaehrleistung zu vermeiden. Nachpruefbar in einem Schritt: Name in der ZB II gegen Ausweis.",
+      "bedeutung_en": "The seller is not named in the registration document. That can be harmless, or an attempt by a trader to avoid liability. Checkable in one step: the name in part II against the ID.",
+      "belegstaerke": "S",
+      "quelle": "Keine Quelle gefunden (Suche 2026-11-27 ohne Treffer). Einordnung aus R11 Abschnitt 8 (Haendler erkennen, Verkaeufer nicht im Brief) - ausdruecklich Schaetzung.",
+      "warnstaerke_prozent": 60
+    },
+    {
+      "id": "papiere_auffaellig_neu",
+      "text_de": "Alle Papiere vorhanden (und auffaellig neu)",
+      "text_en": "All documents present (and suspiciously new)",
+      "bedeutung_de": "Papiere, die fuer ein aelteres Auto zu neu aussehen oder Schreibfehler enthalten, sind ein Warnsignal; der Ausweis des Verkaeufers und beide Schluessel gehoeren dazu.",
+      "bedeutung_en": "Documents that look too new for an older car, or contain spelling mistakes, are a warning sign; the seller's ID and both keys belong with them.",
+      "belegstaerke": "C",
+      "quelle": "carvertical.com (WebSearch 2026-11-27)",
+      "warnstaerke_prozent": 70
+    },
+    {
+      "id": "liebhaberfahrzeug",
+      "text_de": "Liebhaberfahrzeug / Liebhaberstueck",
+      "text_en": "Enthusiast's car / collector's piece",
+      "bedeutung_de": "Soll Preis und Zustand rechtfertigen, sagt aber nichts Nachpruefbares. Es gilt dieselbe Logik wie beim Bastlerfahrzeug: das Wort wird gegen den Rest der Anzeige und den Preis gelesen.",
+      "bedeutung_en": "Meant to justify price and condition but says nothing checkable. The same logic applies as for 'project car': the word is read against the rest of the advert and the price.",
+      "belegstaerke": "S",
+      "quelle": "Keine Quelle gefunden (Suche 2026-11-27 ausdruecklich ohne Treffer zu diesem Begriff). Uebertragung der Bastlerfahrzeug-Linie - Schaetzung.",
+      "warnstaerke_prozent": 45
+    },
+    {
+      "id": "vb_festpreis",
+      "text_de": "VB / Festpreis / letzter Preis",
+      "text_en": "Open to offers / fixed price / final price",
+      "bedeutung_de": "VB heisst Verhandlungsbasis und laedt ein; 'Festpreis' ist eine Verhandlungsposition, kein Naturgesetz. Belegt ist nur die Gegenseite: ein Festpreis wirkt dann, wenn er mit Kosten begruendet wird, nicht als Floskel.",
+      "bedeutung_en": "'VB' means open to offers and invites one; 'fixed price' is a negotiating position, not a law of nature. What is documented is the other side: a fixed price works when it is justified by costs, not as a platitude.",
+      "belegstaerke": "C",
+      "quelle": "R11 Abschnitt 6 Einwand E3 (Festpreis mit nachpruefbarer Begruendung wirkt, als Floskel nicht, Quelle 25)",
+      "warnstaerke_prozent": 50
+    }
+  ],
+  "pruefgrenze": {
+    "_hinweis": "Entscheidung unter Unsicherheit: wie viel Pruefung lohnt sich? Regel: pruefen, solange die Pruefkosten kleiner sind als der erwartete Fehlbetrag ohne diese Pruefung. Der erwartete Fehlbetrag ist Marktwert mal Schaetzfehler der erreichten Stufe (K1 einkauf.schaetzfehler_ohne_pruefung).",
+    "schaetzfehler_je_stufe": {
+      "sichtpruefung": 0.25,
+      "probefahrt": 0.16,
+      "technikpruefung": 0.09,
+      "vollcheck": 0.04,
+      "gutachten": 0.015
+    },
+    "schaetzfehler_quelle": "K1 preismodell.json einkauf.schaetzfehler_ohne_pruefung (R2 Abschnitt 20.2: jeder vierte Haendler hat Probleme bei der Preisfindung - belegt; die Hoehe ist Schaetzung)",
+    "regel": "naechste Stufe lohnt, wenn (schaetzfehler_vorher - schaetzfehler_nachher) * marktwert > kosten_der_stufe",
+    "stufenfolge": [
+      "sichtpruefung",
+      "probefahrt",
+      "technikpruefung",
+      "vollcheck",
+      "gutachten"
+    ],
+    "kosten_je_stufe_eur": {
+      "sichtpruefung": 0,
+      "probefahrt": 0,
+      "technikpruefung": 49,
+      "vollcheck": 89,
+      "gutachten": 299
+    },
+    "grenzen_eur": {
+      "probefahrt": 0,
+      "technikpruefung": 700,
+      "vollcheck": 1780,
+      "gutachten": 11960
+    },
+    "grenzen_herkunft": "abgeleitet: kosten_der_stufe / (schaetzfehler_vorher - schaetzfehler_nachher). Technikpruefung 49/0,07 = 700 EUR, Vollcheck 89/0,05 = 1.780 EUR, Gutachten 299/0,025 = 11.960 EUR. Nachgerechnet in tools/validate_inspektion.py.",
+    "faustformel": "Probefahrt immer (kostenlos), Technikpruefung ab rund 700 EUR Marktwert, Vollcheck ab rund 1.800 EUR, Gutachten ab rund 12.000 EUR.",
+    "ausnahme": "Bei Verdacht auf ein Betrugsmuster gilt die Faustformel nicht: dort entscheidet die Gegenprobe, nicht der Fahrzeugwert. Eine Gegenprobe fuer 40 EUR an einem 3.000-EUR-Auto ist richtig, weil der Schaden nicht der Schaetzfehler ist, sondern der ganze Kaufpreis."
+  },
+  "auktion": {
+    "_hinweis": "Auktion als eigenes System. Kein Gluecksspiel: es gibt keinen verdeckten Wuerfel, nur unvollstaendige Information und das Verhalten der anderen Haendler.",
+    "formate": [
+      {
+        "id": "offene_auktion",
+        "name_de": "Offene Auktion",
+        "name_en": "Open auction",
+        "ablauf": "Besichtigungstag, dann Saal. Gebote sichtbar, Zuschlag an das hoechste.",
+        "information": "vollstaendige Besichtigung ohne Probefahrt",
+        "quelle": "R2 Abschnitt 11"
+      },
+      {
+        "id": "blindgebot",
+        "name_de": "Blindgebot",
+        "name_en": "Blind bid",
+        "ablauf": "Ein Gebot, verdeckt, keine Nachbesserung. Wer das hoechste abgibt, erhaelt das Fahrzeug zum eigenen Gebot.",
+        "information": "Zustandsbericht und Fotos, keine Besichtigung",
+        "fairness": "Der Spieler kennt seinen eigenen Grenzpreis genau (K1 max_einkaufspreis) und die Verteilung der letzten Zuschlaege derselben Klasse - aus der eigenen Historie, nicht aus einem Orakel. Damit ist das Blindgebot eine Rechenaufgabe mit Unsicherheit, kein Lotterielos.",
+        "quelle": "R2 Abschnitt 11 (Quelle 69: Blind Bid bei AUTOproff, Carwow)"
+      },
+      {
+        "id": "sofortkauf",
+        "name_de": "Sofortkauf",
+        "name_en": "Buy now",
+        "ablauf": "Festpreis, erster Zugriff gewinnt. Kein Verhandeln, kein Warten.",
+        "information": "wie Blindgebot",
+        "quelle": "R2 Abschnitt 11"
+      },
+      {
+        "id": "ruecklaeufer",
+        "name_de": "Ruecklaeufer",
+        "name_en": "Unsold lot",
+        "ablauf": "Nicht verkaufte Lose der Vorwoche, Startpreis gesenkt. Wer die Vorwoche beobachtet hat, weiss warum.",
+        "information": "wie offene Auktion, plus eigene Beobachtung der Vorwoche",
+        "quelle": "R2 Abschnitt 11 (nicht verkaufte Fahrzeuge erneut einstellbar, Quelle 70)"
+      }
+    ],
+    "kommission_fix_eur": 250,
+    "kommission_anteil": 0.01,
+    "kommission_quelle": "K1 preismodell.json nebenkosten (R2 Abschnitt 11, Quelle 66: ab 250 EUR, rund 300 EUR bei 10.000 EUR Zuschlag)",
+    "ki_haendler": [
+      {
+        "id": "rechner",
+        "name_de": "Der Rechner",
+        "name_en": "The calculator",
+        "verhalten": "Bietet bis zu seinem Grenzpreis und nicht einen Euro darueber. Gegen ihn gewinnt man nur, wenn man guenstiger reparieren kann.",
+        "anteil_prozent": 40
+      },
+      {
+        "id": "aufkaeufer",
+        "name_de": "Der Aufkaeufer",
+        "name_en": "The volume buyer",
+        "verhalten": "Braucht Menge, nicht Marge. Bietet in den ersten Runden hoch, gibt bei engen Posten frueh auf.",
+        "anteil_prozent": 25
+      },
+      {
+        "id": "exporteur",
+        "name_de": "Der Exporteur",
+        "name_en": "The exporter",
+        "verhalten": "Interessiert sich nur fuer bestimmte Segmente und ignoriert Zustand und HU. Unschlagbar bei Diesel mit hoher Laufleistung.",
+        "anteil_prozent": 20
+      },
+      {
+        "id": "nordkranz",
+        "name_de": "Der Rivale (Nordkranz)",
+        "name_en": "The rival",
+        "verhalten": "Bietet gegen den Spieler auch ueber den Grenzpreis, wenn er ihn erkannt hat. Teuer fuer beide - und lernbar: wer sein Limit nicht verraet, zahlt weniger.",
+        "anteil_prozent": 15
+      }
+    ],
+    "ki_quelle": "Vorschlag (Claude). Keine Quelle beschreibt Bieterverhalten auf deutschen Haendlerauktionen; die vier Typen sind aus den Marktrollen in R2 Abschnitt 11 und dem Rivalen aus der Weltbibel abgeleitet.",
+    "limit_regel": "Vor dem ersten Gebot verlangt das Spiel ein Limit (Ereignis auktionslimit_gesetzt), vorbelegt mit K1 max_einkaufspreis minus Kommission und Transport. Ueberschreiten ist erlaubt, wird aber gezaehlt (Ereignis auktionslimit_ueberschritten, Statistik limitueberschreitungen). Das ist die Messung der eigenen Disziplin - keine Strafe, keine Sperre.",
+    "verlorenes_gebot_ist_information": "Jeder verlorene Zuschlag nennt den Endpreis (Kanon-Ereignis auktion_verloren mit zuschlag_eur). Zehn verlorene Auktionen sind zehn Marktdaten - deshalb ist Verlieren hier nicht Pech, sondern Lehrgeld."
+  },
+  "meisterschaft": {
+    "_hinweis": "Woran der Spieler merkt, dass er besser wird. Abgestimmt auf R9 (M07, M10, M11, M14, M20, M23) und auf die Meisterschaftsbereiche einkauf, diagnose und historie aus dem Kanon.",
+    "stufen": [
+      {
+        "stufe": 1,
+        "name_de": "Anfaenger",
+        "name_en": "Beginner",
+        "erkennbar_an": "Das Spiel markiert Hinweise, nachdem sie uebersehen wurden, und erklaert sie.",
+        "diagnosebonus": 0,
+        "routine": null
+      },
+      {
+        "stufe": 2,
+        "name_de": "Eingearbeitet",
+        "name_en": "Settled in",
+        "erkennbar_an": "Die Checkliste eines Bauteils ist voll; das Spiel zeigt die Hinweise dieses Bauteils dauerhaft an.",
+        "diagnosebonus": 6,
+        "routine": "routine_kurz"
+      },
+      {
+        "stufe": 3,
+        "name_de": "Sicher",
+        "name_en": "Confident",
+        "erkennbar_an": "Hinweisquote ueber 70 Prozent; die Kurve der letzten 20 Besichtigungen steigt sichtbar.",
+        "diagnosebonus": 12,
+        "routine": "routine_standard"
+      },
+      {
+        "stufe": 4,
+        "name_de": "Erfahren",
+        "name_en": "Experienced",
+        "erkennbar_an": "Schaetzabweichung unter 8 Prozent; Diagnosen werden in der Werkstatt bestaetigt (Ereignis diagnose_bestaetigt).",
+        "diagnosebonus": 18,
+        "routine": "routine_voll"
+      },
+      {
+        "stufe": 5,
+        "name_de": "Einkaeufer",
+        "name_en": "Buyer",
+        "erkennbar_an": "Serie von 10 Kaeufen ohne uebersehenen Betrug; Vorzeichen verborgener Maengel werden vorher benannt.",
+        "diagnosebonus": 24,
+        "routine": "routine_voll"
+      }
+    ],
+    "waechst_aus": [
+      "hinweise_erkannt gegen hinweise_uebersehen (Hinweisquote)",
+      "mittlere_schaetzabweichung und beste_treffergenauigkeit (K1 Marktwert als Aufloesung)",
+      "diagnosetreffer_quote (Vorhersage gegen Werkstattbefund)",
+      "serie_betrug_vor_kauf_erkannt und vorzeichen_erkannt_quote",
+      "pruefchecklisten_voll (ein Bauteil vollstaendig gelernt)"
+    ],
+    "anzeige": "Kurve der letzten 20 Besichtigungen statt Punktestand (R9 M11), sofortige Abweichungsanzeige nach jeder Schaetzung (R9 M10), Bestwerte als eigene Marke (R9 M20), Serien, deren Abbruch nichts loescht (R9 M23). Keine globale Prozentzahl (R9 M18, R3 Abschnitt 4.5).",
+    "kein_grind": "Keine Stufe entsteht aus Menge allein. Jede Stufe verlangt eine Quote oder eine Serie - 200 Sichtpruefungen ohne Treffer bringen nichts. Gegenprobe zu R7: 13 der 16 seltensten Erfolge des Vorbilds sind Grind-Stufen an Nebensystemen."
+  },
+  "sammlung_und_erfolge": {
+    "_hinweis": "Verbindung zu K3 (Erfolge) und zur Sammlung. Nur Anschlusspunkte, keine Erfolgsliste - die gehoert in K3.",
+    "pruefcheckliste_je_bauteil": "9 Bauteile mal 3 bis 5 Hinweise: jeder selbst gefundene Hinweis fuellt ein Feld (Ereignis pruefcheckliste_vervollstaendigt). Kleine Sets statt einer grossen Leiter (R9 M12, Begruendung W2/W3).",
+    "enzyklopaedie": "Jeder bestaetigte Mangel an einem Modell traegt Reparaturkosten und Hinweise in die Modellseite ein - Wissen, das beim naechsten Kauf nuetzt (R9 M14).",
+    "fundliste": "Hinweise aus Anzeigen, Historienluecken und Ortsgeruechten fuehren zu benannten Fahrzeugen. Kein Zufallsfund (R9 M16, Albumachse fundliste).",
+    "erfolgsanschluesse": [
+      "Kilometerdetektiv: 10 Tachomanipulationen vor dem Kauf nachgewiesen (R2 Abschnitt 20.5)",
+      "Papierpruefer: 5 lueckenhafte Papiersaetze vor dem Kauf erkannt",
+      "Trockenlegung: ein Hochwasserfahrzeug entlarvt",
+      "Blindgebot: eine Auktion ohne sichtbare Gegenbieter gewonnen, im eigenen Limit",
+      "Nichts uebersehen: 20 Besichtigungen in Folge ohne uebersehenen sichtbaren Hinweis"
+    ],
+    "regel_betrug_nie_leichter": "Kein Erfolg fuer eigene Taeuschung darf frueher oder leichter erreichbar sein als seine ehrliche Entsprechung (R3 Abschnitt 7 Nummer 11)."
+  },
+  "tempo": {
+    "_hinweis": "R10 Abschnitt K: keine 30 Sekunden ohne Entscheidung. Pruefen darf nie Klickarbeit werden.",
+    "besichtigung_minuten_ziel": [
+      3,
+      6
+    ],
+    "entscheidungen_je_besichtigung_ziel": [
+      4,
+      8
+    ],
+    "routine_in_einem_klick": "Ab Stufe 2 laeuft die eingeuebte Runde als ein Schritt ab (Ereignis pruefroutine_angewendet). Angezeigt wird nur, was gefunden wurde, nicht jeder Einzelschritt.",
+    "abbruch_erlaubt": "Jede Pruefung ist jederzeit abbrechbar; bezahlt wird, was gelaufen ist. Kein Pflichtweg ueber den Hof (R10 Abschnitt K.1).",
+    "wartezeit": "Technikpruefung, Vollcheck und Gutachten laufen in Marktzeit weiter, waehrend der Spieler anderes tut (Parallelitaet, R10 Abschnitt K.1)."
+  },
+  "kennzahlen": {
+    "pruefschritte": 15,
+    "mangelarten": 42,
+    "hinweise_gesamt": 126,
+    "betrugsmuster": 6,
+    "einkaufsquellen": 12,
+    "anzeigenfloskeln": 20,
+    "vollpruefung_kosten_eur": 595,
+    "vollpruefung_dauer_minuten": 589,
+    "_hinweis": "Nachgerechnet in tools/validate_inspektion.py; Abweichung ist ein Fehler."
+  }
+}

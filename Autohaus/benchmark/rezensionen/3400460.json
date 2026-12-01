@@ -1,0 +1,291 @@
+{
+ "appid": 3400460,
+ "kurzname": "CFSS DLC (3400460)",
+ "gruppe": "dlc",
+ "abrufdatum": "2026-11-27",
+ "appdetails_http": 200,
+ "appdetails": {
+  "type": "dlc",
+  "name": "Car For Sale Simulator - Classic Pack",
+  "steam_appid": 3400460,
+  "required_age": 0,
+  "is_free": false,
+  "detailed_description": "<h2 class=\"bb_tag\" ><strong>Classic Pack: Entdecke die Klassiker Neu</strong></h2><p class=\"bb_paragraph\" >Tauche ein in die Geschichte des Automobils mit dem Classic Pack DLC. Diese sorgfältig erstellte Sammlung bringt einige der beliebtesten klassischen Fahrzeuge in deinen Händlerbetrieb. Jedes Auto ist ein Symbol für Eleganz, Handwerkskunst und zeitloses Design.</p><p class=\"bb_paragraph\" >Jedes Auto wurde ausgewählt, um den Geist der goldenen Ära der Automobile einzufangen. Kaufe, restauriere und verkaufe diese legendären Fahrzeuge an Sammler, die Nostalgie, Qualität und Authentizität schätzen.</p><h2 class=\"bb_tag\" ><strong>DLC-Features</strong></h2><ul class=\"bb_ul\"><li><p class=\"bb_paragraph\" ><strong>Zeitlose Klassiker:</strong> Eine Auswahl ikonischer Modelle, bereit zur Restaurierung.</p></li><li><p class=\"bb_paragraph\" ><strong>Sammler-Kunden:</strong> Ziehe Käufer an, die nach seltenen Fahrzeugen suchen.</p></li><li><p class=\"bb_paragraph\" ><strong>Restauration &amp; Pflege:</strong> Steigere den Wert durch Wartung und Präsentation.</p></li><li><p class=\"bb_paragraph\" ><strong>Authentisches Erlebnis:</strong> Jedes Auto ist vollständig ins Spiel integriert.</p></li></ul><p class=\"bb_paragraph\" >Ob du die goldenen Tage des Motorsports erneut erleben oder diese Legenden zum ersten Mal entdecken möchtest, das Classic Pack bringt Charakter, Charme und Geschichte in deine Garage.</p><p class=\"bb_paragraph\" >Du musst <strong>Car For Sale Simulator </strong>besitzen, um diesen Inhalt zu nutzen.</p>",
+  "about_the_game": "<h2 class=\"bb_tag\" ><strong>Classic Pack: Entdecke die Klassiker Neu</strong></h2><p class=\"bb_paragraph\" >Tauche ein in die Geschichte des Automobils mit dem Classic Pack DLC. Diese sorgfältig erstellte Sammlung bringt einige der beliebtesten klassischen Fahrzeuge in deinen Händlerbetrieb. Jedes Auto ist ein Symbol für Eleganz, Handwerkskunst und zeitloses Design.</p><p class=\"bb_paragraph\" >Jedes Auto wurde ausgewählt, um den Geist der goldenen Ära der Automobile einzufangen. Kaufe, restauriere und verkaufe diese legendären Fahrzeuge an Sammler, die Nostalgie, Qualität und Authentizität schätzen.</p><h2 class=\"bb_tag\" ><strong>DLC-Features</strong></h2><ul class=\"bb_ul\"><li><p class=\"bb_paragraph\" ><strong>Zeitlose Klassiker:</strong> Eine Auswahl ikonischer Modelle, bereit zur Restaurierung.</p></li><li><p class=\"bb_paragraph\" ><strong>Sammler-Kunden:</strong> Ziehe Käufer an, die nach seltenen Fahrzeugen suchen.</p></li><li><p class=\"bb_paragraph\" ><strong>Restauration &amp; Pflege:</strong> Steigere den Wert durch Wartung und Präsentation.</p></li><li><p class=\"bb_paragraph\" ><strong>Authentisches Erlebnis:</strong> Jedes Auto ist vollständig ins Spiel integriert.</p></li></ul><p class=\"bb_paragraph\" >Ob du die goldenen Tage des Motorsports erneut erleben oder diese Legenden zum ersten Mal entdecken möchtest, das Classic Pack bringt Charakter, Charme und Geschichte in deine Garage.</p><p class=\"bb_paragraph\" >Du musst <strong>Car For Sale Simulator </strong>besitzen, um diesen Inhalt zu nutzen.</p>",
+  "short_description": "Eine kuratierte Sammlung legendärer Oldtimer für Car For Sale Simulator. Restauriere, präsentiere und verkaufe zeitlose Ikonen an Sammler. Du musst Car For Sale Simulator besitzen, um diesen DLC zu nutzen.",
+  "fullgame": {
+   "appid": "2248760",
+   "name": "Car For Sale Simulator"
+  },
+  "supported_languages": "Englisch, Türkisch, Französisch, Italienisch, Deutsch, Spanisch – Spanien, Japanisch, Russisch, Arabisch, Brasilianisches Portugiesisch, Dänisch, Niederländisch, Finnisch, Chinesisch (traditionell), Polnisch, Ungarisch, Norwegisch, Portugiesisch – Portugal, Ukrainisch, Griechisch, Tschechisch, Schwedisch",
+  "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/70f1de7a08011056809d489eb1347da4cbbfd46f/header.jpg?t=1788961869",
+  "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/78d6665a04afffd4a52443462b34b4f96aa17788/capsule_231x87.jpg?t=1788961869",
+  "capsule_imagev5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/78d6665a04afffd4a52443462b34b4f96aa17788/capsule_184x69.jpg?t=1788961869",
+  "website": null,
+  "pc_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus<br></li><li><strong>Betriebssystem:</strong> -<br></li><li><strong>Prozessor:</strong> -<br></li><li><strong>Grafik:</strong> -</li></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"><li>Setzt 64-Bit-Prozessor und -Betriebssystem voraus<br></li><li><strong>Betriebssystem:</strong> -<br></li><li><strong>Prozessor:</strong> -<br></li><li><strong>Grafik:</strong> -</li></ul>"
+  },
+  "mac_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "linux_requirements": {
+   "minimum": "<strong>Mindestanforderungen:</strong><br><ul class=\"bb_ul\"></ul>",
+   "recommended": "<strong>Empfohlen:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "developers": [
+   "Red Axe Games"
+  ],
+  "publishers": [
+   "Red Axe Games"
+  ],
+  "price_overview": {
+   "currency": "EUR",
+   "initial": 315,
+   "final": 252,
+   "discount_percent": 20,
+   "initial_formatted": "3,15€",
+   "final_formatted": "2,52€"
+  },
+  "packages": [
+   1202994
+  ],
+  "package_groups": [
+   {
+    "name": "default",
+    "title": "Car For Sale Simulator - Classic Pack kaufen",
+    "description": "",
+    "selection_text": "Kaufoption auswählen",
+    "save_text": "",
+    "display_type": 0,
+    "is_recurring_subscription": "false",
+    "subs": [
+     {
+      "packageid": 1202994,
+      "percent_savings_text": "-20% ",
+      "percent_savings": 0,
+      "option_text": "Car For Sale Simulator 2023 - Classic Pack - <span class=\"discount_original_price\">3,15€</span> 2,52€",
+      "option_description": "",
+      "can_get_free_license": "0",
+      "is_free_license": false,
+      "price_in_cents_with_discount": 252
+     }
+    ]
+   }
+  ],
+  "platforms": {
+   "windows": true,
+   "mac": false,
+   "linux": false
+  },
+  "categories": [
+   {
+    "id": 2,
+    "description": "Einzelspieler"
+   },
+   {
+    "id": 1,
+    "description": "Mehrspieler"
+   },
+   {
+    "id": 9,
+    "description": "Koop"
+   },
+   {
+    "id": 38,
+    "description": "Online-Koop"
+   },
+   {
+    "id": 48,
+    "description": "LAN-Koop"
+   },
+   {
+    "id": 21,
+    "description": "Zusatzinhalte"
+   },
+   {
+    "id": 22,
+    "description": "Steam-Errungenschaften"
+   },
+   {
+    "id": 29,
+    "description": "Steam-Sammelkarten"
+   },
+   {
+    "id": 55,
+    "description": "Unterstützung für DUALSHOCK Controller"
+   },
+   {
+    "id": 56,
+    "description": "Unterstützung für DUALSHOCK Controller"
+   },
+   {
+    "id": 57,
+    "description": "DualSense-Controllerunterstützung"
+   },
+   {
+    "id": 58,
+    "description": "DualSense-Controllerunterstützung"
+   },
+   {
+    "id": 18,
+    "description": "Teilweise Controllerunterstützung"
+   },
+   {
+    "id": 23,
+    "description": "Steam Cloud"
+   },
+   {
+    "id": 15,
+    "description": "Statistiken"
+   },
+   {
+    "id": 25,
+    "description": "Steam-Bestenlisten"
+   },
+   {
+    "id": 62,
+    "description": "Familienbibliothek"
+   }
+  ],
+  "genres": [
+   {
+    "id": "23",
+    "description": "Indie"
+   },
+   {
+    "id": "28",
+    "description": "Simulationen"
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 0,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/ss_5cd54d58cd29475ae3c0edf8185c363c5b9f3a05.600x338.jpg?t=1788961869",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/ss_5cd54d58cd29475ae3c0edf8185c363c5b9f3a05.1920x1080.jpg?t=1788961869"
+   },
+   {
+    "id": 1,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/ss_4f14ccef1788f1639e6b232411753ac3d958ff53.600x338.jpg?t=1788961869",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/ss_4f14ccef1788f1639e6b232411753ac3d958ff53.1920x1080.jpg?t=1788961869"
+   },
+   {
+    "id": 2,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/4df2ea84ce33b0df35b7b3a4ca79cc504e0abf64/ss_4df2ea84ce33b0df35b7b3a4ca79cc504e0abf64.600x338.jpg?t=1788961869",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/4df2ea84ce33b0df35b7b3a4ca79cc504e0abf64/ss_4df2ea84ce33b0df35b7b3a4ca79cc504e0abf64.1920x1080.jpg?t=1788961869"
+   },
+   {
+    "id": 3,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/4b3958e845423526cc455a41cf402f30b407efc6/ss_4b3958e845423526cc455a41cf402f30b407efc6.600x338.jpg?t=1788961869",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/4b3958e845423526cc455a41cf402f30b407efc6/ss_4b3958e845423526cc455a41cf402f30b407efc6.1920x1080.jpg?t=1788961869"
+   },
+   {
+    "id": 4,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/ss_ac599bf251b800401bcf042cc7551323ed4b3c06.600x338.jpg?t=1788961869",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/ss_ac599bf251b800401bcf042cc7551323ed4b3c06.1920x1080.jpg?t=1788961869"
+   },
+   {
+    "id": 5,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/ss_374e9927a45b5068aea7a7aa8d8a6e17e269cfb4.600x338.jpg?t=1788961869",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/ss_374e9927a45b5068aea7a7aa8d8a6e17e269cfb4.1920x1080.jpg?t=1788961869"
+   },
+   {
+    "id": 6,
+    "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/ss_b9871cb9b8b5a59583cef819bb0290cdbc9afc45.600x338.jpg?t=1788961869",
+    "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/ss_b9871cb9b8b5a59583cef819bb0290cdbc9afc45.1920x1080.jpg?t=1788961869"
+   }
+  ],
+  "release_date": {
+   "coming_soon": false,
+   "date": "9. Sep. 2026"
+  },
+  "support_info": {
+   "url": "http://redaxegames.com/",
+   "email": "contact@redaxegames.com"
+  },
+  "background": "https://store.akamai.steamstatic.com/images/storepagebackground/app/3400460?t=1788961869",
+  "background_raw": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3400460/a4be724891e4c0afe5133bd0353f47f37806a401/page_bg_raw.jpg?t=1788961869",
+  "content_descriptors": {
+   "ids": [],
+   "notes": null
+  },
+  "ratings": {
+   "dejus": {
+    "rating": "l"
+   },
+   "steam_germany": {
+    "rating_generated": "1",
+    "rating": "12",
+    "required_age": "12",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": ""
+   },
+   "igrs": {
+    "rating_generated": "1",
+    "rating": "3",
+    "required_age": "3",
+    "banned": "0",
+    "use_age_gate": "0",
+    "descriptors": "Interaksi Daring"
+   }
+  }
+ },
+ "histogram_http": 200,
+ "histogram": {
+  "success": 1,
+  "results": {
+   "start_date": 1788912000,
+   "end_date": 1789257600,
+   "weeks": [],
+   "rollups": [
+    {
+     "date": 1788912000,
+     "recommendations_up": 1,
+     "recommendations_down": 5
+    }
+   ],
+   "rollup_type": "week",
+   "recent": [
+    {
+     "date": 1788912000,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1788998400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1789084800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1789171200,
+     "recommendations_up": 0,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1789257600,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    }
+   ]
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "news_http": 200,
+ "news": {
+  "appnews": {
+   "appid": 3400460,
+   "newsitems": [],
+   "count": 0
+  }
+ },
+ "achievements_http": 403,
+ "achievements": null
+}
