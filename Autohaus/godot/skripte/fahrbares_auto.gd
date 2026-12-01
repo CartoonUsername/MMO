@@ -113,6 +113,7 @@ func _baue(lack: Color) -> void:
 			var r := FahrzeugModell.rad(typ)
 			if not OS.get_cmdline_user_args().has("--ohne-backen"):
 				FahrzeugModell.backe_teil(r)
+			r.position.x = seite * FahrzeugModell.rad_versatz(typ)  # nur Optik, die Radphysik bleibt auf der Spur
 			w.add_child(r)
 			add_child(w)
 

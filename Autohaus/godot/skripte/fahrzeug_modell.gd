@@ -7,12 +7,12 @@ extends RefCounted
 ## Front zeigt nach -Z (wie die Graubox); fahrbare Autos drehen das Modell um 180 Grad (VehicleBody3D faehrt nach +Z).
 ## Keine importierten Modelle: der Fahrzeugkatalog bleibt die einzige Wahrheit.
 
-const GLAS := Color(0.07, 0.09, 0.12)
+const GLAS := Color(0.10, 0.13, 0.17)
 const REIFEN := Color(0.055, 0.055, 0.06)
 const FELGE := Color(0.74, 0.76, 0.80)
 const CHROM := Color(0.82, 0.84, 0.88)
 const DUNKEL := Color(0.09, 0.10, 0.11)
-const STUETZSTELLEN := 26
+const STUETZSTELLEN := 40  # 2026-12-01: mehr Querschnitte, glattere Spiegelungen
 
 
 static func baue(typ: Dictionary, lack: Color, zustand: Dictionary = {}, bauform: String = "", mit_raedern: bool = true) -> Node3D:
@@ -29,10 +29,12 @@ static func baue(typ: Dictionary, lack: Color, zustand: Dictionary = {}, bauform
 		bauform = String(typ.get("bauform", "limousine"))
 	var schmutz := float(zustand.get("schmutz", 0.2))
 	var glanz := float(zustand.get("glanz", 0.6))
-	var mat_lack := material(lack.lerp(Color(0.34, 0.33, 0.30), schmutz * 0.5), clampf(0.55 - glanz * 0.45, 0.08, 0.9), 0.35 + glanz * 0.4)
-	mat_lack.clearcoat_enabled = glanz > 0.4
-	mat_lack.clearcoat = glanz * 0.6
-	var mat_glas := material(GLAS.lerp(Color(0.36, 0.35, 0.31), schmutz * 0.4), 0.05, 0.3)
+	# Lack wie in echt: farbige Grundschicht (kaum metallisch) unter Klarlack; vorher spiegelte er fast farblos.
+	var mat_lack := material(lack.lerp(Color(0.34, 0.33, 0.30), schmutz * 0.5), clampf(0.48 - glanz * 0.26, 0.16, 0.9), 0.08 + glanz * 0.14)
+	mat_lack.clearcoat_enabled = glanz > 0.3
+	mat_lack.clearcoat = glanz
+	mat_lack.clearcoat_roughness = clampf(0.35 - glanz * 0.3, 0.04, 0.5)
+	var mat_glas := material(GLAS.lerp(Color(0.36, 0.35, 0.31), schmutz * 0.4), 0.03 + schmutz * 0.3, 0.55)  # spiegelt den Himmel
 	var mat_dunkel := material(DUNKEL, 0.8, 0.0)
 	var mat_chrom := material(CHROM, 0.18, 0.9)
 
@@ -45,13 +47,26 @@ static func baue(typ: Dictionary, lack: Color, zustand: Dictionary = {}, bauform
 		var glas := loft(glas_profil, L, mat_glas, 0.03)
 		glas.name = "Fenster"
 		wurzel.add_child(glas)
+		# Dach in Wagenfarbe ueber dem Glas: nur das obere Band der Kabine, damit die Kabine kein schwarzer Helm ist
+		var dach_profil: Array = []
+		for s in glas_profil:
+			var d: Dictionary = s.duplicate()
+			d["unten"] = float(s["oben"]) - (float(s["oben"]) - float(s["unten"])) * 0.16
+			d["breite_unten"] = float(s["breite_oben"])
+			dach_profil.append(d)
+		var dach := loft(dach_profil.slice(1, dach_profil.size() - 1), L, mat_lack, 0.045)
+		dach.name = "Dach"
+		wurzel.add_child(dach)
 
-	# Stossfaenger vorn und hinten als gerundete Leisten
+	# Stossfaenger vorn und hinten: in Wagenfarbe, in die Karosserie eingezogen, unten ein dunkler Streifen
 	for s in [-1, 1]:
-		var st := kapsel(0.13, B * 0.92, mat_dunkel)
+		var st := kapsel(0.12, B * 0.93, mat_lack)
 		st.rotation_degrees = Vector3(0, 0, 90)
-		st.position = Vector3(0, bf + 0.20, s * (L * 0.5 - 0.06))
+		st.position = Vector3(0, bf + 0.22, s * (L * 0.5 - 0.10))
 		wurzel.add_child(st)
+		var unten := box(Vector3(B * 0.78, 0.06, 0.16), mat_dunkel)
+		unten.position = Vector3(0, bf + 0.08, s * (L * 0.5 - 0.06))
+		wurzel.add_child(unten)
 	# Schweller
 	var schweller := box(Vector3(B * 0.93, 0.10, radstand * 0.80), mat_dunkel)
 	schweller.position = Vector3(0, bf + 0.06, 0)
@@ -70,7 +85,7 @@ static func baue(typ: Dictionary, lack: Color, zustand: Dictionary = {}, bauform
 		var rahmen := box(Vector3(0.36, 0.16, 0.05), mat_chrom)
 		rahmen.position = Vector3(seite * (B * 0.5 - 0.26), grill_y + 0.04, -L * 0.5 + 0.03)
 		wurzel.add_child(rahmen)
-		var licht := box(Vector3(0.30, 0.11, 0.06), material(Color(0.96, 0.95, 0.86), 0.1, 0.0, Color(0.9, 0.88, 0.75)))
+		var licht := box(Vector3(0.30, 0.11, 0.06), material(Color(0.86, 0.88, 0.90), 0.06, 0.1, Color(0.32, 0.32, 0.30)))
 		licht.position = rahmen.position + Vector3(0, 0, -0.01)
 		wurzel.add_child(licht)
 		var spiegel := box(Vector3(0.16, 0.10, 0.08), mat_lack)
@@ -84,29 +99,46 @@ static func baue(typ: Dictionary, lack: Color, zustand: Dictionary = {}, bauform
 			var griff := box(Vector3(0.025, 0.035, 0.14), mat_chrom)
 			griff.position = Vector3(seite * (B * 0.5 + 0.008), hu - 0.08, z + 0.20)
 			wurzel.add_child(griff)
-	var rueck := box(Vector3(B * 0.86, 0.09, 0.05), material(Color(0.70, 0.08, 0.08), 0.2, 0.0, Color(0.45, 0.02, 0.02)))
-	rueck.position = Vector3(0, grill_y + 0.06, L * 0.5 - 0.02)
-	wurzel.add_child(rueck)
+	# Rueckleuchten: zwei Leuchten mit dunklem Gehaeuse statt eines Leuchtbands, dezent leuchtend
+	var glas_rot := material(Color(0.62, 0.05, 0.05), 0.12, 0.0, Color(0.22, 0.01, 0.01))
+	var gehaeuse := material(Color(0.05, 0.05, 0.055), 0.4, 0.2)
+	for seite in [-1, 1]:
+		var hinten := box(Vector3(B * 0.25, 0.15, 0.05), gehaeuse)
+		hinten.position = Vector3(seite * (B * 0.5 - B * 0.15), grill_y + 0.06, L * 0.5 - 0.015)
+		wurzel.add_child(hinten)
+		var leuchte := box(Vector3(B * 0.22, 0.11, 0.06), glas_rot)
+		leuchte.position = hinten.position + Vector3(0, 0, 0.008)
+		wurzel.add_child(leuchte)
+	# Kennzeichen vorn und hinten: kleiner, mit dunklem Rahmen, nicht grell
 	for s in [-1, 1]:
-		var schild := box(Vector3(0.52, 0.11, 0.02), material(Color(0.92, 0.92, 0.88), 0.5, 0.0))
-		schild.position = Vector3(0, bf + 0.32, s * (L * 0.5 + 0.005))
+		var rand := box(Vector3(0.50, 0.13, 0.02), gehaeuse)
+		rand.position = Vector3(0, bf + 0.34, s * (L * 0.5 + 0.004))
+		wurzel.add_child(rand)
+		var schild := box(Vector3(0.46, 0.10, 0.025), material(Color(0.80, 0.80, 0.76), 0.6, 0.0))
+		schild.position = rand.position
 		wurzel.add_child(schild)
 
 	if mit_raedern:
 		for seite in [-1, 1]:
 			for achse in [-1, 1]:
 				var r := rad(typ)
-				r.position = Vector3(seite * spur * 0.5, rad_d * 0.5, achse * radstand * 0.5)
+				r.position = Vector3(seite * (spur * 0.5 + rad_versatz(typ)), rad_d * 0.5, achse * radstand * 0.5)
 				r.name = "Rad_%d_%d" % [seite, achse]
 				wurzel.add_child(r)
-	# Radkaesten als dunkle Boegen
+	# Radkaesten: duenner dunkler Ring knapp auf der Karosserie, hinter dem nach aussen gesetzten Reifen
 	for seite in [-1, 1]:
 		for achse in [-1, 1]:
-			var kasten := zylinder(rad_d * 0.58, 0.04, mat_dunkel)
+			var kasten := zylinder(rad_d * 0.57, 0.008, mat_dunkel)
 			kasten.rotation_degrees = Vector3(0, 0, 90)
-			kasten.position = Vector3(seite * (B * 0.5 - 0.015), rad_d * 0.52, achse * radstand * 0.5)
+			kasten.position = Vector3(seite * (B * 0.5 + 0.006), rad_d * 0.52, achse * radstand * 0.5)
 			wurzel.add_child(kasten)
 	return wurzel
+
+
+## Wie weit das sichtbare Rad ueber die Spur hinaus nach aussen sitzt, damit die Reifenflanke knapp aus der
+## Karosserie schaut (das Loft hat keine Radausschnitte). Nur Optik; die Physik rechnet mit der Spurweite.
+static func rad_versatz(typ: Dictionary) -> float:
+	return maxf(0.0, float(typ["breite"]) * 0.5 - (float(typ["spurweite"]) * 0.5 + float(typ["radbreite"]) * 0.5) + 0.025)
 
 
 ## Ein Rad: Reifen, Speichenfelge mit fuenf Speichen, Nabe, Bremsscheibe. Achse entlang X.
@@ -191,6 +223,7 @@ static func loft(profil: Array, laenge: float, mat: Material, aufblasen: float) 
 			else:
 				st.add_vertex(mitte); st.add_vertex(ring[k]); st.add_vertex(ring[k2])
 	st.generate_normals()
+	st.index()  # wie Box und Kapsel indiziert, sonst verliert das Backen (gleiches Material) die Karosserie
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
 	mi.material_override = mat
@@ -209,8 +242,8 @@ static func _ring(s: Dictionary, laenge: float, auf: float) -> Array:
 	# linke Flanke mit leichter Bauchung, gerundete Schulter, Dach, rechte Seite gespiegelt
 	var bauch := maxf(bu, bo) + 0.015
 	punkte.append(Vector3(-bauch, u + h * 0.35, z))
-	for i in 4:
-		var w := PI * 0.5 * float(i) / 3.0
+	for i in 7:
+		var w := PI * 0.5 * float(i) / 6.0
 		var rx := bo * kante * 0.55
 		var ry := h * kante * 0.55
 		punkte.append(Vector3(-bo + rx - rx * cos(w), o - ry + ry * sin(w), z))
