@@ -84,9 +84,24 @@ const GRUNDSTUECKE := {
 	"halle_lindhafen": {"qm": 1200, "eur_qm": 140, "nutzung": "halle", "plaetze": 24, "gebaeude_eur": 60000},
 }
 const HOF_EUR_QM := 95
+## Immobilienmarkt (wie spiel_ref, AP50): weitere Grundstuecke, nur mit Schalter immobilienmarkt, je ab Spieltag.
+const GRUNDSTUECKE_MARKT := {
+	"tankstelle_seegrund": {"qm": 1020, "eur_qm": 110, "nutzung": "halle", "plaetze": 18, "gebaeude_eur": 35000, "ab_spieltag": 1},
+	"autohaus_weidner_oberdorne": {"qm": 1584, "eur_qm": 65, "nutzung": "halle", "plaetze": 32, "gebaeude_eur": 90000, "ab_spieltag": 60},
+	"gewerbeflaeche_drahtzieherweg": {"qm": 1440, "eur_qm": 85, "nutzung": "bauland", "plaetze": 0, "gebaeude_eur": 0, "ab_spieltag": 120},
+	"schotterplatz_lindhafen": {"qm": 900, "eur_qm": 80, "nutzung": "abstellflaeche", "plaetze": 30, "gebaeude_eur": 0, "ab_spieltag": 1},
+	"seeblick_seeweg": {"qm": 840, "eur_qm": 240, "nutzung": "bauland", "plaetze": 0, "gebaeude_eur": 0, "ab_spieltag": 30},
+	"eckgrundstueck_muehlentor": {"qm": 840, "eur_qm": 230, "nutzung": "bauland", "plaetze": 0, "gebaeude_eur": 0, "ab_spieltag": 200},
+}
 ## Region je Grundstueck (wie spiel_ref, AP48): Nachfrage eines eigenen Autohauses.
 const GRUNDSTUECK_REGION := {"lagerplatz_walbek": "walbek", "freiflaeche_bockwiesen": "oberdorne",
-	"bauluecke_grauthal": "grauthal_mitte", "halle_lindhafen": "lindhafen"}
+	"bauluecke_grauthal": "grauthal_mitte", "halle_lindhafen": "lindhafen",
+	"tankstelle_seegrund": "seegrund",
+	"autohaus_weidner_oberdorne": "oberdorne",
+	"gewerbeflaeche_drahtzieherweg": "walbek",
+	"schotterplatz_lindhafen": "lindhafen",
+	"seeblick_seeweg": "seegrund",
+	"eckgrundstueck_muehlentor": "grauthal_mitte"}
 const IMMO := {"kauf_nebenkosten_promille": 65, "verkauf_promille": 36, "pacht_promille_jahr": 50,
 	"verpachtung_promille_jahr": 45, "grundsteuer_promille_jahr": 3, "beleihung_promille": 480,
 	"wert_promille_jahr": 25, "streuung_promille": [-30, 40]}
@@ -159,6 +174,14 @@ const RUF_ERHOLUNG_SPIELTAGE := 28
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
+	"markenvertrag": true, "saisonplanung": true, "rivalen": true, "betrugsmuster": true, "nebenquests": true,
+	"startkasse_cent": KernAusbauDaten.BETRIEBSFUEHRUNG["start"]["kasse_eur"] * 100, "standortbau": true,
+	"immobilienmarkt": true}
+## Der Spielmodus vor dem Immobilienmarkt AP50 (bis 2026-12-01).
+const SPIELMODUS_V21 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
 	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
@@ -1396,8 +1419,19 @@ static func _immobilien_neu() -> Dictionary:
 	return {"besitz": {}, "pacht": [], "hof_wert_cent": KernKalkulation.cent(float(KernAusbauDaten.GRUNDSTUECK_QM10 / 10 * HOF_EUR_QM))}
 
 
-static func grundstueck_neuwert_cent(gid: String) -> int:
-	var g: Dictionary = GRUNDSTUECKE[gid]
+## Grundstuecke im Spiel (wie spiel_ref._grst, AP50).
+func _grst() -> Dictionary:
+	if not konfig.get("immobilienmarkt", false):
+		return GRUNDSTUECKE
+	var aus: Dictionary = GRUNDSTUECKE.duplicate()
+	for gid in GRUNDSTUECKE_MARKT:
+		if spieltag() >= int(GRUNDSTUECKE_MARKT[gid]["ab_spieltag"]) or immobilien["besitz"].has(gid) or gid in immobilien["pacht"]:
+			aus[gid] = GRUNDSTUECKE_MARKT[gid]
+	return aus
+
+
+func grundstueck_neuwert_cent(gid: String) -> int:
+	var g: Dictionary = _grst()[gid]
 	return KernKalkulation.cent(float(int(g["qm"]) * int(g["eur_qm"]) + int(g["gebaeude_eur"])))
 
 
@@ -1415,12 +1449,12 @@ func grundbesitz_cent() -> int:
 
 func abstellplaetze() -> int:
 	var n := 0
-	for gid in GRUNDSTUECKE:
+	for gid in _grst():
 		var b: Variant = immobilien["besitz"].get(gid)
 		if grundstueck_bebaut(gid):
 			continue  # darauf steht ein eigener Standort mit eigenen Plaetzen (AP48)
 		if (b != null and not b["verpachtet"]) or gid in immobilien["pacht"]:
-			n += int(GRUNDSTUECKE[gid]["plaetze"])
+			n += int(_grst()[gid]["plaetze"])
 	return n
 
 
@@ -1437,7 +1471,7 @@ func grundstueck_status(gid: String) -> String:
 
 func hof_voll_ohne(gid: String) -> bool:
 	var grenze: Variant = stellplatz_grenze()
-	var weg: int = int(GRUNDSTUECKE[gid]["plaetze"]) if grundstueck_status(gid) in ["eigen", "gepachtet"] else 0
+	var weg: int = int(_grst()[gid]["plaetze"]) if grundstueck_status(gid) in ["eigen", "gepachtet"] else 0
 	return grenze != null and am_hof() > int(grenze) - weg
 
 
@@ -1446,7 +1480,7 @@ func _grundstueck(b: Dictionary) -> Dictionary:
 		return {"ok": false, "grund": "nicht_vorgesehen"}
 	var gid := str(b.get("grundstueck", ""))
 	var aktion := str(b.get("aktion", ""))
-	if not GRUNDSTUECKE.has(gid):
+	if not _grst().has(gid):
 		return {"ok": false, "grund": "grundstueck_unbekannt"}
 	var status := grundstueck_status(gid)
 	if aktion in ["verkaufen", "verpachten"] and grundstueck_bebaut(gid):
@@ -1463,8 +1497,8 @@ func _grundstueck(b: Dictionary) -> Dictionary:
 			immobilien["besitz"][gid] = {"wert_cent": preis, "kaufpreis_cent": kosten, "verpachtet": false}
 			var qm := KernAusbauDaten.GRUNDSTUECK_QM10 / 10
 			for x in immobilien["besitz"]:
-				qm += int(GRUNDSTUECKE[x]["qm"])
-			_schreibe("grundstueck_zugekauft", {"flaeche_qm": int(GRUNDSTUECKE[gid]["qm"]), "kosten_eur": eur(kosten),
+				qm += int(_grst()[x]["qm"])
+			_schreibe("grundstueck_zugekauft", {"flaeche_qm": int(_grst()[gid]["qm"]), "kosten_eur": eur(kosten),
 				"dauer_tage": 0, "neue_gesamtflaeche_qm": qm})
 			return {"ok": true, "kosten_cent": kosten}
 		"verkaufen":
@@ -1550,8 +1584,8 @@ func _immobilien_tag() -> void:
 
 func immobilien_ansicht() -> Dictionary:
 	var aus := {}
-	for gid in GRUNDSTUECKE:
-		var g: Dictionary = GRUNDSTUECKE[gid]
+	for gid in _grst():
+		var g: Dictionary = _grst()[gid]
 		var preis := grundstueck_neuwert_cent(gid)
 		aus[gid] = {"status": grundstueck_status(gid), "wert_cent": grundstueck_wert_cent(gid),
 			"kaufpreis_cent": preis + KernRechnen.teile_gerundet(preis * int(IMMO["kauf_nebenkosten_promille"]), 1000),
@@ -1709,7 +1743,7 @@ func _standort(sid: String) -> Dictionary:
 
 
 func bauangebot(gid: String, typ: String) -> Dictionary:
-	var g: Dictionary = GRUNDSTUECKE[gid]
+	var g: Dictionary = _grst()[gid]
 	var t: Dictionary = KernAusbauDaten.STANDORTBAU["bautypen"][typ]
 	var fix := KernKalkulation.cent(float(t["kosten_fix_eur"]))
 	if g["nutzung"] == "halle" and typ == "autohaus":
@@ -1727,7 +1761,7 @@ func _standort_bauen(b: Dictionary) -> Dictionary:
 		return {"ok": false, "grund": "nicht_vorgesehen"}
 	var gid := str(b.get("grundstueck", ""))
 	var typ := str(b.get("typ", ""))
-	if not GRUNDSTUECKE.has(gid):
+	if not _grst().has(gid):
 		return {"ok": false, "grund": "grundstueck_unbekannt"}
 	if not KernAusbauDaten.STANDORTBAU["bautypen"].has(typ):
 		return {"ok": false, "grund": "typ_unbekannt"}
@@ -1745,7 +1779,7 @@ func _standort_bauen(b: Dictionary) -> Dictionary:
 	standortbau["im_bau"].append({"standort": sid, "grundstueck": gid, "typ": typ, "stufe": "",
 		"rest_tage": maxi(1, int(a["dauer_tage"])), "kosten_cent": int(a["kosten_cent"])})
 	_schreibe("ausbau_geplant", {"stufe": typ, "kosten_eur": eur(int(a["kosten_cent"])), "dauer_tage": int(a["dauer_tage"]),
-		"flaeche_qm": int(GRUNDSTUECKE[gid]["qm"]), "freie_flaeche_qm": 0})
+		"flaeche_qm": int(_grst()[gid]["qm"]), "freie_flaeche_qm": 0})
 	return {"ok": true, "standort": sid, "kosten_cent": int(a["kosten_cent"]), "tage": maxi(1, int(a["dauer_tage"]))}
 
 
@@ -1815,7 +1849,7 @@ func _standortbau_tag() -> void:
 
 func standortbau_ansicht() -> Dictionary:
 	var bauland: Array = []
-	for gid in GRUNDSTUECKE:
+	for gid in _grst():
 		if grundstueck_status(gid) != "eigen" or grundstueck_bebaut(gid):
 			continue
 		var typen := {}

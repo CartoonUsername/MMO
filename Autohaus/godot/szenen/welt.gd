@@ -5,6 +5,7 @@ extends Node3D
 ## Bildmodus: --welt-bilder <ordner> spielt eine kurze Fahrt und speichert Bilder (Pruefung ohne Mensch).
 
 var bauer: WeltBauer
+var standorte: StandortBauer  ## Zweigbetriebe und eigene Standorte in der Welt (AP49)
 var autos: Array = []
 var aktiv: FahrbaresAuto
 var kamera: Camera3D
@@ -96,6 +97,9 @@ func _ready() -> void:
 	var orte_bilder := _argument("--orte-bilder")
 	if orte_bilder != "":
 		_mache_orte_bilder.call_deferred(orte_bilder)
+	var standort_bilder := _argument("--standort-bilder")
+	if standort_bilder != "":
+		_mache_standort_bilder.call_deferred(standort_bilder)
 	var probe_bilder := _argument("--probefahrt-bilder")
 	if probe_bilder != "":
 		_mache_probefahrt_bilder.call_deferred(probe_bilder)
@@ -179,6 +183,10 @@ func _autos() -> void:
 	if spiel.konfig.get("ausbau", false):
 		hof.neu_bauen(spiel.ausbau.duplicate(true))
 	_grundstueck_schilder()
+	standorte = StandortBauer.new()  # Zweigbetriebe und eigene Standorte in der Welt (AP49)
+	standorte.bauer = bauer
+	add_child(standorte)
+	standorte.zeige(spiel)
 	var plaetze: Array = hof.platz_positionen.keys()
 	plaetze.sort()
 	var i := 0
@@ -226,6 +234,14 @@ func _autos() -> void:
 
 ## Stellplatz Nummer j vor einem Zweigbetrieb (AP29): eine Reihe quer zur Strasse zwischen Fahrbahn und Haus.
 func _zweig_stellplatz(sid: String, j: int) -> Transform3D:
+	if sid.begins_with("eigen_") and bauer.grundstueck_lagen.has(sid.substr(6)):
+		# Eigener Standort (AP49): Reihen auf dem Grundstueck vor dem Gebaeude, Front zur Strasse
+		var lage: Dictionary = bauer.grundstueck_lagen[sid.substr(6)]
+		var basis := Basis(Vector3.UP, float(lage["winkel"]))
+		var g: Vector2 = lage["groesse"]
+		var spalten := maxi(1, int(g.x / 3.0) - 1)
+		var q := Vector3(-g.x * 0.5 + 2.5 + (j % spalten) * 3.0, 0.6, -g.y * 0.5 + 4.0 + (j / spalten) * 6.0)
+		return Transform3D(basis * Basis(Vector3.UP, PI), lage["mitte"] + basis * q)
 	var o: Dictionary = {}
 	for x in bauer.karte["orte"]:
 		if x["id"] == sid:
@@ -626,6 +642,7 @@ func _ort_feld_zeichnen() -> void:
 	var aktion_name := "welt.aktion_%s.beschriftung" % e["aktion"]
 	var kopf := _label(18, Color(1.0, 0.85, 0.4))
 	var ort_name := T.t(ImmobilienFenster.titel_schluessel(ort_aktuell)) if KernSpiel.GRUNDSTUECKE.has(ort_aktuell) \
+		or KernSpiel.GRUNDSTUECKE_MARKT.has(ort_aktuell) \
 		else (T.t(ZweigFenster.titel_schluessel(ort_aktuell)) if KernAusbauDaten.STANDORTE.has(ort_aktuell) else _name_aus("orte", ort_aktuell))
 	kopf.text = T.t("welt.ortsaktion.titel", {"ort": ort_name, "aktion": T.t(aktion_name)})
 	ort_inhalt.add_child(kopf)
@@ -739,7 +756,10 @@ func _ort_feld_zeichnen() -> void:
 						_ort_knopf(T.t("welt.zweig_abstellen.knopf"), {"art": "ueberstellen", "fahrzeug": p["id"],
 							"standort": ort_aktuell, "selbst": true})
 		"grundstueck":
-			if spiel != null and spiel.konfig.get("immobilien", false):
+			if spiel != null and spiel.konfig.get("immobilien", false) \
+					and not spiel.immobilien_ansicht()["grundstuecke"].has(ort_aktuell):
+				ort_inhalt.add_child(_zeile(T.t("welt.grundstueck_noch_nicht.zeile")))  # Immobilienmarkt (AP50)
+			elif spiel != null and spiel.konfig.get("immobilien", false):
 				var g: Dictionary = spiel.immobilien_ansicht()["grundstuecke"][ort_aktuell]
 				var status_schluessel := "immobilien.status_%s.zeile" % g["status"]
 				var nutzung_schluessel := "immobilien.nutzung_%s.zeile" % g["nutzung"]
@@ -889,6 +909,7 @@ func _ort_handeln(b: Dictionary) -> void:
 	elif b["art"] == "grundstueck":
 		ort_meldung = T.t("immobilien.gemacht.meldung")
 		_grundstueck_schilder()
+		standorte.zeige(spiel)
 	elif b["art"] == "haendlerkennzeichen":
 		ort_meldung = T.t("welt.zulassung_erteilt.meldung")
 	elif b["art"] == "ueberstellen":
@@ -921,6 +942,8 @@ func _grundstueck_schilder() -> void:
 	for gid in bauer.grundstueck_lagen:
 		var status := spiel.grundstueck_status(gid) if spiel != null and spiel.konfig.get("immobilien", false) else "frei"
 		var oben := T.t("welt.grundstueck_zu_haben.zeile") if status == "frei" else T.t("welt.grundstueck_dornegg.zeile")
+		if spiel != null and not spiel.immobilien_ansicht()["grundstuecke"].has(gid):
+			oben = T.t("welt.grundstueck_noch_nicht.zeile")
 		(bauer.grundstueck_lagen[gid]["schild"] as Label3D).text = oben + "\n" + T.t(ImmobilienFenster.titel_schluessel(gid))
 
 
@@ -1404,6 +1427,42 @@ func _mache_orte_bilder(ordner: String) -> void:
 		else:
 			ergebnisse.append("%s:%s" % [e["aktion"], "feld" if ort_panel.visible else "kein_feld"])
 	print("ORTE-FERTIG orte=%d %s" % [ortsaktionen.size(), ergebnisse])
+	get_tree().quit()
+
+
+## Bildmodus Standorte (AP49): Zweigbetrieb Grauthal offen mit Pylon, Oberdorne im Bau, eigenes Autohaus auf der
+## Baulücke, Verkaufsplatz auf dem Lagerplatz, Baustelle auf der Freifläche Bockwiesen; je ein Bild von schräg oben.
+func _mache_standort_bilder(ordner: String) -> void:
+	DirAccess.make_dir_recursive_absolute(ordner)
+	spiel.kasse_cent = 2000000000
+	spiel.konfig["rangaufstieg"] = false
+	spiel.zweig["offen"].append("zweigbetrieb_grauthal")
+	spiel.zweig["im_bau"].append({"standort": "zweigbetrieb_oberdorne", "rest_tage": 37, "kosten_cent": 0})
+	for gid in ["bauluecke_grauthal", "lagerplatz_walbek", "freiflaeche_bockwiesen"]:
+		spiel.befehl({"art": "grundstueck", "grundstueck": gid, "aktion": "kaufen"})
+	spiel.befehl({"art": "standort_bauen", "grundstueck": "bauluecke_grauthal", "typ": "autohaus"})
+	spiel.befehl({"art": "standort_bauen", "grundstueck": "lagerplatz_walbek", "typ": "verkaufsplatz"})
+	for b in spiel.standortbau["im_bau"]:
+		b["rest_tage"] = 1
+	spiel._standortbau_tag()
+	spiel.befehl({"art": "standort_bauen", "grundstueck": "freiflaeche_bockwiesen", "typ": "autohaus"})
+	spiel.standortbau["stufen"]["eigen_bauluecke_grauthal"] = ["werbepylon", "schauraum"]
+	spiel.standortbau["stufen"]["zweigbetrieb_grauthal"] = ["werbepylon"]
+	standorte.zeige(spiel)
+	aktiv.handbremse = true
+	for i in 20:
+		await get_tree().physics_frame
+	kamera_fest = true
+	kamera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	var ziele := [["zweigbetrieb_grauthal", bauer.ort_positionen.get("zweigbetrieb_grauthal", Vector3.ZERO)],
+		["zweigbetrieb_oberdorne", bauer.ort_positionen.get("zweigbetrieb_oberdorne", Vector3.ZERO)]]
+	for gid in ["bauluecke_grauthal", "lagerplatz_walbek", "freiflaeche_bockwiesen"]:
+		ziele.append([gid, bauer.grundstueck_lagen[gid]["mitte"]])
+	for z in ziele:
+		var m: Vector3 = z[1]
+		kamera.global_position = m + Vector3(34.0, 26.0, 34.0)
+		kamera.look_at(m + Vector3(0, 2.0, 0), Vector3.UP)
+		await _bild(ordner, "standort-" + str(z[0]))
 	get_tree().quit()
 
 

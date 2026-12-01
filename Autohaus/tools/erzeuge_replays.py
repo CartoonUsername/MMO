@@ -1138,7 +1138,7 @@ def standortbau(modell, kanon, quests, drehbuch, vd) -> dict:
     Lagerplatz. Nach der Eroeffnung je drei Autos ueberstellen, am Autohaus Schauraum vor dem Pylon (abgelehnt), dann
     Pylon, Schauraum und Stellplaetze."""
     seed = "replay-standortbau"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=100_000_000, rangaufstieg=False)
+    konfig = dict(S.SPIELMODUS_V21, startkasse_cent=100_000_000, rangaufstieg=False)
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -1180,6 +1180,45 @@ def standortbau(modell, kanon, quests, drehbuch, vd) -> dict:
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), standortbau=s.standortbau_ansicht())}
 
 
+def immobilienmarkt(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Immobilienmarkt (AP50): 75 Spieltage Story-Bot. Tag 1: Tankstelle Seegrund kaufen und zum Autohaus umbauen,
+    Schotterplatz Lindhafen pachten, das ehemalige Autohaus Weidner zu frueh kaufen wollen (abgelehnt); ab Spieltag 60
+    kaufen und als Verkaufsplatz nutzen wollen (Halle: abgelehnt), dann als Autohaus bauen."""
+    seed = "replay-immobilienmarkt"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=100_000_000, rangaufstieg=False)
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    tu({"art": "grundstueck", "grundstueck": "tankstelle_seegrund", "aktion": "kaufen"})
+    tu({"art": "standort_bauen", "grundstueck": "tankstelle_seegrund", "typ": "autohaus"})
+    tu({"art": "grundstueck", "grundstueck": "schotterplatz_lindhafen", "aktion": "pachten"})
+    tu({"art": "grundstueck", "grundstueck": "autohaus_weidner_oberdorne", "aktion": "kaufen"})
+    gekauft = False
+    for tag in range(75):
+        if not gekauft and s.spieltag >= 60 and not s.ist_ruhetag():
+            tu({"art": "grundstueck", "grundstueck": "autohaus_weidner_oberdorne", "aktion": "kaufen"})
+            tu({"art": "standort_bauen", "grundstueck": "autohaus_weidner_oberdorne", "typ": "verkaufsplatz"})
+            tu({"art": "standort_bauen", "grundstueck": "autohaus_weidner_oberdorne", "typ": "autohaus"})
+            gekauft = True
+        for _ in range(2):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    assert "eigen_tankstelle_seegrund" in s.zweig["offen"], s.standortbau
+    assert any(b["standort"] == "eigen_autohaus_weidner_oberdorne" for b in s.standortbau["im_bau"]), s.standortbau
+    return {"name": "immobilienmarkt", "beschreibung": "Neue Grundstuecke ab Spieltag, Umbau einer Halle, Pacht "
+            "(AP50, 2026-12-01).", "seed": seed, "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), immobilien=s.immobilien_ansicht(),
+                                                      standortbau=s.standortbau_ansicht())}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -1206,7 +1245,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, betrug, nebenquests, standortbau, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, betrug, nebenquests, standortbau, immobilienmarkt, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

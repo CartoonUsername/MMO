@@ -6307,6 +6307,51 @@
         "other": "Building site {ort}: {was}, {anzahl} more days."
       },
       "bildschirm": "hof"
+    },
+    "bau.zweigbetrieb.option": {
+      "de": "Zweigbetrieb",
+      "en": "Branch",
+      "bildschirm": "hof"
+    },
+    "bau.bauplatz.zeile": {
+      "de": "Bauplatz für {ort}",
+      "en": "Building plot for {ort}",
+      "bildschirm": "hof"
+    },
+    "immobilien.tankstelle_seegrund.titel": {
+      "de": "Alte Tankstelle Seegrund",
+      "en": "Old filling station, Seegrund",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.autohaus_weidner_oberdorne.titel": {
+      "de": "Ehemaliges Autohaus Weidner",
+      "en": "Former Weidner dealership",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.gewerbeflaeche_drahtzieherweg.titel": {
+      "de": "Gewerbefläche Drahtzieherweg",
+      "en": "Commercial plot, Drahtzieherweg",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.schotterplatz_lindhafen.titel": {
+      "de": "Schotterplatz Lindhafen",
+      "en": "Gravel lot, Lindhafen",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.seeblick_seeweg.titel": {
+      "de": "Grundstück mit Seeblick",
+      "en": "Plot with a lake view",
+      "bildschirm": "immobilien"
+    },
+    "immobilien.eckgrundstueck_muehlentor.titel": {
+      "de": "Eckgrundstück am Mühlentor",
+      "en": "Corner plot at Mühlentor",
+      "bildschirm": "immobilien"
+    },
+    "welt.grundstueck_noch_nicht.zeile": {
+      "de": "Noch nicht zu haben",
+      "en": "Not on the market yet",
+      "bildschirm": "welt"
     }
   }
 }

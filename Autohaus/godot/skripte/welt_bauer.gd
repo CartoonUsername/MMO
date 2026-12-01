@@ -178,13 +178,14 @@ func _band(linie: Array, breite: float, y: float, mat: Material) -> MeshInstance
 	return mi
 
 
-func _box_kollision(mitte: Vector3, groesse: Vector3, winkel: float) -> void:
+func _box_kollision(mitte: Vector3, groesse: Vector3, winkel: float) -> CollisionShape3D:
 	var f := CollisionShape3D.new()
 	var b := BoxShape3D.new()
 	b.size = groesse
 	f.shape = b
 	f.transform = Transform3D(Basis(Vector3.UP, winkel), mitte)
 	_kollision.add_child(f)
+	return f
 
 
 # ------------------------------------------------------------------ Teile der Welt
@@ -313,7 +314,7 @@ func _orte(sprache: String) -> void:
 		if o["gebaeude"] == "hof":
 			_hof(mitte, winkel)
 		else:
-			_gebaeude(mitte, Vector3(art["breite"], art["hoehe"], art["tiefe"]), winkel,
+			ort_gebaeude[o["id"]] = _gebaeude(mitte, Vector3(art["breite"], art["hoehe"], art["tiefe"]), winkel,
 				Color(art["farbe"][0], art["farbe"][1], art["farbe"][2]))
 		gebaeude_boxen.append([Vector3(mitte.x, 0, mitte.y), Vector2(art["breite"], art["tiefe"]), winkel])
 		_schild(Vector3(mitte.x, maxf(float(art["hoehe"]), 6.0) + 2.5, mitte.y), _name_von(o["id"], sprache), 0.7)
@@ -342,7 +343,7 @@ func _hof(mitte: Vector2, winkel: float) -> void:
 	hof.transform = Transform3D(basis, Vector3(mitte.x, 0.02, mitte.y) - basis * lokal_mitte)
 
 
-func _gebaeude(mitte: Vector2, groesse: Vector3, winkel: float, farbe: Color) -> void:
+func _gebaeude(mitte: Vector2, groesse: Vector3, winkel: float, farbe: Color) -> Array:
 	var mi := MeshInstance3D.new()
 	var m := BoxMesh.new()
 	m.size = groesse
@@ -366,8 +367,9 @@ func _gebaeude(mitte: Vector2, groesse: Vector3, winkel: float, farbe: Color) ->
 	fenster.transform = Transform3D(Basis(Vector3.UP, winkel), Vector3(mitte.x, minf(groesse.y * 0.5, 2.2), mitte.y)) \
 		* Transform3D(Basis(), Vector3(0, 0, -groesse.z * 0.5 - 0.05))
 	add_child(fenster)
-	_box_kollision(Vector3(mitte.x, groesse.y * 0.5, mitte.y), groesse, winkel)
+	var kollision := _box_kollision(Vector3(mitte.x, groesse.y * 0.5, mitte.y), groesse, winkel)
 	statistik["gebaeude"] += 1
+	return [mi, dach, fenster, kollision]
 
 
 func _schild(pos: Vector3, text: String, groesse: float) -> void:
@@ -387,6 +389,7 @@ func _schild(pos: Vector3, text: String, groesse: float) -> void:
 ## Grundstuecke der Immobilien-Engine (AP28): eingezaeunte Flaeche an der Strasse, Tor zur Strasse, bei der Halle
 ## in Lindhafen eine alte Halle, dazu ein Schild (Text setzt die Welt je nach Stand). Vor der Fuellbebauung, damit
 ## dort nichts anderes steht.
+var ort_gebaeude: Dictionary = {}       ## Ort -> [Haus, Dach, Fenster, Kollision], damit Standorte es zeigen oder verbergen (AP49)
 var grundstueck_lagen: Dictionary = {}   ## id -> {mitte: Vector3, winkel, groesse: Vector2, schild: Label3D}
 
 

@@ -26,7 +26,7 @@ func zeichne() -> void:
 		"hof": T.eur(int(a["hof_wert_cent"])), "beleihung": T.eur(int(a["beleihung_cent"])),
 		"plaetze": int(a["abstellplaetze"])}), 15))
 	inhalt.add_child(label(T.t("immobilien.nebenkosten.hinweis"), 12, TEXT_LEISE))
-	for gid in KernSpiel.GRUNDSTUECKE:
+	for gid in a["grundstuecke"]:  # mit Immobilienmarkt (AP50) auch die neuen, sobald sie zu haben sind
 		var g: Dictionary = a["grundstuecke"][gid]
 		var kasten := VBoxContainer.new()
 		inhalt.add_child(kasten)

@@ -41,7 +41,7 @@ class Replays(unittest.TestCase):
         self.assertEqual(sorted(REPLAYS), sorted(["erste_woche", "hundert_tage_bot", "pleite_mit_vorwarnung",
                                                   "probefahrt_woche", "pruefauftraege", "ortsbesuche", "weitere_orte",
                                                   "teilehof_spedition", "marktbeobachtung",
-                                                  "tagesuhr", "betrugs_bot", "abende", "diagnose", "zulassung_schrott", "spielfigur", "ausbau", "immobilien", "zweigbetriebe", "mitarbeiter", "verkaufsplus", "inserate", "einkauf", "kundenwerkstatt", "rang", "marke", "saison", "rivalen", "betrug", "nebenquests", "standortbau"]))
+                                                  "tagesuhr", "betrugs_bot", "abende", "diagnose", "zulassung_schrott", "spielfigur", "ausbau", "immobilien", "zweigbetriebe", "mitarbeiter", "verkaufsplus", "inserate", "einkauf", "kundenwerkstatt", "rang", "marke", "saison", "rivalen", "betrug", "nebenquests", "standortbau", "immobilienmarkt"]))
 
     def test_alle_replays_ergeben_ihre_pruefwerte(self):
         for name, r in REPLAYS.items():

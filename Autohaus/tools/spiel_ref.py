@@ -172,9 +172,31 @@ GRUNDSTUECKE = {
     "halle_lindhafen": {"qm": 1200, "eur_qm": 140, "nutzung": "halle", "plaetze": 24, "gebaeude_eur": 60000},
 }
 HOF_EUR_QM = 95
+# Immobilienmarkt (AP50, Vorschlag Claude): sechs weitere Grundstuecke aus weltkarte.json (markt true, Test auf
+# Gleichheit), nur mit dem Schalter immobilienmarkt und jedes erst ab seinem Spieltag zu haben.
+GRUNDSTUECKE_MARKT = {
+    "tankstelle_seegrund": {"qm": 1020, "eur_qm": 110, "nutzung": "halle", "plaetze": 18, "gebaeude_eur": 35000,
+        "ab_spieltag": 1},
+    "autohaus_weidner_oberdorne": {"qm": 1584, "eur_qm": 65, "nutzung": "halle", "plaetze": 32, "gebaeude_eur": 90000,
+        "ab_spieltag": 60},
+    "gewerbeflaeche_drahtzieherweg": {"qm": 1440, "eur_qm": 85, "nutzung": "bauland", "plaetze": 0, "gebaeude_eur": 0,
+        "ab_spieltag": 120},
+    "schotterplatz_lindhafen": {"qm": 900, "eur_qm": 80, "nutzung": "abstellflaeche", "plaetze": 30, "gebaeude_eur": 0,
+        "ab_spieltag": 1},
+    "seeblick_seeweg": {"qm": 840, "eur_qm": 240, "nutzung": "bauland", "plaetze": 0, "gebaeude_eur": 0,
+        "ab_spieltag": 30},
+    "eckgrundstueck_muehlentor": {"qm": 840, "eur_qm": 230, "nutzung": "bauland", "plaetze": 0, "gebaeude_eur": 0,
+        "ab_spieltag": 200},
+}
 # Region je Grundstueck (weltkarte.json grundstuecke.orte, Test auf Gleichheit): Nachfrage eines eigenen Autohauses (AP48)
 GRUNDSTUECK_REGION = {"lagerplatz_walbek": "walbek", "freiflaeche_bockwiesen": "oberdorne",
-                      "bauluecke_grauthal": "grauthal_mitte", "halle_lindhafen": "lindhafen"}
+                      "bauluecke_grauthal": "grauthal_mitte", "halle_lindhafen": "lindhafen",
+                      "tankstelle_seegrund": "seegrund",
+                      "autohaus_weidner_oberdorne": "oberdorne",
+                      "gewerbeflaeche_drahtzieherweg": "walbek",
+                      "schotterplatz_lindhafen": "lindhafen",
+                      "seeblick_seeweg": "seegrund",
+                      "eckgrundstueck_muehlentor": "grauthal_mitte"}
 IMMO = {"kauf_nebenkosten_promille": 65, "verkauf_promille": 36, "pacht_promille_jahr": 50,
         "verpachtung_promille_jahr": 45, "grundsteuer_promille_jahr": 3, "beleihung_promille": 480,
         "wert_promille_jahr": 25, "streuung_promille": [-30, 40]}
@@ -350,14 +372,15 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               "rivalen": True, "betrugsmuster": True, "nebenquests": True,
               # Startkapital (AP47): voller Hof braucht rund 60.000 EUR Umlaufvermoegen; Zahl in betriebsfuehrung.json
               "startkasse_cent": AD.lade()["betriebsfuehrung"]["start"]["kasse_eur"] * 100,
-              "standortbau": True}
+              "standortbau": True, "immobilienmarkt": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
 SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "ausbau", "immobilien", "zweigbetriebe",
                   "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf",
                   "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung", "rivalen", "betrugsmuster",
-                  "nebenquests", "startkasse_cent", "standortbau")
+                  "nebenquests", "startkasse_cent", "standortbau",
+                  "immobilienmarkt")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -385,6 +408,7 @@ SPIELMODUS_V17 = _modus_vor("betrugsmuster")        # Replay der Rivalen
 SPIELMODUS_V18 = _modus_vor("nebenquests")          # Replay der Betrugsmuster
 SPIELMODUS_V19 = _modus_vor("startkasse_cent")      # Replay der Nebenquests (Startkasse 48.500 EUR aus KONFIG)
 SPIELMODUS_V20 = _modus_vor("standortbau")          # vor den eigenen Autohaeusern (AP48)
+SPIELMODUS_V21 = _modus_vor("immobilienmarkt")      # Replay der eigenen Autohaeuser
 # Nebenquests (AP41, K4): ein angebotener Auftrag verfaellt nach so vielen Spieltagen, wenn er nicht angenommen wird.
 # Vorschlag (Claude); die uebrigen Zahlen (Frist, Praemie, Deckel) stehen je Auftrag in quests.json.
 NEBENQUEST_ANGEBOT_SPIELTAGE = 7
@@ -1231,9 +1255,19 @@ class Spiel:
     def _immobilien_neu() -> dict:
         return {"besitz": {}, "pacht": [], "hof_wert_cent": cent(AUSBAU["grundstueck_qm"] // 10 * HOF_EUR_QM)}
 
-    @staticmethod
-    def grundstueck_neuwert_cent(gid: str) -> int:
-        g = GRUNDSTUECKE[gid]
+    def _grst(self) -> dict:
+        """Grundstuecke im Spiel: die vier aus AP28, mit Schalter immobilienmarkt dazu die vom Markt (AP50), jedes ab
+        seinem Spieltag; eines, das man schon besitzt oder pachtet, bleibt immer in der Liste."""
+        if not self.konfig.get("immobilienmarkt", False):
+            return GRUNDSTUECKE
+        aus = dict(GRUNDSTUECKE)
+        for gid, g in GRUNDSTUECKE_MARKT.items():
+            if self.spieltag >= g["ab_spieltag"] or gid in self.immobilien["besitz"] or gid in self.immobilien["pacht"]:
+                aus[gid] = g
+        return aus
+
+    def grundstueck_neuwert_cent(self, gid: str) -> int:
+        g = self._grst()[gid]
         return cent(g["qm"] * g["eur_qm"] + g["gebaeude_eur"])
 
     def grundstueck_wert_cent(self, gid: str) -> int:
@@ -1246,7 +1280,7 @@ class Spiel:
     def abstellplaetze(self) -> int:
         """Stellplaetze ausserhalb des Hofs: eigene, nicht verpachtete und gepachtete Flaechen."""
         n = 0
-        for gid, g in GRUNDSTUECKE.items():
+        for gid, g in self._grst().items():
             b = self.immobilien["besitz"].get(gid)
             if self.grundstueck_bebaut(gid):
                 continue  # darauf steht jetzt ein eigener Standort mit eigenen Plaetzen (AP48)
@@ -1268,7 +1302,7 @@ class Spiel:
         if not self.konfig.get("immobilien", False):
             return {"ok": False, "grund": "nicht_vorgesehen"}
         gid, aktion = b.get("grundstueck"), b.get("aktion")
-        if gid not in GRUNDSTUECKE:
+        if gid not in self._grst():
             return {"ok": False, "grund": "grundstueck_unbekannt"}
         status = self.grundstueck_status(gid)
         im = self.immobilien
@@ -1281,8 +1315,8 @@ class Spiel:
                 return {"ok": False, "grund": "liquiditaet"}
             self._buche(-kosten)
             im["besitz"][gid] = {"wert_cent": preis, "kaufpreis_cent": kosten, "verpachtet": False}
-            qm = sum(GRUNDSTUECKE[x]["qm"] for x in im["besitz"]) + AUSBAU["grundstueck_qm"] // 10
-            self._schreibe("grundstueck_zugekauft", {"flaeche_qm": GRUNDSTUECKE[gid]["qm"], "kosten_eur": eur(kosten),
+            qm = sum(self._grst()[x]["qm"] for x in im["besitz"]) + AUSBAU["grundstueck_qm"] // 10
+            self._schreibe("grundstueck_zugekauft", {"flaeche_qm": self._grst()[gid]["qm"], "kosten_eur": eur(kosten),
                                                      "dauer_tage": 0, "neue_gesamtflaeche_qm": qm})
             return {"ok": True, "kosten_cent": kosten}
         if aktion in ("verkaufen", "verpachten") and self.grundstueck_bebaut(gid):
@@ -1330,7 +1364,7 @@ class Spiel:
     def hof_voll_ohne(self, gid: str) -> bool:
         """Stuenden ohne die Abstellflaeche dieses Grundstuecks mehr Autos da, als Plaetze bleiben?"""
         grenze = self.stellplatz_grenze()
-        weg = GRUNDSTUECKE[gid]["plaetze"] if self.grundstueck_status(gid) in ("eigen", "gepachtet") else 0
+        weg = self._grst()[gid]["plaetze"] if self.grundstueck_status(gid) in ("eigen", "gepachtet") else 0
         return grenze is not None and self.am_hof() > grenze - weg
 
     def _immobilien_tag(self) -> None:
@@ -1363,7 +1397,7 @@ class Spiel:
     def immobilien_ansicht(self) -> dict:
         """Fuer das Immobilien-Fenster: je Grundstueck Status, Wert, Kaufpreis mit Nebenkosten, Pacht, Plaetze."""
         aus = {}
-        for gid, g in GRUNDSTUECKE.items():
+        for gid, g in self._grst().items():
             preis = self.grundstueck_neuwert_cent(gid)
             aus[gid] = {"status": self.grundstueck_status(gid), "wert_cent": self.grundstueck_wert_cent(gid),
                         "kaufpreis_cent": preis + K.teile_gerundet(preis * IMMO["kauf_nebenkosten_promille"], 1000),
@@ -1500,7 +1534,7 @@ class Spiel:
 
     def bauangebot(self, gid: str, typ: str) -> dict:
         """Was ein Bautyp auf diesem Grundstueck kostet und bringt (nur lesen; Fenster und Befehl rechnen gleich)."""
-        g, t = GRUNDSTUECKE[gid], STANDORTBAU["bautypen"][typ]
+        g, t = self._grst()[gid], STANDORTBAU["bautypen"][typ]
         fix = cent(t["kosten_fix_eur"])
         if g["nutzung"] == "halle" and typ == "autohaus":
             fix -= K.teile_gerundet(fix * STANDORTBAU["umbau_halle_rabatt_promille"], 1000)
@@ -1516,7 +1550,7 @@ class Spiel:
         if not self.konfig.get("standortbau", False):
             return {"ok": False, "grund": "nicht_vorgesehen"}
         gid, typ = b.get("grundstueck"), b.get("typ")
-        if gid not in GRUNDSTUECKE:
+        if gid not in self._grst():
             return {"ok": False, "grund": "grundstueck_unbekannt"}
         if typ not in STANDORTBAU["bautypen"]:
             return {"ok": False, "grund": "typ_unbekannt"}
@@ -1534,7 +1568,7 @@ class Spiel:
         self.standortbau["im_bau"].append({"standort": sid, "grundstueck": gid, "typ": typ, "stufe": "",
                                            "rest_tage": max(1, a["dauer_tage"]), "kosten_cent": a["kosten_cent"]})
         self._schreibe("ausbau_geplant", {"stufe": typ, "kosten_eur": eur(a["kosten_cent"]), "dauer_tage": a["dauer_tage"],
-                                          "flaeche_qm": GRUNDSTUECKE[gid]["qm"], "freie_flaeche_qm": 0})
+                                          "flaeche_qm": self._grst()[gid]["qm"], "freie_flaeche_qm": 0})
         return {"ok": True, "standort": sid, "kosten_cent": a["kosten_cent"], "tage": max(1, a["dauer_tage"])}
 
     def standort_stufe_status(self, sid: str, stufe: str) -> str:
@@ -1598,7 +1632,7 @@ class Spiel:
     def standortbau_ansicht(self) -> dict:
         """Fuer das Fenster Bauen: eigene Grundstuecke mit den Bautypen, offene Standorte mit Stufen, Baustellen."""
         bauland = []
-        for gid in GRUNDSTUECKE:
+        for gid in self._grst():
             if self.grundstueck_status(gid) != "eigen" or self.grundstueck_bebaut(gid):
                 continue
             bauland.append({"grundstueck": gid, "typen": {t: self.bauangebot(gid, t) for t in STANDORTBAU["bautypen"]}})

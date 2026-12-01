@@ -1351,8 +1351,9 @@ class ImmobilienEngine(unittest.TestCase):
     def test_daten_wie_weltkarte(self):
         karte = json.load(open(os.path.join(os.path.dirname(HIER), "daten", "weltkarte.json"), encoding="utf-8"))
         orte = {o["id"]: o for o in karte["grundstuecke"]["orte"]}
-        self.assertEqual(sorted(orte), sorted(S.GRUNDSTUECKE))
-        for gid, g in S.GRUNDSTUECKE.items():
+        self.assertEqual(sorted(orte), sorted(list(S.GRUNDSTUECKE) + list(S.GRUNDSTUECKE_MARKT)))
+        self.assertTrue(all(orte[g].get("markt") for g in S.GRUNDSTUECKE_MARKT))
+        for gid, g in dict(S.GRUNDSTUECKE, **S.GRUNDSTUECKE_MARKT).items():
             o = orte[gid]
             self.assertEqual(g["qm"], o["breite"] * o["tiefe"], gid)
             for k in ("eur_qm", "nutzung", "plaetze", "gebaeude_eur"):
@@ -2321,3 +2322,31 @@ class Standortbau(unittest.TestCase):
         self.assertEqual(s.befehl({"art": "standort_bauen", "grundstueck": "bauluecke_grauthal", "typ": "autohaus"})["grund"],
                          "nicht_vorgesehen")
         self.assertNotIn("standortbau", s.schnappschuss())
+
+
+class Immobilienmarkt(unittest.TestCase):
+    """AP50: sechs weitere Grundstuecke, jedes ab seinem Spieltag, nur mit dem Schalter immobilienmarkt."""
+
+    def test_ab_spieltag_und_schalter(self):
+        s = S.Spiel("markt", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        liste = s.immobilien_ansicht()["grundstuecke"]
+        self.assertIn("tankstelle_seegrund", liste)
+        self.assertNotIn("autohaus_weidner_oberdorne", liste, "erst ab Spieltag 60")
+        self.assertEqual(s.befehl({"art": "grundstueck", "grundstueck": "autohaus_weidner_oberdorne", "aktion": "kaufen"})["grund"],
+                         "grundstueck_unbekannt")
+        while s.spieltag < 60:
+            s.schritt()
+        self.assertTrue(s.befehl({"art": "grundstueck", "grundstueck": "autohaus_weidner_oberdorne", "aktion": "kaufen"})["ok"])
+        a = s.bauangebot("autohaus_weidner_oberdorne", "autohaus")
+        self.assertTrue(a["erlaubt"])
+        self.assertEqual(a["region"], "oberdorne")
+        alt = S.Spiel("markt", MODELL, KANON_KERN, dict(S.SPIELMODUS_V21), QUESTS, VERHANDLUNG)
+        self.assertNotIn("tankstelle_seegrund", alt.immobilien_ansicht()["grundstuecke"])
+
+    def test_gekauft_bleibt_in_der_liste(self):
+        s = S.Spiel("markt", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        s.befehl({"art": "grundstueck", "grundstueck": "schotterplatz_lindhafen", "aktion": "kaufen"})
+        self.assertEqual(s.abstellplaetze(), 30)
+        self.assertEqual(s.grundstueck_status("schotterplatz_lindhafen"), "eigen")

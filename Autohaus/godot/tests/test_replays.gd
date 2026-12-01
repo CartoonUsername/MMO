@@ -341,6 +341,20 @@ func test_standortbau() -> void:
 	soll.erase("standortbau")
 	_vergleiche(_pruefwerte(s), soll, "standortbau")
 
+
+func test_immobilienmarkt() -> void:
+	# Immobilienmarkt (AP50): neue Grundstuecke ab Spieltag, Hallenumbau, Pacht wie in Python.
+	var r := _replay("immobilienmarkt")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.immobilien_ansicht(), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["immobilien"]), "", true),
+		"Immobilien-Ansicht")
+	pruefe_gleich(JSON.stringify(s.standortbau_ansicht(), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["standortbau"]), "", true),
+		"Standortbau-Ansicht")
+	soll.erase("immobilien")
+	soll.erase("standortbau")
+	_vergleiche(_pruefwerte(s), soll, "immobilienmarkt")
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []
