@@ -1330,6 +1330,7 @@ func _mache_bilder(ordner: String) -> void:
 	print("WELT-FERTIG Gebaeude=%d Baeume=%d Strassen=%d Orte=%d Autos=%d Strecke=%dm Tempo=%dkmh Aufrecht=%s Verkehr=%d faehrt=%d nahe_Kreuzung=%d" % [
 		bauer.statistik["gebaeude"], bauer.statistik["baeume"], bauer.statistik["strassen"], bauer.statistik["orte"],
 		autos.size(), int(strecke), int(tempo), aufrecht, verkehr.sim.autos.size(), fliesst, naehe])
+	print("WELT-REQUISITEN Laternen=%d %s" % [int(bauer.statistik.get("laternen", 0)), str(bauer.statistik.get("requisiten", {}))])
 	print("WELT-MESSUNG DrawCalls=%d Bildzeit=%.1fms Flaechen_je_Verkehrsauto=%d" % [draw_calls, bildzeit_ms, flaechen_je_auto])
 	get_tree().quit()
 

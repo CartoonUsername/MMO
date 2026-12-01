@@ -1,0 +1,161 @@
+# Kapitel 05b – Die Welt Grauthal: 100 Objekte und Umgebungen
+
+**Stand:** 2026-12-01 · **Herkunft:** Inhaberwunsch „bau die Welt weiter auf, zuerst alle 100 Objekte auflisten“ · **Status der ganzen Liste:** Vorschlag (Claude), abgeleitet aus der Weltbibel (01 §2.5, §3) und der Stilbibel (05 §4.1, §7.4).
+
+## Regeln für alle Objekte
+
+- **Stil „Modellhof“ (05 §2.5):** einfache, klar lesbare Formen, keine Texturflut, Sättigung der Flächen höchstens 45 Prozent; die Autos bleiben das Bunteste im Bild.
+- **Bauweise:** Kleinteile als MultiMesh (ein Zeichenaufruf je Objektart), Farben als Instanz- oder Vertexfarbe, Muster aus Shadern. Jede neue Objektart kostet höchstens einen bis zwei Draw Calls; kleine Dinge verschwinden ab 150 bis 400 m (`visibility_range_end`).
+- **Nur Optik:** Kein Objekt dieser Liste ändert eine Spielregel. Was eine Regel braucht, geht über `autohaus-regelkern`.
+- **Keine fremden Marken, keine KI-Fahrzeuge;** fremde Assets nur mit Eintrag in `daten/assets.json`.
+- **Zufall mit festem Startwert:** dieselbe Welt bei jedem Start.
+
+**Legende Stand:** ✅ vorhanden · ⏳ geplant (Runde 2 und später)
+
+## A. Straße und Verkehr (1–20)
+
+| Nr. | Objekt | So soll es aussehen | Stand |
+|---|---|---|---|
+| 1 | Fahrbahn mit Mittelstreifen | dunkler Asphalt mit Flicken, gestrichelte Mitte | ✅ |
+| 2 | Gehwege mit Bordstein | 2,4 m hellgrau, Kante 7 cm, an Kreuzungen offen | ✅ (AP61) |
+| 3 | Straßenlaternen | Mast mit Ausleger, alle 28 m wechselseitig | ✅ (AP61) |
+| 4 | Zebrastreifen | weiße Balken vor Kreuzungen in den Orten | ✅ (AP63) |
+| 5 | Leitpfosten | weiße Pfosten mit schwarzem Band alle 50 m an Straßen außerhalb der Orte | ✅ (AP63) |
+| 6 | Ortstafeln | gelbe Tafel an jeder Ortseinfahrt, beidseitig | ✅ (AP63) |
+| 7 | Bushaltestellen | Wartehäuschen aus Glas mit Dach, Haltestellenmast mit grünem Schild | ✅ (AP63) |
+| 8 | Verkehrsschilder | Tempo 50, Vorfahrt, Halteverbot an Kreuzungen | ⏳ |
+| 9 | Ampeln | an den zwei großen Kreuzungen in Grauthal-Mitte | ⏳ |
+| 10 | Umweltzonen-Schild und Blitzer | am Mühlentor, „die Kamera“ aus der Weltbibel | ⏳ |
+| 11 | Parkende Autos am Straßenrand | in Walbek und Mitte, aus den Loft-Fahrzeugen | ⏳ |
+| 12 | Parkbuchten und Parkstreifen | gepflasterte Buchten zwischen Straßenbäumen | ⏳ |
+| 13 | Gleisreste im Pflaster | zwei Stahlstreifen quer über Walbeker Straße und Rangiergasse | ⏳ |
+| 14 | Leitplanken | an der Landstraße nach Lindhafen und an Böschungen | ⏳ |
+| 15 | Kreisverkehr mit Mittelinsel | am Übergang Ratsbogen | ⏳ |
+| 16 | Tankstelle | gegenüber dem Hof (05 §7.4): Dach, Zapfsäulen, Kassenhäuschen | ⏳ |
+| 17 | Waschanlage | neben der Tankstelle, Portal mit Bürsten | ⏳ |
+| 18 | Brückengeländer | an der Dornebrücke, grün gestrichen | ⏳ |
+| 19 | Fahrbahnschäden | Schlaglöcher und geflickte Risse im Hohlweg und in Walbek | ⏳ |
+| 20 | Kanaldeckel und Gullys | dunkle Kreise und Gitter am Fahrbahnrand | ⏳ |
+
+## B. Grauthal-Mitte (21–32)
+
+| Nr. | Objekt | So soll es aussehen | Stand |
+|---|---|---|---|
+| 21 | Linden an den Durchgangsstraßen | Straßenbäume in Baumscheiben auf dem Gehweg | ✅ (AP63) |
+| 22 | Bänke | Holzlatten auf Stahlfüßen, an Plätzen und Promenade | ✅ (AP63) |
+| 23 | Mülleimer | grüne Rundbehälter neben Bänken und Haltestellen | ✅ (AP63) |
+| 24 | Poller | dunkle Stahlpoller am Rand der Plätze | ✅ (AP63) |
+| 25 | Rathaus am Ratsbogen | Backstein, Uhrturm, breite Treppe | ⏳ |
+| 26 | Krankenhaus | großer heller Block mit roter Notaufnahme-Markierung | ⏳ |
+| 27 | Cafés mit Außenbestuhlung | Markisen, Tische und Stühle an der Dornepromenade | ⏳ |
+| 28 | Ladenzeilen mit Schaufenstern | Erdgeschoss mit Glas und farbigen Markisen | ⏳ |
+| 29 | Backsteinfassaden | rotbraune Häuser aus der Gründerzeit (01 §2.5) | ⏳ |
+| 30 | Brunnen am Ratsbogen | runde Schale mit Wasser | ⏳ |
+| 31 | Fahrradständer | Bügel vor Ämtern und Cafés | ⏳ |
+| 32 | Kopfsteinpflaster | auf Plätzen statt Asphalt | ⏳ |
+
+## C. Walbek – Hafen und Gewerbe (33–46)
+
+| Nr. | Objekt | So soll es aussehen | Stand |
+|---|---|---|---|
+| 33 | Hof Dornegg | Pflaster, Hecke, Zaun, Wimpel, Schaufenster | ✅ (AP62) |
+| 34 | Preisschilder hinter der Windschutzscheibe | weiße Karte mit großer Zahl | ⏳ |
+| 35 | Verkaufsraum innen | heller Boden, ein Auto auf Drehteller, Tresen | ⏳ |
+| 36 | Werkstatt Kessel gegenüber | offene Tore, Reifenstapel, Werkzeugwagen | ⏳ |
+| 37 | Nordkranz-Filiale | großer Glasbau, Fahnen in Kettenfarbe, viel Licht | ⏳ |
+| 38 | Hallen mit Sheddach | Sägezahndächer der alten Drahtziehereien | ⏳ |
+| 39 | Schornstein der Waggonfabrik | hoher Backsteinschlot als Wahrzeichen | ⏳ |
+| 40 | Container | Stapel am Hafenbecken in gedeckten Farben | ⏳ |
+| 41 | Hafenkran | Portalkran am Becken | ⏳ |
+| 42 | Paletten und Gitterboxen | vor Hallen und Speditionshof | ⏳ |
+| 43 | Lkw an Laderampen | Sattelzug rückwärts am Speditionshof | ⏳ |
+| 44 | Reifenstapel | vor Reifenhaus Jandt und Werkstätten | ⏳ |
+| 45 | Firmenschilder | große Schilder an Werkstätten, ohne echte Marken | ⏳ |
+| 46 | Gleisstumpf mit Prellbock | am Rangierweg, „der Zug, der nicht mehr fährt“ | ⏳ |
+
+## D. Seegrund – Villen am See (47–56)
+
+| Nr. | Objekt | So soll es aussehen | Stand |
+|---|---|---|---|
+| 47 | Villen mit Satteldach | helle Häuser mit Ziegeldach statt Flachdachblöcken | ⏳ |
+| 48 | Hecken vor den Grundstücken | geschnittene Hecken entlang der Straßen | ⏳ |
+| 49 | Kieseinfahrten | helle Kiesflächen vor Doppelgaragen | ⏳ |
+| 50 | Doppelgaragen | flache Garagen neben den Villen | ⏳ |
+| 51 | Bootsstege | Holzstege in den See | ⏳ |
+| 52 | Bootsanhänger | in Einfahrten, mit Plane | ⏳ |
+| 53 | Uferpromenade | Weg mit Geländer und Bänken an der Uferschleife | ⏳ |
+| 54 | Strandbad | Sandstreifen, Liegewiese, Badesteg | ⏳ |
+| 55 | Segelboote | auf dem See, sanft schaukelnd | ⏳ |
+| 56 | Gartenlaternen und Briefkästen | an den Einfahrten | ⏳ |
+
+## E. Oberdorne – Land (57–68)
+
+| Nr. | Objekt | So soll es aussehen | Stand |
+|---|---|---|---|
+| 57 | Strommasten aus Holz | entlang der Dorfstraße und Landwege, mit Leitungen | ✅ (AP63) |
+| 58 | Heuballen | runde Ballen auf Wiesen, in Gruppen | ✅ (AP63) |
+| 59 | Felder mit Furchen | Äcker in Streifen, je Jahreszeit anders | ⏳ |
+| 60 | Weidezäune | Holzpfähle mit Draht um Weiden | ⏳ |
+| 61 | Bauernhöfe | Wohnhaus, Scheune, Silo als Gruppe | ⏳ |
+| 62 | Feuerwehrhaus | rotes Tor, Schlauchturm | ⏳ |
+| 63 | Gasthaus | Fachwerk, Biergarten | ⏳ |
+| 64 | Kirche mit Turm | Wahrzeichen von Oberdorne | ⏳ |
+| 65 | Klassikerhalle | alte Maschinenhalle mit Rundbogentor | ⏳ |
+| 66 | Traktoren auf Feldwegen | langsam fahrend | ⏳ |
+| 67 | Feldkreuz und Wegweiser | an Abzweigen | ⏳ |
+| 68 | Hohlweg zum Schartenhof | lehmige Spurrinnen, Böschungen | ⏳ |
+
+## F. Lindhafen und Umland (69–76)
+
+| Nr. | Objekt | So soll es aussehen | Stand |
+|---|---|---|---|
+| 69 | Auktionshalle | lange Halle mit Fahrzeugreihen davor | ⏳ |
+| 70 | Hochhaus-Silhouette | Skyline am Horizont | ⏳ |
+| 71 | Zollhof | Schranke, Kontrollhäuschen | ⏳ |
+| 72 | Nordkranz-Zentrale | Glasturm mit Logo in Kettenfarbe | ⏳ |
+| 73 | Autobahnauffahrt | Rampe an der Landstraße | ⏳ |
+| 74 | Lärmschutzwand | entlang der Landstraße vor Lindhafen | ⏳ |
+| 75 | Windräder | am Horizont im Norden, langsam drehend | ⏳ |
+| 76 | Schrottplatz Immen | Autostapel, Presse, Kran mit Magnet | ⏳ |
+
+## G. Natur und Landschaft (77–88)
+
+| Nr. | Objekt | So soll es aussehen | Stand |
+|---|---|---|---|
+| 77 | Laubbäume | Krone aus vier Ballen, eigener Grünton | ✅ (AP61) |
+| 78 | Nadelbäume | dunkle Kegel in Waldgruppen | ⏳ |
+| 79 | Waldränder | dichte Baumgruppen statt Einzelbäumen | ⏳ |
+| 80 | Büsche | niedrige Ballen an Wegrändern | ⏳ |
+| 81 | Schilf am Ufer | Halme an See und Dorne | ⏳ |
+| 82 | Wasser mit Bewegung | Wellen und Spiegelung im Shader | ⏳ |
+| 83 | Hügel | sanfte Erhebungen in Oberdorne | ⏳ |
+| 84 | Wiesenblumen | Farbtupfer im Gras-Shader im Frühling | ⏳ |
+| 85 | Steine und Findlinge | an Feldrändern | ⏳ |
+| 86 | Böschungen | an Bahn und Brücke | ⏳ |
+| 87 | Kleingärten | Lauben mit Zäunen am Stadtrand | ⏳ |
+| 88 | Friedhof | Mauer, Bäume, Kapelle | ⏳ |
+
+## H. Leben und Atmosphäre (89–100)
+
+| Nr. | Objekt | So soll es aussehen | Stand |
+|---|---|---|---|
+| 89 | Verkehr | Autos auf den Straßen | ✅ |
+| 90 | Fußgänger | einfache Figuren auf den Gehwegen | ✅ (Platzhalter) |
+| 91 | Radfahrer | auf Promenade und Seeweg | ⏳ |
+| 92 | Vögel | Schwärme über Feldern und Hafen | ⏳ |
+| 93 | Tageszeiten | Morgen, Tag, Abend nach 05 §4.2 | ⏳ |
+| 94 | Laternen leuchten abends | warmes Licht, Lichtkegel | ⏳ |
+| 95 | Fenster leuchten abends | zufällige Fenster im Fassaden-Shader | ⏳ |
+| 96 | Regen und nasse Straßen | Glanz auf Asphalt, Pfützen | ⏳ |
+| 97 | Jahreszeiten | Laub im Herbst, Schneeränder im Winter (05 §4.3) | ⏳ |
+| 98 | Rauch aus Schornsteinen | im Winter über Oberdorne | ⏳ |
+| 99 | Wolken | ziehende Wolken und Schatten | ⏳ |
+| 100 | Umgebungsgeräusche | Diesel, Flex, Möwen am Hafen, Vögel (05 §10.1) | ⏳ |
+
+## Bauplan
+
+- **Runde 1 (AP63, gebaut 2026-12-01):** Nr. 4, 5, 6, 7, 21, 22, 23, 24, 57, 58 – Straßenmöbel und Land, alles als MultiMesh in 200-m-Kacheln. Gezählt im Weltlauf: 400 Linden, 102 Bänke mit Mülleimer, 450 Poller, 23 Haltestellen, 2 Ortstafeln, 66 Leitpfosten, 101 Strommasten, 144 Heuballen, dazu Zebrastreifen an den Kreuzungen.
+- **Runde 2:** Tankstelle (16), Preisschilder (34), parkende Autos (11), Verkehrsschilder (8), Hecken und Villen in Seegrund (47, 48).
+- **Runde 3:** Wahrzeichen (25, 39, 64), Walbek-Gewerbe (38, 40–44), Hafenkran.
+- **Runde 4:** Natur (78–85), Wasser-Shader, Felder und Zäune in Oberdorne.
+- **Runde 5:** Abend und Wetter (93–99), danach Ton (100).

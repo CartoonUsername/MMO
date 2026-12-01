@@ -34,6 +34,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_grundstuecke()
 	_fuellbebauung()
 	_strassenraum()
+	_requisiten()
 	_baeume()
 	_regionsnamen(sprache)
 
@@ -598,20 +599,257 @@ func _strassenraum() -> void:
 	km.material_override = _mat(Color(0.74, 0.73, 0.70), 0.85)
 	add_child(km)
 	if not laternen.is_empty():
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.mesh = _laternenmesh()
-		mm.instance_count = laternen.size()
-		for i in laternen.size():
-			mm.set_instance_transform(i, laternen[i])
-		var lm := MultiMeshInstance3D.new()
-		lm.multimesh = mm
 		var lmat := _mat(Color(0.26, 0.28, 0.30), 0.45)
 		lmat.metallic = 0.5
-		lm.material_override = lmat
-		lm.visibility_range_end = 450.0
-		add_child(lm)
+		_kacheln("Laternen", _laternenmesh(), laternen, [], lmat, 450.0)  # text-ok: Knotenname
 	statistik["laternen"] = laternen.size()
+	for l in laternen:
+		_laternen_orte.append(Vector2(l.origin.x, l.origin.z))
+
+
+# ------------------------------------------------------------------ Requisiten (Kap. 05b, Runde 1, AP63)
+## Vorschlag Claude 2026-12-01: Strassenmoebel in den Orten, Leitpfosten und Ortstafeln draussen, Strommasten und
+## Heuballen auf dem Land. Abstaende sind Gestaltung, keine Spielzahl. Jede Art ist ein MultiMesh.
+const LINDEN_REGIONEN := ["grauthal_mitte", "walbek", "seegrund"]
+const LINDE_ABSTAND := 18.0
+const BANK_ABSTAND := 70.0
+const HALTESTELLE_ABSTAND := 260.0
+const LEITPFOSTEN_ABSTAND := 50.0
+const STROMMAST_ABSTAND := 40.0
+const POLLER_ABSTAND := 4.0
+const ZEBRA_REGIONEN := ["grauthal_mitte", "walbek", "seegrund", "lindhafen"]
+var _laternen_orte: Array = []
+var _rng_req := RandomNumberGenerator.new()
+
+
+func _requisiten() -> void:
+	_rng_req.seed = 20261201  # eigener Zufall: Baeume und Fuellbebauung bleiben, wo sie waren
+	var lagen := {"linde": [], "bank": [], "poller": [], "haltestelle": [], "ortstafel": [], "leitpfosten": [], "strommast": [],
+		"heuballen": []}
+	var zebra := SurfaceTool.new()
+	zebra.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var leitungen := SurfaceTool.new()
+	leitungen.begin(Mesh.PRIMITIVE_LINES)
+	var strassen: Array = karte["strassen"]
+	for s in strassen:
+		if s.get("bruecke", false):
+			continue
+		var platz: bool = s.get("platz", false)
+		var land: bool = s.get("belag", "") in ["feldweg", "landstrasse"]
+		var halb := float(s["breite"]) * 0.5
+		var weg := {"linde": LINDE_ABSTAND * 0.5, "bank": BANK_ABSTAND * 0.4, "haltestelle": HALTESTELLE_ABSTAND * 0.5,
+			"leitpfosten": 0.0, "strommast": 0.0, "poller": 0.0}
+		var war_im_ort := false
+		var war_kreuzung := false
+		var erster := true
+		var mast_vorher: Variant = null
+		var haltestelle_seite := 1.0
+		for schritt in _schritte(s["linie"], 2.0):
+			var p: Vector2 = schritt[0]
+			var r: Vector2 = schritt[1]
+			var n := r.orthogonal()
+			var region := region_bei(p)
+			var im_ort: bool = region in ORTSREGIONEN
+			var kreuzung := _quert_strasse(p, s, strassen)
+			for k in weg:
+				weg[k] -= 2.0
+			# Ortstafel an jedem Wechsel zwischen Land und Ort, je eine Tafel fuer jede Fahrtrichtung
+			if not erster and im_ort != war_im_ort and not platz and s.get("belag", "") != "feldweg":
+				for seite: float in [-1.0, 1.0]:
+					var fuss: Vector2 = p + n * seite * (halb + 1.2)
+					var blick := Vector3(r.x, 0, r.y) * seite
+					lagen["ortstafel"].append(Transform3D(Basis.looking_at(-blick, Vector3.UP), Vector3(fuss.x, 0.0, fuss.y)))
+			# Zebrastreifen kurz vor und nach jeder Kreuzung in den Staedten
+			if not erster and kreuzung != war_kreuzung and region in ZEBRA_REGIONEN and not platz and not land:
+				_zebrastreifen(zebra, p - r * 3.5 if kreuzung else p + r * 1.5, r, halb)
+			erster = false
+			war_im_ort = im_ort
+			war_kreuzung = kreuzung
+			if kreuzung or _im_wasser(p, 2.0):
+				continue
+			if platz:
+				if weg["poller"] <= 0.0 and region in ["grauthal_mitte", "walbek"]:
+					weg["poller"] = POLLER_ABSTAND
+					for seite: float in [-1.0, 1.0]:
+						var q: Vector2 = p + n * seite * (halb + 0.35)
+						if not _quert_strasse(q, s, strassen):
+							lagen["poller"].append(Transform3D(Basis(), Vector3(q.x, STRASSE_Y, q.y)))
+				continue
+			if im_ort and not land:
+				if weg["linde"] <= 0.0 and region in LINDEN_REGIONEN and float(s["breite"]) >= 8.0:
+					weg["linde"] = LINDE_ABSTAND
+					for seite: float in [-1.0, 1.0]:
+						var q: Vector2 = p + n * seite * (halb + GEHWEG_BREITE - 0.75)
+						if _frei_von_laternen(q, 4.0) and _frei(q, 1.0) and not _quert_strasse(q, s, strassen):
+							lagen["linde"].append(Transform3D(Basis(Vector3.UP, _rng_req.randf() * TAU), Vector3(q.x, GEHWEG_Y, q.y)))
+				if weg["bank"] <= 0.0 and region in ["grauthal_mitte", "seegrund", "oberdorne", "walbek"]:
+					weg["bank"] = BANK_ABSTAND
+					var q: Vector2 = p + n * (halb + GEHWEG_BREITE - 0.35)
+					if _frei_von_laternen(q, 3.0) and _frei(q, 1.0) and not _quert_strasse(q, s, strassen):
+						lagen["bank"].append(Transform3D(Basis.looking_at(Vector3(-n.x, 0, -n.y), Vector3.UP), Vector3(q.x, GEHWEG_Y, q.y)))
+				if weg["haltestelle"] <= 0.0:
+					weg["haltestelle"] = HALTESTELLE_ABSTAND
+					var q: Vector2 = p + n * haltestelle_seite * (halb + GEHWEG_BREITE + 0.9)
+					if _frei(q, 2.0) and _frei_von_laternen(q, 3.0) and not _quert_strasse(q, s, strassen) \
+							and not _quert_strasse(q + r * 3.0, s, strassen) and not _quert_strasse(q - r * 3.0, s, strassen):
+						var zur_strasse := Vector3(-n.x, 0, -n.y) * haltestelle_seite
+						lagen["haltestelle"].append(Transform3D(Basis.looking_at(zur_strasse, Vector3.UP), Vector3(q.x, GEHWEG_Y, q.y)))
+						haltestelle_seite = -haltestelle_seite
+			if not im_ort and weg["leitpfosten"] <= 0.0:
+				weg["leitpfosten"] = LEITPFOSTEN_ABSTAND
+				for seite: float in [-1.0, 1.0]:
+					var q: Vector2 = p + n * seite * (halb + 0.8)
+					lagen["leitpfosten"].append(Transform3D(Basis.looking_at(Vector3(r.x, 0, r.y), Vector3.UP), Vector3(q.x, 0.0, q.y)))
+			if (region == "oberdorne" or not im_ort) and weg["strommast"] <= 0.0:
+				weg["strommast"] = STROMMAST_ABSTAND
+				var q: Vector2 = p + n * (halb + (GEHWEG_BREITE + 1.6 if im_ort else 3.0))
+				if _frei(q, 1.0) and not _im_wasser(q, 1.0) and not _quert_strasse(q, s, strassen):
+					var lage := Transform3D(Basis.looking_at(Vector3(r.x, 0, r.y), Vector3.UP), Vector3(q.x, 0.0, q.y))
+					lagen["strommast"].append(lage)
+					if mast_vorher != null and (mast_vorher as Transform3D).origin.distance_to(lage.origin) < STROMMAST_ABSTAND * 1.6:
+						for x in [-0.75, 0.75]:
+							_leitung(leitungen, (mast_vorher as Transform3D) * Vector3(x, 8.82, 0), lage * Vector3(x, 8.82, 0))
+					mast_vorher = lage
+				else:
+					mast_vorher = null
+	lagen["heuballen"] = _heuballen()
+	var formen := {"linde": WeltRequisiten.linde(), "bank": WeltRequisiten.bank(), "poller": WeltRequisiten.poller(),
+		"haltestelle": WeltRequisiten.haltestelle(), "ortstafel": WeltRequisiten.ortstafel(),
+		"leitpfosten": WeltRequisiten.leitpfosten(), "strommast": WeltRequisiten.strommast(), "heuballen": WeltRequisiten.heuballen()}
+	var sicht := {"linde": 600.0, "bank": 220.0, "poller": 200.0, "haltestelle": 350.0, "ortstafel": 350.0, "leitpfosten": 250.0,
+		"strommast": 700.0, "heuballen": 450.0}
+	var anzahl := {}
+	var mat := WeltRequisiten.material()
+	for art in lagen:
+		var liste: Array = lagen[art]
+		anzahl[art] = liste.size()
+		var farben: Array = []
+		for i in liste.size():
+			var v := _rng_req.randf_range(0.88, 1.08) if art in ["linde", "heuballen"] else 1.0
+			farben.append(Color(v, v, v * (0.95 if art == "linde" else 1.0)))
+		_kacheln("Requisit_" + art, formen[art], liste, farben, mat, sicht[art])  # text-ok: Knotenname
+	var zm := MeshInstance3D.new()
+	zm.name = "Zebrastreifen"
+	zm.mesh = zebra.commit()
+	zm.material_override = _mat(Color(0.86, 0.86, 0.82), 0.7)
+	add_child(zm)
+	var lm := MeshInstance3D.new()
+	lm.name = "Stromleitungen"
+	lm.mesh = leitungen.commit()
+	lm.material_override = _mat(Color(0.12, 0.12, 0.12), 0.8)
+	add_child(lm)
+	statistik["requisiten"] = anzahl
+
+
+## MultiMesh in Kacheln: Godot misst die Sichtweite von der Mitte einer Instanz aus. Ein MultiMesh ueber die ganze
+## Welt hat seine Mitte weit weg und verschwand darum ganz (so fehlten die Laternen aus AP61 im Bild). Je Kachel ein
+## eigenes MultiMesh, dann wirkt die Sichtweite je Viertel und spart Zeichenaufrufe in der Ferne.
+const KACHEL := 200.0
+
+
+func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Material, sicht: float) -> void:
+	var gruppen := {}
+	for i in lagen_.size():
+		var o: Vector3 = (lagen_[i] as Transform3D).origin
+		var k := Vector2i(floori(o.x / KACHEL), floori(o.z / KACHEL))
+		if not gruppen.has(k):
+			gruppen[k] = []
+		gruppen[k].append(i)
+	for k in gruppen:
+		var idx: Array = gruppen[k]
+		var mitte := Vector3((k.x + 0.5) * KACHEL, 0, (k.y + 0.5) * KACHEL)
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = not farben.is_empty()
+		mm.mesh = form
+		mm.instance_count = idx.size()
+		for j in idx.size():
+			var lage: Transform3D = lagen_[idx[j]]
+			mm.set_instance_transform(j, Transform3D(lage.basis, lage.origin - mitte))
+			if mm.use_colors:
+				mm.set_instance_color(j, farben[idx[j]])
+		var mi := MultiMeshInstance3D.new()
+		mi.name = "%s_%d_%d" % [name_, k.x, k.y]
+		mi.multimesh = mm
+		mi.position = mitte
+		mi.material_override = mat
+		mi.visibility_range_end = sicht + KACHEL * 0.7  # Kachelrand: bis zur Ecke der Kachel noch sichtbar
+		add_child(mi)
+
+
+## Punkte alle `schritt` Meter entlang einer Linie: [Punkt, Richtung].
+func _schritte(linie: Array, schritt: float) -> Array:
+	var aus: Array = []
+	for i in linie.size() - 1:
+		var a := Vector2(linie[i][0], linie[i][1])
+		var b := Vector2(linie[i + 1][0], linie[i + 1][1])
+		var l := a.distance_to(b)
+		if l < 0.5:
+			continue
+		var r := (b - a) / l
+		var n := maxi(1, int(l / schritt))
+		for k in n:
+			aus.append([a.lerp(b, (k + 0.5) / n), r])
+	return aus
+
+
+func _frei_von_laternen(p: Vector2, abstand: float) -> bool:
+	for q: Vector2 in _laternen_orte:
+		if p.distance_squared_to(q) < abstand * abstand:
+			return false
+	return true
+
+
+## Zebrastreifen: Balken 0,5 m breit, 3 m lang, parallel zur Fahrtrichtung, ueber die ganze Fahrbahn.
+func _zebrastreifen(st: SurfaceTool, mitte: Vector2, r: Vector2, halb: float) -> void:
+	var n := r.orthogonal()
+	var y := STRASSE_Y + 0.015
+	var x := -halb + 0.5
+	while x + 0.5 <= halb - 0.4:
+		var a := mitte + n * x
+		var b := mitte + n * (x + 0.5)
+		_viereck(st, Vector3(a.x, y, a.y), Vector3(b.x, y, b.y), Vector3(b.x + r.x * 3.0, y, b.y + r.y * 3.0),
+			Vector3(a.x + r.x * 3.0, y, a.y + r.y * 3.0), Vector3.UP)
+		x += 1.0
+
+
+## Stromleitung mit Durchhang als Linienzug.
+func _leitung(st: SurfaceTool, a: Vector3, b: Vector3) -> void:
+	var vorher := a
+	for k in range(1, 9):
+		var u := k / 8.0
+		var q := a.lerp(b, u) + Vector3(0, -0.9 * 4.0 * u * (1.0 - u), 0)
+		st.add_vertex(vorher)
+		st.add_vertex(q)
+		vorher = q
+
+
+## Rundballen in Gruppen auf den Wiesen von Oberdorne (Nr. 58).
+func _heuballen() -> Array:
+	var aus: Array = []
+	var flaeche: Dictionary = {}
+	for f in karte["flaechen"]:
+		if f["id"] == "oberdorne":
+			flaeche = f
+	if flaeche.is_empty():
+		return aus
+	var mn := Vector2(INF, INF)
+	var mx := -mn
+	for q in flaeche["polygon"]:
+		mn = mn.min(Vector2(q[0], q[1]))
+		mx = mx.max(Vector2(q[0], q[1]))
+	var gruppen := 0
+	var versuche := 0
+	while gruppen < 30 and versuche < 600:
+		versuche += 1
+		var p := Vector2(_rng_req.randf_range(mn.x, mx.x), _rng_req.randf_range(mn.y, mx.y))
+		if not im_polygon(p, flaeche["polygon"]) or _im_wasser(p, 5.0) or _neben_strasse(p, 10.0) or not _frei(p, 6.0):
+			continue
+		gruppen += 1
+		for i in _rng_req.randi_range(3, 7):
+			var q := p + Vector2(_rng_req.randf_range(-9, 9), _rng_req.randf_range(-9, 9))
+			aus.append(Transform3D(Basis(Vector3.UP, _rng_req.randf() * TAU), Vector3(q.x, 0.0, q.y)))
+	return aus
 
 
 ## Liegt ein Gehwegstueck auf einer anderen Strasse (Kreuzung, Einmuendung)? Dann bleibt es weg.

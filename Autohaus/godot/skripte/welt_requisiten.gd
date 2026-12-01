@@ -1,0 +1,143 @@
+class_name WeltRequisiten
+extends RefCounted
+## Meshes fuer die Kleinteile der Welt (Kap. 05b, Runde 1, AP63; Vorschlag Claude 2026-12-01). Jedes Mesh traegt seine
+## Farben als Vertexfarbe, damit eine Objektart mit einem Material und einem Zeichenaufruf auskommt (MultiMesh).
+## Ausrichtung: -Z zeigt zur Strasse, +Y nach oben, Fuss im Ursprung. Nur Form, keine Spielregel.
+
+const HOLZ := Color(0.45, 0.33, 0.22)
+const STAHL := Color(0.22, 0.23, 0.25)
+const WEISS := Color(0.90, 0.90, 0.88)
+
+
+## Teil eines Meshes mit Lage und Farbe in einen SurfaceTool kopieren (Dreiecke, Normalen mitgedreht).
+static func teil(st: SurfaceTool, form: PrimitiveMesh, lage: Transform3D, farbe: Color) -> void:
+	var a := form.get_mesh_arrays()
+	var ecken: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var normalen: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	var indizes: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+	var folge: Array = Array(indizes) if indizes.size() > 0 else range(ecken.size())
+	for i in folge:
+		st.set_color(farbe)
+		st.set_normal((lage.basis * normalen[i]).normalized())
+		st.add_vertex(lage * ecken[i])
+
+
+static func kiste(st: SurfaceTool, groesse: Vector3, mitte: Vector3, farbe: Color) -> void:
+	var b := BoxMesh.new()
+	b.size = groesse
+	teil(st, b, Transform3D(Basis(), mitte), farbe)
+
+
+static func walze(st: SurfaceTool, radius: float, hoehe: float, lage: Transform3D, farbe: Color, segmente: int = 8) -> void:
+	var c := CylinderMesh.new()
+	c.top_radius = radius
+	c.bottom_radius = radius
+	c.height = hoehe
+	c.radial_segments = segmente
+	c.rings = 1
+	teil(st, c, lage, farbe)
+
+
+static func _fertig(st: SurfaceTool) -> ArrayMesh:
+	return st.commit()
+
+
+static func _neu() -> SurfaceTool:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	return st
+
+
+## Material fuer alle Requisiten: Albedo aus Vertex- mal Instanzfarbe.
+static func material(rauheit: float = 0.8) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.roughness = rauheit
+	return m
+
+
+## Linde in Baumscheibe: Stamm, Krone aus vier Ballen, dunkle Scheibe am Boden (Nr. 21).
+static func linde() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(1.4, 0.02, 1.4), Vector3(0, 0.01, 0), Color(0.26, 0.22, 0.18))
+	walze(st, 0.16, 3.2, Transform3D(Basis(), Vector3(0, 1.6, 0)), Color(0.33, 0.26, 0.19), 6)
+	var ball := SphereMesh.new()
+	ball.radial_segments = 10
+	ball.rings = 6
+	for b in [[Vector3(0, 5.2, 0), 2.4], [Vector3(1.0, 4.6, 0.5), 1.8], [Vector3(-0.9, 4.7, -0.6), 1.9], [Vector3(0.2, 6.2, -0.2), 1.5]]:
+		teil(st, ball, Transform3D(Basis().scaled(Vector3.ONE * float(b[1]) * 2.0), b[0]), Color(0.27, 0.40, 0.20))
+	return _fertig(st)
+
+
+## Bank mit Muelleimer daneben (Nr. 22, 23); Sitzflaeche zur Strasse.
+static func bank() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(1.8, 0.06, 0.45), Vector3(0, 0.45, 0), HOLZ)
+	kiste(st, Vector3(1.8, 0.35, 0.05), Vector3(0, 0.75, 0.22), HOLZ)
+	for x in [-0.8, 0.8]:
+		kiste(st, Vector3(0.06, 0.45, 0.45), Vector3(x, 0.22, 0), STAHL)
+		kiste(st, Vector3(0.06, 0.55, 0.05), Vector3(x, 0.7, 0.24), STAHL)
+	walze(st, 0.22, 0.8, Transform3D(Basis(), Vector3(1.55, 0.4, 0.05)), Color(0.20, 0.34, 0.24), 10)
+	walze(st, 0.23, 0.05, Transform3D(Basis(), Vector3(1.55, 0.82, 0.05)), STAHL, 10)
+	return _fertig(st)
+
+
+## Poller mit weissem Band (Nr. 24).
+static func poller() -> ArrayMesh:
+	var st := _neu()
+	walze(st, 0.1, 0.9, Transform3D(Basis(), Vector3(0, 0.45, 0)), STAHL, 8)
+	walze(st, 0.102, 0.08, Transform3D(Basis(), Vector3(0, 0.78, 0)), WEISS, 8)
+	return _fertig(st)
+
+
+## Bushaltestelle: Wartehaeuschen (Rueckwand aus Glas, Dach, Bank) und Haltestellenmast (Nr. 7).
+static func haltestelle() -> ArrayMesh:
+	var st := _neu()
+	var glas := Color(0.42, 0.52, 0.58)
+	kiste(st, Vector3(3.4, 0.1, 1.7), Vector3(0, 2.5, 0.15), Color(0.30, 0.31, 0.33))
+	kiste(st, Vector3(3.2, 2.2, 0.04), Vector3(0, 1.3, 0.85), glas)
+	for x in [-1.6, 1.6]:
+		kiste(st, Vector3(0.08, 2.45, 0.08), Vector3(x, 1.22, 0.85), STAHL)
+		kiste(st, Vector3(0.04, 2.2, 1.2), Vector3(x, 1.3, 0.3), glas)
+	kiste(st, Vector3(2.2, 0.06, 0.4), Vector3(0, 0.48, 0.6), HOLZ)
+	walze(st, 0.04, 2.6, Transform3D(Basis(), Vector3(2.3, 1.3, -0.3)), STAHL, 6)
+	walze(st, 0.24, 0.04, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(2.3, 2.45, -0.3)), Color(0.95, 0.80, 0.20), 14)
+	walze(st, 0.15, 0.045, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(2.3, 2.45, -0.3)), Color(0.12, 0.45, 0.25), 14)
+	return _fertig(st)
+
+
+## Ortstafel: zwei Pfosten, gelbe Tafel mit dunklem Rand (Nr. 6). Ohne Schrift (05 §3: kein Text im 3D-Raum).
+static func ortstafel() -> ArrayMesh:
+	var st := _neu()
+	for x in [-0.55, 0.55]:
+		walze(st, 0.04, 2.4, Transform3D(Basis(), Vector3(x, 1.2, 0.03)), Color(0.6, 0.6, 0.62), 6)
+	kiste(st, Vector3(1.5, 1.0, 0.03), Vector3(0, 2.0, 0), Color(0.12, 0.12, 0.12))
+	kiste(st, Vector3(1.4, 0.9, 0.04), Vector3(0, 2.0, -0.01), Color(0.95, 0.78, 0.15))
+	kiste(st, Vector3(1.0, 0.1, 0.045), Vector3(0, 2.1, -0.012), Color(0.15, 0.15, 0.15))
+	kiste(st, Vector3(0.7, 0.07, 0.045), Vector3(0, 1.9, -0.012), Color(0.15, 0.15, 0.15))
+	return _fertig(st)
+
+
+## Leitpfosten: weiss mit schwarzem Band (Nr. 5).
+static func leitpfosten() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(0.12, 1.0, 0.1), Vector3(0, 0.5, 0), WEISS)
+	kiste(st, Vector3(0.125, 0.25, 0.105), Vector3(0, 0.82, 0), Color(0.08, 0.08, 0.08))
+	return _fertig(st)
+
+
+## Strommast aus Holz mit Querholm und zwei Isolatoren (Nr. 57); Leitungen baut die Welt als Linienzug.
+static func strommast() -> ArrayMesh:
+	var st := _neu()
+	walze(st, 0.13, 9.0, Transform3D(Basis(), Vector3(0, 4.5, 0)), Color(0.36, 0.28, 0.20), 6)
+	kiste(st, Vector3(1.8, 0.12, 0.12), Vector3(0, 8.5, 0), Color(0.36, 0.28, 0.20))
+	for x in [-0.75, 0.75]:
+		walze(st, 0.05, 0.25, Transform3D(Basis(), Vector3(x, 8.7, 0)), Color(0.75, 0.75, 0.72), 6)
+	return _fertig(st)
+
+
+## Rundballen, liegend (Nr. 58).
+static func heuballen() -> ArrayMesh:
+	var st := _neu()
+	walze(st, 0.75, 1.2, Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(0, 0.75, 0)), Color(0.74, 0.64, 0.40), 14)
+	return _fertig(st)
