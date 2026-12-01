@@ -23,14 +23,15 @@ static func baue(eltern: Node) -> Environment:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR  # neutral: der blaue Himmel faerbte alles mintgruen
 	env.ambient_light_color = Color(0.62, 0.66, 0.74)  # Schatten etwas kuehl, die Sonne warm
 	env.ambient_light_energy = 0.75
-	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 1.05
-	env.tonemap_white = 6.0
+	# AgX (Godot 4.4+, Kontrast seit 4.6) haelt Farbtoene in hellen Flaechen besser als ACES; Recherche 2026-12-01
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.tonemap_exposure = 1.1
+	env.tonemap_agx_contrast = 1.4
 	env.fog_enabled = true
 	env.fog_density = 0.00045
 	env.fog_light_color = Color(0.80, 0.80, 0.78)
 	env.fog_sun_scatter = 0.12
-	env.fog_aerial_perspective = 0.35
+	env.fog_aerial_perspective = 0.6  # Ferne nimmt die Himmelsfarbe an: mehr Tiefe fuer wenig Kosten
 	env.ssao_enabled = true  # Kontaktschatten an Hauskanten und unter Autos (Forward+; im Kompatibilitaetsmodus ohne Wirkung)
 	env.ssao_radius = 1.6
 	env.ssao_intensity = 1.6
@@ -38,8 +39,8 @@ static func baue(eltern: Node) -> Environment:
 	env.glow_intensity = 0.35
 	env.glow_bloom = 0.04
 	env.adjustment_enabled = true
-	env.adjustment_saturation = 1.08
-	env.adjustment_contrast = 1.06
+	env.adjustment_saturation = 1.06
+	env.adjustment_contrast = 1.0  # Kontrast kommt aus AgX, adjustment_contrast verschiebt Farbtoene
 	umgebung.environment = env
 	eltern.add_child(umgebung)
 	var sonne := DirectionalLight3D.new()
@@ -49,5 +50,6 @@ static func baue(eltern: Node) -> Environment:
 	sonne.shadow_enabled = true
 	sonne.shadow_blur = 1.5
 	sonne.directional_shadow_max_distance = 160.0
+	sonne.directional_shadow_blend_splits = true  # keine sichtbaren Kanten zwischen den Schattenstufen
 	eltern.add_child(sonne)
 	return env

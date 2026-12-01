@@ -7,7 +7,7 @@ extends RefCounted
 ## Front zeigt nach -Z (wie die Graubox); fahrbare Autos drehen das Modell um 180 Grad (VehicleBody3D faehrt nach +Z).
 ## Keine importierten Modelle: der Fahrzeugkatalog bleibt die einzige Wahrheit.
 
-const GLAS := Color(0.10, 0.13, 0.17)
+const GLAS := Color(0.17, 0.21, 0.26)  # 2026-12-01: heller, die Scheiben wirkten wie schwarze Loecher
 const REIFEN := Color(0.055, 0.055, 0.06)
 const FELGE := Color(0.74, 0.76, 0.80)
 const CHROM := Color(0.82, 0.84, 0.88)
@@ -34,85 +34,86 @@ static func baue(typ: Dictionary, lack: Color, zustand: Dictionary = {}, bauform
 	mat_lack.clearcoat_enabled = glanz > 0.3
 	mat_lack.clearcoat = glanz
 	mat_lack.clearcoat_roughness = clampf(0.35 - glanz * 0.3, 0.04, 0.5)
-	var mat_glas := material(GLAS.lerp(Color(0.36, 0.35, 0.31), schmutz * 0.4), 0.03 + schmutz * 0.3, 0.55)  # spiegelt den Himmel
+	var mat_glas := material(GLAS.lerp(Color(0.36, 0.35, 0.31), schmutz * 0.4), 0.04 + schmutz * 0.3, 0.35)  # spiegelt den Himmel
 	var mat_dunkel := material(DUNKEL, 0.8, 0.0)
 	var mat_chrom := material(CHROM, 0.18, 0.9)
 
-	var profil := glaetten(Karosserie.profil_aus_massen(typ, bauform))
-	var karosserie := loft(profil, L, mat_lack, 0.0)
-	karosserie.name = "Karosserie"
-	wurzel.add_child(karosserie)
-	var glas_profil := glaetten(Karosserie.glasprofil(typ, bauform), 14)
-	if glas_profil.size() >= 2:
-		var glas := loft(glas_profil, L, mat_glas, 0.03)
-		glas.name = "Fenster"
-		wurzel.add_child(glas)
-		# Dach in Wagenfarbe ueber dem Glas: nur das obere Band der Kabine, damit die Kabine kein schwarzer Helm ist
-		var dach_profil: Array = []
-		for s in glas_profil:
-			var d: Dictionary = s.duplicate()
-			d["unten"] = float(s["oben"]) - (float(s["oben"]) - float(s["unten"])) * 0.16
-			d["breite_unten"] = float(s["breite_oben"])
-			dach_profil.append(d)
-		var dach := loft(dach_profil.slice(1, dach_profil.size() - 1), L, mat_lack, 0.045)
-		dach.name = "Dach"
-		wurzel.add_child(dach)
+	# Karosserie aus zwei Teilen (2026-12-01, Inhaber: "Autos sehen nicht aus wie Autos"; Vorschlag Claude):
+	# Unterbau mit ausgeschnittenen Radlaeufen und Schulterkante, darauf ein eigenes Fensterhaus mit Saeulen und
+	# einzelnen Scheiben. Vorher war alles ein runder Schlauch mit aufgeklebtem Fensterband.
+	var k := _karosserie(wurzel, typ, bauform, mat_lack, mat_glas, mat_dunkel)
+	var w_vorn: float = k["breite_vorn"]
+	var w_hinten: float = k["breite_hinten"]
 
-	# Stossfaenger vorn und hinten: in Wagenfarbe, in die Karosserie eingezogen, unten ein dunkler Streifen
+	# Stossfaenger vorn und hinten: in Wagenfarbe (aeltere Kleinwagen dunkel), unten ein dunkler Streifen
+	var mat_stoss: Material = mat_dunkel if k["einfach"] else mat_lack
 	for s in [-1, 1]:
-		var st := kapsel(0.12, B * 0.93, mat_lack)
+		var st := kapsel(0.11, 2.0 * (w_vorn if s < 0 else w_hinten) * 0.99, mat_stoss)
 		st.rotation_degrees = Vector3(0, 0, 90)
-		st.position = Vector3(0, bf + 0.22, s * (L * 0.5 - 0.10))
+		st.position = Vector3(0, bf + 0.24, s * (L * 0.5 - 0.08))
 		wurzel.add_child(st)
-		var unten := box(Vector3(B * 0.78, 0.06, 0.16), mat_dunkel)
-		unten.position = Vector3(0, bf + 0.08, s * (L * 0.5 - 0.06))
+		var unten := box(Vector3(B * 0.80, 0.07, 0.16), mat_dunkel)
+		unten.position = Vector3(0, bf + 0.10, s * (L * 0.5 - 0.07))
 		wurzel.add_child(unten)
-	# Schweller
-	var schweller := box(Vector3(B * 0.93, 0.10, radstand * 0.80), mat_dunkel)
-	schweller.position = Vector3(0, bf + 0.06, 0)
+	# Schweller nur zwischen den Radlaeufen
+	var r_lauf: float = k["radlauf"]
+	var schweller := box(Vector3(B * 0.925, 0.09, maxf(0.2, radstand - 2.0 * r_lauf - 0.06)), mat_dunkel)
+	schweller.position = Vector3(0, bf + 0.075, 0)
 	wurzel.add_child(schweller)
-	# Kuehlergrill mit Chromleisten
-	var grill_y := hu - 0.30
-	var grill := box(Vector3(B * 0.42, 0.20, 0.04), mat_dunkel)
-	grill.position = Vector3(0, grill_y, -L * 0.5 + 0.02)
+	# Front: Grill zwischen den Scheinwerfern, Scheinwerfer mit Chromrahmen
+	var vorn_unten: float = k["vorn_unten"]
+	var vorn_oben: float = k["vorn_oben"]
+	var grill_y := lerpf(vorn_unten, vorn_oben, 0.55)
+	var gh := clampf((vorn_oben - vorn_unten) * 0.42, 0.10, 0.26)
+	var grill := box(Vector3(B * 0.40, gh, 0.04), mat_dunkel)
+	grill.position = Vector3(0, grill_y, -L * 0.5 - 0.004)
 	wurzel.add_child(grill)
 	for i in 3:
-		var leiste := box(Vector3(B * 0.40, 0.018, 0.05), mat_chrom)
-		leiste.position = Vector3(0, grill_y - 0.06 + i * 0.06, -L * 0.5 + 0.015)
+		var leiste := box(Vector3(B * 0.38, 0.014, 0.05), mat_chrom)
+		leiste.position = Vector3(0, grill_y - gh * 0.3 + i * gh * 0.3, -L * 0.5 - 0.01)
 		wurzel.add_child(leiste)
-	# Scheinwerfer mit Rahmen, Rueckleuchten als Band
+	var licht_y := lerpf(vorn_unten, vorn_oben, 0.62)
 	for seite in [-1, 1]:
-		var rahmen := box(Vector3(0.36, 0.16, 0.05), mat_chrom)
-		rahmen.position = Vector3(seite * (B * 0.5 - 0.26), grill_y + 0.04, -L * 0.5 + 0.03)
+		var rahmen := box(Vector3(0.34, 0.15, 0.05), mat_chrom)
+		rahmen.position = Vector3(seite * (w_vorn - 0.22), licht_y, -L * 0.5 + 0.005)
 		wurzel.add_child(rahmen)
-		var licht := box(Vector3(0.30, 0.11, 0.06), material(Color(0.86, 0.88, 0.90), 0.06, 0.1, Color(0.32, 0.32, 0.30)))
-		licht.position = rahmen.position + Vector3(0, 0, -0.01)
+		var licht := box(Vector3(0.30, 0.115, 0.06), material(Color(0.88, 0.90, 0.92), 0.05, 0.1, Color(0.30, 0.30, 0.28)))
+		licht.position = rahmen.position + Vector3(0, 0, -0.012)
 		wurzel.add_child(licht)
-		var spiegel := box(Vector3(0.16, 0.10, 0.08), mat_lack)
-		spiegel.position = Vector3(seite * (B * 0.5 + 0.06), hu + 0.12, -radstand * 0.5 + 0.55)
+		# Aussenspiegel am Fuss der A-Saeule, mit kurzem Arm
+		var spiegel_x: float = k["kabine_breite"] + 0.05
+		var spiegel := box(Vector3(0.09, 0.11, 0.15), mat_lack)
+		spiegel.position = Vector3(seite * spiegel_x, hu + 0.09, float(k["a_fuss"]) + 0.16)
 		wurzel.add_child(spiegel)
-		# Tuerfugen und Griffe
-		for z in [-radstand * 0.12, radstand * 0.22]:
-			var fuge := box(Vector3(0.012, (hu - bf) * 0.85, 0.012), mat_dunkel)
-			fuge.position = Vector3(seite * (B * 0.5 + 0.002), bf + (hu - bf) * 0.5, z)
+		var arm := box(Vector3(0.09, 0.03, 0.05), mat_dunkel)
+		arm.position = Vector3(seite * (spiegel_x - 0.07), hu + 0.06, float(k["a_fuss"]) + 0.16)
+		wurzel.add_child(arm)
+		# Tuerfugen von Unterkante bis Schulter, Griffe kurz vor der hinteren Fuge jeder Tuer
+		var fugen: Array = k["fugen"]
+		for i in fugen.size():
+			var z: float = fugen[i]
+			var fuge := box(Vector3(0.012, hu - bf - 0.16, 0.012), mat_dunkel)
+			fuge.position = Vector3(seite * (B * 0.5 + 0.003), bf + 0.07 + (hu - bf - 0.16) * 0.5, z)
 			wurzel.add_child(fuge)
-			var griff := box(Vector3(0.025, 0.035, 0.14), mat_chrom)
-			griff.position = Vector3(seite * (B * 0.5 + 0.008), hu - 0.08, z + 0.20)
-			wurzel.add_child(griff)
-	# Rueckleuchten: zwei Leuchten mit dunklem Gehaeuse statt eines Leuchtbands, dezent leuchtend
+			if i > 0:
+				var griff := box(Vector3(0.025, 0.035, 0.13), mat_chrom if not k["einfach"] else mat_dunkel)
+				griff.position = Vector3(seite * (B * 0.5 + 0.008), hu - 0.11, z - 0.20)
+				wurzel.add_child(griff)
+	# Rueckleuchten: zwei Leuchten mit dunklem Gehaeuse, dezent leuchtend
 	var glas_rot := material(Color(0.62, 0.05, 0.05), 0.12, 0.0, Color(0.22, 0.01, 0.01))
 	var gehaeuse := material(Color(0.05, 0.05, 0.055), 0.4, 0.2)
+	var heck_y := lerpf(float(k["hinten_unten"]), float(k["hinten_oben"]), 0.66)
 	for seite in [-1, 1]:
-		var hinten := box(Vector3(B * 0.25, 0.15, 0.05), gehaeuse)
-		hinten.position = Vector3(seite * (B * 0.5 - B * 0.15), grill_y + 0.06, L * 0.5 - 0.015)
+		var hinten := box(Vector3(B * 0.22, 0.15, 0.05), gehaeuse)
+		hinten.position = Vector3(seite * (w_hinten - B * 0.13), heck_y, L * 0.5 - 0.005)
 		wurzel.add_child(hinten)
-		var leuchte := box(Vector3(B * 0.22, 0.11, 0.06), glas_rot)
+		var leuchte := box(Vector3(B * 0.19, 0.11, 0.06), glas_rot)
 		leuchte.position = hinten.position + Vector3(0, 0, 0.008)
 		wurzel.add_child(leuchte)
-	# Kennzeichen vorn und hinten: kleiner, mit dunklem Rahmen, nicht grell
+	# Kennzeichen vorn und hinten auf dem Stossfaenger
 	for s in [-1, 1]:
 		var rand := box(Vector3(0.50, 0.13, 0.02), gehaeuse)
-		rand.position = Vector3(0, bf + 0.34, s * (L * 0.5 + 0.004))
+		rand.position = Vector3(0, bf + 0.26, s * (L * 0.5 + 0.035))
 		wurzel.add_child(rand)
 		var schild := box(Vector3(0.46, 0.10, 0.025), material(Color(0.80, 0.80, 0.76), 0.6, 0.0))
 		schild.position = rand.position
@@ -125,13 +126,6 @@ static func baue(typ: Dictionary, lack: Color, zustand: Dictionary = {}, bauform
 				r.position = Vector3(seite * (spur * 0.5 + rad_versatz(typ)), rad_d * 0.5, achse * radstand * 0.5)
 				r.name = "Rad_%d_%d" % [seite, achse]
 				wurzel.add_child(r)
-	# Radkaesten: duenner dunkler Ring knapp auf der Karosserie, hinter dem nach aussen gesetzten Reifen
-	for seite in [-1, 1]:
-		for achse in [-1, 1]:
-			var kasten := zylinder(rad_d * 0.57, 0.008, mat_dunkel)
-			kasten.rotation_degrees = Vector3(0, 0, 90)
-			kasten.position = Vector3(seite * (B * 0.5 + 0.006), rad_d * 0.52, achse * radstand * 0.5)
-			wurzel.add_child(kasten)
 	return wurzel
 
 
@@ -143,29 +137,69 @@ static func rad_versatz(typ: Dictionary) -> float:
 
 ## Ein Rad: Reifen, Speichenfelge mit fuenf Speichen, Nabe, Bremsscheibe. Achse entlang X.
 static func rad(typ: Dictionary) -> Node3D:
-	# Schichten von aussen nach innen, jede etwas breiter als die vorige, damit sie seitlich sichtbar bleibt:
-	# Reifen, metallischer Felgenring, dunkler Innenkreis, fuenf Speichen, Nabe.
+	# Schichten von aussen nach innen, jede etwas breiter als die vorige, damit sie seitlich sichtbar bleibt.
+	# Felgenstil nach Klasse (Vorschlag Claude 2026-12-01): kleine Einsteigerautos fahren Stahlfelgen mit
+	# Radkappe, Mittelklasse fuenf Speichen, grosse und sportliche Wagen zehn schmale Speichen.
 	var r := Node3D.new()
 	var d := float(typ["raddurchmesser"])
 	var b := float(typ["radbreite"])
-	var felge_mat := material(FELGE, 0.3, 0.75)
-	var schichten := [[d * 0.5, b, material(REIFEN, 0.95, 0.0)], [d * 0.33, b + 0.012, felge_mat],
-		[d * 0.27, b + 0.02, material(Color(0.16, 0.16, 0.17), 0.6, 0.3)]]
-	for sch in schichten:
-		var z := zylinder(sch[0], sch[1], sch[2])
-		z.rotation_degrees = Vector3(0, 0, 90)
-		r.add_child(z)
-	for i in 5:
+	var stil := felgenstil(typ)
+	var reifen := material(REIFEN, 0.9, 0.0)
+	var flanke := zylinder(d * 0.5, b, reifen)
+	flanke.rotation_degrees = Vector3(0, 0, 90)
+	r.add_child(flanke)
+	var lauf := zylinder(d * 0.47, b + 0.016, material(Color(0.075, 0.075, 0.08), 0.85, 0.0))  # Flanke leicht heller abgesetzt
+	lauf.rotation_degrees = Vector3(0, 0, 90)
+	r.add_child(lauf)
+	if stil == "stahl":
+		var stahl := material(Color(0.36, 0.37, 0.39), 0.55, 0.4)
+		var felge := zylinder(d * 0.31, b + 0.024, stahl)
+		felge.rotation_degrees = Vector3(0, 0, 90)
+		r.add_child(felge)
+		var kappe := zylinder(d * 0.28, b + 0.04, material(Color(0.68, 0.69, 0.71), 0.35, 0.6))
+		kappe.rotation_degrees = Vector3(0, 0, 90)
+		r.add_child(kappe)
+		for i in 8:  # Luftschlitze der Radkappe
+			var halter := Node3D.new()
+			halter.rotation = Vector3(TAU / 8.0 * i, 0, 0)
+			var schlitz := box(Vector3(b + 0.046, d * 0.03, d * 0.07), material(Color(0.12, 0.12, 0.13), 0.7, 0.0))
+			schlitz.position = Vector3(0, 0, d * 0.19)
+			halter.add_child(schlitz)
+			r.add_child(halter)
+		var mitte := zylinder(d * 0.06, b + 0.05, stahl)
+		mitte.rotation_degrees = Vector3(0, 0, 90)
+		r.add_child(mitte)
+		return r
+	var felge_mat := material(FELGE, 0.25, 0.8)
+	var ring := zylinder(d * 0.33, b + 0.024, felge_mat)
+	ring.rotation_degrees = Vector3(0, 0, 90)
+	r.add_child(ring)
+	var innen := zylinder(d * 0.29, b + 0.032, material(Color(0.10, 0.10, 0.11), 0.6, 0.3))
+	innen.rotation_degrees = Vector3(0, 0, 90)
+	r.add_child(innen)
+	var anzahl := 10 if stil == "sport" else 5
+	for i in anzahl:
 		var halter := Node3D.new()
-		halter.rotation = Vector3(TAU / 5.0 * i, 0, 0)
-		var sp := box(Vector3(b + 0.04, d * 0.05, d * 0.27), felge_mat)
+		halter.rotation = Vector3(TAU / anzahl * i, 0, 0)
+		var sp := box(Vector3(b + 0.04, d * (0.03 if stil == "sport" else 0.05), d * 0.27), felge_mat)
 		sp.position = Vector3(0, 0, d * 0.14)
 		halter.add_child(sp)
 		r.add_child(halter)
-	var nabe := zylinder(d * 0.07, b + 0.06, material(CHROM, 0.2, 0.9))
+	var nabe := zylinder(d * 0.07, b + 0.05, material(CHROM, 0.2, 0.9))
 	nabe.rotation_degrees = Vector3(0, 0, 90)
 	r.add_child(nabe)
 	return r
+
+
+## Einsteiger (kurz, Schraeg- oder Stufenheck bis 4,3 m): Stahl; Sport und grosse Wagen: viele Speichen; sonst fuenf.
+static func felgenstil(typ: Dictionary) -> String:
+	var L := float(typ["laenge"])
+	var bf_ := String(typ.get("bauform", ""))
+	if bf_ in ["coupe", "cabrio"] or L >= 4.9:
+		return "sport"
+	if L <= 4.3 and bf_ in ["schraegheck", "limousine"]:
+		return "stahl"
+	return "speiche"
 
 
 ## Profil zwischen den Stuetzstellen weich interpolieren (Catmull-Rom je Wert), damit die Silhouette fliesst.
@@ -252,6 +286,260 @@ static func _ring(s: Dictionary, laenge: float, auf: float) -> Array:
 		var p: Vector3 = punkte[i]
 		rechts.append(Vector3(-p.x, p.y, p.z))
 	return punkte + rechts
+
+
+# ------------------------------------------------------------------ Karosserie (2026-12-01)
+## Form je Bauform: Windschutzscheibe (Lauf in Hoehen der Kabine), Heck (stufe oder steil), Ende und Hoehe der
+## Kabine hinten, Dachbreite. Gestaltungswerte (Vorschlag Claude), keine Spielzahlen.
+const FORMEN := {
+	"schraegheck": {"scheibe": 1.35, "heck": "steil", "ende": -0.10, "lauf_hinten": 0.85, "h_ende": 0.22, "dach": 0.80},
+	"limousine": {"scheibe": 1.45, "heck": "stufe", "ende": 0.0, "lauf_hinten": 1.55, "h_ende": 0.0, "dach": 0.80},
+	"kombi": {"scheibe": 1.40, "heck": "steil", "ende": -0.08, "lauf_hinten": 0.35, "h_ende": 0.70, "dach": 0.82},
+	"suv": {"scheibe": 1.10, "heck": "steil", "ende": -0.10, "lauf_hinten": 0.40, "h_ende": 0.68, "dach": 0.85},
+	"kastenwagen": {"scheibe": 0.55, "heck": "steil", "ende": -0.04, "lauf_hinten": 0.06, "h_ende": 0.95, "dach": 0.93},
+	"coupe": {"scheibe": 1.90, "heck": "stufe", "ende": 0.0, "lauf_hinten": 2.0, "h_ende": 0.0, "dach": 0.78},
+	"cabrio": {"scheibe": 1.90, "heck": "stufe", "ende": 0.0, "lauf_hinten": 1.8, "h_ende": 0.0, "dach": 0.78},
+}
+
+
+## Baut Unterbau, Fensterhaus, Scheiben und Radhaeuser in die Wurzel und gibt Lagen fuer die Anbauteile zurueck.
+static func _karosserie(wurzel: Node3D, typ: Dictionary, bauform: String, lack: Material, glas: Material, dunkel: Material) -> Dictionary:
+	var L := float(typ["laenge"])
+	var B := float(typ["breite"])
+	var H := float(typ["hoehe"])
+	var hu := float(typ["hoehe_unterbau"])
+	var bf := float(typ.get("bodenfreiheit", 0.14))
+	var rs := float(typ["radstand"])
+	var rd := float(typ["raddurchmesser"])
+	var f: Dictionary = FORMEN.get(bauform, FORMEN["limousine"])
+	var kh := H - hu
+	var stufe: bool = f["heck"] == "stufe"
+	var r_lauf := rd * 0.5 + 0.055
+	# Laengslagen der Kabine
+	var a_fuss := -rs * 0.5 + rd * 0.55
+	if bauform == "kastenwagen":
+		a_fuss = -L * 0.5 + 0.55
+	var a_kopf := a_fuss + kh * float(f["scheibe"])
+	var ende := L * 0.5 + float(f["ende"])
+	if stufe:
+		ende = rs * 0.5 + rd * (0.25 if bauform == "limousine" else 0.1)
+	var c_kopf := maxf(a_kopf + 0.35, ende - kh * float(f["lauf_hinten"]))
+	var h_ende := kh * float(f["h_ende"])
+	var vorn_drop := 0.06 if bauform == "kastenwagen" else 0.0
+	# Seitenlinie des Unterbaus: Oberkante (Haube, Kofferraum) und Unterkante, je Laengsstelle
+	var oben_pkt: Array = [[-L * 0.5, hu - 0.24 + vorn_drop], [-L * 0.5 + 0.10, hu - 0.14 + vorn_drop],
+		[-L * 0.5 + 0.40, hu - 0.08 + vorn_drop * 0.5], [a_fuss, hu]]
+	if stufe:
+		oben_pkt += [[ende, hu + 0.03], [L * 0.5 - 0.12, hu + 0.04], [L * 0.5, hu - 0.12]]
+	else:
+		oben_pkt += [[L * 0.5 - 0.10, hu], [L * 0.5, hu - 0.16]]
+	var unten_pkt: Array = [[-L * 0.5, bf + 0.20], [-L * 0.5 + 0.30, bf + 0.04], [L * 0.5 - 0.30, bf + 0.04], [L * 0.5, bf + 0.22]]
+	var ringe: Array = []
+	var n := 72
+	for i in n + 1:
+		var z := -L * 0.5 + L * float(i) / n
+		var o := _kurve(oben_pkt, z)
+		var u := _kurve(unten_pkt, z)
+		for achse in [-1.0, 1.0]:
+			var d := absf(z - achse * rs * 0.5)
+			if d < r_lauf:
+				u = maxf(u, rd * 0.5 + sqrt(r_lauf * r_lauf - d * d))  # Radlauf ausgeschnitten
+		ringe.append(_unterbau_ring(z, u, maxf(o, u + 0.05), _halbe_breite(B, L, z)))
+	wurzel.add_child(_loft_ringe(ringe, lack, "Karosserie"))  # text-ok: Knotenname
+	# Fensterhaus: Kabine in Wagenfarbe (Cabrio: dunkles Verdeck), Saeulen bleiben stehen, wo keine Scheibe liegt
+	var form := {"a_fuss": a_fuss, "a_kopf": a_kopf, "c_kopf": c_kopf, "ende": ende, "hu": hu, "H": H, "h_ende": h_ende,
+		"B": B, "L": L, "dach": float(f["dach"])}
+	var kabine := _kabine_mesh(form, 0.0, a_fuss, ende, 0.0, 1.0, 34, 26, true)
+	kabine.material_override = dunkel if bauform == "cabrio" else lack
+	kabine.name = "Kabine"
+	wurzel.add_child(kabine)
+	var b_saeule := a_kopf + (c_kopf - a_kopf) * 0.42
+	var scheiben: Array = [[a_fuss + 0.03, a_kopf - 0.02, 0.255, 0.745]]  # Windschutzscheibe
+	if ende - c_kopf > 0.12:
+		scheiben.append([c_kopf + 0.03, ende - 0.03, 0.255, 0.745])  # Heckscheibe
+	var seiten: Array = []
+	match bauform:
+		"coupe", "cabrio":
+			seiten.append([a_fuss + (a_kopf - a_fuss) * 0.3, c_kopf + (ende - c_kopf) * 0.2])
+		"kastenwagen":
+			seiten.append([a_fuss + (a_kopf - a_fuss) * 0.2, a_kopf + 0.55])
+		"kombi", "suv":
+			seiten += [[a_fuss + (a_kopf - a_fuss) * 0.25, b_saeule - 0.05], [b_saeule + 0.05, c_kopf - 0.04], [c_kopf + 0.06, ende - 0.14]]
+		"schraegheck":
+			seiten += [[a_fuss + (a_kopf - a_fuss) * 0.25, b_saeule - 0.05], [b_saeule + 0.05, c_kopf - 0.03]]
+		_:
+			seiten += [[a_fuss + (a_kopf - a_fuss) * 0.25, b_saeule - 0.05], [b_saeule + 0.05, c_kopf + (ende - c_kopf) * 0.3]]
+	for s in seiten:
+		if s[1] - s[0] > 0.1:
+			scheiben.append([s[0], s[1], 0.035, 0.195])
+			scheiben.append([s[0], s[1], 0.805, 0.965])
+	var glas_mat: Material = glas.duplicate()
+	(glas_mat as BaseMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
+	for i in scheiben.size():
+		var sch: Array = scheiben[i]
+		var g := _kabine_mesh(form, 0.007, sch[0], sch[1], sch[2], sch[3], 8, 8, false)
+		g.name = "Fenster" if i == 0 else "Fenster%d" % i  # text-ok: Knotenname
+		g.material_override = glas_mat
+		wurzel.add_child(g)
+	# Radhaeuser: dunkle Scheibe hinter jedem Rad, fuellt den Ausschnitt
+	for achse in [-1.0, 1.0]:
+		var haus := zylinder(r_lauf - 0.006, B * 0.90, dunkel)
+		haus.rotation_degrees = Vector3(0, 0, 90)
+		haus.position = Vector3(0, rd * 0.5, achse * rs * 0.5)
+		wurzel.add_child(haus)
+	# Tuerfugen: vorn an der A-Saeule, an der B-Saeule, hinten vor dem Radlauf (zweitueriger: eine Tuer)
+	var fugen: Array = [a_fuss + 0.02]
+	if bauform in ["coupe", "cabrio"]:
+		fugen.append(a_kopf + (c_kopf - a_kopf) * 0.75)
+	elif bauform == "kastenwagen":
+		fugen += [a_kopf + 0.55, a_kopf + 1.75]
+	else:
+		fugen += [b_saeule, rs * 0.5 - r_lauf - 0.03]
+	var z_vorn := -L * 0.5 + 0.03
+	var z_hinten := L * 0.5 - 0.03
+	return {"breite_vorn": _halbe_breite(B, L, z_vorn), "breite_hinten": _halbe_breite(B, L, z_hinten),
+		"vorn_unten": _kurve(unten_pkt, z_vorn), "vorn_oben": _kurve(oben_pkt, z_vorn),
+		"hinten_unten": _kurve(unten_pkt, z_hinten), "hinten_oben": _kurve(oben_pkt, z_hinten),
+		"a_fuss": a_fuss, "fugen": fugen, "kabine_breite": _halbe_breite(B, L, a_fuss + 0.16) * 0.93, "radlauf": r_lauf, "einfach": felgenstil(typ) == "stahl"}
+
+
+## Weiche Kurve durch Stuetzpunkte [z, wert] (je Abschnitt S-foermig, ohne Ueberschwinger).
+static func _kurve(punkte: Array, z: float) -> float:
+	if z <= float(punkte[0][0]):
+		return float(punkte[0][1])
+	for i in punkte.size() - 1:
+		var a: Array = punkte[i]
+		var b: Array = punkte[i + 1]
+		if z <= float(b[0]):
+			var u := (z - float(a[0])) / maxf(0.001, float(b[0]) - float(a[0]))
+			return lerpf(float(a[1]), float(b[1]), u * u * (3.0 - 2.0 * u))
+	return float(punkte[-1][1])
+
+
+## Halbe Breite: volle Breite in der Mitte, Front und Heck rund eingezogen.
+static func _halbe_breite(B: float, L: float, z: float) -> float:
+	var vorn := clampf((z + L * 0.5) / 0.45, 0.0, 1.0)
+	var hinten := clampf((L * 0.5 - z) / 0.35, 0.0, 1.0)
+	return B * 0.5 * (0.84 + 0.16 * sin(vorn * PI * 0.5)) * (0.88 + 0.12 * sin(hinten * PI * 0.5))
+
+
+## Querschnitt des Unterbaus: fast senkrechte Flanke, Schulterkante kurz unter der Oberkante, leicht gewoelbte Haube.
+static func _unterbau_ring(z: float, u: float, o: float, w: float) -> Array:
+	var h := o - u
+	var y_bauch := u + h * 0.45
+	var y_schulter := maxf(y_bauch + 0.01, o - 0.10)
+	var links: Array = [Vector2(-w * 0.90, u), Vector2(-w * 0.975, u + minf(0.035, h * 0.2)), Vector2(-w, y_bauch),
+		Vector2(-w * 0.997, y_schulter), Vector2(-w * 0.985, o - 0.045), Vector2(-w * 0.95, o - 0.012),
+		Vector2(-w * 0.72, o + 0.015), Vector2(-w * 0.36, o + 0.024)]
+	var ring: Array = []
+	for p: Vector2 in links:
+		ring.append(Vector3(p.x, p.y, z))
+	ring.append(Vector3(0, o + 0.027, z))
+	for i in range(links.size() - 1, -1, -1):
+		ring.append(Vector3(-links[i].x, links[i].y, z))
+	return ring
+
+
+## Ringe zu einem geschlossenen Koerper verbinden (Mantel und Deckel), weiche Normalen, indiziert (fuers Backen).
+static func _loft_ringe(ringe: Array, mat: Material, name_: String) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(0)
+	for i in range(ringe.size() - 1):
+		var a: Array = ringe[i]
+		var b: Array = ringe[i + 1]
+		for k in a.size():
+			var k2 := (k + 1) % a.size()
+			st.add_vertex(a[k]); st.add_vertex(a[k2]); st.add_vertex(b[k2])
+			st.add_vertex(a[k]); st.add_vertex(b[k2]); st.add_vertex(b[k])
+	for ende in [0, ringe.size() - 1]:
+		var ring: Array = ringe[ende]
+		var mitte := Vector3.ZERO
+		for p in ring:
+			mitte += p
+		mitte /= ring.size()
+		for k in ring.size():
+			var k2 := (k + 1) % ring.size()
+			if ende == 0:
+				st.add_vertex(mitte); st.add_vertex(ring[k2]); st.add_vertex(ring[k])
+			else:
+				st.add_vertex(mitte); st.add_vertex(ring[k]); st.add_vertex(ring[k2])
+	st.generate_normals()
+	st.index()
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = mat
+	mi.name = name_
+	return mi
+
+
+## Punkt auf dem Fensterhaus: z entlang der Laenge, s rund um den Querschnitt (0 linke Guertellinie,
+## 0,22 linke Dachkante, 0,78 rechte Dachkante, 1 rechte Guertellinie).
+static func _kabine_punkt(f: Dictionary, z: float, s: float) -> Vector3:
+	var hu: float = f["hu"]
+	var H: float = f["H"]
+	var kh := H - hu
+	var yt := H
+	if z < f["a_kopf"]:
+		var u := clampf((z - float(f["a_fuss"])) / maxf(0.01, float(f["a_kopf"]) - float(f["a_fuss"])), 0.0, 1.0)
+		yt = hu + kh * (1.0 - pow(1.0 - u, 1.3))
+	elif z <= f["c_kopf"]:
+		var m := (z - float(f["a_kopf"])) / maxf(0.01, float(f["c_kopf"]) - float(f["a_kopf"])) * 2.0 - 1.0
+		yt = H - 0.025 * m * m
+	else:
+		var u := clampf((z - float(f["c_kopf"])) / maxf(0.01, float(f["ende"]) - float(f["c_kopf"])), 0.0, 1.0)
+		yt = H - (kh - float(f["h_ende"])) * pow(u, 1.15) - 0.025
+	yt = maxf(yt, hu + 0.004)
+	var yb := hu - 0.01
+	var wb := _halbe_breite(float(f["B"]), float(f["L"]), z) * 0.93
+	var wt := wb * float(f["dach"])
+	var e := minf(0.05, (yt - yb) * 0.4)
+	if s < 0.22 or s > 0.78:
+		var u := (s if s < 0.22 else 1.0 - s) / 0.22
+		var x := lerpf(-wb, -wt, u)
+		return Vector3(x if s < 0.5 else -x, lerpf(yb, yt - e, u), z)
+	var v := (s - 0.22) / 0.56
+	var bogen := pow(sin(PI * v), 0.4)
+	return Vector3(lerpf(-wt, wt, v), yt - e + e * bogen + 0.02 * sin(PI * v) * minf(1.0, (yt - yb) * 4.0), z)
+
+
+## Gitter auf dem Fensterhaus zwischen z0..z1 und s0..s1; mit Abstand nach aussen fuer Scheiben.
+static func _kabine_mesh(f: Dictionary, abstand: float, z0: float, z1: float, s0: float, s1: float, nz: int, ns: int, deckel: bool) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(0)
+	var gitter: Array = []
+	var mitte_y := float(f["hu"]) - 0.4
+	for i in nz + 1:
+		var z := lerpf(z0, z1, float(i) / nz)
+		var reihe: Array = []
+		for j in ns + 1:
+			var p := _kabine_punkt(f, z, lerpf(s0, s1, float(j) / ns))
+			if abstand > 0.0:
+				p += (p - Vector3(0, mitte_y, p.z)).normalized() * abstand
+			reihe.append(p)
+		gitter.append(reihe)
+	for i in nz:
+		for j in ns:
+			var a: Vector3 = gitter[i][j]
+			var b: Vector3 = gitter[i][j + 1]
+			var c: Vector3 = gitter[i + 1][j + 1]
+			var d: Vector3 = gitter[i + 1][j]
+			st.add_vertex(a); st.add_vertex(b); st.add_vertex(c)
+			st.add_vertex(a); st.add_vertex(c); st.add_vertex(d)
+	if deckel and float(f["h_ende"]) > 0.02:
+		var ring: Array = gitter[nz]
+		var mitte := Vector3.ZERO
+		for p in ring:
+			mitte += p
+		mitte /= ring.size()
+		for j in ns:
+			st.add_vertex(mitte); st.add_vertex(ring[j]); st.add_vertex(ring[j + 1])
+	st.generate_normals()
+	st.index()
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	return mi
 
 
 static func material(farbe: Color, rauheit: float, metall: float, leuchten: Color = Color.BLACK) -> StandardMaterial3D:
