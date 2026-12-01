@@ -22,6 +22,7 @@ FORTSCHRITT = os.path.join(PROJEKT, "daten", "fortschritt.json")
 RIVALEN = os.path.join(PROJEKT, "daten", "rivalen.json")
 BETRIEBSFUEHRUNG = os.path.join(PROJEKT, "daten", "betriebsfuehrung.json")
 INSPEKTION = os.path.join(PROJEKT, "daten", "inspektion.json")
+STANDORTBAU = os.path.join(PROJEKT, "daten", "standortbau.json")
 BAUGRUPPEN = ("motor", "getriebe", "karosserie", "fahrwerk", "bremsen", "reifen", "elektrik", "innenraum", "lack")
 ZIEL = os.path.join(PROJEKT, "godot", "kern", "wirtschaft", "ausbau_daten.gd")
 # Wirkungen, die der Kern rechnet; die uebrigen stehen in betrieb.json und kommen mit spaeteren Systemen.
@@ -104,7 +105,11 @@ def lade(pfad: str = QUELLE) -> dict:
                           "treffer": {bt: int(p["trefferwahrscheinlichkeit"]) for bt in BAUGRUPPEN if bt in p["deckt_auf"]}}
                 for p in ins["pruefschritte"] if p["id"] in gebraucht}
     betrug = {"muster": muster, "schritte": schritte, "regeln": regeln}
-    return {"stufen": stufen, "betriebsfuehrung": betriebsfuehrung, "betrug": betrug, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
+    # Eigene Autohaeuser und Standort-Ausbau (AP48)
+    sb = json.load(open(STANDORTBAU, encoding="utf-8"))
+    standortbau = {k: _ohne_kommentar(sb[k]) for k in ("bautypen", "umbau_halle_rabatt_promille",
+                                                       "region_nachfrage_promille", "stufen")}
+    return {"stufen": stufen, "betriebsfuehrung": betriebsfuehrung, "betrug": betrug, "standortbau": standortbau, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
             "fortschritt": fortschritt, "rivalen": rivalen,
             "standorte": standorte, "hof_stellplatzkosten_zehntel": round(float(hof["stellplatzkosten_eur_je_markttag"]) * 10),
             "rollen": rollen, "lernen": lernen, "fehler": fehler}
@@ -131,6 +136,7 @@ def als_gdscript(d: dict) -> str:
     zeilen.append("const RIVALEN := " + wert(d["rivalen"]))
     zeilen.append("const BETRIEBSFUEHRUNG := " + wert(d["betriebsfuehrung"]))
     zeilen.append("const BETRUG := " + wert(d["betrug"]))
+    zeilen.append("const STANDORTBAU := " + wert(d["standortbau"]))
     return "\n".join(zeilen) + "\n"
 
 

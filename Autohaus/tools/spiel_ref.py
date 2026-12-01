@@ -172,6 +172,9 @@ GRUNDSTUECKE = {
     "halle_lindhafen": {"qm": 1200, "eur_qm": 140, "nutzung": "halle", "plaetze": 24, "gebaeude_eur": 60000},
 }
 HOF_EUR_QM = 95
+# Region je Grundstueck (weltkarte.json grundstuecke.orte, Test auf Gleichheit): Nachfrage eines eigenen Autohauses (AP48)
+GRUNDSTUECK_REGION = {"lagerplatz_walbek": "walbek", "freiflaeche_bockwiesen": "oberdorne",
+                      "bauluecke_grauthal": "grauthal_mitte", "halle_lindhafen": "lindhafen"}
 IMMO = {"kauf_nebenkosten_promille": 65, "verkauf_promille": 36, "pacht_promille_jahr": 50,
         "verpachtung_promille_jahr": 45, "grundsteuer_promille_jahr": 3, "beleihung_promille": 480,
         "wert_promille_jahr": 25, "streuung_promille": [-30, 40]}
@@ -254,6 +257,8 @@ RIVALEN = AUSBAU["rivalen"]
 # Betrugsmuster (AP39): Wasserschaden, gefaelschte Papiere, Strohmann-Haendler und Scheinangebot mit Vorkasse aus K9
 # inspektion.json (Hinweise, Haeufigkeit je Quelle), ihre Pruefschritte und die Spielregeln (betrug_spielregeln).
 BETRUG = AUSBAU["betrug"]
+# Eigene Autohaeuser auf eigenem Grund und Ausbau aller Standorte (AP48): Zahlen in daten/standortbau.json.
+STANDORTBAU = AUSBAU["standortbau"]
 FEHLER = AUSBAU["fehler"]
 PERSONAL = {k: v for k, v in BF["personal"].items() if k not in ("einstellbar", "stimmungen", "stimmung_fehler_prozent",
                                                                   "vornamen", "nachnamen")}
@@ -344,14 +349,15 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               "rangaufstieg": True, "markenvertrag": True, "saisonplanung": True,
               "rivalen": True, "betrugsmuster": True, "nebenquests": True,
               # Startkapital (AP47): voller Hof braucht rund 60.000 EUR Umlaufvermoegen; Zahl in betriebsfuehrung.json
-              "startkasse_cent": AD.lade()["betriebsfuehrung"]["start"]["kasse_eur"] * 100}
+              "startkasse_cent": AD.lade()["betriebsfuehrung"]["start"]["kasse_eur"] * 100,
+              "standortbau": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
 SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "ausbau", "immobilien", "zweigbetriebe",
                   "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf",
                   "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung", "rivalen", "betrugsmuster",
-                  "nebenquests", "startkasse_cent")
+                  "nebenquests", "startkasse_cent", "standortbau")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -378,6 +384,7 @@ SPIELMODUS_V16 = _modus_vor("rivalen")              # Replay von Saison und Wint
 SPIELMODUS_V17 = _modus_vor("betrugsmuster")        # Replay der Rivalen
 SPIELMODUS_V18 = _modus_vor("nebenquests")          # Replay der Betrugsmuster
 SPIELMODUS_V19 = _modus_vor("startkasse_cent")      # Replay der Nebenquests (Startkasse 48.500 EUR aus KONFIG)
+SPIELMODUS_V20 = _modus_vor("standortbau")          # vor den eigenen Autohaeusern (AP48)
 # Nebenquests (AP41, K4): ein angebotener Auftrag verfaellt nach so vielen Spieltagen, wenn er nicht angenommen wird.
 # Vorschlag (Claude); die uebrigen Zahlen (Frist, Praemie, Deckel) stehen je Auftrag in quests.json.
 NEBENQUEST_ANGEBOT_SPIELTAGE = 7
@@ -436,6 +443,7 @@ class Spiel:
         self.rivalen = self._rivalen_neu()  # Rivalen-Autohaeuser (AP38, konfig rivalen)
         self.betrug_folgen: list[dict] = []  # spaete Folgen uebersehener Betrugsmuster (AP39, konfig betrugsmuster)
         self.nebenquests: dict[str, dict] = {}  # Stand der Nebenquests (AP41, konfig nebenquests)
+        self.standortbau = self._standortbau_neu()  # eigene Autohaeuser und Standort-Ausbau (AP48)
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
         self.diagnose = self._diagnose_neu()  # Diagnose-Meisterschaft (nur wirksam mit konfig diagnose)
@@ -653,6 +661,10 @@ class Spiel:
             ergebnis = self._rivalenangebot(b)
         elif art == "nebenquest":
             ergebnis = self._nebenquest(b)
+        elif art == "standort_bauen":
+            ergebnis = self._standort_bauen(b)
+        elif art == "standort_ausbauen":
+            ergebnis = self._standort_ausbauen(b)
         elif art == "angebot_besuchen":
             ergebnis = self._angebot_besuchen(b)
         elif art == "spielfigur":
@@ -1236,6 +1248,8 @@ class Spiel:
         n = 0
         for gid, g in GRUNDSTUECKE.items():
             b = self.immobilien["besitz"].get(gid)
+            if self.grundstueck_bebaut(gid):
+                continue  # darauf steht jetzt ein eigener Standort mit eigenen Plaetzen (AP48)
             if (b and not b["verpachtet"]) or gid in self.immobilien["pacht"]:
                 n += g["plaetze"]
         return n
@@ -1271,6 +1285,8 @@ class Spiel:
             self._schreibe("grundstueck_zugekauft", {"flaeche_qm": GRUNDSTUECKE[gid]["qm"], "kosten_eur": eur(kosten),
                                                      "dauer_tage": 0, "neue_gesamtflaeche_qm": qm})
             return {"ok": True, "kosten_cent": kosten}
+        if aktion in ("verkaufen", "verpachten") and self.grundstueck_bebaut(gid):
+            return {"ok": False, "grund": "bebaut"}
         if aktion == "verkaufen":
             if status not in ("eigen", "verpachtet"):
                 return {"ok": False, "grund": "nicht_eigen"}
@@ -1455,6 +1471,147 @@ class Spiel:
                 "stellplaetze": self.ausbau_summe("stellplaetze"), "hebebuehnen": self.ausbau_summe("hebebuehnen"),
                 "kundenstrom_prozent": self.ausbau_summe("kundenstrom_prozent")}
 
+    # ------------------------------------------------------------------ Eigene Autohaeuser und Standort-Ausbau (AP48)
+    @staticmethod
+    def _standortbau_neu() -> dict:
+        return {"eigen": {}, "stufen": {}, "im_bau": []}
+
+    def grundstueck_bebaut(self, gid: str) -> bool:
+        if not self.konfig.get("standortbau", False):
+            return False
+        sid = "eigen_" + gid
+        return sid in self.standortbau["eigen"] or any(b["standort"] == sid for b in self.standortbau["im_bau"])
+
+    def _standort(self, sid: str) -> dict:
+        """Daten eines Standorts: K10-Zweigbetrieb oder eigenes Autohaus, dazu die fertigen Ausbaustufen."""
+        if sid in STANDORTE:
+            d = STANDORTE[sid]
+        else:
+            e = self.standortbau["eigen"][sid]
+            d = {"stellplaetze": e["plaetze"], "nachfrage_promille": e["nachfrage_promille"],
+                 "stellplatzkosten_zehntel": e["stellplatzkosten_zehntel"], "schwerpunkt": [], "region": e["region"]}
+        fertig = self.standortbau["stufen"].get(sid, []) if self.konfig.get("standortbau", False) else []
+        if fertig:
+            d = dict(d)
+            for st in fertig:
+                d["stellplaetze"] = d["stellplaetze"] + STANDORTBAU["stufen"][st]["plaetze"]
+                d["nachfrage_promille"] = d["nachfrage_promille"] + STANDORTBAU["stufen"][st]["nachfrage_promille"]
+        return d
+
+    def bauangebot(self, gid: str, typ: str) -> dict:
+        """Was ein Bautyp auf diesem Grundstueck kostet und bringt (nur lesen; Fenster und Befehl rechnen gleich)."""
+        g, t = GRUNDSTUECKE[gid], STANDORTBAU["bautypen"][typ]
+        fix = cent(t["kosten_fix_eur"])
+        if g["nutzung"] == "halle" and typ == "autohaus":
+            fix -= K.teile_gerundet(fix * STANDORTBAU["umbau_halle_rabatt_promille"], 1000)
+        region = GRUNDSTUECK_REGION[gid]
+        return {"kosten_cent": fix + cent(g["qm"] * t["kosten_je_qm_eur"]), "dauer_tage": t["dauer_tage"],
+                "plaetze": min(t["plaetze_max"], g["qm"] // t["qm_je_platz"]), "region": region,
+                "nachfrage_promille": K.teile_gerundet(t["nachfrage_promille"]
+                                                       * STANDORTBAU["region_nachfrage_promille"][region], 1000),
+                "erlaubt": g["nutzung"] in t["nutzungen"]}
+
+    def _standort_bauen(self, b: dict) -> dict:
+        """Auf eigenem, nicht verpachtetem Grundstueck einen Verkaufsplatz oder ein Autohaus bauen."""
+        if not self.konfig.get("standortbau", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        gid, typ = b.get("grundstueck"), b.get("typ")
+        if gid not in GRUNDSTUECKE:
+            return {"ok": False, "grund": "grundstueck_unbekannt"}
+        if typ not in STANDORTBAU["bautypen"]:
+            return {"ok": False, "grund": "typ_unbekannt"}
+        if self.grundstueck_status(gid) != "eigen":
+            return {"ok": False, "grund": "nicht_eigen"}
+        if self.grundstueck_bebaut(gid):
+            return {"ok": False, "grund": "bebaut"}
+        a = self.bauangebot(gid, typ)
+        if not a["erlaubt"]:
+            return {"ok": False, "grund": "nutzung_passt_nicht"}
+        if a["kosten_cent"] > self.kasse_cent:
+            return {"ok": False, "grund": "liquiditaet"}
+        self._buche(-a["kosten_cent"])
+        sid = "eigen_" + gid
+        self.standortbau["im_bau"].append({"standort": sid, "grundstueck": gid, "typ": typ, "stufe": "",
+                                           "rest_tage": max(1, a["dauer_tage"]), "kosten_cent": a["kosten_cent"]})
+        self._schreibe("ausbau_geplant", {"stufe": typ, "kosten_eur": eur(a["kosten_cent"]), "dauer_tage": a["dauer_tage"],
+                                          "flaeche_qm": GRUNDSTUECKE[gid]["qm"], "freie_flaeche_qm": 0})
+        return {"ok": True, "standort": sid, "kosten_cent": a["kosten_cent"], "tage": max(1, a["dauer_tage"])}
+
+    def standort_stufe_status(self, sid: str, stufe: str) -> str:
+        if stufe in self.standortbau["stufen"].get(sid, []):
+            return "fertig"
+        if any(b["standort"] == sid for b in self.standortbau["im_bau"]):
+            return "baustelle_laeuft"
+        st = STANDORTBAU["stufen"][stufe]
+        if any(v not in self.standortbau["stufen"].get(sid, []) for v in st["voraussetzung"]):
+            return "voraussetzung"
+        if cent(st["kosten_eur"]) > self.kasse_cent:
+            return "liquiditaet"
+        return "moeglich"
+
+    def _standort_ausbauen(self, b: dict) -> dict:
+        """Eine Ausbaustufe an einem offenen Standort (Zweigbetrieb oder eigenes Autohaus)."""
+        if not self.konfig.get("standortbau", False):
+            return {"ok": False, "grund": "nicht_vorgesehen"}
+        sid, stufe = b.get("standort"), b.get("stufe")
+        if sid not in self.zweig["offen"]:
+            return {"ok": False, "grund": "standort_unbekannt"}
+        if stufe not in STANDORTBAU["stufen"]:
+            return {"ok": False, "grund": "stufe_unbekannt"}
+        status = self.standort_stufe_status(sid, stufe)
+        if status != "moeglich":
+            return {"ok": False, "grund": "schon_gebaut" if status == "fertig" else status}
+        st = STANDORTBAU["stufen"][stufe]
+        kosten = cent(st["kosten_eur"])
+        self._buche(-kosten)
+        self.standortbau["im_bau"].append({"standort": sid, "grundstueck": "", "typ": "", "stufe": stufe,
+                                           "rest_tage": max(1, st["dauer_tage"]), "kosten_cent": kosten})
+        self._schreibe("ausbau_geplant", {"stufe": stufe, "kosten_eur": eur(kosten), "dauer_tage": st["dauer_tage"],
+                                          "flaeche_qm": 0, "freie_flaeche_qm": 0})
+        return {"ok": True, "kosten_cent": kosten, "tage": max(1, st["dauer_tage"])}
+
+    def _standortbau_tag(self) -> None:
+        for b in list(self.standortbau["im_bau"]):
+            b["rest_tage"] -= 1
+            if b["rest_tage"] > 0:
+                continue
+            self.standortbau["im_bau"].remove(b)
+            sid = b["standort"]
+            if b["stufe"]:
+                self.standortbau["stufen"].setdefault(sid, []).append(b["stufe"])
+                self._schreibe("ausbau_abgeschlossen", {"stufe": b["stufe"], "kosten_eur": eur(b["kosten_cent"]),
+                                                        "dauer_tage": STANDORTBAU["stufen"][b["stufe"]]["dauer_tage"],
+                                                        "sichtbare_veraenderung": sid, "belegte_flaeche_prozent": 0})
+                continue
+            a = self.bauangebot(b["grundstueck"], b["typ"])
+            t = STANDORTBAU["bautypen"][b["typ"]]
+            self.standortbau["eigen"][sid] = {"grundstueck": b["grundstueck"], "typ": b["typ"], "plaetze": a["plaetze"],
+                                              "nachfrage_promille": a["nachfrage_promille"],
+                                              "stellplatzkosten_zehntel": t["stellplatzkosten_zehntel"],
+                                              "region": a["region"], "eroeffnet": self.spieltag}
+            self.zweig["offen"].append(sid)
+            if self.konfig.get("mitarbeiter", False):
+                self._hofleitung_einsetzen(sid)
+            self._schreibe("zweigbetrieb_eroeffnet", {"ort": sid, "region": a["region"], "kosten_eur": eur(b["kosten_cent"]),
+                                                      "hofleitung": "hofleitung"})
+
+    def standortbau_ansicht(self) -> dict:
+        """Fuer das Fenster Bauen: eigene Grundstuecke mit den Bautypen, offene Standorte mit Stufen, Baustellen."""
+        bauland = []
+        for gid in GRUNDSTUECKE:
+            if self.grundstueck_status(gid) != "eigen" or self.grundstueck_bebaut(gid):
+                continue
+            bauland.append({"grundstueck": gid, "typen": {t: self.bauangebot(gid, t) for t in STANDORTBAU["bautypen"]}})
+        standorte = []
+        for sid in self.zweig["offen"]:
+            d = self._standort(sid)
+            standorte.append({"standort": sid, "stellplaetze": d["stellplaetze"], "belegt": self.belegt(sid),
+                              "nachfrage_promille": d["nachfrage_promille"], "region": d["region"],
+                              "eigen": sid in self.standortbau["eigen"],
+                              "stufen": {st: self.standort_stufe_status(sid, st) for st in STANDORTBAU["stufen"]}})
+        return {"bauland": bauland, "standorte": standorte,
+                "im_bau": [{k: x[k] for k in ("standort", "typ", "stufe", "rest_tage")} for x in self.standortbau["im_bau"]]}
+
     # ------------------------------------------------------------------ Zweigbetriebe (AP29)
     @staticmethod
     def _zweig_neu() -> dict:
@@ -1464,7 +1621,7 @@ class Spiel:
         """Standkosten je Markttag im Zweigbetrieb: nach dessen Stellplatzkosten im Verhaeltnis zum Hof."""
         if not p.get("standort"):
             return satz
-        return K.teile_gerundet(satz * STANDORTE[p["standort"]]["stellplatzkosten_zehntel"], HOF_STELLPLATZKOSTEN_ZEHNTEL)
+        return K.teile_gerundet(satz * self._standort(p["standort"])["stellplatzkosten_zehntel"], HOF_STELLPLATZKOSTEN_ZEHNTEL)
 
     def belegt(self, standort: str) -> int:
         return sum(1 for p in self.bestand if p.get("standort") == standort)
@@ -1544,7 +1701,7 @@ class Spiel:
             return {"ok": False, "grund": sperre}
         if ziel == "hof" and self.hof_voll():
             return {"ok": False, "grund": "hof_voll"}
-        if ziel != "hof" and self.belegt(ziel) >= STANDORTE[ziel]["stellplaetze"]:
+        if ziel != "hof" and self.belegt(ziel) >= self._standort(ziel)["stellplaetze"]:
             return {"ok": False, "grund": "standort_voll"}
         kosten = 0 if b.get("selbst") or self.haendlerkennzeichen_gilt() else cent(UEBERFUEHRUNG_EUR)
         if kosten > self.kasse_cent:
@@ -3732,6 +3889,9 @@ class Spiel:
         # 4c. Bau eines Zweigbetriebs, je Spieltag (AP29)
         if neuer_spieltag and self.konfig.get("zweigbetriebe", False):
             self._zweig_tag()
+        # 4d. Eigene Autohaeuser und Standort-Ausbau, je Spieltag (AP48)
+        if neuer_spieltag and self.konfig.get("standortbau", False):
+            self._standortbau_tag()
         # 4a. Aufbereitung, nach Fahrzeugnummer
         for p in sorted(self.bestand, key=lambda x: _nummer(x["id"])):
             if p.get("aufbereitung_auftrag"):
@@ -3800,7 +3960,7 @@ class Spiel:
             if self.konfig["ruhetag"]:
                 chance = chance * 7.0 / 6.0
             if p.get("standort"):  # Zweigbetrieb: eigene Nachfrage statt Kundenstrom des Hofs (AP29)
-                st = STANDORTE[p["standort"]]
+                st = self._standort(p["standort"])
                 chance = chance * st["nachfrage_promille"] / 1000.0
                 if f.segment in st["schwerpunkt"]:
                     chance = chance * SCHWERPUNKT_PROMILLE / 1000.0
@@ -4635,6 +4795,8 @@ class Spiel:
             stand["betrug_folgen"] = self.betrug_folgen
         if self.konfig.get("nebenquests", False):
             stand["nebenquests"] = self.nebenquests
+        if self.konfig.get("standortbau", False):
+            stand["standortbau"] = self.standortbau
         return copy.deepcopy(stand)
 
     @classmethod
@@ -4677,6 +4839,7 @@ class Spiel:
         s.rivalen = stand.get("rivalen", s._rivalen_neu())
         s.betrug_folgen = stand.get("betrug_folgen", [])
         s.nebenquests = stand.get("nebenquests", {})
+        s.standortbau = stand.get("standortbau", s._standortbau_neu())
         s.kapitel = {int(k): v for k, v in stand["kapitel"].items()}
         s._tagesbuch, s._wochenbuch, s._quartalsbuch = (stand["buecher"]["tag"], stand["buecher"]["woche"],
                                                          stand["buecher"]["quartal"])

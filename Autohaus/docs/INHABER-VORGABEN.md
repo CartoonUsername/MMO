@@ -32,6 +32,7 @@ Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt
 | V26 | 2026-11-30 | **Richtung Autohaus-Simulator, kein Lebenssimulator; „bis alle Punkte durchziehen“**: Verkauf (Finanzierung, Zusatzprodukte, Inserate), Einkauf (Einkäufer, Paketkauf), Kundenwerkstatt, Händlerrang, Markenvertrag, Saison, Rivalen; Privatleben und Mitarbeiter-Alltag klein halten. | bestätigt; umgesetzt ab AP31 (Vorschlag Claude) |
 | V27 | 2026-12-01 | **„mach alle punkte die du ohne mich machen kannst“** | bestätigt; umgesetzt als AP39 bis AP46 (Vorschlag Claude) |
 | V28 | 2026-12-01 | **„setz deinen Vorschlag für die Wirtschaft um“** | bestätigt; umgesetzt als AP47: Startkapital 90.000 € nach Lasttest (Vorschlag Claude, Zahl in `daten/betriebsfuehrung.json`) |
+| V29 | 2026-12-01 | **„bau und real estate der autohäuser bauen“**: auf Nachfrage alle vier Teile gewählt (eigenes Autohaus auf Bauland, Zweigbetriebe in 3D, Ausbau der Zweigbetriebe, Immobilienmarkt erweitern) | bestätigt; umgesetzt ab AP48 (Vorschlag Claude) |
 
 ## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
 

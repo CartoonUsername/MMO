@@ -330,6 +330,17 @@ func test_nebenquests() -> void:
 	soll.erase("nebenquests")
 	_vergleiche(_pruefwerte(s), soll, "nebenquests")
 
+
+func test_standortbau() -> void:
+	# Eigene Autohaeuser (AP48): Bau auf eigenem Grund, Ausbaustufen, Ueberstellen wie in Python.
+	var r := _replay("standortbau")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.standortbau_ansicht(), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["standortbau"]), "", true),
+		"Standortbau-Ansicht")
+	soll.erase("standortbau")
+	_vergleiche(_pruefwerte(s), soll, "standortbau")
+
 func test_jede_replay_datei_hat_einen_test() -> void:
 	# Lehre vom 2026-11-30: probefahrt_woche lag einen Tag lang ohne Godot-Test herum.
 	var namen: Array = []

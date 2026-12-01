@@ -39,6 +39,9 @@ HILFE = """Befehle (Kennungen wie a3, f2, v1, l4, r1 stehen in den Listen):
                            Lackschichtmessung, Fehlerspeicher - deckt Betrug auf
   schritt a3 anzeige|nachfrage|teppich|unterboden   weitere Schritte (0/0/0/20 EUR): Anzeige lesen und
                            Nachfrage vom Schreibtisch, Teppich und Unterboden vor Ort (AP39)
+  standorte                eigene Grundstuecke mit Bautypen, Standorte mit Ausbaustufen (AP48)
+  bauen bauluecke_grauthal autohaus|verkaufsplatz   auf eigenem Grundstueck bauen
+  standortstufe eigen_bauluecke_grauthal werbepylon   Standort ausbauen (plaetze_1, plaetze_2, werbepylon, schauraum)
   auftraege                Nebenquests: Angebote, laufende und erledigte Auftraege (AP41)
   auftrag nq_x annehmen|ablehnen   ein angebotenes Auftragsangebot beantworten
   routine a3 kurz|haus     Pruefroutine in einem Gang (Kurzrunde ab 10 Besichtigungen)
@@ -429,6 +432,21 @@ class Textspiel:
             elif r["ok"]:
                 self.sag(f"  {schritt} fuer {eur(r['kosten_cent'])} · Befunde: " + (", ".join(r["befunde"]) or "keine"))
                 self.hinweise(args[0])
+        elif c == "bauen" and len(args) > 1:
+            self.befehl({"art": "standort_bauen", "grundstueck": args[0], "typ": args[1]}, "Baustelle eingerichtet.")
+        elif c == "standortstufe" and len(args) > 1:
+            self.befehl({"art": "standort_ausbauen", "standort": args[0], "stufe": args[1]}, "Baustelle eingerichtet.")
+        elif c == "standorte":
+            a = self.spiel.standortbau_ansicht()
+            for g in a["bauland"]:
+                for typ, t in g["typen"].items():
+                    self.sag(f"  {g['grundstueck']} {typ}: {eur(t['kosten_cent'])}, {t['dauer_tage']} Tage, {t['plaetze']} Plaetze"
+                             + ("" if t["erlaubt"] else " (nicht moeglich)"))
+            for o in a["standorte"]:
+                self.sag(f"  {o['standort']}: {o['belegt']}/{o['stellplaetze']} Plaetze, Nachfrage {o['nachfrage_promille'] / 10:.0f} %, "
+                         + ", ".join(f"{k} {v}" for k, v in o["stufen"].items()))
+            for x in a["im_bau"]:
+                self.sag(f"  Baustelle {x['standort']}: {x['typ'] or x['stufe']}, noch {x['rest_tage']} Tage")
         elif c == "auftraege":
             a = self.spiel.nebenquests_ansicht()
             for art in ("angeboten", "laufend", "erledigt"):

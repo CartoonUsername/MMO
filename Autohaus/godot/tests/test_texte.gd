@@ -97,6 +97,12 @@ func test_schluessel_der_handelsbildschirme() -> void:
 		pruefe_wahr(_hat("kundenwerkstatt.arbeit_%s.option" % arbeit), "Kundenarbeit " + arbeit)
 	for n in ["eigenkapital_cent", "verkaeufe", "ruf", "stellplaetze", "hebebuehnen", "personal", "standorte", "markenvertrag"]:
 		pruefe_wahr(_hat("rang.nachweis_%s.zeile" % n), "Rangnachweis " + n)
+	for typ in BauFenster.BAUTYPEN:  # AP48
+		pruefe_wahr(_hat(BauFenster.typ_schluessel(typ)), "Bautyp " + typ)
+	for st in BauFenster.STUFEN:
+		pruefe_wahr(_hat(BauFenster.stufe_schluessel(st)), "Standortstufe " + st)
+	for st in ["voraussetzung", "baustelle_laeuft", "liquiditaet", "moeglich", "fertig"]:
+		pruefe_wahr(_hat(BauFenster.status_schluessel(st)), "Baustatus " + st)
 	for st in ["erfuellt", "abgelehnt", "verfallen", "gescheitert"]:  # AP41 Auftragsbuch
 		pruefe_wahr(_hat(AuftraegeFenster.status_schluessel(st)), "Auftragsstatus " + st)
 	for anlass in ["weggekauft", "preisaktion", "preiskampf", ""]:  # Tagebuch Rivalen (AP39-Fix)

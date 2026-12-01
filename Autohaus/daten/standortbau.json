@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "regelversion": "autohaus_regeln_v1",
+  "stand": "2026-12-01",
+  "kapitel": "06",
+  "titel": "Eigene Autohaeuser auf eigenem Grund und Ausbau aller Standorte",
+  "status": "Vorschlag (Claude, autorisiert; Inhaber 2026-12-01: 'bau und real estate der autohaeuser bauen'). Alle Zahlen sind Schaetzung, siehe _quelle je Bereich.",
+  "_hinweis": "AP48. Auf einem eigenen Grundstueck (nicht verpachtet) baut der Spieler einen Verkaufsplatz oder ein Autohaus. Fertig ist es ein eigener Standort wie ein Zweigbetrieb: eigene Plaetze, Nachfrage der Region, Hofleitung je Marktmonat, verkauft nur Autos, die der Spieler selbst hinstellt (Leitplanke kostendeckend, keine passive Geldquelle). Jeder Standort, auch die drei Zweigbetriebe aus K10, kann danach in Stufen ausgebaut werden.",
+  "bautypen": {
+    "_quelle": "Baukosten: Schotterflaeche mit Beleuchtung und Entwaesserung rund 40 bis 60 EUR je qm, Buerocontainer rund 15.000 bis 25.000 EUR, kleiner Gewerbebau mit Glasfront rund 1.200 bis 1.800 EUR je qm Nutzflaeche (Schaetzung aus allgemeinen Baupreisen; keine amtliche Quelle fuer Autohaeuser gefunden). Bauzeit, Platzbedarf je Stellplatz (25 bis 35 qm mit Fahrgasse) und Nachfrage im Verhaeltnis zum Hof sind Vorschlag (Claude).",
+    "verkaufsplatz": {"kosten_fix_eur": 18000, "kosten_je_qm_eur": 45, "dauer_tage": 20, "qm_je_platz": 25, "plaetze_max": 40, "nachfrage_promille": 850, "stellplatzkosten_zehntel": 60, "nutzungen": ["bauland", "abstellflaeche"]},
+    "autohaus": {"kosten_fix_eur": 180000, "kosten_je_qm_eur": 60, "dauer_tage": 60, "qm_je_platz": 30, "plaetze_max": 32, "nachfrage_promille": 1050, "stellplatzkosten_zehntel": 80, "nutzungen": ["bauland", "abstellflaeche", "halle"]}
+  },
+  "_umbau_halle": "Steht schon eine Halle auf dem Grundstueck, kostet der feste Teil des Autohauses so viel weniger (Vorschlag Claude: Tragwerk und Dach sind da).",
+  "umbau_halle_rabatt_promille": 400,
+  "region_nachfrage_promille": {
+    "_quelle": "Grauthal, Oberdorne und Seegrund wie K10 standorte.nachfrage_grundfaktor; Walbek darunter, weil der eigene Hof dort schon die Kundschaft hat; Lindhafen Schaetzung (Hafenstadt, mittlere Kaufkraft).",
+    "walbek": 900,
+    "grauthal_mitte": 1120,
+    "oberdorne": 740,
+    "seegrund": 820,
+    "lindhafen": 950
+  },
+  "stufen": {
+    "_quelle": "Vorschlag (Claude): Preise wie die vergleichbaren Hof-Ausbaustufen in K10 (Stellplatzreihe, Glasfront, Werbeanlage), Wirkung auf Plaetze und Nachfrage des Standorts. Jede Stufe einmal je Standort, je Standort eine Baustelle zugleich.",
+    "plaetze_1": {"kosten_eur": 24000, "dauer_tage": 15, "plaetze": 8, "nachfrage_promille": 0, "voraussetzung": []},
+    "plaetze_2": {"kosten_eur": 30000, "dauer_tage": 20, "plaetze": 8, "nachfrage_promille": 0, "voraussetzung": ["plaetze_1"]},
+    "werbepylon": {"kosten_eur": 12000, "dauer_tage": 5, "plaetze": 0, "nachfrage_promille": 50, "voraussetzung": []},
+    "schauraum": {"kosten_eur": 60000, "dauer_tage": 30, "plaetze": 0, "nachfrage_promille": 100, "voraussetzung": ["werbepylon"]}
+  }
+}

@@ -45,6 +45,7 @@ var kundenwerkstatt_fenster: KundenwerkstattFenster  ## AP34: Kundenauftraege
 var rang_fenster: RangFenster          ## AP35: Haendlerrang
 var erfolge_fenster: ErfolgeFenster    ## AP40: Erfolgsbuch
 var auftraege_fenster: AuftraegeFenster  ## AP41: Nebenquests
+var bau_fenster: BauFenster            ## AP48: Bauen auf eigenem Grund
 var marke_fenster: MarkeFenster        ## AP36: Markenvertrag
 var kalender_fenster: MarktkalenderFenster  ## AP37: Saison, Marktwellen, Winterlager
 var rivalen_fenster: RivalenFenster    ## AP38: Rivalen-Autohaeuser
@@ -105,9 +106,10 @@ func _ready() -> void:
 	rivalen_fenster = RivalenFenster.new()
 	erfolge_fenster = ErfolgeFenster.new()
 	auftraege_fenster = AuftraegeFenster.new()
+	bau_fenster = BauFenster.new()
 	for f in [boerse_fenster, werkstatt_fenster, auszeichnen_fenster, ausbau_fenster, immobilien_fenster, zweig_fenster, personal_fenster,
 			verkauf_fenster, betrieb_fenster, einkauf_fenster, kundenwerkstatt_fenster, rang_fenster,
-			marke_fenster, kalender_fenster, rivalen_fenster, erfolge_fenster, auftraege_fenster]:
+			marke_fenster, kalender_fenster, rivalen_fenster, erfolge_fenster, auftraege_fenster, bau_fenster]:
 		add_child(f)
 		f.befehl.connect(_auf_fenster_befehl.bind(f))
 		f.geschlossen.connect(_nach_fenster)
@@ -218,7 +220,7 @@ func _neues_spiel(seed: String) -> void:
 
 func _fenster_offen() -> bool:
 	for f in [fenster, gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster, abend_fenster, ausbau_fenster, immobilien_fenster, zweig_fenster, personal_fenster, verkauf_fenster, betrieb_fenster, einkauf_fenster,
-			kundenwerkstatt_fenster, rang_fenster, marke_fenster, kalender_fenster, rivalen_fenster, erfolge_fenster, auftraege_fenster]:
+			kundenwerkstatt_fenster, rang_fenster, marke_fenster, kalender_fenster, rivalen_fenster, erfolge_fenster, auftraege_fenster, bau_fenster]:
 		if f != null and f.visible:
 			return true
 	return false
@@ -1007,6 +1009,7 @@ static func _eur(cent: int) -> String:
 func _betrieb_oeffnen() -> void:
 	betrieb_fenster.bereiche.clear()
 	for b in [["rangaufstieg", "hof.rang.knopf", rang_fenster], ["ausbau", "hof.ausbau.knopf", ausbau_fenster], ["immobilien", "hof.immobilien.knopf", immobilien_fenster],
+			["standortbau", "hof.bauen.knopf", bau_fenster],
 			["zweigbetriebe", "hof.zweig.knopf", zweig_fenster], ["mitarbeiter", "hof.personal.knopf", personal_fenster],
 			["verkaufsprodukte", "hof.verkauf.knopf", verkauf_fenster], ["einkauf", "hof.einkauf.knopf", einkauf_fenster],
 			["kundenwerkstatt", "hof.kundenwerkstatt.knopf", kundenwerkstatt_fenster],
@@ -1201,6 +1204,14 @@ func _mache_bilder(ordner: String) -> void:
 	auftraege_fenster.oeffne(spiel, kanon)
 	await _bild(ordner, "spiel-26-auftraege")
 	auftraege_fenster.schliesse()
+	# Bauen auf eigenem Grund (AP48): Baulücke gekauft, Autohaus begonnen
+	spiel.kasse_cent += 50000000
+	bau_fenster.oeffne(spiel, kanon)
+	_auf_fenster_befehl({"art": "grundstueck", "grundstueck": "bauluecke_grauthal", "aktion": "kaufen"}, bau_fenster)
+	await _bild(ordner, "spiel-27-bauen")
+	_auf_fenster_befehl({"art": "standort_bauen", "grundstueck": "bauluecke_grauthal", "typ": "autohaus"}, bau_fenster)
+	await _bild(ordner, "spiel-28-bauen-laeuft")
+	bau_fenster.schliesse()
 	print("SPIEL-FERTIG Tag=%d Kasse=%d Kapitel=%d Gesehen=%d Ereignisse=%d" % [spiel.spieltag(), spiel.kasse_cent,
 		_laufendes_kapitel(), spiel.gesehen.size(), spiel.protokoll.ereignisse.size()])
 	get_tree().quit()

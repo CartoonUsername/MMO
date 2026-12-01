@@ -50,7 +50,8 @@
     "kalender",
     "rivalen",
     "erfolge",
-    "auftraege"
+    "auftraege",
+    "bau"
   ],
   "bildschirme": [
     "alle",
@@ -6165,6 +6166,147 @@
       "de": "Protokolle zeigen",
       "en": "Show logs",
       "bildschirm": "hauptmenue"
+    },
+    "hof.bauen.knopf": {
+      "de": "Bauen auf eigenem Grund",
+      "en": "Build on own land",
+      "bildschirm": "hof"
+    },
+    "bau.fenster.titel": {
+      "de": "Bauen auf eigenem Grund",
+      "en": "Build on own land",
+      "bildschirm": "hof"
+    },
+    "bau.hinweis.zeile": {
+      "de": "Ein eigener Standort verkauft nur Autos, die du dorthin stellst, und kostet je Monat eine Hofleitung wie ein Zweigbetrieb.",
+      "en": "A site of your own only sells cars you place there and costs a yard manager each month, like a branch.",
+      "bildschirm": "hof"
+    },
+    "bau.bauland.titel": {
+      "de": "Eigene Grundstücke",
+      "en": "Your plots",
+      "bildschirm": "hof"
+    },
+    "bau.kein_bauland.zeile": {
+      "de": "Kein freies eigenes Grundstück. Kaufe eines unter Grundstücke, dann kannst du hier bauen.",
+      "en": "No free plot of your own. Buy one under Plots, then you can build here.",
+      "bildschirm": "hof"
+    },
+    "bau.typ_verkaufsplatz.option": {
+      "de": "Verkaufsplatz mit Container",
+      "en": "Sales lot with cabin",
+      "bildschirm": "hof"
+    },
+    "bau.typ_autohaus.option": {
+      "de": "Autohaus mit Schauraum",
+      "en": "Dealership with showroom",
+      "bildschirm": "hof"
+    },
+    "bau.stufe_plaetze_1.option": {
+      "de": "Acht Stellplätze mehr",
+      "en": "Eight more spaces",
+      "bildschirm": "hof"
+    },
+    "bau.stufe_plaetze_2.option": {
+      "de": "Noch acht Stellplätze",
+      "en": "Eight further spaces",
+      "bildschirm": "hof"
+    },
+    "bau.stufe_werbepylon.option": {
+      "de": "Werbepylon an der Straße",
+      "en": "Roadside sign pylon",
+      "bildschirm": "hof"
+    },
+    "bau.stufe_schauraum.option": {
+      "de": "Schauraum mit Glasfront",
+      "en": "Showroom with glass front",
+      "bildschirm": "hof"
+    },
+    "bau.eigen.titel": {
+      "de": "Eigener Standort {ort}",
+      "en": "Own site {ort}",
+      "bildschirm": "hof"
+    },
+    "bau.standorte.titel": {
+      "de": "Standorte ausbauen",
+      "en": "Expand sites",
+      "bildschirm": "hof"
+    },
+    "bau.standort.zeile": {
+      "de": "{ort}: {belegt} von {plaetze} Plätzen belegt, Nachfrage {nachfrage} Prozent des Hofs.",
+      "en": "{ort}: {belegt} of {plaetze} spaces used, demand {nachfrage} percent of the yard.",
+      "bildschirm": "hof"
+    },
+    "bau.bauen.knopf": {
+      "de": "Bauen für {kosten}",
+      "en": "Build for {kosten}",
+      "bildschirm": "hof"
+    },
+    "bau.nutzung_passt_nicht.zeile": {
+      "de": "Auf diesem Grundstück nicht möglich.",
+      "en": "Not possible on this plot.",
+      "bildschirm": "hof"
+    },
+    "bau.status_voraussetzung.zeile": {
+      "de": "Erst die Stufe davor bauen.",
+      "en": "Build the stage before first.",
+      "bildschirm": "hof"
+    },
+    "bau.status_baustelle_laeuft.zeile": {
+      "de": "Hier läuft schon eine Baustelle.",
+      "en": "Building work is already under way here.",
+      "bildschirm": "hof"
+    },
+    "bau.status_liquiditaet.zeile": {
+      "de": "Dafür reicht die Kasse nicht.",
+      "en": "Not enough cash for this.",
+      "bildschirm": "hof"
+    },
+    "bau.status_moeglich.zeile": {
+      "de": "Möglich.",
+      "en": "Possible.",
+      "bildschirm": "hof"
+    },
+    "bau.status_fertig.zeile": {
+      "de": "Fertig.",
+      "en": "Done.",
+      "bildschirm": "hof"
+    },
+    "bau.angebot.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{typ}: {plaetze} Plätze, Nachfrage {nachfrage} Prozent, {anzahl} Spieltag Bauzeit.",
+        "other": "{typ}: {plaetze} Plätze, Nachfrage {nachfrage} Prozent, {anzahl} Spieltage Bauzeit."
+      },
+      "en": {
+        "one": "{typ}: {plaetze} spaces, demand {nachfrage} percent, {anzahl} day to build.",
+        "other": "{typ}: {plaetze} spaces, demand {nachfrage} percent, {anzahl} days to build."
+      },
+      "bildschirm": "hof"
+    },
+    "bau.stufe.knopf": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "{stufe}: {kosten}, {anzahl} Tag",
+        "other": "{stufe}: {kosten}, {anzahl} Tage"
+      },
+      "en": {
+        "one": "{stufe}: {kosten}, {anzahl} day",
+        "other": "{stufe}: {kosten}, {anzahl} days"
+      },
+      "bildschirm": "hof"
+    },
+    "bau.im_bau.zeile": {
+      "zaehlt": "anzahl",
+      "de": {
+        "one": "Baustelle {ort}: {was}, noch {anzahl} Spieltag.",
+        "other": "Baustelle {ort}: {was}, noch {anzahl} Spieltage."
+      },
+      "en": {
+        "one": "Building site {ort}: {was}, {anzahl} more days.",
+        "other": "Building site {ort}: {was}, {anzahl} more days."
+      },
+      "bildschirm": "hof"
     }
   }
 }

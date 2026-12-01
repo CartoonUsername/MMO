@@ -84,6 +84,9 @@ const GRUNDSTUECKE := {
 	"halle_lindhafen": {"qm": 1200, "eur_qm": 140, "nutzung": "halle", "plaetze": 24, "gebaeude_eur": 60000},
 }
 const HOF_EUR_QM := 95
+## Region je Grundstueck (wie spiel_ref, AP48): Nachfrage eines eigenen Autohauses.
+const GRUNDSTUECK_REGION := {"lagerplatz_walbek": "walbek", "freiflaeche_bockwiesen": "oberdorne",
+	"bauluecke_grauthal": "grauthal_mitte", "halle_lindhafen": "lindhafen"}
 const IMMO := {"kauf_nebenkosten_promille": 65, "verkauf_promille": 36, "pacht_promille_jahr": 50,
 	"verpachtung_promille_jahr": 45, "grundsteuer_promille_jahr": 3, "beleihung_promille": 480,
 	"wert_promille_jahr": 25, "streuung_promille": [-30, 40]}
@@ -156,6 +159,13 @@ const RUF_ERHOLUNG_SPIELTAGE := 28
 
 ## So spielt das Spiel (Szene, Story-Replay): wie spiel_ref.SPIELMODUS.
 const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
+	"markenvertrag": true, "saisonplanung": true, "rivalen": true, "betrugsmuster": true, "nebenquests": true,
+	"startkasse_cent": KernAusbauDaten.BETRIEBSFUEHRUNG["start"]["kasse_eur"] * 100, "standortbau": true}
+## Der Spielmodus vor den eigenen Autohaeusern AP48 (bis 2026-12-01).
+const SPIELMODUS_V20 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
 	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
@@ -293,6 +303,7 @@ var marke: Dictionary = _marke_neu()  ## Markenvertrag und Neuwagen (AP36, konfi
 var rivalen: Dictionary = _rivalen_neu()  ## Rivalen-Autohaeuser (AP38, konfig rivalen)
 var betrug_folgen: Array = []  ## spaete Folgen uebersehener Betrugsmuster (AP39, konfig betrugsmuster)
 var nebenquests: Dictionary = {}  ## Stand der Nebenquests (AP41, konfig nebenquests)
+var standortbau: Dictionary = _standortbau_neu()  ## eigene Autohaeuser und Standort-Ausbau (AP48)
 var migrationen: Array = []  ## Migrationsberichte des Spielstands (AP42); nur Kopfdaten, kein Spielzustand
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
 var ruf_kaeufer := 0            ## Ruf bei Kaeufern in Punkten (0 = neutral)
@@ -416,6 +427,8 @@ func schnappschuss() -> Dictionary:
 		stand["betrug_folgen"] = betrug_folgen.duplicate(true)
 	if konfig.get("nebenquests", false):
 		stand["nebenquests"] = nebenquests.duplicate(true)
+	if konfig.get("standortbau", false):
+		stand["standortbau"] = standortbau.duplicate(true)
 	return stand
 
 
@@ -475,6 +488,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 	s.rivalen = KernRechnen.ganzzahlig(stand["rivalen"]) if stand.has("rivalen") else _rivalen_neu()
 	s.betrug_folgen = KernRechnen.ganzzahlig(stand["betrug_folgen"]) if stand.has("betrug_folgen") else []
 	s.nebenquests = KernRechnen.ganzzahlig(stand["nebenquests"]) if stand.has("nebenquests") else {}
+	s.standortbau = KernRechnen.ganzzahlig(stand["standortbau"]) if stand.has("standortbau") else _standortbau_neu()
 	if stand.has("kredit") and stand["kredit"] != null:
 		s.kredit = KernRechnen.ganzzahlig(stand["kredit"])
 	s._tagesbuch = stand["buecher"]["tag"]
@@ -709,6 +723,10 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _rivalenangebot(b)
 		"nebenquest":
 			ergebnis = _nebenquest(b)
+		"standort_bauen":
+			ergebnis = _standort_bauen(b)
+		"standort_ausbauen":
+			ergebnis = _standort_ausbauen(b)
 		"angebot_besuchen":
 			ergebnis = _angebot_besuchen(b)
 		"spielfigur":
@@ -1399,6 +1417,8 @@ func abstellplaetze() -> int:
 	var n := 0
 	for gid in GRUNDSTUECKE:
 		var b: Variant = immobilien["besitz"].get(gid)
+		if grundstueck_bebaut(gid):
+			continue  # darauf steht ein eigener Standort mit eigenen Plaetzen (AP48)
 		if (b != null and not b["verpachtet"]) or gid in immobilien["pacht"]:
 			n += int(GRUNDSTUECKE[gid]["plaetze"])
 	return n
@@ -1429,6 +1449,8 @@ func _grundstueck(b: Dictionary) -> Dictionary:
 	if not GRUNDSTUECKE.has(gid):
 		return {"ok": false, "grund": "grundstueck_unbekannt"}
 	var status := grundstueck_status(gid)
+	if aktion in ["verkaufen", "verpachten"] and grundstueck_bebaut(gid):
+		return {"ok": false, "grund": "bebaut"}
 	match aktion:
 		"kaufen":
 			if status != "frei":
@@ -1652,6 +1674,169 @@ func ausbau_ansicht() -> Dictionary:
 
 
 # ------------------------------------------------------------------ Zweigbetriebe (AP29)
+# ------------------------------------------------------------------ Eigene Autohaeuser und Standort-Ausbau (AP48, wie spiel_ref)
+static func _standortbau_neu() -> Dictionary:
+	return {"eigen": {}, "stufen": {}, "im_bau": []}
+
+
+func grundstueck_bebaut(gid: String) -> bool:
+	if not konfig.get("standortbau", false):
+		return false
+	var sid := "eigen_" + gid
+	if standortbau["eigen"].has(sid):
+		return true
+	for b in standortbau["im_bau"]:
+		if b["standort"] == sid:
+			return true
+	return false
+
+
+func _standort(sid: String) -> Dictionary:
+	var d: Dictionary
+	if KernAusbauDaten.STANDORTE.has(sid):
+		d = KernAusbauDaten.STANDORTE[sid]
+	else:
+		var e: Dictionary = standortbau["eigen"][sid]
+		d = {"stellplaetze": int(e["plaetze"]), "nachfrage_promille": int(e["nachfrage_promille"]),
+			"stellplatzkosten_zehntel": int(e["stellplatzkosten_zehntel"]), "schwerpunkt": [], "region": e["region"]}
+	var fertig: Array = standortbau["stufen"].get(sid, []) if konfig.get("standortbau", false) else []
+	if not fertig.is_empty():
+		d = d.duplicate()
+		for st in fertig:
+			d["stellplaetze"] = int(d["stellplaetze"]) + int(KernAusbauDaten.STANDORTBAU["stufen"][st]["plaetze"])
+			d["nachfrage_promille"] = int(d["nachfrage_promille"]) + int(KernAusbauDaten.STANDORTBAU["stufen"][st]["nachfrage_promille"])
+	return d
+
+
+func bauangebot(gid: String, typ: String) -> Dictionary:
+	var g: Dictionary = GRUNDSTUECKE[gid]
+	var t: Dictionary = KernAusbauDaten.STANDORTBAU["bautypen"][typ]
+	var fix := KernKalkulation.cent(float(t["kosten_fix_eur"]))
+	if g["nutzung"] == "halle" and typ == "autohaus":
+		fix -= KernRechnen.teile_gerundet(fix * int(KernAusbauDaten.STANDORTBAU["umbau_halle_rabatt_promille"]), 1000)
+	var region: String = GRUNDSTUECK_REGION[gid]
+	return {"kosten_cent": fix + KernKalkulation.cent(float(int(g["qm"]) * int(t["kosten_je_qm_eur"]))),
+		"dauer_tage": int(t["dauer_tage"]), "plaetze": mini(int(t["plaetze_max"]), int(g["qm"]) / int(t["qm_je_platz"])),
+		"region": region, "nachfrage_promille": KernRechnen.teile_gerundet(int(t["nachfrage_promille"])
+			* int(KernAusbauDaten.STANDORTBAU["region_nachfrage_promille"][region]), 1000),
+		"erlaubt": g["nutzung"] in t["nutzungen"]}
+
+
+func _standort_bauen(b: Dictionary) -> Dictionary:
+	if not konfig.get("standortbau", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var gid := str(b.get("grundstueck", ""))
+	var typ := str(b.get("typ", ""))
+	if not GRUNDSTUECKE.has(gid):
+		return {"ok": false, "grund": "grundstueck_unbekannt"}
+	if not KernAusbauDaten.STANDORTBAU["bautypen"].has(typ):
+		return {"ok": false, "grund": "typ_unbekannt"}
+	if grundstueck_status(gid) != "eigen":
+		return {"ok": false, "grund": "nicht_eigen"}
+	if grundstueck_bebaut(gid):
+		return {"ok": false, "grund": "bebaut"}
+	var a := bauangebot(gid, typ)
+	if not a["erlaubt"]:
+		return {"ok": false, "grund": "nutzung_passt_nicht"}
+	if int(a["kosten_cent"]) > kasse_cent:
+		return {"ok": false, "grund": "liquiditaet"}
+	_buche(-int(a["kosten_cent"]))
+	var sid := "eigen_" + gid
+	standortbau["im_bau"].append({"standort": sid, "grundstueck": gid, "typ": typ, "stufe": "",
+		"rest_tage": maxi(1, int(a["dauer_tage"])), "kosten_cent": int(a["kosten_cent"])})
+	_schreibe("ausbau_geplant", {"stufe": typ, "kosten_eur": eur(int(a["kosten_cent"])), "dauer_tage": int(a["dauer_tage"]),
+		"flaeche_qm": int(GRUNDSTUECKE[gid]["qm"]), "freie_flaeche_qm": 0})
+	return {"ok": true, "standort": sid, "kosten_cent": int(a["kosten_cent"]), "tage": maxi(1, int(a["dauer_tage"]))}
+
+
+func standort_stufe_status(sid: String, stufe: String) -> String:
+	if stufe in standortbau["stufen"].get(sid, []):
+		return "fertig"
+	for b in standortbau["im_bau"]:
+		if b["standort"] == sid:
+			return "baustelle_laeuft"
+	var st: Dictionary = KernAusbauDaten.STANDORTBAU["stufen"][stufe]
+	for v in st["voraussetzung"]:
+		if not v in standortbau["stufen"].get(sid, []):
+			return "voraussetzung"
+	if KernKalkulation.cent(float(st["kosten_eur"])) > kasse_cent:
+		return "liquiditaet"
+	return "moeglich"
+
+
+func _standort_ausbauen(b: Dictionary) -> Dictionary:
+	if not konfig.get("standortbau", false):
+		return {"ok": false, "grund": "nicht_vorgesehen"}
+	var sid := str(b.get("standort", ""))
+	var stufe := str(b.get("stufe", ""))
+	if not sid in zweig["offen"]:
+		return {"ok": false, "grund": "standort_unbekannt"}
+	if not KernAusbauDaten.STANDORTBAU["stufen"].has(stufe):
+		return {"ok": false, "grund": "stufe_unbekannt"}
+	var status := standort_stufe_status(sid, stufe)
+	if status != "moeglich":
+		return {"ok": false, "grund": "schon_gebaut" if status == "fertig" else status}
+	var st: Dictionary = KernAusbauDaten.STANDORTBAU["stufen"][stufe]
+	var kosten := KernKalkulation.cent(float(st["kosten_eur"]))
+	_buche(-kosten)
+	standortbau["im_bau"].append({"standort": sid, "grundstueck": "", "typ": "", "stufe": stufe,
+		"rest_tage": maxi(1, int(st["dauer_tage"])), "kosten_cent": kosten})
+	_schreibe("ausbau_geplant", {"stufe": stufe, "kosten_eur": eur(kosten), "dauer_tage": int(st["dauer_tage"]),
+		"flaeche_qm": 0, "freie_flaeche_qm": 0})
+	return {"ok": true, "kosten_cent": kosten, "tage": maxi(1, int(st["dauer_tage"]))}
+
+
+func _standortbau_tag() -> void:
+	for b in (standortbau["im_bau"] as Array).duplicate():
+		b["rest_tage"] = int(b["rest_tage"]) - 1
+		if int(b["rest_tage"]) > 0:
+			continue
+		standortbau["im_bau"].erase(b)
+		var sid: String = b["standort"]
+		if b["stufe"] != "":
+			if not standortbau["stufen"].has(sid):
+				standortbau["stufen"][sid] = []
+			standortbau["stufen"][sid].append(b["stufe"])
+			_schreibe("ausbau_abgeschlossen", {"stufe": b["stufe"], "kosten_eur": eur(int(b["kosten_cent"])),
+				"dauer_tage": int(KernAusbauDaten.STANDORTBAU["stufen"][b["stufe"]]["dauer_tage"]),
+				"sichtbare_veraenderung": sid, "belegte_flaeche_prozent": 0})
+			continue
+		var a := bauangebot(b["grundstueck"], b["typ"])
+		var t: Dictionary = KernAusbauDaten.STANDORTBAU["bautypen"][b["typ"]]
+		standortbau["eigen"][sid] = {"grundstueck": b["grundstueck"], "typ": b["typ"], "plaetze": int(a["plaetze"]),
+			"nachfrage_promille": int(a["nachfrage_promille"]), "stellplatzkosten_zehntel": int(t["stellplatzkosten_zehntel"]),
+			"region": a["region"], "eroeffnet": spieltag()}
+		zweig["offen"].append(sid)
+		if konfig.get("mitarbeiter", false):
+			_hofleitung_einsetzen(sid)
+		_schreibe("zweigbetrieb_eroeffnet", {"ort": sid, "region": a["region"], "kosten_eur": eur(int(b["kosten_cent"])),
+			"hofleitung": "hofleitung"})
+
+
+func standortbau_ansicht() -> Dictionary:
+	var bauland: Array = []
+	for gid in GRUNDSTUECKE:
+		if grundstueck_status(gid) != "eigen" or grundstueck_bebaut(gid):
+			continue
+		var typen := {}
+		for t in KernAusbauDaten.STANDORTBAU["bautypen"]:
+			typen[t] = bauangebot(gid, t)
+		bauland.append({"grundstueck": gid, "typen": typen})
+	var orte: Array = []
+	for sid in zweig["offen"]:
+		var d := _standort(sid)
+		var stufen := {}
+		for st in KernAusbauDaten.STANDORTBAU["stufen"]:
+			stufen[st] = standort_stufe_status(sid, st)
+		orte.append({"standort": sid, "stellplaetze": int(d["stellplaetze"]), "belegt": belegt(sid),
+			"nachfrage_promille": int(d["nachfrage_promille"]), "region": d["region"],
+			"eigen": standortbau["eigen"].has(sid), "stufen": stufen})
+	var bau: Array = []
+	for x in standortbau["im_bau"]:
+		bau.append({"standort": x["standort"], "typ": x["typ"], "stufe": x["stufe"], "rest_tage": int(x["rest_tage"])})
+	return {"bauland": bauland, "standorte": orte, "im_bau": bau}
+
+
 static func _zweig_neu() -> Dictionary:
 	return {"offen": [], "im_bau": []}
 
@@ -1660,7 +1845,7 @@ static func _zweig_neu() -> Dictionary:
 func _standort_satz(p: Dictionary, satz: int) -> int:
 	if not p.has("standort"):
 		return satz
-	return KernRechnen.teile_gerundet(satz * int(KernAusbauDaten.STANDORTE[p["standort"]]["stellplatzkosten_zehntel"]),
+	return KernRechnen.teile_gerundet(satz * int(_standort(p["standort"])["stellplatzkosten_zehntel"]),
 		KernAusbauDaten.HOF_STELLPLATZKOSTEN_ZEHNTEL)
 
 
@@ -1751,7 +1936,7 @@ func _ueberstellen(b: Dictionary) -> Dictionary:
 		return {"ok": false, "grund": sperre}
 	if ziel == "hof" and hof_voll():
 		return {"ok": false, "grund": "hof_voll"}
-	if ziel != "hof" and belegt(ziel) >= int(KernAusbauDaten.STANDORTE[ziel]["stellplaetze"]):
+	if ziel != "hof" and belegt(ziel) >= int(_standort(ziel)["stellplaetze"]):
 		return {"ok": false, "grund": "standort_voll"}
 	var kosten := 0 if b.get("selbst", false) or haendlerkennzeichen_gilt() else UEBERFUEHRUNG_EUR * 100
 	if kosten > kasse_cent:
@@ -4243,6 +4428,9 @@ func schritt() -> Array:
 	# 4c. Bau eines Zweigbetriebs, je Spieltag (AP29)
 	if neuer_spieltag and konfig.get("zweigbetriebe", false):
 		_zweig_tag()
+	# 4d. Eigene Autohaeuser und Standort-Ausbau, je Spieltag (AP48)
+	if neuer_spieltag and konfig.get("standortbau", false):
+		_standortbau_tag()
 	# 4a. Aufbereitung, nach Fahrzeugnummer
 	for p in _nach_nummer(bestand):
 		if p.has("aufbereitung_auftrag"):
@@ -4308,7 +4496,7 @@ func schritt() -> Array:
 		if konfig.get("ruhetag", false):
 			chance = chance * 7.0 / 6.0
 		if p.has("standort"):  # Zweigbetrieb: eigene Nachfrage statt Kundenstrom des Hofs (AP29)
-			var st: Dictionary = KernAusbauDaten.STANDORTE[p["standort"]]
+			var st: Dictionary = _standort(p["standort"])
 			chance = chance * int(st["nachfrage_promille"]) / 1000.0
 			if p["fahrzeug"]["segment"] in st["schwerpunkt"]:
 				chance = chance * SCHWERPUNKT_PROMILLE / 1000.0

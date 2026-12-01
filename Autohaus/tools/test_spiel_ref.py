@@ -2256,3 +2256,68 @@ class Nebenquests(unittest.TestCase):
             s.schritt()
         self.assertEqual(s.nebenquests, {})
         self.assertNotIn("nebenquests", s.schnappschuss())
+
+
+class Standortbau(unittest.TestCase):
+    """AP48: eigene Autohaeuser auf eigenem Grund und Ausbaustufen aller Standorte (daten/standortbau.json)."""
+
+    def spiel(self):
+        s = S.Spiel("standortbau", MODELL, KANON_KERN, dict(SPIELMODUS, rangaufstieg=False), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        return s
+
+    def test_region_wie_weltkarte(self):
+        w = json.load(open(os.path.join(os.path.dirname(HIER), "daten", "weltkarte.json"), encoding="utf-8"))
+        self.assertEqual({o["id"]: o["region"] for o in w["grundstuecke"]["orte"]}, S.GRUNDSTUECK_REGION)
+
+    def test_nur_auf_eigenem_grund(self):
+        s = self.spiel()
+        self.assertEqual(s.befehl({"art": "standort_bauen", "grundstueck": "bauluecke_grauthal", "typ": "autohaus"})["grund"],
+                         "nicht_eigen")
+        s.befehl({"art": "grundstueck", "grundstueck": "lagerplatz_walbek", "aktion": "kaufen"})
+        s.befehl({"art": "grundstueck", "grundstueck": "lagerplatz_walbek", "aktion": "verpachten"})
+        self.assertEqual(s.befehl({"art": "standort_bauen", "grundstueck": "lagerplatz_walbek", "typ": "verkaufsplatz"})["grund"],
+                         "nicht_eigen", "verpachtet ist nicht frei bebaubar")
+
+    def test_bauen_eroeffnen_ueberstellen_ausbauen(self):
+        s = self.spiel()
+        s.befehl({"art": "grundstueck", "grundstueck": "bauluecke_grauthal", "aktion": "kaufen"})
+        a = s.bauangebot("bauluecke_grauthal", "autohaus")
+        kasse = s.kasse_cent
+        r = s.befehl({"art": "standort_bauen", "grundstueck": "bauluecke_grauthal", "typ": "autohaus"})
+        self.assertTrue(r["ok"])
+        self.assertEqual(kasse - s.kasse_cent, a["kosten_cent"])
+        self.assertEqual(s.befehl({"art": "grundstueck", "grundstueck": "bauluecke_grauthal", "aktion": "verkaufen"})["grund"],
+                         "bebaut")
+        for _ in range(7 * a["dauer_tage"] + 7):
+            s.schritt()
+        sid = "eigen_bauluecke_grauthal"
+        self.assertIn(sid, s.zweig["offen"])
+        self.assertEqual(s._standort(sid)["stellplaetze"], a["plaetze"])
+        self.assertTrue(s.befehl({"art": "ueberstellen", "fahrzeug": s.bestand[0]["id"], "standort": sid})["ok"])
+        self.assertEqual(s.befehl({"art": "standort_ausbauen", "standort": sid, "stufe": "schauraum"})["grund"], "voraussetzung")
+        self.assertTrue(s.befehl({"art": "standort_ausbauen", "standort": sid, "stufe": "werbepylon"})["ok"])
+        for _ in range(7 * 6):
+            s.schritt()
+        self.assertEqual(s._standort(sid)["nachfrage_promille"], a["nachfrage_promille"] + 50)
+
+    def test_zweigbetrieb_ausbauen(self):
+        s = self.spiel()
+        s.zweig["offen"].append("zweigbetrieb_oberdorne")
+        self.assertTrue(s.befehl({"art": "standort_ausbauen", "standort": "zweigbetrieb_oberdorne", "stufe": "plaetze_1"})["ok"])
+        for _ in range(7 * 16):
+            s.schritt()
+        self.assertEqual(s._standort("zweigbetrieb_oberdorne")["stellplaetze"], S.STANDORTE["zweigbetrieb_oberdorne"]["stellplaetze"] + 8)
+
+    def test_halle_wird_billiger_umgebaut(self):
+        s = self.spiel()
+        halle = s.bauangebot("halle_lindhafen", "autohaus")
+        t = S.STANDORTBAU["bautypen"]["autohaus"]
+        self.assertEqual(halle["kosten_cent"], S.cent(t["kosten_fix_eur"]) * 600 // 1000 + S.cent(1200 * t["kosten_je_qm_eur"]))
+        self.assertFalse(s.bauangebot("halle_lindhafen", "verkaufsplatz")["erlaubt"])
+
+    def test_ohne_schalter(self):
+        s = S.Spiel("standortbau", MODELL, KANON_KERN, dict(S.SPIELMODUS_V20), QUESTS, VERHANDLUNG)
+        self.assertEqual(s.befehl({"art": "standort_bauen", "grundstueck": "bauluecke_grauthal", "typ": "autohaus"})["grund"],
+                         "nicht_vorgesehen")
+        self.assertNotIn("standortbau", s.schnappschuss())

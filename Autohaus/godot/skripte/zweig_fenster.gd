@@ -18,6 +18,13 @@ static func titel_schluessel(sid: String) -> String:
 	return "zweig.%s.titel" % sid
 
 
+## Name eines Standorts: K10-Zweigbetrieb oder eigenes Autohaus auf einem Grundstueck (AP48).
+static func standort_name(sid: String) -> String:
+	if sid.begins_with("eigen_"):
+		return T.t("bau.eigen.titel", {"ort": T.t(ImmobilienFenster.titel_schluessel(sid.substr(6)))})
+	return T.t(titel_schluessel(sid))
+
+
 static func _status_schluessel(status: String) -> String:
 	return "zweig.status_%s.zeile" % status
 
@@ -89,6 +96,6 @@ func zeichne() -> void:
 			var z := zeile()
 			z.add_child(label(fahrzeug_text(p["fahrzeug"]), 13, TEXT, false))
 			for sid in offen:
-				befehl_knopf(z, T.t("zweig.hinstellen.knopf", {"ort": T.t(titel_schluessel(sid)), "kosten": T.eur(ueberfuehrung)}),
+				befehl_knopf(z, T.t("zweig.hinstellen.knopf", {"ort": standort_name(sid), "kosten": T.eur(ueberfuehrung)}),
 					{"art": "ueberstellen", "fahrzeug": p["id"], "standort": sid})
 	knopf(zeile(), T.t("allgemein.schliessen.knopf"), schliesse)

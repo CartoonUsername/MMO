@@ -1093,7 +1093,7 @@ def nebenquests(modell, kanon, quests, drehbuch, vd) -> dict:
     """Nebenquests (AP41): 120 Spieltage Story-Bot mit Betrugsmustern. Jedes Angebot wird angenommen, ausser dem
     zweiten (abgelehnt); sobald alle Schritte ohne Entscheidung erfuellt sind, waehlt der Spieler die erste Option."""
     seed = "replay-nebenquests"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+    konfig = dict(S.SPIELMODUS_V20, startkasse_cent=10_000_000)
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -1132,6 +1132,54 @@ def nebenquests(modell, kanon, quests, drehbuch, vd) -> dict:
             "pruefwerte": dict(pruefwerte(s), nebenquests=s.nebenquests_ansicht())}
 
 
+def standortbau(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Eigene Autohaeuser (AP48): 110 Spieltage Story-Bot. Tag 1: Baulücke Grauthal und Lagerplatz Walbek kaufen,
+    erst ohne Eigentum (Halle Lindhafen) abgelehnt, dann ein Autohaus auf der Baulücke und ein Verkaufsplatz auf dem
+    Lagerplatz. Nach der Eroeffnung je drei Autos ueberstellen, am Autohaus Schauraum vor dem Pylon (abgelehnt), dann
+    Pylon, Schauraum und Stellplaetze."""
+    seed = "replay-standortbau"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=100_000_000, rangaufstieg=False)
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    tu({"art": "standort_bauen", "grundstueck": "halle_lindhafen", "typ": "autohaus"})
+    for gid in ("bauluecke_grauthal", "lagerplatz_walbek"):
+        tu({"art": "grundstueck", "grundstueck": gid, "aktion": "kaufen"})
+    tu({"art": "standort_bauen", "grundstueck": "bauluecke_grauthal", "typ": "autohaus"})
+    tu({"art": "standort_bauen", "grundstueck": "lagerplatz_walbek", "typ": "verkaufsplatz"})
+    tu({"art": "grundstueck", "grundstueck": "lagerplatz_walbek", "aktion": "verkaufen"})
+    plan = {"eigen_bauluecke_grauthal": ["schauraum", "werbepylon", "schauraum", "plaetze_1"],
+            "eigen_lagerplatz_walbek": ["werbepylon"]}
+    gestellt: dict[str, int] = {}
+    for tag in range(110):
+        if not s.ist_ruhetag():
+            for sid in sorted(s.zweig["offen"]):
+                while gestellt.get(sid, 0) < 3:
+                    frei = [p for p in s.bestand if not p.get("standort") and not s._blockiert(p) and not p.get("lager")]
+                    if not frei:
+                        break
+                    tu({"art": "ueberstellen", "fahrzeug": frei[0]["id"], "standort": sid})
+                    gestellt[sid] = gestellt.get(sid, 0) + 1
+                if plan.get(sid) and not any(b["standort"] == sid for b in s.standortbau["im_bau"]):
+                    tu({"art": "standort_ausbauen", "standort": sid, "stufe": plan[sid].pop(0)})
+        for _ in range(2):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    assert len(s.standortbau["eigen"]) == 2, s.standortbau
+    assert "schauraum" in s.standortbau["stufen"].get("eigen_bauluecke_grauthal", []), s.standortbau
+    return {"name": "standortbau", "beschreibung": "Eigene Autohaeuser auf eigenem Grund, Ausbaustufen, Ueberstellen "
+            "(AP48, 2026-12-01).", "seed": seed, "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), standortbau=s.standortbau_ansicht())}
+
+
 def hundert_tage_bot(modell, kanon, quests, drehbuch, vd) -> dict:
     seed = "replay-bot-100"
     spiel, befehle = S.spiele_bot(seed, 7 * 100, modell, kanon, quests, drehbuch, vd, dict(S.SPIELMODUS_V1))
@@ -1158,7 +1206,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, betrug, nebenquests, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, betrug, nebenquests, standortbau, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

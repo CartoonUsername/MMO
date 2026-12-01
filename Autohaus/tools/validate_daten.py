@@ -110,6 +110,8 @@ LANDKARTE = (
      "zweck": "Rivalen-Autohaeuser: Einkauf, Preisaktion, Ankaufangebote (AP38)"},
     {"datei": "betriebsfuehrung.json", "pflicht": False, "kapitel": "06",
      "zweck": "Zweigbetrieb, Personal, Verkaufsprodukte, Inserate, Einkauf, Kundenwerkstatt (AP29 bis AP34)"},
+    {"datei": "standortbau.json", "pflicht": False, "kapitel": "06",
+     "zweck": "Eigene Autohaeuser auf eigenem Grund, Ausbaustufen aller Standorte (AP48)"},
     {"datei": "assets.json", "pflicht": False, "kapitel": "05",
      "zweck": "Asset-Liste mit Meilenstein, Herkunft, Lizenz, Aufwand und Kosten"},
     {"datei": "meilensteine.json", "pflicht": False, "kapitel": "06",
