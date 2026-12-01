@@ -33,6 +33,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_orte(sprache)
 	_grundstuecke()
 	_fuellbebauung()
+	_strassenraum()
 	_baeume()
 	_regionsnamen(sprache)
 
@@ -534,6 +535,123 @@ func _fuellbebauung() -> void:
 		statistik["gebaeude"] += lagen.size()
 
 
+## Strassenraum in den Orten (Grafik Durchgang 3, Vorschlag Claude 2026-12-01): Gehweg mit Bordstein an beiden
+## Seiten, an Kreuzungen, Plaetzen, Bruecken und Feldwegen ausgespart, dazu Laternen alle 28 Meter im Wechsel.
+## Alles in drei Meshes (Gehweg, Bordstein, Laternen als MultiMesh), damit die Draw Calls kaum steigen. Nur Optik.
+const ORTSREGIONEN := ["grauthal_mitte", "walbek", "lindhafen", "seegrund", "oberdorne"]
+const GEHWEG_BREITE := 2.4
+const GEHWEG_Y := 0.12
+const LATERNE_ABSTAND := 28.0
+
+
+func _strassenraum() -> void:
+	var gehweg := SurfaceTool.new()
+	gehweg.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var kante := SurfaceTool.new()
+	kante.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var laternen: Array = []
+	var strassen: Array = karte["strassen"]
+	for s in strassen:
+		if s.get("belag", "") in ["feldweg", "landstrasse"] or s.get("platz", false) or s.get("bruecke", false):
+			continue
+		var halb := float(s["breite"]) * 0.5
+		var linie: Array = s["linie"]
+		var bis_laterne := LATERNE_ABSTAND * 0.5
+		var seite_laterne := 1
+		for i in linie.size() - 1:
+			var a0 := Vector2(linie[i][0], linie[i][1])
+			var b0 := Vector2(linie[i + 1][0], linie[i + 1][1])
+			var l := a0.distance_to(b0)
+			if l < 0.5:
+				continue
+			var r := (b0 - a0) / l
+			var n := r.orthogonal()
+			var stuecke := maxi(1, int(ceil(l / 2.0)))
+			for k in stuecke:
+				var a := a0.lerp(b0, float(k) / stuecke)
+				var b := a0.lerp(b0, float(k + 1) / stuecke)
+				for seite: float in [-1.0, 1.0]:
+					var mitte: Vector2 = (a + b) * 0.5 + n * seite * (halb + GEHWEG_BREITE * 0.5)
+					if not region_bei(mitte) in ORTSREGIONEN or _im_wasser(mitte, 1.0) or _quert_strasse(mitte, s, strassen):
+						continue
+					var i1: Vector2 = n * seite * halb
+					var i2: Vector2 = n * seite * (halb + GEHWEG_BREITE)
+					_viereck(gehweg, Vector3(a.x + i1.x, GEHWEG_Y, a.y + i1.y), Vector3(b.x + i1.x, GEHWEG_Y, b.y + i1.y),
+						Vector3(b.x + i2.x, GEHWEG_Y, b.y + i2.y), Vector3(a.x + i2.x, GEHWEG_Y, a.y + i2.y), Vector3.UP)
+					var nach_strasse: Vector3 = Vector3(-n.x * seite, 0, -n.y * seite)
+					_viereck(kante, Vector3(a.x + i1.x, STRASSE_Y, a.y + i1.y), Vector3(b.x + i1.x, STRASSE_Y, b.y + i1.y),
+						Vector3(b.x + i1.x, GEHWEG_Y, b.y + i1.y), Vector3(a.x + i1.x, GEHWEG_Y, a.y + i1.y), nach_strasse)
+					if seite == float(seite_laterne):
+						bis_laterne -= a.distance_to(b)
+						if bis_laterne <= 0.0:
+							var fuss: Vector2 = b + n * seite * (halb + GEHWEG_BREITE - 0.45)
+							laternen.append(Transform3D(Basis.looking_at(nach_strasse, Vector3.UP), Vector3(fuss.x, GEHWEG_Y, fuss.y)))
+							bis_laterne = LATERNE_ABSTAND
+							seite_laterne = -seite_laterne
+	var gm := MeshInstance3D.new()
+	gm.mesh = gehweg.commit()
+	gm.material_override = _shader_mat(BODEN_SHADER, Color(0.62, 0.61, 0.58))
+	(gm.material_override as ShaderMaterial).set_shader_parameter("trocken", 0.0)
+	add_child(gm)
+	var km := MeshInstance3D.new()
+	km.mesh = kante.commit()
+	km.material_override = _mat(Color(0.74, 0.73, 0.70), 0.85)
+	add_child(km)
+	if not laternen.is_empty():
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = _laternenmesh()
+		mm.instance_count = laternen.size()
+		for i in laternen.size():
+			mm.set_instance_transform(i, laternen[i])
+		var lm := MultiMeshInstance3D.new()
+		lm.multimesh = mm
+		var lmat := _mat(Color(0.26, 0.28, 0.30), 0.45)
+		lmat.metallic = 0.5
+		lm.material_override = lmat
+		lm.visibility_range_end = 450.0
+		add_child(lm)
+	statistik["laternen"] = laternen.size()
+
+
+## Liegt ein Gehwegstueck auf einer anderen Strasse (Kreuzung, Einmuendung)? Dann bleibt es weg.
+func _quert_strasse(p: Vector2, eigene: Dictionary, strassen: Array) -> bool:
+	for t in strassen:
+		if t == eigene:
+			continue
+		if abstand_zur_linie(p, t["linie"]) < float(t["breite"]) * 0.5 + GEHWEG_BREITE + 0.5:
+			return true
+	return false
+
+
+func _viereck(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, normale: Vector3) -> void:
+	# Godot zeichnet im Uhrzeigersinn gewickelte Flaechen als Vorderseite; je Strassenseite dreht sich die Reihenfolge
+	st.set_normal(normale)
+	var reihe := [a, b, c, a, c, d] if (b - a).cross(c - a).dot(normale) < 0.0 else [a, c, b, a, d, c]
+	for v in reihe:
+		st.add_vertex(v)
+
+
+## Eine Laterne: Mast, Ausleger zur Strasse (-Z der Basis), flacher Leuchtenkopf. Ein Mesh fuer das MultiMesh.
+func _laternenmesh() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	var mast := CylinderMesh.new()
+	mast.top_radius = 0.06
+	mast.bottom_radius = 0.09
+	mast.height = 6.0
+	mast.radial_segments = 8
+	var arm := BoxMesh.new()
+	arm.size = Vector3(0.08, 0.08, 1.3)
+	var kopf := BoxMesh.new()
+	kopf.size = Vector3(0.28, 0.12, 0.55)
+	var netz := ArrayMesh.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.append_from(mast, 0, Transform3D(Basis(), Vector3(0, 3.0, 0)))
+	st.append_from(arm, 0, Transform3D(Basis(), Vector3(0, 5.95, -0.6)))
+	st.append_from(kopf, 0, Transform3D(Basis(), Vector3(0, 5.88, -1.3)))
+	return st.commit(netz)
+
+
 ## Baeume in Seegrund, Oberdorne und im Umland: Stamm und Krone als zwei MultiMeshes, Stamm mit Kollision.
 func _baeume() -> void:
 	var lagen: Array = []
@@ -556,14 +674,19 @@ func _baeume() -> void:
 	stamm.bottom_radius = 0.25
 	stamm.height = 1.0
 	stamm.radial_segments = 6
-	var krone := SphereMesh.new()
-	krone.radius = 0.5
-	krone.height = 1.0
-	krone.radial_segments = 8
-	krone.rings = 5
-	for teil in [[stamm, Color(0.32, 0.24, 0.16)], [krone, Color(0.22, 0.38, 0.18)]]:
+	# Krone aus drei Ballen statt einer Kugel; Gruenton je Baum leicht verschieden (Grafik Durchgang 3)
+	var ball := SphereMesh.new()
+	ball.radial_segments = 10
+	ball.rings = 6
+	var krone_st := SurfaceTool.new()
+	krone_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for b in [[Vector3(0, 0.05, 0), 0.52], [Vector3(0.24, -0.12, 0.12), 0.40], [Vector3(-0.2, -0.1, -0.16), 0.42], [Vector3(0.05, 0.28, -0.05), 0.34]]:
+		krone_st.append_from(ball, 0, Transform3D(Basis().scaled(Vector3.ONE * float(b[1]) * 2.0), b[0]))
+	var krone := krone_st.commit()
+	for teil in [[stamm, Color(0.32, 0.24, 0.16)], [krone, Color(1, 1, 1)]]:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = teil[0] == krone
 		mm.mesh = teil[0]
 		mm.instance_count = lagen.size()
 		for i in lagen.size():
@@ -572,10 +695,14 @@ func _baeume() -> void:
 			if teil[0] == stamm:
 				mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(1, h * 0.45, 1)), Vector3(p.x, h * 0.225, p.y)))
 			else:
-				mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(h * 0.6, h * 0.7, h * 0.6)), Vector3(p.x, h * 0.62, p.y)))
+				var dreh := Basis(Vector3.UP, _rng.randf() * TAU)
+				mm.set_instance_transform(i, Transform3D(dreh.scaled(Vector3(h * 0.6, h * 0.62, h * 0.6)), Vector3(p.x, h * 0.66, p.y)))
+				mm.set_instance_color(i, Color.from_hsv(_rng.randf_range(0.22, 0.30), _rng.randf_range(0.45, 0.62), _rng.randf_range(0.30, 0.44)))
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = mm
-		mi.material_override = _mat(teil[1], 0.9)
+		var tm := _mat(teil[1], 0.9)
+		tm.vertex_color_use_as_albedo = mm.use_colors
+		mi.material_override = tm
 		add_child(mi)
 	for l in lagen:
 		var f := CollisionShape3D.new()
