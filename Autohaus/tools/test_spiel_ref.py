@@ -2027,3 +2027,81 @@ class Rivalen(unittest.TestCase):
     def test_alter_modus(self):
         alt = S.Spiel("x", MODELL, KANON_KERN, dict(S.SPIELMODUS_V16), QUESTS, VERHANDLUNG)
         self.assertNotIn("rivalen", alt.schnappschuss())
+
+
+class Regelkorrekturen(unittest.TestCase):
+    """Code-Review 2026-12-01: Fehler in AP36 bis AP38, nur mit Schalter regelkorrekturen (SPIELMODUS_V17 bleibt alt)."""
+
+    def spiel(self, konfig=None):
+        s = S.Spiel("korrektur", MODELL, KANON_KERN, dict(konfig or SPIELMODUS, rangaufstieg=False), QUESTS, VERHANDLUNG)
+        s.kasse_cent = 10 ** 9
+        return s
+
+    def test_eingelagert_ist_gesperrt(self):
+        for konfig, erwartet in ((SPIELMODUS, "eingelagert"), (S.SPIELMODUS_V17, "")):
+            s = self.spiel(konfig)
+            p = s.bestand[0]
+            p["inserat_cent"] = None
+            self.assertTrue(s.befehl({"art": "einlagern", "fahrzeug": p["id"]})["ok"])
+            self.assertEqual(s._blockiert(p), erwartet)
+        s = self.spiel()
+        p = s.bestand[0]
+        p["inserat_cent"] = None
+        self.assertTrue(s.befehl({"art": "einlagern", "fahrzeug": p["id"]})["ok"])
+        self.assertEqual(s.befehl({"art": "verschrotten", "fahrzeug": p["id"]})["grund"], "eingelagert")
+        bauteil = next(iter(S.P.STANDARDZUSTAND))
+        p["fahrzeug"]["zustand"][bauteil] = 4
+        self.assertEqual(s.befehl({"art": "reparieren", "fahrzeug": p["id"], "bauteil": bauteil})["grund"], "eingelagert")
+
+    def test_gesperrtes_rivalenangebot_bleibt(self):
+        s = self.spiel()
+        p = s.bestand[0]
+        s.rivalen["angebote"].append({"id": "v1", "rivale": S.RIVALEN["rivalen"][0]["id"], "fahrzeug": p["id"],
+                                      "preis_cent": 100_000, "bis_markttag": s.markttag + 70})
+        p["gespraech"] = "g1"
+        self.assertEqual(s.befehl({"art": "rivalenangebot", "angebot": "v1"})["grund"], "im_gespraech")
+        self.assertEqual([x["id"] for x in s.rivalen["angebote"]], ["v1"])
+        del p["gespraech"]
+        self.assertTrue(s.befehl({"art": "rivalenangebot", "angebot": "v1"})["ok"])
+        self.assertEqual(s.rivalen["angebote"], [])
+
+    def test_montag_ohne_ruhetag(self):
+        weg = {}
+        for name, konfig in (("neu", SPIELMODUS), ("alt", S.SPIELMODUS_V17)):
+            s = self.spiel(dict(konfig, ruhetag=False))
+            while s.markttag < 70 * s.faktor:
+                s.schritt()
+            weg[name] = sum(s.rivalen["weggekauft"].values())
+        self.assertEqual(weg["alt"], 0, "der alte Fehler: ohne Ruhetag nie Montag")
+        self.assertGreater(weg["neu"], 0, "Wegkauf auch ohne Ruhetag")
+
+    def test_kein_ankauf_fuer_null_euro(self):
+        s = self.spiel()
+        p = s.bestand[0]
+        p["eingang_markttag"] = -200
+        p["fahrzeug"]["segment"] = "kompaktklasse"
+        s.grosshandel_gebot_cent = lambda fid: 0
+        s.markttag = 6
+        s.schritt()
+        self.assertFalse([x for x in s.rivalen["angebote"] if x["fahrzeug"] == p["id"]])
+
+    def test_vertrag_kurz_vor_monatsende(self):
+        s = self.spiel()
+        monat = int(MODELL["zeit"]["markttage_je_marktmonat"])
+        quartal = monat * S.MARKENVERTRAG["quartal_marktmonate"]
+        while s.markttag < quartal - 1:
+            s.schritt()
+        s.marke["verkauft_je_marke"]["kaldra"] = 10
+        self.assertTrue(s.befehl({"art": "markenvertrag", "marke": "kaldra"})["ok"])
+        kontingent = [x["id"] for x in s.marke["kontingent"]]
+        s.schritt()
+        ids = [e["id"] for e in s.protokoll.ereignisse]
+        self.assertNotIn("markengebuehr_gezahlt", ids)
+        self.assertNotIn("markenziel_verfehlt", ids)
+        self.assertEqual([x["id"] for x in s.marke["kontingent"]], kontingent, "Kontingent vom Vertragstag bleibt")
+        while s.markttag < 2 * quartal:
+            s.schritt()
+        ids = [e["id"] for e in s.protokoll.ereignisse]
+        self.assertIn("markengebuehr_gezahlt", ids)
+        self.assertEqual(ids.count("markenziel_verfehlt") + ids.count("markenbonus_abgerechnet"), 1,
+                         "erst das erste volle Quartal wird abgerechnet")

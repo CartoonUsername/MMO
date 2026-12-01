@@ -339,13 +339,14 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               "zweigbetriebe": True, "mitarbeiter": True, "verkaufsprodukte": True,
               "inserate": True, "einkauf": True, "kundenwerkstatt": True,
               "rangaufstieg": True, "markenvertrag": True, "saisonplanung": True,
-              "rivalen": True}
+              "rivalen": True, "regelkorrekturen": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
 SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "ausbau", "immobilien", "zweigbetriebe",
                   "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf",
-                  "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung", "rivalen")
+                  "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung", "rivalen",
+                  "regelkorrekturen")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -369,6 +370,7 @@ SPIELMODUS_V13 = _modus_vor("rangaufstieg")         # Replay der Kundenwerkstatt
 SPIELMODUS_V14 = _modus_vor("markenvertrag")        # Replay des Haendlerrangs
 SPIELMODUS_V15 = _modus_vor("saisonplanung")        # Replay des Markenvertrags
 SPIELMODUS_V16 = _modus_vor("rivalen")              # Replay von Saison und Winterlager
+SPIELMODUS_V17 = _modus_vor("regelkorrekturen")     # Replay der Rivalen (vor dem Code-Review 2026-12-01)
 
 
 class Spiel:
@@ -929,6 +931,8 @@ class Spiel:
             return "in_arbeit"
         if p.get("gespraech"):
             return "im_gespraech"
+        if p.get("lager") and self.konfig.get("regelkorrekturen", False):
+            return "eingelagert"  # Review 2026-12-01: eingelagerte Autos stehen nicht am Hof
         return ""
 
     def _hu_vorfuehren(self, b: dict) -> dict:
@@ -1590,7 +1594,10 @@ class Spiel:
         """Je Spieltag: montags kauft jeder Rivale ein echtes Schnaeppchen weg, Preisaktion als Antwort auf gute
         Verkaeufe des Spielers in seinen Segmenten, Ankaufangebote fuer Langsteher."""
         rv = self.rivalen
-        montag = self.ist_ruhetag(self.spieltag - 1) and not self.ist_ruhetag()
+        if self.konfig.get("regelkorrekturen", False):
+            montag = self.spieltag % 7 == 1  # Wochentag unabhaengig vom Ruhetag-Schalter (Spieltag 1 ist ein Montag)
+        else:
+            montag = self.ist_ruhetag(self.spieltag - 1) and not self.ist_ruhetag()
         for r in RIVALEN["rivalen"]:
             rid = r["id"]
             if montag:
@@ -1627,6 +1634,8 @@ class Spiel:
                 continue
             rv["zaehler"] += 1
             preis = K.teile_gerundet(self.grosshandel_gebot_cent(p["id"]) * ank["aufschlag_auf_grosshandel_promille"], 1000)
+            if preis <= 0 and self.konfig.get("regelkorrekturen", False):
+                continue  # kein Ankaufangebot ueber 0 EUR
             rv["angebote"].append({"id": f"v{rv['zaehler']}", "rivale": r["id"], "fahrzeug": p["id"], "preis_cent": preis,
                                    "bis_markttag": self.markttag + ank["gilt_spieltage"] * self.faktor})
             rv["angeboten"].append(p["id"])
@@ -1648,17 +1657,25 @@ class Spiel:
         x = self._suche(rv["angebote"], b.get("angebot"))
         if x is None:
             return {"ok": False, "grund": "angebot_unbekannt"}
-        rv["angebote"].remove(x)
+        korrektur = self.konfig.get("regelkorrekturen", False)
+        if not korrektur:
+            rv["angebote"].remove(x)
         r = self._rivale(x["rivale"])
         p = self._suche(self.bestand, x["fahrzeug"])
         if not b.get("annehmen", True):
+            if korrektur:
+                rv["angebote"].remove(x)
             self._schreibe("rivalenangebot_abgelehnt", {"person": r["person"] or r["id"], "fahrzeug": x["fahrzeug"]})
             return {"ok": True}
         if p is None:
+            if korrektur:
+                rv["angebote"].remove(x)
             return {"ok": False, "grund": "fahrzeug_unbekannt"}
         sperre = self._blockiert(p)
         if sperre:
-            return {"ok": False, "grund": sperre}
+            return {"ok": False, "grund": sperre}  # mit Korrektur bleibt das Angebot bis zu seinem Ablauf stehen
+        if korrektur:
+            rv["angebote"].remove(x)
         self._buche(x["preis_cent"])
         self.bestand.remove(p)
         self._schreibe("rivalenankauf_angenommen", {"person": r["person"] or r["id"], "fahrzeug": p["id"],
@@ -1879,10 +1896,16 @@ class Spiel:
         monat = int(self.modell["zeit"]["markttage_je_marktmonat"])
         if self.markttag % monat != 0 or self.markttag == mv["seit"]:
             return
+        korrektur = self.konfig.get("regelkorrekturen", False)
+        if korrektur and self.markttag - mv["seit"] < monat:
+            return  # Review 2026-12-01: erste Gebuehr und neues Kontingent erst nach einem vollen Marktmonat
         gebuehr = cent(MARKENVERTRAG["ci_gebuehr_eur_monat"])
         self._buche(-gebuehr)
         self._schreibe("markengebuehr_gezahlt", {"marke": mv["vertrag"], "betrag_eur": eur(gebuehr)})
-        if self.markttag % (monat * MARKENVERTRAG["quartal_marktmonate"]) == 0:
+        quartal = monat * MARKENVERTRAG["quartal_marktmonate"]
+        if korrektur and self.markttag % quartal == 0 and self.markttag - mv["seit"] < quartal:
+            pass  # angebrochenes erstes Quartal: die Verkaeufe zaehlen ins naechste, keine Abrechnung
+        elif self.markttag % quartal == 0:
             if mv["quartal_verkauft"] >= MARKENVERTRAG["quartalsziel"]:
                 bonus = K.teile_gerundet(mv["quartal_umsatz_cent"] * MARKENVERTRAG["bonus_promille"], 1000)
                 self._buche(bonus)
@@ -3316,6 +3339,8 @@ class Spiel:
             return {"ok": False, "grund": "nicht_am_hof"}
         if p.get("aufbereitung_auftrag"):
             return {"ok": False, "grund": "in_arbeit"}
+        if p.get("lager") and self.konfig.get("regelkorrekturen", False):
+            return {"ok": False, "grund": "eingelagert"}
         if p["fahrzeug"]["zustand"].get(bauteil, 2) <= 2:
             return {"ok": False, "grund": "nicht_noetig"}
         if any(w["fahrzeug"] == p["id"] and w["bauteil"] == bauteil for w in self.werkstatt):
@@ -3527,7 +3552,8 @@ class Spiel:
                     chance = chance * PROFI_PROMILLE / 1000.0
                 if self.werbung["stufe"]:
                     chance = chance * (1000 + WERBUNG[self.werbung["stufe"]]["promille"]) / 1000.0
-            if self.konfig.get("markenvertrag", False) and self.marke["vertrag"] == f.marke:
+            if self.konfig.get("markenvertrag", False) and self.marke["vertrag"] == f.marke \
+                    and not (p.get("neuwagen") and self.konfig.get("regelkorrekturen", False)):
                 chance = chance * MARKENVERTRAG["markenvertrauen_promille"] / 1000.0
             if self.konfig.get("rivalen", False) and self.rivalen_promille(f.segment) != 1000:
                 chance = chance * self.rivalen_promille(f.segment) / 1000.0

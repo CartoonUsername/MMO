@@ -159,6 +159,12 @@ const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbew
 	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
 	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
 	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
+	"markenvertrag": true, "saisonplanung": true, "rivalen": true, "regelkorrekturen": true}
+## Der Spielmodus vor den Korrekturen aus dem Code-Review (bis 2026-12-01).
+const SPIELMODUS_V17 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
 	"markenvertrag": true, "saisonplanung": true, "rivalen": true}
 ## Der Spielmodus vor den Rivalen-Autohaeusern (bis Abend 2026-11-30).
 const SPIELMODUS_V16 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -1030,6 +1036,8 @@ func _blockiert(p: Dictionary) -> String:
 		return "in_arbeit"
 	if p.has("gespraech"):
 		return "im_gespraech"
+	if p.has("lager") and konfig.get("regelkorrekturen", false):
+		return "eingelagert"  # Review 2026-12-01: eingelagerte Autos stehen nicht am Hof
 	return ""
 
 
@@ -1772,6 +1780,8 @@ static func _rivale_person(r: Dictionary) -> String:
 func _rivalen_tag() -> void:
 	var rv := rivalen
 	var montag := ist_ruhetag(spieltag() - 1) and not ist_ruhetag()
+	if konfig.get("regelkorrekturen", false):
+		montag = spieltag() % 7 == 1  # Wochentag unabhaengig vom Ruhetag-Schalter (Spieltag 1 ist ein Montag)
 	for r in KernAusbauDaten.RIVALEN["rivalen"]:
 		var rid: String = r["id"]
 		if montag:
@@ -1817,6 +1827,8 @@ func _rivalen_tag() -> void:
 			continue
 		rv["zaehler"] = int(rv["zaehler"]) + 1
 		var preis := KernRechnen.teile_gerundet(grosshandel_gebot_cent(p["id"]) * int(ank["aufschlag_auf_grosshandel_promille"]), 1000)
+		if preis <= 0 and konfig.get("regelkorrekturen", false):
+			continue  # kein Ankaufangebot ueber 0 EUR
 		rv["angebote"].append({"id": "v%d" % int(rv["zaehler"]), "rivale": r["id"], "fahrzeug": p["id"], "preis_cent": preis,
 			"bis_markttag": markttag + int(ank["gilt_spieltage"]) * faktor})
 		rv["angeboten"].append(p["id"])
@@ -1839,17 +1851,25 @@ func _rivalenangebot(b: Dictionary) -> Dictionary:
 	var x: Variant = _suche(rv["angebote"], b.get("angebot"))
 	if x == null:
 		return {"ok": false, "grund": "angebot_unbekannt"}
-	rv["angebote"].erase(x)
+	var korrektur: bool = konfig.get("regelkorrekturen", false)
+	if not korrektur:
+		rv["angebote"].erase(x)
 	var r := _rivale(x["rivale"])
 	var p: Variant = _suche(bestand, x["fahrzeug"])
 	if not b.get("annehmen", true):
+		if korrektur:
+			rv["angebote"].erase(x)
 		_schreibe("rivalenangebot_abgelehnt", {"person": _rivale_person(r), "fahrzeug": x["fahrzeug"]})
 		return {"ok": true}
 	if p == null:
+		if korrektur:
+			rv["angebote"].erase(x)
 		return {"ok": false, "grund": "fahrzeug_unbekannt"}
 	var sperre := _blockiert(p)
 	if sperre != "":
-		return {"ok": false, "grund": sperre}
+		return {"ok": false, "grund": sperre}  # mit Korrektur bleibt das Angebot bis zu seinem Ablauf stehen
+	if korrektur:
+		rv["angebote"].erase(x)
 	_buche(int(x["preis_cent"]))
 	bestand.erase(p)
 	_schreibe("rivalenankauf_angenommen", {"person": _rivale_person(r), "fahrzeug": p["id"], "erloes_eur": eur(int(x["preis_cent"])),
@@ -2121,10 +2141,16 @@ func _marke_tag() -> void:
 	var monat := int(modell["zeit"]["markttage_je_marktmonat"])
 	if markttag % monat != 0 or markttag == int(mv["seit"]):
 		return
+	var korrektur: bool = konfig.get("regelkorrekturen", false)
+	if korrektur and markttag - int(mv["seit"]) < monat:
+		return  # Review 2026-12-01: erste Gebuehr und neues Kontingent erst nach einem vollen Marktmonat
 	var gebuehr := int(MARKENVERTRAG["ci_gebuehr_eur_monat"]) * 100
 	_buche(-gebuehr)
 	_schreibe("markengebuehr_gezahlt", {"marke": mv["vertrag"], "betrag_eur": eur(gebuehr)})
-	if markttag % (monat * int(MARKENVERTRAG["quartal_marktmonate"])) == 0:
+	var quartal := monat * int(MARKENVERTRAG["quartal_marktmonate"])
+	if korrektur and markttag % quartal == 0 and markttag - int(mv["seit"]) < quartal:
+		pass  # angebrochenes erstes Quartal: die Verkaeufe zaehlen ins naechste, keine Abrechnung
+	elif markttag % quartal == 0:
 		if int(mv["quartal_verkauft"]) >= int(MARKENVERTRAG["quartalsziel"]):
 			var bonus := KernRechnen.teile_gerundet(int(mv["quartal_umsatz_cent"]) * int(MARKENVERTRAG["bonus_promille"]), 1000)
 			_buche(bonus)
@@ -3760,6 +3786,8 @@ func _reparieren(b: Dictionary) -> Dictionary:
 		return {"ok": false, "grund": "nicht_am_hof"}
 	if p.has("aufbereitung_auftrag"):
 		return {"ok": false, "grund": "in_arbeit"}
+	if p.has("lager") and konfig.get("regelkorrekturen", false):
+		return {"ok": false, "grund": "eingelagert"}
 	if int(p["fahrzeug"]["zustand"].get(bauteil, 2)) <= 2:
 		return {"ok": false, "grund": "nicht_noetig"}
 	for w in werkstatt:
@@ -3964,7 +3992,8 @@ func schritt() -> Array:
 				chance = chance * PROFI_PROMILLE / 1000.0
 			if int(werbung["stufe"]) != 0:
 				chance = chance * (1000 + int(WERBUNG[int(werbung["stufe"])]["promille"])) / 1000.0
-		if konfig.get("markenvertrag", false) and marke["vertrag"] == p["fahrzeug"]["marke"]:
+		if konfig.get("markenvertrag", false) and marke["vertrag"] == p["fahrzeug"]["marke"] \
+				and not (p.get("neuwagen", false) and konfig.get("regelkorrekturen", false)):
 			chance = chance * int(MARKENVERTRAG["markenvertrauen_promille"]) / 1000.0
 		if konfig.get("rivalen", false) and rivalen_promille(p["fahrzeug"]["segment"]) != 1000:
 			chance = chance * rivalen_promille(p["fahrzeug"]["segment"]) / 1000.0

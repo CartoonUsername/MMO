@@ -1006,7 +1006,7 @@ def rivalen(modell, kanon, quests, drehbuch, vd) -> dict:
     """Rivalen-Autohaeuser (AP38): 70 Spieltage Story-Bot; Rivalen kaufen montags Schnaeppchen weg, reagieren mit
     Preisaktionen auf gute Verkaeufe; das erste Ankaufangebot fuer einen Langsteher annehmen, das zweite ablehnen."""
     seed = "replay-rivalen"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+    konfig = dict(S.SPIELMODUS_V17, startkasse_cent=10_000_000)
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
