@@ -76,6 +76,7 @@ func baue() -> void:
 	if nachbar[0] != "":
 		_nachbarflaeche(breite, tiefe, nachbar)
 	_gruenstreifen(hof, breite)
+	_spiegelung(breite, tiefe)
 	_zaun(breite, tiefe + (NACHBAR_TIEFE if nachbar[0] == "fertig" else 0.0))
 	_wimpelketten()
 	_reihen(hof)
@@ -325,6 +326,20 @@ func _gruenstreifen(hof: Dictionary, breite: float) -> void:
 		hk.material_override = hecke
 		hk.position = Vector3((s[0] + s[1]) * 0.5, 0.375, 0.2 + HECKE_TIEFE * 0.5)
 		add_child(hk)
+
+
+## Spiegelungen fuer die Autos auf dem Hof (AP69, R13): eine ReflectionProbe ueber dem ganzen Hof, einmal erneuert.
+## Lack und Glas spiegeln dann Gebaeude, Zaun und Wimpel statt nur den Himmel.
+func _spiegelung(breite: float, tiefe: float) -> void:
+	var probe := ReflectionProbe.new()
+	probe.name = "Spiegelung"  # text-ok: Knotenname
+	probe.size = Vector3(breite + 20.0, 16.0, tiefe + 26.0)
+	probe.position = Vector3(breite * 0.5, 2.5, tiefe * 0.5)
+	probe.origin_offset = Vector3(0, -1.2, 0)  # Aufnahme in Autohoehe
+	probe.update_mode = ReflectionProbe.UPDATE_ONCE
+	probe.max_distance = 220.0
+	probe.enable_shadows = true
+	add_child(probe)
 
 
 ## Stabmattenzaun an beiden Seiten und hinten; vorn steht die Hecke. Eine Box je Seite, Staebe aus dem Shader.

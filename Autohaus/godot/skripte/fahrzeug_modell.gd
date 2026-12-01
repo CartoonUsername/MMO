@@ -30,10 +30,7 @@ static func baue(typ: Dictionary, lack: Color, zustand: Dictionary = {}, bauform
 	var schmutz := float(zustand.get("schmutz", 0.2))
 	var glanz := float(zustand.get("glanz", 0.6))
 	# Lack wie in echt: farbige Grundschicht (kaum metallisch) unter Klarlack; vorher spiegelte er fast farblos.
-	var mat_lack := material(lack.lerp(Color(0.34, 0.33, 0.30), schmutz * 0.5), clampf(0.48 - glanz * 0.26, 0.16, 0.9), 0.08 + glanz * 0.14)
-	mat_lack.clearcoat_enabled = glanz > 0.3
-	mat_lack.clearcoat = glanz
-	mat_lack.clearcoat_roughness = clampf(0.35 - glanz * 0.3, 0.04, 0.5)
+	var mat_lack := lackmaterial(lack, glanz, schmutz)
 	var mat_glas := material(GLAS.lerp(Color(0.36, 0.35, 0.31), schmutz * 0.4), 0.04 + schmutz * 0.3, 0.35)  # spiegelt den Himmel
 	var mat_dunkel := material(DUNKEL, 0.8, 0.0)
 	var mat_chrom := material(CHROM, 0.18, 0.9)
@@ -575,6 +572,23 @@ static func _kabine_mesh(f: Dictionary, abstand: float, z0: float, z1: float, s0
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
 	return mi
+
+
+const LACK_SHADER := preload("res://shader/autolack.gdshader")
+
+
+## Lack als Shader (AP69): unbunte Farben (Silber, Grau, Schwarz) bekommen mehr Flakes wie Metalliclack.
+static func lackmaterial(lack: Color, glanz: float, schmutz: float) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = LACK_SHADER
+	m.set_shader_parameter("farbe", lack)
+	m.set_shader_parameter("rauheit", clampf(0.46 - glanz * 0.24, 0.16, 0.9))
+	m.set_shader_parameter("metall", 0.10 + glanz * 0.12)
+	m.set_shader_parameter("klarlack", clampf(glanz, 0.0, 1.0))
+	m.set_shader_parameter("klarlack_rauheit", clampf(0.30 - glanz * 0.27, 0.03, 0.5))
+	m.set_shader_parameter("flakes", 0.55 if lack.s < 0.2 else 0.25)
+	m.set_shader_parameter("schmutz", schmutz)
+	return m
 
 
 static func material(farbe: Color, rauheit: float, metall: float, leuchten: Color = Color.BLACK) -> StandardMaterial3D:
