@@ -430,7 +430,9 @@
           "abhaengigkeiten": [
             "ap_replays_bots"
           ],
-          "ergebnis": "kein Spielstandverlust"
+          "ergebnis": "kein Spielstandverlust",
+          "status": "erledigt",
+          "stand": "2026-11-29: Generationen, atomar, SHA-256, Autospeichern am Abend, 0 verlorene Staende in 100 Abbruchversuchen (06)."
         },
         {
           "id": "ap_texte_tr",
@@ -449,7 +451,9 @@
           "abhaengigkeiten": [
             "ap_handel_kern"
           ],
-          "ergebnis": "G9 behoben, Deutsch und Englisch vollstaendig"
+          "ergebnis": "G9 behoben, Deutsch und Englisch vollstaendig",
+          "status": "erledigt",
+          "stand": "2026-11-29: alle Texte ueber T.t aus ui_texte.json, validate_ui_texte --streng ohne Klartext (06)."
         },
         {
           "id": "ap_bildschirme_handel",
@@ -466,7 +470,9 @@
           "abhaengigkeiten": [
             "ap_texte_tr"
           ],
-          "ergebnis": "Handel ohne Konsole spielbar"
+          "ergebnis": "Handel ohne Konsole spielbar",
+          "status": "erledigt",
+          "stand": "2026-11-29: Einkaufsboerse, Besichtigung, Werkstatt, Auszeichnen (06)."
         },
         {
           "id": "ap_bildschirm_verhandlung",
@@ -483,7 +489,9 @@
             "ap_texte_tr",
             "ap_verhandlung_kern"
           ],
-          "ergebnis": "V9 sichtbar"
+          "ergebnis": "V9 sichtbar",
+          "status": "erledigt",
+          "stand": "2026-11-29: Gespraechsfenster mit sieben Bereichen nach 03 4.4 (06)."
         },
         {
           "id": "ap_abendabschluss",
@@ -499,7 +507,9 @@
           "abhaengigkeiten": [
             "ap_texte_tr"
           ],
-          "ergebnis": "V8 am Abend sichtbar"
+          "ergebnis": "V8 am Abend sichtbar",
+          "status": "erledigt",
+          "stand": "2026-11-30: Abendbericht mit fuenf Zahlen, Ruhetag Sonntag, Replay abende (06)."
         },
         {
           "id": "ap_onboarding",
@@ -518,7 +528,9 @@
             "ap_bildschirm_verhandlung",
             "ap_abendabschluss"
           ],
-          "ergebnis": "erste Viertelstunde ohne Textwand"
+          "ergebnis": "erste Viertelstunde ohne Textwand",
+          "status": "erledigt",
+          "stand": "2026-11-30: gefuehrter Einstieg in acht Schritten aus dem Protokoll (06)."
         },
         {
           "id": "ap_hauptmenue",
@@ -536,7 +548,9 @@
             "ap_spielstand",
             "ap_texte_tr"
           ],
-          "ergebnis": "Start ohne Editor"
+          "ergebnis": "Start ohne Editor",
+          "status": "erledigt",
+          "stand": "2026-11-30: Hauptmenue, Einstellungen, Pause, Spielstandauswahl (06)."
         },
         {
           "id": "ap_fahrzeug_backen",
@@ -554,7 +568,9 @@
           "abhaengigkeiten": [
             "ap_graubox_kanon"
           ],
-          "ergebnis": "G10 behoben"
+          "ergebnis": "G10 behoben",
+          "status": "erledigt",
+          "stand": "2026-11-30: Fahrzeuge gebacken, Draw-Calls an der Kreuzung -39 Prozent; Messung auf Zielhardware offen (06)."
         },
         {
           "id": "ap_spieltest_t2",
@@ -716,7 +732,9 @@
           "abhaengigkeiten": [
             "ap_spieltest_t2"
           ],
-          "ergebnis": "Delegationswand entschaerft"
+          "ergebnis": "Delegationswand entschaerft",
+          "status": "erledigt",
+          "stand": "2026-11-30 (AP30, AP34): Mitarbeiter mit Lebenslauf, Lernkurve, Stimmung, Hebebuehnen, Kundenwerkstatt (06)."
         },
         {
           "id": "ap_ausbau_hof",
@@ -734,7 +752,9 @@
           "abhaengigkeiten": [
             "ap_werkstatt_personal"
           ],
-          "ergebnis": "Aufbau sichtbar"
+          "ergebnis": "Aufbau sichtbar",
+          "status": "erledigt",
+          "stand": "2026-11-30 (AP26, AP27): Bau-Engine K10 mit Stufen, Ausbau-Fenster und 3D-Hof (06)."
         },
         {
           "id": "ap_erfolgsbuch",
