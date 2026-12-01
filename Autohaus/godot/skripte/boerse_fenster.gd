@@ -216,6 +216,7 @@ func _besichtigung() -> void:
 		_gutachten_zeigen(d, a["gutachten"])
 	if spiel.konfig.get("diagnose", false):
 		_betrugshinweise_zeigen(d, a)
+		_mangelhinweise_zeigen(d, a)
 	# E der eine Satz zur naechsten Stufe
 	var erreicht := spiel.pruefstufe(a)
 	var n := KernSpiel.naechste_pruefstufe(spiel.inspektion, int(info["marktwert_cent"]),
@@ -304,6 +305,32 @@ func _betrugshinweise_zeigen(d: VBoxContainer, a: Dictionary) -> void:
 			"name_" + T.sprache, m))}), 13, GUT))
 	if a.get("verdacht_tacho", false) and not "tachomanipulation" in a.get("betrug_erkannt", []):
 		d.add_child(label(T.t("besichtigung.verdacht_tacho.zeile"), 13, WARNUNG))
+
+
+## Hinweise auf Maengel (AP54, K9 mangelarten): je gefundener Mangel sein Name, die Hinweise im Wortlaut aus
+## inspektion.json und der Lehrsatz. Die Mangelart kommt aus dem Kern (spiel.mangelarten), der Text aus K9.
+func _mangelhinweise_zeigen(d: VBoxContainer, a: Dictionary) -> void:
+	var gefunden: Array = a.get("mangelhinweise", [])
+	if gefunden.is_empty():
+		return
+	d.add_child(label(T.t("besichtigung.hinweise_mangel.titel").to_upper(), 12, TEXT_LEISE))
+	var texte := {}
+	for m in spiel.inspektion.get("mangelarten", []):
+		texte[m["id"]] = m
+	for m in spiel.mangelarten(a):
+		var eigene: Array = gefunden.filter(func(h): return str(h).begins_with(str(m["id"]) + "_"))
+		if eigene.is_empty():
+			continue
+		var k9: Dictionary = texte.get(m["id"], {})
+		d.add_child(label(T.t("besichtigung.mangel_gefunden.zeile", {"mangel": str(k9.get("name_" + T.sprache, m["id"]))}),
+			13, WARNUNG))
+		var liste: Array = k9.get("hinweise", [])
+		for hid in eigene:
+			var i: int = str(hid).substr(str(hid).rfind("_") + 1).to_int() - 1
+			if i < liste.size():
+				d.add_child(label("     " + str(liste[i].get("text_" + T.sprache, "")), 12, TEXT))
+		if k9.has("lehrsatz_" + T.sprache):
+			d.add_child(label("     " + str(k9["lehrsatz_" + T.sprache]), 12, TEXT_LEISE))
 
 
 ## Probefahrt (Inhaberwunsch 2026-11-30): selbst fahren in der Welt oder die Runde des Verkaeufers uebernehmen.

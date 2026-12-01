@@ -105,11 +105,17 @@ def lade(pfad: str = QUELLE) -> dict:
                           "treffer": {bt: int(p["trefferwahrscheinlichkeit"]) for bt in BAUGRUPPEN if bt in p["deckt_auf"]}}
                 for p in ins["pruefschritte"] if p["id"] in gebraucht}
     betrug = {"muster": muster, "schritte": schritte, "regeln": regeln}
+    # Mangelarten mit eigenen Hinweisen (AP54): je Baugruppe in der Reihenfolge von K9, Hinweise wie beim Betrug
+    mangelarten: dict = {}
+    for m in ins["mangelarten"]:
+        mangelarten.setdefault(m["bauteil"], []).append(
+            {"id": m["id"], "mangel": m["mangel"], "schwere": m["schwere"],
+             "hinweise": [[h["pruefschritt"], int(h["erkennbarkeit_prozent"]), h["art"]] for h in m["hinweise"]]})
     # Eigene Autohaeuser und Standort-Ausbau (AP48)
     sb = json.load(open(STANDORTBAU, encoding="utf-8"))
     standortbau = {k: _ohne_kommentar(sb[k]) for k in ("bautypen", "umbau_halle_rabatt_promille",
                                                        "region_nachfrage_promille", "stufen")}
-    return {"stufen": stufen, "betriebsfuehrung": betriebsfuehrung, "betrug": betrug, "standortbau": standortbau, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
+    return {"stufen": stufen, "betriebsfuehrung": betriebsfuehrung, "betrug": betrug, "mangelarten": mangelarten, "standortbau": standortbau, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
             "fortschritt": fortschritt, "rivalen": rivalen,
             "standorte": standorte, "hof_stellplatzkosten_zehntel": round(float(hof["stellplatzkosten_eur_je_markttag"]) * 10),
             "rollen": rollen, "lernen": lernen, "fehler": fehler}
@@ -137,6 +143,7 @@ def als_gdscript(d: dict) -> str:
     zeilen.append("const BETRIEBSFUEHRUNG := " + wert(d["betriebsfuehrung"]))
     zeilen.append("const BETRUG := " + wert(d["betrug"]))
     zeilen.append("const STANDORTBAU := " + wert(d["standortbau"]))
+    zeilen.append("const MANGELARTEN := " + wert(d["mangelarten"]))
     return "\n".join(zeilen) + "\n"
 
 

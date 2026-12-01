@@ -1155,7 +1155,7 @@ def nebenquest_ereignisse(modell, kanon, quests, drehbuch, vd) -> dict:
     """Ereignisse fuer Nebenquests (AP53): 90 Spieltage Story-Bot mit Auktionen im aktuellen Spielmodus. Jedes
     Angebot wird angenommen und mit der ersten Option entschieden, sobald die uebrigen Schritte erfuellt sind."""
     seed = "replay-nq-ereignisse"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+    konfig = dict(S.SPIELMODUS_V23, startkasse_cent=10_000_000)
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -1197,6 +1197,43 @@ def nebenquest_ereignisse(modell, kanon, quests, drehbuch, vd) -> dict:
             "Bestand, Monatsabschluss, Auktionsgebot, Werkstattbeginn (AP53, 2026-12-01).", "seed": seed,
             "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag, "befehle": tu.befehle,
             "pruefwerte": dict(pruefwerte(s), nebenquests=s.nebenquests_ansicht())}
+
+
+def mangelhinweise(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Mangelarten mit eigenen Hinweisen (AP54): 30 Spieltage Story-Bot mit Diagnose im aktuellen Spielmodus; der
+    Spieler prueft jedes Angebot zusaetzlich mit Probefahrt und Fehlerspeicher. Geprueft werden die gefundenen
+    Mangelhinweise je Angebot und die Ereignisse mangel_entdeckt."""
+    seed = "replay-mangelhinweise"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    stand = {}
+    for tag in range(30):
+        for a in list(s.angebote):
+            if a["geprueft"] and not a.get("probefahrt"):
+                tu({"art": "probefahrt", "angebot": a["id"]})
+            if a["geprueft"] and "fehlerspeicher" not in a.get("schritte", []):
+                tu({"art": "pruefschritt", "angebot": a["id"], "schritt": "fehlerspeicher"})
+        for _ in range(3):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        for a in s.angebote:
+            if a.get("mangelhinweise"):
+                stand[a["id"]] = {"arten": [m["id"] for m in s.mangelarten(a)], "gefunden": list(a["mangelhinweise"])}
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    durch = {e["parameter"]["entdeckt_durch"] for e in s.protokoll.ereignisse if e["id"] == "mangel_entdeckt"}
+    assert len(durch) >= 3, durch
+    return {"name": "mangelhinweise", "beschreibung": "Mangelarten aus K9 mit eigenen Hinweisen je Pruefschritt "
+            "(AP54, 2026-12-01).", "seed": seed, "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag,
+            "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), mangelhinweise=dict(sorted(stand.items())))}
 
 
 def standortbau(modell, kanon, quests, drehbuch, vd) -> dict:
@@ -1312,7 +1349,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, betrug, nebenquests, standortbau, immobilienmarkt, rekorde, nebenquest_ereignisse, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, betrug, nebenquests, standortbau, immobilienmarkt, rekorde, nebenquest_ereignisse, mangelhinweise, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

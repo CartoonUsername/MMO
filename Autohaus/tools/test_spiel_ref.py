@@ -2044,6 +2044,37 @@ class Rivalen(unittest.TestCase):
         self.assertNotIn("rivalen", alt.schnappschuss())
 
 
+class Mangelhinweise(unittest.TestCase):
+    """AP54: Mangelarten aus K9 mit eigenen Hinweisen, nur mit dem Schalter mangelhinweise."""
+
+    def test_mangelart_passt_zur_baugruppe_und_ist_fest(self):
+        s = S.Spiel("mangel", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        for _ in range(7 * 5):
+            s.schritt()
+        gesehen = 0
+        for a in s.angebote:
+            arten = s.mangelarten(a)
+            schlecht = [bt for bt, z in a["fahrzeug"]["zustand"].items() if int(z) >= 3 and S.MANGELARTEN.get(bt)]
+            self.assertEqual([m["bauteil"] for m in arten], [bt for bt in S.P.STANDARDZUSTAND if bt in schlecht])
+            self.assertEqual(arten, s.mangelarten(a), "fest je Angebot")
+            gesehen += len(arten)
+        self.assertGreater(gesehen, 0)
+
+    def test_hinweise_beim_pruefen_und_nicht_ohne_schalter(self):
+        for konfig, erwartet in ((dict(SPIELMODUS), True), (dict(S.SPIELMODUS_V23), False)):
+            s = S.Spiel("mangel", MODELL, KANON_KERN, dict(konfig, startkasse_cent=10_000_000), QUESTS, VERHANDLUNG)
+            for _ in range(7 * 5):
+                s.schritt()
+            for a in list(s.angebote):
+                s.befehl({"art": "pruefen", "angebot": a["id"]})
+                s.befehl({"art": "probefahrt", "angebot": a["id"]})
+            ids = [e for e in s.protokoll.ereignisse if e["id"] == "mangel_entdeckt"]
+            self.assertEqual(bool(ids), erwartet)
+            for e in ids:
+                a = next(x for x in s.angebote if x["id"] == e["parameter"]["fahrzeug"])
+                self.assertIn(e["parameter"]["mangel"], [m["mangel"] for m in s.mangelarten(a)])
+
+
 class Betrugsmuster(unittest.TestCase):
     """AP39: Wasserschaden, gefaelschte Papiere, Strohmann-Haendler, Scheinangebot mit Vorkasse (K9)."""
 

@@ -6401,6 +6401,16 @@
         "other": "{name}: {anzahl} in a row"
       },
       "bildschirm": "hof"
+    },
+    "besichtigung.hinweise_mangel.titel": {
+      "de": "Hinweise auf Mängel",
+      "en": "Signs of defects",
+      "bildschirm": "besichtigung"
+    },
+    "besichtigung.mangel_gefunden.zeile": {
+      "de": "▲  Vermutlich {mangel}",
+      "en": "▲  Probably {mangel}",
+      "bildschirm": "besichtigung"
     }
   }
 }

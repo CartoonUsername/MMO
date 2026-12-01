@@ -424,3 +424,20 @@ func test_nebenquest_ereignisse() -> void:
 		"Auftragsbuch")
 	soll.erase("nebenquests")
 	_vergleiche(_pruefwerte(s), soll, "nebenquest_ereignisse")
+
+
+func test_mangelhinweise() -> void:
+	# Mangelarten mit eigenen Hinweisen (AP54): dieselben mangel_entdeckt-Ereignisse und Angebote wie in Python.
+	var r := _replay("mangelhinweise")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	var hinweise: Dictionary = soll["mangelhinweise"]
+	for a in s.angebote:
+		if hinweise.has(a["id"]) and a.has("mangelhinweise"):
+			var arten: Array = []
+			for m in s.mangelarten(a):
+				arten.append(m["id"])
+			pruefe_gleich(arten, hinweise[a["id"]]["arten"], "Mangelarten " + str(a["id"]))
+			pruefe_gleich(a["mangelhinweise"], hinweise[a["id"]]["gefunden"], "gefundene Hinweise " + str(a["id"]))
+	soll.erase("mangelhinweise")
+	_vergleiche(_pruefwerte(s), soll, "mangelhinweise")

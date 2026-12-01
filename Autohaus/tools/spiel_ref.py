@@ -279,6 +279,7 @@ RIVALEN = AUSBAU["rivalen"]
 # Betrugsmuster (AP39): Wasserschaden, gefaelschte Papiere, Strohmann-Haendler und Scheinangebot mit Vorkasse aus K9
 # inspektion.json (Hinweise, Haeufigkeit je Quelle), ihre Pruefschritte und die Spielregeln (betrug_spielregeln).
 BETRUG = AUSBAU["betrug"]
+MANGELARTEN = AUSBAU["mangelarten"]  # AP54: je Baugruppe die Mangelarten aus K9 mit Hinweisen
 # Eigene Autohaeuser auf eigenem Grund und Ausbau aller Standorte (AP48): Zahlen in daten/standortbau.json.
 STANDORTBAU = AUSBAU["standortbau"]
 FEHLER = AUSBAU["fehler"]
@@ -372,7 +373,7 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               "rivalen": True, "betrugsmuster": True, "nebenquests": True,
               # Startkapital (AP47): voller Hof braucht rund 60.000 EUR Umlaufvermoegen; Zahl in betriebsfuehrung.json
               "startkasse_cent": AD.lade()["betriebsfuehrung"]["start"]["kasse_eur"] * 100,
-              "standortbau": True, "immobilienmarkt": True, "nebenquest_ereignisse": True}
+              "standortbau": True, "immobilienmarkt": True, "nebenquest_ereignisse": True, "mangelhinweise": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
@@ -380,7 +381,7 @@ SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "au
                   "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf",
                   "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung", "rivalen", "betrugsmuster",
                   "nebenquests", "startkasse_cent", "standortbau",
-                  "immobilienmarkt", "nebenquest_ereignisse")
+                  "immobilienmarkt", "nebenquest_ereignisse", "mangelhinweise")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -410,6 +411,7 @@ SPIELMODUS_V19 = _modus_vor("startkasse_cent")      # Replay der Nebenquests (St
 SPIELMODUS_V20 = _modus_vor("standortbau")          # vor den eigenen Autohaeusern (AP48)
 SPIELMODUS_V21 = _modus_vor("immobilienmarkt")      # Replay der eigenen Autohaeuser
 SPIELMODUS_V22 = _modus_vor("nebenquest_ereignisse")  # Replay des Immobilienmarkts (AP50)
+SPIELMODUS_V23 = _modus_vor("mangelhinweise")       # Replay der Nebenquest-Ereignisse (AP53)
 # Nebenquests (AP41, K4): ein angebotener Auftrag verfaellt nach so vielen Spieltagen, wenn er nicht angenommen wird.
 # Vorschlag (Claude); die uebrigen Zahlen (Frist, Praemie, Deckel) stehen je Auftrag in quests.json.
 NEBENQUEST_ANGEBOT_SPIELTAGE = 7
@@ -944,6 +946,7 @@ class Spiel:
             if not schon:
                 self.diagnose["besichtigungen"] += 1
             hinweise = self._hinweise_suchen(a, "sichtpruefung")
+        self._mangelhinweise_suchen(a, "sichtpruefung")
         return {"ok": True, "befunde": befunde, "hinweise": hinweise}
 
     @staticmethod
@@ -3222,6 +3225,8 @@ class Spiel:
         self._schreibe("probefahrt_durchgefuehrt", {"fahrzeug": a["id"], "mit": "spieler" if selbst is not None
                                                     else "verkaeufer", "zweck": "eigene_pruefung",
                                                     "auffaelligkeiten": befunde})
+        for schritt in ("kaltstart", "probefahrt"):  # K9: die Probefahrt beginnt mit dem Kaltstart
+            self._mangelhinweise_suchen(a, schritt)
         return {"ok": True, "befunde": befunde, "geprueft": self._vereinige([], deckt), "kosten_cent": kosten}
 
     # ------------------------------------------------------------------ Diagnose-Meisterschaft (K9, AP17)
@@ -3243,6 +3248,38 @@ class Spiel:
         if f.get("unfall", "keine") != "keine" and not f.get("unfall_offengelegt", True):
             muster.append("unfall_verschwiegen")
         return muster
+
+    def mangelarten(self, a: dict) -> list[dict]:
+        """AP54: welche Mangelart aus K9 hinter jeder mangelhaften Baugruppe (Stufe 3 oder schlechter) steckt, fest
+        je Angebot und Baugruppe gewuerfelt. Nur lesen; leer ohne den Schalter mangelhinweise. Die Preiswirkung bleibt
+        die der Zustandsstufe - die Mangelart erklaert, was der Spieler findet. Vorschlag (Claude)."""
+        if not self.konfig.get("mangelhinweise", False):
+            return []
+        nr, aus = _nummer(a["id"]), []
+        for bt in P.STANDARDZUSTAND:
+            arten = MANGELARTEN.get(bt, [])
+            if not arten or int(a["fahrzeug"]["zustand"].get(bt, 2)) < 3:
+                continue
+            i = min(len(arten) - 1, int(P._gleichverteilt(self.seed, "mangelart", nr, bt) * len(arten)))
+            aus.append(dict(arten[i], bauteil=bt))
+        return aus
+
+    def _mangelhinweise_suchen(self, a: dict, schritt: str) -> None:
+        """AP54: Hinweise der Mangelarten (K9 mangelarten.hinweise) wie die Betrugshinweise: jeder mit seiner
+        Erkennbarkeit plus Diagnosebonus. Der erste gefundene Hinweis eines Mangels schreibt mangel_entdeckt."""
+        nr = _nummer(a["id"])
+        for m in self.mangelarten(a):
+            for i, (s, erkennbar, _art) in enumerate(m["hinweise"]):
+                hid = f"{m['id']}_{i + 1}"
+                if s != schritt or hid in a.get("mangelhinweise", []):
+                    continue
+                if P._gleichverteilt(self.seed, "mangelhinweis", nr, hid) * 100 < self._mit_bonus(erkennbar):
+                    erster = not any(h.startswith(m["id"] + "_") for h in a.get("mangelhinweise", []))
+                    a.setdefault("mangelhinweise", []).append(hid)
+                    if erster:
+                        self._schreibe("mangel_entdeckt", {"fahrzeug": a["id"], "bauteil": m["bauteil"],
+                                                           "mangel": m["mangel"], "schwere": m["schwere"],
+                                                           "entdeckt_durch": schritt})
 
     def _hinweise_suchen(self, a: dict, schritt: str) -> list[str]:
         """Hinweise eines Pruefschritts auf Betrug (K9 betrugsmuster.hinweise): jeder ist mit seiner Erkennbarkeit
@@ -3536,6 +3573,7 @@ class Spiel:
         befunde = [bt for bt in P.STANDARDZUSTAND if bt in deckt and a["fahrzeug"]["zustand"].get(bt, 2) >= 3]
         vorher = list(a.get("betrug_erkannt", []))
         hinweise = self._hinweise_suchen(a, schritt)
+        self._mangelhinweise_suchen(a, schritt)
         if schritt == "papierpruefung":
             self._schreibe("papiere_geprueft", {"fahrzeug": a["id"], "dokumente": ["zb1", "zb2", "serviceheft", "hu_bericht"],
                                                 "widersprueche": len(hinweise), "dauer_minuten": PRUEFSCHRITTE[schritt]["minuten"]})

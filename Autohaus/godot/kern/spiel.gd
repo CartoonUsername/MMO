@@ -179,6 +179,14 @@ const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbew
 	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
 	"markenvertrag": true, "saisonplanung": true, "rivalen": true, "betrugsmuster": true, "nebenquests": true,
 	"startkasse_cent": KernAusbauDaten.BETRIEBSFUEHRUNG["start"]["kasse_eur"] * 100, "standortbau": true,
+	"immobilienmarkt": true, "nebenquest_ereignisse": true, "mangelhinweise": true}
+## Der Spielmodus vor den Mangelhinweisen AP54 (bis 2026-12-01).
+const SPIELMODUS_V23 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
+	"markenvertrag": true, "saisonplanung": true, "rivalen": true, "betrugsmuster": true, "nebenquests": true,
+	"startkasse_cent": KernAusbauDaten.BETRIEBSFUEHRUNG["start"]["kasse_eur"] * 100, "standortbau": true,
 	"immobilienmarkt": true, "nebenquest_ereignisse": true}
 ## Der Spielmodus vor den Ereignissen fuer Nebenquests AP53 (bis 2026-12-01).
 const SPIELMODUS_V22 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -1091,6 +1099,7 @@ func _pruefen(b: Dictionary) -> Dictionary:
 		if not schon:
 			diagnose["besichtigungen"] = int(diagnose["besichtigungen"]) + 1
 		hinweise = _hinweise_suchen(a, "sichtpruefung")
+	_mangelhinweise_suchen(a, "sichtpruefung")
 	return {"ok": true, "befunde": befunde, "hinweise": hinweise}
 
 
@@ -3637,6 +3646,8 @@ func _probefahrt(b: Dictionary) -> Dictionary:
 			befunde.append(bt)
 	_schreibe("probefahrt_durchgefuehrt", {"fahrzeug": a["id"], "mit": "spieler" if selbst != null else "verkaeufer",
 		"zweck": "eigene_pruefung", "auffaelligkeiten": befunde})
+	for schritt in ["kaltstart", "probefahrt"]:  # K9: die Probefahrt beginnt mit dem Kaltstart
+		_mangelhinweise_suchen(a, schritt)
 	return {"ok": true, "befunde": befunde, "geprueft": _vereinige([], deckt), "kosten_cent": kosten}
 
 
@@ -3710,6 +3721,45 @@ static func _hinweistabelle(muster: String) -> Array:
 	if BETRUGSHINWEISE.has(muster):
 		return BETRUGSHINWEISE[muster]
 	return KernAusbauDaten.BETRUG["muster"][muster]["hinweise"]
+
+
+## AP54, Spiegel von spiel_ref.mangelarten: die Mangelart aus K9 hinter jeder Baugruppe ab Stufe 3. Nur lesen.
+func mangelarten(a: Dictionary) -> Array:
+	var aus: Array = []
+	if not konfig.get("mangelhinweise", false):
+		return aus
+	var nr := _nummer(a["id"])
+	for bt in KernBewertung.STANDARDZUSTAND:
+		var arten: Array = KernAusbauDaten.MANGELARTEN.get(bt, [])
+		if arten.is_empty() or int(a["fahrzeug"]["zustand"].get(bt, 2)) < 3:
+			continue
+		var i := mini(arten.size() - 1, int(KernMarkt.gleichverteilt([seed, "mangelart", nr, bt]) * arten.size()))
+		var m: Dictionary = (arten[i] as Dictionary).duplicate(true)
+		m["bauteil"] = bt
+		aus.append(m)
+	return aus
+
+
+## AP54, Spiegel von spiel_ref._mangelhinweise_suchen.
+func _mangelhinweise_suchen(a: Dictionary, schritt: String) -> void:
+	var nr := _nummer(a["id"])
+	for m in mangelarten(a):
+		var liste: Array = m["hinweise"]
+		for i in liste.size():
+			var hid := "%s_%d" % [m["id"], i + 1]
+			if liste[i][0] != schritt or hid in a.get("mangelhinweise", []):
+				continue
+			if KernMarkt.gleichverteilt([seed, "mangelhinweis", nr, hid]) * 100 < float(_mit_bonus(int(liste[i][1]))):
+				var erster := true
+				for h in a.get("mangelhinweise", []):
+					if str(h).begins_with(str(m["id"]) + "_"):
+						erster = false
+				if not a.has("mangelhinweise"):
+					a["mangelhinweise"] = []
+				a["mangelhinweise"].append(hid)
+				if erster:
+					_schreibe("mangel_entdeckt", {"fahrzeug": a["id"], "bauteil": m["bauteil"], "mangel": m["mangel"],
+						"schwere": m["schwere"], "entdeckt_durch": schritt})
 
 
 func _hinweise_suchen(a: Dictionary, schritt: String) -> Array:
@@ -4031,6 +4081,7 @@ func _schritt_ausfuehren(a: Dictionary, schritt: String, treffer: Dictionary) ->
 			befunde.append(bt)
 	var vorher: Array = (a.get("betrug_erkannt", []) as Array).duplicate()
 	var hinweise := _hinweise_suchen(a, schritt)
+	_mangelhinweise_suchen(a, schritt)
 	if schritt == "papierpruefung":
 		_schreibe("papiere_geprueft", {"fahrzeug": a["id"], "dokumente": ["zb1", "zb2", "serviceheft", "hu_bericht"],
 			"widersprueche": hinweise.size(), "dauer_minuten": int(PRUEFSCHRITTE[schritt]["minuten"])})
