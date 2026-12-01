@@ -850,7 +850,7 @@
           ],
           "ergebnis": "keine Geldquelle ohne Handlung",
           "status": "in_arbeit",
-          "stand": "2026-12-01 (AP43): tools/lasttest.py, drei Jahre stabil (Invarianten, Schnappschuss, 15-20 s je Seed). Befund: der ehrliche Bot geht in 4-5 von 5 Seeds im ersten Jahr pleite (Durchsatz zu gering, keine Kreditnutzung). Kalibrierung offen (Vorschlag in 06)."
+          "stand": "2026-12-01 (AP43): tools/lasttest.py, drei Jahre stabil (Invarianten, Schnappschuss, 15-20 s je Seed). Befund: der ehrliche Bot geht in 4-5 von 5 Seeds im ersten Jahr pleite (Durchsatz zu gering, keine Kreditnutzung). Kalibrierung offen (Vorschlag in 06). 2026-12-01 (AP47): Startkapital 90.000 EUR nach Messung (1 Jahr: 0 von 5 pleite; 3 Jahre: 3 von 5 stabil). Offen: Bot mit Saisonplanung, erneute Dreijahresmessung."
         },
         {
           "id": "ap_spieltest_t4",

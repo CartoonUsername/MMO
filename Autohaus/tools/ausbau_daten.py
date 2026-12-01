@@ -86,7 +86,8 @@ def lade(pfad: str = QUELLE) -> dict:
     # Betriebsfuehrung (AP29 bis AP34, bis 2026-12-01 Konstanten im Kern): nur die Fachbereiche, ohne Kopf
     bf = json.load(open(BETRIEBSFUEHRUNG, encoding="utf-8"))
     betriebsfuehrung = {k: _ohne_kommentar(bf[k]) for k in
-                        ("zweigbetrieb", "personal", "verkaufsprodukte", "inserate", "einkauf", "kundenwerkstatt")}
+                        ("start", "zweigbetrieb", "personal", "verkaufsprodukte", "inserate", "einkauf",
+                                    "kundenwerkstatt")}
     # Betrugsmuster (AP39): die vier Muster ohne eigenen Code-Pfad aus K9 inspektion.json, ihre Pruefschritte und die
     # Spielregeln (betrug_spielregeln); Hinweise als [Pruefschritt, Erkennbarkeit, Art] in der Reihenfolge von K9
     ins = json.load(open(INSPEKTION, encoding="utf-8"))

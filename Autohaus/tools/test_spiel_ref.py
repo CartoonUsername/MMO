@@ -857,13 +857,24 @@ class Zertifizierung(unittest.TestCase):
 SPIELMODUS = S.SPIELMODUS
 
 
+class Startkapital(unittest.TestCase):
+    """AP47: Startkasse aus daten/betriebsfuehrung.json; der Spielmodus davor (V19) beginnt mit 48.500 EUR."""
+
+    def test_startkasse(self):
+        s = S.Spiel("start", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        self.assertEqual(s.kasse_cent, 9_000_000)
+        alt = S.Spiel("start", MODELL, KANON_KERN, dict(S.SPIELMODUS_V19), QUESTS, VERHANDLUNG)
+        self.assertEqual(alt.kasse_cent, 4_850_000)
+
+
 class V8Betrieb(unittest.TestCase):
     """V8 im Spielkern: Fixkosten, Stellplaetze, Wettbewerb; Kennzahlen im Zielband (Vorschlag Claude)."""
 
     def test_fixkosten_je_markttag(self):
         s = S.Spiel("v8", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
         self.assertEqual(s.fixkosten_je_markttag_cent(), 7714, "(350+150+110+90+160+1300) / 28 Markttage")
-        ohne = S.Spiel("v8", MODELL, KANON_KERN, {"verkaufsgespraech": "spieler"}, QUESTS, VERHANDLUNG)
+        ohne = S.Spiel("v8", MODELL, KANON_KERN, {"verkaufsgespraech": "spieler",
+                                                   "startkasse_cent": SPIELMODUS["startkasse_cent"]}, QUESTS, VERHANDLUNG)
         s.schritt()
         ohne.schritt()
         self.assertEqual(ohne.kasse_cent - s.kasse_cent, 7714)

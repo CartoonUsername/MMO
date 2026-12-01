@@ -342,14 +342,16 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               "zweigbetriebe": True, "mitarbeiter": True, "verkaufsprodukte": True,
               "inserate": True, "einkauf": True, "kundenwerkstatt": True,
               "rangaufstieg": True, "markenvertrag": True, "saisonplanung": True,
-              "rivalen": True, "betrugsmuster": True, "nebenquests": True}
+              "rivalen": True, "betrugsmuster": True, "nebenquests": True,
+              # Startkapital (AP47): voller Hof braucht rund 60.000 EUR Umlaufvermoegen; Zahl in betriebsfuehrung.json
+              "startkasse_cent": AD.lade()["betriebsfuehrung"]["start"]["kasse_eur"] * 100}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
 SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "ausbau", "immobilien", "zweigbetriebe",
                   "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf",
                   "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung", "rivalen", "betrugsmuster",
-                  "nebenquests")
+                  "nebenquests", "startkasse_cent")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -375,6 +377,7 @@ SPIELMODUS_V15 = _modus_vor("saisonplanung")        # Replay des Markenvertrags
 SPIELMODUS_V16 = _modus_vor("rivalen")              # Replay von Saison und Winterlager
 SPIELMODUS_V17 = _modus_vor("betrugsmuster")        # Replay der Rivalen
 SPIELMODUS_V18 = _modus_vor("nebenquests")          # Replay der Betrugsmuster
+SPIELMODUS_V19 = _modus_vor("startkasse_cent")      # Replay der Nebenquests (Startkasse 48.500 EUR aus KONFIG)
 # Nebenquests (AP41, K4): ein angebotener Auftrag verfaellt nach so vielen Spieltagen, wenn er nicht angenommen wird.
 # Vorschlag (Claude); die uebrigen Zahlen (Frist, Praemie, Deckel) stehen je Auftrag in quests.json.
 NEBENQUEST_ANGEBOT_SPIELTAGE = 7

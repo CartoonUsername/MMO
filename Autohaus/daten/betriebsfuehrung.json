@@ -6,6 +6,10 @@
   "titel": "Betriebsfuehrung: Zweigbetrieb, Personal, Verkaufsprodukte, Inserate, Einkauf, Kundenwerkstatt",
   "status": "Vorschlag (Claude, autorisiert nach CLAUDE.md; Inhaberwuensche V24 bis V26). Zahlen aus K1 und K10, wo angegeben, sonst Schaetzung.",
   "_hinweis": "Die Zahlen aus AP29 bis AP34 standen bis 2026-12-01 als Konstanten im Python- und Godot-Kern (Datenschuld). Sie sind unveraendert hierher gezogen; alle Replays sind byte-gleich geblieben. Geld in Euro, Anteile in Promille oder Prozent wie im Schluesselnamen.",
+  "start": {
+    "_quelle": "AP47, Vorschlag (Claude, autorisiert; Inhaber 2026-12-01: 'setz deinen Vorschlag fuer die Wirtschaft um'). Lasttest tools/lasttest.py: mit 48.500 EUR ging der ehrliche Bot in 5 von 5 Seeds im ersten Jahr pleite, weil ein voller Hof mit 7 Autos rund 60.000 EUR bindet und die Kasse nur 3 bis 4 Autos traegt (Kapital als Engpass, nicht Angebote: mehr Angebote je Spieltag aenderten nichts). Gemessen je 5 Seeds ueber ein Jahr: 65.000 EUR 2 pleite, 75.000 EUR 2 pleite, 90.000 EUR 0 pleite bei Umsatzrendite +0,4 bis +3,4 Prozent. Gilt mit dem Schalter startkapital im Spielmodus.",
+    "kasse_eur": 90000
+  },
   "zweigbetrieb": {
     "_quelle": "AP29, K10 standorte und mitarbeiter (Vollkosten Hofleitung 4.148 EUR je Marktmonat, Test gegen betrieb.json); Ueberfuehrung und Schwerpunkt Vorschlag Claude.",
     "hofleitung_eur_monat": 4148,
@@ -14,7 +18,13 @@
   },
   "personal": {
     "_quelle": "AP30, K10 mitarbeiter; Arbeitgeberaufschlag 22 Prozent und Verkaeuferprovision 10 Prozent vom Rohertrag, mindestens 100 EUR je Verkauf, Verkaeufer-Hebel 25 Prozent je Kopf, gedeckelt bei 50 (K1); Anzeige, Fristen, Material im Haus und Hoechstzahlen Vorschlag Claude.",
-    "einstellbar": ["mechaniker", "werkstattmeister", "verkaeufer", "aufbereiter", "einkaeufer"],
+    "einstellbar": [
+      "mechaniker",
+      "werkstattmeister",
+      "verkaeufer",
+      "aufbereiter",
+      "einkaeufer"
+    ],
     "anzeige_eur": 120,
     "bewerber_markttage": 14,
     "kuendigungsfrist_markttage": 28,
@@ -24,29 +34,157 @@
     "verkaeufer_deckel_promille": 500,
     "provision_prozent": 10,
     "provision_min_eur": 100,
-    "max": {"werkstattmeister": 1, "verkaeufer": 2, "aufbereiter": 2},
-    "stimmungen": ["kuendigungsbereit", "unzufrieden", "neutral", "zufrieden", "begeistert"],
+    "max": {
+      "werkstattmeister": 1,
+      "verkaeufer": 2,
+      "aufbereiter": 2
+    },
+    "stimmungen": [
+      "kuendigungsbereit",
+      "unzufrieden",
+      "neutral",
+      "zufrieden",
+      "begeistert"
+    ],
     "_stimmung_fehler_prozent": "Fehlerwahrscheinlichkeit je Stimmung (gleiche Reihenfolge wie stimmungen) in Prozent der K10-Werte.",
-    "stimmung_fehler_prozent": [150, 125, 100, 90, 80],
-    "vornamen": ["Anja", "Bernd", "Cem", "Dana", "Emil", "Frieda", "Gerrit", "Hilal", "Ivo", "Jana", "Kai", "Lotte", "Mats", "Nele", "Ole", "Pia"],
-    "nachnamen": ["Albers", "Brink", "Claasen", "Dreyer", "Engel", "Focke", "Grote", "Hinz", "Iken", "Janssen", "Kruse", "Lohmann", "Meinke", "Nolte", "Ortmann", "Petersen"]
+    "stimmung_fehler_prozent": [
+      150,
+      125,
+      100,
+      90,
+      80
+    ],
+    "vornamen": [
+      "Anja",
+      "Bernd",
+      "Cem",
+      "Dana",
+      "Emil",
+      "Frieda",
+      "Gerrit",
+      "Hilal",
+      "Ivo",
+      "Jana",
+      "Kai",
+      "Lotte",
+      "Mats",
+      "Nele",
+      "Ole",
+      "Pia"
+    ],
+    "nachnamen": [
+      "Albers",
+      "Brink",
+      "Claasen",
+      "Dreyer",
+      "Engel",
+      "Focke",
+      "Grote",
+      "Hinz",
+      "Iken",
+      "Janssen",
+      "Kruse",
+      "Lohmann",
+      "Meinke",
+      "Nolte",
+      "Ortmann",
+      "Petersen"
+    ]
   },
   "verkaufsprodukte": {
     "_quelle": "AP31, K1 finanzierung (Vermittlungsquote, Provision 200 bis 600 EUR), K1 gewaehrleistung.garantieprodukt, K1 nebenkosten.zulassung_dienstleistung_eur 110; Mindestverkaeufe, Leasingalter, Nachfrageplus und Winterraeder Vorschlag Claude.",
-    "produkte": ["garantie", "zulassung", "winterraeder"],
-    "bank": {"ort": "regionalbank_grauthal", "mindest_verkaeufe": 5, "nachfrage_promille": 1080, "leasing_hoechstalter": 4, "leasing_promille": 400, "laufzeiten": [36, 48, 60]},
+    "produkte": [
+      "garantie",
+      "zulassung",
+      "winterraeder"
+    ],
+    "bank": {
+      "ort": "regionalbank_grauthal",
+      "mindest_verkaeufe": 5,
+      "nachfrage_promille": 1080,
+      "leasing_hoechstalter": 4,
+      "leasing_promille": 400,
+      "laufzeiten": [
+        36,
+        48,
+        60
+      ]
+    },
     "zusatz": {
-      "zulassung": {"erloes_eur": [110, 110], "aufwand_promille": 300, "quote_promille": 600, "monate": []},
-      "winterraeder": {"erloes_eur": [480, 900], "aufwand_promille": 700, "quote_promille": 200, "monate": [10, 11, 12, 1, 2]}
+      "zulassung": {
+        "erloes_eur": [
+          110,
+          110
+        ],
+        "aufwand_promille": 300,
+        "quote_promille": 600,
+        "monate": []
+      },
+      "winterraeder": {
+        "erloes_eur": [
+          480,
+          900
+        ],
+        "aufwand_promille": 700,
+        "quote_promille": 200,
+        "monate": [
+          10,
+          11,
+          12,
+          1,
+          2
+        ]
+      }
     }
   },
   "inserate": {
     "_quelle": "AP32, K1 verkaufswahrscheinlichkeit.sichtbarkeit (Kanalkosten im Kern), K10 fotoplatz (15 Prozent mehr Anfragen mit Profifotos); Minuten und Werbestufen Vorschlag Claude.",
-    "kanaele": ["hof", "onlineboerse", "anzeigenblatt"],
-    "fotos": {"keine": {"anzahl": 0, "minuten": 0}, "handy": {"anzahl": 5, "minuten": 5}, "sorgfaeltig": {"anzahl": 12, "minuten": 15}, "profi": {"anzahl": 20, "minuten": 25}},
-    "minuten": {"grund": 5, "beschreibung": 10},
+    "kanaele": [
+      "hof",
+      "onlineboerse",
+      "anzeigenblatt"
+    ],
+    "fotos": {
+      "keine": {
+        "anzahl": 0,
+        "minuten": 0
+      },
+      "handy": {
+        "anzahl": 5,
+        "minuten": 5
+      },
+      "sorgfaeltig": {
+        "anzahl": 12,
+        "minuten": 15
+      },
+      "profi": {
+        "anzahl": 20,
+        "minuten": 25
+      }
+    },
+    "minuten": {
+      "grund": 5,
+      "beschreibung": 10
+    },
     "profi_promille": 1150,
-    "werbung": [{"kosten_eur": 0, "promille": 0}, {"kosten_eur": 250, "promille": 50}, {"kosten_eur": 600, "promille": 100}, {"kosten_eur": 1200, "promille": 150}]
+    "werbung": [
+      {
+        "kosten_eur": 0,
+        "promille": 0
+      },
+      {
+        "kosten_eur": 250,
+        "promille": 50
+      },
+      {
+        "kosten_eur": 600,
+        "promille": 100
+      },
+      {
+        "kosten_eur": 1200,
+        "promille": 150
+      }
+    ]
   },
   "einkauf": {
     "_quelle": "AP33, K10 einkaeufer; Reserve, Paketgroesse und Paketrabatt Vorschlag Claude. paket_nummer ist der Startwert der Angebotsnummern fuer Pakete (Zufallsanlass), keine Spielzahl.",
@@ -58,9 +196,26 @@
   },
   "kundenwerkstatt": {
     "_quelle": "AP34, K1 servicegeschaeft (250 EUR Deckungsbeitrag je Hebebuehne und Markttag im Kern); Arbeitsdauer, Streuung, Puffer und Nachlass bei Verspaetung Vorschlag Claude.",
-    "arbeiten": ["inspektion", "reifenwechsel", "bremsen", "hu_vorbereitung", "zahnriemen", "kupplung"],
-    "arbeit_tage": {"inspektion": 1, "reifenwechsel": 1, "bremsen": 2, "hu_vorbereitung": 2, "zahnriemen": 3, "kupplung": 4},
-    "streuung_prozent": [80, 120],
+    "arbeiten": [
+      "inspektion",
+      "reifenwechsel",
+      "bremsen",
+      "hu_vorbereitung",
+      "zahnriemen",
+      "kupplung"
+    ],
+    "arbeit_tage": {
+      "inspektion": 1,
+      "reifenwechsel": 1,
+      "bremsen": 2,
+      "hu_vorbereitung": 2,
+      "zahnriemen": 3,
+      "kupplung": 4
+    },
+    "streuung_prozent": [
+      80,
+      120
+    ],
     "puffer_markttage": 7,
     "verspaetung_promille": 700
   }
