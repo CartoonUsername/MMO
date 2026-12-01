@@ -140,6 +140,18 @@ func _mat(farbe: Color, rauheit: float = 0.9) -> StandardMaterial3D:
 	return m
 
 
+const FASSADE := preload("res://shader/fassade.gdshader")
+const BODEN_SHADER := preload("res://shader/boden.gdshader")
+
+
+## Material aus einem Shader mit Grundfarbe (Fassade, Boden); Vorschlag Claude 2026-12-01.
+func _shader_mat(shader: Shader, farbe: Color) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = shader
+	m.set_shader_parameter("farbe", farbe)
+	return m
+
+
 func _polygon_mesh(poly: Array, y: float, farbe: Color, rauheit: float = 0.95) -> MeshInstance3D:
 	var pv := PackedVector2Array()
 	for q in poly:
@@ -194,7 +206,9 @@ func _boden() -> void:
 	var mx: Array = karte["massstab"]["welt_max"]
 	for f in karte["flaechen"]:
 		var farbe := Color(f["farbe"][0], f["farbe"][1], f["farbe"][2])
-		add_child(_polygon_mesh(f["polygon"], 0.0 if f["art"] == "land" else 0.01, farbe))
+		var flaeche := _polygon_mesh(f["polygon"], 0.0 if f["art"] == "land" else 0.01, farbe)
+		flaeche.material_override = _shader_mat(BODEN_SHADER, farbe)  # Wiesen und Flaechen mit Farbvariation
+		add_child(flaeche)
 	var groesse := Vector3(float(mx[0] - mn[0]), 2.0, float(mx[1] - mn[1]))
 	_box_kollision(Vector3((mn[0] + mx[0]) * 0.5, -1.0, (mn[1] + mx[1]) * 0.5), groesse, 0.0)
 	# Rand der Welt: Waende, damit niemand ins Leere faehrt
@@ -244,7 +258,9 @@ func _ufer(a: Vector2, b: Vector2, bruecken: Array) -> void:
 func _strasse(s: Dictionary) -> void:
 	var feldweg: bool = s.get("belag", "") == "feldweg"
 	var farbe := Color(0.47, 0.40, 0.30) if feldweg else Color(0.36, 0.37, 0.39)
-	add_child(_band(s["linie"], float(s["breite"]), STRASSE_Y, _mat(farbe, 0.95)))
+	var belag := _shader_mat(BODEN_SHADER, farbe)  # Flicken und Spuren, ohne Sandton
+	belag.set_shader_parameter("trocken", 1.0 if feldweg else 0.0)
+	add_child(_band(s["linie"], float(s["breite"]), STRASSE_Y, belag))
 	if s.get("bruecke", false):
 		var gelaender := _mat(Color(0.55, 0.56, 0.58), 0.7)
 		var linie: Array = s["linie"]
@@ -348,7 +364,7 @@ func _gebaeude(mitte: Vector2, groesse: Vector3, winkel: float, farbe: Color) ->
 	var m := BoxMesh.new()
 	m.size = groesse
 	mi.mesh = m
-	mi.material_override = _mat(farbe, 0.85)
+	mi.material_override = _shader_mat(FASSADE, farbe)  # Fenster je Stockwerk aus dem Shader
 	mi.transform = Transform3D(Basis(Vector3.UP, winkel), Vector3(mitte.x, groesse.y * 0.5, mitte.y))
 	add_child(mi)
 	# Dachkante und Fensterband machen aus der Kiste ein Haus
@@ -359,13 +375,14 @@ func _gebaeude(mitte: Vector2, groesse: Vector3, winkel: float, farbe: Color) ->
 	dach.material_override = _mat(farbe.darkened(0.35), 0.8)
 	dach.transform = Transform3D(Basis(Vector3.UP, winkel), Vector3(mitte.x, groesse.y + 0.2, mitte.y))
 	add_child(dach)
+	# Eingang mit Vordach statt des frueheren Fensterbands (die Fenster zeichnet jetzt der Fassaden-Shader)
 	var fenster := MeshInstance3D.new()
 	var fm := BoxMesh.new()
-	fm.size = Vector3(groesse.x * 0.85, minf(2.0, groesse.y * 0.3), 0.1)
+	fm.size = Vector3(minf(2.4, groesse.x * 0.4), minf(2.4, groesse.y * 0.6), 0.12)
 	fenster.mesh = fm
-	fenster.material_override = _mat(Color(0.25, 0.38, 0.50), 0.2)
-	fenster.transform = Transform3D(Basis(Vector3.UP, winkel), Vector3(mitte.x, minf(groesse.y * 0.5, 2.2), mitte.y)) \
-		* Transform3D(Basis(), Vector3(0, 0, -groesse.z * 0.5 - 0.05))
+	fenster.material_override = _mat(Color(0.20, 0.17, 0.14), 0.5)
+	fenster.transform = Transform3D(Basis(Vector3.UP, winkel), Vector3(mitte.x, fm.size.y * 0.5, mitte.y)) \
+		* Transform3D(Basis(), Vector3(0, 0, -groesse.z * 0.5 - 0.06))
 	add_child(fenster)
 	var kollision := _box_kollision(Vector3(mitte.x, groesse.y * 0.5, mitte.y), groesse, winkel)
 	statistik["gebaeude"] += 1
@@ -512,7 +529,7 @@ func _fuellbebauung() -> void:
 			_box_kollision(lagen[i][3], lagen[i][1], lagen[i][2])
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = mm
-		mi.material_override = _mat(je_farbe[stufe]["farbe"], 0.85)
+		mi.material_override = _shader_mat(FASSADE, je_farbe[stufe]["farbe"])  # Fenster auch an den Bloecken
 		add_child(mi)
 		statistik["gebaeude"] += lagen.size()
 
