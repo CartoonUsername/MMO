@@ -6421,6 +6421,11 @@
       "de": "{album}: {gefuellt} von {gesamt} Feldern",
       "en": "{album}: {gefuellt} of {gesamt} slots",
       "bildschirm": "hof"
+    },
+    "abschluss.demo_ende.meldung": {
+      "de": "Das war die Demo. Im vollen Spiel geht es hier weiter, dein Spielstand bleibt gespeichert.",
+      "en": "That was the demo. The full game carries on from here, and your save is kept.",
+      "bildschirm": "abschluss"
     }
   }
 }

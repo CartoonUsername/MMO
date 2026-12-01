@@ -488,6 +488,8 @@ func _offene_gespraeche() -> Array:
 func _tag_beenden() -> void:
 	if [gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster].any(func(f): return f.visible):
 		return
+	if _demo_vorbei():
+		return
 	var ziel := (spiel.markttag / spiel.faktor + 1) * spiel.faktor
 	var zu_ende := spiel.spieltag()
 	while spiel.markttag < ziel:
@@ -500,6 +502,18 @@ func _tag_beenden() -> void:
 		abend_fenster.oeffne(spiel, kanon, spiel.abendbericht(zu_ende))
 	else:
 		_zeige_faellige()
+
+
+## Demo-Build (Feature-Tag "demo", 06 Abschnitt 3.6): nach den Spieltagen aus pacing.json endet die Demo; der Stand
+## bleibt gespeichert und kann im Vollspiel weitergespielt werden. Im Vollspiel ohne Wirkung.
+func _demo_vorbei() -> bool:
+	if not OS.has_feature("demo"):
+		return false
+	if spiel.spieltag() <= int(Daten.k("pacing")["demo"]["spieltage"]):
+		return false
+	meldung.text = T.t("abschluss.demo_ende.meldung")
+	meldung.add_theme_color_override("font_color", AKZENT)
+	return true
 
 
 func _melde(r: Dictionary, gut_text: String) -> void:

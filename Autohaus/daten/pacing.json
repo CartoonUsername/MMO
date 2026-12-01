@@ -3479,5 +3479,9 @@
     "Zweigbetrieb: K10/K1 ab Spezialist, K3 9.1 ab Haus mit Namen. K6 folgt K10/K1.",
     "Erste Auktion an Tag 2 (03) gegen Haendlerauktion ab Kleinhaendler (K9): K6 nutzt den Behoerdenverkauf.",
     "Akt 4 (Auktion Lindhafen, rang_min hinterhof) gegen K9 (Haendlerauktion ab Kleinhaendler): im K6-Plan kommt der Rang vorher; ohne Rang braucht Akt 4 eine Gastkarte."
-  ]
+  ],
+  "demo": {
+    "_quelle": "06 Abschnitt 3.6 (M5 Demo): erster Spieltag plus Tag 2 bis 3. Gilt nur im Export mit dem Feature-Tag demo (export_presets.cfg); das Vollspiel kennt keine Grenze. Vorschlag (Claude, 2026-12-01).",
+    "spieltage": 3
+  }
 }
