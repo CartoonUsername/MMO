@@ -23,6 +23,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	karte = p_karte
 	welt = p_welt
 	_rng.seed = 20261129
+	_sicht_faktor = float(Einstellungen.grafik()["sicht"])
 	_kollision = StaticBody3D.new()
 	_kollision.name = "Kollision"
 	add_child(_kollision)
@@ -649,7 +650,7 @@ func _parkende_autos() -> void:
 	var vorbilder := {}
 	var n := 0
 	for l in lagen:
-		if n >= PARK_HOECHSTENS:
+		if n >= int(PARK_HOECHSTENS * minf(1.0, _sicht_faktor)):
 			break
 		var q: Vector2 = l[0]
 		if _im_wasser(q, 2.0) or _quert_strasse(q, {}, karte["strassen"]) and not _neben_strasse(q, 0.0):
@@ -667,7 +668,7 @@ func _parkende_autos() -> void:
 		var kopie: Node3D = (vorbilder[schluessel] as Node3D).duplicate()
 		kopie.name = "Parkend_%d" % n  # text-ok: Knotenname
 		kopie.transform = Transform3D(Basis(Vector3.UP, float(l[1]) + PI), Vector3(q.x, 0.0, q.y))  # Modellfront -Z
-		_sichtweite(kopie, 160.0)
+		_sichtweite(kopie, 160.0 * _sicht_faktor)
 		add_child(kopie)
 		var typ: Dictionary = typen[typ_id]
 		_box_kollision(Vector3(q.x, float(typ["hoehe"]) * 0.5, q.y), Vector3(float(typ["breite"]), float(typ["hoehe"]), float(typ["laenge"])), float(l[1]))
@@ -770,6 +771,7 @@ const POLLER_ABSTAND := 4.0
 const ZEBRA_REGIONEN := ["grauthal_mitte", "walbek", "seegrund", "lindhafen"]
 var _laternen_orte: Array = []
 var _rng_req := RandomNumberGenerator.new()
+var _sicht_faktor := 1.0  ## aus der Grafikstufe: Sichtweite der Kleinteile
 
 
 func _requisiten() -> void:
@@ -930,7 +932,7 @@ func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Mate
 		mi.multimesh = mm
 		mi.position = mitte
 		mi.material_override = mat
-		mi.visibility_range_end = sicht + KACHEL * 0.7  # Kachelrand: bis zur Ecke der Kachel noch sichtbar
+		mi.visibility_range_end = sicht * _sicht_faktor + KACHEL * 0.7  # Kachelrand: bis zur Ecke der Kachel noch sichtbar
 		add_child(mi)
 
 

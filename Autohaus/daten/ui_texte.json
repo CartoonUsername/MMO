@@ -7235,6 +7235,37 @@
       "de": "Du hast von dieser Marke noch zu wenig verkauft.",
       "en": "You have not sold enough of this brand yet.",
       "bildschirm": "alle"
+    },
+    "einstellung.grafik.beschriftung": {
+      "de": "Grafik",
+      "en": "Graphics",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.grafik_niedrig.option": {
+      "de": "Niedrig",
+      "en": "Low",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.grafik_mittel.option": {
+      "de": "Mittel",
+      "en": "Medium",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.grafik_hoch.option": {
+      "de": "Hoch",
+      "en": "High",
+      "bildschirm": "einstellung"
+    },
+    "einstellung.grafik_ultra.option": {
+      "de": "Ultra",
+      "en": "Ultra",
+      "bildschirm": "einstellung",
+      "gleich_ok": true
+    },
+    "einstellung.grafik.hinweis": {
+      "de": "Niedrig für schwache Rechner, Ultra nur mit starker Grafikkarte. Die Welt baut sich beim nächsten Betreten neu auf.",
+      "en": "Low for weaker computers, Ultra only with a strong graphics card. The world rebuilds the next time you enter it.",
+      "bildschirm": "einstellung"
     }
   }
 }

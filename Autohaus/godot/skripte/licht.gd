@@ -32,10 +32,13 @@ static func baue(eltern: Node) -> Environment:
 	env.fog_light_color = Color(0.80, 0.80, 0.78)
 	env.fog_sun_scatter = 0.12
 	env.fog_aerial_perspective = 0.6  # Ferne nimmt die Himmelsfarbe an: mehr Tiefe fuer wenig Kosten
-	env.ssao_enabled = true  # Kontaktschatten an Hauskanten und unter Autos (Forward+; im Kompatibilitaetsmodus ohne Wirkung)
+	var g := Einstellungen.grafik()  # Grafikstufe (AP66)
+	env.ssao_enabled = bool(g["ssao"])
+	RenderingServer.environment_set_ssao_quality(int(g["ssao_q"]), int(g["ssao_q"]) < 2, 0.5, 2, 50.0, 300.0)
+	env.ssil_enabled = bool(g["ssil"])  # Kontaktschatten an Hauskanten und unter Autos (Forward+; im Kompatibilitaetsmodus ohne Wirkung)
 	env.ssao_radius = 1.6
 	env.ssao_intensity = 1.6
-	env.glow_enabled = true
+	env.glow_enabled = bool(g["glow"])
 	env.glow_intensity = 0.35
 	env.glow_bloom = 0.04
 	env.adjustment_enabled = true

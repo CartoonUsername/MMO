@@ -6,8 +6,8 @@ signal geaendert
 
 
 func _init() -> void:
-	breite = 620.0
-	hoehe = 500.0
+	breite = 660.0
+	hoehe = 560.0
 
 
 func oeffne() -> void:
@@ -45,6 +45,15 @@ func zeichne() -> void:
 	var kurz := str(w["dialoge"]) != "ausfuehrlich"
 	knopf(z5, T.t("einstellung.dialoge_ausfuehrlich.option") if kurz else T.t("einstellung.dialoge_kurz.option"),
 		func(): _setze("dialoge", "ausfuehrlich" if kurz else "kurz"))
+	# Grafikstufe (AP66): vier Knoepfe, die aktuelle Stufe ist ausgegraut
+	var zg := zeile()
+	zg.add_child(label(T.t("einstellung.grafik.beschriftung"), 15, TEXT, false))
+	var namen := {"niedrig": T.t("einstellung.grafik_niedrig.option"), "mittel": T.t("einstellung.grafik_mittel.option"),
+		"hoch": T.t("einstellung.grafik_hoch.option"), "ultra": T.t("einstellung.grafik_ultra.option")}
+	for stufe in Einstellungen.GRAFIKSTUFEN:
+		var s: String = stufe
+		knopf(zg, namen[s], func(): _setze("grafik", s), str(w["grafik"]) != s)
+	inhalt.add_child(label(T.t("einstellung.grafik.hinweis"), 12, TEXT_LEISE))
 	# F17: getrennte, ausdrueckliche Erlaubnis fuer die lokale Messdatei (Vorgabe aus, nichts wird gesendet)
 	inhalt.add_child(label(T.t("einstellung.messung.hinweis"), 12, TEXT_LEISE))
 	var z6 := zeile()
