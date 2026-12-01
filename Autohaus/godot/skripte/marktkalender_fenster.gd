@@ -59,6 +59,8 @@ func zeichne() -> void:
 	inhalt.add_child(label(T.t("kalender.lager.titel", {"belegt": (a["lager"] as Array).size(), "plaetze": int(a["lagerplaetze"])}), 16, AKZENT))
 	inhalt.add_child(label(T.t("kalender.lager_hinweis.zeile", {"kosten": T.eur(KernKalkulation.cent(float(spiel.modell["winterlager"]["ein_und_auslagern_eur"]))),
 		"tage": int(spiel.modell["winterlager"]["mindestdauer_spieltage"])}), 12, TEXT_LEISE))
+	var lager_voll := spiel.bestand.filter(func(x): return x.has("lager")).size() >= spiel.lagerplaetze()
+	var mindest := int(spiel.modell["winterlager"]["mindestdauer_spieltage"])
 	for p in spiel.bestand:
 		if p.has("standort"):
 			continue
@@ -66,9 +68,9 @@ func zeichne() -> void:
 		z.add_child(label(fahrzeug_text(p["fahrzeug"]), 13, TEXT, false))
 		if p.has("lager"):
 			befehl_knopf(z, T.t("kalender.auslagern.knopf", {"tag": int(p["lager"]["seit_spieltag"]) + int(spiel.modell["winterlager"]["mindestdauer_spieltage"])}),
-				{"art": "auslagern", "fahrzeug": p["id"]})
+				{"art": "auslagern", "fahrzeug": p["id"]}, spiel.spieltag() - int(p["lager"]["seit_spieltag"]) >= mindest)
 		elif spiel._blockiert(p) == "":
-			befehl_knopf(z, T.t("kalender.einlagern.knopf"), {"art": "einlagern", "fahrzeug": p["id"]})
+			befehl_knopf(z, T.t("kalender.einlagern.knopf"), {"art": "einlagern", "fahrzeug": p["id"]}, not lager_voll)
 	knopf(zeile(), T.t("allgemein.schliessen.knopf"), schliesse)
 
 

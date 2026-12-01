@@ -13,6 +13,7 @@ bash ~/Autohaus-MMO/.claude/skills/autohaus-pruefen/scripts/pruefe.sh schnell
 | `schnell` | Datenprüfer, Datenkopie, Kernreinheit, Godot-Kerntests | unter 1 Minute |
 | `voll` | dazu alle Python-Tests (1.458 am 2026-11-30) | rund 4 Minuten, im Hintergrund starten |
 | `bilder [ordner]` | Bildlauf Spiel und Welt mit Grafik, Screenshots | rund 1 Minute, öffnet ein Fenster |
+| `klick [tage]` | Klicklauf: spielt Tage, öffnet jedes Fenster, drückt zufällig (fester Seed) alle aktiven Knöpfe; rot bei Skriptfehler, Fenster größer als 1280×720, fehlendem Text, verletzter Invariante, abweichendem Laden. `KLICK-OHNE` ist nur ein Hinweis (Knopf ohne sichtbare Wirkung, oft ein Dialog) | 20 Tage rund 2 Minuten, 60 Tage rund 10, öffnet ein Fenster; unter Linux mit `xvfb-run` |
 
 Danach die Bilder **ansehen** (Read), nicht nur die FERTIG-Zeile lesen: abgeschnittener Text, `[schluessel]` als fehlender Text, leere Flächen, Autos im Boden.
 

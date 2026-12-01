@@ -145,6 +145,18 @@ func _ready() -> void:
 	var bilder := _argument("--spiel-bilder")
 	if bilder != "":
 		_mache_bilder.call_deferred(bilder)
+	if _argument("--klicklauf") != "":
+		_klicklauf.call_deferred(int(_argument("--klicklauf")))
+
+
+## Automatischer Bedientest (skripte/klicklauf.gd): speichert nie, wechselt keine Szene.
+func _klicklauf(tage: int) -> void:
+	await Klicklauf.new(self).laufen(tage)
+	get_tree().quit()
+
+
+func _testlauf() -> bool:
+	return _argument("--spiel-bilder") != "" or _argument("--klicklauf") != ""
 
 
 func _argument(name: String) -> String:
@@ -228,6 +240,8 @@ func _fenster_offen() -> bool:
 
 ## Befehl aus einem Handelsbildschirm: im Kern ausfuehren, melden, Bildschirm neu zeichnen.
 func _auf_fenster_befehl(b: Dictionary, f: FensterBasis) -> void:
+	if b["art"] in ["probefahrt_selbst", "hinfahren"] and _argument("--klicklauf") != "":
+		return  # Szenenwechsel in die Welt prueft der Klicklauf nicht
 	if b["art"] == "probefahrt_selbst":
 		_probefahrt_selbst(b["angebot"])
 		return
@@ -273,8 +287,8 @@ func _auf_fenster_befehl(b: Dictionary, f: FensterBasis) -> void:
 
 
 func _speichern() -> void:
-	if _argument("--spiel-bilder") != "":
-		return  # der Bildmodus ueberschreibt keinen echten Spielstand
+	if _testlauf():
+		return  # Bild- und Klicklauf ueberschreiben keinen echten Spielstand
 	var r := Spielstand.speichern(spiel, PLATZ, Daten.k("preismodell"), kanon_roh, quests, Daten.k("verhandlung"),
 		Spielstand.WURZEL, FileAccess.get_sha256("res://daten/kern/manifest.json"))
 	if not r["ok"]:
@@ -527,7 +541,7 @@ func _melde(r: Dictionary, gut_text: String) -> void:
 		meldung.text = T.t("allgemein.feierabend.meldung")
 		meldung.add_theme_color_override("font_color", SCHLECHT)
 	else:
-		meldung.text = T.t("allgemein.geht_nicht.meldung", {"grund": str(r.get("grund", "?")).replace("_", " ")})
+		meldung.text = T.grund(str(r.get("grund", "?")))
 		meldung.add_theme_color_override("font_color", SCHLECHT)
 
 
@@ -660,7 +674,7 @@ func _baue_oberflaeche() -> void:
 	hof.text = _knopftext("hof.graubox.knopf")
 	hof.pressed.connect(func(): get_tree().change_scene_to_file("res://szenen/hof.tscn"))
 	fuss.add_child(hof)
-	meldung = _label("", 14, GUT)
+	meldung = _label("", 13, GUT)
 	meldung.autowrap_mode = TextServer.AUTOWRAP_OFF
 	meldung.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	meldung.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

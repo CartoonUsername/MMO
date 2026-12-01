@@ -123,6 +123,11 @@ func zeichne() -> void:
 	var handschlag := befehl_knopf(knoepfe, T.t("verhandlung.abschliessen.knopf"), _zug("abschliessen"))
 	handschlag.add_theme_font_size_override("font_size", 22)
 	handschlag.custom_minimum_size = Vector2(240, 52)
+	var offen: Array = a["einwaende_offen"]
+	if not offen.is_empty() and s.katalog[offen[0]]["hart"]:  # Handschlag bleibt erreichbar, der Grund steht vorher da
+		var hinweis := label(T.grund("harter_einwand_offen"), 12, WARNUNG)
+		hinweis.custom_minimum_size.x = 240
+		knoepfe.add_child(hinweis)
 	var neben := zeile(knoepfe)
 	befehl_knopf(neben, T.t("verhandlung.gehen_lassen.knopf"), _zug("aufgeben"))
 	knopf(neben, T.t("verhandlung.spaeter.knopf"), schliesse)

@@ -58,6 +58,9 @@ func zeichne() -> void:
 	inhalt.add_child(label(T.t("einkauf.pakete.titel"), 16, AKZENT))
 	if (a["pakete"] as Array).is_empty():
 		inhalt.add_child(label(T.t("einkauf.keine_pakete.zeile"), 13, TEXT_LEISE))
+	var paket_frei := spiel.rang_frei("leasingpakete")
+	if not paket_frei and not (a["pakete"] as Array).is_empty():
+		inhalt.add_child(label(T.grund("rang_zu_niedrig"), 13, WARNUNG))
 	for p in a["pakete"]:
 		var kasten := VBoxContainer.new()
 		inhalt.add_child(kasten)
@@ -65,7 +68,7 @@ func zeichne() -> void:
 		kopf.add_child(label(T.tn("einkauf.paket.zeile", (p["autos"] as Array).size(), {"preis": T.eur(int(p["preis_cent"])),
 			"summe": T.eur(int(p["summe_cent"])), "wert": T.eur(int(p["marktwert_cent"]))}), 15, TEXT, false))
 		befehl_knopf(kopf, T.t("einkauf.paket_kaufen.knopf"), {"art": "paket_kaufen", "paket": p["id"]},
-			int(p["preis_cent"]) <= spiel.kasse_cent)
+			paket_frei and int(p["preis_cent"]) <= spiel.kasse_cent)
 		for auto in p["autos"]:
 			kasten.add_child(label(T.t("einkauf.paket_auto.zeile", {"fahrzeug": fahrzeug_text(auto), "forderung": T.eur(int(auto["forderung_cent"]))}),
 				12, TEXT_LEISE))

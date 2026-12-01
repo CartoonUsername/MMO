@@ -52,7 +52,8 @@
     "erfolge",
     "auftraege",
     "bau",
-    "akte"
+    "akte",
+    "grund"
   ],
   "bildschirme": [
     "alle",
@@ -6524,6 +6525,716 @@
       "de": "Kunde",
       "en": "Customer",
       "bildschirm": "verhandlung"
+    },
+    "grund.abstellflaeche_belegt.meldung": {
+      "de": "Auf der Abstellfläche stehen noch Autos. Stell sie erst um.",
+      "en": "Cars are still parked on that lot. Move them first.",
+      "bildschirm": "alle"
+    },
+    "grund.aktion_unbekannt.meldung": {
+      "de": "Diese Aktion gibt es hier nicht.",
+      "en": "That action does not exist here.",
+      "bildschirm": "alle"
+    },
+    "grund.angebot_unbekannt.meldung": {
+      "de": "Das Angebot gibt es nicht mehr. Vielleicht hat es jemand anders gekauft.",
+      "en": "That offer is gone. Someone else may have bought it.",
+      "bildschirm": "alle"
+    },
+    "grund.angebot_zu_niedrig.meldung": {
+      "de": "Das Angebot ist zu niedrig. Der Verkäufer lässt sich darauf nicht ein.",
+      "en": "The offer is too low. The seller will not accept it.",
+      "bildschirm": "alle"
+    },
+    "grund.anrechnung_ueber_preis.meldung": {
+      "de": "Die Anrechnung für den Altwagen ist höher als der Preis des Autos.",
+      "en": "The trade-in allowance is higher than the price of the car.",
+      "bildschirm": "alle"
+    },
+    "grund.antwort_nicht_moeglich.meldung": {
+      "de": "Diese Antwort passt gerade nicht. Dir fehlt ein Beleg oder ein Zugeständnis.",
+      "en": "That answer does not work right now. You are missing a document or a concession.",
+      "bildschirm": "alle"
+    },
+    "grund.auftrag_nicht_angenommen.meldung": {
+      "de": "Diesen Auftrag hast du nicht angenommen.",
+      "en": "You have not accepted that job.",
+      "bildschirm": "alle"
+    },
+    "grund.auftrag_unbekannt.meldung": {
+      "de": "Diesen Auftrag gibt es nicht mehr.",
+      "en": "That job no longer exists.",
+      "bildschirm": "alle"
+    },
+    "grund.aussehen_ungueltig.meldung": {
+      "de": "Dieses Aussehen gibt es nicht. Wähle eins aus der Liste.",
+      "en": "That appearance does not exist. Pick one from the list.",
+      "bildschirm": "alle"
+    },
+    "grund.auswahl_ungueltig.meldung": {
+      "de": "Diese Auswahl gibt es nicht.",
+      "en": "That choice does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.auto_unbekannt.meldung": {
+      "de": "Dieses Auto gibt es nicht.",
+      "en": "That car does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.bauteil_nicht_hier.meldung": {
+      "de": "Diese Baugruppe kann man hier nicht machen lassen.",
+      "en": "That part cannot be done here.",
+      "bildschirm": "alle"
+    },
+    "grund.bauteil_unbekannt.meldung": {
+      "de": "Diese Baugruppe gibt es nicht.",
+      "en": "That part does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.bebaut.meldung": {
+      "de": "Auf dem Grundstück steht schon etwas.",
+      "en": "Something is already built on that plot.",
+      "bildschirm": "alle"
+    },
+    "grund.betrag_ungueltig.meldung": {
+      "de": "Der Betrag passt nicht. Gib eine Zahl größer als null ein.",
+      "en": "That amount does not work. Enter a number above zero.",
+      "bildschirm": "alle"
+    },
+    "grund.bewerber_unbekannt.meldung": {
+      "de": "Diesen Bewerber gibt es nicht mehr.",
+      "en": "That applicant is no longer available.",
+      "bildschirm": "alle"
+    },
+    "grund.budget_erschoepft.meldung": {
+      "de": "Das Budget für heute ist aufgebraucht.",
+      "en": "Today's budget is used up.",
+      "bildschirm": "alle"
+    },
+    "grund.diese_woche_schon.meldung": {
+      "de": "Das hast du diese Woche schon gemacht. Nächste Woche wieder.",
+      "en": "You have already done that this week. Try again next week.",
+      "bildschirm": "alle"
+    },
+    "grund.eingelagert.meldung": {
+      "de": "Das Auto steht im Winterlager. Hol es zuerst zurück auf den Hof.",
+      "en": "The car is in winter storage. Bring it back to the yard first.",
+      "bildschirm": "alle"
+    },
+    "grund.fahrzeug_unbekannt.meldung": {
+      "de": "Dieses Auto gibt es nicht mehr in deinem Bestand.",
+      "en": "That car is no longer in your stock.",
+      "bildschirm": "alle"
+    },
+    "grund.feierabend.meldung": {
+      "de": "Es ist Feierabend. Beende den Tag, morgen geht es weiter.",
+      "en": "The working day is over. End the day and carry on tomorrow.",
+      "bildschirm": "alle"
+    },
+    "grund.fotos_unbekannt.meldung": {
+      "de": "Diese Fotoart gibt es nicht.",
+      "en": "That kind of photo does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.frist.meldung": {
+      "de": "Die Frist ist abgelaufen.",
+      "en": "The deadline has passed.",
+      "bildschirm": "alle"
+    },
+    "grund.gespraech_unbekannt.meldung": {
+      "de": "Dieses Gespräch ist schon vorbei.",
+      "en": "That conversation is already over.",
+      "bildschirm": "alle"
+    },
+    "grund.grundstueck_unbekannt.meldung": {
+      "de": "Dieses Grundstück gibt es nicht.",
+      "en": "That plot does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.hof_voll.meldung": {
+      "de": "Der Hof ist voll. Verkaufe erst ein Auto oder baue Stellplätze aus.",
+      "en": "The yard is full. Sell a car first or build more spaces.",
+      "bildschirm": "alle"
+    },
+    "grund.hu_nicht_faellig.meldung": {
+      "de": "Die Hauptuntersuchung ist noch nicht fällig.",
+      "en": "The roadworthiness test is not due yet.",
+      "bildschirm": "alle"
+    },
+    "grund.in_arbeit.meldung": {
+      "de": "Daran wird gerade gearbeitet. Warte, bis es fertig ist.",
+      "en": "This is being worked on. Wait until it is done.",
+      "bildschirm": "alle"
+    },
+    "grund.inhaber_entscheidung.meldung": {
+      "de": "Das entscheidest du selbst, nicht dein Personal.",
+      "en": "That is your decision, not your staff's.",
+      "bildschirm": "alle"
+    },
+    "grund.kanaele_ungueltig.meldung": {
+      "de": "Diese Inseratskanäle gibt es nicht.",
+      "en": "Those listing channels do not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.kein_altfahrzeug.meldung": {
+      "de": "Der Kunde hat kein Auto zum Inzahlunggeben.",
+      "en": "The customer has no car to trade in.",
+      "bildschirm": "alle"
+    },
+    "grund.kein_angebot.meldung": {
+      "de": "Es liegt noch kein Angebot vor. Frag erst, was der Kunde bietet.",
+      "en": "There is no offer yet. Ask what the customer will pay first.",
+      "bildschirm": "alle"
+    },
+    "grund.kein_arbeitsplatz.meldung": {
+      "de": "Dafür fehlt ein Arbeitsplatz. Baue erst Hebebühne oder Waschplatz.",
+      "en": "There is no workplace for that. Build a lift or a wash bay first.",
+      "bildschirm": "alle"
+    },
+    "grund.kein_einwand.meldung": {
+      "de": "Der Kunde hat gerade keinen Einwand.",
+      "en": "The customer has no objection right now.",
+      "bildschirm": "alle"
+    },
+    "grund.kein_fotoplatz.meldung": {
+      "de": "Für Profifotos brauchst du erst einen Fotoplatz.",
+      "en": "You need a photo bay before you can take professional photos.",
+      "bildschirm": "alle"
+    },
+    "grund.kein_kredit.meldung": {
+      "de": "Die Bank gibt dir keinen Kredit.",
+      "en": "The bank will not give you a loan.",
+      "bildschirm": "alle"
+    },
+    "grund.kein_vertrag.meldung": {
+      "de": "Du hast keinen Markenvertrag.",
+      "en": "You have no brand contract.",
+      "bildschirm": "alle"
+    },
+    "grund.kein_zugriff.meldung": {
+      "de": "Das Auto steht nicht in Reichweite einer Werkstatt.",
+      "en": "The car is not within reach of a workshop.",
+      "bildschirm": "alle"
+    },
+    "grund.keine_probefahrt.meldung": {
+      "de": "Bei diesem Verkäufer gibt es keine Probefahrt.",
+      "en": "This seller does not allow test drives.",
+      "bildschirm": "alle"
+    },
+    "grund.kuendigungsbereit.meldung": {
+      "de": "Der Mitarbeiter will kündigen und übernimmt keine neuen Aufgaben.",
+      "en": "That employee wants to leave and will not do this any more.",
+      "bildschirm": "alle"
+    },
+    "grund.lager_voll.meldung": {
+      "de": "Das Winterlager ist voll.",
+      "en": "Winter storage is full.",
+      "bildschirm": "alle"
+    },
+    "grund.limit_ungueltig.meldung": {
+      "de": "Das Limit passt nicht. Gib einen Betrag größer als null ein.",
+      "en": "That limit does not work. Enter an amount above zero.",
+      "bildschirm": "alle"
+    },
+    "grund.liquiditaet.meldung": {
+      "de": "Dafür reicht das Geld in der Kasse nicht. Verkaufe erst ein Auto oder nimm einen Kredit auf.",
+      "en": "There is not enough cash for that. Sell a car first or take out a loan.",
+      "bildschirm": "alle"
+    },
+    "grund.loesung_unbekannt.meldung": {
+      "de": "Diese Lösung gibt es nicht.",
+      "en": "That solution does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.los_unbekannt.meldung": {
+      "de": "Dieses Los ist schon versteigert.",
+      "en": "That lot has already been auctioned.",
+      "bildschirm": "alle"
+    },
+    "grund.marke_unbekannt.meldung": {
+      "de": "Diese Marke gibt es nicht.",
+      "en": "That brand does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.mindestdauer.meldung": {
+      "de": "Das Auto muss noch länger im Winterlager stehen.",
+      "en": "The car has to stay in winter storage a little longer.",
+      "bildschirm": "alle"
+    },
+    "grund.minuten_ungueltig.meldung": {
+      "de": "Diese Zeitangabe passt nicht.",
+      "en": "That time does not work.",
+      "bildschirm": "alle"
+    },
+    "grund.mitarbeiter_unbekannt.meldung": {
+      "de": "Diesen Mitarbeiter gibt es nicht.",
+      "en": "That employee does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.name_ungueltig.meldung": {
+      "de": "Der Name passt nicht. Nimm einen kürzeren ohne Sonderzeichen.",
+      "en": "That name does not work. Use a shorter one without special characters.",
+      "bildschirm": "alle"
+    },
+    "grund.nicht_am_hof.meldung": {
+      "de": "Das Auto steht nicht auf dem Hof.",
+      "en": "The car is not in the yard.",
+      "bildschirm": "alle"
+    },
+    "grund.nicht_angeboten.meldung": {
+      "de": "Das wurde dir nicht angeboten.",
+      "en": "That was not offered to you.",
+      "bildschirm": "alle"
+    },
+    "grund.nicht_bewertet.meldung": {
+      "de": "Bewerte den Altwagen erst, bevor du einen Betrag nennst.",
+      "en": "Value the trade-in car before you name a figure.",
+      "bildschirm": "alle"
+    },
+    "grund.nicht_eigen.meldung": {
+      "de": "Das Grundstück gehört dir nicht.",
+      "en": "You do not own that plot.",
+      "bildschirm": "alle"
+    },
+    "grund.nicht_eingelagert.meldung": {
+      "de": "Das Auto steht nicht im Winterlager.",
+      "en": "The car is not in winter storage.",
+      "bildschirm": "alle"
+    },
+    "grund.nicht_frei.meldung": {
+      "de": "Das ist gerade nicht frei.",
+      "en": "That is not available right now.",
+      "bildschirm": "alle"
+    },
+    "grund.nicht_gepachtet.meldung": {
+      "de": "Das Grundstück hast du nicht gepachtet.",
+      "en": "You are not leasing that plot.",
+      "bildschirm": "alle"
+    },
+    "grund.nicht_interessant.meldung": {
+      "de": "Daran hat gerade niemand Interesse.",
+      "en": "Nobody is interested in that right now.",
+      "bildschirm": "alle"
+    },
+    "grund.nicht_moeglich.meldung": {
+      "de": "Das geht gerade nicht.",
+      "en": "That is not possible right now.",
+      "bildschirm": "alle"
+    },
+    "grund.nicht_noetig.meldung": {
+      "de": "Das ist nicht nötig.",
+      "en": "That is not necessary.",
+      "bildschirm": "alle"
+    },
+    "grund.nicht_vorgesehen.meldung": {
+      "de": "Das gibt es in diesem Spielstand noch nicht.",
+      "en": "That is not available in this save yet.",
+      "bildschirm": "alle"
+    },
+    "grund.noch_nicht_moeglich.meldung": {
+      "de": "Das geht erst später.",
+      "en": "That will only be possible later.",
+      "bildschirm": "alle"
+    },
+    "grund.nutzung_passt_nicht.meldung": {
+      "de": "Dafür eignet sich das Grundstück nicht.",
+      "en": "That plot is not suitable for this.",
+      "bildschirm": "alle"
+    },
+    "grund.ohne_geschichte.meldung": {
+      "de": "Das geht nur mit der Geschichte.",
+      "en": "That only works with the story.",
+      "bildschirm": "alle"
+    },
+    "grund.ohne_tagesuhr.meldung": {
+      "de": "Das geht nur mit der Tagesuhr.",
+      "en": "That only works with the day clock.",
+      "bildschirm": "alle"
+    },
+    "grund.option_unbekannt.meldung": {
+      "de": "Diese Wahl gibt es nicht.",
+      "en": "That option does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.ort_unbekannt.meldung": {
+      "de": "Diesen Ort gibt es nicht.",
+      "en": "That place does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.paket_unbekannt.meldung": {
+      "de": "Dieses Paket ist nicht mehr zu haben.",
+      "en": "That bundle is no longer available.",
+      "bildschirm": "alle"
+    },
+    "grund.preis_ungueltig.meldung": {
+      "de": "Der Preis passt nicht. Gib einen Betrag größer als null ein.",
+      "en": "That price does not work. Enter an amount above zero.",
+      "bildschirm": "alle"
+    },
+    "grund.preis_zu_niedrig.meldung": {
+      "de": "Der Preis ist zu niedrig.",
+      "en": "The price is too low.",
+      "bildschirm": "alle"
+    },
+    "grund.probefahrt_nicht_vorgesehen.meldung": {
+      "de": "Eine Probefahrt gibt es in diesem Spielstand noch nicht.",
+      "en": "Test drives are not available in this save yet.",
+      "bildschirm": "alle"
+    },
+    "grund.produkt_unbekannt.meldung": {
+      "de": "Dieses Produkt gibt es nicht.",
+      "en": "That product does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.pruefauftrag_nicht_vorgesehen.meldung": {
+      "de": "Prüfaufträge gibt es in diesem Spielstand noch nicht.",
+      "en": "Inspection orders are not available in this save yet.",
+      "bildschirm": "alle"
+    },
+    "grund.pruefung_laeuft.meldung": {
+      "de": "Die Prüfung läuft noch. Das Ergebnis kommt bald.",
+      "en": "The inspection is still running. The result will come soon.",
+      "bildschirm": "alle"
+    },
+    "grund.qualitaet_unbekannt.meldung": {
+      "de": "Diese Teilequalität gibt es nicht.",
+      "en": "That parts quality does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.rang_zu_niedrig.meldung": {
+      "de": "Dafür ist dein Händlerrang noch zu niedrig. Verkaufe mehr Autos, um aufzusteigen.",
+      "en": "Your dealer rank is too low for that. Sell more cars to move up.",
+      "bildschirm": "alle"
+    },
+    "grund.reklamation_unbekannt.meldung": {
+      "de": "Diese Reklamation gibt es nicht.",
+      "en": "That complaint does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.rolle_unbekannt.meldung": {
+      "de": "Diese Stelle gibt es nicht.",
+      "en": "That position does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.routine_gesperrt.meldung": {
+      "de": "Diese Prüfroutine kommt erst mit mehr Erfahrung.",
+      "en": "That inspection routine needs more experience.",
+      "bildschirm": "alle"
+    },
+    "grund.routine_unbekannt.meldung": {
+      "de": "Diese Prüfroutine gibt es nicht.",
+      "en": "That inspection routine does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.rueckabwicklung_zwingend.meldung": {
+      "de": "Hier bleibt nur, den Kauf rückabzuwickeln.",
+      "en": "The only option here is to reverse the sale.",
+      "bildschirm": "alle"
+    },
+    "grund.ruhetag.meldung": {
+      "de": "Heute ist Ruhetag. Morgen geht es weiter.",
+      "en": "Today is a day off. Business resumes tomorrow.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_ausgeschrieben.meldung": {
+      "de": "Die Stelle ist schon ausgeschrieben. Warte auf Bewerbungen.",
+      "en": "The position is already advertised. Wait for applications.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_beauftragt.meldung": {
+      "de": "Das ist schon beauftragt.",
+      "en": "That has already been ordered.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_besucht.meldung": {
+      "de": "Da warst du schon.",
+      "en": "You have already been there.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_bewertet.meldung": {
+      "de": "Das ist schon bewertet.",
+      "en": "That has already been valued.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_dort.meldung": {
+      "de": "Das Auto steht schon dort.",
+      "en": "The car is already there.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_eingelagert.meldung": {
+      "de": "Das Auto steht schon im Winterlager.",
+      "en": "The car is already in winter storage.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_entschieden.meldung": {
+      "de": "Das hast du schon entschieden.",
+      "en": "You have already decided that.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_erworben.meldung": {
+      "de": "Das hast du schon.",
+      "en": "You already have that.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_festgelegt.meldung": {
+      "de": "Das ist schon festgelegt.",
+      "en": "That is already set.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_gebaut.meldung": {
+      "de": "Das ist schon gebaut.",
+      "en": "That is already built.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_gefragt.meldung": {
+      "de": "Das hast du schon gefragt.",
+      "en": "You have already asked that.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_gekuendigt.meldung": {
+      "de": "Die Kündigung läuft schon.",
+      "en": "Notice has already been given.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_geprueft.meldung": {
+      "de": "Das ist schon geprüft.",
+      "en": "That has already been checked.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_gesehen.meldung": {
+      "de": "Das hast du schon gesehen.",
+      "en": "You have already seen that.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_partner.meldung": {
+      "de": "Du bist schon Vertragspartner.",
+      "en": "You are already a contract partner.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_praesentiert.meldung": {
+      "de": "Das Auto hast du schon gezeigt.",
+      "en": "You have already shown the car.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_probegefahren.meldung": {
+      "de": "Mit diesem Auto bist du schon Probe gefahren.",
+      "en": "You have already test driven this car.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_verkauft.meldung": {
+      "de": "Das Auto ist schon verkauft.",
+      "en": "The car has already been sold.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_vorhanden.meldung": {
+      "de": "Das gibt es schon.",
+      "en": "That already exists.",
+      "bildschirm": "alle"
+    },
+    "grund.schritt_unbekannt.meldung": {
+      "de": "Diesen Prüfschritt gibt es nicht.",
+      "en": "That inspection step does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.segment_unbekannt.meldung": {
+      "de": "Diese Fahrzeugklasse gibt es nicht.",
+      "en": "That vehicle class does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.sicherheit_reicht_nicht.meldung": {
+      "de": "Dafür reicht die Sicherheit nicht. Die Bank will mehr Autos im Bestand sehen.",
+      "en": "There is not enough security for that. The bank wants to see more cars in stock.",
+      "bildschirm": "alle"
+    },
+    "grund.spieler.meldung": {
+      "de": "Das machst du hier selbst im Gespräch.",
+      "en": "You do this yourself in the conversation.",
+      "bildschirm": "alle"
+    },
+    "grund.standort_unbekannt.meldung": {
+      "de": "Diesen Standort gibt es nicht.",
+      "en": "That location does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.standort_voll.meldung": {
+      "de": "Der Standort ist voll.",
+      "en": "That location is full.",
+      "bildschirm": "alle"
+    },
+    "grund.stelle_besetzt.meldung": {
+      "de": "Die Stelle ist schon besetzt.",
+      "en": "That position is already filled.",
+      "bildschirm": "alle"
+    },
+    "grund.stufe_unbekannt.meldung": {
+      "de": "Diese Stufe gibt es nicht.",
+      "en": "That stage does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.szene_unbekannt.meldung": {
+      "de": "Diese Szene gibt es nicht.",
+      "en": "That scene does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.taeuschung.meldung": {
+      "de": "Das wäre eine Täuschung. Das macht dein Hof nicht.",
+      "en": "That would be deception. Your yard does not do that.",
+      "bildschirm": "alle"
+    },
+    "grund.typ_unbekannt.meldung": {
+      "de": "Diese Bauart gibt es nicht.",
+      "en": "That type does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.umfang_unbekannt.meldung": {
+      "de": "Diesen Umfang gibt es nicht.",
+      "en": "That scope does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.unbekannter_befehl.meldung": {
+      "de": "Das versteht das Spiel nicht.",
+      "en": "The game does not understand that.",
+      "bildschirm": "alle"
+    },
+    "grund.unveraendert.meldung": {
+      "de": "Es hat sich nichts geändert.",
+      "en": "Nothing has changed.",
+      "bildschirm": "alle"
+    },
+    "grund.unverzichtbar.meldung": {
+      "de": "Darauf kannst du nicht verzichten.",
+      "en": "You cannot do without that.",
+      "bildschirm": "alle"
+    },
+    "grund.verfallen.meldung": {
+      "de": "Das Angebot ist verfallen.",
+      "en": "The offer has expired.",
+      "bildschirm": "alle"
+    },
+    "grund.vorgabe_ungueltig.meldung": {
+      "de": "Diese Vorgabe passt nicht. Prüfe Preis und Kilometer.",
+      "en": "That setting does not work. Check price and mileage.",
+      "bildschirm": "alle"
+    },
+    "grund.vorkasse_verloren.meldung": {
+      "de": "Die Vorkasse ist weg. Das Auto gab es nie.",
+      "en": "The advance payment is gone. The car never existed.",
+      "bildschirm": "alle"
+    },
+    "grund.werkstatt_unbekannt.meldung": {
+      "de": "Diese Werkstatt gibt es nicht.",
+      "en": "That workshop does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.wert_ungueltig.meldung": {
+      "de": "Der Wert passt nicht. Gib eine Zahl größer als null ein.",
+      "en": "That value does not work. Enter a number above zero.",
+      "bildschirm": "alle"
+    },
+    "grund.zahlungsunfaehig.meldung": {
+      "de": "Der Betrieb ist zahlungsunfähig. Beginne ein neues Spiel oder lade einen älteren Stand.",
+      "en": "The business is insolvent. Start a new game or load an earlier save.",
+      "bildschirm": "alle"
+    },
+    "grund.zertifikat_unbekannt.meldung": {
+      "de": "Dieses Zertifikat gibt es nicht.",
+      "en": "That certificate does not exist.",
+      "bildschirm": "alle"
+    },
+    "grund.zu_wenig_umsatz.meldung": {
+      "de": "Dafür hast du noch zu wenig verkauft.",
+      "en": "You have not sold enough for that yet.",
+      "bildschirm": "alle"
+    },
+    "grund.zug_unbekannt.meldung": {
+      "de": "Diesen Zug gibt es im Gespräch nicht.",
+      "en": "That move does not exist in the conversation.",
+      "bildschirm": "alle"
+    },
+    "grund.bewusst_gehen_gelassen.meldung": {
+      "de": "Du hast den Kunden gehen lassen.",
+      "en": "You let the customer go.",
+      "bildschirm": "alle"
+    },
+    "grund.geduld_erschoepft.meldung": {
+      "de": "Die Geduld des Kunden ist aufgebraucht.",
+      "en": "The customer has run out of patience.",
+      "bildschirm": "alle"
+    },
+    "grund.harter_einwand_offen.meldung": {
+      "de": "Der Kunde hat noch einen Einwand, der geklärt werden muss. Beantworte ihn zuerst.",
+      "en": "The customer still has an objection that must be settled. Answer it first.",
+      "bildschirm": "alle"
+    },
+    "grund.harter_einwand_unbeantwortbar.meldung": {
+      "de": "Diesen Einwand kannst du mit deinen Belegen nicht ausräumen.",
+      "en": "You cannot clear this objection with the documents you have.",
+      "bildschirm": "alle"
+    },
+    "grund.kein_aufbereiter.meldung": {
+      "de": "Dafür brauchst du einen angestellten Aufbereiter.",
+      "en": "You need an employed car valeter for that.",
+      "bildschirm": "alle"
+    },
+    "grund.kein_platz.meldung": {
+      "de": "Dafür ist kein Platz mehr frei.",
+      "en": "There is no space left for that.",
+      "bildschirm": "alle"
+    },
+    "grund.kunde_abgesprungen.meldung": {
+      "de": "Der Kunde ist gegangen.",
+      "en": "The customer has left.",
+      "bildschirm": "alle"
+    },
+    "grund.nicht_auswertbar.meldung": {
+      "de": "Das lässt sich noch nicht auswerten.",
+      "en": "That cannot be evaluated yet.",
+      "bildschirm": "alle"
+    },
+    "grund.preis_ueber_zahlungsbereitschaft.meldung": {
+      "de": "Der Preis liegt über dem, was der Kunde zahlen will. Geh mit dem Preis herunter oder gib eine Zugabe.",
+      "en": "The price is above what the customer will pay. Lower the price or offer an extra.",
+      "bildschirm": "alle"
+    },
+    "grund.schmerzgrenze_erreicht.meldung": {
+      "de": "Weiter runter geht der Kunde nicht mit. Das ist sein letztes Wort.",
+      "en": "The customer will not go any further. That is their final word.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_vereinbart.meldung": {
+      "de": "Das ist schon vereinbart.",
+      "en": "That has already been agreed.",
+      "bildschirm": "alle"
+    },
+    "grund.schon_vertrag.meldung": {
+      "de": "Du hast schon einen Markenvertrag.",
+      "en": "You already have a brand contract.",
+      "bildschirm": "alle"
+    },
+    "grund.spanne_negativ.meldung": {
+      "de": "Zu diesem Preis machst du Verlust.",
+      "en": "You would make a loss at this price.",
+      "bildschirm": "alle"
+    },
+    "grund.vertrauen_fehlt.meldung": {
+      "de": "Der Kunde traut dem Angebot noch nicht. Zeig ihm erst Belege.",
+      "en": "The customer does not trust the offer yet. Show them documents first.",
+      "bildschirm": "alle"
+    },
+    "grund.zu_teuer.meldung": {
+      "de": "Das ist dem Kunden zu teuer.",
+      "en": "That is too expensive for the customer.",
+      "bildschirm": "alle"
+    },
+    "grund.zu_teuer_eingekauft.meldung": {
+      "de": "Das Auto war im Einkauf zu teuer, um hier noch etwas zu verdienen.",
+      "en": "The car cost too much to buy to make anything here.",
+      "bildschirm": "alle"
+    },
+    "grund.zu_wenig_markenverkaeufe.meldung": {
+      "de": "Du hast von dieser Marke noch zu wenig verkauft.",
+      "en": "You have not sold enough of this brand yet.",
+      "bildschirm": "alle"
     }
   }
 }

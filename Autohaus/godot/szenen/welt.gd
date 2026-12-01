@@ -879,7 +879,7 @@ func _ort_handeln(b: Dictionary) -> void:
 		return
 	var r := spiel.befehl(b)
 	if not r.get("ok", false):
-		ort_meldung = T.t("allgemein.geht_nicht.meldung", {"grund": str(r.get("grund", "?")).replace("_", " ")})
+		ort_meldung = T.grund(str(r.get("grund", "?")))
 	elif b["art"] == "hu_vorfuehren":
 		if r["bestanden"]:
 			ort_meldung = T.t("welt.hu_bestanden.meldung")

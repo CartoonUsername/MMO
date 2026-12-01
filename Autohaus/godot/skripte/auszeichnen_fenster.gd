@@ -66,7 +66,11 @@ func zeichne() -> void:
 	if spiel.konfig.get("inserate", false):
 		_inserat(p)
 	var g := zeile()
-	befehl_knopf(g, T.t("fahrzeug.auszeichnen.knopf"), {"art": "inserieren", "fahrzeug": fahrzeug, "preis_cent": preis_cent})
+	var im_lager: bool = p.has("lager")  # aus dem Winterlager wird nicht verkauft
+	befehl_knopf(g, T.t("fahrzeug.auszeichnen.knopf"), {"art": "inserieren", "fahrzeug": fahrzeug, "preis_cent": preis_cent},
+		not im_lager)
+	if im_lager:
+		g.add_child(label(T.grund("eingelagert"), 13, WARNUNG))
 	knopf(g, T.t("allgemein.abbrechen.knopf"), schliesse)
 
 
@@ -92,8 +96,13 @@ func _inserat(p: Dictionary) -> void:
 		kn.button_pressed = k in kanaele
 	var fz := HFlowContainer.new()
 	inhalt.add_child(fz)
+	var fotoplatz: bool = not spiel.konfig.get("ausbau", false) or "fotoplatz" in spiel.ausbau["fertig"]
+	if not fotoplatz and fotos == "profi":
+		fotos = "sorgfaeltig"
 	for f in KernSpiel.FOTOS:
-		var kn := knopf(fz, _foto_name(f), func(): fotos = f; zeichne())
+		var kn := knopf(fz, _foto_name(f), func(): fotos = f; zeichne(), f != "profi" or fotoplatz)
+		if f == "profi" and not fotoplatz:
+			kn.tooltip_text = T.grund("kein_fotoplatz")
 		kn.toggle_mode = true
 		kn.button_pressed = f == fotos
 	var bk := knopf(zeile(), T.t("fahrzeug.inserat_beschreibung.knopf"), func(): beschreibung = not beschreibung; zeichne())

@@ -51,7 +51,7 @@ func _liste() -> void:
 	spalten.add_theme_constant_override("separation", 16)
 	inhalt.add_child(spalten)
 	var links := VBoxContainer.new()
-	links.custom_minimum_size.x = 440
+	links.custom_minimum_size.x = 430
 	spalten.add_child(links)
 	for a in spiel.angebote:
 		var info := spiel.angebot_info(a["id"])
@@ -65,6 +65,7 @@ func _liste() -> void:
 			k.text += "  ·  " + T.t("boerse.in_pruefung.zeile")
 		elif not (a.get("pruefstufen", []) as Array).is_empty():
 			k.text += "  ·  " + T.t("boerse.pruefergebnis.zeile")
+		k.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # lange Zeilen umbrechen statt das Fenster zu verbreitern
 		var aid: String = a["id"]
 		k.pressed.connect(func(): gewaehlt = aid; floskel_offen = ""; zeichne())
 		links.add_child(k)
@@ -291,9 +292,11 @@ func _besichtigung() -> void:
 		func(): befehl.emit({"art": "schaetzen", "angebot": aid, "wert_cent": int(feld.value) * 100}))
 	var gz := zeile(leiste)
 	var kauf := befehl_knopf(gz, T.t("besichtigung.kaufen.knopf", {"betrag": T.eur(int(a["forderung_cent"]))}),
-		{"art": "kaufen", "angebot": aid, "preis_cent": int(a["forderung_cent"])}, _vor_ort)
+		{"art": "kaufen", "angebot": aid, "preis_cent": int(a["forderung_cent"])}, _vor_ort and not spiel.hof_voll())
 	kauf.add_theme_font_size_override("font_size", 17)
 	knopf(gz, T.t("besichtigung.verhandeln.knopf"), func(): pass, false)
+	if spiel.hof_voll():
+		leiste.add_child(label(T.grund("hof_voll"), 13, WARNUNG))
 	knopf(gz, T.t("besichtigung.gehen.knopf"), func(): ansicht = "liste"; zeichne())
 
 

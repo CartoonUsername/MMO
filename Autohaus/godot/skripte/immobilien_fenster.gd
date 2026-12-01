@@ -46,10 +46,13 @@ func zeichne() -> void:
 				befehl_knopf(k, T.t("immobilien.pachten.knopf", {"betrag": T.eur(int(g["pacht_cent"]))}),
 					{"art": "grundstueck", "grundstueck": gid, "aktion": "pachten"})
 			"eigen":
+				var leer := not spiel.grundstueck_bebaut(gid)  # bebaut: weder verpachten noch verkaufen
 				befehl_knopf(k, T.t("immobilien.verpachten.knopf", {"betrag": T.eur(int(g["verpachtung_cent"]))}),
-					{"art": "grundstueck", "grundstueck": gid, "aktion": "verpachten"})
+					{"art": "grundstueck", "grundstueck": gid, "aktion": "verpachten"}, leer)
 				befehl_knopf(k, T.t("immobilien.verkaufen.knopf", {"betrag": T.eur(_erloes(int(g["wert_cent"])))}),
-					{"art": "grundstueck", "grundstueck": gid, "aktion": "verkaufen"})
+					{"art": "grundstueck", "grundstueck": gid, "aktion": "verkaufen"}, leer)
+				if not leer:
+					kasten.add_child(label(T.grund("bebaut"), 12, TEXT_LEISE))
 			"verpachtet":
 				befehl_knopf(k, T.t("immobilien.verpachtung_beenden.knopf"), {"art": "grundstueck", "grundstueck": gid,
 					"aktion": "verpachtung_beenden"})

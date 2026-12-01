@@ -130,11 +130,37 @@ lauf() {
   fi
 }
 
+## Klicklauf (2026-12-01): spielt Tage, oeffnet jedes Fenster, drueckt aktive Knoepfe; rot bei Skriptfehlern,
+## zu grossen Fenstern, fehlenden Texten, verletzten Invarianten oder abweichendem Laden. Speichert nie.
+klick() {
+  local tage="${1:-20}" g befunde
+  g="$(finde_godot)" || { echo "ROT      Godot nicht gefunden"; ROT=$((ROT + 1)); return; }
+  importiere "$g"
+  local grenze=$(( tage * 30 + 120 ))  # Sekunden; ein Skriptfehler beim Laden darf nicht endlos haengen
+  if command -v timeout >/dev/null; then
+    timeout "$grenze" "$g" --path godot --resolution 1280x720 res://szenen/spiel.tscn -- --klicklauf "$tage" --neu >"$PROTOKOLL" 2>&1
+  else
+    "$g" --path godot --resolution 1280x720 res://szenen/spiel.tscn -- --klicklauf "$tage" --neu >"$PROTOKOLL" 2>&1 &
+    local pid=$! i=0
+    while kill -0 $pid 2>/dev/null && [ $i -lt $grenze ]; do sleep 1; i=$((i + 1)); done
+    kill $pid 2>/dev/null; wait $pid 2>/dev/null
+  fi
+  befunde="$(grep -E '^KLICK-(FEHLT|ZU-GROSS|INVARIANTE|LADEN)|SCRIPT ERROR' "$PROTOKOLL" | sort -u)"
+  if grep -q '^KLICK-FERTIG' "$PROTOKOLL" && [ -z "$befunde" ]; then
+    grep '^KLICK-FERTIG' "$PROTOKOLL" | sed 's/^/ok       /'
+    grep -E '^KLICK-(OHNE|ABGELEHNT)' "$PROTOKOLL" | sed 's/^/         Hinweis: /'
+  else
+    printf 'ROT      Klicklauf\n'; printf '%s\n' "${befunde:-KLICK-FERTIG kam nicht}" | head -20 | sed 's/^/         /'
+    ROT=$((ROT + 1))
+  fi
+}
+
 case "$STUFE" in
   schnell) daten; kern ;;
   voll) daten; kern; python_tests ;;
   bilder) bilder "${2:-}" ;;
-  *) echo "Aufruf: pruefe.sh schnell | voll | bilder [ordner]"; exit 2 ;;
+  klick) klick "${2:-20}" ;;
+  *) echo "Aufruf: pruefe.sh schnell | voll | bilder [ordner] | klick [tage]"; exit 2 ;;
 esac
 printf '\n%s: %d rot, %d bekannte Abweichungen\n' "$STUFE" "$ROT" "$BEKANNT"
 [ "$ROT" -eq 0 ]

@@ -51,6 +51,14 @@ static func t(schluessel: String, werte: Dictionary = {}) -> String:
 
 
 ## Mehrzahl: de und en kennen "one" und "other" (ui_texte formate.pluralformen).
+## Warum etwas nicht geht, als ganzer Satz (grund.<code>.meldung); unbekannte Codes fallen auf "Geht nicht" zurueck.
+static func grund(code: String) -> String:
+	var schluessel := "grund.%s.meldung" % code
+	if _daten.get("schluessel", {}).has(schluessel):
+		return t(schluessel)
+	return t("allgemein.geht_nicht.meldung", {"grund": code.replace("_", " ")})
+
+
 static func tn(schluessel: String, anzahl: int, werte: Dictionary = {}) -> String:
 	var form := "one" if anzahl == 1 else "other"
 	var w := werte.duplicate()

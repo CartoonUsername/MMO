@@ -32,7 +32,8 @@ func zeichne() -> void:
 	fuell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	kopf.add_child(fuell)
 	knopf(kopf, T.t("allgemein.schliessen.knopf"), schliesse)
-	inhalt.add_child(label(T.t("werkstatt.kapazitaet_folgt.hinweis"), 12, TEXT_LEISE))
+	if not spiel.konfig.get("ausbau", false):  # mit der Bau-Engine gibt es Hebebuehnen, der Hinweis ist dann falsch
+		inhalt.add_child(label(T.t("werkstatt.kapazitaet_folgt.hinweis"), 12, TEXT_LEISE))
 	# B Brett: je Auftrag sieben Felder, gefuellt bis zur Fertigstellung
 	inhalt.add_child(label(T.t("werkstatt.brett.titel").to_upper(), 12, TEXT_LEISE))
 	if spiel.werkstatt.is_empty():

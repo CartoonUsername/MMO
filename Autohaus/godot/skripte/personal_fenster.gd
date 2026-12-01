@@ -65,12 +65,15 @@ func zeichne() -> void:
 		if m["rolle"] != "hofleitung" and m["letzter_markttag"] == null:
 			befehl_knopf(k, T.t("mitarbeiter.kuendigen.knopf"), {"art": "kuendigen", "mitarbeiter": m["id"]})
 	inhalt.add_child(label(T.t("mitarbeiter.ausschreiben.titel"), 16, AKZENT))
+	var frei := spiel.rang_frei("festanstellung")  # gesperrt mit Grund statt Ablehnung nach dem Klick
+	if not frei:
+		inhalt.add_child(label(T.grund("rang_zu_niedrig"), 13, WARNUNG))
 	var reihe := HFlowContainer.new()
 	inhalt.add_child(reihe)
 	for rolle in KernSpiel.EINSTELLBAR:
 		befehl_knopf(reihe, T.t("mitarbeiter.ausschreiben.knopf", {"rolle": rolle_name(rolle),
 			"kosten": T.eur(int(KernSpiel.PERSONAL["anzeige_eur"]) * 100)}), {"art": "ausschreiben", "rolle": rolle},
-			not (a["bewerber"] as Array).any(func(x): return x["rolle"] == rolle))
+			frei and not (a["bewerber"] as Array).any(func(x): return x["rolle"] == rolle))
 	if not (a["bewerber"] as Array).is_empty():
 		inhalt.add_child(label(T.t("mitarbeiter.bewerber.titel"), 16, AKZENT))
 	for x in a["bewerber"]:
@@ -82,7 +85,7 @@ func zeichne() -> void:
 		k.add_child(label(T.t("mitarbeiter.bewerber_historie.zeile", {"vorgaenge": int(x["vorgaenge"]), "nacharbeit": int(x["nacharbeit"]),
 			"wunsch": T.eur(int(x["wunsch_eur"]) * 100)}), 13, TEXT_LEISE, false))
 		befehl_knopf(k, T.t("mitarbeiter.einstellen_fuer.knopf", {"gehalt": T.eur(int(x["wunsch_eur"]) * 100)}),
-			{"art": "einstellen", "bewerber": x["id"], "gehalt_eur": int(x["wunsch_eur"])})
+			{"art": "einstellen", "bewerber": x["id"], "gehalt_eur": int(x["wunsch_eur"])}, frei)
 	if not spiel.stellen("aufbereiter").is_empty():
 		inhalt.add_child(label(T.t("mitarbeiter.aufbereitung.titel"), 16, AKZENT))
 		for p in spiel.bestand:
