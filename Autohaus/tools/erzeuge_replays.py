@@ -1204,7 +1204,7 @@ def mangelhinweise(modell, kanon, quests, drehbuch, vd) -> dict:
     Spieler prueft jedes Angebot zusaetzlich mit Probefahrt und Fehlerspeicher. Geprueft werden die gefundenen
     Mangelhinweise je Angebot und die Ereignisse mangel_entdeckt."""
     seed = "replay-mangelhinweise"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+    konfig = dict(S.SPIELMODUS_V24, startkasse_cent=10_000_000)
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -1234,6 +1234,34 @@ def mangelhinweise(modell, kanon, quests, drehbuch, vd) -> dict:
     return {"name": "mangelhinweise", "beschreibung": "Mangelarten aus K9 mit eigenen Hinweisen je Pruefschritt "
             "(AP54, 2026-12-01).", "seed": seed, "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag,
             "befehle": tu.befehle, "pruefwerte": dict(pruefwerte(s), mangelhinweise=dict(sorted(stand.items())))}
+
+
+def sammlungen(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Sammlungen (AP55): 80 Spieltage Story-Bot im aktuellen Spielmodus; jeder Verkauf fuellt sein Feld in den
+    Alben Antriebsarten, Marken, Segmente und Baujahrzehnte. Geprueft: Alben und Erfolgsbuch."""
+    seed = "replay-sammlungen"
+    konfig = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    for tag in range(80):
+        for _ in range(2):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    ids = [e["id"] for e in s.protokoll.ereignisse]
+    assert "albumfeld_gefuellt" in ids and "albumset_abgeschlossen" in ids, ids.count("albumfeld_gefuellt")
+    return {"name": "sammlungen", "beschreibung": "Alben aus K3, beim Verkauf gefuellt (AP55, 2026-12-01).",
+            "seed": seed, "konfig": konfig, "mit_geschichte": True, "markttage": s.markttag, "befehle": tu.befehle,
+            "pruefwerte": dict(pruefwerte(s), sammlungen=s.sammlungen_ansicht(),
+                               erfolge=s.erfolge_ansicht(_lade("erfolge")))}
 
 
 def standortbau(modell, kanon, quests, drehbuch, vd) -> dict:
@@ -1349,7 +1377,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, betrug, nebenquests, standortbau, immobilienmarkt, rekorde, nebenquest_ereignisse, mangelhinweise, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, betrug, nebenquests, standortbau, immobilienmarkt, rekorde, nebenquest_ereignisse, mangelhinweise, sammlungen, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

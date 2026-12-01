@@ -179,6 +179,14 @@ const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbew
 	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
 	"markenvertrag": true, "saisonplanung": true, "rivalen": true, "betrugsmuster": true, "nebenquests": true,
 	"startkasse_cent": KernAusbauDaten.BETRIEBSFUEHRUNG["start"]["kasse_eur"] * 100, "standortbau": true,
+	"immobilienmarkt": true, "nebenquest_ereignisse": true, "mangelhinweise": true, "sammlungen": true}
+## Der Spielmodus vor den Sammlungen AP55 (bis 2026-12-01).
+const SPIELMODUS_V24 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
+	"markenvertrag": true, "saisonplanung": true, "rivalen": true, "betrugsmuster": true, "nebenquests": true,
+	"startkasse_cent": KernAusbauDaten.BETRIEBSFUEHRUNG["start"]["kasse_eur"] * 100, "standortbau": true,
 	"immobilienmarkt": true, "nebenquest_ereignisse": true, "mangelhinweise": true}
 ## Der Spielmodus vor den Mangelhinweisen AP54 (bis 2026-12-01).
 const SPIELMODUS_V23 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -343,6 +351,7 @@ var marke: Dictionary = _marke_neu()  ## Markenvertrag und Neuwagen (AP36, konfi
 var rivalen: Dictionary = _rivalen_neu()  ## Rivalen-Autohaeuser (AP38, konfig rivalen)
 var betrug_folgen: Array = []  ## spaete Folgen uebersehener Betrugsmuster (AP39, konfig betrugsmuster)
 var nebenquests: Dictionary = {}  ## Stand der Nebenquests (AP41, konfig nebenquests)
+var _alben: Variant = null  ## AP55: Zwischenspeicher der Albumfelder, aus dem Protokoll abgeleitet
 var standortbau: Dictionary = _standortbau_neu()  ## eigene Autohaeuser und Standort-Ausbau (AP48)
 var migrationen: Array = []  ## Migrationsberichte des Spielstands (AP42); nur Kopfdaten, kein Spielzustand
 var uhr_minuten := 420          ## Tagesuhr (nur wirksam mit konfig tagesuhr)
@@ -4716,6 +4725,57 @@ func _verkaufe(p: Dictionary, vk: int = -1) -> void:
 		_verkaufsplus_abschluss(p, kid)
 	if konfig.get("markenvertrag", false):
 		_marke_verkauf(p, vk)
+	if konfig.get("sammlungen", false):
+		_album_verkauf(p)
+
+
+## AP55, Spiegel von spiel_ref._albumfeld.
+func _albumfeld(album: Dictionary, f: Dictionary) -> String:
+	if album["quelle"] == "baujahrzehnt":
+		var jahr := int(float(int(quests.get("referenzjahr", 2026))) - float(f["alter_jahre"]))
+		return "jahrzehnt_%d" % (jahr / 10 * 10)
+	return str(f.get(album["quelle"], ""))
+
+
+## AP55: gefuellte Albumfelder je Achse aus dem Protokoll (nur lesen).
+func album_gefuellt() -> Dictionary:
+	var aus := {}
+	for e in protokoll.ereignisse:
+		if e["id"] == "albumfeld_gefuellt":
+			if not aus.has(e["parameter"]["achse"]):
+				aus[e["parameter"]["achse"]] = []
+			aus[e["parameter"]["achse"]].append(e["parameter"]["feld"])
+	return aus
+
+
+## AP55, Spiegel von spiel_ref._album_verkauf.
+func _album_verkauf(p: Dictionary) -> void:
+	if _alben == null:
+		_alben = album_gefuellt()
+	for album in KernAusbauDaten.ALBEN:
+		var feld := _albumfeld(album, p["fahrzeug"])
+		if not _alben.has(album["achse"]):
+			_alben[album["achse"]] = []
+		var voll: Array = _alben[album["achse"]]
+		if not feld in album["felder"] or feld in voll:
+			continue
+		voll.append(feld)
+		_schreibe("albumfeld_gefuellt", {"achse": album["achse"], "feld": feld, "fahrzeug": p["id"], "tag": spieltag()})
+		if voll.size() == (album["felder"] as Array).size():
+			_schreibe("albumset_abgeschlossen", {"achse": album["achse"], "felder": voll.size(), "belohnung": "dekoration"})
+
+
+## AP55, Spiegel von spiel_ref.sammlungen_ansicht.
+func sammlungen_ansicht() -> Array:
+	var voll := album_gefuellt()
+	var aus: Array = []
+	for a in KernAusbauDaten.ALBEN:
+		var gefuellt: Array = []
+		for x in a["felder"]:
+			if x in voll.get(a["achse"], []):
+				gefuellt.append(x)
+		aus.append({"id": a["id"], "achse": a["achse"], "felder": a["felder"], "gefuellt": gefuellt})
+	return aus
 
 
 func _tag_abschliessen(tag_nr: int) -> void:

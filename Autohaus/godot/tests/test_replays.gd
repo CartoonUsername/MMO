@@ -441,3 +441,18 @@ func test_mangelhinweise() -> void:
 			pruefe_gleich(a["mangelhinweise"], hinweise[a["id"]]["gefunden"], "gefundene Hinweise " + str(a["id"]))
 	soll.erase("mangelhinweise")
 	_vergleiche(_pruefwerte(s), soll, "mangelhinweise")
+
+
+func test_sammlungen() -> void:
+	# Sammlungen (AP55): Alben beim Verkauf gefuellt, Erfolgsbuch wie in Python.
+	var r := _replay("sammlungen")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	pruefe_gleich(JSON.stringify(s.sammlungen_ansicht(), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["sammlungen"]), "", true),
+		"Alben")
+	var erfolge: Dictionary = lade_json("res://daten/kern/erfolge.json")
+	pruefe_gleich(JSON.stringify(s.erfolge_ansicht(erfolge), "", true), JSON.stringify(KernRechnen.ganzzahlig(soll["erfolge"]), "", true),
+		"Erfolgsbuch")
+	soll.erase("sammlungen")
+	soll.erase("erfolge")
+	_vergleiche(_pruefwerte(s), soll, "sammlungen")

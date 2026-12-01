@@ -2044,6 +2044,29 @@ class Rivalen(unittest.TestCase):
         self.assertNotIn("rivalen", alt.schnappschuss())
 
 
+class Sammlungen(unittest.TestCase):
+    """AP55: Alben aus K3, beim Verkauf gefuellt, nur mit dem Schalter sammlungen, ohne Geld."""
+
+    def test_verkauf_fuellt_alben_einmal_je_feld(self):
+        s, _ = S.spiele_bot("alben", 7 * 60, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG)
+        felder = [(e["parameter"]["achse"], e["parameter"]["feld"]) for e in s.protokoll.ereignisse
+                  if e["id"] == "albumfeld_gefuellt"]
+        self.assertTrue(felder)
+        self.assertEqual(len(felder), len(set(felder)), "jedes Feld nur einmal")
+        verkauft = {e["parameter"]["fahrzeug"] for e in s.protokoll.ereignisse if e["id"] == "fahrzeug_verkauft"}
+        self.assertTrue(all(e["parameter"]["fahrzeug"] in verkauft for e in s.protokoll.ereignisse
+                            if e["id"] == "albumfeld_gefuellt"))
+        t = S.Spiel.aus_schnappschuss(s.schnappschuss(), MODELL, KANON_KERN, QUESTS, VERHANDLUNG)
+        self.assertEqual(t.sammlungen_ansicht(), s.sammlungen_ansicht())
+
+    def test_ohne_schalter_keine_alben_und_kein_geld(self):
+        alt, _ = S.spiele_bot("alben", 7 * 60, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG,
+                              konfig=dict(S.SPIELMODUS_V24))
+        neu, _ = S.spiele_bot("alben", 7 * 60, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG)
+        self.assertFalse(any(e["id"] == "albumfeld_gefuellt" for e in alt.protokoll.ereignisse))
+        self.assertEqual(alt.kasse_cent, neu.kasse_cent, "Sammlungen wirken nicht auf Geld (K3)")
+
+
 class Mangelhinweise(unittest.TestCase):
     """AP54: Mangelarten aus K9 mit eigenen Hinweisen, nur mit dem Schalter mangelhinweise."""
 

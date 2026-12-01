@@ -23,6 +23,7 @@ RIVALEN = os.path.join(PROJEKT, "daten", "rivalen.json")
 BETRIEBSFUEHRUNG = os.path.join(PROJEKT, "daten", "betriebsfuehrung.json")
 INSPEKTION = os.path.join(PROJEKT, "daten", "inspektion.json")
 STANDORTBAU = os.path.join(PROJEKT, "daten", "standortbau.json")
+ERFOLGE = os.path.join(PROJEKT, "daten", "erfolge.json")
 BAUGRUPPEN = ("motor", "getriebe", "karosserie", "fahrwerk", "bremsen", "reifen", "elektrik", "innenraum", "lack")
 ZIEL = os.path.join(PROJEKT, "godot", "kern", "wirtschaft", "ausbau_daten.gd")
 # Wirkungen, die der Kern rechnet; die uebrigen stehen in betrieb.json und kommen mit spaeteren Systemen.
@@ -111,11 +112,16 @@ def lade(pfad: str = QUELLE) -> dict:
         mangelarten.setdefault(m["bauteil"], []).append(
             {"id": m["id"], "mangel": m["mangel"], "schwere": m["schwere"],
              "hinweise": [[h["pruefschritt"], int(h["erkennbarkeit_prozent"]), h["art"]] for h in m["hinweise"]]})
+    # Sammlungen, die der Kern beim Verkauf fuellt (AP55): Album, Achse, Fahrzeugfeld und Felder in K3-Reihenfolge
+    er = json.load(open(ERFOLGE, encoding="utf-8"))
+    alben = [{"id": a["id"], "achse": a["achse"], "quelle": er["sammlungen_spielbar"][a["id"]],
+              "felder": [e["id"] for e in a["einlagestellen"]]}
+             for a in er["sammlungen"] if a["id"] in er["sammlungen_spielbar"]]
     # Eigene Autohaeuser und Standort-Ausbau (AP48)
     sb = json.load(open(STANDORTBAU, encoding="utf-8"))
     standortbau = {k: _ohne_kommentar(sb[k]) for k in ("bautypen", "umbau_halle_rabatt_promille",
                                                        "region_nachfrage_promille", "stufen")}
-    return {"stufen": stufen, "betriebsfuehrung": betriebsfuehrung, "betrug": betrug, "mangelarten": mangelarten, "standortbau": standortbau, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
+    return {"stufen": stufen, "betriebsfuehrung": betriebsfuehrung, "betrug": betrug, "mangelarten": mangelarten, "alben": alben, "standortbau": standortbau, "gebaeude": gebaeude, "grundstueck_qm": int(hof["grundstueck_qm"]) * 10,
             "fortschritt": fortschritt, "rivalen": rivalen,
             "standorte": standorte, "hof_stellplatzkosten_zehntel": round(float(hof["stellplatzkosten_eur_je_markttag"]) * 10),
             "rollen": rollen, "lernen": lernen, "fehler": fehler}
@@ -144,6 +150,7 @@ def als_gdscript(d: dict) -> str:
     zeilen.append("const BETRUG := " + wert(d["betrug"]))
     zeilen.append("const STANDORTBAU := " + wert(d["standortbau"]))
     zeilen.append("const MANGELARTEN := " + wert(d["mangelarten"]))
+    zeilen.append("const ALBEN := " + wert(d["alben"]))
     return "\n".join(zeilen) + "\n"
 
 

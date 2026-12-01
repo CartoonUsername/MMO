@@ -4374,6 +4374,13 @@
       "kapitalfrage": "Bewusst nur vier Felder. Erweiterungen bekommen eigene Sets statt mehr Felder in diesem - sonst entwertet jedes Fahrzeugpaket den fertigen Stand. Das ist die Achse mit dem hoechsten Kapitalbedarf je Feld."
     }
   ],
+  "sammlungen_spielbar": {
+    "album_antriebsarten": "antrieb",
+    "album_marken": "marke",
+    "album_segmente": "segment",
+    "album_baujahrzehnte": "baujahrzehnt"
+  },
+  "_sammlungen_spielbar": "AP55, Vorschlag (Claude, 2026-12-01): diese vier Alben fuellt der Kern beim Verkauf aus den Fahrzeugdaten (Feld des Fahrzeugs; baujahrzehnt = Referenzjahr minus Alter, auf das Jahrzehnt abgerundet). Stufe 2 'gehandelt' ist damit erreicht; die Stufen notiert, tadellos und ausgestellt sowie die Alben Karosserieformen, Besonderheiten, Berufsfahrzeuge, Fundliste und Kultmodelle brauchen Fahrzeugdaten oder Ereignisse, die der Kern noch nicht hat. Sammlungen wirken nicht auf Geld (K3 Leitplanke).",
   "meisterschaftsstufen": [
     {
       "bereich": "einkauf",

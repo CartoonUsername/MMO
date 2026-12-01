@@ -279,6 +279,7 @@ RIVALEN = AUSBAU["rivalen"]
 # Betrugsmuster (AP39): Wasserschaden, gefaelschte Papiere, Strohmann-Haendler und Scheinangebot mit Vorkasse aus K9
 # inspektion.json (Hinweise, Haeufigkeit je Quelle), ihre Pruefschritte und die Spielregeln (betrug_spielregeln).
 BETRUG = AUSBAU["betrug"]
+ALBEN = AUSBAU["alben"]  # AP55: Sammlungen, die der Kern beim Verkauf fuellt
 MANGELARTEN = AUSBAU["mangelarten"]  # AP54: je Baugruppe die Mangelarten aus K9 mit Hinweisen
 # Eigene Autohaeuser auf eigenem Grund und Ausbau aller Standorte (AP48): Zahlen in daten/standortbau.json.
 STANDORTBAU = AUSBAU["standortbau"]
@@ -373,7 +374,8 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               "rivalen": True, "betrugsmuster": True, "nebenquests": True,
               # Startkapital (AP47): voller Hof braucht rund 60.000 EUR Umlaufvermoegen; Zahl in betriebsfuehrung.json
               "startkasse_cent": AD.lade()["betriebsfuehrung"]["start"]["kasse_eur"] * 100,
-              "standortbau": True, "immobilienmarkt": True, "nebenquest_ereignisse": True, "mangelhinweise": True}
+              "standortbau": True, "immobilienmarkt": True, "nebenquest_ereignisse": True, "mangelhinweise": True,
+              "sammlungen": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
@@ -381,7 +383,7 @@ SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "au
                   "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf",
                   "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung", "rivalen", "betrugsmuster",
                   "nebenquests", "startkasse_cent", "standortbau",
-                  "immobilienmarkt", "nebenquest_ereignisse", "mangelhinweise")
+                  "immobilienmarkt", "nebenquest_ereignisse", "mangelhinweise", "sammlungen")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -412,6 +414,7 @@ SPIELMODUS_V20 = _modus_vor("standortbau")          # vor den eigenen Autohaeuse
 SPIELMODUS_V21 = _modus_vor("immobilienmarkt")      # Replay der eigenen Autohaeuser
 SPIELMODUS_V22 = _modus_vor("nebenquest_ereignisse")  # Replay des Immobilienmarkts (AP50)
 SPIELMODUS_V23 = _modus_vor("mangelhinweise")       # Replay der Nebenquest-Ereignisse (AP53)
+SPIELMODUS_V24 = _modus_vor("sammlungen")           # Replay der Mangelhinweise (AP54)
 # Nebenquests (AP41, K4): ein angebotener Auftrag verfaellt nach so vielen Spieltagen, wenn er nicht angenommen wird.
 # Vorschlag (Claude); die uebrigen Zahlen (Frist, Praemie, Deckel) stehen je Auftrag in quests.json.
 NEBENQUEST_ANGEBOT_SPIELTAGE = 7
@@ -470,6 +473,7 @@ class Spiel:
         self.rivalen = self._rivalen_neu()  # Rivalen-Autohaeuser (AP38, konfig rivalen)
         self.betrug_folgen: list[dict] = []  # spaete Folgen uebersehener Betrugsmuster (AP39, konfig betrugsmuster)
         self.nebenquests: dict[str, dict] = {}  # Stand der Nebenquests (AP41, konfig nebenquests)
+        self._alben: dict | None = None  # AP55: Zwischenspeicher der Albumfelder, aus dem Protokoll abgeleitet
         self.standortbau = self._standortbau_neu()  # eigene Autohaeuser und Standort-Ausbau (AP48)
         self.ruf_kaeufer = 0  # Ruf bei Kaeufern in Punkten (0 = neutral)
         self.uhr_minuten = TAGESUHR["beginn"]  # Tagesuhr (nur wirksam mit konfig tagesuhr)
@@ -4165,7 +4169,47 @@ class Spiel:
             self._verkaufsplus_abschluss(p, f, kid, tag)
         if self.konfig.get("markenvertrag", False):
             self._marke_verkauf(p, f, vk)
+        if self.konfig.get("sammlungen", False):
+            self._album_verkauf(p)
         return kid
+
+    def _albumfeld(self, album: dict, f: dict) -> str:
+        """Welches Feld eines Albums ein Fahrzeug fuellt (AP55); baujahrzehnt aus Referenzjahr und Alter."""
+        if album["quelle"] == "baujahrzehnt":
+            jahr = int(int(self.quests.get("referenzjahr", 2026)) - float(f["alter_jahre"]))
+            return f"jahrzehnt_{jahr // 10 * 10}"
+        return str(f.get(album["quelle"], ""))
+
+    def album_gefuellt(self) -> dict:
+        """AP55: gefuellte Albumfelder je Achse, aus dem Protokoll (nur lesen; nach dem Laden sofort vollstaendig)."""
+        aus: dict = {}
+        for e in self.protokoll.ereignisse:
+            if e["id"] == "albumfeld_gefuellt":
+                aus.setdefault(e["parameter"]["achse"], []).append(e["parameter"]["feld"])
+        return aus
+
+    def _album_verkauf(self, p: dict) -> None:
+        """AP55, K3 sammlungen: ein verkauftes Fahrzeug fuellt sein Feld in jedem spielbaren Album (Stufe gehandelt),
+        einmal je Feld; ist das letzte Feld voll, ist das Album abgeschlossen. Kein Geld (K3 Leitplanke)."""
+        if self._alben is None:
+            self._alben = self.album_gefuellt()
+        for album in ALBEN:
+            feld = self._albumfeld(album, p["fahrzeug"])
+            voll = self._alben.setdefault(album["achse"], [])
+            if feld not in album["felder"] or feld in voll:
+                continue
+            voll.append(feld)
+            self._schreibe("albumfeld_gefuellt", {"achse": album["achse"], "feld": feld, "fahrzeug": p["id"],
+                                                  "tag": self.spieltag})
+            if len(voll) == len(album["felder"]):
+                self._schreibe("albumset_abgeschlossen", {"achse": album["achse"], "felder": len(voll),
+                                                          "belohnung": "dekoration"})
+
+    def sammlungen_ansicht(self) -> list[dict]:
+        """AP55: je spielbarem Album die gefuellten Felder in K3-Reihenfolge (nur lesen)."""
+        voll = self.album_gefuellt()
+        return [{"id": a["id"], "achse": a["achse"], "felder": a["felder"],
+                 "gefuellt": [x for x in a["felder"] if x in voll.get(a["achse"], [])]} for a in ALBEN]
 
     def _tag_abschliessen(self, spieltag: int) -> None:
         ein, aus = self._tagesbuch["einnahmen"], self._tagesbuch["ausgaben"]
@@ -4959,6 +5003,7 @@ class Spiel:
         s = cls.__new__(cls)
         stand = copy.deepcopy(stand)
         s.seed = stand["seed"]
+        s._alben = None  # AP55: aus dem Protokoll neu abgeleitet
         s.modell, s.kanon_roh = modell, kanon_roh
         s.kanon = {"segmente": {x["id"]: x for x in kanon_roh["segmente"]},
                    "marken": {x["id"]: x for x in kanon_roh["marken"]},

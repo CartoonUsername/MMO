@@ -6411,6 +6411,16 @@
       "de": "▲  Vermutlich {mangel}",
       "en": "▲  Probably {mangel}",
       "bildschirm": "besichtigung"
+    },
+    "erfolge.sammlungen.titel": {
+      "de": "Sammlungen",
+      "en": "Collections",
+      "bildschirm": "hof"
+    },
+    "erfolge.album.zeile": {
+      "de": "{album}: {gefuellt} von {gesamt} Feldern",
+      "en": "{album}: {gefuellt} of {gesamt} slots",
+      "bildschirm": "hof"
     }
   }
 }

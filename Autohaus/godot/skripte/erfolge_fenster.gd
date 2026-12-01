@@ -21,6 +21,7 @@ func zeichne() -> void:
 	inhalt.add_child(label(T.t("erfolge.buch.titel"), 20, AKZENT))
 	inhalt.add_child(label(T.t("erfolge.stand.zeile", {"erreicht": erreicht.size(), "gesamt": int(a["gesamt"])}), 15))
 	_rekorde(daten)
+	_sammlungen(daten)
 	var namen := {}
 	for g in daten["gruppen"]:
 		namen[g["id"]] = str(g.get("name_" + T.sprache, g["id"]))
@@ -79,3 +80,21 @@ static func _wert(w: int, einheit: String) -> String:
 		"stufen":
 			return T.t("erfolge.einheit_stufe.zeile", {"wert": w})
 	return T.zahl(w)
+
+
+## Sammlungen (AP55, K3): je spielbarem Album die gefuellten Felder, aus spiel.sammlungen_ansicht. Nur lesen.
+func _sammlungen(daten: Dictionary) -> void:
+	var alben := {}
+	for s in daten["sammlungen"]:
+		alben[s["id"]] = s
+	inhalt.add_child(label(T.t("erfolge.sammlungen.titel").to_upper(), 12, TEXT_LEISE))
+	for a in spiel.sammlungen_ansicht():
+		var k3: Dictionary = alben.get(a["id"], {})
+		var gefuellt: Array = a["gefuellt"]
+		var voll := gefuellt.size() == (a["felder"] as Array).size()
+		inhalt.add_child(label(("★  " if voll else "○  ") + T.t("erfolge.album.zeile", {"album": str(k3.get("name_" + T.sprache, a["id"])),
+			"gefuellt": gefuellt.size(), "gesamt": (a["felder"] as Array).size()}), 14, GUT if voll else TEXT))
+		var teile: Array = []
+		for e in k3.get("einlagestellen", []):
+			teile.append(("✓ " if e["id"] in gefuellt else "· ") + str(e.get("name_" + T.sprache, e["id"])))
+		inhalt.add_child(label("     " + "   ".join(teile), 12, TEXT_LEISE))

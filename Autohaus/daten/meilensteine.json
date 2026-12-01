@@ -774,7 +774,7 @@
           ],
           "ergebnis": "0 Sonderabfragen",
           "status": "erledigt",
-          "stand": "2026-12-01 (AP40): Erfolgsbuch aus dem Protokoll mit dem Trigger-Grundgeruest, nachgetragen beim Laden, Fenster im Betrieb-Menue. Offen: Sammlungen, Serien und Bestleistungen als eigene Ansicht, Steam-Anbindung."
+          "stand": "2026-12-01 (AP40): Erfolgsbuch aus dem Protokoll mit dem Trigger-Grundgeruest, nachgetragen beim Laden, Fenster im Betrieb-Menue. Offen: Sammlungen, Serien und Bestleistungen als eigene Ansicht, Steam-Anbindung. 2026-12-01 (AP52, AP55): Bestleistungen und Serien sowie vier Alben (Antriebsarten, Marken, Segmente, Baujahrzehnte) im Erfolgsbuch. Offen: uebrige Alben und Albumstufen."
         },
         {
           "id": "ap_quests_akte",
