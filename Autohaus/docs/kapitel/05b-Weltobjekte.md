@@ -45,11 +45,11 @@
 | 22 | Bänke | Holzlatten auf Stahlfüßen, an Plätzen und Promenade | ✅ (AP63) |
 | 23 | Mülleimer | grüne Rundbehälter neben Bänken und Haltestellen | ✅ (AP63) |
 | 24 | Poller | dunkle Stahlpoller am Rand der Plätze | ✅ (AP63) |
-| 25 | Rathaus am Ratsbogen | Backstein, Uhrturm, breite Treppe | ⏳ |
+| 25 | Rathaus am Ratsbogen | Backstein, Uhrturm, breite Treppe | ✅ (AP72: Uhrturm mit Kupferhelm) |
 | 26 | Krankenhaus | großer heller Block mit roter Notaufnahme-Markierung | ⏳ |
 | 27 | Cafés mit Außenbestuhlung | Markisen, Tische und Stühle an der Dornepromenade | ⏳ |
-| 28 | Ladenzeilen mit Schaufenstern | Erdgeschoss mit Glas und farbigen Markisen | ⏳ |
-| 29 | Backsteinfassaden | rotbraune Häuser aus der Gründerzeit (01 §2.5) | ⏳ |
+| 28 | Ladenzeilen mit Schaufenstern | Erdgeschoss mit Glas und farbigen Markisen | ✅ teilweise (AP70: Schaufenster im Erdgeschoss) |
+| 29 | Backsteinfassaden | rotbraune Häuser aus der Gründerzeit (01 §2.5) | ✅ (AP70: Backstein im Fassadenshader) |
 | 30 | Brunnen am Ratsbogen | runde Schale mit Wasser | ⏳ |
 | 31 | Fahrradständer | Bügel vor Ämtern und Cafés | ⏳ |
 | 32 | Kopfsteinpflaster | auf Plätzen statt Asphalt | ⏳ |
@@ -63,11 +63,11 @@
 | 35 | Verkaufsraum innen | heller Boden, ein Auto auf Drehteller, Tresen | ⏳ |
 | 36 | Werkstatt Kessel gegenüber | offene Tore, Reifenstapel, Werkzeugwagen | ⏳ |
 | 37 | Nordkranz-Filiale | großer Glasbau, Fahnen in Kettenfarbe, viel Licht | ⏳ |
-| 38 | Hallen mit Sheddach | Sägezahndächer der alten Drahtziehereien | ⏳ |
-| 39 | Schornstein der Waggonfabrik | hoher Backsteinschlot als Wahrzeichen | ⏳ |
-| 40 | Container | Stapel am Hafenbecken in gedeckten Farben | ⏳ |
-| 41 | Hafenkran | Portalkran am Becken | ⏳ |
-| 42 | Paletten und Gitterboxen | vor Hallen und Speditionshof | ⏳ |
+| 38 | Hallen mit Sheddach | Sägezahndächer der alten Drahtziehereien | ✅ (AP74: Sheddächer) |
+| 39 | Schornstein der Waggonfabrik | hoher Backsteinschlot als Wahrzeichen | ✅ (AP72) |
+| 40 | Container | Stapel am Hafenbecken in gedeckten Farben | ✅ (AP74) |
+| 41 | Hafenkran | Portalkran am Becken | ✅ (AP74) |
+| 42 | Paletten und Gitterboxen | vor Hallen und Speditionshof | ✅ (AP74) |
 | 43 | Lkw an Laderampen | Sattelzug rückwärts am Speditionshof | ⏳ |
 | 44 | Reifenstapel | vor Reifenhaus Jandt und Werkstätten | ⏳ |
 | 45 | Firmenschilder | große Schilder an Werkstätten, ohne echte Marken | ⏳ |
@@ -99,7 +99,7 @@
 | 61 | Bauernhöfe | Wohnhaus, Scheune, Silo als Gruppe | ⏳ |
 | 62 | Feuerwehrhaus | rotes Tor, Schlauchturm | ⏳ |
 | 63 | Gasthaus | Fachwerk, Biergarten | ⏳ |
-| 64 | Kirche mit Turm | Wahrzeichen von Oberdorne | ⏳ |
+| 64 | Kirche mit Turm | Wahrzeichen von Oberdorne | ✅ (AP72) |
 | 65 | Klassikerhalle | alte Maschinenhalle mit Rundbogentor | ⏳ |
 | 66 | Traktoren auf Feldwegen | langsam fahrend | ⏳ |
 | 67 | Feldkreuz und Wegweiser | an Abzweigen | ⏳ |
@@ -127,7 +127,7 @@
 | 79 | Waldränder | dichte Baumgruppen statt Einzelbäumen | ⏳ |
 | 80 | Büsche | niedrige Ballen an Wegrändern | ⏳ |
 | 81 | Schilf am Ufer | Halme an See und Dorne | ⏳ |
-| 82 | Wasser mit Bewegung | Wellen und Spiegelung im Shader | ⏳ |
+| 82 | Wasser mit Bewegung | Wellen und Spiegelung im Shader | ✅ (AP73) |
 | 83 | Hügel | sanfte Erhebungen in Oberdorne | ⏳ |
 | 84 | Wiesenblumen | Farbtupfer im Gras-Shader im Frühling | ⏳ |
 | 85 | Steine und Findlinge | an Feldrändern | ⏳ |
@@ -143,9 +143,9 @@
 | 90 | Fußgänger | einfache Figuren auf den Gehwegen | ✅ (Platzhalter) |
 | 91 | Radfahrer | auf Promenade und Seeweg | ⏳ |
 | 92 | Vögel | Schwärme über Feldern und Hafen | ⏳ |
-| 93 | Tageszeiten | Morgen, Tag, Abend nach 05 §4.2 | ⏳ |
-| 94 | Laternen leuchten abends | warmes Licht, Lichtkegel | ⏳ |
-| 95 | Fenster leuchten abends | zufällige Fenster im Fassaden-Shader | ⏳ |
+| 93 | Tageszeiten | Morgen, Tag, Abend nach 05 §4.2 | ✅ (AP71) |
+| 94 | Laternen leuchten abends | warmes Licht, Lichtkegel | ✅ (AP71: Leuchtköpfe glühen abends) |
+| 95 | Fenster leuchten abends | zufällige Fenster im Fassaden-Shader | ✅ (AP71) |
 | 96 | Regen und nasse Straßen | Glanz auf Asphalt, Pfützen | ⏳ |
 | 97 | Jahreszeiten | Laub im Herbst, Schneeränder im Winter (05 §4.3) | ⏳ |
 | 98 | Rauch aus Schornsteinen | im Winter über Oberdorne | ⏳ |
@@ -156,6 +156,6 @@
 
 - **Runde 1 (AP63, gebaut 2026-12-01):** Nr. 4, 5, 6, 7, 21, 22, 23, 24, 57, 58 – Straßenmöbel und Land, alles als MultiMesh in 200-m-Kacheln. Gezählt im Weltlauf: 400 Linden, 102 Bänke mit Mülleimer, 450 Poller, 23 Haltestellen, 2 Ortstafeln, 66 Leitpfosten, 101 Strommasten, 144 Heuballen, dazu Zebrastreifen an den Kreuzungen.
 - **Runde 2 (AP65, gebaut 2026-12-01):** Satteldächer (153) auf Wohnhäusern in Seegrund, Oberdorne und teils Walbek, Attika (205) mit Dachtechnik (220) in Mitte und Lindhafen, Sockel an jedem Haus, 96 Hecken in Seegrund, 90 parkende Autos (Einfahrten, Walbeker Straße; Klassen je Region), 72 Schilder Fußgängerüberweg, Tempo-Schilder an den Ortseinfahrten, Baumkronen mit Kugelnormalen. Tankstelle (16) und Preisschilder (34) folgten in AP68.
-- **Runde 3:** Wahrzeichen (25, 39, 64), Walbek-Gewerbe (38, 40–44), Hafenkran.
+- **Runde 3 (AP70–AP73, gebaut 2026-12-02):** Fassaden neu (gerade, zentrierte Fenster mit Bank, Sturz und Laibung, Vorhänge, Gesims, Backstein, Schaufenster und Haustüren), Tageszeit mit Sonne nach Spieluhr und erleuchteten Fenstern und Laternen am Abend, Wahrzeichen Rathaus, Kirche und Schornstein, bewegtes Wasser. Dazu Walbeks Hafen (AP74): Sheddächer, Kai, Portalkräne, Container, Paletten. Noch offen: Lkw an Rampen (43), Reifenstapel (44).
 - **Runde 4:** Natur (78–85), Wasser-Shader, Felder und Zäune in Oberdorne.
 - **Runde 5:** Abend und Wetter (93–99), danach Ton (100).

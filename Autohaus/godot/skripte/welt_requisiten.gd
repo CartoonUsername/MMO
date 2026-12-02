@@ -85,12 +85,32 @@ static func satteldach() -> ArrayMesh:
 	return _fertig(st)
 
 
-## Material fuer alle Requisiten: Albedo aus Vertex- mal Instanzfarbe.
-static func material(rauheit: float = 0.8) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.vertex_color_use_as_albedo = true
-	m.roughness = rauheit
+## Material fuer alle Requisiten: Albedo aus Vertex- mal Instanzfarbe; Teile mit Alpha < 1 leuchten abends (AP71).
+const REQUISIT_SHADER := preload("res://shader/requisit.gdshader")
+const LEUCHTE := Color(1.0, 0.92, 0.75, 0.0)  ## Vertexfarbe fuer Leuchtflaechen
+
+
+static func material(rauheit: float = 0.8) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = REQUISIT_SHADER
+	m.set_shader_parameter("rauheit", rauheit)
 	return m
+
+
+## Laterne: Mast, Ausleger zur Strasse (-Z), flacher Kopf mit Leuchtflaeche unten.
+static func laterne() -> ArrayMesh:
+	var st := _neu()
+	var c := CylinderMesh.new()
+	c.top_radius = 0.06
+	c.bottom_radius = 0.09
+	c.height = 6.0
+	c.radial_segments = 8
+	c.rings = 1
+	teil(st, c, Transform3D(Basis(), Vector3(0, 3.0, 0)), Color(0.26, 0.28, 0.30))
+	kiste(st, Vector3(0.08, 0.08, 1.3), Vector3(0, 5.95, -0.6), Color(0.26, 0.28, 0.30))
+	kiste(st, Vector3(0.28, 0.12, 0.55), Vector3(0, 5.9, -1.3), Color(0.26, 0.28, 0.30))
+	kiste(st, Vector3(0.22, 0.02, 0.45), Vector3(0, 5.83, -1.3), LEUCHTE)
+	return _fertig(st)
 
 
 ## Linde in Baumscheibe: Stamm, Krone aus vier Ballen, dunkle Scheibe am Boden (Nr. 21).
@@ -137,6 +157,7 @@ static func haltestelle() -> ArrayMesh:
 		kiste(st, Vector3(0.08, 2.45, 0.08), Vector3(x, 1.22, 0.85), STAHL)
 		kiste(st, Vector3(0.04, 2.2, 1.2), Vector3(x, 1.3, 0.3), glas)
 	kiste(st, Vector3(2.2, 0.06, 0.4), Vector3(0, 0.48, 0.6), HOLZ)
+	kiste(st, Vector3(2.6, 0.02, 0.3), Vector3(0, 2.44, 0.4), LEUCHTE)
 	walze(st, 0.04, 2.6, Transform3D(Basis(), Vector3(2.3, 1.3, -0.3)), STAHL, 6)
 	walze(st, 0.24, 0.04, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(2.3, 2.45, -0.3)), Color(0.95, 0.80, 0.20), 14)
 	walze(st, 0.15, 0.045, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(2.3, 2.45, -0.3)), Color(0.12, 0.45, 0.25), 14)
@@ -191,6 +212,78 @@ static func schild_tempo() -> ArrayMesh:
 	walze(st, 0.32, 0.03, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, 2.2, 0)), Color(0.80, 0.10, 0.10), 18)
 	walze(st, 0.24, 0.035, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, 2.2, -0.002)), WEISS, 18)
 	kiste(st, Vector3(0.20, 0.10, 0.036), Vector3(0, 2.2, -0.003), Color(0.12, 0.12, 0.12))
+	return _fertig(st)
+
+
+## Sheddach (Nr. 38): sechs Zaehne auf der Grundflaeche 1 x 1 (y 0..1), steile Glasflaechen nach -X, schraege
+## Dachflaechen in Weiss (Instanzfarbe gibt den Ton). Fuer die alten Drahtziehereien in Walbek.
+static func sheddach() -> ArrayMesh:
+	var st := _neu()
+	var glas := Color(0.32, 0.40, 0.46)
+	for i in 6:
+		var x0 := -0.5 + float(i) / 6.0
+		var x1 := x0 + 1.0 / 6.0
+		var a := Vector3(x0, 0, -0.5)
+		var b := Vector3(x0, 1, -0.5)
+		var c := Vector3(x1, 0, -0.5)
+		var a2 := Vector3(x0, 0, 0.5)
+		var b2 := Vector3(x0, 1, 0.5)
+		var c2 := Vector3(x1, 0, 0.5)
+		for f in [[a, a2, b2, b, glas, Vector3(-1, 0, 0)], [b, b2, c2, c, Color.WHITE, Vector3(1, 1.0 / 6.0, 0).normalized()]]:
+			for v in [f[0], f[1], f[2], f[0], f[2], f[3]]:
+				st.set_color(f[4])
+				st.set_normal(f[5])
+				st.add_vertex(v)
+		for g in [[a, b, c], [a2, c2, b2]]:  # Giebeldreiecke
+			for v in g:
+				st.set_color(Color(0.8, 0.8, 0.78))
+				st.set_normal(Vector3(0, 0, -1) if g[0] == a else Vector3(0, 0, 1))
+				st.add_vertex(v)
+	return _fertig(st)
+
+
+## Seecontainer 12 m (Nr. 40): Rippen an den Seiten, Tueren hinten; Instanzfarbe gibt die Farbe.
+static func container() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(2.44, 2.59, 12.2), Vector3(0, 1.295, 0), Color.WHITE)
+	for i in 14:
+		var z := -5.7 + i * 0.88
+		for x in [-1.235, 1.235]:
+			kiste(st, Vector3(0.04, 2.4, 0.12), Vector3(x, 1.3, z), Color(0.82, 0.82, 0.82))
+	kiste(st, Vector3(2.3, 2.4, 0.06), Vector3(0, 1.3, 6.12), Color(0.85, 0.85, 0.85))
+	kiste(st, Vector3(0.05, 2.4, 0.08), Vector3(0, 1.3, 6.16), Color(0.5, 0.5, 0.5))
+	return _fertig(st)
+
+
+## Portalkran am Kai (Nr. 41): vier Beine, Portal, Ausleger uebers Wasser (-Z), Fuehrerhaus.
+static func hafenkran() -> ArrayMesh:
+	var st := _neu()
+	var gelb := Color(0.88, 0.66, 0.16)
+	var dunkel := Color(0.20, 0.20, 0.22)
+	for x in [-5.0, 5.0]:
+		for z in [-4.0, 4.0]:
+			kiste(st, Vector3(0.8, 14.0, 0.8), Vector3(x, 7.0, z), gelb)
+	for x in [-5.0, 5.0]:
+		kiste(st, Vector3(0.9, 1.2, 9.0), Vector3(x, 14.4, 0), gelb)
+	kiste(st, Vector3(11.0, 1.2, 0.9), Vector3(0, 14.4, -4.0), gelb)
+	kiste(st, Vector3(11.0, 1.2, 0.9), Vector3(0, 14.4, 4.0), gelb)
+	kiste(st, Vector3(3.0, 3.0, 4.0), Vector3(0, 16.5, 0), gelb)
+	kiste(st, Vector3(2.2, 2.0, 2.4), Vector3(1.4, 16.4, -2.6), Color(0.85, 0.85, 0.82))
+	kiste(st, Vector3(2.0, 0.8, 2.2), Vector3(1.4, 16.8, -3.0), Color(0.25, 0.32, 0.38))
+	kiste(st, Vector3(1.4, 1.4, 34.0), Vector3(0, 18.0, -12.0), gelb)
+	kiste(st, Vector3(0.12, 10.0, 0.12), Vector3(0, 12.5, -24.0), dunkel)  # Seil
+	kiste(st, Vector3(2.6, 0.4, 1.4), Vector3(0, 7.4, -24.0), dunkel)  # Haken/Spreader
+	kiste(st, Vector3(2.0, 2.0, 5.0), Vector3(0, 18.0, 6.5), Color(0.40, 0.40, 0.42))  # Gegengewicht
+	return _fertig(st)
+
+
+## Palettenstapel mit Gitterbox (Nr. 42).
+static func paletten() -> ArrayMesh:
+	var st := _neu()
+	for i in 4:
+		kiste(st, Vector3(1.2, 0.14, 0.8), Vector3(0, 0.07 + i * 0.15, 0), HOLZ)
+	kiste(st, Vector3(1.2, 0.9, 0.8), Vector3(1.4, 0.45, 0), Color(0.55, 0.57, 0.58))
+	kiste(st, Vector3(1.1, 0.8, 0.7), Vector3(1.4, 0.48, 0), Color(0.62, 0.48, 0.30))
 	return _fertig(st)
 
 

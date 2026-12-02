@@ -91,6 +91,10 @@ func _ready() -> void:
 	add_child(markierung)
 	_hud()
 	_kamera_setzen(true)
+	var uhr := _argument("--uhr")  # Bildlauf zu einer Tageszeit, z. B. --uhr 1110 fuer 18:30 (AP71)
+	if uhr != "":
+		Licht.tageszeit(float(uhr))
+		_licht_minute = INF  # feste Tageszeit: die Spieluhr ueberschreibt das Licht nicht
 	var bilder := _argument("--welt-bilder")
 	if bilder != "":
 		_mache_bilder.call_deferred(bilder)
@@ -1209,6 +1213,9 @@ func _aus_oder_einsteigen() -> void:
 	_kamera_setzen(true)
 
 
+var _licht_minute := -100.0
+
+
 func _process(delta: float) -> void:
 	if aktiv == null:
 		return
@@ -1217,6 +1224,9 @@ func _process(delta: float) -> void:
 		"drehzahl": int(round(aktiv.antrieb.drehzahl / 50.0)) * 50}) if figur == null and aktiv.antrieb != null else ""
 	if spiel != null and spiel.konfig.get("tagesuhr", false) and probe_liste == null:
 		var jetzt := spiel.uhr_minuten + int(_fahrsekunden)
+		if _licht_minute != INF and absf(jetzt - _licht_minute) >= 2.0:
+			_licht_minute = jetzt
+			Licht.tageszeit(float(jetzt))
 		hud_uhr.text = T.t("welt.feierabend.zeile") if jetzt >= int(KernSpiel.TAGESUHR["feierabend"]) \
 			else T.t("welt.uhr.zeile", {"uhr": "%d:%02d" % [jetzt / 60, jetzt % 60]})  # text-ok: Uhrzeitformat
 	_hud_takt -= delta
@@ -1337,6 +1347,19 @@ func _mache_bilder(ordner: String) -> void:
 		kamera.global_position = hofauto.global_transform * Vector3(0.9, 1.6, 4.2)
 		kamera.look_at(hofauto.global_transform * Vector3(0, 1.0, 0.6), Vector3.UP)
 		await _bild(ordner, "welt-11-preisschild")
+	kamera.global_position = Vector3(-1580.0, 26.0, -190.0)  # Hafen (AP74)
+	kamera.look_at(Vector3(-1700.0, 4.0, -300.0), Vector3.UP)
+	await _bild(ordner, "welt-13-hafen")
+	for art in ["rathaus", "kirche", "schornstein"]:  # Wahrzeichen (AP72)
+		var w := bauer.get_node_or_null("Wahrzeichen_" + art)
+		if w == null:
+			continue
+		var wb: Basis = (w as Node3D).global_transform.basis
+		var wo: Vector3 = (w as Node3D).global_position
+		var weite := 60.0 if art == "schornstein" else 42.0
+		kamera.global_position = wo + wb * Vector3(-weite * 0.45, 9.0, -weite)
+		kamera.look_at(wo + Vector3(0, 12.0 if art == "schornstein" else 9.0, 0), Vector3.UP)
+		await _bild(ordner, "welt-12-" + art)
 	kamera_fest = false
 	var naehe := verkehr.in_der_naehe(Vector3(0, 0, 0), 200.0)
 	var fliesst := 0
@@ -1347,7 +1370,7 @@ func _mache_bilder(ordner: String) -> void:
 	print("WELT-FERTIG Gebaeude=%d Baeume=%d Strassen=%d Orte=%d Autos=%d Strecke=%dm Tempo=%dkmh Aufrecht=%s Verkehr=%d faehrt=%d nahe_Kreuzung=%d" % [
 		bauer.statistik["gebaeude"], bauer.statistik["baeume"], bauer.statistik["strassen"], bauer.statistik["orte"],
 		autos.size(), int(strecke), int(tempo), aufrecht, verkehr.sim.autos.size(), fliesst, naehe])
-	print("WELT-REQUISITEN Laternen=%d %s" % [int(bauer.statistik.get("laternen", 0)), str(bauer.statistik.get("requisiten", {})) + " parkend=%d %s" % [int(bauer.statistik.get("parkend", 0)), str(bauer.statistik.get("hausdetails", {}))]])
+	print("WELT-REQUISITEN Laternen=%d %s" % [int(bauer.statistik.get("laternen", 0)), str(bauer.statistik.get("requisiten", {})) + " parkend=%d %s" % [int(bauer.statistik.get("parkend", 0)), str(bauer.statistik.get("hausdetails", {})) + " hafen=" + str(bauer.statistik.get("hafen", {}))]])
 	print("WELT-MESSUNG DrawCalls=%d Bildzeit=%.1fms Flaechen_je_Verkehrsauto=%d" % [draw_calls, bildzeit_ms, flaechen_je_auto])
 	get_tree().quit()
 

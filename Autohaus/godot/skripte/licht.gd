@@ -4,6 +4,11 @@ extends RefCounted
 ## Nachmittagssonne, Himmel mit warmem Horizont, leichter Dunst fuer Tiefe. Gibt das Environment zurueck.
 
 
+static var _env: Environment
+static var _sonne: DirectionalLight3D
+static var _himmel: ProceduralSkyMaterial
+
+
 static func baue(eltern: Node) -> Environment:
 	# Licht "Modellhof" (Kap. 05): tief stehende, warme Nachmittagssonne, Himmel mit warmem Horizont, leichter Dunst
 	# fuer Tiefe. Vorschlag Claude 2026-12-01; vorher flaches Mittagslicht, das alles grau wirken liess.
@@ -55,4 +60,32 @@ static func baue(eltern: Node) -> Environment:
 	sonne.directional_shadow_max_distance = 160.0
 	sonne.directional_shadow_blend_splits = true  # keine sichtbaren Kanten zwischen den Schattenstufen
 	eltern.add_child(sonne)
+	_env = env
+	_sonne = sonne
+	_himmel = hm
+	RenderingServer.global_shader_parameter_set("abend", 0.0)
 	return env
+
+
+## Tageszeit (AP71, Kap. 05 §4.2; Vorschlag Claude 2026-12-02): Sonne von Ost ueber Sued nach West, morgens und abends
+## tief und warm, mittags hoch und neutral; Himmel, Umgebungslicht und Dunst folgen. Ab 17:30 golden, nach 19 Uhr
+## Daemmerung mit erleuchteten Fenstern und Laternen (globaler Shaderwert `abend`). Nur Optik.
+static func tageszeit(minuten: float) -> void:
+	if _sonne == null or not is_instance_valid(_sonne):
+		return
+	var t := clampf((minuten - 420.0) / (1140.0 - 420.0), -0.1, 1.15)  # 7 Uhr = 0, 19 Uhr = 1
+	var bogen := sin(clampf(t, 0.0, 1.0) * PI)
+	var hoehe := lerpf(6.0, 52.0, bogen)
+	if t > 1.0:
+		hoehe = lerpf(6.0, -4.0, (t - 1.0) / 0.15)
+	_sonne.rotation_degrees = Vector3(-hoehe, lerpf(-115.0, 45.0, clampf(t, 0.0, 1.0)), 0)
+	var warm := 1.0 - smoothstep(10.0, 34.0, hoehe)
+	_sonne.light_color = Color(1.0, 0.95, 0.88).lerp(Color(1.0, 0.70, 0.45), warm)
+	_sonne.light_energy = lerpf(1.35, 0.75, warm) * (1.0 - smoothstep(3.0, -4.0, hoehe) * 0.9)
+	var abend := smoothstep(1050.0, 1180.0, minuten)
+	RenderingServer.global_shader_parameter_set("abend", abend)
+	_env.ambient_light_energy = lerpf(0.75, 0.35, abend)
+	_env.ambient_light_color = Color(0.62, 0.66, 0.74).lerp(Color(0.45, 0.50, 0.68), abend)
+	_himmel.sky_top_color = Color(0.26, 0.42, 0.66).lerp(Color(0.18, 0.24, 0.42), abend)
+	_himmel.sky_horizon_color = Color(0.82, 0.80, 0.74).lerp(Color(0.95, 0.62, 0.40), maxf(warm * 0.6, abend))
+	_env.fog_light_color = Color(0.80, 0.80, 0.78).lerp(Color(0.85, 0.60, 0.45), maxf(warm * 0.5, abend * 0.8))

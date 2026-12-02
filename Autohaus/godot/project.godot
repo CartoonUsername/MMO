@@ -23,6 +23,13 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/size/mode=2
 
+[shader_globals]
+
+abend={
+"type": "float",
+"value": 0.0
+}
+
 [rendering]
 renderer/rendering_method="forward_plus"
 renderer/rendering_method.mobile="gl_compatibility"

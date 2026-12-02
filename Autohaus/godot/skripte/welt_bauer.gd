@@ -36,6 +36,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_fuellbebauung()
 	_strassenraum()
 	_requisiten()
+	_hafen()
 	_parkende_autos()
 	_baeume()
 	_regionsnamen(sprache)
@@ -222,13 +223,18 @@ func _boden() -> void:
 		_box_kollision(Vector3(x, 2.0, (mn[1] + mx[1]) * 0.5), Vector3(2.0, 6.0, groesse.z), 0.0)
 
 
+const WASSER_SHADER := preload("res://shader/wasser.gdshader")
+
+
 func _wasser() -> void:
-	var mat := _mat(Color(0.20, 0.36, 0.48), 0.15)
-	mat.metallic = 0.3
+	var mat := ShaderMaterial.new()  # bewegtes Wasser (AP73)
+	mat.shader = WASSER_SHADER
 	var bruecken: Array = karte["strassen"].filter(func(s): return s.get("bruecke", false))
 	for w in karte["wasser"]:
 		if w.has("polygon"):
-			add_child(_polygon_mesh(w["polygon"], 0.03, Color(0.20, 0.36, 0.48), 0.15))
+			var flaeche := _polygon_mesh(w["polygon"], 0.03, Color(0.20, 0.36, 0.48), 0.15)
+			flaeche.material_override = mat
+			add_child(flaeche)
 			var poly: Array = w["polygon"]
 			for i in poly.size():
 				_ufer(Vector2(poly[i][0], poly[i][1]), Vector2(poly[(i + 1) % poly.size()][0], poly[(i + 1) % poly.size()][1]), bruecken)
@@ -350,6 +356,7 @@ func _orte(sprache: String) -> void:
 		statistik["orte"] += 1
 	if not _hof_lage.is_empty():
 		_tankstelle()
+	_wahrzeichen()
 
 
 ## Tankstelle gegenueber dem Hof (Kap. 05 §7.4, Kap. 05b Nr. 16, AP68; Vorschlag Claude 2026-12-01): Dach ueber zwei
@@ -428,6 +435,194 @@ func _tankstelle() -> void:
 	licht.transform = lage * Transform3D(Basis(), Vector3(0, 4.88, -3.0))
 	add_child(licht)
 	statistik["tankstelle"] = 1
+
+
+## Wahrzeichen (Kap. 05b Nr. 25, 39, 64; AP72; Vorschlag Claude 2026-12-02): Rathaus mit Uhrturm im Ratsbogen,
+## Kirche mit Spitzturm in Oberdorne, Backsteinschornstein der alten Waggonfabrik in Walbek (Weltbibel 01 §2.2, §3).
+## Lage: erste freie Stelle aus einer kurzen Kandidatenliste; Fassaden mit dem Fassadenshader. Nur Optik, mit Kollision.
+const WAHRZEICHEN := {
+	"rathaus": {"kandidaten": [[160, 0], [160, 25], [160, -25]], "groesse": [30.0, 18.0]},
+	"kirche": {"kandidaten": [[34, -1180], [-34, -1180], [34, -1450], [-40, -1550]], "groesse": [14.0, 26.0]},
+	"schornstein": {"kandidaten": [[-1140, -120], [-1060, -150], [-1140, -60], [-1250, -120]], "groesse": [8.0, 8.0]},
+}
+
+
+func _wahrzeichen() -> void:
+	for art in WAHRZEICHEN:
+		var d: Dictionary = WAHRZEICHEN[art]
+		var g := Vector2(d["groesse"][0], d["groesse"][1])
+		for k in d["kandidaten"]:
+			var m := Vector2(k[0], k[1])
+			if _frei(m, maxf(g.x, g.y) * 0.5) and not _neben_strasse(m, maxf(g.x, g.y) * 0.5 + 1.0) and not _im_wasser(m, 10.0):
+				var s := strasse_bei(m, 80.0)
+				var winkel := 0.0
+				if s != "":
+					var linie: Array = karte["strassen"].filter(func(x): return x["id"] == s)[0]["linie"]
+					var best := Vector2.ZERO
+					var bd := INF
+					for i in linie.size() - 1:
+						var q := Geometry2D.get_closest_point_to_segment(m, Vector2(linie[i][0], linie[i][1]), Vector2(linie[i + 1][0], linie[i + 1][1]))
+						if q.distance_to(m) < bd:
+							bd = q.distance_to(m)
+							best = q
+					var zs := (best - m).normalized()
+					winkel = atan2(-zs.x, -zs.y)  # Front (-Z) zur Strasse
+				gebaeude_boxen.append([Vector3(m.x, 0, m.y), g, winkel])
+				var knoten: Node3D = call("_baue_" + art)
+				knoten.name = "Wahrzeichen_" + art  # text-ok: Knotenname
+				knoten.transform = Transform3D(Basis(Vector3.UP, winkel), Vector3(m.x, 0, m.y))
+				add_child(knoten)
+				_box_kollision(Vector3(m.x, 6.0, m.y), Vector3(g.x, 12.0, g.y), winkel)
+				statistik["wahrzeichen_" + art] = 1
+				break
+
+
+func _kiste_mit(eltern: Node3D, groesse: Vector3, mitte: Vector3, mat: Material) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var b := BoxMesh.new()
+	b.size = groesse
+	mi.mesh = b
+	mi.position = mitte
+	mi.material_override = mat
+	eltern.add_child(mi)
+	return mi
+
+
+func _dach_mit(eltern: Node3D, groesse: Vector3, unten: Vector3, farbe: Color) -> void:
+	var mi := MeshInstance3D.new()
+	mi.mesh = WeltRequisiten.satteldach()
+	mi.transform = Transform3D(Basis().scaled(groesse), unten)
+	eltern.add_child(mi)
+	# Satteldach hat weisse Vertexfarbe (Giebel grau): Farbe ueber ein eigenes Material
+	var sm := StandardMaterial3D.new()
+	sm.albedo_color = farbe
+	sm.vertex_color_use_as_albedo = true
+	sm.roughness = 0.85
+	mi.material_override = sm
+
+
+func _uhr(eltern: Node3D, mitte: Vector3, drehung: float) -> void:
+	var halter := Node3D.new()
+	halter.transform = Transform3D(Basis(Vector3.UP, drehung), Vector3(0, mitte.y, 0))
+	eltern.add_child(halter)
+	var scheibe := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	c.top_radius = 1.1
+	c.bottom_radius = 1.1
+	c.height = 0.1
+	c.radial_segments = 24
+	scheibe.mesh = c
+	scheibe.rotation = Vector3(PI * 0.5, 0, 0)
+	scheibe.position = Vector3(0, 0, -mitte.z)
+	scheibe.material_override = _mat(Color(0.93, 0.92, 0.86), 0.5)
+	halter.add_child(scheibe)
+	var gold := _mat(Color(0.75, 0.6, 0.25), 0.4)
+	for zeiger in [[Vector3(0.08, 0.8, 0.05), Vector3(0, 0.35, 0), 0.0], [Vector3(0.1, 0.55, 0.05), Vector3(0.2, -0.12, 0), 2.1]]:
+		var z := _kiste_mit(halter, zeiger[0], Vector3(0, 0, -mitte.z - 0.07) + (zeiger[1] as Vector3), gold)
+		z.rotation.z = float(zeiger[2])
+
+
+func _baue_rathaus() -> Node3D:
+	var n := Node3D.new()
+	var ziegel := _shader_mat(FASSADE, Color(0.55, 0.30, 0.22))
+	ziegel.set_shader_parameter("geschoss", 3.8)
+	ziegel.set_shader_parameter("achse", 3.0)
+	var stein := _mat(Color(0.70, 0.68, 0.62), 0.85)
+	_kiste_mit(n, Vector3(30.0, 1.2, 18.0), Vector3(0, 0.6, 0), stein)
+	_kiste_mit(n, Vector3(28.0, 11.4, 16.0), Vector3(0, 6.9, 0), ziegel)
+	_kiste_mit(n, Vector3(28.6, 0.5, 16.6), Vector3(0, 12.8, 0), stein)
+	_dach_mit(n, Vector3(28.6, 5.5, 16.6), Vector3(0, 13.0, 0), Color(0.30, 0.31, 0.34))
+	# Mittelrisalit mit Treppe und Portal
+	_kiste_mit(n, Vector3(8.0, 13.5, 1.6), Vector3(0, 6.75, -8.6), ziegel)
+	for i in 4:
+		_kiste_mit(n, Vector3(9.0 - i * 0.6, 0.25, 1.2), Vector3(0, 0.12 + i * 0.25, -9.6 - (3 - i) * 0.35), stein)
+	_kiste_mit(n, Vector3(3.0, 4.0, 0.2), Vector3(0, 3.2, -9.45), _mat(Color(0.28, 0.20, 0.14), 0.7))
+	# Uhrturm hinten mittig
+	_kiste_mit(n, Vector3(5.5, 26.0, 5.5), Vector3(0, 13.0, 3.0), ziegel)
+	_kiste_mit(n, Vector3(6.2, 0.6, 6.2), Vector3(0, 26.2, 3.0), stein)
+	var spitze := MeshInstance3D.new()
+	var kegel := CylinderMesh.new()
+	kegel.top_radius = 0.05
+	kegel.bottom_radius = 4.0
+	kegel.height = 7.0
+	kegel.radial_segments = 4
+	spitze.mesh = kegel
+	spitze.transform = Transform3D(Basis(Vector3.UP, PI * 0.25), Vector3(0, 30.0, 3.0))
+	spitze.material_override = _mat(Color(0.33, 0.45, 0.42), 0.6)  # Kupfer mit Patina
+	n.add_child(spitze)
+	for i in 4:
+		var w := TAU * i / 4.0
+		var p := Vector3(0, 22.5, 2.8)
+		var h := Node3D.new()
+		h.position = Vector3(0, 0, 3.0)
+		n.add_child(h)
+		_uhr(h, p, w)
+	return n
+
+
+func _baue_kirche() -> Node3D:
+	var n := Node3D.new()
+	var putz := _mat(Color(0.88, 0.86, 0.80), 0.9)
+	var stein := _mat(Color(0.62, 0.60, 0.56), 0.9)
+	_kiste_mit(n, Vector3(12.0, 9.0, 20.0), Vector3(0, 4.5, 3.0), putz)
+	_dach_mit(n, Vector3(20.6, 6.5, 12.8), Vector3(0, 9.0, 3.0), Color(0.48, 0.22, 0.16))
+	# Dach laeuft entlang der Laenge: Prisma um 90 Grad drehen
+	var dach: Node3D = n.get_child(n.get_child_count() - 1)
+	dach.transform = Transform3D(Basis(Vector3.UP, PI * 0.5).scaled(Vector3(20.6, 6.5, 12.8)), Vector3(0, 9.0, 3.0))
+	var glas := _mat(Color(0.22, 0.30, 0.42), 0.15)
+	for seite in [-1.0, 1.0]:
+		for i in 4:
+			_kiste_mit(n, Vector3(0.1, 4.2, 1.3), Vector3(seite * 6.02, 4.6, -3.5 + i * 4.3), glas)
+	# Turm vorn mit Spitzhelm
+	_kiste_mit(n, Vector3(5.5, 20.0, 5.5), Vector3(0, 10.0, -9.5), putz)
+	_kiste_mit(n, Vector3(5.9, 0.8, 5.9), Vector3(0, 0.4, -9.5), stein)
+	_kiste_mit(n, Vector3(2.0, 3.6, 0.2), Vector3(0, 1.8, -12.3), _mat(Color(0.30, 0.20, 0.12), 0.7))
+	for seite in [-1.0, 1.0]:
+		_kiste_mit(n, Vector3(0.1, 2.0, 1.0), Vector3(seite * 2.8, 16.5, -9.5), glas)
+	var helm := MeshInstance3D.new()
+	var kegel := CylinderMesh.new()
+	kegel.top_radius = 0.03
+	kegel.bottom_radius = 3.9
+	kegel.height = 12.0
+	kegel.radial_segments = 8
+	helm.mesh = kegel
+	helm.position = Vector3(0, 26.0, -9.5)
+	helm.material_override = _mat(Color(0.25, 0.30, 0.32), 0.6)
+	n.add_child(helm)
+	var h := Node3D.new()
+	h.position = Vector3(0, 0, -9.5)
+	n.add_child(h)
+	_uhr(h, Vector3(0, 14.5, 2.8), 0.0)
+	return n
+
+
+func _baue_schornstein() -> Node3D:
+	var n := Node3D.new()
+	var ziegel := _mat(Color(0.52, 0.27, 0.20), 0.9)
+	_kiste_mit(n, Vector3(7.0, 4.0, 7.0), Vector3(0, 2.0, 0), ziegel)
+	var schaft := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	c.top_radius = 1.2
+	c.bottom_radius = 2.2
+	c.height = 44.0
+	c.radial_segments = 16
+	schaft.mesh = c
+	schaft.position = Vector3(0, 26.0, 0)
+	schaft.material_override = ziegel
+	n.add_child(schaft)
+	for y in [20.0, 34.0, 47.0]:
+		var ring := MeshInstance3D.new()
+		var r := CylinderMesh.new()
+		var rad := lerpf(2.2, 1.2, (y - 4.0) / 44.0) + 0.12
+		r.top_radius = rad
+		r.bottom_radius = rad
+		r.height = 0.6
+		r.radial_segments = 16
+		ring.mesh = r
+		ring.position = Vector3(0, y, 0)
+		ring.material_override = _mat(Color(0.22, 0.20, 0.19), 0.8)
+		n.add_child(ring)
+	return n
 
 
 func _hof(mitte: Vector2, winkel: float) -> void:
@@ -654,6 +849,8 @@ func _hausdetails() -> void:
 	var sockel_farben: Array = []
 	var hecke: Array = []
 	var hecke_farben: Array = []
+	var shed: Array = []
+	var shed_farben: Array = []
 	for d in _haus_details:
 		var m: Vector2 = d["m"]
 		var br: float = d["br"]
@@ -671,6 +868,10 @@ func _hausdetails() -> void:
 			var dreh := basis if br >= tf else basis * Basis(Vector3.UP, PI * 0.5)
 			dach.append(Transform3D(dreh.scaled(Vector3(lang + 0.8, kurz * 0.38, kurz + 0.8)), Vector3(m.x, h, m.y)))
 			dach_farben.append(DACHFARBEN[int(_hash(m, 2.0) * DACHFARBEN.size()) % DACHFARBEN.size()])
+		elif region == "walbek" and _hash(m, 14.0) < 0.55:
+			# alte Drahtzieherei: Sheddach mit Glasflaechen (Nr. 38)
+			shed.append(Transform3D(basis.scaled(Vector3(br, 2.4, tf)), Vector3(m.x, h, m.y)))
+			shed_farben.append(Color(0.80, 0.80, 0.78).lerp(farbe, 0.2))
 		else:
 			attika.append(Transform3D(basis.scaled(Vector3(br + 0.3, 0.6, tf + 0.3)), Vector3(m.x, h + 0.3, m.y)))
 			attika_farben.append(Color(0.30, 0.30, 0.32).lerp(farbe, 0.25))
@@ -699,8 +900,86 @@ func _hausdetails() -> void:
 		grau.append(Color(0.55, 0.56, 0.57))
 	_kacheln("Haus_Dachaufbau", wuerfel, aufbau, grau, mat, 700.0)  # text-ok: Knotenname
 	_kacheln("Haus_Hecke", wuerfel, hecke, hecke_farben, mat, 500.0)  # text-ok: Knotenname
-	statistik["hausdetails"] = {"satteldach": dach.size(), "attika": attika.size(), "dachaufbau": aufbau.size(), "hecke": hecke.size()}
+	_kacheln("Haus_Sheddach", WeltRequisiten.sheddach(), shed, shed_farben, mat, 5000.0)  # text-ok: Knotenname
+	statistik["hausdetails"] = {"sheddach": shed.size(), "satteldach": dach.size(), "attika": attika.size(), "dachaufbau": aufbau.size(), "hecke": hecke.size()}
 	_haus_details.clear()
+
+
+## Hafen am Becken in Walbek (Kap. 05b Nr. 40-42, AP74; Vorschlag Claude 2026-12-02): betonierter Kai am Nordufer,
+## zwei Portalkraene mit Ausleger uebers Wasser, Containerstapel in gedeckten Farben, Palettenstapel. Je Art ein
+## MultiMesh; Kollision fuer Container und Kranbeine.
+const CONTAINER_FARBEN := [Color(0.55, 0.20, 0.16), Color(0.18, 0.32, 0.50), Color(0.24, 0.40, 0.30), Color(0.55, 0.55, 0.55),
+	Color(0.62, 0.45, 0.20), Color(0.30, 0.30, 0.34)]
+
+
+func _hafen() -> void:
+	var becken: Dictionary = {}
+	for w in karte["wasser"]:
+		if w["id"] == "hafenbecken":
+			becken = w
+	if becken.is_empty():
+		return
+	var mn := Vector2(INF, INF)
+	var mx := -mn
+	for q in becken["polygon"]:
+		mn = mn.min(Vector2(q[0], q[1]))
+		mx = mx.max(Vector2(q[0], q[1]))
+	var kai_z := mx.y  # Nordufer
+	var kai := MeshInstance3D.new()  # Kaiflaeche aus Beton
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(mx.x - mn.x - 10.0, 30.0)
+	kai.mesh = pm
+	kai.position = Vector3((mn.x + mx.x) * 0.5, 0.04, kai_z + 15.0)
+	kai.material_override = _shader_mat(BODEN_SHADER, Color(0.52, 0.52, 0.50))
+	(kai.material_override as ShaderMaterial).set_shader_parameter("trocken", 0.0)
+	add_child(kai)
+	var kante := MeshInstance3D.new()  # Kaikante mit gelber Markierung
+	var km := BoxMesh.new()
+	km.size = Vector3(mx.x - mn.x - 10.0, 0.5, 0.6)
+	kante.mesh = km
+	kante.position = Vector3((mn.x + mx.x) * 0.5, 0.25, kai_z + 0.3)
+	kante.material_override = _mat(Color(0.80, 0.65, 0.18), 0.7)
+	add_child(kante)
+	var kraene: Array = []
+	for x in [mn.x + (mx.x - mn.x) * 0.35, mn.x + (mx.x - mn.x) * 0.62]:
+		var p := Vector2(x, kai_z + 5.0)
+		if _frei(p, 6.0):
+			kraene.append(Transform3D(Basis(), Vector3(p.x, 0, p.y)))
+			for dx in [-5.0, 5.0]:
+				for dz in [-4.0, 4.0]:
+					_box_kollision(Vector3(p.x + dx, 7.0, p.y + dz), Vector3(0.8, 14.0, 0.8), 0.0)
+	var behaelter: Array = []
+	var farben: Array = []
+	var stapel: Array = []
+	var x := mn.x + 12.0
+	var reihe := 0
+	while x < mx.x - 12.0:
+		for r in 3:
+			var p := Vector2(x, kai_z + 14.0 + r * 3.0)
+			if not _frei(p, 3.0) or _neben_strasse(p, 3.0):
+				continue
+			var hoehe := 1 + int(_hash(p, 40.0) * 3.0)
+			for k in hoehe:
+				behaelter.append(Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(p.x, k * 2.6, p.y)))
+				farben.append(CONTAINER_FARBEN[int(_hash(p, 41.0 + k) * CONTAINER_FARBEN.size()) % CONTAINER_FARBEN.size()])
+			_box_kollision(Vector3(p.x, hoehe * 1.3, p.y), Vector3(12.2, hoehe * 2.6, 2.44), 0.0)
+		x += 13.5
+		reihe += 1
+		if reihe % 4 == 0:
+			x += 6.0  # Gasse fuer Stapler
+			var pp := Vector2(x - 3.0, kai_z + 9.0)
+			stapel.append(Transform3D(Basis(Vector3.UP, _hash(pp, 42.0) * TAU), Vector3(pp.x, 0.04, pp.y)))
+	var mat := WeltRequisiten.material(0.6)
+	var weiss_k: Array = []
+	for i in kraene.size():
+		weiss_k.append(Color.WHITE)
+	var weiss_p: Array = []
+	for i in stapel.size():
+		weiss_p.append(Color.WHITE)
+	_kacheln("Hafen_Kran", WeltRequisiten.hafenkran(), kraene, weiss_k, mat, 3000.0)  # text-ok: Knotenname
+	_kacheln("Hafen_Container", WeltRequisiten.container(), behaelter, farben, mat, 1500.0)  # text-ok: Knotenname
+	_kacheln("Hafen_Paletten", WeltRequisiten.paletten(), stapel, weiss_p, mat, 300.0)  # text-ok: Knotenname
+	statistik["hafen"] = {"kraene": kraene.size(), "container": behaelter.size(), "paletten": stapel.size()}
 
 
 ## Parkende Autos (Kap. 05b Nr. 11, AP65): in Einfahrten neben den Haeusern und am Rand der Walbeker Strasse, die
@@ -831,9 +1110,10 @@ func _strassenraum() -> void:
 	km.material_override = _mat(Color(0.74, 0.73, 0.70), 0.85)
 	add_child(km)
 	if not laternen.is_empty():
-		var lmat := _mat(Color(0.26, 0.28, 0.30), 0.45)
-		lmat.metallic = 0.5
-		_kacheln("Laternen", _laternenmesh(), laternen, [], lmat, 450.0)  # text-ok: Knotenname
+		var weiss: Array = []
+		for i in laternen.size():
+			weiss.append(Color.WHITE)
+		_kacheln("Laternen", WeltRequisiten.laterne(), laternen, weiss, WeltRequisiten.material(0.45), 450.0)  # text-ok: Knotenname
 	statistik["laternen"] = laternen.size()
 	for l in laternen:
 		_laternen_orte.append(Vector2(l.origin.x, l.origin.z))
@@ -1108,26 +1388,6 @@ func _viereck(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, n
 	var reihe := [a, b, c, a, c, d] if (b - a).cross(c - a).dot(normale) < 0.0 else [a, c, b, a, d, c]
 	for v in reihe:
 		st.add_vertex(v)
-
-
-## Eine Laterne: Mast, Ausleger zur Strasse (-Z der Basis), flacher Leuchtenkopf. Ein Mesh fuer das MultiMesh.
-func _laternenmesh() -> ArrayMesh:
-	var st := SurfaceTool.new()
-	var mast := CylinderMesh.new()
-	mast.top_radius = 0.06
-	mast.bottom_radius = 0.09
-	mast.height = 6.0
-	mast.radial_segments = 8
-	var arm := BoxMesh.new()
-	arm.size = Vector3(0.08, 0.08, 1.3)
-	var kopf := BoxMesh.new()
-	kopf.size = Vector3(0.28, 0.12, 0.55)
-	var netz := ArrayMesh.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	st.append_from(mast, 0, Transform3D(Basis(), Vector3(0, 3.0, 0)))
-	st.append_from(arm, 0, Transform3D(Basis(), Vector3(0, 5.95, -0.6)))
-	st.append_from(kopf, 0, Transform3D(Basis(), Vector3(0, 5.88, -1.3)))
-	return st.commit(netz)
 
 
 ## Baeume in Seegrund, Oberdorne und im Umland: Stamm und Krone als zwei MultiMeshes, Stamm mit Kollision.

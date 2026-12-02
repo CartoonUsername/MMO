@@ -200,7 +200,9 @@ static func preisschild(typ: Dictionary) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	mi.name = "Preisschild"  # text-ok: Knotenname
 	mi.mesh = st.commit()
-	var m := WeltRequisiten.material(0.6)
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.roughness = 0.6
 	m.emission_enabled = true  # leicht hell, damit die Karte hinter dem getoenten Glas lesbar bleibt
 	m.emission = Color(0.25, 0.25, 0.24)
 	mi.material_override = m
