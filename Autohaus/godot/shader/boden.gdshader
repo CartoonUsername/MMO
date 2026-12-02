@@ -7,7 +7,12 @@ uniform vec3 farbe : source_color = vec3(0.36, 0.44, 0.29);
 uniform float trocken = 1.0;  // 0 fuer Asphalt: keine sandigen Stellen
 uniform float blumen = 0.0;   // Wiesenblumen (AP75): Farbtupfer, die mit der Entfernung verschwinden
 
+global uniform float nass;    // Wetter (AP79): Regen macht Belaege dunkel und spiegelnd
+global uniform float schnee;  // Winter: Schnee auf Wiesen und nach oben zeigenden Flaechen
+global uniform float herbst;  // Herbst: Laub verfaerbt sich
+
 varying vec3 welt;
+varying vec3 nrm;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float rauschen(vec2 p) {
@@ -18,6 +23,7 @@ float rauschen(vec2 p) {
 
 void vertex() {
 	welt = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	nrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
 
 void fragment() {
@@ -36,7 +42,29 @@ void fragment() {
 		vec3 bluete = mix(vec3(0.95, 0.93, 0.85), mix(vec3(0.95, 0.80, 0.25), vec3(0.62, 0.45, 0.80), step(0.5, hash(zelle + 7.0))), step(0.4, hash(zelle + 3.0)));
 		f = mix(f, bluete, tupfer * rund * sicht);
 	}
+	float flach = smoothstep(0.6, 0.9, abs(nrm.y));
+	float rau = 0.96;
+	// Herbst: Wiesen gelblicher, Laubtupfer (nur Gruenflaechen, trocken > 0.5)
+	float gruen = step(0.5, trocken);
+	float wiese = step(0.5, blumen);
+	f = mix(f, f * vec3(1.12, 0.98, 0.70), herbst * wiese * 0.6);
+	vec2 lq = welt.xz * 2.5;
+	vec2 lz = floor(lq);
+	float blattform = 1.0 - smoothstep(0.10, 0.18, length(fract(lq) - 0.5 + (vec2(hash(lz), hash(lz + 2.0)) - 0.5) * 0.4));
+	float laub = step(0.88, hash(lz + 11.0)) * blattform * wiese * herbst * clamp(1.0 - length(fwidth(lq)) * 1.5, 0.0, 1.0);
+	f = mix(f, mix(vec3(0.71, 0.40, 0.18), vec3(0.79, 0.60, 0.23), hash(lz + 5.0)), laub * 0.9);
+	// Regen: Belaege dunkler und glaenzend, Pfuetzen in Mulden (Recherche R13: Albedo *0.6, Rauheit stark runter)
+	float pfuetze = smoothstep(0.62, 0.68, rauschen(welt.xz * 0.35) * 0.7 + gross * 0.3) * (1.0 - gruen);
+	float wasser = nass * flach * mix(0.75, 1.0, 1.0 - gruen);
+	f *= mix(1.0, mix(0.62, 0.78, gruen), wasser);
+	f = mix(f, f * 0.7, pfuetze * nass);
+	rau = mix(rau, mix(0.25, 0.6, gruen), wasser);
+	rau = mix(rau, 0.03, pfuetze * nass);
+	// Schnee: Wiesen und Oberseiten weiss mit Luecken, Strassen geraeumt
+	float decke = smoothstep(0.25, 0.55, rauschen(welt.xz * 0.08) * 0.6 + fein * 0.4 + schnee * 0.5 - 0.3) * schnee * flach * gruen;
+	f = mix(f, vec3(0.92, 0.93, 0.95), decke);
+	rau = mix(rau, 0.7, decke);
 	ALBEDO = f;
-	ROUGHNESS = 0.96;
-	SPECULAR = 0.2;
+	ROUGHNESS = rau;
+	SPECULAR = mix(0.2, 0.6, nass * (1.0 - gruen));
 }

@@ -29,6 +29,18 @@ abend={
 "type": "float",
 "value": 0.0
 }
+nass={
+"type": "float",
+"value": 0.0
+}
+schnee={
+"type": "float",
+"value": 0.0
+}
+herbst={
+"type": "float",
+"value": 0.0
+}
 
 [rendering]
 renderer/rendering_method="forward_plus"

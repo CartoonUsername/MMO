@@ -60,7 +60,29 @@ static func baue(eltern: Node) -> Environment:
 	_sonne = sonne
 	_himmel = hm
 	RenderingServer.global_shader_parameter_set("abend", 0.0)
+	_regen = 0.0
+	wetter(0.0, 0.0, 0.0)
 	return env
+
+
+## Wetter und Jahreszeit (AP79, Kap. 05 §4.3; Vorschlag Claude 2026-12-02): nur Optik. regen 0..1 macht Belaege nass,
+## den Himmel grau und dichter bewoelkt und die Sonne schwaecher; schnee und herbst faerben Wiesen, Laub und Daecher.
+static var _regen := 0.0
+
+
+static func wetter(regen: float, schnee: float, herbst: float) -> void:
+	_regen = regen
+	RenderingServer.global_shader_parameter_set("nass", regen)
+	RenderingServer.global_shader_parameter_set("schnee", schnee)
+	RenderingServer.global_shader_parameter_set("herbst", herbst)
+	if _himmel != null:
+		_himmel.set_shader_parameter("wolken_dichte", lerpf(0.3, 0.95, regen))
+	if _sonne != null and is_instance_valid(_sonne):
+		_sonne.light_energy *= lerpf(1.0, 0.45, regen)
+		_sonne.shadow_opacity = lerpf(1.0, 0.25, regen)  # bedeckt: weiches Licht, kaum Schatten
+	if _env != null:
+		_env.fog_density = lerpf(0.00045, 0.0016, regen)
+		_env.ambient_light_energy = lerpf(0.75, 1.15, regen)
 
 
 ## Tageszeit (AP71, Kap. 05 §4.2; Vorschlag Claude 2026-12-02): Sonne von Ost ueber Sued nach West, morgens und abends
@@ -80,9 +102,10 @@ static func tageszeit(minuten: float) -> void:
 	_sonne.light_energy = lerpf(1.35, 0.75, warm) * (1.0 - smoothstep(3.0, -4.0, hoehe) * 0.9)
 	var abend := smoothstep(1050.0, 1180.0, minuten)
 	RenderingServer.global_shader_parameter_set("abend", abend)
-	_env.ambient_light_energy = lerpf(0.75, 0.35, abend)
+	_env.ambient_light_energy = lerpf(0.75, 0.35, abend) * lerpf(1.0, 1.5, _regen)
 	_env.ambient_light_color = Color(0.62, 0.66, 0.74).lerp(Color(0.45, 0.50, 0.68), abend)
-	_himmel.set_shader_parameter("oben", Color(0.20, 0.40, 0.74).lerp(Color(0.18, 0.24, 0.42), abend))
 	_himmel.set_shader_parameter("horizont", Color(0.82, 0.80, 0.74).lerp(Color(0.95, 0.62, 0.40), maxf(warm * 0.6, abend)))
-	_himmel.set_shader_parameter("wolken_farbe", Color(0.97, 0.96, 0.94).lerp(Color(0.95, 0.70, 0.55), maxf(warm * 0.5, abend * 0.8)))
+	_himmel.set_shader_parameter("wolken_farbe", Color(0.97, 0.96, 0.94).lerp(Color(0.95, 0.70, 0.55), maxf(warm * 0.5, abend * 0.8)).lerp(Color(0.62, 0.64, 0.67), _regen))
+	_himmel.set_shader_parameter("oben", (Color(0.20, 0.40, 0.74).lerp(Color(0.18, 0.24, 0.42), abend)).lerp(Color(0.50, 0.54, 0.58), _regen * 0.8))
+	_sonne.light_energy *= lerpf(1.0, 0.45, _regen)
 	_env.fog_light_color = Color(0.80, 0.80, 0.78).lerp(Color(0.85, 0.60, 0.45), maxf(warm * 0.5, abend * 0.8))

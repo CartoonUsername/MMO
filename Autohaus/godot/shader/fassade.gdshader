@@ -9,7 +9,9 @@ uniform vec3 farbe : source_color = vec3(0.7, 0.65, 0.58);
 uniform float geschoss = 3.1;      // Meter je Stockwerk
 uniform float achse = 3.4;         // Meter zwischen zwei Fenstern
 uniform vec3 glas : source_color = vec3(0.16, 0.22, 0.28);
-global uniform float abend;  // Tageszeit, gesetzt von Licht.tageszeit (AP71)
+global uniform float abend;
+global uniform float nass;
+global uniform float schnee;  // Tageszeit, gesetzt von Licht.tageszeit (AP71)
 uniform float ziegel_anteil = 0.28;  // Anteil der rotbraunen Haeuser mit Backstein
 
 varying vec3 welt;
@@ -86,6 +88,8 @@ void fragment() {
 	f = mix(f, vec3(0.30, 0.22, 0.16), tuer * wand);
 	// Sockel und Bodennaehe dunkler, Dach dunkler
 	f *= mix(0.72, 1.0, smoothstep(0.0, 1.0, hoehe)) * mix(1.0, 0.78, 1.0 - wand);
+	f *= mix(1.0, 0.82, nass * wand * (1.0 - fenster));  // nasse Fassade etwas dunkler
+	f = mix(f, vec3(0.92, 0.93, 0.95), schnee * (1.0 - wand) * step(0.5, normale.y) * 0.9);  // Schnee auf dem Dach
 	ALBEDO = f;
 	ROUGHNESS = mix(0.9, 0.08, fenster);
 	METALLIC = 0.0;

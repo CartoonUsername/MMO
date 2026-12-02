@@ -8,6 +8,10 @@ uniform vec3 farbe : source_color = vec3(0.24, 0.245, 0.255);
 uniform float pflaster = 0.0;      // 0 Asphalt, 1 Pflaster
 uniform vec2 stein = vec2(0.20, 0.10);  // Steinmass in Metern
 
+global uniform float nass;    // Wetter (AP79): Regen macht Belaege dunkel und spiegelnd
+global uniform float schnee;  // Winter: Schnee auf Wiesen und nach oben zeigenden Flaechen
+global uniform float herbst;  // Herbst: Laub verfaerbt sich
+
 varying vec3 welt;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -46,6 +50,11 @@ void fragment() {
 		rau = mix(0.93, 0.6, oel);
 		f *= 0.97 + 0.06 * rauschen(p * 6.0);
 	}
+	float pfuetze = smoothstep(0.64, 0.70, rauschen(p * 0.4) * 0.7 + gross * 0.3);
+	f *= mix(1.0, 0.65, nass);
+	f = mix(f, f * 0.7, pfuetze * nass);
+	rau = mix(rau, 0.22, nass);
+	rau = mix(rau, 0.03, pfuetze * nass);
 	ALBEDO = f;
 	ROUGHNESS = rau;
 	SPECULAR = 0.3;

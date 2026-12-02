@@ -29,13 +29,13 @@
 | 11 | Parkende Autos am Straßenrand | in Walbek und Mitte, aus den Loft-Fahrzeugen | ✅ (AP65: Einfahrten und Walbeker Straße) |
 | 12 | Parkbuchten und Parkstreifen | gepflasterte Buchten zwischen Straßenbäumen | ⏳ |
 | 13 | Gleisreste im Pflaster | zwei Stahlstreifen quer über Walbeker Straße und Rangiergasse | ⏳ |
-| 14 | Leitplanken | an der Landstraße nach Lindhafen und an Böschungen | ⏳ |
+| 14 | Leitplanken | an der Landstraße nach Lindhafen und an Böschungen | ✅ (AP80) |
 | 15 | Kreisverkehr mit Mittelinsel | am Übergang Ratsbogen | ⏳ |
 | 16 | Tankstelle | gegenüber dem Hof (05 §7.4): Dach, Zapfsäulen, Kassenhäuschen | ✅ (AP68) |
 | 17 | Waschanlage | neben der Tankstelle, Portal mit Bürsten | ⏳ |
-| 18 | Brückengeländer | an der Dornebrücke, grün gestrichen | ⏳ |
+| 18 | Brückengeländer | an der Dornebrücke, grün gestrichen | ✅ (AP80) |
 | 19 | Fahrbahnschäden | Schlaglöcher und geflickte Risse im Hohlweg und in Walbek | ⏳ |
-| 20 | Kanaldeckel und Gullys | dunkle Kreise und Gitter am Fahrbahnrand | ⏳ |
+| 20 | Kanaldeckel und Gullys | dunkle Kreise und Gitter am Fahrbahnrand | ✅ (AP80) |
 
 ## B. Grauthal-Mitte (21–32)
 
@@ -141,14 +141,14 @@
 |---|---|---|---|
 | 89 | Verkehr | Autos auf den Straßen | ✅ |
 | 90 | Fußgänger | einfache Figuren auf den Gehwegen | ✅ (Platzhalter) |
-| 91 | Radfahrer | auf Promenade und Seeweg | ⏳ |
-| 92 | Vögel | Schwärme über Feldern und Hafen | ⏳ |
+| 91 | Radfahrer | auf Promenade und Seeweg | ✅ (AP80, im Bild noch nicht bestätigt) |
+| 92 | Vögel | Schwärme über Feldern und Hafen | ✅ (AP80) |
 | 93 | Tageszeiten | Morgen, Tag, Abend nach 05 §4.2 | ✅ (AP71) |
 | 94 | Laternen leuchten abends | warmes Licht, Lichtkegel | ✅ (AP71: Leuchtköpfe glühen abends) |
 | 95 | Fenster leuchten abends | zufällige Fenster im Fassaden-Shader | ✅ (AP71) |
-| 96 | Regen und nasse Straßen | Glanz auf Asphalt, Pfützen | ⏳ |
-| 97 | Jahreszeiten | Laub im Herbst, Schneeränder im Winter (05 §4.3) | ⏳ |
-| 98 | Rauch aus Schornsteinen | im Winter über Oberdorne | ⏳ |
+| 96 | Regen und nasse Straßen | Glanz auf Asphalt, Pfützen | ✅ (AP79) |
+| 97 | Jahreszeiten | Laub im Herbst, Schneeränder im Winter (05 §4.3) | ✅ (AP79) |
+| 98 | Rauch aus Schornsteinen | im Winter über Oberdorne | ✅ (AP80) |
 | 99 | Wolken | ziehende Wolken und Schatten | ✅ (AP76: stehende Wolken) |
 | 100 | Umgebungsgeräusche | Diesel, Flex, Möwen am Hafen, Vögel (05 §10.1) | ⏳ |
 
@@ -158,4 +158,4 @@
 - **Runde 2 (AP65, gebaut 2026-12-01):** Satteldächer (153) auf Wohnhäusern in Seegrund, Oberdorne und teils Walbek, Attika (205) mit Dachtechnik (220) in Mitte und Lindhafen, Sockel an jedem Haus, 96 Hecken in Seegrund, 90 parkende Autos (Einfahrten, Walbeker Straße; Klassen je Region), 72 Schilder Fußgängerüberweg, Tempo-Schilder an den Ortseinfahrten, Baumkronen mit Kugelnormalen. Tankstelle (16) und Preisschilder (34) folgten in AP68.
 - **Runde 3 (AP70–AP73, gebaut 2026-12-02):** Fassaden neu (gerade, zentrierte Fenster mit Bank, Sturz und Laibung, Vorhänge, Gesims, Backstein, Schaufenster und Haustüren), Tageszeit mit Sonne nach Spieluhr und erleuchteten Fenstern und Laternen am Abend, Wahrzeichen Rathaus, Kirche und Schornstein, bewegtes Wasser. Dazu Walbeks Hafen (AP74): Sheddächer, Kai, Portalkräne, Container, Paletten. Noch offen: Lkw an Rampen (43), Reifenstapel (44).
 - **Runde 4 (AP75, gebaut 2026-12-02):** 16 Waldstücke mit 683 Nadelbäumen, 448 Büsche, 1193 Schilfbüschel, 140 Findlinge, Wiesenblumen im Gras. Noch offen: Hügel (83), Böschungen (86), Felder und Zäune in Oberdorne (59, 60).
-- **Runde 5 (AP76–AP78, gebaut 2026-12-02):** Wolkenhimmel, Hügel am Horizont, 34 Felder mit Furchen, Weidezäune, Lkw an Hallen, Reifenstapel, Verkaufsraum mit Innenleben. Noch offen: Regen (96), Jahreszeiten (97), Rauch (98), Ton (100).
+- **Runde 5 (AP76–AP78, gebaut 2026-12-02):** Wolkenhimmel, Hügel am Horizont, 34 Felder mit Furchen, Weidezäune, Lkw an Hallen, Reifenstapel, Verkaufsraum mit Innenleben. Runde 6 (AP79–AP80): Regen, Jahreszeiten, Rauch, Vögel, Radfahrer, Brückengeländer, Leitplanken, Kanaldeckel und Gullys. Noch offen u. a.: Ton (100).

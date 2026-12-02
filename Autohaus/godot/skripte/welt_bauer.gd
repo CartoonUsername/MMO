@@ -43,6 +43,8 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_natur()
 	_hintergrund()
 	_gewerbe()
+	_strassendetails()
+	_leben()
 	_regionsnamen(sprache)
 
 
@@ -859,6 +861,7 @@ func _hausdetails() -> void:
 	var hecke_farben: Array = []
 	var shed: Array = []
 	var shed_farben: Array = []
+	var schornsteine: Array = []
 	for d in _haus_details:
 		var m: Vector2 = d["m"]
 		var br: float = d["br"]
@@ -893,6 +896,10 @@ func _hausdetails() -> void:
 			var entlang := Vector2(-zs.y, zs.x) * (1.0 if _hash(m, 22.0) < 0.5 else -1.0)
 			var q: Vector2 = m + entlang * (br * 0.5 + 1.8) + zs * (tf * 0.5 - 2.6)
 			_parkplaetze.append([q, atan2(zs.x, zs.y), region])
+		if sattel and region == "oberdorne" and _hash(m, 23.0) < 0.6:
+			var kurz2 := minf(br, tf)
+			var oben := Vector3(m.x, h + kurz2 * 0.38 * 0.55, m.y) + basis * Vector3(br * 0.22, 0, tf * 0.18)
+			schornsteine.append(Transform3D(basis, oben))
 		if region == "seegrund":
 			var s: Vector2 = d["zur_strasse"]
 			var q: Vector2 = m + s * (tf * 0.5 + 2.2)
@@ -909,6 +916,14 @@ func _hausdetails() -> void:
 	_kacheln("Haus_Dachaufbau", wuerfel, aufbau, grau, mat, 700.0)  # text-ok: Knotenname
 	_kacheln("Haus_Hecke", wuerfel, hecke, hecke_farben, mat, 500.0)  # text-ok: Knotenname
 	_kacheln("Haus_Sheddach", WeltRequisiten.sheddach(), shed, shed_farben, mat, 5000.0)  # text-ok: Knotenname
+	var weiss_s: Array = []
+	for i in schornsteine.size():
+		weiss_s.append(Color.WHITE)
+	_kacheln("Haus_Schornstein", WeltRequisiten.schornstein_klein(), schornsteine, weiss_s, mat, 900.0)  # text-ok: Knotenname
+	for i in mini(schornsteine.size(), 14):  # Rauch nur an einigen, eingeschaltet vom Wetter (Winter, spaeter Herbst)
+		var r := _rauch()
+		r.position = (schornsteine[i] as Transform3D).origin + Vector3(0, 1.8, 0)
+		add_child(r)
 	statistik["hausdetails"] = {"sheddach": shed.size(), "satteldach": dach.size(), "attika": attika.size(), "dachaufbau": aufbau.size(), "hecke": hecke.size()}
 	_haus_details.clear()
 
@@ -1448,9 +1463,10 @@ func _baeume() -> void:
 				mm.set_instance_color(i, Color.from_hsv(_rng.randf_range(0.22, 0.30), _rng.randf_range(0.45, 0.62), _rng.randf_range(0.30, 0.44)))
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = mm
-		var tm := _mat(teil[1], 0.9)
-		tm.vertex_color_use_as_albedo = mm.use_colors
-		mi.material_override = tm
+		if mm.use_colors:
+			mi.material_override = WeltRequisiten.material(0.9)  # Kronen verfaerben sich im Herbst (AP79)
+		else:
+			mi.material_override = _mat(teil[1], 0.9)
 		add_child(mi)
 	for l in lagen:
 		var f := CollisionShape3D.new()
@@ -1740,6 +1756,172 @@ func _gewerbe() -> void:
 	_kacheln("Gewerbe_Lkw", WeltRequisiten.sattelzug(), lkw, lkw_f, WeltRequisiten.material(0.6), 600.0)  # text-ok: Knotenname
 	_kacheln("Gewerbe_Reifen", WeltRequisiten.reifenstapel(), reifen, weiss, WeltRequisiten.material(0.9), 250.0)  # text-ok: Knotenname
 	statistik["gewerbe"] = {"lkw": lkw.size(), "reifenstapel": reifen.size()}
+
+
+## Rauch aus dem Schornstein (Kap. 05b Nr. 98, AP80): graue Ballen, die steigen, wachsen und verblassen. Aus, bis
+## das Wetter ihn einschaltet (Gruppe "rauch").
+func _rauch() -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.emitting = false
+	p.amount = 14
+	p.lifetime = 5.0
+	p.direction = Vector3(0.25, 1, 0)
+	p.spread = 12.0
+	p.initial_velocity_min = 0.7
+	p.initial_velocity_max = 1.1
+	p.gravity = Vector3(0.15, 0.05, 0)
+	p.scale_amount_min = 0.6
+	p.scale_amount_max = 1.0
+	var kurve := Curve.new()
+	kurve.add_point(Vector2(0, 0.4))
+	kurve.add_point(Vector2(1, 2.6))
+	p.scale_amount_curve = kurve
+	var verlauf := Gradient.new()
+	verlauf.set_color(0, Color(0.62, 0.62, 0.64, 0.55))
+	verlauf.set_color(1, Color(0.80, 0.80, 0.82, 0.0))
+	p.color_ramp = verlauf
+	var ball := SphereMesh.new()
+	ball.radius = 0.5
+	ball.height = 1.0
+	ball.radial_segments = 8
+	ball.rings = 4
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	ball.material = m
+	p.mesh = ball
+	p.visibility_range_end = 500.0
+	p.add_to_group("rauch")
+	return p
+
+
+## Strassendetails (Kap. 05b Nr. 14, 18, 20; AP80): Gelaender an Bruecken, Leitplanken an der Landstrasse ausserhalb der
+## Orte, Kanaldeckel in der Fahrspur und Gullys am Bordstein in den Orten.
+func _strassendetails() -> void:
+	var gel: Array = []
+	var planke: Array = []
+	var deckel: Array = []
+	var gullys: Array = []
+	for s in karte["strassen"]:
+		var halb := float(s["breite"]) * 0.5
+		var bruecke: bool = s.get("bruecke", false)
+		var land: bool = s.get("belag", "") == "landstrasse"
+		var schritt_m := 2.5 if bruecke else 4.0
+		var zaehler := 0
+		for sch in _schritte(s["linie"], schritt_m):
+			zaehler += 1
+			var p: Vector2 = sch[0]
+			var r: Vector2 = sch[1]
+			var n := r.orthogonal()
+			var dreh := atan2(-r.y, r.x)
+			if bruecke:
+				if _quert_strasse(p, s, karte["strassen"]) or not _im_wasser(p, 8.0):
+					continue
+				for seite: float in [-1.0, 1.0]:
+					var q: Vector2 = p + n * seite * (halb + 0.15)
+					gel.append(Transform3D(Basis(Vector3.UP, dreh), Vector3(q.x, STRASSE_Y, q.y)))
+				continue
+			var region := region_bei(p)
+			if land and not region in ORTSREGIONEN and not _quert_strasse(p, s, karte["strassen"]):
+				for seite: float in [-1.0, 1.0]:
+					var q: Vector2 = p + n * seite * (halb + 0.55)
+					planke.append(Transform3D(Basis(Vector3.UP, dreh), Vector3(q.x, 0.0, q.y)))
+			if region in ORTSREGIONEN and not s.get("platz", false) and not _quert_strasse(p, s, karte["strassen"]):
+				if zaehler % 10 == 0:
+					var versatz := clampf(halb * 0.5, 1.5, 3.2)
+					var q: Vector2 = p + n * versatz * (1.0 if zaehler % 20 == 0 else -1.0)
+					deckel.append(Transform3D(Basis(Vector3.UP, _hash(q, 50.0) * TAU), Vector3(q.x, STRASSE_Y + 0.002, q.y)))
+				if zaehler % 6 == 3:
+					for seite: float in [-1.0, 1.0]:
+						var q: Vector2 = p + n * seite * (halb - 0.25)
+						gullys.append(Transform3D(Basis(Vector3.UP, dreh + PI * 0.5), Vector3(q.x, STRASSE_Y + 0.002, q.y)))
+	var mat := WeltRequisiten.material(0.6)
+	for liste in [[gel, "Strasse_Gelaender", WeltRequisiten.gelaender(), 400.0], [planke, "Strasse_Leitplanke", WeltRequisiten.leitplanke(), 400.0],  # text-ok: Knotennamen
+			[deckel, "Strasse_Kanaldeckel", WeltRequisiten.kanaldeckel(), 120.0], [gullys, "Strasse_Gully", WeltRequisiten.gully(), 100.0]]:  # text-ok: Knotennamen
+		var weiss: Array = []
+		for i in (liste[0] as Array).size():
+			weiss.append(Color.WHITE)
+		_kacheln(liste[1], liste[2], liste[0], weiss, mat, liste[3])
+	statistik["strassendetails"] = {"gelaender": gel.size(), "leitplanken": planke.size(), "kanaldeckel": deckel.size(), "gullys": gullys.size()}
+
+
+## Leben (Kap. 05b Nr. 91, 92; AP80): Vogelschwaerme ueber Feldern und Hafen (Moewen weiss), Radfahrer auf Promenade,
+## Seeweg und Uferschleife. Bewegung im Shader `bewegt.gdshader`, kein Skript je Frame.
+const BEWEGT_SHADER := preload("res://shader/bewegt.gdshader")
+const RAD_STRASSEN := ["dornepromenade", "seeweg", "uferschleife", "birkenhang"]
+
+
+func _leben() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261205
+	var voegel: Array = []
+	var radler: Array = []
+	var mn: Array = karte["massstab"]["welt_min"]
+	var mx: Array = karte["massstab"]["welt_max"]
+	var schwaerme := 0
+	var versuche := 0
+	while schwaerme < 8 and versuche < 400:
+		versuche += 1
+		var c := Vector2(rng.randf_range(mn[0] + 100, mx[0] - 100), rng.randf_range(mn[1] + 100, mx[1] - 100))
+		var region := region_bei(c)
+		if region in ["grauthal_mitte", "lindhafen"]:
+			continue
+		schwaerme += 1
+		var hoehe := rng.randf_range(18.0, 40.0)
+		var radius := rng.randf_range(25.0, 60.0)
+		for i in rng.randi_range(8, 16):
+			voegel.append([Transform3D(Basis(), Vector3(c.x, hoehe, c.y)), Color(0.18, 0.18, 0.2),
+				Color(radius + rng.randf_range(-4, 4), rng.randf_range(6.0, 9.0), rng.randf_range(0, 40.0), 0.0)])
+	for w in karte["wasser"]:  # Moewen ueber dem Hafenbecken
+		if w["id"] == "hafenbecken":
+			var poly: Array = w["polygon"]
+			var c := Vector2((float(poly[0][0]) + float(poly[2][0])) * 0.5, (float(poly[0][1]) + float(poly[2][1])) * 0.5)
+			for i in 14:
+				voegel.append([Transform3D(Basis(), Vector3(c.x, rng.randf_range(14.0, 24.0), c.y)), Color(0.95, 0.95, 0.95),
+					Color(rng.randf_range(30.0, 70.0), rng.randf_range(5.0, 8.0), rng.randf_range(0, 40.0), 0.0)])
+	for s in karte["strassen"]:
+		if not s["id"] in RAD_STRASSEN:
+			continue
+		var halb := float(s["breite"]) * 0.5
+		var linie: Array = s["linie"]
+		for i in linie.size() - 1:
+			var a := Vector2(linie[i][0], linie[i][1])
+			var b := Vector2(linie[i + 1][0], linie[i + 1][1])
+			var l := a.distance_to(b)
+			if l < 40.0:
+				continue
+			var r := (b - a) / l
+			var n := r.orthogonal()
+			for k in 2:
+				var start: Vector2 = a + r * 8.0 + n * (halb + 0.7)
+				var basis := Basis(Vector3.UP, atan2(-r.x, -r.y))  # lokal -Z zeigt entlang der Strecke
+				radler.append([Transform3D(basis, Vector3(start.x, GEHWEG_Y, start.y)),
+					Color.from_hsv(rng.randf(), 0.6, 0.75), Color(l - 16.0, rng.randf_range(3.5, 5.5), rng.randf_range(0, 200.0), 1.0)])
+	for gruppe in [[voegel, WeltRequisiten.vogel(), "Leben_Voegel", 900.0], [radler, WeltRequisiten.radfahrer(), "Leben_Radfahrer", 300.0]]:  # text-ok: Knotennamen
+		var lagen: Array = gruppe[0]
+		if lagen.is_empty():
+			continue
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.use_custom_data = true
+		mm.mesh = gruppe[1]
+		mm.instance_count = lagen.size()
+		for i in lagen.size():
+			mm.set_instance_transform(i, lagen[i][0])
+			mm.set_instance_color(i, lagen[i][1])
+			mm.set_instance_custom_data(i, lagen[i][2])
+		mm.custom_aabb = AABB(Vector3(mn[0], -10, mn[1]), Vector3(mx[0] - mn[0], 80, mx[1] - mn[1]))  # bewegt sich im Shader
+		var mi := MultiMeshInstance3D.new()
+		mi.name = gruppe[2]
+		mi.multimesh = mm
+		var sm := ShaderMaterial.new()
+		sm.shader = BEWEGT_SHADER
+		mi.material_override = sm
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
+	statistik["leben"] = {"voegel": voegel.size(), "radfahrer": radler.size(), "schwaerme": schwaerme}
 
 
 func _regionsnamen(sprache: String) -> void:

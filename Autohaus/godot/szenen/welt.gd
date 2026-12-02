@@ -91,6 +91,7 @@ func _ready() -> void:
 	add_child(markierung)
 	_hud()
 	_kamera_setzen(true)
+	_wetter_setzen(_argument("--wetter"))
 	var uhr := _argument("--uhr")  # Bildlauf zu einer Tageszeit, z. B. --uhr 1110 fuer 18:30 (AP71)
 	if uhr != "":
 		Licht.tageszeit(float(uhr))
@@ -135,6 +136,74 @@ func _argument(name: String) -> String:
 		if a[i] == name and i + 1 < a.size():
 			return a[i + 1]
 	return ""
+
+
+## Wetter und Jahreszeit (AP79, Kap. 05 §4.3; Vorschlag Claude 2026-12-02): aus Monat und Spieltag, fest je Tag, nur
+## Optik. Herbst Sept. bis Nov., Schnee Dez. bis Feb., Regen mit einer Wahrscheinlichkeit je Jahreszeit. Bildlauf:
+## --wetter regen|schnee|herbst|klar.
+const HERBST_JE_MONAT := {9: 0.3, 10: 0.8, 11: 0.6}
+const SCHNEE_JE_MONAT := {12: 0.55, 1: 0.9, 2: 0.6}
+const REGEN_WAHRSCHEINLICHKEIT := {"herbst": 35, "winter": 20, "sonst": 18}
+var regen_partikel: CPUParticles3D
+
+
+func _wetter_setzen(erzwungen: String = "") -> void:
+	var monat := 6
+	var tag_nr := 1
+	if spiel != null:
+		monat = int(KernBewertung.tag_aus_markttag(spiel.markttag, spiel.modell)["monat"])
+		tag_nr = spiel.spieltag()
+	var herbst: float = HERBST_JE_MONAT.get(monat, 0.0)
+	var schnee: float = SCHNEE_JE_MONAT.get(monat, 0.0)
+	var art := "herbst" if herbst > 0.0 else ("winter" if schnee > 0.0 else "sonst")
+	var regen := 1.0 if absi(hash("wetter-%d" % tag_nr)) % 100 < int(REGEN_WAHRSCHEINLICHKEIT[art]) and schnee < 0.5 else 0.0  # text-ok: Hash-Schluessel
+	match erzwungen:
+		"regen":
+			regen = 1.0
+			schnee = 0.0
+		"schnee":
+			regen = 0.0
+			schnee = 0.9
+			herbst = 0.0
+		"herbst":
+			herbst = 0.8
+			schnee = 0.0
+		"klar":
+			regen = 0.0
+			schnee = 0.0
+			herbst = 0.0
+	Licht.wetter(regen, schnee, herbst)
+	for r in get_tree().get_nodes_in_group("rauch"):  # Schornsteine rauchen bei Kaelte (AP80)
+		(r as CPUParticles3D).emitting = schnee > 0.3 or herbst > 0.7
+	if regen > 0.5 and kamera != null and regen_partikel == null:
+		regen_partikel = _regen_partikel()
+		kamera.add_child(regen_partikel)
+
+
+## Regen als Partikel an der Kamera: duenne Striche in einem Kasten vor und um die Kamera.
+func _regen_partikel() -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.amount = 1800
+	p.lifetime = 0.9
+	p.preprocess = 1.0
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	p.emission_box_extents = Vector3(22, 3, 22)
+	p.position = Vector3(0, 9, -8)
+	p.direction = Vector3(0.08, -1, 0)
+	p.spread = 3.0
+	p.initial_velocity_min = 18.0
+	p.initial_velocity_max = 22.0
+	p.gravity = Vector3(0, -9.8, 0)
+	p.local_coords = false
+	var strich := BoxMesh.new()
+	strich.size = Vector3(0.012, 0.55, 0.012)
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.75, 0.80, 0.88, 0.45)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	strich.material = m
+	p.mesh = strich
+	return p
 
 
 func _umgebung() -> void:
@@ -1352,6 +1421,9 @@ func _mache_bilder(ordner: String) -> void:
 	kamera.global_position = Vector3(-1580.0, 26.0, -190.0)  # Hafen (AP74)
 	kamera.look_at(Vector3(-1700.0, 4.0, -300.0), Vector3.UP)
 	await _bild(ordner, "welt-13-hafen")
+	kamera.global_position = Vector3(-244.0, 4.0, -470.0)  # Dornepromenade mit Radfahrern (AP80), ueber der Fahrbahn
+	kamera.look_at(Vector3(-241.0, 1.2, -400.0), Vector3.UP)
+	await _bild(ordner, "welt-15-promenade")
 	var wm: Vector2 = bauer.wald_mitte  # Waldstueck mit Wiese davor (AP75)
 	kamera.global_position = Vector3(wm.x + 90.0, 22.0, wm.y + 90.0)
 	kamera.look_at(Vector3(wm.x, 4.0, wm.y), Vector3.UP)
@@ -1376,7 +1448,7 @@ func _mache_bilder(ordner: String) -> void:
 	print("WELT-FERTIG Gebaeude=%d Baeume=%d Strassen=%d Orte=%d Autos=%d Strecke=%dm Tempo=%dkmh Aufrecht=%s Verkehr=%d faehrt=%d nahe_Kreuzung=%d" % [
 		bauer.statistik["gebaeude"], bauer.statistik["baeume"], bauer.statistik["strassen"], bauer.statistik["orte"],
 		autos.size(), int(strecke), int(tempo), aufrecht, verkehr.sim.autos.size(), fliesst, naehe])
-	print("WELT-REQUISITEN Laternen=%d %s" % [int(bauer.statistik.get("laternen", 0)), str(bauer.statistik.get("requisiten", {})) + " parkend=%d %s" % [int(bauer.statistik.get("parkend", 0)), str(bauer.statistik.get("hausdetails", {})) + " hafen=" + str(bauer.statistik.get("hafen", {})) + " natur=" + str(bauer.statistik.get("natur", {})) + " felder=" + str(bauer.statistik.get("felder", {})) + " huegel=" + str(bauer.statistik.get("huegel", 0)) + " gewerbe=" + str(bauer.statistik.get("gewerbe", {}))]])
+	print("WELT-REQUISITEN Laternen=%d %s" % [int(bauer.statistik.get("laternen", 0)), str(bauer.statistik.get("requisiten", {})) + " parkend=%d %s" % [int(bauer.statistik.get("parkend", 0)), str(bauer.statistik.get("hausdetails", {})) + " hafen=" + str(bauer.statistik.get("hafen", {})) + " natur=" + str(bauer.statistik.get("natur", {})) + " felder=" + str(bauer.statistik.get("felder", {})) + " huegel=" + str(bauer.statistik.get("huegel", 0)) + " gewerbe=" + str(bauer.statistik.get("gewerbe", {})) + " strasse=" + str(bauer.statistik.get("strassendetails", {})) + " leben=" + str(bauer.statistik.get("leben", {}))]])
 	print("WELT-MESSUNG DrawCalls=%d Bildzeit=%.1fms Flaechen_je_Verkehrsauto=%d" % [draw_calls, bildzeit_ms, flaechen_je_auto])
 	get_tree().quit()
 

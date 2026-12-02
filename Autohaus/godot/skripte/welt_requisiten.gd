@@ -376,6 +376,82 @@ static func reifenstapel() -> ArrayMesh:
 	return _fertig(st)
 
 
+## Vogel (Nr. 92): zwei Fluegel als flache Dreiecke, Koerper in der Mitte; Spannweite etwa 0,9 m.
+static func vogel() -> ArrayMesh:
+	var st := _neu()
+	for seite in [-1.0, 1.0]:
+		for v in [Vector3(0, 0, -0.12), Vector3(seite * 0.45, 0, 0.05), Vector3(0, 0, 0.12)]:
+			st.set_color(Color.WHITE)
+			st.set_normal(Vector3.UP)
+			st.add_vertex(v)
+	kiste(st, Vector3(0.08, 0.06, 0.32), Vector3.ZERO, Color(0.9, 0.9, 0.9))
+	return _fertig(st)
+
+
+## Radfahrer (Nr. 91): Rad aus zwei Reifen und Rahmen, Fahrer mit Instanzfarbe (Jacke); faehrt nach -Z.
+static func radfahrer() -> ArrayMesh:
+	var st := _neu()
+	var schwarz := Color(0.08, 0.08, 0.09)
+	for z in [-0.55, 0.55]:
+		walze(st, 0.34, 0.05, Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(0, 0.34, z)), schwarz, 12)
+	kiste(st, Vector3(0.05, 0.05, 1.0), Vector3(0, 0.62, 0), Color(0.5, 0.52, 0.55))
+	kiste(st, Vector3(0.3, 0.6, 0.25), Vector3(0, 1.25, 0.1), Color.WHITE)  # Jacke (Instanzfarbe)
+	kiste(st, Vector3(0.12, 0.55, 0.14), Vector3(0.1, 0.75, 0.05), Color(0.2, 0.22, 0.3))
+	kiste(st, Vector3(0.12, 0.55, 0.14), Vector3(-0.1, 0.75, 0.05), Color(0.2, 0.22, 0.3))
+	var kopf := SphereMesh.new()
+	kopf.radius = 0.12
+	kopf.height = 0.24
+	teil(st, kopf, Transform3D(Basis(), Vector3(0, 1.68, 0.02)), Color(0.85, 0.68, 0.55))
+	return _fertig(st)
+
+
+## Brueckengelaender (Nr. 18): 2,5-m-Feld, gruen gestrichen, Pfosten und zwei Holme entlang X.
+static func gelaender() -> ArrayMesh:
+	var st := _neu()
+	var gruen := Color(0.18, 0.36, 0.26)
+	kiste(st, Vector3(0.08, 1.1, 0.08), Vector3(-1.25, 0.55, 0), gruen)
+	kiste(st, Vector3(2.5, 0.08, 0.1), Vector3(0, 1.08, 0), gruen)
+	kiste(st, Vector3(2.5, 0.05, 0.05), Vector3(0, 0.55, 0), gruen)
+	for i in 5:
+		kiste(st, Vector3(0.03, 0.5, 0.03), Vector3(-1.0 + i * 0.5, 0.8, 0), gruen)
+	return _fertig(st)
+
+
+## Leitplanke (Nr. 14): 4-m-Feld, verzinkt, Pfosten und Planke entlang X.
+static func leitplanke() -> ArrayMesh:
+	var st := _neu()
+	var zink := Color(0.70, 0.72, 0.74)
+	kiste(st, Vector3(0.1, 0.75, 0.1), Vector3(-2.0, 0.375, 0.08), zink)
+	kiste(st, Vector3(4.0, 0.32, 0.05), Vector3(0, 0.62, 0), zink)
+	kiste(st, Vector3(4.0, 0.06, 0.09), Vector3(0, 0.62, 0), Color(0.55, 0.57, 0.59))
+	return _fertig(st)
+
+
+## Kanaldeckel (Nr. 20): flache dunkle Scheibe mit Rand.
+static func kanaldeckel() -> ArrayMesh:
+	var st := _neu()
+	walze(st, 0.34, 0.012, Transform3D(Basis(), Vector3(0, 0.006, 0)), Color(0.20, 0.20, 0.21), 14)
+	walze(st, 0.30, 0.016, Transform3D(Basis(), Vector3(0, 0.008, 0)), Color(0.12, 0.12, 0.13), 14)
+	return _fertig(st)
+
+
+## Gully am Bordstein (Nr. 20): Rost mit Schlitzen.
+static func gully() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(0.32, 0.012, 0.52), Vector3(0, 0.006, 0), Color(0.16, 0.16, 0.17))
+	for i in 5:
+		kiste(st, Vector3(0.26, 0.016, 0.03), Vector3(0, 0.008, -0.2 + i * 0.1), Color(0.05, 0.05, 0.05))
+	return _fertig(st)
+
+
+## Schornstein auf dem Dach (Nr. 98).
+static func schornstein_klein() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(0.6, 1.6, 0.6), Vector3(0, 0.8, 0), Color(0.55, 0.30, 0.22))
+	kiste(st, Vector3(0.7, 0.12, 0.7), Vector3(0, 1.62, 0), Color(0.3, 0.3, 0.3))
+	return _fertig(st)
+
+
 ## Rundballen, liegend (Nr. 58).
 static func heuballen() -> ArrayMesh:
 	var st := _neu()
