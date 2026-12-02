@@ -214,10 +214,14 @@ func _gebaeude(hof: Dictionary) -> void:
 			continue
 		_kollision(p + Vector3(b * 0.5, h * 0.5, t * 0.5), Vector3(b, h, t))
 		var farbe := Color.from_string(String(geb["farbe"]), Color(0.6, 0.6, 0.6))
-		var koerper := _box(Vector3(b, h, t), farbe, 0.85)
-		koerper.position = p + Vector3(b * 0.5, h * 0.5, t * 0.5)
-		koerper.name = String(geb["id"])
-		add_child(koerper)
+		var mit_glas: bool = geb.has("glasfront") and _zustand("glasfront:" + str(geb["id"]))[0] == "fertig"
+		if mit_glas:
+			_verkaufsraum(p, b, h, t, farbe, String(geb["id"]))  # hohl mit Innenleben (AP78)
+		else:
+			var koerper := _box(Vector3(b, h, t), farbe, 0.85)
+			koerper.position = p + Vector3(b * 0.5, h * 0.5, t * 0.5)
+			koerper.name = String(geb["id"])
+			add_child(koerper)
 
 		# Flachdach mit Attika, damit die Graubox nicht wie ein nackter Quader wirkt
 		var dach := _box(Vector3(b + 0.3, 0.25, t + 0.3), Color(0.33, 0.34, 0.36), 0.9)
@@ -266,10 +270,81 @@ func _gebaeude(hof: Dictionary) -> void:
 		add_child(schild)
 
 
+## Verkaufsraum mit Innenleben (Kap. 05b Nr. 35, AP78; Vorschlag Claude 2026-12-02): Rueck- und Seitenwaende, Decke,
+## heller Fliesenboden, zwei Ausstellungswagen auf Podesten, Tresen, Pflanzen, Leuchtstreifen und ein Raumlicht. Die
+## Front ist offen; davor liegt das Schaufenster. Kollision bleibt der ganze Quader (man faehrt nicht hinein).
+func _verkaufsraum(p: Vector3, b: float, h: float, t: float, farbe: Color, id: String) -> void:
+	var wand := 0.3
+	var teile := [
+		[Vector3(b, h, wand), Vector3(b * 0.5, h * 0.5, t - wand * 0.5)],
+		[Vector3(wand, h, t), Vector3(wand * 0.5, h * 0.5, t * 0.5)],
+		[Vector3(wand, h, t), Vector3(b - wand * 0.5, h * 0.5, t * 0.5)],
+		[Vector3(b, 0.35, t), Vector3(b * 0.5, h - 0.175, t * 0.5)],
+		[Vector3(b, 0.45, wand), Vector3(b * 0.5, 0.225, wand * 0.5)],
+	]
+	for tl in teile:
+		var k := _box(tl[0], farbe, 0.85)
+		k.position = p + (tl[1] as Vector3)
+		add_child(k)
+	var innen := _box(Vector3(b - 2 * wand, 0.05, t - 2 * wand), Color(0.86, 0.85, 0.82), 0.25)
+	innen.position = p + Vector3(b * 0.5, 0.03, t * 0.5)
+	add_child(innen)
+	var rueckwand := _box(Vector3(b - 2 * wand, h - 0.4, 0.02), Color(0.92, 0.92, 0.90), 0.7)
+	rueckwand.position = p + Vector3(b * 0.5, (h - 0.4) * 0.5, t - wand - 0.02)
+	add_child(rueckwand)
+	var akzent := _box(Vector3(b * 0.5, 0.8, 0.03), Color(0.78, 0.26, 0.18), 0.6)  # Hausfarbe (05 §4.1 akzent_hof)
+	akzent.position = p + Vector3(b * 0.5, h * 0.62, t - wand - 0.04)
+	add_child(akzent)
+	for i in 3:  # Leuchtstreifen an der Decke, laengs zum Raum
+		var licht := _box(Vector3(b - 2.0, 0.05, 0.25), Color(0.95, 0.95, 0.92), 0.4, 0.0, false, Color(0.9, 0.9, 0.85))
+		licht.position = p + Vector3(b * 0.5, h - 0.38, 1.6 + i * (t - 3.2) / 2.0)
+		add_child(licht)
+	var lampe := OmniLight3D.new()
+	lampe.position = p + Vector3(b * 0.5, h - 1.0, t * 0.5)
+	lampe.omni_range = maxf(b, t) * 0.8
+	lampe.light_energy = 1.6
+	lampe.light_color = Color(1.0, 0.97, 0.92)
+	add_child(lampe)
+	# Tresen hinten rechts, Pflanzen in den Ecken
+	var tresen := _box(Vector3(2.6, 1.05, 0.9), Color(0.25, 0.25, 0.27), 0.5)
+	tresen.position = p + Vector3(b - 2.4, 0.55, t - 1.8)
+	add_child(tresen)
+	var platte := _box(Vector3(2.7, 0.06, 1.0), Color(0.90, 0.90, 0.88), 0.3)
+	platte.position = tresen.position + Vector3(0, 0.55, 0)
+	add_child(platte)
+	for ecke in [Vector3(0.9, 0, 0.9), Vector3(b - 0.9, 0, 0.9), Vector3(0.9, 0, t - 1.0)]:
+		var topf := _zylinder(0.28, 0.5, Color(0.80, 0.78, 0.74), 0.6)
+		topf.position = p + ecke + Vector3(0, 0.25, 0)
+		add_child(topf)
+		var blatt := MeshInstance3D.new()
+		var kugel := SphereMesh.new()
+		kugel.radius = 0.5
+		kugel.height = 1.2
+		blatt.mesh = kugel
+		blatt.material_override = _mat(Color(0.22, 0.42, 0.22), 0.8, 0.0)
+		blatt.position = p + ecke + Vector3(0, 1.05, 0)
+		add_child(blatt)
+	# Zwei Ausstellungswagen auf runden Podesten (aus dem Fahrzeugkatalog, frisch aufbereitet)
+	var typen: Dictionary = Daten.fahrzeuge.get("typen", {})
+	var wagen := [["mittelklasse", "silber", Vector3(b * 0.3, 0, t * 0.5), -25.0], ["kompaktklasse", "rot", Vector3(b * 0.68, 0, t * 0.45), 30.0]]
+	for w in wagen:
+		if not typen.has(w[0]):
+			continue
+		var podest := _zylinder(2.9, 0.12, Color(0.70, 0.70, 0.72), 0.3, 0.3)
+		podest.position = p + (w[2] as Vector3) + Vector3(0, 0.06, 0)
+		add_child(podest)
+		var modell := FahrzeugModell.baue(typen[w[0]], Daten.farbe(str(w[1])), {"schmutz": 0.0, "glanz": 0.95})
+		FahrzeugModell.backe(modell)
+		modell.position = p + (w[2] as Vector3) + Vector3(0, 0.12, 0)
+		modell.rotation_degrees = Vector3(0, float(w[3]), 0)
+		modell.name = "Ausstellung_" + str(w[0])  # text-ok: Knotenname
+		add_child(modell)
+
+
 ## Schaufenster des Verkaufsraums: getoentes Glas mit Sprossen alle 2,5 m und Blende mit Schriftzug darueber.
 func _schaufenster(p: Vector3, b: float, h: float, gh: float) -> void:
 	var glas := _box(Vector3(b - 1.0, gh, 0.08), Color(0.10, 0.16, 0.22), 0.04, 0.3, true)
-	(glas.material_override as StandardMaterial3D).albedo_color.a = 0.7
+	(glas.material_override as StandardMaterial3D).albedo_color.a = 0.35  # durchsichtig: drinnen stehen Autos (AP78)
 	glas.position = p + Vector3(b * 0.5, gh * 0.5 + 0.45, -0.05)
 	add_child(glas)
 	var rahmen_farbe := Color(0.16, 0.17, 0.19)

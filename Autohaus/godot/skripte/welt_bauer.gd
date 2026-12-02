@@ -38,8 +38,11 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_requisiten()
 	_hafen()
 	_parkende_autos()
+	_felder()
 	_baeume()
 	_natur()
+	_hintergrund()
+	_gewerbe()
 	_regionsnamen(sprache)
 
 
@@ -1570,6 +1573,173 @@ func _natur() -> void:
 	_kacheln("Natur_Schilf", WeltRequisiten.schilf(), schilf, schilf_f, mat, 300.0)  # text-ok: Knotenname
 	_kacheln("Natur_Findling", WeltRequisiten.findling(), stein, stein_f, mat, 400.0)  # text-ok: Knotenname
 	statistik["natur"] = {"waelder": waelder, "nadelbaeume": nadel.size(), "buesche": busch.size(), "schilf": schilf.size(), "findlinge": stein.size()}
+
+
+## Felder und Weiden (Kap. 05b Nr. 59, 60; AP77): Rechtecke im Umland und in Oberdorne, Abstand zu Strassen, Wasser und
+## Haeusern; als Gebaeudeflaeche eingetragen, damit Baeume und Waelder nicht hineinwachsen. Weiden bekommen einen Zaun.
+const FELD_ARTEN := [[Color(0.45, 0.33, 0.22), "acker"], [Color(0.80, 0.68, 0.36), "weizen"], [Color(0.86, 0.80, 0.25), "raps"],
+	[Color(0.42, 0.55, 0.28), "weide"], [Color(0.50, 0.58, 0.30), "gruenland"]]
+const ACKER_SHADER := preload("res://shader/acker.gdshader")
+
+
+func _felder() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261203
+	var mn: Array = karte["massstab"]["welt_min"]
+	var mx: Array = karte["massstab"]["welt_max"]
+	var lagen: Array = []
+	var zaun: Array = []
+	var versuche := 0
+	while lagen.size() < 34 and versuche < 2500:
+		versuche += 1
+		var c := Vector2(rng.randf_range(mn[0] + 60, mx[0] - 60), rng.randf_range(mn[1] + 60, mx[1] - 60))
+		var region := region_bei(c)
+		if region != "" and region != "oberdorne":
+			continue
+		var g := Vector2(rng.randf_range(60.0, 140.0), rng.randf_range(40.0, 90.0))
+		var radius := g.length() * 0.5
+		if _im_wasser(c, radius) or _neben_strasse(c, radius + 6.0) or not _frei(c, radius):
+			continue
+		var winkel := rng.randf_range(-0.3, 0.3) + (PI * 0.5 if rng.randf() < 0.5 else 0.0)
+		var art: Array = FELD_ARTEN[rng.randi() % FELD_ARTEN.size()]
+		lagen.append([Transform3D(Basis(Vector3.UP, winkel).scaled_local(Vector3(g.x, 1, g.y)), Vector3(c.x, 0.02, c.y)), art[0],
+			g.y / rng.randf_range(0.9, 1.6)])
+		gebaeude_boxen.append([Vector3(c.x, 0, c.y), g, winkel])
+		if art[1] == "weide":
+			var basis := Basis(Vector3.UP, winkel)
+			for kante in [[Vector2(-0.5, -0.5), Vector2(0.5, -0.5)], [Vector2(0.5, -0.5), Vector2(0.5, 0.5)], [Vector2(0.5, 0.5), Vector2(-0.5, 0.5)], [Vector2(-0.5, 0.5), Vector2(-0.5, -0.5)]]:
+				var a3: Vector3 = basis * Vector3(kante[0].x * g.x, 0, kante[0].y * g.y)
+				var b3: Vector3 = basis * Vector3(kante[1].x * g.x, 0, kante[1].y * g.y)
+				var n := int(a3.distance_to(b3) / 3.0)
+				var dreh := _gier3(a3, b3)
+				for i in n:
+					var q: Vector3 = a3.lerp(b3, (i + 0.5) / n)
+					zaun.append(Transform3D(Basis(Vector3.UP, dreh), Vector3(c.x + q.x, 0, c.y + q.y)))
+	if lagen.is_empty():
+		return
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.use_custom_data = true
+	var pm := PlaneMesh.new()
+	pm.size = Vector2.ONE
+	mm.mesh = pm
+	mm.instance_count = lagen.size()
+	for i in lagen.size():
+		mm.set_instance_transform(i, lagen[i][0])
+		mm.set_instance_color(i, lagen[i][1])
+		mm.set_instance_custom_data(i, Color(float(lagen[i][2]), 0, 0, 0))
+	var mi := MultiMeshInstance3D.new()
+	mi.name = "Felder"  # text-ok: Knotenname
+	mi.multimesh = mm
+	var mat := ShaderMaterial.new()
+	mat.shader = ACKER_SHADER
+	mi.material_override = mat
+	add_child(mi)
+	var weiss: Array = []
+	for i in zaun.size():
+		weiss.append(Color.WHITE)
+	_kacheln("Weidezaun", WeltRequisiten.weidezaun(), zaun, weiss, WeltRequisiten.material(0.9), 350.0)  # text-ok: Knotenname
+	statistik["felder"] = {"felder": lagen.size(), "zaunfelder": zaun.size()}
+
+
+static func _gier3(a: Vector3, b: Vector3) -> float:
+	var d := b - a
+	return atan2(-d.z, d.x)
+
+
+## Kulisse jenseits der Weltgrenze (Kap. 05b Nr. 83; AP77): grosse Bodenflaeche und ein Ring sanfter Huegel, dahinter
+## nimmt der Dunst sie in die Himmelsfarbe. Ohne Kollision: die Randwaende der Welt halten Fahrer davor.
+func _hintergrund() -> void:
+	var mn: Array = karte["massstab"]["welt_min"]
+	var mx: Array = karte["massstab"]["welt_max"]
+	var mitte := Vector2((mn[0] + mx[0]) * 0.5, (mn[1] + mx[1]) * 0.5)
+	var halb := Vector2((mx[0] - mn[0]) * 0.5, (mx[1] - mn[1]) * 0.5)
+	var land := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(halb.x * 2.0 + 6000.0, halb.y * 2.0 + 6000.0)
+	land.mesh = pm
+	land.position = Vector3(mitte.x, -0.06, mitte.y)
+	land.material_override = _shader_mat(BODEN_SHADER, Color(0.36, 0.44, 0.29))
+	add_child(land)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261204
+	var huegel: Array = []
+	var farben: Array = []
+	var umfang := 4.0 * (halb.x + halb.y) * 2.0
+	var n := int(umfang / 260.0)
+	for i in n:
+		var u := float(i) / n
+		var w := u * TAU
+		var richtung := Vector2(cos(w), sin(w))
+		# Punkt auf dem Rechteckrand, dann nach aussen versetzt
+		var s := minf(halb.x / maxf(0.001, absf(richtung.x)), halb.y / maxf(0.001, absf(richtung.y)))
+		var p := mitte + richtung * (s + rng.randf_range(250.0, 700.0))
+		var r := rng.randf_range(220.0, 520.0)
+		var h := rng.randf_range(35.0, 110.0)
+		huegel.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled_local(Vector3(r, h, r * rng.randf_range(0.6, 1.0))), Vector3(p.x, -h * 0.35, p.y)))
+		farben.append(Color.from_hsv(rng.randf_range(0.20, 0.30), rng.randf_range(0.30, 0.45), rng.randf_range(0.36, 0.48)))
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	var kugel := SphereMesh.new()
+	kugel.radius = 1.0
+	kugel.height = 2.0
+	kugel.radial_segments = 24
+	kugel.rings = 12
+	mm.mesh = kugel
+	mm.instance_count = huegel.size()
+	for i in huegel.size():
+		mm.set_instance_transform(i, huegel[i])
+		mm.set_instance_color(i, farben[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.name = "Huegel"  # text-ok: Knotenname
+	mi.multimesh = mm
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = 1.0
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.layers = 1 << 9  # Ebene 10: Kulisse, die Kartenkamera blendet sie aus
+	add_child(mi)
+	statistik["huegel"] = huegel.size()
+
+
+## Gewerbe (Kap. 05b Nr. 43, 44; AP77): Sattelzuege rueckwaerts an Hallen, Reifenstapel vor Werkstaetten.
+const LKW_ORTE := ["speditionshof_walbek", "teilehof_grasnick", "auktionshalle_lindhafen", "bauhof_renk"]
+const REIFEN_ORTE := ["reifenhaus_jandt", "werkstatt_kessel", "lackiererei_brauch", "aufbereitung_walbek", "abschleppdienst_lossau",
+	"schrottplatz_immen"]
+const LKW_FARBEN := [Color(0.85, 0.85, 0.84), Color(0.20, 0.32, 0.55), Color(0.65, 0.15, 0.12), Color(0.25, 0.40, 0.28)]
+
+
+func _gewerbe() -> void:
+	var arten: Dictionary = karte["gebaeudearten"]
+	var lkw: Array = []
+	var lkw_f: Array = []
+	var reifen: Array = []
+	for o in karte["orte"]:
+		var id: String = o["id"]
+		if not ort_positionen.has(id) or o.has("im"):
+			continue
+		var m: Vector3 = ort_positionen[id]
+		var basis := Basis(Vector3.UP, float(ort_drehung[id]))
+		var tiefe := float(arten.get(o.get("gebaeude", ""), {}).get("tiefe", 12.0))
+		var breite := float(arten.get(o.get("gebaeude", ""), {}).get("breite", 12.0))
+		if id in LKW_ORTE:
+			for k in 2:
+				var lokal := Vector3((-0.25 + 0.5 * k) * breite, 0, -tiefe * 0.5 - 9.5)
+				lkw.append(Transform3D(basis, m + basis * lokal))  # Front (-Z) zur Strasse, Heck an der Rampe
+				lkw_f.append(LKW_FARBEN[(hash(id) + k) % LKW_FARBEN.size()])
+		if id in REIFEN_ORTE:
+			for k in 4:
+				var lokal := Vector3((0.5 - 0.06 * k) * breite - 1.2, 0, -tiefe * 0.5 - 1.4 - (k % 2) * 1.0)
+				reifen.append(Transform3D(basis * Basis(Vector3.UP, k * 0.7), m + basis * lokal))
+	var weiss: Array = []
+	for i in reifen.size():
+		weiss.append(Color.WHITE)
+	_kacheln("Gewerbe_Lkw", WeltRequisiten.sattelzug(), lkw, lkw_f, WeltRequisiten.material(0.6), 600.0)  # text-ok: Knotenname
+	_kacheln("Gewerbe_Reifen", WeltRequisiten.reifenstapel(), reifen, weiss, WeltRequisiten.material(0.9), 250.0)  # text-ok: Knotenname
+	statistik["gewerbe"] = {"lkw": lkw.size(), "reifenstapel": reifen.size()}
 
 
 func _regionsnamen(sprache: String) -> void:

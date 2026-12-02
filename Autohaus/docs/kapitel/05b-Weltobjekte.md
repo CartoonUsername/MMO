@@ -60,7 +60,7 @@
 |---|---|---|---|
 | 33 | Hof Dornegg | Pflaster, Hecke, Zaun, Wimpel, Schaufenster | ✅ (AP62) |
 | 34 | Preisschilder hinter der Windschutzscheibe | weiße Karte mit großer Zahl | ✅ (AP68: Karte auf der Windschutzscheibe, ohne Ziffern) |
-| 35 | Verkaufsraum innen | heller Boden, ein Auto auf Drehteller, Tresen | ⏳ |
+| 35 | Verkaufsraum innen | heller Boden, ein Auto auf Drehteller, Tresen | ✅ (AP78) |
 | 36 | Werkstatt Kessel gegenüber | offene Tore, Reifenstapel, Werkzeugwagen | ⏳ |
 | 37 | Nordkranz-Filiale | großer Glasbau, Fahnen in Kettenfarbe, viel Licht | ⏳ |
 | 38 | Hallen mit Sheddach | Sägezahndächer der alten Drahtziehereien | ✅ (AP74: Sheddächer) |
@@ -68,8 +68,8 @@
 | 40 | Container | Stapel am Hafenbecken in gedeckten Farben | ✅ (AP74) |
 | 41 | Hafenkran | Portalkran am Becken | ✅ (AP74) |
 | 42 | Paletten und Gitterboxen | vor Hallen und Speditionshof | ✅ (AP74) |
-| 43 | Lkw an Laderampen | Sattelzug rückwärts am Speditionshof | ⏳ |
-| 44 | Reifenstapel | vor Reifenhaus Jandt und Werkstätten | ⏳ |
+| 43 | Lkw an Laderampen | Sattelzug rückwärts am Speditionshof | ✅ (AP77) |
+| 44 | Reifenstapel | vor Reifenhaus Jandt und Werkstätten | ✅ (AP77) |
 | 45 | Firmenschilder | große Schilder an Werkstätten, ohne echte Marken | ⏳ |
 | 46 | Gleisstumpf mit Prellbock | am Rangierweg, „der Zug, der nicht mehr fährt“ | ⏳ |
 
@@ -94,8 +94,8 @@
 |---|---|---|---|
 | 57 | Strommasten aus Holz | entlang der Dorfstraße und Landwege, mit Leitungen | ✅ (AP63) |
 | 58 | Heuballen | runde Ballen auf Wiesen, in Gruppen | ✅ (AP63) |
-| 59 | Felder mit Furchen | Äcker in Streifen, je Jahreszeit anders | ⏳ |
-| 60 | Weidezäune | Holzpfähle mit Draht um Weiden | ⏳ |
+| 59 | Felder mit Furchen | Äcker in Streifen, je Jahreszeit anders | ✅ (AP77) |
+| 60 | Weidezäune | Holzpfähle mit Draht um Weiden | ✅ (AP77) |
 | 61 | Bauernhöfe | Wohnhaus, Scheune, Silo als Gruppe | ⏳ |
 | 62 | Feuerwehrhaus | rotes Tor, Schlauchturm | ⏳ |
 | 63 | Gasthaus | Fachwerk, Biergarten | ⏳ |
@@ -128,7 +128,7 @@
 | 80 | Büsche | niedrige Ballen an Wegrändern | ✅ (AP75) |
 | 81 | Schilf am Ufer | Halme an See und Dorne | ✅ (AP75) |
 | 82 | Wasser mit Bewegung | Wellen und Spiegelung im Shader | ✅ (AP73) |
-| 83 | Hügel | sanfte Erhebungen in Oberdorne | ⏳ |
+| 83 | Hügel | sanfte Erhebungen in Oberdorne | ✅ (AP77: Hügelring am Horizont) |
 | 84 | Wiesenblumen | Farbtupfer im Gras-Shader im Frühling | ✅ (AP75) |
 | 85 | Steine und Findlinge | an Feldrändern | ✅ (AP75) |
 | 86 | Böschungen | an Bahn und Brücke | ⏳ |
@@ -149,7 +149,7 @@
 | 96 | Regen und nasse Straßen | Glanz auf Asphalt, Pfützen | ⏳ |
 | 97 | Jahreszeiten | Laub im Herbst, Schneeränder im Winter (05 §4.3) | ⏳ |
 | 98 | Rauch aus Schornsteinen | im Winter über Oberdorne | ⏳ |
-| 99 | Wolken | ziehende Wolken und Schatten | ⏳ |
+| 99 | Wolken | ziehende Wolken und Schatten | ✅ (AP76: stehende Wolken) |
 | 100 | Umgebungsgeräusche | Diesel, Flex, Möwen am Hafen, Vögel (05 §10.1) | ⏳ |
 
 ## Bauplan
@@ -158,4 +158,4 @@
 - **Runde 2 (AP65, gebaut 2026-12-01):** Satteldächer (153) auf Wohnhäusern in Seegrund, Oberdorne und teils Walbek, Attika (205) mit Dachtechnik (220) in Mitte und Lindhafen, Sockel an jedem Haus, 96 Hecken in Seegrund, 90 parkende Autos (Einfahrten, Walbeker Straße; Klassen je Region), 72 Schilder Fußgängerüberweg, Tempo-Schilder an den Ortseinfahrten, Baumkronen mit Kugelnormalen. Tankstelle (16) und Preisschilder (34) folgten in AP68.
 - **Runde 3 (AP70–AP73, gebaut 2026-12-02):** Fassaden neu (gerade, zentrierte Fenster mit Bank, Sturz und Laibung, Vorhänge, Gesims, Backstein, Schaufenster und Haustüren), Tageszeit mit Sonne nach Spieluhr und erleuchteten Fenstern und Laternen am Abend, Wahrzeichen Rathaus, Kirche und Schornstein, bewegtes Wasser. Dazu Walbeks Hafen (AP74): Sheddächer, Kai, Portalkräne, Container, Paletten. Noch offen: Lkw an Rampen (43), Reifenstapel (44).
 - **Runde 4 (AP75, gebaut 2026-12-02):** 16 Waldstücke mit 683 Nadelbäumen, 448 Büsche, 1193 Schilfbüschel, 140 Findlinge, Wiesenblumen im Gras. Noch offen: Hügel (83), Böschungen (86), Felder und Zäune in Oberdorne (59, 60).
-- **Runde 5:** Abend und Wetter (93–99), danach Ton (100).
+- **Runde 5 (AP76–AP78, gebaut 2026-12-02):** Wolkenhimmel, Hügel am Horizont, 34 Felder mit Furchen, Weidezäune, Lkw an Hallen, Reifenstapel, Verkaufsraum mit Innenleben. Noch offen: Regen (96), Jahreszeiten (97), Rauch (98), Ton (100).

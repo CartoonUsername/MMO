@@ -6,7 +6,8 @@ extends RefCounted
 
 static var _env: Environment
 static var _sonne: DirectionalLight3D
-static var _himmel: ProceduralSkyMaterial
+static var _himmel: ShaderMaterial
+const HIMMEL_SHADER := preload("res://shader/himmel.gdshader")
 
 
 static func baue(eltern: Node) -> Environment:
@@ -15,13 +16,8 @@ static func baue(eltern: Node) -> Environment:
 	var umgebung := WorldEnvironment.new()
 	var env := Environment.new()
 	var himmel := Sky.new()
-	var hm := ProceduralSkyMaterial.new()
-	hm.sky_top_color = Color(0.26, 0.42, 0.66)
-	hm.sky_horizon_color = Color(0.82, 0.80, 0.74)
-	hm.sky_curve = 0.12
-	hm.ground_horizon_color = Color(0.62, 0.56, 0.46)
-	hm.ground_bottom_color = Color(0.30, 0.28, 0.24)
-	hm.sun_angle_max = 20.0
+	var hm := ShaderMaterial.new()  # eigener Himmel mit Wolken (AP76)
+	hm.shader = HIMMEL_SHADER
 	himmel.sky_material = hm
 	env.background_mode = Environment.BG_SKY
 	env.sky = himmel
@@ -86,6 +82,7 @@ static func tageszeit(minuten: float) -> void:
 	RenderingServer.global_shader_parameter_set("abend", abend)
 	_env.ambient_light_energy = lerpf(0.75, 0.35, abend)
 	_env.ambient_light_color = Color(0.62, 0.66, 0.74).lerp(Color(0.45, 0.50, 0.68), abend)
-	_himmel.sky_top_color = Color(0.26, 0.42, 0.66).lerp(Color(0.18, 0.24, 0.42), abend)
-	_himmel.sky_horizon_color = Color(0.82, 0.80, 0.74).lerp(Color(0.95, 0.62, 0.40), maxf(warm * 0.6, abend))
+	_himmel.set_shader_parameter("oben", Color(0.20, 0.40, 0.74).lerp(Color(0.18, 0.24, 0.42), abend))
+	_himmel.set_shader_parameter("horizont", Color(0.82, 0.80, 0.74).lerp(Color(0.95, 0.62, 0.40), maxf(warm * 0.6, abend)))
+	_himmel.set_shader_parameter("wolken_farbe", Color(0.97, 0.96, 0.94).lerp(Color(0.95, 0.70, 0.55), maxf(warm * 0.5, abend * 0.8)))
 	_env.fog_light_color = Color(0.80, 0.80, 0.78).lerp(Color(0.85, 0.60, 0.45), maxf(warm * 0.5, abend * 0.8))

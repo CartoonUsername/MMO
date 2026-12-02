@@ -1024,6 +1024,8 @@ func _kamera_setzen(sofort: bool, delta: float = 0.016) -> void:
 		if n.has_meta("nur_karte"):
 			n.visible = karte_an
 	umwelt.fog_enabled = not karte_an  # von 1.500 Metern Hoehe wuerde der Nebel alles bleichen
+	# Kulisse (Huegel jenseits der Weltgrenze, Ebene 10) gehoert nicht auf die Karte (AP77)
+	kamera.cull_mask = 0xFFFFF & ~(1 << 9) if karte_an else 0xFFFFF
 	if karte_an:
 		var mn: Array = bauer.karte["massstab"]["welt_min"]
 		var mx: Array = bauer.karte["massstab"]["welt_max"]
@@ -1374,7 +1376,7 @@ func _mache_bilder(ordner: String) -> void:
 	print("WELT-FERTIG Gebaeude=%d Baeume=%d Strassen=%d Orte=%d Autos=%d Strecke=%dm Tempo=%dkmh Aufrecht=%s Verkehr=%d faehrt=%d nahe_Kreuzung=%d" % [
 		bauer.statistik["gebaeude"], bauer.statistik["baeume"], bauer.statistik["strassen"], bauer.statistik["orte"],
 		autos.size(), int(strecke), int(tempo), aufrecht, verkehr.sim.autos.size(), fliesst, naehe])
-	print("WELT-REQUISITEN Laternen=%d %s" % [int(bauer.statistik.get("laternen", 0)), str(bauer.statistik.get("requisiten", {})) + " parkend=%d %s" % [int(bauer.statistik.get("parkend", 0)), str(bauer.statistik.get("hausdetails", {})) + " hafen=" + str(bauer.statistik.get("hafen", {})) + " natur=" + str(bauer.statistik.get("natur", {}))]])
+	print("WELT-REQUISITEN Laternen=%d %s" % [int(bauer.statistik.get("laternen", 0)), str(bauer.statistik.get("requisiten", {})) + " parkend=%d %s" % [int(bauer.statistik.get("parkend", 0)), str(bauer.statistik.get("hausdetails", {})) + " hafen=" + str(bauer.statistik.get("hafen", {})) + " natur=" + str(bauer.statistik.get("natur", {})) + " felder=" + str(bauer.statistik.get("felder", {})) + " huegel=" + str(bauer.statistik.get("huegel", 0)) + " gewerbe=" + str(bauer.statistik.get("gewerbe", {}))]])
 	print("WELT-MESSUNG DrawCalls=%d Bildzeit=%.1fms Flaechen_je_Verkehrsauto=%d" % [draw_calls, bildzeit_ms, flaechen_je_auto])
 	get_tree().quit()
 

@@ -342,6 +342,40 @@ static func findling() -> ArrayMesh:
 	return _fertig(st)
 
 
+## Weidezaun (Nr. 60): ein 3-m-Feld aus Holzpfahl und zwei Draehten entlang X.
+static func weidezaun() -> ArrayMesh:
+	var st := _neu()
+	walze(st, 0.06, 1.3, Transform3D(Basis(), Vector3(-1.5, 0.65, 0)), HOLZ, 5)
+	for y in [0.55, 1.05]:
+		kiste(st, Vector3(3.0, 0.025, 0.025), Vector3(0, y, 0), Color(0.55, 0.55, 0.55))
+	return _fertig(st)
+
+
+## Sattelzug (Nr. 43): Zugmaschine vorn (-Z) in Instanzfarbe, grauer Auflieger, Raeder; etwa 16 m lang.
+static func sattelzug() -> ArrayMesh:
+	var st := _neu()
+	var schwarz := Color(0.08, 0.08, 0.09)
+	var grau := Color(0.72, 0.73, 0.74)
+	kiste(st, Vector3(2.5, 2.6, 2.3), Vector3(0, 2.3, -6.6), Color.WHITE)  # Fahrerhaus
+	kiste(st, Vector3(2.3, 0.9, 0.06), Vector3(0, 2.9, -7.77), Color(0.15, 0.20, 0.26))  # Scheibe
+	kiste(st, Vector3(2.4, 0.5, 2.0), Vector3(0, 0.95, -6.4), schwarz)
+	kiste(st, Vector3(2.55, 3.0, 12.6), Vector3(0, 2.6, 1.3), grau)  # Auflieger
+	kiste(st, Vector3(2.4, 0.3, 12.0), Vector3(0, 1.0, 1.3), schwarz)
+	for z in [-6.6, -3.6, 4.2, 5.6, 7.0]:
+		for x in [-1.05, 1.05]:
+			walze(st, 0.5, 0.35, Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(x, 0.5, z)), schwarz, 12)
+	return _fertig(st)
+
+
+## Reifenstapel (Nr. 44): vier liegende Reifen uebereinander.
+static func reifenstapel() -> ArrayMesh:
+	var st := _neu()
+	for i in 4:
+		walze(st, 0.34, 0.22, Transform3D(Basis(), Vector3(0.02 * (i % 2), 0.11 + i * 0.22, 0)), Color(0.07, 0.07, 0.075), 14)
+		walze(st, 0.18, 0.23, Transform3D(Basis(), Vector3(0.02 * (i % 2), 0.11 + i * 0.22, 0)), Color(0.18, 0.18, 0.19), 10)
+	return _fertig(st)
+
+
 ## Rundballen, liegend (Nr. 58).
 static func heuballen() -> ArrayMesh:
 	var st := _neu()

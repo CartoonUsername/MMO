@@ -356,6 +356,8 @@ func _mache_ausbau_bilder(ordner: String) -> void:
 		["ausbau-4-institution", staende[6]["alle_stufen"], [], 21840],
 		["ausbau-5-strasse", staende[6]["alle_stufen"], [], 21840,
 			{"name": "", "ziel": Vector3(20, 2.0, 12), "abstand": 24.0, "hoehe": 8.0, "drehung": 160.0}],
+		["ausbau-7-verkaufsraum", staende[6]["alle_stufen"], [], 21840,
+			{"name": "", "ziel": Vector3(10.0, 1.8, 29.0), "abstand": 13.0, "hoehe": 9.0, "drehung": 195.0}],
 		["ausbau-6-geerbt-strasse", staende[0]["alle_stufen"], [], 15640,
 			{"name": "", "ziel": Vector3(18, 2.0, 8), "abstand": 22.0, "hoehe": 8.0, "drehung": 200.0}],
 	]
