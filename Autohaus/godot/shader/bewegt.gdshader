@@ -11,7 +11,19 @@ void vertex() {
 	float tempo = INSTANCE_CUSTOM.g;
 	float phase = INSTANCE_CUSTOM.b;
 	float t = TIME * tempo + phase;
-	if (art < 0.5) {
+	if (art > 2.5) {
+		// Rotor eines Windrads: dreht um die lokale Z-Achse (Nabe im Ursprung)
+		float w = TIME * tempo + phase;
+		vec3 v = VERTEX;
+		VERTEX = vec3(v.x * cos(w) - v.y * sin(w), v.x * sin(w) + v.y * cos(w), v.z);
+	} else if (art > 1.5) {
+		// Boot: schaukelt auf dem Wasser
+		float w = TIME * tempo + phase;
+		vec3 v = VERTEX;
+		float roll = sin(w) * 0.06;
+		VERTEX = vec3(v.x * cos(roll) - v.y * sin(roll), v.x * sin(roll) + v.y * cos(roll), v.z);
+		VERTEX.y += sin(w * 0.7 + 1.3) * 0.12;
+	} else if (art < 0.5) {
 		// Vogel: Fluegel schlagen (Hoehe je nach Abstand von der Mitte), Kreis mit leichtem Auf und Ab
 		VERTEX.y += sin(TIME * 9.0 + phase * 13.0) * abs(VERTEX.x) * 0.6;
 		float w = t / max(r, 1.0);

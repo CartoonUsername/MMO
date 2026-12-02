@@ -32,7 +32,7 @@
 | 14 | Leitplanken | an der Landstraße nach Lindhafen und an Böschungen | ✅ (AP80) |
 | 15 | Kreisverkehr mit Mittelinsel | am Übergang Ratsbogen | ⏳ |
 | 16 | Tankstelle | gegenüber dem Hof (05 §7.4): Dach, Zapfsäulen, Kassenhäuschen | ✅ (AP68) |
-| 17 | Waschanlage | neben der Tankstelle, Portal mit Bürsten | ⏳ |
+| 17 | Waschanlage | neben der Tankstelle, Portal mit Bürsten | ✅ (AP85) |
 | 18 | Brückengeländer | an der Dornebrücke, grün gestrichen | ✅ (AP80) |
 | 19 | Fahrbahnschäden | Schlaglöcher und geflickte Risse im Hohlweg und in Walbek | ⏳ |
 | 20 | Kanaldeckel und Gullys | dunkle Kreise und Gitter am Fahrbahnrand | ✅ (AP80) |
@@ -81,11 +81,11 @@
 | 48 | Hecken vor den Grundstücken | geschnittene Hecken entlang der Straßen | ✅ (AP65) |
 | 49 | Kieseinfahrten | helle Kiesflächen vor Doppelgaragen | ⏳ |
 | 50 | Doppelgaragen | flache Garagen neben den Villen | ⏳ |
-| 51 | Bootsstege | Holzstege in den See | ⏳ |
+| 51 | Bootsstege | Holzstege in den See | ✅ (AP85) |
 | 52 | Bootsanhänger | in Einfahrten, mit Plane | ⏳ |
 | 53 | Uferpromenade | Weg mit Geländer und Bänken an der Uferschleife | ⏳ |
-| 54 | Strandbad | Sandstreifen, Liegewiese, Badesteg | ⏳ |
-| 55 | Segelboote | auf dem See, sanft schaukelnd | ⏳ |
+| 54 | Strandbad | Sandstreifen, Liegewiese, Badesteg | ✅ (AP85) |
+| 55 | Segelboote | auf dem See, sanft schaukelnd | ✅ (AP85: schaukeln im Shader) |
 | 56 | Gartenlaternen und Briefkästen | an den Einfahrten | ⏳ |
 
 ## E. Oberdorne – Land (57–68)
@@ -114,9 +114,9 @@
 | 71 | Zollhof | Schranke, Kontrollhäuschen | ⏳ |
 | 72 | Nordkranz-Zentrale | Glasturm mit Logo in Kettenfarbe | ⏳ |
 | 73 | Autobahnauffahrt | Rampe an der Landstraße | ⏳ |
-| 74 | Lärmschutzwand | entlang der Landstraße vor Lindhafen | ⏳ |
-| 75 | Windräder | am Horizont im Norden, langsam drehend | ⏳ |
-| 76 | Schrottplatz Immen | Autostapel, Presse, Kran mit Magnet | ⏳ |
+| 74 | Lärmschutzwand | entlang der Landstraße vor Lindhafen | ✅ (AP85) |
+| 75 | Windräder | am Horizont im Norden, langsam drehend | ✅ (AP85: Rotoren drehen) |
+| 76 | Schrottplatz Immen | Autostapel, Presse, Kran mit Magnet | ✅ (AP85) |
 
 ## G. Natur und Landschaft (77–88)
 
@@ -132,8 +132,8 @@
 | 84 | Wiesenblumen | Farbtupfer im Gras-Shader im Frühling | ✅ (AP75) |
 | 85 | Steine und Findlinge | an Feldrändern | ✅ (AP75) |
 | 86 | Böschungen | an Bahn und Brücke | ⏳ |
-| 87 | Kleingärten | Lauben mit Zäunen am Stadtrand | ⏳ |
-| 88 | Friedhof | Mauer, Bäume, Kapelle | ⏳ |
+| 87 | Kleingärten | Lauben mit Zäunen am Stadtrand | ✅ (AP85) |
+| 88 | Friedhof | Mauer, Bäume, Kapelle | ✅ (AP85) |
 
 ## H. Leben und Atmosphäre (89–100)
 

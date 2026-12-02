@@ -68,7 +68,7 @@ static func _kasten(groesse: Vector3, pos: Vector3, mat: String) -> MeshInstance
 	m.position = pos
 	m.material_override = _material(mat)
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	m.visibility_range_end = 160.0
+	m.visibility_range_end = 50.0  # AP84: Leuchten nur aus der Naehe (je Auto sechs Meshes)
 	return m
 
 
@@ -96,6 +96,7 @@ func _baue(typen: Dictionary, farben: Array, sicht: float) -> void:
 			FahrzeugModell.backe(modell)
 		modell.rotation_degrees = Vector3(0, 180, 0)  # Modellfront -Z, Fahrtrichtung +Z (wie FahrbaresAuto)
 		_sichtweite(modell, sicht)
+		FahrzeugModell.mit_fernmodell(modell, 40.0, sicht)  # AP84: ab 40 m ein Zeichenaufruf je Auto
 		k.add_child(modell)
 		add_child(k)
 		koerper.append(k)

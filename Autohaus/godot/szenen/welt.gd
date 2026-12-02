@@ -1443,6 +1443,28 @@ func _mache_bilder(ordner: String) -> void:
 	var bildzeit_ms := float(Time.get_ticks_usec() - start_us) / 120.0 / 1000.0
 	var draw_calls := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
 	var flaechen_je_auto := FahrzeugModell.flaechen(verkehr.koerper[0]) if not verkehr.koerper.is_empty() else 0
+	if OS.has_environment("MESS_AUFSCHLUESSELN"):
+		var gruppen := {}
+		for k in bauer.get_children() + [verkehr] + autos:
+			var name_: String = str(k.name)
+			var schluessel: String = name_.rstrip("0123456789_-").split("_")[0] if not name_.begins_with("@") else k.get_class()
+			if not gruppen.has(schluessel):
+				gruppen[schluessel] = []
+			gruppen[schluessel].append(k)
+		var basis_dc := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
+		for g in gruppen:
+			for k in gruppen[g]:
+				if k is Node3D:
+					k.visible = false
+			for f in 4:
+				await get_tree().process_frame
+			var dc := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
+			print("ANTEIL %s n=%d minus=%d" % [g, (gruppen[g] as Array).size(), basis_dc - dc])
+			for k in gruppen[g]:
+				if k is Node3D:
+					k.visible = true
+			for f in 2:
+				await get_tree().process_frame
 	kamera.global_position = Vector3(-14.0, 2.2, 24.0)
 	kamera.look_at(Vector3(4.0, 1.0, -10.0), Vector3.UP)
 	await _bild(ordner, "welt-9-verkehr-nah")
@@ -1465,7 +1487,10 @@ func _mache_bilder(ordner: String) -> void:
 	kamera.global_position = Vector3(-244.0, 4.0, -470.0)  # Dornepromenade mit Radfahrern (AP80), ueber der Fahrbahn
 	kamera.look_at(Vector3(-241.0, 1.2, -400.0), Vector3.UP)
 	await _bild(ordner, "welt-15-promenade")
-	for sid in ["nordkranz_filiale_walbek", "auktionshalle_lindhafen"]:  # AP83
+	kamera.global_position = Vector3(250.0, 14.0, 1430.0)  # Seeufer mit Stegen und Booten, Windraeder dahinter? (AP85)
+	kamera.look_at(Vector3(420.0, 0.0, 1580.0), Vector3.UP)
+	await _bild(ordner, "welt-17-see")
+	for sid in ["nordkranz_filiale_walbek", "auktionshalle_lindhafen", "schrottplatz_immen"]:  # AP83, AP85
 		var sch := bauer.get_node_or_null("Schmuck_" + sid)
 		if sch != null:
 			var sb: Basis = (sch as Node3D).global_transform.basis
@@ -1496,7 +1521,7 @@ func _mache_bilder(ordner: String) -> void:
 	print("WELT-FERTIG Gebaeude=%d Baeume=%d Strassen=%d Orte=%d Autos=%d Strecke=%dm Tempo=%dkmh Aufrecht=%s Verkehr=%d faehrt=%d nahe_Kreuzung=%d" % [
 		bauer.statistik["gebaeude"], bauer.statistik["baeume"], bauer.statistik["strassen"], bauer.statistik["orte"],
 		autos.size(), int(strecke), int(tempo), aufrecht, verkehr.sim.autos.size(), fliesst, naehe])
-	print("WELT-REQUISITEN Laternen=%d %s" % [int(bauer.statistik.get("laternen", 0)), str(bauer.statistik.get("requisiten", {})) + " parkend=%d %s" % [int(bauer.statistik.get("parkend", 0)), str(bauer.statistik.get("hausdetails", {})) + " hafen=" + str(bauer.statistik.get("hafen", {})) + " natur=" + str(bauer.statistik.get("natur", {})) + " felder=" + str(bauer.statistik.get("felder", {})) + " huegel=" + str(bauer.statistik.get("huegel", 0)) + " gewerbe=" + str(bauer.statistik.get("gewerbe", {})) + " strasse=" + str(bauer.statistik.get("strassendetails", {})) + " leben=" + str(bauer.statistik.get("leben", {}))]])
+	print("WELT-REQUISITEN Laternen=%d %s" % [int(bauer.statistik.get("laternen", 0)), str(bauer.statistik.get("requisiten", {})) + " parkend=%d %s" % [int(bauer.statistik.get("parkend", 0)), str(bauer.statistik.get("hausdetails", {})) + " hafen=" + str(bauer.statistik.get("hafen", {})) + " natur=" + str(bauer.statistik.get("natur", {})) + " felder=" + str(bauer.statistik.get("felder", {})) + " huegel=" + str(bauer.statistik.get("huegel", 0)) + " gewerbe=" + str(bauer.statistik.get("gewerbe", {})) + " strasse=" + str(bauer.statistik.get("strassendetails", {})) + " leben=" + str(bauer.statistik.get("leben", {})) + " see_rand=" + str(bauer.statistik.get("see_rand", {}))]])
 	print("WELT-MESSUNG DrawCalls=%d Bildzeit=%.1fms Flaechen_je_Verkehrsauto=%d" % [draw_calls, bildzeit_ms, flaechen_je_auto])
 	get_tree().quit()
 

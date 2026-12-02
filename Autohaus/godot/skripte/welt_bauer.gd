@@ -45,6 +45,8 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_gewerbe()
 	_strassendetails()
 	_leben()
+	_see_und_rand()
+	_verdecker_bauen()
 	_regionsnamen(sprache)
 
 
@@ -352,7 +354,9 @@ func _orte(sprache: String) -> void:
 			ort_gebaeude[o["id"]] = _gebaeude(mitte, Vector3(art["breite"], art["hoehe"], art["tiefe"]), winkel,
 				Color(art["farbe"][0], art["farbe"][1], art["farbe"][2]))
 		gebaeude_boxen.append([Vector3(mitte.x, 0, mitte.y), Vector2(art["breite"], art["tiefe"]), winkel])
-		if o["id"] in ["nordkranz_filiale_walbek", "auktionshalle_lindhafen"]:
+		if float(art.get("hoehe", 0)) > 3.0:
+			_verdecker.append([Vector3(mitte.x, 0, mitte.y), Vector3(art["breite"], art["hoehe"], art["tiefe"]), winkel])
+		if o["id"] in ["nordkranz_filiale_walbek", "auktionshalle_lindhafen", "schrottplatz_immen"]:
 			_ort_schmuck(o["id"], mitte, winkel, art)
 		_schild(Vector3(mitte.x, maxf(float(art["hoehe"]), 6.0) + 2.5, mitte.y), _name_von(o["id"], sprache), 0.7)
 		statistik["orte"] += 1
@@ -419,6 +423,12 @@ func _tankstelle() -> void:
 			kisten.append([Vector3(0.6, 1.7, 0.45), Vector3(x, 1.1, z), weiss, false])
 			kisten.append([Vector3(0.62, 0.25, 0.47), Vector3(x, 1.65, z), TANKE_GRUEN, false])
 			kisten.append([Vector3(0.3, 0.2, 0.47), Vector3(x, 1.3, z), Color(0.08, 0.10, 0.12), false])
+	# Waschanlage (Nr. 17) hinten links: Portal mit zwei blauen Buersten
+	kisten.append([Vector3(0.5, 4.2, 7.0), Vector3(-11.5, 2.1, 6.0), grau, true])
+	kisten.append([Vector3(0.5, 4.2, 7.0), Vector3(-7.5, 2.1, 6.0), grau, true])
+	kisten.append([Vector3(4.5, 0.6, 7.0), Vector3(-9.5, 4.4, 6.0), TANKE_GRUEN, false])
+	kisten.append([Vector3(0.9, 3.0, 0.9), Vector3(-10.4, 2.4, 6.0), Color(0.20, 0.40, 0.80), false])
+	kisten.append([Vector3(0.9, 3.0, 0.9), Vector3(-8.6, 2.4, 6.0), Color(0.20, 0.40, 0.80), false])
 	for zeile in 3:  # Preiszeilen am Mast: dunkle Balken, keine Ziffern
 		kisten.append([Vector3(1.0, 0.22, 0.47), Vector3(12.0, 2.7 + zeile * 0.55, -9.5), Color(0.10, 0.11, 0.12), false])
 	for k in kisten:
@@ -488,6 +498,7 @@ func _wahrzeichen() -> void:
 				knoten.name = "Wahrzeichen_" + art  # text-ok: Knotenname
 				knoten.transform = Transform3D(Basis(Vector3.UP, winkel), Vector3(m.x, 0, m.y))
 				add_child(knoten)
+				FahrzeugModell.backe_teil(knoten)  # AP84: viele Einzelteile in wenige Flaechen
 				_box_kollision(Vector3(m.x, 6.0, m.y), Vector3(g.x, 12.0, g.y), winkel)
 				statistik["wahrzeichen_" + art] = 1
 				break
@@ -762,6 +773,46 @@ func _ort_schmuck(id: String, mitte: Vector2, winkel: float, art: Dictionary) ->
 				var q3: Vector3 = lage * Vector3(seite * (b * 0.5 + 4.0), 0, -t * 0.5 + 1.4 + k * 2.7)
 				var zs: Vector3 = basis * Vector3(seite, 0, 0)
 				_parkplaetze.append([Vector2(q3.x, q3.z), atan2(zs.x, zs.z), "seegrund"])  # gepflegte, neuere Wagen
+	elif id == "schrottplatz_immen":
+		# Der Ortskoerper ist ein 3-m-Block ueber dem ganzen Gelaende: Optik durch Wellblechzaun, Schotter, Stapel und Kran
+		for k in ort_gebaeude.get(id, []):
+			if k is Node3D and not k is CollisionShape3D:
+				(k as Node3D).visible = false
+		_kiste_mit(n, Vector3(b, 0.05, t), Vector3(0, 0.03, 0), _mat(Color(0.42, 0.38, 0.33), 1.0))
+		var blech := _mat(Color(0.48, 0.50, 0.50), 0.6)
+		for kante in [[Vector3(0, 1.25, -t * 0.5), Vector3(b, 2.5, 0.1)], [Vector3(0, 1.25, t * 0.5), Vector3(b, 2.5, 0.1)],
+				[Vector3(-b * 0.5, 1.25, 0), Vector3(0.1, 2.5, t)], [Vector3(b * 0.5, 1.25, 0), Vector3(0.1, 2.5, t)]]:
+			_kiste_mit(n, kante[1], kante[0], blech)
+		_kiste_mit(n, Vector3(6.0, 2.6, 0.12), Vector3(0, 1.3, -t * 0.5 - 0.05), _mat(Color(0.30, 0.32, 0.34), 0.6))  # Tor
+		var stapel: Array = []
+		var farben: Array = []
+		var dumpf := [Color(0.45, 0.20, 0.16), Color(0.28, 0.34, 0.45), Color(0.40, 0.42, 0.38), Color(0.52, 0.46, 0.30), Color(0.25, 0.27, 0.28)]
+		for x in range(int(-b * 0.5) + 5, int(b * 0.5) - 4, 5):
+			for z in range(int(-t * 0.5) + 6, int(t * 0.5) - 4, 7):
+				var p2 := Vector2(x, z)
+				if absf(x) < 6.0 and z < 0:
+					continue  # Gasse am Tor
+				for k in 1 + int(_hash(p2, 60.0) * 4.0):
+					stapel.append(lage * Transform3D(Basis(Vector3.UP, (_hash(p2, 61.0 + k) - 0.5) * 0.3), Vector3(x, k * 0.56, z)))
+					farben.append(dumpf[int(_hash(p2, 62.0 + k) * dumpf.size()) % dumpf.size()])
+		_kacheln("Schrott_Stapel", WeltRequisiten.schrottauto(), stapel, farben, WeltRequisiten.material(0.8), 600.0)  # text-ok: Knotenname
+		var kran := Node3D.new()
+		kran.position = Vector3(b * 0.3, 0, t * 0.2)
+		n.add_child(kran)
+		var gelb := _mat(Color(0.85, 0.62, 0.15), 0.5)
+		_kiste_mit(kran, Vector3(3.0, 2.0, 4.0), Vector3(0, 1.0, 0), gelb)
+		var arm := _kiste_mit(kran, Vector3(0.5, 0.5, 14.0), Vector3(0, 6.0, -5.0), gelb)
+		arm.rotation.x = 0.55
+		_kiste_mit(kran, Vector3(0.06, 4.0, 0.06), Vector3(0, 7.0, -10.8), _mat(Color(0.1, 0.1, 0.1), 0.8))
+		var magnet := MeshInstance3D.new()
+		var c := CylinderMesh.new()
+		c.top_radius = 0.9
+		c.bottom_radius = 0.9
+		c.height = 0.4
+		magnet.mesh = c
+		magnet.position = Vector3(0, 4.9, -10.8)
+		magnet.material_override = _mat(Color(0.15, 0.15, 0.16), 0.6)
+		kran.add_child(magnet)
 	elif id == "auktionshalle_lindhafen":
 		var tonne := MeshInstance3D.new()
 		var c := CylinderMesh.new()
@@ -979,6 +1030,7 @@ func _fuellbebauung() -> void:
 						continue
 					var winkel := atan2(r.x, r.y)
 					gebaeude_boxen.append([Vector3(m.x, 0, m.y), Vector2(br, tf), winkel])
+					_verdecker.append([Vector3(m.x, 0, m.y), Vector3(br, h, tf), winkel])
 					var farbe := Color.from_hsv(_rng.randf_range(0.02, 0.12), _rng.randf_range(0.15, 0.40), _rng.randf_range(0.38, 0.62))
 					var stufe := int(farbe.v * 5) * 10 + int(farbe.h * 40)
 					if not je_farbe.has(stufe):
@@ -1228,11 +1280,11 @@ func _parkende_autos() -> void:
 		if not vorbilder.has(schluessel):
 			var m := FahrzeugModell.baue(typen[typ_id], Daten.farbe(farbe), {"schmutz": 0.25, "glanz": 0.55}, "", true)
 			FahrzeugModell.backe(m)
+			FahrzeugModell.mit_fernmodell(m, 35.0, 160.0 * _sicht_faktor)  # AP84
 			vorbilder[schluessel] = m
 		var kopie: Node3D = (vorbilder[schluessel] as Node3D).duplicate()
 		kopie.name = "Parkend_%d" % n  # text-ok: Knotenname
 		kopie.transform = Transform3D(Basis(Vector3.UP, float(l[1]) + PI), Vector3(q.x, 0.0, q.y))  # Modellfront -Z
-		_sichtweite(kopie, 160.0 * _sicht_faktor)
 		add_child(kopie)
 		var typ: Dictionary = typen[typ_id]
 		_box_kollision(Vector3(q.x, float(typ["hoehe"]) * 0.5, q.y), Vector3(float(typ["breite"]), float(typ["hoehe"]), float(typ["laenge"])), float(l[1]))
@@ -1468,7 +1520,7 @@ func _requisiten() -> void:
 ## MultiMesh in Kacheln: Godot misst die Sichtweite von der Mitte einer Instanz aus. Ein MultiMesh ueber die ganze
 ## Welt hat seine Mitte weit weg und verschwand darum ganz (so fehlten die Laternen aus AP61 im Bild). Je Kachel ein
 ## eigenes MultiMesh, dann wirkt die Sichtweite je Viertel und spart Zeichenaufrufe in der Ferne.
-const KACHEL := 200.0
+const KACHEL := 400.0  # AP84: 200 -> 400 m, weniger Kacheln in Sichtweite = weniger Zeichenaufrufe
 
 
 func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Material, sicht: float) -> void:
@@ -1498,6 +1550,8 @@ func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Mate
 		mi.position = mitte
 		mi.material_override = mat
 		mi.visibility_range_end = sicht * _sicht_faktor + KACHEL * 0.7  # Kachelrand: bis zur Ecke der Kachel noch sichtbar
+		if sicht <= 450.0:  # Kleinteile werfen keinen eigenen Schatten: jede Schattenstufe zeichnet sie sonst erneut (AP84)
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
 
 
@@ -2103,6 +2157,203 @@ func _leben() -> void:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
 	statistik["leben"] = {"voegel": voegel.size(), "radfahrer": radler.size(), "schwaerme": schwaerme}
+
+
+## See, Rand und Gaerten (Kap. 05b Nr. 51, 54, 55, 74, 75, 87, 88; AP85; Vorschlag Claude 2026-12-02): Bootsstege,
+## Strandbad und schaukelnde Segelboote am Nordufer des Sees, Windraeder am noerdlichen Horizont (Kulisse, Rotor dreht
+## im Shader), Laermschutzwand an der Landstrasse vor Lindhafen, Kleingartenanlage und Friedhof am Stadtrand.
+func _see_und_rand() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261207
+	var mat := WeltRequisiten.material(0.8)
+	var see: Dictionary = {}
+	for w in karte["wasser"]:
+		if w["id"] == "see":
+			see = w
+	var stege: Array = []
+	var boote: Array = []
+	if not see.is_empty():
+		var mn := Vector2(INF, INF)
+		var mx := -mn
+		for q in see["polygon"]:
+			mn = mn.min(Vector2(q[0], q[1]))
+			mx = mx.max(Vector2(q[0], q[1]))
+		for x in range(int(mn.x) + 120, int(mx.x) - 100, 260):
+			var p := Vector2(x, mn.y - 1.0)
+			if _neben_strasse(p, 4.0):
+				continue
+			stege.append(Transform3D(Basis(Vector3.UP, PI), Vector3(p.x, 0.0, p.y)))  # Steg reicht nach +Z ins Wasser
+		for i in 18:
+			var p := Vector2(rng.randf_range(mn.x + 60, mx.x - 60), rng.randf_range(mn.y + 40, mx.y - 60))
+			boote.append([Transform3D(Basis(Vector3.UP, rng.randf() * TAU), Vector3(p.x, 0.05, p.y)),
+				Color.from_hsv(rng.randf(), 0.25, 0.9), Color(0, rng.randf_range(0.8, 1.4), rng.randf() * 10.0, 2.0)])
+		# Strandbad: heller Sandstreifen am Ufer, Liegewiese mit Schirmen
+		var strand := Vector2(mn.x + (mx.x - mn.x) * 0.72, mn.y - 14.0)
+		if _frei(strand, 20.0):
+			var sand := MeshInstance3D.new()
+			var pm := PlaneMesh.new()
+			pm.size = Vector2(90.0, 26.0)
+			sand.mesh = pm
+			sand.position = Vector3(strand.x, 0.03, strand.y + 1.0)
+			sand.material_override = _shader_mat(BODEN_SHADER, Color(0.86, 0.78, 0.58))
+			add_child(sand)
+			for i in 10:
+				var s := strand + Vector2(rng.randf_range(-40, 40), rng.randf_range(-10, 8))
+				var schirm := MeshInstance3D.new()
+				var k := CylinderMesh.new()
+				k.top_radius = 0.02
+				k.bottom_radius = 1.4
+				k.height = 0.5
+				k.radial_segments = 8
+				schirm.mesh = k
+				schirm.position = Vector3(s.x, 2.1, s.y)
+				schirm.material_override = _mat(Color.from_hsv(rng.randf(), 0.6, 0.85), 0.7)
+				add_child(schirm)
+				var stab := _kiste_mit(self, Vector3(0.05, 2.2, 0.05), Vector3(s.x, 1.1, s.y), _mat(Color(0.85, 0.85, 0.85), 0.5))
+				stab.name = "Strandschirm"  # text-ok: Knotenname
+	var weiss_s: Array = []
+	for i in stege.size():
+		weiss_s.append(Color.WHITE)
+	_kacheln("See_Steg", WeltRequisiten.bootssteg(), stege, weiss_s, mat, 600.0)  # text-ok: Knotenname
+	# Windraeder am Horizont im Norden (Ebene 10, nicht auf der Karte)
+	var grenze: Array = karte["massstab"]["welt_min"]
+	var grenze2: Array = karte["massstab"]["welt_max"]
+	var tuerme: Array = []
+	var rotoren: Array = []
+	for i in 9:
+		var p := Vector2(lerpf(float(grenze[0]) + 400.0, float(grenze2[0]) - 400.0, (i + rng.randf_range(-0.3, 0.3)) / 8.0),
+			float(grenze[1]) - rng.randf_range(700.0, 1400.0))
+		var dreh := Basis(Vector3.UP, PI + rng.randf_range(-0.3, 0.3))
+		tuerme.append(Transform3D(dreh, Vector3(p.x, 0, p.y)))
+		rotoren.append([Transform3D(dreh, Vector3(p.x, 0, p.y) + dreh * Vector3(0, 81.0, -3.2)), Color.WHITE,
+			Color(0, rng.randf_range(0.9, 1.3), rng.randf() * 6.0, 3.0)])
+	var wt := MultiMesh.new()
+	wt.transform_format = MultiMesh.TRANSFORM_3D
+	wt.mesh = WeltRequisiten.windrad_turm()
+	wt.instance_count = tuerme.size()
+	for i in tuerme.size():
+		wt.set_instance_transform(i, tuerme[i])
+	var wti := MultiMeshInstance3D.new()
+	wti.name = "Kulisse_Windraeder"  # text-ok: Knotenname
+	wti.multimesh = wt
+	wti.material_override = mat
+	wti.layers = 1 << 9
+	wti.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(wti)
+	for gruppe in [[boote, WeltRequisiten.segelboot(), "See_Boote", 1], [rotoren, WeltRequisiten.windrad_rotor(), "Kulisse_Rotoren", 1 << 9]]:  # text-ok: Knotennamen
+		var lagen: Array = gruppe[0]
+		if lagen.is_empty():
+			continue
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.use_custom_data = true
+		mm.mesh = gruppe[1]
+		mm.instance_count = lagen.size()
+		for i in lagen.size():
+			mm.set_instance_transform(i, lagen[i][0])
+			mm.set_instance_color(i, lagen[i][1])
+			mm.set_instance_custom_data(i, lagen[i][2])
+		var mi := MultiMeshInstance3D.new()
+		mi.name = gruppe[2]
+		mi.multimesh = mm
+		var sm := ShaderMaterial.new()
+		sm.shader = BEWEGT_SHADER
+		mi.material_override = sm
+		mi.layers = gruppe[3]
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
+	# Laermschutzwand an der Landstrasse im letzten Stueck vor Lindhafen
+	var wand: Array = []
+	if ort_positionen.has("auktionshalle_lindhafen"):
+		var ziel: Vector3 = ort_positionen["auktionshalle_lindhafen"]
+		for s in karte["strassen"]:
+			if s.get("belag", "") != "landstrasse":
+				continue
+			for sch in _schritte(s["linie"], 4.0):
+				var p: Vector2 = sch[0]
+				var r: Vector2 = sch[1]
+				var d := p.distance_to(Vector2(ziel.x, ziel.z))
+				if d < 250.0 or d > 900.0 or region_bei(p) in ORTSREGIONEN or _quert_strasse(p, s, karte["strassen"]):
+					continue
+				for seite: float in [-1.0, 1.0]:
+					var q: Vector2 = p + r.orthogonal() * seite * (float(s["breite"]) * 0.5 + 3.0)
+					wand.append(Transform3D(Basis(Vector3.UP, atan2(-r.y, r.x)), Vector3(q.x, 0, q.y)))
+	var weiss_w: Array = []
+	for i in wand.size():
+		weiss_w.append(Color.WHITE)
+	_kacheln("Strasse_Laermschutz", WeltRequisiten.laermschutzwand(), wand, weiss_w, mat, 900.0)  # text-ok: Knotenname
+	# Kleingaerten und Friedhof: je ein Feld am Stadtrand von Walbek bzw. Grauthal-Mitte
+	var gaerten: Array = []
+	var graeber: Array = []
+	for auftrag in [["kleingarten", Vector2(-700, 180), Vector2(70, 50)], ["friedhof", Vector2(330, -180), Vector2(60, 46)]]:
+		var c: Vector2 = auftrag[1]
+		var g: Vector2 = auftrag[2]
+		var gefunden := false
+		for versatz in [Vector2.ZERO, Vector2(60, 0), Vector2(-60, 0), Vector2(0, 60), Vector2(0, -60), Vector2(120, 0), Vector2(0, 120)]:
+			var m: Vector2 = c + versatz
+			if _frei(m, g.length() * 0.5) and not _neben_strasse(m, g.length() * 0.5) and not _im_wasser(m, 10.0):
+				c = m
+				gefunden = true
+				break
+		if not gefunden:
+			continue
+		gebaeude_boxen.append([Vector3(c.x, 0, c.y), g, 0.0])
+		if auftrag[0] == "kleingarten":
+			for x in range(int(-g.x * 0.5) + 5, int(g.x * 0.5) - 3, 9):
+				for z in range(int(-g.y * 0.5) + 5, int(g.y * 0.5) - 3, 9):
+					gaerten.append(Transform3D(Basis(), Vector3(c.x + x, 0, c.y + z)))
+		else:
+			var mauer := _mat(Color(0.60, 0.56, 0.50), 0.9)
+			for kante in [[Vector3(c.x, 1.0, c.y - g.y * 0.5), Vector3(g.x, 2.0, 0.4)], [Vector3(c.x, 1.0, c.y + g.y * 0.5), Vector3(g.x, 2.0, 0.4)],
+					[Vector3(c.x - g.x * 0.5, 1.0, c.y), Vector3(0.4, 2.0, g.y)], [Vector3(c.x + g.x * 0.5, 1.0, c.y), Vector3(0.4, 2.0, g.y)]]:
+				_kiste_mit(self, kante[1], kante[0], mauer)
+			var kapelle := _kiste_mit(self, Vector3(7.0, 6.0, 10.0), Vector3(c.x, 3.0, c.y + g.y * 0.3), _mat(Color(0.88, 0.86, 0.80), 0.9))
+			kapelle.name = "Friedhofskapelle"  # text-ok: Knotenname
+			_dach_mit(self, Vector3(7.6, 3.5, 10.6), Vector3(c.x, 6.0, c.y + g.y * 0.3), Color(0.40, 0.22, 0.17))
+			for x in range(int(-g.x * 0.5) + 4, int(g.x * 0.5) - 3, 3):
+				for z in range(int(-g.y * 0.5) + 4, int(g.y * 0.1), 3):
+					graeber.append(Transform3D(Basis(Vector3.UP, PI), Vector3(c.x + x, 0, c.y + z)))
+	var w_g: Array = []
+	for i in gaerten.size():
+		w_g.append(Color.from_hsv(rng.randf(), 0.35, 0.8))
+	_kacheln("Rand_Gaerten", WeltRequisiten.gartenlaube(), gaerten, w_g, mat, 500.0)  # text-ok: Knotenname
+	var w_f: Array = []
+	for i in graeber.size():
+		w_f.append(Color.WHITE)
+	_kacheln("Rand_Graeber", WeltRequisiten.grabstein(), graeber, w_f, mat, 300.0)  # text-ok: Knotenname
+	statistik["see_rand"] = {"stege": stege.size(), "boote": boote.size(), "windraeder": tuerme.size(), "laermschutz": wand.size(),
+		"gaerten": gaerten.size(), "graeber": graeber.size()}
+
+
+## Sichtsperren (AP84, Recherche R13 "Occluder lassen sich zur Laufzeit bauen"): alle Gebaeude als ein ArrayOccluder3D aus
+## leicht verkleinerten Quadern. Was dahinter liegt, zeichnet Godot nicht (Projekteinstellung use_occlusion_culling).
+var _verdecker: Array = []  ## [Mitte (Boden), Groesse, Winkel]
+
+
+func _verdecker_bauen() -> void:
+	if _verdecker.is_empty():
+		return
+	var ecken := PackedVector3Array()
+	var indizes := PackedInt32Array()
+	var flaechen := [[0, 1, 2, 3], [5, 4, 7, 6], [4, 0, 3, 7], [1, 5, 6, 2], [3, 2, 6, 7], [4, 5, 1, 0]]
+	for v in _verdecker:
+		var m: Vector3 = v[0]
+		var g: Vector3 = (v[1] as Vector3) * Vector3(0.92, 0.95, 0.92)
+		var basis := Basis(Vector3.UP, float(v[2]))
+		var start := ecken.size()
+		for p in [Vector3(-1, 0, -1), Vector3(1, 0, -1), Vector3(1, 1, -1), Vector3(-1, 1, -1),
+				Vector3(-1, 0, 1), Vector3(1, 0, 1), Vector3(1, 1, 1), Vector3(-1, 1, 1)]:
+			ecken.append(m + basis * Vector3(p.x * g.x * 0.5, p.y * g.y, p.z * g.z * 0.5))
+		for f in flaechen:
+			indizes.append_array(PackedInt32Array([start + f[0], start + f[1], start + f[2], start + f[0], start + f[2], start + f[3]]))
+	var occ := ArrayOccluder3D.new()
+	occ.set_arrays(ecken, indizes)
+	var oi := OccluderInstance3D.new()
+	oi.name = "Verdecker"  # text-ok: Knotenname
+	oi.occluder = occ
+	add_child(oi)
+	statistik["verdecker"] = _verdecker.size()
 
 
 func _regionsnamen(sprache: String) -> void:

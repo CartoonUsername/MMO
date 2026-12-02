@@ -85,6 +85,7 @@ func _baue(lack: Color) -> void:
 	var modell := FahrzeugModell.baue(typ, lack, {"schmutz": 0.15, "glanz": 0.6}, "", false)
 	if not OS.get_cmdline_user_args().has("--ohne-backen"):
 		FahrzeugModell.backe(modell)
+		FahrzeugModell.mit_fernmodell(modell, 40.0, 600.0)  # AP84
 	modell.rotation_degrees = Vector3(0, 180, 0)
 	add_child(modell)
 	var weich := stufe("fahrwerk") >= 3

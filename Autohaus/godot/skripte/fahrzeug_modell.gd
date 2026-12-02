@@ -802,6 +802,54 @@ static func _anhaengen(st: SurfaceTool, netz: Mesh, flaeche: int, lage: Transfor
 		st.add_vertex(lage * ecken[i])
 
 
+## Fernmodell (AP84): das ganze Auto (auch die Raeder) in EIN Mesh mit Vertexfarben, ein Material, ein Zeichenaufruf.
+## Ab `ab` Metern ersetzt es die Einzelteile; die Detailteile enden dort. Lack-Shader liefert seine Farbe ueber "farbe".
+static var _fern_material: StandardMaterial3D
+
+
+static func mit_fernmodell(modell: Node3D, ab: float, bis: float) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var teile: Array = []
+	_alle_meshes(modell, teile)
+	for mi in teile:
+		var m: MeshInstance3D = mi
+		var t := _relativ(m, modell)
+		for s in m.mesh.get_surface_count():
+			var mat: Material = m.material_override if m.material_override != null else m.mesh.surface_get_material(s)
+			var farbe := Color(0.5, 0.5, 0.5)
+			if mat is StandardMaterial3D:
+				farbe = (mat as StandardMaterial3D).albedo_color
+				if (mat as StandardMaterial3D).vertex_color_use_as_albedo:
+					farbe = Color(0.4, 0.4, 0.42)  # Sammelflaeche: mittleres Grau statt Einzelfarben
+			elif mat is ShaderMaterial and (mat as ShaderMaterial).get_shader_parameter("farbe") != null:
+				farbe = (mat as ShaderMaterial).get_shader_parameter("farbe")
+			_anhaengen(st, m.mesh, s, t, farbe)
+		m.visibility_range_end = ab
+		m.visibility_range_end_margin = 4.0
+	if _fern_material == null:
+		_fern_material = StandardMaterial3D.new()
+		_fern_material.vertex_color_use_as_albedo = true
+		_fern_material.vertex_color_is_srgb = true
+		_fern_material.roughness = 0.35
+		_fern_material.metallic = 0.15
+	var fern := MeshInstance3D.new()
+	fern.name = "Fern"  # text-ok: Knotenname
+	fern.mesh = st.commit()
+	fern.material_override = _fern_material
+	fern.visibility_range_begin = ab
+	fern.visibility_range_begin_margin = 4.0
+	fern.visibility_range_end = bis
+	modell.add_child(fern)
+
+
+static func _alle_meshes(knoten: Node, ziel: Array) -> void:
+	for k in knoten.get_children():
+		if k is MeshInstance3D and (k as MeshInstance3D).mesh != null and k.name != "Fern":  # text-ok: Knotenname
+			ziel.append(k)
+		_alle_meshes(k, ziel)
+
+
 ## Backt ein Modell aus baue(): Aufbau in ein Mesh, jedes Rad in ein eigenes (Raeder drehen sich weiter).
 static func backe(modell: Node3D) -> Node3D:
 	for k in modell.get_children():

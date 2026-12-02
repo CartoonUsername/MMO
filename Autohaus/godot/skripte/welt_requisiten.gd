@@ -452,6 +452,96 @@ static func schornstein_klein() -> ArrayMesh:
 	return _fertig(st)
 
 
+## Segelboot (Nr. 55): Rumpf, Mast, weisses Segel; etwa 7 m lang, Bug nach -Z.
+static func segelboot() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(2.0, 0.7, 6.0), Vector3(0, 0.2, 0), Color.WHITE)  # Rumpf (Instanzfarbe)
+	kiste(st, Vector3(1.4, 0.5, 2.0), Vector3(0, 0.75, 0.8), Color(0.85, 0.82, 0.76))
+	kiste(st, Vector3(0.1, 8.0, 0.1), Vector3(0, 4.5, -0.6), Color(0.85, 0.85, 0.85))
+	for v in [Vector3(0, 8.3, -0.55), Vector3(0, 1.2, -0.55), Vector3(0, 1.2, 2.6)]:
+		st.set_color(Color(0.97, 0.97, 0.95))
+		st.set_normal(Vector3.RIGHT)
+		st.add_vertex(v)
+	return _fertig(st)
+
+
+## Bootssteg (Nr. 51): 2,5 m breit, 25 m lang nach -Z ins Wasser, auf Pfaehlen.
+static func bootssteg() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(2.5, 0.15, 25.0), Vector3(0, 0.55, -12.5), HOLZ)
+	for z in range(0, 26, 4):
+		for x in [-1.1, 1.1]:
+			walze(st, 0.12, 1.6, Transform3D(Basis(), Vector3(x, -0.1, -float(z))), Color(0.30, 0.22, 0.15), 6)
+	return _fertig(st)
+
+
+## Windrad-Turm (Nr. 75), 80 m, Gondel oben; der Rotor ist ein eigenes Mesh (dreht im Shader).
+static func windrad_turm() -> ArrayMesh:
+	var st := _neu()
+	var c := CylinderMesh.new()
+	c.top_radius = 1.2
+	c.bottom_radius = 2.6
+	c.height = 80.0
+	c.radial_segments = 12
+	c.rings = 1
+	teil(st, c, Transform3D(Basis(), Vector3(0, 40.0, 0)), Color(0.92, 0.92, 0.93))
+	kiste(st, Vector3(3.0, 3.2, 9.0), Vector3(0, 81.0, 1.5), Color(0.92, 0.92, 0.93))
+	return _fertig(st)
+
+
+## Windrad-Rotor: drei Blaetter um die Nabe im Ursprung, Drehachse Z.
+static func windrad_rotor() -> ArrayMesh:
+	var st := _neu()
+	var nabe := SphereMesh.new()
+	nabe.radius = 1.6
+	nabe.height = 3.2
+	teil(st, nabe, Transform3D(), Color(0.92, 0.92, 0.93))
+	for i in 3:
+		var w := TAU * i / 3.0
+		var blatt := BoxMesh.new()
+		blatt.size = Vector3(2.2, 42.0, 0.4)
+		teil(st, blatt, Transform3D(Basis(Vector3.BACK, w), Vector3(0, 0, 0)) * Transform3D(Basis(), Vector3(0, 21.0, 0)), Color(0.94, 0.94, 0.95))
+	return _fertig(st)
+
+
+## Laermschutzwand (Nr. 74): 4-m-Feld, Betonsockel und gruene Elemente.
+static func laermschutzwand() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(4.0, 0.6, 0.3), Vector3(0, 0.3, 0), Color(0.62, 0.62, 0.60))
+	kiste(st, Vector3(3.9, 3.4, 0.2), Vector3(0, 2.3, 0), Color(0.36, 0.45, 0.36))
+	kiste(st, Vector3(0.2, 4.2, 0.3), Vector3(-2.0, 2.1, 0), Color(0.45, 0.46, 0.48))
+	return _fertig(st)
+
+
+## Schrottauto (Nr. 76): plattgedrueckter Wagen, Instanzfarbe; mehrere uebereinander bilden einen Stapel.
+static func schrottauto() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(1.7, 0.55, 4.0), Vector3(0, 0.275, 0), Color.WHITE)
+	kiste(st, Vector3(1.4, 0.2, 1.8), Vector3(0, 0.62, 0.2), Color(0.25, 0.28, 0.30))
+	return _fertig(st)
+
+
+## Grabstein (Nr. 88).
+static func grabstein() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(0.7, 1.0, 0.18), Vector3(0, 0.5, 0), Color(0.62, 0.62, 0.62))
+	kiste(st, Vector3(0.9, 0.12, 1.8), Vector3(0, 0.06, 0.9), Color(0.36, 0.42, 0.28))
+	return _fertig(st)
+
+
+## Gartenlaube (Nr. 87) mit kleinem Zaun-Rechteck.
+static func gartenlaube() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(3.0, 2.2, 2.5), Vector3(0, 1.1, 2.0), Color.WHITE)
+	kiste(st, Vector3(3.4, 0.15, 2.9), Vector3(0, 2.3, 2.0), Color(0.35, 0.25, 0.18))
+	for kante in [[Vector3(0, 0.5, -3.0), Vector3(8.0, 0.08, 0.05)], [Vector3(0, 0.5, 4.0), Vector3(8.0, 0.08, 0.05)],
+			[Vector3(-4.0, 0.5, 0.5), Vector3(0.05, 0.08, 7.0)], [Vector3(4.0, 0.5, 0.5), Vector3(0.05, 0.08, 7.0)]]:
+		kiste(st, kante[1], kante[0], HOLZ)
+	for i in 3:
+		kiste(st, Vector3(1.8, 0.25, 0.8), Vector3(-2.0 + i * 2.0, 0.12, -1.2), Color(0.30, 0.45, 0.22))
+	return _fertig(st)
+
+
 ## Rundballen, liegend (Nr. 58).
 static func heuballen() -> ArrayMesh:
 	var st := _neu()
