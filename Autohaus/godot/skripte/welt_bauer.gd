@@ -352,6 +352,8 @@ func _orte(sprache: String) -> void:
 			ort_gebaeude[o["id"]] = _gebaeude(mitte, Vector3(art["breite"], art["hoehe"], art["tiefe"]), winkel,
 				Color(art["farbe"][0], art["farbe"][1], art["farbe"][2]))
 		gebaeude_boxen.append([Vector3(mitte.x, 0, mitte.y), Vector2(art["breite"], art["tiefe"]), winkel])
+		if o["id"] in ["nordkranz_filiale_walbek", "auktionshalle_lindhafen"]:
+			_ort_schmuck(o["id"], mitte, winkel, art)
 		_schild(Vector3(mitte.x, maxf(float(art["hoehe"]), 6.0) + 2.5, mitte.y), _name_von(o["id"], sprache), 0.7)
 		statistik["orte"] += 1
 	for o in karte["orte"]:
@@ -449,6 +451,12 @@ func _tankstelle() -> void:
 ## Kirche mit Spitzturm in Oberdorne, Backsteinschornstein der alten Waggonfabrik in Walbek (Weltbibel 01 §2.2, §3).
 ## Lage: erste freie Stelle aus einer kurzen Kandidatenliste; Fassaden mit dem Fassadenshader. Nur Optik, mit Kollision.
 const WAHRZEICHEN := {
+	"feuerwehr": {"kandidaten": [[-22, -880], [22, -980], [-22, -1060]], "groesse": [16.0, 13.0]},
+	"gasthaus": {"kandidaten": [[22, -760], [-22, -790], [24, -1060]], "groesse": [15.0, 16.0]},
+	"bauernhof_1": {"kandidaten": [[-160, -1488], [-200, -1580], [-120, -1585]], "groesse": [34.0, 26.0]},
+	"bauernhof_2": {"kandidaten": [[-470, -1585], [-430, -1660], [-560, -1700]], "groesse": [34.0, 26.0]},
+	"bauernhof_3": {"kandidaten": [[50, -1650], [95, -1900], [-45, -1950]], "groesse": [34.0, 26.0]},
+	"blitzer": {"kandidaten": [[9.2, -140], [-9.2, -140], [9.2, -260]], "groesse": [1.0, 1.0]},
 	"rathaus": {"kandidaten": [[160, 0], [160, 25], [160, -25]], "groesse": [30.0, 18.0]},
 	"kirche": {"kandidaten": [[34, -1180], [-34, -1180], [34, -1450], [-40, -1550]], "groesse": [14.0, 26.0]},
 	"schornstein": {"kandidaten": [[-1140, -120], [-1060, -150], [-1140, -60], [-1250, -120]], "groesse": [8.0, 8.0]},
@@ -476,7 +484,7 @@ func _wahrzeichen() -> void:
 					var zs := (best - m).normalized()
 					winkel = atan2(-zs.x, -zs.y)  # Front (-Z) zur Strasse
 				gebaeude_boxen.append([Vector3(m.x, 0, m.y), g, winkel])
-				var knoten: Node3D = call("_baue_" + art)
+				var knoten: Node3D = call("_baue_" + art.trim_suffix("_1").trim_suffix("_2").trim_suffix("_3"))
 				knoten.name = "Wahrzeichen_" + art  # text-ok: Knotenname
 				knoten.transform = Transform3D(Basis(Vector3.UP, winkel), Vector3(m.x, 0, m.y))
 				add_child(knoten)
@@ -602,6 +610,179 @@ func _baue_kirche() -> Node3D:
 	n.add_child(h)
 	_uhr(h, Vector3(0, 14.5, 2.8), 0.0)
 	return n
+
+
+## Feuerwehrhaus (Nr. 62): drei rote Tore, Schlauchturm, Flachdach.
+func _baue_feuerwehr() -> Node3D:
+	var n := Node3D.new()
+	var putz := _shader_mat(FASSADE, Color(0.86, 0.84, 0.80))
+	_kiste_mit(n, Vector3(16.0, 7.0, 12.0), Vector3(0, 3.5, 0), putz)
+	_kiste_mit(n, Vector3(16.4, 0.5, 12.4), Vector3(0, 7.2, 0), _mat(Color(0.35, 0.36, 0.38), 0.8))
+	for i in 3:
+		_kiste_mit(n, Vector3(3.6, 4.2, 0.15), Vector3(-5.0 + i * 5.0, 2.1, -6.05), _mat(Color(0.72, 0.12, 0.10), 0.5))
+		for k in 5:
+			_kiste_mit(n, Vector3(3.6, 0.04, 0.02), Vector3(-5.0 + i * 5.0, 0.8 + k * 0.8, -6.14), _mat(Color(0.5, 0.08, 0.07), 0.5))
+	_kiste_mit(n, Vector3(3.2, 15.0, 3.2), Vector3(9.4, 7.5, 3.0), putz)
+	_kiste_mit(n, Vector3(3.6, 0.6, 3.6), Vector3(9.4, 15.2, 3.0), _mat(Color(0.72, 0.12, 0.10), 0.6))
+	return n
+
+
+## Gasthaus mit Fachwerk und Biergarten (Nr. 63).
+func _baue_gasthaus() -> Node3D:
+	var n := Node3D.new()
+	var putz := _mat(Color(0.93, 0.91, 0.85), 0.9)
+	var balken := _mat(Color(0.30, 0.20, 0.13), 0.8)
+	_kiste_mit(n, Vector3(13.0, 7.0, 9.0), Vector3(0, 3.5, 2.0), putz)
+	_dach_mit(n, Vector3(13.8, 4.5, 9.8), Vector3(0, 7.0, 2.0), Color(0.50, 0.22, 0.16))
+	for x in [-6.4, -3.2, 0.0, 3.2, 6.4]:  # Fachwerk an der Front
+		_kiste_mit(n, Vector3(0.25, 7.0, 0.1), Vector3(x, 3.5, -2.53), balken)
+	for y in [0.3, 3.4, 6.9]:
+		_kiste_mit(n, Vector3(13.0, 0.25, 0.1), Vector3(0, y, -2.53), balken)
+	for x in [-4.8, -1.6, 1.6, 4.8]:
+		var streb := _kiste_mit(n, Vector3(0.2, 3.6, 0.1), Vector3(x, 5.1, -2.55), balken)
+		streb.rotation.z = 0.6 if x < 0 else -0.6
+	var glas := _mat(Color(0.25, 0.30, 0.36), 0.2)
+	for x in [-4.8, -1.6, 1.6, 4.8]:
+		_kiste_mit(n, Vector3(1.2, 1.3, 0.06), Vector3(x, 1.8, -2.56), glas)
+	_kiste_mit(n, Vector3(1.6, 2.4, 0.08), Vector3(0, 1.2, -2.57), balken)
+	# Biergarten vorn links: Tische, Baenke, Schirme
+	for i in 3:
+		var p := Vector3(-4.0 + i * 3.5, 0, -5.8)
+		_kiste_mit(n, Vector3(1.8, 0.06, 0.7), p + Vector3(0, 0.75, 0), _mat(Color(0.55, 0.40, 0.25), 0.8))
+		for s in [-0.6, 0.6]:
+			_kiste_mit(n, Vector3(1.8, 0.05, 0.3), p + Vector3(0, 0.45, s), _mat(Color(0.55, 0.40, 0.25), 0.8))
+		var stange := MeshInstance3D.new()
+		var c := CylinderMesh.new()
+		c.top_radius = 0.03
+		c.bottom_radius = 0.03
+		c.height = 2.4
+		stange.mesh = c
+		stange.position = p + Vector3(0, 1.2, 0)
+		stange.material_override = _mat(Color(0.8, 0.8, 0.8), 0.5)
+		n.add_child(stange)
+		var schirm := MeshInstance3D.new()
+		var k := CylinderMesh.new()
+		k.top_radius = 0.02
+		k.bottom_radius = 1.5
+		k.height = 0.5
+		k.radial_segments = 8
+		schirm.mesh = k
+		schirm.position = p + Vector3(0, 2.45, 0)
+		schirm.material_override = _mat(Color(0.85, 0.82, 0.70) if i % 2 == 0 else Color(0.70, 0.18, 0.14), 0.7)
+		n.add_child(schirm)
+	return n
+
+
+## Bauernhof (Nr. 61): Wohnhaus, grosse Holzscheune mit Tor, Silo.
+func _baue_bauernhof() -> Node3D:
+	var n := Node3D.new()
+	_kiste_mit(n, Vector3(10.0, 6.0, 8.0), Vector3(-10.0, 3.0, -4.0), _shader_mat(FASSADE, Color(0.85, 0.80, 0.70)))
+	_dach_mit(n, Vector3(10.8, 4.0, 8.8), Vector3(-10.0, 6.0, -4.0), Color(0.48, 0.22, 0.16))
+	var holz := _mat(Color(0.42, 0.28, 0.18), 0.9)
+	_kiste_mit(n, Vector3(18.0, 7.0, 11.0), Vector3(5.0, 3.5, 2.0), holz)
+	_dach_mit(n, Vector3(18.8, 5.5, 11.8), Vector3(5.0, 7.0, 2.0), Color(0.33, 0.33, 0.35))
+	_kiste_mit(n, Vector3(4.5, 5.0, 0.15), Vector3(5.0, 2.5, -3.55), _mat(Color(0.30, 0.20, 0.13), 0.9))
+	for k in [-1.0, 1.0]:  # Andreaskreuz im Tor
+		var strebe := _kiste_mit(n, Vector3(0.2, 6.2, 0.05), Vector3(5.0, 2.5, -3.64), _mat(Color(0.85, 0.82, 0.75), 0.8))
+		strebe.rotation.z = 0.7 * k
+	var silo := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	c.top_radius = 2.4
+	c.bottom_radius = 2.4
+	c.height = 13.0
+	c.radial_segments = 16
+	silo.mesh = c
+	silo.position = Vector3(15.0, 6.5, -7.0)
+	silo.material_override = _mat(Color(0.75, 0.76, 0.78), 0.4)
+	n.add_child(silo)
+	var kuppel := MeshInstance3D.new()
+	var s := SphereMesh.new()
+	s.radius = 2.45
+	s.height = 2.4
+	kuppel.mesh = s
+	kuppel.position = Vector3(15.0, 13.0, -7.0)
+	kuppel.material_override = _mat(Color(0.65, 0.66, 0.68), 0.4)
+	n.add_child(kuppel)
+	return n
+
+
+## Umweltzonen-Schild und Blitzer am Muehlentor (Nr. 10; Weltbibel 01 §3.1 "am Muehlentor steht die Kamera").
+func _baue_blitzer() -> Node3D:
+	var n := Node3D.new()
+	var grau := _mat(Color(0.55, 0.57, 0.6), 0.5)
+	var mast := _kiste_mit(n, Vector3(0.14, 4.2, 0.14), Vector3(0, 2.1, 0), grau)
+	mast.name = "Mast"  # text-ok: Knotenname
+	_kiste_mit(n, Vector3(0.5, 0.5, 0.8), Vector3(0, 4.3, -0.2), _mat(Color(0.25, 0.26, 0.28), 0.4))
+	_kiste_mit(n, Vector3(0.3, 0.3, 0.05), Vector3(0, 4.3, -0.62), _mat(Color(0.1, 0.1, 0.12), 0.1))
+	_kiste_mit(n, Vector3(0.9, 1.2, 0.04), Vector3(0, 2.4, -0.1), _mat(Color(0.95, 0.95, 0.93), 0.6))
+	var ring := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	c.top_radius = 0.3
+	c.bottom_radius = 0.3
+	c.height = 0.02
+	ring.mesh = c
+	ring.rotation.x = PI * 0.5
+	ring.position = Vector3(0, 2.6, -0.13)
+	ring.material_override = _mat(Color(0.80, 0.10, 0.10), 0.6)
+	n.add_child(ring)
+	_kiste_mit(n, Vector3(0.6, 0.25, 0.04), Vector3(0, 2.05, -0.13), _mat(Color(0.20, 0.55, 0.25), 0.6))
+	return n
+
+
+## Nordkranz-Filiale und Auktionshalle (Nr. 37, 69; AP83): Glasfront, Blende in Kettenfarbe, Fahnen und Autos an der
+## Filiale; Tonnendach, Tore und Autoreihen an der Auktionshalle. Stellflaechen als Gebaeudeflaeche eingetragen.
+const NORDKRANZ_BLAU := Color(0.10, 0.30, 0.62)
+
+
+func _ort_schmuck(id: String, mitte: Vector2, winkel: float, art: Dictionary) -> void:
+	var b := float(art["breite"])
+	var t := float(art["tiefe"])
+	var h := float(art["hoehe"])
+	var basis := Basis(Vector3.UP, winkel)
+	var lage := Transform3D(basis, Vector3(mitte.x, 0, mitte.y))
+	var n := Node3D.new()
+	n.name = "Schmuck_" + id  # text-ok: Knotenname
+	n.transform = lage
+	add_child(n)
+	var vorn := -t * 0.5 - 0.08
+	if id == "nordkranz_filiale_walbek":
+		_kiste_mit(n, Vector3(b - 2.0, h * 0.72, 0.1), Vector3(0, h * 0.38, vorn), _mat(Color(0.14, 0.22, 0.30), 0.05))
+		for i in 9:
+			_kiste_mit(n, Vector3(0.14, h * 0.72, 0.16), Vector3(-(b - 2.0) * 0.5 + i * (b - 2.0) / 8.0, h * 0.38, vorn - 0.04), _mat(Color(0.85, 0.86, 0.88), 0.3))
+		_kiste_mit(n, Vector3(b + 0.4, 1.4, 0.3), Vector3(0, h - 0.5, vorn - 0.1), _mat(Color(0.95, 0.95, 0.96), 0.4))
+		_kiste_mit(n, Vector3(b + 0.42, 0.35, 0.32), Vector3(0, h - 0.95, vorn - 0.11), _mat(NORDKRANZ_BLAU, 0.4))
+		for i in 4:
+			var x := -b * 0.5 + 2.0 + i * 3.0
+			_kiste_mit(n, Vector3(0.12, 8.0, 0.12), Vector3(x, 4.0, vorn - 3.0), _mat(Color(0.85, 0.86, 0.88), 0.3))
+			_kiste_mit(n, Vector3(0.05, 2.6, 1.1), Vector3(x, 6.6, vorn - 2.4), _mat(NORDKRANZ_BLAU if i % 2 == 0 else Color(0.95, 0.95, 0.96), 0.7))
+		for seite in [-1.0, 1.0]:  # Stellflaechen links und rechts, Autos quer, Nase nach aussen
+			var lot := Vector3(seite * (b * 0.5 + 4.0), 0, 0)
+			gebaeude_boxen.append([lage * lot, Vector2(7.0, t), winkel])
+			for k in int(t / 2.7):
+				var q3: Vector3 = lage * Vector3(seite * (b * 0.5 + 4.0), 0, -t * 0.5 + 1.4 + k * 2.7)
+				var zs: Vector3 = basis * Vector3(seite, 0, 0)
+				_parkplaetze.append([Vector2(q3.x, q3.z), atan2(zs.x, zs.z), "seegrund"])  # gepflegte, neuere Wagen
+	elif id == "auktionshalle_lindhafen":
+		var tonne := MeshInstance3D.new()
+		var c := CylinderMesh.new()
+		c.top_radius = t * 0.5
+		c.bottom_radius = t * 0.5
+		c.height = b
+		c.radial_segments = 24
+		tonne.mesh = c
+		tonne.transform = Transform3D(Basis(Vector3.FORWARD, PI * 0.5).scaled_local(Vector3(0.3, 1, 1)), Vector3(0, h, 0))  # flaches Tonnendach
+		tonne.material_override = _mat(Color(0.58, 0.60, 0.63), 0.5)
+		n.add_child(tonne)
+		for i in 4:
+			_kiste_mit(n, Vector3(7.0, 6.0, 0.2), Vector3(-b * 0.5 + 8.0 + i * (b - 16.0) / 3.0, 3.0, vorn), _mat(Color(0.30, 0.32, 0.36), 0.5))
+		_kiste_mit(n, Vector3(b * 0.6, 1.8, 0.3), Vector3(0, h - 1.4, vorn - 0.1), _mat(Color(0.18, 0.20, 0.24), 0.5))
+		for seite in [-1.0, 1.0]:
+			var lot := Vector3(seite * (b * 0.5 + 4.0), 0, 0)
+			gebaeude_boxen.append([lage * lot, Vector2(7.0, t), winkel])
+			for k in int(t / 2.7):
+				var q3: Vector3 = lage * Vector3(seite * (b * 0.5 + 4.0), 0, -t * 0.5 + 1.4 + k * 2.7)
+				var zs: Vector3 = basis * Vector3(seite, 0, 0)
+				_parkplaetze.append([Vector2(q3.x, q3.z), atan2(zs.x, zs.z), "walbek"])
 
 
 func _baue_schornstein() -> Node3D:
@@ -840,7 +1021,7 @@ const PARK_TYPEN := {"seegrund": ["oberklasse", "cabrio_roadster", "suv_gelaende
 	"oberdorne": ["suv_gelaendewagen", "mittelklasse", "kleinwagen", "transporter"],
 	"grauthal_mitte": ["kompaktklasse", "mittelklasse", "kleinstwagen", "oberklasse"]}
 const PARK_FARBEN := ["silber", "schwarz", "weiss", "dunkelblau", "rot", "grau", "gruen", "blau"]
-const PARK_HOECHSTENS := 90
+const PARK_HOECHSTENS := 120  # AP83: dazu Stellflaechen an Nordkranz und Auktionshalle
 const SATTELDACH_REGIONEN := ["seegrund", "oberdorne"]
 const DACHFARBEN := [Color(0.50, 0.24, 0.17), Color(0.42, 0.20, 0.15), Color(0.26, 0.26, 0.28), Color(0.36, 0.30, 0.26)]
 
@@ -1722,7 +1903,7 @@ func _hintergrund() -> void:
 
 
 ## Gewerbe (Kap. 05b Nr. 43, 44; AP77): Sattelzuege rueckwaerts an Hallen, Reifenstapel vor Werkstaetten.
-const LKW_ORTE := ["speditionshof_walbek", "teilehof_grasnick", "auktionshalle_lindhafen", "bauhof_renk"]
+const LKW_ORTE := ["speditionshof_walbek", "teilehof_grasnick", "bauhof_renk"]
 const REIFEN_ORTE := ["reifenhaus_jandt", "werkstatt_kessel", "lackiererei_brauch", "aufbereitung_walbek", "abschleppdienst_lossau",
 	"schrottplatz_immen"]
 const LKW_FARBEN := [Color(0.85, 0.85, 0.84), Color(0.20, 0.32, 0.55), Color(0.65, 0.15, 0.12), Color(0.25, 0.40, 0.28)]
@@ -1742,9 +1923,9 @@ func _gewerbe() -> void:
 		var tiefe := float(arten.get(o.get("gebaeude", ""), {}).get("tiefe", 12.0))
 		var breite := float(arten.get(o.get("gebaeude", ""), {}).get("breite", 12.0))
 		if id in LKW_ORTE:
-			for k in 2:
-				var lokal := Vector3((-0.25 + 0.5 * k) * breite, 0, -tiefe * 0.5 - 9.5)
-				lkw.append(Transform3D(basis, m + basis * lokal))  # Front (-Z) zur Strasse, Heck an der Rampe
+			for k in 2:  # seitlich an der Halle, Front zur Strasse (vorn ist nur 4 m Platz bis zur Fahrbahn)
+				var lokal := Vector3(breite * 0.5 + 2.2 + k * 3.6, 0, tiefe * 0.5 - 9.0)
+				lkw.append(Transform3D(basis, m + basis * lokal))
 				lkw_f.append(LKW_FARBEN[(hash(id) + k) % LKW_FARBEN.size()])
 		if id in REIFEN_ORTE:
 			for k in 4:

@@ -25,7 +25,7 @@
 | 7 | Bushaltestellen | Wartehäuschen aus Glas mit Dach, Haltestellenmast mit grünem Schild | ✅ (AP63) |
 | 8 | Verkehrsschilder | Tempo 50, Vorfahrt, Halteverbot an Kreuzungen | ✅ teilweise (AP65: Fußgängerüberweg, Tempo an Ortseinfahrt) |
 | 9 | Ampeln | an den zwei großen Kreuzungen in Grauthal-Mitte | ⏳ |
-| 10 | Umweltzonen-Schild und Blitzer | am Mühlentor, „die Kamera“ aus der Weltbibel | ⏳ |
+| 10 | Umweltzonen-Schild und Blitzer | am Mühlentor, „die Kamera“ aus der Weltbibel | ✅ (AP83) |
 | 11 | Parkende Autos am Straßenrand | in Walbek und Mitte, aus den Loft-Fahrzeugen | ✅ (AP65: Einfahrten und Walbeker Straße) |
 | 12 | Parkbuchten und Parkstreifen | gepflasterte Buchten zwischen Straßenbäumen | ⏳ |
 | 13 | Gleisreste im Pflaster | zwei Stahlstreifen quer über Walbeker Straße und Rangiergasse | ⏳ |
@@ -62,7 +62,7 @@
 | 34 | Preisschilder hinter der Windschutzscheibe | weiße Karte mit großer Zahl | ✅ (AP68: Karte auf der Windschutzscheibe, ohne Ziffern) |
 | 35 | Verkaufsraum innen | heller Boden, ein Auto auf Drehteller, Tresen | ✅ (AP78) |
 | 36 | Werkstatt Kessel gegenüber | offene Tore, Reifenstapel, Werkzeugwagen | ⏳ |
-| 37 | Nordkranz-Filiale | großer Glasbau, Fahnen in Kettenfarbe, viel Licht | ⏳ |
+| 37 | Nordkranz-Filiale | großer Glasbau, Fahnen in Kettenfarbe, viel Licht | ✅ (AP83) |
 | 38 | Hallen mit Sheddach | Sägezahndächer der alten Drahtziehereien | ✅ (AP74: Sheddächer) |
 | 39 | Schornstein der Waggonfabrik | hoher Backsteinschlot als Wahrzeichen | ✅ (AP72) |
 | 40 | Container | Stapel am Hafenbecken in gedeckten Farben | ✅ (AP74) |
@@ -96,9 +96,9 @@
 | 58 | Heuballen | runde Ballen auf Wiesen, in Gruppen | ✅ (AP63) |
 | 59 | Felder mit Furchen | Äcker in Streifen, je Jahreszeit anders | ✅ (AP77) |
 | 60 | Weidezäune | Holzpfähle mit Draht um Weiden | ✅ (AP77) |
-| 61 | Bauernhöfe | Wohnhaus, Scheune, Silo als Gruppe | ⏳ |
-| 62 | Feuerwehrhaus | rotes Tor, Schlauchturm | ⏳ |
-| 63 | Gasthaus | Fachwerk, Biergarten | ⏳ |
+| 61 | Bauernhöfe | Wohnhaus, Scheune, Silo als Gruppe | ✅ (AP83: drei Höfe) |
+| 62 | Feuerwehrhaus | rotes Tor, Schlauchturm | ✅ (AP83) |
+| 63 | Gasthaus | Fachwerk, Biergarten | ✅ (AP83) |
 | 64 | Kirche mit Turm | Wahrzeichen von Oberdorne | ✅ (AP72) |
 | 65 | Klassikerhalle | alte Maschinenhalle mit Rundbogentor | ⏳ |
 | 66 | Traktoren auf Feldwegen | langsam fahrend | ⏳ |
@@ -109,7 +109,7 @@
 
 | Nr. | Objekt | So soll es aussehen | Stand |
 |---|---|---|---|
-| 69 | Auktionshalle | lange Halle mit Fahrzeugreihen davor | ⏳ |
+| 69 | Auktionshalle | lange Halle mit Fahrzeugreihen davor | ✅ (AP83) |
 | 70 | Hochhaus-Silhouette | Skyline am Horizont | ⏳ |
 | 71 | Zollhof | Schranke, Kontrollhäuschen | ⏳ |
 | 72 | Nordkranz-Zentrale | Glasturm mit Logo in Kettenfarbe | ⏳ |
@@ -150,7 +150,7 @@
 | 97 | Jahreszeiten | Laub im Herbst, Schneeränder im Winter (05 §4.3) | ✅ (AP79) |
 | 98 | Rauch aus Schornsteinen | im Winter über Oberdorne | ✅ (AP80) |
 | 99 | Wolken | ziehende Wolken und Schatten | ✅ (AP76: stehende Wolken) |
-| 100 | Umgebungsgeräusche | Diesel, Flex, Möwen am Hafen, Vögel (05 §10.1) | ⏳ |
+| 100 | Umgebungsgeräusche | Diesel, Flex, Möwen am Hafen, Vögel (05 §10.1) | ✅ (AP81: selbst erzeugte Klänge) |
 
 ## Bauplan
 

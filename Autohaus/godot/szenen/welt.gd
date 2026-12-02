@@ -55,6 +55,8 @@ const ZIEL_RADIUS_M := 12.0
 
 func _ready() -> void:
 	_umgebung()
+	klang = Klangwelt.new()  # Ton der Welt (AP81)
+	add_child(klang)
 	bauer = WeltBauer.new()
 	bauer.name = "Welt"
 	add_child(bauer)
@@ -175,9 +177,42 @@ func _wetter_setzen(erzwungen: String = "") -> void:
 	Licht.wetter(regen, schnee, herbst)
 	for r in get_tree().get_nodes_in_group("rauch"):  # Schornsteine rauchen bei Kaelte (AP80)
 		(r as CPUParticles3D).emitting = schnee > 0.3 or herbst > 0.7
+	_standzeit_spuren(herbst, schnee)
 	if regen > 0.5 and kamera != null and regen_partikel == null:
 		regen_partikel = _regen_partikel()
 		kamera.add_child(regen_partikel)
+
+
+## Standzeit sichtbar (Kap. 05 §4.3 "der beste Gag ist kostenlos"; AP82): Hofautos, die lange stehen, tragen im Herbst
+## Laub und im Winter Schnee auf Dach und Haube. Ab 20 Markttagen, mehr Standzeit = dichter. Nur Optik.
+const STANDZEIT_SPUR_AB := 20
+
+
+func _standzeit_spuren(herbst: float, schnee: float) -> void:
+	if spiel == null or (herbst < 0.3 and schnee < 0.3):
+		return
+	var typen: Dictionary = Daten.fahrzeuge.get("typen", {})
+	for a in autos:
+		var auto := a as FahrbaresAuto
+		if auto == null or auto == aktiv or auto.fid == "" or auto.has_node("Standzeit"):
+			continue
+		var posten: Dictionary = {}
+		for p in spiel.bestand:
+			if p["id"] == auto.fid:
+				posten = p
+		if posten.is_empty() or not posten.has("eingang_markttag"):
+			continue
+		var tage := spiel.markttag - int(posten["eingang_markttag"])
+		if tage < STANDZEIT_SPUR_AB:
+			continue
+		var typ: Dictionary = typen.get(posten["fahrzeug"]["segment"], {})
+		if typ.is_empty():
+			continue
+		var dichte := clampf(float(tage - STANDZEIT_SPUR_AB) / 60.0 + 0.3, 0.3, 1.0)
+		var spur := FahrzeugModell.standzeit_spur(typ, schnee >= 0.3, dichte, hash(auto.fid))
+		spur.name = "Standzeit"  # text-ok: Knotenname
+		spur.transform = Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO) * spur.transform  # Modell im Auto um 180 Grad
+		auto.add_child(spur)
 
 
 ## Regen als Partikel an der Kamera: duenne Striche in einem Kasten vor und um die Kamera.
@@ -1285,12 +1320,17 @@ func _aus_oder_einsteigen() -> void:
 
 
 var _licht_minute := -100.0
+var klang: Klangwelt
+var _land := false
 
 
 func _process(delta: float) -> void:
 	if aktiv == null:
 		return
 	hud_tempo.text = T.t("welt.tempo.zeile", {"kmh": int(round(spieler_tempo()))})
+	if klang != null:
+		var dz: float = aktiv.antrieb.drehzahl if aktiv.antrieb != null else 800.0
+		klang.aktualisiere(delta, dz, figur == null, Licht._regen, Licht.abend_wert, _land)
 	hud_gang.text = T.t("welt.gang.zeile", {"gang": aktiv.gang_text(),
 		"drehzahl": int(round(aktiv.antrieb.drehzahl / 50.0)) * 50}) if figur == null and aktiv.antrieb != null else ""
 	if spiel != null and spiel.konfig.get("tagesuhr", false) and probe_liste == null:
@@ -1306,6 +1346,7 @@ func _process(delta: float) -> void:
 	_hud_takt = 0.3
 	var p := Vector2(spieler().global_position.x, spieler().global_position.z)
 	var region_id := bauer.region_bei(p)
+	_land = region_id == "" or region_id == "oberdorne"
 	var region := _name_aus("regionen", region_id)
 	if region == "":
 		region = _name_aus("gebiete", region_id)
@@ -1424,19 +1465,26 @@ func _mache_bilder(ordner: String) -> void:
 	kamera.global_position = Vector3(-244.0, 4.0, -470.0)  # Dornepromenade mit Radfahrern (AP80), ueber der Fahrbahn
 	kamera.look_at(Vector3(-241.0, 1.2, -400.0), Vector3.UP)
 	await _bild(ordner, "welt-15-promenade")
+	for sid in ["nordkranz_filiale_walbek", "auktionshalle_lindhafen"]:  # AP83
+		var sch := bauer.get_node_or_null("Schmuck_" + sid)
+		if sch != null:
+			var sb: Basis = (sch as Node3D).global_transform.basis
+			kamera.global_position = (sch as Node3D).global_position + sb * Vector3(-30.0, 12.0, -55.0)
+			kamera.look_at((sch as Node3D).global_position + Vector3(0, 4.0, 0), Vector3.UP)
+			await _bild(ordner, "welt-16-" + sid)
 	var wm: Vector2 = bauer.wald_mitte  # Waldstueck mit Wiese davor (AP75)
 	kamera.global_position = Vector3(wm.x + 90.0, 22.0, wm.y + 90.0)
 	kamera.look_at(Vector3(wm.x, 4.0, wm.y), Vector3.UP)
 	await _bild(ordner, "welt-14-land")
-	for art in ["rathaus", "kirche", "schornstein"]:  # Wahrzeichen (AP72)
+	for art in ["rathaus", "kirche", "schornstein", "feuerwehr", "gasthaus", "bauernhof_1", "blitzer"]:  # Wahrzeichen (AP72, AP83)
 		var w := bauer.get_node_or_null("Wahrzeichen_" + art)
 		if w == null:
 			continue
 		var wb: Basis = (w as Node3D).global_transform.basis
 		var wo: Vector3 = (w as Node3D).global_position
-		var weite := 60.0 if art == "schornstein" else 42.0
+		var weite := 60.0 if art == "schornstein" else (9.0 if art == "blitzer" else 42.0)
 		kamera.global_position = wo + wb * Vector3(-weite * 0.45, 9.0, -weite)
-		kamera.look_at(wo + Vector3(0, 12.0 if art == "schornstein" else 9.0, 0), Vector3.UP)
+		kamera.look_at(wo + Vector3(0, 12.0 if art == "schornstein" else (2.5 if art == "blitzer" else 9.0), 0), Vector3.UP)
 		await _bild(ordner, "welt-12-" + art)
 	kamera_fest = false
 	var naehe := verkehr.in_der_naehe(Vector3(0, 0, 0), 200.0)

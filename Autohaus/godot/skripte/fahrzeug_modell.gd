@@ -225,6 +225,52 @@ static func preisschild(typ: Dictionary) -> MeshInstance3D:
 	return mi
 
 
+## Laub oder Schnee auf Dach und Haube (AP82): Schnee als flache weisse Platten, Laub als verstreute kleine Blaetter.
+## Lage im Modell (Front -Z); dichte 0..1.
+static func standzeit_spur(typ: Dictionary, schnee: bool, dichte: float, saat: int) -> MeshInstance3D:
+	var rs := float(typ["radstand"])
+	var rd := float(typ["raddurchmesser"])
+	var hu := float(typ["hoehe_unterbau"])
+	var H := float(typ["hoehe"])
+	var B := float(typ["breite"])
+	var L := float(typ["laenge"])
+	var bauform := str(typ.get("bauform", "limousine"))
+	var f: Dictionary = FORMEN.get(bauform, FORMEN["limousine"])
+	var a_fuss := -rs * 0.5 + rd * 0.55
+	if bauform == "kastenwagen":
+		a_fuss = -L * 0.5 + 0.55
+	var a_kopf := a_fuss + (H - hu) * float(f["scheibe"])
+	var dach_ende := a_kopf + maxf(0.6, rs * 0.45)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = saat
+	if schnee:
+		var weiss := Color(0.93, 0.94, 0.96)
+		WeltRequisiten.kiste(st, Vector3(B * 0.62, 0.07 * dichte + 0.02, (dach_ende - a_kopf) * 0.9), Vector3(0, H + 0.02, (a_kopf + dach_ende) * 0.5), weiss)
+		WeltRequisiten.kiste(st, Vector3(B * 0.7, 0.05 * dichte + 0.015, (a_fuss + L * 0.5) * 0.6), Vector3(0, hu + 0.03, (-L * 0.5 + a_fuss) * 0.5 + 0.1), weiss)
+	else:
+		var n := int(12 + 40 * dichte)
+		for i in n:
+			var auf_dach := rng.randf() < 0.6
+			var z := rng.randf_range(a_kopf, dach_ende) if auf_dach else rng.randf_range(-L * 0.5 + 0.3, a_fuss)
+			var y := H + 0.012 if auf_dach else hu + 0.02
+			var x := rng.randf_range(-B * 0.3, B * 0.3)
+			var farbe := Color(0.72, 0.40, 0.16).lerp(Color(0.80, 0.62, 0.22), rng.randf())
+			var lage := Transform3D(Basis(Vector3.UP, rng.randf() * TAU), Vector3(x, y, z))
+			var blatt := BoxMesh.new()
+			blatt.size = Vector3(0.09, 0.008, 0.06)
+			WeltRequisiten.teil(st, blatt, lage, farbe)
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.roughness = 0.9
+	mi.material_override = m
+	mi.visibility_range_end = 120.0
+	return mi
+
+
 ## Einsteiger (kurz, Schraeg- oder Stufenheck bis 4,3 m): Stahl; Sport und grosse Wagen: viele Speichen; sonst fuenf.
 static func felgenstil(typ: Dictionary) -> String:
 	var L := float(typ["laenge"])

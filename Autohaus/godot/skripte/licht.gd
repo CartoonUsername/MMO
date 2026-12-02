@@ -68,10 +68,15 @@ static func baue(eltern: Node) -> Environment:
 ## Wetter und Jahreszeit (AP79, Kap. 05 §4.3; Vorschlag Claude 2026-12-02): nur Optik. regen 0..1 macht Belaege nass,
 ## den Himmel grau und dichter bewoelkt und die Sonne schwaecher; schnee und herbst faerben Wiesen, Laub und Daecher.
 static var _regen := 0.0
+static var abend_wert := 0.0  ## fuer den Ton (Voegel schweigen abends)
+static var herbst_wert := 0.0
+static var schnee_wert := 0.0
 
 
 static func wetter(regen: float, schnee: float, herbst: float) -> void:
 	_regen = regen
+	herbst_wert = herbst
+	schnee_wert = schnee
 	RenderingServer.global_shader_parameter_set("nass", regen)
 	RenderingServer.global_shader_parameter_set("schnee", schnee)
 	RenderingServer.global_shader_parameter_set("herbst", herbst)
@@ -102,6 +107,7 @@ static func tageszeit(minuten: float) -> void:
 	_sonne.light_energy = lerpf(1.35, 0.75, warm) * (1.0 - smoothstep(3.0, -4.0, hoehe) * 0.9)
 	var abend := smoothstep(1050.0, 1180.0, minuten)
 	RenderingServer.global_shader_parameter_set("abend", abend)
+	abend_wert = abend
 	_env.ambient_light_energy = lerpf(0.75, 0.35, abend) * lerpf(1.0, 1.5, _regen)
 	_env.ambient_light_color = Color(0.62, 0.66, 0.74).lerp(Color(0.45, 0.50, 0.68), abend)
 	_himmel.set_shader_parameter("horizont", Color(0.82, 0.80, 0.74).lerp(Color(0.95, 0.62, 0.40), maxf(warm * 0.6, abend)))
