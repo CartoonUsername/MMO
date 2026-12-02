@@ -177,6 +177,8 @@ func _wetter_setzen(erzwungen: String = "") -> void:
 	Licht.wetter(regen, schnee, herbst)
 	for r in get_tree().get_nodes_in_group("rauch"):  # Schornsteine rauchen bei Kaelte (AP80)
 		(r as CPUParticles3D).emitting = schnee > 0.3 or herbst > 0.7
+	for b in get_tree().get_nodes_in_group("brunnen"):  # Brunnen im Winter abgestellt (AP86)
+		(b as CPUParticles3D).emitting = schnee < 0.3
 	_standzeit_spuren(herbst, schnee)
 	if regen > 0.5 and kamera != null and regen_partikel == null:
 		regen_partikel = _regen_partikel()
@@ -1501,7 +1503,8 @@ func _mache_bilder(ordner: String) -> void:
 	kamera.global_position = Vector3(wm.x + 90.0, 22.0, wm.y + 90.0)
 	kamera.look_at(Vector3(wm.x, 4.0, wm.y), Vector3.UP)
 	await _bild(ordner, "welt-14-land")
-	for art in ["rathaus", "kirche", "schornstein", "feuerwehr", "gasthaus", "bauernhof_1", "blitzer"]:  # Wahrzeichen (AP72, AP83)
+	await _ortsbild_bilder(ordner)
+	for art in ["rathaus", "kirche", "schornstein", "feuerwehr", "gasthaus", "bauernhof_1", "blitzer", "krankenhaus", "nordkranz_zentrale", "zollhof"]:  # Wahrzeichen (AP72, AP83, AP86, AP89)
 		var w := bauer.get_node_or_null("Wahrzeichen_" + art)
 		if w == null:
 			continue
@@ -1524,6 +1527,47 @@ func _mache_bilder(ordner: String) -> void:
 	print("WELT-REQUISITEN Laternen=%d %s" % [int(bauer.statistik.get("laternen", 0)), str(bauer.statistik.get("requisiten", {})) + " parkend=%d %s" % [int(bauer.statistik.get("parkend", 0)), str(bauer.statistik.get("hausdetails", {})) + " hafen=" + str(bauer.statistik.get("hafen", {})) + " natur=" + str(bauer.statistik.get("natur", {})) + " felder=" + str(bauer.statistik.get("felder", {})) + " huegel=" + str(bauer.statistik.get("huegel", 0)) + " gewerbe=" + str(bauer.statistik.get("gewerbe", {})) + " strasse=" + str(bauer.statistik.get("strassendetails", {})) + " leben=" + str(bauer.statistik.get("leben", {})) + " see_rand=" + str(bauer.statistik.get("see_rand", {}))]])
 	print("WELT-MESSUNG DrawCalls=%d Bildzeit=%.1fms Flaechen_je_Verkehrsauto=%d" % [draw_calls, bildzeit_ms, flaechen_je_auto])
 	get_tree().quit()
+
+
+## Bilder der Runde 5 (AP86-AP89): je Objekt eine feste Kamera; fehlt ein Knoten, wird das Bild ausgelassen.
+func _ortsbild_bilder(ordner: String) -> void:
+	var aufnahmen := [
+		["Brunnen", Vector3(7.0, 5.0, -17.0), Vector3(0, 2.0, 6.0), "welt-18-rathausplatz"],  # text-ok: Knotenname
+		["Minikreisel_0", Vector3(-26.0, 9.0, -16.0), Vector3(0, 0.5, 0), "welt-18-minikreisel"],  # text-ok: Knotenname
+		["Front_cafe_dorneblick", Vector3(-9.0, 3.5, -17.0), Vector3(4.0, 1.5, -6.0), "welt-18-cafe"],  # text-ok: Knotenname
+		["Front_werkstatt_kessel", Vector3(-14.0, 4.5, -24.0), Vector3(2.0, 3.0, -9.0), "welt-18-kessel"],  # text-ok: Knotenname
+		["Front_klassikerhalle_oberdorne", Vector3(-24.0, 8.0, -52.0), Vector3(0, 6.0, -20.0), "welt-18-klassikerhalle"],  # text-ok: Knotenname
+		["Gleisstumpf", Vector3(9.0, 5.0, -20.0), Vector3(0, 1.5, 0), "welt-18-gleisstumpf"],  # text-ok: Knotenname
+		["Autobahn_Auffahrt", Vector3(30.0, 7.0, 190.0), Vector3(-10.0, 6.0, 40.0), "welt-18-autobahn"],  # text-ok: Knotenname
+	]
+	for a in aufnahmen:
+		var k := bauer.get_node_or_null(str(a[0]))
+		if k == null:
+			print("WELT-BILD fehlt: %s" % a[0])
+			continue
+		var t: Transform3D = (k as Node3D).global_transform
+		kamera.global_position = t * (a[1] as Vector3)
+		kamera.look_at(t * (a[2] as Vector3), Vector3.UP)
+		await _bild(ordner, str(a[3]))
+	var frei := [[Vector3(-1092.0, 5.0, -45.0), Vector3(-1097.0, 0.0, 12.0), "welt-18-gleisreste"],
+		[Vector3(14.0, 4.5, -158.0), Vector3(0.0, 2.5, -186.0), "welt-18-ampel"],
+		[Vector3(190.0, 3.0, -1266.0), Vector3(330.0, 0.5, -1322.0), "welt-18-hohlweg"],
+		[Vector3(-3480.0, 35.0, 160.0), Vector3(-4300.0, 45.0, -120.0), "welt-18-lindhafen"],
+		[Vector3(-820.0, 2.6, 5.0), Vector3(-770.0, 0.0, -1.0), "welt-18-walbek-strasse"]]
+	var promenade := bauer.get_node_or_null("Uferpromenade")
+	if promenade != null:
+		var pp: Vector3 = (promenade as Node3D).global_position
+		frei.append([pp + Vector3(-60.0, 4.0, -6.0), pp + Vector3(0.0, 1.0, 3.0), "welt-18-promenade"])
+	for gr in bauer.get_children():
+		if str(gr.name).begins_with("Einfahrt_Garage") and gr is MultiMeshInstance3D and (gr as MultiMeshInstance3D).multimesh.instance_count > 0:  # text-ok: Knotenname
+			var g: Transform3D = (gr as MultiMeshInstance3D).global_transform * (gr as MultiMeshInstance3D).multimesh.get_instance_transform(0)
+			frei.append([g * Vector3(6.0, 4.0, -16.0), g * Vector3(-3.0, 1.0, 0.0), "welt-18-seegrund-einfahrt"])
+			break
+	for f in frei:
+		kamera.global_position = f[0]
+		kamera.look_at(f[1], Vector3.UP)
+		await _bild(ordner, str(f[2]))
+	print("WELT-ORTSBILD %s" % str(bauer.statistik.get("ortsbild", {})))
 
 
 ## Bildmodus der Probefahrt: ein Angebot aus einem neuen Spiel wird probegefahren - anfahren bis ueber 60, geradeaus

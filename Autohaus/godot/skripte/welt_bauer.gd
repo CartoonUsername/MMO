@@ -17,6 +17,8 @@ var gebaeude_boxen: Array = []          ## [Vector3 mitte, Vector2 groesse, wink
 var statistik := {"gebaeude": 0, "baeume": 0, "strassen": 0, "orte": 0}
 var _kollision: StaticBody3D
 var _rng := RandomNumberGenerator.new()
+var _ortsbild: WeltOrtsbild
+var parkbuchten: Array = []              ## [Vector2 Mitte, Winkel] der Autos am Strassenrand (AP89: gepflasterte Buchten)
 
 
 func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> void:
@@ -32,6 +34,8 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	for s in karte["strassen"]:
 		_strasse(s)
 	_orte(sprache)
+	_ortsbild = WeltOrtsbild.new(self)  # Runde 5 (AP86-AP89)
+	_ortsbild.vorab()
 	_grundstuecke()
 	_fuellbebauung()
 	_strassenraum()
@@ -46,6 +50,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_strassendetails()
 	_leben()
 	_see_und_rand()
+	_ortsbild.baue(sprache)
 	_verdecker_bauen()
 	_regionsnamen(sprache)
 
@@ -155,6 +160,7 @@ func _mat(farbe: Color, rauheit: float = 0.9) -> StandardMaterial3D:
 
 const FASSADE := preload("res://shader/fassade.gdshader")
 const BODEN_SHADER := preload("res://shader/boden.gdshader")
+const HOF_BELAG := preload("res://shader/hof_belag.gdshader")
 
 
 ## Material aus einem Shader mit Grundfarbe (Fassade, Boden); Vorschlag Claude 2026-12-01.
@@ -280,6 +286,11 @@ func _strasse(s: Dictionary) -> void:
 	var farbe := Color(0.47, 0.40, 0.30) if feldweg else Color(0.36, 0.37, 0.39)
 	var belag := _shader_mat(BODEN_SHADER, farbe)  # Flicken und Spuren, ohne Sandton
 	belag.set_shader_parameter("trocken", 1.0 if feldweg else 0.0)
+	if s.get("platz", false):  # Kopfsteinpflaster auf den Plaetzen (Kap. 05b Nr. 32, AP86)
+		belag = _shader_mat(HOF_BELAG, Color(0.47, 0.45, 0.41))
+		belag.set_shader_parameter("pflaster", 1.0)
+		belag.set_shader_parameter("kopfstein", 1.0)
+		belag.set_shader_parameter("stein", Vector2(0.15, 0.12))
 	add_child(_band(s["linie"], float(s["breite"]), STRASSE_Y, belag))
 	if s.get("bruecke", false):
 		var gelaender := _mat(Color(0.55, 0.56, 0.58), 0.7)
@@ -470,7 +481,12 @@ const WAHRZEICHEN := {
 	"rathaus": {"kandidaten": [[160, 0], [160, 25], [160, -25]], "groesse": [30.0, 18.0]},
 	"kirche": {"kandidaten": [[34, -1180], [-34, -1180], [34, -1450], [-40, -1550]], "groesse": [14.0, 26.0]},
 	"schornstein": {"kandidaten": [[-1140, -120], [-1060, -150], [-1140, -60], [-1250, -120]], "groesse": [8.0, 8.0]},
+	# AP86/AP89 (Kap. 05b Nr. 26, 71, 72; Vorschlag Claude 2026-12-02)
+	"krankenhaus": {"kandidaten": [[90, 330], [90, 420], [-95, 330], [90, 240]], "groesse": [44.0, 26.0]},
+	"nordkranz_zentrale": {"kandidaten": [[-3800, -45], [-4000, -45], [-4200, -45]], "groesse": [26.0, 26.0]},
+	"zollhof": {"kandidaten": [[-4250, -160], [-3650, -45], [-4300, -45]], "groesse": [40.0, 30.0]},
 }
+var wahrzeichen_lagen: Dictionary = {}  ## art -> [Vector2 Mitte, Winkel] (AP86: Platz vor dem Rathaus)
 
 
 func _wahrzeichen() -> void:
@@ -494,6 +510,10 @@ func _wahrzeichen() -> void:
 					var zs := (best - m).normalized()
 					winkel = atan2(-zs.x, -zs.y)  # Front (-Z) zur Strasse
 				gebaeude_boxen.append([Vector3(m.x, 0, m.y), g, winkel])
+				wahrzeichen_lagen[art] = [m, winkel]
+				if art == "rathaus":  # Rathausplatz mit Brunnen vor dem Portal freihalten (AP86, WeltOrtsbild)
+					var vorn := Vector3(m.x, 0, m.y) + Basis(Vector3.UP, winkel) * Vector3(0, 0, -19.0)
+					gebaeude_boxen.append([vorn, Vector2(36.0, 14.0), winkel])
 				var knoten: Node3D = call("_baue_" + art.trim_suffix("_1").trim_suffix("_2").trim_suffix("_3"))
 				knoten.name = "Wahrzeichen_" + art  # text-ok: Knotenname
 				knoten.transform = Transform3D(Basis(Vector3.UP, winkel), Vector3(m.x, 0, m.y))
@@ -737,6 +757,141 @@ func _baue_blitzer() -> Node3D:
 	ring.material_override = _mat(Color(0.80, 0.10, 0.10), 0.6)
 	n.add_child(ring)
 	_kiste_mit(n, Vector3(0.6, 0.25, 0.04), Vector3(0, 2.05, -0.13), _mat(Color(0.20, 0.55, 0.25), 0.6))
+	return n
+
+
+## Krankenhaus (Nr. 26, AP86): heller Bettenblock mit Fensterbaendern, Flachbau mit Haupteingang, Notaufnahme mit
+## rotem Vordachband und Leuchtkasten (ohne Rotes Kreuz: geschuetztes Zeichen), Landeplatz auf dem Dach, Rettungswagen.
+func _baue_krankenhaus() -> Node3D:
+	var n := Node3D.new()
+	var hell := _shader_mat(FASSADE, Color(0.90, 0.89, 0.86))
+	hell.set_shader_parameter("achse", 2.6)
+	hell.set_shader_parameter("geschoss", 3.4)
+	var weiss := _mat(Color(0.93, 0.93, 0.92), 0.7)
+	var grau := _mat(Color(0.42, 0.43, 0.45), 0.8)
+	var rot := _mat(Color(0.78, 0.10, 0.10), 0.6)
+	_kiste_mit(n, Vector3(44.0, 17.0, 14.0), Vector3(0, 8.5, 4.0), hell)
+	_kiste_mit(n, Vector3(44.6, 0.6, 14.6), Vector3(0, 17.3, 4.0), grau)
+	_kiste_mit(n, Vector3(20.0, 6.5, 10.0), Vector3(-10.0, 3.25, -8.0), hell)
+	_kiste_mit(n, Vector3(20.4, 0.4, 10.4), Vector3(-10.0, 6.7, -8.0), grau)
+	_kiste_mit(n, Vector3(7.0, 3.0, 0.12), Vector3(-10.0, 1.5, -13.07), _mat(Color(0.20, 0.28, 0.34), 0.1))
+	_kiste_mit(n, Vector3(9.0, 0.3, 3.2), Vector3(-10.0, 3.3, -14.6), weiss)
+	# Notaufnahme rechts: Vordach auf zwei Stuetzen, rotes Band, Leuchtkasten am Bettenhaus
+	_kiste_mit(n, Vector3(10.0, 0.35, 7.5), Vector3(15.0, 4.4, -6.75), weiss)
+	_kiste_mit(n, Vector3(10.05, 0.55, 7.55), Vector3(15.0, 4.85, -6.75), rot)
+	for x in [10.6, 19.4]:
+		_kiste_mit(n, Vector3(0.3, 4.3, 0.3), Vector3(x, 2.15, -10.2), grau)
+	var leucht := _mat(Color(0.85, 0.10, 0.08), 0.5)
+	leucht.emission_enabled = true
+	leucht.emission = Color(0.9, 0.12, 0.08)
+	leucht.emission_energy_multiplier = 1.4
+	_kiste_mit(n, Vector3(5.0, 1.0, 0.3), Vector3(15.0, 6.2, -3.15), leucht)
+	_kiste_mit(n, Vector3(4.0, 2.6, 0.1), Vector3(15.0, 1.3, -3.05), _mat(Color(0.20, 0.28, 0.34), 0.1))
+	# Landeplatz: graue Scheibe, weisser Ring, H aus drei Balken
+	var platte := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	c.top_radius = 6.0
+	c.bottom_radius = 6.0
+	c.height = 0.3
+	c.radial_segments = 20
+	platte.mesh = c
+	platte.position = Vector3(10.0, 17.75, 4.0)
+	platte.material_override = grau
+	n.add_child(platte)
+	var ring := MeshInstance3D.new()
+	var t := TorusMesh.new()
+	t.inner_radius = 4.9
+	t.outer_radius = 5.3
+	t.rings = 20
+	t.ring_segments = 4
+	ring.mesh = t
+	ring.scale = Vector3(1, 0.1, 1)
+	ring.position = Vector3(10.0, 17.92, 4.0)
+	ring.material_override = weiss
+	n.add_child(ring)
+	for teil in [[Vector3(0.6, 0.06, 4.0), Vector3(8.6, 17.93, 4.0)], [Vector3(0.6, 0.06, 4.0), Vector3(11.4, 17.93, 4.0)],
+			[Vector3(2.4, 0.06, 0.6), Vector3(10.0, 17.93, 4.0)]]:
+		_kiste_mit(n, teil[0], teil[1], weiss)
+	# Rettungswagen unter dem Vordach: weisser Kasten mit rotem Band
+	_kiste_mit(n, Vector3(2.2, 2.6, 5.6), Vector3(15.0, 1.6, -7.5), weiss)
+	_kiste_mit(n, Vector3(2.22, 0.3, 5.62), Vector3(15.0, 1.5, -7.5), rot)
+	_kiste_mit(n, Vector3(2.0, 0.9, 0.06), Vector3(15.0, 2.0, -10.32), _mat(Color(0.15, 0.20, 0.26), 0.1))
+	return n
+
+
+## Nordkranz-Zentrale (Nr. 72, AP89): Glasturm in Lindhafen, 66 m, Geschossbaender, Krone und Ring-Logo in Kettenfarbe.
+func _baue_nordkranz_zentrale() -> Node3D:
+	var n := Node3D.new()
+	var glasfassade := _shader_mat(FASSADE, Color(0.30, 0.36, 0.42))
+	glasfassade.set_shader_parameter("achse", 1.8)
+	glasfassade.set_shader_parameter("geschoss", 4.0)
+	glasfassade.set_shader_parameter("glas", Color(0.30, 0.42, 0.52))
+	glasfassade.set_shader_parameter("ziegel_anteil", 0.0)
+	var stahl := _mat(Color(0.78, 0.80, 0.82), 0.4)
+	_kiste_mit(n, Vector3(26.0, 6.0, 26.0), Vector3(0, 3.0, 0), _mat(Color(0.14, 0.20, 0.26), 0.15))
+	_kiste_mit(n, Vector3(20.0, 60.0, 20.0), Vector3(0, 36.0, 0), glasfassade)
+	for y in range(10, 66, 8):
+		_kiste_mit(n, Vector3(20.5, 0.35, 20.5), Vector3(0, float(y), 0), stahl)
+	_kiste_mit(n, Vector3(21.0, 3.5, 21.0), Vector3(0, 67.5, 0), _mat(NORDKRANZ_BLAU, 0.5))
+	_kiste_mit(n, Vector3(6.0, 3.0, 6.0), Vector3(0, 70.5, 0), stahl)
+	_kiste_mit(n, Vector3(0.3, 12.0, 0.3), Vector3(0, 78.0, 0), stahl)
+	for w in [0.0, PI * 0.5, PI, PI * 1.5]:  # Ring-Logo auf allen vier Seiten der Krone
+		var halter := Node3D.new()
+		halter.rotation.y = w
+		n.add_child(halter)
+		var logo := MeshInstance3D.new()
+		var t := TorusMesh.new()
+		t.inner_radius = 1.0
+		t.outer_radius = 1.5
+		t.rings = 16
+		t.ring_segments = 6
+		logo.mesh = t
+		logo.rotation.x = PI * 0.5
+		logo.position = Vector3(0, 67.5, -10.6)
+		logo.material_override = _mat(Color(0.95, 0.95, 0.96), 0.4)
+		halter.add_child(logo)
+	_kiste_mit(n, Vector3(10.0, 0.4, 4.0), Vector3(0, 6.2, -15.0), stahl)  # Vordach am Eingang
+	return n
+
+
+## Zollhof (Nr. 71, AP89): umzaeunter Hof mit Zollamt, Kontrollhaeuschen und rot-weisser Schranke an der Einfahrt,
+## Fahnenmast mit Fantasiefahne, zwei Container und ein Lkw in der Kontrolle. Front (-Z) zur Strasse.
+func _baue_zollhof() -> Node3D:
+	var n := Node3D.new()
+	var beton := _mat(Color(0.55, 0.55, 0.53), 0.95)
+	var zaun := _mat(Color(0.40, 0.43, 0.42), 0.6)
+	var weiss := _mat(Color(0.92, 0.92, 0.90), 0.7)
+	var rot := _mat(Color(0.80, 0.12, 0.10), 0.6)
+	_kiste_mit(n, Vector3(40.0, 0.06, 30.0), Vector3(0, 0.04, 0), beton)
+	for kante in [[Vector3(-12.0, 1.0, -15.0), Vector3(16.0, 2.0, 0.08)], [Vector3(12.0, 1.0, -15.0), Vector3(16.0, 2.0, 0.08)],
+			[Vector3(0, 1.0, 15.0), Vector3(40.0, 2.0, 0.08)], [Vector3(-20.0, 1.0, 0), Vector3(0.08, 2.0, 30.0)],
+			[Vector3(20.0, 1.0, 0), Vector3(0.08, 2.0, 30.0)]]:
+		_kiste_mit(n, kante[1], kante[0], zaun)
+	_kiste_mit(n, Vector3(18.0, 5.0, 9.0), Vector3(0, 2.5, 9.5), _shader_mat(FASSADE, Color(0.80, 0.80, 0.78)))
+	_kiste_mit(n, Vector3(18.4, 0.4, 9.4), Vector3(0, 5.2, 9.5), _mat(Color(0.30, 0.31, 0.33), 0.8))
+	# Kontrollhaeuschen mit Glasband und Flachdach, rechts der Einfahrt
+	_kiste_mit(n, Vector3(3.0, 2.8, 3.0), Vector3(6.5, 1.4, -12.0), weiss)
+	_kiste_mit(n, Vector3(3.06, 1.0, 3.06), Vector3(6.5, 1.8, -12.0), _mat(Color(0.18, 0.24, 0.30), 0.1))
+	_kiste_mit(n, Vector3(3.8, 0.25, 3.8), Vector3(6.5, 2.95, -12.0), _mat(Color(0.30, 0.31, 0.33), 0.8))
+	# Schranke: Pfosten links, Baum quer ueber die Einfahrt in rot-weissen Feldern
+	_kiste_mit(n, Vector3(0.45, 1.1, 0.45), Vector3(-4.6, 0.55, -15.6), weiss)
+	for i in 9:
+		_kiste_mit(n, Vector3(0.95, 0.12, 0.12), Vector3(-4.0 + i * 0.95, 1.0, -15.6), rot if i % 2 == 0 else weiss)
+	_kiste_mit(n, Vector3(0.12, 0.8, 0.12), Vector3(4.6, 0.4, -15.6), weiss)
+	# Fahnenmast mit Fantasiefahne (gruen-weiss, keine echte Flagge)
+	_kiste_mit(n, Vector3(0.14, 9.0, 0.14), Vector3(-12.0, 4.5, 4.0), weiss)
+	_kiste_mit(n, Vector3(0.04, 0.8, 1.8), Vector3(-12.0, 8.2, 3.05), _mat(Color(0.20, 0.45, 0.30), 0.8))
+	_kiste_mit(n, Vector3(0.04, 0.8, 1.8), Vector3(-12.0, 7.4, 3.05), weiss)
+	for c in [[Vector3(-12.0, 1.3, -4.0), CONTAINER_FARBEN[0]], [Vector3(-12.0, 3.9, -4.0), CONTAINER_FARBEN[1]], [Vector3(-12.0, 1.3, 1.0), CONTAINER_FARBEN[2]]]:
+		var kiste := _kiste_mit(n, Vector3(2.44, 2.6, 12.2), c[0], _mat(c[1], 0.8))  # Container in Farbe (Vertexfarbe des Requisits ist weiss)
+		for k in 9:
+			_kiste_mit(n, Vector3(2.5, 2.4, 0.08), (c[0] as Vector3) + Vector3(0, 0, -5.4 + k * 1.35), _mat((c[1] as Color).darkened(0.15), 0.8))
+		kiste.name = "Container"  # text-ok: Knotenname
+	var lkw := MeshInstance3D.new()
+	lkw.mesh = WeltRequisiten.sattelzug()
+	lkw.transform = Transform3D(Basis(), Vector3(2.0, 0, -2.0))
+	lkw.material_override = WeltRequisiten.material(0.6)
+	n.add_child(lkw)
 	return n
 
 
@@ -1158,6 +1313,8 @@ func _hausdetails() -> void:
 		r.position = (schornsteine[i] as Transform3D).origin + Vector3(0, 1.8, 0)
 		add_child(r)
 	statistik["hausdetails"] = {"sheddach": shed.size(), "satteldach": dach.size(), "attika": attika.size(), "dachaufbau": aufbau.size(), "hecke": hecke.size()}
+	if _ortsbild != null:
+		_ortsbild.einfahrten(_haus_details)  # Seegrund: Kies, Doppelgarage, Briefkasten, Bootsanhaenger (AP88)
 	_haus_details.clear()
 
 
@@ -1260,7 +1417,7 @@ func _parkende_autos() -> void:
 				continue
 			var q: Vector2 = p + r.orthogonal() * seite * (halb - 1.05)
 			if _frei_von_laternen(q, 2.5) and _frei(q, 1.0):
-				lagen.append([q, atan2(r.x, r.y), region_bei(p)])
+				lagen.append([q, atan2(r.x, r.y), region_bei(p), true])
 			if zaehler % 9 == 0:
 				seite = -seite
 	var vorbilder := {}
@@ -1286,6 +1443,8 @@ func _parkende_autos() -> void:
 		kopie.name = "Parkend_%d" % n  # text-ok: Knotenname
 		kopie.transform = Transform3D(Basis(Vector3.UP, float(l[1]) + PI), Vector3(q.x, 0.0, q.y))  # Modellfront -Z
 		add_child(kopie)
+		if l.size() > 3:
+			parkbuchten.append([q, float(l[1])])
 		var typ: Dictionary = typen[typ_id]
 		_box_kollision(Vector3(q.x, float(typ["hoehe"]) * 0.5, q.y), Vector3(float(typ["breite"]), float(typ["hoehe"]), float(typ["laenge"])), float(l[1]))
 		n += 1

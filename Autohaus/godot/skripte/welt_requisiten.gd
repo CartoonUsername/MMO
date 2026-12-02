@@ -547,3 +547,204 @@ static func heuballen() -> ArrayMesh:
 	var st := _neu()
 	walze(st, 0.75, 1.2, Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(0, 0.75, 0)), Color(0.74, 0.64, 0.40), 14)
 	return _fertig(st)
+
+
+# ------------------------------------------------------------------ Runde 5 (AP86-AP89; Vorschlag Claude 2026-12-02)
+## Quader mit beliebiger Lage (fuer schraege Streben).
+static func balken(st: SurfaceTool, groesse: Vector3, lage: Transform3D, farbe: Color) -> void:
+	var b := BoxMesh.new()
+	b.size = groesse
+	teil(st, b, lage, farbe)
+
+
+## Ampel (Nr. 9): Mast, Gehaeuse mit schwarzer Kontrastblende und weissem Rand, drei Schuten; die Lampen setzt der
+## Verkehr selbst (sie schalten). Lichtseite nach -Z, Lampenmitten bei y 3,42 / 3,10 / 2,78 und z -0,25.
+static func ampel() -> ArrayMesh:
+	var st := _neu()
+	var grau := Color(0.30, 0.31, 0.33)
+	var dunkel := Color(0.09, 0.09, 0.10)
+	walze(st, 0.07, 3.7, Transform3D(Basis(), Vector3(0, 1.85, 0)), grau, 8)
+	kiste(st, Vector3(0.70, 1.24, 0.03), Vector3(0, 3.1, 0.06), WEISS)
+	kiste(st, Vector3(0.62, 1.16, 0.04), Vector3(0, 3.1, 0.04), dunkel)
+	kiste(st, Vector3(0.34, 1.0, 0.26), Vector3(0, 3.1, -0.1), dunkel)
+	for y in [3.42, 3.10, 2.78]:
+		kiste(st, Vector3(0.30, 0.025, 0.18), Vector3(0, y + 0.15, -0.32), dunkel)
+	kiste(st, Vector3(0.22, 0.22, 0.12), Vector3(0, 1.1, -0.1), dunkel)  # Taster fuer Fussgaenger
+	kiste(st, Vector3(0.12, 0.06, 0.02), Vector3(0, 1.16, -0.17), Color(0.95, 0.78, 0.15))
+	return _fertig(st)
+
+
+## Fahrradstaender (Nr. 31): fuenf Anlehnbuegel in einer Reihe entlang X, zwei abgestellte Raeder; Buegel und Raeder
+## stehen quer zur Reihe (entlang Z).
+static func fahrradstaender() -> ArrayMesh:
+	var st := _neu()
+	var edel := Color(0.72, 0.73, 0.74)
+	for i in 5:
+		var x := -2.0 + i * 1.0
+		for z in [-0.35, 0.35]:
+			walze(st, 0.03, 0.8, Transform3D(Basis(), Vector3(x, 0.4, z)), edel, 6)
+		kiste(st, Vector3(0.06, 0.06, 0.76), Vector3(x, 0.8, 0), edel)
+	var rahmen := [Color(0.15, 0.30, 0.55), Color(0.62, 0.14, 0.12)]
+	for k in 2:
+		var x := -1.72 + k * 2.0
+		var schwarz := Color(0.07, 0.07, 0.08)
+		for z in [-0.52, 0.52]:
+			walze(st, 0.33, 0.04, Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(x, 0.33, z)), schwarz, 12)
+		kiste(st, Vector3(0.04, 0.04, 0.72), Vector3(x, 0.72, -0.05), rahmen[k])
+		balken(st, Vector3(0.04, 0.04, 0.75), Transform3D(Basis(Vector3.RIGHT, -0.85), Vector3(x, 0.55, -0.22)), rahmen[k])
+		kiste(st, Vector3(0.035, 0.55, 0.035), Vector3(x, 0.6, 0.24), rahmen[k])
+		kiste(st, Vector3(0.10, 0.05, 0.24), Vector3(x, 0.88, 0.26), schwarz)
+		kiste(st, Vector3(0.035, 0.62, 0.035), Vector3(x, 0.64, -0.48), rahmen[k])
+		kiste(st, Vector3(0.52, 0.03, 0.03), Vector3(x, 0.96, -0.46), schwarz)
+	return _fertig(st)
+
+
+## Cafetisch (Nr. 27): runder Bistrotisch und zwei Stuehle (Stuehle in Instanzfarbe).
+static func cafe_tisch() -> ArrayMesh:
+	var st := _neu()
+	var stahl := Color(0.18, 0.18, 0.19)
+	walze(st, 0.36, 0.03, Transform3D(Basis(), Vector3(0, 0.74, 0)), Color(0.82, 0.80, 0.76), 14)
+	walze(st, 0.03, 0.72, Transform3D(Basis(), Vector3(0, 0.37, 0)), stahl, 6)
+	walze(st, 0.2, 0.02, Transform3D(Basis(), Vector3(0, 0.01, 0)), stahl, 10)
+	for z in [-0.6, 0.6]:
+		kiste(st, Vector3(0.42, 0.04, 0.40), Vector3(0, 0.46, z), Color.WHITE)
+		kiste(st, Vector3(0.42, 0.38, 0.03), Vector3(0, 0.67, z + signf(z) * 0.2), Color.WHITE)
+		for lx in [-0.18, 0.18]:
+			for lz in [-0.17, 0.17]:
+				kiste(st, Vector3(0.025, 0.46, 0.025), Vector3(lx, 0.23, z + lz), stahl)
+	return _fertig(st)
+
+
+## Doppelgarage (Nr. 50): flacher Putzbau 6,4 x 6 m mit zwei Sektionaltoren nach -Z, Leuchte ueber den Toren.
+static func doppelgarage() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(6.4, 2.7, 6.0), Vector3(0, 1.35, 0), Color.WHITE)
+	kiste(st, Vector3(6.7, 0.18, 6.3), Vector3(0, 2.79, 0), Color(0.32, 0.32, 0.34))
+	for x in [-1.55, 1.55]:
+		kiste(st, Vector3(2.5, 2.1, 0.06), Vector3(x, 1.05, -3.02), Color(0.86, 0.86, 0.84))
+		for k in 4:
+			kiste(st, Vector3(2.5, 0.025, 0.02), Vector3(x, 0.42 + k * 0.45, -3.06), Color(0.62, 0.62, 0.61))
+	kiste(st, Vector3(0.05, 2.0, 0.9), Vector3(3.22, 1.0, 1.5), Color(0.36, 0.28, 0.22))
+	kiste(st, Vector3(0.2, 0.1, 0.12), Vector3(0, 2.45, -3.08), LEUCHTE)
+	return _fertig(st)
+
+
+## Briefkasten und Gartenlaterne (Nr. 56) am Rand der Einfahrt; die Laterne leuchtet abends.
+static func gartenpfosten() -> ArrayMesh:
+	var st := _neu()
+	var dunkel := Color(0.20, 0.21, 0.22)
+	walze(st, 0.04, 1.0, Transform3D(Basis(), Vector3(0, 0.5, 0)), dunkel, 6)
+	kiste(st, Vector3(0.38, 0.32, 0.22), Vector3(0, 1.12, 0), Color(0.22, 0.32, 0.26))
+	kiste(st, Vector3(0.40, 0.04, 0.24), Vector3(0, 1.30, 0), Color(0.15, 0.15, 0.16))
+	kiste(st, Vector3(0.24, 0.02, 0.01), Vector3(0, 1.18, -0.115), Color(0.08, 0.08, 0.08))
+	walze(st, 0.035, 0.9, Transform3D(Basis(), Vector3(1.4, 0.45, 0)), dunkel, 6)
+	walze(st, 0.11, 0.2, Transform3D(Basis(), Vector3(1.4, 1.0, 0)), LEUCHTE, 8)
+	walze(st, 0.15, 0.05, Transform3D(Basis(), Vector3(1.4, 1.13, 0)), dunkel, 8)
+	return _fertig(st)
+
+
+## Bootsanhaenger (Nr. 52) mit Boot unter blauer Plane; Deichsel nach -Z.
+static func bootsanhaenger() -> ArrayMesh:
+	var st := _neu()
+	var zink := Color(0.66, 0.68, 0.70)
+	var schwarz := Color(0.07, 0.07, 0.08)
+	for x in [-0.55, 0.55]:
+		kiste(st, Vector3(0.12, 0.12, 5.0), Vector3(x, 0.45, 0.4), zink)
+	kiste(st, Vector3(0.1, 0.1, 1.7), Vector3(0, 0.45, -2.6), zink)
+	kiste(st, Vector3(1.2, 0.1, 0.1), Vector3(0, 0.45, -1.9), zink)
+	for x in [-0.95, 0.95]:
+		walze(st, 0.3, 0.18, Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(x, 0.3, 0.6)), schwarz, 12)
+		kiste(st, Vector3(0.26, 0.05, 0.9), Vector3(x, 0.66, 0.6), zink)
+	kiste(st, Vector3(1.8, 0.55, 5.0), Vector3(0, 0.85, 0.6), Color.WHITE)
+	kiste(st, Vector3(1.2, 0.45, 0.9), Vector3(0, 0.9, -2.3), Color.WHITE)
+	kiste(st, Vector3(1.86, 0.32, 4.6), Vector3(0, 1.28, 0.7), Color(0.16, 0.26, 0.42))
+	kiste(st, Vector3(1.4, 0.06, 0.25), Vector3(0, 0.55, 3.0), Color(0.75, 0.12, 0.10))
+	return _fertig(st)
+
+
+## Traktor (Nr. 66): Motorhaube in Instanzfarbe, Kabine, grosse Hinterraeder; faehrt nach -Z.
+static func traktor() -> ArrayMesh:
+	var st := _neu()
+	var schwarz := Color(0.07, 0.07, 0.08)
+	var felge := Color(0.85, 0.75, 0.25)
+	kiste(st, Vector3(0.95, 0.85, 2.1), Vector3(0, 1.15, -0.75), Color.WHITE)
+	kiste(st, Vector3(1.0, 0.3, 0.06), Vector3(0, 1.2, -1.82), Color(0.15, 0.15, 0.16))
+	kiste(st, Vector3(1.2, 0.3, 1.6), Vector3(0, 0.85, 0.8), Color(0.20, 0.20, 0.21))
+	kiste(st, Vector3(1.35, 1.45, 1.35), Vector3(0, 2.15, 0.85), Color(0.30, 0.38, 0.44))
+	for x in [-0.66, 0.66]:
+		for z in [0.2, 1.5]:
+			kiste(st, Vector3(0.06, 1.5, 0.06), Vector3(x, 2.15, z), Color(0.15, 0.15, 0.16))
+	kiste(st, Vector3(1.5, 0.08, 1.5), Vector3(0, 2.92, 0.85), Color.WHITE)
+	for x in [-0.98, 0.98]:
+		walze(st, 0.78, 0.45, Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(x, 0.78, 0.9)), schwarz, 16)
+		walze(st, 0.46, 0.47, Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(x, 0.78, 0.9)), felge, 12)
+		kiste(st, Vector3(0.5, 0.06, 1.3), Vector3(x, 1.62, 0.9), Color.WHITE)
+		walze(st, 0.45, 0.3, Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(x * 0.82, 0.45, -1.3)), schwarz, 12)
+		walze(st, 0.26, 0.32, Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(x * 0.82, 0.45, -1.3)), felge, 10)
+	walze(st, 0.05, 0.9, Transform3D(Basis(), Vector3(0.32, 2.0, -1.05)), schwarz, 6)
+	return _fertig(st)
+
+
+## Feldkreuz (Nr. 67) aus Holz auf Steinsockel, mit kleinem Blechdach.
+static func feldkreuz() -> ArrayMesh:
+	var st := _neu()
+	var holz := Color(0.34, 0.25, 0.17)
+	kiste(st, Vector3(0.9, 0.5, 0.9), Vector3(0, 0.25, 0), Color(0.60, 0.58, 0.54))
+	kiste(st, Vector3(0.16, 3.4, 0.16), Vector3(0, 2.2, 0), holz)
+	kiste(st, Vector3(1.4, 0.15, 0.16), Vector3(0, 3.1, 0), holz)
+	for s in [-1.0, 1.0]:
+		balken(st, Vector3(0.42, 0.03, 0.5), Transform3D(Basis(Vector3.BACK, s * 0.6), Vector3(s * 0.16, 3.98, 0)), Color(0.30, 0.32, 0.33))
+	return _fertig(st)
+
+
+## Wegweiser (Nr. 67): Pfosten mit drei weissen Pfeiltafeln (roter Rand), zwei nach +X, eine nach -X; ohne Schrift.
+static func wegweiser() -> ArrayMesh:
+	var st := _neu()
+	walze(st, 0.05, 2.9, Transform3D(Basis(), Vector3(0, 1.45, 0)), Color(0.62, 0.63, 0.65), 6)
+	for t in [[2.6, 1.0], [2.3, 1.0], [2.0, -1.0]]:
+		var y: float = t[0]
+		var s: float = t[1]
+		kiste(st, Vector3(1.10, 0.26, 0.03), Vector3(s * 0.62, y, 0), Color(0.70, 0.12, 0.10))
+		kiste(st, Vector3(1.04, 0.20, 0.04), Vector3(s * 0.62, y, 0), WEISS)
+		balken(st, Vector3(0.19, 0.19, 0.035), Transform3D(Basis(Vector3.BACK, PI * 0.25), Vector3(s * 1.17, y, 0)), Color(0.70, 0.12, 0.10))
+	return _fertig(st)
+
+
+## Schlagloch (Nr. 19): dunkle, unregelmaessige Mulde mit ausgebrochenem Rand; Groesse ueber die Instanzlage.
+static func schlagloch() -> ArrayMesh:
+	var st := _neu()
+	walze(st, 0.62, 0.006, Transform3D(Basis(), Vector3(0, 0.003, 0)), Color(0.20, 0.20, 0.20), 7)
+	walze(st, 0.48, 0.012, Transform3D(Basis(Vector3.UP, 0.4), Vector3(0.05, 0.006, 0.03)), Color(0.10, 0.10, 0.105), 6)
+	return _fertig(st)
+
+
+## Flickstelle (Nr. 19): dunklerer, rechteckiger Asphaltflicken, 1 x 1 m (Instanzlage skaliert).
+static func flicken() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(1.0, 0.006, 1.0), Vector3(0, 0.003, 0), Color(0.21, 0.21, 0.22))
+	return _fertig(st)
+
+
+## Pkw fuer die Autobahn (Nr. 73): schlichte Form in Instanzfarbe, Scheiben dunkel; Leuchten (Alpha 0) setzt der
+## Bewegungsshader vorn weiss und hinten rot. Faehrt nach -Z.
+static func pkw() -> ArrayMesh:
+	var st := _neu()
+	var schwarz := Color(0.06, 0.06, 0.07)
+	kiste(st, Vector3(1.8, 0.7, 4.4), Vector3(0, 0.62, 0), Color.WHITE)
+	kiste(st, Vector3(1.6, 0.55, 2.3), Vector3(0, 1.24, 0.25), Color(0.16, 0.19, 0.22))
+	for x in [-0.8, 0.8]:
+		for z in [-1.4, 1.35]:
+			walze(st, 0.32, 0.22, Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(x, 0.32, z)), schwarz, 10)
+		kiste(st, Vector3(0.3, 0.12, 0.04), Vector3(x * 0.85, 0.78, -2.21), Color(1, 1, 1, 0))
+		kiste(st, Vector3(0.3, 0.12, 0.04), Vector3(x * 0.85, 0.82, 2.21), Color(1, 1, 1, 0))
+	return _fertig(st)
+
+
+## Autobahnpfeiler (Nr. 73): zwei Rundstuetzen mit Querbalken unter dem Ueberbau (Oberkante 6,8 m), quer zur Fahrbahn X.
+static func autobahnpfeiler() -> ArrayMesh:
+	var st := _neu()
+	var beton := Color(0.66, 0.66, 0.64)
+	for x in [-7.0, 7.0]:
+		walze(st, 0.75, 6.0, Transform3D(Basis(), Vector3(x, 3.0, 0)), beton, 12)
+	kiste(st, Vector3(19.0, 1.0, 1.8), Vector3(0, 6.3, 0), beton)
+	return _fertig(st)

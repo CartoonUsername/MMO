@@ -141,6 +141,16 @@ def pruefe(karte: dict, welt: dict) -> list[str]:
                 fehler.append(f"W6 Verkehr: Landstrasse {s} steht nicht auf der Karte")
             elif nach_id[s]["breite"] < v.get("mindestbreite", 6):
                 fehler.append(f"W6 Verkehr: Landstrasse {s} ist schmaler als die Mindestbreite")
+        # AP86: ein Kreisel liegt auf einer Kreuzung, also auf den Linien von mindestens zwei Strassen
+        def _abstand(p, a, b):
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            t = 0.0 if dx == dy == 0 else max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)))
+            return ((p[0] - a[0] - t * dx) ** 2 + (p[1] - a[1] - t * dy) ** 2) ** 0.5
+        for k in v.get("kreisel", []):
+            treffer = sum(1 for s in karte["strassen"]
+                          if any(_abstand(k, s["linie"][i], s["linie"][i + 1]) < 0.5 for i in range(len(s["linie"]) - 1)))
+            if treffer < 2:
+                fehler.append(f"W6 Verkehr: Kreisel {k} liegt an keiner Kreuzung")
     # W7 Ortsaktionen
     oa = karte.get("ortsaktionen")
     if oa is not None:

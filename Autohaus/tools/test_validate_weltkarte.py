@@ -47,6 +47,9 @@ class Weltkarte(unittest.TestCase):
         fehler = V.pruefe(k, WELT)
         self.assertTrue(any("W7" in f and "mondbasis" in f for f in fehler), "unbekannter Ort")
         self.assertTrue(any("W7" in f and "zaubern" in f for f in fehler), "unbekannte Handlung")
+        k = copy.deepcopy(KARTE)
+        k["verkehr"]["kreisel"].append([500, 500])  # AP86: Kreisel mitten auf der Wiese
+        self.assertTrue(any("W6" in f and "Kreisel" in f for f in V.pruefe(k, WELT)), "Kreisel ohne Kreuzung")
 
 
 if __name__ == "__main__":

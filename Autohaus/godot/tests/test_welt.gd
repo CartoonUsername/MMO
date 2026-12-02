@@ -160,6 +160,38 @@ func test_ampel_haelt_bei_rot() -> void:
 	pruefe_wahr(int(sim.autos[0]["route"][0]) != e, "faehrt bei Gruen weiter")
 
 
+## AP86: Die Anzeige folgt der Regel (rot genau dann, wenn ampel_rot), mit Gelb am Ende von Gruen und Rot-Gelb davor.
+func test_ampel_anzeige_mit_gelb() -> void:
+	var netz := Strassennetz.aus_karte(karte)
+	var sim := VerkehrSim.new(netz, 5)
+	var e := -1
+	for i in netz.kanten.size():
+		if sim.ampeln.has(netz.kanten[i]["nach"]):
+			e = i
+			break
+	pruefe_wahr(e >= 0, "Zufahrt zu einer Ampel")
+	var knoten: int = netz.kanten[e]["nach"]
+	var gesehen := {}
+	var zyklus := VerkehrSim.AMPEL_GRUEN_S + VerkehrSim.AMPEL_ALLE_ROT_S
+	var schritte := int(zyklus * 2.0 * 10.0)
+	for i in schritte:
+		sim.zeit = i * 0.1
+		var z := sim.ampel_anzeige(knoten, e)
+		gesehen[z] = true
+		pruefe_gleich(z >= 2, sim.ampel_rot(knoten, e), "rot passt zur Regel bei %.1f s" % sim.zeit)
+	for z in [0, 1, 2, 3]:
+		pruefe_wahr(gesehen.has(z), "Anzeige %d kommt vor" % z)
+
+
+func test_kein_ampel_am_kreisel() -> void:
+	var sim := VerkehrSim.new(Strassennetz.aus_karte(karte), 5)
+	var vorher := sim.ampeln.size()
+	Verkehr.kreisel_ohne_ampel(sim, karte["verkehr"]["kreisel"])
+	pruefe_gleich(sim.ampeln.size(), vorher - 1, "genau eine Ampel weniger")
+	for k in sim.ampeln:
+		pruefe_wahr((sim.netz.knoten[k] as Vector2).distance_to(Vector2(90, 0)) > 1.0, "keine Ampel am Minikreisel")
+
+
 func test_verkehr_mit_ampeln_ohne_stau() -> void:
 	var sim := VerkehrSim.new(Strassennetz.aus_karte(karte), 9)
 	sim.verteile(40)

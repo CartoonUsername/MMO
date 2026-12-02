@@ -1,9 +1,13 @@
 // Bewegte Kleinteile ohne Skript (AP80; Vorschlag Claude 2026-12-02): Voegel kreisen mit Fluegelschlag, Radfahrer fahren
-// eine Strecke ab. Je Instanz INSTANCE_CUSTOM: art (0 Vogel, 1 Radfahrer), r = Radius bzw. Streckenlaenge,
+// eine Strecke ab. Je Instanz INSTANCE_CUSTOM: art (0 Vogel, 1 Radfahrer/Traktor, 2 Boot, 3 Rotor, 4 Autobahnauto:
+// faehrt die Strecke immer wieder in eine Richtung, AP89), r = Radius bzw. Streckenlaenge,
 // g = Tempo, b = Phase. Farbe aus Vertex- mal Instanzfarbe. Die Instanzlage ist Kreismitte bzw. Streckenanfang.
 shader_type spatial;
 
 varying vec3 farbe;
+varying float leuchte;
+varying float vorn;
+global uniform float abend;
 
 void vertex() {
 	float art = INSTANCE_CUSTOM.a;
@@ -11,7 +15,12 @@ void vertex() {
 	float tempo = INSTANCE_CUSTOM.g;
 	float phase = INSTANCE_CUSTOM.b;
 	float t = TIME * tempo + phase;
-	if (art > 2.5) {
+	leuchte = 1.0 - COLOR.a;
+	vorn = step(VERTEX.z, 0.0);
+	if (art > 3.5) {
+		// Autobahnauto: faehrt entlang -Z, am Ende springt es an den Anfang (dort ist es weit weg oder im Dunst)
+		VERTEX += vec3(0.0, 0.0, -mod(t, r));
+	} else if (art > 2.5) {
 		// Rotor eines Windrads: dreht um die lokale Z-Achse (Nabe im Ursprung)
 		float w = TIME * tempo + phase;
 		vec3 v = VERTEX;
@@ -48,6 +57,8 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = farbe;
+	vec3 licht = mix(vec3(0.9, 0.05, 0.03), vec3(1.0, 0.92, 0.75), vorn);
+	ALBEDO = mix(farbe, licht * 0.6, leuchte);
 	ROUGHNESS = 0.8;
+	EMISSION = licht * leuchte * (0.3 + abend * 3.0);
 }

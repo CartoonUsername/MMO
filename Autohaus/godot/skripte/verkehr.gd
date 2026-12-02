@@ -23,7 +23,8 @@ var umkreis := INF             ## Verkehr bleibt in diesem Umkreis um das aktive
 var _takt := 0.0
 var _zeit := 0.0
 var _lichter: Array = []       ## je Auto: {brems: [MeshInstance3D], links: [...], rechts: [...]}
-var _ampel_lampen: Array = []  ## [{knoten, kante, rot: MeshInstance3D, gruen: MeshInstance3D}]
+var _ampel_lampen: Array = []  ## [{knoten, kante, rot, gelb, gruen: MeshInstance3D}]
+var _ampel_form: ArrayMesh = null
 var fussgaenger: Array = []    ## {knoten: Node3D, kante, s, seite, richtung}
 var _fuss_kanten: Array = []   ## Kanten-IDs, an denen Gehwege liegen (Ortsstrassen)
 var _rng := RandomNumberGenerator.new()
@@ -36,11 +37,21 @@ static func erzeuge(karte: Dictionary, typen: Dictionary, farben: Array, frei_um
 	var cfg: Dictionary = karte.get("verkehr", {})
 	v.sim = VerkehrSim.new(Strassennetz.aus_karte(karte), int(cfg.get("startwert", 20261130)))
 	v.umkreis = float(cfg.get("umkreis_m", 450))
+	kreisel_ohne_ampel(v.sim, cfg.get("kreisel", []))
 	v.sim.verteile(int(cfg.get("anzahl", 30)), frei_um, 40.0, v.umkreis)
 	v._baue(typen, farben, float(cfg.get("sichtweite_m", 450)))
 	v._baue_ampeln()
 	v._baue_fussgaenger(int(cfg.get("fussgaenger", 40)), frei_um)
 	return v
+
+
+## AP86 (Kap. 05b Nr. 15): an einem Minikreisel (weltkarte verkehr.kreisel) steht keine Ampel.
+static func kreisel_ohne_ampel(sim_: VerkehrSim, kreisel: Array) -> void:
+	for k in kreisel:
+		var kp := Vector2(float(k[0]), float(k[1]))
+		for i in sim_.netz.knoten.size():
+			if (sim_.netz.knoten[i] as Vector2).distance_to(kp) < 1.0:
+				sim_.ampeln.erase(i)
 
 
 static func _material(name: String) -> StandardMaterial3D:
@@ -150,15 +161,32 @@ func _baue_ampeln() -> void:
 		mast.position = Vector3(p.x, 0, p.y)
 		var r: Vector2 = kante["richtung"]
 		mast.rotation.y = atan2(r.x, r.y)
-		mast.add_child(_kasten(Vector3(0.14, 3.2, 0.14), Vector3(0, 1.6, 0), "mast"))
-		mast.add_child(_kasten(Vector3(0.36, 0.8, 0.22), Vector3(0, 3.0, 0), "mast"))
-		# Lampen zeigen dem Verkehr entgegen (-Z)
-		var rot := _kasten(Vector3(0.22, 0.22, 0.06), Vector3(0, 3.2, -0.13), "rot_aus")
-		var gruen := _kasten(Vector3(0.22, 0.22, 0.06), Vector3(0, 2.8, -0.13), "gruen_aus")
-		mast.add_child(rot)
-		mast.add_child(gruen)
+		# AP86: richtiger Ampelkopf (Mast, Blende, Schuten) als ein Mesh, weit sichtbar; drei runde Lampen nach -Z
+		if _ampel_form == null:
+			_ampel_form = WeltRequisiten.ampel()
+		var koerper_mi := MeshInstance3D.new()
+		koerper_mi.mesh = _ampel_form
+		koerper_mi.material_override = WeltRequisiten.material(0.6)
+		koerper_mi.visibility_range_end = 320.0
+		mast.add_child(koerper_mi)
+		var lampen := {}
+		for l in [["rot", 3.42], ["gelb", 3.10], ["gruen", 2.78]]:
+			var lampe := MeshInstance3D.new()
+			var scheibe := CylinderMesh.new()
+			scheibe.top_radius = 0.105
+			scheibe.bottom_radius = 0.105
+			scheibe.height = 0.04
+			scheibe.radial_segments = 12
+			lampe.mesh = scheibe
+			lampe.rotation.x = PI * 0.5
+			lampe.position = Vector3(0, float(l[1]), -0.24)
+			lampe.material_override = _material(str(l[0]) + "_aus")
+			lampe.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			lampe.visibility_range_end = 220.0
+			mast.add_child(lampe)
+			lampen[l[0]] = lampe
 		add_child(mast)
-		_ampel_lampen.append({"knoten": kante["nach"], "kante": e, "rot": rot, "gruen": gruen})
+		_ampel_lampen.append({"knoten": kante["nach"], "kante": e, "rot": lampen["rot"], "gelb": lampen["gelb"], "gruen": lampen["gruen"]})
 
 
 func _baue_fussgaenger(anzahl: int, zentrum: Vector2) -> void:
@@ -255,9 +283,10 @@ func _lichter_setzen() -> void:
 		for m in l["rechts"]:
 			(m as MeshInstance3D).material_override = _material("gelb_an" if blink_an and (warn or b == 1) else "gelb_aus")
 	for lampe in _ampel_lampen:
-		var rot := sim.ampel_rot(lampe["knoten"], lampe["kante"])
-		(lampe["rot"] as MeshInstance3D).material_override = _material("rot_an" if rot else "rot_aus")
-		(lampe["gruen"] as MeshInstance3D).material_override = _material("gruen_aus" if rot else "gruen_an")
+		var zeigt := sim.ampel_anzeige(lampe["knoten"], lampe["kante"])  # 0 gruen, 1 gelb, 2 rot, 3 rot-gelb
+		(lampe["rot"] as MeshInstance3D).material_override = _material("rot_an" if zeigt >= 2 else "rot_aus")
+		(lampe["gelb"] as MeshInstance3D).material_override = _material("gelb_an" if zeigt == 1 or zeigt == 3 else "gelb_aus")
+		(lampe["gruen"] as MeshInstance3D).material_override = _material("gruen_an" if zeigt == 0 else "gruen_aus")
 
 
 ## Hat das aktive Spielerauto einen Wagen angefahren? Der bleibt dann mit Warnblinker stehen.

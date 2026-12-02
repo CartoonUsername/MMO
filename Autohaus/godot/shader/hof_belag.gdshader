@@ -7,6 +7,7 @@ render_mode cull_disabled;
 uniform vec3 farbe : source_color = vec3(0.24, 0.245, 0.255);
 uniform float pflaster = 0.0;      // 0 Asphalt, 1 Pflaster
 uniform vec2 stein = vec2(0.20, 0.10);  // Steinmass in Metern
+uniform float kopfstein = 0.0;     // AP86: 1 = gewoelbte Natursteine mit breiten Fugen (Plaetze in Grauthal und Walbek)
 
 global uniform float nass;    // Wetter (AP79): Regen macht Belaege dunkel und spiegelnd
 global uniform float schnee;  // Winter: Schnee auf Wiesen und nach oben zeigenden Flaechen
@@ -39,9 +40,26 @@ void fragment() {
 		float fuge = 1.0 - min(smoothstep(0.0, breite.x, g.x) * smoothstep(0.0, breite.x, 1.0 - g.x),
 			smoothstep(0.0, breite.y, g.y) * smoothstep(0.0, breite.y, 1.0 - g.y));
 		float sichtbar = clamp(1.0 - max(fwidth(q).x, fwidth(q).y) * 2.0, 0.0, 1.0);  // weit weg: nur Ton
-		f *= 0.92 + 0.14 * hash(zelle);
-		f = mix(f, f * 0.55, fuge * sichtbar);
-		rau = 0.88;
+		if (kopfstein > 0.5) {
+			// Kopfsteinpflaster: Steinmitte je Stein leicht versetzt, Ecken gerundet, Rand dunkler (Woelbung), breite
+			// dunkle Fugen; Steine in Grau, Beige und Rostbraun gemischt
+			vec2 versatz = (vec2(hash(zelle + 3.1), hash(zelle + 7.7)) - 0.5) * 0.14;
+			vec2 d = abs(g - 0.5 - versatz) * 2.0;
+			float rund = pow(pow(d.x, 4.0) + pow(d.y, 4.0), 0.25);
+			float w = max(fwidth(q).x, fwidth(q).y) * 2.0;
+			float naht = smoothstep(0.80 - w, 0.95 + w, rund);
+			float ton = hash(zelle + 1.3);
+			f *= 0.78 + 0.32 * hash(zelle);
+			f = mix(f, f * vec3(1.10, 1.0, 0.86), step(0.72, ton));
+			f = mix(f, f * vec3(0.86, 0.92, 1.04), step(ton, 0.18));
+			f *= 1.0 - 0.14 * rund * rund * sichtbar;
+			f = mix(f, vec3(0.15, 0.14, 0.13), naht * sichtbar * 0.85);
+			rau = mix(0.75, 0.95, naht);
+		} else {
+			f *= 0.92 + 0.14 * hash(zelle);
+			f = mix(f, f * 0.55, fuge * sichtbar);
+			rau = 0.88;
+		}
 	} else {
 		float flicken = smoothstep(0.70, 0.72, rauschen(p * 0.11 + 7.3));
 		f = mix(f, f * 0.92, flicken);

@@ -55,6 +55,27 @@ func ampel_rot(knoten: int, e: int) -> bool:
 	return gruppe != phase
 
 
+## Was die Ampel fuer ein Auto auf Kante e zeigt (nur Darstellung, AP86; Vorschlag Claude 2026-12-02): 0 gruen,
+## 1 gelb (letzte Sekunden der Gruenphase), 2 rot, 3 rot-gelb (kurz bevor diese Richtung gruen bekommt). Die Regel zum
+## Halten bleibt ampel_rot.
+const AMPEL_GELB_S := 3.0
+const AMPEL_ROTGELB_S := 1.5
+
+
+func ampel_anzeige(knoten: int, e: int) -> int:
+	if not ampeln.has(knoten):
+		return 0
+	var zyklus := AMPEL_GRUEN_S + AMPEL_ALLE_ROT_S
+	var takt := fmod(zeit, zyklus)
+	var phase := int(zeit / zyklus) % 2
+	var gruppe := 0 if absf((netz.kanten[e]["richtung"] as Vector2).dot(ampeln[knoten])) > 0.707 else 1
+	if takt < AMPEL_GRUEN_S:
+		if gruppe != phase:
+			return 2
+		return 1 if takt > AMPEL_GRUEN_S - AMPEL_GELB_S else 0
+	return 3 if gruppe == (phase + 1) % 2 and takt > zyklus - AMPEL_ROTGELB_S else 2
+
+
 ## Verteilt anzahl Autos ueber das Netz (gewichtet nach Laenge), mit mindestens 25 Metern Abstand zueinander,
 ## nicht naeher als frei_radius an zentrum (dort steht das Spielerauto) und nicht weiter als umkreis davon.
 func verteile(anzahl: int, zentrum: Vector2 = Vector2(INF, INF), frei_radius: float = 40.0, umkreis: float = INF) -> void:
