@@ -10,6 +10,17 @@ varying vec3 nrm;
 
 void vertex() {
 	nrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	// Wind (AP94): Laub (Gruen deutlich ueber Rot und Blau) wiegt mit der Hoehe im Mesh; Phase aus der Weltlage,
+	// damit nicht alle Baeume im Gleichtakt schwingen. Stamm und alles Nicht-Gruene bleibt stehen.
+	vec3 c0 = COLOR.rgb;
+	float laub_v = step(c0.r * 1.12, c0.g) * step(c0.b * 1.25, c0.g);
+	if (laub_v > 0.5) {
+		vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		float h = max(VERTEX.y, 0.0);
+		float s = sin(TIME * 1.3 + w.x * 0.15 + w.z * 0.11) + 0.35 * sin(TIME * 3.3 + w.x * 0.7 - w.z * 0.5);
+		VERTEX.x += s * 0.012 * h;
+		VERTEX.z += s * 0.007 * h;
+	}
 }
 uniform float rauheit = 0.8;
 

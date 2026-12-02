@@ -1113,10 +1113,76 @@ func _physics_process(delta: float) -> void:
 		probe_liste.schritt(delta, aktiv.tempo_kmh(), aktiv.gas, aktiv.bremse, aktiv.lenkung)
 	_ort_pruefen(delta)
 	_ziel_pruefen()
+	_strasse_spueren(delta)
 	if probe_liste == null and aktiv.tempo_kmh() > 3.0:
 		_fahrsekunden += delta
 		_fahrt_gesamt_s += delta
 	_kamera_setzen(false, delta)
+
+
+## Fahrbahn spueren (AP95, AP96; Vorschlag Claude 2026-12-02): ueber ein Schlagloch bekommt das Rad einen kurzen Stoss
+## von unten (nur Fahrgefuehl: kein Schaden, keine Spielregel); bei Regen spritzt hinter dem Auto Gischt auf, staerker
+## mit dem Tempo.
+const LOCH_STOSS := 0.35  ## Geschwindigkeitsaenderung in m/s am Rad bei 50 km/h und voller Tiefe
+var _gischt: CPUParticles3D
+var _loch_ruhe := {}
+
+
+func _strasse_spueren(delta: float) -> void:
+	var v := aktiv.tempo_kmh()
+	if _gischt == null:
+		_gischt = _gischt_bauen()
+		add_child(_gischt)
+	var laenge := float(aktiv.typ.get("laenge", 4.2))
+	_gischt.global_transform = aktiv.global_transform * Transform3D(Basis(), Vector3(0, 0.2, -laenge * 0.5))
+	_gischt.emission_box_extents = Vector3(float(aktiv.typ.get("breite", 1.7)) * 0.42, 0.05, 0.1)
+	_gischt.emitting = Licht._regen > 0.5 and v > 25.0
+	_gischt.initial_velocity_min = 1.0 + v * 0.03
+	_gischt.initial_velocity_max = 2.0 + v * 0.05
+	for i in _loch_ruhe.keys():
+		_loch_ruhe[i] = float(_loch_ruhe[i]) - delta
+		if float(_loch_ruhe[i]) <= 0.0:
+			_loch_ruhe.erase(i)
+	if v < 8.0 or bauer == null:
+		return
+	for rad in aktiv._raeder:
+		var p := (rad as Node3D).global_position
+		for i in bauer.schlagloecher_bei(Vector2(p.x, p.z)):
+			if _loch_ruhe.has(i):
+				continue
+			_loch_ruhe[i] = 0.5
+			var staerke := clampf(v / 50.0, 0.3, 1.2) * float(bauer.schlagloecher[i][2])
+			aktiv.apply_impulse(Vector3(0, aktiv.mass * LOCH_STOSS * staerke, 0), p - aktiv.global_position)
+
+
+func _gischt_bauen() -> CPUParticles3D:
+	var g := CPUParticles3D.new()
+	g.name = "Gischt"  # text-ok: Knotenname
+	g.emitting = false
+	g.amount = 90
+	g.lifetime = 0.55
+	g.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	g.direction = Vector3(0, 0.55, -1)
+	g.spread = 22.0
+	g.gravity = Vector3(0, -9.8, 0)
+	g.scale_amount_min = 0.6
+	g.scale_amount_max = 1.6
+	var verlauf := Gradient.new()
+	verlauf.set_color(0, Color(0.82, 0.85, 0.88, 0.5))
+	verlauf.set_color(1, Color(0.82, 0.85, 0.88, 0.0))
+	g.color_ramp = verlauf
+	var tropfen := SphereMesh.new()
+	tropfen.radius = 0.05
+	tropfen.height = 0.1
+	tropfen.radial_segments = 4
+	tropfen.rings = 2
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	tropfen.material = m
+	g.mesh = tropfen
+	return g
 
 
 func _kamera_setzen(sofort: bool, delta: float = 0.016) -> void:
@@ -1567,6 +1633,13 @@ func _ortsbild_bilder(ordner: String) -> void:
 		var h: Transform3D = bauer.haltestellen[0]
 		frei.append([h * Vector3(3.5, 1.9, -6.5), h * Vector3(0, 1.0, 0), "welt-19-haltestelle"])
 	frei.append([Vector3(300.0, 1.3, 1478.0), Vector3(345.0, 0.2, 1488.0), "welt-19-gras"])
+	for art in 3:  # AP94: je Laubbaumart eine Nahaufnahme
+		for gr in bauer.get_children():
+			if str(gr.name) == "Baum_%d" % art and (gr as MultiMeshInstance3D).multimesh.instance_count > 0:  # text-ok: Knotenname
+				var bt: Transform3D = (gr as MultiMeshInstance3D).global_transform * (gr as MultiMeshInstance3D).multimesh.get_instance_transform(0)
+				var hoehe: float = bt.basis.get_scale().y
+				frei.append([bt.origin + Vector3(hoehe * 1.3, hoehe * 0.35, hoehe * 1.1), bt.origin + Vector3(0, hoehe * 0.55, 0), "welt-20-baum-%d" % art])
+				break
 	for f in frei:
 		kamera.global_position = f[0]
 		kamera.look_at(f[1], Vector3.UP)

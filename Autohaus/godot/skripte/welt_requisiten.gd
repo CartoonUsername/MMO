@@ -113,17 +113,76 @@ static func laterne() -> ArrayMesh:
 	return _fertig(st)
 
 
-## Linde in Baumscheibe: Stamm, Krone aus vier Ballen, dunkle Scheibe am Boden (Nr. 21).
+## Linde in Baumscheibe (Nr. 21; AP94 neu): Stamm mit Aesten und unregelmaessiger Krone wie die Laubbaeume, 6,8 m.
 static func linde() -> ArrayMesh:
 	var st := _neu()
 	kiste(st, Vector3(1.4, 0.02, 1.4), Vector3(0, 0.01, 0), Color(0.26, 0.22, 0.18))
-	walze(st, 0.16, 3.2, Transform3D(Basis(), Vector3(0, 1.6, 0)), Color(0.33, 0.26, 0.19), 6)
-	var ball := SphereMesh.new()
-	ball.radial_segments = 10
-	ball.rings = 6
-	for b in [[Vector3(0, 5.2, 0), 2.4], [Vector3(1.0, 4.6, 0.5), 1.8], [Vector3(-0.9, 4.7, -0.6), 1.9], [Vector3(0.2, 6.2, -0.2), 1.5]]:
-		teil(st, ball, Transform3D(Basis().scaled(Vector3.ONE * float(b[1]) * 2.0), b[0]), Color(0.27, 0.40, 0.20), Vector3(0, 5.0, 0), 0.75)
+	_laubbaum(st, 0, 6.8, 11)
 	return _fertig(st)
+
+
+## Laubbaum (AP94; Vorschlag Claude 2026-12-02) in Einheitsgroesse (Hoehe etwa 1, die Welt skaliert je Instanz).
+## art 0 rund (Linde, Ahorn), 1 breit (Kastanie, Eiche), 2 schlank (Birke mit heller Rinde).
+static func laubbaum(art: int) -> ArrayMesh:
+	var st := _neu()
+	_laubbaum(st, art, 1.0, 21 + art)
+	return _fertig(st)
+
+
+## Farbe heller oder dunkler, Alpha bleibt 1 (Alpha < 1 heisst im Requisiten-Shader "leuchtet").
+static func _ton(c: Color, f: float) -> Color:
+	return Color(c.r * f, c.g * f, c.b * f, 1.0)
+
+
+## Stamm, drei Aeste und eine Krone aus 12 bis 16 Ballen auf einer nach oben betonten Ellipsoidschale, dazu ein
+## dunkler Kern gegen Luecken. Vertexfarbe unten und innen dunkler (gebackene Verschattung), Kugelnormalen zur
+## Kronenmitte fuer weiches Licht (Recherche R13). Gruen bleibt "Laub" fuer Herbst, Winter und Wind im Shader.
+static func _laubbaum(st: SurfaceTool, art: int, m: float, saat: int) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = saat
+	var birke := art == 2
+	var rinde := Color(0.84, 0.83, 0.79) if birke else Color(0.30, 0.23, 0.16)
+	var laub := Color(0.36, 0.48, 0.22) if birke else (Color(0.25, 0.38, 0.18) if art == 1 else Color(0.27, 0.40, 0.20))
+	var stamm_h: float = [0.46, 0.40, 0.56][art]
+	var stamm_r: float = [0.034, 0.042, 0.022][art]
+	var mitte := Vector3(0, [0.66, 0.60, 0.68][art], 0)
+	var breit: float = [0.32, 0.42, 0.19][art]
+	var hoch: float = [0.30, 0.26, 0.33][art]
+	var c := CylinderMesh.new()
+	c.top_radius = stamm_r * 0.55
+	c.bottom_radius = stamm_r
+	c.height = stamm_h
+	c.radial_segments = 7
+	c.rings = 1
+	teil(st, c, Transform3D(Basis().scaled(Vector3.ONE * m), Vector3(0, stamm_h * 0.5 * m, 0)), rinde)
+	if birke:  # dunkle Querflecken auf der Birkenrinde
+		for k in 5:
+			kiste(st, Vector3(stamm_r * 2.05, 0.012, stamm_r * 1.2) * m, Vector3(0, (0.08 + k * 0.08) * m, 0), Color(0.18, 0.17, 0.16))
+	for i in 3:
+		var w := TAU * i / 3.0 + 0.5
+		var a := CylinderMesh.new()
+		a.top_radius = stamm_r * 0.22
+		a.bottom_radius = stamm_r * 0.5
+		a.height = 0.26
+		a.radial_segments = 5
+		a.rings = 1
+		var b := Basis(Vector3.UP, w) * Basis(Vector3.RIGHT, 0.75)
+		var fuss := Vector3(0, stamm_h * 0.82, 0)
+		teil(st, a, Transform3D(b.scaled(Vector3.ONE * m), (fuss + b * Vector3(0, 0.13, 0)) * m), rinde)
+	var ball := SphereMesh.new()
+	ball.radial_segments = 7  # AP94: 7 x 4 statt 9 x 6, halb so viele Dreiecke (1400 Baeume plus Schatten)
+	ball.rings = 4
+	teil(st, ball, Transform3D(Basis().scaled(Vector3(breit * 1.55, hoch * 1.5, breit * 1.55) * m), mitte * m), _ton(laub, 0.62), mitte * m, 0.85)
+	var n := 16 if birke else 12 + art * 2
+	for k in n:
+		var u := rng.randf_range(-0.35, 1.0)
+		var phi := rng.randf() * TAU
+		var s := sqrt(1.0 - u * u)
+		var richtung := Vector3(s * cos(phi), u, s * sin(phi))
+		var p := mitte + Vector3(richtung.x * breit, richtung.y * hoch, richtung.z * breit) * rng.randf_range(0.6, 0.9)
+		var g := rng.randf_range(0.09, 0.14) if birke else rng.randf_range(0.13, 0.21)
+		var hell := clampf(0.66 + 0.4 * (richtung.y * 0.5 + 0.5), 0.62, 1.06) * rng.randf_range(0.92, 1.06)
+		teil(st, ball, Transform3D(Basis().scaled(Vector3(g * 2.0, g * 1.7, g * 2.0) * m), p * m), _ton(laub, hell), mitte * m, 0.7)
 
 
 ## Bank mit Muelleimer daneben (Nr. 22, 23); Sitzflaeche zur Strasse.

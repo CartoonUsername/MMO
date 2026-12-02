@@ -22,6 +22,19 @@ float rauschen(vec2 p) {
 	return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
 }
 
+// Regentropfen (AP95): Ringe, die sich in Pfuetzen und auf nassem Belag ausbreiten; Zelle 0,6 m, je Zelle eigener Takt.
+// Gibt Helligkeit und eine Neigung der Normale zurueck; weit weg (fwidth gross) nichts, sonst flimmert es.
+vec3 tropfen(vec2 p, float zeit, float sicht) {
+	vec2 q = p / 0.6;
+	vec2 id = floor(q);
+	vec2 g = fract(q) - 0.5 - (vec2(hash(id + 4.1), hash(id + 9.3)) - 0.5) * 0.5;
+	float t = fract(zeit * 1.4 + hash(id));
+	float r = length(g);
+	float ring = (1.0 - smoothstep(0.0, 0.03, abs(r - t * 0.42))) * (1.0 - t) * step(0.6, hash(id + 1.7));
+	vec2 neigung = r > 0.001 ? g / r * ring : vec2(0.0);
+	return vec3(neigung * sicht, ring * sicht);
+}
+
 void vertex() {
 	welt = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
@@ -74,6 +87,9 @@ void fragment() {
 	f = mix(f, f * 0.7, pfuetze * nass);
 	rau = mix(rau, 0.22, nass);
 	rau = mix(rau, 0.03, pfuetze * nass);
+	vec3 tr = tropfen(p, TIME, clamp(1.0 - length(fwidth(p / 0.6)) * 1.2, 0.0, 1.0)) * step(0.5, nass) * mix(0.4, 1.0, pfuetze);
+	f += vec3(0.03) * tr.z;
+	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(tr.x, 0.0, tr.y, 0.0)).xyz * 0.3);
 	ALBEDO = f;
 	ROUGHNESS = rau;
 	SPECULAR = 0.3;

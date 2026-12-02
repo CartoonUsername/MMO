@@ -638,6 +638,7 @@ func _fahrbahnschaeden() -> void:
 			if z < (0.12 if feldweg else 0.035):
 				var gross := Vector3(0.6 + WeltBauer._hash(p, 82.0) * 0.9, 1.0, 0.5 + WeltBauer._hash(p, 83.0) * 0.8)
 				loecher.append(Transform3D(Basis(Vector3.UP, WeltBauer._hash(p, 84.0) * TAU).scaled_local(gross), Vector3(q.x, WeltBauer.STRASSE_Y + 0.002, q.y)))
+				w.schlagloch_eintragen(q, 0.5 * maxf(gross.x, gross.z), 0.6 if feldweg else 1.0)
 				loch_farben.append(Color(1.0, 0.85, 0.7) if feldweg else Color.WHITE)
 			elif not feldweg and z > 0.955:
 				var gross := Vector3(1.2 + WeltBauer._hash(p, 85.0) * 2.0, 1.0, 2.0 + WeltBauer._hash(p, 86.0) * 3.5)

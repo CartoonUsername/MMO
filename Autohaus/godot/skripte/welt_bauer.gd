@@ -18,6 +18,8 @@ var statistik := {"gebaeude": 0, "baeume": 0, "strassen": 0, "orte": 0}
 var _kollision: StaticBody3D
 var _rng := RandomNumberGenerator.new()
 var _ortsbild: WeltOrtsbild
+var schlagloecher: Array = []            ## [Vector2 Mitte, Radius, Tiefe 0..1] (AP96: Stoss beim Ueberfahren)
+var _loch_raster: Dictionary = {}        ## Vector2i(8-m-Zelle) -> Indizes in schlagloecher
 var laternen_lagen: Array = []           ## Lagen der Strassenlaternen (AP92: Lichtflecken am Abend)
 var haltestellen: Array = []             ## Lagen der Wartehaeuschen (AP90: Wartende)
 var parkbuchten: Array = []              ## [Vector2 Mitte, Winkel] der Autos am Strassenrand (AP89: gepflasterte Buchten)
@@ -119,6 +121,26 @@ func _nahgras() -> void:
 	_gras.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_gras)
 	statistik["nahgras"] = {"bueschel": n * n, "radius_m": int(radius), "maske_px": [bild.get_width(), bild.get_height()]}
+
+
+## Schlagloch eintragen und Schlagloecher an einem Punkt finden (AP96).
+func schlagloch_eintragen(p: Vector2, radius: float, tiefe: float) -> void:
+	var z := Vector2i(floori(p.x / 8.0), floori(p.y / 8.0))
+	if not _loch_raster.has(z):
+		_loch_raster[z] = []
+	_loch_raster[z].append(schlagloecher.size())
+	schlagloecher.append([p, radius, tiefe])
+
+
+func schlagloecher_bei(p: Vector2) -> Array:
+	var aus: Array = []
+	var z := Vector2i(floori(p.x / 8.0), floori(p.y / 8.0))
+	for dx in [-1, 0, 1]:
+		for dz in [-1, 0, 1]:
+			for i in _loch_raster.get(z + Vector2i(dx, dz), []):
+				if (schlagloecher[i][0] as Vector2).distance_to(p) < float(schlagloecher[i][1]):
+					aus.append(i)
+	return aus
 
 
 func _maske_rechteck(bild: Image, mn: Vector2, mitte: Vector2, halb: Vector2) -> void:
@@ -1910,43 +1932,35 @@ func _baeume() -> void:
 		if _im_wasser(p, 4.0) or _neben_strasse(p, 6.0) or not _frei(p, 3.0):
 			continue
 		lagen.append([p, _rng.randf_range(4.0, 9.0)])
-	var stamm := CylinderMesh.new()
-	stamm.top_radius = 0.18
-	stamm.bottom_radius = 0.25
-	stamm.height = 1.0
-	stamm.radial_segments = 6
-	# Krone aus drei Ballen statt einer Kugel; Gruenton je Baum leicht verschieden (Grafik Durchgang 3)
-	var ball := SphereMesh.new()
-	ball.radial_segments = 10
-	ball.rings = 6
-	var krone_st := SurfaceTool.new()
-	krone_st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for b in [[Vector3(0, 0.05, 0), 0.52], [Vector3(0.24, -0.12, 0.12), 0.40], [Vector3(-0.2, -0.1, -0.16), 0.42], [Vector3(0.05, 0.28, -0.05), 0.34]]:
-		# Kugelnormalen (Recherche R13): alle Ballen schattieren wie eine weiche Krone, ohne harte Naehte
-		WeltRequisiten.teil(krone_st, ball, Transform3D(Basis().scaled(Vector3.ONE * float(b[1]) * 2.0), b[0]), Color.WHITE,
-			Vector3(0, 0.0, 0), 0.75)
-	var krone := krone_st.commit()
-	for teil in [[stamm, Color(0.32, 0.24, 0.16)], [krone, Color(1, 1, 1)]]:
+	# AP94: drei Laubbaumarten (rund, breit, Birke) mit Aesten und unregelmaessiger Krone, in Kacheln (Sichtweite je
+	# Kachel). Die Art kommt aus dem Hash der Lage; die vier Zufallszuege je Baum bleiben wie vorher (Drehung, Farbton),
+	# damit alles, was danach aus _rng gezogen wird, an seinem Platz bleibt.
+	var arten := [[], [], []]
+	var tinten := [[], [], []]
+	for i in lagen.size():
+		var p: Vector2 = lagen[i][0]
+		var h: float = lagen[i][1]
+		var dreh := Basis(Vector3.UP, _rng.randf() * TAU)
+		var ton := Color.from_hsv(_rng.randf_range(0.22, 0.30), _rng.randf_range(0.45, 0.62), _rng.randf_range(0.30, 0.44))
+		var z := _hash(p, 120.0)
+		var art := 2 if z < 0.18 and h < 7.5 else (1 if z > 0.7 else 0)
+		var masse := Vector3(h * 0.95, h, h * 0.95) if art != 2 else Vector3(h * 0.8, h * 1.1, h * 0.8)
+		arten[art].append(Transform3D(dreh.scaled(masse), Vector3(p.x, 0.0, p.y)))
+		tinten[art].append(Color.from_hsv(ton.h - 0.02, ton.s * 0.3, 0.88 + (ton.v - 0.37) * 1.4))
+	var mat := WeltRequisiten.material(0.9)  # Kronen verfaerben sich im Herbst (AP79), wiegen im Wind (AP94)
+	for art in 3:  # je Art ein MultiMesh ueber die ganze Welt (ohne Sichtweite, wie vorher): 3 Zeichenaufrufe statt Kacheln
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.use_colors = teil[0] == krone
-		mm.mesh = teil[0]
-		mm.instance_count = lagen.size()
-		for i in lagen.size():
-			var p: Vector2 = lagen[i][0]
-			var h: float = lagen[i][1]
-			if teil[0] == stamm:
-				mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(1, h * 0.45, 1)), Vector3(p.x, h * 0.225, p.y)))
-			else:
-				var dreh := Basis(Vector3.UP, _rng.randf() * TAU)
-				mm.set_instance_transform(i, Transform3D(dreh.scaled(Vector3(h * 0.6, h * 0.62, h * 0.6)), Vector3(p.x, h * 0.66, p.y)))
-				mm.set_instance_color(i, Color.from_hsv(_rng.randf_range(0.22, 0.30), _rng.randf_range(0.45, 0.62), _rng.randf_range(0.30, 0.44)))
+		mm.use_colors = true
+		mm.mesh = WeltRequisiten.laubbaum(art)
+		mm.instance_count = (arten[art] as Array).size()
+		for i in mm.instance_count:
+			mm.set_instance_transform(i, arten[art][i])
+			mm.set_instance_color(i, tinten[art][i])
 		var mi := MultiMeshInstance3D.new()
+		mi.name = "Baum_%d" % art  # text-ok: Knotenname
 		mi.multimesh = mm
-		if mm.use_colors:
-			mi.material_override = WeltRequisiten.material(0.9)  # Kronen verfaerben sich im Herbst (AP79)
-		else:
-			mi.material_override = _mat(teil[1], 0.9)
+		mi.material_override = mat
 		add_child(mi)
 	for l in lagen:
 		var f := CollisionShape3D.new()

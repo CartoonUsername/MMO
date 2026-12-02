@@ -192,6 +192,17 @@ func test_kein_ampel_am_kreisel() -> void:
 		pruefe_wahr((sim.netz.knoten[k] as Vector2).distance_to(Vector2(90, 0)) > 1.0, "keine Ampel am Minikreisel")
 
 
+## AP96: Schlagloecher werden ueber ein 8-m-Raster gefunden, auch ueber Zellgrenzen, und nur innerhalb ihres Radius.
+func test_schlagloecher_finden() -> void:
+	var b := WeltBauer.new()
+	b.schlagloch_eintragen(Vector2(7.9, 0.0), 0.6, 1.0)
+	b.schlagloch_eintragen(Vector2(100.0, 50.0), 0.5, 0.6)
+	pruefe_gleich(b.schlagloecher_bei(Vector2(8.3, 0.1)).size(), 1, "ueber die Zellgrenze gefunden")
+	pruefe_gleich(b.schlagloecher_bei(Vector2(9.0, 0.0)).size(), 0, "ausserhalb des Radius")
+	pruefe_gleich(b.schlagloecher_bei(Vector2(100.2, 50.1)), [1], "zweites Loch")
+	b.free()
+
+
 func test_verkehr_mit_ampeln_ohne_stau() -> void:
 	var sim := VerkehrSim.new(Strassennetz.aus_karte(karte), 9)
 	sim.verteile(40)

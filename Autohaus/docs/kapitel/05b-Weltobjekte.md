@@ -34,14 +34,14 @@
 | 16 | Tankstelle | gegenüber dem Hof (05 §7.4): Dach, Zapfsäulen, Kassenhäuschen | ✅ (AP68) |
 | 17 | Waschanlage | neben der Tankstelle, Portal mit Bürsten | ✅ (AP85) |
 | 18 | Brückengeländer | an der Dornebrücke, grün gestrichen | ✅ (AP80) |
-| 19 | Fahrbahnschäden | Schlaglöcher und geflickte Risse im Hohlweg und in Walbek | ✅ (AP87: 56 Schlaglöcher und 40 Flicken in Walbek, Pfützenmulden im Hohlweg) |
+| 19 | Fahrbahnschäden | Schlaglöcher und geflickte Risse im Hohlweg und in Walbek | ✅ (AP87: 56 Schlaglöcher und 40 Flicken in Walbek, Pfützenmulden im Hohlweg; AP96: beim Überfahren spürbar) |
 | 20 | Kanaldeckel und Gullys | dunkle Kreise und Gitter am Fahrbahnrand | ✅ (AP80) |
 
 ## B. Grauthal-Mitte (21–32)
 
 | Nr. | Objekt | So soll es aussehen | Stand |
 |---|---|---|---|
-| 21 | Linden an den Durchgangsstraßen | Straßenbäume in Baumscheiben auf dem Gehweg | ✅ (AP63) |
+| 21 | Linden an den Durchgangsstraßen | Straßenbäume in Baumscheiben auf dem Gehweg | ✅ (AP63; AP94: Stamm mit Ästen, unregelmäßige Krone) |
 | 22 | Bänke | Holzlatten auf Stahlfüßen, an Plätzen und Promenade | ✅ (AP63) |
 | 23 | Mülleimer | grüne Rundbehälter neben Bänken und Haltestellen | ✅ (AP63) |
 | 24 | Poller | dunkle Stahlpoller am Rand der Plätze | ✅ (AP63) |
@@ -122,7 +122,7 @@
 
 | Nr. | Objekt | So soll es aussehen | Stand |
 |---|---|---|---|
-| 77 | Laubbäume | Krone aus vier Ballen, eigener Grünton | ✅ (AP61) |
+| 77 | Laubbäume | Krone aus vier Ballen, eigener Grünton | ✅ (AP61; AP94: drei Arten mit Ästen, Birken, Wind) |
 | 78 | Nadelbäume | dunkle Kegel in Waldgruppen | ✅ (AP75) |
 | 79 | Waldränder | dichte Baumgruppen statt Einzelbäumen | ✅ (AP75: 16 Waldstücke) |
 | 80 | Büsche | niedrige Ballen an Wegrändern | ✅ (AP75) |
@@ -161,3 +161,4 @@
 - **Runde 5 (AP76–AP78, gebaut 2026-12-02):** Wolkenhimmel, Hügel am Horizont, 34 Felder mit Furchen, Weidezäune, Lkw an Hallen, Reifenstapel, Verkaufsraum mit Innenleben. Runde 6 (AP79–AP80): Regen, Jahreszeiten, Rauch, Vögel, Radfahrer, Brückengeländer, Leitplanken, Kanaldeckel und Gullys. Noch offen u. a.: Ton (100).
 - **Runde 7 (AP86–AP89, gebaut 2026-12-02):** die letzten 27 offenen Objekte – Grauthal-Mitte (Kopfsteinpflaster, Rathausplatz mit Brunnen, Minikreisel, neue Ampeln mit Gelb, Krankenhaus, Cafés mit Markisen, Fahrradständer), Walbek (Gleisreste, Gleisstumpf mit Güterwagen, Werkstatt Kessel, Firmenschilder, Schlaglöcher), Seegrund (Kies, Doppelgaragen, Briefkästen, Bootsanhänger, Uferpromenade), Oberdorne (Klassikerhalle, Hohlweg, Feldkreuze, Wegweiser, Traktoren), Lindhafen und Rand (Skyline, Zollhof, Nordkranz-Zentrale, Autobahn mit Auffahrt, Widerlager, Parkbuchten). Code in `skripte/welt_ortsbild.gd`. **Damit sind alle 100 Objekte gebaut** (einige als einfache Fassung, siehe Anmerkungen in der Tabelle). Draw Calls im Weltlauf 484 → 560 (Budget 600).
 - **Runde 8 (AP90–AP93, gebaut 2026-12-02):** Feinschliff in der Nähe – Gelenkfiguren statt Kapseln für Fußgänger und Wartende (90), Nahgras mit Weltmaske, ruhigeres Kopfsteinpflaster in der Ferne, Böschungen mit Kollision, Abendprüfung in Forward+.
+- **Runde 9 (AP94–AP96, gebaut 2026-12-02):** drei Laubbaumarten mit Ästen und unregelmäßiger Krone (auch die Straßenlinden), Wind im Laub, Tropfenringe in Pfützen, Gischt hinter dem Auto bei Regen, spürbare Schlaglöcher.
