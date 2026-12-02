@@ -49,9 +49,10 @@ void fragment() {
 			float w = max(fwidth(q).x, fwidth(q).y) * 2.0;
 			float naht = smoothstep(0.80 - w, 0.95 + w, rund);
 			float ton = hash(zelle + 1.3);
-			f *= 0.78 + 0.32 * hash(zelle);
-			f = mix(f, f * vec3(1.10, 1.0, 0.86), step(0.72, ton));
-			f = mix(f, f * vec3(0.86, 0.92, 1.04), step(ton, 0.18));
+			// weit weg (sichtbar -> 0): nur der Mittelton aus Stein und Fugen, sonst flimmert es wie Kies (AP93)
+			f *= mix(0.86, 0.78 + 0.32 * hash(zelle), sichtbar);
+			f = mix(f, f * vec3(1.10, 1.0, 0.86), step(0.72, ton) * sichtbar);
+			f = mix(f, f * vec3(0.86, 0.92, 1.04), step(ton, 0.18) * sichtbar);
 			f *= 1.0 - 0.14 * rund * rund * sichtbar;
 			f = mix(f, vec3(0.15, 0.14, 0.13), naht * sichtbar * 0.85);
 			rau = mix(0.75, 0.95, naht);

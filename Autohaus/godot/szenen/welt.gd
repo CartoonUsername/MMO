@@ -1563,6 +1563,10 @@ func _ortsbild_bilder(ordner: String) -> void:
 			var g: Transform3D = (gr as MultiMeshInstance3D).global_transform * (gr as MultiMeshInstance3D).multimesh.get_instance_transform(0)
 			frei.append([g * Vector3(6.0, 4.0, -16.0), g * Vector3(-3.0, 1.0, 0.0), "welt-18-seegrund-einfahrt"])
 			break
+	if not bauer.haltestellen.is_empty():  # AP90: Wartende, Fussgaenger; AP91: Nahgras
+		var h: Transform3D = bauer.haltestellen[0]
+		frei.append([h * Vector3(3.5, 1.9, -6.5), h * Vector3(0, 1.0, 0), "welt-19-haltestelle"])
+	frei.append([Vector3(300.0, 1.3, 1478.0), Vector3(345.0, 0.2, 1488.0), "welt-19-gras"])
 	for f in frei:
 		kamera.global_position = f[0]
 		kamera.look_at(f[1], Vector3.UP)

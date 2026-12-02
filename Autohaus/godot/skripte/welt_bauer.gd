@@ -18,6 +18,8 @@ var statistik := {"gebaeude": 0, "baeume": 0, "strassen": 0, "orte": 0}
 var _kollision: StaticBody3D
 var _rng := RandomNumberGenerator.new()
 var _ortsbild: WeltOrtsbild
+var laternen_lagen: Array = []           ## Lagen der Strassenlaternen (AP92: Lichtflecken am Abend)
+var haltestellen: Array = []             ## Lagen der Wartehaeuschen (AP90: Wartende)
 var parkbuchten: Array = []              ## [Vector2 Mitte, Winkel] der Autos am Strassenrand (AP89: gepflasterte Buchten)
 
 
@@ -51,8 +53,90 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_leben()
 	_see_und_rand()
 	_ortsbild.baue(sprache)
+	_nahgras()
 	_verdecker_bauen()
 	_regionsnamen(sprache)
+
+
+## Nahgras (AP91, Vorschlag Claude 2026-12-02): Grasbueschel um die Kamera. Die Maske (2 m je Pixel) wird einmal beim
+## Bau gezeichnet: Strassen mit Gehweg, alle Gebaeude- und Feldflaechen (als umschliessendes Rechteck), Wasser. Das
+## Gitter springt in Zellschritten mit der Kamera (siehe gras.gdshader). Aus bei Grafikstufe "niedrig".
+const GRAS_PIXEL := 2.0
+const GRAS_ZELLE := 0.55
+const GRAS_SHADER := preload("res://shader/gras.gdshader")
+var _gras: MultiMeshInstance3D
+
+
+func _nahgras() -> void:
+	var sicht := float(Einstellungen.grafik()["sicht"])
+	if sicht < 0.7:
+		return
+	var mn := Vector2(karte["massstab"]["welt_min"][0], karte["massstab"]["welt_min"][1])
+	var mx := Vector2(karte["massstab"]["welt_max"][0], karte["massstab"]["welt_max"][1])
+	var bild := Image.create(int((mx.x - mn.x) / GRAS_PIXEL), int((mx.y - mn.y) / GRAS_PIXEL), false, Image.FORMAT_L8)
+	bild.fill(Color.WHITE)
+	for s in karte["strassen"]:
+		var rand := float(s["breite"]) * 0.5 + (0.8 if s.get("belag", "") in ["feldweg", "landstrasse"] else GEHWEG_BREITE + 1.0)
+		for sch in _schritte(s["linie"], GRAS_PIXEL):
+			_maske_rechteck(bild, mn, sch[0], Vector2(rand, rand))
+	for g in gebaeude_boxen:
+		var m: Vector3 = g[0]
+		var gr: Vector2 = g[1]
+		var wk := float(g[2])
+		var halb := Vector2(absf(cos(wk)) * gr.x + absf(sin(wk)) * gr.y, absf(sin(wk)) * gr.x + absf(cos(wk)) * gr.y) * 0.5 + Vector2.ONE
+		_maske_rechteck(bild, mn, Vector2(m.x, m.z), halb)
+	for wa in karte["wasser"]:
+		if wa.has("polygon"):
+			var a := Vector2(INF, INF)
+			var b := -a
+			for q in wa["polygon"]:
+				a = a.min(Vector2(q[0], q[1]))
+				b = b.max(Vector2(q[0], q[1]))
+			_maske_rechteck(bild, mn, (a + b) * 0.5, (b - a) * 0.5 + Vector2.ONE * 2.0)
+		if wa.has("linie"):
+			for sch in _schritte(wa["linie"], GRAS_PIXEL):
+				_maske_rechteck(bild, mn, sch[0], Vector2.ONE * (float(wa["breite"]) * 0.5 + 3.0))
+	var radius := 40.0 * minf(sicht, 1.3)
+	var n := int(ceil(radius * 2.0 / GRAS_ZELLE))
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = WeltRequisiten.grasbueschel()
+	mm.instance_count = n * n
+	for i in n:
+		for k in n:
+			mm.set_instance_transform(i * n + k, Transform3D(Basis(), Vector3((i - n * 0.5) * GRAS_ZELLE, 0.0, (k - n * 0.5) * GRAS_ZELLE)))
+	_gras = MultiMeshInstance3D.new()
+	_gras.name = "Nahgras"  # text-ok: Knotenname
+	_gras.multimesh = mm
+	var sm := ShaderMaterial.new()
+	sm.shader = GRAS_SHADER
+	sm.set_shader_parameter("maske", ImageTexture.create_from_image(bild))
+	sm.set_shader_parameter("welt_min", mn)
+	sm.set_shader_parameter("welt_groesse", mx - mn)
+	sm.set_shader_parameter("radius", radius)
+	sm.set_shader_parameter("zelle", GRAS_ZELLE)
+	_gras.material_override = sm
+	_gras.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_gras)
+	statistik["nahgras"] = {"bueschel": n * n, "radius_m": int(radius), "maske_px": [bild.get_width(), bild.get_height()]}
+
+
+func _maske_rechteck(bild: Image, mn: Vector2, mitte: Vector2, halb: Vector2) -> void:
+	var a := ((mitte - halb - mn) / GRAS_PIXEL).floor()
+	var b := ((mitte + halb - mn) / GRAS_PIXEL).ceil()
+	var r := Rect2i(Vector2i(a), Vector2i(b - a)).intersection(Rect2i(0, 0, bild.get_width(), bild.get_height()))
+	if r.size.x > 0 and r.size.y > 0:
+		bild.fill_rect(r, Color.BLACK)
+
+
+func _process(_delta: float) -> void:
+	if _gras == null:
+		return
+	var kam := get_viewport().get_camera_3d()
+	if kam == null:
+		return
+	var p := kam.global_position
+	_gras.global_position = Vector3(snappedf(p.x, GRAS_ZELLE), 0.0, snappedf(p.z, GRAS_ZELLE))
 
 
 # ------------------------------------------------------------------ Geometrie
@@ -1530,6 +1614,7 @@ func _strassenraum() -> void:
 			weiss.append(Color.WHITE)
 		_kacheln("Laternen", WeltRequisiten.laterne(), laternen, weiss, WeltRequisiten.material(0.45), 450.0)  # text-ok: Knotenname
 	statistik["laternen"] = laternen.size()
+	laternen_lagen = laternen.duplicate()
 	for l in laternen:
 		_laternen_orte.append(Vector2(l.origin.x, l.origin.z))
 
@@ -1646,6 +1731,7 @@ func _requisiten() -> void:
 					mast_vorher = lage
 				else:
 					mast_vorher = null
+	haltestellen = (lagen["haltestelle"] as Array).duplicate()  # AP90: Wartende
 	lagen["heuballen"] = _heuballen()
 	var formen := {"linde": WeltRequisiten.linde(), "bank": WeltRequisiten.bank(), "poller": WeltRequisiten.poller(),
 		"haltestelle": WeltRequisiten.haltestelle(), "ortstafel": WeltRequisiten.ortstafel(),

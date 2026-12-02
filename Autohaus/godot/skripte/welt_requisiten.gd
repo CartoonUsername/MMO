@@ -748,3 +748,75 @@ static func autobahnpfeiler() -> ArrayMesh:
 		walze(st, 0.75, 6.0, Transform3D(Basis(), Vector3(x, 3.0, 0)), beton, 12)
 	kiste(st, Vector3(19.0, 1.0, 1.8), Vector3(0, 6.3, 0), beton)
 	return _fertig(st)
+
+
+# ------------------------------------------------------------------ Runde 8 (AP90; Vorschlag Claude 2026-12-02)
+## Mensch (Fussgaenger, Wartende): Beine, Becken, Rumpf, Arme mit Haenden, Hals, Kopf, Haare, Schuhe; Blick nach -Z,
+## 1,75 m. UV.x = Glied (0 fest, 1/2 Bein links/rechts, 3/4 Arm links/rechts), UV.y = Hoehe des Drehpunkts (Huefte bzw.
+## Schulter); UV2.x = Bereich fuer die Farbe im Shader (0 Vertexfarbe, 1 Jacke, 2 Hose, 3 Haut, 4 Haare).
+static func figur() -> ArrayMesh:
+	var st := _neu()
+	var huefte := 0.9
+	var schulter := 1.45
+	for seite in [-1.0, 1.0]:
+		var bein := 1.0 if seite < 0.0 else 2.0
+		var arm := 3.0 if seite < 0.0 else 4.0
+		_figurteil(st, _box(Vector3(0.12, 0.08, 0.26)), Vector3(seite * 0.1, 0.04, -0.03), Color(0.10, 0.09, 0.08), bein, huefte, 0.0)
+		_figurteil(st, _box(Vector3(0.13, 0.84, 0.15)), Vector3(seite * 0.1, 0.5, 0.0), Color.WHITE, bein, huefte, 2.0)
+		_figurteil(st, _box(Vector3(0.09, 0.58, 0.1)), Vector3(seite * 0.245, 1.15, 0.0), Color.WHITE, arm, schulter, 1.0)
+		_figurteil(st, _box(Vector3(0.08, 0.11, 0.08)), Vector3(seite * 0.245, 0.8, 0.0), Color.WHITE, arm, schulter, 3.0)
+	_figurteil(st, _box(Vector3(0.34, 0.2, 0.2)), Vector3(0, 0.95, 0), Color.WHITE, 0.0, 0.0, 2.0)
+	_figurteil(st, _box(Vector3(0.36, 0.28, 0.21)), Vector3(0, 1.17, 0), Color.WHITE, 0.0, 0.0, 1.0)
+	_figurteil(st, _box(Vector3(0.42, 0.26, 0.23)), Vector3(0, 1.39, 0), Color.WHITE, 0.0, 0.0, 1.0)
+	_figurteil(st, _box(Vector3(0.1, 0.1, 0.1)), Vector3(0, 1.56, 0), Color.WHITE, 0.0, 0.0, 3.0)
+	var kopf := SphereMesh.new()
+	kopf.radius = 0.11
+	kopf.height = 0.25
+	kopf.radial_segments = 10
+	kopf.rings = 6
+	_figurteil(st, kopf, Vector3(0, 1.68, 0), Color.WHITE, 0.0, 0.0, 3.0)
+	var haare := SphereMesh.new()
+	haare.radius = 0.118
+	haare.height = 0.13
+	haare.is_hemisphere = true
+	haare.radial_segments = 10
+	haare.rings = 3
+	_figurteil(st, haare, Vector3(0, 1.70, 0.012), Color.WHITE, 0.0, 0.0, 4.0)
+	return _fertig(st)
+
+
+static func _box(g: Vector3) -> BoxMesh:
+	var b := BoxMesh.new()
+	b.size = g
+	return b
+
+
+static func _figurteil(st: SurfaceTool, form: PrimitiveMesh, mitte: Vector3, farbe: Color, glied: float, drehpunkt: float, bereich: float) -> void:
+	var a := form.get_mesh_arrays()
+	var ecken: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var normalen: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	var indizes: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+	for i in indizes:
+		st.set_color(farbe)
+		st.set_uv(Vector2(glied, drehpunkt))
+		st.set_uv2(Vector2(bereich, 0.0))
+		st.set_normal(normalen[i])
+		st.add_vertex(ecken[i] + mitte)
+
+
+## Grasbueschel (AP91): acht schmale Halme als Dreiecke, nach aussen geneigt, 0,14 bis 0,30 m; UV.y = Hoehe (0 unten,
+## 1 Spitze) fuer Farbe und Wind im Gras-Shader.
+static func grasbueschel() -> ArrayMesh:
+	var st := _neu()
+	for i in 8:
+		var w := TAU * i / 8.0 + 0.37 * (i % 3)
+		var r := Vector3(cos(w), 0, sin(w))
+		var quer := Vector3(-r.z, 0, r.x) * 0.022
+		var fuss := r * (0.03 + 0.05 * float((i * 5) % 4) / 3.0)
+		var hoehe := 0.14 + 0.16 * float((i * 3) % 5) / 4.0
+		var spitze := fuss + r * (0.05 + 0.04 * (i % 2)) + Vector3(0, hoehe, 0)
+		for v in [[fuss - quer, 0.0], [spitze, 1.0], [fuss + quer, 0.0]]:
+			st.set_uv(Vector2(0.0, float(v[1])))
+			st.set_normal(Vector3.UP)
+			st.add_vertex(v[0])
+	return _fertig(st)

@@ -140,11 +140,11 @@
 | Nr. | Objekt | So soll es aussehen | Stand |
 |---|---|---|---|
 | 89 | Verkehr | Autos auf den Straßen | ✅ |
-| 90 | Fußgänger | einfache Figuren auf den Gehwegen | ✅ (Platzhalter) |
+| 90 | Fußgänger | einfache Figuren auf den Gehwegen | ✅ (AP90: Gelenkfiguren mit Gehbewegung, dazu Wartende an Haltestellen, Brunnen, Cafés und Promenade) |
 | 91 | Radfahrer | auf Promenade und Seeweg | ✅ (AP80, im Bild noch nicht bestätigt) |
 | 92 | Vögel | Schwärme über Feldern und Hafen | ✅ (AP80) |
 | 93 | Tageszeiten | Morgen, Tag, Abend nach 05 §4.2 | ✅ (AP71) |
-| 94 | Laternen leuchten abends | warmes Licht, Lichtkegel | ✅ (AP71: Leuchtköpfe glühen abends) |
+| 94 | Laternen leuchten abends | warmes Licht, Lichtkegel | ✅ (AP71: Leuchtköpfe glühen abends; AP92: warme Lichtflecken auf dem Boden) |
 | 95 | Fenster leuchten abends | zufällige Fenster im Fassaden-Shader | ✅ (AP71) |
 | 96 | Regen und nasse Straßen | Glanz auf Asphalt, Pfützen | ✅ (AP79) |
 | 97 | Jahreszeiten | Laub im Herbst, Schneeränder im Winter (05 §4.3) | ✅ (AP79) |
@@ -160,3 +160,4 @@
 - **Runde 4 (AP75, gebaut 2026-12-02):** 16 Waldstücke mit 683 Nadelbäumen, 448 Büsche, 1193 Schilfbüschel, 140 Findlinge, Wiesenblumen im Gras. Noch offen: Hügel (83), Böschungen (86), Felder und Zäune in Oberdorne (59, 60).
 - **Runde 5 (AP76–AP78, gebaut 2026-12-02):** Wolkenhimmel, Hügel am Horizont, 34 Felder mit Furchen, Weidezäune, Lkw an Hallen, Reifenstapel, Verkaufsraum mit Innenleben. Runde 6 (AP79–AP80): Regen, Jahreszeiten, Rauch, Vögel, Radfahrer, Brückengeländer, Leitplanken, Kanaldeckel und Gullys. Noch offen u. a.: Ton (100).
 - **Runde 7 (AP86–AP89, gebaut 2026-12-02):** die letzten 27 offenen Objekte – Grauthal-Mitte (Kopfsteinpflaster, Rathausplatz mit Brunnen, Minikreisel, neue Ampeln mit Gelb, Krankenhaus, Cafés mit Markisen, Fahrradständer), Walbek (Gleisreste, Gleisstumpf mit Güterwagen, Werkstatt Kessel, Firmenschilder, Schlaglöcher), Seegrund (Kies, Doppelgaragen, Briefkästen, Bootsanhänger, Uferpromenade), Oberdorne (Klassikerhalle, Hohlweg, Feldkreuze, Wegweiser, Traktoren), Lindhafen und Rand (Skyline, Zollhof, Nordkranz-Zentrale, Autobahn mit Auffahrt, Widerlager, Parkbuchten). Code in `skripte/welt_ortsbild.gd`. **Damit sind alle 100 Objekte gebaut** (einige als einfache Fassung, siehe Anmerkungen in der Tabelle). Draw Calls im Weltlauf 484 → 560 (Budget 600).
+- **Runde 8 (AP90–AP93, gebaut 2026-12-02):** Feinschliff in der Nähe – Gelenkfiguren statt Kapseln für Fußgänger und Wartende (90), Nahgras mit Weltmaske, ruhigeres Kopfsteinpflaster in der Ferne, Böschungen mit Kollision, Abendprüfung in Forward+.

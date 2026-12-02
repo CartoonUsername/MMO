@@ -25,7 +25,10 @@ var _zeit := 0.0
 var _lichter: Array = []       ## je Auto: {brems: [MeshInstance3D], links: [...], rechts: [...]}
 var _ampel_lampen: Array = []  ## [{knoten, kante, rot, gelb, gruen: MeshInstance3D}]
 var _ampel_form: ArrayMesh = null
-var fussgaenger: Array = []    ## {knoten: Node3D, kante, s, seite, richtung}
+var _fuss_mm: MultiMeshInstance3D
+const FIGUR_SHADER := preload("res://shader/figur.gdshader")
+const GEHWEG_Y := 0.12
+var fussgaenger: Array = []    ## {index (im MultiMesh), kante, s, seite, richtung, weg, farbton, stil, groesse}
 var _fuss_kanten: Array = []   ## Kanten-IDs, an denen Gehwege liegen (Ortsstrassen)
 var _rng := RandomNumberGenerator.new()
 static var _mat: Dictionary = {}
@@ -198,37 +201,26 @@ func _baue_fussgaenger(anzahl: int, zentrum: Vector2) -> void:
 			_fuss_kanten.append(e)
 	if _fuss_kanten.is_empty():
 		return
-	var kleider := [Color(0.25, 0.3, 0.45), Color(0.5, 0.18, 0.15), Color(0.3, 0.4, 0.28), Color(0.6, 0.55, 0.45),
-		Color(0.2, 0.2, 0.22), Color(0.55, 0.45, 0.2)]
+	# AP90: alle Fussgaenger in einem MultiMesh mit Gelenkfigur, Gehbewegung und Kleidung im Shader (figur.gdshader);
+	# vorher je Person zwei eigene Meshes (bis 80 Zeichenaufrufe). Die Lage setzt _fuss_schritt je Bild.
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.mesh = WeltRequisiten.figur()
+	mm.instance_count = anzahl
+	_fuss_mm = MultiMeshInstance3D.new()
+	_fuss_mm.name = "Fussgaenger"
+	_fuss_mm.multimesh = mm
+	var sm := ShaderMaterial.new()
+	sm.shader = FIGUR_SHADER
+	_fuss_mm.material_override = sm
+	add_child(_fuss_mm)
 	for n in anzahl:
-		var figur := Node3D.new()
-		figur.name = "Fussgaenger_%d" % n
-		var koerper_mesh := MeshInstance3D.new()
-		var kapsel := CapsuleMesh.new()
-		kapsel.radius = 0.22
-		kapsel.height = 1.45
-		koerper_mesh.mesh = kapsel
-		koerper_mesh.position.y = 0.72
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = kleider[n % kleider.size()]
-		koerper_mesh.material_override = mat
-		koerper_mesh.visibility_range_end = 140.0
-		figur.add_child(koerper_mesh)
-		var kopf := MeshInstance3D.new()
-		var kugel := SphereMesh.new()
-		kugel.radius = 0.13
-		kugel.height = 0.26
-		kopf.mesh = kugel
-		kopf.position.y = 1.6
-		var haut := StandardMaterial3D.new()
-		haut.albedo_color = Color(0.85, 0.68, 0.55).darkened(_rng.randf_range(0.0, 0.5))
-		kopf.material_override = haut
-		kopf.visibility_range_end = 140.0
-		figur.add_child(kopf)
-		add_child(figur)
-		var f := {"knoten": figur, "kante": 0, "s": 0.0, "seite": 1.0, "richtung": 1.0}
+		var f := {"index": n, "kante": 0, "s": 0.0, "seite": 1.0, "richtung": 1.0, "weg": _rng.randf() * 10.0,
+			"farbton": _rng.randf(), "stil": _rng.randf(), "groesse": _rng.randf_range(0.9, 1.08)}
 		_fuss_neu(f, zentrum, 250.0)
 		fussgaenger.append(f)
+	_fuss_schritt(0.0, zentrum)
 
 
 ## Fussgaenger auf einen Gehweg im Umkreis setzen (ohne Spielerauto: irgendwo).
@@ -260,12 +252,12 @@ func _fuss_schritt(dt: float, zentrum: Vector2) -> void:
 		if zentrum.x != INF and p.distance_to(zentrum) > 260.0:
 			_fuss_neu(f, zentrum, 200.0)
 			continue
-		var n: Node3D = f["knoten"]
-		n.position = Vector3(p.x, 0.0, p.y)
+		f["weg"] = float(f["weg"]) + FUSS_TEMPO * dt
 		var blick := r * float(f["richtung"])
-		n.rotation.y = atan2(blick.x, blick.y)
-		# leichtes Wippen beim Gehen
-		n.position.y = absf(sin(_zeit * 7.0 + float(f["s"]))) * 0.04
+		var lage := Transform3D(Basis(Vector3.UP, atan2(-blick.x, -blick.y)).scaled(Vector3.ONE * float(f["groesse"])), Vector3(p.x, GEHWEG_Y, p.y))
+		var mm := _fuss_mm.multimesh
+		mm.set_instance_transform(int(f["index"]), lage)
+		mm.set_instance_custom_data(int(f["index"]), Color(float(f["weg"]), float(f["farbton"]), float(f["stil"]), 1.0))
 
 
 func _lichter_setzen() -> void:

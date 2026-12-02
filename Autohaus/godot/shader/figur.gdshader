@@ -1,0 +1,55 @@
+// Menschen in der Welt (AP90; Vorschlag Claude 2026-12-02): ein Mesh fuer alle, Gehbewegung und Kleidung im Shader.
+// INSTANCE_CUSTOM: r = gegangener Weg in Metern (Beine und Arme schwingen dazu, eine Doppelschrittlaenge 1,4 m),
+// g = Farbton der Jacke, b = Variante (Hose, Haut, Haare, Helligkeit), a = 1 geht, 0 steht.
+// Mesh: UV.x = Glied, UV.y = Drehpunkthoehe, UV2.x = Bereich (0 Vertexfarbe, 1 Jacke, 2 Hose, 3 Haut, 4 Haare).
+shader_type spatial;
+
+global uniform float nass;
+varying vec3 farbe;
+
+vec3 hsv(vec3 c) {
+	vec3 p = abs(fract(c.xxx + vec3(1.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0);
+	return c.z * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), c.y);
+}
+
+void vertex() {
+	float weg = INSTANCE_CUSTOM.r;
+	float stil = INSTANCE_CUSTOM.b;
+	float geht = INSTANCE_CUSTOM.a;
+	float glied = UV.x;
+	float dreh = UV.y;
+	float schritt = sin(weg * 6.2831853 / 1.4);
+	float w = 0.0;
+	if (glied > 0.5 && glied < 1.5) { w = schritt * 0.42; }
+	else if (glied > 1.5 && glied < 2.5) { w = -schritt * 0.42; }
+	else if (glied > 2.5 && glied < 3.5) { w = -schritt * 0.32; }
+	else if (glied > 3.5) { w = schritt * 0.32; }
+	w *= geht;
+	if (glied < 2.5 && glied > 0.5 && geht < 0.5) { w = 0.0; }
+	vec3 v = VERTEX;
+	float y = v.y - dreh;
+	if (glied > 0.5) {
+		VERTEX.y = dreh + y * cos(w) - v.z * sin(w);
+		VERTEX.z = y * sin(w) + v.z * cos(w);
+		NORMAL = vec3(NORMAL.x, NORMAL.y * cos(w) - NORMAL.z * sin(w), NORMAL.y * sin(w) + NORMAL.z * cos(w));
+	}
+	VERTEX.y += abs(schritt) * 0.025 * geht;
+	// Farben
+	float bereich = UV2.x;
+	vec3 jacke = hsv(vec3(INSTANCE_CUSTOM.g, 0.15 + 0.4 * fract(stil * 3.7), 0.28 + 0.45 * fract(stil * 5.3)));
+	int h = int(floor(fract(stil * 2.9) * 4.0));
+	vec3 hose = h == 0 ? vec3(0.17, 0.23, 0.36) : (h == 1 ? vec3(0.10, 0.10, 0.11) : (h == 2 ? vec3(0.50, 0.44, 0.33) : vec3(0.32, 0.32, 0.34)));
+	vec3 haut = mix(vec3(0.92, 0.74, 0.62), vec3(0.42, 0.28, 0.20), fract(stil * 7.3));
+	int k = int(floor(fract(stil * 13.1) * 5.0));
+	vec3 haar = k == 0 ? vec3(0.06, 0.05, 0.05) : (k == 1 ? vec3(0.28, 0.18, 0.10) : (k == 2 ? vec3(0.70, 0.58, 0.36) : (k == 3 ? vec3(0.62, 0.62, 0.62) : vec3(0.42, 0.16, 0.08))));
+	farbe = COLOR.rgb;
+	if (bereich > 0.5 && bereich < 1.5) { farbe = jacke; }
+	else if (bereich > 1.5 && bereich < 2.5) { farbe = hose; }
+	else if (bereich > 2.5 && bereich < 3.5) { farbe = haut; }
+	else if (bereich > 3.5) { farbe = haar; }
+}
+
+void fragment() {
+	ALBEDO = farbe * mix(1.0, 0.85, nass);
+	ROUGHNESS = 0.85;
+}

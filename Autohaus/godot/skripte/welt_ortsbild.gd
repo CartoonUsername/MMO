@@ -50,6 +50,8 @@ func baue(sprache: String) -> void:
 	_autobahn()
 	_widerlager()
 	_parkbuchten()
+	_menschen()
+	_lichtflecken()
 	w.statistik["ortsbild"] = statistik
 
 
@@ -756,6 +758,7 @@ func _uferpromenade() -> void:
 	w._kacheln("Promenade_Gelaender", WeltRequisiten.gelaender(), gel, _weiss(gel.size()), WeltRequisiten.material(0.6), 300.0)  # text-ok: Knotenname
 	w._kacheln("Promenade_Baenke", WeltRequisiten.bank(), baenke, _weiss(baenke.size()), _mat_req, 220.0)  # text-ok: Knotenname
 	w._kacheln("Promenade_Laternen", WeltRequisiten.laterne(), laternen, _weiss(laternen.size()), WeltRequisiten.material(0.45), 450.0)  # text-ok: Knotenname
+	w.laternen_lagen.append_array(laternen)
 	statistik["promenade"] = {"laenge_m": int(x1 - x0), "gelaender": gel.size(), "baenke": baenke.size(), "laternen": laternen.size()}
 
 
@@ -819,6 +822,10 @@ func _hohlweg() -> void:
 	gras.set_shader_parameter("blumen", 1.0)
 	bm.material_override = gras
 	w.add_child(bm)
+	if bm.mesh.get_surface_count() > 0:  # AP93: Boeschungen mit Kollision (vorher fuhr man hindurch)
+		var form := CollisionShape3D.new()
+		form.shape = bm.mesh.create_trimesh_shape()
+		w._kollision.add_child(form)
 	statistik["hohlweg_boeschung_stuecke"] = stuecke
 
 
@@ -1141,3 +1148,79 @@ func _parkbuchten() -> void:
 	lm.material_override = w._mat(Color(0.86, 0.86, 0.82), 0.7)
 	w.add_child(lm)
 	statistik["parkbuchten"] = w.parkbuchten.size()
+
+
+# ------------------------------------------------------------------ Runde 8 (AP90)
+## Stehende Menschen (AP90): Wartende an den Haltestellen, Leute am Brunnen auf dem Rathausplatz, an den Cafes und am
+## Gelaender der Uferpromenade. Gleiches Figurenmesh und gleicher Shader wie die Fussgaenger, nur ohne Gehbewegung.
+const FIGUR_SHADER := preload("res://shader/figur.gdshader")
+
+
+func _menschen() -> void:
+	var lagen: Array = []
+	for i in w.haltestellen.size():
+		var h: Transform3D = w.haltestellen[i]
+		for k in 1 + int(WeltBauer._hash(Vector2(h.origin.x, h.origin.z), 90.0) * 2.5):
+			lagen.append(h * Transform3D(Basis(Vector3.UP, (WeltBauer._hash(Vector2(i, k), 91.0) - 0.5) * 0.8), Vector3(-0.9 + k * 0.9, 0, -0.35)))
+	var brunnen := w.get_node_or_null("Brunnen")
+	if brunnen != null:
+		var t: Transform3D = (brunnen as Node3D).transform
+		for i in 7:
+			var wk := TAU * i / 7.0 + 0.4
+			var r := 4.6 + WeltBauer._hash(Vector2(i, 1), 92.0) * 1.6
+			var p := Vector3(sin(wk) * r, 0.07, cos(wk) * r)
+			var blick := -p.normalized() if i % 3 != 0 else Vector3(cos(wk), 0, -sin(wk))
+			lagen.append(t * Transform3D(Basis(Vector3.UP, atan2(-blick.x, -blick.z)), p))
+	for gr in w.get_children():
+		if str(gr.name).begins_with("Front_cafe") or str(gr.name).begins_with("Front_baeckerei") or str(gr.name).begins_with("Front_imbiss"):  # text-ok: Knotennamen
+			var f: Transform3D = (gr as Node3D).transform
+			for k in 3:
+				lagen.append(f * Transform3D(Basis(Vector3.UP, PI * (0.6 + 0.5 * k)), Vector3(-3.0 + k * 2.2, 0.0, -8.6)))
+	var promenade := w.get_node_or_null("Uferpromenade")
+	if promenade != null:
+		var pp: Vector3 = (promenade as Node3D).position
+		for i in 8:
+			var x := pp.x - 160.0 + i * 41.0 + WeltBauer._hash(Vector2(i, 2), 93.0) * 10.0
+			lagen.append(Transform3D(Basis(Vector3.UP, PI + (WeltBauer._hash(Vector2(i, 3), 94.0) - 0.5) * 0.6), Vector3(x, 0.07, pp.z + 1.9)))
+	if lagen.is_empty():
+		return
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.mesh = WeltRequisiten.figur()
+	mm.instance_count = lagen.size()
+	for i in lagen.size():
+		var z := Vector2(i, 7)
+		var groesse := 0.9 + WeltBauer._hash(z, 95.0) * 0.18
+		var l: Transform3D = lagen[i]
+		mm.set_instance_transform(i, Transform3D(l.basis.scaled(Vector3.ONE * groesse), l.origin + Vector3(0, 0.12 if l.origin.y < 0.05 else 0.0, 0)))
+		mm.set_instance_custom_data(i, Color(WeltBauer._hash(z, 96.0) * 3.0, WeltBauer._hash(z, 97.0), WeltBauer._hash(z, 98.0), 0.0))
+	var mi := MultiMeshInstance3D.new()
+	mi.name = "Leben_Wartende"  # text-ok: Knotenname
+	mi.multimesh = mm
+	var sm := ShaderMaterial.new()
+	sm.shader = FIGUR_SHADER
+	mi.material_override = sm
+	mi.visibility_range_end = 260.0 * w._sicht_faktor
+	w.add_child(mi)
+	statistik["wartende"] = lagen.size()
+
+
+## Lichtflecken (AP92, Nr. 94): unter jedem Laternenkopf eine additive Scheibe (lichtkegel.gdshader), Durchmesser 13 m.
+const LICHTKEGEL_SHADER := preload("res://shader/lichtkegel.gdshader")
+
+
+func _lichtflecken() -> void:
+	var lagen: Array = []
+	for l in w.laternen_lagen:
+		var t: Transform3D = l
+		var unter: Vector3 = t * Vector3(0, 0, -1.3)
+		lagen.append(Transform3D(Basis(), Vector3(unter.x, 0.135, unter.z)))
+	if lagen.is_empty():
+		return
+	var scheibe := PlaneMesh.new()
+	scheibe.size = Vector2(13.0, 13.0)
+	var sm := ShaderMaterial.new()
+	sm.shader = LICHTKEGEL_SHADER
+	w._kacheln("Licht_Flecken", scheibe, lagen, [], sm, 300.0)  # text-ok: Knotenname
+	statistik["lichtflecken"] = lagen.size()
