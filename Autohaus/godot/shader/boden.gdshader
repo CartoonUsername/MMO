@@ -5,6 +5,7 @@ render_mode cull_disabled;  // Baender und Flaechen sind teils von unten gewicke
 
 uniform vec3 farbe : source_color = vec3(0.36, 0.44, 0.29);
 uniform float trocken = 1.0;  // 0 fuer Asphalt: keine sandigen Stellen
+uniform float blumen = 0.0;   // Wiesenblumen (AP75): Farbtupfer, die mit der Entfernung verschwinden
 
 varying vec3 welt;
 
@@ -24,6 +25,17 @@ void fragment() {
 	float fein = rauschen(welt.xz * 0.9);
 	vec3 f = farbe * (0.78 + 0.34 * gross) * (0.94 + 0.12 * fein);
 	f = mix(f, f * vec3(1.06, 1.02, 0.86), smoothstep(0.55, 0.8, gross) * trocken);  // trockenere Stellen
+	if (blumen > 0.0) {
+		vec2 q = welt.xz * 3.0;
+		vec2 zelle = floor(q);
+		float h = hash(zelle);
+		float tupfer = step(1.0 - 0.035 * blumen * smoothstep(0.35, 0.7, gross), h);
+		vec2 g = fract(q) - 0.5;
+		float rund = 1.0 - smoothstep(0.12, 0.22, length(g));
+		float sicht = clamp(1.0 - length(fwidth(q)) * 1.5, 0.0, 1.0);
+		vec3 bluete = mix(vec3(0.95, 0.93, 0.85), mix(vec3(0.95, 0.80, 0.25), vec3(0.62, 0.45, 0.80), step(0.5, hash(zelle + 7.0))), step(0.4, hash(zelle + 3.0)));
+		f = mix(f, bluete, tupfer * rund * sicht);
+	}
 	ALBEDO = f;
 	ROUGHNESS = 0.96;
 	SPECULAR = 0.2;

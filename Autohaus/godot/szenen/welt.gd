@@ -1350,6 +1350,10 @@ func _mache_bilder(ordner: String) -> void:
 	kamera.global_position = Vector3(-1580.0, 26.0, -190.0)  # Hafen (AP74)
 	kamera.look_at(Vector3(-1700.0, 4.0, -300.0), Vector3.UP)
 	await _bild(ordner, "welt-13-hafen")
+	var wm: Vector2 = bauer.wald_mitte  # Waldstueck mit Wiese davor (AP75)
+	kamera.global_position = Vector3(wm.x + 90.0, 22.0, wm.y + 90.0)
+	kamera.look_at(Vector3(wm.x, 4.0, wm.y), Vector3.UP)
+	await _bild(ordner, "welt-14-land")
 	for art in ["rathaus", "kirche", "schornstein"]:  # Wahrzeichen (AP72)
 		var w := bauer.get_node_or_null("Wahrzeichen_" + art)
 		if w == null:
@@ -1370,7 +1374,7 @@ func _mache_bilder(ordner: String) -> void:
 	print("WELT-FERTIG Gebaeude=%d Baeume=%d Strassen=%d Orte=%d Autos=%d Strecke=%dm Tempo=%dkmh Aufrecht=%s Verkehr=%d faehrt=%d nahe_Kreuzung=%d" % [
 		bauer.statistik["gebaeude"], bauer.statistik["baeume"], bauer.statistik["strassen"], bauer.statistik["orte"],
 		autos.size(), int(strecke), int(tempo), aufrecht, verkehr.sim.autos.size(), fliesst, naehe])
-	print("WELT-REQUISITEN Laternen=%d %s" % [int(bauer.statistik.get("laternen", 0)), str(bauer.statistik.get("requisiten", {})) + " parkend=%d %s" % [int(bauer.statistik.get("parkend", 0)), str(bauer.statistik.get("hausdetails", {})) + " hafen=" + str(bauer.statistik.get("hafen", {}))]])
+	print("WELT-REQUISITEN Laternen=%d %s" % [int(bauer.statistik.get("laternen", 0)), str(bauer.statistik.get("requisiten", {})) + " parkend=%d %s" % [int(bauer.statistik.get("parkend", 0)), str(bauer.statistik.get("hausdetails", {})) + " hafen=" + str(bauer.statistik.get("hafen", {})) + " natur=" + str(bauer.statistik.get("natur", {}))]])
 	print("WELT-MESSUNG DrawCalls=%d Bildzeit=%.1fms Flaechen_je_Verkehrsauto=%d" % [draw_calls, bildzeit_ms, flaechen_je_auto])
 	get_tree().quit()
 

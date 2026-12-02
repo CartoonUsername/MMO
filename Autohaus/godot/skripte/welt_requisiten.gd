@@ -287,6 +287,61 @@ static func paletten() -> ArrayMesh:
 	return _fertig(st)
 
 
+## Nadelbaum (Nr. 78): Stamm und drei gestaffelte Kegel, 10 m hoch (Lage skaliert); Kugelnormalen fuer weiche Schattierung.
+static func nadelbaum() -> ArrayMesh:
+	var st := _neu()
+	walze(st, 0.2, 3.0, Transform3D(Basis(), Vector3(0, 1.5, 0)), Color(0.30, 0.22, 0.15), 6)
+	for k in [[2.0, 2.2, 3.8], [4.4, 1.7, 3.2], [6.6, 1.15, 3.0]]:
+		var c := CylinderMesh.new()
+		c.top_radius = 0.02
+		c.bottom_radius = k[1]
+		c.height = k[2]
+		c.radial_segments = 9
+		c.rings = 1
+		teil(st, c, Transform3D(Basis(), Vector3(0, float(k[0]) + float(k[2]) * 0.5, 0)), Color(0.20, 0.32, 0.20), Vector3(0, 4.5, 0), 0.5)
+	return _fertig(st)
+
+
+## Busch (Nr. 80): drei abgeflachte Ballen, etwa 1 m hoch.
+static func busch() -> ArrayMesh:
+	var st := _neu()
+	var ball := SphereMesh.new()
+	ball.radial_segments = 8
+	ball.rings = 5
+	for b in [[Vector3(0, 0.45, 0), Vector3(1.2, 0.9, 1.1)], [Vector3(0.45, 0.35, 0.2), Vector3(0.8, 0.7, 0.8)], [Vector3(-0.4, 0.32, -0.25), Vector3(0.85, 0.65, 0.8)]]:
+		teil(st, ball, Transform3D(Basis().scaled(b[1]), b[0]), Color(0.28, 0.40, 0.22), Vector3(0, 0.2, 0), 0.7)
+	return _fertig(st)
+
+
+## Schilf (Nr. 81): Buschel aus duennen, geneigten Halmen mit braunen Kolben.
+static func schilf() -> ArrayMesh:
+	var st := _neu()
+	for i in 9:
+		var w := TAU * i / 9.0
+		var neig := Basis(Vector3(cos(w), 0, sin(w)), 0.12 + 0.06 * (i % 3))
+		var h := 1.5 + 0.25 * (i % 4)
+		var fuss := Vector3(cos(w) * 0.25, 0, sin(w) * 0.25)
+		var lage := Transform3D(neig, fuss + neig * Vector3(0, h * 0.5, 0))
+		var b := BoxMesh.new()
+		b.size = Vector3(0.04, h, 0.04)
+		teil(st, b, lage, Color(0.55, 0.60, 0.32))
+		if i % 2 == 0:
+			var kolben := BoxMesh.new()
+			kolben.size = Vector3(0.08, 0.25, 0.08)
+			teil(st, kolben, Transform3D(neig, fuss + neig * Vector3(0, h - 0.1, 0)), Color(0.40, 0.28, 0.18))
+	return _fertig(st)
+
+
+## Findling (Nr. 85): grober Stein, Kugel mit wenigen Segmenten.
+static func findling() -> ArrayMesh:
+	var st := _neu()
+	var s := SphereMesh.new()
+	s.radial_segments = 7
+	s.rings = 4
+	teil(st, s, Transform3D(Basis(), Vector3.ZERO), Color(0.78, 0.77, 0.74))
+	return _fertig(st)
+
+
 ## Rundballen, liegend (Nr. 58).
 static func heuballen() -> ArrayMesh:
 	var st := _neu()

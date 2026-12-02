@@ -123,14 +123,14 @@
 | Nr. | Objekt | So soll es aussehen | Stand |
 |---|---|---|---|
 | 77 | Laubbäume | Krone aus vier Ballen, eigener Grünton | ✅ (AP61) |
-| 78 | Nadelbäume | dunkle Kegel in Waldgruppen | ⏳ |
-| 79 | Waldränder | dichte Baumgruppen statt Einzelbäumen | ⏳ |
-| 80 | Büsche | niedrige Ballen an Wegrändern | ⏳ |
-| 81 | Schilf am Ufer | Halme an See und Dorne | ⏳ |
+| 78 | Nadelbäume | dunkle Kegel in Waldgruppen | ✅ (AP75) |
+| 79 | Waldränder | dichte Baumgruppen statt Einzelbäumen | ✅ (AP75: 16 Waldstücke) |
+| 80 | Büsche | niedrige Ballen an Wegrändern | ✅ (AP75) |
+| 81 | Schilf am Ufer | Halme an See und Dorne | ✅ (AP75) |
 | 82 | Wasser mit Bewegung | Wellen und Spiegelung im Shader | ✅ (AP73) |
 | 83 | Hügel | sanfte Erhebungen in Oberdorne | ⏳ |
-| 84 | Wiesenblumen | Farbtupfer im Gras-Shader im Frühling | ⏳ |
-| 85 | Steine und Findlinge | an Feldrändern | ⏳ |
+| 84 | Wiesenblumen | Farbtupfer im Gras-Shader im Frühling | ✅ (AP75) |
+| 85 | Steine und Findlinge | an Feldrändern | ✅ (AP75) |
 | 86 | Böschungen | an Bahn und Brücke | ⏳ |
 | 87 | Kleingärten | Lauben mit Zäunen am Stadtrand | ⏳ |
 | 88 | Friedhof | Mauer, Bäume, Kapelle | ⏳ |
@@ -157,5 +157,5 @@
 - **Runde 1 (AP63, gebaut 2026-12-01):** Nr. 4, 5, 6, 7, 21, 22, 23, 24, 57, 58 – Straßenmöbel und Land, alles als MultiMesh in 200-m-Kacheln. Gezählt im Weltlauf: 400 Linden, 102 Bänke mit Mülleimer, 450 Poller, 23 Haltestellen, 2 Ortstafeln, 66 Leitpfosten, 101 Strommasten, 144 Heuballen, dazu Zebrastreifen an den Kreuzungen.
 - **Runde 2 (AP65, gebaut 2026-12-01):** Satteldächer (153) auf Wohnhäusern in Seegrund, Oberdorne und teils Walbek, Attika (205) mit Dachtechnik (220) in Mitte und Lindhafen, Sockel an jedem Haus, 96 Hecken in Seegrund, 90 parkende Autos (Einfahrten, Walbeker Straße; Klassen je Region), 72 Schilder Fußgängerüberweg, Tempo-Schilder an den Ortseinfahrten, Baumkronen mit Kugelnormalen. Tankstelle (16) und Preisschilder (34) folgten in AP68.
 - **Runde 3 (AP70–AP73, gebaut 2026-12-02):** Fassaden neu (gerade, zentrierte Fenster mit Bank, Sturz und Laibung, Vorhänge, Gesims, Backstein, Schaufenster und Haustüren), Tageszeit mit Sonne nach Spieluhr und erleuchteten Fenstern und Laternen am Abend, Wahrzeichen Rathaus, Kirche und Schornstein, bewegtes Wasser. Dazu Walbeks Hafen (AP74): Sheddächer, Kai, Portalkräne, Container, Paletten. Noch offen: Lkw an Rampen (43), Reifenstapel (44).
-- **Runde 4:** Natur (78–85), Wasser-Shader, Felder und Zäune in Oberdorne.
+- **Runde 4 (AP75, gebaut 2026-12-02):** 16 Waldstücke mit 683 Nadelbäumen, 448 Büsche, 1193 Schilfbüschel, 140 Findlinge, Wiesenblumen im Gras. Noch offen: Hügel (83), Böschungen (86), Felder und Zäune in Oberdorne (59, 60).
 - **Runde 5:** Abend und Wetter (93–99), danach Ton (100).

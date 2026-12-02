@@ -39,6 +39,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_hafen()
 	_parkende_autos()
 	_baeume()
+	_natur()
 	_regionsnamen(sprache)
 
 
@@ -213,6 +214,8 @@ func _boden() -> void:
 		var farbe := Color(f["farbe"][0], f["farbe"][1], f["farbe"][2])
 		var flaeche := _polygon_mesh(f["polygon"], 0.0 if f["art"] == "land" else 0.01, farbe)
 		flaeche.material_override = _shader_mat(BODEN_SHADER, farbe)  # Wiesen und Flaechen mit Farbvariation
+		if f["art"] == "land" or f["id"] in ["oberdorne", "seegrund"]:
+			(flaeche.material_override as ShaderMaterial).set_shader_parameter("blumen", 1.0)  # Wiesenblumen (AP75)
 		add_child(flaeche)
 	var groesse := Vector3(float(mx[0] - mn[0]), 2.0, float(mx[1] - mn[1]))
 	_box_kollision(Vector3((mn[0] + mx[0]) * 0.5, -1.0, (mn[1] + mx[1]) * 0.5), groesse, 0.0)
@@ -568,7 +571,7 @@ func _baue_kirche() -> Node3D:
 	_dach_mit(n, Vector3(20.6, 6.5, 12.8), Vector3(0, 9.0, 3.0), Color(0.48, 0.22, 0.16))
 	# Dach laeuft entlang der Laenge: Prisma um 90 Grad drehen
 	var dach: Node3D = n.get_child(n.get_child_count() - 1)
-	dach.transform = Transform3D(Basis(Vector3.UP, PI * 0.5).scaled(Vector3(20.6, 6.5, 12.8)), Vector3(0, 9.0, 3.0))
+	dach.transform = Transform3D(Basis(Vector3.UP, PI * 0.5).scaled_local(Vector3(20.6, 6.5, 12.8)), Vector3(0, 9.0, 3.0))
 	var glas := _mat(Color(0.22, 0.30, 0.42), 0.15)
 	for seite in [-1.0, 1.0]:
 		for i in 4:
@@ -794,7 +797,9 @@ func _fuellbebauung() -> void:
 					var stufe := int(farbe.v * 5) * 10 + int(farbe.h * 40)
 					if not je_farbe.has(stufe):
 						je_farbe[stufe] = {"farbe": farbe, "lagen": []}
-					je_farbe[stufe]["lagen"].append([Transform3D(Basis(Vector3.UP, winkel).scaled(Vector3(br, h, tf)), Vector3(m.x, h * 0.5, m.y)), Vector3(br, h, tf), winkel, Vector3(m.x, h * 0.5, m.y)])
+					# scaled_local: Masse entlang der Hausachsen (scaled() skaliert entlang der Weltachsen; gedrehte Haeuser
+					# hatten vertauschte Breite und Tiefe, die Kollision passte nicht zur Optik), Korrektur AP75
+					je_farbe[stufe]["lagen"].append([Transform3D(Basis(Vector3.UP, winkel).scaled_local(Vector3(br, h, tf)), Vector3(m.x, h * 0.5, m.y)), Vector3(br, h, tf), winkel, Vector3(m.x, h * 0.5, m.y)])
 					_haus_details.append({"m": m, "br": br, "tf": tf, "h": h, "winkel": winkel, "region": region,
 						"zur_strasse": -rechts * seite, "farbe": farbe})
 				d += float(beb["abstand"])
@@ -859,26 +864,26 @@ func _hausdetails() -> void:
 		var basis := Basis(Vector3.UP, float(d["winkel"]))
 		var region: String = d["region"]
 		var farbe: Color = d["farbe"]
-		sockel.append(Transform3D(basis.scaled(Vector3(br + 0.12, 0.8, tf + 0.12)), Vector3(m.x, 0.4, m.y)))
+		sockel.append(Transform3D(basis.scaled_local(Vector3(br + 0.12, 0.8, tf + 0.12)), Vector3(m.x, 0.4, m.y)))
 		sockel_farben.append(farbe.darkened(0.45))
 		var sattel: bool = region in SATTELDACH_REGIONEN or (region == "walbek" and h < 9.0 and _hash(m, 1.0) < 0.5)
 		if sattel:
 			var lang := maxf(br, tf)
 			var kurz := minf(br, tf)
 			var dreh := basis if br >= tf else basis * Basis(Vector3.UP, PI * 0.5)
-			dach.append(Transform3D(dreh.scaled(Vector3(lang + 0.8, kurz * 0.38, kurz + 0.8)), Vector3(m.x, h, m.y)))
+			dach.append(Transform3D(dreh.scaled_local(Vector3(lang + 0.8, kurz * 0.38, kurz + 0.8)), Vector3(m.x, h, m.y)))
 			dach_farben.append(DACHFARBEN[int(_hash(m, 2.0) * DACHFARBEN.size()) % DACHFARBEN.size()])
 		elif region == "walbek" and _hash(m, 14.0) < 0.55:
 			# alte Drahtzieherei: Sheddach mit Glasflaechen (Nr. 38)
-			shed.append(Transform3D(basis.scaled(Vector3(br, 2.4, tf)), Vector3(m.x, h, m.y)))
+			shed.append(Transform3D(basis.scaled_local(Vector3(br, 2.4, tf)), Vector3(m.x, h, m.y)))
 			shed_farben.append(Color(0.80, 0.80, 0.78).lerp(farbe, 0.2))
 		else:
-			attika.append(Transform3D(basis.scaled(Vector3(br + 0.3, 0.6, tf + 0.3)), Vector3(m.x, h + 0.3, m.y)))
+			attika.append(Transform3D(basis.scaled_local(Vector3(br + 0.3, 0.6, tf + 0.3)), Vector3(m.x, h + 0.3, m.y)))
 			attika_farben.append(Color(0.30, 0.30, 0.32).lerp(farbe, 0.25))
 			for k in int(_hash(m, 3.0) * 3.0):  # Lueftung und Technik auf dem Flachdach
 				var off := Vector3((_hash(m, 4.0 + k) - 0.5) * br * 0.6, 0, (_hash(m, 7.0 + k) - 0.5) * tf * 0.6)
 				var g := Vector3(1.2 + _hash(m, 9.0 + k) * 2.0, 1.0 + _hash(m, 11.0 + k), 1.2 + _hash(m, 13.0 + k) * 1.5)
-				aufbau.append(Transform3D(basis.scaled(g), Vector3(m.x, h + g.y * 0.5, m.y) + basis * off))
+				aufbau.append(Transform3D(basis.scaled_local(g), Vector3(m.x, h + g.y * 0.5, m.y) + basis * off))
 		if region in PARK_REGIONEN and _hash(m, 21.0) < 0.45:
 			# Auto in der Einfahrt neben dem Haus, Nase zur Strasse
 			var zs: Vector2 = d["zur_strasse"]
@@ -888,7 +893,7 @@ func _hausdetails() -> void:
 		if region == "seegrund":
 			var s: Vector2 = d["zur_strasse"]
 			var q: Vector2 = m + s * (tf * 0.5 + 2.2)
-			hecke.append(Transform3D(basis.scaled(Vector3(br * 0.95, 1.2, 0.8)), Vector3(q.x, 0.6, q.y)))
+			hecke.append(Transform3D(basis.scaled_local(Vector3(br * 0.95, 1.2, 0.8)), Vector3(q.x, 0.6, q.y)))
 			hecke_farben.append(Color.from_hsv(0.27 + _hash(m, 5.0) * 0.05, 0.45, 0.30 + _hash(m, 6.0) * 0.08))
 	var mat := WeltRequisiten.material(0.9)
 	var wuerfel := WeltRequisiten.einheitswuerfel()
@@ -1453,6 +1458,118 @@ func _baeume() -> void:
 		f.position = Vector3(l[0].x, 1.5, l[0].y)
 		_kollision.add_child(f)
 	statistik["baeume"] = lagen.size()
+
+
+## Natur (Kap. 05b Nr. 78-81, 85; AP75; Vorschlag Claude 2026-12-02): Waldstuecke mit Nadel- und Laubbaeumen im
+## Umland und in Oberdorne, Buesche an Wegraendern, Schilf an Dorne und See, Findlinge auf den Feldern. Eigener Zufall
+## mit festem Startwert, damit alles andere bleibt, wo es war. Je Art ein MultiMesh in Kacheln.
+var _rng_natur := RandomNumberGenerator.new()
+var wald_mitte := Vector2.ZERO  ## erstes Waldstueck, fuer den Bildlauf
+
+
+func _natur() -> void:
+	_rng_natur.seed = 20261202
+	var mn: Array = karte["massstab"]["welt_min"]
+	var mx: Array = karte["massstab"]["welt_max"]
+	var nadel: Array = []
+	var nadel_f: Array = []
+	var busch: Array = []
+	var busch_f: Array = []
+	var stein: Array = []
+	var stein_f: Array = []
+	var schilf: Array = []
+	var schilf_f: Array = []
+	# Waldstuecke
+	var waelder := 0
+	var versuche := 0
+	while waelder < 16 and versuche < 800:
+		versuche += 1
+		var c := Vector2(_rng_natur.randf_range(mn[0] + 80, mx[0] - 80), _rng_natur.randf_range(mn[1] + 80, mx[1] - 80))
+		var region := region_bei(c)
+		if region != "" and region != "oberdorne":
+			continue
+		if _im_wasser(c, 30.0) or _neben_strasse(c, 40.0) or not _frei(c, 40.0):
+			continue
+		waelder += 1
+		if waelder == 1:
+			wald_mitte = c
+		var r := _rng_natur.randf_range(30.0, 60.0)
+		for i in _rng_natur.randi_range(30, 60):
+			var p := c + Vector2(_rng_natur.randfn(0.0, r * 0.45), _rng_natur.randfn(0.0, r * 0.45))
+			if _im_wasser(p, 4.0) or _neben_strasse(p, 6.0) or not _frei(p, 3.0):
+				continue
+			var h := _rng_natur.randf_range(7.0, 15.0)
+			nadel.append(Transform3D(Basis(Vector3.UP, _rng_natur.randf() * TAU).scaled(Vector3.ONE * h / 10.0), Vector3(p.x, 0, p.y)))
+			nadel_f.append(Color.from_hsv(_rng_natur.randf_range(0.30, 0.38), _rng_natur.randf_range(0.40, 0.55), _rng_natur.randf_range(0.55, 0.80)))
+			var f := CollisionShape3D.new()
+			var cyl := CylinderShape3D.new()
+			cyl.radius = 0.3
+			cyl.height = 3.0
+			f.shape = cyl
+			f.position = Vector3(p.x, 1.5, p.y)
+			_kollision.add_child(f)
+	# Buesche an Wegraendern ausserhalb der Staedte und in Oberdorne/Seegrund
+	for s in karte["strassen"]:
+		for schritt in _schritte(s["linie"], 9.0):
+			var p0: Vector2 = schritt[0]
+			var region := region_bei(p0)
+			if region in ["grauthal_mitte", "lindhafen"] or _rng_natur.randf() < 0.45:
+				continue
+			var seite := 1.0 if _rng_natur.randf() < 0.5 else -1.0
+			var abstand := float(s["breite"]) * 0.5 + (GEHWEG_BREITE + 1.5 if region != "" else 2.5) + _rng_natur.randf_range(0.0, 3.0)
+			var p: Vector2 = p0 + (schritt[1] as Vector2).orthogonal() * seite * abstand
+			if _im_wasser(p, 1.5) or _quert_strasse(p, s, karte["strassen"]) or not _frei(p, 1.5) or _neben_strasse(p, 1.0):
+				continue
+			var g := _rng_natur.randf_range(0.7, 1.6)
+			busch.append(Transform3D(Basis(Vector3.UP, _rng_natur.randf() * TAU).scaled(Vector3(g, g * _rng_natur.randf_range(0.7, 1.0), g)), Vector3(p.x, 0, p.y)))
+			busch_f.append(Color.from_hsv(_rng_natur.randf_range(0.22, 0.32), _rng_natur.randf_range(0.40, 0.60), _rng_natur.randf_range(0.55, 0.85)))
+	# Schilf an Fluss und See
+	for w in karte["wasser"]:
+		var kanten: Array = []
+		if w.has("linie"):
+			var linie: Array = w["linie"]
+			for seite in [-1.0, 1.0]:
+				for i in linie.size() - 1:
+					var a := Vector2(linie[i][0], linie[i][1])
+					var b := Vector2(linie[i + 1][0], linie[i + 1][1])
+					var n: Vector2 = (b - a).normalized().orthogonal() * (float(w["breite"]) * 0.5 - 1.2) * seite
+					kanten.append([a + n, b + n])
+		elif w["id"] == "see":
+			var poly: Array = w["polygon"]
+			for i in poly.size():
+				kanten.append([Vector2(poly[i][0], poly[i][1]), Vector2(poly[(i + 1) % poly.size()][0], poly[(i + 1) % poly.size()][1])])
+		for k in kanten:
+			var a: Vector2 = k[0]
+			var b: Vector2 = k[1]
+			var n := maxi(1, int(a.distance_to(b) / 5.0))
+			for i in n:
+				if _rng_natur.randf() < 0.5:
+					continue
+				var p := a.lerp(b, (i + _rng_natur.randf()) / n)
+				if _neben_strasse(p, 8.0):
+					continue
+				schilf.append(Transform3D(Basis(Vector3.UP, _rng_natur.randf() * TAU).scaled(Vector3.ONE * _rng_natur.randf_range(0.8, 1.3)), Vector3(p.x, 0.02, p.y)))
+				schilf_f.append(Color(1, 1, 1).lerp(Color(1.1, 1.05, 0.8), _rng_natur.randf()))
+	# Findlinge
+	versuche = 0
+	while stein.size() < 140 and versuche < 3000:
+		versuche += 1
+		var p := Vector2(_rng_natur.randf_range(mn[0] + 40, mx[0] - 40), _rng_natur.randf_range(mn[1] + 40, mx[1] - 40))
+		var region := region_bei(p)
+		if region != "oberdorne" and region != "":
+			continue
+		if _im_wasser(p, 3.0) or _neben_strasse(p, 5.0) or not _frei(p, 2.0):
+			continue
+		var g := _rng_natur.randf_range(0.5, 1.8)
+		stein.append(Transform3D(Basis(Vector3(_rng_natur.randf(), 1, _rng_natur.randf()).normalized(), _rng_natur.randf() * TAU).scaled(Vector3(g * 1.3, g * 0.8, g)), Vector3(p.x, g * 0.2, p.y)))
+		var v := _rng_natur.randf_range(0.5, 0.75)
+		stein_f.append(Color(v, v * 0.98, v * 0.94))
+	var mat := WeltRequisiten.material(0.9)
+	_kacheln("Natur_Nadelbaum", WeltRequisiten.nadelbaum(), nadel, nadel_f, mat, 1200.0)  # text-ok: Knotenname
+	_kacheln("Natur_Busch", WeltRequisiten.busch(), busch, busch_f, mat, 350.0)  # text-ok: Knotenname
+	_kacheln("Natur_Schilf", WeltRequisiten.schilf(), schilf, schilf_f, mat, 300.0)  # text-ok: Knotenname
+	_kacheln("Natur_Findling", WeltRequisiten.findling(), stein, stein_f, mat, 400.0)  # text-ok: Knotenname
+	statistik["natur"] = {"waelder": waelder, "nadelbaeume": nadel.size(), "buesche": busch.size(), "schilf": schilf.size(), "findlinge": stein.size()}
 
 
 func _regionsnamen(sprache: String) -> void:
