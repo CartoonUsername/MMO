@@ -2,7 +2,7 @@
 // Boden, additiv, warmes Licht mit weichem Rand; Staerke mit dem globalen Wert `abend` (am Tag unsichtbar).
 // Billiger Ersatz fuer echte Lichtquellen an hunderten Laternen. Autos und Menschen verdecken ihn ueber die Tiefe.
 shader_type spatial;
-render_mode blend_add, unshaded, depth_draw_never, cull_disabled, shadows_disabled;
+render_mode blend_add, unshaded, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;  // ohne Nebel: sonst addiert sich der Dunst als helles Rechteck (AP101)
 
 global uniform float abend;
 global uniform float nass;

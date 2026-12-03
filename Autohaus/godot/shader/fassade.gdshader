@@ -65,6 +65,20 @@ vec3 raum(vec2 uv, vec3 d, float breite, float hoch, float tiefe, float zufall, 
 	return c;
 }
 
+global uniform float wolkenschatten;
+// Wolkenschatten (AP100): grosse, weiche Flecken, die mit dem Wind ueber die Welt ziehen; 0 = kein Schatten.
+float wolken_schatten(vec2 p, float zeit) {
+	vec2 q = p * 0.0028 + vec2(zeit * 0.016, zeit * 0.006);
+	vec2 i = floor(q); vec2 f = fract(q);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	float a = fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453);
+	float b = fract(sin(dot(i + vec2(1, 0), vec2(127.1, 311.7))) * 43758.5453);
+	float c = fract(sin(dot(i + vec2(0, 1), vec2(127.1, 311.7))) * 43758.5453);
+	float d = fract(sin(dot(i + vec2(1, 1), vec2(127.1, 311.7))) * 43758.5453);
+	float n = mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+	return smoothstep(0.50, 0.64, n);
+}
+
 void vertex() {
 	welt = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	normale = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
@@ -138,6 +152,7 @@ void fragment() {
 	f *= mix(0.72, 1.0, smoothstep(0.0, 1.0, hoehe)) * mix(1.0, 0.78, 1.0 - wand);
 	f *= mix(1.0, 0.82, nass * wand * (1.0 - fenster));  // nasse Fassade etwas dunkler
 	f = mix(f, vec3(0.92, 0.93, 0.95), schnee * (1.0 - wand) * step(0.5, normale.y) * 0.9);  // Schnee auf dem Dach
+	f *= 1.0 - wolkenschatten * wolken_schatten(welt.xz, TIME);
 	ALBEDO = f;
 	ROUGHNESS = mix(0.9, 0.08, fenster);
 	METALLIC = 0.0;

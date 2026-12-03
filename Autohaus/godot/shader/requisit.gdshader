@@ -7,9 +7,25 @@ global uniform float nass;    // Wetter (AP79): Regen macht Belaege dunkel und s
 global uniform float schnee;  // Winter: Schnee auf Wiesen und nach oben zeigenden Flaechen
 global uniform float herbst;  // Herbst: Laub verfaerbt sich
 varying vec3 nrm;
+varying vec3 wpos;
+
+global uniform float wolkenschatten;
+// Wolkenschatten (AP100): grosse, weiche Flecken, die mit dem Wind ueber die Welt ziehen; 0 = kein Schatten.
+float wolken_schatten(vec2 p, float zeit) {
+	vec2 q = p * 0.0028 + vec2(zeit * 0.016, zeit * 0.006);
+	vec2 i = floor(q); vec2 f = fract(q);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	float a = fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453);
+	float b = fract(sin(dot(i + vec2(1, 0), vec2(127.1, 311.7))) * 43758.5453);
+	float c = fract(sin(dot(i + vec2(0, 1), vec2(127.1, 311.7))) * 43758.5453);
+	float d = fract(sin(dot(i + vec2(1, 1), vec2(127.1, 311.7))) * 43758.5453);
+	float n = mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+	return smoothstep(0.50, 0.64, n);
+}
 
 void vertex() {
 	nrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	// Wind (AP94): Laub (Gruen deutlich ueber Rot und Blau) wiegt mit der Hoehe im Mesh; Phase aus der Weltlage,
 	// damit nicht alle Baeume im Gleichtakt schwingen. Stamm und alles Nicht-Gruene bleibt stehen.
 	vec3 c0 = COLOR.rgb;
@@ -37,6 +53,7 @@ void fragment() {
 	float hell = step(0.24, max(c.r, max(c.g, c.b)));  // dunkle Teile auf der Fahrbahn (Kanaldeckel, Gully) bleiben frei
 	c = mix(c, vec3(0.92, 0.93, 0.95), schnee * oben * 0.85 * hell);
 	c *= mix(1.0, 0.8, nass * (1.0 - laub));
+	c *= 1.0 - wolkenschatten * wolken_schatten(wpos.xz, TIME);
 	ALBEDO = c;
 	ROUGHNESS = mix(rauheit, 0.3, nass * (1.0 - laub));
 	float leuchte = 1.0 - COLOR.a;

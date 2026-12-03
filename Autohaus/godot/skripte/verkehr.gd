@@ -26,6 +26,17 @@ var _lichter: Array = []       ## je Auto: {brems: [MeshInstance3D], links: [...
 var _ampel_lampen: Array = []  ## [{knoten, kante, rot, gelb, gruen: MeshInstance3D}]
 var _ampel_form: ArrayMesh = null
 var _fuss_mm: MultiMeshInstance3D
+var _nacht_vorher := false
+var _lichter_neu := true
+static var _kegel_mat: ShaderMaterial
+const SCHEINWERFER_SHADER := preload("res://shader/scheinwerfer.gdshader")
+
+
+static func _kegel_material() -> ShaderMaterial:
+	if _kegel_mat == null:
+		_kegel_mat = ShaderMaterial.new()
+		_kegel_mat.shader = SCHEINWERFER_SHADER
+	return _kegel_mat
 const FIGUR_SHADER := preload("res://shader/figur.gdshader")
 const GEHWEG_Y := 0.12
 var fussgaenger: Array = []    ## {index (im MultiMesh), kante, s, seite, richtung, weg, farbton, stil, groesse}
@@ -62,6 +73,7 @@ static func _material(name: String) -> StandardMaterial3D:
 		var farben := {"rot_an": [Color(1.0, 0.08, 0.05), 3.0], "rot_aus": [Color(0.35, 0.04, 0.03), 0.0],
 			"gelb_an": [Color(1.0, 0.62, 0.05), 3.0], "gelb_aus": [Color(0.4, 0.26, 0.05), 0.0],
 			"gruen_an": [Color(0.15, 1.0, 0.35), 3.0], "gruen_aus": [Color(0.04, 0.22, 0.08), 0.0],
+			"weiss_an": [Color(1.0, 0.95, 0.85), 3.5], "weiss_aus": [Color(0.70, 0.70, 0.68), 0.0],
 			"mast": [Color(0.22, 0.23, 0.25), 0.0]}
 		for k in farben:
 			var m := StandardMaterial3D.new()
@@ -119,7 +131,23 @@ func _baue(typen: Dictionary, farben: Array, sicht: float) -> void:
 		var hl := float(typ["laenge"]) * 0.5 + 0.02
 		var hb := float(typ["breite"]) * 0.5 - 0.15
 		var hy := float(typ["hoehe"]) * 0.55
-		var l := {"brems": [], "links": [], "rechts": []}
+		var l := {"brems": [], "links": [], "rechts": [], "vorn": [], "kegel": null}
+		for seite in [-1.0, 1.0]:  # AP101: Scheinwerfer vorn (+Z), abends hell
+			var sw := _kasten(Vector3(0.26, 0.12, 0.05), Vector3(seite * (hb - 0.1), hy - 0.05, hl), "weiss_aus")
+			k.add_child(sw)
+			l["vorn"].append(sw)
+		var kegel := MeshInstance3D.new()  # Lichtkegel auf der Fahrbahn, nur abends sichtbar
+		var flaeche := PlaneMesh.new()
+		flaeche.size = Vector2(5.0, 13.0)
+		kegel.mesh = flaeche
+		kegel.position = Vector3(0, 0.07, hl + 6.5)
+		kegel.rotation.y = PI  # UV.y = 0 am Auto
+		kegel.material_override = _kegel_material()
+		kegel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		kegel.visibility_range_end = 140.0
+		kegel.visible = false
+		k.add_child(kegel)
+		l["kegel"] = kegel
 		for seite in [-1.0, 1.0]:
 			var br := _kasten(Vector3(0.28, 0.1, 0.05), Vector3(seite * (hb - 0.12), hy, -hl), "rot_aus")
 			k.add_child(br)
@@ -274,6 +302,14 @@ func _lichter_setzen() -> void:
 			(m as MeshInstance3D).material_override = _material("gelb_an" if blink_an and (warn or b == -1) else "gelb_aus")
 		for m in l["rechts"]:
 			(m as MeshInstance3D).material_override = _material("gelb_an" if blink_an and (warn or b == 1) else "gelb_aus")
+	var nacht := Licht.abend_wert > 0.35  # AP101: Scheinwerfer und Lichtkegel ab der Daemmerung
+	if nacht != _nacht_vorher or _lichter_neu:
+		_nacht_vorher = nacht
+		_lichter_neu = false
+		for l in _lichter:
+			for m in l["vorn"]:
+				(m as MeshInstance3D).material_override = _material("weiss_an" if nacht else "weiss_aus")
+			(l["kegel"] as MeshInstance3D).visible = nacht
 	for lampe in _ampel_lampen:
 		var zeigt := sim.ampel_anzeige(lampe["knoten"], lampe["kante"])  # 0 gruen, 1 gelb, 2 rot, 3 rot-gelb
 		(lampe["rot"] as MeshInstance3D).material_override = _material("rot_an" if zeigt >= 2 else "rot_aus")

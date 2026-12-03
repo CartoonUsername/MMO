@@ -149,8 +149,8 @@
 | 96 | Regen und nasse Straßen | Glanz auf Asphalt, Pfützen | ✅ (AP79; AP95: Tropfenringe, Gischt) |
 | 97 | Jahreszeiten | Laub im Herbst, Schneeränder im Winter (05 §4.3) | ✅ (AP79; AP97: Schneefall, Schneehaufen, Eis; AP98: Morgennebel) |
 | 98 | Rauch aus Schornsteinen | im Winter über Oberdorne | ✅ (AP80) |
-| 99 | Wolken | ziehende Wolken und Schatten | ✅ (AP76: stehende Wolken) |
-| 100 | Umgebungsgeräusche | Diesel, Flex, Möwen am Hafen, Vögel (05 §10.1) | ✅ (AP81: selbst erzeugte Klänge) |
+| 99 | Wolken | ziehende Wolken und Schatten | ✅ (AP76: stehende Wolken; AP100: ziehende Wolken mit Schatten auf dem Boden) |
+| 100 | Umgebungsgeräusche | Diesel, Flex, Möwen am Hafen, Vögel (05 §10.1) | ✅ (AP81: selbst erzeugte Klänge; AP102: Glocken, Möwen, Grillen) |
 
 ## Bauplan
 
@@ -163,3 +163,4 @@
 - **Runde 8 (AP90–AP93, gebaut 2026-12-02):** Feinschliff in der Nähe – Gelenkfiguren statt Kapseln für Fußgänger und Wartende (90), Nahgras mit Weltmaske, ruhigeres Kopfsteinpflaster in der Ferne, Böschungen mit Kollision, Abendprüfung in Forward+.
 - **Runde 9 (AP94–AP96, gebaut 2026-12-02):** drei Laubbaumarten mit Ästen und unregelmäßiger Krone (auch die Straßenlinden), Wind im Laub, Tropfenringe in Pfützen, Gischt hinter dem Auto bei Regen, spürbare Schlaglöcher.
 - **Runde 10 (AP97–AP99, gebaut 2026-12-03):** Winter (Schneefall, Schneehaufen am Bordstein, Eis auf dem Wasser, Boote und Strandschirme nur im Sommer), Morgennebel über See, Dorne und Land, Räume hinter allen Fenstern (Interior Mapping) mit Regalen in den Läden.
+- **Runde 11 (AP100–AP102, gebaut 2026-12-03):** ziehende Wolken mit Wolkenschatten, Scheinwerfer mit Lichtkegeln im Verkehr und Spotlicht am eigenen Auto, Glocken zur vollen Stunde, Möwen am Hafen, Grillen an Sommerabenden.

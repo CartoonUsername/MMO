@@ -45,6 +45,10 @@ morgen={
 "type": "float",
 "value": 0.0
 }
+wolkenschatten={
+"type": "float",
+"value": 0.0
+}
 
 [rendering]
 

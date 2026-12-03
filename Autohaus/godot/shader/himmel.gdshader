@@ -1,6 +1,7 @@
 // Himmel (Kap. 05b Nr. 99, AP76; Vorschlag Claude 2026-12-02, Recherche R13): Verlauf Horizont-Zenit, Sonnenscheibe mit
 // Hof, Wolken aus Rauschen (zum Horizont flacher und duenner, unten schattiert, von der Sonne getoent). Ohne TIME: die
-// Wolken stehen, sonst wuerden die Spiegelungen jedes Bild neu berechnet. Farben setzt Licht.tageszeit.
+// Wolken zieht Licht.wolken_ziehen ueber wolken_versatz (AP100, viermal je Sekunde, Spiegelungen schrittweise).
+// Farben setzt Licht.tageszeit.
 shader_type sky;
 
 uniform vec3 oben : source_color = vec3(0.20, 0.40, 0.74);

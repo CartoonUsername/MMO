@@ -16,8 +16,23 @@ global uniform float nass;
 
 varying float hoch;
 varying vec3 farbe;
+varying vec2 gpos;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+
+global uniform float wolkenschatten;
+// Wolkenschatten (AP100): grosse, weiche Flecken, die mit dem Wind ueber die Welt ziehen; 0 = kein Schatten.
+float wolken_schatten(vec2 p, float zeit) {
+	vec2 q = p * 0.0028 + vec2(zeit * 0.016, zeit * 0.006);
+	vec2 i = floor(q); vec2 f = fract(q);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	float a = fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453);
+	float b = fract(sin(dot(i + vec2(1, 0), vec2(127.1, 311.7))) * 43758.5453);
+	float c = fract(sin(dot(i + vec2(0, 1), vec2(127.1, 311.7))) * 43758.5453);
+	float d = fract(sin(dot(i + vec2(1, 1), vec2(127.1, 311.7))) * 43758.5453);
+	float n = mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+	return smoothstep(0.50, 0.64, n);
+}
 
 void vertex() {
 	vec3 ursprung = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
@@ -39,6 +54,7 @@ void vertex() {
 	VERTEX = v + vec3(versatz.x * zelle, 0.0, versatz.y * zelle);
 	NORMAL = vec3(0.0, 1.0, 0.0);
 	hoch = UV.y;
+	gpos = p;
 	vec3 gruen = mix(vec3(0.30, 0.40, 0.22), vec3(0.40, 0.48, 0.27), hash(id + 2.2));  // nahe am Wiesenton des Bodens
 	gruen = mix(gruen, vec3(0.52, 0.50, 0.30), herbst * (0.3 + 0.3 * hash(id + 8.8)));
 	farbe = gruen;
@@ -52,6 +68,7 @@ void vertex() {
 
 void fragment() {
 	vec3 c = farbe * mix(0.72, 1.08, hoch);
+	c *= 1.0 - wolkenschatten * wolken_schatten(gpos, TIME);
 	ALBEDO = c * mix(1.0, 0.8, nass);
 	ROUGHNESS = mix(0.9, 0.5, nass);
 	SPECULAR = 0.2;

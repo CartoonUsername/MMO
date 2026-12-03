@@ -35,6 +35,20 @@ vec3 tropfen(vec2 p, float zeit, float sicht) {
 	return vec3(neigung * sicht, ring * sicht);
 }
 
+global uniform float wolkenschatten;
+// Wolkenschatten (AP100): grosse, weiche Flecken, die mit dem Wind ueber die Welt ziehen; 0 = kein Schatten.
+float wolken_schatten(vec2 p, float zeit) {
+	vec2 q = p * 0.0028 + vec2(zeit * 0.016, zeit * 0.006);
+	vec2 i = floor(q); vec2 f = fract(q);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	float a = fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453);
+	float b = fract(sin(dot(i + vec2(1, 0), vec2(127.1, 311.7))) * 43758.5453);
+	float c = fract(sin(dot(i + vec2(0, 1), vec2(127.1, 311.7))) * 43758.5453);
+	float d = fract(sin(dot(i + vec2(1, 1), vec2(127.1, 311.7))) * 43758.5453);
+	float n = mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+	return smoothstep(0.50, 0.64, n);
+}
+
 void vertex() {
 	welt = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
@@ -90,6 +104,7 @@ void fragment() {
 	vec3 tr = tropfen(p, TIME, clamp(1.0 - length(fwidth(p / 0.6)) * 1.2, 0.0, 1.0)) * step(0.5, nass) * mix(0.4, 1.0, pfuetze);
 	f += vec3(0.03) * tr.z;
 	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(tr.x, 0.0, tr.y, 0.0)).xyz * 0.3);
+	f *= 1.0 - wolkenschatten * wolken_schatten(welt.xz, TIME);
 	ALBEDO = f;
 	ROUGHNESS = rau;
 	SPECULAR = 0.3;

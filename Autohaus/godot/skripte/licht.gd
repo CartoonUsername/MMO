@@ -19,6 +19,7 @@ static func baue(eltern: Node) -> Environment:
 	var hm := ShaderMaterial.new()  # eigener Himmel mit Wolken (AP76)
 	hm.shader = HIMMEL_SHADER
 	himmel.sky_material = hm
+	himmel.process_mode = Sky.PROCESS_MODE_INCREMENTAL  # AP100: ziehende Wolken, Spiegelungen ueber mehrere Bilder nachgefuehrt
 	env.background_mode = Environment.BG_SKY
 	env.sky = himmel
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR  # neutral: der blaue Himmel faerbte alles mintgruen
@@ -89,6 +90,7 @@ static func wetter(regen: float, schnee: float, herbst: float) -> void:
 	if _env != null:
 		_env.fog_density = lerpf(0.00045, 0.0016, regen)
 		_env.ambient_light_energy = lerpf(0.75, 1.15, regen)
+	_wolkenschatten_setzen()
 
 
 ## Tageszeit (AP71, Kap. 05 §4.2; Vorschlag Claude 2026-12-02): Sonne von Ost ueber Sued nach West, morgens und abends
@@ -113,6 +115,8 @@ static func tageszeit(minuten: float) -> void:
 	RenderingServer.global_shader_parameter_set("morgen", morgen)
 	morgen_wert = morgen
 	_env.fog_density = lerpf(0.00045, 0.0016, _regen) + morgen * 0.0009
+	_sonnen_hoehe = hoehe
+	_wolkenschatten_setzen()
 	abend_wert = abend
 	_env.ambient_light_energy = lerpf(0.75, 0.35, abend) * lerpf(1.0, 1.5, _regen)
 	_env.ambient_light_color = Color(0.62, 0.66, 0.74).lerp(Color(0.45, 0.50, 0.68), abend)
@@ -121,3 +125,39 @@ static func tageszeit(minuten: float) -> void:
 	_himmel.set_shader_parameter("oben", (Color(0.20, 0.40, 0.74).lerp(Color(0.18, 0.24, 0.42), abend)).lerp(Color(0.50, 0.54, 0.58), _regen * 0.8))
 	_sonne.light_energy *= lerpf(1.0, 0.45, _regen)
 	_env.fog_light_color = Color(0.80, 0.80, 0.78).lerp(Color(0.85, 0.60, 0.45), maxf(warm * 0.5, abend * 0.8))
+
+
+## Ziehende Wolken und ihre Schatten (AP100, Kap. 05b Nr. 99; Vorschlag Claude 2026-12-03). Der Himmel verschiebt die
+## Wolken viermal je Sekunde ein kleines Stueck (Spiegelungen werden schrittweise nachgefuehrt, PROCESS_MODE_INCREMENTAL);
+## die Schatten auf dem Boden laufen in den Shadern mit TIME. Staerke `wolkenschatten`: nur bei Sonne und lockeren Wolken,
+## bei Regen (geschlossene Decke) und nachts null.
+const WOLKEN_ZUG := Vector2(0.0035, 0.0012)  ## Verschiebung des Himmelsmusters je Sekunde
+static var _sonnen_hoehe := 30.0
+static var _wolken := Vector2.ZERO
+static var _wolken_takt := 0.0
+
+
+static func wolken_ziehen(delta: float) -> void:
+	if _himmel == null:
+		return
+	_wolken += WOLKEN_ZUG * delta
+	_wolken_takt -= delta
+	if _wolken_takt <= 0.0:
+		_wolken_takt = 0.25
+		_himmel.set_shader_parameter("wolken_versatz", _wolken)
+
+
+static var wolkenschatten_wert := 0.0
+static var karte_offen := false  ## in der Kartenansicht keine Wolkenschatten (sehen von oben wie Tarnflecken aus)
+
+
+static func _wolkenschatten_setzen() -> void:
+	wolkenschatten_wert = (1.0 - _regen) * smoothstep(3.0, 18.0, _sonnen_hoehe) * (1.0 - abend_wert) * 0.45
+	RenderingServer.global_shader_parameter_set("wolkenschatten", 0.0 if karte_offen else wolkenschatten_wert)
+
+
+static func karte_setzen(offen: bool) -> void:
+	if offen == karte_offen:
+		return
+	karte_offen = offen
+	_wolkenschatten_setzen()

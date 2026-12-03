@@ -61,6 +61,20 @@ func _ready() -> void:
 	bauer.name = "Welt"
 	add_child(bauer)
 	bauer.baue(Daten.k("weltkarte"), Daten.k("welt"), T.sprache)
+	var glocken_orte: Array = []  # AP102: Glocken an Kirche und Rathaus, Moewen am Hafenbecken
+	for art in ["kirche", "rathaus"]:
+		if bauer.wahrzeichen_lagen.has(art):
+			var wm: Vector2 = bauer.wahrzeichen_lagen[art][0]
+			glocken_orte.append(Vector3(wm.x, 0, wm.y))
+	var hafen_mitte: Variant = null
+	for wa in bauer.karte["wasser"]:
+		if wa["id"] == "hafenbecken" and wa.has("polygon"):
+			var summe := Vector2.ZERO
+			for q in wa["polygon"]:
+				summe += Vector2(q[0], q[1])
+			summe /= float((wa["polygon"] as Array).size())
+			hafen_mitte = Vector3(summe.x, 0, summe.y)
+	klang.orte_setzen(bauer, glocken_orte, hafen_mitte)
 	if _argument("--anreise-bilder") != "":
 		Startwahl.setze("neu")
 		Startwahl.charakter = {"vorname": "Ada", "nachname": "Dornegg", "anrede": "keine",  # text-ok: Testname
@@ -1153,6 +1167,7 @@ func _physics_process(delta: float) -> void:
 	_ort_pruefen(delta)
 	_ziel_pruefen()
 	_strasse_spueren(delta)
+	_scheinwerfer()
 	if probe_liste == null and aktiv.tempo_kmh() > 3.0:
 		_fahrsekunden += delta
 		_fahrt_gesamt_s += delta
@@ -1192,6 +1207,30 @@ func _strasse_spueren(delta: float) -> void:
 			_loch_ruhe[i] = 0.5
 			var staerke := clampf(v / 50.0, 0.3, 1.2) * float(bauer.schlagloecher[i][2])
 			aktiv.apply_impulse(Vector3(0, aktiv.mass * LOCH_STOSS * staerke, 0), p - aktiv.global_position)
+
+
+## Scheinwerfer des gefahrenen Autos (AP101): ein echtes Spotlicht vorn, ab der Daemmerung an (ohne Schatten).
+var _spot: SpotLight3D
+
+
+func _scheinwerfer() -> void:
+	if _spot == null:
+		_spot = SpotLight3D.new()
+		_spot.name = "Scheinwerfer"  # text-ok: Knotenname
+		_spot.spot_range = 48.0
+		_spot.spot_angle = 30.0
+		_spot.spot_attenuation = 0.8
+		_spot.light_color = Color(1.0, 0.94, 0.82)
+		_spot.shadow_enabled = false
+		add_child(_spot)
+	var an := Licht.abend_wert > 0.3
+	_spot.visible = an
+	if not an:
+		return
+	var laenge := float(aktiv.typ.get("laenge", 4.2))
+	# Fahrtrichtung des Autos ist +Z, das Licht strahlt entlang seiner -Z: um 180 Grad drehen und leicht nach unten
+	_spot.global_transform = aktiv.global_transform * Transform3D(Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, -0.12), Vector3(0, 0.75, laenge * 0.5 + 0.1))
+	_spot.light_energy = lerpf(0.0, 5.0, clampf((Licht.abend_wert - 0.3) / 0.4, 0.0, 1.0))
 
 
 func _gischt_bauen() -> CPUParticles3D:
@@ -1428,20 +1467,28 @@ func _aus_oder_einsteigen() -> void:
 
 var _licht_minute := -100.0
 var klang: Klangwelt
+var _letzte_stunde := -1
 var _land := false
 
 
 func _process(delta: float) -> void:
+	Licht.wolken_ziehen(delta)  # AP100: ziehende Wolken
+	Licht.karte_setzen(karte_an)  # keine Wolkenschatten auf der Karte (je Bild, auch im Bildlauf mit fester Kamera)
 	if aktiv == null:
 		return
 	hud_tempo.text = T.t("welt.tempo.zeile", {"kmh": int(round(spieler_tempo()))})
 	if klang != null:
 		var dz: float = aktiv.antrieb.drehzahl if aktiv.antrieb != null else 800.0
 		klang.aktualisiere(delta, dz, figur == null, Licht._regen, Licht.abend_wert, _land)
+		klang.atmosphaere(delta, _land, Licht.abend_wert, Licht._regen)
 	hud_gang.text = T.t("welt.gang.zeile", {"gang": aktiv.gang_text(),
 		"drehzahl": int(round(aktiv.antrieb.drehzahl / 50.0)) * 50}) if figur == null and aktiv.antrieb != null else ""
 	if spiel != null and spiel.konfig.get("tagesuhr", false) and probe_liste == null:
 		var jetzt := spiel.uhr_minuten + int(_fahrsekunden)
+		if klang != null and jetzt / 60 != _letzte_stunde:  # AP102: Glocken zur vollen Stunde (nicht beim Start)
+			if _letzte_stunde >= 0:
+				klang.stunde_schlagen(jetzt / 60)
+			_letzte_stunde = jetzt / 60
 		if _licht_minute != INF and absf(jetzt - _licht_minute) >= 2.0:
 			_licht_minute = jetzt
 			Licht.tageszeit(float(jetzt))

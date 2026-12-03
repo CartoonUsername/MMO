@@ -203,6 +203,15 @@ func test_schlagloecher_finden() -> void:
 	b.free()
 
 
+## AP102: Glocke, Moewe und Grillen werden selbst erzeugt; Grillen schleifen, Glocke und Moewe nicht.
+func test_klaenge_werden_erzeugt() -> void:
+	var glocke := Klangwelt.glocke_welle(330.0)
+	pruefe_wahr(glocke.data.size() > Klangwelt.RATE * 2 * 4, "Glocke ueber 4 s")
+	pruefe_gleich(glocke.loop_mode, AudioStreamWAV.LOOP_DISABLED, "Glocke ohne Schleife")
+	pruefe_wahr(Klangwelt.moewe_welle(1).data.size() > 0, "Moewe")
+	pruefe_gleich(Klangwelt.grillen_welle().loop_mode, AudioStreamWAV.LOOP_FORWARD, "Grillen schleifen")
+
+
 func test_verkehr_mit_ampeln_ohne_stau() -> void:
 	var sim := VerkehrSim.new(Strassennetz.aus_karte(karte), 9)
 	sim.verteile(40)
