@@ -1576,6 +1576,8 @@ func _mache_bilder(ordner: String) -> void:
 			await _bilder_runde13(ordner)
 		elif nur == "14":
 			await _bilder_runde14(ordner)
+		elif nur == "scheibe":
+			await _bilder_scheibe(ordner)
 		print("WELT-NUR %s fertig" % nur)
 		get_tree().quit()
 		return
@@ -1907,6 +1909,59 @@ func _bilder_runde14(ordner: String) -> void:
 	Licht.monat = monat_vorher
 	_licht_minute = minute_vorher
 	bauer.ortsleben.aktualisieren()
+
+
+## Vertikalscheibe (V31, Kap. 05c; Vorschlag Claude 2026-12-03): feste Kameras fuer Vorher/Nachher in beiden Renderern.
+## Hof bei Tag (12 Uhr) und am Abend (19:00 und 19:35) aus derselben Kamera, ein Hofauto aus 3 m, die Spielfigur aus 3 m,
+## dazu Zeichenaufrufe, Dreiecke und Bildzeit am Hof. Aufruf: welt.tscn -- --welt-bilder <ordner> --bilder-nur scheibe
+func _bilder_scheibe(ordner: String) -> void:
+	var minute_vorher := _licht_minute
+	_licht_minute = INF
+	var hof := bauer.get_node_or_null("HofDornegg") as Node3D
+	if hof == null:
+		print("SCHEIBE fehlt: HofDornegg")
+		return
+	var ht := hof.global_transform  # Hof lokal: x 0..46, z 0..34 (hof_bauer.gd)
+	var hof_kamera := [ht * Vector3(-9.0, 7.5, -11.0), ht * Vector3(23.0, 1.5, 15.0)]
+	if _argument("--scheibe-suche") != "":  # einmalig: vier Ecken, um die Kamera mit Blick von der Strasse zu waehlen
+		var ecken := [Vector3(-9.0, 7.5, -11.0), Vector3(55.0, 7.5, -11.0), Vector3(-9.0, 7.5, 45.0), Vector3(55.0, 7.5, 45.0)]
+		Licht.tageszeit(720.0)
+		for i in ecken.size():
+			kamera.global_position = ht * ecken[i]
+			kamera.look_at(ht * Vector3(23.0, 1.5, 15.0), Vector3.UP)
+			await _bild(ordner, "scheibe-suche-%d" % i)
+	for zeit in [[720.0, "scheibe-1-hof-tag"], [1140.0, "scheibe-2-hof-abend"], [1175.0, "scheibe-2b-hof-1935"]]:
+		Licht.tageszeit(float(zeit[0]))
+		if bauer.menschen != null:
+			bauer.menschen.uhr_setzen(float(zeit[0]))
+		kamera.global_position = hof_kamera[0]
+		kamera.look_at(hof_kamera[1], Vector3.UP)
+		await _bild(ordner, str(zeit[1]))
+		if zeit[0] == 720.0:  # Messung am Hof: 60 Bilder, Software-Renderer, also nur Zeichenaufrufe und Dreiecke vergleichen
+			var start_us := Time.get_ticks_usec()
+			for i in 60:
+				await get_tree().process_frame
+			print("SCHEIBE-MESSUNG DrawCalls=%d Dreiecke=%d Bildzeit=%.1fms" % [
+				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME),
+				float(Time.get_ticks_usec() - start_us) / 60.0 / 1000.0])
+	Licht.tageszeit(720.0)
+	if autos.size() > 1:
+		var hofauto: Node3D = autos[1]
+		kamera.global_position = hofauto.global_transform * Vector3(1.5, 1.25, 2.7)
+		kamera.look_at(hofauto.global_transform * Vector3(0, 0.75, 0.2), Vector3.UP)
+		await _bild(ordner, "scheibe-3-auto-nah")
+	if figur == null:
+		_aus_oder_einsteigen()
+	if figur != null:
+		for i in 20:
+			await get_tree().physics_frame
+		var vorn := Vector3(sin(figur.modell.rotation.y), 0, cos(figur.modell.rotation.y))
+		var mitte := figur.global_position + Vector3(0, 1.1, 0)
+		kamera.global_position = mitte + vorn * 3.0 + vorn.cross(Vector3.UP) * 0.8 + Vector3(0, 0.35, 0)
+		kamera.look_at(mitte, Vector3.UP)
+		await _bild(ordner, "scheibe-4-figur-nah")
+	_licht_minute = minute_vorher
 
 
 ## Bildmodus der Probefahrt: ein Angebot aus einem neuen Spiel wird probegefahren - anfahren bis ueber 60, geradeaus

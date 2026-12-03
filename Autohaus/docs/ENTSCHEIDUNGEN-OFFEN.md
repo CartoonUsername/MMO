@@ -221,6 +221,56 @@
 **Vorschlag: lokal messen, Übermittlung standardmäßig aus, Opt-in getrennt abgefragt.** Für das Speichern oder Auslesen von Informationen auf dem Endgerät ist nach § 25 TTDSG (heute TDDDG) grundsätzlich eine Einwilligung nötig; für Analyse- und Trackingzwecke genügt **Opt-out nicht** (R5 §4.5). Die Ausschlussliste in R5 §9.4 nennt „Telemetrie ohne ausdrückliches, getrenntes Opt-in, Fremd-SDK, personenbezogene Kennungen" als nicht zulässig. Ersatz, der ohne Einwilligung funktioniert: eigene Erfolgsquoten über die Steam-Schnittstelle mit genau der Methode abrufen, mit der die 42 Vergleichsspiele gemessen wurden – das Skript liegt vor (R10 §S.3 Punkt 5). **Ehrliche Grenze:** Eine behördliche Orientierungshilfe speziell zu Spiel-Telemetrie wurde nicht gefunden; vor Veröffentlichung fachlich prüfen lassen. **Kein Rechtsrat** (R5 §4.5, §11).
 **Ohne Antwort:** Lokale Messdatei, nichts verlässt den Rechner, Opt-in-Dialog erst wenn gebraucht. **Spätestens:** M5. **Blockiert:** nichts im Bau, nur die Auswertung nach Release.
 
+## Fragen zur Vertikalscheibe (V31, 2026-12-03) – F18 bis F23
+
+Grundlage: `docs/kapitel/05c-Vertikalscheibe-Phase-A.md` (Bilder, Noten, Vermutungen, Vergleichsspiele, Plan). Der Inhaber hat am 2026-12-03 erlaubt, alles ohne Rückfrage durchzuziehen; die Entscheidungen unten gelten deshalb als **Vorschlag (Claude, autorisiert)**: konfigurierbar gebaut, jederzeit änderbar. Eine Antwort des Inhabers in Stichpunkten („F18: Compatibility reicht“) ersetzt den jeweiligen Vorschlag.
+
+### F18 · Renderer: Forward+ als Zielbild oder Compatibility als Grenze?
+**Worum es geht.** SSIL, SDFGI (globale Beleuchtung ohne Backen), VoxelGI und Decals gibt es in Godot 4.7 nur im Forward+-Renderer; der Compatibility-Renderer kann SSAO, Glow, Nebel und Spiegel-Sonden (Godot-Doku „Renderers“, Context7). Heute ist Forward+ in `project.godot` eingestellt, aber jedes Prüfbild im Container entsteht in Compatibility, und kein Hebel von Forward+ wird genutzt (keine GI, Ambient als feste Farbe, `licht.gd:25–27`).
+
+| Wahl | Bildwirkung | Aufwand | Risiko |
+|---|---|---|---|
+| **Forward+ als Zielbild, Compatibility als lesbarer Fallback** | weiches indirektes Licht, Kontaktschatten, Lack spiegelt Umgebung | mittel | zwei Lichtwelten pflegen; SDFGI kostet auf Steam Deck |
+| Nur Compatibility ausreizen | Himmel-Ambient, SSAO, Glow, Nebel; keine GI | niedrig | Schattenseiten bleiben grau, Deckel bei „gut“ |
+| Nur Forward+, kein Fallback | ein Bild für alle | niedrig | alte Rechner und Web-Export fallen weg |
+
+**Entscheidung (Vorschlag Claude, autorisiert): Forward+ als Zielbild, Compatibility bleibt lesbarer Fallback.** SDFGI und SSIL ab Stufe „hoch“, Ambient aus dem Himmel in allen Stufen, Steam-Deck-Stufe ohne SDFGI. Endgültig bestätigt wird das durch die Mac-Bilder M1–M4 (05c §6). **Spätestens:** vor Paket 2. **Blockiert:** Paket 1 nicht (es baut beides).
+
+### F19 · Ist der Hof der Hauptspielort?
+**Worum es geht.** Heute verwaltet der Spieler eine Tabelle (`spiel.tscn`), der 3D-Hof ist eine Nebenfunktion hinter zwei Knöpfen (V1 bestätigt). Alle Vergleichsspiele zeigen den Ort, nicht die Liste.
+
+| Wahl | Spielgefühl | Aufwand | Risiko |
+|---|---|---|---|
+| **Hof in 3D ist der Hauptbildschirm, Fenster als Overlays** | man sieht seine Autos stehen | hoch (4–5 Tage) | Draw Calls (+22 Autos gebacken), Bedienung mit Controller |
+| 3D-Vorschaufenster im 2D-Hauptbildschirm | Tabelle bleibt, Auto als Bild | mittel | halbe Lösung, zwei Lichtwelten |
+| Bleibt wie heute | nichts zu ändern | keiner | der Eindruck „ohne Grafik“ bleibt im Alltag |
+
+**Entscheidung (Vorschlag Claude, autorisiert): Hof als Hauptspielort** (Paket 3 in 05c §7). Bestand als 3D-Autos in `welt.tscn`, Klick öffnet das bestehende Fenster; Regelkern unverändert. **Spätestens:** Paket 3. **Blockiert:** nichts im Regelkern.
+
+### F20 · Stil schärfen oder behalten?
+**Worum es geht.** Kap. 05 §2.5 hat „Modellhof“ gewählt: stilisiert, weiche Kanten, warmes Abendlicht. Die Bilder zeigen Quader, Kugeln und Einfarbflächen; das ist nicht der Stil, sondern sein Fehlen.
+
+| Wahl | Bildwirkung | Aufwand | Risiko |
+|---|---|---|---|
+| **„Modellhof“ behalten und schärfen** (Mikrostruktur, AO, Kantenverschleiß, runde Silhouetten) | wie Tiny Glade/Parkitect: weich, reich, einheitlich | mittel | Disziplin: kein Fotorealismus hineinrutschen lassen |
+| Richtung Fotorealismus (PBR wie Car Dealer Simulator) | vertraut im Genre | hoch | eigene Loft-Autos fallen neben Foto-Umgebung ab; Figuren ohne Rig unhaltbar |
+| Richtung Flachfarben pur (Dorfromantik) | sehr ruhig | niedrig | Autos als Verkaufsobjekt brauchen Lack und Glanz |
+
+**Entscheidung (Vorschlag Claude, autorisiert): behalten und schärfen.** **Spätestens:** jetzt, gilt für alle Pakete. **Blockiert:** nichts.
+
+### F21 · CC0-Pakete einsetzen?
+**Worum es geht.** Texturen (ambientCG, Poly Haven), Himmel-HDRI (Poly Haven) und geriggte Figuren (Kenney, Quaternius) gibt es als CC0; alles andere (Autopakete echter Marken, KI-Fahrzeuge, Inhalte anderer Spiele) ist nach den Regeln des Inhabers ausgeschlossen.
+
+**Entscheidung (Vorschlag Claude, autorisiert): ja, nur CC0**, jedes Asset vor dem Einbau in `daten/assets.json` mit Quelle, Urheber und Lizenztext der Herstellerseite, danach `python3 tools/validate_assets.py`. Autos bleiben eigene Modelle. **Spätestens:** vor Paket 2. **Blockiert:** Paket 2 und 4.
+
+### F22 · Inhaltsrunden pausieren?
+**Entscheidung (Vorschlag Claude, autorisiert): ja**, AP116–AP118 und alle Markt-, Fest-, Garten- und Modellrunden ruhen bis zur Abnahme der Vertikalscheibe (V31). **Blockiert:** AP116–AP118.
+
+### F23 · Budget für Grafik?
+**Worum es geht.** Die fünf Pakete kommen mit CC0-Material aus. Bezahlte Konnektoren (Meshy für Modelle, Higgsfield für Konzeptbilder, Spatial Compiler für Gelände) könnten einzelne Schritte beschleunigen.
+
+**Entscheidung (Vorschlag Claude, autorisiert): 0 €.** Kein bezahlter Konnektor ohne vorher gezeigten Preis und ausdrückliches Ja des Inhabers; die Pakete sind so geplant, dass sie ohne auskommen. **Spätestens:** gilt sofort. **Blockiert:** nichts.
+
 ## Die fünf Entscheidungen, die am meisten verändern
 
 | Rang | Frage | Warum gerade diese | Spätestens |
