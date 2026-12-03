@@ -463,6 +463,132 @@ func test_backen_spart_flaechen_und_teilt_materialien() -> void:
 	b.free()
 
 
+func _zustand_optik() -> Dictionary:
+	return lade_json("res://daten/kern/zustand_optik.json")
+
+
+## Alle Teile mit Autolack unter knoten (gebacken oder nicht).
+func _lackteile(knoten: Node) -> Array:
+	var aus: Array = []
+	if knoten is MeshInstance3D and FahrzeugZustand._hat_lack(knoten as MeshInstance3D):
+		aus.append(knoten)
+	for k in knoten.get_children():
+		aus.append_array(_lackteile(k))
+	return aus
+
+
+func _lackmaterial(mi: MeshInstance3D) -> ShaderMaterial:
+	for s in mi.mesh.get_surface_count():
+		var m := mi.mesh.surface_get_material(s)
+		if FahrzeugZustand._ist_lack(m):
+			return m as ShaderMaterial
+	return mi.material_override as ShaderMaterial
+
+
+func test_zustand_optik_folgt_den_stufen() -> void:
+	# AP114: hoehere Stufe heisst nie weniger Abnutzung; neuwertig ohne Kratzer, Rost und Dellen; platt nur in Stufe 5.
+	var d := _zustand_optik()
+	var vorher := {}
+	for stufe in range(1, 6):
+		var o := FahrzeugZustand.aus_stufe(d, stufe, 10.0, 5)
+		if stufe == 1:
+			pruefe_nahe(float(o["kratzer"]) + float(o["rost"]) + float(o["dellen"]), 0.0, 1e-9, "Stufe 1 makellos")
+		if not vorher.is_empty():
+			pruefe_wahr(float(o["glanz"]) <= float(vorher["glanz"]), "Glanz faellt bei Stufe %d" % stufe)
+			for k in ["schmutz", "kratzer", "rost", "bleiche", "dellen", "reifen_abnutzung"]:
+				pruefe_wahr(float(o[k]) >= float(vorher[k]), "%s steigt bei Stufe %d" % [k, stufe])
+		pruefe_gleich(bool(o["platt"]), stufe == 5, "platt bei Stufe %d" % stufe)
+		vorher = o
+	# Alter: mehr Ausbleichen und mehr Rost bei gleicher Stufe
+	var jung := FahrzeugZustand.aus_stufe(d, 3, 2.0)
+	var alt := FahrzeugZustand.aus_stufe(d, 3, 20.0)
+	pruefe_wahr(float(alt["bleiche"]) > float(jung["bleiche"]), "Alter bleicht aus")
+	pruefe_wahr(float(alt["rost"]) > float(jung["rost"]), "Alter rostet")
+	pruefe_nahe(float(FahrzeugZustand.aus_stufe(d, 2, 3.0)["bleiche"]), 0.0, 1e-9, "junger guter Lack bleicht nicht")
+
+
+func test_zustand_aufbereitung_und_standzeit() -> void:
+	# AP114: Aufbereitung macht sauberer und glaenzender, laesst Kratzer und Rost stehen; Standzeit staubt bis zur Grenze ein.
+	var d := _zustand_optik()
+	var z := {"lack": 4, "karosserie": 4, "reifen": 3}
+	var roh := FahrzeugZustand.optik(d, z, 12.0, 60)
+	var premium := FahrzeugZustand.optik(d, z, 12.0, 60, "premium")
+	var basis := FahrzeugZustand.optik(d, z, 12.0, 60, "basis")
+	pruefe_wahr(float(premium["glanz"]) > float(basis["glanz"]) and float(basis["glanz"]) > float(roh["glanz"]), "Glanz steigt mit dem Umfang")
+	pruefe_wahr(float(premium["schmutz"]) < float(basis["schmutz"]) and float(basis["schmutz"]) < float(roh["schmutz"]), "Schmutz faellt mit dem Umfang")
+	for k in ["kratzer", "rost", "bleiche", "dellen"]:
+		pruefe_nahe(float(premium[k]), float(roh[k]), 1e-9, k + " bleibt nach der Aufbereitung")
+	var frisch := float(FahrzeugZustand.optik(d, z, 12.0, 0)["schmutz"])
+	var ewig := float(FahrzeugZustand.optik(d, z, 12.0, 9000)["schmutz"])
+	pruefe_nahe(ewig - frisch, float(d["standzeit_schmutz"]["hoechstens"]), 1e-6, "Standzeit-Schmutz hat eine Grenze")
+	pruefe_wahr(float(roh["schmutz"]) > frisch, "60 Markttage Standzeit staubt ein")
+	pruefe_gleich(FahrzeugZustand.optik(d, z, 12.0, 0, "", -1234)["saat"], 1234 % 997, "Saat nicht negativ")
+
+
+func test_zustand_parkend_und_verkehr() -> void:
+	# AP114: fahrende Autos sind nie in Stufe 5 (nicht fahrbereit), parkende koennen es sein; Alter bleibt in der Spanne.
+	var d := _zustand_optik()
+	var hoechste_verkehr := 0.0
+	var platt_parkend := 0
+	for i in 101:
+		var u := minf(i / 100.0, 0.9999)
+		var v := FahrzeugZustand.zufaellig(d, "verkehr", u, u, i)
+		pruefe_wahr(not bool(v["platt"]), "Verkehr ohne platten Reifen bei u=%.2f" % u)
+		hoechste_verkehr = maxf(hoechste_verkehr, float(v["kratzer"]))
+		if bool(FahrzeugZustand.zufaellig(d, "parkend", u, u, i)["platt"]):
+			platt_parkend += 1
+	pruefe_nahe(hoechste_verkehr, float(d["lack"]["4"]["kratzer"]), 1e-9, "Verkehr hoechstens Stufe 4")
+	pruefe_wahr(platt_parkend > 0, "parkende Autos auch in Stufe 5")
+	pruefe_nahe(float(FahrzeugZustand.zufaellig(d, "verkehr", 0.0, 0.0, 1)["kratzer"]), 0.0, 1e-9, "u=0 ergibt Stufe 1")
+
+
+func test_zustand_am_modell() -> void:
+	# AP114: die Lackschichten landen als Instanz-Werte an jedem Teil mit Autolack, gebacken und ungebacken, sonst nirgends.
+	var d := _zustand_optik()
+	var o := FahrzeugZustand.aus_stufe(d, 4, 15.0, 42)
+	var soll := Vector4(float(o["kratzer"]), float(o["rost"]), float(o["bleiche"]), float(o["dellen"]))
+	for backen in [false, true]:
+		var m := FahrzeugModell.baue(typen["mittelklasse"], Color.RED, FahrzeugZustand.baudaten(o), "", true)
+		if backen:
+			FahrzeugModell.backe(m)
+		var teile := _lackteile(m)
+		pruefe_wahr(teile.size() >= 1, "Lackteile gefunden (gebacken %s)" % backen)
+		pruefe_gleich(FahrzeugZustand.anwenden(m, o), teile.size(), "jedes Lackteil gesetzt (gebacken %s)" % backen)
+		for mi: MeshInstance3D in teile:
+			pruefe_gleich(mi.get_instance_shader_parameter("abnutzung"), soll, "Abnutzung an " + mi.name)
+			var p: Vector4 = mi.get_instance_shader_parameter("pflege")
+			pruefe_nahe(p.x + p.y, 0.0, 1e-9, "ohne Basis kein Versatz an " + mi.name)
+			pruefe_nahe(p.z, 42.0, 1e-9, "Saat an " + mi.name)
+			pruefe_nahe(float(_lackmaterial(mi).get_shader_parameter("schmutz")), float(o["schmutz"]), 1e-6, "Schmutz im Material")
+		m.free()
+	# Kopie eines Vorbilds: Schmutz und Glanz als Versatz zur Basis
+	var vorbild := FahrzeugModell.baue(typen["kompaktklasse"], Color.BLUE, {"schmutz": 0.25, "glanz": 0.55}, "", false)
+	FahrzeugZustand.anwenden(vorbild, o, 0.25, 0.55)
+	var p2: Vector4 = (_lackteile(vorbild)[0] as MeshInstance3D).get_instance_shader_parameter("pflege")
+	pruefe_nahe(p2.x, float(o["schmutz"]) - 0.25, 1e-6, "Schmutzversatz")
+	pruefe_nahe(p2.y, float(o["glanz"]) - 0.55, 1e-6, "Glanzversatz")
+	vorbild.free()
+
+
+func test_zustand_am_fahrbaren_auto() -> void:
+	# AP114: ohne Optik baut das fahrbare Auto wie vorher (Schmutz 0,15, keine Instanz-Werte); mit Optik nimmt es sie an.
+	var leer := FahrbaresAuto.erzeuge(typen["kompaktklasse"], Color.WHITE, {}, "leer")
+	for mi: MeshInstance3D in _lackteile(leer):
+		pruefe_nahe(float(_lackmaterial(mi).get_shader_parameter("schmutz")), 0.15, 1e-6, "Schmutz wie vorher an " + mi.name)
+		var ab: Variant = mi.get_instance_shader_parameter("abnutzung")  # ungesetzt: null oder Shader-Vorgabe 0
+		pruefe_wahr(ab == null or ab == Vector4.ZERO, "keine Abnutzung an %s (%s)" % [mi.name, ab])
+	pruefe_wahr(_lackteile(leer).size() >= 1, "Lackteile am leeren Auto")
+	var o := FahrzeugZustand.aus_stufe(_zustand_optik(), 5, 20.0, 3)
+	var alt := FahrbaresAuto.erzeuge(typen["kompaktklasse"], Color.WHITE, {}, "alt", "", o)
+	var teile := _lackteile(alt)
+	pruefe_wahr(teile.size() >= 1, "Lackteile am alten Auto")
+	for mi: MeshInstance3D in teile:
+		pruefe_nahe(float(_lackmaterial(mi).get_shader_parameter("schmutz")), float(o["schmutz"]), 1e-6, "Schmutz aus der Optik")
+		pruefe_nahe((mi.get_instance_shader_parameter("abnutzung") as Vector4).y, float(o["rost"]), 1e-6, "Rost am " + mi.name)
+	leer.free()
+	alt.free()
+
+
 func test_spielfigur_modell() -> void:
 	# AP20: die Figur steht auf dem Boden, ist rund 1,8 m gross und nimmt die Farben aus den Paletten.
 	var f := Spielfigur.baue({"haut": 3, "haar": 7, "kleidung": 2})

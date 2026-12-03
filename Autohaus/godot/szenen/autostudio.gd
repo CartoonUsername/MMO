@@ -17,6 +17,12 @@ func _ready() -> void:
 	bm.set_shader_parameter("trocken", 0.0)
 	boden.material_override = bm
 	add_child(boden)
+	if OS.get_cmdline_user_args().has("--zustand"):
+		_zustandsreihen()
+		var ziel_z := _argument("--auto-bilder")
+		if ziel_z != "":
+			_zustandsbilder.call_deferred(ziel_z)
+		return
 	if OS.get_cmdline_user_args().has("--modelle"):
 		pm.size = Vector2(160, 420)
 		boden.position = Vector3(0, 0, -170)
@@ -120,6 +126,53 @@ func _modellbilder(ordner: String) -> void:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(ordner.path_join(str(r[0]) + ".png"))
 		print("Bild: " + str(r[0]))
+	print("STUDIO-FERTIG")
+	get_tree().quit()
+
+
+## AP114: Zustandsstufen 1 bis 5 (Lack, Karosserie, Reifen) an zwei Modellen, dahinter das Bild vor AP114
+## (fest Schmutz 0,15 und Glanz 0,6). Start: autostudio.tscn -- --zustand --auto-bilder <ordner>
+const ZUSTAND_ALTER := [2.0, 5.0, 10.0, 15.0, 22.0]
+
+
+func _zustandsreihen() -> void:
+	var zd := FahrzeugZustand.daten()
+	var plaene := {}
+	for t in FahrzeugFormen.aus_daten():
+		plaene[t["modell"]] = t
+	var reihen := [["vorlander_kurant", "silber", 0.0, true], ["mirell_velmara", "rot", -7.0, true], ["mirell_velmara", "rot", -14.0, false]]
+	for r in reihen:
+		var plan: Dictionary = plaene.get(r[0], FahrzeugFormen.aus_daten()[0])
+		for stufe in range(1, 6):
+			var o := FahrzeugZustand.aus_stufe(zd, stufe, ZUSTAND_ALTER[stufe - 1], stufe * 101)
+			var bau := FahrzeugZustand.baudaten(o) if r[3] else {"schmutz": 0.15, "glanz": 0.6}
+			var m := FahrzeugModell.baue(plan, Daten.farbe(str(r[1])), bau)
+			FahrzeugModell.backe(m)
+			if r[3]:
+				FahrzeugZustand.anwenden(m, o)
+			m.position = Vector3((stufe - 3) * 4.4, 0, float(r[2]))
+			m.rotation_degrees = Vector3(0, 236, 0)  # Fahrerseite und Front zur Kamera
+			m.name = "Stufe_%d_%s" % [stufe, "neu" if r[3] else "vorher"]
+			add_child(m)
+
+
+func _zustandsbilder(ordner: String) -> void:
+	DirAccess.make_dir_recursive_absolute(ordner)
+	var kamera := Camera3D.new()
+	kamera.fov = 40
+	add_child(kamera)
+	kamera.current = true
+	for blick in [["zustand-1-reihen", Vector3(0.0, 6.0, 15.0), Vector3(0, 0.2, -6.0)],
+			["zustand-2-nah-stufe4", Vector3(3.8, 1.2, 4.2), Vector3(4.4, 0.6, 0.0)],
+			["zustand-3-nah-stufe5", Vector3(8.4, 1.1, 3.8), Vector3(8.8, 0.55, 0.0)],
+			["zustand-4-rot-nah", Vector3(5.0, 1.6, -2.6), Vector3(6.6, 0.7, -7.0)],
+			["zustand-5-aus-40m", Vector3(4.0, 3.5, 40.0), Vector3(0, 0.6, -2.0)]]:
+		kamera.look_at_from_position(blick[1], blick[2])
+		for f in 8:
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(ordner.path_join(blick[0] + ".png"))
+		print("Bild: " + blick[0])
 	print("STUDIO-FERTIG")
 	get_tree().quit()
 

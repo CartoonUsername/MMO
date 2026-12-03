@@ -23,6 +23,7 @@ const SCHALTZEIT := {1: 0.25, 2: 0.25, 3: 0.7, 4: 1.1, 5: 1.6}
 
 var typ: Dictionary
 var zustand: Dictionary = {}
+var optik: Dictionary = {}  # AP114: Zustand fuers Bild (FahrzeugZustand); leer = wie vorher
 var titel := ""
 var fid := ""
 var gas := 0.0
@@ -43,10 +44,12 @@ const BREMSANTEIL_VORN := 1.2   ## je Rad vorn; hinten 0,8 (Summe wie vorher, Br
 const BREMSANTEIL_HINTEN := 0.8
 
 
-static func erzeuge(p_typ: Dictionary, lack: Color, p_zustand: Dictionary, p_titel: String, p_fid: String = "") -> FahrbaresAuto:
+static func erzeuge(p_typ: Dictionary, lack: Color, p_zustand: Dictionary, p_titel: String, p_fid: String = "",
+		p_optik: Dictionary = {}) -> FahrbaresAuto:
 	var a := FahrbaresAuto.new()
 	a.typ = p_typ
 	a.zustand = p_zustand
+	a.optik = p_optik
 	a.titel = p_titel
 	a.fid = p_fid
 	a._baue(lack)
@@ -82,10 +85,13 @@ func _baue(lack: Color) -> void:
 	form.shape = quader
 	form.position = Vector3(0, bf + 0.05 + (H - bf - 0.05) * 0.5, 0)
 	add_child(form)
-	var modell := FahrzeugModell.baue(typ, lack, {"schmutz": 0.15, "glanz": 0.6}, "", false)
+	var basis := {"schmutz": 0.15, "glanz": 0.6} if optik.is_empty() else FahrzeugZustand.baudaten(optik)
+	var modell := FahrzeugModell.baue(typ, lack, basis, "", false)
 	if not OS.get_cmdline_user_args().has("--ohne-backen"):
 		FahrzeugModell.backe(modell)
 		FahrzeugModell.mit_fernmodell(modell, 40.0, 600.0)  # AP84
+	if not optik.is_empty():
+		FahrzeugZustand.anwenden(modell, optik)  # AP114: Kratzer, Rost, Ausbleichen, Dellen
 	modell.rotation_degrees = Vector3(0, 180, 0)
 	add_child(modell)
 	var weich := stufe("fahrwerk") >= 3
@@ -111,7 +117,7 @@ func _baue(lack: Color) -> void:
 			if w.use_as_steering:
 				_raeder_lenk.append(w)
 			_raeder.append(w)
-			var r := FahrzeugModell.rad(typ)
+			var r := FahrzeugModell.rad(typ, float(optik.get("reifen_abnutzung", 0.0)))
 			if not OS.get_cmdline_user_args().has("--ohne-backen"):
 				FahrzeugModell.backe_teil(r)
 			r.position.x = seite * FahrzeugModell.rad_versatz(typ)  # nur Optik, die Radphysik bleibt auf der Spur

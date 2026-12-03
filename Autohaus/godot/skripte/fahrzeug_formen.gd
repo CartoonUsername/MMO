@@ -111,3 +111,15 @@ static func aus_daten() -> Array:
 ## Bauplaene eines Grundtyps (Segment), etwa fuer Parkplaetze mit Typvorgabe.
 static func mit_basis(basis: String) -> Array:
 	return aus_daten().filter(func(t): return str(t.get("basis", "")) == basis)
+
+
+## AP114: Bauplan fuer ein Fahrzeug des Regelkerns (Segment, Marke, Alter): Grundtyp mit Markengesicht und Epoche.
+## Ohne Formdaten der Grundtyp; leer, wenn das Segment keinen Grundtyp hat.
+static func fuer_fahrzeug(f: Dictionary, bezugsjahr: int) -> Dictionary:
+	var typen: Dictionary = Daten.fahrzeuge.get("typen", {})
+	var typ: Dictionary = typen.get(str(f.get("segment", "")), {})
+	var formen: Dictionary = Daten.k("fahrzeug_formen")
+	if typ.is_empty() or formen.is_empty():
+		return typ
+	var baujahr := bezugsjahr - int(round(float(f.get("alter_jahre", 5.0))))
+	return bauplan_aus(formen, typen, str(f.get("marke", "")), str(f["segment"]), baujahr)

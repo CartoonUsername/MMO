@@ -9,6 +9,8 @@ extends RefCounted
 
 const GLAS := Color(0.17, 0.21, 0.26)  # 2026-12-01: heller, die Scheiben wirkten wie schwarze Loecher
 const REIFEN := Color(0.055, 0.055, 0.06)
+const REIFEN_ALT := Color(0.17, 0.16, 0.15)  # AP114: verwittertes Gummi (Gestaltungswert, Vorschlag Claude)
+const PLATT_HOEHE := 0.86  # AP114: platter Reifen, Hoehe relativ zum Raddurchmesser
 const FELGE := Color(0.74, 0.76, 0.80)
 const CHROM := Color(0.82, 0.84, 0.88)
 const DUNKEL := Color(0.09, 0.10, 0.11)
@@ -44,6 +46,11 @@ static func baue(typ: Dictionary, lack: Color, zustand: Dictionary = {}, bauform
 	# Unterbau mit ausgeschnittenen Radlaeufen und Schulterkante, darauf ein eigenes Fensterhaus mit Saeulen und
 	# einzelnen Scheiben. Vorher war alles ein runder Schlauch mit aufgeklebtem Fensterband.
 	var k := _karosserie(wurzel, typ, bauform, mat_lack, mat_glas, mat_dunkel, mat_dach)
+	# AP114: Masse und Achsen fuer die Zustandsschichten des Lacks (Rost an Radlaeufen und Schwellern, Dellen)
+	for ml in [mat_lack, mat_dach]:
+		if ml != null:
+			(ml as ShaderMaterial).set_shader_parameter("masse", Vector4(L, B, hu, bf))
+			(ml as ShaderMaterial).set_shader_parameter("achsen", Vector4(radstand, rad_d * 0.5, float(k["radlauf"]), 0.0))
 	var w_vorn: float = k["breite_vorn"]
 	var w_hinten: float = k["breite_hinten"]
 
@@ -108,12 +115,20 @@ static func baue(typ: Dictionary, lack: Color, zustand: Dictionary = {}, bauform
 	_anbauten(wurzel, typ, form, bauform, k, mat_lack, mat_dunkel, mat_chrom)
 
 	if mit_raedern:
+		# AP114: Reifen nach Zustand; ein platter Reifen (nur stehende Modelle) an einer Ecke nach Saat
+		var abgefahren := float(zustand.get("reifen_abnutzung", 0.0))
+		var platt_ecke := int(zustand.get("saat", 0)) % 4 if bool(zustand.get("platt", false)) else -1
+		var ecke := 0
 		for seite in [-1, 1]:
 			for achse in [-1, 1]:
-				var r := rad(typ)
+				var r := rad(typ, abgefahren)
 				r.position = Vector3(seite * (spur * 0.5 + rad_versatz(typ)), rad_d * 0.5, achse * radstand * 0.5)
+				if ecke == platt_ecke:
+					r.scale = Vector3(1.0, PLATT_HOEHE, 1.0 + (1.0 - PLATT_HOEHE) * 0.5)
+					r.position.y = rad_d * 0.5 * PLATT_HOEHE
 				r.name = "Rad_%d_%d" % [seite, achse]
 				wurzel.add_child(r)
+				ecke += 1
 	return wurzel
 
 
@@ -124,7 +139,7 @@ static func rad_versatz(typ: Dictionary) -> float:
 
 
 ## Ein Rad: Reifen, Speichenfelge mit fuenf Speichen, Nabe, Bremsscheibe. Achse entlang X.
-static func rad(typ: Dictionary) -> Node3D:
+static func rad(typ: Dictionary, abgefahren: float = 0.0) -> Node3D:
 	# Schichten von aussen nach innen, jede etwas breiter als die vorige, damit sie seitlich sichtbar bleibt.
 	# Felgenstil nach Klasse (Vorschlag Claude 2026-12-01): kleine Einsteigerautos fahren Stahlfelgen mit
 	# Radkappe, Mittelklasse fuenf Speichen, grosse und sportliche Wagen zehn schmale Speichen.
@@ -132,11 +147,12 @@ static func rad(typ: Dictionary) -> Node3D:
 	var d := float(typ["raddurchmesser"])
 	var b := float(typ["radbreite"])
 	var stil := felgenstil(typ)
-	var reifen := material(REIFEN, 0.9, 0.0)
+	# AP114: abgefahrene, alte Reifen werden grau und stumpf
+	var reifen := material(REIFEN.lerp(REIFEN_ALT, abgefahren), 0.9 + abgefahren * 0.1, 0.0)
 	var flanke := zylinder(d * 0.5, b, reifen)
 	flanke.rotation_degrees = Vector3(0, 0, 90)
 	r.add_child(flanke)
-	var lauf := zylinder(d * 0.47, b + 0.016, material(Color(0.075, 0.075, 0.08), 0.85, 0.0))  # Flanke leicht heller abgesetzt
+	var lauf := zylinder(d * 0.47, b + 0.016, material(Color(0.075, 0.075, 0.08).lerp(REIFEN_ALT * 1.15, abgefahren), 0.85 + abgefahren * 0.15, 0.0))  # Flanke leicht heller abgesetzt
 	lauf.rotation_degrees = Vector3(0, 0, 90)
 	r.add_child(lauf)
 	if stil == "stahl":
@@ -1090,6 +1106,10 @@ static func mit_fernmodell(modell: Node3D, ab: float, bis: float) -> void:
 					farbe = Color(0.4, 0.4, 0.42)  # Sammelflaeche: mittleres Grau statt Einzelfarben
 			elif mat is ShaderMaterial and (mat as ShaderMaterial).get_shader_parameter("farbe") != null:
 				farbe = (mat as ShaderMaterial).get_shader_parameter("farbe")
+				# AP114: Schmutz bleibt auch von weitem sichtbar (Kap. 05 Abschnitt 6.3 Regel 1)
+				var sm: Variant = (mat as ShaderMaterial).get_shader_parameter("schmutz")
+				if sm != null:
+					farbe = farbe.lerp(Color(0.34, 0.33, 0.30), clampf(float(sm) * 0.5, 0.0, 0.45))
 			_anhaengen(st, m.mesh, s, t, farbe)
 		m.visibility_range_end = ab
 		m.visibility_range_end_margin = 4.0

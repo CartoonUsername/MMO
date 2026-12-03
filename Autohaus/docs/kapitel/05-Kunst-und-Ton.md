@@ -299,6 +299,24 @@ Dazu drei neue Bauformen: Pritsche mit Einzelkabine, Hochdachkombi, kastenförmi
 
 Asset `shader_zustand` 24 h (M2) und `shader_dellen` 12 h (M3). Eine Rauschtextur, kein weiteres Bild. Zum Vergleich: Ein Texturansatz mit je drei Zustandsvarianten für 64 Modelle wären 192 Texturensätze.
 
+### 6.5 Umgesetzt (AP114, gebaut 2026-12-03, Vorschlag Claude)
+
+Gebaut ist §6.2 ohne Textur und ohne Decals im Lackshader `godot/shader/autolack.gdshader`; die Zahlen stehen in `daten/zustand_optik.json`, die Übersetzung macht `FahrzeugZustand` (Godot). Je Auto zwei Instanz-Werte (`instance uniform`), darum können Kopien eines Vorbilds (parkende Autos) verschieden alt aussehen, ohne eigenes Material.
+
+| Schicht | Steuergröße im Spiel | so gebaut |
+|---|---|---|
+| Schmutz | Stufe `lack`, Standzeit auf dem Hof (+0,08 je 30 Markttage, höchstens +0,3), Aufbereitung | unten stärker, mit Rauschflecken; Aufbereitung `basis`/`standard`/`premium` mal 0,3/0,2/0,1 |
+| Glanz | Stufe `lack`, Aufbereitung (+0,05/+0,15/+0,2) | Rauheit, Metall und Klarlack wie `FahrzeugModell.lackmaterial` |
+| Ausbleichen | Alter (ab 8 Jahren, bis 0,55 mit 25 Jahren) plus Stufe `lack` | oben stärker, blasser und heller: Rot wird rosa |
+| Kratzer | Stufe `lack` | feine helle Striche an den Seiten zwischen Schweller und Schulter und an den Stoßfängerecken; verblassen mit der Entfernung |
+| Rost | Stufe `karosserie` × Alterskurve | Flecken an Radläufen, Schwellern und Heckkante, heller Blasenrand, Farbe `#7A3B1E` → `#B5622E`, matt |
+| Dellen | Stufe `karosserie` (Stufe 3: 1, Stufe 4: 2, Stufe 5: 4) | Mulden an den Seiten, die Normale kippt, der Lichtreflex bricht (nur Normalen, keine Vertex-Verschiebung) |
+| Reifen | Stufe `reifen` | Gummi grauer und rauer; Stufe 5 ein platter Reifen (nur stehende Modelle) |
+
+Stufe 1 hat weder Kratzer noch Rost noch Dellen, die Aufbereitung lässt Kratzer und Rost stehen (§6.3 Regel 5). Wer kein Fahrzeug des Regelkerns ist, bekommt Stufe und Alter aus Gewichten: parkende Autos auch Stufe 5, fahrende nie (nicht fahrbereit). Ohne Zustandsdaten sind alle Schichten 0 und der Shader rechnet genau wie vorher. Prüfansicht `autostudio.tscn -- --zustand --auto-bilder <ordner>`, Montage `docs/bilder/grafik/ap114-zustand.png`.
+
+**Bewusst noch nicht:** „Teile in anderem Ton" (verschwiegener Unfall) verriete verborgenes Wissen des Regelkerns vor der Sichtprüfung und gehört zu den Inspektionsregeln (K9, R2 §20.4); Laub und Jahreszeitfarbe des Schmutzes; platter Reifen an fahrbaren und kopierten parkenden Autos; das Fernmodell (ab 35–40 m) zeigt nur Schmutz, keine Instanz-Schichten. Folge für das Spiel: Verkäufer- und Probefahrtauto zeigen ihren Zustand jetzt schon vor der Sichtprüfung, so wie ein echtes Auto auf dem Hof.
+
 ---
 
 ## 7. Hof, Gebäude und Ausbaustufen

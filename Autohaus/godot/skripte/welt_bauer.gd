@@ -1473,6 +1473,8 @@ const PARK_TYPEN := {"seegrund": ["oberklasse", "cabrio_roadster", "suv_gelaende
 	"grauthal_mitte": ["kompaktklasse", "mittelklasse", "kleinstwagen", "oberklasse"]}
 const PARK_FARBEN := ["silber", "schwarz", "weiss", "dunkelblau", "rot", "grau", "gruen", "blau"]
 const PARK_HOECHSTENS := 120  # AP83: dazu Stellflaechen an Nordkranz und Auktionshalle
+const PARK_SCHMUTZ := 0.25  # Grundwerte der parkenden Vorbilder; AP114 verschiebt sie je Kopie
+const PARK_GLANZ := 0.55
 ## Ziegelrot, Altrot, Anthrazit, Braun, Schiefergrau (AP103: dazu Schiefer fuer Mansarden und Villen)
 const DACHFARBEN := [Color(0.50, 0.24, 0.17), Color(0.42, 0.20, 0.15), Color(0.26, 0.26, 0.28), Color(0.36, 0.30, 0.26),
 	Color(0.30, 0.32, 0.36), Color(0.55, 0.30, 0.20)]
@@ -1726,6 +1728,7 @@ func _parkende_autos() -> void:
 				seite = -seite
 	var vorbilder := {}
 	var n := 0
+	var zd := FahrzeugZustand.daten()  # AP114
 	for l in lagen:
 		if n >= int(PARK_HOECHSTENS * minf(1.0, _sicht_faktor)):
 			break
@@ -1742,13 +1745,16 @@ func _parkende_autos() -> void:
 		var plan: Dictionary = plaene[int(_hash(q, 33.0) * plaene.size()) % plaene.size()] if not plaene.is_empty() else typen[typ_id]
 		var schluessel := str(plan.get("modell", typ_id)) + ":" + farbe
 		if not vorbilder.has(schluessel):
-			var m := FahrzeugModell.baue(plan, Daten.farbe(farbe), {"schmutz": 0.25, "glanz": 0.55}, "", true)
+			var m := FahrzeugModell.baue(plan, Daten.farbe(farbe), {"schmutz": PARK_SCHMUTZ, "glanz": PARK_GLANZ}, "", true)
 			FahrzeugModell.backe(m)
 			FahrzeugModell.mit_fernmodell(m, 35.0, 160.0 * _sicht_faktor)  # AP84
 			vorbilder[schluessel] = m
 		var kopie: Node3D = (vorbilder[schluessel] as Node3D).duplicate()
 		kopie.name = "Parkend_%d" % n  # text-ok: Knotenname
 		kopie.transform = Transform3D(Basis(Vector3.UP, float(l[1]) + PI), Vector3(q.x, 0.0, q.y))  # Modellfront -Z
+		if not zd.is_empty():  # AP114: jede Kopie eigen alt und gepflegt (Instanzwerte, das Vorbild bleibt geteilt)
+			var o := FahrzeugZustand.zufaellig(zd, "parkend", _hash(q, 34.0), _hash(q, 35.0), int(_hash(q, 36.0) * 997.0))
+			FahrzeugZustand.anwenden(kopie, o, PARK_SCHMUTZ, PARK_GLANZ)
 		add_child(kopie)
 		if l.size() > 3:
 			parkbuchten.append([q, float(l[1])])

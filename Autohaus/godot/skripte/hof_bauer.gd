@@ -569,12 +569,22 @@ func _fahrzeuge() -> void:
 		if not formen.is_empty():
 			var marke := str(f.get("modell", "")).get_slice(" ", 0).to_lower()
 			typ = FahrzeugFormen.bauplan_aus(formen, typen, marke, str(f.get("typ", "")), int(f.get("baujahr", 2015)))
+		# AP114: Gesamtstufe des Beispielbestands auf Lack, Karosserie und Reifen; Alter aus dem Baujahr
+		var stufe := int(f.get("zustand", 3))
+		var zustand := Daten.zustand_optik(stufe)
+		var zd := FahrzeugZustand.daten()
+		var optik := {}
+		if not zd.is_empty():
+			optik = FahrzeugZustand.aus_stufe(zd, stufe, float(int(zd["bezugsjahr"]) - int(f.get("baujahr", 2015))), hash(str(f.get("id", ""))))
+			zustand = FahrzeugZustand.baudaten(optik)
 		var knoten := FahrzeugBauer.baue(
 			typ,
 			Daten.farbe(String(f.get("farbe", "grau"))),
-			Daten.zustand_optik(int(f.get("zustand", 3))),
+			zustand,
 			""
 		)
+		if not optik.is_empty():
+			FahrzeugZustand.anwenden(knoten, optik)
 		knoten.position = info["pos"] + Vector3(0, float(f.get("angehoben", 0.0)), 0)
 		knoten.rotation_degrees = Vector3(0, float(info["drehung"]), 0)
 		knoten.name = "Fahrzeug_" + String(f.get("id", "?"))

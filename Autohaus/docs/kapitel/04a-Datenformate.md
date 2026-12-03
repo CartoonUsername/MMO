@@ -46,6 +46,7 @@ Ergebnis am 2026-11-28 (letzter Lauf): `IN ORDNUNG: 0 Fehler, 52 Warnungen, 7 Hi
 | `daten/welt.json` | W1 | 145 KB | 4 Regionen, 16 Straßen, 32 Orte, 18 Figuren, 39 Beziehungen | `validate_welt.py` |
 | `daten/fahrzeuge.json` | W2 | 330 KB | 64 Modelle | `validate_fahrzeuge.py` |
 | `daten/fahrzeug_formen.json` | 05 §5.7 | 14 KB | 5 Epochen, 8 Markengesichter, 64 Baupläne | `validate_fahrzeug_formen.py` |
+| `daten/zustand_optik.json` | 05 §6.5 | 4 KB | 3 Bauteile je 5 Stufen, 2 Alterskurven, 3 Aufbereitungen | `validate_zustand_optik.py` |
 | `daten/ui_texte.json` | 03 / U1 | 62 KB | 291 Schlüssel, 21 Bildschirme, 26 Bereiche | `validate_ui_texte.py` |
 | `daten/erfolge.json` | K3 | 230 KB | 96 Erfolge, 12 Gruppen, 9 Sammlungen, 14 Bestleistungen, 13 Serien | `validate_erfolge.py` |
 | `daten/verhandlung.json` | K2 | 196 KB | 9 Gesprächsschritte, 35 Einwände, 38 Züge, 16 Kundentypen | `verhandlungssim.py` |
@@ -131,6 +132,13 @@ Geplant, noch nicht vorhanden (nur Hinweis, kein Fehler): `kunden.json` (K2/K6).
 - **Pflichtfelder:** `teile` (erlaubte Grills, Scheinwerfer, Rückleuchten, Spoiler, Stoßfänger, Felgen, Anbauten), `grenzen` (Faktoren je Maß und Form, Mindestüberhang, Kabinenhöhe), `bauform_je_karosserie`, `epochen` (aufsteigend nach `bis`), `marken`, `modelle` (je Katalog-id, optional `basis`, `masse`, Teile, `extras`, `_gestalt`).
 - **Schreibt:** 05 (Vorschlag Claude). **Liest:** `godot/skripte/fahrzeug_formen.gd` (Verkehr, Parkplätze, Hof, Autostudio).
 - **Prüfung:** `validate_fahrzeug_formen.py` (B1–B6, auch Baubarkeit und Unterscheidbarkeit).
+
+### 3.5b `daten/zustand_optik.json` – Zustand am Modell sichtbar (AP114)
+
+- **Zweck:** übersetzt den Zustand eines Fahrzeugs (Bauteilstufen 1–5 aus K9 für `lack`, `karosserie`, `reifen`; Alter; Standzeit; Aufbereitung) in Werte für den Lackshader. Nur Optik, keine Spielregel.
+- **Pflichtfelder:** `lack` (glanz, schmutz, kratzer je Stufe), `karosserie` (rost, dellen), `reifen` (abgefahren, `platt` nur Stufe 5), `rost_nach_alter`, `bleiche_nach_alter` (Stützpunkte [Jahre, Wert]), `bleiche_je_lackstufe`, `standzeit_schmutz`, `aufbereitung` (Umfänge aus `betrieb.json`), `parkend` und `verkehr` (Stufengewichte, Altersspanne), `bezugsjahr`, `_quelle`.
+- **Schreibt:** 05 (Vorschlag Claude). **Liest:** `godot/skripte/fahrzeug_zustand.gd` (eigener Bestand, Angebot, Probefahrt, Hof, Verkehr, Parkplätze, Autostudio).
+- **Prüfung:** `validate_zustand_optik.py` (Z1–Z7: Stufen vollständig, Grenzen, höhere Stufe nie besser, Stufe 1 makellos, Kurven steigend, Aufbereitung bekannt, Verkehr ohne Stufe 5, ASCII).
 
 ### 3.6 `daten/ui_texte.json` – Sprachdatei der Oberfläche (03)
 

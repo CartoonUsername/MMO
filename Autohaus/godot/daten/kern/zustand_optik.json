@@ -1,0 +1,64 @@
+{
+  "kapitel": "05 Kunst und Ton, Abschnitt 6 (Abnutzung und Zustand sichtbar machen)",
+  "version": 1,
+  "stand": "2026-12-03",
+  "_status": "Vorschlag (Claude), AP114. Inhaber 2026-12-03: \"machen wir mit den autos weiter\", Wahl \"Zustand sichtbar\"; \"mach weiter mit AP114\".",
+  "_quelle": "Schichten und Lesbarkeitsregeln aus Kap. 05 Abschnitt 6.2 und 6.3; Bauteile und Zustandsstufen 1 bis 5 aus K9 (kanon.json bauteile, zustandsstufen); Aufbereitungsumfaenge aus betrieb.json aufbereitungspakete. Alle Zahlen sind Gestaltungswerte (Vorschlag Claude), keine Spielregeln.",
+  "_hinweis": "Nur Optik: der Regelkern liest diese Datei nicht. Der Shader autolack.gdshader zeigt die Werte; FahrzeugZustand (Godot) rechnet sie aus dem Fahrzeug des Regelkerns. Hoehere Stufe heisst nie weniger Abnutzung (Pruefer validate_zustand_optik.py).",
+  "bezugsjahr": 2026,
+  "_bezugsjahr": "Gegenwart des Spiels fuer Baujahr = bezugsjahr - alter (Beispielbestand in fahrzeuge_graubox.json reicht bis Baujahr 2021).",
+  "lack": {
+    "_hinweis": "Bauteil lack: Glanz (0 stumpf bis 1 spiegelnd), Schmutz (0 bis 1), Kratzer (Anteil der Felder mit Kratzer an Tueren und Stossfaengerecken).",
+    "1": {"glanz": 0.9, "schmutz": 0.03, "kratzer": 0.0},
+    "2": {"glanz": 0.7, "schmutz": 0.1, "kratzer": 0.12},
+    "3": {"glanz": 0.45, "schmutz": 0.25, "kratzer": 0.4},
+    "4": {"glanz": 0.25, "schmutz": 0.45, "kratzer": 0.7},
+    "5": {"glanz": 0.1, "schmutz": 0.7, "kratzer": 0.95}
+  },
+  "karosserie": {
+    "_hinweis": "Bauteil karosserie: Rost (0 bis 1, beginnt an Radlaeufen, Schwellern und Heckkante, erst Punkte, dann Flecken) und Zahl der Dellen (hoechstens 4).",
+    "1": {"rost": 0.0, "dellen": 0},
+    "2": {"rost": 0.0, "dellen": 0},
+    "3": {"rost": 0.3, "dellen": 1},
+    "4": {"rost": 0.6, "dellen": 2},
+    "5": {"rost": 0.9, "dellen": 4}
+  },
+  "reifen": {
+    "_hinweis": "Bauteil reifen: abgefahren 0 (tiefschwarz) bis 1 (grau, alt); platt nur bei Stufe 5 und nur an stehenden Modellen (Kap. 05 Abschnitt 6.3 Regel 4).",
+    "1": {"abgefahren": 0.0},
+    "2": {"abgefahren": 0.1},
+    "3": {"abgefahren": 0.35},
+    "4": {"abgefahren": 0.7},
+    "5": {"abgefahren": 1.0, "platt": true}
+  },
+  "rost_nach_alter": {
+    "_hinweis": "Faktor auf den Rost der Karosseriestufe nach Alter in Jahren: junge Autos rosten kaum sichtbar. Stuetzpunkte [jahre, faktor], dazwischen linear.",
+    "punkte": [[0, 0.25], [6, 0.6], [12, 1.0]]
+  },
+  "bleiche_nach_alter": {
+    "_hinweis": "Ausbleichen nach Alter (Dach, Haube und Kofferraum staerker; Rot wird rosa, Schwarz wird grau). Stuetzpunkte [jahre, wert].",
+    "punkte": [[0, 0.0], [8, 0.0], [15, 0.3], [25, 0.55]]
+  },
+  "bleiche_je_lackstufe": {"1": 0.0, "2": 0.0, "3": 0.05, "4": 0.15, "5": 0.25},
+  "standzeit_schmutz": {
+    "_hinweis": "Zusaetzlicher Schmutz je 30 Markttage auf dem Hof, hoechstens bis zur Grenze.",
+    "je_30_markttage": 0.08,
+    "hoechstens": 0.3
+  },
+  "aufbereitung": {
+    "_hinweis": "Nach einer Aufbereitung (Umfang wie betrieb.json): Schmutz mal Faktor, Glanz plus Wert. Kratzer, Rost und Dellen bleiben, nur die Stufen, die der Regelkern hebt, aendern sie (Kap. 05 Abschnitt 6.3 Regel 5).",
+    "basis": {"schmutz_faktor": 0.3, "glanz_plus": 0.05},
+    "standard": {"schmutz_faktor": 0.2, "glanz_plus": 0.15},
+    "premium": {"schmutz_faktor": 0.1, "glanz_plus": 0.2}
+  },
+  "parkend": {
+    "_hinweis": "Parkende Autos in der Welt: Gesamtstufe nach Gewicht, Alter gleichverteilt in Jahren.",
+    "stufen_gewichte": {"1": 0.12, "2": 0.33, "3": 0.33, "4": 0.17, "5": 0.05},
+    "alter_jahre": [1, 22]
+  },
+  "verkehr": {
+    "_hinweis": "Fahrende Autos: keine Stufe 5 (nicht fahrbereit), sonst wie parkende, etwas juenger.",
+    "stufen_gewichte": {"1": 0.18, "2": 0.4, "3": 0.3, "4": 0.12},
+    "alter_jahre": [0, 18]
+  }
+}

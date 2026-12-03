@@ -339,12 +339,14 @@ func _autos() -> void:
 		+ spiel.bestand.filter(func(x): return x.has("standort"))
 	for p in reihe:
 		var f: Dictionary = p["fahrzeug"]
-		var typ: Dictionary = typen.get(f["segment"], {})
+		# AP113/AP114: Markengesicht nach Baujahr und Zustand aus dem Regelkern (Lack, Karosserie, Reifen, Alter, Standzeit)
+		var bild := FahrzeugZustand.bild(f, str(p["id"]), spiel.markttag - int(p.get("eingang_markttag", spiel.markttag)))
+		var typ: Dictionary = bild[0]
 		if typ.is_empty():
 			continue
 		var farbe: Color = Daten.farbe(str(farben[hash(p["id"]) % farben.size()])) if not farben.is_empty() else Color(0.6, 0.6, 0.62)
 		var name := _fahrzeugname(p, spiel)
-		var auto := FahrbaresAuto.erzeuge(typ, farbe, f["zustand"], name, p["id"])
+		var auto := FahrbaresAuto.erzeuge(typ, farbe, f["zustand"], name, p["id"], bild[1])
 		add_child(auto)
 		if p.has("standort"):
 			var j: int = im_zweig.get(p["standort"], 0)
@@ -530,11 +532,12 @@ func _verkaeufer_ziel() -> void:
 		return
 	var f: Dictionary = a["fahrzeug"]
 	var lage := _verkaeufer_lage(a["id"], str(f.get("einkaufsquelle", "")))
-	var typ: Dictionary = Daten.fahrzeuge.get("typen", {}).get(f["segment"], {})
+	var bild := FahrzeugZustand.bild(f, str(a["id"]))  # AP114: der Zustand ist schon beim Verkaeufer zu sehen
+	var typ: Dictionary = bild[0]
 	if not typ.is_empty():
 		var farben: Array = Daten.fahrzeuge.get("lackfarben", {}).keys()
 		var farbe: Color = Daten.farbe(str(farben[hash(a["id"]) % farben.size()])) if not farben.is_empty() else Color(0.6, 0.6, 0.62)
-		var wagen := FahrbaresAuto.erzeuge(typ, farbe, f["zustand"], "", a["id"])
+		var wagen := FahrbaresAuto.erzeuge(typ, farbe, f["zustand"], "", a["id"], bild[1])
 		add_child(wagen)
 		wagen.setze(lage)
 		wagen.handbremse = true
@@ -575,13 +578,14 @@ func _ziel_erreicht() -> void:
 ## Angebot), die eigenen Autos bleiben auf dem Hof. Gefahren wird nur dieses Auto; Esc beendet die Fahrt.
 func _probefahrt_auto() -> void:
 	var f: Dictionary = ProbefahrtAuftrag.fahrzeug
-	var typ: Dictionary = Daten.fahrzeuge.get("typen", {}).get(f["segment"], {})
+	var bild := FahrzeugZustand.bild(f, ProbefahrtAuftrag.angebot)  # AP114
+	var typ: Dictionary = bild[0]
 	if typ.is_empty():
 		ProbefahrtAuftrag.leeren()
 		return
 	var farben: Array = Daten.fahrzeuge.get("lackfarben", {}).keys()
 	var farbe: Color = Daten.farbe(str(farben[hash(ProbefahrtAuftrag.angebot) % farben.size()])) if not farben.is_empty() else Color(0.6, 0.6, 0.62)
-	var auto := FahrbaresAuto.erzeuge(typ, farbe, f["zustand"], ProbefahrtAuftrag.titel, ProbefahrtAuftrag.angebot)
+	var auto := FahrbaresAuto.erzeuge(typ, farbe, f["zustand"], ProbefahrtAuftrag.titel, ProbefahrtAuftrag.angebot, bild[1])
 	add_child(auto)
 	auto.hinweis.connect(_auf_hinweis)
 	for a in autos:

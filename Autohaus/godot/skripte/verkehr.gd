@@ -108,6 +108,11 @@ static func _kasten(groesse: Vector3, pos: Vector3, mat: String) -> MeshInstance
 	return m
 
 
+## Gleichverteilter Wert 0..1 aus einem Schluessel (fest je Schluessel, unabhaengig vom Zufall der Simulation).
+static func _anteil(schluessel: Array) -> float:
+	return float(absi(hash(schluessel)) % 100000) / 100000.0
+
+
 func _baue(typen: Dictionary, farben: Array, sicht: float) -> void:
 	# AP113: Verkehr aus den Bauplaenen der Katalogmodelle (64 verschiedene Autos); ohne Formdaten die Grundtypen
 	var auswahl: Array = FahrzeugFormen.aus_daten().duplicate()  # Kopie: der Rueckfall unten darf den Cache nicht fuellen
@@ -118,6 +123,7 @@ func _baue(typen: Dictionary, farben: Array, sicht: float) -> void:
 			auswahl.append(typen[t])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = sim.rng.seed + 1
+	var zd := FahrzeugZustand.daten()
 	for i in sim.autos.size():
 		var typ: Dictionary = auswahl[rng.randi() % auswahl.size()]
 		var lack: Color = Daten.farbe(str(farben[rng.randi() % farben.size()])) if not farben.is_empty() else Color(0.55, 0.57, 0.6)
@@ -132,9 +138,16 @@ func _baue(typen: Dictionary, farben: Array, sicht: float) -> void:
 		form.shape = quader
 		form.position = Vector3(0, bf + quader.size.y * 0.5, 0)
 		k.add_child(form)
+		# AP114: Zustand fuers Bild aus Gewichten in zustand_optik.json (nur Optik, eigener Zufall je Auto)
+		var optik := {}
+		if not zd.is_empty():
+			optik = FahrzeugZustand.zufaellig(zd, "verkehr", _anteil([sim.rng.seed, i, "stufe"]), _anteil([sim.rng.seed, i, "alter"]), i * 37 + 11)
+			zustand = FahrzeugZustand.baudaten(optik)
 		var modell := FahrzeugModell.baue(typ, lack, zustand, "", true)
 		if not OS.get_cmdline_user_args().has("--ohne-backen"):
 			FahrzeugModell.backe(modell)
+		if not optik.is_empty():
+			FahrzeugZustand.anwenden(modell, optik)
 		modell.rotation_degrees = Vector3(0, 180, 0)  # Modellfront -Z, Fahrtrichtung +Z (wie FahrbaresAuto)
 		_sichtweite(modell, sicht)
 		FahrzeugModell.mit_fernmodell(modell, 40.0, sicht)  # AP84: ab 40 m ein Zeichenaufruf je Auto
