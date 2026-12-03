@@ -460,6 +460,27 @@ func test_menschen_begegnung() -> void:
 
 ## AP103/AP104: Dachform je Haus aus dem Hash der Lage; Siedlungshaeuser haben immer ein Steildach, Mitte nur niedrige
 ## Bloecke mit Mansarde, Lindhafen keins. Wohnweg-Plan haelt Abstand: ein Weg ins Wasser wird verworfen.
+## AP103: Godot zeigt nur Dreiecke, die von vorn im Uhrzeigersinn liegen (wie bei BoxMesh: (v1 - v0) x (v2 - v0) zeigt
+## gegen die Normale). Sonst sieht man von aussen ins Dach hinein oder die Gaubendaecher fehlen ganz.
+func test_dach_wicklung() -> void:
+	var meshes := {"Satteldach": WeltRequisiten.satteldach(), "Walmdach": WeltRequisiten.walmdach(),
+		"Mansarddach": WeltRequisiten.mansarddach(), "Gaube": WeltRequisiten.gaube(), "Gaubendach": WeltRequisiten.gaube_dach(),
+		"Sheddach": WeltRequisiten.sheddach(), "Wuerfel": WeltRequisiten.einheitswuerfel()}
+	for name_ in meshes:
+		var a: Array = (meshes[name_] as ArrayMesh).surface_get_arrays(0)
+		var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+		var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX] if a[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+		if idx.is_empty():
+			idx = PackedInt32Array(range(v.size()))
+		var falsch := 0
+		for t in range(0, idx.size(), 3):
+			var c := (v[idx[t + 1]] - v[idx[t]]).cross(v[idx[t + 2]] - v[idx[t]])
+			if c.length() > 1e-6 and c.dot(n[idx[t]]) > 0.0:
+				falsch += 1
+		pruefe_gleich(falsch, 0, "%s: alle Dreiecke im Uhrzeigersinn von aussen" % name_)
+
+
 func test_dachformen() -> void:
 	var b := WeltBauer.new()
 	var formen := {}

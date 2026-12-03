@@ -72,13 +72,14 @@ static func satteldach() -> ArrayMesh:
 	var f2 := Vector3(0.5, 1, 0)
 	for flaeche in [[a, f1, f2, b], [c, f2, f1, d]]:
 		var n: Vector3 = (flaeche[1] - flaeche[0]).cross(flaeche[3] - flaeche[0]).normalized()
-		for v in [flaeche[0], flaeche[1], flaeche[2], flaeche[0], flaeche[2], flaeche[3]]:
+		# im Uhrzeigersinn von aussen (Godot-Vorderseite); vorher umgekehrt, man sah von aussen ins Dach (AP103)
+		for v in [flaeche[0], flaeche[2], flaeche[1], flaeche[0], flaeche[3], flaeche[2]]:
 			st.set_color(Color.WHITE)
 			st.set_normal(n)
 			st.add_vertex(v)
 	for giebel in [[a, d, f1], [b, f2, c]]:
 		var n: Vector3 = (giebel[1] - giebel[0]).cross(giebel[2] - giebel[0]).normalized()
-		for v in giebel:
+		for v in [giebel[0], giebel[2], giebel[1]]:
 			st.set_color(Color(0.62, 0.60, 0.56))  # Giebel heller als die Ziegel
 			st.set_normal(n)
 			st.add_vertex(v)
@@ -86,14 +87,22 @@ static func satteldach() -> ArrayMesh:
 
 
 # ------------------------------------------------------------------ Runde 12 (AP103; Vorschlag Claude 2026-12-03)
-## Vieleck als Faecher in den SurfaceTool (Ecken gegen den Uhrzeigersinn von aussen gesehen), Normale aus den Ecken.
+## Vieleck als Faecher in den SurfaceTool. Ecken gegen den Uhrzeigersinn von aussen gesehen angeben (die Normale
+## (e1 - e0) x (e2 - e0) zeigt nach aussen); geschrieben wird im Uhrzeigersinn, denn Godot zeigt nur Dreiecke, die von
+## vorn im Uhrzeigersinn liegen (sonst sieht man von aussen ins Dach hinein, AP103).
 static func _flaeche(st: SurfaceTool, ecken: Array, farbe: Color) -> void:
 	var n: Vector3 = (ecken[1] - ecken[0]).cross(ecken[2] - ecken[0]).normalized()
 	for i in range(1, ecken.size() - 1):
-		for v in [ecken[0], ecken[i], ecken[i + 1]]:
+		for v in [ecken[0], ecken[i + 1], ecken[i]]:
 			st.set_color(farbe)
 			st.set_normal(n)
 			st.add_vertex(v)
+
+
+## Dreieck von beiden Seiten sichtbar (duenne Flaechen wie Segel oder Fluegel): je Seite eine Flaeche mit eigener Normale.
+static func _doppelseitig(st: SurfaceTool, ecken: Array, farbe: Color) -> void:
+	_flaeche(st, ecken, farbe)
+	_flaeche(st, [ecken[0], ecken[2], ecken[1]], farbe)
 
 
 ## Walmdach: Grundflaeche 1 x 1 bei y = 0, First entlang X von -0,25 bis 0,25 in Hoehe 1; vier geneigte Flaechen,
@@ -138,24 +147,32 @@ static func mansarddach() -> ArrayMesh:
 	return _fertig(st)
 
 
-## Gaube (Dachfenster): kleines Haus mit eigenem Satteldach und Fenster nach -Z, 1,5 m breit, 1,3 m hoch, 1,6 m tief;
-## Fuss im Ursprung. Das Fenster leuchtet abends schwach (Alpha < 1 im Requisiten-Shader).
+## Gaube (Dachfenster): Koerper mit zinkgrauen Wangen und weiss gerahmtem Fenster nach -Z, 1,5 m breit, 1,0 m hoch,
+## 1,6 m tief; Fuss im Ursprung. Das Fenster leuchtet abends schwach (Alpha < 1 im Requisiten-Shader). Das Dach darueber
+## ist ein eigenes Mesh (gaube_dach), damit es mit dem Ziegel-Shader in der Farbe des Hausdachs gezeichnet wird; frueher
+## hell verputzt mit festem Ziegelrot, von weitem sah das wie ein Klimageraet aus (AP103).
 static func gaube() -> ArrayMesh:
 	var st := _neu()
-	var wand := Color(0.80, 0.78, 0.74)
-	kiste(st, Vector3(1.5, 1.0, 1.6), Vector3(0, 0.5, 0.2), wand)
+	var zink := Color(0.40, 0.41, 0.43)
+	kiste(st, Vector3(1.5, 1.0, 1.6), Vector3(0, 0.5, 0.2), zink)
+	kiste(st, Vector3(1.04, 0.74, 0.04), Vector3(0, 0.52, -0.6), WEISS)  # Fensterrahmen
 	kiste(st, Vector3(0.9, 0.62, 0.05), Vector3(0, 0.52, -0.61), Color(0.20, 0.24, 0.28, 0.6))
-	kiste(st, Vector3(1.0, 0.07, 0.08), Vector3(0, 0.18, -0.63), WEISS)
-	var a := Vector3(-0.85, 1.0, -0.65)
-	var b := Vector3(0.85, 1.0, -0.65)
-	var c := Vector3(0.85, 1.0, 1.0)
-	var d := Vector3(-0.85, 1.0, 1.0)
-	var f1 := Vector3(0, 1.5, -0.65)
+	kiste(st, Vector3(1.1, 0.07, 0.1), Vector3(0, 0.15, -0.64), WEISS)  # Sohlbank
+	_flaeche(st, [Vector3(-0.75, 1.0, -0.6), Vector3(0, 1.45, -0.6), Vector3(0.75, 1.0, -0.6)], zink)  # Giebeldreieck
+	return _fertig(st)
+
+
+## Dach der Gaube (zu gaube()): zwei Ziegelflaechen mit 10 cm Ueberstand, Vertexfarbe weiss, Farbe aus der Instanz.
+static func gaube_dach() -> ArrayMesh:
+	var st := _neu()
+	var a := Vector3(-0.85, 0.96, -0.68)
+	var b := Vector3(0.85, 0.96, -0.68)
+	var c := Vector3(0.85, 0.96, 1.0)
+	var d := Vector3(-0.85, 0.96, 1.0)
+	var f1 := Vector3(0, 1.5, -0.68)
 	var f2 := Vector3(0, 1.5, 1.0)
-	var ziegel := Color(0.46, 0.24, 0.18)
-	_flaeche(st, [a, d, f2, f1], ziegel)
-	_flaeche(st, [b, f1, f2, c], ziegel)
-	_flaeche(st, [a, f1, b], wand)
+	_flaeche(st, [a, d, f2, f1], Color.WHITE)
+	_flaeche(st, [b, f1, f2, c], Color.WHITE)
 	return _fertig(st)
 
 
@@ -373,12 +390,12 @@ static func sheddach() -> ArrayMesh:
 		var b2 := Vector3(x0, 1, 0.5)
 		var c2 := Vector3(x1, 0, 0.5)
 		for f in [[a, a2, b2, b, glas, Vector3(-1, 0, 0)], [b, b2, c2, c, Color.WHITE, Vector3(1, 1.0 / 6.0, 0).normalized()]]:
-			for v in [f[0], f[1], f[2], f[0], f[2], f[3]]:
+			for v in [f[0], f[2], f[1], f[0], f[3], f[2]]:  # Uhrzeigersinn von aussen (AP103)
 				st.set_color(f[4])
 				st.set_normal(f[5])
 				st.add_vertex(v)
 		for g in [[a, b, c], [a2, c2, b2]]:  # Giebeldreiecke
-			for v in g:
+			for v in [g[0], g[2], g[1]]:
 				st.set_color(Color(0.8, 0.8, 0.78))
 				st.set_normal(Vector3(0, 0, -1) if g[0] == a else Vector3(0, 0, 1))
 				st.add_vertex(v)
@@ -522,11 +539,8 @@ static func reifenstapel() -> ArrayMesh:
 ## Vogel (Nr. 92): zwei Fluegel als flache Dreiecke, Koerper in der Mitte; Spannweite etwa 0,9 m.
 static func vogel() -> ArrayMesh:
 	var st := _neu()
-	for seite in [-1.0, 1.0]:
-		for v in [Vector3(0, 0, -0.12), Vector3(seite * 0.45, 0, 0.05), Vector3(0, 0, 0.12)]:
-			st.set_color(Color.WHITE)
-			st.set_normal(Vector3.UP)
-			st.add_vertex(v)
+	for seite in [-1.0, 1.0]:  # Fluegel beidseitig (von unten und oben sichtbar, AP103)
+		_doppelseitig(st, [Vector3(0, 0, -0.12), Vector3(seite * 0.45, 0, 0.05), Vector3(0, 0, 0.12)], Color.WHITE)
 	kiste(st, Vector3(0.08, 0.06, 0.32), Vector3.ZERO, Color(0.9, 0.9, 0.9))
 	return _fertig(st)
 
@@ -601,10 +615,7 @@ static func segelboot() -> ArrayMesh:
 	kiste(st, Vector3(2.0, 0.7, 6.0), Vector3(0, 0.2, 0), Color.WHITE)  # Rumpf (Instanzfarbe)
 	kiste(st, Vector3(1.4, 0.5, 2.0), Vector3(0, 0.75, 0.8), Color(0.85, 0.82, 0.76))
 	kiste(st, Vector3(0.1, 8.0, 0.1), Vector3(0, 4.5, -0.6), Color(0.85, 0.85, 0.85))
-	for v in [Vector3(0, 8.3, -0.55), Vector3(0, 1.2, -0.55), Vector3(0, 1.2, 2.6)]:
-		st.set_color(Color(0.97, 0.97, 0.95))
-		st.set_normal(Vector3.RIGHT)
-		st.add_vertex(v)
+	_doppelseitig(st, [Vector3(0, 8.3, -0.55), Vector3(0, 1.2, -0.55), Vector3(0, 1.2, 2.6)], Color(0.97, 0.97, 0.95))  # Segel
 	return _fertig(st)
 
 

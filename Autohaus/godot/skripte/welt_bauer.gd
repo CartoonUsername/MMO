@@ -1491,6 +1491,7 @@ func _hausdetails() -> void:
 	var daecher_farben := {"sattel": [], "walm": [], "mansard": []}
 	var gauben: Array = []
 	var gauben_farben: Array = []
+	var gauben_dachfarben: Array = []
 	var attika: Array = []
 	var attika_farben: Array = []
 	var aufbau: Array = []
@@ -1541,6 +1542,7 @@ func _hausdetails() -> void:
 						var p := Vector3(m.x, y_vorn - 0.08, m.y) + dreh * Vector3(x, 0, seite * (vorn - 0.6 * tiefe))
 						gauben.append(Transform3D(g_basis.scaled_local(Vector3(groesse, groesse, tiefe)), p))
 						gauben_farben.append(Color.WHITE)
+						gauben_dachfarben.append(dfarbe)
 			if _hash(m, 23.0) < (0.6 if region == "oberdorne" else 0.4):
 				var oben := Vector3(m.x, h + dachhoehe * 0.62, m.y) + dreh * Vector3(lang * 0.22, 0, (kurz + 0.8) * 0.12)
 				schornsteine.append(Transform3D(dreh, oben))
@@ -1577,6 +1579,7 @@ func _hausdetails() -> void:
 	_mm_global("Haus_Walmdach", WeltRequisiten.walmdach(), daecher["walm"], daecher_farben["walm"], dmat)  # text-ok: Knotenname
 	_mm_global("Haus_Mansarddach", WeltRequisiten.mansarddach(), daecher["mansard"], daecher_farben["mansard"], dmat)  # text-ok: Knotenname
 	_mm_global("Haus_Gauben", WeltRequisiten.gaube(), gauben, gauben_farben, mat)  # text-ok: Knotenname
+	_mm_global("Haus_Gaubendach", WeltRequisiten.gaube_dach(), gauben, gauben_dachfarben, dmat)  # text-ok: Knotenname
 	_kacheln("Haus_Attika", wuerfel, attika, attika_farben, mat, 5000.0)  # text-ok: Knotenname
 	var grau: Array = []
 	for i in aufbau.size():
