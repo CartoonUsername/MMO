@@ -147,6 +147,7 @@ const HERBST_JE_MONAT := {9: 0.3, 10: 0.8, 11: 0.6}
 const SCHNEE_JE_MONAT := {12: 0.55, 1: 0.9, 2: 0.6}
 const REGEN_WAHRSCHEINLICHKEIT := {"herbst": 35, "winter": 20, "sonst": 18}
 var regen_partikel: CPUParticles3D
+var schnee_partikel: CPUParticles3D
 
 
 func _wetter_setzen(erzwungen: String = "") -> void:
@@ -183,6 +184,13 @@ func _wetter_setzen(erzwungen: String = "") -> void:
 	if regen > 0.5 and kamera != null and regen_partikel == null:
 		regen_partikel = _regen_partikel()
 		kamera.add_child(regen_partikel)
+	if schnee > 0.5 and kamera != null and schnee_partikel == null:  # Schneefall (AP97)
+		schnee_partikel = _schnee_partikel()
+		kamera.add_child(schnee_partikel)
+	for n in get_tree().get_nodes_in_group("winter"):  # Schneehaufen am Bordstein (AP97)
+		(n as Node3D).visible = schnee > 0.4
+	for n in get_tree().get_nodes_in_group("sommer"):  # Boote und Strandschirme nicht im Winter
+		(n as Node3D).visible = schnee < 0.4
 
 
 ## Standzeit sichtbar (Kap. 05 §4.3 "der beste Gag ist kostenlos"; AP82): Hofautos, die lange stehen, tragen im Herbst
@@ -240,6 +248,37 @@ func _regen_partikel() -> CPUParticles3D:
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	strich.material = m
 	p.mesh = strich
+	return p
+
+
+## Schneefall (AP97): langsame, leicht taumelnde Flocken in einem Kasten um die Kamera.
+func _schnee_partikel() -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.amount = 2200
+	p.lifetime = 5.0
+	p.preprocess = 5.0
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	p.emission_box_extents = Vector3(24, 4, 24)
+	p.position = Vector3(0, 9, -6)
+	p.direction = Vector3(0.15, -1, 0.05)
+	p.spread = 18.0
+	p.initial_velocity_min = 1.0
+	p.initial_velocity_max = 1.8
+	p.gravity = Vector3(0.1, -0.5, 0)
+	p.local_coords = false
+	p.scale_amount_min = 0.6
+	p.scale_amount_max = 1.4
+	var flocke := SphereMesh.new()
+	flocke.radius = 0.025
+	flocke.height = 0.05
+	flocke.radial_segments = 4
+	flocke.rings = 2
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.96, 0.97, 1.0, 0.9)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	flocke.material = m
+	p.mesh = flocke
 	return p
 
 
@@ -1601,6 +1640,7 @@ func _ortsbild_bilder(ordner: String) -> void:
 		["Brunnen", Vector3(7.0, 5.0, -17.0), Vector3(0, 2.0, 6.0), "welt-18-rathausplatz"],  # text-ok: Knotenname
 		["Minikreisel_0", Vector3(-26.0, 9.0, -16.0), Vector3(0, 0.5, 0), "welt-18-minikreisel"],  # text-ok: Knotenname
 		["Front_cafe_dorneblick", Vector3(-9.0, 3.5, -17.0), Vector3(4.0, 1.5, -6.0), "welt-18-cafe"],  # text-ok: Knotenname
+		["Front_redaktion_anzeiger", Vector3(2.5, 1.7, -12.0), Vector3(-1.5, 2.2, -6.0), "welt-21-schaufenster"],  # text-ok: Knotenname (AP99)
 		["Front_werkstatt_kessel", Vector3(-14.0, 4.5, -24.0), Vector3(2.0, 3.0, -9.0), "welt-18-kessel"],  # text-ok: Knotenname
 		["Front_klassikerhalle_oberdorne", Vector3(-24.0, 8.0, -52.0), Vector3(0, 6.0, -20.0), "welt-18-klassikerhalle"],  # text-ok: Knotenname
 		["Gleisstumpf", Vector3(9.0, 5.0, -20.0), Vector3(0, 1.5, 0), "welt-18-gleisstumpf"],  # text-ok: Knotenname

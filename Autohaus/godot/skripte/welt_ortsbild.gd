@@ -52,6 +52,9 @@ func baue(sprache: String) -> void:
 	_parkbuchten()
 	_menschen()
 	_lichtflecken()
+	_schneehaufen()
+	_nebel()
+	_jahreszeit_gruppen()
 	w.statistik["ortsbild"] = statistik
 
 
@@ -1225,3 +1228,94 @@ func _lichtflecken() -> void:
 	sm.shader = LICHTKEGEL_SHADER
 	w._kacheln("Licht_Flecken", scheibe, lagen, [], sm, 300.0)  # text-ok: Knotenname
 	statistik["lichtflecken"] = lagen.size()
+
+
+# ------------------------------------------------------------------ Runde 10 (AP97, AP98)
+## Schneehaufen (AP97): in den Orten alle 11 m im Wechsel links und rechts am Bordstein auf dem Gehweg, an Kreuzungen
+## frei. Nur im Winter sichtbar (Gruppe "winter", welt.gd schaltet mit dem Wetter).
+func _schneehaufen() -> void:
+	var lagen: Array = []
+	var strassen: Array = w.karte["strassen"]
+	for s in strassen:
+		if s.get("platz", false) or s.get("bruecke", false) or s.get("belag", "") in ["feldweg", "landstrasse"]:
+			continue
+		var halb := float(s["breite"]) * 0.5
+		var seite := 1.0
+		for sch in w._schritte(s["linie"], 11.0):
+			var p: Vector2 = sch[0]
+			var r: Vector2 = sch[1]
+			seite = -seite
+			if not w.region_bei(p) in WeltBauer.ORTSREGIONEN or w._quert_strasse(p, s, strassen) or WeltBauer._hash(p, 130.0) < 0.25:
+				continue
+			var q: Vector2 = p + Vector2(-r.y, r.x) * seite * (halb + 0.5)
+			if w._im_wasser(q, 1.0) or not w._frei_von_laternen(q, 1.5):
+				continue
+			lagen.append(Transform3D(Basis(Vector3.UP, atan2(-r.y, r.x)).scaled_local(Vector3(0.8 + WeltBauer._hash(p, 131.0) * 0.5, 0.8 + WeltBauer._hash(p, 132.0) * 0.5, 1.0)), Vector3(q.x, WeltBauer.GEHWEG_Y, q.y)))
+	w._kacheln("Winter_Schneehaufen", WeltRequisiten.schneehaufen(), lagen, _weiss(lagen.size()), _mat_req, 220.0)  # text-ok: Knotenname
+	statistik["schneehaufen"] = lagen.size()
+
+
+## Nebelbaenke (AP98): ueber dem See, an der Dorne und auf dem offenen Land (Oberdorne, Umland), nicht in den Staedten.
+const NEBEL_SHADER := preload("res://shader/nebel.gdshader")
+
+
+func _nebel() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261210
+	var lagen: Array = []
+	for wa in w.karte["wasser"]:
+		if wa.has("polygon") and wa["id"] == "see":
+			var a := Vector2(INF, INF)
+			var b := -a
+			for q in wa["polygon"]:
+				a = a.min(Vector2(q[0], q[1]))
+				b = b.max(Vector2(q[0], q[1]))
+			for i in 34:
+				lagen.append(Vector2(rng.randf_range(a.x, b.x), rng.randf_range(a.y, b.y)))
+		if wa.has("linie"):
+			for sch in w._schritte(wa["linie"], 45.0):
+				lagen.append(sch[0])
+	var mn: Array = w.karte["massstab"]["welt_min"]
+	var mx: Array = w.karte["massstab"]["welt_max"]
+	var versuche := 0
+	var land := 0
+	while land < 70 and versuche < 2000:
+		versuche += 1
+		var p := Vector2(rng.randf_range(mn[0] + 50, mx[0] - 50), rng.randf_range(mn[1] + 50, mx[1] - 50))
+		if not w.region_bei(p) in ["", "oberdorne"] or w._neben_strasse(p, 12.0):
+			continue
+		lagen.append(p)
+		land += 1
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE
+	mm.mesh = quad
+	mm.instance_count = lagen.size()
+	for i in lagen.size():
+		var p: Vector2 = lagen[i]
+		var g := Vector3(rng.randf_range(45.0, 90.0), rng.randf_range(8.0, 14.0), 1.0)
+		mm.set_instance_transform(i, Transform3D(Basis().scaled(g), Vector3(p.x, g.y * 0.5 - 1.5, p.y)))
+	mm.custom_aabb = AABB(Vector3(mn[0], -5, mn[1]), Vector3(float(mx[0]) - float(mn[0]), 30, float(mx[1]) - float(mn[1])))
+	var mi := MultiMeshInstance3D.new()
+	mi.name = "Morgennebel"  # text-ok: Knotenname
+	mi.multimesh = mm
+	var sm := ShaderMaterial.new()
+	sm.shader = NEBEL_SHADER
+	mi.material_override = sm
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	w.add_child(mi)
+	statistik["nebelbaenke"] = lagen.size()
+
+
+## Jahreszeit (AP97): Winterdinge zeigen sich nur im Winter, Boote und Strandschirme nur ohne Schnee.
+func _jahreszeit_gruppen() -> void:
+	for k in w.get_children():
+		var n := str(k.name)
+		if n.begins_with("Winter_"):  # text-ok: Knotenname
+			k.add_to_group("winter")
+			(k as Node3D).visible = Licht.schnee_wert > 0.4
+		elif n == "See_Boote":  # text-ok: Knotenname
+			k.add_to_group("sommer")
+		if k.is_in_group("sommer"):
+			(k as Node3D).visible = Licht.schnee_wert < 0.4

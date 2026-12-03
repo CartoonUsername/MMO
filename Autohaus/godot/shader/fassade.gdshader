@@ -25,6 +25,46 @@ float rauschen(vec2 p) {
 	return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
 }
 
+// Raum hinter dem Fenster (AP99, "Interior Mapping"; Vorschlag Claude 2026-12-02): Der Blickstrahl laeuft vom Glas in
+// einen Kasten (Zellbreite x Geschoss x Tiefe) und trifft Boden, Decke, Seitenwand oder Rueckwand. Farben je Fenster
+// aus dem Zufall, Laeden mit Regalen, Tiefe dunkler. Rueckgabe: Farbe; lampe_hell = Anteil der Deckenlampe.
+vec3 raum(vec2 uv, vec3 d, float breite, float hoch, float tiefe, float zufall, float laden_eg, out float lampe_hell) {
+	vec3 o = vec3(uv.x * breite, uv.y * hoch, 0.0);
+	float tx = d.x > 0.0 ? (breite - o.x) / d.x : (d.x < 0.0 ? -o.x / d.x : 1e5);
+	float ty = d.y > 0.0 ? (hoch - o.y) / d.y : (d.y < 0.0 ? -o.y / d.y : 1e5);
+	float tz = tiefe / max(d.z, 0.001);
+	float t = min(tx, min(ty, tz));
+	vec3 h = o + d * t;
+	vec3 wandf = mix(vec3(0.80, 0.76, 0.66), vec3(0.62, 0.70, 0.74), step(0.5, fract(zufall * 7.1)));
+	wandf = mix(wandf, vec3(0.78, 0.62, 0.52), step(0.8, fract(zufall * 3.3)));
+	vec3 c;
+	lampe_hell = 0.0;
+	if (t == tz) {
+		c = wandf * 0.9;
+		if (laden_eg > 0.5) {  // Regale mit bunten Waren
+			float boden = fract(h.y / 0.55);
+			float ware = step(0.18, boden) * step(boden, 0.85);
+			vec3 waren = mix(vec3(0.75, 0.30, 0.20), vec3(0.25, 0.45, 0.65), step(0.5, fract(floor(h.x / 0.35) * 0.37 + floor(h.y / 0.55) * 0.61)));
+			c = mix(vec3(0.45, 0.35, 0.25), waren, ware * step(h.y, 2.2));
+		} else {  // Bild oder Schrank an der Rueckwand
+			vec2 b = abs(vec2(h.x - breite * (0.3 + 0.4 * fract(zufall * 5.7)), h.y - 1.6)) - vec2(0.45, 0.32);
+			c = mix(c, mix(vec3(0.30, 0.42, 0.55), vec3(0.62, 0.40, 0.25), fract(zufall * 9.1)), step(max(b.x, b.y), 0.0));
+			vec2 s = abs(vec2(h.x - breite * 0.82, h.y - 0.9)) - vec2(0.35, 0.9);
+			c = mix(c, vec3(0.40, 0.30, 0.22), step(max(s.x, s.y), 0.0) * step(0.5, fract(zufall * 2.3)));
+		}
+	} else if (t == ty && d.y < 0.0) {  // Boden: Dielen oder Fliesen
+		float diele = fract(h.x / 0.18);
+		c = laden_eg > 0.5 ? vec3(0.62, 0.60, 0.56) * (0.9 + 0.1 * step(0.5, fract(floor(h.x / 0.5) * 0.5 + floor(h.z / 0.5) * 0.5))) : vec3(0.48, 0.34, 0.22) * (0.85 + 0.15 * step(0.08, diele));
+	} else if (t == ty) {  // Decke mit Lampe in der Mitte
+		c = vec3(0.86, 0.85, 0.82);
+		lampe_hell = 1.0 - smoothstep(0.15, 0.35, length(vec2(h.x - breite * 0.5, h.z - tiefe * 0.5)));
+	} else {  // Seitenwand
+		c = wandf * 0.78;
+	}
+	c *= mix(1.0, 0.55, clamp(h.z / tiefe, 0.0, 1.0));
+	return c;
+}
+
 void vertex() {
 	welt = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	normale = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
@@ -77,6 +117,14 @@ void fragment() {
 	float schatten = smoothstep(0.86, 1.0, fy) + smoothstep(0.12, 0.0, fx) * 0.6;
 	float z = hash(id + mod(mitte.xz, 97.0));
 	vec3 g = mix(glas * 0.8, glas * 1.6 + vec3(0.06, 0.08, 0.10), fy * 0.7);
+	// Raum dahinter (AP99): Blick in Wandkoordinaten (entlang, hoch, in die Wand), in der Ferne nur Glas
+	vec3 blick = normalize(welt - INV_VIEW_MATRIX[3].xyz);
+	vec3 d = vec3(dot(blick, tangente), blick.y, dot(blick, -normale));
+	float lampe_hell = 0.0;
+	vec3 innen = raum(zelle, d, achse, geschoss, 3.0 + 2.5 * hash(id + 5.5), z, eg * laden, lampe_hell);  // Raum so breit wie die Achse
+	float nah = clamp(1.0 - max(fwidth(zelle).x, fwidth(zelle).y) * 6.0, 0.0, 1.0) * step(0.001, d.z);
+	float spiegel = 0.25 + 0.5 * pow(1.0 - clamp(d.z, 0.0, 1.0), 3.0);  // flacher Blick: mehr Himmel im Glas
+	g = mix(g, mix(innen * 0.75, g, spiegel), nah);
 	g = mix(g, vec3(0.72, 0.68, 0.60), step(0.78, z) * step(fy, 0.35 + z * 0.3) * (1.0 - eg * laden));  // Vorhang
 	g *= 1.0 - 0.45 * clamp(schatten, 0.0, 1.0);
 	vec3 rahmen_farbe = mix(vec3(0.92, 0.91, 0.88), vec3(0.22, 0.22, 0.24), step(0.6, haus));
@@ -97,5 +145,6 @@ void fragment() {
 	// Abend: etwa ein Drittel der Fenster warm erleuchtet, Laeden im Erdgeschoss heller
 	float an = step(0.62, hash(id * 1.7 + mod(mitte.xz, 89.0))) + eg * laden;
 	vec3 lampe = mix(vec3(1.0, 0.62, 0.30), vec3(0.95, 0.80, 0.55), hash(id + 3.1));  // warmes Licht, je Fenster etwas anders
-	EMISSION = lampe * fenster * clamp(an, 0.0, 1.0) * abend * 0.75;
+	vec3 licht = mix(vec3(1.0), innen * 1.6 + lampe_hell * 1.2, nah);  // abends leuchtet der Raum, nah mit Tiefe und Lampe
+	EMISSION = lampe * licht * fenster * clamp(an, 0.0, 1.0) * abend * 0.75;
 }

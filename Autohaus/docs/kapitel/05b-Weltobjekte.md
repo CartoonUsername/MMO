@@ -145,9 +145,9 @@
 | 92 | Vögel | Schwärme über Feldern und Hafen | ✅ (AP80) |
 | 93 | Tageszeiten | Morgen, Tag, Abend nach 05 §4.2 | ✅ (AP71) |
 | 94 | Laternen leuchten abends | warmes Licht, Lichtkegel | ✅ (AP71: Leuchtköpfe glühen abends; AP92: warme Lichtflecken auf dem Boden) |
-| 95 | Fenster leuchten abends | zufällige Fenster im Fassaden-Shader | ✅ (AP71) |
-| 96 | Regen und nasse Straßen | Glanz auf Asphalt, Pfützen | ✅ (AP79) |
-| 97 | Jahreszeiten | Laub im Herbst, Schneeränder im Winter (05 §4.3) | ✅ (AP79) |
+| 95 | Fenster leuchten abends | zufällige Fenster im Fassaden-Shader | ✅ (AP71; AP99: Räume mit Tiefe und Deckenlampe) |
+| 96 | Regen und nasse Straßen | Glanz auf Asphalt, Pfützen | ✅ (AP79; AP95: Tropfenringe, Gischt) |
+| 97 | Jahreszeiten | Laub im Herbst, Schneeränder im Winter (05 §4.3) | ✅ (AP79; AP97: Schneefall, Schneehaufen, Eis; AP98: Morgennebel) |
 | 98 | Rauch aus Schornsteinen | im Winter über Oberdorne | ✅ (AP80) |
 | 99 | Wolken | ziehende Wolken und Schatten | ✅ (AP76: stehende Wolken) |
 | 100 | Umgebungsgeräusche | Diesel, Flex, Möwen am Hafen, Vögel (05 §10.1) | ✅ (AP81: selbst erzeugte Klänge) |
@@ -162,3 +162,4 @@
 - **Runde 7 (AP86–AP89, gebaut 2026-12-02):** die letzten 27 offenen Objekte – Grauthal-Mitte (Kopfsteinpflaster, Rathausplatz mit Brunnen, Minikreisel, neue Ampeln mit Gelb, Krankenhaus, Cafés mit Markisen, Fahrradständer), Walbek (Gleisreste, Gleisstumpf mit Güterwagen, Werkstatt Kessel, Firmenschilder, Schlaglöcher), Seegrund (Kies, Doppelgaragen, Briefkästen, Bootsanhänger, Uferpromenade), Oberdorne (Klassikerhalle, Hohlweg, Feldkreuze, Wegweiser, Traktoren), Lindhafen und Rand (Skyline, Zollhof, Nordkranz-Zentrale, Autobahn mit Auffahrt, Widerlager, Parkbuchten). Code in `skripte/welt_ortsbild.gd`. **Damit sind alle 100 Objekte gebaut** (einige als einfache Fassung, siehe Anmerkungen in der Tabelle). Draw Calls im Weltlauf 484 → 560 (Budget 600).
 - **Runde 8 (AP90–AP93, gebaut 2026-12-02):** Feinschliff in der Nähe – Gelenkfiguren statt Kapseln für Fußgänger und Wartende (90), Nahgras mit Weltmaske, ruhigeres Kopfsteinpflaster in der Ferne, Böschungen mit Kollision, Abendprüfung in Forward+.
 - **Runde 9 (AP94–AP96, gebaut 2026-12-02):** drei Laubbaumarten mit Ästen und unregelmäßiger Krone (auch die Straßenlinden), Wind im Laub, Tropfenringe in Pfützen, Gischt hinter dem Auto bei Regen, spürbare Schlaglöcher.
+- **Runde 10 (AP97–AP99, gebaut 2026-12-03):** Winter (Schneefall, Schneehaufen am Bordstein, Eis auf dem Wasser, Boote und Strandschirme nur im Sommer), Morgennebel über See, Dorne und Land, Räume hinter allen Fenstern (Interior Mapping) mit Regalen in den Läden.

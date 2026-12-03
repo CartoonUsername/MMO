@@ -879,3 +879,16 @@ static func grasbueschel() -> ArrayMesh:
 			st.set_normal(Vector3.UP)
 			st.add_vertex(v[0])
 	return _fertig(st)
+
+
+# ------------------------------------------------------------------ Runde 10 (AP97; Vorschlag Claude 2026-12-03)
+## Schneehaufen (AP97): geraeumter Schnee am Bordstein, drei flache Ballen, unten etwas grau; etwa 2,2 m lang (X).
+static func schneehaufen() -> ArrayMesh:
+	var st := _neu()
+	var ball := SphereMesh.new()
+	ball.radial_segments = 8
+	ball.rings = 4
+	for b in [[Vector3(0, 0.12, 0), Vector3(1.4, 0.45, 0.8)], [Vector3(0.6, 0.1, 0.05), Vector3(1.0, 0.38, 0.7)], [Vector3(-0.65, 0.09, -0.04), Vector3(0.9, 0.32, 0.65)]]:
+		teil(st, ball, Transform3D(Basis().scaled(b[1]), b[0]), Color(0.92, 0.93, 0.95), b[0], 0.6)
+	kiste(st, Vector3(2.2, 0.05, 0.75), Vector3(0, 0.025, 0), Color(0.62, 0.62, 0.64))
+	return _fertig(st)

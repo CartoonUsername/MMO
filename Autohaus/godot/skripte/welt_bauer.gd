@@ -2466,10 +2466,12 @@ func _see_und_rand() -> void:
 				k.radial_segments = 8
 				schirm.mesh = k
 				schirm.position = Vector3(s.x, 2.1, s.y)
+				schirm.add_to_group("sommer")  # AP97: Strandschirme nicht im Winter
 				schirm.material_override = _mat(Color.from_hsv(rng.randf(), 0.6, 0.85), 0.7)
 				add_child(schirm)
 				var stab := _kiste_mit(self, Vector3(0.05, 2.2, 0.05), Vector3(s.x, 1.1, s.y), _mat(Color(0.85, 0.85, 0.85), 0.5))
 				stab.name = "Strandschirm"  # text-ok: Knotenname
+				stab.add_to_group("sommer")
 	var weiss_s: Array = []
 	for i in stege.size():
 		weiss_s.append(Color.WHITE)

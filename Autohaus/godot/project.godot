@@ -41,6 +41,10 @@ herbst={
 "type": "float",
 "value": 0.0
 }
+morgen={
+"type": "float",
+"value": 0.0
+}
 
 [rendering]
 

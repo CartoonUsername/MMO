@@ -71,6 +71,7 @@ static var _regen := 0.0
 static var abend_wert := 0.0  ## fuer den Ton (Voegel schweigen abends)
 static var herbst_wert := 0.0
 static var schnee_wert := 0.0
+static var morgen_wert := 0.0
 
 
 static func wetter(regen: float, schnee: float, herbst: float) -> void:
@@ -107,6 +108,11 @@ static func tageszeit(minuten: float) -> void:
 	_sonne.light_energy = lerpf(1.35, 0.75, warm) * (1.0 - smoothstep(3.0, -4.0, hoehe) * 0.9)
 	var abend := smoothstep(1050.0, 1180.0, minuten)
 	RenderingServer.global_shader_parameter_set("abend", abend)
+	# Morgennebel (AP98): voll bis 8 Uhr, um 9:30 weg; im Herbst dichter, bei Regen ohnehin Dunst
+	var morgen := (1.0 - smoothstep(480.0, 570.0, minuten)) * smoothstep(300.0, 360.0, minuten) * lerpf(0.7, 1.0, herbst_wert)
+	RenderingServer.global_shader_parameter_set("morgen", morgen)
+	morgen_wert = morgen
+	_env.fog_density = lerpf(0.00045, 0.0016, _regen) + morgen * 0.0009
 	abend_wert = abend
 	_env.ambient_light_energy = lerpf(0.75, 0.35, abend) * lerpf(1.0, 1.5, _regen)
 	_env.ambient_light_color = Color(0.62, 0.66, 0.74).lerp(Color(0.45, 0.50, 0.68), abend)

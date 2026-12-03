@@ -8,6 +8,7 @@ uniform vec3 tief : source_color = vec3(0.09, 0.20, 0.27);
 uniform vec3 flach : source_color = vec3(0.20, 0.36, 0.40);
 uniform vec2 stroemung = vec2(0.035, 0.02);
 uniform float wellenhoehe = 0.35;
+global uniform float schnee;  // AP97: bei strengem Winter friert das Wasser zu
 
 varying vec3 welt;
 
@@ -47,4 +48,16 @@ void fragment() {
 	ROUGHNESS = mix(0.05, 0.18, 1.0 - fein);  // in der Ferne weicher, statt Glitzerpunkte
 	METALLIC = 0.0;
 	SPECULAR = clamp(0.55 + fres * 0.45, 0.0, 1.0);
+	// Eis (AP97): ab Schneewert 0,6 matte, hellblaue Flaeche mit Rissen und Schneeflecken, ohne Wellen
+	float eis = smoothstep(0.6, 0.85, schnee);
+	if (eis > 0.0) {
+		float riss = smoothstep(0.02, 0.0, abs(rauschen(p * 0.09) - 0.5)) * fein;
+		float flecken = smoothstep(0.55, 0.75, rauschen(p * 0.05 + 3.3) * 0.7 + rauschen(p * 0.4) * 0.3);
+		vec3 eisfarbe = mix(vec3(0.62, 0.72, 0.78), vec3(0.90, 0.92, 0.95), flecken);
+		eisfarbe = mix(eisfarbe, vec3(0.40, 0.50, 0.56), riss * 0.6);
+		ALBEDO = mix(ALBEDO, eisfarbe, eis);
+		ROUGHNESS = mix(ROUGHNESS, mix(0.25, 0.8, flecken), eis);
+		SPECULAR = mix(SPECULAR, 0.4, eis);
+		NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, eis));
+	}
 }
