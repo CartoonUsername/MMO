@@ -17,6 +17,14 @@ func _ready() -> void:
 	bm.set_shader_parameter("trocken", 0.0)
 	boden.material_override = bm
 	add_child(boden)
+	if OS.get_cmdline_user_args().has("--modelle"):
+		pm.size = Vector2(160, 420)
+		boden.position = Vector3(0, 0, -170)
+		_modellreihen()
+		var ziel := _argument("--auto-bilder")
+		if ziel != "":
+			_modellbilder.call_deferred(ziel)
+		return
 	var typen: Dictionary = Daten.fahrzeuge.get("typen", {})
 	var farben: Dictionary = Daten.fahrzeuge.get("lackfarben", {})
 	var namen := typen.keys()
@@ -36,6 +44,84 @@ func _ready() -> void:
 	var ordner := _argument("--auto-bilder")
 	if ordner != "":
 		_bilder.call_deferred(ordner)
+
+
+## AP113: alle Katalogmodelle nach Bauplan, je Marke nach Baujahr, fuenf je Reihe (eine Reihe je Bild).
+## Start: autostudio.tscn -- --modelle --auto-bilder <ordner>
+const REIHE := 5
+const REIHE_ABSTAND := 22.0
+const AUTO_ABSTAND := 4.6
+var _reihen: Array = []  # [name, z, autos]
+
+
+func _modellreihen() -> void:
+	var nach_marke := {}
+	for t in FahrzeugFormen.aus_daten():
+		if not nach_marke.has(t["marke"]):
+			nach_marke[t["marke"]] = []
+		nach_marke[t["marke"]].append(t)
+	var marken := nach_marke.keys()
+	marken.sort()
+	var z := 0.0
+	var i := 0
+	var dreiecke: Array = []
+	for marke in marken:
+		var liste: Array = nach_marke[marke]
+		liste.sort_custom(func(a, b): return int(a["baujahr"]) < int(b["baujahr"]) or (a["baujahr"] == b["baujahr"] and str(a["modell"]) < str(b["modell"])))
+		for start in range(0, liste.size(), REIHE):
+			var teil: Array = liste.slice(start, start + REIHE)
+			var autos: Array = []
+			for j in teil.size():
+				var t: Dictionary = teil[j]
+				var fname: String = FARBEN[i % FARBEN.size()]
+				var m := FahrzeugModell.baue(t, Daten.farbe(fname), {"schmutz": 0.05, "glanz": 0.85})
+				dreiecke.append(_dreiecke(m))
+				FahrzeugModell.backe(m)
+				m.position = Vector3((j - (REIHE - 1) * 0.5) * AUTO_ABSTAND, 0, z)
+				m.rotation_degrees = Vector3(0, 214, 0)  # Front schraeg zur Kamera
+				m.name = str(t["modell"])
+				add_child(m)
+				autos.append(m)
+				i += 1
+			_reihen.append(["studio-modelle-%02d-%s" % [_reihen.size() + 1, marke], z, autos])
+			z -= REIHE_ABSTAND
+	dreiecke.sort()
+	print("STUDIO-MODELLE modelle=%d reihen=%d dreiecke_min=%d median=%d max=%d" % [i, _reihen.size(),
+		dreiecke[0], dreiecke[dreiecke.size() / 2], dreiecke[-1]])
+
+
+static func _dreiecke(n: Node) -> int:
+	var s := 0
+	if n is MeshInstance3D and (n as MeshInstance3D).mesh != null:
+		var m: Mesh = (n as MeshInstance3D).mesh
+		for f in m.get_surface_count():
+			var a := m.surface_get_arrays(f)
+			var idx = a[Mesh.ARRAY_INDEX]
+			s += (idx.size() if idx != null else (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()) / 3
+	for k in n.get_children():
+		s += _dreiecke(k)
+	return s
+
+
+func _modellbilder(ordner: String) -> void:
+	DirAccess.make_dir_recursive_absolute(ordner)
+	var kamera := Camera3D.new()
+	kamera.fov = 40
+	add_child(kamera)
+	kamera.current = true
+	for r in _reihen:
+		var z: float = r[1]
+		for andere in _reihen:  # nur die eigene Reihe zeigen, damit nichts dahinter stoert
+			for m in andere[2]:
+				(m as Node3D).visible = andere == r
+		kamera.look_at_from_position(Vector3(0.6, 4.2, z + 19.0), Vector3(0.3, 0.6, z))
+		for f in 8:
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(ordner.path_join(str(r[0]) + ".png"))
+		print("Bild: " + str(r[0]))
+	print("STUDIO-FERTIG")
+	get_tree().quit()
 
 
 func _argument(name: String) -> String:

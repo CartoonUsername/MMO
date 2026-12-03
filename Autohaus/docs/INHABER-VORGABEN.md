@@ -33,6 +33,7 @@ Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt
 | V27 | 2026-12-01 | **„mach alle punkte die du ohne mich machen kannst“** | bestätigt; umgesetzt als AP39 bis AP46 (Vorschlag Claude) |
 | V28 | 2026-12-01 | **„setz deinen Vorschlag für die Wirtschaft um“** | bestätigt; umgesetzt als AP47: Startkapital 90.000 € nach Lasttest (Vorschlag Claude, Zahl in `daten/betriebsfuehrung.json`) |
 | V29 | 2026-12-01 | **„bau und real estate der autohäuser bauen“**: auf Nachfrage alle vier Teile gewählt (eigenes Autohaus auf Bauland, Zweigbetriebe in 3D, Ausbau der Zweigbetriebe, Immobilienmarkt erweitern) | bestätigt; umgesetzt ab AP48 (Vorschlag Claude) |
+| V30 | 2026-12-03 | **„machen wir mit den autos weiter, denk nach“**, auf Nachfrage „Zustand sichtbar“ gewählt, dazu **„aber auch die auto vielfalt vein kleinwagen bis hypercar, es sollen bis zu 300 verschiedene autos im spiel sein vorerst“** | bestätigt; umgesetzt ab AP113 (Bauplan je Modell), geplant AP114 Zustand am Modell, AP115 neue Segmente bis Hypercar, AP116–AP118 Auffüllen auf bis zu 300 Modelle nach Designerregeln (Vorschlag Claude) |
 
 ## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
 

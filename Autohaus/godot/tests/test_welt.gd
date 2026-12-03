@@ -361,6 +361,84 @@ func test_einstellungen_speichern_und_laden() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(pfad))
 
 
+func _katalogmodell(katalog: Dictionary, id: String) -> Dictionary:
+	for m in katalog["modelle"]:
+		if m["id"] == id:
+			return m
+	return {}
+
+
+func test_bauplaene_aller_modelle() -> void:
+	# AP113: jedes Katalogmodell ergibt ein vollstaendiges Modell in seinen eigenen Massen.
+	var formen: Dictionary = lade_json("res://daten/kern/fahrzeug_formen.json")
+	var katalog: Dictionary = lade_json("res://daten/kern/fahrzeuge.json")
+	var plaene := FahrzeugFormen.alle(formen, katalog, typen)
+	pruefe_gleich(plaene.size(), (katalog["modelle"] as Array).size(), "ein Bauplan je Modell")
+	var bauformen := {}
+	for t: Dictionary in plaene:
+		var m := FahrzeugModell.baue(t, Color.RED, {}, "", true)
+		pruefe_wahr(m.get_node_or_null("Karosserie") != null and m.get_node_or_null("Fenster") != null, "Karosserie und Fenster " + t["modell"])
+		pruefe_gleich(m.get_children().filter(func(k): return k.name.begins_with("Rad_")).size(), 4, "vier Raeder " + t["modell"])
+		var aabb := (m.get_node("Karosserie") as MeshInstance3D).get_aabb()
+		pruefe_nahe(aabb.size.z, float(t["laenge"]), 0.01, "Laenge " + t["modell"])
+		pruefe_wahr(aabb.size.y < float(t["hoehe_unterbau"]) + 0.05, "Unterbau unter der Schulter " + t["modell"])
+		bauformen[t["bauform"]] = true
+		m.free()
+	for bf in ["schraegheck", "limousine", "kombi", "suv", "coupe", "cabrio", "kastenwagen", "pritsche", "hochdach", "gelaende"]:
+		pruefe_wahr(bauformen.has(bf), "Bauform im Katalog: " + bf)
+
+
+func test_bauplan_wie_der_pruefer() -> void:
+	# AP113: dieselbe Rechnung wie tools/validate_fahrzeug_formen.py (Reihenfolge Epoche < Marke < Marke je Epoche < Modell)
+	var formen: Dictionary = lade_json("res://daten/kern/fahrzeug_formen.json")
+	var katalog: Dictionary = lade_json("res://daten/kern/fahrzeuge.json")
+	var legat := FahrzeugFormen.bauplan(formen, typen, _katalogmodell(katalog, "valtor_legat"))
+	pruefe_gleich(legat["form"]["epoche"], "klassisch")
+	pruefe_gleich(legat["form"]["licht"], "doppelrund", "Modell vor Epoche")
+	pruefe_gleich(legat["form"]["felge"], "speiche", "Marke je Epoche vor Marke")
+	pruefe_gleich(legat["form"]["stoss"], "chrom", "Epoche")
+	pruefe_gleich(legat["form"]["extras"], ["zierleiste"], "Anbauten ohne Doppel")
+	var kurant := FahrzeugFormen.bauplan(formen, typen, _katalogmodell(katalog, "vorlander_kurant"))
+	pruefe_nahe(float(kurant["laenge"]), float(typen["kleinwagen"]["laenge"]) * 0.94, 1e-9, "Laenge mal Faktor")
+	pruefe_nahe(float(kurant["radstand"]), float(typen["kleinwagen"]["radstand"]) * 0.94, 1e-9, "Radstand folgt Laenge")
+	pruefe_gleich(FahrzeugModell.felgenstil(kurant), "stahl", "Felge aus dem Bauplan")
+	var brondt := FahrzeugFormen.bauplan(formen, typen, _katalogmodell(katalog, "vorlander_brondt"))
+	pruefe_gleich([brondt["basis"], brondt["bauform"]], ["kompaktklasse", "hochdach"], "eigener Grundtyp")
+	pruefe_nahe(float(brondt["hoehe_unterbau"]), float(typen["kompaktklasse"]["hoehe_unterbau"]) * 1.05, 1e-9, "Unterbau mit eigenem Faktor")
+	var hof := FahrzeugFormen.bauplan_aus(formen, typen, "nuvolt", "kompaktklasse", 2021)
+	pruefe_gleich([hof["form"]["grill"], hof["form"]["epoche"]], ["geschlossen", "heute"], "Markengesicht ohne Katalogmodell")
+
+
+func test_bauplan_teile_am_modell() -> void:
+	# AP113: Teile aus dem Bauplan stehen wirklich am Auto (Ladeflaeche, Reserverad, Spoiler, Lichtband).
+	var formen: Dictionary = lade_json("res://daten/kern/fahrzeug_formen.json")
+	var katalog: Dictionary = lade_json("res://daten/kern/fahrzeuge.json")
+	var urwang := FahrzeugFormen.bauplan(formen, typen, _katalogmodell(katalog, "berghauer_urwang"))
+	var trutz := FahrzeugFormen.bauplan(formen, typen, _katalogmodell(katalog, "berghauer_trutz"))
+	var zendar := FahrzeugFormen.bauplan(formen, typen, _katalogmodell(katalog, "torrek_zendar"))
+	var grund: Dictionary = typen["sportwagen_coupe"]
+	var m_urwang := FahrzeugModell.baue(urwang, Color.RED, {}, "", false)
+	var m_trutz := FahrzeugModell.baue(trutz, Color.RED, {}, "", false)
+	var m_zendar := FahrzeugModell.baue(zendar, Color.RED, {}, "", false)
+	var m_grund := FahrzeugModell.baue(grund, Color.RED, {}, "", false)
+	# Pritsche: die Kabine endet weit vor dem Heck
+	var kabine := (m_urwang.get_node("Kabine") as MeshInstance3D).get_aabb()
+	pruefe_wahr(kabine.end.z < float(urwang["laenge"]) * 0.5 - 1.5, "Kabine der Pritsche endet bei %.2f" % kabine.end.z)
+	# Gelaendewagen: Reserverad hinter dem Heck
+	var hinten := m_trutz.get_children().filter(func(k): return k is Node3D and (k as Node3D).position.z > float(trutz["laenge"]) * 0.5 + 0.05)
+	pruefe_wahr(hinten.size() >= 2, "Reserverad am Heck")
+	# Heckfluegel: ein Teil ragt ueber den Kofferraum, beim Grundtyp nicht
+	var hoch := func(m: Node3D, t: Dictionary) -> int:
+		return m.get_children().filter(func(k): return k is MeshInstance3D and (k as Node3D).position.z > float(t["laenge"]) * 0.3 \
+			and (k as Node3D).position.y > float(t["hoehe_unterbau"]) + 0.15 and k.name != "Kabine" and not k.name.begins_with("Fenster")).size()
+	pruefe_wahr(hoch.call(m_zendar, zendar) >= 1, "Heckfluegel am Zendar")
+	pruefe_gleich(hoch.call(m_grund, grund), 0, "kein Fluegel am Grundtyp")
+	# Verschiedene Modelle derselben Gruppe haben verschiedene Teile
+	pruefe_wahr(m_zendar.get_child_count() != m_grund.get_child_count(), "Zendar und Grundtyp verschieden")
+	for m in [m_urwang, m_trutz, m_zendar, m_grund]:
+		m.free()
+
+
 func test_backen_spart_flaechen_und_teilt_materialien() -> void:
 	var a := FahrzeugModell.baue(typen["kompaktklasse"], Color.RED, {}, "", true)
 	var b := FahrzeugModell.baue(typen["mittelklasse"], Color.RED, {}, "", true)

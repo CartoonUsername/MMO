@@ -1737,9 +1737,12 @@ func _parkende_autos() -> void:
 		if not typen.has(typ_id):
 			typ_id = "kompaktklasse"
 		var farbe: String = PARK_FARBEN[int(_hash(q, 32.0) * PARK_FARBEN.size()) % PARK_FARBEN.size()]
-		var schluessel := typ_id + ":" + farbe
+		# AP113: ein Katalogmodell dieses Grundtyps nach Lage (Bauplan), sonst der Grundtyp selbst
+		var plaene: Array = FahrzeugFormen.mit_basis(typ_id)
+		var plan: Dictionary = plaene[int(_hash(q, 33.0) * plaene.size()) % plaene.size()] if not plaene.is_empty() else typen[typ_id]
+		var schluessel := str(plan.get("modell", typ_id)) + ":" + farbe
 		if not vorbilder.has(schluessel):
-			var m := FahrzeugModell.baue(typen[typ_id], Daten.farbe(farbe), {"schmutz": 0.25, "glanz": 0.55}, "", true)
+			var m := FahrzeugModell.baue(plan, Daten.farbe(farbe), {"schmutz": 0.25, "glanz": 0.55}, "", true)
 			FahrzeugModell.backe(m)
 			FahrzeugModell.mit_fernmodell(m, 35.0, 160.0 * _sicht_faktor)  # AP84
 			vorbilder[schluessel] = m
@@ -1749,8 +1752,7 @@ func _parkende_autos() -> void:
 		add_child(kopie)
 		if l.size() > 3:
 			parkbuchten.append([q, float(l[1])])
-		var typ: Dictionary = typen[typ_id]
-		_box_kollision(Vector3(q.x, float(typ["hoehe"]) * 0.5, q.y), Vector3(float(typ["breite"]), float(typ["hoehe"]), float(typ["laenge"])), float(l[1]))
+		_box_kollision(Vector3(q.x, float(plan["hoehe"]) * 0.5, q.y), Vector3(float(plan["breite"]), float(plan["hoehe"]), float(plan["laenge"])), float(l[1]))
 		n += 1
 	for v in vorbilder.values():
 		(v as Node).free()

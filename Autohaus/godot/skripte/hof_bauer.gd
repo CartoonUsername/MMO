@@ -564,6 +564,11 @@ func _fahrzeuge() -> void:
 		if typ.is_empty():
 			continue
 		var info: Dictionary = platz_positionen[platz]
+		# AP113: Gesicht nach Marke und Baujahr (Bauplan ohne Katalogmodell; der Beispielbestand nennt nur Marke und Typ)
+		var formen: Dictionary = Daten.k("fahrzeug_formen")
+		if not formen.is_empty():
+			var marke := str(f.get("modell", "")).get_slice(" ", 0).to_lower()
+			typ = FahrzeugFormen.bauplan_aus(formen, typen, marke, str(f.get("typ", "")), int(f.get("baujahr", 2015)))
 		var knoten := FahrzeugBauer.baue(
 			typ,
 			Daten.farbe(String(f.get("farbe", "grau"))),

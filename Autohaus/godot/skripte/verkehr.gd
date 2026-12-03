@@ -109,12 +109,17 @@ static func _kasten(groesse: Vector3, pos: Vector3, mat: String) -> MeshInstance
 
 
 func _baue(typen: Dictionary, farben: Array, sicht: float) -> void:
-	var typ_ids: Array = typen.keys()
-	typ_ids.sort()
+	# AP113: Verkehr aus den Bauplaenen der Katalogmodelle (64 verschiedene Autos); ohne Formdaten die Grundtypen
+	var auswahl: Array = FahrzeugFormen.aus_daten().duplicate()  # Kopie: der Rueckfall unten darf den Cache nicht fuellen
+	if auswahl.is_empty():
+		var typ_ids: Array = typen.keys()
+		typ_ids.sort()
+		for t in typ_ids:
+			auswahl.append(typen[t])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = sim.rng.seed + 1
 	for i in sim.autos.size():
-		var typ: Dictionary = typen[typ_ids[rng.randi() % typ_ids.size()]]
+		var typ: Dictionary = auswahl[rng.randi() % auswahl.size()]
 		var lack: Color = Daten.farbe(str(farben[rng.randi() % farben.size()])) if not farben.is_empty() else Color(0.55, 0.57, 0.6)
 		var zustand := {"lack": rng.randi_range(1, 3), "karosserie": rng.randi_range(1, 3)}
 		var k := AnimatableBody3D.new()
@@ -140,7 +145,7 @@ func _baue(typen: Dictionary, farben: Array, sicht: float) -> void:
 		# Leuchten am Heck (Bremse, Blinker) und vorn (Blinker); Fahrtrichtung +Z
 		var hl := float(typ["laenge"]) * 0.5 + 0.02
 		var hb := float(typ["breite"]) * 0.5 - 0.15
-		var hy := float(typ["hoehe"]) * 0.55
+		var hy := minf(float(typ["hoehe"]) * 0.55, float(typ["hoehe_unterbau"]) - 0.12)  # AP113: nicht auf der Scheibe hoher Wagen
 		var l := {"brems": [], "links": [], "rechts": [], "vorn": [], "kegel": null}
 		for seite in [-1.0, 1.0]:  # AP101: Scheinwerfer vorn (+Z), abends hell
 			var sw := _kasten(Vector3(0.26, 0.12, 0.05), Vector3(seite * (hb - 0.1), hy - 0.05, hl), "weiss_aus")

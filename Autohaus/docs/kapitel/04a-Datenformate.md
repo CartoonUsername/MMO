@@ -45,6 +45,7 @@ Ergebnis am 2026-11-28 (letzter Lauf): `IN ORDNUNG: 0 Fehler, 52 Warnungen, 7 Hi
 | `daten/preismodell.json` | K1 | 65 KB | 42 Abschnitte: Kurven, Kosten, Steuern, Markt | `preissim.py` (Tests `test_preissim.py`) |
 | `daten/welt.json` | W1 | 145 KB | 4 Regionen, 16 Straßen, 32 Orte, 18 Figuren, 39 Beziehungen | `validate_welt.py` |
 | `daten/fahrzeuge.json` | W2 | 330 KB | 64 Modelle | `validate_fahrzeuge.py` |
+| `daten/fahrzeug_formen.json` | 05 §5.7 | 14 KB | 5 Epochen, 8 Markengesichter, 64 Baupläne | `validate_fahrzeug_formen.py` |
 | `daten/ui_texte.json` | 03 / U1 | 62 KB | 291 Schlüssel, 21 Bildschirme, 26 Bereiche | `validate_ui_texte.py` |
 | `daten/erfolge.json` | K3 | 230 KB | 96 Erfolge, 12 Gruppen, 9 Sammlungen, 14 Bestleistungen, 13 Serien | `validate_erfolge.py` |
 | `daten/verhandlung.json` | K2 | 196 KB | 9 Gesprächsschritte, 35 Einwände, 38 Züge, 16 Kundentypen | `verhandlungssim.py` |
@@ -123,6 +124,13 @@ Geplant, noch nicht vorhanden (nur Hinweis, kein Fehler): `kunden.json` (K2/K6).
 - **Pflichtfelder je Modell:** `id`, `marke`, `name`, `segment`, `karosserieformen`, `bauzeitraum`, `neupreis_eur_damals`, `antriebe`, `wertverlust_klasse`, `zuverlaessigkeit`, `typische_maengel`, `seltenheit`, `rollen`.
 - **Schreibt:** W2. **Liest:** `validate_inspektion.py` (Mängel ↔ Modelle), K1 (Wertverlust), K9 (Angebote), später der Kern und die Fahrzeugdarstellung (Karosserieform → Modell, 04 §10).
 - **Prüfung:** `validate_fahrzeuge.py`, `validate_daten.py`.
+
+### 3.5a `daten/fahrzeug_formen.json` – Bauplan je Modell (AP113)
+
+- **Zweck:** Aussehen jedes Katalogmodells nach Designerregeln: Epoche (nach Baujahr) < Markengesicht < Marke je Epoche < eigene Werte des Modells. Nur Optik, keine Spielregel.
+- **Pflichtfelder:** `teile` (erlaubte Grills, Scheinwerfer, Rückleuchten, Spoiler, Stoßfänger, Felgen, Anbauten), `grenzen` (Faktoren je Maß und Form, Mindestüberhang, Kabinenhöhe), `bauform_je_karosserie`, `epochen` (aufsteigend nach `bis`), `marken`, `modelle` (je Katalog-id, optional `basis`, `masse`, Teile, `extras`, `_gestalt`).
+- **Schreibt:** 05 (Vorschlag Claude). **Liest:** `godot/skripte/fahrzeug_formen.gd` (Verkehr, Parkplätze, Hof, Autostudio).
+- **Prüfung:** `validate_fahrzeug_formen.py` (B1–B6, auch Baubarkeit und Unterscheidbarkeit).
 
 ### 3.6 `daten/ui_texte.json` – Sprachdatei der Oberfläche (03)
 

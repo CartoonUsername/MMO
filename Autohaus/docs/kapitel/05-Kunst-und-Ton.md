@@ -254,6 +254,19 @@ Godot erzeugt LODs beim Import von glTF selbst; für Loft-Meshes setzt der Bauer
 
 Lackmaterial: Grundfarbe aus 24 Lacken (Uni, Metallic, Perleffekt als Glanz- und Flake-Parameter, keine Textur). Ausbleichen verschiebt Rot und Schwarz am stärksten (Shader §6). Seltene Farben sind Sammlerstücke (K3 Album) und sollen in der Übersicht leuchten – sie sind die einzige Stelle, an der Sättigung über 60 Prozent erlaubt ist.
 
+### 5.7 Bauplan je Modell (AP113, gebaut 2026-12-03, Vorschlag Claude)
+
+Umgesetzt ist Schritt 4 aus §5.3 in prozeduraler Form, ohne Blender-Teile. Jedes der 64 Katalogmodelle hat einen Bauplan in `daten/fahrzeug_formen.json`. Er entsteht nach Designerregeln, nicht frei:
+
+| Ebene | Was sie festlegt | Beispiel |
+|---|---|---|
+| Grundtyp | Maße aus `fahrzeuge_graubox.json`, je Modell mal Faktor (Länge, Breite, Höhe, Radstand, Rad, Schulterlinie) in festen Grenzen | Kurant: Länge × 0,94, Rad × 0,92 |
+| Epoche (Baujahr) | Scheinwerferform, Rückleuchten, Stoßfänger, Scheibenneigung, Nase | bis 1979 rund und Chrom, Achtziger rechteckig und schwarz, heute schmale Lichtleisten |
+| Markengesicht | Grill, Rückleuchten, Felgen, Anbauten | Vorlander Leisten, Mirell Chromrahmen, Berghauer Gitter und Beplankung, Kaldra Schlitz, Nirako Trapez, Valtor hoher Rahmengrill, Torrek tiefer Lufteinlass, Nuvolt geschlossene Front mit Lichtband |
+| Modell | wenige eigene Werte | Reserverad, Dachreling, Heckflügel, Zierleiste, schwarzes Dach, Nebelleuchten, Endrohre |
+
+Dazu drei neue Bauformen: Pritsche mit Einzelkabine, Hochdachkombi, kastenförmiger Geländewagen. Keine Form bildet einen echten Grill nach (§5.3). Der Prüfer `validate_fahrzeug_formen.py` verlangt, dass zwei Modelle mit gleichem Grundtyp und gleicher Bauform sich in mindestens zwei Merkmalen unterscheiden, und dass jedes Ergebnis baubar ist (Überhang, Kabinenhöhe, Radlauf unter der Schulter). So trägt dasselbe Gerüst später bis zu 300 Modelle (V30). Ohne Bauplan baut `FahrzeugModell` wie am 2026-12-01.
+
 ---
 
 ## 6. Abnutzung und Zustand sichtbar machen
