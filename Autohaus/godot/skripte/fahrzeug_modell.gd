@@ -402,6 +402,8 @@ const FORMEN := {
 	"pritsche": {"scheibe": 0.55, "heck": "pritsche", "ende": 0.0, "lauf_hinten": 0.05, "h_ende": 0.95, "dach": 0.93},
 	"hochdach": {"scheibe": 0.95, "heck": "steil", "ende": -0.05, "lauf_hinten": 0.10, "h_ende": 0.90, "dach": 0.90},
 	"gelaende": {"scheibe": 0.55, "heck": "steil", "ende": -0.12, "lauf_hinten": 0.10, "h_ende": 0.88, "dach": 0.90, "nase": 0.45},
+	# AP115 (Vorschlag Claude): Pick-up mit Haube, Doppelkabine ("kabine" m statt PRITSCHE_KABINE) und Ladeflaeche
+	"pickup": {"scheibe": 1.0, "heck": "pritsche", "ende": 0.0, "lauf_hinten": 0.08, "h_ende": 0.92, "dach": 0.90, "nase": 0.5, "kabine": 1.6},
 }
 const PRITSCHE_KABINE := 1.05  ## m vom oberen Ende der Windschutzscheibe bis zur Rueckwand
 
@@ -449,7 +451,7 @@ static func _karosserie(wurzel: Node3D, typ: Dictionary, bauform: String, lack: 
 	if stufe:
 		ende = rs * 0.5 + rd * (0.25 if bauform == "limousine" else 0.1)
 	elif f["heck"] == "pritsche":
-		ende = a_kopf + PRITSCHE_KABINE
+		ende = a_kopf + float(f.get("kabine", PRITSCHE_KABINE))
 	var c_kopf := maxf(a_kopf + 0.35, ende - kh * float(f["lauf_hinten"]))
 	var h_ende := kh * float(f["h_ende"])
 	var vorn_drop := 0.06 if _frontlenker(bauform) else 0.0

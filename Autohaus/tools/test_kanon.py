@@ -68,8 +68,10 @@ class TestLaden(unittest.TestCase):
         self.assertGreaterEqual(len(statistik_ids(KANON)), 90)
         self.assertTrue(14 <= len(person_ids(KANON)) <= 18)
         self.assertGreaterEqual(len(ort_ids(KANON)), 5)
-        self.assertEqual(len(KANON["marken"]), 8)
-        self.assertIn(len(KANON["segmente"]), (9, 10))
+        self.assertEqual(len(KANON["marken"]), 10)   # AP115: 8 + Morvanti, Halvaren (Schalter fahrzeugvielfalt)
+        self.assertEqual(len(KANON["segmente"]), 15)  # AP115: 10 + fuenf bis zum Hypercar
+        roh = [m for m in KANON["marken"] if not m.get("schalter")]
+        self.assertEqual(len(roh), 8)  # ohne Schalter bleibt alles wie vor AP115
         self.assertEqual(len(KANON["bauteile"]), 9)
         self.assertEqual(len(KANON["zustandsstufen"]), 5)
         self.assertGreaterEqual(len(KANON["kundentypen"]), 12)

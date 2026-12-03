@@ -64,7 +64,10 @@ static func bauplan(formen: Dictionary, typen: Dictionary, modell: Dictionary) -
 	var basis := str(eigen.get("basis", modell["segment"]))
 	var t := masse(typen.get(basis, typen.get("kompaktklasse", {})), eigen)
 	var karosserie := str((modell["karosserieformen"] as Array)[0])
-	t["bauform"] = str(formen.get("bauform_je_karosserie", {}).get(karosserie, t.get("bauform", "limousine")))
+	# AP115: Ein Grundtyp mit eigener Darstellung seiner Kanon-Karosserie ("karosserie") gibt sie weiter (Pick-up:
+	# Haube und Doppelkabine statt Frontlenker); sonst die Bauform zur Karosserieform.
+	if str(t.get("karosserie", "")) != karosserie:
+		t["bauform"] = str(formen.get("bauform_je_karosserie", {}).get(karosserie, t.get("bauform", "limousine")))
 	t["form"] = zusammen(formen, str(modell["marke"]), int(modell["bauzeitraum"]["von"]), eigen)
 	t["modell"] = str(modell["id"])
 	t["marke"] = str(modell["marke"])

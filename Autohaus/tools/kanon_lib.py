@@ -53,8 +53,8 @@ MINDESTMENGEN = {
     "ereignisse": (140, None),
     "statistiken": (90, None),
     "personen": (14, 18),
-    "marken": (8, 8),
-    "segmente": (9, 10),
+    "marken": (8, 10),     # AP115 (V30): zwei Marken fuer die Spitze, nur mit Schalter fahrzeugvielfalt
+    "segmente": (9, 15),   # AP115 (V30): bis zum Hypercar, nur mit Schalter fahrzeugvielfalt
     "antriebe": (3, None),
     "bauteile": (9, 9),
     "zustandsstufen": (5, 5),

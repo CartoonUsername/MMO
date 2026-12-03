@@ -72,6 +72,8 @@ func _ready() -> void:
 	kanon_roh = Daten.k("kanon")
 	kanon = KernBewertung.kanon_tabellen(kanon_roh)
 	var hinweis := _lade_oder_neu()
+	if spiel != null:
+		kanon = spiel.kanon  # AP115: Segmente und Marken so, wie dieser Spielstand sie sieht (Schalter fahrzeugvielfalt)
 	_baue_oberflaeche()
 	fenster = DrehbuchFenster.new()
 	fenster.spielmodus = true

@@ -252,3 +252,41 @@ Neue Segmente bis zum Hypercar (V30) brauchen Marken, die es dort geben kann. Gl
 |---|---|---|---|
 | **Vescari** | Supersportmarke | Suche ohne Treffer, aber Rhythmus und Endung „-ari“ liegen zu nah an der bekanntesten italienischen Sportwagenmarke (Klangnähe, Muster 1 oben). | **Morvanti** |
 | **Corvenne** | Luxusmarke | Suche ohne Treffer, aber „Corve…“ liegt zu nah am Namen eines bekannten amerikanischen Sportwagenmodells. | **Halvaren** |
+
+### 9.1 Die 16 Modellnamen des Startsatzes
+
+Gleiches Verfahren, ein Name je Abfrage, 2026-12-03 (Recherche-Agent und eigene Suche). Geprüft auch gegen die **eigenen** 64 Namen aus Abschnitt 4: Zwei fast gleiche Namen im selben Spiel verwirren beim Handeln genauso wie ein echter Anklang. **Vorschlag (Claude, autorisiert)**.
+
+| Name | Marke, Segment | Suchbegriff | Ergebnis der Suche | Risiko | Entscheidung |
+|---|---|---|---|---|---|
+| Sabrena | Morvanti, Supersportler (1971–80) | `"Sabrena" car` | Kein Auto. Nächste: Sabrina (Austin-Special 1959), Sabra (israelischer Sportwagen), Sabre Sprint (Bausatz). Alle obskur oder historisch. | niedrig | behalten |
+| Fervida | Morvanti, Supersportler (1989–98) | `"Fervida" car` | Kein Auto. Nächste: Ferves (italienischer Kleinhersteller 1965–70). „Fer-“ erinnert entfernt an die bekannteste italienische Sportwagenmarke, ist aber ein italienisches Wort („glühend“). | niedrig | behalten *(Ersatz für „Ventaro“)* |
+| Serravento | Morvanti, Supersportler (2003–12) | `"Serravento" car` | Kein Auto. Nächste: Serenissima (Kleinserie 1960er), Sera (Paris 1959), Ortsname Serravalle. | niedrig | behalten *(Ersatz für „Ostrale“)* |
+| Brivenza | Morvanti, Supersportler (2014–23) | `"Brivenza" car` | Kein Auto. Nächste: Italdesign Brivido (Konzept 2012), Fiat Brava/Bravo. Nur entfernt ähnlich. | niedrig | behalten *(Ersatz für „Calidra“)* |
+| Ardore | Morvanti, Hypercar (2013–16) | `"Ardore" car model` | Kein Auto. Nächste: „Ardent“ (Auto in einer großen Open-World-Spielreihe), Ariel (britischer Kleinhersteller). Anderer Wortausgang. | niedrig | behalten *(Ersatz für „Ignara“)* |
+| Nerovolo | Morvanti, Hypercar (2024–26) | `"Nerovolo" car` | Kein Auto. Nächste: „Nero“ (Auto in derselben Spielreihe), Bertone Nivola (Konzept 1990). | niedrig | behalten |
+| Aldmoor | Halvaren, Luxuslimousine (1962–76) | `"Aldmoor" car` | Kein Auto. Nur Händler in Aldridge, der Aldon AL3. | niedrig | behalten |
+| Kestrane | Halvaren, Luxuslimousine (1977–90) | `"Kestrane" car` | Kein Auto. Nächste: Kestrel (Riley, Austin, Jowett; historisch, eingestellt). | niedrig | behalten |
+| Hollinsby | Halvaren, Luxuslimousine (1991–2002) | `"Hollinsby" car` | Kein Auto. Nächste: Hollier (Michigan 1915–21), Holly Motor Company (historisch), Ortsname Hollinsclough. | niedrig | behalten *(Ersatz für „Ellesford“)* |
+| Marbrook | Halvaren, Luxuslimousine (2003–13) | `"Marbrook" car` | Kein Auto. Nächste: Marlborough (historische Marke 1906–26). | niedrig | behalten |
+| Corlhaven | Halvaren, Luxuslimousine (2012–22) | `"Corlhaven" car` | Kein Treffer. Nur entfernt: Ford Corsair, Chevrolet Corvair, Bentley Corniche. „Corl“ ist nicht „Corv“. | niedrig | behalten *(Ersatz für „Vantleigh“)* |
+| Brennick | Halvaren, Luxuslimousine elektrisch (2021–26) | `"Brennick" car` | Kein Treffer. Nächste: Brennabor (deutsche Marke, historisch), Brennan. Leichter Anklang an „brennen“. | niedrig | behalten *(Ersatz für „Sovrane“)* |
+| Schurf | Berghauer, Pick-up (1998–2026) | `"Schurf" car` | Kein Auto. Nur Comic-Treffer zu einem englischen Figurennamen. Bergbauwort (Schurf = Probegrabung), passt zu Berghauer. | niedrig | behalten |
+| Iwakaze | Nirako, Pick-up (2006–26) | `"Iwakaze" car` | Kein Auto. Nur japanische Ortsnamen und der Mazda Hakaze (Konzeptstudie). Kein Anklang an bekannte Pick-ups. | niedrig | behalten |
+| Tessmar | Vorlander, Großraum-Van (2004–24) | `"Tessmar" car` | Keinerlei Auto-Treffer. | niedrig | behalten |
+| Pavonne | Mirell, Großraum-Van (1996–2014) | `"Pavonne" car` | Kein Auto. Nur Mietwagenseiten zum Ort Pavane. | niedrig | behalten |
+
+| Verworfener Name | war gedacht als | Grund | Ersatz |
+|---|---|---|---|
+| **Ventaro** | Morvanti 1989–98 | Der Vauxhall Ventora (1968–76) ist fast gleich; „Venta-“ klingt zudem nach einem bekannten italienischen Supersportwagen. | **Fervida** |
+| **Calidra** | Morvanti 2014–23 | Ein Buchstabe Unterschied zum Opel Calibra, in Deutschland sehr bekannt. | **Brivenza** |
+| **Ignara** | Morvanti Hypercar | Markenrechtlich frei, aber italienisch „ignara“ heißt „ahnungslos“: für das teuerste Auto im Spiel ungewollt komisch. | **Ardore** („Glut, Leidenschaft“) |
+| **Ostrale** | Morvanti 2003–12 | Suche frei, aber fast gleich mit dem eigenen Nuvolt **Ostral** (Abschnitt 4.8): im Händleralltag verwechselbar. | **Serravento** |
+| **Ellesford** | Halvaren 1991–2002 | Die Endung „-ford“ liest sich wie eine echte Marke im Modellnamen einer fremden Marke. | **Hollinsby** |
+| **Vantleigh** | Halvaren 2012–22 | Rhythmus einer bekannten britischen Luxusmarke, „Vant-“ zugleich Anfang eines bekannten britischen Sportwagenmodells. | **Corlhaven** |
+| **Sovrane** | Halvaren elektrisch | Nah an Sterling Sovran und praktisch der Name einer bekannten britischen Luxuslimousine im selben Segment. | **Brennick** |
+| **Tremonte** | Ersatz für „Ostrale“ | Suche frei, aber zu nah an Tramontana (spanischer Sportwagenhersteller seit 2007) – gleiches Feld. | – |
+
+Geprüfte, noch unbenutzte Ersatznamen (alle ohne Treffer, Risiko niedrig): **Kluftweg** (Berghauer), **Doroyama** (Nirako), **Sippel** (Vorlander), **Ambrelle** (Mirell). Sie stehen für AP116–AP118 bereit.
+
+Mit diesem Nachtrag sind **10 Markennamen und 80 Modellnamen** geprüft. Die Einschränkungen aus Abschnitt 2 gelten unverändert: keine Registerrecherche (DPMA, EUIPO, USPTO), vor dem Verkauf bleibt eine anwaltliche Prüfung nötig.

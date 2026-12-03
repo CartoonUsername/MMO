@@ -2,7 +2,7 @@
  "format": 1,
  "_hinweis": "ERZEUGT von tools/baue_godot_daten.py aus Autohaus/daten/. Nicht von Hand aendern.",
  "regelversion": "autohaus_regeln_v1",
- "quellen_sha256": "1586aac384f30851f1d928ee62ef4e7f1278e334b57984cbac31dee81d2c7753",
+ "quellen_sha256": "5ef02a365aff759d0a6ddcb50b23d4b06123913b3aa910b2648dc29a32694a2c",
  "dateien": {
   "betrieb.json": {
    "sha256": "74a9d0828cae6c6cc62a19765e3f0c197aa28b8fee3cb2836449ea81c4f9c15c",
@@ -21,32 +21,32 @@
    "bytes": 236603
   },
   "fahrzeug_formen.json": {
-   "sha256": "d2a845d0d28a3e2686257b82ec4f858c1edeaabedb483ece836d91ba4466964b",
-   "bytes": 13774
+   "sha256": "1576a412d2ccbe59ec23bda5cc27556c0718adf44170e1e39885dc021316ec8e",
+   "bytes": 17352
   },
   "fahrzeuge.json": {
-   "sha256": "39a2908e9e67e77790cc075ec583e8a3c3506776008a0927e4211782d85c2b90",
-   "bytes": 338863
+   "sha256": "943d33868b0960cb982e5eba8ab5d5539b2ce6b684a356eac06bb5a1c78a7ae6",
+   "bytes": 414329
   },
   "fortschritt.json": {
    "sha256": "aae959f53b74c76068054b6fe18378c4c268220a06485b55d8f4572a53de482b",
    "bytes": 2964
   },
   "inspektion.json": {
-   "sha256": "62443e679fe0c6dd5ecfd9e57bcbac4838c121420d4b6a4c3e9a48fb7b4b5ee3",
-   "bytes": 171017
+   "sha256": "a35edc1f79bdca27a0177cf963b5ffeaca011b22ac8af1b5d90d65fb142ff46d",
+   "bytes": 171059
   },
   "kanon.json": {
-   "sha256": "c38e83485101a5171ab479e282abd309af9869d8ec9e3e42b3c613693365ec2d",
-   "bytes": 339442
+   "sha256": "15ee964c3b77d75864ec4fa5acdc7a19c5653a180cf7f74728f8c5181537e29d",
+   "bytes": 344284
   },
   "pacing.json": {
    "sha256": "affb88315601bdd15f61fa48da698710c3588904553015fcfede0342e9d3011e",
    "bytes": 117582
   },
   "preismodell.json": {
-   "sha256": "61b5119942310f04a5164e19fa956fbb8f3ae78669c0cbd4931d975f5ce1b111",
-   "bytes": 80751
+   "sha256": "0b895a17407fdf652c24d488fc6e158865e1c96120386cb1eb9033c6850cf8fe",
+   "bytes": 85008
   },
   "privatleben.json": {
    "sha256": "40ca08f410a16d26003b5f5181446f6467e5655a98b643d5f30deb37a5cce356",
@@ -77,8 +77,8 @@
    "bytes": 201821
   },
   "welt.json": {
-   "sha256": "e5700358df32187a676dd753a11d8dbae67b7d751b814fe47af54af1efbf68de",
-   "bytes": 149838
+   "sha256": "5cca14fdc90d0227d3933f9c9be2d83be940ef9f16aeee38886a83a20732a298",
+   "bytes": 150837
   },
   "weltkarte.json": {
    "sha256": "c92731f4408944c690bb52edde94b1f1b908ee7aa311b027988ff65a2b06b27e",

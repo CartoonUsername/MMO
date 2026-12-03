@@ -456,8 +456,8 @@
       "schwere": "mittel",
       "reparaturkosten_spanne": {
         "von": 260,
-        "bis": 5400,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 21 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 260 bis 5400 EUR"
+        "bis": 14000,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 24 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 260 bis 14000 EUR"
       },
       "wertminderung_prozent": {
         "von": 3,
@@ -473,7 +473,7 @@
         "gutachten"
       ],
       "hu_relevant": true,
-      "modelle_im_katalog": 21,
+      "modelle_im_katalog": 24,
       "lehrsatz_de": "Oel am Boden ist ein Hinweis, Oel am Motor ein Befund: erst der Blick von unten sagt, ob Dichtung oder Dichtflaeche.",
       "lehrsatz_en": "Oil on the ground is a clue, oil on the engine is a finding: only the view from below says whether it is a seal or a sealing surface.",
       "hinweise": [
@@ -509,8 +509,8 @@
       "schwere": "schwer",
       "reparaturkosten_spanne": {
         "von": 950,
-        "bis": 1700,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 1 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 950 bis 1700 EUR"
+        "bis": 3600,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 2 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 950 bis 3600 EUR"
       },
       "wertminderung_prozent": {
         "von": 8,
@@ -526,7 +526,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 1,
+      "modelle_im_katalog": 2,
       "lehrsatz_de": "Die Kette rasselt in den ersten drei Sekunden nach dem Kaltstart - danach schweigt sie. Wer mit warmem Motor prueft, hoert nichts.",
       "lehrsatz_en": "The chain rattles in the first three seconds after a cold start and then goes quiet. Anyone testing a warm engine hears nothing.",
       "hinweise": [
@@ -562,8 +562,8 @@
       "schwere": "schwer",
       "reparaturkosten_spanne": {
         "von": 1100,
-        "bis": 3800,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 7 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 1100 bis 3800 EUR"
+        "bis": 18000,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 10 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 1100 bis 18000 EUR"
       },
       "wertminderung_prozent": {
         "von": 9,
@@ -579,7 +579,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 7,
+      "modelle_im_katalog": 10,
       "lehrsatz_de": "Ein Turbo stirbt angekuendigt: Pfeifen, blauer Rauch, Oelverbrauch. Drei Hinweise, zwei davon kostenlos.",
       "lehrsatz_en": "A turbo dies with notice: whistling, blue smoke, oil consumption. Three clues, two of them free.",
       "hinweise": [
@@ -615,8 +615,8 @@
       "schwere": "schwer",
       "reparaturkosten_spanne": {
         "von": 520,
-        "bis": 3400,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 5 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 520 bis 3400 EUR"
+        "bis": 7200,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 7 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 520 bis 7200 EUR"
       },
       "wertminderung_prozent": {
         "von": 7,
@@ -632,7 +632,7 @@
         "gutachten"
       ],
       "hu_relevant": true,
-      "modelle_im_katalog": 5,
+      "modelle_im_katalog": 7,
       "lehrsatz_de": "Kuehlwasser verschwindet nie ohne Grund. Suesslicher Geruch plus weisser Rauch ist die teure Kombination.",
       "lehrsatz_en": "Coolant never disappears without a reason. A sweet smell plus white smoke is the expensive combination.",
       "hinweise": [
@@ -669,7 +669,7 @@
       "reparaturkosten_spanne": {
         "von": 300,
         "bis": 5600,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 8 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 300 bis 5600 EUR"
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 9 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 300 bis 5600 EUR"
       },
       "wertminderung_prozent": {
         "von": 5,
@@ -685,7 +685,7 @@
         "gutachten"
       ],
       "hu_relevant": true,
-      "modelle_im_katalog": 8,
+      "modelle_im_katalog": 9,
       "lehrsatz_de": "Unrunder Lauf ist der Sammelbegriff: Zuendung, Einspritzung oder Verdichtung. Der Fehlerspeicher sagt, welcher Zylinder.",
       "lehrsatz_en": "Rough running is a collective term: ignition, injection or compression. The fault memory says which cylinder.",
       "hinweise": [
@@ -721,8 +721,8 @@
       "schwere": "schwer",
       "reparaturkosten_spanne": {
         "von": 700,
-        "bis": 3600,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 9 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 700 bis 3600 EUR"
+        "bis": 8800,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 13 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 700 bis 8800 EUR"
       },
       "wertminderung_prozent": {
         "von": 6,
@@ -739,7 +739,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 9,
+      "modelle_im_katalog": 13,
       "lehrsatz_de": "Die Kupplung verraet sich am Schleifpunkt, nicht am Geraeusch: wo der Punkt liegt, sagt alles.",
       "lehrsatz_en": "A clutch gives itself away by its engagement point, not by noise: where the point sits tells you everything.",
       "hinweise": [
@@ -775,8 +775,8 @@
       "schwere": "mittel",
       "reparaturkosten_spanne": {
         "von": 640,
-        "bis": 2400,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 5 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 640 bis 2400 EUR"
+        "bis": 16000,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 6 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 640 bis 16000 EUR"
       },
       "wertminderung_prozent": {
         "von": 4,
@@ -793,7 +793,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 5,
+      "modelle_im_katalog": 6,
       "lehrsatz_de": "Ein Schaltruck beim Handschalter heisst meist Lager oder Synchronring - billig im Teil, teuer in der Arbeit.",
       "lehrsatz_en": "A jolt when shifting a manual usually means a bearing or synchroniser ring: cheap in parts, expensive in labour.",
       "hinweise": [
@@ -829,8 +829,8 @@
       "schwere": "schwer",
       "reparaturkosten_spanne": {
         "von": 1300,
-        "bis": 6200,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 7 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 1300 bis 6200 EUR"
+        "bis": 9800,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 10 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 1300 bis 9800 EUR"
       },
       "wertminderung_prozent": {
         "von": 8,
@@ -847,7 +847,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 7,
+      "modelle_im_katalog": 10,
       "lehrsatz_de": "Automatikgetriebe muessen warm geprueft werden. Zwei Minuten Rollen reichen nicht - erst nach zehn Minuten zeigt sich der Fehler.",
       "lehrsatz_en": "Automatic gearboxes must be tested warm. Two minutes of rolling is not enough: the fault shows only after ten minutes.",
       "hinweise": [
@@ -936,8 +936,8 @@
       "schwere": "mittel",
       "reparaturkosten_spanne": {
         "von": 380,
-        "bis": 5200,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 18 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 380 bis 5200 EUR"
+        "bis": 9500,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 21 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 380 bis 9500 EUR"
       },
       "wertminderung_prozent": {
         "von": 5,
@@ -954,7 +954,7 @@
         "gutachten"
       ],
       "hu_relevant": true,
-      "modelle_im_katalog": 18,
+      "modelle_im_katalog": 21,
       "lehrsatz_de": "Rost am Radlauf blueht von innen. Was aussen zwei Zentimeter gross ist, ist innen eine Handflaeche.",
       "lehrsatz_en": "Wheel-arch rust blooms from the inside. What is two centimetres across outside is a palm-sized area inside.",
       "hinweise": [
@@ -990,8 +990,8 @@
       "schwere": "schwer",
       "reparaturkosten_spanne": {
         "von": 600,
-        "bis": 14000,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 11 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 600 bis 14000 EUR"
+        "bis": 38000,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 14 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 600 bis 38000 EUR"
       },
       "wertminderung_prozent": {
         "von": 10,
@@ -1006,7 +1006,7 @@
         "gutachten"
       ],
       "hu_relevant": true,
-      "modelle_im_katalog": 11,
+      "modelle_im_katalog": 14,
       "lehrsatz_de": "Unterbodenrost entscheidet ueber Reparatur oder Verschrottung. Frischer Unterbodenschutz ist ein Warnzeichen, kein Pluspunkt.",
       "lehrsatz_en": "Underbody rust decides between repair and scrapping. Fresh underbody sealant is a warning sign, not a plus.",
       "hinweise": [
@@ -1151,7 +1151,7 @@
       "reparaturkosten_spanne": {
         "von": 0,
         "bis": 0,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 2 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 0 bis 0 EUR"
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 3 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 0 bis 0 EUR"
       },
       "wertminderung_prozent": {
         "von": 2,
@@ -1168,7 +1168,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 2,
+      "modelle_im_katalog": 3,
       "lehrsatz_de": "Nachlackierung allein ist kein Mangel - sie ist eine Frage: warum? Erst die Antwort entscheidet ueber den Preis.",
       "lehrsatz_en": "Repainting alone is not a defect, it is a question: why? Only the answer decides the price.",
       "hinweise": [
@@ -1204,8 +1204,8 @@
       "schwere": "mittel",
       "reparaturkosten_spanne": {
         "von": 420,
-        "bis": 1400,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 10 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 420 bis 1400 EUR"
+        "bis": 12500,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 17 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 420 bis 12500 EUR"
       },
       "wertminderung_prozent": {
         "von": 3,
@@ -1221,7 +1221,7 @@
         "gutachten"
       ],
       "hu_relevant": true,
-      "modelle_im_katalog": 10,
+      "modelle_im_katalog": 17,
       "lehrsatz_de": "Muede Daempfer zeigen sich am Reifen, bevor man sie spuert: Wellenmuster im Profil.",
       "lehrsatz_en": "Tired dampers show on the tyre before you feel them: a wave pattern in the tread.",
       "hinweise": [
@@ -1258,7 +1258,7 @@
       "reparaturkosten_spanne": {
         "von": 420,
         "bis": 1500,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 6 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 420 bis 1500 EUR"
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 8 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 420 bis 1500 EUR"
       },
       "wertminderung_prozent": {
         "von": 4,
@@ -1274,7 +1274,7 @@
         "gutachten"
       ],
       "hu_relevant": true,
-      "modelle_im_katalog": 6,
+      "modelle_im_katalog": 8,
       "lehrsatz_de": "Spiel im Querlenker ist der klassische HU-Durchfaller: billig im Teil, sicher im Befund.",
       "lehrsatz_en": "Play in a wishbone is the classic inspection failure: cheap in parts, certain in diagnosis.",
       "hinweise": [
@@ -1311,7 +1311,7 @@
       "reparaturkosten_spanne": {
         "von": 380,
         "bis": 5200,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 8 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 380 bis 5200 EUR"
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 9 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 380 bis 5200 EUR"
       },
       "wertminderung_prozent": {
         "von": 3,
@@ -1327,7 +1327,7 @@
         "gutachten"
       ],
       "hu_relevant": true,
-      "modelle_im_katalog": 8,
+      "modelle_im_katalog": 9,
       "lehrsatz_de": "Poltern ist ein Hinweis, kein Mangel. Die Diagnose unterscheidet Koppelstange (billig) von Federbein (teuer).",
       "lehrsatz_en": "A knocking noise is a clue, not a defect. Diagnosis separates a cheap drop link from an expensive strut.",
       "hinweise": [
@@ -1363,8 +1363,8 @@
       "schwere": "leicht",
       "reparaturkosten_spanne": {
         "von": 160,
-        "bis": 320,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 1 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 160 bis 320 EUR"
+        "bis": 900,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 2 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 160 bis 900 EUR"
       },
       "wertminderung_prozent": {
         "von": 1,
@@ -1380,7 +1380,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 1,
+      "modelle_im_katalog": 2,
       "lehrsatz_de": "Schiefstand kostet 160 Euro Vermessung oder 600 Euro Reifen. Wer den Reifen liest, zahlt das Erste.",
       "lehrsatz_en": "Misalignment costs 160 euros for a measurement or 600 euros in tyres. Those who read the tyre pay the former.",
       "hinweise": [
@@ -1416,8 +1416,8 @@
       "schwere": "mittel",
       "reparaturkosten_spanne": {
         "von": 300,
-        "bis": 4800,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 28 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 300 bis 4800 EUR"
+        "bis": 38000,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 33 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 300 bis 38000 EUR"
       },
       "wertminderung_prozent": {
         "von": 2,
@@ -1434,7 +1434,7 @@
         "gutachten"
       ],
       "hu_relevant": true,
-      "modelle_im_katalog": 28,
+      "modelle_im_katalog": 33,
       "lehrsatz_de": "Scheiben und Belaege sind der haeufigste Posten des Spiels. Zwei Minuten Sichtpruefung ersparen eine Ueberraschung.",
       "lehrsatz_en": "Discs and pads are the most common item in the game. Two minutes of visual inspection save a surprise.",
       "hinweise": [
@@ -1524,8 +1524,8 @@
       "schwere": "sicherheitsrelevant",
       "reparaturkosten_spanne": {
         "von": 300,
-        "bis": 2400,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 8 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 300 bis 2400 EUR"
+        "bis": 4600,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 9 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 300 bis 4600 EUR"
       },
       "wertminderung_prozent": {
         "von": 3,
@@ -1540,7 +1540,7 @@
         "gutachten"
       ],
       "hu_relevant": true,
-      "modelle_im_katalog": 8,
+      "modelle_im_katalog": 9,
       "lehrsatz_de": "Korrodierte Bremsleitungen sind der Grund, warum die Hebebuehne zwanzig Euro kostet und nicht zweihundert.",
       "lehrsatz_en": "Corroded brake lines are why the lift costs twenty euros rather than two hundred.",
       "hinweise": [
@@ -1629,8 +1629,8 @@
       "schwere": "leicht",
       "reparaturkosten_spanne": {
         "von": 280,
-        "bis": 720,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 3 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 280 bis 720 EUR"
+        "bis": 2600,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 4 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 280 bis 2600 EUR"
       },
       "wertminderung_prozent": {
         "von": 1,
@@ -1644,7 +1644,7 @@
         "gutachten"
       ],
       "hu_relevant": true,
-      "modelle_im_katalog": 3,
+      "modelle_im_katalog": 4,
       "lehrsatz_de": "Profil ist die einzige Zahl, die jeder Kunde selbst nachmessen kann. Darum nie darueber verhandeln, sondern vorher ersetzen.",
       "lehrsatz_en": "Tread depth is the one figure every customer can measure. So never haggle about it, replace it beforehand.",
       "hinweise": [
@@ -1680,8 +1680,8 @@
       "schwere": "mittel",
       "reparaturkosten_spanne": {
         "von": 300,
-        "bis": 3200,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 8 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 300 bis 3200 EUR"
+        "bis": 11000,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 12 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 300 bis 11000 EUR"
       },
       "wertminderung_prozent": {
         "von": 2,
@@ -1695,7 +1695,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 8,
+      "modelle_im_katalog": 12,
       "lehrsatz_de": "Vier Zahlen auf der Flanke entscheiden: ein Reifen mit 8 Jahren ist unverkaeuflich, auch mit vollem Profil.",
       "lehrsatz_en": "Four digits on the sidewall decide it: an eight-year-old tyre is unsellable, even with full tread.",
       "hinweise": [
@@ -1731,8 +1731,8 @@
       "schwere": "mittel",
       "reparaturkosten_spanne": {
         "von": 420,
-        "bis": 760,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 1 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 420 bis 760 EUR"
+        "bis": 2600,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 2 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 420 bis 2600 EUR"
       },
       "wertminderung_prozent": {
         "von": 2,
@@ -1746,7 +1746,7 @@
         "gutachten"
       ],
       "hu_relevant": true,
-      "modelle_im_katalog": 1,
+      "modelle_im_katalog": 2,
       "lehrsatz_de": "Verschiedene Marken auf einer Achse heissen: hier wurde am falschen Ende gespart. Das gilt auch fuer alles andere am Auto.",
       "lehrsatz_en": "Different brands on one axle mean somebody saved at the wrong end, and that usually applies to the rest of the car too.",
       "hinweise": [
@@ -1833,8 +1833,8 @@
       "schwere": "mittel",
       "reparaturkosten_spanne": {
         "von": 200,
-        "bis": 1100,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 10 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 200 bis 1100 EUR"
+        "bis": 9000,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 15 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 200 bis 9000 EUR"
       },
       "wertminderung_prozent": {
         "von": 3,
@@ -1849,7 +1849,7 @@
         "gutachten"
       ],
       "hu_relevant": true,
-      "modelle_im_katalog": 10,
+      "modelle_im_katalog": 15,
       "lehrsatz_de": "Ein leerer Fehlerspeicher an einem alten Auto ist unwahrscheinlich. Geloescht ist nicht behoben.",
       "lehrsatz_en": "An empty fault memory in an old car is unlikely. Cleared is not repaired.",
       "hinweise": [
@@ -1885,8 +1885,8 @@
       "schwere": "leicht",
       "reparaturkosten_spanne": {
         "von": 130,
-        "bis": 560,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 7 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 130 bis 560 EUR"
+        "bis": 1800,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 10 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 130 bis 1800 EUR"
       },
       "wertminderung_prozent": {
         "von": 1,
@@ -1903,7 +1903,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 7,
+      "modelle_im_katalog": 10,
       "lehrsatz_de": "Jeder Schalter einmal druecken kostet zwei Minuten. Mehrere defekte Verbraucher auf einer Seite deuten auf Wasser.",
       "lehrsatz_en": "Pressing every switch once costs two minutes. Several dead consumers on one side point to water.",
       "hinweise": [
@@ -1939,8 +1939,8 @@
       "schwere": "mittel",
       "reparaturkosten_spanne": {
         "von": 220,
-        "bis": 3200,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 26 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 220 bis 3200 EUR"
+        "bis": 26000,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 30 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 220 bis 26000 EUR"
       },
       "wertminderung_prozent": {
         "von": 4,
@@ -1955,7 +1955,7 @@
         "gutachten"
       ],
       "hu_relevant": true,
-      "modelle_im_katalog": 26,
+      "modelle_im_katalog": 30,
       "lehrsatz_de": "Ein Sensor kostet 60 Euro, die Suche danach 180. Der Fehlerspeicher verkuerzt die Suche, nicht die Reparatur.",
       "lehrsatz_en": "A sensor costs 60 euros, finding it costs 180. The fault memory shortens the search, not the repair.",
       "hinweise": [
@@ -2045,8 +2045,8 @@
       "schwere": "schwer",
       "reparaturkosten_spanne": {
         "von": 220,
-        "bis": 1900,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 9 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 220 bis 1900 EUR"
+        "bis": 4200,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 11 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 220 bis 4200 EUR"
       },
       "wertminderung_prozent": {
         "von": 10,
@@ -2061,7 +2061,7 @@
         "gutachten"
       ],
       "hu_relevant": true,
-      "modelle_im_katalog": 9,
+      "modelle_im_katalog": 11,
       "lehrsatz_de": "Feuchtigkeit in der Elektrik ist der Hinweis mit der groessten Hebelwirkung: dahinter steckt oft ein Wasserschaden.",
       "lehrsatz_en": "Moisture in the electrics is the clue with the greatest leverage: a water-damaged car often hides behind it.",
       "hinweise": [
@@ -2149,8 +2149,8 @@
       "schwere": "mittel",
       "reparaturkosten_spanne": {
         "von": 90,
-        "bis": 820,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 4 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 90 bis 820 EUR"
+        "bis": 900,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 5 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 90 bis 900 EUR"
       },
       "wertminderung_prozent": {
         "von": 3,
@@ -2165,7 +2165,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 4,
+      "modelle_im_katalog": 5,
       "lehrsatz_de": "Geruch ist der einzige Mangel, den Aufbereitung nur verdeckt. Ein Duftbaum am Spiegel ist ein Hinweis, keine Ausstattung.",
       "lehrsatz_en": "Smell is the one defect that reconditioning merely masks. An air freshener on the mirror is a clue, not a feature.",
       "hinweise": [
@@ -2201,8 +2201,8 @@
       "schwere": "kosmetisch",
       "reparaturkosten_spanne": {
         "von": 90,
-        "bis": 940,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 10 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 90 bis 940 EUR"
+        "bis": 9500,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 13 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 90 bis 9500 EUR"
       },
       "wertminderung_prozent": {
         "von": 1,
@@ -2217,7 +2217,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 10,
+      "modelle_im_katalog": 13,
       "lehrsatz_de": "Flecken sind der billigste Hebel im Einkauf: 130 Euro Innenaufbereitung gegen mehrere Prozent Preisabschlag.",
       "lehrsatz_en": "Stains are the cheapest lever when buying: 130 euros of interior work against several per cent off the price.",
       "hinweise": [
@@ -2253,8 +2253,8 @@
       "schwere": "kosmetisch",
       "reparaturkosten_spanne": {
         "von": 120,
-        "bis": 560,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 4 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 120 bis 560 EUR"
+        "bis": 2600,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 5 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 120 bis 2600 EUR"
       },
       "wertminderung_prozent": {
         "von": 2,
@@ -2269,7 +2269,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 4,
+      "modelle_im_katalog": 5,
       "lehrsatz_de": "Lenkrad, Pedalgummis und Schaltknauf muessen zum Kilometerstand passen. Drei Teile, eine Aussage.",
       "lehrsatz_en": "Steering wheel, pedal rubbers and gear knob must match the mileage. Three parts, one statement.",
       "hinweise": [
@@ -2306,7 +2306,7 @@
       "reparaturkosten_spanne": {
         "von": 70,
         "bis": 3400,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 10 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 70 bis 3400 EUR"
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 12 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 70 bis 3400 EUR"
       },
       "wertminderung_prozent": {
         "von": 1,
@@ -2321,7 +2321,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 10,
+      "modelle_im_katalog": 12,
       "lehrsatz_de": "Lose Verkleidung heisst: hier war schon jemand. Die Frage ist, was er gesucht hat.",
       "lehrsatz_en": "Loose trim means someone has been here before. The question is what they were looking for.",
       "hinweise": [
@@ -2357,8 +2357,8 @@
       "schwere": "kosmetisch",
       "reparaturkosten_spanne": {
         "von": 150,
-        "bis": 880,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 7 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 150 bis 880 EUR"
+        "bis": 1500,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 8 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 150 bis 1500 EUR"
       },
       "wertminderung_prozent": {
         "von": 1,
@@ -2373,7 +2373,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 7,
+      "modelle_im_katalog": 8,
       "lehrsatz_de": "Kratzer sind der haeufigste Verhandlungshebel und der billigste Posten: Politur 120 Euro, Wirkung bis acht Prozent.",
       "lehrsatz_en": "Scratches are the most common negotiating lever and the cheapest item: 120 euros of polishing, up to eight per cent effect.",
       "hinweise": [
@@ -2409,8 +2409,8 @@
       "schwere": "kosmetisch",
       "reparaturkosten_spanne": {
         "von": 160,
-        "bis": 2600,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 6 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 160 bis 2600 EUR"
+        "bis": 40000,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 9 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 160 bis 40000 EUR"
       },
       "wertminderung_prozent": {
         "von": 1,
@@ -2425,7 +2425,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 6,
+      "modelle_im_katalog": 9,
       "lehrsatz_de": "Steinschlag an der Front ist Autobahn-Geschichte: viele Kilometer, wenig Stadt. Das passt oder passt nicht zum Tacho.",
       "lehrsatz_en": "Stone chipping at the front is motorway history: many kilometres, little city. That either matches the odometer or it does not.",
       "hinweise": [
@@ -2514,7 +2514,7 @@
       "reparaturkosten_spanne": {
         "von": 0,
         "bis": 0,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 2 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 0 bis 0 EUR"
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 3 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 0 bis 0 EUR"
       },
       "wertminderung_prozent": {
         "von": 2,
@@ -2529,7 +2529,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 2,
+      "modelle_im_katalog": 3,
       "lehrsatz_de": "Farbabweichung zwischen zwei Teilen heisst: Teil getauscht oder lackiert. Beides ist eine Frage wert.",
       "lehrsatz_en": "A colour difference between two panels means a panel was swapped or painted. Both deserve a question.",
       "hinweise": [
@@ -2617,8 +2617,8 @@
       "schwere": "schwer",
       "reparaturkosten_spanne": {
         "von": 1600,
-        "bis": 19000,
-        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 16 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 1600 bis 19000 EUR"
+        "bis": 160000,
+        "herkunft": "abgeleitet aus daten/fahrzeuge.json: 19 Modelle fuehren diesen Mangel, Spanne der Katalogwerte 1600 bis 160000 EUR"
       },
       "wertminderung_prozent": {
         "von": 12,
@@ -2633,7 +2633,7 @@
         "gutachten"
       ],
       "hu_relevant": false,
-      "modelle_im_katalog": 16,
+      "modelle_im_katalog": 19,
       "lehrsatz_de": "Beim Elektrofahrzeug ist der Batteriebericht der halbe Fahrzeugwert. Ohne Bericht kauft man eine Zahl, die man nicht kennt.",
       "lehrsatz_en": "In an electric car the battery report is half the value. Without it you are buying a number you do not know.",
       "hinweise": [

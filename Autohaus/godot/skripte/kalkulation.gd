@@ -23,7 +23,7 @@ static func kern_fahrzeug(f: Dictionary) -> Dictionary:
 
 static func fuer_fahrzeug(f: Dictionary) -> Dictionary:
 	var modell: Dictionary = Daten.k("preismodell")
-	var kanon := KernBewertung.kanon_tabellen(Daten.k("kanon"))
+	var kanon := KernBewertung.kanon_tabellen(Daten.k("kanon"), KernSpiel.SPIELMODUS)  # AP115: auch die neuen Segmente
 	var kern := kern_fahrzeug(f)
 	var vk := float(f.get("preis_eur", 0))
 	var ek := float(f.get("einkauf_eur", 0))

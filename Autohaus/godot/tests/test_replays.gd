@@ -456,3 +456,40 @@ func test_sammlungen() -> void:
 	soll.erase("sammlungen")
 	soll.erase("erfolge")
 	_vergleiche(_pruefwerte(s), soll, "sammlungen")
+
+
+func test_fahrzeugvielfalt() -> void:
+	# AP115: 15 Segmente bis zum Hypercar und 10 Marken hinter dem Schalter fahrzeugvielfalt; dieselben Befehle,
+	# Angebote und dieselbe Pruefsumme wie Python. Die Angebotszaehlung je Segment prueft nur Python.
+	var r := _replay("fahrzeugvielfalt")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	soll.erase("fahrzeugvielfalt")
+	_vergleiche(_pruefwerte(s), soll, "fahrzeugvielfalt")
+	pruefe_gleich(s.kanon["segmente"].size(), 15, "15 Segmente mit Schalter")
+	pruefe_gleich(s.kanon["marken"].size(), 10, "10 Marken mit Schalter")
+
+
+func test_fahrzeugvielfalt_sichten() -> void:
+	# AP115: ohne Schalter Kanon und Preismodell wie vor AP115 (dasselbe Modell-Objekt), mit Schalter die neuen
+	# Segmente, marken_zusatz und die Preisklassen ueber 120.000 EUR. Wie tools/test_fahrzeugvielfalt.py.
+	var alt := KernSpiel.new("vielfalt-probe", modell, kanon_roh, KernSpiel.SPIELMODUS_V25, quests, vd)
+	var neu := KernSpiel.new("vielfalt-probe", modell, kanon_roh, KernSpiel.SPIELMODUS, quests, vd)
+	pruefe_gleich(alt.kanon["segmente"].size(), 10, "ohne Schalter 10 Segmente")
+	pruefe_gleich(alt.kanon["marken"].keys(), ["vorlander", "mirell", "berghauer", "kaldra", "nirako", "valtor", "torrek",
+		"nuvolt"], "ohne Schalter 8 Marken in Kanon-Reihenfolge")
+	pruefe_wahr(is_same(alt.modell, modell), "ohne Schalter dasselbe Preismodell")
+	pruefe_wahr(not ("pickup" in alt.kanon["marken"]["berghauer"]["segmente"]), "kein Pick-up ohne Schalter")
+	pruefe_wahr("pickup" in neu.kanon["marken"]["berghauer"]["segmente"], "marken_zusatz mit Schalter")
+	pruefe_gleich(neu.kanon["marken"]["morvanti"]["segmente"], ["supersportler", "hypercar"], "Morvanti")
+	pruefe_gleich(neu.modell["nachfrage"]["preisklassenfaktor_stuetzpunkte"],
+		modell["fahrzeugvielfalt"]["preisklassenfaktor_stuetzpunkte"], "Preisklassen mit Schalter")
+	pruefe_gleich(modell["nachfrage"]["preisklassenfaktor_stuetzpunkte"].size(), 9, "geladenes Modell unveraendert")
+	pruefe_nahe(KernHandel.preisklassenfaktor(2800000.0, neu.modell), 0.035, 1e-12, "Hypercar-Preisklasse wie Python")
+	pruefe_nahe(KernHandel.preisklassenfaktor(60000.0, neu.modell), KernHandel.preisklassenfaktor(60000.0, modell),
+		1e-12, "bis 120.000 EUR gleich")
+	# Laden behaelt die Sicht.
+	var geladen := KernSpiel.aus_schnappschuss(JSON.parse_string(JSON.stringify(neu.schnappschuss())), modell,
+		kanon_roh, quests, vd)
+	pruefe_gleich(geladen.kanon["segmente"].size(), 15, "Laden: 15 Segmente")
+	pruefe_gleich(geladen.modell["nachfrage"]["preisklassenfaktor_stuetzpunkte"].size(), 12, "Laden: Preisklassen")

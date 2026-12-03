@@ -20,15 +20,37 @@ const VORGABEN := {"segment": "kompaktklasse", "marke": "vorlander", "antrieb": 
 
 
 ## Nachschlagetabellen aus dem rohen Kanon, wie preissim.lade_kanon_daten (Reihenfolge bleibt).
-static func kanon_tabellen(roh: Dictionary) -> Dictionary:
+## AP115 (wie spiel_ref.kanon_sicht): Eintraege mit "schalter" (Kanon-Vorschlag w14_fahrzeugvielfalt) nur, wenn der
+## Schalter in konfig an ist; ohne konfig also der Kanon wie vor AP115 (10 Segmente, 8 Marken). "marken_zusatz" eines
+## neuen Segments haengt es an die Segmentliste bestehender Marken an.
+static func kanon_tabellen(roh: Dictionary, konfig: Dictionary = {}) -> Dictionary:
 	var t := {"segmente": {}, "marken": {}, "regionen": {}}
 	for s in roh["segmente"]:
-		t["segmente"][s["id"]] = s
+		if _an(s, konfig):
+			t["segmente"][s["id"]] = s
 	for m in roh["marken"]:
-		t["marken"][m["id"]] = m
+		if _an(m, konfig):
+			t["marken"][m["id"]] = m
+	for sid in t["segmente"]:
+		for mid in t["segmente"][sid].get("marken_zusatz", []):
+			if t["marken"].has(mid) and not (sid in t["marken"][mid]["segmente"]):
+				var neu: Dictionary = t["marken"][mid].duplicate()
+				neu["segmente"] = (t["marken"][mid]["segmente"] as Array) + [sid]
+				t["marken"][mid] = neu
+	for mid in t["marken"]:
+		var liste: Array = t["marken"][mid]["segmente"]
+		if liste.any(func(sg): return not t["segmente"].has(sg)):
+			var neu: Dictionary = t["marken"][mid].duplicate()
+			neu["segmente"] = liste.filter(func(sg): return t["segmente"].has(sg))
+			t["marken"][mid] = neu
 	for r in roh["welt"]["regionen"]:
 		t["regionen"][r["id"]] = r
 	return t
+
+
+static func _an(eintrag: Dictionary, konfig: Dictionary) -> bool:
+	var schalter := str(eintrag.get("schalter", ""))
+	return schalter == "" or bool(konfig.get(schalter, false))
 
 
 static func fahrzeug(werte: Dictionary = {}) -> Dictionary:

@@ -1202,10 +1202,12 @@ def _waehle(gewichte: dict[str, float], u: float) -> str:
 
 
 def erzeuge_angebot(seed: str, nummer: int, tag: Tag, region: str, modell: dict, kanon: dict,
-                    segment: str | None = None) -> Fahrzeug:
-    """Ein Marktangebot, vollstaendig aus dem Seed bestimmt."""
+                    segment: str | None = None, gewichte: dict | None = None) -> Fahrzeug:
+    """Ein Marktangebot, vollstaendig aus dem Seed bestimmt. gewichte: Segmentmix (AP115, Schalter
+    fahrzeugvielfalt); ohne die feste Tabelle _SEGMENT_GEWICHT wie vor AP115."""
     s = (seed, "angebot", nummer)
-    seg = segment or _waehle(_SEGMENT_GEWICHT, _gleichverteilt(*s, "segment"))
+    mix = _SEGMENT_GEWICHT if gewichte is None else {k: float(v) for k, v in gewichte.items() if not k.startswith("_")}
+    seg = segment or _waehle(mix, _gleichverteilt(*s, "segment"))
     moegliche_marken = [m for m, d in kanon["marken"].items() if seg in d["segmente"]] or list(kanon["marken"])
     marke = moegliche_marken[_samen(*s, "marke") % len(moegliche_marken)]
     antrieb = _waehle(_ANTRIEB_GEWICHT, _gleichverteilt(*s, "antrieb"))
@@ -1510,8 +1512,8 @@ class Betrieb:
                      cfg["anteil_von_markttiefe_je_rang"][self.stufe["id"]])
         angebote: list[Fahrzeug] = []
         for segment, tiefe in self.modell["nachfrage"]["markttiefe_je_marktmonat"].items():
-            if segment.startswith("_"):
-                continue
+            if segment.startswith("_") or segment not in self.kanon["segmente"]:
+                continue  # AP115: Segmente aus dem Kanon-Vorschlag w14 nur dort, wo der Kanon sie kennt
             anzahl = max(cfg["mindestens"], int(round(tiefe / 4.0 * anteil)))
             for _ in range(anzahl):
                 self.angebotsnummer += 1

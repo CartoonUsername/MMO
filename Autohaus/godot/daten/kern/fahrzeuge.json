@@ -2,8 +2,8 @@
   "kapitel": "W2",
   "version": 1,
   "regelversion": "autohaus_regeln_v1",
-  "stand": "2026-11-27",
-  "_hinweis": "Fahrzeugkatalog des Spiels 'Autohaus' (Arbeitstitel): 64 erfundene Modelle zu den acht Marken aus daten/kanon.json. Alle Marken, Modelle, Orte und Personen sind frei erfunden; die Namenspruefung steht in docs/kapitel/02a-Markenpruefung.md. Aufbau und Logik stehen in docs/kapitel/02-Fahrzeugkatalog.md. Geprueft mit tools/validate_fahrzeuge.py.",
+  "stand": "2026-12-03",
+  "_hinweis": "Fahrzeugkatalog des Spiels 'Autohaus' (Arbeitstitel): 80 erfundene Modelle zu den zehn Marken aus daten/kanon.json und daten/kanon_vorschlaege/w14_fahrzeugvielfalt.json (AP115: 16 Modelle in den fuenf Segmenten hinter dem Schalter fahrzeugvielfalt; Ziel laut Inhaberwunsch V30 bis zu 300 Modelle). Alle Marken, Modelle, Orte und Personen sind frei erfunden; die Namenspruefung steht in docs/kapitel/02a-Markenpruefung.md. Aufbau und Logik stehen in docs/kapitel/02-Fahrzeugkatalog.md. Geprueft mit tools/validate_fahrzeuge.py.",
   "_status": "Vorschlag (Claude, autorisiert nach CLAUDE.md). ALLE ZAHLEN SIND PLATZHALTER: Preise, Wahrscheinlichkeiten, Reparaturkosten, Unterhaltskosten und Beliebtheitswerte sind aus R1 und R2 begruendet, aber nicht gemessen. Sie sind zum Aendern gebaut.",
   "_verbindlich": "Der Katalog legt fest, WAS es gibt (Modelle, Maengel, Rollen). Er legt NICHT fest, was ein konkretes Fahrzeug am Stichtag kostet: das rechnet K1 aus daten/preismodell.json. Der Katalog liefert dafuer nur die Anker neupreis_heute_vergleich und wertverlust_klasse.",
   "quellen": {
@@ -36,7 +36,7 @@
   },
   "felder": {
     "id": "Eindeutig, marke_modellname, Regeln aus kanon.json id_konventionen.",
-    "marke": "Marken-ID aus dem Kanon. Nur die acht Kanon-Marken.",
+    "marke": "Marken-ID aus dem Kanon. Die acht Kanon-Marken und die zwei Marken hinter dem Schalter fahrzeugvielfalt (Morvanti, Halvaren). Ein Segment hinter dem Schalter darf auch eine Marke aus seinem 'marken_zusatz' tragen.",
     "name": "Erfundener Modellname. Pruefung in docs/kapitel/02a-Markenpruefung.md.",
     "segment": "Segment-ID aus dem Kanon. Muss in der Segmentliste der Marke stehen.",
     "karosserieformen": "Eine oder mehrere Karosserieform-IDs aus dem Kanon.",
@@ -108,54 +108,61 @@
     }
   ],
   "zaehlung": {
-    "modelle_gesamt": 64,
+    "modelle_gesamt": 80,
     "je_marke": {
-      "berghauer": 8,
+      "berghauer": 9,
+      "halvaren": 6,
       "kaldra": 8,
-      "mirell": 8,
-      "nirako": 9,
+      "mirell": 9,
+      "morvanti": 6,
+      "nirako": 10,
       "nuvolt": 6,
       "torrek": 6,
       "valtor": 9,
-      "vorlander": 10
+      "vorlander": 11
     },
     "je_segment": {
       "cabrio_roadster": 5,
+      "grossraumvan": 2,
+      "hypercar": 2,
       "kleinstwagen": 2,
       "kleinwagen": 10,
       "kompaktklasse": 10,
+      "luxuslimousine": 6,
       "mittelklasse": 10,
       "obere_mittelklasse": 5,
       "oberklasse": 3,
+      "pickup": 2,
       "sportwagen_coupe": 5,
+      "supersportler": 4,
       "suv_gelaendewagen": 9,
       "transporter": 5
     },
     "je_rolle": {
-      "brot_und_butter": 14,
+      "brot_und_butter": 16,
       "einsteigerauto": 6,
-      "falle": 9,
-      "geheimtipp": 10,
-      "nutzfahrzeug": 7,
-      "risiko": 14,
-      "sammlerstueck": 10,
-      "traumauto": 13
+      "falle": 13,
+      "geheimtipp": 12,
+      "nutzfahrzeug": 9,
+      "risiko": 20,
+      "sammlerstueck": 15,
+      "traumauto": 20
     },
     "je_sammlerstatus": {
-      "kultmodell": 4,
-      "nein": 49,
-      "oldtimer": 3,
-      "youngtimer": 8
+      "kultmodell": 5,
+      "nein": 60,
+      "oldtimer": 5,
+      "youngtimer": 10
     },
     "modelle_je_jahrzehnt": {
       "1950er": 2,
-      "1960er": 3,
-      "1970er": 4,
-      "1980er": 8,
-      "1990er": 17,
-      "2000er": 29,
-      "2010er": 46,
-      "2020er": 33
+      "1960er": 4,
+      "1970er": 7,
+      "1980er": 11,
+      "1990er": 22,
+      "2000er": 36,
+      "2010er": 55,
+      "2020er": 40
     },
     "_hinweis": "Von tools/validate_fahrzeuge.py nachgerechnet. Weicht die Zahl ab, ist die Datei von Hand geaendert worden, ohne diesen Block zu pflegen."
   },
@@ -11386,6 +11393,2599 @@
         "nutzfahrzeug"
       ],
       "charakter": "Der elektrische Hochdachkombi: unscheinbar, rentabel, und von genau drei Kundengruppen dringend gesucht."
+    },
+    {
+      "id": "morvanti_sabrena",
+      "marke": "morvanti",
+      "name": "Sabrena",
+      "segment": "supersportler",
+      "karosserieformen": [
+        "coupe"
+      ],
+      "bauzeitraum": {
+        "von": 1971,
+        "bis": 1980
+      },
+      "neupreis_eur_damals": 77800,
+      "neupreis_heute_vergleich": 280000,
+      "antriebe": [
+        {
+          "antrieb": "benzin",
+          "leistung_kw": 260,
+          "leistung_ps": 354,
+          "verbrauch": {
+            "wert": 19.5,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Zwoelfzylinder mit sechs Vergasern; wer ihn einstellen kann, ist selten."
+        }
+      ],
+      "typische_jahresfahrleistung_km": 3000,
+      "wertverlust_klasse": "sehr_langsam",
+      "zuverlaessigkeit": 2,
+      "typische_maengel": [
+        {
+          "bauteil": "motor",
+          "mangel": "oelverlust",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 25,
+            "ab_km": 40000,
+            "p_basis": 0.4,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.9
+          },
+          "reparaturkosten_eur": {
+            "von": 3500,
+            "bis": 14000
+          },
+          "pruefbar_ab_stufe": "technikpruefung",
+          "hinweis": "Gehoert zum Charakter, aber nicht in jeder Menge: tropft es aus der Kopfdichtung, ist der Motor offen."
+        },
+        {
+          "bauteil": "karosserie",
+          "mangel": "rost_unterboden",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 30,
+            "ab_km": 0,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 6000,
+            "bis": 38000
+          },
+          "pruefbar_ab_stufe": "technikpruefung",
+          "hinweis": "Rohrrahmen unter Aluhaut. Rost sitzt da, wo man ihn ohne Buehne nicht sieht."
+        },
+        {
+          "bauteil": "getriebe",
+          "mangel": "kupplung_verschlissen",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 20,
+            "ab_km": 30000,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.02,
+            "p_je_10000_km": 0.04,
+            "p_max": 0.8
+          },
+          "reparaturkosten_eur": {
+            "von": 2800,
+            "bis": 6500
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "elektrik",
+          "mangel": "feuchtigkeitsschaden",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 25,
+            "ab_km": 0,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.02,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.7
+          },
+          "reparaturkosten_eur": {
+            "von": 900,
+            "bis": 4200
+          },
+          "pruefbar_ab_stufe": "vollcheck",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "fahrwerk",
+          "mangel": "stossdaempfer_muede",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 15,
+            "ab_km": 20000,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.8
+          },
+          "reparaturkosten_eur": {
+            "von": 1800,
+            "bis": 4600
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": ""
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 520,
+        "versicherung_eur_jahr": 1600,
+        "wartung_eur_jahr": 4800,
+        "teilepreis_klasse": "sehr_hoch",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "enthusiast": 5,
+          "oldtimer_sammler": 5,
+          "haendler_konkurrent": 4,
+          "exporthaendler": 4,
+          "unentschlossener": 1,
+          "misstrauischer_pruefer": 3,
+          "schnaeppchenjaeger": 0
+        },
+        "regionen": {
+          "seegrund": 5,
+          "grauthal_mitte": 3,
+          "oberdorne": 1,
+          "walbek": 1
+        }
+      },
+      "besonderheiten": [
+        "Sammlerstueck: lueckenlose Historie und passende Motornummer machen den halben Preis aus.",
+        "Steht er lange, verharzen die Vergaser; eine Probefahrt verraet es nach zwei Kilometern.",
+        "Kaeufer kommen von weit her, nicht aus Grauthal: ohne Reichweite ueber die Region hinaus unverkaeuflich."
+      ],
+      "seltenheit": "sehr_selten",
+      "sammlerstatus": "oldtimer",
+      "rollen": [
+        "sammlerstueck",
+        "traumauto"
+      ],
+      "charakter": "Das Poster an der Werkstattwand: laut, eng, unvernuenftig, und jeder bleibt stehen.",
+      "nachfolger": "morvanti_fervida"
+    },
+    {
+      "id": "morvanti_fervida",
+      "marke": "morvanti",
+      "name": "Fervida",
+      "segment": "supersportler",
+      "karosserieformen": [
+        "coupe"
+      ],
+      "bauzeitraum": {
+        "von": 1989,
+        "bis": 1998
+      },
+      "neupreis_eur_damals": 145700,
+      "neupreis_heute_vergleich": 290000,
+      "antriebe": [
+        {
+          "antrieb": "benzin",
+          "leistung_kw": 360,
+          "leistung_ps": 489,
+          "verbrauch": {
+            "wert": 18.0,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Der erste mit Einspritzung."
+        },
+        {
+          "antrieb": "benzin",
+          "leistung_kw": 405,
+          "leistung_ps": 551,
+          "verbrauch": {
+            "wert": 18.8,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Ab 1994, Leichtbau, 60 Stueck."
+        }
+      ],
+      "typische_jahresfahrleistung_km": 3000,
+      "wertverlust_klasse": "langsam",
+      "zuverlaessigkeit": 2,
+      "typische_maengel": [
+        {
+          "bauteil": "motor",
+          "mangel": "oelverlust",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 15,
+            "ab_km": 40000,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.035,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 3000,
+            "bis": 12000
+          },
+          "pruefbar_ab_stufe": "technikpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "getriebe",
+          "mangel": "kupplung_verschlissen",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 10,
+            "ab_km": 25000,
+            "p_basis": 0.4,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.05,
+            "p_max": 0.9
+          },
+          "reparaturkosten_eur": {
+            "von": 4200,
+            "bis": 8800
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": "Die Kupplung kommt bei jedem zweiten Besitzerwechsel; Motor muss dafuer raus."
+        },
+        {
+          "bauteil": "elektrik",
+          "mangel": "fensterheber_defekt",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 12,
+            "ab_km": 0,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.8
+          },
+          "reparaturkosten_eur": {
+            "von": 600,
+            "bis": 1800
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "karosserie",
+          "mangel": "nachlackierung",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 10,
+            "ab_km": 0,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.02,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.6
+          },
+          "reparaturkosten_eur": {
+            "von": 0,
+            "bis": 0
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": "Wer auf dem Ring war, hat ihn danach gerichtet. Farbton an Schweller und Front vergleichen."
+        },
+        {
+          "bauteil": "reifen",
+          "mangel": "alter_ueberschritten",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 5,
+            "ab_km": 0,
+            "p_basis": 0.45,
+            "p_je_jahr": 0.05,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.9
+          },
+          "reparaturkosten_eur": {
+            "von": 1600,
+            "bis": 2800
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 560,
+        "versicherung_eur_jahr": 2200,
+        "wartung_eur_jahr": 5200,
+        "teilepreis_klasse": "sehr_hoch",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "enthusiast": 5,
+          "oldtimer_sammler": 3,
+          "haendler_konkurrent": 4,
+          "exporthaendler": 4,
+          "unentschlossener": 1,
+          "misstrauischer_pruefer": 3,
+          "schnaeppchenjaeger": 0
+        },
+        "regionen": {
+          "seegrund": 5,
+          "grauthal_mitte": 3,
+          "oberdorne": 1,
+          "walbek": 1
+        }
+      },
+      "besonderheiten": [
+        "Youngtimer mit steigender Nachfrage; Leichtbauversion fast doppelt so viel wert.",
+        "Kupplungstausch heisst Motor raus: vor dem Kauf die Rechnung der letzten sehen."
+      ],
+      "seltenheit": "sehr_selten",
+      "sammlerstatus": "youngtimer",
+      "rollen": [
+        "sammlerstueck",
+        "risiko"
+      ],
+      "charakter": "Der Keil aus dem Kinderzimmer, ganz erwachsen und ganz teuer im Unterhalt.",
+      "nachfolger": "morvanti_serravento"
+    },
+    {
+      "id": "morvanti_serravento",
+      "marke": "morvanti",
+      "name": "Serravento",
+      "segment": "supersportler",
+      "karosserieformen": [
+        "coupe"
+      ],
+      "bauzeitraum": {
+        "von": 2003,
+        "bis": 2012
+      },
+      "neupreis_eur_damals": 207500,
+      "neupreis_heute_vergleich": 300000,
+      "antriebe": [
+        {
+          "antrieb": "benzin",
+          "leistung_kw": 412,
+          "leistung_ps": 560,
+          "verbrauch": {
+            "wert": 16.5,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Zehnzylinder mit automatisiertem Schaltgetriebe."
+        },
+        {
+          "antrieb": "benzin",
+          "leistung_kw": 441,
+          "leistung_ps": 600,
+          "verbrauch": {
+            "wert": 17.0,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Ab 2008 mit Doppelkupplung."
+        }
+      ],
+      "typische_jahresfahrleistung_km": 4000,
+      "wertverlust_klasse": "langsam",
+      "zuverlaessigkeit": 3,
+      "typische_maengel": [
+        {
+          "bauteil": "getriebe",
+          "mangel": "schaltrucken",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 4,
+            "ab_km": 20000,
+            "p_basis": 0.4,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.04,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 4500,
+            "bis": 16000
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": "Automatisiertes Getriebe der ersten Jahre: Hydraulikpumpe und Kupplung im Paket. Die Falle des Modells."
+        },
+        {
+          "bauteil": "bremsen",
+          "mangel": "scheiben_riefen",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 4,
+            "ab_km": 30000,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.035,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 3200,
+            "bis": 9000
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "elektrik",
+          "mangel": "sensorfehler",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 6,
+            "ab_km": 40000,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.75
+          },
+          "reparaturkosten_eur": {
+            "von": 900,
+            "bis": 3200
+          },
+          "pruefbar_ab_stufe": "vollcheck",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "motor",
+          "mangel": "kuehlwasserverlust",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 8,
+            "ab_km": 50000,
+            "p_basis": 0.2,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.025,
+            "p_max": 0.6
+          },
+          "reparaturkosten_eur": {
+            "von": 1800,
+            "bis": 6500
+          },
+          "pruefbar_ab_stufe": "technikpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "lack",
+          "mangel": "steinschlag",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 3,
+            "ab_km": 20000,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.8
+          },
+          "reparaturkosten_eur": {
+            "von": 1200,
+            "bis": 3400
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 640,
+        "versicherung_eur_jahr": 2600,
+        "wartung_eur_jahr": 5600,
+        "teilepreis_klasse": "sehr_hoch",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "enthusiast": 5,
+          "oldtimer_sammler": 3,
+          "haendler_konkurrent": 4,
+          "exporthaendler": 4,
+          "unentschlossener": 1,
+          "misstrauischer_pruefer": 3,
+          "schnaeppchenjaeger": 0
+        },
+        "regionen": {
+          "seegrund": 5,
+          "grauthal_mitte": 3,
+          "oberdorne": 1,
+          "walbek": 1
+        }
+      },
+      "besonderheiten": [
+        "FALLE: die erste Getriebebauart kostet bei jedem dritten Auto fuenfstellig, und die Probefahrt zeigt es nur dem, der darauf achtet.",
+        "Ab 2008 mit Doppelkupplung deutlich unproblematischer, aber teurer im Einkauf."
+      ],
+      "seltenheit": "sehr_selten",
+      "sammlerstatus": "nein",
+      "rollen": [
+        "falle",
+        "traumauto"
+      ],
+      "charakter": "Schoen, laut und mit einem Getriebe, das schon manchen Haendler das Jahr gekostet hat.",
+      "nachfolger": "morvanti_brivenza"
+    },
+    {
+      "id": "morvanti_brivenza",
+      "marke": "morvanti",
+      "name": "Brivenza",
+      "segment": "supersportler",
+      "karosserieformen": [
+        "coupe"
+      ],
+      "bauzeitraum": {
+        "von": 2014,
+        "bis": 2023
+      },
+      "neupreis_eur_damals": 269400,
+      "neupreis_heute_vergleich": 320000,
+      "antriebe": [
+        {
+          "antrieb": "benzin",
+          "leistung_kw": 530,
+          "leistung_ps": 721,
+          "verbrauch": {
+            "wert": 13.4,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Achtzylinder mit zwei Ladern."
+        },
+        {
+          "antrieb": "mild_hybrid",
+          "leistung_kw": 565,
+          "leistung_ps": 768,
+          "verbrauch": {
+            "wert": 12.6,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Ab 2020."
+        }
+      ],
+      "typische_jahresfahrleistung_km": 5000,
+      "wertverlust_klasse": "langsam",
+      "zuverlaessigkeit": 3,
+      "typische_maengel": [
+        {
+          "bauteil": "elektrik",
+          "mangel": "fehlerspeicher_eintraege",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 3,
+            "ab_km": 15000,
+            "p_basis": 0.4,
+            "p_je_jahr": 0.05,
+            "p_je_10000_km": 0.04,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 400,
+            "bis": 2600
+          },
+          "pruefbar_ab_stufe": "vollcheck",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "bremsen",
+          "mangel": "scheiben_riefen",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 3,
+            "ab_km": 25000,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.045,
+            "p_je_10000_km": 0.035,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 4800,
+            "bis": 12000
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": "Keramikbremse: ein Satz kostet so viel wie ein gebrauchter Kleinwagen."
+        },
+        {
+          "bauteil": "reifen",
+          "mangel": "alter_ueberschritten",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 4,
+            "ab_km": 0,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.055,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 2200,
+            "bis": 3600
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "motor",
+          "mangel": "turbolader_schaden",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 6,
+            "ab_km": 40000,
+            "p_basis": 0.15,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.025,
+            "p_max": 0.55
+          },
+          "reparaturkosten_eur": {
+            "von": 6500,
+            "bis": 18000
+          },
+          "pruefbar_ab_stufe": "technikpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "lack",
+          "mangel": "steinschlag",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 2,
+            "ab_km": 15000,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.035,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 1500,
+            "bis": 4800
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 720,
+        "versicherung_eur_jahr": 3200,
+        "wartung_eur_jahr": 6200,
+        "teilepreis_klasse": "sehr_hoch",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "enthusiast": 5,
+          "oldtimer_sammler": 3,
+          "haendler_konkurrent": 4,
+          "exporthaendler": 4,
+          "unentschlossener": 1,
+          "misstrauischer_pruefer": 3,
+          "schnaeppchenjaeger": 0
+        },
+        "regionen": {
+          "seegrund": 5,
+          "grauthal_mitte": 3,
+          "oberdorne": 1,
+          "walbek": 1
+        }
+      },
+      "besonderheiten": [
+        "Bindet Kapital wie ein halber Hof: 150.000 Euro Einkauf, Standzeiten von Monaten.",
+        "Mit lueckenloser Werkstatthistorie beim Markenhaendler deutlich leichter zu verkaufen."
+      ],
+      "seltenheit": "selten",
+      "sammlerstatus": "nein",
+      "rollen": [
+        "traumauto",
+        "risiko"
+      ],
+      "charakter": "Der Supersportwagen von heute: schnell genug fuer alles, teuer genug fuer jede Bilanz."
+    },
+    {
+      "id": "morvanti_ardore",
+      "marke": "morvanti",
+      "name": "Ardore",
+      "segment": "hypercar",
+      "karosserieformen": [
+        "coupe"
+      ],
+      "bauzeitraum": {
+        "von": 2013,
+        "bis": 2016
+      },
+      "neupreis_eur_damals": 1869200,
+      "neupreis_heute_vergleich": 2400000,
+      "antriebe": [
+        {
+          "antrieb": "plugin_hybrid",
+          "leistung_kw": 680,
+          "leistung_ps": 925,
+          "verbrauch": {
+            "wert": 8.6,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Zwoelfzylinder mit Elektromotor, 499 Stueck."
+        }
+      ],
+      "typische_jahresfahrleistung_km": 3000,
+      "wertverlust_klasse": "sehr_langsam",
+      "zuverlaessigkeit": 3,
+      "typische_maengel": [
+        {
+          "bauteil": "elektrik",
+          "mangel": "batterie_kapazitaet_gefallen",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 5,
+            "ab_km": 0,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.05,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 45000,
+            "bis": 160000
+          },
+          "pruefbar_ab_stufe": "vollcheck",
+          "hinweis": "Die Hybridbatterie gibt es nur beim Werk und nur im Tausch. Ohne Pflegenachweis ist das der Preis."
+        },
+        {
+          "bauteil": "reifen",
+          "mangel": "alter_ueberschritten",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 4,
+            "ab_km": 0,
+            "p_basis": 0.5,
+            "p_je_jahr": 0.06,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.95
+          },
+          "reparaturkosten_eur": {
+            "von": 6000,
+            "bis": 9000
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": "Faehrt kaum, darum sind die Reifen fast immer zu alt."
+        },
+        {
+          "bauteil": "bremsen",
+          "mangel": "scheiben_riefen",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 4,
+            "ab_km": 10000,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.04,
+            "p_max": 0.8
+          },
+          "reparaturkosten_eur": {
+            "von": 18000,
+            "bis": 32000
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "elektrik",
+          "mangel": "fehlerspeicher_eintraege",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 3,
+            "ab_km": 0,
+            "p_basis": 0.45,
+            "p_je_jahr": 0.05,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.9
+          },
+          "reparaturkosten_eur": {
+            "von": 1500,
+            "bis": 9000
+          },
+          "pruefbar_ab_stufe": "vollcheck",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "lack",
+          "mangel": "farbabweichung",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 6,
+            "ab_km": 0,
+            "p_basis": 0.15,
+            "p_je_jahr": 0.02,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.4
+          },
+          "reparaturkosten_eur": {
+            "von": 0,
+            "bis": 0
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": "Nachlackiertes Sichtcarbon kostet keine Werkstatt, aber viel Wert: jedes Teil im Licht ansehen."
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 900,
+        "versicherung_eur_jahr": 14000,
+        "wartung_eur_jahr": 22000,
+        "teilepreis_klasse": "sehr_hoch",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "oldtimer_sammler": 5,
+          "enthusiast": 4,
+          "exporthaendler": 5,
+          "haendler_konkurrent": 4,
+          "misstrauischer_pruefer": 4,
+          "unentschlossener": 0,
+          "schnaeppchenjaeger": 0
+        },
+        "regionen": {
+          "seegrund": 5,
+          "grauthal_mitte": 4,
+          "oberdorne": 1,
+          "walbek": 1
+        }
+      },
+      "besonderheiten": [
+        "Kleinserie: jedes Auto hat eine Nummer, und die Kaeufer kennen sie.",
+        "Ohne Gutachten und Werkshistorie kauft hier niemand; mit beidem gehen Preise auch ueber den Neupreis.",
+        "Ein Stueck in fuenf Jahren auf dem Grauthaler Markt. Wer eins findet, sollte es vorher pruefen lassen."
+      ],
+      "seltenheit": "sehr_selten",
+      "sammlerstatus": "kultmodell",
+      "rollen": [
+        "sammlerstueck",
+        "traumauto"
+      ],
+      "charakter": "Das Auto, von dem alle reden und das fast keiner je gesehen hat.",
+      "nachfolger": "morvanti_nerovolo"
+    },
+    {
+      "id": "morvanti_nerovolo",
+      "marke": "morvanti",
+      "name": "Nerovolo",
+      "segment": "hypercar",
+      "karosserieformen": [
+        "coupe"
+      ],
+      "bauzeitraum": {
+        "von": 2024,
+        "bis": 2026
+      },
+      "neupreis_eur_damals": 3106800,
+      "neupreis_heute_vergleich": 3200000,
+      "antriebe": [
+        {
+          "antrieb": "plugin_hybrid",
+          "leistung_kw": 920,
+          "leistung_ps": 1251,
+          "verbrauch": {
+            "wert": 9.8,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Achtzylinder mit drei Elektromotoren, 399 Stueck."
+        }
+      ],
+      "typische_jahresfahrleistung_km": 3000,
+      "wertverlust_klasse": "sehr_langsam",
+      "zuverlaessigkeit": 3,
+      "typische_maengel": [
+        {
+          "bauteil": "elektrik",
+          "mangel": "sensorfehler",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 1,
+            "ab_km": 0,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.05,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 4000,
+            "bis": 26000
+          },
+          "pruefbar_ab_stufe": "vollcheck",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "reifen",
+          "mangel": "alter_ueberschritten",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 3,
+            "ab_km": 0,
+            "p_basis": 0.4,
+            "p_je_jahr": 0.07,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.9
+          },
+          "reparaturkosten_eur": {
+            "von": 7500,
+            "bis": 11000
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "bremsen",
+          "mangel": "scheiben_riefen",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 2,
+            "ab_km": 8000,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.05,
+            "p_je_10000_km": 0.05,
+            "p_max": 0.8
+          },
+          "reparaturkosten_eur": {
+            "von": 22000,
+            "bis": 38000
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "lack",
+          "mangel": "steinschlag",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 1,
+            "ab_km": 3000,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.05,
+            "p_max": 0.8
+          },
+          "reparaturkosten_eur": {
+            "von": 9000,
+            "bis": 40000
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": "Lackschutzfolie oder nicht: der erste Blick auf die Front entscheidet ueber fuenfstellige Betraege."
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 950,
+        "versicherung_eur_jahr": 18000,
+        "wartung_eur_jahr": 26000,
+        "teilepreis_klasse": "sehr_hoch",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "oldtimer_sammler": 3,
+          "enthusiast": 4,
+          "exporthaendler": 5,
+          "haendler_konkurrent": 4,
+          "misstrauischer_pruefer": 4,
+          "unentschlossener": 0,
+          "schnaeppchenjaeger": 0
+        },
+        "regionen": {
+          "seegrund": 5,
+          "grauthal_mitte": 4,
+          "oberdorne": 1,
+          "walbek": 1
+        }
+      },
+      "besonderheiten": [
+        "Wird fast nur ueber Zuteilung verkauft; ein freies Auto auf dem Markt ist eine Nachricht.",
+        "Bindet so viel Geld, dass ein Tag Standzeit mehr kostet als ein Kleinwagen im Monat."
+      ],
+      "seltenheit": "sehr_selten",
+      "sammlerstatus": "nein",
+      "rollen": [
+        "traumauto",
+        "risiko"
+      ],
+      "charakter": "Ein Rennwagen mit Kennzeichen; wer ihn verkauft, verkauft eine Geschichte."
+    },
+    {
+      "id": "halvaren_aldmoor",
+      "marke": "halvaren",
+      "name": "Aldmoor",
+      "segment": "luxuslimousine",
+      "karosserieformen": [
+        "limousine"
+      ],
+      "bauzeitraum": {
+        "von": 1962,
+        "bis": 1976
+      },
+      "neupreis_eur_damals": 52400,
+      "neupreis_heute_vergleich": 260000,
+      "antriebe": [
+        {
+          "antrieb": "benzin",
+          "leistung_kw": 165,
+          "leistung_ps": 224,
+          "verbrauch": {
+            "wert": 21.5,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Achtzylinder, Dreigangautomatik."
+        }
+      ],
+      "typische_jahresfahrleistung_km": 4000,
+      "wertverlust_klasse": "langsam",
+      "zuverlaessigkeit": 3,
+      "typische_maengel": [
+        {
+          "bauteil": "karosserie",
+          "mangel": "rost_unterboden",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 25,
+            "ab_km": 0,
+            "p_basis": 0.45,
+            "p_je_jahr": 0.035,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.9
+          },
+          "reparaturkosten_eur": {
+            "von": 5000,
+            "bis": 28000
+          },
+          "pruefbar_ab_stufe": "technikpruefung",
+          "hinweis": "Holzrahmen im Kofferraum und Stahl darunter: der Rost wohnt, wo der Teppich liegt."
+        },
+        {
+          "bauteil": "fahrwerk",
+          "mangel": "stossdaempfer_muede",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 20,
+            "ab_km": 60000,
+            "p_basis": 0.4,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 2400,
+            "bis": 7800
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": "Hydropneumatik: schwebt sie nicht mehr, kostet es."
+        },
+        {
+          "bauteil": "motor",
+          "mangel": "oelverlust",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 25,
+            "ab_km": 80000,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.02,
+            "p_max": 0.8
+          },
+          "reparaturkosten_eur": {
+            "von": 1200,
+            "bis": 5600
+          },
+          "pruefbar_ab_stufe": "technikpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "innenraum",
+          "mangel": "flecken",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 15,
+            "ab_km": 0,
+            "p_basis": 0.4,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 2200,
+            "bis": 9500
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": "Leder und Walnuss vom Sattler, keine Ware von der Stange."
+        },
+        {
+          "bauteil": "elektrik",
+          "mangel": "feuchtigkeitsschaden",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 25,
+            "ab_km": 0,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.02,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.7
+          },
+          "reparaturkosten_eur": {
+            "von": 800,
+            "bis": 3800
+          },
+          "pruefbar_ab_stufe": "vollcheck",
+          "hinweis": ""
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 450,
+        "versicherung_eur_jahr": 900,
+        "wartung_eur_jahr": 3600,
+        "teilepreis_klasse": "sehr_hoch",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "oldtimer_sammler": 5,
+          "enthusiast": 3,
+          "rentnerpaar": 2,
+          "haendler_konkurrent": 3,
+          "exporthaendler": 4,
+          "schnaeppchenjaeger": 0,
+          "unentschlossener": 1
+        },
+        "regionen": {
+          "seegrund": 5,
+          "grauthal_mitte": 4,
+          "oberdorne": 1,
+          "walbek": 1
+        }
+      },
+      "besonderheiten": [
+        "Hochzeitsauto: in der Saison im Mai und Juni gesucht, im Winter steht es.",
+        "Restaurierte Autos und Bastelfaelle liegen preislich um das Fuenffache auseinander."
+      ],
+      "seltenheit": "sehr_selten",
+      "sammlerstatus": "oldtimer",
+      "rollen": [
+        "sammlerstueck"
+      ],
+      "charakter": "Der Wagen fuer die Haustreppe: man faehrt nicht damit, man kommt an.",
+      "nachfolger": "halvaren_kestrane"
+    },
+    {
+      "id": "halvaren_kestrane",
+      "marke": "halvaren",
+      "name": "Kestrane",
+      "segment": "luxuslimousine",
+      "karosserieformen": [
+        "limousine"
+      ],
+      "bauzeitraum": {
+        "von": 1977,
+        "bis": 1990
+      },
+      "neupreis_eur_damals": 101500,
+      "neupreis_heute_vergleich": 270000,
+      "antriebe": [
+        {
+          "antrieb": "benzin",
+          "leistung_kw": 175,
+          "leistung_ps": 238,
+          "verbrauch": {
+            "wert": 20.0,
+            "einheit": "l_100km"
+          }
+        }
+      ],
+      "typische_jahresfahrleistung_km": 6000,
+      "wertverlust_klasse": "schnell",
+      "zuverlaessigkeit": 2,
+      "typische_maengel": [
+        {
+          "bauteil": "fahrwerk",
+          "mangel": "stossdaempfer_muede",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 10,
+            "ab_km": 60000,
+            "p_basis": 0.45,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.9
+          },
+          "reparaturkosten_eur": {
+            "von": 3200,
+            "bis": 9800
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "bremsen",
+          "mangel": "leitung_korrodiert",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 12,
+            "ab_km": 0,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.8
+          },
+          "reparaturkosten_eur": {
+            "von": 1400,
+            "bis": 4600
+          },
+          "pruefbar_ab_stufe": "technikpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "karosserie",
+          "mangel": "rost_radlauf",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 12,
+            "ab_km": 0,
+            "p_basis": 0.4,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 2200,
+            "bis": 9500
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "elektrik",
+          "mangel": "fensterheber_defekt",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 10,
+            "ab_km": 0,
+            "p_basis": 0.4,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 400,
+            "bis": 1600
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "getriebe",
+          "mangel": "automatik_ruckelt",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 12,
+            "ab_km": 100000,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.02,
+            "p_max": 0.75
+          },
+          "reparaturkosten_eur": {
+            "von": 3500,
+            "bis": 8500
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": ""
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 520,
+        "versicherung_eur_jahr": 1100,
+        "wartung_eur_jahr": 4200,
+        "teilepreis_klasse": "sehr_hoch",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "oldtimer_sammler": 4,
+          "enthusiast": 2,
+          "rentnerpaar": 2,
+          "exporthaendler": 3,
+          "haendler_konkurrent": 3,
+          "schnaeppchenjaeger": 1,
+          "misstrauischer_pruefer": 2
+        },
+        "regionen": {
+          "seegrund": 5,
+          "grauthal_mitte": 4,
+          "oberdorne": 1,
+          "walbek": 1
+        }
+      },
+      "besonderheiten": [
+        "Billig zu haben und teuer zu halten: die Federung allein kostet mehr als das Auto auf manchem Inserat.",
+        "Sauber gepflegte Exemplare werden langsam zu Sammlerstuecken."
+      ],
+      "seltenheit": "selten",
+      "sammlerstatus": "youngtimer",
+      "rollen": [
+        "risiko",
+        "sammlerstueck"
+      ],
+      "charakter": "Das Prachtschiff der Achtziger, das jeden Besitzer arm und stolz zugleich macht.",
+      "nachfolger": "halvaren_hollinsby"
+    },
+    {
+      "id": "halvaren_hollinsby",
+      "marke": "halvaren",
+      "name": "Hollinsby",
+      "segment": "luxuslimousine",
+      "karosserieformen": [
+        "limousine"
+      ],
+      "bauzeitraum": {
+        "von": 1991,
+        "bis": 2002
+      },
+      "neupreis_eur_damals": 154700,
+      "neupreis_heute_vergleich": 280000,
+      "antriebe": [
+        {
+          "antrieb": "benzin",
+          "leistung_kw": 240,
+          "leistung_ps": 326,
+          "verbrauch": {
+            "wert": 17.8,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Zwoelfzylinder."
+        },
+        {
+          "antrieb": "benzin",
+          "leistung_kw": 195,
+          "leistung_ps": 265,
+          "verbrauch": {
+            "wert": 15.9,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Achtzylinder."
+        }
+      ],
+      "typische_jahresfahrleistung_km": 9000,
+      "wertverlust_klasse": "sehr_schnell",
+      "zuverlaessigkeit": 2,
+      "typische_maengel": [
+        {
+          "bauteil": "fahrwerk",
+          "mangel": "stossdaempfer_muede",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 6,
+            "ab_km": 50000,
+            "p_basis": 0.45,
+            "p_je_jahr": 0.05,
+            "p_je_10000_km": 0.035,
+            "p_max": 0.9
+          },
+          "reparaturkosten_eur": {
+            "von": 4200,
+            "bis": 12000
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": "Luftfederung: steht er morgens schief, ist die naechste Rechnung schon geschrieben."
+        },
+        {
+          "bauteil": "elektrik",
+          "mangel": "sensorfehler",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 6,
+            "ab_km": 50000,
+            "p_basis": 0.4,
+            "p_je_jahr": 0.05,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.9
+          },
+          "reparaturkosten_eur": {
+            "von": 1200,
+            "bis": 5400
+          },
+          "pruefbar_ab_stufe": "vollcheck",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "motor",
+          "mangel": "kuehlwasserverlust",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 10,
+            "ab_km": 120000,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.8
+          },
+          "reparaturkosten_eur": {
+            "von": 1600,
+            "bis": 7200
+          },
+          "pruefbar_ab_stufe": "technikpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "innenraum",
+          "mangel": "verkleidung_lose",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 8,
+            "ab_km": 0,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.75
+          },
+          "reparaturkosten_eur": {
+            "von": 700,
+            "bis": 3200
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "getriebe",
+          "mangel": "automatik_ruckelt",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 10,
+            "ab_km": 120000,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.025,
+            "p_max": 0.75
+          },
+          "reparaturkosten_eur": {
+            "von": 4200,
+            "bis": 9800
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": ""
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 680,
+        "versicherung_eur_jahr": 1500,
+        "wartung_eur_jahr": 4800,
+        "teilepreis_klasse": "sehr_hoch",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "enthusiast": 2,
+          "haendler_konkurrent": 2,
+          "exporthaendler": 4,
+          "schnaeppchenjaeger": 2,
+          "rentnerpaar": 1,
+          "unentschlossener": 2,
+          "misstrauischer_pruefer": 1
+        },
+        "regionen": {
+          "seegrund": 5,
+          "grauthal_mitte": 4,
+          "oberdorne": 1,
+          "walbek": 1
+        }
+      },
+      "besonderheiten": [
+        "FALLE: fuer den Preis eines Kompaktwagens zu haben, aber die Luftfederung und der Zwoelfzylinder fressen jede Marge.",
+        "Nur mit Vollcheck einkaufen; ein Fehlerspeicher voller Eintraege ist hier der Normalfall."
+      ],
+      "seltenheit": "selten",
+      "sammlerstatus": "nein",
+      "rollen": [
+        "falle"
+      ],
+      "charakter": "Viel Auto fuer wenig Geld, bis zur ersten Werkstattrechnung.",
+      "nachfolger": "halvaren_marbrook"
+    },
+    {
+      "id": "halvaren_marbrook",
+      "marke": "halvaren",
+      "name": "Marbrook",
+      "segment": "luxuslimousine",
+      "karosserieformen": [
+        "limousine"
+      ],
+      "bauzeitraum": {
+        "von": 2003,
+        "bis": 2013
+      },
+      "neupreis_eur_damals": 210700,
+      "neupreis_heute_vergleich": 300000,
+      "antriebe": [
+        {
+          "antrieb": "benzin",
+          "leistung_kw": 400,
+          "leistung_ps": 544,
+          "verbrauch": {
+            "wert": 15.2,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Zwoelfzylinder mit zwei Ladern."
+        },
+        {
+          "antrieb": "diesel",
+          "leistung_kw": 250,
+          "leistung_ps": 340,
+          "verbrauch": {
+            "wert": 9.8,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Achtzylinder-Diesel, der Langstreckenkoenig."
+        }
+      ],
+      "typische_jahresfahrleistung_km": 14000,
+      "wertverlust_klasse": "schnell",
+      "zuverlaessigkeit": 3,
+      "typische_maengel": [
+        {
+          "bauteil": "fahrwerk",
+          "mangel": "stossdaempfer_muede",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 6,
+            "ab_km": 60000,
+            "p_basis": 0.4,
+            "p_je_jahr": 0.045,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 3800,
+            "bis": 11000
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "elektrik",
+          "mangel": "fehlerspeicher_eintraege",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 5,
+            "ab_km": 40000,
+            "p_basis": 0.4,
+            "p_je_jahr": 0.05,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 600,
+            "bis": 3800
+          },
+          "pruefbar_ab_stufe": "vollcheck",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "motor",
+          "mangel": "turbolader_schaden",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 8,
+            "ab_km": 120000,
+            "p_basis": 0.2,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.65
+          },
+          "reparaturkosten_eur": {
+            "von": 4800,
+            "bis": 14000
+          },
+          "pruefbar_ab_stufe": "technikpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "bremsen",
+          "mangel": "scheiben_riefen",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 4,
+            "ab_km": 50000,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.035,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 1600,
+            "bis": 3800
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "innenraum",
+          "mangel": "lenkrad_abgegriffen",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 8,
+            "ab_km": 120000,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.02,
+            "p_max": 0.7
+          },
+          "reparaturkosten_eur": {
+            "von": 900,
+            "bis": 2600
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 640,
+        "versicherung_eur_jahr": 1900,
+        "wartung_eur_jahr": 3800,
+        "teilepreis_klasse": "sehr_hoch",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "exporthaendler": 5,
+          "haendler_konkurrent": 3,
+          "enthusiast": 2,
+          "firmenflotte": 2,
+          "schnaeppchenjaeger": 2,
+          "misstrauischer_pruefer": 2,
+          "unentschlossener": 1
+        },
+        "regionen": {
+          "seegrund": 5,
+          "grauthal_mitte": 4,
+          "oberdorne": 1,
+          "walbek": 1
+        }
+      },
+      "besonderheiten": [
+        "GEHEIMTIPP: der Diesel haelt 400.000 Kilometer und ist im Export gesucht; der Zwoelfzylinder ist das Gegenteil.",
+        "Verliert in fuenf Jahren mehr als die Haelfte: gebraucht ein Bruchteil des Neupreises."
+      ],
+      "seltenheit": "selten",
+      "sammlerstatus": "nein",
+      "rollen": [
+        "geheimtipp"
+      ],
+      "charakter": "Die Limousine fuer Leute, die ihren Fahrer bezahlen und die Tankrechnung nicht ansehen.",
+      "nachfolger": "halvaren_corlhaven"
+    },
+    {
+      "id": "halvaren_corlhaven",
+      "marke": "halvaren",
+      "name": "Corlhaven",
+      "segment": "luxuslimousine",
+      "karosserieformen": [
+        "limousine"
+      ],
+      "bauzeitraum": {
+        "von": 2012,
+        "bis": 2022
+      },
+      "neupreis_eur_damals": 264000,
+      "neupreis_heute_vergleich": 320000,
+      "antriebe": [
+        {
+          "antrieb": "benzin",
+          "leistung_kw": 420,
+          "leistung_ps": 571,
+          "verbrauch": {
+            "wert": 15.0,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Zwoelfzylinder."
+        },
+        {
+          "antrieb": "plugin_hybrid",
+          "leistung_kw": 340,
+          "leistung_ps": 462,
+          "verbrauch": {
+            "wert": 4.2,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Ab 2018, 45 Kilometer elektrisch."
+        }
+      ],
+      "typische_jahresfahrleistung_km": 12000,
+      "wertverlust_klasse": "sehr_schnell",
+      "zuverlaessigkeit": 3,
+      "typische_maengel": [
+        {
+          "bauteil": "elektrik",
+          "mangel": "sensorfehler",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 4,
+            "ab_km": 30000,
+            "p_basis": 0.4,
+            "p_je_jahr": 0.05,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.9
+          },
+          "reparaturkosten_eur": {
+            "von": 1400,
+            "bis": 6800
+          },
+          "pruefbar_ab_stufe": "vollcheck",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "fahrwerk",
+          "mangel": "stossdaempfer_muede",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 5,
+            "ab_km": 60000,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.045,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 4600,
+            "bis": 12500
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "elektrik",
+          "mangel": "batterie_kapazitaet_gefallen",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 5,
+            "ab_km": 0,
+            "p_basis": 0.25,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.75
+          },
+          "reparaturkosten_eur": {
+            "von": 9000,
+            "bis": 24000
+          },
+          "pruefbar_ab_stufe": "vollcheck",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "innenraum",
+          "mangel": "flecken",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 4,
+            "ab_km": 0,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.7
+          },
+          "reparaturkosten_eur": {
+            "von": 1800,
+            "bis": 7400
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "reifen",
+          "mangel": "ungleiche_paarung",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 2,
+            "ab_km": 20000,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.7
+          },
+          "reparaturkosten_eur": {
+            "von": 1400,
+            "bis": 2600
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 720,
+        "versicherung_eur_jahr": 2600,
+        "wartung_eur_jahr": 4400,
+        "teilepreis_klasse": "sehr_hoch",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "exporthaendler": 4,
+          "haendler_konkurrent": 3,
+          "enthusiast": 2,
+          "firmenflotte": 1,
+          "misstrauischer_pruefer": 3,
+          "unentschlossener": 1,
+          "schnaeppchenjaeger": 1
+        },
+        "regionen": {
+          "seegrund": 5,
+          "grauthal_mitte": 4,
+          "oberdorne": 1,
+          "walbek": 1
+        }
+      },
+      "besonderheiten": [
+        "FALLE fuer den Vorfuehrwagen-Kauf: in drei Jahren weg ist mehr als ein Kleinwagen neu kostet.",
+        "Wer ihn mit Werksgarantie verkauft, verkauft ihn schneller."
+      ],
+      "seltenheit": "selten",
+      "sammlerstatus": "nein",
+      "rollen": [
+        "falle",
+        "traumauto"
+      ],
+      "charakter": "Leise wie eine Bibliothek, und der Wertverlust ist ebenso still."
+    },
+    {
+      "id": "halvaren_brennick",
+      "marke": "halvaren",
+      "name": "Brennick",
+      "segment": "luxuslimousine",
+      "karosserieformen": [
+        "limousine"
+      ],
+      "bauzeitraum": {
+        "von": 2021,
+        "bis": 2026
+      },
+      "neupreis_eur_damals": 335200,
+      "neupreis_heute_vergleich": 360000,
+      "antriebe": [
+        {
+          "antrieb": "elektro",
+          "leistung_kw": 500,
+          "leistung_ps": 680,
+          "verbrauch": {
+            "wert": 24.0,
+            "einheit": "kwh_100km"
+          },
+          "hinweis": "Zwei Motoren, Allrad."
+        }
+      ],
+      "typische_jahresfahrleistung_km": 10000,
+      "wertverlust_klasse": "sehr_schnell",
+      "zuverlaessigkeit": 3,
+      "typische_maengel": [
+        {
+          "bauteil": "elektrik",
+          "mangel": "batterie_kapazitaet_gefallen",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 3,
+            "ab_km": 40000,
+            "p_basis": 0.2,
+            "p_je_jahr": 0.05,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.7
+          },
+          "reparaturkosten_eur": {
+            "von": 18000,
+            "bis": 46000
+          },
+          "pruefbar_ab_stufe": "vollcheck",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "elektrik",
+          "mangel": "fehlerspeicher_eintraege",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 1,
+            "ab_km": 0,
+            "p_basis": 0.4,
+            "p_je_jahr": 0.05,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 400,
+            "bis": 2400
+          },
+          "pruefbar_ab_stufe": "vollcheck",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "fahrwerk",
+          "mangel": "achsvermessung_noetig",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 2,
+            "ab_km": 30000,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.8
+          },
+          "reparaturkosten_eur": {
+            "von": 300,
+            "bis": 900
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "reifen",
+          "mangel": "profil_gering",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 1,
+            "ab_km": 15000,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.06,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 1400,
+            "bis": 2600
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": "2,7 Tonnen Gewicht: die Reifen halten kaum 20.000 Kilometer."
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 0,
+        "versicherung_eur_jahr": 2900,
+        "wartung_eur_jahr": 1800,
+        "teilepreis_klasse": "sehr_hoch",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "firmenflotte": 2,
+          "haendler_konkurrent": 3,
+          "exporthaendler": 2,
+          "enthusiast": 2,
+          "misstrauischer_pruefer": 3,
+          "unentschlossener": 2,
+          "schnaeppchenjaeger": 1
+        },
+        "regionen": {
+          "seegrund": 5,
+          "grauthal_mitte": 4,
+          "oberdorne": 1,
+          "walbek": 1
+        }
+      },
+      "besonderheiten": [
+        "Das Batteriezertifikat entscheidet ueber den Preis; ohne Vollcheck kauft man ein Raetsel.",
+        "Verliert schneller als jeder Verbrenner der Marke, weil die naechste Batterie schon besser ist."
+      ],
+      "seltenheit": "selten",
+      "sammlerstatus": "nein",
+      "rollen": [
+        "traumauto",
+        "risiko"
+      ],
+      "charakter": "Eine Lounge auf Raedern, die nicht mehr nach Benzin riecht."
+    },
+    {
+      "id": "berghauer_schurf",
+      "marke": "berghauer",
+      "name": "Schurf",
+      "segment": "pickup",
+      "karosserieformen": [
+        "pritsche"
+      ],
+      "bauzeitraum": {
+        "von": 1998,
+        "bis": 2026,
+        "generationen": [
+          {
+            "nr": 1,
+            "von": 1998,
+            "bis": 2011,
+            "hinweis": "Blattfedern hinten, Rahmen ohne Wachs. Rost am Rahmen ist der Pruefpunkt."
+          },
+          {
+            "nr": 2,
+            "von": 2012,
+            "bis": 2026,
+            "hinweis": "Doppelkabine Serie, besserer Rostschutz."
+          }
+        ]
+      },
+      "neupreis_eur_damals": 36000,
+      "neupreis_heute_vergleich": 48000,
+      "antriebe": [
+        {
+          "antrieb": "diesel",
+          "leistung_kw": 105,
+          "leistung_ps": 143,
+          "verbrauch": {
+            "wert": 9.2,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Bis 2011, Saugdiesel mit Turbo nachgeruestet."
+        },
+        {
+          "antrieb": "diesel",
+          "leistung_kw": 150,
+          "leistung_ps": 204,
+          "verbrauch": {
+            "wert": 8.6,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Ab 2012."
+        }
+      ],
+      "typische_jahresfahrleistung_km": 22000,
+      "wertverlust_klasse": "sehr_langsam",
+      "zuverlaessigkeit": 5,
+      "typische_maengel": [
+        {
+          "bauteil": "karosserie",
+          "mangel": "rost_unterboden",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 12,
+            "ab_km": 150000,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.02,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 900,
+            "bis": 4200
+          },
+          "pruefbar_ab_stufe": "technikpruefung",
+          "hinweis": "Leiterrahmen: oben glaenzt es, unten blueht es."
+        },
+        {
+          "bauteil": "getriebe",
+          "mangel": "kupplung_verschlissen",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 8,
+            "ab_km": 120000,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.04,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 900,
+            "bis": 2200
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "fahrwerk",
+          "mangel": "querlenker_spiel",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 8,
+            "ab_km": 100000,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.8
+          },
+          "reparaturkosten_eur": {
+            "von": 520,
+            "bis": 1400
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "lack",
+          "mangel": "kratzer",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 3,
+            "ab_km": 0,
+            "p_basis": 0.5,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.02,
+            "p_max": 0.95
+          },
+          "reparaturkosten_eur": {
+            "von": 300,
+            "bis": 1500
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": "Die Ladeflaeche erzaehlt, wofuer er gebraucht wurde."
+        },
+        {
+          "bauteil": "motor",
+          "mangel": "unrunder_lauf",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 10,
+            "ab_km": 200000,
+            "p_basis": 0.2,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.02,
+            "p_max": 0.6
+          },
+          "reparaturkosten_eur": {
+            "von": 800,
+            "bis": 3200
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": ""
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 380,
+        "versicherung_eur_jahr": 760,
+        "wartung_eur_jahr": 720,
+        "teilepreis_klasse": "mittel",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "handwerksbetrieb": 5,
+          "exporthaendler": 5,
+          "firmenflotte": 3,
+          "enthusiast": 2,
+          "schnaeppchenjaeger": 2,
+          "familie": 1
+        },
+        "regionen": {
+          "oberdorne": 5,
+          "walbek": 4,
+          "seegrund": 2,
+          "grauthal_mitte": 1
+        }
+      },
+      "besonderheiten": [
+        "GEHEIMTIPP fuer den Export: alte Exemplare mit 300.000 Kilometern gehen ueber die Grenze, fast zum Preis eines jungen.",
+        "Eine Generation alt sieht aus wie ein Bauernhof, faehrt aber noch zehn Jahre."
+      ],
+      "seltenheit": "verbreitet",
+      "sammlerstatus": "nein",
+      "rollen": [
+        "nutzfahrzeug",
+        "geheimtipp"
+      ],
+      "charakter": "Der Pick-up vom Land: unkaputtbar, ungemuetlich und ueberall gefragt, wo es keine Strasse gibt."
+    },
+    {
+      "id": "nirako_iwakaze",
+      "marke": "nirako",
+      "name": "Iwakaze",
+      "segment": "pickup",
+      "karosserieformen": [
+        "pritsche"
+      ],
+      "bauzeitraum": {
+        "von": 2006,
+        "bis": 2026
+      },
+      "neupreis_eur_damals": 37200,
+      "neupreis_heute_vergleich": 46000,
+      "antriebe": [
+        {
+          "antrieb": "diesel",
+          "leistung_kw": 110,
+          "leistung_ps": 150,
+          "verbrauch": {
+            "wert": 8.4,
+            "einheit": "l_100km"
+          }
+        },
+        {
+          "antrieb": "diesel",
+          "leistung_kw": 140,
+          "leistung_ps": 190,
+          "verbrauch": {
+            "wert": 8.9,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Ab 2016."
+        }
+      ],
+      "typische_jahresfahrleistung_km": 20000,
+      "wertverlust_klasse": "sehr_langsam",
+      "zuverlaessigkeit": 5,
+      "typische_maengel": [
+        {
+          "bauteil": "fahrwerk",
+          "mangel": "stossdaempfer_muede",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 8,
+            "ab_km": 120000,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 500,
+            "bis": 1400
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "motor",
+          "mangel": "turbolader_schaden",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 10,
+            "ab_km": 180000,
+            "p_basis": 0.15,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.025,
+            "p_max": 0.55
+          },
+          "reparaturkosten_eur": {
+            "von": 1400,
+            "bis": 3200
+          },
+          "pruefbar_ab_stufe": "technikpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "karosserie",
+          "mangel": "rost_radlauf",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 12,
+            "ab_km": 0,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.75
+          },
+          "reparaturkosten_eur": {
+            "von": 600,
+            "bis": 2400
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "innenraum",
+          "mangel": "verkleidung_lose",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 6,
+            "ab_km": 0,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.75
+          },
+          "reparaturkosten_eur": {
+            "von": 150,
+            "bis": 600
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 360,
+        "versicherung_eur_jahr": 720,
+        "wartung_eur_jahr": 640,
+        "teilepreis_klasse": "mittel",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "handwerksbetrieb": 5,
+          "exporthaendler": 4,
+          "firmenflotte": 4,
+          "familie": 1,
+          "schnaeppchenjaeger": 2,
+          "enthusiast": 1
+        },
+        "regionen": {
+          "oberdorne": 5,
+          "walbek": 5,
+          "seegrund": 1,
+          "grauthal_mitte": 1
+        }
+      },
+      "besonderheiten": [
+        "Haelt fast ewig und verliert kaum an Wert: kleine Marge, aber schnell verkauft.",
+        "Flottenrueckläufer kommen im Paket; jeder hat dieselben Kratzer an derselben Stelle."
+      ],
+      "seltenheit": "verbreitet",
+      "sammlerstatus": "nein",
+      "rollen": [
+        "nutzfahrzeug",
+        "brot_und_butter"
+      ],
+      "charakter": "Das Arbeitstier mit Ladeflaeche, das kein Handwerker freiwillig hergibt."
+    },
+    {
+      "id": "vorlander_tessmar",
+      "marke": "vorlander",
+      "name": "Tessmar",
+      "segment": "grossraumvan",
+      "karosserieformen": [
+        "hochdachkombi"
+      ],
+      "bauzeitraum": {
+        "von": 2004,
+        "bis": 2024,
+        "generationen": [
+          {
+            "nr": 1,
+            "von": 2004,
+            "bis": 2014,
+            "hinweis": "Kettenmotor 1.9 bis 2009 mit Laengungsrisiko."
+          },
+          {
+            "nr": 2,
+            "von": 2015,
+            "bis": 2024,
+            "hinweis": "Neuer Diesel, elektrische Schiebetueren Serie."
+          }
+        ]
+      },
+      "neupreis_eur_damals": 45200,
+      "neupreis_heute_vergleich": 58000,
+      "antriebe": [
+        {
+          "antrieb": "diesel",
+          "leistung_kw": 103,
+          "leistung_ps": 140,
+          "verbrauch": {
+            "wert": 7.4,
+            "einheit": "l_100km"
+          }
+        },
+        {
+          "antrieb": "diesel",
+          "leistung_kw": 146,
+          "leistung_ps": 199,
+          "verbrauch": {
+            "wert": 8.1,
+            "einheit": "l_100km"
+          },
+          "hinweis": "Ab 2015, Allrad auf Wunsch."
+        },
+        {
+          "antrieb": "benzin",
+          "leistung_kw": 110,
+          "leistung_ps": 150,
+          "verbrauch": {
+            "wert": 9.6,
+            "einheit": "l_100km"
+          }
+        }
+      ],
+      "typische_jahresfahrleistung_km": 18000,
+      "wertverlust_klasse": "mittel",
+      "zuverlaessigkeit": 4,
+      "typische_maengel": [
+        {
+          "bauteil": "getriebe",
+          "mangel": "kupplung_verschlissen",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 6,
+            "ab_km": 120000,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.04,
+            "p_max": 0.85
+          },
+          "reparaturkosten_eur": {
+            "von": 1200,
+            "bis": 2800
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "innenraum",
+          "mangel": "flecken",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 4,
+            "ab_km": 0,
+            "p_basis": 0.5,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.02,
+            "p_max": 0.95
+          },
+          "reparaturkosten_eur": {
+            "von": 200,
+            "bis": 900
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": "Familienauto: Saft, Hund, Sand. Aufbereitung lohnt sich hier am meisten."
+        },
+        {
+          "bauteil": "elektrik",
+          "mangel": "fensterheber_defekt",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 8,
+            "ab_km": 0,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.75
+          },
+          "reparaturkosten_eur": {
+            "von": 250,
+            "bis": 800
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": "Die elektrische Schiebetuer klemmt; ein Kunde merkt es beim ersten Oeffnen."
+        },
+        {
+          "bauteil": "motor",
+          "mangel": "steuerkette_laengung",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 8,
+            "ab_km": 140000,
+            "p_basis": 0.2,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.6
+          },
+          "reparaturkosten_eur": {
+            "von": 1800,
+            "bis": 3600
+          },
+          "pruefbar_ab_stufe": "technikpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "fahrwerk",
+          "mangel": "querlenker_spiel",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 7,
+            "ab_km": 100000,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.75
+          },
+          "reparaturkosten_eur": {
+            "von": 440,
+            "bis": 1100
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": ""
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 320,
+        "versicherung_eur_jahr": 780,
+        "wartung_eur_jahr": 820,
+        "teilepreis_klasse": "niedrig",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "familie": 5,
+          "firmenflotte": 3,
+          "pflegedienst": 4,
+          "handwerksbetrieb": 3,
+          "fahrschule": 1,
+          "schnaeppchenjaeger": 2,
+          "exporthaendler": 3
+        },
+        "regionen": {
+          "walbek": 4,
+          "oberdorne": 4,
+          "seegrund": 3,
+          "grauthal_mitte": 3
+        }
+      },
+      "besonderheiten": [
+        "Vor den Sommerferien gesucht wie kein zweites Auto; im Herbst steht er.",
+        "Sieben Sitze und Schiebetueren: der erste Blick eines Kunden gilt dem Innenraum, nicht dem Motor."
+      ],
+      "seltenheit": "verbreitet",
+      "sammlerstatus": "nein",
+      "rollen": [
+        "brot_und_butter"
+      ],
+      "charakter": "Der Bus fuer Familie, Verein und Pflegedienst: viel Platz, wenig Glanz, immer gesucht."
+    },
+    {
+      "id": "mirell_pavonne",
+      "marke": "mirell",
+      "name": "Pavonne",
+      "segment": "grossraumvan",
+      "karosserieformen": [
+        "hochdachkombi"
+      ],
+      "bauzeitraum": {
+        "von": 1996,
+        "bis": 2014
+      },
+      "neupreis_eur_damals": 37600,
+      "neupreis_heute_vergleich": 56000,
+      "antriebe": [
+        {
+          "antrieb": "diesel",
+          "leistung_kw": 100,
+          "leistung_ps": 136,
+          "verbrauch": {
+            "wert": 7.6,
+            "einheit": "l_100km"
+          }
+        },
+        {
+          "antrieb": "benzin",
+          "leistung_kw": 103,
+          "leistung_ps": 140,
+          "verbrauch": {
+            "wert": 10.2,
+            "einheit": "l_100km"
+          }
+        }
+      ],
+      "typische_jahresfahrleistung_km": 15000,
+      "wertverlust_klasse": "schnell",
+      "zuverlaessigkeit": 2,
+      "typische_maengel": [
+        {
+          "bauteil": "getriebe",
+          "mangel": "automatik_ruckelt",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 8,
+            "ab_km": 110000,
+            "p_basis": 0.4,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.9
+          },
+          "reparaturkosten_eur": {
+            "von": 2400,
+            "bis": 4800
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": "Die Automatik der zweiten Serie: ruckelt sie kalt, ist sie bald hin."
+        },
+        {
+          "bauteil": "elektrik",
+          "mangel": "fehlerspeicher_eintraege",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 6,
+            "ab_km": 0,
+            "p_basis": 0.45,
+            "p_je_jahr": 0.04,
+            "p_je_10000_km": 0.02,
+            "p_max": 0.9
+          },
+          "reparaturkosten_eur": {
+            "von": 300,
+            "bis": 1600
+          },
+          "pruefbar_ab_stufe": "vollcheck",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "innenraum",
+          "mangel": "geruch",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 6,
+            "ab_km": 0,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.8
+          },
+          "reparaturkosten_eur": {
+            "von": 250,
+            "bis": 900
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "fahrwerk",
+          "mangel": "poltern",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 8,
+            "ab_km": 100000,
+            "p_basis": 0.35,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.03,
+            "p_max": 0.8
+          },
+          "reparaturkosten_eur": {
+            "von": 400,
+            "bis": 1200
+          },
+          "pruefbar_ab_stufe": "probefahrt",
+          "hinweis": ""
+        },
+        {
+          "bauteil": "karosserie",
+          "mangel": "rost_radlauf",
+          "wahrscheinlichkeit": {
+            "ab_alter_jahre": 12,
+            "ab_km": 0,
+            "p_basis": 0.3,
+            "p_je_jahr": 0.03,
+            "p_je_10000_km": 0.0,
+            "p_max": 0.75
+          },
+          "reparaturkosten_eur": {
+            "von": 500,
+            "bis": 1800
+          },
+          "pruefbar_ab_stufe": "sichtpruefung",
+          "hinweis": ""
+        }
+      ],
+      "unterhaltskosten": {
+        "steuer_eur_jahr": 310,
+        "versicherung_eur_jahr": 760,
+        "wartung_eur_jahr": 980,
+        "teilepreis_klasse": "hoch",
+        "hinweis": "Platzhalter. Steuer und Versicherung sind Jahreswerte fuer einen mittleren Halter; Wartung ist der Mittelwert ohne Reparatur."
+      },
+      "beliebtheit": {
+        "kundentypen": {
+          "familie": 4,
+          "schnaeppchenjaeger": 3,
+          "pflegedienst": 2,
+          "exporthaendler": 2,
+          "unentschlossener": 3,
+          "misstrauischer_pruefer": 1
+        },
+        "regionen": {
+          "walbek": 3,
+          "oberdorne": 3,
+          "seegrund": 3,
+          "grauthal_mitte": 3
+        }
+      },
+      "besonderheiten": [
+        "RISIKO: guenstig im Einkauf, aber die Automatik und die Elektrik machen aus dem Schnaeppchen eine Rueckabwicklung.",
+        "Der Diesel mit Handschaltung ist die gutmuetige Ausnahme."
+      ],
+      "seltenheit": "verbreitet",
+      "sammlerstatus": "nein",
+      "rollen": [
+        "risiko",
+        "falle"
+      ],
+      "charakter": "Der elegante Van mit Glasdach, der in jeder Familie eine Werkstattgeschichte hinterlassen hat."
     }
   ]
 }

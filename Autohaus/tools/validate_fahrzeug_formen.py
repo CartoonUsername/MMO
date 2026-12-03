@@ -89,7 +89,9 @@ def bauplan(formen: dict, typen: dict, modell: dict) -> dict:
     basis = eigen.get("basis", modell["segment"])
     karosserie = modell["karosserieformen"][0]
     t = masse(typen[basis], eigen)
-    t["bauform"] = formen["bauform_je_karosserie"].get(karosserie, "")
+    # AP115: Grundtyp mit eigener Darstellung seiner Kanon-Karosserie (wie skripte/fahrzeug_formen.gd)
+    if t.get("karosserie", "") != karosserie:
+        t["bauform"] = formen["bauform_je_karosserie"].get(karosserie, "")
     t["basis"] = basis
     t["form"] = zusammen(formen, modell["marke"], int(modell["bauzeitraum"]["von"]), eigen)
     return t

@@ -179,6 +179,15 @@ const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbew
 	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
 	"markenvertrag": true, "saisonplanung": true, "rivalen": true, "betrugsmuster": true, "nebenquests": true,
 	"startkasse_cent": KernAusbauDaten.BETRIEBSFUEHRUNG["start"]["kasse_eur"] * 100, "standortbau": true,
+	"immobilienmarkt": true, "nebenquest_ereignisse": true, "mangelhinweise": true, "sammlungen": true,
+	"fahrzeugvielfalt": true}
+## Der Spielmodus vor der Fahrzeugvielfalt AP115 (bis 2026-12-03): 10 Segmente, 8 Marken.
+const SPIELMODUS_V25 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
+	"markenvertrag": true, "saisonplanung": true, "rivalen": true, "betrugsmuster": true, "nebenquests": true,
+	"startkasse_cent": KernAusbauDaten.BETRIEBSFUEHRUNG["start"]["kasse_eur"] * 100, "standortbau": true,
 	"immobilienmarkt": true, "nebenquest_ereignisse": true, "mangelhinweise": true, "sammlungen": true}
 ## Der Spielmodus vor den Sammlungen AP55 (bis 2026-12-01).
 const SPIELMODUS_V24 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -372,10 +381,10 @@ func _init(p_seed: String, p_modell: Dictionary, kanon_roh: Dictionary, p_konfig
 		p_quests: Dictionary = {}, p_verhandlung: Dictionary = {}, p_leer: bool = false) -> void:
 	verhandlung = p_verhandlung
 	seed = p_seed
-	modell = p_modell
-	kanon = KernBewertung.kanon_tabellen(kanon_roh)
 	konfig = KONFIG.duplicate(true)
 	konfig.merge(p_konfig, true)
+	modell = modell_sicht(p_modell, konfig)  # AP115: Preisklassen ueber 120.000 EUR nur mit fahrzeugvielfalt
+	kanon = KernBewertung.kanon_tabellen(kanon_roh, konfig)  # AP115: neue Segmente und Marken nur mit fahrzeugvielfalt
 	faktor = int(modell["zeit"]["marktzeit_faktor"])
 	markt = KernMarkt.new(seed, modell, kanon)
 	standardmarkt = KernMarkt.new("autohaus", modell, kanon)
@@ -488,6 +497,25 @@ static func _floats(d: Dictionary, felder: Array) -> void:
 			d[f] = float(d[f])
 
 
+## AP115: Segmentmix der Angebote aus preismodell.fahrzeugvielfalt (15 Segmente); ohne Schalter leer = feste
+## Tabelle in KernHandel (10 Segmente, wie vor AP115). Wie spiel_ref._segmentgewichte.
+func _segmentgewichte() -> Dictionary:
+	if not bool(konfig.get("fahrzeugvielfalt", false)):
+		return {}
+	return modell["fahrzeugvielfalt"]["segmentgewicht"]
+
+
+## AP115: das Preismodell, wie der Regelkern es sieht. Mit dem Schalter fahrzeugvielfalt ersetzt
+## fahrzeugvielfalt.preisklassenfaktor_stuetzpunkte die alte Liste; ohne Schalter dasselbe Objekt. Wie spiel_ref.modell_sicht.
+static func modell_sicht(p_modell: Dictionary, p_konfig: Dictionary) -> Dictionary:
+	if not bool(p_konfig.get("fahrzeugvielfalt", false)):
+		return p_modell
+	var m := p_modell.duplicate()
+	var n: Dictionary = (p_modell["nachfrage"] as Dictionary).duplicate()
+	n["preisklassenfaktor_stuetzpunkte"] = p_modell["fahrzeugvielfalt"]["preisklassenfaktor_stuetzpunkte"]
+	m["nachfrage"] = n
+	return m
+
 static func _fahrzeug_floats(f: Dictionary) -> void:
 	_floats(f, FAHRZEUG_FLOAT)
 
@@ -562,7 +590,7 @@ static func aus_schnappschuss(stand_roh: Dictionary, p_modell: Dictionary, kanon
 		for x in lage["posten"]:
 			posten.append([x[0], float(x[1]), x[2]])
 		lage["posten"] = posten
-		var sp := KernGespraech.new(lage, "spieler", p_verhandlung, p_modell)
+		var sp := KernGespraech.new(lage, "spieler", p_verhandlung, s.modell)
 		for feld in GESPRAECH_FELDER:
 			sp.set(feld, g["spiel"][feld])
 		var rest: Dictionary = g["spiel"]["restanteil"]
@@ -647,7 +675,7 @@ func _neue_angebote() -> void:
 	for i in anzahl:
 		zaehler["angebot"] += 1
 		var nr: int = zaehler["angebot"]
-		var f := KernHandel.erzeuge_angebot(seed, nr, tag, konfig["region"], modell, kanon)
+		var f := KernHandel.erzeuge_angebot(seed, nr, tag, konfig["region"], modell, kanon, "", _segmentgewichte())
 		if konfig.get("diagnose", false) and f["unfall"] in ["leicht", "mittel", "schwer"] \
 				and KernMarkt.gleichverteilt([seed, "unfall_verschwiegen", nr]) * UNFALL_ANTEIL_PROZENT \
 				< float(UNFALL_VERSCHWIEGEN_PROZENT.get(f["einkaufsquelle"], 0)):
@@ -2736,7 +2764,8 @@ func _pakete_tag() -> void:
 	var summe := 0
 	for i in anzahl:
 		var nr := int(EINKAUF["paket_nummer"]) + int(einkauf["zaehler"]) * 10 + i
-		var f: Dictionary = KernHandel.erzeuge_angebot(seed + "|paket", nr, tag, konfig["region"], modell, kanon)
+		var f: Dictionary = KernHandel.erzeuge_angebot(seed + "|paket", nr, tag, konfig["region"], modell, kanon, "",
+			_segmentgewichte())
 		var alter := 2.0 + int(KernZufall.zufall(seed, "paket_alter", pid, markttag, i) * 200) / 100.0
 		f["einkaufsquelle"] = "leasingrueckgabe"
 		f["alter_jahre"] = alter
@@ -5284,7 +5313,8 @@ func _taeuschung_folgen(g: Dictionary, p: Dictionary, vk: int) -> void:
 func _altwagen_bewerten(g: Dictionary) -> void:
 	var nr := int(str(g["id"]).substr(1))
 	var tag := _tag()
-	var f := KernHandel.erzeuge_angebot(seed + "|altwagen", nr, tag, konfig["region"], modell, kanon)
+	var f := KernHandel.erzeuge_angebot(seed + "|altwagen", nr, tag, konfig["region"], modell, kanon, "",
+		_segmentgewichte())
 	f["einkaufsquelle"] = "inzahlungnahme"
 	var mehr := 2 + int(KernMarkt.gleichverteilt([seed, "altwagen", nr, "alter"]) * 4)
 	f["alter_jahre"] = float(f["alter_jahre"]) + mehr
@@ -5329,7 +5359,8 @@ func _auktion_betreten(b: Dictionary) -> Dictionary:
 	for i in int(konfig["auktion_lose"]):
 		zaehler["los"] += 1
 		var nr: int = zaehler["los"]
-		var f := KernHandel.erzeuge_angebot(seed + "|auktion", nr, tag, konfig["region"], modell, kanon)
+		var f := KernHandel.erzeuge_angebot(seed + "|auktion", nr, tag, konfig["region"], modell, kanon, "",
+			_segmentgewichte())
 		f["einkaufsquelle"] = "haendlerauktion"
 		var mw: float = KernBewertung.marktwert(f, tag, markt, modell, kanon)["marktwert_eur"]
 		var u := KernMarkt.gleichverteilt([seed, "auktion", nr, "haendler"])

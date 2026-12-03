@@ -375,7 +375,7 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               # Startkapital (AP47): voller Hof braucht rund 60.000 EUR Umlaufvermoegen; Zahl in betriebsfuehrung.json
               "startkasse_cent": AD.lade()["betriebsfuehrung"]["start"]["kasse_eur"] * 100,
               "standortbau": True, "immobilienmarkt": True, "nebenquest_ereignisse": True, "mangelhinweise": True,
-              "sammlungen": True}
+              "sammlungen": True, "fahrzeugvielfalt": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
@@ -383,7 +383,7 @@ SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "au
                   "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf",
                   "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung", "rivalen", "betrugsmuster",
                   "nebenquests", "startkasse_cent", "standortbau",
-                  "immobilienmarkt", "nebenquest_ereignisse", "mangelhinweise", "sammlungen")
+                  "immobilienmarkt", "nebenquest_ereignisse", "mangelhinweise", "sammlungen", "fahrzeugvielfalt")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -415,6 +415,38 @@ SPIELMODUS_V21 = _modus_vor("immobilienmarkt")      # Replay der eigenen Autohae
 SPIELMODUS_V22 = _modus_vor("nebenquest_ereignisse")  # Replay des Immobilienmarkts (AP50)
 SPIELMODUS_V23 = _modus_vor("mangelhinweise")       # Replay der Nebenquest-Ereignisse (AP53)
 SPIELMODUS_V24 = _modus_vor("sammlungen")           # Replay der Mangelhinweise (AP54)
+SPIELMODUS_V25 = _modus_vor("fahrzeugvielfalt")     # Replay der Sammlungen (AP55): 10 Segmente, 8 Marken
+
+
+def kanon_sicht(kanon_roh: dict, konfig: dict) -> dict:
+    """Segmente, Marken und Regionen, wie der Regelkern sie sieht (AP115). Eintraege mit "schalter" (Kanon-Vorschlag
+    w14_fahrzeugvielfalt) gibt es nur, wenn dieser Schalter an ist; sonst bleibt der Kanon wie vor AP115, auch die
+    Zahl der Marken (sie bestimmt die Marke beim Rueckruf im Marktindex). "marken_zusatz" eines neuen Segments haengt
+    es an die Segmentliste schon bestehender Marken an."""
+    def an(e: dict) -> bool:
+        return not e.get("schalter") or bool(konfig.get(e["schalter"], False))
+    segmente = {x["id"]: x for x in kanon_roh["segmente"] if an(x)}
+    marken = {x["id"]: x for x in kanon_roh["marken"] if an(x)}
+    for s in segmente.values():
+        for mid in s.get("marken_zusatz", []):
+            if mid in marken and s["id"] not in marken[mid]["segmente"]:
+                marken[mid] = dict(marken[mid], segmente=list(marken[mid]["segmente"]) + [s["id"]])
+    for mid, m in list(marken.items()):
+        if any(sg not in segmente for sg in m["segmente"]):
+            marken[mid] = dict(m, segmente=[sg for sg in m["segmente"] if sg in segmente])
+    return {"segmente": segmente, "marken": marken,
+            "regionen": {x["id"]: x for x in kanon_roh["welt"]["regionen"]}}
+
+
+def modell_sicht(modell: dict, konfig: dict) -> dict:
+    """Das Preismodell, wie der Regelkern es sieht (AP115). Mit dem Schalter fahrzeugvielfalt ersetzt
+    fahrzeugvielfalt.preisklassenfaktor_stuetzpunkte die alte Liste (gleich bis 120.000 EUR, darueber weniger
+    Kaeufer); ohne Schalter ist es dasselbe Objekt wie vorher."""
+    if not konfig.get("fahrzeugvielfalt", False):
+        return modell
+    zusatz = modell["fahrzeugvielfalt"]
+    return dict(modell, nachfrage=dict(modell["nachfrage"],
+                                       preisklassenfaktor_stuetzpunkte=zusatz["preisklassenfaktor_stuetzpunkte"]))
 # Nebenquests (AP41, K4): ein angebotener Auftrag verfaellt nach so vielen Spieltagen, wenn er nicht angenommen wird.
 # Vorschlag (Claude); die uebrigen Zahlen (Frist, Praemie, Deckel) stehen je Auftrag in quests.json.
 NEBENQUEST_ANGEBOT_SPIELTAGE = 7
@@ -424,14 +456,12 @@ class Spiel:
     def __init__(self, seed: str, modell: dict, kanon_roh: dict, konfig: dict | None = None,
                  quests: dict | None = None, verhandlung: dict | None = None):
         self.seed = str(seed)
-        self.modell = modell
         self.kanon_roh = kanon_roh
-        self.kanon = {"segmente": {s["id"]: s for s in kanon_roh["segmente"]},
-                      "marken": {m["id"]: m for m in kanon_roh["marken"]},
-                      "regionen": {r["id"]: r for r in kanon_roh["welt"]["regionen"]}}
         self.konfig = dict(KONFIG, **(konfig or {}))
+        self.modell = modell_sicht(modell, self.konfig)  # AP115: Preisklassen ueber 120.000 EUR nur mit fahrzeugvielfalt
+        self.kanon = kanon_sicht(kanon_roh, self.konfig)  # AP115: neue Segmente und Marken nur mit fahrzeugvielfalt
         self.faktor = int(modell["zeit"]["marktzeit_faktor"])
-        self.markt = P.Markt(self.seed, modell, self.kanon)
+        self.markt = P.Markt(self.seed, self.modell, self.kanon)
         self.protokoll = K.Protokoll(kanon_roh)
         self.markttag = 0
         self.kasse_cent = int(self.konfig["startkasse_cent"])
@@ -501,6 +531,13 @@ class Spiel:
     def _fahrzeug(self, werte: dict) -> P.Fahrzeug:
         return P.Fahrzeug(**copy.deepcopy(werte))
 
+    def _segmentgewichte(self) -> dict | None:
+        """AP115: Segmentmix der Angebote aus preismodell.fahrzeugvielfalt (15 Segmente); ohne Schalter die feste
+        Tabelle in preissim (10 Segmente, wie vor AP115)."""
+        if not self.konfig.get("fahrzeugvielfalt", False):
+            return None
+        return self.modell["fahrzeugvielfalt"]["segmentgewicht"]
+
     def fixkosten_je_markttag_cent(self) -> int:
         """preismodell.fixkosten fuer den Haendlerrang, ohne Angestellte (der Inhaber arbeitet allein)."""
         cfg = self.modell["fixkosten"]
@@ -538,7 +575,8 @@ class Spiel:
         for _ in range(anzahl):
             self.zaehler["angebot"] += 1
             nr = self.zaehler["angebot"]
-            f = P.erzeuge_angebot(self.seed, nr, tag, self.konfig["region"], self.modell, self.kanon)
+            f = P.erzeuge_angebot(self.seed, nr, tag, self.konfig["region"], self.modell, self.kanon,
+                                   gewichte=self._segmentgewichte())
             if self.konfig.get("diagnose", False) and f.unfall in ("leicht", "mittel", "schwer") and \
                     P._gleichverteilt(self.seed, "unfall_verschwiegen", nr) * UNFALL_ANTEIL_PROZENT \
                     < UNFALL_VERSCHWIEGEN_PROZENT.get(f.einkaufsquelle, 0):
@@ -2376,7 +2414,8 @@ class Spiel:
         autos, summe = [], 0
         for i in range(anzahl):
             nr = EINKAUF["paket_nummer"] + ek["zaehler"] * 10 + i
-            f = P.erzeuge_angebot(self.seed + "|paket", nr, tag, self.konfig["region"], self.modell, self.kanon)
+            f = P.erzeuge_angebot(self.seed + "|paket", nr, tag, self.konfig["region"], self.modell, self.kanon,
+                                   gewichte=self._segmentgewichte())
             alter = 2.0 + int(K.zufall(self.seed, "paket_alter", pid, self.markttag, i) * 200) / 100.0
             f.einkaufsquelle, f.alter_jahre, f.vorbesitzer, f.scheckheft, f.hu_gueltig = \
                 "leasingrueckgabe", alter, 1, True, True
@@ -4650,7 +4689,8 @@ class Spiel:
         Marktwerts (Schaetzung Claude; dass Kunden ueberschaetzen, ist belegt, R11 E28 - wie stark, nicht)."""
         nr = int(g["id"][1:])
         tag = self._tag()
-        f = P.erzeuge_angebot(self.seed + "|altwagen", nr, tag, self.konfig["region"], self.modell, self.kanon)
+        f = P.erzeuge_angebot(self.seed + "|altwagen", nr, tag, self.konfig["region"], self.modell, self.kanon,
+                               gewichte=self._segmentgewichte())
         f.einkaufsquelle = "inzahlungnahme"
         # Der Altwagen ist der Wagen, den der Kunde ersetzen will: zwei bis fuenf Jahre aelter, entsprechend gelaufen.
         mehr = 2 + int(P._gleichverteilt(self.seed, "altwagen", nr, "alter") * 4)
@@ -4750,7 +4790,8 @@ class Spiel:
         for _ in range(int(self.konfig["auktion_lose"])):
             self.zaehler["los"] += 1
             nr = self.zaehler["los"]
-            f = P.erzeuge_angebot(self.seed + "|auktion", nr, tag, self.konfig["region"], self.modell, self.kanon)
+            f = P.erzeuge_angebot(self.seed + "|auktion", nr, tag, self.konfig["region"], self.modell, self.kanon,
+                                   gewichte=self._segmentgewichte())
             f.einkaufsquelle = "haendlerauktion"
             mw = P.marktwert(f, tag, self.markt, modell=self.modell, kanon=self.kanon)["marktwert_eur"]
             u = P._gleichverteilt(self.seed, "auktion", nr, "haendler")
@@ -5004,13 +5045,12 @@ class Spiel:
         stand = copy.deepcopy(stand)
         s.seed = stand["seed"]
         s._alben = None  # AP55: aus dem Protokoll neu abgeleitet
-        s.modell, s.kanon_roh = modell, kanon_roh
-        s.kanon = {"segmente": {x["id"]: x for x in kanon_roh["segmente"]},
-                   "marken": {x["id"]: x for x in kanon_roh["marken"]},
-                   "regionen": {x["id"]: x for x in kanon_roh["welt"]["regionen"]}}
+        s.kanon_roh = kanon_roh
         s.konfig = dict(KONFIG, **stand["konfig"])
+        s.modell = modell_sicht(modell, s.konfig)
+        s.kanon = kanon_sicht(kanon_roh, s.konfig)
         s.faktor = int(modell["zeit"]["marktzeit_faktor"])
-        s.markt = P.Markt(s.seed, modell, s.kanon)
+        s.markt = P.Markt(s.seed, s.modell, s.kanon)
         s.markt.eigene_verkaeufe = {tuple(k.split("|", 1)): v for k, v in stand["markt"]["eigene_verkaeufe"].items()}
         s.markt.eigene_kaeufe = stand["markt"]["eigene_kaeufe"]
         s.markt.saettigungsmeldungen = stand["markt"]["saettigungsmeldungen"]
@@ -5050,7 +5090,7 @@ class Spiel:
             lage = V.Lage(**dict(ld, fahrzeug=P.Fahrzeug(**ld["fahrzeug"]), tag=P.Tag(**ld["tag"]),
                                  kunde=V.Kunde(**ld["kunde"]), belege_vorhanden=set(ld["belege_vorhanden"]),
                                  posten=[tuple(x) for x in ld["posten"]]))
-            sp = V.Gespraech(lage, "spieler", verhandlung, modell)
+            sp = V.Gespraech(lage, "spieler", verhandlung, s.modell)
             for f in cls.GESPRAECH_FELDER:
                 setattr(sp, f, g["spiel"][f])
             sp.benutzt = {k: set(v) for k, v in g["spiel"]["benutzt"].items()}

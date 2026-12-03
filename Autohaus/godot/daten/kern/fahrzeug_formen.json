@@ -54,7 +54,9 @@
   "nirako": {"grill": "trapez", "_gestalt": "Importmarke: flacher Trapezgrill, brave Formen"},
   "valtor": {"grill": "hochrahmen", "felge": "sport", "rueck": "band", "extras": ["zierleiste"], "epochen": {"klassisch": {"felge": "speiche", "rueck": "eckig"}, "achtziger": {"rueck": "eckig"}, "neunziger": {"rueck": "eckig"}}, "_gestalt": "Premium: hoher Rahmengrill, viele Speichen, Leuchtenband"},
   "torrek": {"grill": "mund", "felge": "sport", "rueck": "rund", "nase": 1.4, "extras": ["endrohre"], "epochen": {"heute": {"rueck": "band"}}, "_gestalt": "Sportwagenschmiede: tiefe Nase, grosser Lufteinlass, runde Rueckleuchten"},
-  "nuvolt": {"grill": "geschlossen", "licht": "band", "rueck": "band", "felge": "aero", "_gestalt": "Elektromarke: geschlossene Front, Lichtband vorn und hinten, glatte Felgen"}
+  "nuvolt": {"grill": "geschlossen", "licht": "band", "rueck": "band", "felge": "aero", "_gestalt": "Elektromarke: geschlossene Front, Lichtband vorn und hinten, glatte Felgen"},
+  "morvanti": {"grill": "gitter", "grill_breite": 1.3, "licht": "schraeg", "licht_groesse": 0.8, "rueck": "rund", "felge": "sport", "nase": 1.6, "spoiler": "lippe", "extras": ["endrohre"], "epochen": {"klassisch": {"licht": "rund", "felge": "speiche", "spoiler": "keiner"}, "achtziger": {"licht": "rechteck", "rueck": "eckig", "spoiler": "fluegel"}, "heute": {"licht": "schmal", "rueck": "band"}}, "_gestalt": "Supersportschmiede (AP115): flache spitze Nase, breiter Gitter-Lufteinlass, kleine schraege Augen, runde Rueckleuchten"},
+  "halvaren": {"grill": "hochrahmen", "grill_breite": 0.8, "rueck": "hoch", "stoss": "chrom", "felge": "speiche", "nase": 0.8, "extras": ["zierleiste"], "epochen": {"klassisch": {"licht": "doppelrund"}, "nuller": {"stoss": "lack"}, "heute": {"stoss": "lack"}}, "_gestalt": "Altes Luxushaus (AP115): schmaler hoher Chromgrill, steile Front, Chromstossstangen bis in die Nuller, hohe Rueckleuchten"}
  },
  "modelle": {
   "vorlander_kurant": {"masse": {"laenge": 0.94, "rad": 0.92}, "stoss": "dunkel", "felge": "stahl", "_gestalt": "Kurzer Neunziger-Kleinwagen, Stahlfelgen, unlackierte Stossstangen"},
@@ -120,6 +122,22 @@
   "nuvolt_elenta": {"masse": {"laenge": 1.02}, "scheibe": 1.2, "heck": 1.2, "_gestalt": "Elektro-Limousine mit Fliessheck"},
   "nuvolt_neovan": {"masse": {"hoehe": 0.98}, "extras": ["dachreling"], "_gestalt": "Flacher Elektro-SUV mit Dachreling"},
   "nuvolt_ostral": {"masse": {"hoehe": 1.03}, "extras": ["dachreling"], "_gestalt": "Elektro-Kombi der ersten Stunde"},
-  "nuvolt_bevano": {"basis": "kleinwagen", "masse": {"laenge": 1.04, "hoehe": 1.2}, "_gestalt": "Elektrischer Hochdachkombi auf Kleinwagenbasis"}
+  "nuvolt_bevano": {"basis": "kleinwagen", "masse": {"laenge": 1.04, "hoehe": 1.2}, "_gestalt": "Elektrischer Hochdachkombi auf Kleinwagenbasis"},
+  "morvanti_sabrena": {"masse": {"laenge": 0.92, "hoehe": 0.96, "rad": 0.9}, "scheibe": 1.2, "_gestalt": "Keilfoermiger Siebziger-Zwoelfzylinder, flache Scheibe, Speichenfelgen"},
+  "morvanti_fervida": {"masse": {"laenge": 0.96}, "heck": 1.2, "_gestalt": "Breites Achtziger-Supercoupe mit grossem Heckfluegel und Rechteckscheinwerfern"},
+  "morvanti_serravento": {"masse": {"laenge": 1.0}, "scheibe": 1.15, "nase": 1.5, "_gestalt": "Glatter Mittelmotorwagen der Nuller mit flacher Scheibe und kleiner Abrisskante"},
+  "morvanti_brivenza": {"masse": {"laenge": 1.02, "breite": 1.03, "hoehe": 0.97}, "grill_breite": 1.4, "licht_groesse": 0.75, "_gestalt": "Breiter Supersportler der Zehner mit riesigem Lufteinlass und schmalen Augen"},
+  "morvanti_ardore": {"masse": {"laenge": 0.97}, "spoiler": "fluegel", "heck": 1.3, "extras": ["zweifarbig"], "_gestalt": "Hybrid-Hypercar der Zehner mit grossem Fluegel und Sichtcarbon unten"},
+  "morvanti_nerovolo": {"masse": {"laenge": 1.03, "breite": 1.02}, "grill_breite": 1.4, "_gestalt": "Langes Hypercar von heute mit Lichtbaendern und kleiner Abrisskante"},
+  "halvaren_aldmoor": {"masse": {"laenge": 0.97, "hoehe": 1.03}, "nase": 0.7, "heck": 0.9, "_gestalt": "Sechziger-Staatslimousine mit Doppelscheinwerfern und hohem Chromgrill"},
+  "halvaren_kestrane": {"masse": {"laenge": 1.0}, "licht": "rechteck", "_gestalt": "Kantige Siebziger-Limousine mit Rechteckscheinwerfern und langer Haube"},
+  "halvaren_hollinsby": {"masse": {"laenge": 0.98}, "_gestalt": "Rundliche Neunziger-Limousine, die Chromstossstangen sind noch dran"},
+  "halvaren_marbrook": {"masse": {"laenge": 1.02, "hoehe": 0.98}, "felge": "sport", "_gestalt": "Sportlichere Langversion der Nuller mit Sportfelgen"},
+  "halvaren_corlhaven": {"masse": {"laenge": 1.04}, "extras": ["zweifarbig"], "_gestalt": "Lange Limousine der Zehner, gern zweifarbig lackiert"},
+  "halvaren_brennick": {"masse": {"hoehe": 0.98}, "grill": "geschlossen", "felge": "aero", "_gestalt": "Elektrische Luxuslimousine mit geschlossenem Grill und glatten Felgen"},
+  "berghauer_schurf": {"licht": "rechteck", "_gestalt": "Robuster Pick-up mit Doppelkabine, grobes Gitter, Stahlfelgen, Kunststoffbeplankung"},
+  "nirako_iwakaze": {"masse": {"laenge": 0.98, "hoehe": 0.98}, "extras": ["nebel"], "_gestalt": "Japanischer Pick-up mit flachem Trapezgrill und Nebelscheinwerfern"},
+  "vorlander_tessmar": {"extras": ["dachreling"], "_gestalt": "Grosser Familienvan mit Schiebetueren und Dachreling"},
+  "mirell_pavonne": {"masse": {"laenge": 0.95, "hoehe": 0.95}, "extras": ["zweifarbig"], "_gestalt": "Eleganter Neunziger-Van mit Chromrahmen am Grill, zweifarbig"}
  }
 }

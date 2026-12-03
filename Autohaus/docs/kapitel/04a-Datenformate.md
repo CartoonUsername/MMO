@@ -41,11 +41,11 @@ Ergebnis am 2026-11-28 (letzter Lauf): `IN ORDNUNG: 0 Fehler, 52 Warnungen, 7 Hi
 | Datei | Kapitel | Größe | Hauptinhalt (gezählt) | Eigener Prüfer |
 |---|---|---|---|---|
 | `daten/kanon.json` | K0 | 218 KB | 238 Ereignisse, 196 Statistiken, 32 Schnittstellen, 33 Listen | `kanon_check.py` |
-| `daten/kanon_vorschlaege/*.json` | je Kapitel | 6–22 KB | zusammen +94 Ereignisse, +118 Statistiken | `kanon_check.py` |
+| `daten/kanon_vorschlaege/*.json` | je Kapitel | 6–22 KB | zusammen +94 Ereignisse, +118 Statistiken; `w14_fahrzeugvielfalt.json` +5 Segmente, +2 Marken hinter dem Schalter `fahrzeugvielfalt` (AP115) | `kanon_check.py` |
 | `daten/preismodell.json` | K1 | 65 KB | 42 Abschnitte: Kurven, Kosten, Steuern, Markt | `preissim.py` (Tests `test_preissim.py`) |
 | `daten/welt.json` | W1 | 145 KB | 4 Regionen, 16 Straßen, 32 Orte, 18 Figuren, 39 Beziehungen | `validate_welt.py` |
-| `daten/fahrzeuge.json` | W2 | 330 KB | 64 Modelle | `validate_fahrzeuge.py` |
-| `daten/fahrzeug_formen.json` | 05 §5.7 | 14 KB | 5 Epochen, 8 Markengesichter, 64 Baupläne | `validate_fahrzeug_formen.py` |
+| `daten/fahrzeuge.json` | W2 | 414 KB | 80 Modelle (AP115: +16 in den fünf neuen Segmenten) | `validate_fahrzeuge.py` |
+| `daten/fahrzeug_formen.json` | 05 §5.7 | 17 KB | 5 Epochen, 10 Markengesichter, 80 Baupläne | `validate_fahrzeug_formen.py` |
 | `daten/zustand_optik.json` | 05 §6.5 | 4 KB | 3 Bauteile je 5 Stufen, 2 Alterskurven, 3 Aufbereitungen | `validate_zustand_optik.py` |
 | `daten/ui_texte.json` | 03 / U1 | 62 KB | 291 Schlüssel, 21 Bildschirme, 26 Bereiche | `validate_ui_texte.py` |
 | `daten/erfolge.json` | K3 | 230 KB | 96 Erfolge, 12 Gruppen, 9 Sammlungen, 14 Bestleistungen, 13 Serien | `validate_erfolge.py` |
@@ -65,7 +65,7 @@ Ergebnis am 2026-11-28 (letzter Lauf): `IN ORDNUNG: 0 Fehler, 52 Warnungen, 7 Hi
 | `daten/assets.json` | 05 | 30 KB | 53 Assets mit Herkunft, Lizenz, Aufwand, Kosten | `validate_assets.py` |
 | `daten/meilensteine.json` | 06 | 61 KB | 7 Meilensteine, 13 Kostenposten, 3 Einnahmeszenarien, 7 Risiken | `validate_meilensteine.py` |
 | `godot/daten/hof.json` | Graubox | 5 KB | 5 Reihen, 5 Stellplatztypen, 3 Gebäude, 2 Werkstattplätze | `daten.gd`, `validate_daten.py` (Spiegel) |
-| `godot/daten/fahrzeuge_graubox.json` | Graubox | 17 KB | 10 Typen, 10 Farben, 25 Fahrzeuge im Bestand | `daten.gd`, `validate_daten.py` (Spiegel) |
+| `godot/daten/fahrzeuge_graubox.json` | Graubox | 22 KB | 15 Typen (AP115: +5), 10 Farben, 25 Fahrzeuge im Bestand | `daten.gd`, `validate_daten.py` (Spiegel) |
 
 Geplant, noch nicht vorhanden (nur Hinweis, kein Fehler): `kunden.json` (K2/K6). Die Kundentypen stehen bis dahin in `verhandlung.json`.
 
@@ -98,10 +98,12 @@ Geplant, noch nicht vorhanden (nur Hinweis, kein Fehler): `kunden.json` (K2/K6).
 | `k8_sog.json` | K8 Sog | 5 Ereignisse, 3 Statistiken |
 | `w1_weltbibel.json` | W1 Welt | 4 Ereignisse, 3 Statistiken, 2 Personen, 13 Orte |
 | `w2_fahrzeugkatalog.json` | W2 Katalog | 4 Ereignisse, 7 Statistiken, 3 Albumachsen |
+| `w14_fahrzeugvielfalt.json` | 02 Katalog (AP115) | 5 Segmente (Supersportwagen, Hypercar, Luxuslimousine, Pick-up, Großraum-Van), 2 Marken (Morvanti, Halvaren); jeder Eintrag mit `schalter`, Segmente mit `marken_zusatz` |
 
 - **Pflichtfelder:** nur Listen aus `kanon_lib.ZUSAMMENFUEHRBARE_SCHLUESSEL` (u. a. `ereignisse`, `statistiken`, `personen`, `orte`, `schnittstellen`, `statistik_einheiten`, `einkaufsquellen`, `albumachsen`, `reparatur_qualitaetsstufen`); Kopf `version`, `regelversion`, `stand`, `kapitel`; alles andere mit `_` beginnen lassen. **Ein einziger fremder Schlüssel bricht `lade_kanon` für alle Kapitel.**
 - **Schreibt:** jedes Kapitel seine eigene Datei, nie eine fremde.
 - **Liest:** `kanon_lib.lade_kanon` mischt sie in den Kanon (Feld `_herkunft` je Eintrag).
+- **Schalter (AP115):** Ein Segment oder eine Marke mit `"schalter": "<name>"` sieht der Regelkern nur, wenn dieser Schalter im Spielmodus an ist (`spiel_ref.kanon_sicht`, `KernBewertung.kanon_tabellen`); ohne ihn bleibt alles wie vorher, auch die Reihenfolge der Marken. `marken_zusatz` an einem Segment nennt bestehende Marken, die es mit dem Schalter zusätzlich bauen; ihr eigener Eintrag bleibt unverändert. Der Katalog und `validate_fahrzeuge.py` sehen alle Schalterstände.
 - **Prüfung:** `kanon_check.py`; `validate_daten.py` prüft zusätzlich jede Datei einzeln auf erlaubte Schlüssel und nennt den Verursacher. Der Fall vom 2026-11-27 (`kennung` in `u1_bedienkonzept.json`) ist behoben: dort steht jetzt `_kennung`.
 
 ### 3.3 `daten/preismodell.json` – Preise, Kosten, Steuern (K1)
@@ -111,6 +113,7 @@ Geplant, noch nicht vorhanden (nur Hinweis, kein Fehler): `kunden.json` (K2/K6).
 - **Schreibt:** K1. Das Kapiteldokument `K1-Preise-und-Verkaeufe.md` lag am 2026-11-28 noch nicht vor.
 - **Liest:** `preissim.py`, `verhandlungssim.py`, `validate_betrieb.py`, `validate_inspektion.py`; später `godot/kern/wirtschaft/`. `godot/skripte/kalkulation.gd` verweist im Kommentar darauf, liest es aber noch nicht.
 - **Prüfung:** `test_preissim.py`; `validate_daten.py` allgemein. Hinweis (kein Fehler): `saison.form = "kosinus"` ist eine Kurvenform, keine Bedingung.
+- **AP115:** Abschnitt `fahrzeugvielfalt` (Segmentgewichte für alle 15 Segmente, Preisklassen-Stützpunkte über 120.000 EUR bis 3 Mio. EUR) wirkt nur mit dem Schalter `fahrzeugvielfalt` (`spiel_ref.modell_sicht`, `KernSpiel.modell_sicht`); die Tabellen je Segment (`reparatur.segment_teilefaktor`, `aufbereitung.segment_kostenfaktor`, `nachfrage.markttiefe_je_marktmonat`, `bodenwert.nutzwertfaktor`, `marke.preisfaktor`) haben Einträge für die neuen Segmente und Marken, die ohne Schalter nie nachgeschlagen werden.
 
 ### 3.4 `daten/welt.json` – Weltbibel (W1)
 
@@ -121,7 +124,7 @@ Geplant, noch nicht vorhanden (nur Hinweis, kein Fehler): `kunden.json` (K2/K6).
 
 ### 3.5 `daten/fahrzeuge.json` – Modellkatalog (W2)
 
-- **Zweck:** 64 Modelle der acht erfundenen Marken.
+- **Zweck:** 80 Modelle der zehn erfundenen Marken (64 seit W2, 16 seit AP115 in den Segmenten hinter dem Schalter `fahrzeugvielfalt`; Ziel V30 bis zu 300).
 - **Pflichtfelder je Modell:** `id`, `marke`, `name`, `segment`, `karosserieformen`, `bauzeitraum`, `neupreis_eur_damals`, `antriebe`, `wertverlust_klasse`, `zuverlaessigkeit`, `typische_maengel`, `seltenheit`, `rollen`.
 - **Schreibt:** W2. **Liest:** `validate_inspektion.py` (Mängel ↔ Modelle), K1 (Wertverlust), K9 (Angebote), später der Kern und die Fahrzeugdarstellung (Karosserieform → Modell, 04 §10).
 - **Prüfung:** `validate_fahrzeuge.py`, `validate_daten.py`.
@@ -185,7 +188,7 @@ Geplant, noch nicht vorhanden (nur Hinweis, kein Fehler): `kunden.json` (K2/K6).
 ### 3.12 `godot/daten/fahrzeuge_graubox.json` – Fahrzeuge der Graubox
 
 - **Zweck:** Fahrzeugtypen mit echten Maßen, aus denen `karosserie.gd` die Form baut; Lackfarben; Zustandsoptik; 25 Fahrzeuge im Beispielbestand; vorläufiges Rechenmodell `kaufmaennisch` (V8); Startwerte `betrieb`.
-- **Pflichtfelder je Typ:** `laenge`, `breite`, `hoehe`, `radstand`, `spurweite`, `raddurchmesser`, `radbreite`, `hoehe_unterbau` (ohne sie bricht der Aufbau ab), dazu `bauform`, `bodenfreiheit`. Je Bestandsfahrzeug `id`, `platz` (`reihe:nummer` oder `werkstatt:<id>`), `typ`, `farbe`, `zustand`, `preis_eur`, `einkauf_eur`, `standtage`. In `kaufmaennisch` die sieben Rechenwerte, die `kalkulation.gd` liest.
+- **Pflichtfelder je Typ:** `laenge`, `breite`, `hoehe`, `radstand`, `spurweite`, `raddurchmesser`, `radbreite`, `hoehe_unterbau` (ohne sie bricht der Aufbau ab), dazu `bauform`, `bodenfreiheit`. Optional `karosserie` (AP115): die Kanon-Karosserieform, wenn `bauform` eine eigene Darstellung ist (Pick-up `pickup` zu `pritsche`, Großraum-Van `hochdach` zu `hochdachkombi`); Katalogmodelle mit dieser Karosserie übernehmen dann die Darstellung des Grundtyps, `validate_daten.py` gleicht `karosserie` mit dem Kanon ab. Je Bestandsfahrzeug `id`, `platz` (`reihe:nummer` oder `werkstatt:<id>`), `typ`, `farbe`, `zustand`, `preis_eur`, `einkauf_eur`, `standtage`. In `kaufmaennisch` die sieben Rechenwerte, die `kalkulation.gd` liest.
 - **Schreibt:** von Hand. **Liest:** `daten.gd`, `fahrzeug_bauer.gd`, `hof_bauer.gd`, `kalkulation.gd`, `oberflaeche.gd`.
 - **Prüfung:** `daten.gd`; `validate_daten.py` (Spiegel plus Kanon-Abgleich). **Offene Warnungen, gegen Kanon abzugleichen:** Zustandsskala umgekehrt (hier 5 = wie neu, im Kanon 1 = neuwertig); Typen `suv`, `sportwagen`, `cabrio` statt Kanon-Segmenten; Bauformen `fliessheck`, `kasten` statt `schraegheck`, `kastenwagen`. **Gegen K1 abzugleichen:** `kaufmaennisch` (Standkosten 8 € + 0,09 % des Einkaufs je Tag, Monat = 30 Tage) wird durch `preismodell.json` ersetzt.
 

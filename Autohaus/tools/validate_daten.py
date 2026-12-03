@@ -779,7 +779,8 @@ def pruefe_graubox(hof: dict, fahrzeuge: dict, kanon: dict) -> list[Befund]:
     formen = index.get("karosserieformen", set())
     if formen:
         for tid, t in typen.items():
-            bauform = t.get("bauform") if isinstance(t, dict) else None
+            # AP115: 'karosserie' nennt die Kanon-ID, wenn die Darstellung ('bauform') abweicht (Pick-up, Hochdach)
+            bauform = t.get("karosserie", t.get("bauform")) if isinstance(t, dict) else None
             if isinstance(bauform, str) and bauform not in formen:
                 ziel = GRAUBOX_BAUFORM_ABGLEICH.get(bauform)
                 zusatz = f" Vorschlag: '{ziel}'." if ziel else ""

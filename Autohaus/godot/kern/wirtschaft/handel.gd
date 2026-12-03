@@ -50,10 +50,17 @@ static func _g(teile: Array) -> float:
 	return KernMarkt.gleichverteilt(teile)
 
 
+## gewichte: Segmentmix (AP115, Schalter fahrzeugvielfalt, preismodell.einkauf); leer = SEGMENT_GEWICHT wie vor AP115.
 static func erzeuge_angebot(seed: String, nummer: int, tag: Dictionary, region: String,
-		modell: Dictionary, kanon: Dictionary, segment: String = "") -> Dictionary:
+		modell: Dictionary, kanon: Dictionary, segment: String = "", gewichte: Dictionary = {}) -> Dictionary:
 	var s := [seed, "angebot", nummer]
-	var seg := segment if segment != "" else waehle(SEGMENT_GEWICHT, _g(s + ["segment"]))
+	var mix := SEGMENT_GEWICHT
+	if not gewichte.is_empty():
+		mix = {}
+		for k in gewichte:
+			if not str(k).begins_with("_"):
+				mix[k] = float(gewichte[k])
+	var seg := segment if segment != "" else waehle(mix, _g(s + ["segment"]))
 	var moegliche: Array = []
 	for m in kanon["marken"]:
 		if seg in kanon["marken"][m]["segmente"]:

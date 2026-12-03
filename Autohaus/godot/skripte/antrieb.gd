@@ -16,6 +16,13 @@ const SEGMENTE := {
 	"sportwagen_coupe": {"kw": 220, "nm": 400, "u_max": 7000, "antrieb": "heck"},
 	"cabrio_roadster": {"kw": 130, "nm": 300, "u_max": 6500, "antrieb": "heck"},
 	"oberklasse": {"kw": 210, "nm": 500, "u_max": 6000, "antrieb": "allrad"},
+	# AP115 (Vorschlag Claude): Klassenwerte nach den Ankern in w14_fahrzeugvielfalt (Supersportler um 550 kW,
+	# Hypercar um 900 kW, Luxuslimousine um 420 kW, Pick-up 2,8-Liter-Diesel, Grossraum-Van 2,0-Liter-Diesel).
+	"supersportler": {"kw": 550, "nm": 800, "u_max": 8000, "antrieb": "heck"},
+	"hypercar": {"kw": 900, "nm": 1200, "u_max": 8500, "antrieb": "allrad"},
+	"luxuslimousine": {"kw": 420, "nm": 850, "u_max": 5600, "antrieb": "allrad"},
+	"pickup": {"kw": 150, "nm": 500, "u_max": 3600, "antrieb": "allrad", "achse": 4.1},
+	"grossraumvan": {"kw": 110, "nm": 340, "u_max": 4200, "antrieb": "front", "achse": 4.2},
 }
 const GAENGE := [3.6, 2.15, 1.45, 1.05, 0.82]
 const RUECKWAERTS := 3.4

@@ -117,7 +117,9 @@
         "sportwagen_coupe",
         "cabrio_roadster",
         "suv_gelaendewagen",
-        "transporter"
+        "transporter",
+        "supersportler",
+        "hypercar"
       ],
       "deckel_faktor": 1.45,
       "hinweis": "Ohne gute Zustandsstufe gilt die normale Kurve: alte Autos sind keine sichere Geldanlage"
@@ -140,7 +142,12 @@
       "suv_gelaendewagen": 1.3,
       "transporter": 1.6,
       "cabrio_roadster": 1.4,
-      "sportwagen_coupe": 1.4
+      "sportwagen_coupe": 1.4,
+      "supersportler": 1.6,
+      "hypercar": 2.0,
+      "luxuslimousine": 0.7,
+      "pickup": 1.6,
+      "grossraumvan": 1.1
     },
     "gilt_nur_wenn_fahrbereit": true
   },
@@ -263,7 +270,9 @@
       "nirako": 1.04,
       "valtor": 1.01,
       "torrek": 1.06,
-      "nuvolt": 0.97
+      "nuvolt": 0.97,
+      "morvanti": 1.05,
+      "halvaren": 1.02
     },
     "teilefaktor": {
       "_quelle": "Kanon marken.teilepreise; Zahlen sind Schaetzung",
@@ -281,14 +290,22 @@
       "sportwagen_coupe": 0.08,
       "suv_gelaendewagen": 0.05,
       "transporter": 0.03,
-      "standard": 0.025
+      "standard": 0.025,
+      "supersportler": 0.08,
+      "hypercar": 0.04,
+      "pickup": 0.03,
+      "grossraumvan": 0.04
     },
     "hochmonat": {
       "cabrio_roadster": 5,
       "sportwagen_coupe": 6,
       "suv_gelaendewagen": 12,
       "transporter": 3,
-      "standard": 4
+      "standard": 4,
+      "supersportler": 6,
+      "hypercar": 5,
+      "pickup": 3,
+      "grossraumvan": 6
     },
     "nachfrage_amplitude_faktor": 1.6,
     "_quellen": {
@@ -349,7 +366,12 @@
       "suv_gelaendewagen": -0.035,
       "transporter": 0.01,
       "cabrio_roadster": 0.0,
-      "sportwagen_coupe": 0.0
+      "sportwagen_coupe": 0.0,
+      "supersportler": 0.0,
+      "hypercar": 0.01,
+      "luxuslimousine": -0.03,
+      "pickup": 0.0,
+      "grossraumvan": -0.01
     },
     "trend_deckel": [
       0.8,
@@ -404,7 +426,12 @@
       "suv_gelaendewagen": 34,
       "transporter": 22,
       "cabrio_roadster": 9,
-      "sportwagen_coupe": 6
+      "sportwagen_coupe": 6,
+      "supersportler": 1,
+      "hypercar": 0.2,
+      "luxuslimousine": 1,
+      "pickup": 3,
+      "grossraumvan": 7
     }
   },
   "marktindex": {
@@ -850,7 +877,12 @@
       "suv_gelaendewagen": 1.4,
       "transporter": 1.15,
       "cabrio_roadster": 1.45,
-      "sportwagen_coupe": 1.9
+      "sportwagen_coupe": 1.9,
+      "supersportler": 3.0,
+      "hypercar": 6.0,
+      "luxuslimousine": 2.6,
+      "pickup": 1.2,
+      "grossraumvan": 1.25
     },
     "zielstufe_nach_reparatur": 2,
     "durchlaufzeit_markttage_je_stunde": 0.45,
@@ -920,7 +952,12 @@
       "suv_gelaendewagen": 1.15,
       "transporter": 1.2,
       "cabrio_roadster": 1.25,
-      "sportwagen_coupe": 1.35
+      "sportwagen_coupe": 1.35,
+      "supersportler": 1.6,
+      "hypercar": 2.5,
+      "luxuslimousine": 1.7,
+      "pickup": 1.2,
+      "grossraumvan": 1.3
     },
     "zielzeit_markttage": 3,
     "normalzeit_markttage": 7,
@@ -1751,5 +1788,78 @@
     "_quellen": {
       "abgriff_je_prozentpunkt_unter_grenze": "V8-Kalibrierung 2026-11-28 (Inhaber-Vorgabe V8, docs/INHABER-VORGABEN.md): von 0.04 auf 0,06 erhoeht; zusammen mit den Angebotsabschlaegen bringt das die Spanne im V8-Referenzband (15.000 bis 25.000 EUR) von 24,4 auf rund 18,6 Prozent."
     }
+  },
+  "fahrzeugvielfalt": {
+    "_quelle": "AP115, Inhaberwunsch V30 (2026-12-03). Gilt nur mit dem Schalter fahrzeugvielfalt im Spielmodus (tools/spiel_ref.py modell_sicht und _segmentgewichte, godot/kern/spiel.gd). Vorschlag (Claude, autorisiert)",
+    "segmentgewicht": {
+      "kleinstwagen": 0.07,
+      "kleinwagen": 0.19,
+      "kompaktklasse": 0.24,
+      "mittelklasse": 0.14,
+      "obere_mittelklasse": 0.07,
+      "oberklasse": 0.03,
+      "suv_gelaendewagen": 0.13,
+      "transporter": 0.08,
+      "cabrio_roadster": 0.03,
+      "sportwagen_coupe": 0.02,
+      "_quelle": "Die zehn alten Werte unveraendert wie preissim._SEGMENT_GEWICHT; die Wahl normiert auf die Summe, darum sinken sie zusammen um rund 4 Prozent. Neu: Grossraum-Van 2,2 Prozent der Neuzulassungen 2024 (KBA Pressemitteilung 01/2025, Neuzulassungsbarometer Dezember 2024). Pick-up: kein eigenes KBA-Segment (steckt in Utilities und Gelaendewagen), Schaetzung 0,8 Prozent. Luxuslimousine, Supersportwagen, Hypercar: in Wirklichkeit seltener (KBA Neuzulassungen 2024 nach Marken: zwei Supersportmarken zusammen rund 0,1 Prozent, zwei Luxusmarken rund 0,035 Prozent; Hypercars Kleinserien von 399 und 799 Stueck weltweit), im Spiel bewusst haeufiger, damit ein Spieler sie in einer Partie ueberhaupt zu sehen bekommt (Schaetzung, Spielbarkeit)",
+      "pickup": 0.008,
+      "grossraumvan": 0.022,
+      "luxuslimousine": 0.004,
+      "supersportler": 0.0025,
+      "hypercar": 0.0005
+    },
+    "preisklassenfaktor_stuetzpunkte": [
+      [
+        0,
+        1.15
+      ],
+      [
+        10000,
+        1.12
+      ],
+      [
+        15000,
+        1.05
+      ],
+      [
+        20000,
+        1.0
+      ],
+      [
+        25000,
+        0.92
+      ],
+      [
+        30000,
+        0.66
+      ],
+      [
+        40000,
+        0.55
+      ],
+      [
+        60000,
+        0.45
+      ],
+      [
+        120000,
+        0.35
+      ],
+      [
+        300000,
+        0.2
+      ],
+      [
+        1000000,
+        0.08
+      ],
+      [
+        3000000,
+        0.03
+      ]
+    ],
+    "_preisklassenfaktor_quelle": "Bis 120.000 EUR gleich nachfrage.preisklassenfaktor_stuetzpunkte. Darueber Schaetzung: je teurer, desto weniger Kaeufer koennen ueberhaupt; ohne diese Punkte verkaufte sich ein Hypercar so schnell wie eine Oberklasse-Limousine (Faktor 0,35). Mit dem Schalter ersetzt diese Liste die alte (modell_sicht)",
+    "_tabellen_quelle": "Die fuenf neuen Segmente stehen zusaetzlich in bodenwert.nutzwertfaktor, saison.amplitude und hochmonat, nachfrage.segmenttrend_je_spieljahr und markttiefe_je_marktmonat, reparatur.segment_teilefaktor, aufbereitung.segment_kostenfaktor und alterskurve.oldtimer.nur_bei_segmenten; die Marken Morvanti und Halvaren in marke.preisfaktor. Alles Schaetzung nach den Kanon-Preisankern (daten/kanon_vorschlaege/w14_fahrzeugvielfalt.json): Supersportwagen und Hypercar mit sehr teuren Teilen (Faktor 3 und 6) und Oldtimer-Wiederanstieg, Luxuslimousine mit teuren Teilen und schwachem Bodenwert, Pick-up wie Transporter, Grossraum-Van wie Mittelklasse. Markttiefe aus dem Anteil am Gesamtmarkt wie bei den alten Segmenten (Kompaktklasse 68 je Marktmonat bei rund 20 Prozent); Hypercar 0,2 heisst rund ein Halterwechsel in fuenf Marktmonaten in der Stadt. Mit dem Schalter aus liest der Regelkern keinen dieser Werte"
   }
 }

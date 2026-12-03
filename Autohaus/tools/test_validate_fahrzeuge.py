@@ -227,6 +227,17 @@ class TestKanonVerweise(unittest.TestCase):
         self.assertTrue(enthaelt(texte(k, kanon, vf.FEHLER),
                                  "steht nicht in der Segmentliste der Marke"))
 
+    def test_marken_zusatz_erlaubt_segment(self):
+        """AP115: Ein Segment hinter einem Schalter nennt in 'marken_zusatz' Marken, die es mitbauen."""
+        kanon = mini_kanon()
+        kanon["marken"][0]["segmente"] = ["s1"]
+        for seg in kanon["segmente"]:
+            if seg["id"] == "s2":
+                seg["marken_zusatz"] = ["m1"]
+        k = mini_katalog()
+        self.assertFalse(enthaelt(texte(k, kanon, vf.FEHLER),
+                                  "steht nicht in der Segmentliste der Marke"))
+
     def test_unbekannte_karosserieform(self):
         k = mini_katalog()
         k["modelle"][0]["karosserieformen"] = ["zeppelin"]
@@ -622,7 +633,7 @@ class TestVerteilung(unittest.TestCase):
         k = mini_katalog()
         k["modelle"] = k["modelle"][:20]
         k["zaehlung"] = vf.zaehlung(k["modelle"])
-        self.assertTrue(enthaelt(texte(k, stufe=vf.FEHLER), "die Aufgabe verlangt 55 bis 75"))
+        self.assertTrue(enthaelt(texte(k, stufe=vf.FEHLER), "die Aufgabe verlangt 55 bis 300"))
 
     def test_marke_mit_zu_wenigen_modellen(self):
         k = mini_katalog()

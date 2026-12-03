@@ -384,8 +384,34 @@ func test_bauplaene_aller_modelle() -> void:
 		pruefe_wahr(aabb.size.y < float(t["hoehe_unterbau"]) + 0.05, "Unterbau unter der Schulter " + t["modell"])
 		bauformen[t["bauform"]] = true
 		m.free()
-	for bf in ["schraegheck", "limousine", "kombi", "suv", "coupe", "cabrio", "kastenwagen", "pritsche", "hochdach", "gelaende"]:
+	for bf in ["schraegheck", "limousine", "kombi", "suv", "coupe", "cabrio", "kastenwagen", "pritsche", "hochdach", "gelaende", "pickup"]:
 		pruefe_wahr(bauformen.has(bf), "Bauform im Katalog: " + bf)
+	for bf in bauformen:
+		pruefe_wahr(FahrzeugModell.FORMEN.has(bf), "Bauform hat Formwerte: " + str(bf))
+	for tid in typen:
+		pruefe_wahr(FahrzeugModell.FORMEN.has(str(typen[tid]["bauform"])), "Grundtyp mit Formwerten: " + str(tid))
+
+
+func test_pickup_mit_haube() -> void:
+	# AP115: Der Pick-up uebernimmt die Darstellung seines Grundtyps (Haube, Doppelkabine, Ladeflaeche), der
+	# Pritschenwagen mit derselben Kanon-Karosserie bleibt Frontlenker.
+	var formen: Dictionary = lade_json("res://daten/kern/fahrzeug_formen.json")
+	var katalog: Dictionary = lade_json("res://daten/kern/fahrzeuge.json")
+	var schurf := FahrzeugFormen.bauplan(formen, typen, _katalogmodell(katalog, "berghauer_schurf"))
+	var urwang := FahrzeugFormen.bauplan(formen, typen, _katalogmodell(katalog, "berghauer_urwang"))
+	var tessmar := FahrzeugFormen.bauplan(formen, typen, _katalogmodell(katalog, "vorlander_tessmar"))
+	pruefe_gleich([schurf["bauform"], urwang["bauform"], tessmar["bauform"]], ["pickup", "pritsche", "hochdach"], "Bauform je Grundtyp")
+	var m_schurf := FahrzeugModell.baue(schurf, Color.RED, {}, "", false)
+	var m_urwang := FahrzeugModell.baue(urwang, Color.RED, {}, "", false)
+	var k_schurf := (m_schurf.get_node("Kabine") as MeshInstance3D).get_aabb()
+	var k_urwang := (m_urwang.get_node("Kabine") as MeshInstance3D).get_aabb()
+	var vorn := -float(schurf["laenge"]) * 0.5
+	pruefe_wahr(k_schurf.position.z > vorn + 1.0, "Haube vor der Kabine: Kabine beginnt bei %.2f" % k_schurf.position.z)
+	pruefe_wahr(k_urwang.position.z < -float(urwang["laenge"]) * 0.5 + 0.8, "Pritschenwagen bleibt Frontlenker")
+	pruefe_wahr(k_schurf.size.z > 1.8, "Doppelkabine %.2f m" % k_schurf.size.z)
+	pruefe_wahr(k_schurf.end.z < float(schurf["laenge"]) * 0.5 - 1.2, "Ladeflaeche hinter der Kabine")
+	m_schurf.free()
+	m_urwang.free()
 
 
 func test_bauplan_wie_der_pruefer() -> void:
@@ -633,7 +659,8 @@ func test_antrieb_rechnet_wie_ein_auto() -> void:
 	for seg in Antrieb.SEGMENTE:
 		var x := Antrieb.fuer(seg, 0.62)
 		var kmh := x.vmax(1300.0) * 3.6
-		pruefe_wahr(kmh > 140.0 and kmh < 280.0, "%s: %d km/h" % [seg, int(kmh)])
+		var oben := 450.0 if seg in ["supersportler", "hypercar", "luxuslimousine"] else 280.0  # AP115
+		pruefe_wahr(kmh > 140.0 and kmh < oben, "%s: %d km/h" % [seg, int(kmh)])
 	pruefe_gleich(Antrieb.segment_von(typen["transporter"]), "transporter")
 	var gut := FahrbaresAuto.erzeuge(typen["kompaktklasse"], Color.WHITE, {}, "gut")
 	var zaeh := FahrbaresAuto.erzeuge(typen["kompaktklasse"], Color.WHITE, {"getriebe": 5}, "zaeh")

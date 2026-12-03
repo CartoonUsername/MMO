@@ -595,3 +595,75 @@ IN ORDNUNG: keine Fehler gefunden.                OK
 **Was die Tests abdecken** (109 Tests in 13 Gruppen): Grundlage (ein Katalog, der fehlerfrei durchläuft – ohne diese Zusicherung sagt kein Fehlertest etwas aus), IDs, Kanon-Verweise, Pflichtfelder (jedes einzeln vermisst), Antriebe, Bauzeitraum und Generationen, Preise und Kosten, Mängel, Verteilung über Marken, Segmente, Jahrzehnte und Rollen, Namensprüfung, Dateilesen (fehlende Datei, kaputtes JSON, kein UTF-8, CRLF, Liste statt Objekt) und die echte Katalogdatei.
 
 **Was die Tests nicht abdecken:** ob die Zahlen *gut* sind. Dass ein Mirell Velmara 1.800 bis 3.400 Euro Luftfederung hat, ist eine Designentscheidung, kein prüfbarer Fakt. Das entscheidet erst der Bot-Test gegen die Zielgrößen aus R1 Abschnitt 5.8 – und danach der Spieler.
+
+---
+
+## 14. Nachtrag AP115 (2026-12-03): vom Kleinwagen bis zum Hypercar
+
+**Anlass:** Inhaberwunsch V30: „aber auch die auto vielfalt vein kleinwagen bis hypercar, es sollen bis zu 300 verschiedene autos im spiel sein vorerst“. AP115 schafft den Rahmen (Segmente, Marken, Regeln, Optik) und einen Startsatz von 16 Modellen; das Auffüllen bis 300 folgt in AP116–AP118. **Vorschlag (Claude, autorisiert)**, alles änderbar.
+
+### 14.1 Fünf neue Segmente, zwei neue Marken
+
+Kanon-Ergänzung in `daten/kanon_vorschlaege/w14_fahrzeugvielfalt.json`; `kanon.json` bleibt unverändert. Preisanker mit Quelle je Segment (ADAC-Autokatalog und weitere, abgerufen 2026-12-03):
+
+| Segment | Anker | Wertverlust | Wer baut es |
+|---|---|---|---|
+| Supersportwagen (`supersportler`) | 300.000 € | langsam | Morvanti, dazu Torrek (`marken_zusatz`) |
+| Hypercar (`hypercar`) | 2.800.000 € | sehr langsam | nur Morvanti |
+| Luxuslimousine (`luxuslimousine`) | 300.000 € | schnell | Halvaren, dazu Valtor |
+| Pick-up (`pickup`) | 50.000 € | langsam | Berghauer, Nirako |
+| Großraum-Van (`grossraumvan`) | 60.000 € | mittel | Vorlander, Mirell |
+
+- **Morvanti:** kleine Sportwagenmanufaktur aus dem Süden, laut, schnell, eigenwillig; Teile sehr teuer, Zuverlässigkeit mittel, Wertverlust langsam.
+- **Halvaren:** altes Haus, das nur große Limousinen baut; sehr zuverlässig, aber schneller Wertverlust und sehr teure Teile.
+- **Oldtimer** ist bewusst kein Segment: Alter ist schon eine eigene Achse (Kanon `altersklassen`, Sammlerstatus).
+- Namensprüfung: `02a-Markenpruefung.md` Abschnitt 9 (Marken) und 9.1 (16 Modellnamen, 8 verworfen).
+
+### 14.2 Hinter einem Schalter, damit alte Spiele gleich bleiben
+
+Alles Neue wirkt nur mit dem Schalter `fahrzeugvielfalt` im Spielmodus (Python `spiel_ref.SPIELMODUS`, Godot `KernSpiel.SPIELMODUS`). Der Stand davor heißt `SPIELMODUS_V25`. Ohne Schalter sieht der Regelkern 10 Segmente und 8 Marken in alter Reihenfolge; alte Replays, Golden-Dateien und Spielstände bleiben byte-gleich (geprüft, siehe 14.6). Mit Schalter:
+
+- **Angebote:** Segmentmix aus `preismodell.json` `fahrzeugvielfalt.segmentgewicht`; die alten zehn Gewichte bleiben, neu kommen Pick-up 0,8 %, Großraum-Van 2,2 %, Luxuslimousine 0,4 %, Supersportwagen 0,25 %, Hypercar 0,05 % (relativ zur Summe). Die Marke wird innerhalb des Segments gleich verteilt gewählt; weil Morvanti und Halvaren **nur** in neuen Segmenten bauen, bleibt die Markenverteilung der alten Segmente gleich.
+- **Verkäuflichkeit:** Die Preisklassen-Kurve geht über 120.000 € hinaus weiter nach unten (300.000 € → 0,2; 1 Mio. € → 0,08; 3 Mio. € → 0,03). Ein Hypercar ist viel wert, findet aber selten einen Käufer.
+- **Regionen:** Nachfrage je Region in `welt.json` (Seegrund mag Supersportler und Hypercars, Walbek und Oberdorne Pick-ups und Vans).
+
+### 14.3 Der Startsatz: 16 Modelle
+
+| Name | Marke | Segment | Bauzeit | Neupreis heute | Rollen |
+|---|---|---|---|---|---|
+| Sabrena | Morvanti | Supersportwagen | 1971–1980 | 280.000 € | Sammlerstück, Traumauto (Oldtimer) |
+| Fervida | Morvanti | Supersportwagen | 1989–1998 | 290.000 € | Sammlerstück, Risiko (Youngtimer) |
+| Serravento | Morvanti | Supersportwagen | 2003–2012 | 300.000 € | Falle, Traumauto |
+| Brivenza | Morvanti | Supersportwagen | 2014–2023 | 320.000 € | Traumauto, Risiko |
+| Ardore | Morvanti | Hypercar | 2013–2016 | 2.400.000 € | Sammlerstück, Traumauto (Kultmodell) |
+| Nerovolo | Morvanti | Hypercar | 2024–2026 | 3.200.000 € | Traumauto, Risiko |
+| Aldmoor | Halvaren | Luxuslimousine | 1962–1976 | 260.000 € | Sammlerstück (Oldtimer) |
+| Kestrane | Halvaren | Luxuslimousine | 1977–1990 | 270.000 € | Risiko, Sammlerstück (Youngtimer) |
+| Hollinsby | Halvaren | Luxuslimousine | 1991–2002 | 280.000 € | Falle |
+| Marbrook | Halvaren | Luxuslimousine | 2003–2013 | 300.000 € | Geheimtipp |
+| Corlhaven | Halvaren | Luxuslimousine | 2012–2022 | 320.000 € | Falle, Traumauto |
+| Brennick | Halvaren | Luxuslimousine (elektrisch) | 2021–2026 | 360.000 € | Traumauto, Risiko |
+| Schurf | Berghauer | Pick-up | 1998–2026 | 48.000 € | Nutzfahrzeug, Geheimtipp |
+| Iwakaze | Nirako | Pick-up | 2006–2026 | 46.000 € | Nutzfahrzeug, Brot und Butter |
+| Tessmar | Vorlander | Großraum-Van | 2004–2024 | 58.000 € | Brot und Butter |
+| Pavonne | Mirell | Großraum-Van | 1996–2014 | 56.000 € | Risiko, Falle |
+
+Jedes Modell hat 3 bis 6 typische Mängel aus den Kanon-Bauteilen, Unterhaltskosten, Regionen und einen Charaktersatz. Der Katalog hat damit **80 Modelle**; `validate_fahrzeuge.py` erlaubt jetzt 55 bis 300 Modelle und 6 bis 40 je Marke und erkennt `marken_zusatz` (Stand: 0 Fehler, 0 Warnungen, 9 Hinweise). Die Jahresfahrleistung der Supersportler und Hypercars steht auf der Prüfgrenze von 3.000 km; echte Hypercars fahren oft weniger (Schätzung). Weil die neuen Modelle teurere Reparaturen haben (Hypercar-Batterie bis 160.000 €, Unterbodenrost einer Luxuslimousine bis 38.000 €), sind in `daten/inspektion.json` bei 32 Mangelarten die Spannen und die Modellzahlen aus dem Katalog neu abgeleitet (nur Anzeige und Prüfer; Replays unverändert). Nachlackierung, Farbabweichung und Querlenkerspiel der neuen Modelle folgen der Prüfstufe und Kostenart der alten Modelle.
+
+### 14.4 Aussehen
+
+Fünf neue Grundtypen in `godot/daten/fahrzeuge_graubox.json` (Maße an Herstellerangaben je Klasse angelehnt, gerundet, Platzhalter), zwei Markengesichter und 16 Baupläne in `daten/fahrzeug_formen.json` (Prüfer B1–B6: 80 Baupläne, 23 Formgruppen, 0 Fehler). Neue Bauform **Pick-up** in `fahrzeug_modell.gd`: Haube, Doppelkabine, Ladefläche. Der Pritschenwagen mit derselben Kanon-Karosserie bleibt Frontlenker; der Grundtyp sagt mit `karosserie`, welche Kanon-Form er darstellt. Montage: `docs/bilder/grafik/ap115-vielfalt.png`.
+
+### 14.5 Bewusst noch nicht
+
+- Sammelalben und Enzyklopädie kennen die neuen Segmente und Marken noch nicht als eigene Achsen.
+- Wertsteigerung echter Hypercars bildet das Spiel nur über die Oldtimerregel ab (langsamste Verlustklasse statt Gewinn).
+- Fahrphysik mit 900 kW ist nicht abgestimmt: `antrieb.gd` hat Klassenwerte für die fünf Segmente, der Welt-Test prüft nur, dass die errechnete Höchstgeschwindigkeit unter 450 km/h bleibt; probegefahren wurde noch keiner.
+- Verkehr und Parkplätze wählen alle 80 Baupläne gleich oft, auch die seltenen; eine Gewichtung nach `seltenheit` fehlt.
+- In 20 Bot-Läufen wurde kein Supersportwagen und kein Hypercar verkauft, nur eine Luxuslimousine (201 Markttage Standzeit, Deckungsbeitrag negativ); der Handel mit ihnen ist nur durch Tests (`test_fahrzeugvielfalt.py`) und das Replay geprüft, nicht durch Balance-Läufe.
+
+### 14.6 Prüfung und Balance (2026-12-03)
+
+- Python-Suite 1597 Tests OK, Godot-Kern 135/135, `pruefe.sh schnell` 0 rot; alte Replays und Golden-Vektoren unverändert, neues Replay `fahrzeugvielfalt` (Kauf eines Autos aus einem neuen Segment).
+- **Balance** (ehrlicher Bot, 100 Spieltage = 700 Markttage, gleiche Seeds mit `SPIELMODUS_V25` und mit Schalter): Seeds 1–60 zuerst 1,1 % → 1,9 % Umsatzrendite im Median. Gegenprobe mit Seeds 61–120: 1,65 % → 1,57 %. Über alle 120 Seeds 1,39 % → 1,64 %, mittlere Differenz je Seed +0,18 Punkte (Standardfehler 0,15), mit Schalter besser in 67 von 120 Seeds. Der große Sprung auf den ersten 60 Seeds war also vor allem Streuung: Der neue Segmentmix verschiebt die Zuordnung der Zufallszahlen, jeder Seed bekommt andere Angebote. Was bleibt, ist ein kleiner Zuwachs durch etwas mehr Auswahl (Median 77 → 79 Verkäufe, Umsatz +5 % bei gleichen Fixkosten). Je Segment: Pick-ups mit Deckungsbeitrag 9,1 % und 36 Markttagen Standzeit, Vans 6,2 % und 54 Markttage (20 Seeds). Rohertrag 12,8 %, Vorsprung ehrlich vor Betrug 17,1 % (60 Seeds), alle drei Abnahmegrenzen erfüllt (Rendite ≤ 2 %).
+- **Entscheidung (Vorschlag Claude, autorisiert):** jetzt nicht nachstellen, weil der Effekt kleiner als seine Messunsicherheit ist und der Katalog in AP116–AP118 noch wächst. Nach AP118 erneut mit 120 Seeds messen; liegt die Rendite mit Schalter dann dauerhaft über 1,4 %, ist der erste Hebel die Markttiefe der neuen Segmente (`nachfrage.markttiefe_je_marktmonat`), nicht der Preis.

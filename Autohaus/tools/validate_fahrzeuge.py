@@ -86,8 +86,10 @@ GEBRAUCHT_ANTEIL = 0.30
 # Ab diesem Anteil des Gebrauchtwerts frisst eine Einzelreparatur die ganze Marge.
 MARGE_FRISST_ANTEIL = 0.60
 
-MODELLE_GESAMT_SPANNE = (55, 75)
-MODELLE_JE_MARKE_SPANNE = (6, 10)
+# V30 (2026-12-03, Inhaber): "es sollen bis zu 300 verschiedene autos im spiel sein vorerst"; AP115 hebt die
+# Obergrenzen, die Untergrenzen bleiben (AP116 bis AP118 fuellen auf).
+MODELLE_GESAMT_SPANNE = (55, 300)
+MODELLE_JE_MARKE_SPANNE = (6, 40)
 SAMMLER_ANTEIL_SPANNE = (0.10, 0.30)
 ROLLEN_MINDESTZAHL = {"falle": 3, "geheimtipp": 3, "sammlerstueck": 3}
 JAHRZEHNTE = tuple(range(1950, 2030, 10))
@@ -177,6 +179,13 @@ def _marken_segmente(kanon: dict) -> dict[str, set[str]]:
     for marke in kanon.get("marken", []):
         if isinstance(marke, dict) and "id" in marke:
             ergebnis[marke["id"]] = set(marke.get("segmente", []) or [])
+    # AP115: Segmente hinter einem Schalter nennen in 'marken_zusatz' bestehende Marken, die sie mitbauen
+    # (Regelkern: kanon_sicht / KernBewertung.kanon_tabellen). Der Katalog enthaelt alle Schalterstaende.
+    for seg in kanon.get("segmente", []):
+        if isinstance(seg, dict) and "id" in seg:
+            for mid in seg.get("marken_zusatz", []) or []:
+                if mid in ergebnis:
+                    ergebnis[mid].add(seg["id"])
     return ergebnis
 
 
@@ -736,7 +745,7 @@ def pruefe_katalog(daten: dict, kanon: dict, basis: str | None = None,
         n = gezaehlt["je_marke"].get(marke, 0)
         if n == 0:
             befunde.append(Befund(FEHLER,
-                                  f"Marke '{marke}' hat kein einziges Modell. Alle acht "
+                                  f"Marke '{marke}' hat kein einziges Modell. Alle "
                                   f"Kanon-Marken muessen besetzt sein.", "modelle"))
         elif not m_unten <= n <= m_oben:
             befunde.append(Befund(FEHLER,

@@ -2062,7 +2062,9 @@ class Sammlungen(unittest.TestCase):
     def test_ohne_schalter_keine_alben_und_kein_geld(self):
         alt, _ = S.spiele_bot("alben", 7 * 60, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG,
                               konfig=dict(S.SPIELMODUS_V24))
-        neu, _ = S.spiele_bot("alben", 7 * 60, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG)
+        # Nur der Sammlungen-Schalter dazu (V25); spaetere Schalter wie fahrzeugvielfalt aendern das Angebot.
+        neu, _ = S.spiele_bot("alben", 7 * 60, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG,
+                              konfig=dict(S.SPIELMODUS_V25))
         self.assertFalse(any(e["id"] == "albumfeld_gefuellt" for e in alt.protokoll.ereignisse))
         self.assertEqual(alt.kasse_cent, neu.kasse_cent, "Sammlungen wirken nicht auf Geld (K3)")
 

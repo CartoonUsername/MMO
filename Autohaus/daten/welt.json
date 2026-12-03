@@ -72,7 +72,12 @@
         "suv_gelaendewagen": 0.8,
         "transporter": 0.7,
         "cabrio_roadster": 0.95,
-        "sportwagen_coupe": 1.0
+        "sportwagen_coupe": 1.0,
+        "supersportler": 1.05,
+        "hypercar": 1.0,
+        "luxuslimousine": 1.35,
+        "pickup": 0.5,
+        "grossraumvan": 0.85
       },
       "kundentypen_schwerpunkt": [
         "berufspendler",
@@ -108,7 +113,12 @@
         "suv_gelaendewagen": 0.75,
         "transporter": 1.4,
         "cabrio_roadster": 0.55,
-        "sportwagen_coupe": 0.6
+        "sportwagen_coupe": 0.6,
+        "supersportler": 0.45,
+        "hypercar": 0.4,
+        "luxuslimousine": 0.4,
+        "pickup": 1.4,
+        "grossraumvan": 1.2
       },
       "kundentypen_schwerpunkt": [
         "schnaeppchenjaeger",
@@ -146,7 +156,12 @@
         "suv_gelaendewagen": 1.3,
         "transporter": 0.55,
         "cabrio_roadster": 1.6,
-        "sportwagen_coupe": 1.45
+        "sportwagen_coupe": 1.45,
+        "supersportler": 1.6,
+        "hypercar": 1.75,
+        "luxuslimousine": 1.5,
+        "pickup": 0.6,
+        "grossraumvan": 1.0
       },
       "kundentypen_schwerpunkt": [
         "enthusiast",
@@ -181,7 +196,12 @@
         "suv_gelaendewagen": 1.45,
         "transporter": 1.3,
         "cabrio_roadster": 0.7,
-        "sportwagen_coupe": 0.75
+        "sportwagen_coupe": 0.75,
+        "supersportler": 0.6,
+        "hypercar": 0.55,
+        "luxuslimousine": 0.5,
+        "pickup": 1.6,
+        "grossraumvan": 1.15
       },
       "kundentypen_schwerpunkt": [
         "oldtimer_sammler",
@@ -197,7 +217,7 @@
       ]
     }
   ],
-  "_nachfrage_hinweis": "nachfrage: 1,00 ist das Stadtmittel von Grauthal. 1,40 heisst: in dieser Region fragen rund 40 Prozent mehr Kunden dieses Segment, nicht: es ist 40 Prozent teurer. Die Umrechnung von Nachfrage in Preis gehoert nach K1. preisniveau_faktor liegt bewusst nur zwischen 0,94 und 1,08, weil R1 §2.10 nur eine regionale Streuung von rund 5 bis 10 Prozent belegt und ausdruecklich sagt, dass 'Stadt teurer als Land' NICHT belegt ist. kaufkraft_stufe 1 bis 5 ist eine erzaehlerische Einordnung, kein Rechenwert.",
+  "_nachfrage_hinweis": "nachfrage: 1,00 ist das Stadtmittel von Grauthal. 1,40 heisst: in dieser Region fragen rund 40 Prozent mehr Kunden dieses Segment, nicht: es ist 40 Prozent teurer. Die Umrechnung von Nachfrage in Preis gehoert nach K1. preisniveau_faktor liegt bewusst nur zwischen 0,94 und 1,08, weil R1 §2.10 nur eine regionale Streuung von rund 5 bis 10 Prozent belegt und ausdruecklich sagt, dass 'Stadt teurer als Land' NICHT belegt ist. kaufkraft_stufe 1 bis 5 ist eine erzaehlerische Einordnung, kein Rechenwert. AP115 (2026-12-03, Vorschlag Claude, autorisiert): die fuenf Segmente bis zum Hypercar folgen den alten Nachbarn - Supersportwagen und Hypercar wie Sportwagen und Cabrio (Seeufer vorn), Luxuslimousine wie Oberklasse, Pick-up wie Transporter und Gelaendewagen (Land und Gewerbe vorn), Grossraum-Van wie Kleinwagen und Kompaktklasse fuer Familien. Schaetzung, keine Quelle nennt Stadtteilwerte; wirksam nur mit dem Schalter fahrzeugvielfalt.",
   "strassen": [
     {
       "id": "walbeker_strasse",

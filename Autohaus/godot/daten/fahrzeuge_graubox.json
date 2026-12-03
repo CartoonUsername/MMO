@@ -6,7 +6,8 @@
     "kabine": "Dachaufbau mit Fenstern, sitzt auf dem Unterbau, kuerzer und schmaler",
     "raeder": "vier Zylinder, Position aus radstand und spurweite",
     "ueberhang": "Abstand von der Vorderachse zur Front bzw. von der Hinterachse zum Heck",
-    "bauform": "Steuert das Laengsprofil der Karosserie, IDs aus Kanon karosserieformen: schraegheck, limousine, kombi, suv, kastenwagen, coupe, cabrio"
+    "bauform": "Steuert das Laengsprofil der Karosserie, IDs aus Kanon karosserieformen: schraegheck, limousine, kombi, suv, kastenwagen, coupe, cabrio",
+    "karosserie": "Nur wenn die Darstellung von der Kanon-Karosserieform abweicht (AP115): 'bauform' ist dann die Darstellung in skripte/fahrzeug_modell.gd (pickup = Haube, Doppelkabine, Ladeflaeche; hochdach = Hochdachkombi), 'karosserie' die Kanon-ID. Katalogmodelle mit dieser Karosserie uebernehmen die Darstellung des Grundtyps (skripte/fahrzeug_formen.gd)."
   },
   "typen": {
     "kleinstwagen": {
@@ -178,6 +179,93 @@
       "bodenfreiheit": 0.12,
       "leergewicht_kg": 1950,
       "bauform": "limousine"
+    },
+    "supersportler": {
+      "name_de": "Supersportwagen",
+      "name_en": "Supercar",
+      "laenge": 4.6,
+      "breite": 1.98,
+      "hoehe": 1.2,
+      "radstand": 2.68,
+      "spurweite": 1.7,
+      "raddurchmesser": 0.7,
+      "radbreite": 0.3,
+      "hoehe_unterbau": 0.8,
+      "kabine_anteil_laenge": 0.34,
+      "kabine_versatz": 0.16,
+      "bodenfreiheit": 0.1,
+      "leergewicht_kg": 1500,
+      "bauform": "coupe"
+    },
+    "hypercar": {
+      "name_de": "Hypercar",
+      "name_en": "Hypercar",
+      "laenge": 4.75,
+      "breite": 2.05,
+      "hoehe": 1.17,
+      "radstand": 2.7,
+      "spurweite": 1.74,
+      "raddurchmesser": 0.7,
+      "radbreite": 0.33,
+      "hoehe_unterbau": 0.8,
+      "kabine_anteil_laenge": 0.32,
+      "kabine_versatz": 0.14,
+      "bodenfreiheit": 0.09,
+      "leergewicht_kg": 1500,
+      "bauform": "coupe"
+    },
+    "luxuslimousine": {
+      "name_de": "Luxuslimousine",
+      "name_en": "Luxury saloon",
+      "laenge": 5.45,
+      "breite": 1.98,
+      "hoehe": 1.52,
+      "radstand": 3.3,
+      "spurweite": 1.68,
+      "raddurchmesser": 0.76,
+      "radbreite": 0.26,
+      "hoehe_unterbau": 0.98,
+      "kabine_anteil_laenge": 0.42,
+      "kabine_versatz": 0.14,
+      "bodenfreiheit": 0.13,
+      "leergewicht_kg": 2450,
+      "bauform": "limousine"
+    },
+    "pickup": {
+      "name_de": "Pick-up",
+      "name_en": "Pickup truck",
+      "laenge": 5.33,
+      "breite": 1.88,
+      "hoehe": 1.82,
+      "radstand": 3.15,
+      "spurweite": 1.58,
+      "raddurchmesser": 0.78,
+      "radbreite": 0.26,
+      "hoehe_unterbau": 1.18,
+      "kabine_anteil_laenge": 0.36,
+      "kabine_versatz": 0.06,
+      "bodenfreiheit": 0.24,
+      "leergewicht_kg": 2050,
+      "bauform": "pickup",
+      "karosserie": "pritsche"
+    },
+    "grossraumvan": {
+      "name_de": "Grossraum-Van",
+      "name_en": "People carrier",
+      "laenge": 5.05,
+      "breite": 1.93,
+      "hoehe": 1.9,
+      "radstand": 3.15,
+      "spurweite": 1.66,
+      "raddurchmesser": 0.7,
+      "radbreite": 0.23,
+      "hoehe_unterbau": 1.1,
+      "kabine_anteil_laenge": 0.78,
+      "kabine_versatz": -0.15,
+      "bodenfreiheit": 0.16,
+      "leergewicht_kg": 2150,
+      "bauform": "hochdach",
+      "karosserie": "hochdachkombi"
     }
   },
   "lackfarben": {
@@ -686,5 +774,6 @@
     "phase": "Morgen"
   },
   "_hinweis_zustand": "Zustandsstufen wie Kanon zustandsstufen: 1 = neuwertig ... 5 = nicht fahrbereit (bis M1 war die Graubox-Skala umgekehrt, Kapitel 04 G1).",
-  "_hinweis_zeit": "standzeit_markttage und alle Standzeit-Schwellen in kaufmaennisch zaehlen in MARKTtagen (Kanon welt.marktzeit, Faktor 7 je Spieltag). Angezeigt wird beides: 'Tag 6 · 42 Markttage' (Kapitel 04 G7)."
+  "_hinweis_zeit": "standzeit_markttage und alle Standzeit-Schwellen in kaufmaennisch zaehlen in MARKTtagen (Kanon welt.marktzeit, Faktor 7 je Spieltag). Angezeigt wird beides: 'Tag 6 · 42 Markttage' (Kapitel 04 G7).",
+  "_hinweis_ap115": "AP115 (2026-12-03, Inhaberwunsch V30): Grundtypen fuer die fuenf Segmente hinter dem Schalter fahrzeugvielfalt. PLATZHALTER (Vorschlag Claude), gerundet an Herstellerangaben je Klasse angelehnt, nicht nachgemessen: Supersportwagen etwa 4,6 x 1,95 x 1,2 m bei 2,65 m Radstand; Hypercar etwa 4,7 x 2,05 x 1,15 m; Luxuslimousine etwa 5,3 bis 5,5 m lang bei 3,2 bis 3,4 m Radstand; Pick-up mit Doppelkabine etwa 5,3 x 1,9 x 1,8 m bei 3,1 m Radstand; Grossraum-Van etwa 5,0 x 1,93 x 1,9 m bei 3,15 m Radstand. Ohne den Schalter kommen diese Segmente im Regelkern nicht vor; Verkehr und Autostudio zeigen sie trotzdem, weil der Katalog sie enthaelt."
 }

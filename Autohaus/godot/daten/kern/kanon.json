@@ -351,6 +351,35 @@
     "mittelklasse",
     "suv_gelaendewagen"
    ]
+  },
+  {
+   "id": "morvanti",
+   "name": "Morvanti",
+   "charakter": "Kleine Sportwagenmanufaktur aus dem Sueden. Laut, schnell, eigenwillig, in Handarbeit gebaut. Jedes Auto hat eine Geschichte und eine Rechnung fuer die naechste Inspektion. Wer eins verkauft, braucht einen Kaeufer mit Geduld und Geld - und die Unterlagen muessen vollstaendig sein, sonst ist der Wert weg.",
+   "preisklasse": "hoch",
+   "wertverlust_tendenz": "langsam",
+   "zuverlaessigkeit": "mittel",
+   "teilepreise": "sehr_hoch",
+   "segmente": [
+    "supersportler",
+    "hypercar"
+   ],
+   "schalter": "fahrzeugvielfalt",
+   "_herkunft": "w14_fahrzeugvielfalt.json"
+  },
+  {
+   "id": "halvaren",
+   "name": "Halvaren",
+   "charakter": "Altes Haus, das nur grosse Limousinen baut. Leise, schwer, handgenaeht, mit Chauffeur gedacht. Verliert schnell an Wert, weil der naechste Besitzer lieber neu kauft; gebraucht ein Traum fuer wenige, die Werkstattrechnung ein Albtraum fuer viele.",
+   "preisklasse": "hoch",
+   "wertverlust_tendenz": "schnell",
+   "zuverlaessigkeit": "hoch",
+   "teilepreise": "sehr_hoch",
+   "segmente": [
+    "luxuslimousine"
+   ],
+   "schalter": "fahrzeugvielfalt",
+   "_herkunft": "w14_fahrzeugvielfalt.json"
   }
  ],
  "segmente": [
@@ -443,6 +472,75 @@
    "typische_lebensdauer_jahre": 22,
    "wertverlust_klasse": "langsam",
    "anker_quelle": "Kein deutscher Segmentwert. Orientierung an R1 Q8 (US-Extremfaelle Porsche 718/911 mit nur 9,6 bzw. 11,1 % Verlust in 5 Jahren); Massen-Coupes verlieren wie die Mittelklasse (R1 §1.3, ausdrueckliche Warnung)"
+  },
+  {
+   "id": "supersportler",
+   "name_de": "Supersportwagen",
+   "name_en": "Supercar",
+   "neupreis_anker_eur": 300000,
+   "typische_lebensdauer_jahre": 25,
+   "wertverlust_klasse": "langsam",
+   "schalter": "fahrzeugvielfalt",
+   "marken_zusatz": [
+    "torrek"
+   ],
+   "anker_quelle": "ADAC Autokatalog (abgerufen 2026-12-03): McLaren 750S 300.000 EUR; autozeitung.de: Lamborghini Temerario ab 307.500 EUR (Juli 2025), Ferrari 296 GTB rund 269.000 EUR (Einfuehrung 2021). Anker = Mitte der drei. Wertverlust: Hagerty-Studie 2021 (via goodwood.com) rund minus 16 bis 25 Prozent nach 3 Jahren, also langsamer als der Durchschnitt; Lebensdauer ist Schaetzung (werden gepflegt und wenig gefahren).",
+   "_herkunft": "w14_fahrzeugvielfalt.json"
+  },
+  {
+   "id": "hypercar",
+   "name_de": "Hypercar",
+   "name_en": "Hypercar",
+   "neupreis_anker_eur": 2800000,
+   "typische_lebensdauer_jahre": 30,
+   "wertverlust_klasse": "sehr_langsam",
+   "schalter": "fahrzeugvielfalt",
+   "anker_quelle": "ADAC Autokatalog (abgerufen 2026-12-03): McLaren W1 2.200.000 EUR (399 Stueck); Bloomberg 2024-10-17 und autozeitung.de: Ferrari F80 rund 3,6 Mio. EUR (799 Stueck). Anker = etwa das geometrische Mittel. Echte Hypercars steigen oft im Wert (Hagerty: LaFerrari bis rund 2,9-fach, Porsche 918 rund 1,7-fach); das Spiel bildet Wertsteigerung nur ueber die Oldtimerregel ab, darum hier die langsamste Verlustklasse (Schaetzung).",
+   "_herkunft": "w14_fahrzeugvielfalt.json"
+  },
+  {
+   "id": "luxuslimousine",
+   "name_de": "Luxuslimousine",
+   "name_en": "Luxury saloon",
+   "neupreis_anker_eur": 300000,
+   "typische_lebensdauer_jahre": 22,
+   "wertverlust_klasse": "schnell",
+   "schalter": "fahrzeugvielfalt",
+   "marken_zusatz": [
+    "valtor"
+   ],
+   "anker_quelle": "ADAC Autokatalog (abgerufen 2026-12-03): Mercedes-Maybach S 680 238.488 EUR, Bentley Flying Spur 240.100 bis 295.000 EUR, Rolls-Royce Ghost 323.000 bis 389.725 EUR. Anker = Mitte. Wertverlust: Schwacke-Prognose (t-online 2022) 44 bis 56 Prozent Restwert nach 4 Jahren, DAT (AUTO BILD) 30 Prozent nach 36 Monaten fuer den Zwoelfzylinder; daraus minus 40 bis 55 Prozent nach 3 Jahren (Schaetzung), also schnell.",
+   "_herkunft": "w14_fahrzeugvielfalt.json"
+  },
+  {
+   "id": "pickup",
+   "name_de": "Pick-up",
+   "name_en": "Pickup truck",
+   "neupreis_anker_eur": 50000,
+   "typische_lebensdauer_jahre": 20,
+   "wertverlust_klasse": "langsam",
+   "schalter": "fahrzeugvielfalt",
+   "marken_zusatz": [
+    "berghauer",
+    "nirako"
+   ],
+   "anker_quelle": "ADAC Autokatalog (abgerufen 2026-12-03): Toyota Hilux Double Cab 2.8 Duty 4x4 46.386 EUR, Isuzu D-Max Double Cab 1.9 4WD 45.490 EUR, Ford Ranger Doppelkabine 2.0 Limited 4x4 56.037 EUR. Anker = Mitte. Wertverlust und Lebensdauer wie Transporter und Gelaendewagen (Schaetzung: Nutzfahrzeug, robust, lange gefragt).",
+   "_herkunft": "w14_fahrzeugvielfalt.json"
+  },
+  {
+   "id": "grossraumvan",
+   "name_de": "Grossraum-Van",
+   "name_en": "People carrier",
+   "neupreis_anker_eur": 60000,
+   "typische_lebensdauer_jahre": 18,
+   "wertverlust_klasse": "mittel",
+   "schalter": "fahrzeugvielfalt",
+   "marken_zusatz": [
+    "vorlander",
+    "mirell"
+   ],
+   "anker_quelle": "ADAC Autokatalog (abgerufen 2026-12-03): Mercedes V 220 d kompakt Style 64.212 EUR (ab 07/2025), VW Multivan 2.0 TDI Life 61.142 EUR (ab 09/2026; aelteres Modell 1.5 TSI 49.361 EUR). Anker abgerundet. KBA-Neuzulassungen 2024 (Pressemitteilung 01/2025): Grossraum-Vans 2,2 Prozent. Wertverlust und Lebensdauer: Schaetzung (Familienauto, wie Mittelklasse).",
+   "_herkunft": "w14_fahrzeugvielfalt.json"
   }
  ],
  "antriebe": [
@@ -11720,6 +11818,7 @@
   "w11_markenvertrag.json",
   "w12_saison.json",
   "w13_rivalen.json",
+  "w14_fahrzeugvielfalt.json",
   "w1_weltbibel.json",
   "w2_fahrzeugkatalog.json",
   "w3_orte_zulassung_schrott.json",
