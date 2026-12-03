@@ -492,3 +492,70 @@ func test_dachformen() -> void:
 		formen[b._dachform(p, 7.0, "seegrund", false)] = true
 	pruefe_gleich(formen.size(), 3, "Seegrund mischt Sattel, Walm und Mansarde")
 	b.free()
+
+
+## Fassaden-Zelle wie in fassade.gdshader: Lauf entlang der Wand ab floor(Hausmitte), Zelle und Fensterachse.
+func _shader_zelle(welt: Vector3, m: Vector2, normale: Vector3) -> Dictionary:
+	var tangente := Vector3.UP.cross(normale).normalized()
+	var lauf := (welt - Vector3(floorf(m.x), 0, floorf(m.y))).dot(tangente)
+	var q := Vector2(lauf / WeltGaerten.ACHSE + 0.5, welt.y / WeltGaerten.GESCHOSS)
+	return {"zelle": Vector2(q.x - floorf(q.x), q.y - floorf(q.y)), "id": Vector2(floorf(q.x), floorf(q.y))}
+
+
+func _gaerten_haeuser() -> Array:
+	var aus: Array = []
+	for i in 12:
+		var wk := i * 0.83 + 0.2
+		aus.append({"m": Vector2(137.37 + i * 41.3, -45.81 - i * 17.9), "zur_strasse": Vector2(sin(wk), cos(wk)),
+			"br": 8.0 + i % 3, "tf": 9.5 + (i % 4) * 1.7, "h": 6.8 + (i % 5) * 1.6})
+	return aus
+
+
+func test_gaerten_tuer_balkon_blumenkasten_im_fensterraster() -> void:
+	for d in _gaerten_haeuser():
+		var f := WeltGaerten.fassade(d)
+		var aussen: Vector2 = f["aussen"]
+		var n3 := Vector3(aussen.x, 0, aussen.y)
+		var plan := WeltGaerten.vorgarten_plan(d, 1.1, {"hecke": 0.45, "holzzaun": 0.30, "metallzaun": 0.25})
+		var tuer: Vector3 = (plan["eingang"] as Transform3D).origin + Vector3(0, 1.0, 0)
+		var z := _shader_zelle(tuer, d["m"], n3)
+		pruefe_gleich(int(z["id"].x), 0, "Eingang vor der Tuerzelle des Shaders")
+		pruefe_nahe(float(z["zelle"].x), 0.5, 1e-3, "Eingang mittig vor der Tuer")
+		pruefe_nahe((Vector2(tuer.x, tuer.z) - (d["m"] as Vector2)).dot(aussen), float(d["br"]) * 0.5, 1e-3, "Eingang an der Front")
+		var minus_z: Vector3 = -(plan["eingang"] as Transform3D).basis.z
+		pruefe_nahe(minus_z.dot(n3), 1.0, 1e-4, "Eingang zeigt mit -Z zum Weg")
+		for b in WeltGaerten.balkon_lagen(d):
+			var o: Vector3 = (b as Transform3D).origin
+			var aussen_b := -(b as Transform3D).basis.z
+			var zb := _shader_zelle(o + Vector3(0, 1.5, 0), d["m"], aussen_b)
+			pruefe_nahe(float(zb["zelle"].x), 0.5, 1e-3, "Balkon mittig vor einer Fensterachse")
+			pruefe_wahr(int(zb["id"].y) >= 1 and o.y + 0.8 * WeltGaerten.GESCHOSS <= float(d["h"]) + 1e-4, "Balkon im Obergeschoss unter der Traufe")
+			var u := (Vector2(o.x, o.z) - (d["m"] as Vector2)).dot(Vector2(aussen_b.z, -aussen_b.x))
+			pruefe_wahr(absf(u) + 1.3 <= float(d["tf"]) * 0.5 + 1e-4, "Balkonplatte ganz vor der Wand")
+		for k in WeltGaerten.blumenkasten_lagen(d):
+			var o: Vector3 = (k as Transform3D).origin
+			var zk := _shader_zelle(o + Vector3(0, 0.01, 0), d["m"], n3)
+			pruefe_nahe(float(zk["zelle"].x), 0.5, 1e-3, "Blumenkasten mittig unter dem Fenster")
+			pruefe_nahe(float(zk["zelle"].y), WeltGaerten.FENSTER_UNTEN, 0.01, "Blumenkasten auf der Fensterbank")
+			var u := (Vector2(o.x, o.z) - (f["mitte"] as Vector2)).dot(f["t"])
+			pruefe_wahr(absf(u) + WeltGaerten.FENSTER_BREITE * 0.5 <= float(d["tf"]) * 0.5 + 1e-4, "ganzes Fenster auf der Wand")
+
+
+func test_gaerten_tor_bleibt_frei() -> void:
+	var arten := {}
+	for d in _gaerten_haeuser():
+		var plan := WeltGaerten.vorgarten_plan(d, 1.1, {"hecke": 0.45, "holzzaun": 0.30, "metallzaun": 0.25})
+		arten[plan["art"]] = true
+		var tor: Vector3 = (plan["eingang"] as Transform3D).origin
+		var t: Vector2 = plan["t"]
+		var summe := 0.0
+		for s in plan["stuecke"]:
+			var mitte: Vector2 = s[0]
+			var l: float = s[1]
+			var u := (mitte - Vector2(tor.x, tor.z)).dot(t)
+			pruefe_wahr(absf(u) - l * 0.5 >= 0.85 - 1e-4, "Zaunstueck laesst das Tor frei")
+			summe += l
+		pruefe_wahr(summe <= float(d["tf"]) - 1.7 + 1e-4, "Einfriedung nicht breiter als die Front ohne Tor")
+	pruefe_wahr(arten.size() >= 2, "mehrere Arten der Einfriedung")
+	pruefe_gleich(WeltGaerten.geschosse(6.0), [1], "ein Obergeschoss bei 6 m")
+	pruefe_gleich(WeltGaerten.geschosse(5.5), [], "kein ganzes Obergeschossfenster bei 5,5 m")

@@ -13,6 +13,9 @@
   W7  Ortsaktionen: jeder Ort steht auf der Karte, jede Handlung ist bekannt, kein Ort doppelt, Haltekreis 5 bis 60 m.
   W8  Siedlungen (AP104): jede Region steht auf der Karte, Wohnweg 4 bis 8 m, Laenge und Masse als [min, max] mit
       min <= max, Hausabstand groesser als die groesste Tiefe (Haeuser entlang des Weges ueberlappen nicht).
+  W9  Gaerten und Tagesablauf (AP107-AP109): Anteile zwischen 0 und 1, Einfriedung summiert sich zu 1, Regionen der
+      Balkone und Blumenkaesten stehen auf der Karte, 24 Stundenwerte zwischen 0 und 1, Zeitfenster [von, bis] mit
+      0 <= von < bis <= 1440, Hundeanteil hoechstens 0,5.
 
     python3 tools/validate_weltkarte.py    # Exit 0 = in Ordnung
 """
@@ -188,6 +191,37 @@ def pruefe(karte: dict, welt: dict) -> list[str]:
                 fehler.append(f"W8 Siedlungen {r}: abstand muss groesser als die groesste Tiefe sein")
             if rc.get("wege", 0) < 1:
                 fehler.append(f"W8 Siedlungen {r}: wege muss mindestens 1 sein")
+    # W9 Gaerten und Tagesablauf
+    regionen = {f["id"] for f in karte["flaechen"] if f.get("art") == "region"}
+    def _anteil(x):
+        return isinstance(x, (int, float)) and 0 <= x <= 1
+    ga = karte.get("gaerten")
+    if ga is not None:
+        ef = ga.get("einfriedung", {})
+        if not all(_anteil(v) for v in ef.values()) or abs(sum(ef.values()) - 1.0) > 1e-6:
+            fehler.append("W9 Gaerten: einfriedung muss aus Anteilen bestehen, die sich zu 1 summieren")
+        for feld, wert in list(ga.get("hinten", {}).items()) + [("spielplatz_anteil", ga.get("spielplatz_anteil", 0))]:
+            if not _anteil(wert):
+                fehler.append(f"W9 Gaerten: {feld} muss zwischen 0 und 1 liegen")
+        for teil in ("balkone", "blumenkaesten"):
+            tc = ga.get(teil, {})
+            for r in tc.get("regionen", []):
+                if r not in regionen:
+                    fehler.append(f"W9 Gaerten {teil}: Region {r} steht nicht auf der Karte")
+            for feld, wert in tc.items():
+                if feld != "regionen" and feld != "ab_hoehe" and not _anteil(wert):
+                    fehler.append(f"W9 Gaerten {teil}: {feld} muss zwischen 0 und 1 liegen")
+    ta = karte.get("tagesablauf")
+    if ta is not None:
+        fg = ta.get("fussgaenger", [])
+        if len(fg) != 24 or not all(_anteil(v) for v in fg):
+            fehler.append("W9 Tagesablauf: fussgaenger braucht 24 Stundenwerte zwischen 0 und 1")
+        for feld in ("sitzen", "kinder", "stehen"):
+            f = ta.get(feld)
+            if not (isinstance(f, list) and len(f) == 2 and 0 <= f[0] < f[1] <= 1440):
+                fehler.append(f"W9 Tagesablauf: {feld} muss [von, bis] mit 0 <= von < bis <= 1440 sein")
+        if not 0 <= ta.get("hunde_anteil", 0) <= 0.5:
+            fehler.append("W9 Tagesablauf: hunde_anteil muss zwischen 0 und 0,5 liegen")
     return fehler
 
 

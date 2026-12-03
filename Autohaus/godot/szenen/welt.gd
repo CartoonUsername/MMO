@@ -194,6 +194,8 @@ func _wetter_setzen(erzwungen: String = "") -> void:
 		(r as CPUParticles3D).emitting = schnee > 0.3 or herbst > 0.7
 	for b in get_tree().get_nodes_in_group("brunnen"):  # Brunnen im Winter abgestellt (AP86)
 		(b as CPUParticles3D).emitting = schnee < 0.3
+	for k in bauer.saison_knoten:  # Blumenkaesten sind im Winter abgeraeumt (AP108)
+		(k as Node3D).visible = schnee <= 0.0
 	_standzeit_spuren(herbst, schnee)
 	if regen > 0.5 and kamera != null and regen_partikel == null:
 		regen_partikel = _regen_partikel()

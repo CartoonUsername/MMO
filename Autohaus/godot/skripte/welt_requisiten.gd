@@ -991,3 +991,268 @@ static func schneehaufen() -> ArrayMesh:
 		teil(st, ball, Transform3D(Basis().scaled(b[1]), b[0]), Color(0.92, 0.93, 0.95), b[0], 0.6)
 	kiste(st, Vector3(2.2, 0.05, 0.75), Vector3(0, 0.025, 0), Color(0.62, 0.62, 0.64))
 	return _fertig(st)
+
+
+# ------------------------------------------------------------------ Runde 13 (AP107-AP109; Vorschlag Claude 2026-12-03)
+## Hauseingang im Vorgarten (AP107): Stufe vor der Tuer, Plattenweg nach -Z bis zum Wohnweg (`laenge`), zwei Torpfosten
+## an der Grundstuecksgrenze (`zaun` Meter vor der Fassade), dahinter vier Muelltonnen (Rest, Papier, Bio, Wertstoff) und
+## auf Wunsch ein Briefkasten am rechten Pfosten. Ursprung: Fassade in der Tuerachse, Boden.
+static func vorgarten_eingang(laenge: float, zaun: float, mit_briefkasten: bool) -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(1.7, 0.16, 0.7), Vector3(0, 0.08, -0.35), Color(0.66, 0.64, 0.60))  # Stufe
+	var z := -0.75
+	var k := 0
+	while z > -laenge + 0.1:
+		var l := minf(0.5, z + laenge)
+		var ton := 0.60 + 0.05 * float(k % 3)
+		kiste(st, Vector3(1.2, 0.05, l), Vector3(0, 0.025, z - l * 0.5), Color(ton, ton - 0.01, ton - 0.04))
+		z -= l + 0.07
+		k += 1
+	var pfosten := Color(0.20, 0.21, 0.22)
+	for x in [-0.78, 0.78]:
+		kiste(st, Vector3(0.12, 1.15, 0.12), Vector3(x, 0.575, -zaun), pfosten)
+		kiste(st, Vector3(0.16, 0.04, 0.16), Vector3(x, 1.17, -zaun), pfosten)
+	if mit_briefkasten:
+		kiste(st, Vector3(0.36, 0.30, 0.20), Vector3(1.08, 0.95, -zaun), Color(0.22, 0.32, 0.26))
+		kiste(st, Vector3(0.38, 0.04, 0.22), Vector3(1.08, 1.12, -zaun), Color(0.15, 0.15, 0.16))
+		kiste(st, Vector3(0.22, 0.02, 0.01), Vector3(1.08, 1.0, -zaun - 0.105), Color(0.08, 0.08, 0.08))
+	var tonnen := [Color(0.17, 0.18, 0.19), Color(0.12, 0.28, 0.58), Color(0.36, 0.24, 0.14), Color(0.86, 0.70, 0.12)]
+	for i in tonnen.size():
+		var x := 1.25 + i * 0.66
+		var tz := -zaun + 0.75
+		kiste(st, Vector3(0.58, 0.95, 0.70), Vector3(x, 0.5, tz), tonnen[i])
+		kiste(st, Vector3(0.62, 0.06, 0.76), Vector3(x, 1.0, tz - 0.01), (tonnen[i] as Color).darkened(0.25))
+		kiste(st, Vector3(0.50, 0.05, 0.05), Vector3(x, 0.92, tz + 0.37), Color(0.12, 0.12, 0.12))  # Griff
+		for rx in [-0.22, 0.22]:
+			kiste(st, Vector3(0.06, 0.2, 0.2), Vector3(x + rx, 0.1, tz + 0.28), Color(0.08, 0.08, 0.08))  # Raeder
+	return _fertig(st)
+
+
+## Lattenzaun (AP107), ein Feld von 2 m entlang X (Mitte im Ursprung): 14 Latten, zwei Riegel, Pfosten bei x = -1.
+## Weisse Vertexfarbe, den Ton (weiss, Holz, Gruen) gibt die Instanzfarbe.
+static func zaun_holz() -> ArrayMesh:
+	var st := _neu()
+	for i in 14:
+		kiste(st, Vector3(0.08, 0.9, 0.025), Vector3(-0.93 + i * 0.143, 0.47, 0.0), Color.WHITE)
+	for y in [0.25, 0.72]:
+		kiste(st, Vector3(2.0, 0.07, 0.03), Vector3(0, y, 0.03), Color(0.92, 0.92, 0.92))
+	kiste(st, Vector3(0.09, 1.0, 0.09), Vector3(-1.0, 0.5, 0.02), Color(0.92, 0.92, 0.92))
+	return _fertig(st)
+
+
+## Stabzaun aus Metall (AP107), ein Feld von 2 m entlang X: Ober- und Unterholm, 16 Staebe, Pfosten bei x = -1.
+static func zaun_metall() -> ArrayMesh:
+	var st := _neu()
+	for y in [0.1, 1.0]:
+		kiste(st, Vector3(2.0, 0.04, 0.04), Vector3(0, y, 0), Color.WHITE)
+	for i in 16:
+		kiste(st, Vector3(0.02, 0.92, 0.02), Vector3(-0.94 + i * 0.125, 0.55, 0), Color.WHITE)
+	kiste(st, Vector3(0.06, 1.1, 0.06), Vector3(-1.0, 0.55, 0), Color.WHITE)
+	return _fertig(st)
+
+
+## Waeschespinne (AP107): Stange, vier Arme, drei Leinenringe in 1,75 m Hoehe, bunte Waesche darunter.
+static func waeschespinne() -> ArrayMesh:
+	var st := _neu()
+	var metall := Color(0.70, 0.71, 0.72)
+	walze(st, 0.025, 1.85, Transform3D(Basis(), Vector3(0, 0.925, 0)), metall, 6)
+	for i in 4:
+		var w := PI * 0.25 + i * PI * 0.5
+		balken(st, Vector3(0.025, 0.025, 1.45), Transform3D(Basis(Vector3.UP, w) * Basis(Vector3.RIGHT, -0.12), Vector3(sin(w), 0, cos(w)) * 0.7 + Vector3(0, 1.82, 0)), metall)
+	for r in [0.5, 0.9, 1.3]:
+		for i in 4:
+			var w := i * PI * 0.5
+			balken(st, Vector3(r * 2.0, 0.01, 0.01), Transform3D(Basis(Vector3.UP, w), Vector3(sin(w), 0, cos(w)) * r + Vector3(0, 1.76, 0)), Color(0.9, 0.9, 0.9))
+	var waesche := [[Vector3(-0.4, 0, 1.3), Color(0.95, 0.95, 0.93), 0.6], [Vector3(0.45, 0, 1.3), Color(0.55, 0.70, 0.88), 0.45],
+		[Vector3(1.3, 0, 0.2), Color(0.85, 0.25, 0.22), 0.5], [Vector3(1.3, 0, -0.6), Color(0.95, 0.85, 0.35), 0.35],
+		[Vector3(-0.2, 0, -0.9), Color(0.40, 0.62, 0.40), 0.55], [Vector3(-0.9, 0, 0.3), Color(0.92, 0.70, 0.78), 0.4],
+		[Vector3(0.3, 0, -1.3), Color(0.95, 0.95, 0.93), 0.65]]
+	for wsch in waesche:
+		var p: Vector3 = wsch[0]
+		var lang: float = wsch[2]
+		var quer := absf(p.x) > absf(p.z)  # Teil haengt entlang der Leine
+		var g := Vector3(0.012, lang, 0.5) if quer else Vector3(0.5, lang, 0.012)
+		kiste(st, g, p + Vector3(0, 1.75 - lang * 0.5, 0), wsch[1])
+	return _fertig(st)
+
+
+## Trampolin (AP107): Sprungtuch 2,9 m in 0,85 m Hoehe, Randpolster (Instanzfarbe), sechs Beine, acht Netzstangen
+## mit Ring oben.
+static func trampolin() -> ArrayMesh:
+	var st := _neu()
+	walze(st, 1.6, 0.1, Transform3D(Basis(), Vector3(0, 0.80, 0)), Color.WHITE, 16)
+	walze(st, 1.45, 0.04, Transform3D(Basis(), Vector3(0, 0.86, 0)), Color(0.06, 0.06, 0.07), 16)
+	var metall := Color(0.30, 0.31, 0.33)
+	for i in 6:
+		var w := TAU * i / 6.0
+		kiste(st, Vector3(0.05, 0.78, 0.05), Vector3(sin(w) * 1.5, 0.39, cos(w) * 1.5), metall)
+	for i in 8:
+		var w := TAU * i / 8.0
+		var p := Vector3(sin(w), 0, cos(w)) * 1.58
+		walze(st, 0.02, 1.7, Transform3D(Basis(), p + Vector3(0, 1.7, 0)), metall, 5)
+		var w2 := TAU * (i + 1) / 8.0
+		var p2 := Vector3(sin(w2), 0, cos(w2)) * 1.58
+		var mitte := (p + p2) * 0.5 + Vector3(0, 2.55, 0)
+		balken(st, Vector3(0.03, 0.03, p.distance_to(p2)), Transform3D(Basis.looking_at(p2 - p, Vector3.UP), mitte), Color(0.12, 0.12, 0.13))
+	return _fertig(st)
+
+
+## Geraetehaus (AP107): 2,2 x 1,8 m Holzhaeuschen (Instanzfarbe), Tuer nach -Z, Satteldach mit Dachpappe, First entlang X.
+static func geraetehaus() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(2.2, 1.9, 1.8), Vector3(0, 0.95, 0), Color.WHITE)
+	kiste(st, Vector3(0.8, 1.6, 0.04), Vector3(-0.4, 0.8, -0.91), Color(0.55, 0.55, 0.55))  # Tuer
+	kiste(st, Vector3(0.5, 0.4, 0.04), Vector3(0.6, 1.3, -0.91), Color(0.25, 0.30, 0.34))  # Fenster
+	var a := Vector3(-1.25, 1.9, -1.05)
+	var b := Vector3(1.25, 1.9, -1.05)
+	var c := Vector3(1.25, 1.9, 1.05)
+	var d := Vector3(-1.25, 1.9, 1.05)
+	var f1 := Vector3(-1.25, 2.45, 0)
+	var f2 := Vector3(1.25, 2.45, 0)
+	var pappe := Color(0.26, 0.26, 0.28)
+	_flaeche(st, [a, f1, f2, b], pappe)
+	_flaeche(st, [c, f2, f1, d], pappe)
+	_flaeche(st, [Vector3(-1.1, 1.9, -0.9), Vector3(-1.1, 1.9, 0.9), Vector3(-1.1, 2.4, 0)], Color.WHITE)  # Giebel
+	_flaeche(st, [Vector3(1.1, 1.9, -0.9), Vector3(1.1, 2.4, 0), Vector3(1.1, 1.9, 0.9)], Color.WHITE)
+	return _fertig(st)
+
+
+## Spielplatz am Wendehammer (AP107), 12 x 10 m, Mitte im Ursprung, -Z zum Wohnweg: Sandflaeche mit Holzrand, Schaukel
+## mit zwei Sitzen (0,32 m, fuer Kinder), Rutsche mit Leiter, Wippe, Sandkasten, Bank am hinteren Rand (z = 4,2,
+## Sitz nach -Z wie bank()). Lagen der Sitze und Spielgeraete fuer die Kinder: SPIELPLATZ_*.
+const SPIELPLATZ_SCHAUKEL := [Vector3(-3.6, 0, 1.6), Vector3(-2.4, 0, 1.6)]
+const SPIELPLATZ_SANDKASTEN := Vector3(-3.0, 0, -2.6)
+const SPIELPLATZ_BANK := Vector3(0, 0, 4.2)
+
+
+static func spielplatz() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(11.0, 0.05, 9.0), Vector3(0, 0.025, 0), Color(0.78, 0.70, 0.54))
+	for r in [[Vector3(11.2, 0.12, 0.12), Vector3(0, 0.06, -4.55)], [Vector3(11.2, 0.12, 0.12), Vector3(0, 0.06, 4.55)],
+			[Vector3(0.12, 0.12, 9.0), Vector3(-5.55, 0.06, 0)], [Vector3(0.12, 0.12, 9.0), Vector3(5.55, 0.06, 0)]]:
+		kiste(st, r[0], r[1], HOLZ)
+	# Schaukel: zwei A-Boecke, Querbalken in 2,2 m, Seile und Sitze
+	var gruen := Color(0.24, 0.42, 0.26)
+	for x in [-4.6, -1.4]:
+		for s in [-1.0, 1.0]:
+			balken(st, Vector3(0.1, 2.35, 0.1), Transform3D(Basis(Vector3.RIGHT, s * 0.28), Vector3(x, 1.1, 1.6 + s * 0.32)), gruen)
+	kiste(st, Vector3(3.4, 0.12, 0.12), Vector3(-3.0, 2.2, 1.6), gruen)
+	for sitz in SPIELPLATZ_SCHAUKEL:
+		for dx in [-0.2, 0.2]:
+			kiste(st, Vector3(0.02, 1.85, 0.02), sitz + Vector3(dx, 1.27, 0), Color(0.55, 0.50, 0.40))
+		kiste(st, Vector3(0.48, 0.05, 0.22), sitz + Vector3(0, 0.32, 0), Color(0.80, 0.18, 0.14))
+	# Rutsche: Podest auf vier Pfosten, Leiter hinten (+Z), Rutschflaeche nach -Z
+	var rot := Color(0.85, 0.22, 0.16)
+	var blau := Color(0.18, 0.38, 0.72)
+	for p in [Vector3(2.5, 0, 1.5), Vector3(3.5, 0, 1.5), Vector3(2.5, 0, 2.5), Vector3(3.5, 0, 2.5)]:
+		kiste(st, Vector3(0.1, 1.5, 0.1), p + Vector3(0, 0.75, 0), HOLZ)
+	kiste(st, Vector3(1.1, 0.08, 1.1), Vector3(3.0, 1.45, 2.0), HOLZ)
+	for x in [2.6, 3.4]:
+		balken(st, Vector3(0.06, 1.7, 0.06), Transform3D(Basis(Vector3.RIGHT, -0.3), Vector3(x, 0.8, 2.85)), blau)
+	for k in 4:
+		kiste(st, Vector3(0.8, 0.04, 0.05), Vector3(3.0, 0.3 + k * 0.35, 2.7 + k * 0.1), blau)
+	var neigung := atan2(1.4, 2.4)
+	var rutsch_lage := Transform3D(Basis(Vector3.RIGHT, -neigung), Vector3(3.0, 0.75, 0.25))
+	balken(st, Vector3(0.55, 0.04, 2.8), rutsch_lage, rot)
+	for s in [-0.3, 0.3]:
+		balken(st, Vector3(0.04, 0.18, 2.8), rutsch_lage * Transform3D(Basis(), Vector3(s, 0.08, 0)), rot)
+	# Wippe: Bock und schraeger Balken mit Griffen
+	kiste(st, Vector3(0.3, 0.42, 0.3), Vector3(3.0, 0.21, -2.4), HOLZ)
+	var wippe := Transform3D(Basis(Vector3.BACK, 0.18), Vector3(3.0, 0.48, -2.4))
+	balken(st, Vector3(3.2, 0.08, 0.24), wippe, blau)
+	for x in [-1.2, 1.2]:
+		balken(st, Vector3(0.04, 0.3, 0.3), wippe * Transform3D(Basis(), Vector3(x, 0.18, 0)), rot)
+	# Sandkasten
+	var sk := SPIELPLATZ_SANDKASTEN
+	for r in [[Vector3(2.8, 0.25, 0.14), Vector3(0, 0.125, -1.33)], [Vector3(2.8, 0.25, 0.14), Vector3(0, 0.125, 1.33)],
+			[Vector3(0.14, 0.25, 2.8), Vector3(-1.33, 0.125, 0)], [Vector3(0.14, 0.25, 2.8), Vector3(1.33, 0.125, 0)]]:
+		kiste(st, r[0], sk + (r[1] as Vector3), HOLZ)
+	kiste(st, Vector3(2.55, 0.08, 2.55), sk + Vector3(0, 0.1, 0), Color(0.86, 0.78, 0.58))
+	st.append_from(bank(), 0, Transform3D(Basis(), SPIELPLATZ_BANK))
+	return _fertig(st)
+
+
+## Balkon (AP108) im Fensterraster der Fassade: Ursprung an der Wand auf Hoehe des Geschossbodens, -Z nach aussen.
+## Platte 2,6 x 1,3 m, Bruestung 0,95 m (Instanzfarbe: weiss, hellgrau, sand, taubenblau). Variante 1 mit zwei
+## Pflanzkuebeln, Variante 2 mit Satellitenschuessel und einem Kuebel.
+static func balkon(variante: int) -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(2.6, 0.18, 1.3), Vector3(0, -0.09, -0.65), Color(0.72, 0.72, 0.70))
+	kiste(st, Vector3(2.6, 0.9, 0.04), Vector3(0, 0.47, -1.28), Color.WHITE)
+	for x in [-1.28, 1.28]:
+		kiste(st, Vector3(0.04, 0.9, 1.26), Vector3(x, 0.47, -0.65), Color.WHITE)
+	kiste(st, Vector3(2.66, 0.05, 0.07), Vector3(0, 0.95, -1.28), Color(0.30, 0.31, 0.33))
+	var kuebel := Color(0.55, 0.36, 0.26)
+	var gruen := Color(0.24, 0.42, 0.20)
+	var kugel := SphereMesh.new()
+	kugel.radius = 0.3
+	kugel.height = 0.5
+	kugel.radial_segments = 8
+	kugel.rings = 4
+	var orte: Array = []
+	if variante == 1:
+		orte = [Vector3(-0.85, 0, -0.95), Vector3(0.9, 0, -0.9)]
+	elif variante == 2:
+		orte = [Vector3(-0.85, 0, -0.95)]
+		var schuessel := Transform3D(Basis(Vector3.UP, 0.4) * Basis(Vector3.RIGHT, 1.1), Vector3(0.8, 1.15, -1.22))
+		walze(st, 0.32, 0.06, schuessel, Color(0.86, 0.86, 0.84), 12)
+		kiste(st, Vector3(0.04, 0.4, 0.04), Vector3(0.8, 1.0, -1.25), Color(0.30, 0.31, 0.33))
+	for o in orte:
+		walze(st, 0.2, 0.36, Transform3D(Basis(), o + Vector3(0, 0.18, 0)), kuebel, 8)
+		teil(st, kugel, Transform3D(Basis(), o + Vector3(0, 0.55, 0)), gruen, o + Vector3(0, 0.55, 0), 0.7)
+	return _fertig(st)
+
+
+## Blumenkasten (AP108) auf der Fensterbank: 1,3 m Kasten (Ursprung an der Wand, Unterkante), Blaetter und Blueten in
+## Rot, Rosa, Weiss und Violett obenauf.
+static func blumenkasten() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(1.3, 0.18, 0.2), Vector3(0, 0.09, -0.12), Color(0.62, 0.36, 0.24))
+	kiste(st, Vector3(1.26, 0.1, 0.22), Vector3(0, 0.22, -0.12), Color(0.22, 0.40, 0.18))
+	var blueten := [Color(0.85, 0.12, 0.14), Color(0.92, 0.45, 0.62), Color(0.95, 0.95, 0.92), Color(0.55, 0.30, 0.70)]
+	for i in 11:
+		var x := -0.55 + i * 0.11
+		var z := -0.12 + (0.05 if i % 2 == 0 else -0.05)
+		kiste(st, Vector3(0.09, 0.08, 0.09), Vector3(x, 0.3 + 0.03 * float(i % 3), z), blueten[(i * 7) % 4])
+	return _fertig(st)
+
+
+## Hund an der Leine (AP109) fuer den Figuren-Shader: Beine als Glieder 1/2 (diagonal gleich, Drehpunkt Schulter 0,36 m),
+## Fell aus der Haarfarbe der Figur (Bereich 4), Bauch, Halsband und Leine als Vertexfarbe. Der Hund laeuft 0,75 m
+## rechts und 0,5 m vor seinem Halter (HUND_VERSATZ); die Leine endet an dessen rechter Hand (HUND_HAND).
+const HUND_VERSATZ := Vector3(0.75, 0, -0.5)
+const HUND_HAND := Vector3(0.245, 0.8, 0.0)
+
+
+static func hund() -> ArrayMesh:
+	var st := _neu()
+	var schulter := 0.36
+	for b in [[Vector3(-0.07, 0.18, -0.2), 1.0], [Vector3(0.07, 0.18, -0.2), 2.0], [Vector3(-0.07, 0.18, 0.2), 2.0], [Vector3(0.07, 0.18, 0.2), 1.0]]:
+		_figurteil(st, _box(Vector3(0.07, 0.36, 0.07)), b[0], Color.WHITE, b[1], schulter, 4.0)
+	_figurteil(st, _box(Vector3(0.22, 0.22, 0.58)), Vector3(0, 0.44, 0), Color.WHITE, 0.0, 0.0, 4.0)
+	_figurteil(st, _box(Vector3(0.18, 0.18, 0.2)), Vector3(0, 0.6, -0.33), Color.WHITE, 0.0, 0.0, 4.0)
+	_figurteil(st, _box(Vector3(0.1, 0.09, 0.13)), Vector3(0, 0.56, -0.48), Color.WHITE, 0.0, 0.0, 4.0)
+	_figurteil(st, _box(Vector3(0.04, 0.04, 0.03)), Vector3(0, 0.6, -0.55), Color(0.05, 0.05, 0.05), 0.0, 0.0, 0.0)  # Nase
+	for x in [-0.07, 0.07]:
+		_figurteil(st, _box(Vector3(0.05, 0.1, 0.04)), Vector3(x, 0.72, -0.3), Color.WHITE, 0.0, 0.0, 4.0)  # Ohren
+	_figurteil(st, _box(Vector3(0.2, 0.04, 0.06)), Vector3(0, 0.52, -0.22), Color(0.75, 0.12, 0.10), 0.0, 0.0, 0.0)  # Halsband
+	_figurteil_lage(st, _box(Vector3(0.04, 0.04, 0.3)), Transform3D(Basis(Vector3.RIGHT, 0.7), Vector3(0, 0.56, 0.36)), Color.WHITE, 0.0, 0.0, 4.0)  # Rute
+	# Leine vom Halsband zur Hand des Halters (im Bezugssystem des Hundes)
+	var von := Vector3(0, 0.52, -0.22)
+	var bis := HUND_HAND - HUND_VERSATZ
+	var lage := Transform3D(Basis.looking_at(bis - von, Vector3.UP), (von + bis) * 0.5)
+	_figurteil_lage(st, _box(Vector3(0.015, 0.015, von.distance_to(bis))), lage, Color(0.15, 0.12, 0.10), 0.0, 0.0, 0.0)
+	return _fertig(st)
+
+
+static func _figurteil_lage(st: SurfaceTool, form: PrimitiveMesh, lage: Transform3D, farbe: Color, glied: float, drehpunkt: float, bereich: float) -> void:
+	var a := form.get_mesh_arrays()
+	var ecken: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var normalen: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	var indizes: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+	for i in indizes:
+		st.set_color(farbe)
+		st.set_uv(Vector2(glied, drehpunkt))
+		st.set_uv2(Vector2(bereich, 0.0))
+		st.set_normal((lage.basis * normalen[i]).normalized())
+		st.add_vertex(lage * ecken[i])

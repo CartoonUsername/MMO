@@ -1337,7 +1337,20 @@ func _gruppen(dazu: Callable) -> void:
 			var seite := 1.0 if WeltBauer._hash(anfang, 106.0 + g) < 0.5 else -1.0
 			var q := anfang + n * t + quer * seite * (float(ww[4]) * 0.5 - 0.9)
 			kreis.call(Vector3(q.x, y, q.y), 2 + int(WeltBauer._hash(anfang, 108.0 + g) * 1.9), 0.62, q, false)
-		if WeltBauer._hash(anfang, 109.0) < 0.75:
+		var spiel: Array = []
+		for sp in w.spielplaetze:
+			if (sp[1] as Vector2).distance_to(anfang) < 0.1:
+				spiel = sp
+		if not spiel.is_empty():
+			# AP107: Kinder auf der Schaukel (sitzend, Sitz 0,32 m) und im Sandkasten
+			var lage: Transform3D = spiel[0]
+			for k in WeltRequisiten.SPIELPLATZ_SCHAUKEL.size():
+				if WeltBauer._hash(anfang, 115.0 + k) < 0.7:
+					var g := lerpf(0.55, 0.66, WeltBauer._hash(anfang, 117.0 + k))
+					dazu.call(lage * Transform3D(Basis(), WeltRequisiten.SPIELPLATZ_SCHAUKEL[k] + Vector3(0, 0.06, 0)), 2, g, false)
+			var sk: Vector3 = lage * (WeltRequisiten.SPIELPLATZ_SANDKASTEN + Vector3(0, 0.14, 0))
+			kreis.call(sk, 2 + int(WeltBauer._hash(anfang, 111.0) * 1.9), 0.7, Vector2(sk.x, sk.z), true)
+		elif WeltBauer._hash(anfang, 109.0) < 0.75:
 			var e := anfang + n * (laenge + 1.5)
 			kreis.call(Vector3(e.x, y, e.y), 2 + int(WeltBauer._hash(anfang, 111.0) * 2.9), 1.3, e, true)
 	for o in w.karte["orte"]:

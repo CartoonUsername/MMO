@@ -25,6 +25,8 @@ var haltestellen: Array = []             ## Lagen der Wartehaeuschen (AP90: Wart
 var parkbuchten: Array = []              ## [Vector2 Mitte, Winkel] der Autos am Strassenrand (AP89: gepflasterte Buchten)
 var baenke_lagen: Array = []             ## Lagen aller Baenke, Sitz nach -Z (AP105: Leute sitzen darauf)
 var menschen: Menschen                   ## Begegnungen: umdrehen und gruessen (AP106)
+var spielplaetze: Array = []             ## [Lage (-Z zum Wendehammer), Anfang des Wohnwegs] (AP107, WeltGaerten)
+var saison_knoten: Array = []            ## nur im Sommerhalbjahr sichtbar (Blumenkaesten, AP108)
 
 
 func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> void:
@@ -1302,14 +1304,18 @@ func _fuellbebauung() -> void:
 		var lagen: Array = je_farbe[stufe]["lagen"]
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
 		mm.mesh = wuerfel
 		mm.instance_count = lagen.size()
 		for i in lagen.size():
 			mm.set_instance_transform(i, lagen[i][0])
+			mm.set_instance_color(i, lagen[i][4])
 			_box_kollision(lagen[i][3], lagen[i][1], lagen[i][2])
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = mm
 		mi.material_override = _shader_mat(FASSADE, je_farbe[stufe]["farbe"])  # Fenster auch an den Bloecken
+		if je_farbe[stufe]["wohnen"]:
+			(mi.material_override as ShaderMaterial).set_shader_parameter("laden_ab", 2.0)  # Siedlung: Haustuer statt Laden
 		add_child(mi)
 		statistik["gebaeude"] += lagen.size()
 	_hausdetails()
@@ -1321,12 +1327,14 @@ func _haus_eintragen(je_farbe: Dictionary, m: Vector2, br: float, tf: float, h: 
 		zur_strasse: Vector2, farbe: Color, siedlung: bool = false) -> void:
 	gebaeude_boxen.append([Vector3(m.x, 0, m.y), Vector2(br, tf), winkel])
 	_verdecker.append([Vector3(m.x, 0, m.y), Vector3(br, h, tf), winkel])
-	var stufe := int(farbe.v * 5) * 10 + int(farbe.h * 40)
+	# AP107: alle Haeuser in zwei MultiMeshes mit Instanzfarbe (vorher eins je Farbstufe, rund 20 mit Schatten);
+	# Siedlungshaeuser getrennt, weil sie im Erdgeschoss keine Laeden haben
+	var stufe := 1 if siedlung else 0
 	if not je_farbe.has(stufe):
-		je_farbe[stufe] = {"farbe": farbe, "lagen": []}
+		je_farbe[stufe] = {"farbe": Color.WHITE, "lagen": [], "wohnen": siedlung}
 	# scaled_local: Masse entlang der Hausachsen (scaled() skaliert entlang der Weltachsen; gedrehte Haeuser
 	# hatten vertauschte Breite und Tiefe, die Kollision passte nicht zur Optik), Korrektur AP75
-	je_farbe[stufe]["lagen"].append([Transform3D(Basis(Vector3.UP, winkel).scaled_local(Vector3(br, h, tf)), Vector3(m.x, h * 0.5, m.y)), Vector3(br, h, tf), winkel, Vector3(m.x, h * 0.5, m.y)])
+	je_farbe[stufe]["lagen"].append([Transform3D(Basis(Vector3.UP, winkel).scaled_local(Vector3(br, h, tf)), Vector3(m.x, h * 0.5, m.y)), Vector3(br, h, tf), winkel, Vector3(m.x, h * 0.5, m.y), farbe])
 	_haus_details.append({"m": m, "br": br, "tf": tf, "h": h, "winkel": winkel, "region": region,
 		"zur_strasse": zur_strasse, "farbe": farbe, "siedlung": siedlung})
 
@@ -1563,7 +1571,8 @@ func _hausdetails() -> void:
 			var entlang := Vector2(-zs.y, zs.x) * (1.0 if _hash(m, 22.0) < 0.5 else -1.0)
 			var q: Vector2 = m + entlang * (br * 0.5 + 1.8) + zs * (tf * 0.5 - 2.6)
 			_parkplaetze.append([q, atan2(zs.x, zs.y), region])
-		if region == "seegrund" or d.get("siedlung", false):
+		# AP107: in den Siedlungen baut WeltGaerten die Einfriedung an der Grundstuecksgrenze (mit Tor)
+		if (region == "seegrund" and not d.get("siedlung", false)) or (d.get("siedlung", false) and not karte.has("gaerten")):
 			# AP104: Hecke parallel zur Strasse; die Strasse liegt entlang der lokalen X-Achse (Breite), die Hecke
 			# laeuft entlang Z (Tiefe). Frueher quer gestellt, sie ragte in Gehweg und Wohnweg.
 			var s: Vector2 = d["zur_strasse"]
@@ -1600,6 +1609,7 @@ func _hausdetails() -> void:
 		"attika": attika.size(), "dachaufbau": aufbau.size(), "hecke": hecke.size()}
 	if _ortsbild != null:
 		_ortsbild.einfahrten(_haus_details)  # Seegrund: Kies, Doppelgarage, Briefkasten, Bootsanhaenger (AP88)
+	WeltGaerten.new(self).baue(_haus_details)  # Vorgaerten, Spielplaetze, Balkone, Blumenkaesten (AP107, AP108)
 	_haus_details.clear()
 
 

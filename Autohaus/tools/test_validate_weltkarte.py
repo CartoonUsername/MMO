@@ -56,6 +56,18 @@ class Weltkarte(unittest.TestCase):
         fehler = V.pruefe(k, WELT)
         self.assertTrue(any("W8" in f and "atlantis" in f for f in fehler), "Siedlung in unbekannter Region")
         self.assertTrue(any("W8" in f and "walbek" in f and "abstand" in f for f in fehler), "Hausabstand zu klein")
+        k = copy.deepcopy(KARTE)
+        k["gaerten"]["einfriedung"]["hecke"] = 0.9  # AP107: Summe 1,45
+        k["gaerten"]["balkone"]["regionen"].append("atlantis")
+        k["tagesablauf"]["fussgaenger"] = k["tagesablauf"]["fussgaenger"][:23]
+        k["tagesablauf"]["kinder"] = [1200, 450]
+        k["tagesablauf"]["hunde_anteil"] = 0.9
+        fehler = V.pruefe(k, WELT)
+        self.assertTrue(any("W9" in f and "einfriedung" in f for f in fehler), "Einfriedung ohne Summe 1")
+        self.assertTrue(any("W9" in f and "atlantis" in f for f in fehler), "Balkone in unbekannter Region")
+        self.assertTrue(any("W9" in f and "fussgaenger" in f for f in fehler), "nur 23 Stundenwerte")
+        self.assertTrue(any("W9" in f and "kinder" in f for f in fehler), "Zeitfenster verkehrt herum")
+        self.assertTrue(any("W9" in f and "hunde" in f for f in fehler), "zu viele Hunde")
 
 
 if __name__ == "__main__":

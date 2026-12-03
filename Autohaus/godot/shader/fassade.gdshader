@@ -13,10 +13,12 @@ global uniform float abend;
 global uniform float nass;
 global uniform float schnee;  // Tageszeit, gesetzt von Licht.tageszeit (AP71)
 uniform float ziegel_anteil = 0.28;  // Anteil der rotbraunen Haeuser mit Backstein
+uniform float laden_ab = 0.55;  // Haeuser mit Zufall >= laden_ab haben Laeden im Erdgeschoss; Wohnsiedlungen 2,0 (AP107)
 
 varying vec3 welt;
 varying vec3 normale;
 varying flat vec3 mitte;
+varying vec3 hausfarbe;  // Instanzfarbe (MultiMesh der Fuellbebauung, AP107), sonst weiss
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float rauschen(vec2 p) {
@@ -83,6 +85,10 @@ void vertex() {
 	welt = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	normale = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	mitte = floor(MODEL_MATRIX[3].xyz);  // Hausmitte (auch je MultiMesh-Instanz), flach: ein Wert je Haus
+	// Hausfarbe je Instanz (sRGB wie `farbe`, darum hier linear gemacht): alle Haeuser in einem MultiMesh statt einer
+	// Farbstufe je Material, spart Zeichenaufrufe samt Schattenstufen (AP107). Ohne Instanzfarbe ist COLOR weiss.
+	vec3 c = COLOR.rgb;
+	hausfarbe = mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c));
 }
 
 void fragment() {
@@ -92,8 +98,9 @@ void fragment() {
 	float hoehe = welt.y;
 	float haus = hash(mod(mitte.xz, 997.0) * 0.37);  // fester Zufall je Haus
 	// Backstein: nur waermere Farben, je Haus entschieden
-	float ziegel = step(haus, ziegel_anteil) * step(farbe.r, farbe.g * 1.35 + 0.5) * step(farbe.b * 1.1, farbe.r);
-	vec3 grund = mix(farbe, vec3(0.50, 0.28, 0.21) * (0.85 + 0.3 * farbe.r), ziegel);
+	vec3 fb = farbe * hausfarbe;
+	float ziegel = step(haus, ziegel_anteil) * step(fb.r, fb.g * 1.35 + 0.5) * step(fb.b * 1.1, fb.r);
+	vec3 grund = mix(fb, vec3(0.50, 0.28, 0.21) * (0.85 + 0.3 * fb.r), ziegel);
 	// Putz- und Ziegelstruktur
 	vec2 sp = vec2(lauf, hoehe);
 	float putz = rauschen(sp * 1.7) * 0.5 + rauschen(sp * 7.0) * 0.5;
@@ -114,7 +121,7 @@ void fragment() {
 	vec2 zelle = vec2(fract(lauf / achse + 0.5), fract(hoehe / geschoss));
 	vec2 id = floor(vec2(lauf / achse + 0.5, hoehe / geschoss));
 	float eg = 1.0 - step(geschoss * 0.95, hoehe);
-	float laden = step(0.55, haus);  // Haeuser mit Laeden im Erdgeschoss
+	float laden = step(laden_ab, haus);  // Haeuser mit Laeden im Erdgeschoss
 	float x0 = mix(0.27, 0.10, eg * laden);
 	float y0 = mix(0.30, 0.08, eg);
 	float y1 = mix(0.80, mix(0.70, 0.78, laden), eg);
