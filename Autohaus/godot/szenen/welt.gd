@@ -1922,7 +1922,7 @@ func _bilder_scheibe(ordner: String) -> void:
 		print("SCHEIBE fehlt: HofDornegg")
 		return
 	var ht := hof.global_transform  # Hof lokal: x 0..46, z 0..34 (hof_bauer.gd)
-	var hof_kamera := [ht * Vector3(-9.0, 7.5, -11.0), ht * Vector3(23.0, 1.5, 15.0)]
+	var hof_kamera := [ht * Vector3(-17.0, 6.0, -1.0), ht * Vector3(23.0, 1.0, 16.0)]  # von der Walbeker Strasse, ohne Strassenbaum im Bild
 	if _argument("--scheibe-suche") != "":  # einmalig: vier Ecken, um die Kamera mit Blick von der Strasse zu waehlen
 		var ecken := [Vector3(-9.0, 7.5, -11.0), Vector3(55.0, 7.5, -11.0), Vector3(-9.0, 7.5, 45.0), Vector3(55.0, 7.5, 45.0)]
 		Licht.tageszeit(720.0)

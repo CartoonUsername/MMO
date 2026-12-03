@@ -8,6 +8,25 @@ static var _env: Environment
 static var _sonne: DirectionalLight3D
 static var _himmel: ShaderMaterial
 const HIMMEL_SHADER := preload("res://shader/himmel.gdshader")
+const PFAD_DATEN := "res://daten/licht.json"  ## AP119: Lichtwerte je Tageszeit als Daten (Kap. 05 Paragraf 4.2)
+static var L := {}
+
+
+## Liest godot/daten/licht.json einmal; fehlt die Datei, gelten die Werte vor AP119, damit nichts dunkel bleibt.
+static func daten() -> Dictionary:
+	if L.is_empty():
+		var f := FileAccess.open(PFAD_DATEN, FileAccess.READ)
+		var d: Variant = JSON.parse_string(f.get_as_text()) if f != null else null
+		L = d if d is Dictionary else {
+			"umgebung": {"himmel_anteil": 0.0, "farbe_tag": [0.62, 0.66, 0.74], "farbe_abend": [0.45, 0.50, 0.68], "energie_tag": 0.75, "energie_abend": 0.35},
+			"sonne": {"energie_tag": 1.35, "energie_abend": 0.75}, "belichtung": {"tag": 1.1, "abend": 1.1},
+			"nebel": {"dichte_tag": 0.00045, "dichte_abend": 0.00045, "farbe_abend": [0.85, 0.60, 0.45]},
+			"glow": {"staerke": 0.35, "bloom": 0.04, "schwelle": 1.0}}
+	return L
+
+
+static func _farbe(werte: Array) -> Color:
+	return Color(float(werte[0]), float(werte[1]), float(werte[2]))
 
 
 static func baue(eltern: Node) -> Environment:
@@ -22,15 +41,19 @@ static func baue(eltern: Node) -> Environment:
 	himmel.process_mode = Sky.PROCESS_MODE_INCREMENTAL  # AP100: ziehende Wolken, Spiegelungen ueber mehrere Bilder nachgefuehrt
 	env.background_mode = Environment.BG_SKY
 	env.sky = himmel
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR  # neutral: der blaue Himmel faerbte alles mintgruen
-	env.ambient_light_color = Color(0.62, 0.66, 0.74)  # Schatten etwas kuehl, die Sonne warm
-	env.ambient_light_energy = 0.75
+	var d := daten()
+	# AP119: Umgebungslicht anteilig aus dem Himmel (Godot 4.7 ambient_light_sky_contribution), Rest neutrale Farbe.
+	# Vorher nur feste Farbe: Schattenseiten blieben grau bis schwarz (Phase A, 05c Paragraf 3.1).
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_sky_contribution = float(d["umgebung"]["himmel_anteil"])
+	env.ambient_light_color = _farbe(d["umgebung"]["farbe_tag"])
+	env.ambient_light_energy = float(d["umgebung"]["energie_tag"])
 	# AgX (Godot 4.4+, Kontrast seit 4.6) haelt Farbtoene in hellen Flaechen besser als ACES; Recherche 2026-12-01
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	env.tonemap_exposure = 1.1
 	env.tonemap_agx_contrast = 1.4
 	env.fog_enabled = true
-	env.fog_density = 0.00045
+	env.fog_density = float(d["nebel"]["dichte_tag"])
 	env.fog_light_color = Color(0.80, 0.80, 0.78)
 	env.fog_sun_scatter = 0.12
 	env.fog_aerial_perspective = 0.6  # Ferne nimmt die Himmelsfarbe an: mehr Tiefe fuer wenig Kosten
@@ -41,8 +64,9 @@ static func baue(eltern: Node) -> Environment:
 	env.ssao_radius = 1.6
 	env.ssao_intensity = 1.6
 	env.glow_enabled = bool(g["glow"])
-	env.glow_intensity = 0.35
-	env.glow_bloom = 0.04
+	env.glow_intensity = float(d["glow"]["staerke"])  # AP119: Glow nur auf Leuchtendes (Schwelle 1,0)
+	env.glow_bloom = float(d["glow"]["bloom"])
+	env.glow_hdr_threshold = float(d["glow"]["schwelle"])
 	env.adjustment_enabled = true
 	env.adjustment_saturation = 1.06
 	env.adjustment_contrast = 1.0  # Kontrast kommt aus AgX, adjustment_contrast verschiebt Farbtoene
@@ -51,7 +75,7 @@ static func baue(eltern: Node) -> Environment:
 	var sonne := DirectionalLight3D.new()
 	sonne.rotation_degrees = Vector3(-34, -38, 0)
 	sonne.light_color = Color(1.0, 0.92, 0.80)
-	sonne.light_energy = 1.35
+	sonne.light_energy = float(d["sonne"]["energie_tag"])
 	sonne.shadow_enabled = true
 	sonne.shadow_blur = 1.5
 	sonne.directional_shadow_max_distance = 160.0
@@ -91,8 +115,8 @@ static func wetter(regen: float, schnee: float, herbst: float) -> void:
 		_sonne.light_energy *= lerpf(1.0, 0.45, regen)
 		_sonne.shadow_opacity = lerpf(1.0, 0.25, regen)  # bedeckt: weiches Licht, kaum Schatten
 	if _env != null:
-		_env.fog_density = lerpf(0.00045, 0.0016, regen)
-		_env.ambient_light_energy = lerpf(0.75, 1.15, regen)
+		_env.fog_density = lerpf(float(daten()["nebel"]["dichte_tag"]), 0.0016, regen)
+		_env.ambient_light_energy = lerpf(float(daten()["umgebung"]["energie_tag"]), 1.15, regen)
 	_wolkenschatten_setzen()
 
 
@@ -111,24 +135,28 @@ static func tageszeit(minuten: float) -> void:
 	_sonne.rotation_degrees = Vector3(-hoehe, lerpf(-115.0, 45.0, clampf(t, 0.0, 1.0)), 0)
 	var warm := 1.0 - smoothstep(10.0, 34.0, hoehe)
 	_sonne.light_color = Color(1.0, 0.95, 0.88).lerp(Color(1.0, 0.70, 0.45), warm)
-	_sonne.light_energy = lerpf(1.35, 0.75, warm) * (1.0 - smoothstep(3.0, -4.0, hoehe) * 0.9)
+	var d := daten()
+	_sonne.light_energy = lerpf(float(d["sonne"]["energie_tag"]), float(d["sonne"]["energie_abend"]), warm) * (1.0 - smoothstep(3.0, -4.0, hoehe) * 0.9)
 	var abend := smoothstep(1050.0, 1180.0, minuten)
 	RenderingServer.global_shader_parameter_set("abend", abend)
 	# Morgennebel (AP98): voll bis 8 Uhr, um 9:30 weg; im Herbst dichter, bei Regen ohnehin Dunst
 	var morgen := (1.0 - smoothstep(480.0, 570.0, minuten)) * smoothstep(300.0, 360.0, minuten) * lerpf(0.7, 1.0, herbst_wert)
 	RenderingServer.global_shader_parameter_set("morgen", morgen)
 	morgen_wert = morgen
-	_env.fog_density = lerpf(0.00045, 0.0016, _regen) + morgen * 0.0009
+	var nebel := lerpf(float(d["nebel"]["dichte_tag"]), float(d["nebel"]["dichte_abend"]), maxf(warm * 0.5, abend))
+	_env.fog_density = lerpf(nebel, 0.0016, _regen) + morgen * 0.0009
 	_sonnen_hoehe = hoehe
 	_wolkenschatten_setzen()
 	abend_wert = abend
-	_env.ambient_light_energy = lerpf(0.75, 0.35, abend) * lerpf(1.0, 1.5, _regen)
-	_env.ambient_light_color = Color(0.62, 0.66, 0.74).lerp(Color(0.45, 0.50, 0.68), abend)
+	_env.ambient_light_energy = lerpf(float(d["umgebung"]["energie_tag"]), float(d["umgebung"]["energie_abend"]), abend) * lerpf(1.0, 1.5, _regen)
+	_env.ambient_light_color = _farbe(d["umgebung"]["farbe_tag"]).lerp(_farbe(d["umgebung"]["farbe_abend"]), abend)
+	# AP119: Belichtung je Tageszeit, damit Abend und tiefe Sonne nicht in Schwarz absaufen
+	_env.tonemap_exposure = lerpf(float(d["belichtung"]["tag"]), float(d["belichtung"]["abend"]), maxf(warm * 0.5, abend))
 	_himmel.set_shader_parameter("horizont", Color(0.82, 0.80, 0.74).lerp(Color(0.95, 0.62, 0.40), maxf(warm * 0.6, abend)))
 	_himmel.set_shader_parameter("wolken_farbe", Color(0.97, 0.96, 0.94).lerp(Color(0.95, 0.70, 0.55), maxf(warm * 0.5, abend * 0.8)).lerp(Color(0.62, 0.64, 0.67), _regen))
 	_himmel.set_shader_parameter("oben", (Color(0.20, 0.40, 0.74).lerp(Color(0.18, 0.24, 0.42), abend)).lerp(Color(0.50, 0.54, 0.58), _regen * 0.8))
 	_sonne.light_energy *= lerpf(1.0, 0.45, _regen)
-	_env.fog_light_color = Color(0.80, 0.80, 0.78).lerp(Color(0.85, 0.60, 0.45), maxf(warm * 0.5, abend * 0.8))
+	_env.fog_light_color = Color(0.80, 0.80, 0.78).lerp(_farbe(d["nebel"]["farbe_abend"]), maxf(warm * 0.5, abend * 0.8))
 
 
 ## Ziehende Wolken und ihre Schatten (AP100, Kap. 05b Nr. 99; Vorschlag Claude 2026-12-03). Der Himmel verschiebt die

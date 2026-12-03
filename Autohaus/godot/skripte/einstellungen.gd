@@ -17,7 +17,7 @@ const GRAFIK := {
 	"mittel": {"msaa": 1, "smaa": true, "skala": 1.0, "schatten": 4096, "filter": 2, "ssao": true, "ssao_q": 1,
 		"glow": true, "ssil": false, "sicht": 0.8},
 	"hoch": {"msaa": 2, "smaa": true, "skala": 1.0, "schatten": 8192, "filter": 3, "ssao": true, "ssao_q": 2,
-		"glow": true, "ssil": false, "sicht": 1.0},
+		"glow": true, "ssil": true, "sicht": 1.0},  # AP119: SSIL (Streulicht im Bildraum, nur Forward+) schon ab hoch
 	"ultra": {"msaa": 2, "smaa": true, "skala": 1.5, "schatten": 8192, "filter": 4, "ssao": true, "ssao_q": 3,
 		"glow": true, "ssil": true, "sicht": 1.4},
 }

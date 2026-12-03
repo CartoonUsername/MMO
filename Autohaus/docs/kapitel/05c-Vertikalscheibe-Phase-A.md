@@ -230,7 +230,15 @@ Hinweise: `--rendering-method gl_compatibility` ist der dokumentierte Schalter (
 
 ## 7. Plan: fünf Pakete
 
-*(wird nach dem Plan-Panel ergänzt; Entwurf siehe Arbeitsnotizen)*
+Vorschlag (Claude, autorisiert). Das Plan-Panel lieferte drei Entwürfe (nach Wirkung, nach Risiko, nach Aufwand); alle drei setzen das Licht an die erste Stelle. Der Agent für den Vergleich brach am Nutzungslimit ab, daher wurde die Reihenfolge von Hand zusammengeführt. Einzelheiten zu Bestand, Modellen und Pipeline stehen in `05d-Grafik-Grundlage.md`.
+
+| Paket | Inhalt | Stand |
+|---|---|---|
+| 1 Licht (AP119) | Umgebungslicht aus dem Himmel, Belichtung je Tageszeit, `godot/daten/licht.json`, SSIL ab „hoch“ | umgesetzt 2026-12-03 |
+| 5 Leistung (AP123) | Dreiecke der Autos (Kapsel- und Zylindersegmente), Sichtweiten, LOD; Ziel 600 Zeichenaufrufe und 350.000 Dreiecke an der Hofkamera | als Nächstes empfohlen, weil 11,27 Mio. Dreiecke jeden weiteren Schritt bremsen |
+| 2 Materialien (AP120) | CC0-PBR triplanar für Belag und Fassade, Lack, Reifen und Leuchten | offen |
+| 3 Hof als Hauptspielort (AP121) | Referenzszene im Endausbau, Bestand als 3D-Autos, HUD | offen |
+| 4 Figuren und Vegetation (AP122) | geriggte CC0-Figuren nah, Blattkronen, Gras mit Wind | offen |
 
 ## 8. Entscheidungen des Inhabers (F18–F23)
 

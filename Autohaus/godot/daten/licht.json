@@ -1,0 +1,35 @@
+{
+  "_hinweis": "Licht je Tageszeit (AP119, Vertikalscheibe V31). Nur Optik, keine Spielregel. Vorschlag (Claude, autorisiert) 2026-12-03.",
+  "_quelle": "Sollwerte Kap. 05 Paragraf 4.2 (Tabelle Licht je Tageszeit, Zeilen Tag und Abend); Umgebungslicht aus dem Himmel und Belichtung je Tageszeit nach Phase-A-Befund 05c Paragraf 3.1 (Schattenseiten schwarz, fehlendes Streulicht)",
+  "umgebung": {
+    "_quelle": "Godot-4.7-Doku Environment.ambient_light_sky_contribution (0 = nur Farbe, 1 = nur Himmel); 0,55 mischt Himmel und neutrale Farbe, weil der blaue Himmel allein alles mintgruen faerbte (licht.gd, Kommentar seit 2026-12-01)",
+    "himmel_anteil": 0.55,
+    "farbe_tag": [0.66, 0.67, 0.70],
+    "farbe_abend": [0.62, 0.52, 0.50],
+    "energie_tag": 0.9,
+    "energie_abend": 0.55,
+    "_quelle_energie": "Kap. 05 Paragraf 4.2: Umgebung Tag 0,9, Abend 0,45; Abend um 0,10 angehoben, weil der Abend in Phase A in allen unbesonnten Flaechen schwarz war (Vorschlag Claude)"
+  },
+  "sonne": {
+    "_quelle": "Kap. 05 Paragraf 4.2: Energie Tag 1,25, Abend 0,9",
+    "energie_tag": 1.25,
+    "energie_abend": 0.9
+  },
+  "belichtung": {
+    "_quelle": "AgX-Belichtung je Tageszeit, damit das Bild abends nicht absaeuft (Phase A, abend1935); Tag wie bisher 1,1",
+    "tag": 1.1,
+    "abend": 1.4
+  },
+  "nebel": {
+    "_quelle": "Kap. 05 Paragraf 4.2: Tag 0,0015, Abend 0,003 warm #E8B48A; Tag auf 0,0009 gesenkt, weil 0,0015 auf 1 km Sicht den Horizont ganz verschluckt (Vorschlag Claude)",
+    "dichte_tag": 0.0009,
+    "dichte_abend": 0.0022,
+    "farbe_abend": [0.91, 0.71, 0.54]
+  },
+  "glow": {
+    "_quelle": "Glow nur auf leuchtende Flaechen (Fenster, Laternen, Leuchten): Schwelle 1,0 nach Godot-Doku glow_hdr_threshold; Staerke 0,35 auf 0,6 nach Plan-Panel Phase A",
+    "staerke": 0.6,
+    "bloom": 0.02,
+    "schwelle": 1.0
+  }
+}
