@@ -1839,6 +1839,9 @@ func _bilder_runde13(ordner: String) -> void:
 		for f in verkehr.fussgaenger:
 			if int(f["hund"]) < 0 or not verkehr.fussgaenger_unterwegs(int(f["index"])) or not f.has("hund_lage"):
 				continue
+			var ort: Vector3 = f["lage"]
+			if bauer._im_wasser(Vector2(ort.x, ort.z), 12.0):  # nicht auf einer Bruecke (Gehweg liegt dort hinter der Bruestung)
+				continue
 			var halter: Vector3 = f["lage"]
 			var hund: Vector3 = f["hund_lage"]
 			var quer := (hund - halter).normalized()

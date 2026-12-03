@@ -248,7 +248,7 @@ func _fest(c: Vector3) -> void:
 	ketten.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	knoten.add_child(ketten)
 	var schild := _schrift(T.t("welt.hafenfest_banner.zeile"), 0.012, Color(0.95, 0.20, 0.15))
-	schild.position = zelt * Vector3(0, 3.35, -5.3)
+	schild.transform = zelt * Transform3D(Basis(Vector3.UP, PI), Vector3(0, 3.35, -5.3))  # Label3D liest sich von +Z: zur Front (-Z) drehen
 	knoten.add_child(schild)
 	# Leute: Gaeste an den Biertischen, Gruppen vor den Buden, Eltern und Kinder am Karussell, Verkaeufer in den Buden
 	var z: Array = fc["zeit"]
@@ -313,7 +313,7 @@ func _innung(c: Vector3) -> void:
 	var stand := Transform3D(Basis(), c + Vector3(0, 0, -22) + y)
 	_mm(knoten, "Pavillon", WeltRequisiten.pavillon(), [stand], 380.0)  # text-ok: Knotenname
 	var schild := _schrift(T.t("welt.innung_banner.zeile"), 0.006, Color(1, 1, 1))
-	schild.position = stand * Vector3(0, 2.05, -2.08)
+	schild.transform = stand * Transform3D(Basis(Vector3.UP, PI), Vector3(0, 2.05, -2.08))
 	knoten.add_child(schild)
 	var typen: Dictionary = Daten.fahrzeuge.get("typen", {})
 	var wagen_lage := Transform3D(Basis(Vector3.UP, 0.6), c + Vector3(6.5, 0, -23) + y)
