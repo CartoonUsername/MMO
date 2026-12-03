@@ -11,6 +11,8 @@
   W6  Verkehr: Zahl der Autos 1 bis 200, Umkreis und Sichtweite positiv, Tempi 5 bis 130 km/h, jede genannte
       Landstrasse steht auf der Karte und ist breit genug fuer Verkehr.
   W7  Ortsaktionen: jeder Ort steht auf der Karte, jede Handlung ist bekannt, kein Ort doppelt, Haltekreis 5 bis 60 m.
+  W8  Siedlungen (AP104): jede Region steht auf der Karte, Wohnweg 4 bis 8 m, Laenge und Masse als [min, max] mit
+      min <= max, Hausabstand groesser als die groesste Tiefe (Haeuser entlang des Weges ueberlappen nicht).
 
     python3 tools/validate_weltkarte.py    # Exit 0 = in Ordnung
 """
@@ -166,6 +168,26 @@ def pruefe(karte: dict, welt: dict) -> list[str]:
             if e["ort"] in gesehen:
                 fehler.append(f"W7 Ortsaktion an {e['ort']}: doppelt")
             gesehen.add(e["ort"])
+    # W8 Siedlungen
+    sd = karte.get("siedlungen")
+    if sd is not None:
+        regionen = {f["id"] for f in karte["flaechen"] if f.get("art") == "region"}
+        if not 4 <= sd.get("wohnweg_breite", 0) <= 8:
+            fehler.append("W8 Siedlungen: wohnweg_breite muss zwischen 4 und 8 m liegen")
+        def _spanne(x):
+            return isinstance(x, list) and len(x) == 2 and 0 < x[0] <= x[1]
+        if not _spanne(sd.get("laenge")):
+            fehler.append("W8 Siedlungen: laenge muss [min, max] mit 0 < min <= max sein")
+        for r, rc in sd.get("regionen", {}).items():
+            if r not in regionen:
+                fehler.append(f"W8 Siedlungen: Region {r} steht nicht auf der Karte")
+            for feld in ("breite", "tiefe", "hoehe"):
+                if not _spanne(rc.get(feld)):
+                    fehler.append(f"W8 Siedlungen {r}: {feld} muss [min, max] mit 0 < min <= max sein")
+            if _spanne(rc.get("tiefe")) and rc.get("abstand", 0) <= rc["tiefe"][1]:
+                fehler.append(f"W8 Siedlungen {r}: abstand muss groesser als die groesste Tiefe sein")
+            if rc.get("wege", 0) < 1:
+                fehler.append(f"W8 Siedlungen {r}: wege muss mindestens 1 sein")
     return fehler
 
 

@@ -50,6 +50,12 @@ class Weltkarte(unittest.TestCase):
         k = copy.deepcopy(KARTE)
         k["verkehr"]["kreisel"].append([500, 500])  # AP86: Kreisel mitten auf der Wiese
         self.assertTrue(any("W6" in f and "Kreisel" in f for f in V.pruefe(k, WELT)), "Kreisel ohne Kreuzung")
+        k = copy.deepcopy(KARTE)
+        k["siedlungen"]["regionen"]["atlantis"] = {"wege": 1, "abstand": 12, "breite": [8, 9], "tiefe": [8, 9], "hoehe": [5, 6]}
+        k["siedlungen"]["regionen"]["walbek"]["abstand"] = 9  # AP104: Haeuser ueberlappen entlang des Weges
+        fehler = V.pruefe(k, WELT)
+        self.assertTrue(any("W8" in f and "atlantis" in f for f in fehler), "Siedlung in unbekannter Region")
+        self.assertTrue(any("W8" in f and "walbek" in f and "abstand" in f for f in fehler), "Hausabstand zu klein")
 
 
 if __name__ == "__main__":

@@ -37,6 +37,7 @@ func vorab() -> void:
 
 
 func baue(sprache: String) -> void:
+	_wohnwege()
 	_rathausplatz()
 	_minikreisel()
 	_ortsfronten(sprache)
@@ -150,6 +151,58 @@ func _frei_ohne(p: Vector2, radius: float, ohne: Vector2) -> bool:
 		if p.distance_to(Vector2(m.x, m.z)) < radius + maxf(gr.x, gr.y) * 0.6:
 			return false
 	return true
+
+
+# ------------------------------------------------------------------ Runde 12 (AP104)
+## Wohnwege der Siedlungen (AP104; Vorschlag Claude 2026-12-03): Asphalt, in Seegrund Betonpflaster (verkehrsberuhigt),
+## helle Rinne an beiden Raendern, Wendehammer am Ende, Laternen im Wechsel links und rechts. Ein Mesh je Belag.
+func _wohnwege() -> void:
+	if w.wohnwege.is_empty():
+		return
+	var asphalt := SurfaceTool.new()
+	asphalt.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var pflaster := SurfaceTool.new()
+	pflaster.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rinne := SurfaceTool.new()
+	rinne.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var y := WeltBauer.STRASSE_Y + 0.004
+	for ww in w.wohnwege:
+		var anfang: Vector2 = ww[0]
+		var n: Vector2 = ww[1]
+		var laenge: float = ww[2]
+		var breite: float = ww[4]
+		var st: SurfaceTool = pflaster if ww[3] == "seegrund" else asphalt
+		var a := anfang - n * 0.8  # etwas in die Strasse hinein, keine Fuge am Strassenrand
+		_rechteck(st, a + n * (laenge + 0.8) * 0.5, n, laenge + 0.8, breite, y)
+		var ende := anfang + n * laenge
+		var teile := 20
+		for k in teile:  # Wendehammer: Kreis mit 7 m Halbmesser
+			var w1 := TAU * k / teile
+			var w2 := TAU * (k + 1) / teile
+			for p in [ende, ende + Vector2(sin(w2), cos(w2)) * 7.0, ende + Vector2(sin(w1), cos(w1)) * 7.0]:
+				st.set_normal(Vector3.UP)
+				st.add_vertex(Vector3((p as Vector2).x, y + 0.001, (p as Vector2).y))
+		var linie := [[a.x, a.y], [ende.x - n.x * 6.5, ende.y - n.y * 6.5]]
+		for seite in [-1.0, 1.0]:
+			_streifen(rinne, linie, seite * (breite * 0.5 - 0.2), 0.4, y + 0.003, Color(0.58, 0.57, 0.55))
+	for paar in [[asphalt, "Wohnweg_Asphalt", 0.0], [pflaster, "Wohnweg_Pflaster", 1.0]]:  # text-ok: Knotennamen
+		var mi := MeshInstance3D.new()
+		mi.name = paar[1]
+		mi.mesh = (paar[0] as SurfaceTool).commit()
+		var mat := w._shader_mat(WeltBauer.HOF_BELAG, Color(0.30, 0.30, 0.31) if paar[2] < 0.5 else Color(0.52, 0.49, 0.45))
+		mat.set_shader_parameter("pflaster", paar[2])
+		mat.set_shader_parameter("stein", Vector2(0.2, 0.1))
+		mi.material_override = mat
+		w.add_child(mi)
+	var rm := MeshInstance3D.new()
+	rm.name = "Wohnweg_Rinne"  # text-ok: Knotenname
+	rm.mesh = rinne.commit()
+	rm.material_override = _vertexfarb_mat(0.85)
+	w.add_child(rm)
+	if not w.siedlung_lampen.is_empty():
+		w._kacheln("Wohnweg_Laternen", WeltRequisiten.laterne(), w.siedlung_lampen, _weiss(w.siedlung_lampen.size()), WeltRequisiten.material(0.45), 450.0)  # text-ok: Knotenname
+		w.laternen_lagen.append_array(w.siedlung_lampen)
+	statistik["wohnwege"] = {"wege": w.wohnwege.size(), "laternen": w.siedlung_lampen.size()}
 
 
 # ------------------------------------------------------------------ AP86 Grauthal-Mitte

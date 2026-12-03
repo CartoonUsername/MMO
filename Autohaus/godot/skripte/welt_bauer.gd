@@ -1261,6 +1261,7 @@ func _grundstuecke() -> void:
 
 func _fuellbebauung() -> void:
 	var je_farbe := {}
+	_siedlungen(je_farbe)  # AP104: zuerst, damit die Hausreihen an den Strassen die Wohnwege frei lassen
 	for s in karte["strassen"]:
 		if s.get("bruecke", false) or s.get("belag", "") == "feldweg":
 			continue
@@ -1290,17 +1291,8 @@ func _fuellbebauung() -> void:
 					if _im_wasser(m, maxf(br, tf) * 0.6) or _neben_strasse(m, tf * 0.5 + 3.0) or not _frei(m, maxf(br, tf) * 0.6):
 						continue
 					var winkel := atan2(r.x, r.y)
-					gebaeude_boxen.append([Vector3(m.x, 0, m.y), Vector2(br, tf), winkel])
-					_verdecker.append([Vector3(m.x, 0, m.y), Vector3(br, h, tf), winkel])
 					var farbe := Color.from_hsv(_rng.randf_range(0.02, 0.12), _rng.randf_range(0.15, 0.40), _rng.randf_range(0.38, 0.62))
-					var stufe := int(farbe.v * 5) * 10 + int(farbe.h * 40)
-					if not je_farbe.has(stufe):
-						je_farbe[stufe] = {"farbe": farbe, "lagen": []}
-					# scaled_local: Masse entlang der Hausachsen (scaled() skaliert entlang der Weltachsen; gedrehte Haeuser
-					# hatten vertauschte Breite und Tiefe, die Kollision passte nicht zur Optik), Korrektur AP75
-					je_farbe[stufe]["lagen"].append([Transform3D(Basis(Vector3.UP, winkel).scaled_local(Vector3(br, h, tf)), Vector3(m.x, h * 0.5, m.y)), Vector3(br, h, tf), winkel, Vector3(m.x, h * 0.5, m.y)])
-					_haus_details.append({"m": m, "br": br, "tf": tf, "h": h, "winkel": winkel, "region": region,
-						"zur_strasse": -rechts * seite, "farbe": farbe})
+					_haus_eintragen(je_farbe, m, br, tf, h, winkel, region, -rechts * seite, farbe)
 				d += float(beb["abstand"])
 	var wuerfel := BoxMesh.new()
 	wuerfel.size = Vector3.ONE
@@ -1319,6 +1311,133 @@ func _fuellbebauung() -> void:
 		add_child(mi)
 		statistik["gebaeude"] += lagen.size()
 	_hausdetails()
+
+
+## Ein Haus der Fuellbebauung oder einer Siedlung eintragen: Freihaltung, Verdecker, Fassaden-Lage je Farbstufe und die
+## Angaben fuer Dach, Sockel, Hecke und Einfahrt. Lokale X-Achse = Breite (quer zur Strasse), Z = Tiefe (entlang).
+func _haus_eintragen(je_farbe: Dictionary, m: Vector2, br: float, tf: float, h: float, winkel: float, region: String,
+		zur_strasse: Vector2, farbe: Color, siedlung: bool = false) -> void:
+	gebaeude_boxen.append([Vector3(m.x, 0, m.y), Vector2(br, tf), winkel])
+	_verdecker.append([Vector3(m.x, 0, m.y), Vector3(br, h, tf), winkel])
+	var stufe := int(farbe.v * 5) * 10 + int(farbe.h * 40)
+	if not je_farbe.has(stufe):
+		je_farbe[stufe] = {"farbe": farbe, "lagen": []}
+	# scaled_local: Masse entlang der Hausachsen (scaled() skaliert entlang der Weltachsen; gedrehte Haeuser
+	# hatten vertauschte Breite und Tiefe, die Kollision passte nicht zur Optik), Korrektur AP75
+	je_farbe[stufe]["lagen"].append([Transform3D(Basis(Vector3.UP, winkel).scaled_local(Vector3(br, h, tf)), Vector3(m.x, h * 0.5, m.y)), Vector3(br, h, tf), winkel, Vector3(m.x, h * 0.5, m.y)])
+	_haus_details.append({"m": m, "br": br, "tf": tf, "h": h, "winkel": winkel, "region": region,
+		"zur_strasse": zur_strasse, "farbe": farbe, "siedlung": siedlung})
+
+
+## Siedlungen (AP104; Vorschlag Claude 2026-12-03): Wohnwege, die senkrecht von den Ortsstrassen abgehen, mit Haeusern
+## auf beiden Seiten und einem Wendehammer am Ende. Kandidaten alle 23 m an jeder Strasse, gemischt nach einem Hash der
+## Lage, damit die Wege sich ueber die Region verteilen; Masse und Hoechstzahl je Region aus weltkarte.siedlungen.
+## Ein Weg entsteht nur, wenn er frei von Wasser, Strassen und Gebaeuden ist und mindestens vier Haeuser Platz haben.
+var wohnwege: Array = []  ## [Vector2 Anfang (Strassenrand), Vector2 Richtung, Laenge, Region, Breite]
+var siedlung_lampen: Array = []  ## Lagen der Laternen an den Wohnwegen (Ortsbild baut sie)
+
+
+func _siedlungen(je_farbe: Dictionary) -> void:
+	var cfg: Dictionary = karte.get("siedlungen", {})
+	if cfg.is_empty():
+		return
+	var regionen: Dictionary = cfg["regionen"]
+	var weg_b := float(cfg["wohnweg_breite"])
+	var kandidaten: Array = []
+	for s in karte["strassen"]:
+		if s.get("bruecke", false) or s.get("belag", "") in ["feldweg", "landstrasse"]:
+			continue
+		var linie: Array = s["linie"]
+		for i in linie.size() - 1:
+			var a := Vector2(linie[i][0], linie[i][1])
+			var b := Vector2(linie[i + 1][0], linie[i + 1][1])
+			var l := a.distance_to(b)
+			var r := (b - a) / maxf(l, 0.001)
+			var d := 30.0
+			while d < l - 30.0:
+				for seite: float in [-1.0, 1.0]:
+					var n := Vector2(-r.y, r.x) * seite
+					var p := a + r * d + n * float(s["breite"]) * 0.5
+					var region := region_bei(p + n * 30.0)
+					if regionen.has(region):
+						kandidaten.append([_hash(p, 40.0), p, n, region])
+				d += 23.0
+	kandidaten.sort_custom(func(x, y): return x[0] < y[0])
+	var zahl := {}
+	var haeuser := 0
+	for k in kandidaten:
+		var region: String = k[3]
+		var rc: Dictionary = regionen[region]
+		if int(zahl.get(region, 0)) >= int(rc["wege"]):
+			continue
+		var plan := _siedlung_planen(k[1], k[2], region, rc, cfg)
+		if plan.is_empty():
+			continue
+		zahl[region] = int(zahl.get(region, 0)) + 1
+		var anfang: Vector2 = k[1]
+		var n: Vector2 = k[2]
+		var laenge: float = plan["laenge"]
+		var winkel_weg := atan2(n.x, n.y)
+		# Wegband und Wendehammer freihalten (kurze Stuecke, damit _frei nicht weit um den Weg herum sperrt)
+		var t := 0.0
+		while t <= laenge:
+			var q := anfang + n * t
+			gebaeude_boxen.append([Vector3(q.x, 0, q.y), Vector2(weg_b, 6.0), winkel_weg])
+			t += 6.0
+		var ende := anfang + n * laenge
+		gebaeude_boxen.append([Vector3(ende.x, 0, ende.y), Vector2(14.0, 14.0), winkel_weg])
+		wohnwege.append([anfang, n, laenge, region, weg_b])
+		for hs in plan["haeuser"]:
+			_haus_eintragen(je_farbe, hs[0], hs[1], hs[2], hs[3], winkel_weg, region, hs[4], hs[5], true)
+			haeuser += 1
+		# Laternen alle 28 m im Wechsel links und rechts, Ausleger zum Weg (-Z)
+		var quer := Vector2(-n.y, n.x)
+		var j := 0
+		var lt := 10.0
+		while lt < laenge - 4.0:
+			var sl := 1.0 if j % 2 == 0 else -1.0
+			var lq := anfang + n * lt + quer * sl * (weg_b * 0.5 + 0.7)
+			var zum_weg := -quer * sl
+			siedlung_lampen.append(Transform3D(Basis(Vector3.UP, atan2(-zum_weg.x, -zum_weg.y)), Vector3(lq.x, 0, lq.y)))
+			lt += 28.0
+			j += 1
+	statistik["siedlungen"] = {"wege": wohnwege.size(), "haeuser": haeuser, "je_region": zahl}
+
+
+## Plan fuer einen Wohnweg ab `anfang` (Strassenrand) in Richtung `n`: Laenge und Haeuser [Mitte, Breite, Tiefe, Hoehe,
+## zum Weg, Farbe], oder {} wenn der Weg nicht passt. Alles aus Hashes der Lage, der Weltzufall bleibt unberuehrt.
+func _siedlung_planen(anfang: Vector2, n: Vector2, region: String, rc: Dictionary, cfg: Dictionary) -> Dictionary:
+	var weg_b := float(cfg["wohnweg_breite"])
+	var vorgarten := float(cfg["vorgarten"])
+	var laenge := lerpf(float(cfg["laenge"][0]), float(cfg["laenge"][1]), _hash(anfang, 41.0))
+	var s := 6.0
+	while s <= laenge + 8.0:
+		var q := anfang + n * s
+		if _im_wasser(q, 12.0) or region_bei(q) != region or not _frei(q, 7.0):
+			return {}
+		if s > 12.0 and _neben_strasse(q, weg_b * 0.5 + 6.0):
+			return {}
+		s += 6.0
+	var quer := Vector2(-n.y, n.x)
+	var haeuser: Array = []
+	var t := 14.0
+	while t <= laenge - 10.0:
+		for seite: float in [-1.0, 1.0]:
+			var schluessel := anfang + n * t + quer * seite * 3.0
+			var br := lerpf(float(rc["breite"][0]), float(rc["breite"][1]), _hash(schluessel, 42.0))
+			var tf := lerpf(float(rc["tiefe"][0]), float(rc["tiefe"][1]), _hash(schluessel, 43.0))
+			var h := lerpf(float(rc["hoehe"][0]), float(rc["hoehe"][1]), _hash(schluessel, 44.0))
+			var m := anfang + n * t + quer * seite * (weg_b * 0.5 + vorgarten + br * 0.5)
+			var radius := maxf(br, tf) * 0.6
+			if _im_wasser(m, radius) or region_bei(m) != region or _neben_strasse(m, maxf(br, tf) * 0.5 + 3.0) or not _frei(m, radius):
+				continue
+			var farbe := Color.from_hsv(0.03 + _hash(schluessel, 45.0) * 0.10, 0.12 + _hash(schluessel, 46.0) * 0.26,
+				0.46 + _hash(schluessel, 47.0) * 0.22)
+			haeuser.append([m, br, tf, h, -quer * seite, farbe])
+		t += float(rc["abstand"])
+	if haeuser.size() < 4:
+		return {}
+	return {"laenge": laenge, "haeuser": haeuser}
 
 
 ## Hausdetails (Kap. 05b Runde 2, AP65; Vorschlag Claude 2026-12-01): Satteldach auf Wohnhaeusern in Seegrund,

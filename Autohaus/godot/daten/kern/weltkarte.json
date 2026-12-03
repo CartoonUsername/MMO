@@ -1314,5 +1314,18 @@
       }
     ],
     "_markt": "AP50, Vorschlag (Claude): sechs weitere Grundstuecke mit markt true kommen nur mit dem Schalter immobilienmarkt ins Spiel, jedes ab seinem Spieltag ab_spieltag (vorher nicht zu haben). Bodenwerte Schaetzung im Rahmen der vier ersten (55 bis 240 EUR je qm; Seelage und Grauthal-Mitte teurer, Oberdorne guenstig); Hallen mit Restwert des Gebaeudes."
+  },
+  "siedlungen": {
+    "status": "Vorschlag (Claude), AP104 (Runde 12, Inhaberwunsch 2026-12-03 'mehr Haeuserdichte, Siedlungen'): Wohnwege mit Einfamilien- und Reihenhaeusern abseits der Durchgangsstrassen, je Region eine Hoechstzahl. Nur Darstellung und Kollision, keine Spielregel.",
+    "_quelle": "Gestaltung nach deutschen Neubaugebieten (Wohnweg 5 bis 6 m, Vorgarten 3 bis 5 m, Wendehammer am Ende); Masse frei gesetzt",
+    "wohnweg_breite": 5.5,
+    "vorgarten": 4.5,
+    "laenge": [60, 105],
+    "regionen": {
+      "seegrund": {"wege": 8, "abstand": 17, "breite": [9, 12], "tiefe": [9, 11], "hoehe": [6, 8]},
+      "oberdorne": {"wege": 7, "abstand": 19, "breite": [10, 14], "tiefe": [9, 12], "hoehe": [5, 7]},
+      "walbek": {"wege": 6, "abstand": 14, "breite": [8, 10], "tiefe": [8, 10], "hoehe": [6, 9]},
+      "grauthal_mitte": {"wege": 5, "abstand": 11, "breite": [8, 10], "tiefe": [9, 10.5], "hoehe": [8, 11]}
+    }
   }
 }
