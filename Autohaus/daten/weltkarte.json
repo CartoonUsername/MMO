@@ -1086,7 +1086,8 @@
       "dorfstrasse_oberdorne"
     ],
     "sichtweite_m": 450,
-    "fussgaenger": 40,
+    "fussgaenger": 110,
+    "status_ap105": "Vorschlag (Claude), AP105 (Runde 12, Inhaberwunsch 'mehr Menschen'): 110 statt 40 Fussgaenger auf den Gehwegen; dazu sitzende Gaeste und Bankbesucher, Gruppen im Gespraech und Kinder an den Wendehammern (welt_ortsbild.gd). Nur Darstellung.",
     "status_ap16": "Vorschlag (Claude), AP16: Ampeln an Kreuzungen mit einer Strasse ab 10 m Breite (20 s gruen je Achse, 3 s alle rot), Brems-, Blink- und Warnlichter, Fussgaenger auf Gehwegen der Ortsstrassen, angefahrene Wagen halten 6 s mit Warnblinker. Nur Darstellung.",
     "kreisel": [
       [90, 0]

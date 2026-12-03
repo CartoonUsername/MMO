@@ -14,6 +14,7 @@ const REMPLER_ABSTAND_M := 3.2   ## Mittelpunktabstand, ab dem ein Wagen als ber
 const REMPLER_TEMPO := 2.8       ## Relativtempo (m/s, rund 10 km/h), ab dem ein Wagen anhaelt
 const BLINK_TAKT := 0.8          ## Sekunden je Blinkzyklus
 const FUSS_TEMPO := 1.3
+const FUSS_HALT_M := 1.8  ## AP106: so nah vor dem Spieler bleiben Fussgaenger stehen
 
 var sim: VerkehrSim
 var koerper: Array = []
@@ -280,12 +281,18 @@ func _fuss_schritt(dt: float, zentrum: Vector2) -> void:
 		if zentrum.x != INF and p.distance_to(zentrum) > 260.0:
 			_fuss_neu(f, zentrum, 200.0)
 			continue
-		f["weg"] = float(f["weg"]) + FUSS_TEMPO * dt
+		# AP106: steht der Spieler direkt vor jemandem, bleibt der stehen und schaut ihn an, statt hindurchzulaufen
+		var steht := zentrum.x != INF and p.distance_to(zentrum) < FUSS_HALT_M
 		var blick := r * float(f["richtung"])
+		if steht:
+			f["s"] = float(f["s"]) - float(f["richtung"]) * FUSS_TEMPO * dt
+			blick = (zentrum - p).normalized()
+		else:
+			f["weg"] = float(f["weg"]) + FUSS_TEMPO * dt
 		var lage := Transform3D(Basis(Vector3.UP, atan2(-blick.x, -blick.y)).scaled(Vector3.ONE * float(f["groesse"])), Vector3(p.x, GEHWEG_Y, p.y))
 		var mm := _fuss_mm.multimesh
 		mm.set_instance_transform(int(f["index"]), lage)
-		mm.set_instance_custom_data(int(f["index"]), Color(float(f["weg"]), float(f["farbton"]), float(f["stil"]), 1.0))
+		mm.set_instance_custom_data(int(f["index"]), Color(float(f["weg"]), float(f["farbton"]), float(f["stil"]), 0.0 if steht else 1.0))
 
 
 func _lichter_setzen() -> void:

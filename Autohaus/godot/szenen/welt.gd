@@ -1476,6 +1476,8 @@ func _process(delta: float) -> void:
 	Licht.karte_setzen(karte_an)  # keine Wolkenschatten auf der Karte (je Bild, auch im Bildlauf mit fester Kamera)
 	if aktiv == null:
 		return
+	if bauer.menschen != null:  # AP106: Leute drehen sich um und gruessen
+		bauer.menschen.aktualisieren(delta, spieler().global_position, figur != null)
 	hud_tempo.text = T.t("welt.tempo.zeile", {"kmh": int(round(spieler_tempo()))})
 	if klang != null:
 		var dz: float = aktiv.antrieb.drehzahl if aktiv.antrieb != null else 800.0

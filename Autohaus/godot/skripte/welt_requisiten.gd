@@ -895,17 +895,21 @@ static func autobahnpfeiler() -> ArrayMesh:
 
 # ------------------------------------------------------------------ Runde 8 (AP90; Vorschlag Claude 2026-12-02)
 ## Mensch (Fussgaenger, Wartende): Beine, Becken, Rumpf, Arme mit Haenden, Hals, Kopf, Haare, Schuhe; Blick nach -Z,
-## 1,75 m. UV.x = Glied (0 fest, 1/2 Bein links/rechts, 3/4 Arm links/rechts), UV.y = Hoehe des Drehpunkts (Huefte bzw.
-## Schulter); UV2.x = Bereich fuer die Farbe im Shader (0 Vertexfarbe, 1 Jacke, 2 Hose, 3 Haut, 4 Haare).
+## 1,75 m. UV.x = Glied (0 fest, 1/2 Oberschenkel links/rechts, 3/4 Arm links/rechts, 5/6 Unterschenkel mit Schuh,
+## AP105), UV.y = Hoehe des Drehpunkts (Huefte 0,9, Knie 0,5, Schulter 1,45); UV2.x = Bereich fuer die Farbe im Shader
+## (0 Vertexfarbe, 1 Jacke, 2 Hose, 3 Haut, 4 Haare). Knie fuer Gehen mit gebeugtem Bein und fuer Sitzen.
 static func figur() -> ArrayMesh:
 	var st := _neu()
 	var huefte := 0.9
+	var knie := 0.5
 	var schulter := 1.45
 	for seite in [-1.0, 1.0]:
 		var bein := 1.0 if seite < 0.0 else 2.0
+		var schienbein := 5.0 if seite < 0.0 else 6.0
 		var arm := 3.0 if seite < 0.0 else 4.0
-		_figurteil(st, _box(Vector3(0.12, 0.08, 0.26)), Vector3(seite * 0.1, 0.04, -0.03), Color(0.10, 0.09, 0.08), bein, huefte, 0.0)
-		_figurteil(st, _box(Vector3(0.13, 0.84, 0.15)), Vector3(seite * 0.1, 0.5, 0.0), Color.WHITE, bein, huefte, 2.0)
+		_figurteil(st, _box(Vector3(0.12, 0.08, 0.26)), Vector3(seite * 0.1, 0.04, -0.03), Color(0.10, 0.09, 0.08), schienbein, knie, 0.0)
+		_figurteil(st, _box(Vector3(0.12, 0.46, 0.13)), Vector3(seite * 0.1, 0.29, 0.0), Color.WHITE, schienbein, knie, 2.0)
+		_figurteil(st, _box(Vector3(0.135, 0.44, 0.155)), Vector3(seite * 0.1, 0.71, 0.0), Color.WHITE, bein, huefte, 2.0)
 		_figurteil(st, _box(Vector3(0.09, 0.58, 0.1)), Vector3(seite * 0.245, 1.15, 0.0), Color.WHITE, arm, schulter, 1.0)
 		_figurteil(st, _box(Vector3(0.08, 0.11, 0.08)), Vector3(seite * 0.245, 0.8, 0.0), Color.WHITE, arm, schulter, 3.0)
 	_figurteil(st, _box(Vector3(0.34, 0.2, 0.2)), Vector3(0, 0.95, 0), Color.WHITE, 0.0, 0.0, 2.0)

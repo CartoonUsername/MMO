@@ -436,3 +436,38 @@ func test_antrieb_rechnet_wie_ein_auto() -> void:
 	pruefe_wahr(zaeh.antrieb.schaltzeit > gut.antrieb.schaltzeit * 5.0, "Getriebe Stufe 5 schaltet zaeh")
 	gut.free()
 	zaeh.free()
+
+
+## AP106: Stehende drehen sich zum Spieler, Sitzende und Ferne nicht; zu Fuss nah heran gibt einen Gruss, dann Ruhe;
+## geht der Spieler weg, drehen sie sich zurueck. Ohne MultiMesh (der Dummy-Renderer liest Lagen nicht zurueck).
+func test_menschen_begegnung() -> void:
+	var m := Menschen.new()
+	m.einrichten(null, [[Transform3D(Basis(), Vector3(0, 0, 0)), 1.0, 3], [Transform3D(Basis(), Vector3(2, 0, 0)), 1.0, 2],
+		[Transform3D(Basis(), Vector3(100, 0, 0)), 1.0, 0]])
+	pruefe_gleich(m.stehender(), 0, "Redender Erwachsener fuer den Bildlauf")
+	for k in 12:
+		m.aktualisieren(0.11, Vector3(0, 0, 3), true)  # hinter der Person (+Z)
+	pruefe_nahe(absf(angle_difference(m.blick(0), PI)), 0.0, 0.05, "dreht sich zum Spieler um")
+	pruefe_nahe(m.blick(1), 0.0, 1e-6, "Sitzende bleibt sitzen")
+	pruefe_nahe(m.blick(2), 0.0, 1e-6, "weit weg: keine Drehung")
+	pruefe_gleich(m.gruesse, 1, "ein Gruss, dann Ruhe")
+	for k in 40:
+		m.aktualisieren(0.11, Vector3(50, 0, 50), true)
+	pruefe_nahe(m.blick(0), 0.0, 0.05, "dreht sich zurueck")
+	pruefe_gleich(m.gedreht_zahl(), 0, "niemand mehr gedreht")
+	m.free()
+
+
+## AP103/AP104: Dachform je Haus aus dem Hash der Lage; Siedlungshaeuser haben immer ein Steildach, Mitte nur niedrige
+## Bloecke mit Mansarde, Lindhafen keins. Wohnweg-Plan haelt Abstand: ein Weg ins Wasser wird verworfen.
+func test_dachformen() -> void:
+	var b := WeltBauer.new()
+	var formen := {}
+	for i in 200:
+		var p := Vector2(i * 13.7, i * -7.3)
+		pruefe_wahr(b._dachform(p, 7.0, "", true) in ["sattel", "walm", "mansard"], "Siedlung mit Steildach")
+		pruefe_gleich(b._dachform(p, 12.0, "lindhafen", false), "", "Lindhafen flach")
+		pruefe_gleich(b._dachform(p, 20.0, "grauthal_mitte", false), "", "hohe Bloecke flach")
+		formen[b._dachform(p, 7.0, "seegrund", false)] = true
+	pruefe_gleich(formen.size(), 3, "Seegrund mischt Sattel, Walm und Mansarde")
+	b.free()

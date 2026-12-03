@@ -11,6 +11,7 @@ extends RefCounted
 var w: WeltBauer
 var statistik := {}
 var _mat_req: ShaderMaterial
+var _tische: Array = []  ## Lagen der Cafetische (AP105: Gaeste auf den Stuehlen)
 
 const MARKISEN := [[Color(0.72, 0.16, 0.13), Color(0.93, 0.91, 0.86)], [Color(0.16, 0.38, 0.28), Color(0.93, 0.91, 0.86)],
 	[Color(0.18, 0.28, 0.52), Color(0.95, 0.90, 0.76)]]
@@ -272,6 +273,7 @@ func _rathausplatz() -> void:
 		bank.transform = Transform3D(Basis.looking_at(-p.normalized() * Vector3(1, 0, 1), Vector3.UP), p)
 		bank.material_override = _mat_req
 		b.add_child(bank)
+		w.baenke_lagen.append(b.transform * bank.transform)  # AP105: Sitzende
 	for x in [-15.0, 15.0]:
 		var linde := MeshInstance3D.new()
 		linde.mesh = WeltRequisiten.linde()
@@ -488,6 +490,7 @@ func _ortsfronten(sprache: String) -> void:
 	vp.material_override = pf
 	w.add_child(vp)
 	w._kacheln("Cafe_Tische", WeltRequisiten.cafe_tisch(), tische, tisch_farben, _mat_req, 160.0)  # text-ok: Knotenname
+	_tische = tische  # AP105: Gaeste
 	w._kacheln("Fahrradstaender", WeltRequisiten.fahrradstaender(), staender, _weiss(staender.size()), _mat_req, 160.0)  # text-ok: Knotenname
 	var sn := _knoten("Cafe_Schirme", Transform3D())  # text-ok: Knotenname
 	for i in schirme.size():
@@ -814,6 +817,7 @@ func _uferpromenade() -> void:
 		i += 1
 	w._kacheln("Promenade_Gelaender", WeltRequisiten.gelaender(), gel, _weiss(gel.size()), WeltRequisiten.material(0.6), 300.0)  # text-ok: Knotenname
 	w._kacheln("Promenade_Baenke", WeltRequisiten.bank(), baenke, _weiss(baenke.size()), _mat_req, 220.0)  # text-ok: Knotenname
+	w.baenke_lagen.append_array(baenke)  # AP105: Sitzende
 	w._kacheln("Promenade_Laternen", WeltRequisiten.laterne(), laternen, _weiss(laternen.size()), WeltRequisiten.material(0.45), 450.0)  # text-ok: Knotenname
 	w.laternen_lagen.append_array(laternen)
 	statistik["promenade"] = {"laenge_m": int(x1 - x0), "gelaender": gel.size(), "baenke": baenke.size(), "laternen": laternen.size()}
@@ -920,6 +924,7 @@ func _wegkreuze() -> void:
 	w._kacheln("Land_Feldkreuz", WeltRequisiten.feldkreuz(), kreuze, _weiss(kreuze.size()), holz, 400.0)  # text-ok: Knotenname
 	w._kacheln("Land_Wegweiser", WeltRequisiten.wegweiser(), weiser, _weiss(weiser.size()), holz, 300.0)  # text-ok: Knotenname
 	w._kacheln("Land_Bank", WeltRequisiten.bank(), baenke, _weiss(baenke.size()), holz, 200.0)  # text-ok: Knotenname
+	w.baenke_lagen.append_array(baenke)  # AP105: Sitzende
 	statistik["wegkreuze"] = {"kreuze": kreuze.size(), "wegweiser": weiser.size()}
 
 
@@ -1215,10 +1220,18 @@ const FIGUR_SHADER := preload("res://shader/figur.gdshader")
 
 func _menschen() -> void:
 	var lagen: Array = []
+	var haltung: Array = []  # AP105: 0 steht, 1 geht, 2 sitzt, 3 redet (figur.gdshader)
+	var groesse: Array = []
+	var anheben: Array = []  # alte Quellen stehen auf y 0 und kommen auf den Gehweg (+0,12 m)
+	var dazu := func(l: Transform3D, art: int, g: float, heben: bool) -> void:
+		lagen.append(l)
+		haltung.append(art)
+		groesse.append(g)
+		anheben.append(heben)
 	for i in w.haltestellen.size():
 		var h: Transform3D = w.haltestellen[i]
 		for k in 1 + int(WeltBauer._hash(Vector2(h.origin.x, h.origin.z), 90.0) * 2.5):
-			lagen.append(h * Transform3D(Basis(Vector3.UP, (WeltBauer._hash(Vector2(i, k), 91.0) - 0.5) * 0.8), Vector3(-0.9 + k * 0.9, 0, -0.35)))
+			dazu.call(h * Transform3D(Basis(Vector3.UP, (WeltBauer._hash(Vector2(i, k), 91.0) - 0.5) * 0.8), Vector3(-0.9 + k * 0.9, 0, -0.35)), 0, 0.0, true)
 	var brunnen := w.get_node_or_null("Brunnen")
 	if brunnen != null:
 		var t: Transform3D = (brunnen as Node3D).transform
@@ -1227,18 +1240,20 @@ func _menschen() -> void:
 			var r := 4.6 + WeltBauer._hash(Vector2(i, 1), 92.0) * 1.6
 			var p := Vector3(sin(wk) * r, 0.07, cos(wk) * r)
 			var blick := -p.normalized() if i % 3 != 0 else Vector3(cos(wk), 0, -sin(wk))
-			lagen.append(t * Transform3D(Basis(Vector3.UP, atan2(-blick.x, -blick.z)), p))
+			dazu.call(t * Transform3D(Basis(Vector3.UP, atan2(-blick.x, -blick.z)), p), 3 if i % 3 == 1 else 0, 0.0, true)
 	for gr in w.get_children():
 		if str(gr.name).begins_with("Front_cafe") or str(gr.name).begins_with("Front_baeckerei") or str(gr.name).begins_with("Front_imbiss"):  # text-ok: Knotennamen
 			var f: Transform3D = (gr as Node3D).transform
 			for k in 3:
-				lagen.append(f * Transform3D(Basis(Vector3.UP, PI * (0.6 + 0.5 * k)), Vector3(-3.0 + k * 2.2, 0.0, -8.6)))
+				dazu.call(f * Transform3D(Basis(Vector3.UP, PI * (0.6 + 0.5 * k)), Vector3(-3.0 + k * 2.2, 0.0, -8.6)), 0, 0.0, true)
 	var promenade := w.get_node_or_null("Uferpromenade")
 	if promenade != null:
 		var pp: Vector3 = (promenade as Node3D).position
 		for i in 8:
 			var x := pp.x - 160.0 + i * 41.0 + WeltBauer._hash(Vector2(i, 2), 93.0) * 10.0
-			lagen.append(Transform3D(Basis(Vector3.UP, PI + (WeltBauer._hash(Vector2(i, 3), 94.0) - 0.5) * 0.6), Vector3(x, 0.07, pp.z + 1.9)))
+			dazu.call(Transform3D(Basis(Vector3.UP, PI + (WeltBauer._hash(Vector2(i, 3), 94.0) - 0.5) * 0.6), Vector3(x, 0.07, pp.z + 1.9)), 0, 0.0, true)
+	_sitzende(dazu)
+	_gruppen(dazu)
 	if lagen.is_empty():
 		return
 	var mm := MultiMesh.new()
@@ -1246,21 +1261,102 @@ func _menschen() -> void:
 	mm.use_custom_data = true
 	mm.mesh = WeltRequisiten.figur()
 	mm.instance_count = lagen.size()
+	var daten: Array = []  # fuer Menschen (AP106): [Lage ohne Groesse, Groesse, Haltung]
+	var zaehler := {0: 0, 2: 0, 3: 0}
 	for i in lagen.size():
 		var z := Vector2(i, 7)
-		var groesse := 0.9 + WeltBauer._hash(z, 95.0) * 0.18
+		var g: float = groesse[i] if float(groesse[i]) > 0.0 else 0.9 + WeltBauer._hash(z, 95.0) * 0.18
 		var l: Transform3D = lagen[i]
-		mm.set_instance_transform(i, Transform3D(l.basis.scaled(Vector3.ONE * groesse), l.origin + Vector3(0, 0.12 if l.origin.y < 0.05 else 0.0, 0)))
-		mm.set_instance_custom_data(i, Color(WeltBauer._hash(z, 96.0) * 3.0, WeltBauer._hash(z, 97.0), WeltBauer._hash(z, 98.0), 0.0))
+		if anheben[i] and l.origin.y < 0.05:
+			l.origin.y += 0.12
+		mm.set_instance_transform(i, Transform3D(l.basis.scaled(Vector3.ONE * g), l.origin))
+		mm.set_instance_custom_data(i, Color(WeltBauer._hash(z, 96.0) * 3.0, WeltBauer._hash(z, 97.0), WeltBauer._hash(z, 98.0), float(haltung[i])))
+		daten.append([l, g, int(haltung[i])])
+		zaehler[int(haltung[i])] = int(zaehler.get(int(haltung[i]), 0)) + 1
 	var mi := MultiMeshInstance3D.new()
 	mi.name = "Leben_Wartende"  # text-ok: Knotenname
 	mi.multimesh = mm
 	var sm := ShaderMaterial.new()
 	sm.shader = FIGUR_SHADER
 	mi.material_override = sm
-	mi.visibility_range_end = 260.0 * w._sicht_faktor
+	# ohne Sichtweite: das MultiMesh reicht ueber die ganze Welt, Godot misst die Sichtweite von der Mitte seiner AABB
+	# aus; mit Sichtweite verschwanden die Leute ganz (AP105)
 	w.add_child(mi)
+	w.menschen = Menschen.new()  # AP106: umdrehen und gruessen
+	w.menschen.name = "Menschen"  # text-ok: Knotenname
+	w.add_child(w.menschen)
+	w.menschen.einrichten(mi, daten)
+	statistik["menschen"] = {"gesamt": lagen.size(), "stehen": zaehler[0], "sitzen": zaehler[2], "reden": zaehler[3]}
 	statistik["wartende"] = lagen.size()
+
+
+## Sitzende (AP105): Gaeste an den Cafetischen (je Tisch ein bis zwei Stuehle besetzt, Blick zum Tisch) und Leute auf
+## Baenken (etwa jede dritte Bank, ein oder zwei Personen). Hash der Lage, fest je Welt.
+func _sitzende(dazu: Callable) -> void:
+	for i in _tische.size():
+		var t: Transform3D = _tische[i]
+		var o := Vector2(t.origin.x, t.origin.z)
+		var z := WeltBauer._hash(o, 100.0)
+		if z < 0.25:
+			continue  # freier Tisch
+		# Stuehle bei z = -0,6 und +0,6 (Sitz 0,46 m): Gast auf dem Stuhl, Blick zur Tischmitte
+		dazu.call(t * Transform3D(Basis(Vector3.UP, PI), Vector3(0, 0, -0.66)), 2, 0.0, false)
+		if z > 0.55:
+			dazu.call(t * Transform3D(Basis(), Vector3(0, 0, 0.66)), 2, 0.0, false)
+	for i in w.baenke_lagen.size():
+		var b: Transform3D = w.baenke_lagen[i]
+		var o := Vector2(b.origin.x, b.origin.z)
+		var z := WeltBauer._hash(o, 101.0)
+		if z > 0.38:
+			continue
+		var x := -0.35 if z < 0.19 else 0.0
+		dazu.call(b * Transform3D(Basis(Vector3.UP, (WeltBauer._hash(o, 102.0) - 0.5) * 0.3), Vector3(x, 0, 0.04)), 2, 0.0, false)
+		if z < 0.19:
+			dazu.call(b * Transform3D(Basis(Vector3.UP, 0.25), Vector3(0.45, 0, 0.04)), 2, 0.0, false)
+
+
+## Gruppen (AP105): Nachbarn im Gespraech auf den Wohnwegen, Kinder am Wendehammer, Leute vor Laeden und auf dem
+## Rathausplatz. Redende gestikulieren (Haltung 3), Kinder sind 0,52 bis 0,68 so gross.
+func _gruppen(dazu: Callable) -> void:
+	var kreis := func(mitte: Vector3, n: int, r: float, saat: Vector2, kind: bool) -> void:
+		for k in n:
+			var wk := TAU * k / n + WeltBauer._hash(saat, 110.0 + k) * 0.6
+			var p := mitte + Vector3(sin(wk), 0, cos(wk)) * r
+			var zur := mitte - p
+			var g := lerpf(0.52, 0.68, WeltBauer._hash(saat, 120.0 + k)) if kind else 0.0
+			var art := 3 if (k % 2 == 0 or kind) else 0
+			dazu.call(Transform3D(Basis(Vector3.UP, atan2(-zur.x, -zur.z)), p), art, g, false)
+	for ww in w.wohnwege:
+		var anfang: Vector2 = ww[0]
+		var n: Vector2 = ww[1]
+		var laenge: float = ww[2]
+		var quer := Vector2(-n.y, n.x)
+		var y := WeltBauer.STRASSE_Y + 0.01
+		for g in 1 + int(WeltBauer._hash(anfang, 103.0) * 1.8):
+			var t := lerpf(16.0, laenge - 12.0, WeltBauer._hash(anfang, 104.0 + g))
+			var seite := 1.0 if WeltBauer._hash(anfang, 106.0 + g) < 0.5 else -1.0
+			var q := anfang + n * t + quer * seite * (float(ww[4]) * 0.5 - 0.9)
+			kreis.call(Vector3(q.x, y, q.y), 2 + int(WeltBauer._hash(anfang, 108.0 + g) * 1.9), 0.62, q, false)
+		if WeltBauer._hash(anfang, 109.0) < 0.75:
+			var e := anfang + n * (laenge + 1.5)
+			kreis.call(Vector3(e.x, y, e.y), 2 + int(WeltBauer._hash(anfang, 111.0) * 2.9), 1.3, e, true)
+	for o in w.karte["orte"]:
+		var id: String = o["id"]
+		if o.has("im") or not w.ort_positionen.has(id) or not (o["gebaeude"] in ["laden", "amt"]):
+			continue
+		var mitte: Vector3 = w.ort_positionen[id]
+		var m2 := Vector2(mitte.x, mitte.z)
+		if WeltBauer._hash(m2, 112.0) > 0.7 or not (w.region_bei(m2) in WeltBauer.ORTSREGIONEN):
+			continue
+		var art: Dictionary = w.karte["gebaeudearten"][o["gebaeude"]]
+		var basis := Basis(Vector3.UP, float(w.ort_drehung[id]))
+		var vorn := basis * Vector3((WeltBauer._hash(m2, 113.0) - 0.5) * float(art["breite"]) * 0.6, 0, -(float(art["tiefe"]) * 0.5 + 2.8))
+		kreis.call(Vector3(mitte.x, WeltBauer.GEHWEG_Y, mitte.z) + vorn, 2 + int(WeltBauer._hash(m2, 114.0) * 1.6), 0.6, m2, false)
+	var brunnen := w.get_node_or_null("Brunnen")
+	if brunnen != null:
+		var t: Transform3D = (brunnen as Node3D).transform
+		for p in [Vector3(-10.5, 0.07, 6.0), Vector3(11.0, 0.07, 4.5), Vector3(2.0, 0.07, 11.5)]:
+			kreis.call(t * (p as Vector3), 3, 0.65, Vector2(p.x, p.z), false)
 
 
 ## Lichtflecken (AP92, Nr. 94): unter jedem Laternenkopf eine additive Scheibe (lichtkegel.gdshader), Durchmesser 13 m.

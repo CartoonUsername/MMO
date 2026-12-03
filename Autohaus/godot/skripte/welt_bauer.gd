@@ -23,6 +23,8 @@ var _loch_raster: Dictionary = {}        ## Vector2i(8-m-Zelle) -> Indizes in sc
 var laternen_lagen: Array = []           ## Lagen der Strassenlaternen (AP92: Lichtflecken am Abend)
 var haltestellen: Array = []             ## Lagen der Wartehaeuschen (AP90: Wartende)
 var parkbuchten: Array = []              ## [Vector2 Mitte, Winkel] der Autos am Strassenrand (AP89: gepflasterte Buchten)
+var baenke_lagen: Array = []             ## Lagen aller Baenke, Sitz nach -Z (AP105: Leute sitzen darauf)
+var menschen: Menschen                   ## Begegnungen: umdrehen und gruessen (AP106)
 
 
 func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> void:
@@ -1928,6 +1930,7 @@ func _requisiten() -> void:
 				else:
 					mast_vorher = null
 	haltestellen = (lagen["haltestelle"] as Array).duplicate()  # AP90: Wartende
+	baenke_lagen.append_array(lagen["bank"])  # AP105: Sitzende
 	lagen["heuballen"] = _heuballen()
 	var formen := {"linde": WeltRequisiten.linde(), "bank": WeltRequisiten.bank(), "poller": WeltRequisiten.poller(),
 		"haltestelle": WeltRequisiten.haltestelle(), "ortstafel": WeltRequisiten.ortstafel(),

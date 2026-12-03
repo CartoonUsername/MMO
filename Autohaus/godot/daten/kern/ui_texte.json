@@ -3778,6 +3778,36 @@
       "en": "Offer an extra instead of a discount",
       "bildschirm": "verhandlung"
     },
+    "welt.gruss_moin.zeile": {
+      "de": "Moin!",
+      "en": "Morning!",
+      "bildschirm": "welt"
+    },
+    "welt.gruss_tag.zeile": {
+      "de": "Guten Tag auch.",
+      "en": "Good day to you.",
+      "bildschirm": "welt"
+    },
+    "welt.gruss_auto.zeile": {
+      "de": "Schöner Wagen, den Sie da haben.",
+      "en": "Nice car you have there.",
+      "bildschirm": "welt"
+    },
+    "welt.gruss_wetter.zeile": {
+      "de": "Was für ein Wetter heute!",
+      "en": "What weather today!",
+      "bildschirm": "welt"
+    },
+    "welt.gruss_hof.zeile": {
+      "de": "Sie sind doch vom Hof Dornegg?",
+      "en": "Aren't you from the Dornegg yard?",
+      "bildschirm": "welt"
+    },
+    "welt.gruss_kaufen.zeile": {
+      "de": "Na, heute schon ein Auto verkauft?",
+      "en": "Sold a car today yet?",
+      "bildschirm": "welt"
+    },
     "welt.angefahren.zeile": {
       "de": "Angefahren! Der andere Wagen hält mit Warnblinker an.",
       "en": "Bump! The other car stops with its hazard lights on.",

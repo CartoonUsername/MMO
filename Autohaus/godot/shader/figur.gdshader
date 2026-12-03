@@ -1,7 +1,9 @@
-// Menschen in der Welt (AP90; Vorschlag Claude 2026-12-02): ein Mesh fuer alle, Gehbewegung und Kleidung im Shader.
-// INSTANCE_CUSTOM: r = gegangener Weg in Metern (Beine und Arme schwingen dazu, eine Doppelschrittlaenge 1,4 m),
-// g = Farbton der Jacke, b = Variante (Hose, Haut, Haare, Helligkeit), a = 1 geht, 0 steht.
-// Mesh: UV.x = Glied, UV.y = Drehpunkthoehe, UV2.x = Bereich (0 Vertexfarbe, 1 Jacke, 2 Hose, 3 Haut, 4 Haare).
+// Menschen in der Welt (AP90; Vorschlag Claude 2026-12-02): ein Mesh fuer alle, Haltung und Kleidung im Shader.
+// INSTANCE_CUSTOM: r = gegangener Weg in Metern (Beine und Arme schwingen dazu, eine Doppelschrittlaenge 1,4 m; bei
+// Stehenden die Phase fuer Gesten), g = Farbton der Jacke, b = Variante (Hose, Haut, Haare, Helligkeit),
+// a = Haltung (AP105): 0 steht, 1 geht, 2 sitzt, 3 redet (steht und gestikuliert).
+// Mesh: UV.x = Glied (1/2 Oberschenkel, 3/4 Arm, 5/6 Unterschenkel), UV.y = Drehpunkthoehe (Huefte 0,9, Knie 0,5,
+// Schulter 1,45), UV2.x = Bereich (0 Vertexfarbe, 1 Jacke, 2 Hose, 3 Haut, 4 Haare).
 shader_type spatial;
 
 global uniform float nass;
@@ -12,28 +14,47 @@ vec3 hsv(vec3 c) {
 	return c.z * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), c.y);
 }
 
+// Drehung um die X-Achse durch die Hoehe `dreh` (positiv: Glied schwingt nach vorn, -Z).
+vec3 dreh_x(vec3 v, float dreh, float w) {
+	float y = v.y - dreh;
+	return vec3(v.x, dreh + y * cos(w) - v.z * sin(w), y * sin(w) + v.z * cos(w));
+}
+
 void vertex() {
 	float weg = INSTANCE_CUSTOM.r;
 	float stil = INSTANCE_CUSTOM.b;
-	float geht = INSTANCE_CUSTOM.a;
+	float haltung = INSTANCE_CUSTOM.a;
+	float geht = step(0.5, haltung) * step(haltung, 1.5);
+	float sitzt = step(1.5, haltung) * step(haltung, 2.5);
+	float redet = step(2.5, haltung);
 	float glied = UV.x;
 	float dreh = UV.y;
 	float schritt = sin(weg * 6.2831853 / 1.4);
-	float w = 0.0;
-	if (glied > 0.5 && glied < 1.5) { w = schritt * 0.42; }
-	else if (glied > 1.5 && glied < 2.5) { w = -schritt * 0.42; }
-	else if (glied > 2.5 && glied < 3.5) { w = -schritt * 0.32; }
-	else if (glied > 3.5) { w = schritt * 0.32; }
-	w *= geht;
-	if (glied < 2.5 && glied > 0.5 && geht < 0.5) { w = 0.0; }
+	// links: Oberschenkel 1, Arm 3, Unterschenkel 5
+	float links = (glied < 1.5 || (glied > 2.5 && glied < 3.5) || (glied > 4.5 && glied < 5.5)) ? 1.0 : -1.0;
+	float w_bein = mix(links * schritt * 0.42 * geht, 1.5, sitzt);
+	float knie = mix(max(0.0, -links * schritt) * 0.55 * geht, 1.5, sitzt);
+	// Reden: der rechte Arm hebt sich in Wellen (Phase je Person), der linke bleibt locker
+	float geste = (0.35 + 0.35 * sin(TIME * 2.3 + weg * 7.0)) * step(0.0, sin(TIME * 0.7 + weg * 3.0)) * step(links, 0.0);
+	float w_arm = links * -schritt * 0.32 * geht + 0.45 * sitzt + geste * redet;
 	vec3 v = VERTEX;
-	float y = v.y - dreh;
-	if (glied > 0.5) {
-		VERTEX.y = dreh + y * cos(w) - v.z * sin(w);
-		VERTEX.z = y * sin(w) + v.z * cos(w);
-		NORMAL = vec3(NORMAL.x, NORMAL.y * cos(w) - NORMAL.z * sin(w), NORMAL.y * sin(w) + NORMAL.z * cos(w));
+	vec3 n = NORMAL;
+	if (glied > 4.5) {
+		v = dreh_x(v, dreh, -knie);
+		n = dreh_x(n, 0.0, -knie);
+		v = dreh_x(v, 0.9, w_bein);
+		n = dreh_x(n, 0.0, w_bein);
+	} else if (glied > 2.5) {
+		v = dreh_x(v, dreh, w_arm);
+		n = dreh_x(n, 0.0, w_arm);
+	} else if (glied > 0.5) {
+		v = dreh_x(v, dreh, w_bein);
+		n = dreh_x(n, 0.0, w_bein);
 	}
-	VERTEX.y += abs(schritt) * 0.025 * geht;
+	v.y += abs(schritt) * 0.025 * geht - 0.44 * sitzt;
+	v.x += sin(TIME * 1.1 + weg * 5.0) * 0.012 * redet * (v.y / 1.7);  // leichtes Wiegen beim Reden
+	VERTEX = v;
+	NORMAL = n;
 	// Farben
 	float bereich = UV2.x;
 	vec3 jacke = hsv(vec3(INSTANCE_CUSTOM.g, 0.15 + 0.4 * fract(stil * 3.7), 0.28 + 0.45 * fract(stil * 5.3)));
