@@ -236,3 +236,19 @@ Markennamen stehen im Kanon, und `docs/kapitel/00-Kanon.md` Abschnitt 14 verbiet
 | Suchanfragen insgesamt | 76 (einzelne Namen, teils mit Wiederholung für Ersatznamen) |
 
 **Lehre für künftige Kapitel:** Von 76 Suchen haben 11 einen Treffer gebracht, der zum Umbenennen führte – das sind **14 Prozent**. Erfundene Namen sind also keineswegs automatisch frei. Besonders anfällig waren drei Muster: (1) kurze Wörter mit einem Buchstaben Abstand zu einem bekannten Modell (Pulsan/Pulsar, Saleon/Saleen), (2) lateinisch klingende Kunstwörter, die als Pharma- oder Medizintechnikmarke schon existieren (Veritor, Corvent), (3) Wortfelder, die in der Elektrobranche dicht besetzt sind (Amper…, …volt). Wer neue Namen erfindet, sollte diese drei Muster meiden – oder von vornherein mit Prüfung rechnen.
+
+---
+
+## 9. Nachtrag AP115 (2026-12-03): zwei Marken für die Spitze
+
+Neue Segmente bis zum Hypercar (V30) brauchen Marken, die es dort geben kann. Gleiches Verfahren wie oben (Websuche, ein Name je Abfrage, 2026-12-03), **Vorschlag (Claude, autorisiert)**. Zusätzlich geprüft: **Klangnähe zu einer bekannten Sportwagen- oder Luxusmarke**, weil dieses Feld besonders dicht besetzt ist.
+
+| Marke | Suchbegriff | Ergebnis der Suche | Risiko | Entscheidung |
+|---|---|---|---|---|
+| **Morvanti** | `"Morvanti" car brand company` | Kein Treffer. Nächste: **Moretti Motor Company** (Italien, 1925–1989), **Morgan Motor Company** (Großbritannien), **Moto Morini**. Anderer Wortstamm. | niedrig | behalten (Supersportler und Hypercar) |
+| **Halvaren** | `"Halvaren" brand company car` | Kein Treffer. Nächste: **Halvorsen Bilverksted AS** (Werkstatt, Norwegen), **Hallgren Biler** (Händler, Dänemark). Keine Hersteller, anderer Stamm. | niedrig | behalten (Luxuslimousine) |
+
+| Verworfener Name | war gedacht als | Grund | Ersatz |
+|---|---|---|---|
+| **Vescari** | Supersportmarke | Suche ohne Treffer, aber Rhythmus und Endung „-ari“ liegen zu nah an der bekanntesten italienischen Sportwagenmarke (Klangnähe, Muster 1 oben). | **Morvanti** |
+| **Corvenne** | Luxusmarke | Suche ohne Treffer, aber „Corve…“ liegt zu nah am Namen eines bekannten amerikanischen Sportwagenmodells. | **Halvaren** |
