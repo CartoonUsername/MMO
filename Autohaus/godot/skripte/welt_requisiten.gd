@@ -85,6 +85,80 @@ static func satteldach() -> ArrayMesh:
 	return _fertig(st)
 
 
+# ------------------------------------------------------------------ Runde 12 (AP103; Vorschlag Claude 2026-12-03)
+## Vieleck als Faecher in den SurfaceTool (Ecken gegen den Uhrzeigersinn von aussen gesehen), Normale aus den Ecken.
+static func _flaeche(st: SurfaceTool, ecken: Array, farbe: Color) -> void:
+	var n: Vector3 = (ecken[1] - ecken[0]).cross(ecken[2] - ecken[0]).normalized()
+	for i in range(1, ecken.size() - 1):
+		for v in [ecken[0], ecken[i], ecken[i + 1]]:
+			st.set_color(farbe)
+			st.set_normal(n)
+			st.add_vertex(v)
+
+
+## Walmdach: Grundflaeche 1 x 1 bei y = 0, First entlang X von -0,25 bis 0,25 in Hoehe 1; vier geneigte Flaechen,
+## keine Giebel (Oberdorne, Seegrund).
+static func walmdach() -> ArrayMesh:
+	var st := _neu()
+	var a := Vector3(-0.5, 0, -0.5)
+	var b := Vector3(0.5, 0, -0.5)
+	var c := Vector3(0.5, 0, 0.5)
+	var d := Vector3(-0.5, 0, 0.5)
+	var f1 := Vector3(-0.25, 1, 0)
+	var f2 := Vector3(0.25, 1, 0)
+	_flaeche(st, [a, f1, f2, b], Color.WHITE)
+	_flaeche(st, [c, f2, f1, d], Color.WHITE)
+	_flaeche(st, [d, f1, a], Color.WHITE)
+	_flaeche(st, [b, f2, c], Color.WHITE)
+	return _fertig(st)
+
+
+## Mansarddach: unten steile Flaechen bis 0,65 Hoehe (um 0,4 eingerueckt), darueber ein flaches Satteldach mit grauen
+## Giebeln; Grundflaeche 1 x 1, First entlang X in Hoehe 1 (Mitte, Villen in Seegrund).
+static func mansarddach() -> ArrayMesh:
+	var st := _neu()
+	var a := Vector3(-0.5, 0, -0.5)
+	var b := Vector3(0.5, 0, -0.5)
+	var c := Vector3(0.5, 0, 0.5)
+	var d := Vector3(-0.5, 0, 0.5)
+	var k := 0.5 - 0.4 * 0.5  # Einrueckung der Knickkante zur Mitte hin
+	var ka := Vector3(-0.5, 0.65, -k)
+	var kb := Vector3(0.5, 0.65, -k)
+	var kc := Vector3(0.5, 0.65, k)
+	var kd := Vector3(-0.5, 0.65, k)
+	var f1 := Vector3(-0.5, 1, 0)
+	var f2 := Vector3(0.5, 1, 0)
+	var giebel := Color(0.62, 0.60, 0.56)
+	_flaeche(st, [a, ka, kb, b], Color.WHITE)
+	_flaeche(st, [c, kc, kd, d], Color.WHITE)
+	_flaeche(st, [ka, f1, f2, kb], Color.WHITE)
+	_flaeche(st, [kc, f2, f1, kd], Color.WHITE)
+	_flaeche(st, [a, d, kd, f1, ka], giebel)
+	_flaeche(st, [b, kb, f2, kc, c], giebel)
+	return _fertig(st)
+
+
+## Gaube (Dachfenster): kleines Haus mit eigenem Satteldach und Fenster nach -Z, 1,5 m breit, 1,3 m hoch, 1,6 m tief;
+## Fuss im Ursprung. Das Fenster leuchtet abends schwach (Alpha < 1 im Requisiten-Shader).
+static func gaube() -> ArrayMesh:
+	var st := _neu()
+	var wand := Color(0.80, 0.78, 0.74)
+	kiste(st, Vector3(1.5, 1.0, 1.6), Vector3(0, 0.5, 0.2), wand)
+	kiste(st, Vector3(0.9, 0.62, 0.05), Vector3(0, 0.52, -0.61), Color(0.20, 0.24, 0.28, 0.6))
+	kiste(st, Vector3(1.0, 0.07, 0.08), Vector3(0, 0.18, -0.63), WEISS)
+	var a := Vector3(-0.85, 1.0, -0.65)
+	var b := Vector3(0.85, 1.0, -0.65)
+	var c := Vector3(0.85, 1.0, 1.0)
+	var d := Vector3(-0.85, 1.0, 1.0)
+	var f1 := Vector3(0, 1.5, -0.65)
+	var f2 := Vector3(0, 1.5, 1.0)
+	var ziegel := Color(0.46, 0.24, 0.18)
+	_flaeche(st, [a, d, f2, f1], ziegel)
+	_flaeche(st, [b, f1, f2, c], ziegel)
+	_flaeche(st, [a, f1, b], wand)
+	return _fertig(st)
+
+
 ## Material fuer alle Requisiten: Albedo aus Vertex- mal Instanzfarbe; Teile mit Alpha < 1 leuchten abends (AP71).
 const REQUISIT_SHADER := preload("res://shader/requisit.gdshader")
 const LEUCHTE := Color(1.0, 0.92, 0.75, 0.0)  ## Vertexfarbe fuer Leuchtflaechen
@@ -94,6 +168,16 @@ static func material(rauheit: float = 0.8) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = REQUISIT_SHADER
 	m.set_shader_parameter("rauheit", rauheit)
+	return m
+
+
+## Material fuer Ziegeldaecher (AP103): Ziegelreihen, Moos, Schnee und Naesse aus der Weltlage.
+const DACH_SHADER := preload("res://shader/dach.gdshader")
+
+
+static func dach_material() -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = DACH_SHADER
 	return m
 
 

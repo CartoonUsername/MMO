@@ -1335,17 +1335,41 @@ const PARK_TYPEN := {"seegrund": ["oberklasse", "cabrio_roadster", "suv_gelaende
 	"grauthal_mitte": ["kompaktklasse", "mittelklasse", "kleinstwagen", "oberklasse"]}
 const PARK_FARBEN := ["silber", "schwarz", "weiss", "dunkelblau", "rot", "grau", "gruen", "blau"]
 const PARK_HOECHSTENS := 120  # AP83: dazu Stellflaechen an Nordkranz und Auktionshalle
-const SATTELDACH_REGIONEN := ["seegrund", "oberdorne"]
-const DACHFARBEN := [Color(0.50, 0.24, 0.17), Color(0.42, 0.20, 0.15), Color(0.26, 0.26, 0.28), Color(0.36, 0.30, 0.26)]
+## Ziegelrot, Altrot, Anthrazit, Braun, Schiefergrau (AP103: dazu Schiefer fuer Mansarden und Villen)
+const DACHFARBEN := [Color(0.50, 0.24, 0.17), Color(0.42, 0.20, 0.15), Color(0.26, 0.26, 0.28), Color(0.36, 0.30, 0.26),
+	Color(0.30, 0.32, 0.36), Color(0.55, 0.30, 0.20)]
+## Dachhoehe als Anteil der kurzen Hausseite je Form (Gestaltung, keine Spielzahl)
+const DACHHOEHE := {"sattel": 0.38, "walm": 0.40, "mansard": 0.52}
 
 
 static func _hash(p: Vector2, k: float) -> float:
 	return fposmod(sin(p.x * 12.9898 + p.y * 78.233 + k * 37.719) * 43758.5453, 1.0)
 
 
+## Dachform je Haus (AP103; Vorschlag Claude 2026-12-03) aus einem Hash der Lage: Seegrund Sattel, Walm und Mansarde
+## (Villen), Oberdorne Sattel und Walm (Hoefe), Walbek niedrige Haeuser mit Satteldach, Mitte Mansarde auf Teilen der
+## Gruenderzeitbloecke, Siedlungen Sattel und Walm mit einzelnen Mansarden. "" = Flachdach (Attika oder Sheddach).
+func _dachform(m: Vector2, h: float, region: String, siedlung: bool) -> String:
+	var z := _hash(m, 1.0)
+	if siedlung:
+		return "sattel" if z < 0.45 else ("walm" if z < 0.82 else "mansard")
+	match region:
+		"seegrund":
+			return "sattel" if z < 0.35 else ("walm" if z < 0.68 else "mansard")
+		"oberdorne":
+			return "sattel" if z < 0.62 else "walm"
+		"walbek":
+			return "sattel" if h < 9.0 and z < 0.5 else ""
+		"grauthal_mitte":
+			return "mansard" if h < 16.0 and z < 0.55 else ""
+	return ""
+
+
 func _hausdetails() -> void:
-	var dach: Array = []
-	var dach_farben: Array = []
+	var daecher := {"sattel": [], "walm": [], "mansard": []}
+	var daecher_farben := {"sattel": [], "walm": [], "mansard": []}
+	var gauben: Array = []
+	var gauben_farben: Array = []
 	var attika: Array = []
 	var attika_farben: Array = []
 	var aufbau: Array = []
@@ -1366,13 +1390,39 @@ func _hausdetails() -> void:
 		var farbe: Color = d["farbe"]
 		sockel.append(Transform3D(basis.scaled_local(Vector3(br + 0.12, 0.8, tf + 0.12)), Vector3(m.x, 0.4, m.y)))
 		sockel_farben.append(farbe.darkened(0.45))
-		var sattel: bool = region in SATTELDACH_REGIONEN or (region == "walbek" and h < 9.0 and _hash(m, 1.0) < 0.5)
-		if sattel:
+		var form := _dachform(m, h, region, bool(d.get("siedlung", false)))
+		if form != "":
+			# AP103: First entlang der langen Seite; Dachhoehe je Form (Mansarde steiler und hoeher)
 			var lang := maxf(br, tf)
 			var kurz := minf(br, tf)
 			var dreh := basis if br >= tf else basis * Basis(Vector3.UP, PI * 0.5)
-			dach.append(Transform3D(dreh.scaled_local(Vector3(lang + 0.8, kurz * 0.38, kurz + 0.8)), Vector3(m.x, h, m.y)))
-			dach_farben.append(DACHFARBEN[int(_hash(m, 2.0) * DACHFARBEN.size()) % DACHFARBEN.size()])
+			var dachhoehe: float = minf(kurz * float(DACHHOEHE[form]), 6.0)  # breite Bloecke: Dach nicht hoeher als 6 m
+			var lage := Transform3D(dreh.scaled_local(Vector3(lang + 0.8, dachhoehe, kurz + 0.8)), Vector3(m.x, h, m.y))
+			var dfarbe: Color = DACHFARBEN[int(_hash(m, 2.0) * DACHFARBEN.size()) % DACHFARBEN.size()]
+			daecher[form].append(lage)
+			daecher_farben[form].append(dfarbe)
+			if form in ["sattel", "mansard"] and lang >= 8.0:
+				# Gauben auf beiden Langseiten: beim Satteldach auf einem Drittel der Flaeche, bei der Mansarde auf dem
+				# steilen Unterteil; Fuss knapp unter der Dachflaeche, der Rest steckt im Dach
+				# Gaube 1,6 m tief, in der Tiefe 1,6-fach gestreckt, damit ihr First auch auf flacheren Daechern im Dach endet
+				var halb := (kurz + 0.8) * 0.5
+				var vorn := halb * (0.7 if form == "sattel" else 0.86)  # Fensterwand
+				var y_vorn: float = h + (dachhoehe * (1.0 - vorn / halb) if form == "sattel" else dachhoehe * 0.65 * (halb - vorn) / (halb * 0.4))
+				var groesse := clampf(kurz / 9.0, 0.75, 1.25)
+				var tiefe := groesse * 1.6
+				var anzahl := clampi(int(lang / 5.0), 1, 3)
+				for seite in [-1.0, 1.0]:
+					if _hash(m, 31.0 + seite) < 0.25:
+						continue  # manche Seite ohne Gaube
+					for k in anzahl:
+						var x := (float(k) - (anzahl - 1) * 0.5) * (lang / maxf(anzahl, 1)) * 0.8
+						var g_basis := dreh * (Basis() if seite < 0.0 else Basis(Vector3.UP, PI))
+						var p := Vector3(m.x, y_vorn - 0.08, m.y) + dreh * Vector3(x, 0, seite * (vorn - 0.6 * tiefe))
+						gauben.append(Transform3D(g_basis.scaled_local(Vector3(groesse, groesse, tiefe)), p))
+						gauben_farben.append(Color.WHITE)
+			if _hash(m, 23.0) < (0.6 if region == "oberdorne" else 0.4):
+				var oben := Vector3(m.x, h + dachhoehe * 0.62, m.y) + dreh * Vector3(lang * 0.22, 0, (kurz + 0.8) * 0.12)
+				schornsteine.append(Transform3D(dreh, oben))
 		elif region == "walbek" and _hash(m, 14.0) < 0.55:
 			# alte Drahtzieherei: Sheddach mit Glasflaechen (Nr. 38)
 			shed.append(Transform3D(basis.scaled_local(Vector3(br, 2.4, tf)), Vector3(m.x, h, m.y)))
@@ -1390,19 +1440,22 @@ func _hausdetails() -> void:
 			var entlang := Vector2(-zs.y, zs.x) * (1.0 if _hash(m, 22.0) < 0.5 else -1.0)
 			var q: Vector2 = m + entlang * (br * 0.5 + 1.8) + zs * (tf * 0.5 - 2.6)
 			_parkplaetze.append([q, atan2(zs.x, zs.y), region])
-		if sattel and region == "oberdorne" and _hash(m, 23.0) < 0.6:
-			var kurz2 := minf(br, tf)
-			var oben := Vector3(m.x, h + kurz2 * 0.38 * 0.55, m.y) + basis * Vector3(br * 0.22, 0, tf * 0.18)
-			schornsteine.append(Transform3D(basis, oben))
-		if region == "seegrund":
+		if region == "seegrund" or d.get("siedlung", false):
+			# AP104: Hecke parallel zur Strasse; die Strasse liegt entlang der lokalen X-Achse (Breite), die Hecke
+			# laeuft entlang Z (Tiefe). Frueher quer gestellt, sie ragte in Gehweg und Wohnweg.
 			var s: Vector2 = d["zur_strasse"]
-			var q: Vector2 = m + s * (tf * 0.5 + 2.2)
-			hecke.append(Transform3D(basis.scaled_local(Vector3(br * 0.95, 1.2, 0.8)), Vector3(q.x, 0.6, q.y)))
+			var q: Vector2 = m + s * (br * 0.5 + 2.0)
+			hecke.append(Transform3D(basis.scaled_local(Vector3(0.8, 1.1, tf * 0.95)), Vector3(q.x, 0.55, q.y)))
 			hecke_farben.append(Color.from_hsv(0.27 + _hash(m, 5.0) * 0.05, 0.45, 0.30 + _hash(m, 6.0) * 0.08))
 	var mat := WeltRequisiten.material(0.9)
 	var wuerfel := WeltRequisiten.einheitswuerfel()
 	_kacheln("Haus_Sockel", wuerfel, sockel, sockel_farben, mat, 900.0)  # text-ok: Knotenname
-	_kacheln("Haus_Satteldach", WeltRequisiten.satteldach(), dach, dach_farben, mat, 5000.0)  # text-ok: Knotenname
+	# Daecher weltweit je Form ein MultiMesh ohne Sichtweite (von weitem sichtbar, wenige Zeichenaufrufe, AP103)
+	var dmat := WeltRequisiten.dach_material()
+	_mm_global("Haus_Satteldach", WeltRequisiten.satteldach(), daecher["sattel"], daecher_farben["sattel"], dmat)  # text-ok: Knotenname
+	_mm_global("Haus_Walmdach", WeltRequisiten.walmdach(), daecher["walm"], daecher_farben["walm"], dmat)  # text-ok: Knotenname
+	_mm_global("Haus_Mansarddach", WeltRequisiten.mansarddach(), daecher["mansard"], daecher_farben["mansard"], dmat)  # text-ok: Knotenname
+	_mm_global("Haus_Gauben", WeltRequisiten.gaube(), gauben, gauben_farben, mat)  # text-ok: Knotenname
 	_kacheln("Haus_Attika", wuerfel, attika, attika_farben, mat, 5000.0)  # text-ok: Knotenname
 	var grau: Array = []
 	for i in aufbau.size():
@@ -1418,7 +1471,9 @@ func _hausdetails() -> void:
 		var r := _rauch()
 		r.position = (schornsteine[i] as Transform3D).origin + Vector3(0, 1.8, 0)
 		add_child(r)
-	statistik["hausdetails"] = {"sheddach": shed.size(), "satteldach": dach.size(), "attika": attika.size(), "dachaufbau": aufbau.size(), "hecke": hecke.size()}
+	statistik["hausdetails"] = {"sheddach": shed.size(), "satteldach": daecher["sattel"].size(), "walmdach": daecher["walm"].size(),
+		"mansarddach": daecher["mansard"].size(), "gauben": gauben.size(), "schornsteine": schornsteine.size(),
+		"attika": attika.size(), "dachaufbau": aufbau.size(), "hecke": hecke.size()}
 	if _ortsbild != null:
 		_ortsbild.einfahrten(_haus_details)  # Seegrund: Kies, Doppelgarage, Briefkasten, Bootsanhaenger (AP88)
 	_haus_details.clear()
@@ -1820,6 +1875,27 @@ func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Mate
 		if sicht <= 450.0:  # Kleinteile werfen keinen eigenen Schatten: jede Schattenstufe zeichnet sie sonst erneut (AP84)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
+
+
+## Ein MultiMesh fuer die ganze Welt ohne Sichtweite (AP103): fuer grosse Teile, die man von weitem sieht (Daecher).
+## Keine Sichtweite setzen: Godot misst sie von der Mitte der Welt-AABB aus, das Ganze verschwaende sonst auf einmal.
+func _mm_global(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Material) -> void:
+	if lagen_.is_empty():
+		return
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = not farben.is_empty()
+	mm.mesh = form
+	mm.instance_count = lagen_.size()
+	for i in lagen_.size():
+		mm.set_instance_transform(i, lagen_[i])
+		if mm.use_colors:
+			mm.set_instance_color(i, farben[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.name = name_
+	mi.multimesh = mm
+	mi.material_override = mat
+	add_child(mi)
 
 
 ## Punkte alle `schritt` Meter entlang einer Linie: [Punkt, Richtung].
