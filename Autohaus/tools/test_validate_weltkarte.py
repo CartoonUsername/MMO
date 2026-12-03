@@ -68,6 +68,18 @@ class Weltkarte(unittest.TestCase):
         self.assertTrue(any("W9" in f and "fussgaenger" in f for f in fehler), "nur 23 Stundenwerte")
         self.assertTrue(any("W9" in f and "kinder" in f for f in fehler), "Zeitfenster verkehrt herum")
         self.assertTrue(any("W9" in f and "hunde" in f for f in fehler), "zu viele Hunde")
+        k = copy.deepcopy(KARTE)
+        k["platzleben"]["platz"] = "atlantisplatz"  # AP110: gibt es nicht auf der Karte
+        k["platzleben"]["markt"]["tage"] = [2, 7]
+        k["platzleben"]["innung"]["monat"] = 13
+        k["baustellen"]["arbeiter_je_baustelle"] = [4, 2]
+        k["baustellen"]["zeit"] = [960, 420]
+        fehler = V.pruefe(k, WELT)
+        self.assertTrue(any("W10" in f and "atlantisplatz" in f for f in fehler), "Platz nicht auf der Karte")
+        self.assertTrue(any("W10" in f and "markt.tage" in f for f in fehler), "Wochentag 7")
+        self.assertTrue(any("W10" in f and "innung.monat" in f for f in fehler), "Monat 13")
+        self.assertTrue(any("W10" in f and "arbeiter" in f for f in fehler), "min groesser max")
+        self.assertTrue(any("W10 Baustellen: zeit" in f for f in fehler), "Arbeitszeit verkehrt herum")
 
 
 if __name__ == "__main__":

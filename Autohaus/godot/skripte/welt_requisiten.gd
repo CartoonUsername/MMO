@@ -1256,3 +1256,490 @@ static func _figurteil_lage(st: SurfaceTool, form: PrimitiveMesh, lage: Transfor
 		st.set_uv2(Vector2(bereich, 0.0))
 		st.set_normal((lage.basis * normalen[i]).normalized())
 		st.add_vertex(lage * ecken[i])
+
+
+# ------------------------------------------------------------------ Runde 14 (AP110-AP112)
+## Duenne Flaeche (Tuch, Plane) von beiden Seiten sichtbar, beliebig viele Ecken (Faecher um die erste Ecke).
+static func _tuch(st: SurfaceTool, ecken: Array, farbe: Color) -> void:
+	_flaeche(st, ecken, farbe)
+	var rueck := ecken.duplicate()
+	rueck.reverse()
+	_flaeche(st, rueck, farbe)
+
+
+## Kegel (Sandhaufen, Aushub, Karussellspitze) als PrimitiveMesh: unten Radius r, oben spitz zulaufend auf r_oben.
+static func kegel(st: SurfaceTool, r: float, r_oben: float, hoehe: float, lage: Transform3D, farbe: Color, segmente: int = 10) -> void:
+	var c := CylinderMesh.new()
+	c.bottom_radius = r
+	c.top_radius = r_oben
+	c.height = hoehe
+	c.radial_segments = segmente
+	c.rings = 1
+	teil(st, c, lage, farbe)
+
+
+## Stab zwischen zwei Punkten (Seile, Rohre, Streben), Querschnitt dicke x dicke.
+static func stab(st: SurfaceTool, von: Vector3, bis: Vector3, dicke: float, farbe: Color) -> void:
+	var d := bis - von
+	if d.length() < 0.001:
+		return
+	var oben := Vector3.UP if absf(d.normalized().dot(Vector3.UP)) < 0.99 else Vector3.RIGHT
+	balken(st, Vector3(dicke, dicke, d.length()), Transform3D(Basis.looking_at(d, oben), (von + bis) * 0.5), farbe)
+
+
+const MARKT_MARKISEN := [[Color(0.72, 0.16, 0.13), Color(0.93, 0.91, 0.86)], [Color(0.16, 0.38, 0.28), Color(0.93, 0.91, 0.86)],
+	[Color(0.18, 0.30, 0.55), Color(0.93, 0.91, 0.86)], [Color(0.86, 0.58, 0.12), Color(0.93, 0.91, 0.86)],
+	[Color(0.45, 0.20, 0.40), Color(0.93, 0.91, 0.86)]]
+## Waren je Standart: 0 Obst, 1 Gemuese, 2 Blumen, 3 Kaese und Brot, 4 Fisch (Gruentoene so, dass der Requisiten-Shader
+## sie nicht fuer Laub haelt: kein Wiegen im Wind, kein Herbstlaub).
+const MARKT_WAREN := [
+	[Color(0.80, 0.12, 0.10), Color(0.95, 0.78, 0.15), Color(0.95, 0.50, 0.10), Color(0.66, 0.72, 0.25), Color(0.40, 0.10, 0.30), Color(0.90, 0.85, 0.30)],
+	[Color(0.38, 0.58, 0.47), Color(0.92, 0.45, 0.10), Color(0.82, 0.14, 0.10), Color(0.45, 0.22, 0.45), Color(0.80, 0.72, 0.50), Color(0.30, 0.50, 0.42)],
+	[Color(0.92, 0.45, 0.62), Color(0.95, 0.95, 0.92), Color(0.95, 0.80, 0.15), Color(0.55, 0.30, 0.70), Color(0.85, 0.15, 0.20), Color(0.95, 0.60, 0.20)],
+	[Color(0.95, 0.80, 0.35), Color(0.62, 0.40, 0.20), Color(0.90, 0.70, 0.25), Color(0.55, 0.32, 0.16), Color(0.96, 0.92, 0.80), Color(0.80, 0.55, 0.25)],
+	[Color(0.85, 0.88, 0.90), Color(0.60, 0.64, 0.68), Color(0.85, 0.45, 0.35), Color(0.95, 0.85, 0.20), Color(0.70, 0.74, 0.78), Color(0.90, 0.92, 0.94)]]
+const MARKT_STAND_BREITE := 3.2  ## Abstand der Staende in einer Reihe: 3,6 m
+
+
+## Marktstand (AP110), Ursprung Mitte am Boden, Kundschaft vor -Z: Tisch mit Tuch, Gestell, gestreifte Markise mit
+## Volant (vorn 2,25 m, hinten 2,55 m), sechs Kisten mit Ware, Preisschilder, Kistenstapel hinter dem Stand.
+static func marktstand(v: int) -> ArrayMesh:
+	var st := _neu()
+	var mk: Array = MARKT_MARKISEN[v % MARKT_MARKISEN.size()]
+	var waren: Array = MARKT_WAREN[v % MARKT_WAREN.size()]
+	kiste(st, Vector3(3.0, 0.05, 1.1), Vector3(0, 0.86, 0), WEISS)
+	kiste(st, Vector3(3.0, 0.8, 0.02), Vector3(0, 0.46, -0.56), mk[0])
+	kiste(st, Vector3(0.02, 0.8, 1.1), Vector3(-1.5, 0.46, 0), mk[0])
+	kiste(st, Vector3(0.02, 0.8, 1.1), Vector3(1.5, 0.46, 0), mk[0])
+	for x in [-1.5, 1.5]:
+		kiste(st, Vector3(0.05, 2.25, 0.05), Vector3(x, 1.125, -0.85), STAHL)
+		kiste(st, Vector3(0.05, 2.55, 0.05), Vector3(x, 1.275, 0.75), STAHL)
+	kiste(st, Vector3(3.05, 0.05, 0.05), Vector3(0, 2.53, 0.75), STAHL)
+	var n := 6
+	for i in n:
+		var x0 := -1.6 + 3.2 * i / n
+		var x1 := -1.6 + 3.2 * (i + 1) / n
+		var f: Color = mk[i % 2]
+		_tuch(st, [Vector3(x0, 2.25, -0.95), Vector3(x1, 2.25, -0.95), Vector3(x1, 2.56, 0.8), Vector3(x0, 2.56, 0.8)], f)
+		_tuch(st, [Vector3(x0, 2.25, -0.95), Vector3(x0, 2.0, -0.95), Vector3(x1, 2.0, -0.95), Vector3(x1, 2.25, -0.95)], f)
+	for i in 6:
+		var x := -1.0 + (i % 3) * 1.0
+		var z := -0.24 + (i / 3) * 0.5
+		var hinten := 0.06 * (i / 3)
+		kiste(st, Vector3(0.9, 0.14, 0.44), Vector3(x, 0.955 + hinten, z), Color(0.70, 0.55, 0.36))
+		var ware: Color = waren[i]
+		if v == 2:  # Blumen: Straeusse ragen aus Eimern
+			for k in 3:
+				walze(st, 0.11, 0.24, Transform3D(Basis(), Vector3(x - 0.28 + k * 0.28, 1.15 + hinten, z)), STAHL, 6)
+				kiste(st, Vector3(0.24, 0.2, 0.24), Vector3(x - 0.28 + k * 0.28, 1.36 + hinten, z), waren[(i + k) % waren.size()])
+		elif v == 3:  # Kaeselaibe und Brote
+			for k in 2:
+				walze(st, 0.18, 0.11, Transform3D(Basis(), Vector3(x - 0.2 + k * 0.4, 1.09 + hinten, z)), ware, 10)
+		elif v == 4:  # Fisch auf Eis
+			kiste(st, Vector3(0.84, 0.05, 0.38), Vector3(x, 1.05 + hinten, z), Color(0.94, 0.96, 0.98))
+			for k in 3:
+				balken(st, Vector3(0.12, 0.05, 0.34), Transform3D(Basis(Vector3.UP, 0.25 * (k - 1)), Vector3(x - 0.26 + k * 0.26, 1.1 + hinten, z)), ware)
+		else:
+			kiste(st, Vector3(0.84, 0.08, 0.38), Vector3(x, 1.06 + hinten, z), ware)
+			for k in 4:
+				kiste(st, Vector3(0.11, 0.08, 0.11), Vector3(x - 0.3 + k * 0.2, 1.12 + hinten, z - 0.08 + (k % 2) * 0.14), ware.lightened(0.12))
+		kiste(st, Vector3(0.16, 0.1, 0.01), Vector3(x + 0.3, 1.13 + hinten, z - 0.23), WEISS)
+	kiste(st, Vector3(0.3, 0.12, 0.25), Vector3(1.15, 0.94, 0.38), STAHL)  # Waage
+	for k in 3:
+		kiste(st, Vector3(0.55, 0.3, 0.4), Vector3(-0.9 + (k % 2) * 0.6, 0.15 + (k / 2) * 0.3, 1.05), Color(0.70, 0.55, 0.36))
+	return _fertig(st)
+
+
+## Festzelt (AP111), 18 x 10 m, offen nach -Z: weisse Planen an den Seiten und hinten, Satteldach (Traufe 2,6 m,
+## First 4,2 m), Masten vorn, Biertische mit Baenken (FESTZELT_TISCHE), Theke hinten rechts, Lichter unter dem First.
+const FESTZELT_TISCHE := [Vector3(-6, 0, -2.5), Vector3(-1, 0, -2.5), Vector3(4, 0, -2.5), Vector3(-6, 0, 0.5), Vector3(-1, 0, 0.5),
+	Vector3(4, 0, 0.5), Vector3(-6, 0, 3.0), Vector3(-1, 0, 3.0)]
+
+
+static func festzelt() -> ArrayMesh:
+	var st := _neu()
+	var plane := Color(0.95, 0.95, 0.93)
+	var bx := 9.0
+	var bz := 5.0
+	_tuch(st, [Vector3(-bx, 0, bz), Vector3(bx, 0, bz), Vector3(bx, 2.6, bz), Vector3(-bx, 2.6, bz)], plane)
+	for x in [-bx, bx]:
+		_tuch(st, [Vector3(x, 0, -bz), Vector3(x, 0, bz), Vector3(x, 2.6, bz), Vector3(x, 2.6, -bz)], plane)
+		_tuch(st, [Vector3(x, 2.6, -bz), Vector3(x, 2.6, bz), Vector3(x, 4.2, 0)], plane)
+	_tuch(st, [Vector3(-bx - 0.2, 2.5, -bz - 0.2), Vector3(bx + 0.2, 2.5, -bz - 0.2), Vector3(bx + 0.2, 4.2, 0), Vector3(-bx - 0.2, 4.2, 0)], plane)
+	_tuch(st, [Vector3(-bx - 0.2, 4.2, 0), Vector3(bx + 0.2, 4.2, 0), Vector3(bx + 0.2, 2.5, bz + 0.2), Vector3(-bx - 0.2, 2.5, bz + 0.2)], plane)
+	var x := -bx
+	while x <= bx + 0.01:
+		kiste(st, Vector3(0.1, 2.6, 0.1), Vector3(x, 1.3, -bz), Color(0.60, 0.62, 0.64))
+		x += 3.0
+	kiste(st, Vector3(bx * 2.0, 0.12, 0.08), Vector3(0, 2.62, -bz), Color(0.60, 0.62, 0.64))
+	for t in FESTZELT_TISCHE:
+		kiste(st, Vector3(2.2, 0.04, 0.6), t + Vector3(0, 0.76, 0), HOLZ)
+		for s in [-0.55, 0.55]:
+			kiste(st, Vector3(2.2, 0.04, 0.25), t + Vector3(0, 0.45, s), HOLZ)
+			for e in [-0.9, 0.9]:
+				kiste(st, Vector3(0.04, 0.45, 0.2), t + Vector3(e, 0.22, s), STAHL)
+		for e in [-0.85, 0.85]:
+			kiste(st, Vector3(0.04, 0.74, 0.5), t + Vector3(e, 0.37, 0), STAHL)
+	kiste(st, Vector3(3.5, 1.1, 0.7), Vector3(6.2, 0.55, 3.6), Color(0.40, 0.26, 0.16))
+	kiste(st, Vector3(3.5, 0.06, 0.9), Vector3(6.2, 1.13, 3.6), HOLZ)
+	for k in 6:
+		kiste(st, Vector3(0.5, 0.5, 0.5), Vector3(5.0 + (k % 3) * 0.6, 0.25 + (k / 3) * 0.5, 4.5), Color(0.50, 0.32, 0.18))  # Faesser
+	for k in 12:
+		kiste(st, Vector3(0.12, 0.12, 0.12), Vector3(-8.25 + k * 1.5, 3.95, 0), LEUCHTE)
+	return _fertig(st)
+
+
+## Festbude (AP111), 3 x 2 m, Theke nach -Z: Holzwaende, Klappe als Vordach, farbiges Schildband, Dach nach hinten
+## geneigt. v: 0 Imbiss (rot), 1 Getraenke (blau), 2 Suesses (rosa), 3 Losbude (gelb).
+const BUDEN_FARBEN := [Color(0.78, 0.16, 0.12), Color(0.16, 0.34, 0.62), Color(0.90, 0.48, 0.66), Color(0.92, 0.74, 0.12)]
+
+
+static func bude(v: int) -> ArrayMesh:
+	var st := _neu()
+	var f: Color = BUDEN_FARBEN[v % BUDEN_FARBEN.size()]
+	var holz := Color(0.62, 0.46, 0.30)
+	kiste(st, Vector3(3.0, 2.5, 0.08), Vector3(0, 1.25, 1.0), holz)
+	for x in [-1.5, 1.5]:
+		kiste(st, Vector3(0.08, 2.5, 2.0), Vector3(x, 1.25, 0), holz)
+	kiste(st, Vector3(3.0, 1.0, 0.08), Vector3(0, 0.5, -1.0), holz)
+	kiste(st, Vector3(3.1, 0.06, 0.45), Vector3(0, 1.03, -1.1), Color(0.86, 0.84, 0.80))
+	kiste(st, Vector3(3.1, 0.4, 0.08), Vector3(0, 2.3, -1.0), f)
+	kiste(st, Vector3(3.0, 0.04, 2.0), Vector3(0, 0.02, 0), Color(0.45, 0.40, 0.34))
+	_tuch(st, [Vector3(-1.65, 2.5, -1.15), Vector3(1.65, 2.5, -1.15), Vector3(1.65, 2.75, 1.15), Vector3(-1.65, 2.75, 1.15)], f.darkened(0.2))
+	_tuch(st, [Vector3(-1.6, 2.1, -1.04), Vector3(1.6, 2.1, -1.04), Vector3(1.6, 2.1, -1.8), Vector3(-1.6, 2.1, -1.8)], f)  # Klappe
+	for k in 5:  # Gluehbirnen an der Klappe
+		kiste(st, Vector3(0.08, 0.08, 0.08), Vector3(-1.4 + k * 0.7, 2.04, -1.75), LEUCHTE)
+	for k in 4:  # Ware auf der Theke
+		kiste(st, Vector3(0.3, 0.18, 0.25), Vector3(-1.1 + k * 0.72, 1.15, -1.1), f.lightened(0.35) if k % 2 == 0 else WEISS)
+	return _fertig(st)
+
+
+## Kinderkarussell (AP111), dreht sich als Ganzes um Y (Platzleben): Plattform 4,2 m, Mittelsaeule, gestreiftes
+## Kegeldach, acht Stangen mit Pferdchen und Autos in zwei Hoehen, Gluehbirnen am Dachrand.
+static func karussell() -> ArrayMesh:
+	var st := _neu()
+	walze(st, 4.2, 0.35, Transform3D(Basis(), Vector3(0, 0.175, 0)), Color(0.80, 0.70, 0.40), 20)
+	walze(st, 4.25, 0.1, Transform3D(Basis(), Vector3(0, 0.36, 0)), Color(0.70, 0.15, 0.15), 20)
+	walze(st, 0.9, 3.0, Transform3D(Basis(), Vector3(0, 1.85, 0)), Color(0.92, 0.85, 0.60), 12)
+	var rand := 16
+	for i in rand:
+		var a0 := TAU * i / rand
+		var a1 := TAU * (i + 1) / rand
+		var p0 := Vector3(cos(a0) * 4.6, 3.3, sin(a0) * 4.6)
+		var p1 := Vector3(cos(a1) * 4.6, 3.3, sin(a1) * 4.6)
+		var f := Color(0.85, 0.15, 0.15) if i % 2 == 0 else Color(0.96, 0.94, 0.88)
+		_tuch(st, [Vector3(0, 4.6, 0), p1, p0], f)
+		_tuch(st, [p0, p1, p1 - Vector3(0, 0.35, 0), p0 - Vector3(0, 0.35, 0)], f)
+		kiste(st, Vector3(0.09, 0.09, 0.09), p0 - Vector3(0, 0.4, 0), LEUCHTE)
+	var farben := [Color(0.95, 0.95, 0.92), Color(0.30, 0.20, 0.12), Color(0.85, 0.20, 0.15), Color(0.20, 0.45, 0.80)]
+	for i in 8:
+		var a := TAU * i / 8.0
+		var p := Vector3(cos(a) * 3.2, 0, sin(a) * 3.2)
+		walze(st, 0.035, 2.9, Transform3D(Basis(), p + Vector3(0, 1.85, 0)), Color(0.85, 0.75, 0.30), 6)
+		var y := 1.0 if i % 2 == 0 else 1.35
+		var b := Basis(Vector3.UP, -a)
+		var f: Color = farben[i % farben.size()]
+		if i % 4 == 3:  # Auto
+			balken(st, Vector3(0.5, 0.35, 0.9), Transform3D(b, p + Vector3(0, 0.55, 0)), f)
+		else:  # Pferdchen: Rumpf, Hals, Kopf, Beine
+			balken(st, Vector3(0.28, 0.32, 0.8), Transform3D(b, p + Vector3(0, y, 0)), f)
+			balken(st, Vector3(0.18, 0.4, 0.18), Transform3D(b, p + Vector3(0, y + 0.3, 0) + b * Vector3(0, 0, -0.38)), f)
+			balken(st, Vector3(0.16, 0.16, 0.3), Transform3D(b, p + Vector3(0, y + 0.5, 0) + b * Vector3(0, 0, -0.5)), f)
+			for e in [Vector3(-0.1, -0.35, -0.3), Vector3(0.1, -0.35, -0.3), Vector3(-0.1, -0.35, 0.3), Vector3(0.1, -0.35, 0.3)]:
+				balken(st, Vector3(0.06, 0.38, 0.06), Transform3D(b, p + Vector3(0, y, 0) + b * e), f)
+	return _fertig(st)
+
+
+## Lichter- und Wimpelketten (AP111) zwischen Masten: punkte = Mastspitzen (Weltlage relativ zum Ursprung des Meshes).
+## Je Strecke ein Draht mit Durchhang, Gluehbirnen alle 0,9 m (leuchten am Abend) und darunter Wimpel in vier Farben.
+static func lichterkette(punkte: Array, durchhang: float) -> ArrayMesh:
+	var st := _neu()
+	var wimpel := [Color(0.85, 0.15, 0.15), Color(0.95, 0.80, 0.15), Color(0.20, 0.45, 0.80), Color(0.20, 0.60, 0.30)]
+	var zaehler := 0
+	for i in punkte.size() - 1:
+		var a: Vector3 = punkte[i]
+		var b: Vector3 = punkte[i + 1]
+		var n := maxi(2, int(a.distance_to(b) / 0.9))
+		var vorher := a
+		for k in range(1, n + 1):
+			var t := float(k) / n
+			var p := a.lerp(b, t) - Vector3(0, 4.0 * durchhang * t * (1.0 - t), 0)
+			stab(st, vorher, p, 0.015, Color(0.12, 0.12, 0.12))
+			if k < n:
+				kiste(st, Vector3(0.08, 0.1, 0.08), p - Vector3(0, 0.07, 0), LEUCHTE)
+				var w: Color = wimpel[zaehler % wimpel.size()]
+				var quer := (b - a).normalized() * 0.16
+				var u := p - Vector3(0, 0.55, 0)
+				_tuch(st, [u - quer, u + quer, u - Vector3(0, 0.32, 0)], w)
+				zaehler += 1
+			vorher = p
+	return _fertig(st)
+
+
+## Mast fuer Lichterketten (AP111): 6 m, Fuss mit Betonklotz.
+static func festmast() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(0.6, 0.3, 0.6), Vector3(0, 0.15, 0), Color(0.62, 0.62, 0.60))
+	walze(st, 0.06, 6.0, Transform3D(Basis(), Vector3(0, 3.0, 0)), Color(0.85, 0.85, 0.85), 8)
+	return _fertig(st)
+
+
+## Innungsstand (AP111), Faltpavillon 4 x 4 m, offen nach -Z: vier Beine, Pyramidendach, blauer Volant (Schrift
+## setzt WeltPlatzleben als Label3D), Rueckwand, Tisch mit Prospekten, Roll-up-Banner.
+const INNUNG_BLAU := Color(0.10, 0.26, 0.55)
+
+
+static func pavillon() -> ArrayMesh:
+	var st := _neu()
+	var weiss := Color(0.96, 0.96, 0.95)
+	for x in [-2.0, 2.0]:
+		for z in [-2.0, 2.0]:
+			kiste(st, Vector3(0.06, 2.2, 0.06), Vector3(x, 1.1, z), Color(0.70, 0.72, 0.74))
+	var ecken := [Vector3(-2.05, 2.2, -2.05), Vector3(2.05, 2.2, -2.05), Vector3(2.05, 2.2, 2.05), Vector3(-2.05, 2.2, 2.05)]
+	for i in 4:
+		_tuch(st, [Vector3(0, 3.1, 0), ecken[(i + 1) % 4], ecken[i]], weiss)
+		_tuch(st, [ecken[i], ecken[(i + 1) % 4], ecken[(i + 1) % 4] - Vector3(0, 0.3, 0), ecken[i] - Vector3(0, 0.3, 0)], INNUNG_BLAU)
+	_tuch(st, [Vector3(-2.0, 0, 2.0), Vector3(2.0, 0, 2.0), Vector3(2.0, 1.9, 2.0), Vector3(-2.0, 1.9, 2.0)], weiss)
+	kiste(st, Vector3(1.8, 0.75, 0.7), Vector3(0, 0.375, -1.2), weiss)
+	kiste(st, Vector3(1.8, 0.2, 0.02), Vector3(0, 0.6, -1.56), INNUNG_BLAU)
+	for k in 4:
+		kiste(st, Vector3(0.22, 0.03 + 0.02 * (k % 2), 0.3), Vector3(-0.6 + k * 0.4, 0.77, -1.2), [WEISS, INNUNG_BLAU][k % 2])
+	kiste(st, Vector3(0.85, 2.0, 0.03), Vector3(-1.5, 1.05, 1.6), INNUNG_BLAU)
+	kiste(st, Vector3(0.65, 0.5, 0.01), Vector3(-1.5, 1.5, 1.58), WEISS)
+	kiste(st, Vector3(0.9, 0.08, 0.25), Vector3(-1.5, 0.04, 1.6), Color(0.70, 0.72, 0.74))
+	return _fertig(st)
+
+
+## Rohbau eines Einfamilienhauses (AP112), 10 x 9 m, Front nach -Z: Bodenplatte, Erdgeschoss aus Kalksandstein mit Tuer-
+## und Fensteroeffnungen, Decke, angefangene Obergeschosswaende, Anschlusseisen; Geruest an Front und rechter Seite.
+static func rohbau() -> ArrayMesh:
+	var st := _neu()
+	var stein := Color(0.86, 0.85, 0.81)
+	var beton := Color(0.62, 0.62, 0.60)
+	var bx := 5.0
+	var bz := 4.5
+	kiste(st, Vector3(10.6, 0.3, 9.6), Vector3(0, 0.15, 0), beton)
+	# Erdgeschoss: Front mit Tuer (Mitte) und zwei Fenstern, Rueckwand mit Terrassentuer, Seiten mit je einem Fenster
+	_wand_mit_oeffnungen(st, Vector3(0, 0.3, -bz), Vector3.RIGHT, bx * 2.0, 2.75, [[0.0, 1.1, 0.0, 2.1], [-3.0, 1.3, 0.9, 2.2], [3.0, 1.3, 0.9, 2.2]], stein)
+	_wand_mit_oeffnungen(st, Vector3(0, 0.3, bz), Vector3.RIGHT, bx * 2.0, 2.75, [[1.5, 2.4, 0.0, 2.2]], stein)
+	_wand_mit_oeffnungen(st, Vector3(-bx, 0.3, 0), Vector3.BACK, bz * 2.0, 2.75, [[0.0, 1.2, 0.9, 2.2]], stein)
+	_wand_mit_oeffnungen(st, Vector3(bx, 0.3, 0), Vector3.BACK, bz * 2.0, 2.75, [[-1.0, 1.2, 0.9, 2.2]], stein)
+	kiste(st, Vector3(10.3, 0.25, 9.3), Vector3(0, 3.175, 0), beton)
+	# Obergeschoss: hintere und linke Wand halb hoch, Front erst eine Reihe
+	kiste(st, Vector3(10.0, 1.25, 0.3), Vector3(0, 3.925, bz - 0.15), stein)
+	kiste(st, Vector3(0.3, 1.25, 9.0), Vector3(-bx + 0.15, 3.925, 0), stein)
+	kiste(st, Vector3(4.0, 0.5, 0.3), Vector3(-3.0, 3.55, -bz + 0.15), stein)
+	for k in 9:
+		kiste(st, Vector3(0.025, 0.7, 0.025), Vector3(1.0 + (k % 3) * 1.2, 3.65, -bz + 0.15 + (k / 3) * 0.04), Color(0.35, 0.22, 0.15))
+	# Geruest: Staender 1,0 m vor der Wand, Lagen in 2,0 und 4,0 m mit Bohlen, je Feld eine Diagonale
+	var verzinkt := Color(0.62, 0.64, 0.66)
+	for seite in [[Vector3(-bx - 0.5, 0, -bz - 1.0), Vector3.RIGHT, bx * 2.0 + 1.0], [Vector3(bx + 1.0, 0, -bz - 0.5), Vector3.BACK, bz * 2.0 + 1.0]]:
+		var anfang: Vector3 = seite[0]
+		var r: Vector3 = seite[1]
+		var lang: float = seite[2]
+		var aussen := r.cross(Vector3.UP)  # zur Wand hin (innere Staenderreihe 0,3 m vor der Wand)
+		var felder := int(ceil(lang / 2.5))
+		for i in felder + 1:
+			var p := anfang + r * minf(i * 2.5, lang)
+			for tiefe in [0.0, 0.7]:
+				kiste(st, Vector3(0.05, 5.0, 0.05), p + aussen * tiefe + Vector3(0, 2.5, 0), verzinkt)
+			if i < felder:
+				var q := anfang + r * minf((i + 1) * 2.5, lang)
+				stab(st, p + aussen * 0.7 + Vector3(0, 0.1, 0), q + aussen * 0.7 + Vector3(0, 2.0, 0), 0.04, verzinkt)
+		for y in [2.0, 4.0]:
+			for tiefe in [0.0, 0.7]:
+				stab(st, anfang + aussen * tiefe + Vector3(0, y + 1.0, 0), anfang + r * lang + aussen * tiefe + Vector3(0, y + 1.0, 0), 0.04, verzinkt)
+			balken(st, Vector3(0.6, 0.05, lang), Transform3D(Basis.looking_at(r, Vector3.UP), anfang + r * lang * 0.5 + aussen * 0.35 + Vector3(0, y, 0)), HOLZ)
+	return _fertig(st)
+
+
+## Wand mit Oeffnungen: mitte unten (Boden der Wand), r = Richtung entlang der Wand, oeffnungen [u, breite, unten, oben].
+static func _wand_mit_oeffnungen(st: SurfaceTool, mitte: Vector3, r: Vector3, laenge: float, hoehe: float, oeffnungen: Array, farbe: Color) -> void:
+	var b := Basis.looking_at(Vector3.UP.cross(r), Vector3.UP)  # lokale X entlang r
+	var teile := [[-laenge * 0.5, laenge * 0.5]]
+	for o in oeffnungen:
+		var u: float = o[0]
+		var w: float = float(o[1]) * 0.5
+		var neu: Array = []
+		for t in teile:
+			if u - w > t[0]:
+				neu.append([t[0], minf(t[1], u - w)])
+			if u + w < t[1]:
+				neu.append([maxf(t[0], u + w), t[1]])
+		teile = neu
+		kiste_lokal(st, b, mitte, Vector3(u, float(o[3]) + (hoehe - float(o[3])) * 0.5, 0), Vector3(w * 2.0, hoehe - float(o[3]), 0.3), farbe)
+		if float(o[2]) > 0.0:
+			kiste_lokal(st, b, mitte, Vector3(u, float(o[2]) * 0.5, 0), Vector3(w * 2.0, float(o[2]), 0.3), farbe)
+	for t in teile:
+		kiste_lokal(st, b, mitte, Vector3((t[0] + t[1]) * 0.5, hoehe * 0.5, 0), Vector3(t[1] - t[0], hoehe, 0.3), farbe)
+
+
+static func kiste_lokal(st: SurfaceTool, b: Basis, ursprung: Vector3, mitte: Vector3, groesse: Vector3, farbe: Color) -> void:
+	if groesse.x <= 0.001 or groesse.y <= 0.001:
+		return
+	balken(st, groesse, Transform3D(b, ursprung + b * mitte), farbe)
+
+
+## Bauzaun-Feld (AP112), 3,5 m (Mitte im Ursprung, entlang X): Rohrrahmen, Gitter, Betonfuesse.
+static func bauzaun() -> ArrayMesh:
+	var st := _neu()
+	var rohr := Color(0.70, 0.72, 0.74)
+	for x in [-1.72, 1.72]:
+		kiste(st, Vector3(0.04, 2.0, 0.04), Vector3(x, 1.15, 0), rohr)
+		kiste(st, Vector3(0.65, 0.14, 0.22), Vector3(x, 0.07, 0), Color(0.55, 0.55, 0.53))
+	for y in [0.15, 2.15]:
+		kiste(st, Vector3(3.44, 0.04, 0.04), Vector3(0, y, 0), rohr)
+	for k in 17:
+		kiste(st, Vector3(0.012, 2.0, 0.012), Vector3(-1.6 + k * 0.2, 1.15, 0), rohr)
+	for y in [0.65, 1.15, 1.65]:
+		kiste(st, Vector3(3.44, 0.012, 0.012), Vector3(0, y, 0), rohr)
+	return _fertig(st)
+
+
+## Bauwagen (AP112), 5 x 2,3 m, Tuer nach -Z; Wandfarbe aus der Instanzfarbe (Vertexfarbe weiss).
+static func bauwagen() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(5.0, 2.1, 2.3), Vector3(0, 1.55, 0), Color.WHITE)
+	kiste(st, Vector3(5.1, 0.08, 2.4), Vector3(0, 2.64, 0), Color(0.30, 0.30, 0.32))
+	for x in [-1.5, 1.5]:
+		for z in [-1.0, 1.0]:
+			walze(st, 0.32, 0.2, Transform3D(Basis(Vector3.BACK, PI * 0.5), Vector3(x, 0.32, z * 1.05)), Color(0.12, 0.12, 0.12), 10)
+	kiste(st, Vector3(0.9, 1.9, 0.03), Vector3(1.4, 1.45, -1.16), Color(0.30, 0.30, 0.32))
+	for x in [-1.6, -0.2]:
+		kiste(st, Vector3(1.0, 0.6, 0.03), Vector3(x, 1.85, -1.16), Color(0.25, 0.32, 0.38))
+	kiste(st, Vector3(0.9, 0.2, 0.5), Vector3(1.4, 0.3, -1.45), Color(0.40, 0.40, 0.42))
+	return _fertig(st)
+
+
+## Baustellentoilette (AP112), 1,1 x 1,1 x 2,3 m, blau.
+static func dixi() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(1.1, 2.2, 1.1), Vector3(0, 1.1, 0), Color(0.15, 0.35, 0.70))
+	kiste(st, Vector3(1.2, 0.1, 1.2), Vector3(0, 2.25, 0), Color(0.90, 0.90, 0.88))
+	kiste(st, Vector3(0.75, 1.9, 0.02), Vector3(0, 1.05, -0.56), Color(0.12, 0.30, 0.62))
+	return _fertig(st)
+
+
+## Baustoffe (AP112): Sandhaufen, Steinpaletten, Kuebel.
+static func baustoffe() -> ArrayMesh:
+	var st := _neu()
+	kegel(st, 1.7, 0.25, 1.1, Transform3D(Basis(), Vector3(0, 0.55, 0)), Color(0.82, 0.70, 0.48), 12)
+	for k in 3:
+		var p := Vector3(2.6 + k * 1.4, 0, 0.2)
+		kiste(st, Vector3(1.2, 0.14, 1.0), p + Vector3(0, 0.07, 0), HOLZ)
+		kiste(st, Vector3(1.1, 0.9 - 0.25 * (k % 2), 0.95), p + Vector3(0, 0.14 + (0.9 - 0.25 * (k % 2)) * 0.5, 0), Color(0.88, 0.87, 0.83))
+	walze(st, 0.3, 0.4, Transform3D(Basis(), Vector3(1.6, 0.2, -1.4)), Color(0.15, 0.15, 0.16), 10)
+	return _fertig(st)
+
+
+## Baukran (AP112), Obendreher: Turm (18 m, Gittermast) als eigenes Mesh, Ausleger (dreht sich, Platzleben) mit
+## Gegenausleger, Ballast, Turmspitze, Abspannung, Laufkatze und Haken. Gelb, Ballast grau.
+const KRAN_GELB := Color(0.95, 0.72, 0.08)
+const KRAN_HOEHE := 18.0
+
+
+static func kran_turm() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(4.0, 0.5, 4.0), Vector3(0, 0.25, 0), Color(0.55, 0.55, 0.53))
+	var h := KRAN_HOEHE
+	var e := 0.6
+	for x in [-e, e]:
+		for z in [-e, e]:
+			kiste(st, Vector3(0.1, h, 0.1), Vector3(x, h * 0.5 + 0.5, z), KRAN_GELB)
+	var y := 0.5
+	var k := 0
+	while y < h:
+		for s in 4:
+			var a := Vector3(-e, 0, -e).rotated(Vector3.UP, s * PI * 0.5)
+			var b := Vector3(e, 0, -e).rotated(Vector3.UP, s * PI * 0.5)
+			stab(st, a + Vector3(0, y, 0), b + Vector3(0, y, 0), 0.06, KRAN_GELB)
+			if k % 2 == 0:
+				stab(st, a + Vector3(0, y, 0), b + Vector3(0, y + 2.0, 0), 0.05, KRAN_GELB)
+			else:
+				stab(st, b + Vector3(0, y, 0), a + Vector3(0, y + 2.0, 0), 0.05, KRAN_GELB)
+		y += 2.0
+		k += 1
+	kiste(st, Vector3(1.6, 0.6, 1.6), Vector3(0, h + 0.8, 0), KRAN_GELB)
+	return _fertig(st)
+
+
+static func kran_ausleger() -> ArrayMesh:
+	var st := _neu()
+	var h := KRAN_HOEHE + 1.1
+	kiste(st, Vector3(1.2, 1.4, 1.4), Vector3(0.9, h + 0.7, 0.3), Color(0.92, 0.92, 0.90))  # Fuehrerhaus
+	kiste(st, Vector3(1.1, 0.7, 0.03), Vector3(0.9, h + 0.95, -0.4), Color(0.25, 0.32, 0.38))
+	# Ausleger nach -Z (22 m): zwei Untergurte, ein Obergurt, Diagonalen
+	var lang := 22.0
+	for x in [-0.45, 0.45]:
+		stab(st, Vector3(x, h, 0), Vector3(x, h, -lang), 0.08, KRAN_GELB)
+	stab(st, Vector3(0, h + 0.9, 0), Vector3(0, h + 0.9, -lang), 0.08, KRAN_GELB)
+	var z := 0.0
+	while z < lang:
+		for x in [-0.45, 0.45]:
+			stab(st, Vector3(x, h, -z), Vector3(0, h + 0.9, -z - 1.0), 0.04, KRAN_GELB)
+			stab(st, Vector3(0, h + 0.9, -z - 1.0), Vector3(x, h, -z - 2.0), 0.04, KRAN_GELB)
+		z += 2.0
+	# Gegenausleger nach +Z (7 m) mit Ballast
+	for x in [-0.5, 0.5]:
+		stab(st, Vector3(x, h, 0), Vector3(x, h, 7.0), 0.1, KRAN_GELB)
+	kiste(st, Vector3(1.8, 1.6, 1.4), Vector3(0, h - 0.4, 6.2), Color(0.55, 0.55, 0.53))
+	# Turmspitze und Abspannung
+	stab(st, Vector3(0, h, 0), Vector3(0, h + 4.5, 0), 0.14, KRAN_GELB)
+	stab(st, Vector3(0, h + 4.5, 0), Vector3(0, h + 0.9, -lang * 0.7), 0.03, Color(0.2, 0.2, 0.2))
+	stab(st, Vector3(0, h + 4.5, 0), Vector3(0, h, 6.8), 0.03, Color(0.2, 0.2, 0.2))
+	# Laufkatze, Seil, Haken mit Palette
+	var katze := -14.0
+	kiste(st, Vector3(1.0, 0.3, 0.8), Vector3(0, h - 0.15, katze), Color(0.30, 0.30, 0.32))
+	stab(st, Vector3(0, h - 0.3, katze), Vector3(0, 7.0, katze), 0.02, Color(0.15, 0.15, 0.15))
+	kiste(st, Vector3(0.3, 0.4, 0.2), Vector3(0, 6.8, katze), Color(0.85, 0.15, 0.10))
+	for x in [-0.5, 0.5]:
+		stab(st, Vector3(0, 6.6, katze), Vector3(x, 5.2, katze), 0.015, Color(0.15, 0.15, 0.15))
+	kiste(st, Vector3(1.2, 0.14, 1.0), Vector3(0, 5.1, katze), HOLZ)
+	kiste(st, Vector3(1.1, 0.7, 0.9), Vector3(0, 4.68, katze), Color(0.88, 0.87, 0.83))
+	return _fertig(st)
+
+
+## Leitungsbau am Strassenrand (AP112), entlang X, -Z zur Fahrbahn: Graben (dunkel), Aushub, Leitbaken zur Fahrbahn,
+## Absperrschranken mit Warnleuchten an den Enden, Rohre, Minibagger.
+static func leitungsbau() -> ArrayMesh:
+	var st := _neu()
+	var erde := Color(0.36, 0.27, 0.18)
+	kiste(st, Vector3(9.0, 0.03, 0.9), Vector3(0, 0.015, 0), Color(0.12, 0.09, 0.07))
+	for k in 4:
+		kegel(st, 1.1, 0.3, 0.75, Transform3D(Basis(Vector3.UP, k), Vector3(-3.3 + k * 2.2, 0.37, 1.5)), erde, 9)
+	var rot := Color(0.85, 0.12, 0.10)
+	for k in 6:  # Leitbaken: Fuss, rot-weisse Tafel
+		var x := -4.5 + k * 1.8
+		kiste(st, Vector3(0.4, 0.1, 0.4), Vector3(x, 0.05, -1.1), Color(0.12, 0.12, 0.12))
+		for s in 4:
+			kiste(st, Vector3(0.25, 0.25, 0.03), Vector3(x, 0.25 + s * 0.25, -1.1), rot if s % 2 == 0 else WEISS)
+	for x in [-4.8, 4.8]:  # Absperrschranken quer an den Enden
+		for z in [-0.6, 0.6]:
+			kiste(st, Vector3(0.05, 1.0, 0.05), Vector3(x, 0.5, z), WEISS)
+		for s in 5:
+			kiste(st, Vector3(0.04, 0.25, 0.3), Vector3(x, 0.9, -0.6 + s * 0.3), rot if s % 2 == 0 else WEISS)
+		kiste(st, Vector3(0.14, 0.18, 0.14), Vector3(x, 1.12, 0), Color(1.0, 0.75, 0.2, 0.0))  # Warnleuchte
+	for k in 3:  # Rohre
+		walze(st, 0.16, 4.0, Transform3D(Basis(Vector3.BACK, PI * 0.5), Vector3(-1.0, 0.16 + (k / 2) * 0.28, 2.9 + (k % 2) * 0.33 + (k / 2) * 0.16)), Color(0.90, 0.45, 0.12), 8)
+	# Minibagger: Ketten, Oberwagen mit Kabine, Ausleger mit Loeffel ueber dem Graben
+	var gelb := Color(0.95, 0.68, 0.08)
+	var b := Vector3(5.8, 0, 1.7)
+	for z in [-0.55, 0.55]:
+		kiste(st, Vector3(1.6, 0.4, 0.3), b + Vector3(0, 0.2, z), Color(0.12, 0.12, 0.12))
+	kiste(st, Vector3(1.5, 0.6, 1.3), b + Vector3(0.1, 0.7, 0), gelb)
+	kiste(st, Vector3(0.8, 0.9, 0.9), b + Vector3(0.35, 1.45, 0), Color(0.25, 0.30, 0.34))
+	stab(st, b + Vector3(-0.6, 0.9, 0), b + Vector3(-1.6, 2.0, -0.6), 0.16, gelb)
+	stab(st, b + Vector3(-1.6, 2.0, -0.6), b + Vector3(-2.1, 0.5, -1.4), 0.12, gelb)
+	kiste(st, Vector3(0.5, 0.35, 0.45), b + Vector3(-2.15, 0.3, -1.55), Color(0.30, 0.30, 0.32))
+	return _fertig(st)
+
+
+## Verkehrszeichen "Arbeitsstelle" (AP112) am Fahrbahnrand: Pfosten, rot umrandetes Dreieck (beidseitig).
+static func baustellenschild() -> ArrayMesh:
+	var st := _neu()
+	walze(st, 0.04, 2.2, Transform3D(Basis(), Vector3(0, 1.1, 0)), Color(0.62, 0.64, 0.66), 6)
+	var oben := Vector3(0, 2.75, 0.06)
+	_tuch(st, [Vector3(-0.45, 2.0, 0.06), Vector3(0.45, 2.0, 0.06), oben], Color(0.82, 0.10, 0.10))
+	_tuch(st, [Vector3(-0.33, 2.07, 0.05), Vector3(0.33, 2.07, 0.05), Vector3(0, 2.6, 0.05)], WEISS)
+	kiste(st, Vector3(0.18, 0.18, 0.02), Vector3(0, 2.25, 0.04), Color(0.08, 0.08, 0.08))
+	return _fertig(st)

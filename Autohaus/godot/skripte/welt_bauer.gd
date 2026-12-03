@@ -28,6 +28,8 @@ var menschen: Menschen                   ## Begegnungen: umdrehen und gruessen (
 var spielplaetze: Array = []             ## [Lage (-Z zum Wendehammer), Anfang des Wohnwegs] (AP107, WeltGaerten)
 var gaerten_beispiele := {}             ## Bildlauf (AP107/AP108): je Art eine Lage (vorgarten, garten, balkon, blumenkasten)
 var saison_knoten: Array = []            ## nur im Sommerhalbjahr sichtbar (Blumenkaesten, AP108)
+var platz_menschen: Array = []           ## [Lage, Haltung, Groesse, Sonder] fuer Menschen (AP110-AP112: Markt, Fest, Baustellen)
+var ortsleben: Ortsleben                 ## Markt, Hafenfest, Innungsstand nach der Uhr; Karussell und Kraene (AP110-AP112)
 
 
 func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> void:
@@ -45,8 +47,13 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_orte(sprache)
 	_ortsbild = WeltOrtsbild.new(self)  # Runde 5 (AP86-AP89)
 	_ortsbild.vorab()
+	WeltPlatzleben.vorab(self)  # Runde 14: Inneres des Kippenfelds frei von Fuellhaeusern
 	_grundstuecke()
 	_fuellbebauung()
+	ortsleben = Ortsleben.new()
+	ortsleben.name = "Ortsleben"  # text-ok: Knotenname
+	add_child(ortsleben)
+	WeltBaustellen.new(self).baue(ortsleben)  # Runde 14 (AP112): vor Baeumen und Strassenraum, die weichen den Baustellen aus
 	_strassenraum()
 	_requisiten()
 	_hafen()
@@ -58,6 +65,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_gewerbe()
 	_strassendetails()
 	_leben()
+	WeltPlatzleben.new(self).baue(ortsleben)  # Runde 14 (AP110/AP111)
 	_see_und_rand()
 	_ortsbild.baue(sprache)
 	_nahgras()

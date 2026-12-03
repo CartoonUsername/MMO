@@ -616,3 +616,174 @@ func test_tagesablauf_menschen() -> void:
 	m.uhr_setzen(1400.0)
 	pruefe_gleich(m.anwesend(), 0, "kurz vor Mitternacht niemand")
 	m.free()
+
+
+## Runde 14 (AP110-AP112): alle neuen Meshes von aussen im Uhrzeigersinn (Planen und Tuecher beidseitig).
+func test_runde14_wicklung() -> void:
+	var meshes := {"Festzelt": WeltRequisiten.festzelt(), "Karussell": WeltRequisiten.karussell(),
+		"Festmast": WeltRequisiten.festmast(), "Pavillon": WeltRequisiten.pavillon(), "Rohbau": WeltRequisiten.rohbau(),
+		"Bauzaun": WeltRequisiten.bauzaun(), "Bauwagen": WeltRequisiten.bauwagen(), "Dixi": WeltRequisiten.dixi(),
+		"Baustoffe": WeltRequisiten.baustoffe(), "Kranturm": WeltRequisiten.kran_turm(), "Kranausleger": WeltRequisiten.kran_ausleger(),
+		"Leitungsbau": WeltRequisiten.leitungsbau(), "Schild": WeltRequisiten.baustellenschild(),
+		"Lichterkette": WeltRequisiten.lichterkette([Vector3(0, 6, 0), Vector3(12, 6, 3), Vector3(20, 6, -4)], 0.9)}
+	for v in 5:
+		meshes["Marktstand_%d" % v] = WeltRequisiten.marktstand(v)
+	for v in 4:
+		meshes["Bude_%d" % v] = WeltRequisiten.bude(v)
+	for name_ in meshes:
+		var a: Array = (meshes[name_] as ArrayMesh).surface_get_arrays(0)
+		var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+		var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX] if a[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+		if idx.is_empty():
+			idx = PackedInt32Array(range(v.size()))
+		var falsch := 0
+		for t in range(0, idx.size(), 3):
+			var c := (v[idx[t + 1]] - v[idx[t]]).cross(v[idx[t + 2]] - v[idx[t]])
+			if c.length() > 1e-6 and c.dot(n[idx[t]]) > 0.0:
+				falsch += 1
+		pruefe_gleich(falsch, 0, "%s: alle Dreiecke im Uhrzeigersinn von aussen" % name_)
+		pruefe_wahr(idx.size() > 0, "%s hat Flaechen" % name_)
+
+
+## AP110/AP111: Markt an den Markttagen mit Auf- und Abbau, nicht im Festmonat; Fest den ganzen Juni; Innung im Januar.
+func test_platzleben_zeiten() -> void:
+	var c: Dictionary = karte["platzleben"]
+	pruefe_wahr(WeltPlatzleben.markt_steht(c, 2, 5, 600.0), "Mittwoch im Mai um 10 Uhr: Markt")
+	pruefe_wahr(WeltPlatzleben.markt_steht(c, 5, 5, 830.0), "Samstag 13:50: noch Abbau")
+	pruefe_wahr(not WeltPlatzleben.markt_steht(c, 5, 5, 845.0), "Samstag 14:05: abgebaut")
+	pruefe_wahr(WeltPlatzleben.markt_steht(c, 2, 5, 365.0), "6:05 Aufbau")
+	pruefe_wahr(not WeltPlatzleben.markt_steht(c, 2, 5, 350.0), "5:50 noch nichts")
+	pruefe_wahr(not WeltPlatzleben.markt_steht(c, 1, 5, 600.0), "Dienstag kein Markt")
+	pruefe_wahr(not WeltPlatzleben.markt_steht(c, 2, 6, 600.0), "im Juni steht das Fest auf dem Platz")
+	pruefe_wahr(WeltPlatzleben.fest_steht(c, 6) and not WeltPlatzleben.fest_steht(c, 7), "Hafenfest nur im Juni")
+	pruefe_wahr(WeltPlatzleben.innung_steht(c, 1, 600.0), "Innungsstand im Januar um 10 Uhr")
+	pruefe_wahr(not WeltPlatzleben.innung_steht(c, 1, 480.0), "um 8 Uhr noch nicht")
+	pruefe_wahr(not WeltPlatzleben.innung_steht(c, 2, 600.0), "im Februar nicht")
+	var f := WeltPlatzleben.innenflaeche(karte, c["platz"])
+	pruefe_nahe((f["mitte"] as Vector2).distance_to(Vector2(-1200, 170)), 0.0, 1e-3, "Mitte des Kippenfelds")
+	pruefe_nahe((f["halb"] as Vector2).x, 45.0, 1e-3, "Innenflaeche bis zum Rand der Ringstrasse")
+	pruefe_wahr(WeltPlatzleben.innenflaeche(karte, "gibt_es_nicht").is_empty(), "unbekannter Platz: leer")
+
+
+## AP110-AP112: eigene Zeitfenster, Wochentage und Monat je Person; Rufe statt des allgemeinen Grusses.
+func test_menschen_sonder_zeiten() -> void:
+	pruefe_gleich(Menschen.tage_maske([2, 5]), 36, "Mittwoch und Samstag")
+	pruefe_gleich(Menschen.tage_maske([0, 1, 2, 3, 4]), 31, "Montag bis Freitag")
+	var tag_vorher := Licht.wochentag
+	var monat_vorher := Licht.monat
+	var m := Menschen.new()
+	var basis := Transform3D(Basis(), Vector3.ZERO)
+	m.einrichten(null, [
+		[basis, 1.0, 0, {"zeit": [400, 800], "tage": 36, "monat": -6, "streuung": 0, "rufe": "markt"}],
+		[basis.translated(Vector3(3, 0, 0)), 1.0, 0, {"zeit": [420, 960], "tage": 31, "streuung": 0, "rufe": "bau", "warn": true}],
+		[basis.translated(Vector3(6, 0, 0)), 1.0, 2, {"zeit": [900, 1380], "monat": 6, "streuung": 0}],
+		[basis.translated(Vector3(9, 0, 0)), 1.0, 3]], {"stehen": [0, 1440], "streuung_min": 0})
+	Licht.wochentag = 2
+	Licht.monat = 5
+	m.uhr_setzen(600.0)
+	pruefe_wahr(m.ist_da(0) and m.ist_da(1), "Mittwoch 10 Uhr: Markt und Baustelle")
+	pruefe_wahr(not m.ist_da(2), "Festgast nicht im Mai")
+	pruefe_wahr(m.ist_da(3), "ohne Sonder nach dem allgemeinen Fenster")
+	Licht.wochentag = 6
+	m.uhr_setzen(600.0)
+	pruefe_wahr(not m.ist_da(0) and not m.ist_da(1), "Sonntag kein Markt, keine Bauarbeiter")
+	Licht.monat = 6
+	Licht.wochentag = 5
+	m.uhr_setzen(1000.0)
+	pruefe_wahr(not m.ist_da(0), "Samstag im Juni: kein Markt (Fest)")
+	pruefe_wahr(m.ist_da(2), "Festgast im Juni am Nachmittag")
+	Licht.wochentag = tag_vorher
+	Licht.monat = monat_vorher
+	m.free()
+
+
+## Hilfswelt ohne Bau: Karte, keine Gebaeude, ein paar Wohnwege an freien Stellen (fuer Platz und Baustellen).
+func _hilfswelt() -> WeltBauer:
+	var b := WeltBauer.new()
+	b.karte = karte
+	var regionen := ["walbek", "seegrund", "oberdorne", "lindhafen", "grauthal_mitte"]
+	var k := 0
+	var x := -2400.0
+	while x < 2400.0 and b.wohnwege.size() < 10:
+		var anfang := Vector2(x, 900.0 - fposmod(x * 0.37, 600.0))
+		x += 173.0
+		var n := Vector2(0.6, 0.8)
+		var ende := anfang + n * 40.0
+		if b._neben_strasse(anfang, 30.0) or b._neben_strasse(ende + n * 16.0, 30.0) or b._im_wasser(ende + n * 16.0, 30.0) or b._im_wasser(anfang, 10.0):
+			continue
+		b.wohnwege.append([anfang, n, 40.0, regionen[k % regionen.size()], 5.0])
+		b.gebaeude_boxen.append([Vector3(ende.x, 0, ende.y), Vector2(14.0, 14.0), atan2(n.x, n.y)])
+		k += 1
+	return b
+
+
+func test_baustellen_lagen() -> void:
+	var b := _hilfswelt()
+	pruefe_wahr(b.wohnwege.size() >= 5, "genug freie Wohnwege fuer den Test (%d)" % b.wohnwege.size())
+	var leben := Ortsleben.new()
+	var cfg: Dictionary = karte["baustellen"]
+	WeltBaustellen.new(b).baue(leben)
+	var st: Dictionary = b.statistik["baustellen"]
+	pruefe_gleich(int(st["rohbauten"]), int(cfg["rohbauten"]), "so viele Rohbauten wie vorgegeben")
+	pruefe_gleich((st["regionen"] as Array).size(), int(cfg["rohbauten"]), "erst je Region einer")
+	pruefe_gleich(leben.kraene.size(), int(st["rohbauten"]), "je Rohbau ein drehender Kranausleger")
+	pruefe_wahr(int(st["leitungsbau"]) >= 1 and int(st["leitungsbau"]) <= int(cfg["leitungsbau"]), "Leitungsbau an Landstrassen (%d)" % int(st["leitungsbau"]))
+	var lo := int(cfg["arbeiter_je_baustelle"][0])
+	var hi := int(cfg["arbeiter_je_baustelle"][1])
+	var arbeiter := int(st["rohbau_arbeiter"])
+	pruefe_wahr(arbeiter >= lo * int(st["rohbauten"]) and arbeiter <= hi * int(st["rohbauten"]), "Arbeiter je Baustelle im Rahmen (%d)" % arbeiter)
+	pruefe_gleich(b.platz_menschen.size(), arbeiter + int(st["leitungsbau_arbeiter"]), "alle Arbeiter gehen an die Menschen")
+	for pm in b.platz_menschen:
+		var so: Dictionary = pm[3]
+		pruefe_wahr(so.get("warn", false) and so["rufe"] == "bau", "Warnkleidung und Bausprueche")
+		pruefe_gleich(int(so["tage"]), 31, "Montag bis Freitag")
+	# Leitungsbau: neben der Fahrbahn, nicht darauf, -Z zur Strasse
+	var gruben := b.get_children().filter(func(k): return str(k.name).begins_with("Leitungsbau_"))
+	pruefe_wahr(gruben.size() >= 1, "Leitungsbau-Kacheln vorhanden")
+	var t: Transform3D = b.gaerten_beispiele["leitungsbau"]
+	var p := Vector2(t.origin.x, t.origin.z)
+	pruefe_wahr(not b._neben_strasse(p, 0.5), "Graben liegt nicht auf der Fahrbahn")
+	pruefe_wahr(b._neben_strasse(p, 3.0), "Graben direkt am Fahrbahnrand")
+	var vorn := t * Vector3(0, 0, -2.5)
+	pruefe_wahr(b._neben_strasse(Vector2(vorn.x, vorn.z), 0.0), "-Z zeigt zur Fahrbahn")
+	# Rohbau: Bauplatz frei von Strassen und Wasser, Box eingetragen
+	var r: Transform3D = b.gaerten_beispiele["baustelle"]
+	var q := Vector2(r.origin.x, r.origin.z)
+	pruefe_wahr(not b._neben_strasse(q, 12.0) and not b._im_wasser(q, 12.0), "Bauplatz frei")
+	var eingetragen := b.gebaeude_boxen.filter(func(g): return Vector2(g[0].x, g[0].z).distance_to(q) < 0.01)
+	pruefe_gleich(eingetragen.size(), 1, "Bauplatz als Box eingetragen (Baeume weichen aus)")
+	leben.free()
+	b.free()
+
+
+## AP110/AP111: Marktleute und Festgaeste stehen auf dem Kippenfeld, Kunden vor und Haendler hinter den Staenden.
+func test_platzleben_menschen() -> void:
+	var b := WeltBauer.new()
+	b.karte = karte
+	WeltPlatzleben.vorab(b)
+	pruefe_gleich(b.gebaeude_boxen.size(), 1, "Inneres des Kippenfelds freigehalten")
+	var pl := WeltPlatzleben.new(b)
+	pl.leben = Ortsleben.new()
+	var c := Vector3(-1200, 0, 170)
+	pl._markt(c)
+	pl._fest(c)
+	var cfg: Dictionary = karte["platzleben"]
+	pruefe_gleich(int(pl.statistik["fest_menschen"]), int(cfg["fest"]["besucher"]), "so viele Festgaeste wie vorgegeben")
+	pruefe_wahr(int(pl.statistik["markt_menschen"]) >= int(cfg["markt"]["staende"]) + int(cfg["markt"]["kunden"]), "Haendler und Kunden")
+	var markt := 0
+	var fest := 0
+	for pm in b.platz_menschen:
+		var o: Vector3 = (pm[0] as Transform3D).origin
+		pruefe_wahr(absf(o.x - c.x) < 44.0 and absf(o.z - c.z) < 44.0, "auf dem Platz (%s)" % str(o))
+		var so: Dictionary = pm[3]
+		if so.get("rufe", "") == "markt" or (so.get("tage", 127) == 36 and not so.has("rufe")):
+			markt += 1
+			pruefe_gleich(int(so["monat"]), -6, "Markt nicht im Festmonat")
+		elif int(so.get("monat", 0)) == 6:
+			fest += 1
+	pruefe_gleich(fest, int(cfg["fest"]["besucher"]), "Festgaeste nur im Juni")
+	pruefe_gleich(markt, int(pl.statistik["markt_menschen"]), "Marktleute nur an Markttagen")
+	pruefe_wahr(pl.leben.markt != null and pl.leben.fest != null and pl.leben.karussell != null, "Knoten fuer Ortsleben")
+	pl.leben.free()
+	b.free()

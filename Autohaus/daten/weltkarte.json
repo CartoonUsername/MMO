@@ -1348,5 +1348,23 @@
     "stehen": [390, 1290],
     "streuung_min": 30,
     "hunde_anteil": 0.17
+  },
+  "platzleben": {
+    "status": "Vorschlag (Claude), AP110/AP111 (Runde 14, Inhaber 2026-12-03 'mach weiter mit der naechsten Runde'): Kanon Kippenfeld (welt.json: 'heute Wochenmarkt und Treffpunkt. Hier steht im Juni das Hafenfest und im Januar der Innungsstand'). Wochentag aus dem Spieltag (Spieltag 1 = Montag, Vorschlag Claude), Monat aus dem Markttag. Nur Darstellung, keine Spielregel.",
+    "_quelle": "Wochenmarkt nach ueblichen Kleinstadtmaerkten (zwei Markttage, 7 bis 13 Uhr, 10 bis 15 Staende); Fest und Innungsstand nach Kanon, Zeiten und Zahlen frei gesetzt",
+    "platz": "kippenfeld",
+    "rand_m": 6,
+    "markt": {"tage": [2, 5], "zeit": [420, 780], "staende": 12, "kunden": 34},
+    "fest": {"monat": 6, "zeit": [900, 1380], "besucher": 56},
+    "innung": {"monat": 1, "zeit": [540, 1020], "besucher": 6}
+  },
+  "baustellen": {
+    "status": "Vorschlag (Claude), AP112 (Runde 14): Neubauten mit Geruest und Kran am Ende von Wohnwegen ohne Spielplatz, Leitungsbau am Rand der Landstrassen, Bauarbeiter in Warnkleidung zur Arbeitszeit. Nur Darstellung, keine Spielregel.",
+    "_quelle": "Gestaltung nach ueblichen Einfamilienhaus-Baustellen (Obendreher-Kran rund 20 m, Bauzaun 3,5 m Felder, Bauwagen) und Leitungsbau mit Baken am Bankett; Zahlen frei gesetzt",
+    "rohbauten": 4,
+    "leitungsbau": 3,
+    "arbeiter_je_baustelle": [2, 4],
+    "arbeitstage": [0, 1, 2, 3, 4],
+    "zeit": [420, 960]
   }
 }

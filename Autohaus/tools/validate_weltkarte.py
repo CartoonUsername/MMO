@@ -16,6 +16,8 @@
   W9  Gaerten und Tagesablauf (AP107-AP109): Anteile zwischen 0 und 1, Einfriedung summiert sich zu 1, Regionen der
       Balkone und Blumenkaesten stehen auf der Karte, 24 Stundenwerte zwischen 0 und 1, Zeitfenster [von, bis] mit
       0 <= von < bis <= 1440, Hundeanteil hoechstens 0,5.
+  W10 Platzleben und Baustellen (AP110-AP112): der Platz ist eine Ringstrasse mit "platz", Wochentage 0 bis 6, Monate
+      1 bis 12 und Markt nicht im Festmonat, Zeitfenster wie W9, Zahlen ab 1, Arbeiter je Baustelle [min, max].
 
     python3 tools/validate_weltkarte.py    # Exit 0 = in Ordnung
 """
@@ -222,6 +224,39 @@ def pruefe(karte: dict, welt: dict) -> list[str]:
                 fehler.append(f"W9 Tagesablauf: {feld} muss [von, bis] mit 0 <= von < bis <= 1440 sein")
         if not 0 <= ta.get("hunde_anteil", 0) <= 0.5:
             fehler.append("W9 Tagesablauf: hunde_anteil muss zwischen 0 und 0,5 liegen")
+    # W10 Platzleben und Baustellen
+    def _fenster(f):
+        return isinstance(f, list) and len(f) == 2 and 0 <= f[0] < f[1] <= 1440
+
+    pl = karte.get("platzleben")
+    if pl is not None:
+        platz = [s for s in karte["strassen"] if s["id"] == pl.get("platz")]
+        if not platz or not platz[0].get("platz", False):
+            fehler.append(f"W10 Platzleben: {pl.get('platz')} ist keine Platz-Ringstrasse auf der Karte")
+        m = pl.get("markt", {})
+        if not m.get("tage") or not all(isinstance(t, int) and 0 <= t <= 6 for t in m["tage"]):
+            fehler.append("W10 Platzleben: markt.tage muss Wochentage 0 bis 6 enthalten")
+        for teil in ("markt", "fest", "innung"):
+            if not _fenster(pl.get(teil, {}).get("zeit")):
+                fehler.append(f"W10 Platzleben: {teil}.zeit muss [von, bis] mit 0 <= von < bis <= 1440 sein")
+        for teil in ("fest", "innung"):
+            if not 1 <= pl.get(teil, {}).get("monat", 0) <= 12:
+                fehler.append(f"W10 Platzleben: {teil}.monat muss zwischen 1 und 12 liegen")
+        for teil, feld in (("markt", "staende"), ("markt", "kunden"), ("fest", "besucher"), ("innung", "besucher")):
+            if pl.get(teil, {}).get(feld, 0) < 1:
+                fehler.append(f"W10 Platzleben: {teil}.{feld} muss mindestens 1 sein")
+    bs = karte.get("baustellen")
+    if bs is not None:
+        if not _fenster(bs.get("zeit")):
+            fehler.append("W10 Baustellen: zeit muss [von, bis] mit 0 <= von < bis <= 1440 sein")
+        if not bs.get("arbeitstage") or not all(isinstance(t, int) and 0 <= t <= 6 for t in bs["arbeitstage"]):
+            fehler.append("W10 Baustellen: arbeitstage muss Wochentage 0 bis 6 enthalten")
+        a = bs.get("arbeiter_je_baustelle", [])
+        if not (isinstance(a, list) and len(a) == 2 and 1 <= a[0] <= a[1]):
+            fehler.append("W10 Baustellen: arbeiter_je_baustelle muss [min, max] mit 1 <= min <= max sein")
+        for feld in ("rohbauten", "leitungsbau"):
+            if bs.get(feld, -1) < 0:
+                fehler.append(f"W10 Baustellen: {feld} darf nicht negativ sein")
     return fehler
 
 

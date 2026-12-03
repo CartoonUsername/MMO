@@ -3818,6 +3818,72 @@
       "en": "He just wants a sniff.",
       "bildschirm": "welt"
     },
+    "welt.ruf_markt_erdbeeren.zeile": {
+      "de": "Erdbeeren aus Oberdorne, ganz frisch!",
+      "en": "Strawberries from Oberdorne, fresh today!",
+      "bildschirm": "welt"
+    },
+    "welt.ruf_markt_fisch.zeile": {
+      "de": "Fisch vom Kai, heute früh gefangen!",
+      "en": "Fish from the quay, caught this morning!",
+      "bildschirm": "welt"
+    },
+    "welt.ruf_markt_aepfel.zeile": {
+      "de": "Zwei Kilo Äpfel, drei Euro!",
+      "en": "Two kilos of apples, three euros!",
+      "bildschirm": "welt"
+    },
+    "welt.ruf_markt_blumen.zeile": {
+      "de": "Blumen für zu Hause?",
+      "en": "Flowers for your home?",
+      "bildschirm": "welt"
+    },
+    "welt.ruf_fest_prost.zeile": {
+      "de": "Prost! Ein schönes Hafenfest dieses Jahr.",
+      "en": "Cheers! A lovely harbour festival this year.",
+      "bildschirm": "welt"
+    },
+    "welt.ruf_fest_karussell.zeile": {
+      "de": "Noch eine Runde Karussell!",
+      "en": "One more go on the carousel!",
+      "bildschirm": "welt"
+    },
+    "welt.ruf_fest_bratwurst.zeile": {
+      "de": "Die Bratwurst hier ist die beste in Walbek.",
+      "en": "The bratwurst here is the best in Walbek.",
+      "bildschirm": "welt"
+    },
+    "welt.ruf_innung_lehrlinge.zeile": {
+      "de": "Die Innung sucht Lehrlinge – sagen Sie's weiter!",
+      "en": "The guild is looking for apprentices – spread the word!",
+      "bildschirm": "welt"
+    },
+    "welt.ruf_innung_wagen.zeile": {
+      "de": "Schauen Sie sich ruhig den Wagen an.",
+      "en": "Feel free to take a look at the car.",
+      "bildschirm": "welt"
+    },
+    "welt.ruf_bau_vorsicht.zeile": {
+      "de": "Vorsicht, hier wird gebaut!",
+      "en": "Careful, construction site!",
+      "bildschirm": "welt"
+    },
+    "welt.ruf_bau_dach.zeile": {
+      "de": "Bis zum Sommer steht das Dach.",
+      "en": "The roof will be on by summer.",
+      "bildschirm": "welt"
+    },
+    "welt.innung_banner.zeile": {
+      "de": "Kfz-Innung Grauthal",
+      "en": "Kfz-Innung Grauthal",
+      "bildschirm": "welt",
+      "gleich_ok": true
+    },
+    "welt.hafenfest_banner.zeile": {
+      "de": "Hafenfest Walbek",
+      "en": "Walbek Harbour Festival",
+      "bildschirm": "welt"
+    },
     "welt.angefahren.zeile": {
       "de": "Angefahren! Der andere Wagen hält mit Warnblinker an.",
       "en": "Bump! The other car stops with its hazard lights on.",

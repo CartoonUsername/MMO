@@ -172,6 +172,8 @@ func _wetter_setzen(erzwungen: String = "") -> void:
 	if spiel != null:
 		monat = int(KernBewertung.tag_aus_markttag(spiel.markttag, spiel.modell)["monat"])
 		tag_nr = spiel.spieltag()
+	Licht.monat = monat  # Runde 14: Hafenfest im Juni, Innungsstand im Januar (Ortsleben, Menschen)
+	Licht.wochentag = posmod(tag_nr - 1, 7)  # Spieltag 1 = Montag (Vorschlag Claude): Markttage, Arbeitstage
 	var herbst: float = HERBST_JE_MONAT.get(monat, 0.0)
 	var schnee: float = SCHNEE_JE_MONAT.get(monat, 0.0)
 	var art := "herbst" if herbst > 0.0 else ("winter" if schnee > 0.0 else "sonst")
@@ -1561,6 +1563,18 @@ func _mache_bilder(ordner: String) -> void:
 	DirAccess.make_dir_recursive_absolute(ordner)
 	for i in 20:
 		await get_tree().physics_frame
+	var nur := _argument("--bilder-nur")  # Runde 14: nur die Aufnahmen einer Runde (13 oder 14), ohne den langen Bildlauf
+	if nur != "":
+		aktiv.handbremse = true
+		kamera_fest = true
+		kamera.projection = Camera3D.PROJECTION_PERSPECTIVE
+		if nur == "13":
+			await _bilder_runde13(ordner)
+		elif nur == "14":
+			await _bilder_runde14(ordner)
+		print("WELT-NUR %s fertig" % nur)
+		get_tree().quit()
+		return
 	await _bild(ordner, "welt-1-hof")
 	karte_an = true
 	_kamera_setzen(true)
@@ -1783,6 +1797,7 @@ func _ortsbild_bilder(ordner: String) -> void:
 		print("WELT-MENSCHEN %s gedreht=%d gruesse=%d" % [str(bauer.statistik.get("ortsbild", {}).get("menschen", {})),
 			bauer.menschen.gedreht_zahl(), bauer.menschen.gruesse])
 	await _bilder_runde13(ordner)
+	await _bilder_runde14(ordner)
 	print("WELT-HAEUSER siedlungen=%s" % str(bauer.statistik.get("siedlungen", {})))
 	print("WELT-ORTSBILD %s" % str(bauer.statistik.get("ortsbild", {})))
 
@@ -1791,7 +1806,9 @@ func _ortsbild_bilder(ordner: String) -> void:
 ## und ein Hund an der Leine mit dem Satz des Halters. Die Leute stehen dafuer auf 12 Uhr (Tagesablauf).
 func _bilder_runde13(ordner: String) -> void:
 	print("WELT-UHR vorher %.0f" % Licht.uhr_minuten)
-	Licht.uhr_minuten = 720.0
+	var minute_vorher := _licht_minute
+	_licht_minute = INF  # die Spieluhr stellt sonst im naechsten Bild die alte Zeit wieder her
+	Licht.tageszeit(720.0)
 	if bauer.menschen != null:
 		bauer.menschen.uhr_setzen(720.0)
 	var b: Dictionary = bauer.gaerten_beispiele
@@ -1825,7 +1842,12 @@ func _bilder_runde13(ordner: String) -> void:
 			var halter: Vector3 = f["lage"]
 			var hund: Vector3 = f["hund_lage"]
 			var quer := (hund - halter).normalized()
-			bauer.menschen.sagen(halter + Vector3(0, 1.75 * float(f["groesse"]) + 0.45, 0), T.t("welt.hund_tut_nichts.zeile"), true)
+			# die Blase bleibt fuer das Bild stehen (der Software-Renderer braucht bis zu 2 s je Bild, sonst ist sie weg)
+			bauer.menschen.sagen(halter + Vector3(0, 1.75 * float(f["groesse"]) + 0.45, 0), T.t("welt.hund_tut_nichts.zeile"), true, 60.0)
+			var hm: MultiMesh = verkehr._hund_mm.multimesh
+			print("WELT-HUND halter=%d hund=%d lage=%s hund_lage=%s sichtbar=%d/%d fuss=%d/%d spieler=%.0fm" % [int(f["index"]), int(f["hund"]),
+				str(halter), str(hund), hm.visible_instance_count, hm.instance_count, verkehr._fuss_mm.multimesh.visible_instance_count,
+				verkehr.aktive_fussgaenger, Vector2(halter.x, halter.z).distance_to(Vector2(spieler().global_position.x, spieler().global_position.z))])
 			kamera.global_position = halter + quer * 3.6 + (hund - halter).cross(Vector3.UP).normalized() * 2.0 + Vector3(0, 1.6, 0)
 			kamera.look_at((halter + hund) * 0.5 + Vector3(0, 0.7, 0), Vector3.UP)
 			await _bild(ordner, "welt-23-hund")
@@ -1835,6 +1857,49 @@ func _bilder_runde13(ordner: String) -> void:
 	if verkehr != null and bauer.menschen != null:
 		print("WELT-TAGESABLAUF fussgaenger=%d/%d hunde=%d menschen_da=%d/%d" % [verkehr.aktive_fussgaenger, verkehr.fussgaenger.size(),
 			verkehr._hunde_bis[-1], bauer.menschen.anwesend(), bauer.menschen.anzahl()])
+	_licht_minute = minute_vorher
+
+
+## Runde 14 (AP110-AP112): Wochenmarkt (Mittwoch im Mai, 10 Uhr), Hafenfest (Samstag im Juni, 20:30 Uhr),
+## Innungsstand (Donnerstag im Januar, 11 Uhr), Rohbau mit Kran und Leitungsbau (Dienstag, 10 Uhr). Uhr, Wochentag
+## und Monat stehen fuer jede Aufnahme fest und werden danach zurueckgesetzt.
+func _bilder_runde14(ordner: String) -> void:
+	var tag_vorher := Licht.wochentag
+	var monat_vorher := Licht.monat
+	var minute_vorher := _licht_minute
+	_licht_minute = INF
+	var aufnahmen: Array = []  # [Wochentag, Monat, Minuten, Kamera, Ziel, Name]
+	var platz := bauer.get_node_or_null("Kippenfeld_Pflaster")
+	if platz != null:
+		var c: Vector3 = (platz as Node3D).position
+		aufnahmen.append([2, 5, 600.0, c + Vector3(-19.0, 3.6, -2.0), c + Vector3(0, 1.0, 0.5), "welt-24-markt"])
+		aufnahmen.append([5, 6, 1230.0, c + Vector3(-30.0, 9.0, -34.0), c + Vector3(0, 2.0, 4.0), "welt-24-hafenfest"])
+		aufnahmen.append([3, 1, 660.0, c + Vector3(-6.0, 3.2, -33.0), c + Vector3(2.5, 1.2, -22.5), "welt-24-innung"])
+	var b: Dictionary = bauer.gaerten_beispiele
+	if b.has("baustelle"):
+		var t: Transform3D = b["baustelle"]
+		aufnahmen.append([1, 4, 600.0, t * Vector3(10.0, 6.0, -22.0), t * Vector3(0, 2.5, 0), "welt-24-baustelle"])
+		aufnahmen.append([1, 4, 600.0, t * Vector3(26.0, 4.0, -30.0), t * Vector3(-6.5, 13.0, 5.5), "welt-24-kran"])
+	if b.has("leitungsbau"):
+		var t: Transform3D = b["leitungsbau"]
+		aufnahmen.append([1, 4, 600.0, t * Vector3(-8.0, 3.2, -9.0), t * Vector3(1.0, 0.5, 0.5), "welt-24-leitungsbau"])
+	for a in aufnahmen:
+		Licht.wochentag = int(a[0])
+		Licht.monat = int(a[1])
+		Licht.tageszeit(float(a[2]))
+		var zustand := bauer.ortsleben.aktualisieren()
+		if bauer.menschen != null:
+			bauer.menschen.uhr_setzen(float(a[2]))
+		kamera.global_position = a[3]
+		kamera.look_at(a[4], Vector3.UP)
+		await _bild(ordner, str(a[5]))
+		print("WELT-ORTSLEBEN %s zustand=%s menschen_da=%d" % [str(a[5]), str(zustand), bauer.menschen.anwesend() if bauer.menschen != null else -1])
+	print("WELT-PLATZ %s" % str(bauer.statistik.get("platzleben", {})))
+	print("WELT-BAU %s" % str(bauer.statistik.get("baustellen", {})))
+	Licht.wochentag = tag_vorher
+	Licht.monat = monat_vorher
+	_licht_minute = minute_vorher
+	bauer.ortsleben.aktualisieren()
 
 
 ## Bildmodus der Probefahrt: ein Angebot aus einem neuen Spiel wird probegefahren - anfahren bis ueber 60, geradeaus

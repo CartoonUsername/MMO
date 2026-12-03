@@ -74,6 +74,8 @@ static var herbst_wert := 0.0
 static var schnee_wert := 0.0
 static var morgen_wert := 0.0
 static var uhr_minuten := 720.0  ## AP109: zuletzt gesetzte Uhrzeit (Tagesablauf der Menschen); ohne Tagesuhr Mittag
+static var wochentag := 0  ## AP110: 0 Montag bis 6 Sonntag (Spieltag 1 = Montag, Vorschlag Claude); Markt, Baustellen
+static var monat := 6      ## AP111: Monat der Spielwelt (1 bis 12); Hafenfest, Innungsstand
 
 
 static func wetter(regen: float, schnee: float, herbst: float) -> void:

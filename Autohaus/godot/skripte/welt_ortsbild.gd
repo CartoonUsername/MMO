@@ -1254,6 +1254,11 @@ func _menschen() -> void:
 			dazu.call(Transform3D(Basis(Vector3.UP, PI + (WeltBauer._hash(Vector2(i, 3), 94.0) - 0.5) * 0.6), Vector3(x, 0.07, pp.z + 1.9)), 0, 0.0, true)
 	_sitzende(dazu)
 	_gruppen(dazu)
+	# Runde 14 (AP110-AP112): Markt, Hafenfest, Innungsstand und Baustellen bringen eigene Leute mit eigenem Zeitfenster
+	var sonder := {}  # Index -> {zeit, streuung, tage, monat, rufe, warn}
+	for pm in w.platz_menschen:
+		sonder[lagen.size()] = pm[3]
+		dazu.call(pm[0], int(pm[1]), float(pm[2]), false)
 	if lagen.is_empty():
 		return
 	var mm := MultiMesh.new()
@@ -1261,7 +1266,7 @@ func _menschen() -> void:
 	mm.use_custom_data = true
 	mm.mesh = WeltRequisiten.figur()
 	mm.instance_count = lagen.size()
-	var daten: Array = []  # fuer Menschen (AP106): [Lage ohne Groesse, Groesse, Haltung]
+	var daten: Array = []  # fuer Menschen (AP106): [Lage ohne Groesse, Groesse, Haltung, Sonder (Runde 14)]
 	var zaehler := {0: 0, 2: 0, 3: 0}
 	for i in lagen.size():
 		var z := Vector2(i, 7)
@@ -1270,8 +1275,10 @@ func _menschen() -> void:
 		if anheben[i] and l.origin.y < 0.05:
 			l.origin.y += 0.12
 		mm.set_instance_transform(i, Transform3D(l.basis.scaled(Vector3.ONE * g), l.origin))
-		mm.set_instance_custom_data(i, Color(WeltBauer._hash(z, 96.0) * 3.0, WeltBauer._hash(z, 97.0), WeltBauer._hash(z, 98.0), float(haltung[i])))
-		daten.append([l, g, int(haltung[i])])
+		var so: Dictionary = sonder.get(i, {})
+		var farbton := WeltBauer._hash(z, 97.0) + (1.0 if so.get("warn", false) else 0.0)  # ab 1: Arbeitskleidung (AP112)
+		mm.set_instance_custom_data(i, Color(WeltBauer._hash(z, 96.0) * 3.0, farbton, WeltBauer._hash(z, 98.0), float(haltung[i])))
+		daten.append([l, g, int(haltung[i]), so])
 		zaehler[int(haltung[i])] = int(zaehler.get(int(haltung[i]), 0)) + 1
 	var mi := MultiMeshInstance3D.new()
 	mi.name = "Leben_Wartende"  # text-ok: Knotenname
@@ -1286,7 +1293,7 @@ func _menschen() -> void:
 	w.menschen.name = "Menschen"  # text-ok: Knotenname
 	w.add_child(w.menschen)
 	w.menschen.einrichten(mi, daten, w.karte.get("tagesablauf", {}))
-	statistik["menschen"] = {"gesamt": lagen.size(), "stehen": zaehler[0], "sitzen": zaehler[2], "reden": zaehler[3]}
+	statistik["menschen"] = {"gesamt": lagen.size(), "stehen": zaehler[0], "sitzen": zaehler[2], "reden": zaehler[3], "platz": w.platz_menschen.size()}
 	statistik["wartende"] = lagen.size()
 
 
