@@ -559,3 +559,60 @@ func test_gaerten_tor_bleibt_frei() -> void:
 	pruefe_wahr(arten.size() >= 2, "mehrere Arten der Einfriedung")
 	pruefe_gleich(WeltGaerten.geschosse(6.0), [1], "ein Obergeschoss bei 6 m")
 	pruefe_gleich(WeltGaerten.geschosse(5.5), [], "kein ganzes Obergeschossfenster bei 5,5 m")
+
+
+func test_tagesablauf_fussgaenger_und_hunde() -> void:
+	var ablauf: Dictionary = karte["tagesablauf"]
+	var gang: Array = ablauf["fussgaenger"]
+	pruefe_nahe(Verkehr.tagesanteil(gang, 720.0), 1.0, 1e-6, "Mittag: alle unterwegs")
+	pruefe_nahe(Verkehr.tagesanteil(gang, 180.0), 0.03, 1e-6, "3 Uhr nachts: kaum jemand")
+	pruefe_nahe(Verkehr.tagesanteil(gang, 750.0), 0.95, 1e-6, "12:30 zwischen 12 und 13 Uhr")
+	pruefe_nahe(Verkehr.tagesanteil(gang, 1439.0 + 60.0), Verkehr.tagesanteil(gang, 59.0), 1e-6, "nach Mitternacht von vorn")
+	pruefe_nahe(Verkehr.tagesanteil([], 180.0), 1.0, 1e-6, "ohne Tagesgang alle")
+	var v := Verkehr.new()
+	v.sim = VerkehrSim.new(Strassennetz.aus_karte(karte), 5)
+	v._tagesgang = gang
+	var irgendwo := Vector2(INF, INF)
+	Licht.uhr_minuten = 720.0
+	v._baue_fussgaenger(110, irgendwo, float(ablauf["hunde_anteil"]))
+	var hunde: int = v._hunde_bis[110]
+	pruefe_wahr(hunde >= 12 and hunde <= 26, "rund ein Sechstel fuehrt einen Hund (%d)" % hunde)
+	pruefe_gleich(v.aktive_fussgaenger, 110, "mittags alle 110 unterwegs")
+	Licht.uhr_minuten = 180.0
+	v._fuss_schritt(0.1, irgendwo)
+	pruefe_gleich(v.aktive_fussgaenger, 4, "nachts 4 von 110")
+	pruefe_gleich(v._fuss_mm.multimesh.visible_instance_count, 4, "nur die Unterwegs werden gezeichnet")
+	pruefe_gleich(v._hund_mm.multimesh.visible_instance_count, v._hunde_bis[4], "nur deren Hunde")
+	Licht.uhr_minuten = 720.0
+	v._fuss_schritt(0.1, irgendwo)
+	pruefe_gleich(v.aktive_fussgaenger, 110, "am Mittag wieder alle")
+	var gefunden := 0
+	for f in v.fussgaenger:
+		if int(f["hund"]) < 0:
+			continue
+		var hund: Vector3 = f["hund_lage"]
+		var halter: Vector3 = f["lage"]
+		pruefe_nahe(hund.distance_to(halter), WeltRequisiten.HUND_VERSATZ.length() * float(f["groesse"]), 1e-3, "Hund an der Leine neben dem Halter")
+		if v.hund_nah(hund + Vector3(0.5, 0, 0), 2.2).x != INF:
+			gefunden += 1
+	pruefe_gleich(gefunden, hunde, "jeder Hund wird in der Naehe erkannt")
+	pruefe_wahr(v.hund_nah(Vector3(99999, 0, 0), 2.2).x == INF, "weit weg kein Hund")
+	v.free()
+
+
+func test_tagesablauf_menschen() -> void:
+	var ablauf := {"sitzen": [420, 1320], "kinder": [450, 1200], "stehen": [390, 1290], "streuung_min": 30}
+	var m := Menschen.new()
+	m.einrichten(null, [[Transform3D(Basis(), Vector3(0, 0, 0)), 0.6, 3], [Transform3D(Basis(), Vector3(2, 0, 0)), 1.0, 2],
+		[Transform3D(Basis(), Vector3(4, 0, 0)), 1.0, 3]], ablauf)
+	m.uhr_setzen(300.0)
+	pruefe_gleich(m.anwesend(), 0, "um 5 Uhr ist niemand draussen")
+	pruefe_gleich(m.stehender(), -1, "Abwesende stehen nicht fuer den Bildlauf bereit")
+	m.uhr_setzen(720.0)
+	pruefe_gleich(m.anwesend(), 3, "mittags alle draussen")
+	m.uhr_setzen(1250.0)
+	pruefe_wahr(not m.ist_da(0), "Kind um 20:50 zu Hause")
+	pruefe_wahr(m.ist_da(1) and m.ist_da(2), "Erwachsene noch draussen")
+	m.uhr_setzen(1400.0)
+	pruefe_gleich(m.anwesend(), 0, "kurz vor Mitternacht niemand")
+	m.free()

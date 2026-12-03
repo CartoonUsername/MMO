@@ -4,6 +4,9 @@ extends Node
 ## drehen sich zum Spieler um, wer zu Fuss nah herankommt, wird gegruesst (Sprechblase ueber dem Kopf). Sitzende
 ## bleiben sitzen. Nur Darstellung, keine Spielregel. Die Leute stehen in einem MultiMesh (welt_ortsbild._menschen);
 ## hier nur Blickrichtung und Gruss. Suche ueber ein 16-m-Raster, Takt 0,1 s.
+## AP109 (Vorschlag Claude 2026-12-03): Tagesablauf - jede Person ist nur in ihrem Zeitfenster draussen (Kinder,
+## Sitzende, Stehende je eigenes Fenster aus weltkarte.json tagesablauf, je Person um bis zu streuung_min verschoben);
+## wer nicht da ist, steht 100 m unter der Welt und gruesst nicht.
 
 const NAH_M := 9.0        ## ab hier drehen sich die Leute zum Spieler
 const GRUSS_M := 3.2      ## so nah zu Fuss: Gruss
@@ -27,16 +30,26 @@ var _ruhe := 0.0
 var _blase: Label3D
 var _blase_zeit := 0.0
 var gruesse := 0              ## Zahl der Gruesse (Anzeige und Tests)
+var _fenster: Array = []      ## je Person Vector2(von, bis) in Minuten seit Mitternacht
+var _da: Array = []           ## je Person: gerade draussen?
+var _uhr_vorher := -INF
+const WEG_UNTEN := 100.0      ## so tief stehen Abwesende (das MultiMesh bleibt gleich gross)
 var bildlauf_spieler := Vector3(INF, 0, 0)  ## Bildlauf: Spielerlage vorgeben
 
 
-func einrichten(mi: MultiMeshInstance3D, daten: Array) -> void:
+func einrichten(mi: MultiMeshInstance3D, daten: Array, ablauf: Dictionary = {}) -> void:
 	_mm = mi.multimesh if mi != null else null
+	var streuung := float(ablauf.get("streuung_min", 0.0))
 	for i in daten.size():
 		var l: Transform3D = daten[i][0]
 		_lagen.append(l)
 		_groesse.append(float(daten[i][1]))
 		_haltung.append(int(daten[i][2]))
+		var art := "kinder" if float(daten[i][1]) < 0.8 else ("sitzen" if int(daten[i][2]) == 2 else "stehen")
+		var f: Array = ablauf.get(art, [0, 1440])
+		_fenster.append(Vector2(float(f[0]) + (WeltBauer._hash(Vector2(i, 11), 160.0) - 0.5) * 2.0 * streuung,
+			float(f[1]) + (WeltBauer._hash(Vector2(i, 12), 160.0) - 0.5) * 2.0 * streuung))
+		_da.append(true)
 		var z := -l.basis.z
 		var w := atan2(-z.x, -z.z)
 		_winkel.append(w)
@@ -59,6 +72,28 @@ func anzahl() -> int:
 	return _lagen.size()
 
 
+## Wie viele Leute gerade draussen sind (Tagesablauf).
+func anwesend() -> int:
+	return _da.count(true)
+
+
+func ist_da(i: int) -> bool:
+	return bool(_da[i])
+
+
+## Tagesablauf: wer ausserhalb seines Zeitfensters ist, verschwindet; wer hineinkommt, erscheint wieder.
+func uhr_setzen(minuten: float) -> void:
+	_uhr_vorher = minuten
+	for i in _lagen.size():
+		var f: Vector2 = _fenster[i]
+		var da := minuten >= f.x and minuten < f.y
+		if da != bool(_da[i]):
+			_da[i] = da
+			_gedreht.erase(i)
+			_winkel[i] = _grund_winkel[i]
+			_setzen(i)
+
+
 ## Blickwinkel der Person i um Y (fuer Tests; das MultiMesh liest der Dummy-Renderer nicht zurueck).
 func blick(i: int) -> float:
 	return float(_winkel[i])
@@ -71,7 +106,7 @@ func gedreht_zahl() -> int:
 ## Ein Erwachsener, der redet und nicht auf dem Gehweg steht (Bildlauf "Begegnung"); -1 wenn keiner.
 func stehender() -> int:
 	for i in _lagen.size():
-		if int(_haltung[i]) == 3 and float(_groesse[i]) > 0.8 and (_lagen[i] as Transform3D).origin.y < 0.1:
+		if int(_haltung[i]) == 3 and float(_groesse[i]) > 0.8 and (_lagen[i] as Transform3D).origin.y < 0.1 and bool(_da[i]):
 			return i
 	return -1
 
@@ -91,6 +126,8 @@ func aktualisieren(delta: float, spieler: Vector3, zu_fuss: bool) -> void:
 	if _takt > 0.0:
 		return
 	_takt = TAKT
+	if absf(Licht.uhr_minuten - _uhr_vorher) >= 2.0:
+		uhr_setzen(Licht.uhr_minuten)
 	var p := Vector2(spieler.x, spieler.z)
 	var nah: Dictionary = {}
 	var zk := Vector2i(floori(p.x / ZELLE), floori(p.y / ZELLE))
@@ -99,8 +136,8 @@ func aktualisieren(delta: float, spieler: Vector3, zu_fuss: bool) -> void:
 	for dx in [-1, 0, 1]:
 		for dz in [-1, 0, 1]:
 			for i in _raster.get(zk + Vector2i(dx, dz), []):
-				if int(_haltung[i]) == 2:
-					continue  # Sitzende bleiben sitzen
+				if int(_haltung[i]) == 2 or not bool(_da[i]):
+					continue  # Sitzende bleiben sitzen, Abwesende sind nicht da
 				var o: Vector3 = (_lagen[i] as Transform3D).origin
 				var d := Vector2(o.x, o.z).distance_to(p)
 				if d < NAH_M:
@@ -135,7 +172,8 @@ func _setzen(i: int) -> void:
 	if _mm == null:
 		return
 	var l: Transform3D = _lagen[i]
-	_mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, float(_winkel[i])).scaled(Vector3.ONE * float(_groesse[i])), l.origin))
+	var o := l.origin - Vector3(0, 0 if bool(_da[i]) else WEG_UNTEN, 0)
+	_mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, float(_winkel[i])).scaled(Vector3.ONE * float(_groesse[i])), o))
 
 
 func _gruessen(i: int, zu_fuss: bool) -> void:
@@ -155,9 +193,17 @@ func _gruessen(i: int, zu_fuss: bool) -> void:
 				text = T.t("welt.gruss_hof.zeile")
 			_:
 				text = T.t("welt.gruss_kaufen.zeile")
+	sagen(o + Vector3(0, 1.75 * float(_groesse[i]) + 0.45, 0), text)
+	gruesse += 1
+
+
+## Sprechblase an der Stelle o (Kopfhoehe schon eingerechnet), wenn gerade niemand spricht; true, wenn gezeigt.
+func sagen(o: Vector3, text: String, sofort: bool = false) -> bool:
+	if (_ruhe > 0.0 and not sofort) or _blase == null:
+		return false
 	_blase.text = text
-	_blase.position = o + Vector3(0, 1.75 * float(_groesse[i]) + 0.45, 0)
+	_blase.position = o
 	_blase.visible = true
 	_blase_zeit = GRUSS_DAUER
 	_ruhe = GRUSS_RUHE
-	gruesse += 1
+	return true

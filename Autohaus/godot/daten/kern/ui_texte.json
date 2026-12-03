@@ -3808,6 +3808,16 @@
       "en": "Sold a car today yet?",
       "bildschirm": "welt"
     },
+    "welt.hund_tut_nichts.zeile": {
+      "de": "Keine Sorge, der tut nichts.",
+      "en": "Don't worry, he won't bite.",
+      "bildschirm": "welt"
+    },
+    "welt.hund_schnuppern.zeile": {
+      "de": "Der will nur mal schnuppern.",
+      "en": "He just wants a sniff.",
+      "bildschirm": "welt"
+    },
     "welt.angefahren.zeile": {
       "de": "Angefahren! Der andere Wagen hält mit Warnblinker an.",
       "en": "Bump! The other car stops with its hazard lights on.",

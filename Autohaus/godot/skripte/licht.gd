@@ -73,6 +73,7 @@ static var abend_wert := 0.0  ## fuer den Ton (Voegel schweigen abends)
 static var herbst_wert := 0.0
 static var schnee_wert := 0.0
 static var morgen_wert := 0.0
+static var uhr_minuten := 720.0  ## AP109: zuletzt gesetzte Uhrzeit (Tagesablauf der Menschen); ohne Tagesuhr Mittag
 
 
 static func wetter(regen: float, schnee: float, herbst: float) -> void:
@@ -97,6 +98,7 @@ static func wetter(regen: float, schnee: float, herbst: float) -> void:
 ## tief und warm, mittags hoch und neutral; Himmel, Umgebungslicht und Dunst folgen. Ab 17:30 golden, nach 19 Uhr
 ## Daemmerung mit erleuchteten Fenstern und Laternen (globaler Shaderwert `abend`). Nur Optik.
 static func tageszeit(minuten: float) -> void:
+	uhr_minuten = minuten
 	if _sonne == null or not is_instance_valid(_sonne):
 		return
 	var t := clampf((minuten - 420.0) / (1140.0 - 420.0), -0.1, 1.15)  # 7 Uhr = 0, 19 Uhr = 1

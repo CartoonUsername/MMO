@@ -26,6 +26,7 @@ var parkbuchten: Array = []              ## [Vector2 Mitte, Winkel] der Autos am
 var baenke_lagen: Array = []             ## Lagen aller Baenke, Sitz nach -Z (AP105: Leute sitzen darauf)
 var menschen: Menschen                   ## Begegnungen: umdrehen und gruessen (AP106)
 var spielplaetze: Array = []             ## [Lage (-Z zum Wendehammer), Anfang des Wohnwegs] (AP107, WeltGaerten)
+var gaerten_beispiele := {}             ## Bildlauf (AP107/AP108): je Art eine Lage (vorgarten, garten, balkon, blumenkasten)
 var saison_knoten: Array = []            ## nur im Sommerhalbjahr sichtbar (Blumenkaesten, AP108)
 
 

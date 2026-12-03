@@ -21,6 +21,8 @@ var spuerbar: Array = []
 var _hud_takt := 0.0
 var umwelt: Environment
 var verkehr: Verkehr
+var _hund_saetze := 0              ## AP109: abwechselnd die beiden Saetze der Hundehalter
+const HUND_NAH_M := 2.2
 var probe_liste: ProbefahrtListe      ## nur waehrend einer Probefahrt (ProbefahrtAuftrag)
 var hud_probe: Label
 var hilfe: Label
@@ -1480,6 +1482,11 @@ func _process(delta: float) -> void:
 		return
 	if bauer.menschen != null:  # AP106: Leute drehen sich um und gruessen
 		bauer.menschen.aktualisieren(delta, spieler().global_position, figur != null)
+		if figur != null and verkehr != null:  # AP109: der Halter beruhigt, wenn man zu Fuss nah an den Hund kommt
+			var hund := verkehr.hund_nah(spieler().global_position, HUND_NAH_M)
+			if hund.x != INF and bauer.menschen.sagen(hund + Vector3(0, 2.2, 0),
+					T.t("welt.hund_tut_nichts.zeile" if _hund_saetze % 2 == 0 else "welt.hund_schnuppern.zeile")):
+				_hund_saetze += 1
 	hud_tempo.text = T.t("welt.tempo.zeile", {"kmh": int(round(spieler_tempo()))})
 	if klang != null:
 		var dz: float = aktiv.antrieb.drehzahl if aktiv.antrieb != null else 800.0
@@ -1775,8 +1782,59 @@ func _ortsbild_bilder(ordner: String) -> void:
 		bauer.menschen.bildlauf_spieler = Vector3(INF, 0, 0)
 		print("WELT-MENSCHEN %s gedreht=%d gruesse=%d" % [str(bauer.statistik.get("ortsbild", {}).get("menschen", {})),
 			bauer.menschen.gedreht_zahl(), bauer.menschen.gruesse])
+	await _bilder_runde13(ordner)
 	print("WELT-HAEUSER siedlungen=%s" % str(bauer.statistik.get("siedlungen", {})))
 	print("WELT-ORTSBILD %s" % str(bauer.statistik.get("ortsbild", {})))
+
+
+## Runde 13 (AP107-AP109): Vorgarten mit Tor, Garten hinter dem Haus, Spielplatz mit Kindern, Balkone, Blumenkaesten
+## und ein Hund an der Leine mit dem Satz des Halters. Die Leute stehen dafuer auf 12 Uhr (Tagesablauf).
+func _bilder_runde13(ordner: String) -> void:
+	print("WELT-UHR vorher %.0f" % Licht.uhr_minuten)
+	Licht.uhr_minuten = 720.0
+	if bauer.menschen != null:
+		bauer.menschen.uhr_setzen(720.0)
+	var b: Dictionary = bauer.gaerten_beispiele
+	var frei: Array = []
+	if b.has("vorgarten"):
+		var t: Transform3D = b["vorgarten"]
+		frei.append([t * Vector3(3.5, 1.8, -9.5), t * Vector3(0, 1.0, -1.0), "welt-23-vorgarten"])
+	if b.has("garten"):
+		var t: Transform3D = b["garten"]
+		frei.append([t * Vector3(-4.0, 3.2, 9.0), t * Vector3(0, 0.6, -3.0), "welt-23-garten"])
+	if not bauer.spielplaetze.is_empty():
+		var t: Transform3D = bauer.spielplaetze[0][0]
+		frei.append([t * Vector3(-9.0, 3.0, -9.0), t * Vector3(-1.5, 0.6, 0.5), "welt-23-spielplatz"])
+	if b.has("balkon"):
+		var t: Transform3D = b["balkon"]
+		var aussen := -t.basis.z
+		var boden := Vector3(t.origin.x, 0, t.origin.z)
+		frei.append([boden + aussen * 13.0 + t.basis.x * 6.0 + Vector3(0, 2.0, 0), boden + Vector3(0, t.origin.y + 1.0, 0), "welt-23-balkone"])
+	if b.has("blumenkasten"):
+		var t: Transform3D = b["blumenkasten"]
+		frei.append([t * Vector3(2.5, -2.2, -7.5), t * Vector3(-1.0, 0.2, 0), "welt-23-blumenkaesten"])
+	for f in frei:
+		kamera.global_position = f[0]
+		kamera.look_at(f[1], Vector3.UP)
+		await _bild(ordner, str(f[2]))
+	if verkehr != null and bauer.menschen != null:
+		verkehr.fuss_angehalten = true
+		for f in verkehr.fussgaenger:
+			if int(f["hund"]) < 0 or not verkehr.fussgaenger_unterwegs(int(f["index"])) or not f.has("hund_lage"):
+				continue
+			var halter: Vector3 = f["lage"]
+			var hund: Vector3 = f["hund_lage"]
+			var quer := (hund - halter).normalized()
+			bauer.menschen.sagen(halter + Vector3(0, 1.75 * float(f["groesse"]) + 0.45, 0), T.t("welt.hund_tut_nichts.zeile"), true)
+			kamera.global_position = halter + quer * 3.6 + (hund - halter).cross(Vector3.UP).normalized() * 2.0 + Vector3(0, 1.6, 0)
+			kamera.look_at((halter + hund) * 0.5 + Vector3(0, 0.7, 0), Vector3.UP)
+			await _bild(ordner, "welt-23-hund")
+			break
+		verkehr.fuss_angehalten = false
+	print("WELT-GAERTEN %s beispiele=%s" % [str(bauer.statistik.get("gaerten", {})), str(b.keys())])
+	if verkehr != null and bauer.menschen != null:
+		print("WELT-TAGESABLAUF fussgaenger=%d/%d hunde=%d menschen_da=%d/%d" % [verkehr.aktive_fussgaenger, verkehr.fussgaenger.size(),
+			verkehr._hunde_bis[-1], bauer.menschen.anwesend(), bauer.menschen.anzahl()])
 
 
 ## Bildmodus der Probefahrt: ein Angebot aus einem neuen Spiel wird probegefahren - anfahren bis ueber 60, geradeaus

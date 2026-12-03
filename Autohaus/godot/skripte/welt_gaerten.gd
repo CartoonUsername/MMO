@@ -164,6 +164,8 @@ func _vorgaerten(details: Array) -> void:
 		(eingang_ohne if d["region"] == "seegrund" else eingang).append(plan["eingang"])
 		var basis := Basis(Vector3.UP, plan["dreh"])
 		var art: String = plan["art"]
+		if art == "holzzaun" and d["region"] != "seegrund" and not w.gaerten_beispiele.has("vorgarten"):
+			w.gaerten_beispiele["vorgarten"] = plan["eingang"]
 		for s in plan["stuecke"]:
 			var p: Vector2 = s[0]
 			var l: float = s[1]
@@ -198,6 +200,8 @@ func _vorgaerten(details: Array) -> void:
 			if w._im_wasser(p, r) or w._neben_strasse(p, r + 1.0) or not _frei_ohne(p, r, m):
 				continue
 			garten[art_h].append(Transform3D(Basis(Vector3.UP, float(f["dreh"]) + PI), Vector3(p.x, 0, p.y)))
+			if art_h == "trampolin" and not w.gaerten_beispiele.has("garten"):
+				w.gaerten_beispiele["garten"] = garten[art_h][-1]
 			var farbe := Color.WHITE
 			if art_h == "trampolin":
 				farbe = TRAMPOLIN_FARBEN[k % TRAMPOLIN_FARBEN.size()]
@@ -275,8 +279,13 @@ func _fassaden(details: Array) -> void:
 				var v := 1 if z < float(bcfg["pflanzen"]) else (2 if z < float(bcfg["pflanzen"]) + float(bcfg["schuessel"]) else 0)
 				balkone[v].append(l)
 				balkon_farben[v].append(farbe)
+				if region == "lindhafen" and o.y > 4.0 and not w.gaerten_beispiele.has("balkon"):
+					w.gaerten_beispiele["balkon"] = l
 		elif (region in kcfg["regionen"] or siedlung) and WeltBauer._hash(m, 154.0) < float(kcfg["anteil_haeuser"]):
-			kaesten.append_array(blumenkasten_lagen(d))
+			var neu := blumenkasten_lagen(d)
+			if region == "oberdorne" and neu.size() >= 2 and not w.gaerten_beispiele.has("blumenkasten"):
+				w.gaerten_beispiele["blumenkasten"] = neu[0]
+			kaesten.append_array(neu)
 	var mat := WeltRequisiten.material(0.8)
 	for v in 3:
 		w._kacheln("Balkon_%d" % v, WeltRequisiten.balkon(v), balkone[v], balkon_farben[v], mat, 420.0)  # text-ok: Knotenname

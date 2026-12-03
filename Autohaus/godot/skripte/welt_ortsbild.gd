@@ -1285,7 +1285,7 @@ func _menschen() -> void:
 	w.menschen = Menschen.new()  # AP106: umdrehen und gruessen
 	w.menschen.name = "Menschen"  # text-ok: Knotenname
 	w.add_child(w.menschen)
-	w.menschen.einrichten(mi, daten)
+	w.menschen.einrichten(mi, daten, w.karte.get("tagesablauf", {}))
 	statistik["menschen"] = {"gesamt": lagen.size(), "stehen": zaehler[0], "sitzen": zaehler[2], "reden": zaehler[3]}
 	statistik["wartende"] = lagen.size()
 

@@ -7,6 +7,8 @@ extends Node3D
 ## Nur Darstellung; der Verkehr aendert keinen Spielstand.
 ## AP16 (Vorschlag Claude): Ampeln an breiten Kreuzungen, Brems-, Blink- und Warnlichter, Fussgaenger auf den
 ## Gehwegen der Ortsstrassen und eine Reaktion, wenn das Spielerauto einen Wagen anfaehrt (Signal `angefahren`).
+## AP109 (Vorschlag Claude 2026-12-03): Tagesablauf - wie viele Fussgaenger unterwegs sind, folgt der Uhr
+## (weltkarte.json tagesablauf.fussgaenger, je Stunde); ein Teil fuehrt einen Hund an der Leine.
 
 signal angefahren
 
@@ -27,6 +29,11 @@ var _lichter: Array = []       ## je Auto: {brems: [MeshInstance3D], links: [...
 var _ampel_lampen: Array = []  ## [{knoten, kante, rot, gelb, gruen: MeshInstance3D}]
 var _ampel_form: ArrayMesh = null
 var _fuss_mm: MultiMeshInstance3D
+var _hund_mm: MultiMeshInstance3D      ## AP109: Hunde an der Leine, Index = Reihenfolge der Halter
+var _hunde_bis := PackedInt32Array()   ## Zahl der Hunde unter den ersten n Fussgaengern
+var _tagesgang: Array = []             ## Anteil der Fussgaenger je Stunde (0 bis 23 Uhr)
+var aktive_fussgaenger := 0
+var fuss_angehalten := false           ## Bildlauf: Fussgaenger bleiben stehen, wo sie sind (Hundeaufnahme)
 var _nacht_vorher := false
 var _lichter_neu := true
 static var _kegel_mat: ShaderMaterial
@@ -56,7 +63,9 @@ static func erzeuge(karte: Dictionary, typen: Dictionary, farben: Array, frei_um
 	v.sim.verteile(int(cfg.get("anzahl", 30)), frei_um, 40.0, v.umkreis)
 	v._baue(typen, farben, float(cfg.get("sichtweite_m", 450)))
 	v._baue_ampeln()
-	v._baue_fussgaenger(int(cfg.get("fussgaenger", 40)), frei_um)
+	var ablauf: Dictionary = karte.get("tagesablauf", {})
+	v._tagesgang = ablauf.get("fussgaenger", [])
+	v._baue_fussgaenger(int(cfg.get("fussgaenger", 40)), frei_um, float(ablauf.get("hunde_anteil", 0.0)))
 	return v
 
 
@@ -221,7 +230,42 @@ func _baue_ampeln() -> void:
 		_ampel_lampen.append({"knoten": kante["nach"], "kante": e, "rot": lampen["rot"], "gelb": lampen["gelb"], "gruen": lampen["gruen"]})
 
 
-func _baue_fussgaenger(anzahl: int, zentrum: Vector2) -> void:
+## Anteil der Fussgaenger zur Uhrzeit (Minuten seit Mitternacht), linear zwischen den vollen Stunden; ohne Angabe 1.
+static func tagesanteil(tagesgang: Array, minuten: float) -> float:
+	if tagesgang.size() != 24:
+		return 1.0
+	var h := fposmod(minuten / 60.0, 24.0)
+	var i := int(floor(h))
+	return lerpf(float(tagesgang[i]), float(tagesgang[(i + 1) % 24]), h - i)
+
+
+## Wie viele Fussgaenger zur Uhrzeit unterwegs sind (mindestens einer, sobald es Gehwege gibt).
+func fussgaenger_zur_uhr(minuten: float) -> int:
+	if fussgaenger.is_empty():
+		return 0
+	return clampi(ceili(fussgaenger.size() * tagesanteil(_tagesgang, minuten)), 1, fussgaenger.size())
+
+
+## Lage eines Hundes, der naeher als radius Meter an p ist (Gehweg, fuer die Bemerkung des Halters); sonst INF.
+func hund_nah(p: Vector3, radius: float) -> Vector3:
+	if _hund_mm == null:
+		return Vector3(INF, 0, 0)
+	for i in aktive_fussgaenger:
+		var f: Dictionary = fussgaenger[i]
+		if int(f["hund"]) < 0:
+			continue
+		var o: Vector3 = f.get("hund_lage", Vector3(INF, 0, 0))
+		if o.x != INF and Vector2(o.x, o.z).distance_to(Vector2(p.x, p.z)) < radius:
+			return o
+	return Vector3(INF, 0, 0)
+
+
+## Ist Fussgaenger i gerade unterwegs (Tagesablauf)?
+func fussgaenger_unterwegs(i: int) -> bool:
+	return i < aktive_fussgaenger
+
+
+func _baue_fussgaenger(anzahl: int, zentrum: Vector2, hunde_anteil: float = 0.0) -> void:
 	var netz := sim.netz
 	_rng.seed = sim.rng.seed + 2
 	for e in netz.kanten.size():
@@ -244,11 +288,29 @@ func _baue_fussgaenger(anzahl: int, zentrum: Vector2) -> void:
 	sm.shader = FIGUR_SHADER
 	_fuss_mm.material_override = sm
 	add_child(_fuss_mm)
+	var hunde := 0
+	_hunde_bis.append(0)
 	for n in anzahl:
 		var f := {"index": n, "kante": 0, "s": 0.0, "seite": 1.0, "richtung": 1.0, "weg": _rng.randf() * 10.0,
 			"farbton": _rng.randf(), "stil": _rng.randf(), "groesse": _rng.randf_range(0.9, 1.08)}
+		# AP109: Hundehalter gleichmaessig verteilt (goldener Schnitt), ohne weitere Zufallszahlen zu ziehen
+		f["hund"] = hunde if fposmod(n * 0.6180339887 + 0.31, 1.0) < hunde_anteil else -1
+		if int(f["hund"]) >= 0:
+			hunde += 1
+		_hunde_bis.append(hunde)
 		_fuss_neu(f, zentrum, 250.0)
 		fussgaenger.append(f)
+	if hunde > 0:
+		var hm := MultiMesh.new()
+		hm.transform_format = MultiMesh.TRANSFORM_3D
+		hm.use_custom_data = true
+		hm.mesh = WeltRequisiten.hund()
+		hm.instance_count = hunde
+		_hund_mm = MultiMeshInstance3D.new()
+		_hund_mm.name = "Hunde"
+		_hund_mm.multimesh = hm
+		_hund_mm.material_override = sm
+		add_child(_hund_mm)
 	_fuss_schritt(0.0, zentrum)
 
 
@@ -269,7 +331,19 @@ func _fuss_neu(f: Dictionary, zentrum: Vector2, umkreis_m: float) -> void:
 
 func _fuss_schritt(dt: float, zentrum: Vector2) -> void:
 	var netz := sim.netz
-	for f in fussgaenger:
+	if fuss_angehalten:
+		dt = 0.0
+	var aktiv := fussgaenger_zur_uhr(Licht.uhr_minuten)
+	if aktiv != aktive_fussgaenger:
+		if _fuss_mm.multimesh.visible_instance_count >= 0:  # nicht beim Aufbau (da stehen alle schon)
+			for i in range(aktive_fussgaenger, aktiv):  # wer neu losgeht, beginnt irgendwo im Umkreis
+				_fuss_neu(fussgaenger[i], zentrum, 200.0)
+		aktive_fussgaenger = aktiv
+		_fuss_mm.multimesh.visible_instance_count = aktiv
+		if _hund_mm != null:
+			_hund_mm.multimesh.visible_instance_count = _hunde_bis[aktiv]
+	for i in aktiv:
+		var f: Dictionary = fussgaenger[i]
 		var k: Dictionary = netz.kanten[f["kante"]]
 		f["s"] = float(f["s"]) + float(f["richtung"]) * FUSS_TEMPO * dt
 		if float(f["s"]) < 2.0 or float(f["s"]) > float(k["laenge"]) - 2.0:
@@ -291,8 +365,16 @@ func _fuss_schritt(dt: float, zentrum: Vector2) -> void:
 			f["weg"] = float(f["weg"]) + FUSS_TEMPO * dt
 		var lage := Transform3D(Basis(Vector3.UP, atan2(-blick.x, -blick.y)).scaled(Vector3.ONE * float(f["groesse"])), Vector3(p.x, GEHWEG_Y, p.y))
 		var mm := _fuss_mm.multimesh
+		f["lage"] = lage.origin  # zum Nachlesen (der Dummy-Renderer liefert MultiMesh-Lagen nicht zurueck)
 		mm.set_instance_transform(int(f["index"]), lage)
 		mm.set_instance_custom_data(int(f["index"]), Color(float(f["weg"]), float(f["farbton"]), float(f["stil"]), 0.0 if steht else 1.0))
+		if int(f["hund"]) >= 0:
+			# der Hund laeuft rechts vor dem Halter und dreht sich mit ihm (auch zum Spieler, wenn der stehen bleibt)
+			var hm := _hund_mm.multimesh
+			var hl := lage * Transform3D(Basis(), WeltRequisiten.HUND_VERSATZ)
+			f["hund_lage"] = hl.origin
+			hm.set_instance_transform(int(f["hund"]), hl)
+			hm.set_instance_custom_data(int(f["hund"]), Color(float(f["weg"]) * 2.2, 0.0, fposmod(float(f["stil"]) * 7.7, 1.0), 0.0 if steht else 1.0))
 
 
 func _lichter_setzen() -> void:
