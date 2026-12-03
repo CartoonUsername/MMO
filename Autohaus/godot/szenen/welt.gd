@@ -1729,10 +1729,51 @@ func _ortsbild_bilder(ordner: String) -> void:
 				var hoehe: float = bt.basis.get_scale().y
 				frei.append([bt.origin + Vector3(hoehe * 1.3, hoehe * 0.35, hoehe * 1.1), bt.origin + Vector3(0, hoehe * 0.55, 0), "welt-20-baum-%d" % art])
 				break
+	# Runde 12 (AP103-AP106): Daecher je Region von schraeg oben, ein Wohnweg in Augenhoehe, Cafegaeste, Bank, Begegnung
+	var regionen_gesehen := {}
+	for ww in bauer.wohnwege:
+		var region: String = ww[3]
+		if regionen_gesehen.has(region):
+			continue
+		regionen_gesehen[region] = true
+		var a: Vector2 = ww[0]
+		var n: Vector2 = ww[1]
+		var mitte: Vector2 = a + n * float(ww[2]) * 0.5
+		var quer := Vector2(-n.y, n.x)
+		var oben: Vector2 = a + n * float(ww[2]) * 0.15 + quer * 34.0
+		frei.append([Vector3(oben.x, 24.0, oben.y), Vector3(mitte.x, 4.0, mitte.y), "welt-22-daecher-" + region])
+		if region == "seegrund":
+			var auge: Vector2 = a + n * 6.0 + quer * 1.2
+			frei.append([Vector3(auge.x, 1.75, auge.y), Vector3(mitte.x + n.x * 20.0, 1.2, mitte.y + n.y * 20.0), "welt-22-siedlung"])
+	var cafe := bauer.get_node_or_null("Front_cafe_dorneblick")
+	if cafe != null:
+		var ct: Transform3D = (cafe as Node3D).global_transform
+		frei.append([ct * Vector3(17.0, 2.2, -9.0), ct * Vector3(10.0, 0.7, -3.0), "welt-22-cafegaeste"])
+	for bl in bauer.baenke_lagen:  # erste Bank mit zwei Leuten (Hash wie welt_ortsbild._sitzende)
+		var bt: Transform3D = bl
+		if WeltBauer._hash(Vector2(bt.origin.x, bt.origin.z), 101.0) < 0.19:
+			frei.append([bt * Vector3(0.6, 1.6, -4.2), bt * Vector3(0, 0.8, 0), "welt-22-bank"])
+			break
 	for f in frei:
 		kamera.global_position = f[0]
 		kamera.look_at(f[1], Vector3.UP)
 		await _bild(ordner, str(f[2]))
+	if bauer.menschen != null and bauer.menschen.stehender() >= 0:
+		# Begegnung: der Spieler steht 2,4 m seitlich neben einem Redenden, der dreht sich um und gruesst
+		var i := bauer.menschen.stehender()
+		var o := bauer.menschen.lage(i)
+		var seitlich := Vector3(cos(bauer.menschen.blick(i)), 0, -sin(bauer.menschen.blick(i)))
+		var sp := o + seitlich * 2.4
+		bauer.menschen.bildlauf_spieler = sp
+		for k in 16:
+			bauer.menschen.aktualisieren(0.11, sp, true)
+		kamera.global_position = o + seitlich * 5.2 + Vector3(0, 1.9, 0)
+		kamera.look_at(o + Vector3(0, 1.45, 0), Vector3.UP)
+		await _bild(ordner, "welt-22-begegnung")
+		bauer.menschen.bildlauf_spieler = Vector3(INF, 0, 0)
+		print("WELT-MENSCHEN %s gedreht=%d gruesse=%d" % [str(bauer.statistik.get("ortsbild", {}).get("menschen", {})),
+			bauer.menschen.gedreht_zahl(), bauer.menschen.gruesse])
+	print("WELT-HAEUSER siedlungen=%s" % str(bauer.statistik.get("siedlungen", {})))
 	print("WELT-ORTSBILD %s" % str(bauer.statistik.get("ortsbild", {})))
 
 
