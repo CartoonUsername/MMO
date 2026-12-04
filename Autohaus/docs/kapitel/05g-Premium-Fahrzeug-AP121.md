@@ -76,7 +76,7 @@ Siehe `docs/bilder/grafik/ap121/`, Tabelle unten (wird nach dem Bildlauf ergänz
 **Noch nicht gut:**
 1. Scheibenkanten: Die Grenze entsteht durch Dreiecks-Klassifizierung, nicht durch eigene Geometrie; in der Nahansicht bleibt sie unruhig.
 2. Felgen: Das Abstandsfeld der Speichen ist zu weich, in der Nähe wirken sie geschmolzen.
-3. Lack: Nach der Glättung bleiben leichte Wellen; die Fugen sind teils als graue Striche sichtbar.
+3. Lack: Nach der Glättung bleiben leichte Wellen; die Fugen sind teils als graue Striche sichtbar. Die Front wirkt rundlich, und die Windschutzscheibe ist am unteren Rand teils als Lack klassifiziert (Bild f1).
 4. Gewicht: 938.752 Dreiecke (LOD0) und 16,7 MB. Das ist das 49-Fache des bisherigen Autos und das 78-Fache des Leitmodell-Budgets (12.000). Fürs Spiel nicht brauchbar ohne Retopologie oder Backen auf ein leichtes Netz mit Normalkarte.
 5. Innenraum: Ohne GI-Vorschau ist er sehr dunkel; selbst mit SDFGI fehlt Detail (Nähte, Schalter).
 6. Keine UV-Koordinaten: Der Lack nutzt triplanare Flakes; Decals, Zustandsshader (AP114) und Schmutzmasken des Spiels lassen sich so nicht direkt übernehmen.
