@@ -63,7 +63,36 @@ godot --path prototypen/grafik_referenz/godot res://fahrzeug_referenz.tscn -- --
 ```
 
 ## 4. Bilder und Messwerte
-Siehe `docs/bilder/grafik/ap121/`, Tabelle unten (wird nach dem Bildlauf ergänzt).
+Bilder in `docs/bilder/grafik/ap121/`: `vorher-nachher-tag.jpg` und `vorher-nachher-abend.jpg` (links bisherige Spiel-Limousine, rechts L1, je sieben Ansichten), dazu `l1-tag-f4_dreiviertel.jpg` und `l1-abend-f4_dreiviertel.jpg` in voller Größe.
+
+Bildlauf am 2026-12-04: Forward+ mit SDFGI, 8 Bilder Einschwingzeit, 1600 × 900, Software-Vulkan (llvmpipe), Lack tiefblau.
+
+| Ansicht (Tag) | Draw Calls vorher → L1 | Dreiecke im Bild vorher → L1 |
+|---|---|---|
+| f1 Front | 103 → 158 | 4.293.336 → 3.904.620 |
+| f3 Seite | 108 → 163 | 8.221.832 → 7.841.802 |
+| f4 Dreiviertel | 113 → 168 | 4.349.443 → 3.961.785 |
+| f7 Innenraum | 60 → 88 | 4.245.638 → 3.746.754 |
+
+- Die Szene zählt Gebäude, Pflanzen und Schattenpässe mit. Dass L1 trotz des schwereren Netzes weniger Dreiecke im Bild hat, kann ich nicht sicher erklären. Vermutung: Die LOD-Sichtweiten des Lacks blenden in den Schattenpässen Stufen aus, und das alte Auto besteht aus 105 Teilen, die einzeln in die Schattenkaskaden fallen. Die Werte zeigen deshalb nur, dass L1 die Szene nicht sprengt; sie sind kein Beleg für Sparsamkeit.
+- L1 kostet rund 55 Draw Calls mehr (33 Materialien, vier Räder mit drei Teilen, Sättel).
+- Texturspeicher 923,6 MB (L1) gegenüber 926,3 MB; das Auto hat keine eigenen Texturen außer der Flake-Rauschkarte.
+- Bildzeiten gibt es nur aus dem Software-Renderer (3,8–12,9 s je Bild) und als Leistungswert für echte Grafikkarten nicht (Kap. 05f).
+
+**Was man sieht:**
+- Auf Distanz (f3, f4) wirkt L1 deutlich moderner: flachere Kabine, Spiegel, Felgen mit roten Sätteln, Endrohre, Lichtband hinten, Innenraum durch die Scheiben.
+- Am Abend leuchten Tagfahrlicht und Rückleuchten als Grafik statt als weiße Kästen.
+- In der Nähe (f5, f6) zeigt L1 Beulen an Kotflügel und A-Säule, eine unsaubere Scheibenkante und geschmolzene Speichen.
+- Das alte Auto ist dort glatter, aber flach und ohne Details.
+- Innenraum: Das alte Auto hat keinen; die Kamera schaut dort auf das Dach.
+
+**Schnittstellentest:** `prototypen/grafik_referenz/godot/tests/test_premium_fahrzeug.gd` (headless).
+- Länge 5,019 m, Breite mit Spiegeln 2,30 m, Höhe 1,47 m, Unterkante 0,000 m, Mitte x 0,000.
+- Vorderseite bei z = −2,29 (zeigt nach −Z), Räder vorhanden; ohne Räder bleibt kein Rad und kein Sattel übrig.
+- Einzelrad: 0,26 m breit entlang X, 0,68 m Durchmesser.
+- Ergebnis: 0 Fehler. Die eine Engine-Meldung „Parameter material is null“ kommt beim Freigeben vom Dummy-Renderer im Headless-Modus.
+
+**Spiel unverändert geprüft:** `pruefe.sh voll` meldet 0 rot. Godot-Kern: 135 von 135 Tests bestanden; Python: 1.597 Tests OK; Golden-Dateien und Replays unverändert.
 
 ## 5. Ehrliche Bewertung
 **Besser als vorher:**
