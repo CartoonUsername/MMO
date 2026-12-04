@@ -16,7 +16,13 @@ var kamera: Camera3D
 var innen: Node3D
 var laternen: Node3D
 var stufe := "hoch"
+var praefix := "godot"
 var _mat_cache := {}
+
+
+## Erweiterungspunkt fuer abgeleitete Szenen (AP121 Fahrzeug-Referenz): vor dem Aufbau aufgerufen.
+func _vorbereiten() -> void:
+	pass
 
 
 func _ready() -> void:
@@ -24,6 +30,7 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	if "--stufe" in args:
 		stufe = args[args.find("--stufe") + 1]
+	_vorbereiten()
 	_baue_licht()
 	_baue_boden()
 	_baue_schauraum()
@@ -33,7 +40,7 @@ func _ready() -> void:
 	_baue_fahrzeuge()
 	_baue_kameras()
 	setze_zeit("tag")
-	setze_kamera("k1_ueberblick")
+	setze_kamera(daten["kameras"].keys()[0])
 	if "--bilder" in args:
 		_bilder.call_deferred(args[args.find("--bilder") + 1])
 	elif "--export-glb" in args:
@@ -379,6 +386,10 @@ func _baue_fahrzeuge() -> void:
 
 
 # ---------------------------------------------------------------- Kameras, Bilder, Messung
+func _kamera_lage(k: Dictionary) -> Array:
+	return [Vector3(k["pos"][0], k["pos"][1], k["pos"][2]), Vector3(k["ziel"][0], k["ziel"][1], k["ziel"][2])]
+
+
 func _baue_kameras() -> void:
 	var gruppe := Node3D.new()
 	gruppe.name = "Kameras"
@@ -388,8 +399,9 @@ func _baue_kameras() -> void:
 		c.name = n
 		gruppe.add_child(c)
 		var k: Dictionary = daten["kameras"][n]
-		c.position = Vector3(k["pos"][0], k["pos"][1], k["pos"][2])
-		c.look_at(Vector3(k["ziel"][0], k["ziel"][1], k["ziel"][2]))
+		var lage := _kamera_lage(k)
+		c.position = lage[0]
+		c.look_at(lage[1])
 		c.fov = float(k["fov"])
 
 
@@ -428,7 +440,7 @@ func _bilder(ordner: String) -> void:
 				await RenderingServer.frame_post_draw
 			var ms := float(Time.get_ticks_msec() - t0) / bilder_n
 			var img := get_viewport().get_texture().get_image()
-			img.save_png("%s/godot-%s-%s-%s.png" % [ordner, stufe, zeit, n])
+			img.save_png("%s/%s-%s-%s-%s.png" % [ordner, praefix, stufe, zeit, n])
 			print("REFERENZ-MESSUNG %s %s %s DrawCalls=%d Objekte=%d Dreiecke=%d TexturMB=%.1f VideoMB=%.1f ms_pro_Bild_SOFTWARE=%.0f Renderer=%s Treiber=%s" % [
 				stufe, zeit, n,
 				RenderingServer.viewport_get_render_info(vp, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME),

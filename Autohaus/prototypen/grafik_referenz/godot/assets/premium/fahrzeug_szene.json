@@ -1,0 +1,211 @@
+{
+ "_quelle": "AP121 Vorschlag (Claude). Kameras im Fahrzeugsystem (Meter, Front -Z, Ursprung Boden Mitte); Lackwerte angelehnt an typische PBR-Messwerte fuer Metallic-Lack mit Klarlack; Lichtstaerken nach Augenmass im Referenzbild abgestimmt.",
+ "kameras": {
+  "f1_front": {
+   "pos": [
+    0.0,
+    1.05,
+    -6.4
+   ],
+   "ziel": [
+    0.0,
+    0.62,
+    0.0
+   ],
+   "fov": 38
+  },
+  "f2_heck": {
+   "pos": [
+    0.0,
+    1.1,
+    6.4
+   ],
+   "ziel": [
+    0.0,
+    0.66,
+    0.0
+   ],
+   "fov": 38
+  },
+  "f3_seite": {
+   "pos": [
+    7.2,
+    0.95,
+    0.0
+   ],
+   "ziel": [
+    0.0,
+    0.66,
+    0.0
+   ],
+   "fov": 40
+  },
+  "f4_dreiviertel": {
+   "pos": [
+    4.4,
+    1.35,
+    -4.8
+   ],
+   "ziel": [
+    0.0,
+    0.58,
+    0.1
+   ],
+   "fov": 40
+  },
+  "f5_lack_nah": {
+   "pos": [
+    1.9,
+    1.3,
+    -2.3
+   ],
+   "ziel": [
+    0.55,
+    0.86,
+    -1.25
+   ],
+   "fov": 34
+  },
+  "f6_felge_nah": {
+   "pos": [
+    1.75,
+    0.5,
+    -2.55
+   ],
+   "ziel": [
+    0.84,
+    0.34,
+    -1.48
+   ],
+   "fov": 32
+  },
+  "f7_innenraum": {
+   "pos": [
+    0.05,
+    1.2,
+    0.98
+   ],
+   "ziel": [
+    -0.3,
+    0.9,
+    -0.95
+   ],
+   "fov": 70
+  }
+ },
+ "lacke": {
+  "tiefblau": {
+   "farbe": [
+    0.03,
+    0.07,
+    0.2
+   ],
+   "metall": 0.7,
+   "rauheit": 0.34,
+   "klarlack_rauheit": 0.025,
+   "flakes": 0.12
+  },
+  "silber": {
+   "farbe": [
+    0.62,
+    0.63,
+    0.65
+   ],
+   "metall": 0.9,
+   "rauheit": 0.3,
+   "klarlack_rauheit": 0.025,
+   "flakes": 0.1
+  },
+  "schwarz": {
+   "farbe": [
+    0.012,
+    0.012,
+    0.014
+   ],
+   "metall": 0.5,
+   "rauheit": 0.3,
+   "klarlack_rauheit": 0.02,
+   "flakes": 0.08
+  },
+  "perlweiss": {
+   "farbe": [
+    0.86,
+    0.86,
+    0.84
+   ],
+   "metall": 0.25,
+   "rauheit": 0.35,
+   "klarlack_rauheit": 0.03,
+   "flakes": 0.06
+  },
+  "rubinrot": {
+   "farbe": [
+    0.32,
+    0.015,
+    0.02
+   ],
+   "metall": 0.65,
+   "rauheit": 0.32,
+   "klarlack_rauheit": 0.025,
+   "flakes": 0.12
+  }
+ },
+ "lichter": {
+  "Licht_Tagfahr": {
+   "farbe": [
+    0.95,
+    0.97,
+    1.0
+   ],
+   "tag": 3.0,
+   "abend": 6.0
+  },
+  "Licht_Projektor": {
+   "farbe": [
+    0.95,
+    0.97,
+    1.0
+   ],
+   "tag": 0.0,
+   "abend": 8.0
+  },
+  "Licht_Rueck": {
+   "farbe": [
+    0.9,
+    0.03,
+    0.02
+   ],
+   "tag": 0.6,
+   "abend": 3.0
+  },
+  "Licht_Brems": {
+   "farbe": [
+    1.0,
+    0.04,
+    0.02
+   ],
+   "tag": 0.0,
+   "abend": 5.0
+  },
+  "Licht_Blinker": {
+   "farbe": [
+    1.0,
+    0.45,
+    0.02
+   ],
+   "tag": 0.0,
+   "abend": 0.0
+  },
+  "Licht_Rueckfahr": {
+   "farbe": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "tag": 0.0,
+   "abend": 0.0
+  }
+ },
+ "sonne_versatz": 215.0,
+ "_sonne_versatz": "Vorschlag (Claude): Sonnen-Gier relativ zur Fahrzeugdrehung; 180 = Licht genau von vorn, 215 = von vorn links fuer Glanzkanten"
+}
