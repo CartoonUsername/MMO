@@ -41,6 +41,8 @@ func _ready() -> void:
 		var r := Spielstand.laden("platz_1", Daten.k("preismodell"), Daten.k("kanon"), Daten.k("quests"), Daten.k("verhandlung"))
 		if r["ok"] and (r["spiel"] as KernSpiel).konfig.get("ausbau", false):
 			hof.ausbau = (r["spiel"] as KernSpiel).ausbau.duplicate(true)
+	if "--ohne-texturen" in OS.get_cmdline_user_args():
+		Texturen.aus = true  # AP120: Vorher-Bild aus demselben Stand, Hof mit Rechenmustern wie vorher
 	hof.baue()
 	_messleiste()
 	_raster()
@@ -337,6 +339,11 @@ func _verarbeite_kommandozeile() -> void:
 		await get_tree().process_frame
 		_mache_ausbau_bilder(ausbau_ordner)
 		return
+	for i in argumente.size():
+		if argumente[i] == "--grafik-bilder" and i + 1 < argumente.size():
+			await get_tree().process_frame
+			await _mache_grafik_bilder(argumente[i + 1])
+			return
 	if verzeichnis == "":
 		return
 	await get_tree().process_frame
@@ -426,4 +433,34 @@ func _mache_bilder(verzeichnis: String) -> void:
 	print("FERTIG Datenfehler=%d Fahrzeuge=%d Bestandswert=%.0f Fixkosten/Monat=%.0f noetige_Verkaeufe=%.1f ueber90Tage=%d" % [
 		Daten.fehler.size(), int(w["bestand"]), w["bestandswert"], w["fixkosten_monat"], w["noetige_verkaeufe_monat"], int(w["ueber_risiko"])
 	])
+	get_tree().quit()
+
+## Grafik-Abnahme (AP120, Vorschlag Claude): der Hof im Endausbau aus festen Kameras auf Augenhoehe, ohne Oberflaeche,
+## Tag 15:00 und Abend 19:20. Dieselben Kameras vor und nach jeder Grafikaenderung; dazu Zeichenaufrufe und Dreiecke.
+const GRAFIK_KAMERAS := [
+	["g1-hof-boden", Vector3(9.0, 1.7, 2.0), Vector3(17.0, 1.2, 14.0)],
+	["g2-gebaeude", Vector3(16.0, 1.7, 17.0), Vector3(24.0, 2.2, 28.0)],
+	["g3-auto-nah", Vector3(7.8, 1.35, 1.2), Vector3(5.0, 0.6, 5.5)],
+	["g4-schauraum", Vector3(4.0, 1.7, 18.0), Vector3(10.0, 2.0, 27.0)],
+]
+
+
+func _mache_grafik_bilder(ordner: String) -> void:
+	DirAccess.make_dir_recursive_absolute(ordner)
+	ui.visible = false
+	messleiste.visible = false
+	markierung.visible = false
+	for zeit in [[900.0, "tag"], [1160.0, "abend"]]:
+		Licht.tageszeit(zeit[0])
+		for k in GRAFIK_KAMERAS:
+			kamera.position = k[1]
+			kamera.look_at(k[2], Vector3.UP)
+			for _f in 12:
+				await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(ordner.path_join("%s-%s.png" % [k[0], zeit[1]]))
+			var vp := get_viewport().get_viewport_rid()
+			var dc := RenderingServer.viewport_get_render_info(vp, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
+			var dr := RenderingServer.viewport_get_render_info(vp, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME)
+			print("GRAFIK-MESSUNG %s-%s DrawCalls=%d Dreiecke=%d Renderer=%s" % [k[0], zeit[1], dc, dr, RenderingServer.get_current_rendering_method()])
 	get_tree().quit()

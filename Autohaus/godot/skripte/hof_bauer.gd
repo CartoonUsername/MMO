@@ -219,6 +219,7 @@ func _gebaeude(hof: Dictionary) -> void:
 			_verkaufsraum(p, b, h, t, farbe, String(geb["id"]))  # hohl mit Innenleben (AP78)
 		else:
 			var koerper := _box(Vector3(b, h, t), farbe, 0.85)
+			_wand(koerper, "blech" if not geb.get("tore", []).is_empty() else "putz", farbe)  # AP120: Halle Trapezblech, sonst Putz
 			koerper.position = p + Vector3(b * 0.5, h * 0.5, t * 0.5)
 			koerper.name = String(geb["id"])
 			add_child(koerper)
@@ -230,6 +231,7 @@ func _gebaeude(hof: Dictionary) -> void:
 
 		# Sockel: dunkles Band unten, damit das Haus auf dem Boden steht
 		var sockel := _box(Vector3(b + 0.06, 0.45, t + 0.06), Color(0.24, 0.25, 0.27), 0.9)
+		_wand(sockel, "putz", Color(0.30, 0.31, 0.32))  # AP120: Sichtbeton-Sockel
 		sockel.position = p + Vector3(b * 0.5, 0.22, t * 0.5)
 		add_child(sockel)
 
@@ -241,6 +243,7 @@ func _gebaeude(hof: Dictionary) -> void:
 			var tb := float(tor["breite"])
 			var th := float(tor["hoehe"])
 			var t_mesh := _box(Vector3(tb, th, 0.14), Color(0.62, 0.64, 0.66), 0.5, 0.4)
+			_wand(t_mesh, "tor", Color(0.66, 0.68, 0.70))  # AP120: Sektionaltor mit Blechprofil
 			t_mesh.position = p + Vector3(float(tor["position_x"]) + tb * 0.5, th * 0.5, -0.06)
 			add_child(t_mesh)
 			# Sektionaltor: waagrechte Fugen alle 0,5 m und ein dunkler Rahmen
@@ -284,6 +287,7 @@ func _verkaufsraum(p: Vector3, b: float, h: float, t: float, farbe: Color, id: S
 	]
 	for tl in teile:
 		var k := _box(tl[0], farbe, 0.85)
+		_wand(k, "putz", farbe)  # AP120
 		k.position = p + (tl[1] as Vector3)
 		add_child(k)
 	var innen := _box(Vector3(b - 2 * wand, 0.05, t - 2 * wand), Color(0.86, 0.85, 0.82), 0.25)
@@ -828,9 +832,39 @@ func _mat(farbe: Color, rauheit: float, metall: float, leuchten: Color = Color.B
 
 
 func _belag(farbe: Color, pflaster: bool) -> ShaderMaterial:
+	var schluessel := ("p" if pflaster else "a") + farbe.to_html()
+	if _belag_cache.has(schluessel):
+		return _belag_cache[schluessel]  # geteilt: gleiche Flaeche, gleiches Material (AP120)
 	var m := _shader_mat(BELAG, farbe)
 	m.set_shader_parameter("pflaster", 1.0 if pflaster else 0.0)
+	# AP120: Fototextur (CC0) mit Normal- und Rauheitskarte; die Zielfarbe kommt aus materialien.json, die Toenung
+	# der Ausstellungsflaeche bleibt als Verhaeltnis zur Grundfarbe erhalten
+	var s := Texturen.satz("pflaster" if pflaster else "asphalt")
+	if not s.is_empty():
+		var basis := PFLASTER_FARBE if pflaster else ASPHALT_FARBE
+		var zf: Array = s["ziel_farbe"]
+		var ziel := Color(float(zf[0]) * farbe.r / basis.r, float(zf[1]) * farbe.g / basis.g, float(zf[2]) * farbe.b / basis.b)
+		m.set_shader_parameter("toenung", Texturen.toenung(ziel, float(s["helligkeit"])))
+		m.set_shader_parameter("mit_textur", 1.0)
+		m.set_shader_parameter("tex_farbe", s["farbe"])
+		m.set_shader_parameter("tex_normal", s["normal"])
+		m.set_shader_parameter("tex_rau", s["rau"])
+		m.set_shader_parameter("textur_mass", float(s["mass_m"]))
+		var rb: Array = s["rau_bereich"]
+		m.set_shader_parameter("rau_bereich", Vector2(float(rb[0]), float(rb[1])))
+		m.set_shader_parameter("normal_staerke", float(s.get("normal_staerke", 1.0)))
+	_belag_cache[schluessel] = m
 	return m
+
+
+var _belag_cache := {}
+
+
+## AP120: ersetzt das Einfarbmaterial eines Bauteils durch das geteilte PBR-Wandmaterial; ohne Texturen bleibt es, wie es war
+func _wand(mi: MeshInstance3D, art: String, farbe: Color) -> void:
+	var m := Texturen.wand(art, farbe)
+	if m != null:
+		mi.material_override = m
 
 
 func _shader_mat(shader: Shader, farbe: Color) -> ShaderMaterial:

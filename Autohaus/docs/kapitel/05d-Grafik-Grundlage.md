@@ -22,7 +22,7 @@ Stand 2026-12-03. Auftrag des Inhabers „Arbeitspaket 1 – Autohaus Graphics F
 
 1. **Licht ohne Streulicht.** Schattenseiten, Figuren und Abendflächen werden schwarz, weil das Umgebungslicht eine feste Farbe war und die Belichtung fest. → **AP119 (dieses Paket)**.
 2. **Dreiecke am Hof.** Messung im Container an der Hofkamera: **11,2 Mio. Dreiecke und 873 Zeichenaufrufe** (Budget Kap. 05: 350.000 Dreiecke, 600 Zeichenaufrufe). Hauptursache laut Phase A: Autos mit 17.786–20.660 Dreiecken, davon rund zwei Drittel unsichtbare Unterteilung in Stoßfänger-Kapseln und Radzylindern, dazu 1.400 Bäume ohne Sichtweite. → Paket 5 (Leistung), vor jedem neuen Modell.
-3. **Keine Materialtiefe.** Keine Texturen, keine Normal Maps; alles Einfarbe mit Ein-Oktaven-Rauschen. → Paket 2 (PBR triplanar, Normal Maps für Spaltmaße).
+3. **Keine Materialtiefe.** Keine Texturen, keine Normal Maps; alles Einfarbe mit Ein-Oktaven-Rauschen. → Paket 2 (PBR triplanar, Normal Maps für Spaltmaße). Stand 2026-12-04: am Hof für Asphalt, Pflaster, Wände, Sockel und Tore umgesetzt (AP120, `05e-Materialien-AP120.md`).
 4. **Hof-Gebäude sind Quader**, im Spiel steht zu Beginn nur das Büro; Schauraum und Werkstatt erscheinen erst über den Ausbau. → Referenzszene (§4) zeigt den Endausbau.
 5. **Figuren ohne Skelett**, nah nicht vorzeigbar. → geriggte CC0-Figuren.
 6. **Schrift im 3D-Raum und HUD ohne Gestaltung.** → Oberfläche.

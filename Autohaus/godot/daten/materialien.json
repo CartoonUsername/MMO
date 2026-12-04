@@ -1,0 +1,9 @@
+{
+  "_hinweis": "PBR-Materialien am Hof (AP120). Nur Optik, keine Spielregel. Vorschlag (Claude, autorisiert) 2026-12-04. Texturen 1024 px aus ambientCG, Lizenz CC0 1.0 (Eintraege in daten/assets.json). Fehlt eine Textur, baut der Hof wie vorher mit Rechenmustern.",
+  "_quelle": "Texturen: ambientCG (https://ambientcg.com, CC0 1.0, geprueft 2026-12-04). helligkeit = gemessene mittlere sRGB-Helligkeit der Farbkarte (PIL ImageStat). Kachelmasse geschaetzt aus Steinzahl und ueblichen Massen (Pflasterstein 20 x 10 cm), Zielhelligkeit und Rauheit nach Kap. 05 Paragraf 4 (Asphalt matt, Putz matt, Blech halbmatt) und Phase-A-Befund (Asphalt zu dunkel). Vorschlag Claude.",
+  "asphalt": {"ordner": "res://texturen/asphalt", "quelle": "ambientCG Asphalt031", "mass_m": 2.5, "helligkeit": 0.471, "ziel_farbe": [0.34, 0.33, 0.32], "rau_bereich": [0.72, 0.97], "normal_staerke": 1.0},
+  "pflaster": {"ordner": "res://texturen/pflaster", "quelle": "ambientCG PavingStones081 (Fischgraetverband)", "mass_m": 1.0, "helligkeit": 0.50, "ziel_farbe": [0.47, 0.455, 0.45], "rau_bereich": [0.62, 0.95], "normal_staerke": 1.2},
+  "putz": {"ordner": "res://texturen/putz", "quelle": "ambientCG Concrete034", "mass_m": 3.0, "helligkeit": 0.723, "rau_bereich": [0.75, 0.95], "metall": 0.0},
+  "blech": {"ordner": "res://texturen/blech", "quelle": "ambientCG CorrugatedSteel005 (Trapezblech, Werkstatthalle)", "mass_m": 2.0, "helligkeit": 0.607, "rau_bereich": [0.35, 0.6], "metall": 0.35},
+  "tor": {"ordner": "res://texturen/tor", "quelle": "ambientCG CorrugatedSteel009 (Sektionaltor)", "mass_m": 1.2, "helligkeit": 0.508, "rau_bereich": [0.3, 0.55], "metall": 0.55}
+}

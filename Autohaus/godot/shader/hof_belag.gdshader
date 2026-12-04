@@ -8,6 +8,16 @@ uniform vec3 farbe : source_color = vec3(0.24, 0.245, 0.255);
 uniform float pflaster = 0.0;      // 0 Asphalt, 1 Pflaster
 uniform vec2 stein = vec2(0.20, 0.10);  // Steinmass in Metern
 uniform float kopfstein = 0.0;     // AP86: 1 = gewoelbte Natursteine mit breiten Fugen (Plaetze in Grauthal und Walbek)
+// AP120: Fototextur (CC0, ambientCG) statt Rechenmuster, wenn gesetzt. Mass = Kachelgroesse in Metern; helligkeit = mittlere
+// sRGB-Helligkeit der Textur, damit "farbe" weiter die Zielhelligkeit bestimmt; rau_bereich bildet die Rauheitskarte ab.
+uniform float mit_textur = 0.0;
+uniform sampler2D tex_farbe : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex_rau : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float textur_mass = 2.0;
+uniform vec3 toenung = vec3(1.0);  // linearer Faktor Zielfarbe / Texturmittel, in GDScript gerechnet
+uniform vec2 rau_bereich = vec2(0.6, 0.95);
+uniform float normal_staerke = 1.0;
 
 global uniform float nass;    // Wetter (AP79): Regen macht Belaege dunkel und spiegelnd
 global uniform float schnee;  // Winter: Schnee auf Wiesen und nach oben zeigenden Flaechen
@@ -58,7 +68,26 @@ void fragment() {
 	float gross = rauschen(p * 0.08) * 0.6 + rauschen(p * 0.31) * 0.4;
 	vec3 f = farbe * (0.86 + 0.22 * gross);
 	float rau = 0.93;
-	if (pflaster > 0.5) {
+	vec3 n_welt = vec3(0.0, 1.0, 0.0);
+	bool textur = mit_textur > 0.5 && kopfstein < 0.5;
+	if (textur) {
+		// Kachel aus der Weltposition; eine zweite, gedrehte und groessere Lage gegen sichtbare Wiederholung
+		vec2 uv = p / textur_mass;
+		vec2 uv2 = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * p / (textur_mass * 3.7) + 0.37;
+		float misch = smoothstep(0.35, 0.65, rauschen(p * 0.05 + 2.0));
+		vec3 c = texture(tex_farbe, uv).rgb;
+		if (pflaster < 0.5) { c = mix(c, texture(tex_farbe, uv2).rgb, misch * 0.5); }
+		f = c * toenung * (0.90 + 0.18 * gross);
+		vec2 nt = texture(tex_normal, uv).xy * 2.0 - 1.0;
+		nt *= normal_staerke;
+		n_welt = normalize(vec3(nt.x, sqrt(max(1.0 - dot(nt, nt), 0.0)), -nt.y));
+		rau = mix(rau_bereich.x, rau_bereich.y, texture(tex_rau, uv).r);
+		if (pflaster < 0.5) {
+			float oel = smoothstep(0.86, 0.92, rauschen(p * 1.1 + 3.1)) * smoothstep(0.62, 0.75, rauschen(p * 0.09));
+			f = mix(f, f * 0.6, oel);
+			rau = mix(rau, 0.45, oel);
+		}
+	} else if (pflaster > 0.5) {
 		vec2 q = p / stein;
 		q.x += step(1.0, mod(floor(q.y), 2.0)) * 0.5;  // Laeuferverband: jede zweite Reihe halb versetzt
 		vec2 zelle = floor(q);
@@ -103,6 +132,11 @@ void fragment() {
 	rau = mix(rau, 0.03, pfuetze * nass);
 	vec3 tr = tropfen(p, TIME, clamp(1.0 - length(fwidth(p / 0.6)) * 1.2, 0.0, 1.0)) * step(0.5, nass) * mix(0.4, 1.0, pfuetze);
 	f += vec3(0.03) * tr.z;
+	if (textur) {
+		// Flaechen liegen waagerecht: Normale aus der Karte in Weltlage, dann in die Kamerasicht (nass glaettet sie)
+		n_welt = normalize(mix(n_welt, vec3(0.0, 1.0, 0.0), nass * 0.6));
+		NORMAL = normalize((VIEW_MATRIX * vec4(n_welt, 0.0)).xyz);
+	}
 	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(tr.x, 0.0, tr.y, 0.0)).xyz * 0.3);
 	f *= 1.0 - wolkenschatten * wolken_schatten(welt.xz, TIME);
 	ALBEDO = f;

@@ -236,7 +236,7 @@ Vorschlag (Claude, autorisiert). Das Plan-Panel lieferte drei Entwürfe (nach Wi
 |---|---|---|
 | 1 Licht (AP119) | Umgebungslicht aus dem Himmel, Belichtung je Tageszeit, `godot/daten/licht.json`, SSIL ab „hoch“ | umgesetzt 2026-12-03 |
 | 5 Leistung (AP123) | Dreiecke der Autos (Kapsel- und Zylindersegmente), Sichtweiten, LOD; Ziel 600 Zeichenaufrufe und 350.000 Dreiecke an der Hofkamera | als Nächstes empfohlen, weil 11,27 Mio. Dreiecke jeden weiteren Schritt bremsen |
-| 2 Materialien (AP120) | CC0-PBR triplanar für Belag und Fassade, Lack, Reifen und Leuchten | offen |
+| 2 Materialien (AP120) | CC0-PBR für Belag und Fassade, Lack, Reifen und Leuchten | Belag, Wände, Sockel und Tore umgesetzt 2026-12-04 (`05e`); Lack, Reifen, Leuchten offen |
 | 3 Hof als Hauptspielort (AP121) | Referenzszene im Endausbau, Bestand als 3D-Autos, HUD | offen |
 | 4 Figuren und Vegetation (AP122) | geriggte CC0-Figuren nah, Blattkronen, Gras mit Wind | offen |
 
