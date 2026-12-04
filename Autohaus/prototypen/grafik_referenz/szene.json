@@ -70,7 +70,7 @@
       ],
       "sonne_lux": 1.0,
       "himmel": 1.0,
-      "belichtung": 1.0,
+      "belichtung": 0.8,
       "innenlicht": false
     },
     "abend": {

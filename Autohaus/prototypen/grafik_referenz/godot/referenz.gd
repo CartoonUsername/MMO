@@ -85,10 +85,10 @@ func glas() -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.resource_name = "Glas_Fassade"
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.albedo_color = Color(0.18, 0.24, 0.26, 0.28)
+	m.albedo_color = Color(0.10, 0.14, 0.15, 0.2)
 	m.roughness = 0.03
 	m.metallic = 0.0
-	m.metallic_specular = 0.9
+	m.metallic_specular = 0.6
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_mat_cache["Glas_Fassade"] = m
 	return m
@@ -167,7 +167,7 @@ func setze_zeit(name_: String) -> void:
 # ---------------------------------------------------------------- Boden
 func _baue_boden() -> void:
 	# Parkplatz Asphalt: x -26..26, z 8..34
-	box(Vector3(52, 0.1, 26), Vector3(0, -0.05, 21), tri("asphalt", 2.5, Color(0.92, 0.92, 0.92)))
+	box(Vector3(52, 0.1, 26), Vector3(0, -0.05, 21), tri("asphalt", 2.5, Color(0.62, 0.62, 0.62)))
 	# Gehweg und Vorplatz Pflaster: x -18..18, z 2..8 (unter dem Vordach)
 	box(Vector3(36, 0.1, 6), Vector3(0, 0.07, 5), tri("pflaster", 1.0))
 	# Bordstein
@@ -175,7 +175,7 @@ func _baue_boden() -> void:
 	# Umgebung ausserhalb: Wiese als einfache Flaeche (Vegetation steht in Beeten)
 	box(Vector3(140, 0.1, 140), Vector3(0, -0.12, 0), flach("Wiese", Color(0.23, 0.30, 0.14), 0.95))
 	# Fahrgasse hinter dem Gebaeude zur Werkstatt
-	box(Vector3(16, 0.1, 18), Vector3(19, -0.04, -2), tri("asphalt", 2.5, Color(0.92, 0.92, 0.92)))
+	box(Vector3(16, 0.1, 18), Vector3(19, -0.04, -2), tri("asphalt", 2.5, Color(0.62, 0.62, 0.62)))
 	# Stellplatzmarkierung: zwei Reihen je 9 Plaetze, 2,6 m breit, 5 m tief
 	var farbe := flach("Markierung", Color(0.86, 0.86, 0.82), 0.65)
 	for reihe in [[12.0, 17.0], [24.0, 29.0]]:
@@ -328,6 +328,15 @@ func _baue_vegetation() -> void:
 # ---------------------------------------------------------------- Fahrzeuge (aus dem Spiel exportiert)
 func _fahrzeug(pfad: String, lage: Vector3, dreh: float, lack: Color) -> Node3D:
 	var n := _modell(pfad, lage, dreh)
+	# Boden: tiefster Punkt der Raeder auf lage.y (der Export behaelt den Ursprung des Spielmodells)
+	var tief := INF
+	for mi in n.find_children("*", "MeshInstance3D", true, false):
+		var bb: AABB = (mi as MeshInstance3D).get_aabb()
+		var tr: Transform3D = n.global_transform.affine_inverse() * (mi as MeshInstance3D).global_transform
+		for i in 8:
+			tief = minf(tief, (tr * bb.get_endpoint(i)).y)
+	if tief != INF:
+		n.position.y = lage.y - tief
 	for mi in n.find_children("*", "MeshInstance3D", true, false):
 		var m := mi as MeshInstance3D
 		for s in m.mesh.get_surface_count():
