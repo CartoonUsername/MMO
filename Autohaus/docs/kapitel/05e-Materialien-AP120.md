@@ -72,3 +72,7 @@ Korrektur während der Arbeit: Der erste Nachher-Lauf war fast weiß, weil die Z
 - Abends sinkt der Unterschied, weil der Boden dann fast nur Umgebungslicht bekommt.
 
 **Was für einen echten Durchbruch noch fehlt:** Vegetation mit Blattkarten (AP122), Autos mit weniger Dreiecken und gebacken im Hof (AP123, gleichzeitig die Voraussetzung für mehr Details), Architekturdetails am Schauraum (Vordach, Fensterprofile, Attikablech), Lack- und Glasmaterial mit Umgebung, und eine Messung auf echter Hardware.
+
+## 6. Tests (belegt)
+
+`pruefe.sh voll`: 0 rot. Darin alle Datenprüfer, Golden und Replays byte-gleich, Godot-Kern 135/135, Python 1597 Tests OK.
