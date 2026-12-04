@@ -1,0 +1,7 @@
+# grosse CC0-Dateien kommen aus hole_assets.sh
+godot/assets/hdri/
+godot/assets/modelle/
+godot/assets/texturen/
+godot/.godot/
+godot/export/
+bilder_roh/

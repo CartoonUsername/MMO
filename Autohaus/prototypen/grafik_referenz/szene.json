@@ -1,0 +1,91 @@
+{
+  "_quelle": "AP124 Grafik-Referenz, Vorschlag (Claude). Gemeinsame Kameras und Licht fuer Godot und Unreal. Koordinaten in Godot-Konvention: Meter, Y oben, Gebaeudefront zeigt nach +Z.",
+  "aufloesung": [
+    1600,
+    900
+  ],
+  "kameras": {
+    "k1_ueberblick": {
+      "pos": [
+        -7.0,
+        1.75,
+        33.0
+      ],
+      "ziel": [
+        1.0,
+        2.8,
+        2.0
+      ],
+      "fov": 55
+    },
+    "k2_auto_nah": {
+      "pos": [
+        4.6,
+        1.15,
+        13.4
+      ],
+      "ziel": [
+        0.6,
+        0.55,
+        10.2
+      ],
+      "fov": 45
+    },
+    "k3_fassade": {
+      "pos": [
+        9.0,
+        1.6,
+        16.0
+      ],
+      "ziel": [
+        4.0,
+        3.8,
+        3.0
+      ],
+      "fov": 50
+    },
+    "k4_schauraum": {
+      "pos": [
+        -5.5,
+        1.6,
+        7.5
+      ],
+      "ziel": [
+        -2.5,
+        0.9,
+        -2.5
+      ],
+      "fov": 55
+    }
+  },
+  "zeiten": {
+    "tag": {
+      "hdri": "kloofendal_48d_partly_cloudy_puresky",
+      "sonne_hoehe": 48,
+      "sonne_richtung": 215,
+      "sonne_farbe": [
+        1.0,
+        0.96,
+        0.9
+      ],
+      "sonne_lux": 1.0,
+      "himmel": 1.0,
+      "belichtung": 1.0,
+      "innenlicht": false
+    },
+    "abend": {
+      "hdri": "industrial_sunset_02_puresky",
+      "sonne_hoehe": 6,
+      "sonne_richtung": 250,
+      "sonne_farbe": [
+        1.0,
+        0.62,
+        0.36
+      ],
+      "sonne_lux": 0.55,
+      "himmel": 0.9,
+      "belichtung": 1.25,
+      "innenlicht": true
+    }
+  }
+}
