@@ -917,6 +917,19 @@
       "im_spiel": false
     },
     {
+      "id": "fahrzeug_premium_limousine_l1",
+      "art": "modell_fahrzeug",
+      "meilenstein": "M2",
+      "herkunft": "eigen",
+      "lizenz": "eigen",
+      "beschreibung": "AP121 Premium-Limousine L1 (erfundene Form, keine Marke): eigener Python-Generator prototypen/fahrzeug_premium/werkzeug/baue_limousine.py (implizite Flaechen, Marching Cubes), GLB mit getrennten Raedern, Bremsen, Innenraum, Leuchten, Lack-LOD. Nur Prototyp, nicht im Spiel. Vorschlag (Claude, autorisiert).",
+      "datei": "prototypen/grafik_referenz/godot/assets/premium/limousine_l1.glb",
+      "geschaetzter_aufwand_stunden": 6,
+      "kosten_eur": 0,
+      "status": "option",
+      "im_spiel": false
+    },
+    {
       "id": "textur_asphalt_hof",
       "art": "textur",
       "meilenstein": "M2",

@@ -198,6 +198,22 @@ def karosserie():
         return d
     m = flaeche(sdf, (-1.0, 0.10, -2.56), (1.0, 1.52, 2.56), vox, "Karosserie")
     m = vereinfache(m, 60000 if GROB else 220000)
+    # Wellen aus Raster und Vereinfachung glaetten (Taubin schrumpft kaum)
+    trimesh.smoothing.filter_taubin(m, lamb=0.5, nu=-0.53, iterations=12)
+    lab = karosserie_klassen(m)
+    # Materialgrenzen zweimal fein unterteilen, damit Scheiben- und Leuchtenkanten nicht zackig sind
+    for _ in range(1 if GROB else 2):
+        a = m.face_adjacency
+        grenze = np.unique(a[lab[a[:, 0]] != lab[a[:, 1]]].ravel())
+        nachbarn = np.unique(a[np.isin(a, grenze).any(1)].ravel())
+        v, f = trimesh.remesh.subdivide(m.vertices, m.faces, face_index=nachbarn)
+        m = trimesh.Trimesh(v, f, process=True)
+        lab = karosserie_klassen(m)
+    return m, lab
+
+
+def karosserie_klassen(m):
+    """Materialname je Dreieck aus Lage und Normale (Vorschlag Claude)."""
     c, n = m.triangles_center, m.face_normals
     x, y, z = c[:, 0], c[:, 1], c[:, 2]
     ax = np.abs(x)
@@ -233,7 +249,7 @@ def karosserie():
     for za in (M["achse_v"], M["achse_h"]):
         r = np.sqrt((y - RAD_Y) ** 2 + (z - za) ** 2)
         lab[(r < 0.40) & (ax < 0.94) & ~innen] = "Radhaus"
-    return m, lab
+    return lab
 
 
 # ------------------------------------------------------------------ Leuchten-Innenleben aus den Streuscheiben

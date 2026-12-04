@@ -84,7 +84,7 @@ func _mat(name_: String) -> Material:
 			nt.height = 512
 			nt.seamless = true
 			nt.as_normal_map = true
-			nt.bump_strength = 6.0
+			nt.bump_strength = 2.0  # feine Flakes statt Orangenhaut
 			var fn := FastNoiseLite.new()
 			fn.frequency = 0.9
 			nt.noise = fn
