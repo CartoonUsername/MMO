@@ -970,8 +970,8 @@ static func _figurteil(st: SurfaceTool, form: PrimitiveMesh, mitte: Vector3, far
 ## 1 Spitze) fuer Farbe und Wind im Gras-Shader.
 static func grasbueschel() -> ArrayMesh:
 	var st := _neu()
-	for i in 8:
-		var w := TAU * i / 8.0 + 0.37 * (i % 3)
+	for i in 6:  # AP133: 6 statt 8 Halme je Buschel
+		var w := TAU * i / 6.0 + 0.37 * (i % 3)
 		var r := Vector3(cos(w), 0, sin(w))
 		var quer := Vector3(-r.z, 0, r.x) * 0.022
 		var fuss := r * (0.03 + 0.05 * float((i * 5) % 4) / 3.0)

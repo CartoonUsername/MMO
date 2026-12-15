@@ -77,7 +77,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 ## Bau gezeichnet: Strassen mit Gehweg, alle Gebaeude- und Feldflaechen (als umschliessendes Rechteck), Wasser. Das
 ## Gitter springt in Zellschritten mit der Kamera (siehe gras.gdshader). Aus bei Grafikstufe "niedrig".
 const GRAS_PIXEL := 2.0
-const GRAS_ZELLE := 0.7  # AP131: vorher 0.55 (21.000 Bueschel), jetzt ~8.000 bei Radius 34
+const GRAS_ZELLE := 0.8  # AP131/AP133: vorher 0.55 (21.000 Bueschel), jetzt ~5.000 bei Radius 28
 const GRAS_SHADER := preload("res://shader/gras.gdshader")
 var _gras: MultiMeshInstance3D
 
@@ -111,7 +111,7 @@ func _nahgras() -> void:
 		if wa.has("linie"):
 			for sch in _schritte(wa["linie"], GRAS_PIXEL):
 				_maske_rechteck(bild, mn, sch[0], Vector2.ONE * (float(wa["breite"]) * 0.5 + 3.0))
-	var radius := 34.0 * minf(sicht, 1.3)
+	var radius := 28.0 * minf(sicht, 1.3)
 	var n := int(ceil(radius * 2.0 / GRAS_ZELLE))
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -1435,7 +1435,7 @@ func _frei_bis(p: Vector2, radius: float, bis: int) -> bool:
 ## alte Kiste mit Dach. Flachdach: Mehrfamilienhaus; sonst Satteldach, Reihenhaus oder Fachwerk nach einem Hash der Lage.
 const MESHY_HAUS_RADIUS := 2000.0
 const MESHY_HAUS_SICHT := 800.0
-const MESHY_HAUS_NAH := 320.0  ## AP130: Meshy-Haus nur bis hierher, danach die Kiste (Dreiecksbudget)
+const MESHY_HAUS_NAH := 130.0  ## AP130: Meshy-Haus nur bis hierher, danach die Kiste (Dreiecksbudget)
 var _meshy_haeuser: Dictionary = {}  ## Datei -> [Lagen, Farben, Winkel]
 
 
@@ -2120,7 +2120,7 @@ func _requisiten() -> void:
 		"haltestelle": WeltRequisiten.haltestelle(), "ortstafel": WeltRequisiten.ortstafel(),
 		"leitpfosten": WeltRequisiten.leitpfosten(), "strommast": WeltRequisiten.strommast(), "heuballen": WeltRequisiten.heuballen(),
 		"schild_zebra": WeltRequisiten.schild_fussgaenger(), "schild_tempo": WeltRequisiten.schild_tempo()}
-	var sicht := {"linde": 600.0, "bank": 220.0, "poller": 200.0, "haltestelle": 350.0, "ortstafel": 350.0, "leitpfosten": 250.0,
+	var sicht := {"linde": 420.0, "bank": 220.0, "poller": 200.0, "haltestelle": 350.0, "ortstafel": 350.0, "leitpfosten": 250.0,
 		"strommast": 700.0, "heuballen": 450.0, "schild_zebra": 200.0, "schild_tempo": 250.0}
 	var anzahl := {}
 	var mat := WeltRequisiten.material()
@@ -2156,7 +2156,7 @@ const KACHEL := 400.0  # AP84: 200 -> 400 m, weniger Kacheln in Sichtweite = wen
 
 
 func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Material, sicht: float,
-		kachel: float = KACHEL, ab: float = 0.0, schatten: bool = false) -> void:
+		kachel: float = KACHEL, ab: float = 0.0, schatten: bool = false, rand: float = 0.7) -> void:
 	var gruppen := {}
 	for i in lagen_.size():
 		var o: Vector3 = (lagen_[i] as Transform3D).origin
@@ -2182,9 +2182,9 @@ func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Mate
 		mi.multimesh = mm
 		mi.position = mitte
 		mi.material_override = mat
-		mi.visibility_range_end = sicht * _sicht_faktor + kachel * 0.7  # Kachelrand: bis zur Ecke der Kachel noch sichtbar
+		mi.visibility_range_end = sicht * _sicht_faktor + kachel * rand  # Kachelrand: bis zur Ecke der Kachel noch sichtbar
 		if ab > 0.0:  # AP129: Ferne Form, beginnt dort, wo die Meshy-Form (Sichtweite ab) einer Kachel endet; weiche Ueberblendung
-			mi.visibility_range_begin = ab * _sicht_faktor + kachel * 0.7
+			mi.visibility_range_begin = ab * _sicht_faktor + kachel * NAH_RAND
 			mi.visibility_range_begin_margin = 25.0
 			mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		elif schatten and sicht <= 450.0:
@@ -2195,6 +2195,7 @@ func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Mate
 		add_child(mi)
 
 
+const NAH_RAND := 0.4  ## AP133: Rand der Nahschicht als Anteil der Kachel (statt 0,7): Kacheln, deren Mitte weiter weg liegt, zeigen schon die Kiste
 const NAH_KACHEL := 100.0  ## AP129: feine Kacheln fuer die Meshy-Nahform (Sichtweite je Baum statt je 400-m-Kachel)
 
 
@@ -2210,7 +2211,7 @@ func _kacheln_m(name_: String, id: String, alt: Mesh, lagen_: Array, farben: Arr
 	if nah <= 0.0:
 		_kacheln(name_, form, lagen_, ton, null, sicht, KACHEL, 0.0, schatten)
 		return
-	_kacheln(name_ + "_nah", form, lagen_, ton, null, nah, NAH_KACHEL, 0.0, true)  # text-ok: Knotenname
+	_kacheln(name_ + "_nah", form, lagen_, ton, null, nah, NAH_KACHEL, 0.0, true, NAH_RAND)  # text-ok: Knotenname
 	_kacheln(name_, alt, lagen_, farben, mat, sicht, NAH_KACHEL, nah)
 
 
@@ -2347,7 +2348,7 @@ const MESHY_NAH_BAUM := 150.0  ## Meshy-Baeume (rund 3.000 Dreiecke) nur bis hie
 
 
 ## AP129: Art -> [Meshy-Datei, nah (0 = ganz ersetzen), eingepasst nach, Drehung in Grad]
-const MESHY_REQUISIT := {"linde": ["baum_linde", 90.0, "hoehe", 0.0], "bank": ["bank", 0.0, "breite", 0.0],
+const MESHY_REQUISIT := {"linde": ["baum_linde", 50.0, "hoehe", 0.0], "bank": ["bank", 0.0, "breite", 0.0],
 	"poller": ["poller", 0.0, "hoehe", 0.0], "heuballen": ["heuballen", 0.0, "hoehe", 0.0]}
 
 
@@ -2623,8 +2624,8 @@ func _hintergrund() -> void:
 	var kugel := SphereMesh.new()
 	kugel.radius = 1.0
 	kugel.height = 2.0
-	kugel.radial_segments = 24
-	kugel.rings = 12
+	kugel.radial_segments = 14  # AP133: vorher 24 x 12, die Huegel stehen im Dunst weit weg
+	kugel.rings = 7
 	mm.mesh = kugel
 	mm.instance_count = huegel.size()
 	for i in huegel.size():

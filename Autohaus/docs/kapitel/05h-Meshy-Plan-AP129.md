@@ -194,3 +194,13 @@ Vorschlag (Claude), aus eigenem Wissen, ohne Kartendaten (Google Maps war nicht 
 **Messung (Hofkamera, Software):** 1.417.029 → 1.725.808 Dreiecke (+22 %, dichtere Reihen), 868 → 869 Draw Calls. Kerntests 135/135, Textprüfer, Weltkarten-Prüfer grün. Bilder: `docs/bilder/grafik/ap132/` (Blockrand Mühlentor, Walbeker Straße, Seegrund, Oberdorne, Luftbild Mitte). Neues Debug-Flag `--scheibe-kamera "x,y,z,zx,zy,zz;..."`.
 
 **Offen:** Querstraßen für echte Blöcke in Grauthal Mitte (würde das Straßennetz und den Verkehr ändern), Hinterhöfe, Eckhäuser, Kirche am Marktplatz; Dreiecksbudget wieder senken (z. B. `MESHY_HAUS_NAH` kleiner).
+
+## 18. AP133 Dreiecksbudget nach den Hausreihen (V42, gemessen)
+
+Vorschlag (Claude). **Befund (Ablation, Hofkamera):** Meshy-Mehrfamilienhäuser ~193.000, Linde nah ~80.000, Hügel ~100.000, Nahgras ~77.000. Sichtweiten laufen von der Kachelmitte; mit Rand 0,7 × 100 m zeigten Kacheln bis 200 m Abstand noch das Meshy-Haus.
+
+**Änderungen:** (1) Nahschicht der Meshy-Häuser bis 130 m (vorher 320 m, `MESHY_HAUS_NAH`) und Kachelrand 0,4 statt 0,7 (`NAH_RAND`, gilt auch für Linden und Bäume mit Nahform); Linde nah 50 m, fern ab 420 m statt 600 m. (2) Hügel 14 x 7 statt 24 x 12 Segmente. (3) Nahgras Zelle 0,8 m, Radius 28 m, 6 statt 8 Halme je Büschel.
+
+**Ergebnis (Hofkamera, Software):** 1.725.808 → 1.345.428 Dreiecke (−22 %), Draw Calls 869 → 851. Kerntests 135/135, Textprüfer grün, Straßenbild Mühlentor unverändert gut.
+
+**Weiter über Budget (350.000 / 600).** Rest: Meshy-Häuser, Hafen_Container (~39.000), Balkone und Blumenkästen (~35.000), Wartende (~24.000), Grundstock Boden/Straßen ~0,9 Mio. Nächster Schritt: den Grundstock aufschlüsseln (Boden und Straßen als Gitter?), Draw Calls durch Zusammenlegen kleiner MultiMeshes.

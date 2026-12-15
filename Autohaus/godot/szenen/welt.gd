@@ -2061,7 +2061,7 @@ func _bilder_scheibe(ordner: String) -> void:
 			for k in bauer.get_children():
 				if str(k.name).begins_with(praefix) and k is Node3D:
 					(k as Node3D).visible = false
-			for i in 4:
+			for i in 10:
 				await get_tree().process_frame
 			var jetzt := int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 			print("ABLATION ohne %-14s Dreiecke=%d (minus %d) DrawCalls=%d" % [praefix, jetzt, vorher - jetzt,
