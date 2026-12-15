@@ -144,7 +144,7 @@ V38 öffnet Häuser und Autos für Meshy. Umsetzungsvorschlag und Preis:
 
 **Eingebaut:**
 - **Ortsgebäude** (`MESHY_ORT` in `welt_bauer.gd`): Wohnhaus, Laden, Werkstatt, Amt, Halle, Autohaus ersetzen die Kiste; Hüllbox bleibt Maß für Kollision und Bauplatz, das GLB wird in alle drei Maße gestreckt (`MeshyForm.passend(..., "kiste")`). Ausnahme `klassikerhalle_oberdorne` (Ortsbild färbt dort die Kiste mit Klinker-Shader um). Front zur Straße (Drehung 180°, Bild geprüft: Tür zur Straße).
-- **Füllhäuser** im Radius 260 m um einen Ort: Flachdach = Mehrfamilienhaus, sonst Satteldach, Reihenhaus oder Fachwerk nach Hash der Lage; Dach, Sockel und Gauben der alten Form entfallen für diese Häuser (`meshy`-Marke in `_haus_details`), Kollision bleibt. Weiter weg bleibt die alte Kiste mit Dach. Sichtweite 800 m, Schatten an.
+- **Füllhäuser** (Radius inzwischen 2.000 m, also alle; Messung am Hof: 3.228.077 Dreiecke, 856 Draw Calls, kaum anders als bei 260 m): Flachdach = Mehrfamilienhaus, sonst Satteldach, Reihenhaus oder Fachwerk nach Hash der Lage; Dach, Sockel und Gauben der alten Form entfallen für diese Häuser (`meshy`-Marke in `_haus_details`), Kollision bleibt. Weiter weg bleibt die alte Kiste mit Dach. Sichtweite 800 m, Schatten an.
 - **Autos** (`MeshyAuto`, neu): Verkehr und parkende Wagen, je Grundtyp ein bis zwei Modelle (`ID_JE_TYP`), eingepasst in die Maße des Bauplans, Lack mit 40 % Tönung nach Farbname. Die 80 Hof-Katalogautos bleiben gebaut (Zustand je Baugruppe). Ohne Datei bleibt das gebaute Modell. Front geprüft (Scheinwerfer und Grill in -Z). Verkehrsräder drehen sich bei Meshy-Autos nicht (ein Mesh).
 - Nicht eingebaut, aber erzeugt und registriert (`im_spiel: false`): `haus_scheune`, `haus_kirche`, `haus_garage`, `auto_lieferwagen`, `auto_bus`, `auto_lkw`.
 
@@ -153,3 +153,5 @@ V38 öffnet Häuser und Autos für Meshy. Umsetzungsvorschlag und Preis:
 **Prüfung:** Kerntests 135/135, Asset-Prüfer 0 Fehler, 12 Warnungen (KI-Fahrzeugmodell, V4, erwartet), Textprüfer grün. Bilder: `docs/bilder/grafik/ap129/ort-cafe-meshy.png`, `ort-werkstatt-meshy.png`, `parkende-autos-meshy.png`.
 
 **Offen / nicht geprüft:** Ähnlichkeit der Autos mit echten Modellen (V4) vom Inhaber ansehen lassen; Hof-Autos und Straßennetz unverändert (V38 ließ sie offen, Straßen bleiben Daten); Compatibility-Renderer; Dreieckbudget (nächster Schritt: Sichtweiten der Häuser und Kachelgröße senken); Häuser mit mehreren Größen sind gestreckt, Ausreißer möglich; Schilder und Ortsschmuck (z. B. Nordkranz-Blenden) sitzen noch an den alten Kistenmaßen.
+
+**Nachtrag:** Laub der Meshy-Bäume dunkler getönt (`LAUB_TON`, 0,80/0,88/0,74). Bilder des vollständigen Bildlaufs: `welt-mitte-meshy.png` (Fachwerk- und Mehrfamilienhäuser im Zentrum), `welt-oberdorne-meshy.png`. Die Kirche in Oberdorne ist noch die alte Form; `haus_kirche` liegt bereit.

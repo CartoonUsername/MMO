@@ -10,7 +10,7 @@ const ORDNER := "res://assets/meshy/"
 
 ## Meshy-Mesh fuer die Datei id.glb, eingepasst in alt; null, wenn die Datei fehlt (dann bleibt die alte Form).
 ## nach: "hoehe", "breite" oder "kiste" (alle drei Masse) bestimmt, welches Mass der alten Form das neue Teil trifft. drehen in Grad um die Hochachse.
-static func passend(id: String, alt: Mesh, nach: String = "hoehe", drehen: float = 0.0) -> Mesh:
+static func passend(id: String, alt: Mesh, nach: String = "hoehe", drehen: float = 0.0, ton: Color = Color.WHITE) -> Mesh:
 	var pfad := ORDNER + id + ".glb"
 	if not ResourceLoader.exists(pfad):
 		return null
@@ -68,6 +68,7 @@ static func passend(id: String, alt: Mesh, nach: String = "hoehe", drehen: float
 		if m is BaseMaterial3D:
 			var neu := (m as BaseMaterial3D).duplicate() as BaseMaterial3D
 			neu.vertex_color_use_as_albedo = true
+			neu.albedo_color = ton  # Gesamttoenung des Teils (z. B. Laub etwas dunkler)
 			ziel.surface_set_material(s, neu)
 	wurzel.free()
 	return ziel

@@ -1349,12 +1349,13 @@ func _fuellbebauung() -> void:
 			_box_kollision(tl.origin, tl.basis.get_scale(), float(_meshy_haeuser[id][2][l]))
 		_kacheln_m(id.replace("haus_", "Haus_M_"), id, wuerfel, lagen_m, _meshy_haeuser[id][1], _shader_mat(FASSADE, Color(0.7, 0.66, 0.6)), MESHY_HAUS_SICHT, 0.0, "kiste", 180.0, true)  # text-ok: Knotenname
 		statistik["gebaeude"] += lagen_m.size()
+		statistik["meshy_haeuser"] = int(statistik.get("meshy_haeuser", 0)) + lagen_m.size()
 	_hausdetails()
 
 
 ## AP129e (V38, Vorschlag Claude): Fuellhaeuser nahe an einem Ort (Radius MESHY_HAUS_RADIUS) kommen aus Meshy, weiter weg bleibt die
 ## alte Kiste mit Dach. Flachdach: Mehrfamilienhaus; sonst Satteldach, Reihenhaus oder Fachwerk nach einem Hash der Lage.
-const MESHY_HAUS_RADIUS := 260.0
+const MESHY_HAUS_RADIUS := 2000.0
 const MESHY_HAUS_SICHT := 800.0
 var _meshy_haeuser: Dictionary = {}  ## Datei -> [Lagen, Farben, Winkel]
 
@@ -2119,8 +2120,8 @@ const NAH_KACHEL := 100.0  ## AP129: feine Kacheln fuer die Meshy-Nahform (Sicht
 ## AP129: wie _kacheln, aber mit Meshy-Form (id) statt alter Form; fehlt die Datei, bleibt alles wie vorher. nah > 0: Meshy-Form nur
 ## bis nah Meter, danach die alte Form (Baeume, Straeucher, zu viele Dreiecke fuer die ganze Sichtweite); sonst ersetzt Meshy ganz.
 func _kacheln_m(name_: String, id: String, alt: Mesh, lagen_: Array, farben: Array, mat: Material, sicht: float,
-		nah: float = 0.0, nach: String = "hoehe", drehen: float = 0.0, schatten: bool = false) -> void:
-	var form := MeshyForm.passend(id, alt, nach, drehen)
+		nah: float = 0.0, nach: String = "hoehe", drehen: float = 0.0, schatten: bool = false, ton_gesamt: Color = Color.WHITE) -> void:
+	var form := MeshyForm.passend(id, alt, nach, drehen, ton_gesamt)
 	if form == null or lagen_.is_empty():
 		_kacheln(name_, alt, lagen_, farben, mat, sicht)
 		return
@@ -2259,6 +2260,7 @@ func _viereck(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, n
 
 
 ## Baeume in Seegrund, Oberdorne und im Umland: Stamm und Krone als zwei MultiMeshes, Stamm mit Kollision.
+const LAUB_TON := Color(0.80, 0.88, 0.74)  ## AP129: Meshy-Laub war zu hell, leicht abdunkeln und ins Gruene
 const MESHY_LAUBBAUM := ["baum_probe", "baum_breit", "baum_birke"]  # AP129: Meshy-Formen der drei Laubbaumarten
 const MESHY_NAH_BAUM := 150.0  ## Meshy-Baeume (rund 3.000 Dreiecke) nur bis hierher, danach die alten Klumpenbaeume
 
@@ -2301,7 +2303,7 @@ func _baeume() -> void:
 		tinten[art].append(Color.from_hsv(ton.h - 0.02, ton.s * 0.3, 0.88 + (ton.v - 0.37) * 1.4))
 	var mat := WeltRequisiten.material(0.9)  # Kronen verfaerben sich im Herbst (AP79), wiegen im Wind (AP94)
 	for art in 3:  # AP127: je Art Kacheln mit Sichtweite (vorher ein MultiMesh ueber die Welt: 1,6 Mio. Dreiecke immer im Bild)
-		_kacheln_m("Baum_%d" % art, MESHY_LAUBBAUM[art], WeltRequisiten.laubbaum(art), arten[art], tinten[art], mat, 460.0, MESHY_NAH_BAUM)  # text-ok: Knotenname
+		_kacheln_m("Baum_%d" % art, MESHY_LAUBBAUM[art], WeltRequisiten.laubbaum(art), arten[art], tinten[art], mat, 460.0, MESHY_NAH_BAUM, "hoehe", 0.0, false, LAUB_TON)  # text-ok: Knotenname
 	for l in lagen:
 		var f := CollisionShape3D.new()
 		var c := CylinderShape3D.new()
