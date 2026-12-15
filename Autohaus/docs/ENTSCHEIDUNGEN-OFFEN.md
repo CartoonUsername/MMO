@@ -281,13 +281,13 @@ Grundlage: `docs/kapitel/05c-Vertikalscheibe-Phase-A.md` (Bilder, Noten, Vermutu
 **Entscheidung (Inhaber, 2026-12-15, V34): Vorschlag (Claude) übernommen.** Traumhof als Standard, Markenvertrag und Wagen des Vaters zur Wahl beim Start. **Blockiert:** nichts vor V31.
 
 ### F27 · Wofür darf Meshy? (05h §2)
-**Vorschlag (Claude): nur Requisiten, Vegetation, Gebäudedetails und Prüfgeräte.** Keine Fahrzeuge (V4), keine Schilder mit Schrift. Kosten je Stapel vorher zeigen. **Blockiert:** AP129a bis AP129e. Ergänzt F23 (0 €) für Meshy.
+**Entscheidung (Inhaber, 2026-12-15, V36): ja. Vorschlag (Claude): nur Requisiten, Vegetation, Gebäudedetails und Prüfgeräte.** Keine Fahrzeuge (V4), keine Schilder mit Schrift. Kosten je Stapel vorher zeigen. **Blockiert:** AP129a bis AP129e. Ergänzt F23 (0 €) für Meshy.
 
 ### F28 · Meshy-Figuren? (05h §2)
-**Vorschlag (Claude): nein.** Figuren bleiben CC0-Statisten (AP128) und eigene Boxfiguren in der Ferne; Kap. 05 §15 verbietet KI-Figuren bisher. **Blockiert:** nichts.
+**Entscheidung (Inhaber, 2026-12-15, V36): nein. Vorschlag (Claude): nein.** Figuren bleiben CC0-Statisten (AP128) und eigene Boxfiguren in der Ferne; Kap. 05 §15 verbietet KI-Figuren bisher. **Blockiert:** nichts.
 
 ### F29 · Netzfreigabe für Meshy (05h §3)
-**Vorschlag (Claude): `api.meshy.ai` und den Download-Host der Modelle freigeben, sonst nichts.** Anmeldung per Gerätecode, ein Klick im Browser durch den Inhaber. **Blockiert:** AP129a.
+**Entscheidung (Inhaber, 2026-12-15, V36): ja. Vorschlag (Claude): `api.meshy.ai` und den Download-Host der Modelle freigeben, sonst nichts.** Anmeldung per Gerätecode, ein Klick im Browser durch den Inhaber. **Blockiert:** AP129a.
 
 ## Die fünf Entscheidungen, die am meisten verändern
 
