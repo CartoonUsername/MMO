@@ -272,13 +272,13 @@ Grundlage: `docs/kapitel/05c-Vertikalscheibe-Phase-A.md` (Bilder, Noten, Vermutu
 **Entscheidung (Vorschlag Claude, autorisiert): 0 €.** Kein bezahlter Konnektor ohne vorher gezeigten Preis und ausdrückliches Ja des Inhabers; die Pakete sind so geplant, dass sie ohne auskommen. **Spätestens:** gilt sofort. **Blockiert:** nichts.
 
 ### F24 · Betriebsbaum oder bisherige Freischaltungen? (K11 §4)
-**Vorschlag (Claude):** Der sichtbare Baum stellt die Freischaltungen aus `daten/fortschritt.json` nur dar, damit alte Spielstände und Replays gleich bleiben. **Blockiert:** Bau des Betriebsbaums.
+**Entscheidung (Inhaber, 2026-12-15, V34): Vorschlag (Claude) übernommen.** Der sichtbare Baum stellt die Freischaltungen aus `daten/fortschritt.json` nur dar, damit alte Spielstände und Replays gleich bleiben. **Blockiert:** Bau des Betriebsbaums.
 
 ### F25 · Ich-Perspektive für die Handgriffe? (K11 §3)
-**Vorschlag (Claude):** Schulterperspektive der Spielfigur behalten, Ich-Perspektive nur bei Prüfung und Werkstatt. **Blockiert:** Prüfstand-Moment.
+**Entscheidung (Inhaber, 2026-12-15, V34): Vorschlag (Claude) übernommen.** Schulterperspektive der Spielfigur behalten, Ich-Perspektive nur bei Prüfung und Werkstatt. **Blockiert:** Prüfstand-Moment.
 
 ### F26 · Welches Fernziel? (K11 §7)
-**Vorschlag (Claude):** Traumhof als Standard, Markenvertrag und Wagen des Vaters zur Wahl beim Start. **Blockiert:** nichts vor V31.
+**Entscheidung (Inhaber, 2026-12-15, V34): Vorschlag (Claude) übernommen.** Traumhof als Standard, Markenvertrag und Wagen des Vaters zur Wahl beim Start. **Blockiert:** nichts vor V31.
 
 ## Die fünf Entscheidungen, die am meisten verändern
 

@@ -153,7 +153,7 @@ Keines davon kommt aus Zufallskisten. Fundorte haben eine Ursache: Kassetten etw
 
 ---
 
-## 10. Offene Fragen für den Inhaber
+## 10. Fragen an den Inhaber – entschieden am 2026-12-15 (V34: alle drei Vorschläge übernommen)
 
 - **F24 · Betriebsbaum oder bisherige Freischaltungen?** Ersetzt der sichtbare Baum (§4) die Freischaltungen aus `fortschritt.json`, oder stellt er sie nur dar? Vorschlag (Claude): nur darstellen, damit alte Spielstände und Replays gleich bleiben.
 - **F25 · Ich-Perspektive?** Soll die Hand-Stufe in Ich-Perspektive laufen wie bei Lost Bitcoin, oder in der bestehenden Schulterperspektive der Spielfigur? Vorschlag (Claude): Schulterperspektive behalten, Ich-Perspektive nur bei Prüfung und Werkstatt.
