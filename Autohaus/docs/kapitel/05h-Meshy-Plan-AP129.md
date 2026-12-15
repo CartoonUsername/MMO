@@ -99,3 +99,19 @@ Entscheidung V36 (F27 ja, F28 nein, F29 ja). Anmeldung per Gerätecode, Guthaben
 Eingebaut: 3 Stapel am Ende der Autoreihe (4.500 Dreiecke zusätzlich), Bild `docs/bilder/grafik/ap129/hof-reifenstapel-meshy.png`, Kerntests 135/135, Asset-Prüfer und Textprüfer grün. Netz: zusätzlich `assets.meshy.ai` freigegeben (Downloads liegen dort, nicht auf `cdn.meshy.ai`). Node braucht `NODE_USE_ENV_PROXY=1`.
 
 **Nicht geprüft:** Meshy-Nutzungsbedingungen (docs.meshy.ai ist gesperrt; Annahme laut Kap. 05 §10, Inhaber gegenprüfen vor Steam-Build), Compatibility-Renderer, Messung der Bildzeit mit den Stapeln. Die Stapel stehen auf Parkmarkierungen; Feinplatzierung offen.
+
+## 11. AP129c Probebaum (gebaut, gemessen)
+
+| Stufe | Credits (echt) |
+|---|---|
+| erster Versuch mit Standscheibe (verworfen, Prompt-Fehler „on a plain base“) | 20 |
+| Vorschau ohne Sockel (Task 01a27b01) | 20 |
+| Textur 2k PBR | 10 |
+| Remesh auf 3.000 Dreiecke | 5 |
+| **Summe Probebaum** | **55** (Guthaben 4.465 auf 4.410) |
+
+Ergebnis: 2.986 Dreiecke, 1 Material, GLB 4,8 MB (1k-Texturen), Maße roh 1,67 × 1,81 × 1,05 m, `Requisit3D` skaliert auf 7 m. Zwei Bäume stehen im Hof hinter der Hecke; Bild `docs/bilder/grafik/ap129/hof-baeume-meshy.png`. Messung Hofkamera (Forward+ nicht, Compatibility-Lauf wie bisher): Dreiecke 3.033.423 auf 3.066.311, Drawcalls 917 auf 937 (mit den Reifenstapeln).
+
+**Befund:** Die Krone aus 3.000 Dreiecken wirkt kantig, aber als Baum klar lesbar; Stamm mit Wurzelanlauf und Ästen ist weit besser als die alten Klumpen. Das Grün ist etwas zu hell (Tönung fehlt noch). **Lehre:** Prompt ohne „base“, mit „no ground, no pedestal“.
+
+**Noch nicht getan:** Die 1.400 Weltbäume (`_baeume()`) sind unverändert. Für einen Austausch braucht es zuerst Kachel-MultiMesh mit dem Meshy-Mesh, Tönung je Instanz und eine Dreiecksrechnung (1.400 × 2.986 sind rund 4,2 Mio. ohne Sichtweiten, deshalb nur nah am Hof und an Straßen, Ferne bleibt beim eigenen Klumpenbaum).

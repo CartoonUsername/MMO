@@ -38,6 +38,7 @@ var _ort_takt := 0.0
 var _fahrsekunden := 0.0              ## gefahrene Zeit seit dem letzten Abgleich mit der Tagesuhr (1 s = 1 Spielminute)
 var hud_uhr: Label
 var _requisit_ort := Vector3.INF  ## AP129: Lage des ersten Reifenstapels (fuer die Nahkamera der Bildlaeufe)
+var _baum_ort := Vector3.INF  ## AP129c: Lage des ersten Probebaums (Nahkamera der Bildlaeufe)
 var _uhr_fest := -1.0  ## AP125: bei --uhr zeigt das HUD dieselbe Zeit wie das Licht
 var _rempler_s := 0.0          ## so lange steht die Meldung "angefahren" im Bild
 var kamera_fest := false        ## Bildmodus: Kamera steht still, folgt nicht dem Auto
@@ -502,6 +503,13 @@ func _hof_requisiten(hofautos: Array) -> void:
 		stapel.name = "Reifenstapel_%d" % i  # text-ok: Knotenname
 		add_child(stapel)
 		_requisit_ort = stapel.position if i == 0 else _requisit_ort
+	for i in 2:  # AP129c Probe: zwei Meshy-Baeume hinter der Reihe (Asset requisit_baum_probe_meshy), Hoehe 7 m
+		var baum := Requisit3D.baue("res://assets/meshy/baum_probe.glb", 7.0)
+		baum.position = Vector3(ende.x - 9.0 + float(i) * 6.5, ende.y - 0.3, ende.z + 4.0 + float(i) * 1.5)
+		baum.rotation.y = float(i) * 2.3
+		baum.name = "Probebaum_%d" % i  # text-ok: Knotenname
+		add_child(baum)
+		_baum_ort = baum.position if i == 0 else _baum_ort
 
 
 ## Fahrziel mit Lichtsaeule (weit sichtbar) und Ring am Boden; das HUD zeigt die Entfernung.
@@ -2049,6 +2057,10 @@ func _bilder_scheibe(ordner: String) -> void:
 		kamera.global_position = _requisit_ort + Vector3(1.4, 1.1, 2.0)
 		kamera.look_at(_requisit_ort + Vector3(0, 0.4, 0), Vector3.UP)
 		await _bild(ordner, "scheibe-5-requisit-nah")
+	if _baum_ort != Vector3.INF:
+		kamera.global_position = _baum_ort + Vector3(3.0, 2.0, 12.0)
+		kamera.look_at(_baum_ort + Vector3(3.2, 3.2, 0), Vector3.UP)
+		await _bild(ordner, "scheibe-6-baum-nah")
 	if figur == null:
 		_aus_oder_einsteigen()
 	if figur != null:

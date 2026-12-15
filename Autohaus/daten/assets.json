@@ -1048,6 +1048,23 @@
       "status": "fertig",
       "im_spiel": true,
       "steam_ki_offenlegung": true
+    },
+    {
+      "id": "requisit_baum_probe_meshy",
+      "art": "modell_requisite",
+      "meilenstein": "M2",
+      "herkunft": "ki",
+      "lizenz": "ki_tarif_privat",
+      "werkzeug": "Meshy (bezahlter Tarif des Inhabers), CLI 0.4.0: text-to-3d preview, refine 2k PBR, remesh 3000 Dreiecke",
+      "beschreibung": "AP129c Probebaum: Laubbaum mit kurzem dickem Stamm und Laubklumpen. Prompt: 'stylized deciduous street tree, short thick trunk with roots ending in a flat cut at the bottom, dense rounded leafy crown made of soft clumps, tree only, no ground, no base, no pedestal, no plate, no text, no logos'. Aufgabenfolge 01a27b01 (preview, 20 Credits), refine 10, remesh 5; ein erster Versuch mit Standscheibe (20 Credits, Task 01a27aff) wurde verworfen, Prompt-Fehler. Roh Millionen Dreiecke, nach Remesh 2.986; Texturen mit tools/meshy_verkleinern.py auf 1k. Vorschlag (Claude, autorisiert, V36).",
+      "lizenz_geprueft": "2026-12-15: wie requisit_reifenstapel_meshy; Meshy-Bedingungen nicht erneut gelesen (docs.meshy.ai gesperrt), vor Steam-Build vom Inhaber gegenzupruefen.",
+      "datei": "godot/assets/meshy/baum_probe.glb",
+      "freigabe_inhaber": "2026-12-15",
+      "geschaetzter_aufwand_stunden": 1,
+      "kosten_eur": 0,
+      "status": "fertig",
+      "im_spiel": true,
+      "steam_ki_offenlegung": true
     }
   ]
 }
