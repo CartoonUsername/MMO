@@ -143,14 +143,19 @@ func _baue(typen: Dictionary, farben: Array, sicht: float) -> void:
 		if not zd.is_empty():
 			optik = FahrzeugZustand.zufaellig(zd, "verkehr", _anteil([sim.rng.seed, i, "stufe"]), _anteil([sim.rng.seed, i, "alter"]), i * 37 + 11)
 			zustand = FahrzeugZustand.baudaten(optik)
-		var modell := FahrzeugModell.baue(typ, lack, zustand, "", true)
-		if not OS.get_cmdline_user_args().has("--ohne-backen"):
-			FahrzeugModell.backe(modell)
-		if not optik.is_empty():
-			FahrzeugZustand.anwenden(modell, optik)
-		modell.rotation_degrees = Vector3(0, 180, 0)  # Modellfront -Z, Fahrtrichtung +Z (wie FahrbaresAuto)
-		_sichtweite(modell, sicht)
-		FahrzeugModell.mit_fernmodell(modell, 40.0, sicht)  # AP84: ab 40 m ein Zeichenaufruf je Auto
+		var meshy_id := MeshyAuto.id_fuer(str(typ.get("basis", "")), _anteil([sim.rng.seed, i, "meshy"]))  # AP129e
+		var modell: Node3D = MeshyAuto.knoten(meshy_id, typ, lack, sicht) if meshy_id != "" else null
+		if modell != null:
+			modell.rotation_degrees = Vector3(0, 180, 0)  # wie das gebaute Modell: Front -Z, Fahrtrichtung +Z
+		else:
+			modell = FahrzeugModell.baue(typ, lack, zustand, "", true)
+			if not OS.get_cmdline_user_args().has("--ohne-backen"):
+				FahrzeugModell.backe(modell)
+			if not optik.is_empty():
+				FahrzeugZustand.anwenden(modell, optik)
+			modell.rotation_degrees = Vector3(0, 180, 0)  # Modellfront -Z, Fahrtrichtung +Z (wie FahrbaresAuto)
+			_sichtweite(modell, sicht)
+			FahrzeugModell.mit_fernmodell(modell, 40.0, sicht)  # AP84: ab 40 m ein Zeichenaufruf je Auto
 		k.add_child(modell)
 		add_child(k)
 		koerper.append(k)

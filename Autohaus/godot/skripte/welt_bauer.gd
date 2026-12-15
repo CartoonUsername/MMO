@@ -482,7 +482,7 @@ func _orte(sprache: String) -> void:
 			_hof_lage = [p, r, float(o["seite"]), float(s["breite"]) * 0.5]
 		else:
 			ort_gebaeude[o["id"]] = _gebaeude(mitte, Vector3(art["breite"], art["hoehe"], art["tiefe"]), winkel,
-				Color(art["farbe"][0], art["farbe"][1], art["farbe"][2]))
+				Color(art["farbe"][0], art["farbe"][1], art["farbe"][2]), "" if o["id"] in MESHY_ORT_OHNE else str(o["gebaeude"]))
 		gebaeude_boxen.append([Vector3(mitte.x, 0, mitte.y), Vector2(art["breite"], art["tiefe"]), winkel])
 		if float(art.get("hoehe", 0)) > 3.0:
 			_verdecker.append([Vector3(mitte.x, 0, mitte.y), Vector3(art["breite"], art["hoehe"], art["tiefe"]), winkel])
@@ -1153,19 +1153,32 @@ func _hof(mitte: Vector2, winkel: float) -> void:
 	hof.transform = Transform3D(basis, Vector3(mitte.x, 0.02, mitte.y) - basis * lokal_mitte)
 
 
-func _gebaeude(mitte: Vector2, groesse: Vector3, winkel: float, farbe: Color) -> Array:
+## AP129e (V38, Vorschlag Claude): Meshy-Gebaeude fuer die Orte, je Gebaeudeart [Datei, Drehung in Grad]. Die Huellbox bleibt
+## Mass fuer Kollision und Bauplatz; ohne Datei bleibt die Kiste mit Fassaden-Shader.
+const MESHY_ORT := {"wohnhaus": ["haus_satteldach", 180.0], "laden": ["haus_laden", 180.0], "werkstatt": ["haus_werkstatt", 180.0],
+	"amt": ["haus_amt", 180.0], "halle": ["haus_halle", 180.0], "autohaus": ["haus_autohaus", 180.0]}
+const MESHY_ORT_OHNE := ["klassikerhalle_oberdorne"]  ## Ortsbild ersetzt dort das Material der Kiste (Klinker-Shader)
+
+
+func _gebaeude(mitte: Vector2, groesse: Vector3, winkel: float, farbe: Color, meshy_art: String = "") -> Array:
 	var mi := MeshInstance3D.new()
 	var m := BoxMesh.new()
 	m.size = groesse
 	mi.mesh = m
 	mi.material_override = _shader_mat(FASSADE, farbe)  # Fenster je Stockwerk aus dem Shader
+	var neu: Mesh = null
+	if MESHY_ORT.has(meshy_art):
+		neu = MeshyForm.passend(MESHY_ORT[meshy_art][0], m, "kiste", float(MESHY_ORT[meshy_art][1]))
+		if neu != null:
+			mi.mesh = neu
+			mi.material_override = null
 	mi.transform = Transform3D(Basis(Vector3.UP, winkel), Vector3(mitte.x, groesse.y * 0.5, mitte.y))
 	add_child(mi)
 	# Dachkante und Fensterband machen aus der Kiste ein Haus
 	var dach := MeshInstance3D.new()
 	var dm := BoxMesh.new()
 	dm.size = Vector3(groesse.x + 0.6, 0.4, groesse.z + 0.6)
-	dach.mesh = dm
+	dach.mesh = dm if neu == null else null  # Meshy-Haus bringt sein Dach mit
 	dach.material_override = _mat(farbe.darkened(0.35), 0.8)
 	dach.transform = Transform3D(Basis(Vector3.UP, winkel), Vector3(mitte.x, groesse.y + 0.2, mitte.y))
 	add_child(dach)
@@ -1173,7 +1186,7 @@ func _gebaeude(mitte: Vector2, groesse: Vector3, winkel: float, farbe: Color) ->
 	var fenster := MeshInstance3D.new()
 	var fm := BoxMesh.new()
 	fm.size = Vector3(minf(2.4, groesse.x * 0.4), minf(2.4, groesse.y * 0.6), 0.12)
-	fenster.mesh = fm
+	fenster.mesh = fm if neu == null else null
 	fenster.material_override = _mat(Color(0.20, 0.17, 0.14), 0.5)
 	fenster.transform = Transform3D(Basis(Vector3.UP, winkel), Vector3(mitte.x, fm.size.y * 0.5, mitte.y)) \
 		* Transform3D(Basis(), Vector3(0, 0, -groesse.z * 0.5 - 0.06))
@@ -1329,7 +1342,38 @@ func _fuellbebauung() -> void:
 			(mi.material_override as ShaderMaterial).set_shader_parameter("laden_ab", 2.0)  # Siedlung: Haustuer statt Laden
 		add_child(mi)
 		statistik["gebaeude"] += lagen.size()
+	for id in _meshy_haeuser:
+		var lagen_m: Array = _meshy_haeuser[id][0]
+		for l in lagen_m.size():
+			var tl: Transform3D = lagen_m[l]
+			_box_kollision(tl.origin, tl.basis.get_scale(), float(_meshy_haeuser[id][2][l]))
+		_kacheln_m(id.replace("haus_", "Haus_M_"), id, wuerfel, lagen_m, _meshy_haeuser[id][1], _shader_mat(FASSADE, Color(0.7, 0.66, 0.6)), MESHY_HAUS_SICHT, 0.0, "kiste", 180.0, true)  # text-ok: Knotenname
+		statistik["gebaeude"] += lagen_m.size()
 	_hausdetails()
+
+
+## AP129e (V38, Vorschlag Claude): Fuellhaeuser nahe an einem Ort (Radius MESHY_HAUS_RADIUS) kommen aus Meshy, weiter weg bleibt die
+## alte Kiste mit Dach. Flachdach: Mehrfamilienhaus; sonst Satteldach, Reihenhaus oder Fachwerk nach einem Hash der Lage.
+const MESHY_HAUS_RADIUS := 260.0
+const MESHY_HAUS_SICHT := 800.0
+var _meshy_haeuser: Dictionary = {}  ## Datei -> [Lagen, Farben, Winkel]
+
+
+func _meshy_haus_id(m: Vector2, h: float, region: String, siedlung: bool) -> String:
+	var nah := false
+	for id in ort_positionen:
+		var q: Vector3 = ort_positionen[id]
+		if Vector2(q.x, q.z).distance_squared_to(m) < MESHY_HAUS_RADIUS * MESHY_HAUS_RADIUS:
+			nah = true
+			break
+	if not nah:
+		return ""
+	var form := _dachform(m, h, region, siedlung)
+	var w := _hash(m, 41.0)
+	var id := "haus_mehrfamilie" if form == "" else ("haus_satteldach" if w < 0.5 else ("haus_reihenhaus" if w < 0.8 else "haus_fachwerk"))
+	if siedlung and id == "haus_mehrfamilie":
+		id = "haus_satteldach"
+	return id if ResourceLoader.exists(MeshyForm.ORDNER + id + ".glb") else ""
 
 
 ## Ein Haus der Fuellbebauung oder einer Siedlung eintragen: Freihaltung, Verdecker, Fassaden-Lage je Farbstufe und die
@@ -1340,6 +1384,17 @@ func _haus_eintragen(je_farbe: Dictionary, m: Vector2, br: float, tf: float, h: 
 	_verdecker.append([Vector3(m.x, 0, m.y), Vector3(br, h, tf), winkel])
 	# AP107: alle Haeuser in zwei MultiMeshes mit Instanzfarbe (vorher eins je Farbstufe, rund 20 mit Schatten);
 	# Siedlungshaeuser getrennt, weil sie im Erdgeschoss keine Laeden haben
+	var meshy_id := _meshy_haus_id(m, h, region, siedlung)
+	if meshy_id != "":
+		# AP129e: Haus aus Meshy statt Kiste mit Dach; Kollision und Freihaltung wie vorher, Details (Dach, Sockel) entfallen
+		if not _meshy_haeuser.has(meshy_id):
+			_meshy_haeuser[meshy_id] = [[], [], []]
+		_meshy_haeuser[meshy_id][0].append(Transform3D(Basis(Vector3.UP, winkel).scaled_local(Vector3(br, h, tf)), Vector3(m.x, h * 0.5, m.y)))
+		_meshy_haeuser[meshy_id][1].append(farbe)
+		_meshy_haeuser[meshy_id][2].append(winkel)
+		_haus_details.append({"m": m, "br": br, "tf": tf, "h": h, "winkel": winkel, "region": region,
+			"zur_strasse": zur_strasse, "farbe": farbe, "siedlung": siedlung, "meshy": true})
+		return
 	var stufe := 1 if siedlung else 0
 	if not je_farbe.has(stufe):
 		je_farbe[stufe] = {"farbe": Color.WHITE, "lagen": [], "wohnen": siedlung}
@@ -1531,10 +1586,14 @@ func _hausdetails() -> void:
 		var basis := Basis(Vector3.UP, float(d["winkel"]))
 		var region: String = d["region"]
 		var farbe: Color = d["farbe"]
-		sockel.append(Transform3D(basis.scaled_local(Vector3(br + 0.12, 0.8, tf + 0.12)), Vector3(m.x, 0.4, m.y)))
-		sockel_farben.append(farbe.darkened(0.45))
+		var meshy: bool = d.get("meshy", false)
+		if not meshy:
+			sockel.append(Transform3D(basis.scaled_local(Vector3(br + 0.12, 0.8, tf + 0.12)), Vector3(m.x, 0.4, m.y)))
+			sockel_farben.append(farbe.darkened(0.45))
 		var form := _dachform(m, h, region, bool(d.get("siedlung", false)))
-		if form != "":
+		if meshy:
+			pass  # Meshy-Haus bringt Dach und Sockel mit
+		elif form != "":
 			# AP103: First entlang der langen Seite; Dachhoehe je Form (Mansarde steiler und hoeher)
 			var lang := maxf(br, tf)
 			var kurz := minf(br, tf)
@@ -1745,7 +1804,18 @@ func _parkende_autos() -> void:
 		# AP113: ein Katalogmodell dieses Grundtyps nach Lage (Bauplan), sonst der Grundtyp selbst
 		var plaene: Array = FahrzeugFormen.mit_basis(typ_id)
 		var plan: Dictionary = plaene[int(_hash(q, 33.0) * plaene.size()) % plaene.size()] if not plaene.is_empty() else typen[typ_id]
+		var meshy_id := MeshyAuto.id_fuer(typ_id, _hash(q, 37.0))  # AP129e
+		var meshy_kopie: Node3D = MeshyAuto.knoten(meshy_id, plan, Daten.farbe(farbe), 220.0 * _sicht_faktor) if meshy_id != "" else null
 		var schluessel := str(plan.get("modell", typ_id)) + ":" + farbe
+		if meshy_kopie != null:
+			meshy_kopie.name = "Parkend_%d" % n  # text-ok: Knotenname
+			meshy_kopie.transform = Transform3D(Basis(Vector3.UP, float(l[1]) + PI), Vector3(q.x, 0.0, q.y))
+			add_child(meshy_kopie)
+			if l.size() > 3:
+				parkbuchten.append([q, float(l[1])])
+			_box_kollision(Vector3(q.x, float(plan["hoehe"]) * 0.5, q.y), Vector3(float(plan["breite"]), float(plan["hoehe"]), float(plan["laenge"])), float(l[1]))
+			n += 1
+			continue
 		if not vorbilder.has(schluessel):
 			var m := FahrzeugModell.baue(plan, Daten.farbe(farbe), {"schmutz": PARK_SCHMUTZ, "glanz": PARK_GLANZ}, "", true)
 			FahrzeugModell.backe(m)

@@ -2072,6 +2072,32 @@ func _bilder_scheibe(ordner: String) -> void:
 		kamera.global_position = _baum_ort + Vector3(3.0, 2.0, 12.0)
 		kamera.look_at(_baum_ort + Vector3(3.2, 3.2, 0), Vector3.UP)
 		await _bild(ordner, "scheibe-6-baum-nah")
+	if _argument("--scheibe-autos") != "":  # AP129e: Meshy-Autos aus der Naehe (parkend und im Verkehr)
+		for aid in _argument("--scheibe-autos").split(","):
+			var an := find_child(aid, true, false) as Node3D
+			if an == null:
+				print("SCHEIBE-AUTO fehlt: ", aid)
+				continue
+			var vorn := 6.0 if aid.begins_with("Verkehr") else -6.0  # Front: Verkehrsauto +Z, parkend lokal -Z  # text-ok: Knotenname
+			kamera.global_position = an.global_transform * Vector3(2.0, 1.6, vorn)
+			kamera.look_at(an.global_position + Vector3(0, 0.7, 0), Vector3.UP)
+			await _bild(ordner, "scheibe-8-" + aid)
+	if _argument("--scheibe-orte") != "":  # AP129e: Ortsgebaeude einzeln von der Strassenseite (Meshy-Haeuser pruefen)
+		for oid in _argument("--scheibe-orte").split(","):
+			if not bauer.ort_positionen.has(oid):
+				continue
+			var op: Vector3 = bauer.ort_positionen[oid]
+			var ob := Basis(Vector3.UP, float(bauer.ort_drehung.get(oid, 0.0)))
+			var oh := 10.0
+			var od := 34.0
+			for oo in bauer.karte["orte"]:
+				if oo["id"] == oid and bauer.karte["gebaeudearten"].has(oo.get("gebaeude", "")):
+					var oa: Dictionary = bauer.karte["gebaeudearten"][oo["gebaeude"]]
+					oh = float(oa["hoehe"])
+					od = maxf(float(oa["breite"]), float(oa["tiefe"])) * 0.5 + float(oa["tiefe"]) * 0.5 + 16.0
+			kamera.global_position = op + ob * Vector3(od * 0.3, oh * 0.8 + 2.0, -od)
+			kamera.look_at(op + Vector3(0, oh * 0.35, 0), Vector3.UP)
+			await _bild(ordner, "scheibe-7-ort-" + oid)
 	if figur == null:
 		_aus_oder_einsteigen()
 	if figur != null:

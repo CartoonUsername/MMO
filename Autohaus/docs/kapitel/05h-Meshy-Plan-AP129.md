@@ -137,3 +137,19 @@ V38 öffnet Häuser und Autos für Meshy. Umsetzungsvorschlag und Preis:
 | **Summe** | 24 | **840** (Stapel läuft, Guthaben danach rund 2.700) |
 
 **Grenzen, die der Inhaber kennen soll:** (1) Die 80 Katalogautos im Hof behalten ihre gebauten Modelle: Rost, Dellen und Lack je Baugruppe (AP113/AP114) brauchen getrennte Bauteile, ein Meshy-Mesh ist ein Stück. Meshy-Autos gelten für Verkehr, Parkreihen am Straßenrand und Statisten. (2) Prompts nennen keine Marke und kein echtes Modell; Ergebnis je Auto auf Ähnlichkeit zu echten Autos prüfen (V4). (3) Straßen bleiben Daten (Netz, Markierungen, Kreuzungen), Meshy liefert nur Bodenbeläge und Kleinteile. (4) Offenlegung auf Steam: `steam_ki_offenlegung: true` für jedes Teil, Wortlaut vor Veröffentlichung prüfen.
+
+## 14. AP129e Häuser und Autos eingebaut (V38, gemessen)
+
+24 Teile, je 35 Credits, zusammen 840 (Guthaben vorher rund 3.600, danach rund 2.760; Stand mit `meshy balance` vor dem Commit prüfen). Alle 24 erzeugt, ein Fehlstart wie bei den Bäumen (Warten auf die 2k-Textur bricht ab, `weiter.py` setzt fort, nichts doppelt bezahlt).
+
+**Eingebaut:**
+- **Ortsgebäude** (`MESHY_ORT` in `welt_bauer.gd`): Wohnhaus, Laden, Werkstatt, Amt, Halle, Autohaus ersetzen die Kiste; Hüllbox bleibt Maß für Kollision und Bauplatz, das GLB wird in alle drei Maße gestreckt (`MeshyForm.passend(..., "kiste")`). Ausnahme `klassikerhalle_oberdorne` (Ortsbild färbt dort die Kiste mit Klinker-Shader um). Front zur Straße (Drehung 180°, Bild geprüft: Tür zur Straße).
+- **Füllhäuser** im Radius 260 m um einen Ort: Flachdach = Mehrfamilienhaus, sonst Satteldach, Reihenhaus oder Fachwerk nach Hash der Lage; Dach, Sockel und Gauben der alten Form entfallen für diese Häuser (`meshy`-Marke in `_haus_details`), Kollision bleibt. Weiter weg bleibt die alte Kiste mit Dach. Sichtweite 800 m, Schatten an.
+- **Autos** (`MeshyAuto`, neu): Verkehr und parkende Wagen, je Grundtyp ein bis zwei Modelle (`ID_JE_TYP`), eingepasst in die Maße des Bauplans, Lack mit 40 % Tönung nach Farbname. Die 80 Hof-Katalogautos bleiben gebaut (Zustand je Baugruppe). Ohne Datei bleibt das gebaute Modell. Front geprüft (Scheinwerfer und Grill in -Z). Verkehrsräder drehen sich bei Meshy-Autos nicht (ein Mesh).
+- Nicht eingebaut, aber erzeugt und registriert (`im_spiel: false`): `haus_scheune`, `haus_kirche`, `haus_garage`, `auto_lieferwagen`, `auto_bus`, `auto_lkw`.
+
+**Messung (Hofkamera, Software):** 3.224.068 Dreiecke, 889 Draw Calls, Bildzeit 1,1 s (vorher 2,97 Mio. / 988). Weiter über Budget (350.000 / 600); die größten Einzelposten sind Meshy-Häuser je Kachel (~90.000 Dreiecke) neben Wartenden und Nahgras.
+
+**Prüfung:** Kerntests 135/135, Asset-Prüfer 0 Fehler, 12 Warnungen (KI-Fahrzeugmodell, V4, erwartet), Textprüfer grün. Bilder: `docs/bilder/grafik/ap129/ort-cafe-meshy.png`, `ort-werkstatt-meshy.png`, `parkende-autos-meshy.png`.
+
+**Offen / nicht geprüft:** Ähnlichkeit der Autos mit echten Modellen (V4) vom Inhaber ansehen lassen; Hof-Autos und Straßennetz unverändert (V38 ließ sie offen, Straßen bleiben Daten); Compatibility-Renderer; Dreieckbudget (nächster Schritt: Sichtweiten der Häuser und Kachelgröße senken); Häuser mit mehreren Größen sind gestreckt, Ausreißer möglich; Schilder und Ortsschmuck (z. B. Nordkranz-Blenden) sitzen noch an den alten Kistenmaßen.

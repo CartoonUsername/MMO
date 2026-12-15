@@ -9,7 +9,7 @@ const ORDNER := "res://assets/meshy/"
 
 
 ## Meshy-Mesh fuer die Datei id.glb, eingepasst in alt; null, wenn die Datei fehlt (dann bleibt die alte Form).
-## nach: "hoehe" oder "breite" bestimmt, welches Mass der alten Form das neue Teil trifft. drehen in Grad um die Hochachse.
+## nach: "hoehe", "breite" oder "kiste" (alle drei Masse) bestimmt, welches Mass der alten Form das neue Teil trifft. drehen in Grad um die Hochachse.
 static func passend(id: String, alt: Mesh, nach: String = "hoehe", drehen: float = 0.0) -> Mesh:
 	var pfad := ORDNER + id + ".glb"
 	if not ResourceLoader.exists(pfad):
@@ -38,9 +38,11 @@ static func passend(id: String, alt: Mesh, nach: String = "hoehe", drehen: float
 			else:
 				box = box.expand(q)
 	var a := alt.get_aabb()
-	var faktor := a.size.x / maxf(box.size.x, 0.0001) if nach == "breite" else a.size.y / maxf(box.size.y, 0.0001)
-	var versatz := Vector3(a.get_center().x - box.get_center().x * faktor, a.position.y - box.position.y * faktor,
-		a.get_center().z - box.get_center().z * faktor)
+	var faktor := Vector3.ONE * (a.size.x / maxf(box.size.x, 0.0001) if nach == "breite" else a.size.y / maxf(box.size.y, 0.0001))
+	if nach == "kiste":  # Gebaeude: alle drei Masse treffen die Huellbox (leichte Streckung, damit Kollision und Optik passen)
+		faktor = Vector3(a.size.x / maxf(box.size.x, 0.0001), a.size.y / maxf(box.size.y, 0.0001), a.size.z / maxf(box.size.z, 0.0001))
+	var versatz := Vector3(a.get_center().x - box.get_center().x * faktor.x, a.position.y - box.position.y * faktor.y,
+		a.get_center().z - box.get_center().z * faktor.z)
 	var ziel := ArrayMesh.new()
 	for s in quelle.get_surface_count():
 		var arr := quelle.surface_get_arrays(s)
@@ -51,7 +53,7 @@ static func passend(id: String, alt: Mesh, nach: String = "hoehe", drehen: float
 		if arr[Mesh.ARRAY_NORMAL] != null:
 			var nrm: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
 			for i in nrm.size():
-				nrm[i] = (basis * nrm[i]).normalized()
+				nrm[i] = ((basis * nrm[i]) / faktor).normalized()
 			arr[Mesh.ARRAY_NORMAL] = nrm
 		if arr[Mesh.ARRAY_TANGENT] != null:
 			var tan: PackedFloat32Array = arr[Mesh.ARRAY_TANGENT]
