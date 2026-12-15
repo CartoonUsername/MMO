@@ -115,3 +115,25 @@ Ergebnis: 2.986 Dreiecke, 1 Material, GLB 4,8 MB (1k-Texturen), Maße roh 1,67 �
 **Befund:** Die Krone aus 3.000 Dreiecken wirkt kantig, aber als Baum klar lesbar; Stamm mit Wurzelanlauf und Ästen ist weit besser als die alten Klumpen. Das Grün ist etwas zu hell (Tönung fehlt noch). **Lehre:** Prompt ohne „base“, mit „no ground, no pedestal“.
 
 **Noch nicht getan:** Die 1.400 Weltbäume (`_baeume()`) sind unverändert. Für einen Austausch braucht es zuerst Kachel-MultiMesh mit dem Meshy-Mesh, Tönung je Instanz und eine Dreiecksrechnung (1.400 × 2.986 sind rund 4,2 Mio. ohne Sichtweiten, deshalb nur nah am Hof und an Straßen, Ferne bleibt beim eigenen Klumpenbaum).
+
+## 12. AP129d Stapel für die ganze Karte (gebaut, gemessen)
+
+V37: 23 Teile in einem Stapel (4 parallel, Stufen Vorschau → Textur 2k → Remesh → GLB). 22 Teile eingebaut (`feldkreuz` erzeugt, aber ohne Aufrufer, nicht registriert): `baum_breit`, `baum_birke`, `baum_linde`, `baum_fichte`, `baum_kiefer`, `busch_rund`, `busch_bluete`, `schilf`, `findling_a/b`, `bank`, `poller`, `heuballen`, `paletten`, `weidezaun`, `grabstein`, `fahrradstaender`, `cafe_tisch`, `werkzeugwagen`, `oelfass`, `muelltonne`, `kuebelpflanze`. Jedes Teil 35 Credits, zusammen 805 Credits (Guthaben vorher 4.410, nach dem Stapel rund 3.600).
+
+**Mechanik:** `MeshyForm.passend` passt das GLB in die Hüllbox der alten Form (Höhe oder Breite, Boden bei y=0); `_kacheln_m` setzt es als Nahschicht (100-m-Kacheln, Schatten) und lässt die alte Blobform als Fernschicht. Fehlt die Datei, bleibt die alte Form. Hof: Werkstattecke mit Werkzeugwagen, zwei Ölfässern, Mülltonne, Kübelpflanze (Bild `docs/bilder/grafik/ap129/hof-werkstattecke-meshy.png`).
+
+**Messung (Hofkamera, Software-Rendering):** 2.974.578 Dreiecke (vorher 3.066.311), 988 Draw Calls (vorher 937), Bildzeit 0,81 s. Weiterhin über Budget (350.000 / 600); die Dreiecke sanken, weil die Nahschicht die alten Klumpen nur nah ersetzt.
+
+**Lehre:** `text-to-3d wait` bricht bei der 2k-Textur manchmal ab (Status IN_PROGRESS, 99 %); die Aufgabe läuft weiter und ist bezahlt. `weiter.py` wartet mit Wiederholung, kein zweites Bezahlen.
+
+## 13. AP129e Häuser und Autos (V38, Vorschlag Claude)
+
+V38 öffnet Häuser und Autos für Meshy. Umsetzungsvorschlag und Preis:
+
+| Gruppe | Teile | Credits |
+|---|---|---|
+| Häuser: Satteldach, Reihenhaus, Mehrfamilie, Fachwerk, Laden, Werkstatt, Halle, Amt, Autohaus, Scheune, Kirche, Garage | 12 | 420 |
+| Autos für Verkehr und Parkplätze: Kleinwagen, Kompakt, Limousine, Kombi, SUV, Transporter, Pickup, Cabrio, Sportwagen, Lieferwagen, Bus, LKW | 12 | 420 |
+| **Summe** | 24 | **840** (Stapel läuft, Guthaben danach rund 2.700) |
+
+**Grenzen, die der Inhaber kennen soll:** (1) Die 80 Katalogautos im Hof behalten ihre gebauten Modelle: Rost, Dellen und Lack je Baugruppe (AP113/AP114) brauchen getrennte Bauteile, ein Meshy-Mesh ist ein Stück. Meshy-Autos gelten für Verkehr, Parkreihen am Straßenrand und Statisten. (2) Prompts nennen keine Marke und kein echtes Modell; Ergebnis je Auto auf Ähnlichkeit zu echten Autos prüfen (V4). (3) Straßen bleiben Daten (Netz, Markierungen, Kreuzungen), Meshy liefert nur Bodenbeläge und Kleinteile. (4) Offenlegung auf Steam: `steam_ki_offenlegung: true` für jedes Teil, Wortlaut vor Veröffentlichung prüfen.
