@@ -2031,8 +2031,43 @@ func _bilder_scheibe(ordner: String) -> void:
 				tabelle.append([d, str(k.name)])
 		tabelle.sort()
 		tabelle.reverse()
-		for z in mini(tabelle.size(), 25):
+		for z in mini(tabelle.size(), int(_argument("--scheibe-liste")) if int(_argument("--scheibe-liste")) > 1 else 25):
 			print("SCHEIBE-LISTE %9d %s" % [tabelle[z][0], tabelle[z][1]])
+	if _argument("--scheibe-ablation") != "":  # AP130: Dreiecke je Gruppe am Hof, indem Knoten nach Namensanfang nacheinander ausgeblendet werden
+		Licht.tageszeit(720.0)
+		var htt := hof.global_transform
+		kamera.global_position = htt * Vector3(-17.0, 6.0, -1.0)
+		kamera.look_at(htt * Vector3(23.0, 1.0, 16.0), Vector3.UP)
+		for i in 5:
+			await get_tree().process_frame
+		var vorher := int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
+		print("ABLATION start Dreiecke=%d" % vorher)
+		var praefixe: Array = _argument("--scheibe-ablation").split(",")
+		if praefixe == ["auto"]:  # Gruppen nach Namen ohne Zahlenanhang, die mit den meisten Dreiecken zuerst
+			var summe := {}
+			var rx := RegEx.create_from_string("(_-?\\d+)+$")
+			for k in bauer.get_children():
+				var gn := rx.sub(str(k.name), "")
+				summe[gn] = int(summe.get(gn, 0)) + _dreiecke_baum(k)
+			var rang: Array = []
+			for gn in summe:
+				rang.append([summe[gn], gn])
+			rang.sort()
+			rang.reverse()
+			praefixe = []
+			for r in mini(rang.size(), 40):
+				praefixe.append(rang[r][1])
+		for praefix in praefixe:
+			for k in bauer.get_children():
+				if str(k.name).begins_with(praefix) and k is Node3D:
+					(k as Node3D).visible = false
+			for i in 4:
+				await get_tree().process_frame
+			var jetzt := int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
+			print("ABLATION ohne %-14s Dreiecke=%d (minus %d) DrawCalls=%d" % [praefix, jetzt, vorher - jetzt,
+				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)])
+			vorher = jetzt
+		return
 	var ht := hof.global_transform  # Hof lokal: x 0..46, z 0..34 (hof_bauer.gd)
 	var hof_kamera := [ht * Vector3(-17.0, 6.0, -1.0), ht * Vector3(23.0, 1.0, 16.0)]  # von der Walbeker Strasse, ohne Strassenbaum im Bild
 	if _argument("--scheibe-suche") != "":  # einmalig: vier Ecken, um die Kamera mit Blick von der Strasse zu waehlen

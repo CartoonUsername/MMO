@@ -25,6 +25,7 @@ const ZELLE := 16.0
 const DREHEN := 0.35      ## Anteil der Drehung je Takt
 
 var _mm: MultiMesh
+var _ziel: Array = []         ## AP130: je Person [MultiMesh der Kachel, Index darin, Mitte der Kachel]; leer = ein MultiMesh fuer alle
 var _lagen: Array = []        ## Grundlage je Person (ohne Groesse)
 var _groesse: Array = []
 var _haltung: Array = []
@@ -49,8 +50,9 @@ const WEG_UNTEN := 100.0      ## so tief stehen Abwesende (das MultiMesh bleibt 
 var bildlauf_spieler := Vector3(INF, 0, 0)  ## Bildlauf: Spielerlage vorgeben
 
 
-func einrichten(mi: MultiMeshInstance3D, daten: Array, ablauf: Dictionary = {}) -> void:
+func einrichten(mi: MultiMeshInstance3D, daten: Array, ablauf: Dictionary = {}, ziele: Array = []) -> void:
 	_mm = mi.multimesh if mi != null else null
+	_ziel = ziele
 	var streuung := float(ablauf.get("streuung_min", 0.0))
 	for i in daten.size():
 		var l: Transform3D = daten[i][0]
@@ -199,11 +201,16 @@ func _drehen(i: int, ziel: float) -> void:
 
 
 func _setzen(i: int) -> void:
-	if _mm == null:
-		return
 	var l: Transform3D = _lagen[i]
 	var o := l.origin - Vector3(0, 0 if bool(_da[i]) else WEG_UNTEN, 0)
-	_mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, float(_winkel[i])).scaled(Vector3.ONE * float(_groesse[i])), o))
+	var b := Basis(Vector3.UP, float(_winkel[i])).scaled(Vector3.ONE * float(_groesse[i]))
+	if not _ziel.is_empty():  # AP130: Kachel-MultiMeshes, Lage relativ zur Kachelmitte
+		var z: Array = _ziel[i]
+		(z[0] as MultiMesh).set_instance_transform(int(z[1]), Transform3D(b, o - (z[2] as Vector3)))
+		return
+	if _mm == null:
+		return
+	_mm.set_instance_transform(i, Transform3D(b, o))
 
 
 func _gruessen(i: int, zu_fuss: bool) -> void:

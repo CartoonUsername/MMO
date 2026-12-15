@@ -1347,7 +1347,7 @@ func _fuellbebauung() -> void:
 		for l in lagen_m.size():
 			var tl: Transform3D = lagen_m[l]
 			_box_kollision(tl.origin, tl.basis.get_scale(), float(_meshy_haeuser[id][2][l]))
-		_kacheln_m(id.replace("haus_", "Haus_M_"), id, wuerfel, lagen_m, _meshy_haeuser[id][1], _shader_mat(FASSADE, Color(0.7, 0.66, 0.6)), MESHY_HAUS_SICHT, 0.0, "kiste", 180.0, true)  # text-ok: Knotenname
+		_kacheln_m(id.replace("haus_", "Haus_M_"), id, wuerfel, lagen_m, _meshy_haeuser[id][1], _shader_mat(FASSADE, Color(0.7, 0.66, 0.6)), MESHY_HAUS_SICHT, MESHY_HAUS_NAH, "kiste", 180.0, true)  # text-ok: Knotenname
 		statistik["gebaeude"] += lagen_m.size()
 		statistik["meshy_haeuser"] = int(statistik.get("meshy_haeuser", 0)) + lagen_m.size()
 	_hausdetails()
@@ -1357,6 +1357,7 @@ func _fuellbebauung() -> void:
 ## alte Kiste mit Dach. Flachdach: Mehrfamilienhaus; sonst Satteldach, Reihenhaus oder Fachwerk nach einem Hash der Lage.
 const MESHY_HAUS_RADIUS := 2000.0
 const MESHY_HAUS_SICHT := 800.0
+const MESHY_HAUS_NAH := 320.0  ## AP130: Meshy-Haus nur bis hierher, danach die Kiste (Dreiecksbudget)
 var _meshy_haeuser: Dictionary = {}  ## Datei -> [Lagen, Farben, Winkel]
 
 
@@ -2266,7 +2267,7 @@ const MESHY_NAH_BAUM := 150.0  ## Meshy-Baeume (rund 3.000 Dreiecke) nur bis hie
 
 
 ## AP129: Art -> [Meshy-Datei, nah (0 = ganz ersetzen), eingepasst nach, Drehung in Grad]
-const MESHY_REQUISIT := {"linde": ["baum_linde", 140.0, "hoehe", 0.0], "bank": ["bank", 0.0, "breite", 0.0],
+const MESHY_REQUISIT := {"linde": ["baum_linde", 90.0, "hoehe", 0.0], "bank": ["bank", 0.0, "breite", 0.0],
 	"poller": ["poller", 0.0, "hoehe", 0.0], "heuballen": ["heuballen", 0.0, "hoehe", 0.0]}
 
 

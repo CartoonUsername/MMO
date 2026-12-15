@@ -1261,38 +1261,63 @@ func _menschen() -> void:
 		dazu.call(pm[0], int(pm[1]), float(pm[2]), false)
 	if lagen.is_empty():
 		return
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.use_custom_data = true
-	mm.mesh = WeltRequisiten.figur()
-	mm.instance_count = lagen.size()
+	# AP130: Leute in Kacheln von 100 m mit Sichtweite; ein MultiMesh fuer die ganze Welt wurde samt allen Leuten gezeichnet
+	# (Hofkamera: 1,1 Mio. Dreiecke inkl. Schattendurchgaenge), jetzt nur die Kacheln in Reichweite
+	var figur_mesh := WeltRequisiten.figur()
+	var sm := ShaderMaterial.new()
+	sm.shader = FIGUR_SHADER
 	var daten: Array = []  # fuer Menschen (AP106): [Lage ohne Groesse, Groesse, Haltung, Sonder (Runde 14)]
 	var zaehler := {0: 0, 2: 0, 3: 0}
+	var kachel := 100.0
+	var gruppen := {}
+	var groessen: Array = []
 	for i in lagen.size():
 		var z := Vector2(i, 7)
 		var g: float = groesse[i] if float(groesse[i]) > 0.0 else 0.9 + WeltBauer._hash(z, 95.0) * 0.18
 		var l: Transform3D = lagen[i]
 		if anheben[i] and l.origin.y < 0.05:
 			l.origin.y += 0.12
-		mm.set_instance_transform(i, Transform3D(l.basis.scaled(Vector3.ONE * g), l.origin))
-		var so: Dictionary = sonder.get(i, {})
-		var farbton := WeltBauer._hash(z, 97.0) + (1.0 if so.get("warn", false) else 0.0)  # ab 1: Arbeitskleidung (AP112)
-		mm.set_instance_custom_data(i, Color(WeltBauer._hash(z, 96.0) * 3.0, farbton, WeltBauer._hash(z, 98.0), float(haltung[i])))
-		daten.append([l, g, int(haltung[i]), so])
+		lagen[i] = l
+		groessen.append(g)
+		var k := Vector2i(floori(l.origin.x / kachel), floori(l.origin.z / kachel))
+		if not gruppen.has(k):
+			gruppen[k] = []
+		gruppen[k].append(i)
+	var ziele: Array = []
+	ziele.resize(lagen.size())
+	for k in gruppen:
+		var idx: Array = gruppen[k]
+		var mitte := Vector3((k.x + 0.5) * kachel, 0, (k.y + 0.5) * kachel)
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = true
+		mm.mesh = figur_mesh
+		mm.instance_count = idx.size()
+		for j in idx.size():
+			var i: int = idx[j]
+			var l: Transform3D = lagen[i]
+			mm.set_instance_transform(j, Transform3D(l.basis.scaled(Vector3.ONE * float(groessen[i])), l.origin - mitte))
+			var z := Vector2(i, 7)
+			var so: Dictionary = sonder.get(i, {})
+			var farbton := WeltBauer._hash(z, 97.0) + (1.0 if so.get("warn", false) else 0.0)  # ab 1: Arbeitskleidung (AP112)
+			mm.set_instance_custom_data(j, Color(WeltBauer._hash(z, 96.0) * 3.0, farbton, WeltBauer._hash(z, 98.0), float(haltung[i])))
+			ziele[i] = [mm, j, mitte]
+		var mi := MultiMeshInstance3D.new()
+		mi.name = "Leben_Wartende_%d_%d" % [k.x, k.y]  # text-ok: Knotenname
+		mi.multimesh = mm
+		mi.position = mitte
+		mi.material_override = sm
+		mi.visibility_range_end = 260.0 * w._sicht_faktor + kachel * 0.7
+		mi.visibility_range_end_margin = 25.0
+		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		w.add_child(mi)
+	for i in lagen.size():
+		daten.append([lagen[i], groessen[i], int(haltung[i]), sonder.get(i, {})])
 		zaehler[int(haltung[i])] = int(zaehler.get(int(haltung[i]), 0)) + 1
-	var mi := MultiMeshInstance3D.new()
-	mi.name = "Leben_Wartende"  # text-ok: Knotenname
-	mi.multimesh = mm
-	var sm := ShaderMaterial.new()
-	sm.shader = FIGUR_SHADER
-	mi.material_override = sm
-	# ohne Sichtweite: das MultiMesh reicht ueber die ganze Welt, Godot misst die Sichtweite von der Mitte seiner AABB
-	# aus; mit Sichtweite verschwanden die Leute ganz (AP105)
-	w.add_child(mi)
 	w.menschen = Menschen.new()  # AP106: umdrehen und gruessen
 	w.menschen.name = "Menschen"  # text-ok: Knotenname
 	w.add_child(w.menschen)
-	w.menschen.einrichten(mi, daten, w.karte.get("tagesablauf", {}))
+	w.menschen.einrichten(null, daten, w.karte.get("tagesablauf", {}), ziele)
 	statistik["menschen"] = {"gesamt": lagen.size(), "stehen": zaehler[0], "sitzen": zaehler[2], "reden": zaehler[3], "platz": w.platz_menschen.size()}
 	statistik["wartende"] = lagen.size()
 

@@ -155,3 +155,16 @@ V38 öffnet Häuser und Autos für Meshy. Umsetzungsvorschlag und Preis:
 **Offen / nicht geprüft:** Ähnlichkeit der Autos mit echten Modellen (V4) vom Inhaber ansehen lassen; Hof-Autos und Straßennetz unverändert (V38 ließ sie offen, Straßen bleiben Daten); Compatibility-Renderer; Dreieckbudget (nächster Schritt: Sichtweiten der Häuser und Kachelgröße senken); Häuser mit mehreren Größen sind gestreckt, Ausreißer möglich; Schilder und Ortsschmuck (z. B. Nordkranz-Blenden) sitzen noch an den alten Kistenmaßen.
 
 **Nachtrag:** Laub der Meshy-Bäume dunkler getönt (`LAUB_TON`, 0,80/0,88/0,74). Bilder des vollständigen Bildlaufs: `welt-mitte-meshy.png` (Fachwerk- und Mehrfamilienhäuser im Zentrum), `welt-oberdorne-meshy.png`. Die Kirche in Oberdorne ist noch die alte Form; `haus_kirche` liegt bereit.
+
+## 15. AP130 Dreiecksbudget (V39, gemessen)
+
+Vorschlag (Claude). Messung mit Ablation (`--scheibe-ablation auto`, blendet Knotengruppen nacheinander aus) an der Hofkamera: größte Posten waren `Leben_` (~1,13 Mio., ein globales MultiMesh mit allen Wartenden, das immer komplett gezeichnet wird, Schattendurchgänge zählen mit) und `Haus_M_` (~620.000).
+
+**Drei Änderungen:**
+1. Wartende und Statisten in 100-m-Kacheln `Leben_Wartende_<x>_<y>` mit Sichtweite (`welt_ortsbild.gd`, `menschen.gd` schreibt über `_ziel` in die Kachel).
+2. Meshy-Häuser nur bis 320 m (`MESHY_HAUS_NAH`), danach die alte Kiste.
+3. Linde nah von 140 auf 90 m.
+
+**Ergebnis (Hofkamera, Software):** 3.228.077 → 1.646.685 Dreiecke (−49 %), Draw Calls 856 → 868. Kerntests 135/135, Textprüfer und Asset-Prüfer grün. Bild: Café mit Wartenden geprüft.
+
+**Weiter über Budget (350.000 / 600).** Nächste Hebel: Nahgras (~174.000, `GRAS_ZELLE` 0,55), `Leben_Radfahrer` (~106.000, globales MultiMesh), Hügel (~100.000), Hafen_Container, Kulisse_Rotoren, Balkon; Grundstock ohne diese etwa 0,9–1,0 Mio.
