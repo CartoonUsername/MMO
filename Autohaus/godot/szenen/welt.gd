@@ -1984,6 +1984,7 @@ func _bilder_scheibe(ordner: String) -> void:
 			await _bild(ordner, "scheibe-suche-%d" % i)
 	for zeit in [[720.0, "scheibe-1-hof-tag"], [1140.0, "scheibe-2-hof-abend"], [1175.0, "scheibe-2b-hof-1935"]]:
 		Licht.tageszeit(float(zeit[0]))
+		_uhr_fest = float(zeit[0])  # AP127: HUD-Uhr zeigt die Zeit des Lichts
 		if bauer.menschen != null:
 			bauer.menschen.uhr_setzen(float(zeit[0]))
 		kamera.global_position = hof_kamera[0]
