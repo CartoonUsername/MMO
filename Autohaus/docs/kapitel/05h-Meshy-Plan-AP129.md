@@ -82,3 +82,20 @@ Nach Ja zu F27 bis F29: AP129a (Zugang, Probeteil, echte Kosten). Vorher keine C
 ## 9. AP128 Statisten (gebaut, nicht Meshy)
 
 10 CC0-Figuren von Kayque Rotondo (`godot/assets/statisten/`, Asset `modell_statisten_crowd`, ohne die 16 Rally-Fahrer wegen KI-Gesichtern), Lader `Statist`; Verkäufer im Anzug und bis zu 5 Kunden und Mechaniker am Hof, Clips stehen und gehen. Messung Hofkamera: Dreiecke 3.028.289 auf 3.033.423, Drawcalls 908 auf 917; Kerntests 135/135. Bild: `docs/bilder/grafik/ap128/hof-statisten-nah.png`. Nicht geprüft: Compatibility-Renderer, Wartende und Radfahrer der Stadt, Animation in Bewegung.
+
+## 10. AP129a Ergebnis (gebaut, gemessen)
+
+Entscheidung V36 (F27 ja, F28 nein, F29 ja). Anmeldung per Gerätecode, Guthaben vorher 4.500 Credits, nachher 4.465.
+
+| Stufe | Task | Credits (echt) |
+|---|---|---|
+| Vorschau (Geometrie) | 01a27af5-71cf-774d-bc9d-6497870e37e5 | 20 |
+| Textur 2k PBR | 01a27af7-bfd3-7669-8780-970d786a5f5d | 10 |
+| Remesh auf 1.500 Dreiecke | 01a27af9-5cb4-7652-b396-5a49991b0902 | 5 |
+| **Summe Reifenstapel** | | **35** |
+
+**Befund, der den Plan ändert:** Die Textur-Stufe liefert das Modell mit **5.923.562 Dreiecken** (GLB 178 MB). Ohne Remesh ist kein Teil nutzbar. Jedes Teil kostet also drei Stufen; Preis je Teil rund 35 Credits (Reifenstapel), 100 Teile wären rund 3.500 Credits. Das Remesh behielt die Textur (1 Material, 3 Texturen 2k, danach mit `tools/meshy_verkleinern.py` auf 1k, GLB 2,2 MB). Maße roh 1,48 × 1,89 × 1,47 m, Ursprung in der Mitte: `Requisit3D` skaliert auf Soll-Höhe und legt die Unterkante auf den Boden.
+
+Eingebaut: 3 Stapel am Ende der Autoreihe (4.500 Dreiecke zusätzlich), Bild `docs/bilder/grafik/ap129/hof-reifenstapel-meshy.png`, Kerntests 135/135, Asset-Prüfer und Textprüfer grün. Netz: zusätzlich `assets.meshy.ai` freigegeben (Downloads liegen dort, nicht auf `cdn.meshy.ai`). Node braucht `NODE_USE_ENV_PROXY=1`.
+
+**Nicht geprüft:** Meshy-Nutzungsbedingungen (docs.meshy.ai ist gesperrt; Annahme laut Kap. 05 §10, Inhaber gegenprüfen vor Steam-Build), Compatibility-Renderer, Messung der Bildzeit mit den Stapeln. Die Stapel stehen auf Parkmarkierungen; Feinplatzierung offen.

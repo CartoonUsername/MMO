@@ -1031,6 +1031,23 @@
       "status": "fertig",
       "im_spiel": true,
       "steam_ki_offenlegung": false
+    },
+    {
+      "id": "requisit_reifenstapel_meshy",
+      "art": "modell_requisite",
+      "meilenstein": "M2",
+      "herkunft": "ki",
+      "lizenz": "ki_tarif_privat",
+      "werkzeug": "Meshy (bezahlter Tarif des Inhabers), CLI 0.4.0: text-to-3d preview, refine 2k PBR, remesh 1500 Dreiecke",
+      "beschreibung": "AP129a Probeteil: Stapel aus vier Reifen fuer den Hof. Prompt: 'stylized stack of four car tires, soft rounded edges, matte rubber, simple clean shapes, no text, no logos, no brand'. Aufgabenfolge 01a27af5-71cf-774d-bc9d-6497870e37e5 (preview, 20 Credits), 01a27af7-bfd3-7669-8780-970d786a5f5d (refine, 10), 01a27af9-5cb4-7652-b396-5a49991b0902 (remesh, 5). Roh 5.923.562 Dreiecke, nach Remesh 1.500; Texturen mit tools/meshy_verkleinern.py auf 1k. Vorschlag (Claude, autorisiert, V36).",
+      "lizenz_geprueft": "2026-12-15: Nutzungsbedingungen von Meshy NICHT erneut gelesen, weil docs.meshy.ai in der Sitzung gesperrt ist; Annahme laut Kap. 05 §10 (Stand 2026-11-28): bezahlter Tarif = private Nutzung mit voller kommerzieller Nutzung. Vor Steam-Build vom Inhaber gegenzupruefen.",
+      "datei": "godot/assets/meshy/reifenstapel.glb",
+      "freigabe_inhaber": "2026-12-15",
+      "geschaetzter_aufwand_stunden": 1,
+      "kosten_eur": 0,
+      "status": "fertig",
+      "im_spiel": true,
+      "steam_ki_offenlegung": true
     }
   ]
 }

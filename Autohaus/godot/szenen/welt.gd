@@ -37,6 +37,7 @@ var ort_bericht: Array = []          ## zuletzt gelesener Marktbericht am aktuel
 var _ort_takt := 0.0
 var _fahrsekunden := 0.0              ## gefahrene Zeit seit dem letzten Abgleich mit der Tagesuhr (1 s = 1 Spielminute)
 var hud_uhr: Label
+var _requisit_ort := Vector3.INF  ## AP129: Lage des ersten Reifenstapels (fuer die Nahkamera der Bildlaeufe)
 var _uhr_fest := -1.0  ## AP125: bei --uhr zeigt das HUD dieselbe Zeit wie das Licht
 var _rempler_s := 0.0          ## so lange steht die Meldung "angefahren" im Bild
 var kamera_fest := false        ## Bildmodus: Kamera steht still, folgt nicht dem Auto
@@ -373,6 +374,7 @@ func _autos() -> void:
 		autos.append(auto)
 		i += 1
 	_hof_statisten(hof, autos)
+	_hof_requisiten(autos)
 	if _privatauto():
 		return
 	if autos.is_empty():
@@ -485,6 +487,21 @@ func _hof_statisten(hof: Node3D, hofautos: Array) -> void:
 		person.rotation.y = atan2(-lage.basis.x.x, -lage.basis.x.z) + (float(h % 9) - 4.0) * 0.12
 		add_child(person)
 		n += 1
+
+
+## AP129: Reifenstapel (Meshy, Asset requisit_reifenstapel_meshy) am Ende der Autoreihe; Probeteil, drei Stapel in leichter Streuung.
+func _hof_requisiten(hofautos: Array) -> void:
+	var hofreihe: Array = hofautos.filter(func(x): return x is FahrbaresAuto and x.get_parent() != null)
+	if hofreihe.is_empty():
+		return
+	var ende: Vector3 = (hofreihe[hofreihe.size() - 1] as Node3D).global_position
+	for i in 3:
+		var stapel := Requisit3D.baue("res://assets/meshy/reifenstapel.glb", 0.8)
+		stapel.position = Vector3(ende.x - 3.6 - float(i) * 0.15, ende.y - 0.3, ende.z + float(i) * 0.75)
+		stapel.rotation.y = float(i) * 1.9
+		stapel.name = "Reifenstapel_%d" % i  # text-ok: Knotenname
+		add_child(stapel)
+		_requisit_ort = stapel.position if i == 0 else _requisit_ort
 
 
 ## Fahrziel mit Lichtsaeule (weit sichtbar) und Ring am Boden; das HUD zeigt die Entfernung.
@@ -2028,6 +2045,10 @@ func _bilder_scheibe(ordner: String) -> void:
 		kamera.global_position = hofauto.global_transform * Vector3(1.5, 1.25, 2.7)
 		kamera.look_at(hofauto.global_transform * Vector3(0, 0.75, 0.2), Vector3.UP)
 		await _bild(ordner, "scheibe-3-auto-nah")
+	if _requisit_ort != Vector3.INF:
+		kamera.global_position = _requisit_ort + Vector3(1.4, 1.1, 2.0)
+		kamera.look_at(_requisit_ort + Vector3(0, 0.4, 0), Vector3.UP)
+		await _bild(ordner, "scheibe-5-requisit-nah")
 	if figur == null:
 		_aus_oder_einsteigen()
 	if figur != null:
