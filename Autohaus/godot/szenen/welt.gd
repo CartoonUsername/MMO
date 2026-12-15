@@ -502,7 +502,18 @@ func _hof_requisiten(hofautos: Array) -> void:
 		stapel.rotation.y = float(i) * 1.9
 		stapel.name = "Reifenstapel_%d" % i  # text-ok: Knotenname
 		add_child(stapel)
-		_requisit_ort = stapel.position if i == 0 else _requisit_ort
+		_requisit_ort = Vector3(ende.x - 5.0, ende.y - 0.3, ende.z + 1.0)
+	# AP129: Werkstattecke neben den Reifenstapeln (Meshy: werkzeugwagen, oelfass, muelltonne, kuebelpflanze)
+	for t in [["werkzeugwagen", 1.0, Vector3(-6.2, 0, 0.2), 0.0], ["oelfass", 0.9, Vector3(-7.0, 0, 1.4), 0.0],
+			["oelfass", 0.9, Vector3(-7.5, 0, 0.9), 1.0], ["muelltonne", 1.1, Vector3(-6.0, 0, 3.0), 3.0],
+			["kuebelpflanze", 1.3, Vector3(-1.6, 0, 3.2), 0.0]]:
+		if not ResourceLoader.exists("res://assets/meshy/%s.glb" % t[0]):
+			continue
+		var teil := Requisit3D.baue("res://assets/meshy/%s.glb" % t[0], float(t[1]))
+		teil.position = Vector3(ende.x, ende.y - 0.3, ende.z) + (t[2] as Vector3)
+		teil.rotation.y = float(t[3])
+		teil.name = "Hof_%s" % t[0]  # text-ok: Knotenname
+		add_child(teil)
 	for i in 2:  # AP129c Probe: zwei Meshy-Baeume hinter der Reihe (Asset requisit_baum_probe_meshy), Hoehe 7 m
 		var baum := Requisit3D.baue("res://assets/meshy/baum_probe.glb", 7.0)
 		baum.position = Vector3(ende.x - 9.0 + float(i) * 6.5, ende.y - 0.3, ende.z + 4.0 + float(i) * 1.5)
@@ -2054,8 +2065,8 @@ func _bilder_scheibe(ordner: String) -> void:
 		kamera.look_at(hofauto.global_transform * Vector3(0, 0.75, 0.2), Vector3.UP)
 		await _bild(ordner, "scheibe-3-auto-nah")
 	if _requisit_ort != Vector3.INF:
-		kamera.global_position = _requisit_ort + Vector3(1.4, 1.1, 2.0)
-		kamera.look_at(_requisit_ort + Vector3(0, 0.4, 0), Vector3.UP)
+		kamera.global_position = _requisit_ort + Vector3(1.5, 1.7, 5.5)
+		kamera.look_at(_requisit_ort + Vector3(-0.3, 0.5, 0), Vector3.UP)
 		await _bild(ordner, "scheibe-5-requisit-nah")
 	if _baum_ort != Vector3.INF:
 		kamera.global_position = _baum_ort + Vector3(3.0, 2.0, 12.0)

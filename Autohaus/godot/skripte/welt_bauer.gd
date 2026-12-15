@@ -1699,7 +1699,7 @@ func _hafen() -> void:
 		weiss_p.append(Color.WHITE)
 	_kacheln("Hafen_Kran", WeltRequisiten.hafenkran(), kraene, weiss_k, mat, 3000.0)  # text-ok: Knotenname
 	_kacheln("Hafen_Container", WeltRequisiten.container(), behaelter, farben, mat, 1500.0)  # text-ok: Knotenname
-	_kacheln("Hafen_Paletten", WeltRequisiten.paletten(), stapel, weiss_p, mat, 300.0)  # text-ok: Knotenname
+	_kacheln_m("Hafen_Paletten", "paletten", WeltRequisiten.paletten(), stapel, weiss_p, mat, 300.0)  # text-ok: Knotenname
 	statistik["hafen"] = {"kraene": kraene.size(), "container": behaelter.size(), "paletten": stapel.size()}
 
 
@@ -1979,7 +1979,11 @@ func _requisiten() -> void:
 		for i in liste.size():
 			var v := _rng_req.randf_range(0.88, 1.08) if art in ["linde", "heuballen"] else 1.0
 			farben.append(Color(v, v, v * (0.95 if art == "linde" else 1.0)))
-		_kacheln("Requisit_" + art, formen[art], liste, farben, mat, sicht[art])  # text-ok: Knotenname
+		if MESHY_REQUISIT.has(art):  # AP129: Meshy-Teil, falls vorhanden; Linden nur in der Naehe
+			var m: Array = MESHY_REQUISIT[art]
+			_kacheln_m("Requisit_" + art, m[0], formen[art], liste, farben, mat, sicht[art], m[1], m[2], m[3])  # text-ok: Knotenname
+		else:
+			_kacheln("Requisit_" + art, formen[art], liste, farben, mat, sicht[art])  # text-ok: Knotenname
 	var zm := MeshInstance3D.new()
 	zm.name = "Zebrastreifen"
 	zm.mesh = zebra.commit()
@@ -1999,17 +2003,18 @@ func _requisiten() -> void:
 const KACHEL := 400.0  # AP84: 200 -> 400 m, weniger Kacheln in Sichtweite = weniger Zeichenaufrufe
 
 
-func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Material, sicht: float) -> void:
+func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Material, sicht: float,
+		kachel: float = KACHEL, ab: float = 0.0, schatten: bool = false) -> void:
 	var gruppen := {}
 	for i in lagen_.size():
 		var o: Vector3 = (lagen_[i] as Transform3D).origin
-		var k := Vector2i(floori(o.x / KACHEL), floori(o.z / KACHEL))
+		var k := Vector2i(floori(o.x / kachel), floori(o.z / kachel))
 		if not gruppen.has(k):
 			gruppen[k] = []
 		gruppen[k].append(i)
 	for k in gruppen:
 		var idx: Array = gruppen[k]
-		var mitte := Vector3((k.x + 0.5) * KACHEL, 0, (k.y + 0.5) * KACHEL)
+		var mitte := Vector3((k.x + 0.5) * kachel, 0, (k.y + 0.5) * kachel)
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_colors = not farben.is_empty()
@@ -2025,10 +2030,48 @@ func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Mate
 		mi.multimesh = mm
 		mi.position = mitte
 		mi.material_override = mat
-		mi.visibility_range_end = sicht * _sicht_faktor + KACHEL * 0.7  # Kachelrand: bis zur Ecke der Kachel noch sichtbar
-		if sicht <= 450.0:  # Kleinteile werfen keinen eigenen Schatten: jede Schattenstufe zeichnet sie sonst erneut (AP84)
+		mi.visibility_range_end = sicht * _sicht_faktor + kachel * 0.7  # Kachelrand: bis zur Ecke der Kachel noch sichtbar
+		if ab > 0.0:  # AP129: Ferne Form, beginnt dort, wo die Meshy-Form (Sichtweite ab) einer Kachel endet; weiche Ueberblendung
+			mi.visibility_range_begin = ab * _sicht_faktor + kachel * 0.7
+			mi.visibility_range_begin_margin = 25.0
+			mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		elif schatten and sicht <= 450.0:
+			mi.visibility_range_end_margin = 25.0
+			mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		if sicht <= 450.0 and not schatten:  # Kleinteile werfen keinen eigenen Schatten: jede Schattenstufe zeichnet sie sonst erneut (AP84)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
+
+
+const NAH_KACHEL := 100.0  ## AP129: feine Kacheln fuer die Meshy-Nahform (Sichtweite je Baum statt je 400-m-Kachel)
+
+
+## AP129: wie _kacheln, aber mit Meshy-Form (id) statt alter Form; fehlt die Datei, bleibt alles wie vorher. nah > 0: Meshy-Form nur
+## bis nah Meter, danach die alte Form (Baeume, Straeucher, zu viele Dreiecke fuer die ganze Sichtweite); sonst ersetzt Meshy ganz.
+func _kacheln_m(name_: String, id: String, alt: Mesh, lagen_: Array, farben: Array, mat: Material, sicht: float,
+		nah: float = 0.0, nach: String = "hoehe", drehen: float = 0.0, schatten: bool = false) -> void:
+	var form := MeshyForm.passend(id, alt, nach, drehen)
+	if form == null or lagen_.is_empty():
+		_kacheln(name_, alt, lagen_, farben, mat, sicht)
+		return
+	var ton := MeshyForm.neutral(farben)
+	if nah <= 0.0:
+		_kacheln(name_, form, lagen_, ton, null, sicht, KACHEL, 0.0, schatten)
+		return
+	_kacheln(name_ + "_nah", form, lagen_, ton, null, nah, NAH_KACHEL, 0.0, true)  # text-ok: Knotenname
+	_kacheln(name_, alt, lagen_, farben, mat, sicht, NAH_KACHEL, nah)
+
+
+## Lagen und Farben reihum auf n Teillisten verteilen (zwei Meshy-Formen je Art).
+static func _reihum(lagen_: Array, farben: Array, n: int) -> Array:
+	var aus: Array = []
+	for j in n:
+		aus.append([[], []])
+	for i in lagen_.size():
+		aus[i % n][0].append(lagen_[i])
+		if not farben.is_empty():
+			aus[i % n][1].append(farben[i])
+	return aus
 
 
 ## Ein MultiMesh fuer die ganze Welt ohne Sichtweite (AP103): fuer grosse Teile, die man von weitem sieht (Daecher).
@@ -2146,6 +2189,15 @@ func _viereck(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, n
 
 
 ## Baeume in Seegrund, Oberdorne und im Umland: Stamm und Krone als zwei MultiMeshes, Stamm mit Kollision.
+const MESHY_LAUBBAUM := ["baum_probe", "baum_breit", "baum_birke"]  # AP129: Meshy-Formen der drei Laubbaumarten
+const MESHY_NAH_BAUM := 150.0  ## Meshy-Baeume (rund 3.000 Dreiecke) nur bis hierher, danach die alten Klumpenbaeume
+
+
+## AP129: Art -> [Meshy-Datei, nah (0 = ganz ersetzen), eingepasst nach, Drehung in Grad]
+const MESHY_REQUISIT := {"linde": ["baum_linde", 140.0, "hoehe", 0.0], "bank": ["bank", 0.0, "breite", 0.0],
+	"poller": ["poller", 0.0, "hoehe", 0.0], "heuballen": ["heuballen", 0.0, "hoehe", 0.0]}
+
+
 func _baeume() -> void:
 	var lagen: Array = []
 	var mn: Array = karte["massstab"]["welt_min"]
@@ -2179,7 +2231,7 @@ func _baeume() -> void:
 		tinten[art].append(Color.from_hsv(ton.h - 0.02, ton.s * 0.3, 0.88 + (ton.v - 0.37) * 1.4))
 	var mat := WeltRequisiten.material(0.9)  # Kronen verfaerben sich im Herbst (AP79), wiegen im Wind (AP94)
 	for art in 3:  # AP127: je Art Kacheln mit Sichtweite (vorher ein MultiMesh ueber die Welt: 1,6 Mio. Dreiecke immer im Bild)
-		_kacheln("Baum_%d" % art, WeltRequisiten.laubbaum(art), arten[art], tinten[art], mat, 460.0)  # text-ok: Knotenname
+		_kacheln_m("Baum_%d" % art, MESHY_LAUBBAUM[art], WeltRequisiten.laubbaum(art), arten[art], tinten[art], mat, 460.0, MESHY_NAH_BAUM)  # text-ok: Knotenname
 	for l in lagen:
 		var f := CollisionShape3D.new()
 		var c := CylinderShape3D.new()
@@ -2296,10 +2348,15 @@ func _natur() -> void:
 		var v := _rng_natur.randf_range(0.5, 0.75)
 		stein_f.append(Color(v, v * 0.98, v * 0.94))
 	var mat := WeltRequisiten.material(0.9)
-	_kacheln("Natur_Nadelbaum", WeltRequisiten.nadelbaum(), nadel, nadel_f, mat, 1200.0)  # text-ok: Knotenname
-	_kacheln("Natur_Busch", WeltRequisiten.busch(), busch, busch_f, mat, 350.0)  # text-ok: Knotenname
-	_kacheln("Natur_Schilf", WeltRequisiten.schilf(), schilf, schilf_f, mat, 300.0)  # text-ok: Knotenname
-	_kacheln("Natur_Findling", WeltRequisiten.findling(), stein, stein_f, mat, 400.0)  # text-ok: Knotenname
+	var nadel_teile := _reihum(nadel, nadel_f, 2)  # AP129: je Art zwei Meshy-Formen reihum
+	var busch_teile := _reihum(busch, busch_f, 2)
+	var stein_teile := _reihum(stein, stein_f, 2)
+	var nadel_alt := WeltRequisiten.nadelbaum()
+	for j in 2:
+		_kacheln_m("Natur_Nadelbaum_%d" % j, ["baum_fichte", "baum_kiefer"][j], nadel_alt, nadel_teile[j][0], nadel_teile[j][1], mat, 1200.0, 160.0)  # text-ok: Knotenname
+		_kacheln_m("Natur_Busch_%d" % j, ["busch_rund", "busch_bluete"][j], WeltRequisiten.busch(), busch_teile[j][0], busch_teile[j][1], mat, 350.0, 90.0)  # text-ok: Knotenname
+		_kacheln_m("Natur_Findling_%d" % j, ["findling_a", "findling_b"][j], WeltRequisiten.findling(), stein_teile[j][0], stein_teile[j][1], mat, 400.0)  # text-ok: Knotenname
+	_kacheln_m("Natur_Schilf", "schilf", WeltRequisiten.schilf(), schilf, schilf_f, mat, 300.0)  # text-ok: Knotenname
 	statistik["natur"] = {"waelder": waelder, "nadelbaeume": nadel.size(), "buesche": busch.size(), "schilf": schilf.size(), "findlinge": stein.size()}
 
 
@@ -2367,7 +2424,7 @@ func _felder() -> void:
 	var weiss: Array = []
 	for i in zaun.size():
 		weiss.append(Color.WHITE)
-	_kacheln("Weidezaun", WeltRequisiten.weidezaun(), zaun, weiss, WeltRequisiten.material(0.9), 350.0)  # text-ok: Knotenname
+	_kacheln_m("Weidezaun", "weidezaun", WeltRequisiten.weidezaun(), zaun, weiss, WeltRequisiten.material(0.9), 350.0, 0.0, "breite")  # text-ok: Knotenname
 	statistik["felder"] = {"felder": lagen.size(), "zaunfelder": zaun.size()}
 
 
@@ -2466,7 +2523,7 @@ func _gewerbe() -> void:
 	for i in reifen.size():
 		weiss.append(Color.WHITE)
 	_kacheln("Gewerbe_Lkw", WeltRequisiten.sattelzug(), lkw, lkw_f, WeltRequisiten.material(0.6), 600.0)  # text-ok: Knotenname
-	_kacheln("Gewerbe_Reifen", WeltRequisiten.reifenstapel(), reifen, weiss, WeltRequisiten.material(0.9), 250.0)  # text-ok: Knotenname
+	_kacheln_m("Gewerbe_Reifen", "reifenstapel", WeltRequisiten.reifenstapel(), reifen, weiss, WeltRequisiten.material(0.9), 250.0)  # text-ok: Knotenname
 	statistik["gewerbe"] = {"lkw": lkw.size(), "reifenstapel": reifen.size()}
 
 
@@ -2800,7 +2857,7 @@ func _see_und_rand() -> void:
 	var w_f: Array = []
 	for i in graeber.size():
 		w_f.append(Color.WHITE)
-	_kacheln("Rand_Graeber", WeltRequisiten.grabstein(), graeber, w_f, mat, 300.0)  # text-ok: Knotenname
+	_kacheln_m("Rand_Graeber", "grabstein", WeltRequisiten.grabstein(), graeber, w_f, mat, 300.0)  # text-ok: Knotenname
 	statistik["see_rand"] = {"stege": stege.size(), "boote": boote.size(), "windraeder": tuerme.size(), "laermschutz": wand.size(),
 		"gaerten": gaerten.size(), "graeber": graeber.size()}
 
