@@ -261,6 +261,8 @@ func _rathausplatz() -> void:
 	var s := SphereMesh.new()
 	s.radius = 0.22
 	s.height = 0.44
+	s.radial_segments = 10  # AP131
+	s.rings = 5
 	kugel.mesh = s
 	kugel.position = Vector3(0, 2.6, 0)
 	kugel.material_override = stein

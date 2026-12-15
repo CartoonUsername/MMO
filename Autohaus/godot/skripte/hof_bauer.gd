@@ -324,6 +324,8 @@ func _verkaufsraum(p: Vector3, b: float, h: float, t: float, farbe: Color, id: S
 		var kugel := SphereMesh.new()
 		kugel.radius = 0.5
 		kugel.height = 1.2
+		kugel.radial_segments = 12  # AP131
+		kugel.rings = 6
 		blatt.mesh = kugel
 		blatt.material_override = _mat(Color(0.22, 0.42, 0.22), 0.8, 0.0)
 		blatt.position = p + ecke + Vector3(0, 1.05, 0)

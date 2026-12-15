@@ -43,6 +43,7 @@ Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt
 | V37 | 2026-12-15 | **„mach die ganzen map fertig“** und **„in einem rutsch, autos und höuser und straßen suchen wir mit einer anderen software“** – gesamte Karte mit Meshy-Vegetation und Kleinteilen in einem Stapel | bestätigt; 23 Teile, AP129d, Vorschlag (Claude) |
 | V38 | 2026-12-15 | **„weiter, GLBs einbauen und plane doch häuser, autos etc. imit ein. mach die ganze welt in einer guten grafik mit meshy“** – ersetzt den Ausschluss von Häusern und Autos aus V37; Kap. 05 §5 und §15 („keine KI-Autos“) gelten damit nicht mehr für Verkehrs- und Parkautos der Welt | bestätigt als Auftrag; Umsetzung AP129e, Vorschlag (Claude): Hof-Bestand bleibt gebaut (Zustand sichtbar), Straßen bleiben Daten; Steam-KI-Offenlegung Pflicht |
 | V39 | 2026-12-15 | **„mach weiter, Dreiecksbudget senken“** – Vorschlag (Claude): Wartende in 100-m-Kacheln mit Sichtweite, Meshy-Häuser nur bis 320 m, Linde nah 90 m (AP130, Plan §15). |
+| V40 | 2026-12-15 | **„mach weiter, Nahgras und Radfahrer senken“** – Vorschlag (Claude): Nahgras dünner (Zelle 0,7, Radius 34 m), Kugelnetze mit Standardauflösung 64 x 32 durch kleine ersetzt (AP131, Plan §16). |
 
 ## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
 

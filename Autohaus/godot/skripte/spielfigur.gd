@@ -80,12 +80,16 @@ static func baue(aussehen: Dictionary) -> Node3D:
 	var kopf := SphereMesh.new()
 	kopf.radius = 0.12
 	kopf.height = 0.27
+	kopf.radial_segments = 16  # AP131
+	kopf.rings = 8
 	wurzel.add_child(_teil(kopf, Vector3(0, 1.66, 0), haut))
 	_gesicht(wurzel, haut, haar)
 	var schopf := SphereMesh.new()
 	schopf.radius = 0.127
 	schopf.height = 0.17
 	schopf.is_hemisphere = true
+	schopf.radial_segments = 16  # AP131
+	schopf.rings = 4
 	wurzel.add_child(_teil(schopf, Vector3(0, 1.718, -0.012), haar))
 	wurzel.add_child(_teil(_kugel(0.123), Vector3(0, 1.672, -0.03), haar))  # Hinterkopf
 	return wurzel

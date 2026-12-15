@@ -558,6 +558,8 @@ static func radfahrer() -> ArrayMesh:
 	var kopf := SphereMesh.new()
 	kopf.radius = 0.12
 	kopf.height = 0.24
+	kopf.radial_segments = 8  # AP131: Standard 64 x 32 waere ~4.000 Dreiecke je Radfahrer
+	kopf.rings = 4
 	teil(st, kopf, Transform3D(Basis(), Vector3(0, 1.68, 0.02)), Color(0.85, 0.68, 0.55))
 	return _fertig(st)
 
@@ -649,6 +651,8 @@ static func windrad_rotor() -> ArrayMesh:
 	var nabe := SphereMesh.new()
 	nabe.radius = 1.6
 	nabe.height = 3.2
+	nabe.radial_segments = 12  # AP131
+	nabe.rings = 6
 	teil(st, nabe, Transform3D(), Color(0.92, 0.92, 0.93))
 	for i in 3:
 		var w := TAU * i / 3.0

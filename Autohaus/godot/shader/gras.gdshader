@@ -43,7 +43,8 @@ void vertex() {
 	vec3 kamera = INV_VIEW_MATRIX[3].xyz;
 	float d = distance(vec3(p.x, 0.0, p.y), kamera);
 	float s = smoothstep(radius, radius * 0.55, d) * smoothstep(0.5, 0.8, frei) * step(hash(id + 5.1), 0.92);
-	s *= (0.6 + 0.8 * hash(id + 9.7)) * (1.0 - smoothstep(0.25, 0.6, schnee));
+	s *= (0.7 + 0.9 * hash(id + 9.7));  // AP131: etwas groessere Bueschel, dafuer weniger davon
+	s *= 1.0 * (1.0 - smoothstep(0.25, 0.6, schnee));
 	float a = hash(id + 3.3) * 6.2831853;
 	vec3 v = VERTEX;
 	v.xz = vec2(v.x * cos(a) - v.z * sin(a), v.x * sin(a) + v.z * cos(a));

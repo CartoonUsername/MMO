@@ -77,7 +77,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 ## Bau gezeichnet: Strassen mit Gehweg, alle Gebaeude- und Feldflaechen (als umschliessendes Rechteck), Wasser. Das
 ## Gitter springt in Zellschritten mit der Kamera (siehe gras.gdshader). Aus bei Grafikstufe "niedrig".
 const GRAS_PIXEL := 2.0
-const GRAS_ZELLE := 0.55
+const GRAS_ZELLE := 0.7  # AP131: vorher 0.55 (21.000 Bueschel), jetzt ~8.000 bei Radius 34
 const GRAS_SHADER := preload("res://shader/gras.gdshader")
 var _gras: MultiMeshInstance3D
 
@@ -111,7 +111,7 @@ func _nahgras() -> void:
 		if wa.has("linie"):
 			for sch in _schritte(wa["linie"], GRAS_PIXEL):
 				_maske_rechteck(bild, mn, sch[0], Vector2.ONE * (float(wa["breite"]) * 0.5 + 3.0))
-	var radius := 40.0 * minf(sicht, 1.3)
+	var radius := 34.0 * minf(sicht, 1.3)
 	var n := int(ceil(radius * 2.0 / GRAS_ZELLE))
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -849,6 +849,8 @@ func _baue_bauernhof() -> Node3D:
 	var s := SphereMesh.new()
 	s.radius = 2.45
 	s.height = 2.4
+	s.radial_segments = 16  # AP131
+	s.rings = 8
 	kuppel.mesh = s
 	kuppel.position = Vector3(15.0, 13.0, -7.0)
 	kuppel.material_override = _mat(Color(0.65, 0.66, 0.68), 0.4)

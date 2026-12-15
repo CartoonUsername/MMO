@@ -168,3 +168,13 @@ Vorschlag (Claude). Messung mit Ablation (`--scheibe-ablation auto`, blendet Kno
 **Ergebnis (Hofkamera, Software):** 3.228.077 → 1.646.685 Dreiecke (−49 %), Draw Calls 856 → 868. Kerntests 135/135, Textprüfer und Asset-Prüfer grün. Bild: Café mit Wartenden geprüft.
 
 **Weiter über Budget (350.000 / 600).** Nächste Hebel: Nahgras (~174.000, `GRAS_ZELLE` 0,55), `Leben_Radfahrer` (~106.000, globales MultiMesh), Hügel (~100.000), Hafen_Container, Kulisse_Rotoren, Balkon; Grundstock ohne diese etwa 0,9–1,0 Mio.
+
+## 16. AP131 Nahgras und Radfahrer (V40, gemessen)
+
+Vorschlag (Claude). **Befund:** `Leben_Radfahrer` kostete ~106.000 Dreiecke für nur 24 Räder: Der Kopf war eine `SphereMesh` mit Standardauflösung (64 x 32, rund 4.000 Dreiecke je Rad). Dasselbe stand in den Windrad-Naben (`Kulisse_Rotoren`), Kübelpflanzen im Hof, Silo-Kuppel, Brunnen und Spielfigur.
+
+**Änderungen:** (1) Kugelnetze auf 8 x 4 bis 16 x 8 Segmente (Radfahrer-Kopf, Windrad-Nabe, Kübelpflanze, Silo, Brunnen, Spielfigur). (2) Nahgras: `GRAS_ZELLE` 0,55 → 0,7 und Radius 40 → 34 m (~21.000 → ~9.600 Büschel), Büschel im Shader etwas größer (0,7 + 0,9 statt 0,6 + 0,8).
+
+**Ergebnis (Hofkamera, Software):** 1.646.685 → 1.417.029 Dreiecke (−14 %), Draw Calls 868 unverändert. Kerntests 135/135, Textprüfer grün, Bild Café geprüft (Gras am Rand sichtbar).
+
+**Weiter über Budget (350.000 / 600).** Nächste Hebel: Hügel (~100.000), Hafen_Container (~40.000), Balkon (~28.000), Meshy-Häuser je Kachel, Draw Calls (868) durch Zusammenlegen kleiner MultiMeshes.
