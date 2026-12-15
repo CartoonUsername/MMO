@@ -1311,6 +1311,9 @@ func _fuellbebauung() -> void:
 					if fl["id"] == region:
 						f = fl
 				var beb: Dictionary = f.get("bebauung", {"abstand": 120, "hoehe": [5, 8], "tiefe": [10, 14], "breite": [10, 14]})
+				if f.has("reihe"):  # AP132: diese Regionen bekommen geschlossene Hausreihen (_reihen_strasse)
+					d += float(beb["abstand"])
+					continue
 				for seite in [-1, 1]:
 					var br := _rng.randf_range(beb["breite"][0], beb["breite"][1])
 					var tf := _rng.randf_range(beb["tiefe"][0], beb["tiefe"][1])
@@ -1324,6 +1327,7 @@ func _fuellbebauung() -> void:
 					var farbe := Color.from_hsv(_rng.randf_range(0.02, 0.12), _rng.randf_range(0.15, 0.40), _rng.randf_range(0.38, 0.62))
 					_haus_eintragen(je_farbe, m, br, tf, h, winkel, region, -rechts * seite, farbe)
 				d += float(beb["abstand"])
+		_reihen_strasse(s, je_farbe)
 	var wuerfel := BoxMesh.new()
 	wuerfel.size = Vector3.ONE
 	for stufe in je_farbe:
@@ -1353,6 +1357,78 @@ func _fuellbebauung() -> void:
 		statistik["gebaeude"] += lagen_m.size()
 		statistik["meshy_haeuser"] = int(statistik.get("meshy_haeuser", 0)) + lagen_m.size()
 	_hausdetails()
+
+
+## AP132 (V41, Vorschlag Claude 2026-12-15): Hausreihen nach dem Vorbild deutscher Mittel- und Kleinstaedte, aus eigenem Wissen
+## (keine Kartendaten): Haeuser stehen mit der Fassade an der Strasse auf einer gemeinsamen Bauflucht, im Stadtkern Wand an
+## Wand (Blockrand), in Walbek mit Luecken, in Oberdorne als lockere Hoefe, in Seegrund als Einfamilienhaus-Zeile. Ein "Block"
+## von zwei bis sechs Haeusern teilt Traufhoehe und Abstand zum Gehweg. Masse je Region aus weltkarte.flaechen.reihe.
+var _reihe_cfg: Dictionary = {}  ## Region -> reihe-Block
+
+
+func _reihen_strasse(s: Dictionary, je_farbe: Dictionary) -> void:
+	if _reihe_cfg.is_empty():
+		for fl in karte["flaechen"]:
+			if fl.has("reihe"):
+				_reihe_cfg[fl["id"]] = fl["reihe"]
+	if s.get("bruecke", false) or s.get("belag", "") == "feldweg":
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261215 + hash(str(s["id"]))  # text-ok: Zufallskeim je Strasse
+	var linie: Array = s["linie"]
+	var halb := float(s["breite"]) * 0.5
+	for seite: int in [-1, 1]:
+		for i in linie.size() - 1:
+			var a := Vector2(linie[i][0], linie[i][1])
+			var b := Vector2(linie[i + 1][0], linie[i + 1][1])
+			var l := a.distance_to(b)
+			var r := (b - a).normalized()
+			var rechts := Vector2(-r.y, r.x)
+			var bis := gebaeude_boxen.size()  # nur Haeuser davor zaehlen als Hindernis, die eigene Reihe darf Wand an Wand stehen
+			var d := 8.0
+			var rest := 0
+			var blk_h := 0.0
+			var blk_vor := 0.0
+			while d < l - 8.0:
+				var region := region_bei(a + r * d + rechts * seite * (halb + 10.0))
+				if not _reihe_cfg.has(region):
+					d += 12.0
+					rest = 0
+					continue
+				var cfg: Dictionary = _reihe_cfg[region]
+				if rest <= 0:
+					rest = rng.randi_range(int(cfg["block"][0]), int(cfg["block"][1]))
+					blk_h = rng.randf_range(float(cfg["hoehe"][0]), float(cfg["hoehe"][1]))
+					blk_vor = rng.randf_range(float(cfg["vorgarten"][0]), float(cfg["vorgarten"][1]))
+				rest -= 1
+				var front := rng.randf_range(float(cfg["front"][0]), float(cfg["front"][1]))
+				var tiefe := rng.randf_range(float(cfg["tiefe"][0]), float(cfg["tiefe"][1]))
+				var h := clampf(blk_h + rng.randf_range(-0.7, 0.7), float(cfg["hoehe"][0]) - 1.0, float(cfg["hoehe"][1]) + 1.0)
+				var luecke := rng.randf_range(float(cfg["luecke"][0]), float(cfg["luecke"][1]))
+				var ausfall := rng.randf() < float(cfg["ausfall"])
+				var farbe := Color.from_hsv(rng.randf_range(0.02, 0.12), rng.randf_range(0.15, 0.40), rng.randf_range(0.38, 0.62))
+				var m := a + r * (d + front * 0.5) + rechts * seite * (halb + GEHWEG_BREITE + blk_vor + tiefe * 0.5)
+				var ende := d + front
+				d = ende + luecke
+				if ende > l - 8.0:
+					break
+				if ausfall:
+					continue
+				var radius := maxf(front, tiefe) * 0.3
+				if _im_wasser(m, maxf(front, tiefe) * 0.6) or _neben_strasse(m, front * 0.5 + 1.0) or not _frei_bis(m, radius, bis):
+					continue
+				_haus_eintragen(je_farbe, m, tiefe, front, h, atan2(r.x, r.y), region, -rechts * seite, farbe)
+
+
+## Wie _frei, aber nur gegen die ersten `bis` Gebaeude (die der eigenen Reihe zaehlen nicht).
+func _frei_bis(p: Vector2, radius: float, bis: int) -> bool:
+	for k in bis:
+		var g: Array = gebaeude_boxen[k]
+		var m: Vector3 = g[0]
+		var gr: Vector2 = g[1]
+		if p.distance_to(Vector2(m.x, m.z)) < radius + maxf(gr.x, gr.y) * 0.6:
+			return false
+	return true
 
 
 ## AP129e (V38, Vorschlag Claude): Fuellhaeuser nahe an einem Ort (Radius MESHY_HAUS_RADIUS) kommen aus Meshy, weiter weg bleibt die
@@ -1393,9 +1469,11 @@ func _haus_eintragen(je_farbe: Dictionary, m: Vector2, br: float, tf: float, h: 
 		# AP129e: Haus aus Meshy statt Kiste mit Dach; Kollision und Freihaltung wie vorher, Details (Dach, Sockel) entfallen
 		if not _meshy_haeuser.has(meshy_id):
 			_meshy_haeuser[meshy_id] = [[], [], []]
-		_meshy_haeuser[meshy_id][0].append(Transform3D(Basis(Vector3.UP, winkel).scaled_local(Vector3(br, h, tf)), Vector3(m.x, h * 0.5, m.y)))
+		# AP132: Fassade (Modell-X) liegt entlang der Strasse, die Front (Modell -Z nach der Drehung um 180 Grad) zeigt zur Strasse
+		var wm := atan2(-zur_strasse.x, -zur_strasse.y)
+		_meshy_haeuser[meshy_id][0].append(Transform3D(Basis(Vector3.UP, wm).scaled_local(Vector3(tf, h, br)), Vector3(m.x, h * 0.5, m.y)))
 		_meshy_haeuser[meshy_id][1].append(farbe)
-		_meshy_haeuser[meshy_id][2].append(winkel)
+		_meshy_haeuser[meshy_id][2].append(wm)
 		_haus_details.append({"m": m, "br": br, "tf": tf, "h": h, "winkel": winkel, "region": region,
 			"zur_strasse": zur_strasse, "farbe": farbe, "siedlung": siedlung, "meshy": true})
 		return

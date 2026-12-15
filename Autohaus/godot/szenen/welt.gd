@@ -2117,6 +2117,16 @@ func _bilder_scheibe(ordner: String) -> void:
 			kamera.global_position = an.global_transform * Vector3(2.0, 1.6, vorn)
 			kamera.look_at(an.global_position + Vector3(0, 0.7, 0), Vector3.UP)
 			await _bild(ordner, "scheibe-8-" + aid)
+	if _argument("--scheibe-kamera") != "":  # AP132: freie Kameras "x,y,z,zx,zy,zz;..." (Strassenbilder der Hausreihen)
+		var kn := 0
+		for ka in _argument("--scheibe-kamera").split(";"):
+			var w: PackedStringArray = ka.split(",")
+			if w.size() < 6:
+				continue
+			kamera.global_position = Vector3(float(w[0]), float(w[1]), float(w[2]))
+			kamera.look_at(Vector3(float(w[3]), float(w[4]), float(w[5])), Vector3.UP)
+			kn += 1
+			await _bild(ordner, "scheibe-8-kamera-" + str(kn))
 	if _argument("--scheibe-orte") != "":  # AP129e: Ortsgebaeude einzeln von der Strassenseite (Meshy-Haeuser pruefen)
 		for oid in _argument("--scheibe-orte").split(","):
 			if not bauer.ort_positionen.has(oid):

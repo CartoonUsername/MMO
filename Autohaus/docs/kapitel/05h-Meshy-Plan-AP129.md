@@ -178,3 +178,19 @@ Vorschlag (Claude). **Befund:** `Leben_Radfahrer` kostete ~106.000 Dreiecke für
 **Ergebnis (Hofkamera, Software):** 1.646.685 → 1.417.029 Dreiecke (−14 %), Draw Calls 868 unverändert. Kerntests 135/135, Textprüfer grün, Bild Café geprüft (Gras am Rand sichtbar).
 
 **Weiter über Budget (350.000 / 600).** Nächste Hebel: Hügel (~100.000), Hafen_Container (~40.000), Balkon (~28.000), Meshy-Häuser je Kachel, Draw Calls (868) durch Zusammenlegen kleiner MultiMeshes.
+
+## 17. AP132 Hausreihen nach deutschen Städten (V41)
+
+Vorschlag (Claude), aus eigenem Wissen, ohne Kartendaten (Google Maps war nicht erreichbar und darf nicht als Vorlage dienen). **Vorher:** Füllhäuser standen zufällig im Abstand von 22 bis 70 m, ein Viertel fehlte, die Front zeigte mit der Schmalseite zur Straße.
+
+**Neu** (`_reihen_strasse` in `welt_bauer.gd`, Masse in `weltkarte.json` unter `flaechen[].reihe`, je mit `_quelle`): Fassade an der Straße auf gemeinsamer Bauflucht; ein Block aus 2 bis 6 Häusern teilt Traufhöhe und Gehwegabstand.
+- **Grauthal Mitte:** Blockrand, Wand an Wand (Lücke 0 bis 0,6 m), 13 bis 19 m hoch, Vorgarten 0,2 bis 0,9 m.
+- **Walbek:** Kleinstadtzeilen, Lücken 0 bis 5 m, 7 bis 11 m.
+- **Seegrund:** Einfamilienhaus-Zeile, Vorgarten 5 bis 8 m, Lücken 8 bis 15 m.
+- **Oberdorne:** Straßendorf mit Höfen, Lücken 14 bis 40 m.
+- Lindhafen bleibt bei der alten Verteilung (Hallen).
+- **Meshy-Häuser** (auch Siedlungen und Lindhafen) stehen jetzt mit der Front zur Straße (`atan2(-zur_strasse)`, Modell-X entlang der Straße); vorher zeigte die Seitenwand zur Straße.
+
+**Messung (Hofkamera, Software):** 1.417.029 → 1.725.808 Dreiecke (+22 %, dichtere Reihen), 868 → 869 Draw Calls. Kerntests 135/135, Textprüfer, Weltkarten-Prüfer grün. Bilder: `docs/bilder/grafik/ap132/` (Blockrand Mühlentor, Walbeker Straße, Seegrund, Oberdorne, Luftbild Mitte). Neues Debug-Flag `--scheibe-kamera "x,y,z,zx,zy,zz;..."`.
+
+**Offen:** Querstraßen für echte Blöcke in Grauthal Mitte (würde das Straßennetz und den Verkehr ändern), Hinterhöfe, Eckhäuser, Kirche am Marktplatz; Dreiecksbudget wieder senken (z. B. `MESHY_HAUS_NAH` kleiner).

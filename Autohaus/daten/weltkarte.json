@@ -57,6 +57,16 @@
           14,
           22
         ]
+      },
+      "reihe": {
+        "_quelle": "Vorschlag (Claude, AP132, V41): Blockrandbebauung einer Mittelstadt aus eigenem Wissen (Fassaden Wand an Wand, vier bis fuenf Geschosse, Bauflucht am Gehweg); Masse frei gesetzt",
+        "front": [11, 19],
+        "tiefe": [13, 17],
+        "hoehe": [13, 19],
+        "luecke": [0, 0.6],
+        "vorgarten": [0.2, 0.9],
+        "block": [3, 6],
+        "ausfall": 0.03
       }
     },
     {
@@ -99,6 +109,16 @@
           18,
           40
         ]
+      },
+      "reihe": {
+        "_quelle": "Vorschlag (Claude, AP132, V41): Kleinstadt-Zeilen mit einzelnen Luecken und kleinem Vorgarten, aus eigenem Wissen; Masse frei gesetzt",
+        "front": [9, 16],
+        "tiefe": [11, 16],
+        "hoehe": [7, 11],
+        "luecke": [0, 5],
+        "vorgarten": [1.5, 4],
+        "block": [2, 4],
+        "ausfall": 0.1
       }
     },
     {
@@ -141,6 +161,16 @@
           9,
           13
         ]
+      },
+      "reihe": {
+        "_quelle": "Vorschlag (Claude, AP132, V41): Einfamilienhaus-Zeile mit Vorgarten und Grundstuecksluecken, aus eigenem Wissen; Masse frei gesetzt",
+        "front": [10, 13],
+        "tiefe": [9, 12],
+        "hoehe": [6, 8],
+        "luecke": [8, 15],
+        "vorgarten": [5, 8],
+        "block": [3, 5],
+        "ausfall": 0.08
       }
     },
     {
@@ -183,6 +213,16 @@
           12,
           22
         ]
+      },
+      "reihe": {
+        "_quelle": "Vorschlag (Claude, AP132, V41): Strassendorf mit lockeren Hoefen, aus eigenem Wissen; Masse frei gesetzt",
+        "front": [12, 18],
+        "tiefe": [10, 14],
+        "hoehe": [5, 8],
+        "luecke": [14, 40],
+        "vorgarten": [4, 9],
+        "block": [1, 2],
+        "ausfall": 0.1
       }
     },
     {
