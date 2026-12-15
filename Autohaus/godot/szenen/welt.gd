@@ -372,6 +372,7 @@ func _autos() -> void:
 		auto.hinweis.connect(_auf_hinweis)
 		autos.append(auto)
 		i += 1
+	_hof_statisten(hof, autos)
 	if _privatauto():
 		return
 	if autos.is_empty():
@@ -463,6 +464,29 @@ func _hof_einfahrt() -> Vector3:
 	return Vector3(hof.x, 0.0, 3.5)
 
 
+## AP128: Kunden und Mechaniker am Hof, geriggte Figuren (Statist). Je Auto am Hof hoechstens eine Figur neben der
+## Fahrerseite; Art und Pose folgen aus der Auto-ID, damit der Hof bei jedem Besuch gleich aussieht.
+func _hof_statisten(hof: Node3D, hofautos: Array) -> void:
+	var n := 0
+	for a in hofautos:
+		var auto := a as FahrbaresAuto
+		if auto == null or auto.get_parent() == null or n >= 5 or (auto.global_position - hof.global_position).length() > 60.0:
+			continue
+		var h := hash(auto.fid + "statist") >> 4  # Bits verschieben: die Hashes aufeinanderfolgender IDs unterscheiden sich um Vielfache von 3
+		if h % 3 == 0 and n > 0:
+			continue
+		var art := 1 + h % (Statist.ARTEN.size() - 1)
+		var geht := h % 7 == 1
+		var person := Statist.baue(art, Statist.KLIPP_GEHEN if geht else Statist.KLIPP_STEHEN, float(h % 100) / 100.0)
+		var lage := auto.global_transform
+		var boden := Vector3(lage.origin.x, hof.global_position.y, lage.origin.z)
+		person.position = boden + lage.basis.x.normalized() * (float(auto.typ.get("breite", 1.8)) * 0.5 + 0.9) \
+			+ lage.basis.z.normalized() * (float(h % 5) * 0.5 - 1.0)
+		person.rotation.y = atan2(-lage.basis.x.x, -lage.basis.x.z) + (float(h % 9) - 4.0) * 0.12
+		add_child(person)
+		n += 1
+
+
 ## Fahrziel mit Lichtsaeule (weit sichtbar) und Ring am Boden; das HUD zeigt die Entfernung.
 func _ziel_setzen(pos: Vector3, name: String, art: String) -> void:
 	ziel_pos = pos
@@ -543,7 +567,7 @@ func _verkaeufer_ziel() -> void:
 		add_child(wagen)
 		wagen.setze(lage)
 		wagen.handbremse = true
-	var person := Spielfigur.baue({"haut": hash(a["id"]) % 6, "haar": hash(a["id"] + "h") % 8, "kleidung": hash(a["id"] + "k") % 8})
+	var person := Statist.baue(Statist.ANZUG)  # AP128: geriggte Figur im Anzug statt Boxfigur
 	person.position = lage * Vector3(2.4, -0.6, 0)
 	person.rotation.y = lage.basis.get_euler().y + PI * 0.5
 	add_child(person)

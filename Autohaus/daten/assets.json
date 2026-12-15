@@ -1013,6 +1013,24 @@
       "kosten_eur": 0,
       "status": "fertig",
       "im_spiel": true
+    },
+    {
+      "id": "modell_statisten_crowd",
+      "art": "modell_figur",
+      "meilenstein": "M2",
+      "herkunft": "cc0",
+      "lizenz": "cc0_1_0",
+      "quelle": "https://github.com/kayquer/low-poly-characters-rigged-animated",
+      "urheber": "Kayque Rotondo",
+      "beschreibung": "AP128 Statisten: 10 Figuren der Gruppe crowd_* (Zuschauer, Mechaniker, Anzug), rund 1.100 bis 1.800 Dreiecke, 19 Knochen, Clips parado und andar. NICHT verwendet werden die 16 Rally-Fahrer: deren Gesichter stammen laut README aus KI-Portraets. Die crowd-Figuren sind laut Urheber per Skript gemalt (Angabe des Urhebers, nicht unabhaengig geprueft). Vorschlag (Claude, autorisiert).",
+      "lizenz_geprueft": "2026-12-15: LICENSE im Repository ist CC0 1.0 Universal; kommerziell nutzbar, keine Namensnennung noetig, wir nennen trotzdem in den Credits",
+      "datei": "godot/assets/statisten/",
+      "namensnennung": "Figuren von Kayque Rotondo (Low Poly Characters: Rigged & Animated), CC0",
+      "geschaetzter_aufwand_stunden": 2,
+      "kosten_eur": 0,
+      "status": "fertig",
+      "im_spiel": true,
+      "steam_ki_offenlegung": false
     }
   ]
 }

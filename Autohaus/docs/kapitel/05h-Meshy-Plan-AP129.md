@@ -1,0 +1,84 @@
+# 05h · Meshy für die Spielgrafik: Plan (AP129)
+
+**Status: Vorschlag (Claude). Nichts davon ist gebaut, kein Credit ist ausgegeben.** Auslöser: Inhaber am 2026-12-15: „meshy ist verbunden mit einem guten abo, da sind credits drauf. überleg was und wie du die grafik einbaust. fang an ausführlich zu planen“ (V35).
+
+## 1. Ausgangslage, ehrlich
+
+| Punkt | Stand |
+|---|---|
+| Was die Bilder am meisten drückt | Boxfiguren (am Hof und beim Verkäufer ab AP128 durch geriggte CC0-Statisten ersetzt; Wartende und Radfahrer in der Stadt noch Box), Baumkronen als Klumpen, dünnes Gras, leere Hofflächen ohne Requisiten, Fassaden ohne Kleinteile |
+| Dreiecke je Bild am Hof | 3,03 Mio., Budget 350.000 (Kap. 05 §3); Drawcalls 908, Budget 600 |
+| Folge für Meshy | Jedes Meshy-Teil muss **klein** sein und **wiederverwendet** werden (MultiMesh). Ein einzelner Baum mit 100.000 Dreiecken wie der Poly-Haven-Prototyp ist unbrauchbar. |
+| Vorgabe V32 (2026-12-04) | „nur kostenlose Assets mit geprüfter CC0-Lizenz, keine bezahlten Konnektoren oder Abos“. V35 lockert das **nur für Meshy** und nur im Rahmen von §2. |
+| Kap. 05 §15 (Regeln zu KI) | Kleinteile in 3D: Option mit Offenlegung. **Fahrzeuge: nein** (V4). **Figuren, Porträts: nein.** Musik, Stimmen: nein. |
+
+## 2. Was Meshy darf und was nicht (Vorschlag)
+
+| Kategorie | Meshy? | Begründung |
+|---|---|---|
+| Requisiten (Werkstatt, Hof, Straße): Reifenstapel, Ölfässer, Werkzeugwagen, Hebebühne, Kisten, Paletten, Mülltonnen, Bänke, Poller, Fahnenmast, Aufsteller, Blumenkübel | **ja** | Kap. 05 §15 „Kleinteile“, kein Markenrisiko, wiederholbar |
+| Vegetation: 4 bis 6 Baumformen, Büsche, Hecken, Wiesenbüschel | **ja, mit Auflage** | Dreiecke per Smart-Topology hart begrenzen; Laub als Karten mit Alpha bleibt Plan B (eigen) |
+| Gebäudedetails: Vordächer, Lüfter, Rollläden, Regenrinnen, Schornsteine, Antennen | **ja** | klein, hinter Fassadenebene |
+| Prüfstand-Geräte für K11 (Reifenprofil-Messer, Lackdickenmesser, Prüflampe, Hebebühne) | **ja** | Kernstück der Spielschleife, braucht Wiedererkennung |
+| Fahrzeuge | **nein** | V4, Kap. 05 §15; eigenes Loft-Verfahren bleibt |
+| Menschen | **nein** (Entscheidung F28 offen) | Kap. 05 §15; wir haben 10 CC0-Statisten mit Skelett (AP128) |
+| Schilder und Aufschriften | **nein** | KI-Texte auf Modellen sind unlesbar und könnten echte Marken nachahmen; Beschriftung macht unser Shader |
+
+## 3. Technische Voraussetzungen (heute nicht erfüllt)
+
+1. **Zugang.** Meshy-CLI 0.4.0 läuft über `npm exec --yes --package=meshy-cli@0.4.0 -- meshy …` (npm-Registry ist erlaubt). Die Anmeldung ist ein Gerätecode: Der Inhaber bestätigt **einmal im Browser**, er muss dafür keinen Terminalbefehl ausführen. Der Schlüssel bleibt im Konto der Sitzung, nie im Repository.
+2. **Netz.** Die Sitzung erlaubt nur bestimmte Hosts. `api.meshy.ai` und der Download-Host der Modelle fehlen. Ich schlage die Freigabe genau dieser Hosts über `update_environment` vor (zeigt dem Inhaber einen Bestätigungsdialog); kein Wildcard.
+3. **Kontostand.** `meshy balance` zeigt Credits, nicht den Preis. Preise kommen nur aus `meshy make --dry-run` (Kette Text → Modell) oder der veröffentlichten Preisliste (docs.meshy.ai/en/api/pricing). Jede Zahl, die ich nenne, kommt aus einer dieser beiden Quellen mit Datum.
+4. **Lizenz.** Bezahlter Tarif = private Nutzung mit voller kommerzieller Nutzung (Kap. 05 §10, Stand 2026-11-28). Vor dem ersten Einbau prüfe ich die Bedingungen erneut, trage das Datum in `lizenz_geprueft` ein und lade **alle** Ergebnisse sofort in das Repository herunter, damit sie nicht vom laufenden Abo abhängen.
+
+## 4. Ablauf je Asset (festes Muster)
+
+1. **Prompt-Blatt** in `daten/meshy_prompts.json` (neue Datei, nur Texte, keine Schlüssel): Stilvorsatz („stilisiert, weiche Kanten, Modellhof, keine Beschriftung, keine Logos, keine Marke“), Gegenstand, Maße in Metern, Polygonziel, Palette. Damit ist jedes Teil **wiederholbar** und prüfbar.
+2. **Vorab-Kosten** zeigen (`--dry-run` oder Preisliste), Credits vor dem ersten Lauf und nach jedem Stapel melden. Der Inhaber hat das Abo freigegeben; ich zeige trotzdem je Stapel die Summe (Regel „Kosten bezahlter Konnektoren vorher zeigen“).
+3. **Erzeugen:** Text zu 3D (Vorschau), danach nur bei Gefallen Textur (PBR, 1k). Für Teile mit Polygongrenze Smart-Topology mit `--target-polycount` (Requisiten 300 bis 1.500, Bäume 1.500 bis 4.000, Gebäudedetails 100 bis 600).
+4. **Eingangsprüfung (Tor, nicht verhandelbar):**
+   - Maßstab und Ursprung (Fuß auf Boden, Blick nach +Z, 1 Einheit = 1 m)
+   - Dreiecke und Materialanzahl (höchstens 2 je Teil)
+   - Textur 1k, keine Schrift, keine erkennbare Marke
+   - Sichtprüfung im Spiel aus den fünf Scheibenkameras, nicht nur im Vorschaubild
+5. **Eintrag in `daten/assets.json` vor dem Einbau:** Herkunft `ki`, Werkzeug „Meshy“, Lizenz `ki_tarif_privat`, `steam_ki_offenlegung: true`, Prompt-ID, Datum, Credits (`consumed_credits` aus dem Ergebnis). Dann `python3 tools/validate_assets.py`.
+6. **Einbau:** `godot/assets/meshy/<id>.glb`, Lader `Requisit3D` (analog `Statist`), Wiederholteile als MultiMesh in Kacheln (`welt_bauer.gd _kacheln`), Sichtweiten je Teil, keine Kollision außer an Wegen.
+7. **Messung vorher und nachher** (Dreiecke, Drawcalls, Bildzeit) und Bild aus derselben Kamera.
+
+## 5. Arbeitspakete (jeweils ein Schritt, höchstens drei Änderungen)
+
+| AP | Inhalt | Credits | Abnahme |
+|---|---|---|---|
+| **AP129a** | Zugang prüfen (Anmeldung, Hosts), **ein** Probeteil (Reifenstapel), echte Credits messen | wenige | Teil im Hof sichtbar, Kosten bekannt, Lizenzprüfung eingetragen |
+| **AP129b** | Hofrequisiten Satz A (10 Teile: Reifenstapel, Fässer, Werkzeugwagen, Paletten, Mülltonnen, Bank, Poller, Fahnenmast, Aufsteller, Kübel) | je Teil nach Probe | Vorher/Nachher Hofkamera; Dreiecke unter +30.000 |
+| **AP129c** | Vegetation: 4 Baumformen, 2 Büsche, 1 Hecke; ersetzt die Klumpenkronen, Kachel-MultiMesh | höher (Texturen) | `welt-20-baum-*` neu aufgenommen; Dreiecke je Baum unter 4.000 |
+| **AP129d** | Gebäudedetails (Vordach, Lüfter, Rollladenkästen) | klein | Fassadenbild Vorher/Nachher |
+| **AP129e** | Prüfstand-Geräte für K11 (nur nach Abnahme V31) | klein | passt zu K11 §6 |
+
+Reihenfolge nach Sichtwirkung (Licht, Silhouette, Material, Boden, Vegetation, Kleinteile laut Skill „welt-optik“): **c vor b**, weil die Baumkronen am Hof am stärksten auffallen; a ist die Voraussetzung für alles.
+
+## 6. Risiken und Gegenmittel
+
+| Risiko | Gegenmittel |
+|---|---|
+| Stilbruch zwischen realistischen CC0-PBR-Texturen und Meshy-Look | alle Meshy-Texturen durch unsere Palette und den Himmelsfarbton führen (Tönung im Shader), Probeteil zuerst |
+| Dreiecks- und Drawcall-Budget (bereits 9fach überschritten) | Polygonziel hart, Instanzierung, Sichtweiten, vor jedem Stapel messen; Meshy-Teile ersetzen Vorhandenes statt dazuzukommen |
+| Steam-Offenlegung („AI Generated Content Disclosure“) | `steam_ki_offenlegung` in assets.json, Hinweis im Steam-Skill, Credits-Liste (`--credits`) |
+| Abo endet | alles heruntergeladen und committet, Prompts im Repository |
+| Markenähnlichkeit | keine Schriften, keine Logos, Prompt-Vorsatz, Sichtprüfung |
+| Zu viele Credits für wenig Wirkung | Probe, dann Stapel; Abbruch, wenn die Probe den Bildvergleich nicht besteht |
+| Qualität der Topologie schwankt | Smart-Topology, Eingangsprüfung, bei Ausfall nachbessern in Blender (installiert auf dem Mac) |
+
+## 7. Offene Entscheidungen (Vorschlag, Inhaber ändert jederzeit)
+
+- **F27 Rahmen:** Meshy nur für Requisiten, Vegetation, Gebäudedetails und Prüfgeräte (§2). Vorschlag: ja.
+- **F28 Figuren:** bleiben CC0-Statisten plus eigene Boxfiguren in der Ferne; Meshy-Figuren erst nach ausdrücklichem Ja. Vorschlag: nein.
+- **F29 Hosts:** `api.meshy.ai` und der Download-Host dürfen für die Sitzung freigegeben werden. Vorschlag: ja, genau diese.
+
+## 8. Nächster Schritt
+
+Nach Ja zu F27 bis F29: AP129a (Zugang, Probeteil, echte Kosten). Vorher keine Credits, keine Anmeldung, kein Netzwerkzugriff auf Meshy.
+
+## 9. AP128 Statisten (gebaut, nicht Meshy)
+
+10 CC0-Figuren von Kayque Rotondo (`godot/assets/statisten/`, Asset `modell_statisten_crowd`, ohne die 16 Rally-Fahrer wegen KI-Gesichtern), Lader `Statist`; Verkäufer im Anzug und bis zu 5 Kunden und Mechaniker am Hof, Clips stehen und gehen. Messung Hofkamera: Dreiecke 3.028.289 auf 3.033.423, Drawcalls 908 auf 917; Kerntests 135/135. Bild: `docs/bilder/grafik/ap128/hof-statisten-nah.png`. Nicht geprüft: Compatibility-Renderer, Wartende und Radfahrer der Stadt, Animation in Bewegung.
