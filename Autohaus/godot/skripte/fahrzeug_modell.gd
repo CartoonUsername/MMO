@@ -149,10 +149,10 @@ static func rad(typ: Dictionary, abgefahren: float = 0.0) -> Node3D:
 	var stil := felgenstil(typ)
 	# AP114: abgefahrene, alte Reifen werden grau und stumpf
 	var reifen := material(REIFEN.lerp(REIFEN_ALT, abgefahren), 0.9 + abgefahren * 0.1, 0.0)
-	var flanke := zylinder(d * 0.5, b, reifen)
+	var flanke := zylinder(d * 0.5, b, reifen, 36)  # AP126: Reifenrund bleibt rund, Rest weniger
 	flanke.rotation_degrees = Vector3(0, 0, 90)
 	r.add_child(flanke)
-	var lauf := zylinder(d * 0.47, b + 0.016, material(Color(0.075, 0.075, 0.08).lerp(REIFEN_ALT * 1.15, abgefahren), 0.85 + abgefahren * 0.15, 0.0))  # Flanke leicht heller abgesetzt
+	var lauf := zylinder(d * 0.47, b + 0.016, material(Color(0.075, 0.075, 0.08).lerp(REIFEN_ALT * 1.15, abgefahren), 0.85 + abgefahren * 0.15, 0.0), 36)  # Flanke leicht heller abgesetzt
 	lauf.rotation_degrees = Vector3(0, 0, 90)
 	r.add_child(lauf)
 	if stil == "stahl":
@@ -944,9 +944,9 @@ static func zylinder(radius: float, hoehe: float, mat: Material, segmente: int =
 	m.bottom_radius = radius
 	m.height = hoehe
 	m.radial_segments = 24
+	m.rings = 0  # AP126: glatte Mantelflaeche braucht keine Ringe (Standard waeren 4)
 	if segmente > 0:  # AP113: kleine Teile mit wenigen Dreiecken
 		m.radial_segments = segmente
-		m.rings = 0
 	mi.mesh = m
 	mi.material_override = mat
 	return mi
@@ -957,6 +957,8 @@ static func kapsel(radius: float, laenge: float, mat: Material, segmente: int = 
 	var m := CapsuleMesh.new()
 	m.radius = radius
 	m.height = laenge
+	m.radial_segments = 24  # AP126: Standard waeren 64 x 8, unsichtbare Unterteilung
+	m.rings = 3
 	if segmente > 0:  # AP113: kleine Teile mit wenigen Dreiecken (Standard sind 64 x 8)
 		m.radial_segments = segmente
 		m.rings = 2
