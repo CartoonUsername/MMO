@@ -2178,20 +2178,8 @@ func _baeume() -> void:
 		arten[art].append(Transform3D(dreh.scaled(masse), Vector3(p.x, 0.0, p.y)))
 		tinten[art].append(Color.from_hsv(ton.h - 0.02, ton.s * 0.3, 0.88 + (ton.v - 0.37) * 1.4))
 	var mat := WeltRequisiten.material(0.9)  # Kronen verfaerben sich im Herbst (AP79), wiegen im Wind (AP94)
-	for art in 3:  # je Art ein MultiMesh ueber die ganze Welt (ohne Sichtweite, wie vorher): 3 Zeichenaufrufe statt Kacheln
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.use_colors = true
-		mm.mesh = WeltRequisiten.laubbaum(art)
-		mm.instance_count = (arten[art] as Array).size()
-		for i in mm.instance_count:
-			mm.set_instance_transform(i, arten[art][i])
-			mm.set_instance_color(i, tinten[art][i])
-		var mi := MultiMeshInstance3D.new()
-		mi.name = "Baum_%d" % art  # text-ok: Knotenname
-		mi.multimesh = mm
-		mi.material_override = mat
-		add_child(mi)
+	for art in 3:  # AP127: je Art Kacheln mit Sichtweite (vorher ein MultiMesh ueber die Welt: 1,6 Mio. Dreiecke immer im Bild)
+		_kacheln("Baum_%d" % art, WeltRequisiten.laubbaum(art), arten[art], tinten[art], mat, 460.0)  # text-ok: Knotenname
 	for l in lagen:
 		var f := CollisionShape3D.new()
 		var c := CylinderShape3D.new()

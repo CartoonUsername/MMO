@@ -1775,7 +1775,7 @@ func _ortsbild_bilder(ordner: String) -> void:
 	frei.append([Vector3(300.0, 1.3, 1478.0), Vector3(345.0, 0.2, 1488.0), "welt-19-gras"])
 	for art in 3:  # AP94: je Laubbaumart eine Nahaufnahme
 		for gr in bauer.get_children():
-			if str(gr.name) == "Baum_%d" % art and (gr as MultiMeshInstance3D).multimesh.instance_count > 0:  # text-ok: Knotenname
+			if str(gr.name).begins_with("Baum_%d_" % art) and (gr as MultiMeshInstance3D).multimesh.instance_count > 0:  # AP127: Kacheln  # text-ok: Knotenname
 				var bt: Transform3D = (gr as MultiMeshInstance3D).global_transform * (gr as MultiMeshInstance3D).multimesh.get_instance_transform(0)
 				var hoehe: float = bt.basis.get_scale().y
 				frei.append([bt.origin + Vector3(hoehe * 1.3, hoehe * 0.35, hoehe * 1.1), bt.origin + Vector3(0, hoehe * 0.55, 0), "welt-20-baum-%d" % art])
@@ -1933,6 +1933,26 @@ func _bilder_runde14(ordner: String) -> void:
 	bauer.ortsleben.aktualisieren()
 
 
+## Dreiecke eines Knotens samt Kindern; MultiMesh zaehlt Mesh x Instanzen (nur Diagnose, AP127).
+static func _dreiecke_baum(n: Node) -> int:
+	var s := 0
+	var mesh: Mesh = null
+	var mal := 1
+	if n is MultiMeshInstance3D and (n as MultiMeshInstance3D).multimesh != null:
+		mesh = (n as MultiMeshInstance3D).multimesh.mesh
+		mal = (n as MultiMeshInstance3D).multimesh.instance_count
+	elif n is MeshInstance3D:
+		mesh = (n as MeshInstance3D).mesh
+	if mesh != null:
+		for f in mesh.get_surface_count():
+			var a := mesh.surface_get_arrays(f)
+			var idx = a[Mesh.ARRAY_INDEX]
+			s += mal * ((idx.size() if idx != null else (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()) / 3)
+	for k in n.get_children():
+		s += _dreiecke_baum(k)
+	return s
+
+
 ## Vertikalscheibe (V31, Kap. 05c; Vorschlag Claude 2026-12-03): feste Kameras fuer Vorher/Nachher in beiden Renderern.
 ## Hof bei Tag (12 Uhr) und am Abend (19:00 und 19:35) aus derselben Kamera, ein Hofauto aus 3 m, die Spielfigur aus 3 m,
 ## dazu Zeichenaufrufe, Dreiecke und Bildzeit am Hof. Aufruf: welt.tscn -- --welt-bilder <ordner> --bilder-nur scheibe
@@ -1943,6 +1963,16 @@ func _bilder_scheibe(ordner: String) -> void:
 	if hof == null:
 		print("SCHEIBE fehlt: HofDornegg")
 		return
+	if _argument("--scheibe-liste") != "":  # AP127: Dreiecke je Knoten der Welt (Mesh x Instanzen), die groessten zuerst
+		var tabelle: Array = []
+		for k in bauer.get_children():
+			var d := _dreiecke_baum(k)
+			if d > 0:
+				tabelle.append([d, str(k.name)])
+		tabelle.sort()
+		tabelle.reverse()
+		for z in mini(tabelle.size(), 25):
+			print("SCHEIBE-LISTE %9d %s" % [tabelle[z][0], tabelle[z][1]])
 	var ht := hof.global_transform  # Hof lokal: x 0..46, z 0..34 (hof_bauer.gd)
 	var hof_kamera := [ht * Vector3(-17.0, 6.0, -1.0), ht * Vector3(23.0, 1.0, 16.0)]  # von der Walbeker Strasse, ohne Strassenbaum im Bild
 	if _argument("--scheibe-suche") != "":  # einmalig: vier Ecken, um die Kamera mit Blick von der Strasse zu waehlen
