@@ -37,6 +37,7 @@ var ort_bericht: Array = []          ## zuletzt gelesener Marktbericht am aktuel
 var _ort_takt := 0.0
 var _fahrsekunden := 0.0              ## gefahrene Zeit seit dem letzten Abgleich mit der Tagesuhr (1 s = 1 Spielminute)
 var hud_uhr: Label
+var _uhr_fest := -1.0  ## AP125: bei --uhr zeigt das HUD dieselbe Zeit wie das Licht
 var _rempler_s := 0.0          ## so lange steht die Meldung "angefahren" im Bild
 var kamera_fest := false        ## Bildmodus: Kamera steht still, folgt nicht dem Auto
 ## Spielfigur und Ziel (AP21/AP22): das eigene Auto aus dem Charakter-Editor, ein Fahrziel mit Lichtsaeule.
@@ -113,6 +114,7 @@ func _ready() -> void:
 	var uhr := _argument("--uhr")  # Bildlauf zu einer Tageszeit, z. B. --uhr 1110 fuer 18:30 (AP71)
 	if uhr != "":
 		Licht.tageszeit(float(uhr))
+		_uhr_fest = float(uhr)
 		_licht_minute = INF  # feste Tageszeit: die Spieluhr ueberschreibt das Licht nicht
 	var bilder := _argument("--welt-bilder")
 	if bilder != "":
@@ -1373,12 +1375,29 @@ func _label(groesse: int, farbe: Color = Color(0.92, 0.94, 0.97)) -> Label:
 	return l
 
 
+## Halbdurchsichtige, abgerundete Tafel hinter dem HUD-Text (AP125).
+func _hud_tafel() -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.05, 0.07, 0.10, 0.62)
+	sb.border_color = Color(0.98, 0.84, 0.48, 0.55)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(8)
+	sb.content_margin_left = 14.0
+	sb.content_margin_right = 14.0
+	sb.content_margin_top = 8.0
+	sb.content_margin_bottom = 8.0
+	return sb
+
+
 func _hud() -> void:
 	var ebene := CanvasLayer.new()
 	add_child(ebene)
+	var tafel := PanelContainer.new()  # AP125: HUD auf einer Tafel statt losem Text
+	tafel.position = Vector2(16, 12)
+	tafel.add_theme_stylebox_override("panel", _hud_tafel())
+	ebene.add_child(tafel)
 	var oben := VBoxContainer.new()
-	oben.position = Vector2(20, 14)
-	ebene.add_child(oben)
+	tafel.add_child(oben)
 	hud_ort = _label(22)
 	oben.add_child(hud_ort)
 	hud_auto = _label(16)
@@ -1390,6 +1409,7 @@ func _hud() -> void:
 	hud_probe.position = Vector2(-470, 14)
 	hud_probe.custom_minimum_size.x = 450
 	hud_probe.visible = probe_liste != null
+	hud_probe.add_theme_stylebox_override("normal", _hud_tafel())
 	ebene.add_child(hud_probe)
 	hud_uhr = _label(22)
 	_rechts_unten(hud_uhr, -168.0, -134.0)
@@ -1511,6 +1531,8 @@ func _process(delta: float) -> void:
 			Licht.tageszeit(float(jetzt))
 		hud_uhr.text = T.t("welt.feierabend.zeile") if jetzt >= int(KernSpiel.TAGESUHR["feierabend"]) \
 			else T.t("welt.uhr.zeile", {"uhr": "%d:%02d" % [jetzt / 60, jetzt % 60]})  # text-ok: Uhrzeitformat
+	if _uhr_fest >= 0.0:
+		hud_uhr.text = T.t("welt.uhr.zeile", {"uhr": "%d:%02d" % [int(_uhr_fest) / 60, int(_uhr_fest) % 60]})  # text-ok: Uhrzeitformat
 	_hud_takt -= delta
 	if _hud_takt > 0.0:
 		return

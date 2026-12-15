@@ -1192,7 +1192,9 @@ func _schild(pos: Vector3, text: String, groesse: float) -> void:
 	l.font_size = 48
 	l.outline_size = 10
 	l.modulate = Color(1, 1, 0.92)
-	l.visibility_range_end = 450.0
+	l.visibility_range_end = 120.0  # AP125: Ortsnamen nur aus der Naehe, nicht quer ueber den Himmel
+	l.visibility_range_end_margin = 30.0
+	l.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	add_child(l)
 
 
