@@ -252,6 +252,11 @@ func _spielplaetze() -> void:
 
 
 # ------------------------------------------------------------------ AP108
+## AP137: Balkone und Blumenkaesten nur nah (vorher 420 und 240 m ab 400-m-Kacheln, also bis ~700 m): 100-m-Kacheln, Rand 0,4
+const BALKON_SICHT := 150.0
+const KASTEN_SICHT := 90.0
+
+
 func _fassaden(details: Array) -> void:
 	var bcfg: Dictionary = cfg["balkone"]
 	var kcfg: Dictionary = cfg["blumenkaesten"]
@@ -288,8 +293,8 @@ func _fassaden(details: Array) -> void:
 			kaesten.append_array(neu)
 	var mat := WeltRequisiten.material(0.8)
 	for v in 3:
-		w._kacheln("Balkon_%d" % v, WeltRequisiten.balkon(v), balkone[v], balkon_farben[v], mat, 420.0)  # text-ok: Knotenname
-	w._kacheln("Blumenkasten", WeltRequisiten.blumenkasten(), kaesten, _weiss(kaesten.size()), mat, 240.0)  # text-ok: Knotenname
+		w._kacheln("Balkon_%d" % v, WeltRequisiten.balkon(v), balkone[v], balkon_farben[v], mat, BALKON_SICHT, WeltBauer.NAH_KACHEL, 0.0, false, WeltBauer.NAH_RAND)  # text-ok: Knotenname
+	w._kacheln("Blumenkasten", WeltRequisiten.blumenkasten(), kaesten, _weiss(kaesten.size()), mat, KASTEN_SICHT, WeltBauer.NAH_KACHEL, 0.0, false, WeltBauer.NAH_RAND)  # text-ok: Knotenname
 	for k in w.get_children():
 		if str(k.name).begins_with("Blumenkasten_"):  # text-ok: Knotenname
 			w.saison_knoten.append(k)

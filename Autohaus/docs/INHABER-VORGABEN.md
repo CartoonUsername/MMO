@@ -49,6 +49,7 @@ Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt
 | V43 | 2026-12-16 | **„mach weiter, Grundstock aufschlüsseln“** – Vorschlag (Claude): Ablation mit Einzelmessung je Gruppe (`--scheibe-nur`), flache Weltflächen ohne Schattenwurf, Zielringe mit wenigen Segmenten (AP134, Plan §19). |
 | V44 | 2026-12-16 | **„mach weiter, Verkehrsautos nur nah aus Meshy“** – Vorschlag (Claude): Meshy-Netz der Verkehrs- und Parkautos nur bis 70 m, weiter weg ein Fernmodell aus zwei Kisten (AP135, Plan §20). |
 | V45 | 2026-12-16 | **„mach weiter, Schatten der Meshy-Häuser ab 60 m aus“** – Vorschlag (Claude): Schattenwurf des Meshy-Netzes endet bei 30 m statt 60 m (bei 60 m war kein Gewinn messbar), dahinter wirft eine unsichtbare einfache Form den Schatten (AP136, Plan §21). |
+| V46 | 2026-12-16 | **„mach weiter, Balkone nur nah zeichnen“** – Vorschlag (Claude): Balkone nur bis 150 m, Blumenkästen nur bis 90 m, auf 100-m-Kacheln statt 400-m-Kacheln (AP137, Plan §22). |
 
 ## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
 

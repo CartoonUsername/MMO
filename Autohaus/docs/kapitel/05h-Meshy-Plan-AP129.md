@@ -232,3 +232,11 @@ Vorschlag (Claude). `_kacheln_m` teilt die Nahschicht in drei: Meshy-Netz mit Sc
 **Messung (Hofkamera, Software), Ausgang 1.086.432:** `SCHATTEN_M` 60 m → 1.097.996 (kein Gewinn, zwei Schichten mehr), 30 m → 1.026.320 (−6 %), 20 m → 1.002.320 (−8 %), 1 m → 1.012.988. Der Auftrag nannte 60 m; wegen des fehlenden Gewinns stehen 30 m (Abweichung, jederzeit auf 60 stellbar). Draw Calls 823 → 821. Kerntests 135/135, Textprüfer grün, Straßenbild Mühlentor: Schatten der Häuser bleiben sichtbar.
 
 **Rest:** Linden nah, Balkone nur nah, Nahgras, Wartende; Draw Calls durch Zusammenlegen kleiner MultiMeshes.
+
+## 22. AP137 Balkone nur nah zeichnen (V46, gemessen)
+
+Vorschlag (Claude). Balkone (`BALKON_SICHT` 150 m, vorher 420 m) und Blumenkästen (`KASTEN_SICHT` 90 m, vorher 240 m) liegen jetzt in 100-m-Kacheln (`NAH_KACHEL`) mit engem Rand (`NAH_RAND`); vorher reichten die 400-m-Kacheln effektiv bis rund 700 m.
+
+**Messung (Hofkamera, Software):** 1.026.320 → 995.232 Dreiecke (−3 %), Draw Calls 821 → 812. Kerntests 135/135, Textprüfer grün. Bild Walbeker Straße: Balkone an den nahen Fassaden vorhanden, in der Ferne verschwunden.
+
+**Rest:** Linden nah, Nahgras, Wartende, Hafen_Container; Draw Calls durch Zusammenlegen kleiner MultiMeshes.
