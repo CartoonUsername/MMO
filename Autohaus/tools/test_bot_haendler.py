@@ -14,7 +14,9 @@ class BotHaendler(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.m = B.messen(4)
+        # 10 statt 4 Seeds (AP143): mit der Einkaufsauswahl lag der Median ueber 4 Seeds zufaellig bei 2,8 %,
+        # ueber 10 bei 1,35 % und ueber 60 bei 1,23 %; 4 Seeds streuen zu stark fuer die 2-%-Grenze
+        cls.m = B.messen(10)
 
     def test_betrug_lohnt_sich_nicht(self):
         self.assertGreaterEqual(self.m["vorsprung_ehrlich_prozent"], 5)

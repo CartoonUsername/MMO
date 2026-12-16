@@ -1,8 +1,8 @@
 """AP143 (V52): Einkaufsauswahl - nur Schnaeppchen aus den Top-5-Segmenten auf dem Markt.
 
 Mit dem Schalter einkaufsauswahl erscheint ein Marktangebot nur, wenn sein Segment zu den fuenf mit der groessten
-Markttiefe gehoert und die Forderung hoechstens preismodell.einkaufsauswahl.hoechstanteil_promille des Marktwerts betraegt (700 =
-mindestens 30 Prozent unter Marktwert).
+Markttiefe gehoert und die Forderung hoechstens preismodell.einkaufsauswahl.hoechstanteil_promille des Marktwerts betraegt (950 =
+mindestens 5 Prozent unter Marktwert).
 Ohne Schalter (SPIELMODUS_V26) bleibt alles wie vorher.
 """
 from __future__ import annotations
@@ -18,7 +18,7 @@ import spiel_ref as S  # noqa: E402
 
 MODELL = P.lade_modell()
 KANON, QUESTS, VD = R._lade("kanon"), R._lade("quests"), R._lade("verhandlung")
-GRENZE = int(MODELL["einkaufsauswahl"]["hoechstanteil_promille"])  # 700 = mind. 30 % unter Marktwert
+GRENZE = int(MODELL["einkaufsauswahl"]["hoechstanteil_promille"])  # 950 = mind. 5 % unter Marktwert
 TOP5 = ["kompaktklasse", "kleinwagen", "mittelklasse", "suv_gelaendewagen", "kleinstwagen"]
 
 
