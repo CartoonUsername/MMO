@@ -256,3 +256,13 @@ Vorschlag (Claude). Das Nahgras ist ein MultiMesh mit festem Gitter um die Kamer
 **Messung:** Hofkamera 995.232 → 980.832 (−1,4 %), Walbeker Straße Kamera 1 1.089.026 → 1.074.626, Kamera 2 659.396 → 644.996; Draw Calls unverändert. Kerntests 135/135, Textprüfer grün. Gras selbst nicht eigens im Bild geprüft (auf den Messbildern nicht zu sehen).
 
 **Rest:** Wartende, Hafen_Container; Draw Calls (812); Fernform der Linden.
+
+## 25. AP140 Wartende senken (V49, gemessen)
+
+Vorschlag (Claude). Ablation: „Leben_Wartende“ kostet am Hof 25.874 Dreiecke und 24 Draw Calls (der Hof-Wert dieser Ablation ist 951.042). Zwei Hebel einzeln gemessen: Sichtweite `WARTENDE_SICHT` 140 m (vorher 260 m) bringt nur −776, die Leute stehen also nah; kein Schattenwurf der Figuren bringt −13.192. Beides steht jetzt.
+
+**Messung (Hofkamera):** 980.832 → 966.864 Dreiecke (−1,4 %), Draw Calls 812 → 809. Kerntests 135/135, Textprüfer grün. Die Figuren stehen jetzt ohne eigenen Schatten auf dem Boden; im Bild nicht eigens geprüft.
+
+**Nebenbefund:** `--scheibe-orte` macht zusätzlich ein Luftbild (`scheibe-7b-luft-…`). Das Luftbild des Hofs zeigt: Hof und Hausreihen überlappen nicht; die Hofkamera schaut nur an einem Nachbarhaus vorbei.
+
+**Rest:** Hafen_Container; Draw Calls (809); Fernform der Linden.

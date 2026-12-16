@@ -2202,6 +2202,9 @@ func _bilder_scheibe(ordner: String) -> void:
 			kamera.global_position = op + ob * Vector3(od * 0.3, oh * 0.8 + 2.0, -od)
 			kamera.look_at(op + Vector3(0, oh * 0.35, 0), Vector3.UP)
 			await _bild(ordner, "scheibe-7-ort-" + oid)
+			kamera.global_position = op + Vector3(0, 90.0, 0.1)  # AP140: Luftbild des Ortes (Gebaeude und Hausreihen ueberlappen?)
+			kamera.look_at(op, Vector3.FORWARD)
+			await _bild(ordner, "scheibe-7b-luft-" + oid)
 	if figur == null:
 		_aus_oder_einsteigen()
 	if figur != null:

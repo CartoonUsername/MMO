@@ -1218,6 +1218,7 @@ func _parkbuchten() -> void:
 ## Stehende Menschen (AP90): Wartende an den Haltestellen, Leute am Brunnen auf dem Rathausplatz, an den Cafes und am
 ## Gelaender der Uferpromenade. Gleiches Figurenmesh und gleicher Shader wie die Fussgaenger, nur ohne Gehbewegung.
 const FIGUR_SHADER := preload("res://shader/figur.gdshader")
+const WARTENDE_SICHT := 140.0  # AP140: Menschen weiter weg sind unter 6 Pixel gross
 
 
 func _menschen() -> void:
@@ -1309,9 +1310,10 @@ func _menschen() -> void:
 		mi.multimesh = mm
 		mi.position = mitte
 		mi.material_override = sm
-		mi.visibility_range_end = 260.0 * w._sicht_faktor + kachel * 0.7
+		mi.visibility_range_end = WARTENDE_SICHT * w._sicht_faktor + kachel * 0.4  # AP140: vorher 260 + 0,7 Kachel
 		mi.visibility_range_end_margin = 25.0
 		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # AP140: kleine Figuren, Schatten kostet 1,3 % der Dreiecke
 		w.add_child(mi)
 	for i in lagen.size():
 		daten.append([lagen[i], groessen[i], int(haltung[i]), sonder.get(i, {})])

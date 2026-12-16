@@ -52,6 +52,7 @@ Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt
 | V46 | 2026-12-16 | **„mach weiter, Balkone nur nah zeichnen“** – Vorschlag (Claude): Balkone nur bis 150 m, Blumenkästen nur bis 90 m, auf 100-m-Kacheln statt 400-m-Kacheln (AP137, Plan §22). |
 | V47 | 2026-12-16 | **„mach weiter, Linden nah senken“** – Vorschlag (Claude): Nahgrenze der Linden gemessen (50, 30, 15 m); 30 m spart nur 2 % und zeigt die nächsten Bäume wieder als Kugelkrone, darum bleibt es bei 50 m; neue Messung an freien Kameras (AP138, Plan §23). |
 | V48 | 2026-12-16 | **„mach weiter, Nahgras senken“** – Vorschlag (Claude): Radius des Nahgrases 20 m statt 28 m, als Konstante `GRAS_RADIUS` (AP139, Plan §24). |
+| V49 | 2026-12-16 | **„mach weiter, Wartende senken“** – Vorschlag (Claude): Leute werfen keinen Schatten mehr, Sichtweite 140 m statt 260 m; neues Luftbild je Ort im Bildlauf (AP140, Plan §25). |
 
 ## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
 
