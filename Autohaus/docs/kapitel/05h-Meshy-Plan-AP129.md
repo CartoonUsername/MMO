@@ -240,3 +240,11 @@ Vorschlag (Claude). Balkone (`BALKON_SICHT` 150 m, vorher 420 m) und Blumenkäst
 **Messung (Hofkamera, Software):** 1.026.320 → 995.232 Dreiecke (−3 %), Draw Calls 821 → 812. Kerntests 135/135, Textprüfer grün. Bild Walbeker Straße: Balkone an den nahen Fassaden vorhanden, in der Ferne verschwunden.
 
 **Rest:** Linden nah, Nahgras, Wartende, Hafen_Container; Draw Calls durch Zusammenlegen kleiner MultiMeshes.
+
+## 23. AP138 Linden nah gemessen (V47, kein Gewinn übernommen)
+
+Vorschlag (Claude). Die Hofkamera sieht keine Linde innerhalb von 50 m (Nahgrenze 50, 30 und 20 m ergaben dort denselben Wert 995.232). Deshalb gibt `--scheibe-kamera` jetzt je freier Kamera eine Zeile `SCHEIBE-KAMERA n DrawCalls=… Dreiecke=…` aus.
+
+**Messung Walbeker Straße (Kamera 1 / Kamera 2):** Nahgrenze 50 m → 1.089.026 / 659.396 Dreiecke; 30 m → 1.062.821 / 646.806 (−2,4 % / −1,9 %); 15 m wie 30 m. Bild bei 30 m: der nächste Baum erscheint als grobe Kugelkrone (Sichtweite wird von der Kachelmitte gemessen, die Kachel misst 100 m). **Entscheidung:** Nahgrenze bleibt 50 m, der Gewinn rechtfertigt den Bildverlust nicht. Kerntests 135/135, Textprüfer grün.
+
+**Rest:** Nahgras, Wartende, Hafen_Container; Draw Calls (812) durch Zusammenlegen kleiner MultiMeshes; für Linden hülfe nur eine Fernform mit weniger Dreiecken statt einer kürzeren Nahgrenze.

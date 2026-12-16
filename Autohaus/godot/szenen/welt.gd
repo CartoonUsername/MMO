@@ -2181,6 +2181,11 @@ func _bilder_scheibe(ordner: String) -> void:
 			kamera.look_at(Vector3(float(w[3]), float(w[4]), float(w[5])), Vector3.UP)
 			kn += 1
 			await _bild(ordner, "scheibe-8-kamera-" + str(kn))
+			for i in 10:  # AP138: Messung auch an der freien Kamera (Hof sieht keine Linden in der Naehe)
+				await get_tree().process_frame
+			print("SCHEIBE-KAMERA %d DrawCalls=%d Dreiecke=%d" % [kn,
+				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
 	if _argument("--scheibe-orte") != "":  # AP129e: Ortsgebaeude einzeln von der Strassenseite (Meshy-Haeuser pruefen)
 		for oid in _argument("--scheibe-orte").split(","):
 			if not bauer.ort_positionen.has(oid):
