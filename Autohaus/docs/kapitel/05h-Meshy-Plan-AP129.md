@@ -248,3 +248,11 @@ Vorschlag (Claude). Die Hofkamera sieht keine Linde innerhalb von 50 m (Nahgrenz
 **Messung Walbeker Straße (Kamera 1 / Kamera 2):** Nahgrenze 50 m → 1.089.026 / 659.396 Dreiecke; 30 m → 1.062.821 / 646.806 (−2,4 % / −1,9 %); 15 m wie 30 m. Bild bei 30 m: der nächste Baum erscheint als grobe Kugelkrone (Sichtweite wird von der Kachelmitte gemessen, die Kachel misst 100 m). **Entscheidung:** Nahgrenze bleibt 50 m, der Gewinn rechtfertigt den Bildverlust nicht. Kerntests 135/135, Textprüfer grün.
 
 **Rest:** Nahgras, Wartende, Hafen_Container; Draw Calls (812) durch Zusammenlegen kleiner MultiMeshes; für Linden hülfe nur eine Fernform mit weniger Dreiecken statt einer kürzeren Nahgrenze.
+
+## 24. AP139 Nahgras senken (V48, gemessen)
+
+Vorschlag (Claude). Das Nahgras ist ein MultiMesh mit festem Gitter um die Kamera; Godot zeichnet alle Instanzen, auch die am Rand weggeblendeten. Der Radius sinkt von 28 m auf 20 m (`GRAS_RADIUS`, Büschel 4.900 → ~2.500, voll sichtbar bis ~11 m statt ~15 m).
+
+**Messung:** Hofkamera 995.232 → 980.832 (−1,4 %), Walbeker Straße Kamera 1 1.089.026 → 1.074.626, Kamera 2 659.396 → 644.996; Draw Calls unverändert. Kerntests 135/135, Textprüfer grün. Gras selbst nicht eigens im Bild geprüft (auf den Messbildern nicht zu sehen).
+
+**Rest:** Wartende, Hafen_Container; Draw Calls (812); Fernform der Linden.

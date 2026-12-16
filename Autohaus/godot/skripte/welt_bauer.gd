@@ -78,6 +78,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 ## Gitter springt in Zellschritten mit der Kamera (siehe gras.gdshader). Aus bei Grafikstufe "niedrig".
 const GRAS_PIXEL := 2.0
 const GRAS_ZELLE := 0.8  # AP131/AP133: vorher 0.55 (21.000 Bueschel), jetzt ~5.000 bei Radius 28
+const GRAS_RADIUS := 20.0  # AP139: vorher 28 m
 const GRAS_SHADER := preload("res://shader/gras.gdshader")
 var _gras: MultiMeshInstance3D
 
@@ -111,7 +112,7 @@ func _nahgras() -> void:
 		if wa.has("linie"):
 			for sch in _schritte(wa["linie"], GRAS_PIXEL):
 				_maske_rechteck(bild, mn, sch[0], Vector2.ONE * (float(wa["breite"]) * 0.5 + 3.0))
-	var radius := 28.0 * minf(sicht, 1.3)
+	var radius := GRAS_RADIUS * minf(sicht, 1.3)
 	var n := int(ceil(radius * 2.0 / GRAS_ZELLE))
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
