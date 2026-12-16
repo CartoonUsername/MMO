@@ -2198,11 +2198,14 @@ func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Mate
 			mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		if nur_schatten:  # AP136: unsichtbarer Schattenwerfer (einfache Form) fuer den Bereich, in dem das Meshy-Netz keinen Schatten wirft
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		elif ab >= FERN_OHNE_SCHATTEN_AB and not schatten:  # AP142: ferne Haeuser (Sonne wirft Schatten nur 160 m weit, die Schattenschicht deckt bis ab)
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		elif sicht <= 450.0 and not schatten:  # Kleinteile werfen keinen eigenen Schatten: jede Schattenstufe zeichnet sie sonst erneut (AP84)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
 
 
+const FERN_OHNE_SCHATTEN_AB := 100.0  # AP142: Fernschichten ab dieser Nahgrenze (Haeuser 130 m) werfen keinen Schatten
 const CONTAINER_NAH := 120.0  # AP141: Containerrippen nur nah, dahinter eine Kiste
 const SCHATTEN_M := 30.0  ## AP136: Meshy-Netz wirft nur bis hierher Schatten (bei 60 m kein messbarer Gewinn, bei 20 m -9 %)
 const NAH_RAND := 0.4  ## AP133: Rand der Nahschicht als Anteil der Kachel (statt 0,7): Kacheln, deren Mitte weiter weg liegt, zeigen schon die Kiste

@@ -54,6 +54,7 @@ Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt
 | V48 | 2026-12-16 | **„mach weiter, Nahgras senken“** – Vorschlag (Claude): Radius des Nahgrases 20 m statt 28 m, als Konstante `GRAS_RADIUS` (AP139, Plan §24). |
 | V49 | 2026-12-16 | **„mach weiter, Wartende senken“** – Vorschlag (Claude): Leute werfen keinen Schatten mehr, Sichtweite 140 m statt 260 m; neues Luftbild je Ort im Bildlauf (AP140, Plan §25). |
 | V50 | 2026-12-16 | **„mach weiter, Hafen_Container senken (pass auf jetzt wie du Credits sparst, mach viel mit meshy, die credits gehen kaum weg. ich hab nur ein 22€ plan)“** – Vorschlag (Claude): Container mit Rippen nur bis 120 m, dahinter eine Kiste; dafür war kein Meshy-Aufruf nötig, es wurden 0 Credits ausgegeben (AP141, Plan §26). |
+| V51 | 2026-12-16 | **„mach weiter, Draw Calls senken“** – Vorschlag (Claude): Sonne mit zwei statt vier Schattenstufen (erste bis 19 m), ferne Haus-Schichten ohne Schatten; neue Messflags für Draw Calls (AP142, Plan §27). |
 
 ## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
 

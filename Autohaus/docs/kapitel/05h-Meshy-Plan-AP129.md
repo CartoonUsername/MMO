@@ -276,3 +276,17 @@ Vorschlag (Claude). Ein Container hatte 31 Kisten (Wand, 28 Rippen, Tür), also 
 **Credits:** kein Meshy-Aufruf, 0 Credits; reine Geometrie-Verringerung. Meshy-Container wären im Verhältnis teurer (ein Modell ~4.000 Dreiecke gegen 372 der Rippenform).
 
 **Rest:** Draw Calls (811) durch Zusammenlegen kleiner MultiMeshes; Fernform der Linden.
+
+## 27. AP142 Draw Calls senken (V51, gemessen)
+
+Vorschlag (Claude). **Befund:** Die Ablation (mit 90 Frames Wartezeit, sonst steigen die Zähler noch) zeigt: alle Weltgruppen (Häuser, Bäume, Natur, Requisiten, Leben …) zusammen machen nur rund 170 der 805 Draw Calls an der Hofkamera aus (Häuser `Haus_M_` 78); der Rest sind Hof, Verkehr (38 Draw Calls, 263.580 Dreiecke) und vor allem die vier Schattenstufen der Sonne, die jedes Objekt erneut zeichnen.
+
+**Änderung:** `licht.gd`: `SHADOW_PARALLEL_2_SPLITS` mit `directional_shadow_split_1` 0,12 (erste Stufe bis rund 19 m bei 160 m Schattenweite; vorher vier Stufen mit 16, 32, 80 m). Dazu Fernschichten ab Nahgrenze 100 m (Häuser) ohne Schatten (`FERN_OHNE_SCHATTEN_AB`).
+
+**Messung (Hofkamera):** 929.064 → 595 Draw Calls (vorher 811) und 689.045 Dreiecke (−26 %); mit `split_1` 0,25 waren es 712 / 748.377 und nahe Schattenkanten sichtbar gröber, mit 0,12 sehen die Kanten an der nahen Fassade wie vorher aus. Walbeker Straße Kamera 1: 367 → 303 Draw Calls, 1.074.626 → 818.360 Dreiecke (−24 %). Das Draw-Call-Budget (600) ist an der Hofkamera erstmals erreicht. Kerntests 135/135, Textprüfer grün.
+
+**Nicht geprüft:** Schatten in 20 bis 160 m sind gröber (eine Stufe statt drei); lange Abendschatten ferner Häuser nicht eigens im Bild verglichen; Einfluss auf die echte GPU-Bildzeit (nur Software-Renderer gemessen).
+
+**Neue Messflags:** `--scheibe-dc 1` (geschätzte Zeichenaufrufe je Gruppe), `--scheibe-ablation autodc` (Knotenzahl je Gruppe), Ablation zeigt Draw-Call-Differenz je Gruppe und blendet auch Knoten direkt unter der Welt aus.
+
+**Rest:** Verkehrsautos (263.580 Dreiecke am Hof, davon viele im Schattendurchgang), Hof (53 Knoten); Dreiecksbudget 350.000 weiter überschritten (689.045).

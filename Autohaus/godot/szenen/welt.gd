@@ -2057,35 +2057,103 @@ func _bilder_scheibe(ordner: String) -> void:
 		var htt := hof.global_transform
 		kamera.global_position = htt * Vector3(-17.0, 6.0, -1.0)
 		kamera.look_at(htt * Vector3(23.0, 1.0, 16.0), Vector3.UP)
-		for i in 5:
+		for i in 90:  # AP142: lange Wartezeit, sonst steigen die Zaehler noch (Shader und Meshes laden nach)
 			await get_tree().process_frame
 		var vorher := int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
+		var vorher_dc := int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 		print("ABLATION start Dreiecke=%d" % vorher)
+		var wkl: Array = []
+		for wk in bauer.get_children():  # AP142: Oberknoten der Welt mit Zahl der Geometrie-Knoten darunter
+			var anz := 0
+			var stapel_k: Array = [wk]
+			while not stapel_k.is_empty():
+				var nk: Node = stapel_k.pop_back()
+				stapel_k.append_array(nk.get_children())
+				if nk is GeometryInstance3D:
+					anz += 1
+			wkl.append([anz, str(wk.name)])
+		wkl.sort()
+		wkl.reverse()
+		for e in wkl.slice(0, 50):
+			print("WELTKIND %5d  %s" % [e[0], e[1]])
 		var praefixe: Array = _argument("--scheibe-ablation").split(",")
-		if praefixe == ["auto"]:  # Gruppen nach Namen ohne Zahlenanhang, die mit den meisten Dreiecken zuerst
+		if praefixe == ["auto"] or praefixe == ["autodc"]:  # Gruppen nach Namen ohne Zahlenanhang, die mit den meisten Dreiecken (autodc: Knoten) zuerst
 			var summe := {}
 			var rx := RegEx.create_from_string("(_-?\\d+)+$")
 			for k in bauer.get_children():
 				var gn := rx.sub(str(k.name), "")
-				summe[gn] = int(summe.get(gn, 0)) + _dreiecke_baum(k)
+				summe[gn] = int(summe.get(gn, 0)) + (_dreiecke_baum(k) if praefixe == ["auto"] else 1)
 			var rang: Array = []
 			for gn in summe:
 				rang.append([summe[gn], gn])
 			rang.sort()
 			rang.reverse()
+			if _argument("--scheibe-ablation") == "autodc":  # nur die Rangliste der Knotenzahlen je Gruppe, dann Ende
+				for r in mini(rang.size(), 60):
+					print("KNOTEN %5d  %s" % [rang[r][0], rang[r][1]])
+				return
 			praefixe = []
-			for r in mini(rang.size(), 40):
+			for r in mini(rang.size(), 60):
 				praefixe.append(rang[r][1])
 		for praefix in praefixe:
-			for k in bauer.get_children():
+			for k in bauer.get_children() + get_children():
 				if str(k.name).begins_with(praefix) and k is Node3D:
 					(k as Node3D).visible = false
 			for i in 10:
 				await get_tree().process_frame
 			var jetzt := int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
-			print("ABLATION ohne %-14s Dreiecke=%d (minus %d) DrawCalls=%d" % [praefix, jetzt, vorher - jetzt,
-				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)])
+			var jetzt_dc := int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
+			print("ABLATION ohne %-24s Dreiecke=%d (minus %d) DrawCalls=%d (minus %d)" % [praefix, jetzt, vorher - jetzt, jetzt_dc, vorher_dc - jetzt_dc])
 			vorher = jetzt
+			vorher_dc = jetzt_dc
+		return
+	if _argument("--scheibe-dc") != "":  # AP142: geschaetzte Zeichenaufrufe je Gruppe: Knoten in Sichtweite und vor der Kamera (Hofkamera)
+		Licht.tageszeit(720.0)
+		var htd := hof.global_transform
+		kamera.global_position = htd * Vector3(-17.0, 6.0, -1.0)
+		kamera.look_at(htd * Vector3(23.0, 1.0, 16.0), Vector3.UP)
+		for i in 10:
+			await get_tree().process_frame
+		var vor := -kamera.global_transform.basis.z
+		var zaehl := {}
+		var rxd := RegEx.create_from_string("(_-?\\d+)+$")
+		var pend: Array = get_children()  # ganze Welt (auch Hof, Verkehr, Figuren)
+		while not pend.is_empty():
+			var kn: Node = pend.pop_back()
+			pend.append_array(kn.get_children())
+			if not (kn is GeometryInstance3D) or not (kn as Node3D).is_visible_in_tree():
+				continue
+			var gi := kn as GeometryInstance3D
+			var mitte := gi.global_transform * gi.get_aabb().get_center()
+			var dd := mitte.distance_to(kamera.global_position)
+			var vor_ok := (mitte - kamera.global_position).normalized().dot(vor) > 0.2 or dd < 60.0
+			var ende := gi.visibility_range_end
+			var beg := gi.visibility_range_begin
+			var sichtbar := (ende <= 0.0 or dd <= ende) and dd >= beg
+			var nur_s := gi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+			var name_g := rxd.sub(str(kn.name), "")
+			if str(kn.name) == "Gebacken":  # text-ok: Knotenname
+				name_g = "Gebacken in " + rxd.sub(str(kn.get_parent().get_parent().name), "") + "/" + rxd.sub(str(kn.get_parent().name), "")  # text-ok: Knotenname
+			if not zaehl.has(name_g):
+				zaehl[name_g] = [0, 0, 0]
+			var flaechen := 1
+			if gi is MeshInstance3D and (gi as MeshInstance3D).mesh != null:
+				flaechen = maxi(1, (gi as MeshInstance3D).mesh.get_surface_count())
+			elif gi is MultiMeshInstance3D and (gi as MultiMeshInstance3D).multimesh != null and (gi as MultiMeshInstance3D).multimesh.mesh != null:
+				flaechen = maxi(1, (gi as MultiMeshInstance3D).multimesh.mesh.get_surface_count())
+			if sichtbar and (vor_ok or gi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF):
+				zaehl[name_g][0] += flaechen
+				if nur_s:
+					zaehl[name_g][2] += 1
+			elif sichtbar:
+				zaehl[name_g][1] += 1
+		var rang_d: Array = []
+		for gn in zaehl:
+			rang_d.append([zaehl[gn][0], gn, zaehl[gn][2]])
+		rang_d.sort()
+		rang_d.reverse()
+		for r in mini(rang_d.size(), 45):
+			print("DCSCHAETZ %4d (davon nur Schatten %3d)  %s" % [rang_d[r][0], rang_d[r][2], rang_d[r][1]])
 		return
 	if _argument("--scheibe-nur") != "":  # AP134: alle Weltknoten aus, dann jede grosse Gruppe allein einblenden (sichtbare Dreiecke je Gruppe)
 		Licht.tageszeit(720.0)

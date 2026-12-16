@@ -79,6 +79,8 @@ static func baue(eltern: Node) -> Environment:
 	sonne.shadow_enabled = true
 	sonne.shadow_blur = 1.5
 	sonne.directional_shadow_max_distance = 160.0
+	sonne.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS  # AP142: zwei statt vier Schattenstufen, jede Stufe zeichnet die Szene erneut
+	sonne.directional_shadow_split_1 = 0.12
 	sonne.directional_shadow_blend_splits = true  # keine sichtbaren Kanten zwischen den Schattenstufen
 	eltern.add_child(sonne)
 	_env = env
