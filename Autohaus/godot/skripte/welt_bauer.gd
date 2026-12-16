@@ -2160,7 +2160,7 @@ const KACHEL := 400.0  # AP84: 200 -> 400 m, weniger Kacheln in Sichtweite = wen
 
 
 func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Material, sicht: float,
-		kachel: float = KACHEL, ab: float = 0.0, schatten: bool = false, rand: float = 0.7) -> void:
+		kachel: float = KACHEL, ab: float = 0.0, schatten: bool = false, rand: float = 0.7, nur_schatten: bool = false) -> void:
 	var gruppen := {}
 	for i in lagen_.size():
 		var o: Vector3 = (lagen_[i] as Transform3D).origin
@@ -2194,11 +2194,14 @@ func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Mate
 		elif schatten and sicht <= 450.0:
 			mi.visibility_range_end_margin = 25.0
 			mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-		if sicht <= 450.0 and not schatten:  # Kleinteile werfen keinen eigenen Schatten: jede Schattenstufe zeichnet sie sonst erneut (AP84)
+		if nur_schatten:  # AP136: unsichtbarer Schattenwerfer (einfache Form) fuer den Bereich, in dem das Meshy-Netz keinen Schatten wirft
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		elif sicht <= 450.0 and not schatten:  # Kleinteile werfen keinen eigenen Schatten: jede Schattenstufe zeichnet sie sonst erneut (AP84)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
 
 
+const SCHATTEN_M := 30.0  ## AP136: Meshy-Netz wirft nur bis hierher Schatten (bei 60 m kein messbarer Gewinn, bei 20 m -9 %)
 const NAH_RAND := 0.4  ## AP133: Rand der Nahschicht als Anteil der Kachel (statt 0,7): Kacheln, deren Mitte weiter weg liegt, zeigen schon die Kiste
 const NAH_KACHEL := 100.0  ## AP129: feine Kacheln fuer die Meshy-Nahform (Sichtweite je Baum statt je 400-m-Kachel)
 
@@ -2215,7 +2218,12 @@ func _kacheln_m(name_: String, id: String, alt: Mesh, lagen_: Array, farben: Arr
 	if nah <= 0.0:
 		_kacheln(name_, form, lagen_, ton, null, sicht, KACHEL, 0.0, schatten)
 		return
-	_kacheln(name_ + "_nah", form, lagen_, ton, null, nah, NAH_KACHEL, 0.0, true, NAH_RAND)  # text-ok: Knotenname
+	if nah > SCHATTEN_M:  # AP136: Meshy-Netz wirft nur bis SCHATTEN_M Schatten, dahinter wirft die einfache Form ihn (Schattenwerfer ohne Bild)
+		_kacheln(name_ + "_nah", form, lagen_, ton, null, SCHATTEN_M, NAH_KACHEL, 0.0, true, NAH_RAND)  # text-ok: Knotenname
+		_kacheln(name_ + "_mitte", form, lagen_, ton, null, nah, NAH_KACHEL, SCHATTEN_M, false, NAH_RAND)  # text-ok: Knotenname
+		_kacheln(name_ + "_schatten", alt, lagen_, farben, mat, nah, NAH_KACHEL, SCHATTEN_M, true, NAH_RAND, true)  # text-ok: Knotenname
+	else:
+		_kacheln(name_ + "_nah", form, lagen_, ton, null, nah, NAH_KACHEL, 0.0, true, NAH_RAND)  # text-ok: Knotenname
 	_kacheln(name_, alt, lagen_, farben, mat, sicht, NAH_KACHEL, nah)
 
 

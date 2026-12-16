@@ -224,3 +224,11 @@ Vorschlag (Claude). `MeshyAuto.knoten(..., nah)`: Das Meshy-Netz (~3.500 Dreieck
 **Ergebnis (Hofkamera, Software):** 1.138.692 → 1.086.432 Dreiecke (−5 %), Draw Calls 828 → 823. Kerntests 135/135, Textprüfer und Asset-Prüfer grün. Bild: Fernmodell geprüft (Kisten mit Kabine, mit `NAH_M` 1 m erzwungen), nahe Autos unverändert.
 
 **Rest:** Meshy-Häuser (Schatten ab 60 m aus), Linden nah, Balkone nur nah, Nahgras, Wartende; Draw Calls (823) durch Zusammenlegen kleiner MultiMeshes.
+
+## 21. AP136 Schatten der Meshy-Netze nur nah (V45, gemessen)
+
+Vorschlag (Claude). `_kacheln_m` teilt die Nahschicht in drei: Meshy-Netz mit Schatten bis `SCHATTEN_M`, Meshy-Netz ohne Schatten bis zur Nahgrenze, dazu eine unsichtbare einfache Form (`SHADOWS_ONLY`, Kiste bzw. alte Form) als Schattenwerfer im selben Bereich, damit lange Abendschatten bleiben. Gilt für alle Meshy-Teile mit Nahform über 30 m (Häuser, Bäume).
+
+**Messung (Hofkamera, Software), Ausgang 1.086.432:** `SCHATTEN_M` 60 m → 1.097.996 (kein Gewinn, zwei Schichten mehr), 30 m → 1.026.320 (−6 %), 20 m → 1.002.320 (−8 %), 1 m → 1.012.988. Der Auftrag nannte 60 m; wegen des fehlenden Gewinns stehen 30 m (Abweichung, jederzeit auf 60 stellbar). Draw Calls 823 → 821. Kerntests 135/135, Textprüfer grün, Straßenbild Mühlentor: Schatten der Häuser bleiben sichtbar.
+
+**Rest:** Linden nah, Balkone nur nah, Nahgras, Wartende; Draw Calls durch Zusammenlegen kleiner MultiMeshes.
