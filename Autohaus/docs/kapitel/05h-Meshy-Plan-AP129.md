@@ -204,3 +204,15 @@ Vorschlag (Claude). **Befund (Ablation, Hofkamera):** Meshy-Mehrfamilienhäuser 
 **Ergebnis (Hofkamera, Software):** 1.725.808 → 1.345.428 Dreiecke (−22 %), Draw Calls 869 → 851. Kerntests 135/135, Textprüfer grün, Straßenbild Mühlentor unverändert gut.
 
 **Weiter über Budget (350.000 / 600).** Rest: Meshy-Häuser, Hafen_Container (~39.000), Balkone und Blumenkästen (~35.000), Wartende (~24.000), Grundstock Boden/Straßen ~0,9 Mio. Nächster Schritt: den Grundstock aufschlüsseln (Boden und Straßen als Gitter?), Draw Calls durch Zusammenlegen kleiner MultiMeshes.
+
+## 19. AP134 Grundstock aufgeschlüsselt (V43, gemessen)
+
+Vorschlag (Claude). **Werkzeug:** `--scheibe-nur 1` blendet alle Weltknoten aus, misst die Basis und blendet dann jede Gruppe (ab 3.000 statischen Dreiecken) allein ein; gewartet wird, bis zwei Bilder denselben Wert liefern (die frühere Ablation schwankte um 3.500 bis 14.000 je Schritt, weil sich Schattenstufen erst nach einigen Bildern setzen). `--scheibe-liste N` zeigt jetzt auch Szene und Hof, namenlose Netze mit Art und Lage.
+
+**Befund:** Die zwei namenlosen Netze für Gehweg und Bordstein (je 21.516 Dreiecke, über die ganze Welt, 5 km) warfen Schatten: Jede Schattenstufe zeichnete sie erneut, zusammen rund 200.000 sichtbare Dreiecke. Basis ohne Weltknoten: ~500.000 (Hof, Szene, 58 Verkehrsautos mit je ~3.500 Dreiecken). 4.096 Dreiecke je Zielring kamen von einem `TorusMesh` mit Standardauflösung (64 x 32), ein Ring je Ort.
+
+**Änderungen:** (1) Gehweg, Bordstein, Flächen- und Bandnetze (`_band`, `_flaeche`) ohne Schattenwurf. (2) Zielringe der Orte und der Zielring mit 32 bis 40 x 4 statt 64 x 32 Segmenten. (3) Messwerkzeug wie oben.
+
+**Ergebnis (Hofkamera, Software):** 1.345.428 → 1.138.692 Dreiecke (−15 %), Draw Calls 851 → 828. Kerntests 135/135, Textprüfer grün, Straßenbild unverändert.
+
+**Rest (sichtbar, grob):** Meshy-Mehrfamilienhäuser ~150.000, Linden nah ~60.000, Verkehr ~50.000 bis 100.000, Nahgras ~50.000, Wartende ~40.000, Hafen_Container ~30.000, Balkone und Blumenkästen. Nächste Hebel: Meshy-Autos im Verkehr nur nah (sonst gebautes Modell), Schatten der Meshy-Häuser ab 60 m aus, Balkone nur in der Nähe.

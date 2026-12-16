@@ -551,6 +551,8 @@ func _ziel_setzen(pos: Vector3, name: String, art: String) -> void:
 	var torus := TorusMesh.new()
 	torus.inner_radius = ZIEL_RADIUS_M - 1.2
 	torus.outer_radius = ZIEL_RADIUS_M
+	torus.rings = 40  # AP134: Standard 64 x 32 = 4.096 Dreiecke je Ring
+	torus.ring_segments = 4
 	ring.mesh = torus
 	ring.position.y = 0.05
 	ring.scale = Vector3(1, 0.05, 1)
@@ -712,6 +714,8 @@ func _ortsring(einfahrt: Vector3, aktion: String) -> void:
 		var torus := TorusMesh.new()
 		torus.inner_radius = 3.6
 		torus.outer_radius = 4.2
+		torus.rings = 32  # AP134
+		torus.ring_segments = 4
 		ring.mesh = torus
 		ring.scale = Vector3(1, 0.05, 1)
 		var mat := StandardMaterial3D.new()
@@ -2028,7 +2032,22 @@ func _bilder_scheibe(ordner: String) -> void:
 		for k in bauer.get_children():
 			var d := _dreiecke_baum(k)
 			if d > 0:
-				tabelle.append([d, str(k.name)])
+				var zusatz := ""
+				if str(k.name).begins_with("@") and k is MeshInstance3D:  # namenlose Netze: Art und Lage zeigen
+					var mk := k as MeshInstance3D
+					zusatz = " [%s Lage=%s Groesse=%s]" % [mk.mesh.get_class() if mk.mesh else "-", str(mk.global_position), str(mk.get_aabb().size)]  # text-ok: Debug
+				tabelle.append([d, str(k.name) + zusatz])
+		for k in get_children():  # AP134: auch alles ausser der Weltgeometrie (Hof, Autos, Figuren): Grundstock der Hofkamera
+			if k != bauer:
+				var dh := _dreiecke_baum(k)
+				if dh > 0:
+					var lage_k := str((k as Node3D).global_position) if k is Node3D else "-"
+					var mesh_k := str((k as MeshInstance3D).mesh) if k is MeshInstance3D else ""
+					tabelle.append([dh, "SZENE " + str(k.name) + " " + k.get_class() + " " + lage_k + " " + mesh_k.left(60)])  # text-ok: Debug
+		for k in hof.get_children():
+			var dh2 := _dreiecke_baum(k)
+			if dh2 > 0:
+				tabelle.append([dh2, "HOF " + str(k.name)])
 		tabelle.sort()
 		tabelle.reverse()
 		for z in mini(tabelle.size(), int(_argument("--scheibe-liste")) if int(_argument("--scheibe-liste")) > 1 else 25):
@@ -2067,6 +2086,41 @@ func _bilder_scheibe(ordner: String) -> void:
 			print("ABLATION ohne %-14s Dreiecke=%d (minus %d) DrawCalls=%d" % [praefix, jetzt, vorher - jetzt,
 				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)])
 			vorher = jetzt
+		return
+	if _argument("--scheibe-nur") != "":  # AP134: alle Weltknoten aus, dann jede grosse Gruppe allein einblenden (sichtbare Dreiecke je Gruppe)
+		Licht.tageszeit(720.0)
+		get_window().size = Vector2i(320, 180)  # Dreiecke haengen nicht von der Aufloesung ab, kleine Bilder sind schneller
+		var htn := hof.global_transform
+		kamera.global_position = htn * Vector3(-17.0, 6.0, -1.0)
+		kamera.look_at(htn * Vector3(23.0, 1.0, 16.0), Vector3.UP)
+		var gruppen_n := {}
+		var statisch := {}
+		var rxn := RegEx.create_from_string("(_-?\\d+)+$")
+		for k in bauer.get_children():
+			if k is Node3D:
+				var gn := rxn.sub(str(k.name), "")
+				if not gruppen_n.has(gn):
+					gruppen_n[gn] = []
+					statisch[gn] = 0
+				gruppen_n[gn].append(k)
+				statisch[gn] += _dreiecke_baum(k)
+				(k as Node3D).visible = false
+		var basis_n := await _stabile_dreiecke()
+		print("NUR basis (ohne Weltknoten) Dreiecke=%d" % basis_n)
+		var ergebnis: Array = []
+		for gn in gruppen_n:
+			if int(statisch[gn]) < 3000:
+				continue
+			for k in gruppen_n[gn]:
+				(k as Node3D).visible = true
+			var n := await _stabile_dreiecke()
+			ergebnis.append([n - basis_n, int(statisch[gn]), gn, gruppen_n[gn].size()])
+			for k in gruppen_n[gn]:
+				(k as Node3D).visible = false
+		ergebnis.sort()
+		ergebnis.reverse()
+		for e in ergebnis:
+			print("NUR sichtbar %8d  gesamt %9d  Knoten %4d  %s" % [e[0], e[1], e[3], e[2]])
 		return
 	var ht := hof.global_transform  # Hof lokal: x 0..46, z 0..34 (hof_bauer.gd)
 	var hof_kamera := [ht * Vector3(-17.0, 6.0, -1.0), ht * Vector3(23.0, 1.0, 16.0)]  # von der Walbeker Strasse, ohne Strassenbaum im Bild
@@ -2341,3 +2395,15 @@ func _mache_lauf_bilder(ordner: String) -> void:
 	_aus_oder_einsteigen()
 	print("LAUF-FERTIG eingestiegen=%s aktiv_ist_auto=%s" % [str(figur == null), str(aktiv == auto)])
 	get_tree().quit()
+
+
+## Dreiecke des letzten Bildes, gewartet bis zwei Bilder hintereinander denselben Wert liefern (Schattenstufen und Sichtweiten setzen sich erst nach einigen Bildern).
+func _stabile_dreiecke() -> int:
+	var letzte := -1
+	for i in 40:
+		await get_tree().process_frame
+		var jetzt := int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
+		if jetzt == letzte and i >= 3:
+			return jetzt
+		letzte = jetzt
+	return letzte

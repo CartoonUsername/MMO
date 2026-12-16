@@ -305,6 +305,7 @@ func _polygon_mesh(poly: Array, y: float, farbe: Color, rauheit: float = 0.95) -
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
 	mi.material_override = _mat(farbe, rauheit)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # AP134: flache Flaechen werfen keinen Schatten, jede Schattenstufe zeichnet sie sonst erneut
 	return mi
 
 
@@ -325,6 +326,7 @@ func _band(linie: Array, breite: float, y: float, mat: Material) -> MeshInstance
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
 	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # AP134
 	return mi
 
 
@@ -1985,10 +1987,12 @@ func _strassenraum() -> void:
 	gm.mesh = gehweg.commit()
 	gm.material_override = _shader_mat(BODEN_SHADER, Color(0.62, 0.61, 0.58))
 	(gm.material_override as ShaderMaterial).set_shader_parameter("trocken", 0.0)
+	gm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # AP134: Gehweg ueber die ganze Welt, vorher in jeder Schattenstufe gezeichnet
 	add_child(gm)
 	var km := MeshInstance3D.new()
 	km.mesh = kante.commit()
 	km.material_override = _mat(Color(0.74, 0.73, 0.70), 0.85)
+	km.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # AP134
 	add_child(km)
 	if not laternen.is_empty():
 		var weiss: Array = []
