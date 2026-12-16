@@ -214,8 +214,9 @@ class Probefahrt(unittest.TestCase):
 class Pruefauftraege(unittest.TestCase):
     """Technikpruefung, Vollcheck und Gutachten am Angebot (2026-11-30, Vorschlag Claude)."""
 
-    def spiel(self, seed="auftrag"):
-        return S.Spiel(seed, MODELL, KANON_KERN, dict(SPIELMODUS, betrugsmuster=False), QUESTS, VERHANDLUNG)
+    def spiel(self, seed="auftrag"):  # AP143: misst nicht die Einkaufsauswahl
+        return S.Spiel(seed, MODELL, KANON_KERN, dict(SPIELMODUS, betrugsmuster=False, einkaufsauswahl=False), QUESTS,
+                       VERHANDLUNG)
 
     def angebot(self, s):
         for _ in range(60):
@@ -551,7 +552,8 @@ class AbendUndRuhetag(unittest.TestCase):
     """Abendabschluss und Sonntag als Ruhetag (AP11, 2026-11-30, Vorschlag Claude)."""
 
     def test_sonntag_ohne_angebote_kunden_und_orte(self):
-        s = S.Spiel("ruhe", MODELL, KANON_KERN, dict(SPIELMODUS, rivalen=False), QUESTS, VERHANDLUNG)
+        s = S.Spiel("ruhe", MODELL, KANON_KERN, dict(SPIELMODUS, rivalen=False, einkaufsauswahl=False), QUESTS,
+                    VERHANDLUNG)  # AP143: misst nicht die Einkaufsauswahl
         while s.spieltag < 7:
             s.schritt()
         self.assertTrue(s.ist_ruhetag())
@@ -811,7 +813,8 @@ class Auktion(unittest.TestCase):
 class GanzeGeschichte(unittest.TestCase):
 
     def test_bot_mit_gespraechen_erreicht_den_epilog(self):
-        s, _ = S.spiele_bot("story-2", 7 * 100, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG)
+        s, _ = S.spiele_bot("story-2", 7 * 100, MODELL, KANON_KERN, QUESTS, DREHBUCH, VERHANDLUNG,
+                            konfig=dict(S.SPIELMODUS_V26))  # AP143: misst nicht die Einkaufsauswahl
         self.assertIsNotNone(s.kapitel[6]["abgeschlossen"])
         self.assertIn("ende_" + s.entscheidungen["wegwahl"], s.gesehen)
         ids = [e["id"] for e in s.protokoll.ereignisse]
@@ -1090,7 +1093,7 @@ class Diagnose(unittest.TestCase):
 
     def test_hinweise_finden_betrug_oft_genug(self):
         """Ueber viele Angebote: Sichtpruefung, Papiere, Historie und Messung decken die meisten Faelle auf."""
-        s = self.spiel(seed="diag-quote")
+        s = self.spiel(konfig=dict(SPIELMODUS, einkaufsauswahl=False), seed="diag-quote")  # AP143: misst nicht die Einkaufsauswahl
         gefunden = gesamt = 0
         for _ in range(7 * 50):
             for a in list(s.angebote):
@@ -1257,7 +1260,7 @@ class ZumVerkaeuferFahren(unittest.TestCase):
     """AP22: wer selbst hingefahren ist, zahlt beim Ansehen keine Wegzeit mehr."""
 
     def test_besucht_ohne_wegzeit(self):
-        s = S.Spiel("besuch", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
+        s = S.Spiel("besuch", MODELL, KANON_KERN, dict(SPIELMODUS, einkaufsauswahl=False), QUESTS, VERHANDLUNG)  # AP143: misst nicht die Einkaufsauswahl
         a = s.angebote[0]
         self.assertTrue(s.befehl({"art": "angebot_besuchen", "angebot": a["id"], "wegzeit_minuten": 18})["ok"])
         self.assertEqual(s.uhr_minuten, S.TAGESUHR["beginn"], "die Fahrzeit bucht die Welt selbst")

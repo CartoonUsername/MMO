@@ -493,3 +493,20 @@ func test_fahrzeugvielfalt_sichten() -> void:
 		kanon_roh, quests, vd)
 	pruefe_gleich(geladen.kanon["segmente"].size(), 15, "Laden: 15 Segmente")
 	pruefe_gleich(geladen.modell["nachfrage"]["preisklassenfaktor_stuetzpunkte"].size(), 12, "Laden: Preisklassen")
+
+
+func test_einkaufsauswahl() -> void:
+	# AP143 (V52): nur Schnaeppchen (Forderung hoechstens einkaufsauswahl.hoechstanteil_promille des Marktwerts) aus den Top-5-Segmenten auf dem Markt, hinter dem
+	# Schalter einkaufsauswahl; dieselben Befehle, Angebote und dieselbe Pruefsumme wie Python.
+	var r := _replay("einkaufsauswahl")
+	var s := _spiele(r)
+	var soll: Dictionary = r["pruefwerte"].duplicate()
+	soll.erase("einkaufsauswahl")
+	_vergleiche(_pruefwerte(s), soll, "einkaufsauswahl")
+	pruefe_gleich(s.einkauf_top_segmente(), r["pruefwerte"]["einkaufsauswahl"]["top_segmente"], "Top-5 wie Python")
+	for a in s.angebote:
+		pruefe_wahr(a["fahrzeug"]["segment"] in s.einkauf_top_segmente(), "Angebot aus Top-Segment")
+		pruefe_wahr(int(a["forderung_cent"]) * 1000 <= int(a["marktwert_cent"]) * int(modell["einkaufsauswahl"][
+			"hoechstanteil_promille"]), "unter der Grenze")
+	var alt := KernSpiel.new("auswahl-probe", modell, kanon_roh, KernSpiel.SPIELMODUS_V26, quests, vd)
+	pruefe_wahr(not alt.konfig.has("einkaufsauswahl"), "V26 ohne Schalter")

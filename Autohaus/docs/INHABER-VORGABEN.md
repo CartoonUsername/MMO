@@ -55,6 +55,7 @@ Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt
 | V49 | 2026-12-16 | **„mach weiter, Wartende senken“** – Vorschlag (Claude): Leute werfen keinen Schatten mehr, Sichtweite 140 m statt 260 m; neues Luftbild je Ort im Bildlauf (AP140, Plan §25). |
 | V50 | 2026-12-16 | **„mach weiter, Hafen_Container senken (pass auf jetzt wie du Credits sparst, mach viel mit meshy, die credits gehen kaum weg. ich hab nur ein 22€ plan)“** – Vorschlag (Claude): Container mit Rippen nur bis 120 m, dahinter eine Kiste; dafür war kein Meshy-Aufruf nötig, es wurden 0 Credits ausgegeben (AP141, Plan §26). |
 | V51 | 2026-12-16 | **„mach weiter, Draw Calls senken“** – Vorschlag (Claude): Sonne mit zwei statt vier Schattenstufen (erste bis 19 m), ferne Haus-Schichten ohne Schatten; neue Messflags für Draw Calls (AP142, Plan §27). |
+| V52 | 2026-12-16 | **„ab jetzt nur noch autos rein machen die ab 95% billiger sind, und top 5 der autohandel autos sind die gut weg gehen“**, auf Nachfrage gewählt: **„Top 5, mind. 30 % günstiger“** | bestätigt; umgesetzt als AP143: Marktangebote nur aus den fünf Klassen mit der größten Nachfrage (Kompakt, Kleinwagen, Mittelklasse, SUV, Kleinstwagen) und höchstens 70 % des Marktwerts, Schalter `einkaufsauswahl`, Zahlen in `preismodell.einkaufsauswahl`; Bot 20 Seeds: Rendite 1,5 % → −3,0 % (Vorschlag Claude) |
 
 ## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
 

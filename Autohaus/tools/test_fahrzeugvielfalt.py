@@ -20,7 +20,7 @@ KANON, QUESTS, VD = R._lade("kanon"), R._lade("quests"), R._lade("verhandlung")
 NEU = {"supersportler", "hypercar", "luxuslimousine", "pickup", "grossraumvan"}
 ALT = {"kleinstwagen", "kleinwagen", "kompaktklasse", "mittelklasse", "obere_mittelklasse", "oberklasse",
        "suv_gelaendewagen", "transporter", "cabrio_roadster", "sportwagen_coupe"}
-AN = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+AN = dict(S.SPIELMODUS_V26, startkasse_cent=10_000_000)
 AUS = dict(S.SPIELMODUS_V25, startkasse_cent=10_000_000)
 
 

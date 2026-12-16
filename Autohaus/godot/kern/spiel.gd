@@ -180,6 +180,15 @@ const SPIELMODUS := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbew
 	"markenvertrag": true, "saisonplanung": true, "rivalen": true, "betrugsmuster": true, "nebenquests": true,
 	"startkasse_cent": KernAusbauDaten.BETRIEBSFUEHRUNG["start"]["kasse_eur"] * 100, "standortbau": true,
 	"immobilienmarkt": true, "nebenquest_ereignisse": true, "mangelhinweise": true, "sammlungen": true,
+	"fahrzeugvielfalt": true, "einkaufsauswahl": true}
+## Der Spielmodus vor der Einkaufsauswahl AP143 (bis 2026-12-16): alle Marktangebote, alle Segmente.
+const SPIELMODUS_V26 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
+	"zahlungsunfaehigkeit": true, "bot_reserve_cent": 800000, "pruefstufen_getrennt": true, "tagesuhr": true,
+	"ruhetag": true, "diagnose": true, "ausbau": true, "immobilien": true, "zweigbetriebe": true, "mitarbeiter": true,
+	"verkaufsprodukte": true, "inserate": true, "einkauf": true, "kundenwerkstatt": true, "rangaufstieg": true,
+	"markenvertrag": true, "saisonplanung": true, "rivalen": true, "betrugsmuster": true, "nebenquests": true,
+	"startkasse_cent": KernAusbauDaten.BETRIEBSFUEHRUNG["start"]["kasse_eur"] * 100, "standortbau": true,
+	"immobilienmarkt": true, "nebenquest_ereignisse": true, "mangelhinweise": true, "sammlungen": true,
 	"fahrzeugvielfalt": true}
 ## Der Spielmodus vor der Fahrzeugvielfalt AP115 (bis 2026-12-03): 10 Segmente, 8 Marken.
 const SPIELMODUS_V25 := {"verkaufsgespraech": "spieler", "fixkosten": true, "wettbewerb": true, "stellplaetze": 7,
@@ -690,9 +699,34 @@ func _neue_angebote() -> void:
 			"marktwert_cent": KernKalkulation.cent(mw), "geprueft": false}
 		if muster != "":
 			a["betrug"] = muster
+		if konfig.get("einkaufsauswahl", false) and not _in_einkaufsauswahl(a):
+			continue  # AP143: nur Schnaeppchen aus den Top-Segmenten kommen auf den Markt
 		angebote.append(a)
 		_schreibe("inserat_gesichtet", {"angebot": a["id"], "quelle": f["einkaufsquelle"], "fahrzeug": a["id"],
 			"preisforderung_eur": eur(forderung), "verkaeufertyp": f["einkaufsquelle"]})
+
+
+## AP143: die Segmente mit der groessten Markttiefe (preismodell.nachfrage.markttiefe_je_marktmonat), so viele wie
+## preismodell.einkaufsauswahl.top_segmente; bei gleicher Tiefe nach Namen. Wie spiel_ref.einkauf_top_segmente.
+func einkauf_top_segmente() -> Array:
+	var tiefe: Dictionary = modell["nachfrage"]["markttiefe_je_marktmonat"]
+	var liste: Array = []
+	for seg in kanon["segmente"]:
+		if tiefe.has(seg):
+			liste.append(seg)
+	liste.sort_custom(func(x, y):
+		var tx := float(tiefe[x])
+		var ty := float(tiefe[y])
+		return tx > ty or (tx == ty and String(x) < String(y)))
+	return liste.slice(0, int(modell["einkaufsauswahl"]["top_segmente"]))
+
+
+## AP143 (V52): ein Marktangebot erscheint nur aus einem Top-Segment und mit einer Forderung von hoechstens
+## preismodell.einkaufsauswahl.hoechstanteil_promille des Marktwerts. Wie spiel_ref._in_einkaufsauswahl.
+func _in_einkaufsauswahl(a: Dictionary) -> bool:
+	var promille := int(modell["einkaufsauswahl"]["hoechstanteil_promille"])
+	return a["fahrzeug"]["segment"] in einkauf_top_segmente() \
+		and int(a["forderung_cent"]) * 1000 <= int(a["marktwert_cent"]) * promille
 
 
 func _forderung(f: Dictionary, marktwert_eur: float, nr: int, tag: Dictionary) -> float:

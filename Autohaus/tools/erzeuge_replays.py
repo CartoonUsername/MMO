@@ -1268,11 +1268,11 @@ NEUE_SEGMENTE = ("supersportler", "hypercar", "luxuslimousine", "pickup", "gross
 
 
 def fahrzeugvielfalt(modell, kanon, quests, drehbuch, vd) -> dict:
-    """Fahrzeugvielfalt (AP115): 70 Spieltage Story-Bot im aktuellen Spielmodus, 15 Segmente und 10 Marken. Der
+    """Fahrzeugvielfalt (AP115): 70 Spieltage Story-Bot im Spielmodus V26 (vor AP143), 15 Segmente und 10 Marken. Der
     Spieler prueft und kauft zusaetzlich das erste bezahlbare Angebot aus einem neuen Segment. Geprueft: welche
     Segmente und Marken angeboten wurden und dass der Kauf gelingt."""
     seed = "replay-fahrzeugvielfalt"
-    konfig = dict(S.SPIELMODUS, startkasse_cent=10_000_000)
+    konfig = dict(S.SPIELMODUS_V26, startkasse_cent=10_000_000)
     s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
     tu = Aufnahme(s)
     for b in S.bot_geschichte(s, drehbuch):
@@ -1311,6 +1311,45 @@ def fahrzeugvielfalt(modell, kanon, quests, drehbuch, vd) -> dict:
             "pruefwerte": dict(pruefwerte(s), fahrzeugvielfalt={"segmente": dict(sorted(segmente.items())),
                                                                 "marken": dict(sorted(marken.items())),
                                                                 "gekauft": gekauft})}
+
+
+def einkaufsauswahl(modell, kanon, quests, drehbuch, vd) -> dict:
+    """Einkaufsauswahl (AP143, V52): 40 Spieltage Story-Bot im aktuellen Spielmodus. Jedes Marktangebot kommt aus
+    einem der Top-5-Segmente und fordert hoechstens preismodell.einkaufsauswahl.hoechstanteil_promille des Marktwerts. Geprueft: Segmente der Angebote,
+    hoechster Anteil der Forderung am Marktwert in Promille und die Zahl der Angebote."""
+    seed = "replay-einkaufsauswahl"
+    konfig = dict(S.SPIELMODUS)
+    s = S.Spiel(seed, modell, kanon, konfig, quests, vd)
+    tu = Aufnahme(s)
+    for b in S.bot_geschichte(s, drehbuch):
+        tu(b)
+    segmente: dict[str, int] = {}
+    gesehen: set[str] = set()
+    hoechst = 0
+    for tag in range(40):
+        for a in s.angebote:
+            if a["id"] not in gesehen:
+                gesehen.add(a["id"])
+                segmente[a["fahrzeug"]["segment"]] = segmente.get(a["fahrzeug"]["segment"], 0) + 1
+                hoechst = max(hoechst, a["forderung_cent"] * 1000 // a["marktwert_cent"])
+        for _ in range(2):
+            for b in S.bot_befehle(s):
+                tu(b)
+        S.bot_gespraech(s, tu)
+        for b in S.bot_nach_kauf(s):
+            tu(b)
+        for b in S.bot_geschichte(s, drehbuch):
+            tu(b)
+        while s.markttag < (tag + 1) * s.faktor:
+            s.schritt()
+    top = s.einkauf_top_segmente()
+    assert gesehen and set(segmente) <= set(top) and hoechst <= int(modell["einkaufsauswahl"]["hoechstanteil_promille"]), (segmente, top, hoechst)
+    return {"name": "einkaufsauswahl", "beschreibung": "Nur Schnaeppchen aus den Top-5-Segmenten auf dem Markt, "
+            "hinter dem Schalter einkaufsauswahl (AP143, 2026-12-16).", "seed": seed, "konfig": konfig,
+            "mit_geschichte": True, "markttage": s.markttag, "befehle": tu.befehle,
+            "pruefwerte": dict(pruefwerte(s), einkaufsauswahl={"segmente": dict(sorted(segmente.items())),
+                                                               "top_segmente": top, "hoechst_promille": hoechst,
+                                                               "angebote": len(gesehen)})}
 
 
 def standortbau(modell, kanon, quests, drehbuch, vd) -> dict:
@@ -1426,7 +1465,7 @@ def erzeuge() -> dict[str, bytes]:
     modell, kanon = P.lade_modell(), _lade("kanon")
     quests, drehbuch, vd = _lade("quests"), _lade("drehbuch"), _lade("verhandlung")
     aus = {}
-    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, betrug, nebenquests, standortbau, immobilienmarkt, rekorde, nebenquest_ereignisse, mangelhinweise, sammlungen, fahrzeugvielfalt, hundert_tage_bot):
+    for f in (erste_woche, pleite_mit_vorwarnung, probefahrt_woche, pruefauftraege, ortsbesuche, weitere_orte, teilehof_spedition, marktbeobachtung, tagesuhr, betrugs_bot, abende, diagnose, zulassung_schrott, spielfigur, ausbau, immobilien, zweigbetriebe, mitarbeiter, verkaufsplus, inserate, einkauf, kundenwerkstatt, rang, marke, saison, rivalen, betrug, nebenquests, standortbau, immobilienmarkt, rekorde, nebenquest_ereignisse, mangelhinweise, sammlungen, fahrzeugvielfalt, einkaufsauswahl, hundert_tage_bot):
         daten = f(modell, kanon, quests, drehbuch, vd)
         daten["_hinweis"] = "ERZEUGT von tools/erzeuge_replays.py aus tools/spiel_ref.py. Nicht von Hand aendern."
         aus[daten["name"] + ".json"] = (json.dumps(daten, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")

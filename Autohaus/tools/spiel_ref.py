@@ -375,7 +375,7 @@ SPIELMODUS = {"verkaufsgespraech": "spieler", "fixkosten": True, "wettbewerb": T
               # Startkapital (AP47): voller Hof braucht rund 60.000 EUR Umlaufvermoegen; Zahl in betriebsfuehrung.json
               "startkasse_cent": AD.lade()["betriebsfuehrung"]["start"]["kasse_eur"] * 100,
               "standortbau": True, "immobilienmarkt": True, "nebenquest_ereignisse": True, "mangelhinweise": True,
-              "sammlungen": True, "fahrzeugvielfalt": True}
+              "sammlungen": True, "fahrzeugvielfalt": True, "einkaufsauswahl": True}
 # Die Schalter in der Reihenfolge, in der sie dazukamen. SPIELMODUS_Vn ist der Spielmodus vor dem n-ten Schalter;
 # Golden-Vektoren und Replays aus dieser Zeit laufen weiter damit und bleiben unveraendert gueltig (in Godot stehen
 # dieselben Stande als feste Woerterbuecher).
@@ -383,7 +383,8 @@ SCHALTER_FOLGE = ("pruefstufen_getrennt", "tagesuhr", "ruhetag", "diagnose", "au
                   "mitarbeiter", "verkaufsprodukte", "inserate", "einkauf",
                   "kundenwerkstatt", "rangaufstieg", "markenvertrag", "saisonplanung", "rivalen", "betrugsmuster",
                   "nebenquests", "startkasse_cent", "standortbau",
-                  "immobilienmarkt", "nebenquest_ereignisse", "mangelhinweise", "sammlungen", "fahrzeugvielfalt")
+                  "immobilienmarkt", "nebenquest_ereignisse", "mangelhinweise", "sammlungen", "fahrzeugvielfalt",
+                  "einkaufsauswahl")
 
 
 def _modus_vor(schalter: str) -> dict:
@@ -416,6 +417,7 @@ SPIELMODUS_V22 = _modus_vor("nebenquest_ereignisse")  # Replay des Immobilienmar
 SPIELMODUS_V23 = _modus_vor("mangelhinweise")       # Replay der Nebenquest-Ereignisse (AP53)
 SPIELMODUS_V24 = _modus_vor("sammlungen")           # Replay der Mangelhinweise (AP54)
 SPIELMODUS_V25 = _modus_vor("fahrzeugvielfalt")     # Replay der Sammlungen (AP55): 10 Segmente, 8 Marken
+SPIELMODUS_V26 = _modus_vor("einkaufsauswahl")      # Replay der Fahrzeugvielfalt (AP115): alle Angebote, alle Segmente
 
 
 def kanon_sicht(kanon_roh: dict, konfig: dict) -> dict:
@@ -538,6 +540,20 @@ class Spiel:
             return None
         return self.modell["fahrzeugvielfalt"]["segmentgewicht"]
 
+    def einkauf_top_segmente(self) -> list[str]:
+        """AP143: die Segmente mit der groessten Markttiefe (preismodell.nachfrage.markttiefe_je_marktmonat), so viele
+        wie preismodell.einkaufsauswahl.top_segmente; bei gleicher Tiefe nach Namen."""
+        tiefe = self.modell["nachfrage"]["markttiefe_je_marktmonat"]
+        segmente = sorted((s for s in self.kanon["segmente"] if s in tiefe), key=lambda s: (-float(tiefe[s]), s))
+        return segmente[:int(self.modell["einkaufsauswahl"]["top_segmente"])]
+
+    def _in_einkaufsauswahl(self, a: dict) -> bool:
+        """AP143 (Inhaberwunsch V52): ein Marktangebot erscheint nur, wenn es aus einem Top-Segment kommt und die
+        Forderung hoechstens preismodell.einkaufsauswahl.hoechstanteil_promille des Marktwerts betraegt."""
+        cfg = self.modell["einkaufsauswahl"]
+        return (a["fahrzeug"]["segment"] in self.einkauf_top_segmente()
+                and a["forderung_cent"] * 1000 <= a["marktwert_cent"] * int(cfg["hoechstanteil_promille"]))
+
     def fixkosten_je_markttag_cent(self) -> int:
         """preismodell.fixkosten fuer den Haendlerrang, ohne Angestellte (der Inhaber arbeitet allein)."""
         cfg = self.modell["fixkosten"]
@@ -590,6 +606,8 @@ class Spiel:
                  "marktwert_cent": cent(mw), "geprueft": False}
             if muster:
                 a["betrug"] = muster
+            if self.konfig.get("einkaufsauswahl", False) and not self._in_einkaufsauswahl(a):
+                continue  # AP143: nur Schnaeppchen aus den Top-Segmenten kommen auf den Markt
             self.angebote.append(a)
             neu.append(self._schreibe("inserat_gesichtet", {
                 "angebot": a["id"], "quelle": f.einkaufsquelle, "fahrzeug": a["id"],
