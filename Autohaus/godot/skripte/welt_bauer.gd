@@ -1889,7 +1889,7 @@ func _parkende_autos() -> void:
 		var plaene: Array = FahrzeugFormen.mit_basis(typ_id)
 		var plan: Dictionary = plaene[int(_hash(q, 33.0) * plaene.size()) % plaene.size()] if not plaene.is_empty() else typen[typ_id]
 		var meshy_id := MeshyAuto.id_fuer(typ_id, _hash(q, 37.0))  # AP129e
-		var meshy_kopie: Node3D = MeshyAuto.knoten(meshy_id, plan, Daten.farbe(farbe), 220.0 * _sicht_faktor) if meshy_id != "" else null
+		var meshy_kopie: Node3D = MeshyAuto.knoten(meshy_id, plan, Daten.farbe(farbe), 220.0 * _sicht_faktor, MeshyAuto.NAH_M * _sicht_faktor) if meshy_id != "" else null
 		var schluessel := str(plan.get("modell", typ_id)) + ":" + farbe
 		if meshy_kopie != null:
 			meshy_kopie.name = "Parkend_%d" % n  # text-ok: Knotenname

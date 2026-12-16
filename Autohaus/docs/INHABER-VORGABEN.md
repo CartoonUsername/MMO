@@ -47,6 +47,7 @@ Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt
 | V41 | 2026-12-15 | **„geh auf google maps und schau dir die häuser und straßen strukturen an und bau dir nach und das was du vorschlägst“**, danach **„aus deinem Wissen als Vorschlag anlegen“** – Google Maps ist von hier nicht erreichbar und seine Daten dürfen nicht nachgebaut werden; Vorschlag (Claude): Hausreihen nach deutschen Städten aus eigenem Wissen (AP132, Plan §17). |
 | V42 | 2026-12-15 | **„mach weiter, Dreiecksbudget wieder senken“** – Vorschlag (Claude): Nahschicht der Meshy-Häuser nur bis 130 m und mit engerem Kachelrand, Linde nah 50 m, Hügel und Gras gröber (AP133, Plan §18). |
 | V43 | 2026-12-16 | **„mach weiter, Grundstock aufschlüsseln“** – Vorschlag (Claude): Ablation mit Einzelmessung je Gruppe (`--scheibe-nur`), flache Weltflächen ohne Schattenwurf, Zielringe mit wenigen Segmenten (AP134, Plan §19). |
+| V44 | 2026-12-16 | **„mach weiter, Verkehrsautos nur nah aus Meshy“** – Vorschlag (Claude): Meshy-Netz der Verkehrs- und Parkautos nur bis 70 m, weiter weg ein Fernmodell aus zwei Kisten (AP135, Plan §20). |
 
 ## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
 

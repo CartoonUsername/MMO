@@ -216,3 +216,11 @@ Vorschlag (Claude). **Werkzeug:** `--scheibe-nur 1` blendet alle Weltknoten aus,
 **Ergebnis (Hofkamera, Software):** 1.345.428 → 1.138.692 Dreiecke (−15 %), Draw Calls 851 → 828. Kerntests 135/135, Textprüfer grün, Straßenbild unverändert.
 
 **Rest (sichtbar, grob):** Meshy-Mehrfamilienhäuser ~150.000, Linden nah ~60.000, Verkehr ~50.000 bis 100.000, Nahgras ~50.000, Wartende ~40.000, Hafen_Container ~30.000, Balkone und Blumenkästen. Nächste Hebel: Meshy-Autos im Verkehr nur nah (sonst gebautes Modell), Schatten der Meshy-Häuser ab 60 m aus, Balkone nur in der Nähe.
+
+## 20. AP135 Verkehrsautos nur nah aus Meshy (V44, gemessen)
+
+Vorschlag (Claude). `MeshyAuto.knoten(..., nah)`: Das Meshy-Netz (~3.500 Dreiecke, mit Schatten) erscheint nur bis `NAH_M` = 70 m (weiche Überblendung), darüber ein Fernmodell aus zwei Kisten (Unterbau und Kabine, 24 Dreiecke, ohne Schatten, Lack kräftiger getönt) bis zur Sichtweite. Gilt für Verkehr (`verkehr.gd`) und parkende Wagen (`welt_bauer.gd`); die Hof-Katalogautos bleiben gebaut.
+
+**Ergebnis (Hofkamera, Software):** 1.138.692 → 1.086.432 Dreiecke (−5 %), Draw Calls 828 → 823. Kerntests 135/135, Textprüfer und Asset-Prüfer grün. Bild: Fernmodell geprüft (Kisten mit Kabine, mit `NAH_M` 1 m erzwungen), nahe Autos unverändert.
+
+**Rest:** Meshy-Häuser (Schatten ab 60 m aus), Linden nah, Balkone nur nah, Nahgras, Wartende; Draw Calls (823) durch Zusammenlegen kleiner MultiMeshes.

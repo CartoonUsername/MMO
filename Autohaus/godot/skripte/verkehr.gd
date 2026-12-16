@@ -144,7 +144,7 @@ func _baue(typen: Dictionary, farben: Array, sicht: float) -> void:
 			optik = FahrzeugZustand.zufaellig(zd, "verkehr", _anteil([sim.rng.seed, i, "stufe"]), _anteil([sim.rng.seed, i, "alter"]), i * 37 + 11)
 			zustand = FahrzeugZustand.baudaten(optik)
 		var meshy_id := MeshyAuto.id_fuer(str(typ.get("basis", "")), _anteil([sim.rng.seed, i, "meshy"]))  # AP129e
-		var modell: Node3D = MeshyAuto.knoten(meshy_id, typ, lack, sicht) if meshy_id != "" else null
+		var modell: Node3D = MeshyAuto.knoten(meshy_id, typ, lack, sicht, MeshyAuto.NAH_M) if meshy_id != "" else null
 		if modell != null:
 			modell.rotation_degrees = Vector3(0, 180, 0)  # wie das gebaute Modell: Front -Z, Fahrtrichtung +Z
 		else:
