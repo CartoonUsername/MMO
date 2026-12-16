@@ -266,3 +266,13 @@ Vorschlag (Claude). Ablation: „Leben_Wartende“ kostet am Hof 25.874 Dreiecke
 **Nebenbefund:** `--scheibe-orte` macht zusätzlich ein Luftbild (`scheibe-7b-luft-…`). Das Luftbild des Hofs zeigt: Hof und Hausreihen überlappen nicht; die Hofkamera schaut nur an einem Nachbarhaus vorbei.
 
 **Rest:** Hafen_Container; Draw Calls (809); Fernform der Linden.
+
+## 26. AP141 Hafen_Container senken (V50, gemessen)
+
+Vorschlag (Claude). Ein Container hatte 31 Kisten (Wand, 28 Rippen, Tür), also 372 Dreiecke, und war bis 1.500 m in 400-m-Kacheln sichtbar. Jetzt: Nahform mit Rippen nur bis `CONTAINER_NAH` 120 m (100-m-Kacheln), dahinter `container_fern()` aus einer Kiste (12 Dreiecke) bis 1.500 m.
+
+**Messung (Hofkamera):** 966.864 → 929.064 Dreiecke (−3,9 %), Draw Calls 809 → 811 (zwei Kachelschichten mehr). Bilder am Kai (30 m, 190 m): Rippen nah sichtbar, in der Ferne gleiche Farben. Kerntests 135/135, Textprüfer grün.
+
+**Credits:** kein Meshy-Aufruf, 0 Credits; reine Geometrie-Verringerung. Meshy-Container wären im Verhältnis teurer (ein Modell ~4.000 Dreiecke gegen 372 der Rippenform).
+
+**Rest:** Draw Calls (811) durch Zusammenlegen kleiner MultiMeshes; Fernform der Linden.

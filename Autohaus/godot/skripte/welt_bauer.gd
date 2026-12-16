@@ -1842,7 +1842,8 @@ func _hafen() -> void:
 	for i in stapel.size():
 		weiss_p.append(Color.WHITE)
 	_kacheln("Hafen_Kran", WeltRequisiten.hafenkran(), kraene, weiss_k, mat, 3000.0)  # text-ok: Knotenname
-	_kacheln("Hafen_Container", WeltRequisiten.container(), behaelter, farben, mat, 1500.0)  # text-ok: Knotenname
+	_kacheln("Hafen_Container_nah", WeltRequisiten.container(), behaelter, farben, mat, CONTAINER_NAH, NAH_KACHEL, 0.0, false, NAH_RAND)  # text-ok: Knotenname
+	_kacheln("Hafen_Container", WeltRequisiten.container_fern(), behaelter, farben, mat, 1500.0, NAH_KACHEL, CONTAINER_NAH)  # text-ok: Knotenname
 	_kacheln_m("Hafen_Paletten", "paletten", WeltRequisiten.paletten(), stapel, weiss_p, mat, 300.0)  # text-ok: Knotenname
 	statistik["hafen"] = {"kraene": kraene.size(), "container": behaelter.size(), "paletten": stapel.size()}
 
@@ -2202,6 +2203,7 @@ func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Mate
 		add_child(mi)
 
 
+const CONTAINER_NAH := 120.0  # AP141: Containerrippen nur nah, dahinter eine Kiste
 const SCHATTEN_M := 30.0  ## AP136: Meshy-Netz wirft nur bis hierher Schatten (bei 60 m kein messbarer Gewinn, bei 20 m -9 %)
 const NAH_RAND := 0.4  ## AP133: Rand der Nahschicht als Anteil der Kachel (statt 0,7): Kacheln, deren Mitte weiter weg liegt, zeigen schon die Kiste
 const NAH_KACHEL := 100.0  ## AP129: feine Kacheln fuer die Meshy-Nahform (Sichtweite je Baum statt je 400-m-Kachel)

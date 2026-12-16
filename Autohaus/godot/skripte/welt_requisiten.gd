@@ -415,6 +415,13 @@ static func container() -> ArrayMesh:
 	return _fertig(st)
 
 
+## Container aus der Ferne (AP141): eine einzige Kiste, 12 statt 372 Dreiecke; Farbe wie Rippen und Wand gemittelt.
+static func container_fern() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(2.44, 2.59, 12.2), Vector3(0, 1.295, 0), Color(0.93, 0.93, 0.93))
+	return _fertig(st)
+
+
 ## Portalkran am Kai (Nr. 41): vier Beine, Portal, Ausleger uebers Wasser (-Z), Fuehrerhaus.
 static func hafenkran() -> ArrayMesh:
 	var st := _neu()
