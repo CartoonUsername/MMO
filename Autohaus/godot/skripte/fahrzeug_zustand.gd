@@ -131,7 +131,7 @@ static func _hat_lack(mi: MeshInstance3D) -> bool:
 
 
 static func _ist_lack(m: Material) -> bool:
-	return m is ShaderMaterial and (m as ShaderMaterial).shader == FahrzeugModell.LACK_SHADER
+	return m is ShaderMaterial and (m as ShaderMaterial).shader in [FahrzeugModell.LACK_SHADER, MeshyAuto.LACK_SHADER]
 
 
 # ------------------------------------------------------------------ Laufzeit (Autoload Daten)

@@ -1,0 +1,62 @@
+// AP146 (Vorschlag Claude, V63): Meshy-Auto mit umfaerbbarem Lack. Die Maske (tools/baue_meshy_autos.py) sagt je
+// Texel: R = Lack, G = Helligkeit des Lacks / 2, B = Glas. Lack bekommt die Farbe des Fahrzeugs mit der gemalten
+// Schattierung, Glas wird dunkel und spiegelnd, der Rest bleibt wie im Modell. Zustandsschichten wie autolack.
+shader_type spatial;
+render_mode cull_disabled;
+
+uniform sampler2D tex_farbe : source_color, filter_linear_mipmap_anisotropic;
+uniform sampler2D tex_maske : hint_default_black, filter_linear_mipmap;
+uniform sampler2D tex_normal : hint_normal, filter_linear_mipmap;
+uniform sampler2D tex_orm : hint_default_white, filter_linear_mipmap;  // glTF: G Rauheit, B Metall
+uniform vec3 farbe : source_color = vec3(0.6, 0.1, 0.1);
+uniform float rauheit = 0.3;
+uniform float metall = 0.15;
+uniform float klarlack = 0.8;
+uniform float klarlack_rauheit = 0.06;
+uniform float flakes = 0.3;
+uniform float hoehe_halb = 0.7;  // Netz liegt mittig, die Zustandsschichten rechnen ab Boden
+#include "res://shader/lackschichten.gdshaderinc"
+
+varying vec3 op;
+varying vec3 on;
+
+void vertex() {
+	op = VERTEX + vec3(0.0, hoehe_halb, 0.0);
+	on = NORMAL;
+}
+
+void fragment() {
+	vec3 t = texture(tex_farbe, UV).rgb;
+	vec3 m = texture(tex_maske, UV).rgb;
+	vec3 orm = texture(tex_orm, UV).rgb;
+	float lack = m.r;
+	float glas = m.b * (1.0 - lack);
+	float ndv = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
+	float schatten = pow(clamp(m.g * 2.0, 0.35, 1.4), 2.2);
+	vec3 lackfarbe = mix(farbe * farbe * 0.85, farbe, pow(ndv, 0.55)) * schatten;
+	vec3 rest = mix(t, t * 0.22 + vec3(0.008, 0.012, 0.018), glas);
+	vec3 grund = mix(rest, lackfarbe, lack);
+	vec3 c = grund;
+	float rau = mix(mix(orm.g, 0.04, glas), rauheit, lack);
+	float met = mix(mix(orm.b, 0.2, glas), metall, lack);
+	float kl = klarlack * max(lack, glas);
+	float kl_rau = klarlack_rauheit;
+	float ro;
+	vec3 kipp;
+	zustandsschichten(op, on, c, rau, met, kl, kl_rau, ro, kipp);
+	// Rost und Kratzer gehoeren auf den Lack, nicht auf Reifen und Scheiben
+	c = mix(mix(grund, c, 0.12), c, lack);
+	ro *= lack;
+	if (abnutzung.w > 0.5) {
+		NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX) * (MODEL_NORMAL_MATRIX * kipp));
+	}
+	NORMAL_MAP = texture(tex_normal, UV).rgb;
+	vec3 q = op * 650.0;
+	float fade = clamp(1.0 - length(fwidth(q)) * 0.6, 0.0, 1.0);
+	float s = step(0.84, fract(sin(dot(floor(q), vec3(12.9898, 78.233, 37.719))) * 43758.5453)) * flakes * fade * lack * (1.0 - ro);
+	ALBEDO = c + vec3(s * 0.12);
+	METALLIC = clamp(mix(met, 0.0, ro) + s * 0.55, 0.0, 1.0);
+	ROUGHNESS = mix(rau, 0.12, s);
+	CLEARCOAT = kl;
+	CLEARCOAT_ROUGHNESS = kl_rau;
+}

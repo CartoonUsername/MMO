@@ -28,7 +28,14 @@ static func baue(typ: Dictionary, lack: Color, zustand: Dictionary, bauform: Str
 		staub.position = Vector3(0, float(typ["hoehe"]) + 0.006, 0)
 		wurzel.add_child(staub)
 
-	# Klickkoerper: unsichtbarer Quader in Fahrzeuggroesse, damit man das Auto anklicken kann
+	wurzel.add_child(klickkoerper(typ))
+	return wurzel
+
+
+## Unsichtbarer Quader in Fahrzeuggroesse, damit man das Auto anklicken kann.
+static func klickkoerper(typ: Dictionary) -> StaticBody3D:
+	var laenge := float(typ["laenge"])
+	var breite := float(typ["breite"])
 	var koerper := StaticBody3D.new()
 	koerper.name = "Klickbereich"
 	koerper.collision_layer = 2
@@ -39,9 +46,7 @@ static func baue(typ: Dictionary, lack: Color, zustand: Dictionary, bauform: Str
 	form.shape = quader
 	form.position = Vector3(0, float(typ["hoehe"]) * 0.5, 0)
 	koerper.add_child(form)
-	wurzel.add_child(koerper)
-
-	return wurzel
+	return koerper
 
 
 static func _material(farbe: Color, rauheit: float, metall: float, leuchten: Color = Color.BLACK) -> StandardMaterial3D:

@@ -339,8 +339,11 @@ func _verkaufsraum(p: Vector3, b: float, h: float, t: float, farbe: Color, id: S
 		var podest := _zylinder(2.9, 0.12, Color(0.70, 0.70, 0.72), 0.3, 0.3)
 		podest.position = p + (w[2] as Vector3) + Vector3(0, 0.06, 0)
 		add_child(podest)
-		var modell := FahrzeugModell.baue(typen[w[0]], Daten.farbe(str(w[1])), {"schmutz": 0.0, "glanz": 0.95})
-		FahrzeugModell.backe(modell)
+		var neuwertig := {"schmutz": 0.0, "glanz": 0.95}
+		var modell := MeshyAuto.hof_knoten(MeshyAuto.id_fuer(str(w[0]), 0.0), typen[w[0]], Daten.farbe(str(w[1])), neuwertig)
+		if modell == null:
+			modell = FahrzeugModell.baue(typen[w[0]], Daten.farbe(str(w[1])), neuwertig)
+			FahrzeugModell.backe(modell)
 		modell.position = p + (w[2] as Vector3) + Vector3(0, 0.12, 0)
 		modell.rotation_degrees = Vector3(0, float(w[3]), 0)
 		modell.name = "Ausstellung_" + str(w[0])  # text-ok: Knotenname
@@ -583,12 +586,15 @@ func _fahrzeuge() -> void:
 		if not zd.is_empty():
 			optik = FahrzeugZustand.aus_stufe(zd, stufe, float(int(zd["bezugsjahr"]) - int(f.get("baujahr", 2015))), hash(str(f.get("id", ""))))
 			zustand = FahrzeugZustand.baudaten(optik)
-		var knoten := FahrzeugBauer.baue(
-			typ,
-			Daten.farbe(String(f.get("farbe", "grau"))),
-			zustand,
-			""
-		)
+		var lack := Daten.farbe(String(f.get("farbe", "grau")))
+		# AP146: Meshy-Modell; ein platter Reifen ist daran nicht darstellbar, dann bleibt das gebaute Modell
+		var knoten: Node3D = null
+		if not bool(zustand.get("platt", false)):
+			knoten = MeshyAuto.hof_knoten(MeshyAuto.id_fuer(str(f.get("typ", "")), float(absi(hash(str(f.get("id", "")))) % 1000) / 1000.0), typ, lack, zustand)
+		if knoten == null:
+			knoten = FahrzeugBauer.baue(typ, lack, zustand, "")
+		else:
+			knoten.add_child(FahrzeugBauer.klickkoerper(typ))
 		if not optik.is_empty():
 			FahrzeugZustand.anwenden(knoten, optik)
 		knoten.position = info["pos"] + Vector3(0, float(f.get("angehoben", 0.0)), 0)

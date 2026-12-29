@@ -313,15 +313,16 @@ func _zustandsfarben(an: bool) -> void:
 		if not kind.name.begins_with("Fahrzeug_"):
 			continue
 		var f: Dictionary = kind.get_meta("fahrzeug")
-		for teil in kind.get_children():
-			if teil is MeshInstance3D and teil.name == "Karosserie":
-				var m: StandardMaterial3D = teil.material_override
-				if an:
-					if not teil.has_meta("alt"):
-						teil.set_meta("alt", m.albedo_color)
-					m.albedo_color = skala[int(f.get("zustand", 3))]
-				elif teil.has_meta("alt"):
-					m.albedo_color = teil.get_meta("alt")
+		for teil in kind.find_children("*", "MeshInstance3D", true, false):  # text-ok: Klassenname
+			var m := (teil as MeshInstance3D).material_override as ShaderMaterial
+			if m == null or not m.shader in [FahrzeugModell.LACK_SHADER, MeshyAuto.LACK_SHADER]:
+				continue
+			if an:
+				if not m.has_meta("alt"):
+					m.set_meta("alt", m.get_shader_parameter("farbe"))
+				m.set_shader_parameter("farbe", skala[int(f.get("zustand", 3))])
+			elif m.has_meta("alt"):
+				m.set_shader_parameter("farbe", m.get_meta("alt"))
 
 
 # ---------------------------------------------------------------- Automatische Pruefung ----

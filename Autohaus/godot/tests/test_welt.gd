@@ -1018,3 +1018,32 @@ func test_platzleben_menschen() -> void:
 	pruefe_wahr(pl.leben.markt != null and pl.leben.fest != null and pl.leben.karussell != null, "Knoten fuer Ortsleben")
 	pl.leben.free()
 	b.free()
+
+
+func test_meshy_autos_stehen_laengs() -> void:
+	# AP146: die Modelle liefern die Laenge entlang X; nach dem Einpassen muss sie entlang Z liegen, sonst sind die
+	# Autos gestaucht (Fehler bis 2026-12-29). Geprueft an den Faktoren: nirgends mehr als 1,6-fach verzerrt.
+	for id in ["auto_kleinwagen", "auto_kompakt", "auto_limousine", "auto_kombi", "auto_suv", "auto_transporter", "auto_pickup", "auto_cabrio", "auto_sportwagen"]:
+		var roh: Node3D = (load(MeshyForm.ORDNER + id + ".glb") as PackedScene).instantiate()
+		var masse: Vector3 = (roh.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).get_aabb().size
+		roh.free()
+		var gedreht := Basis(Vector3.UP, deg_to_rad(MeshyAuto.DREHUNG)) * masse
+		pruefe_wahr(absf(gedreht.z) > absf(gedreht.x) * 1.5, "Laenge entlang Z: " + id)
+	pruefe_wahr((Basis(Vector3.UP, deg_to_rad(MeshyAuto.DREHUNG)) * Vector3.LEFT).is_equal_approx(Vector3.FORWARD), "Front nach -Z")
+
+
+func test_meshy_auto_am_hof_zeigt_den_zustand() -> void:
+	var typ: Dictionary = typen["mittelklasse"]
+	var auto := MeshyAuto.hof_knoten("auto_limousine", typ, Color.RED, {"schmutz": 0.4, "glanz": 0.3})
+	pruefe_wahr(auto != null, "Modell und Maske vorhanden")
+	var teil := auto.get_node("Karosserie") as MeshInstance3D
+	var groesse := teil.mesh.get_aabb().size
+	pruefe_nahe(groesse.z, float(typ["laenge"]), 0.01, "Laenge")
+	pruefe_nahe(groesse.x, float(typ["breite"]), 0.01, "Breite")
+	var radstand := MeshyAuto.radstand(teil.mesh)
+	pruefe_wahr(radstand > groesse.z * 0.5 and radstand < groesse.z * 0.75, "Radstand %.2f" % radstand)
+	var optik := {"kratzer": 0.5, "rost": 0.6, "bleiche": 0.2, "dellen": 2, "schmutz": 0.4, "glanz": 0.3, "saat": 7}
+	pruefe_gleich(FahrzeugZustand.anwenden(auto, optik), 1, "Zustandsschichten gesetzt")
+	pruefe_nahe((teil.get_instance_shader_parameter("abnutzung") as Vector4).y, 0.6, 1e-5, "Rost")
+	auto.free()
+

@@ -1,0 +1,39 @@
+{
+  "_hinweis": "AP146 (Vorschlag Claude, autorisiert, V63): Embleme und marken-aehnliche Kuehlergrills der Meshy-Autos uebermalen und je Modell eine Lackmaske erzeugen. Verarbeitet von tools/baue_meshy_autos.py.",
+  "_quelle": "Masse aus orthografischen Front- und Heckbildern der Modelle (2026-12-29), Masse in Modelleinheiten: y = Hoehe ueber der Modellmitte, z = seitlich; keine Marktdaten.",
+  "version": 1,
+  "rad_radius": 0.155,
+  "glas_ab_anteil": 0.6,
+  "modelle": {
+    "auto_kleinwagen": {"embleme": [
+      {"ende": "vorn", "z": 0.0, "y": -0.056, "rz": 0.032, "ry": 0.032, "fuellung": "farbe", "farbe": [22, 23, 25]},
+      {"ende": "hinten", "z": 0.0, "y": 0.058, "rz": 0.024, "ry": 0.024, "fuellung": "lack"}]},
+    "auto_kompakt": {"embleme": [
+      {"ende": "vorn", "z": 0.0, "y": -0.028, "rz": 0.04, "ry": 0.026, "fuellung": "farbe", "farbe": [22, 23, 25]},
+      {"ende": "hinten", "z": 0.0, "y": 0.09, "rz": 0.042, "ry": 0.028, "fuellung": "lack"}]},
+    "auto_limousine": {"embleme": [
+      {"ende": "vorn", "form": "kasten", "z": 0.002, "y": -0.035, "rz": 0.152, "ry": 0.043, "fuellung": "gitter"},
+      {"ende": "vorn", "z": 0.0, "y": 0.032, "rz": 0.018, "ry": 0.016, "fuellung": "lack"},
+      {"ende": "hinten", "z": 0.0, "y": 0.123, "rz": 0.022, "ry": 0.022, "fuellung": "lack"},
+      {"ende": "hinten", "z": 0.175, "y": 0.0, "rz": 0.03, "ry": 0.016, "fuellung": "lack"},
+      {"ende": "hinten", "z": -0.17, "y": 0.0, "rz": 0.03, "ry": 0.016, "fuellung": "lack"},
+      {"ende": "hinten", "form": "kasten", "z": 0.0, "y": 0.022, "rz": 0.068, "ry": 0.028, "fuellung": "farbe", "farbe": [204, 205, 207]}]},
+    "auto_kombi": {"embleme": [
+      {"ende": "vorn", "z": 0.0, "y": -0.037, "rz": 0.032, "ry": 0.034, "fuellung": "stege"},
+      {"ende": "hinten", "z": 0.0, "y": 0.069, "rz": 0.03, "ry": 0.03, "fuellung": "lack"},
+      {"ende": "hinten", "form": "kasten", "z": 0.0, "y": 0.012, "rz": 0.07, "ry": 0.024, "fuellung": "farbe", "farbe": [204, 205, 207]}]},
+    "auto_suv": {"embleme": [
+      {"ende": "vorn", "z": 0.0, "y": 0.013, "rz": 0.04, "ry": 0.036, "fuellung": "farbe", "farbe": [17, 18, 21]},
+      {"ende": "hinten", "z": 0.0, "y": 0.098, "rz": 0.03, "ry": 0.034, "fuellung": "farbe", "farbe": [92, 94, 100]}]},
+    "auto_transporter": {"embleme": [
+      {"ende": "vorn", "z": 0.0, "y": 0.0, "rz": 0.058, "ry": 0.034, "fuellung": "gitter"}]},
+    "auto_pickup": {"embleme": [
+      {"ende": "vorn", "z": 0.0, "y": 0.05, "rz": 0.03, "ry": 0.022, "fuellung": "farbe", "farbe": [40, 42, 46]}]},
+    "auto_cabrio": {"embleme": [
+      {"ende": "vorn", "z": 0.0, "y": 0.006, "rz": 0.018, "ry": 0.018, "fuellung": "lack"},
+      {"ende": "vorn", "z": 0.0, "y": -0.063, "rz": 0.018, "ry": 0.026, "fuellung": "lack"},
+      {"ende": "hinten", "z": 0.0, "y": 0.111, "rz": 0.022, "ry": 0.022, "fuellung": "lack"}]},
+    "auto_sportwagen": {"embleme": [
+      {"ende": "vorn", "z": -0.008, "y": -0.072, "rz": 0.026, "ry": 0.02, "fuellung": "lack"}]}
+  }
+}

@@ -1,7 +1,7 @@
 class_name MeshyAuto
 extends RefCounted
-## AP129e (V38, Vorschlag Claude, autorisiert): Meshy-Autos fuer Verkehr und parkende Wagen der Welt (nicht fuer die Hof-Bestandsautos:
-## dort zeigen gebaute Modelle Rost, Dellen und Lack je Baugruppe, AP113/AP114). Das Teil wird in die Masse des Bauplans eingepasst
+## AP129e (V38, Vorschlag Claude, autorisiert): Meshy-Autos fuer Verkehr und parkende Wagen der Welt; seit AP146 (V63) auch auf
+## dem Hof (hof_knoten: umfaerbbarer Lack mit Rost, Dellen und Schmutz). Das Teil wird in die Masse des Bauplans eingepasst
 ## (Laenge, Breite, Hoehe), die Front zeigt nach -Z wie bei FahrzeugModell. Ohne Datei bleibt das gebaute Modell.
 
 const ID_JE_TYP := {
@@ -11,7 +11,8 @@ const ID_JE_TYP := {
 	"transporter": ["auto_transporter"], "grossraumvan": ["auto_transporter"], "pickup": ["auto_pickup"],
 	"cabrio_roadster": ["auto_cabrio"], "sportwagen_coupe": ["auto_sportwagen"], "supersportler": ["auto_sportwagen"],
 	"hypercar": ["auto_sportwagen"]}
-const DREHUNG := 180.0  ## Grad um die Hochachse, damit die Front nach -Z zeigt (Meshy liefert die Front nach +Z)
+const DREHUNG := -90.0  ## Grad um die Hochachse, damit die Front nach -Z zeigt (diese Modelle liefern die Front nach -X)
+const LACK_SHADER := preload("res://shader/meshy_autolack.gdshader")
 const NAH_M := 70.0  ## AP135: Meshy-Netz nur bis hierher
 static var _cache: Dictionary = {}
 
@@ -105,3 +106,64 @@ static func _fern_material(farbe: Color) -> Material:
 		m.metallic = 0.3
 		_fern_materialien[schluessel] = m
 	return _fern_materialien[schluessel]
+
+
+## AP146: Auto fuer den Hof. zustand wie FahrzeugModell.baue (schmutz, glanz); Kratzer, Rost, Dellen und Ausbleichen
+## setzt danach FahrzeugZustand.anwenden. null, wenn Modell oder Maske fehlen.
+static func hof_knoten(id: String, plan: Dictionary, lack: Color, zustand: Dictionary = {}) -> Node3D:
+	var pfad := MeshyForm.ORDNER + id + "_maske.png"
+	if id == "" or not ResourceLoader.exists(pfad):
+		return null
+	var b := float(plan["breite"])
+	var h := float(plan["hoehe"])
+	var l := float(plan["laenge"])
+	var schluessel := "roh|%s|%.2f|%.2f|%.2f" % [id, b, h, l]
+	if not _cache.has(schluessel):
+		var kiste := BoxMesh.new()
+		kiste.size = Vector3(b, h, l)
+		_cache[schluessel] = MeshyForm.passend(id, kiste, "kiste", DREHUNG)
+	var mesh: Mesh = _cache[schluessel]
+	if mesh == null:
+		return null
+	var quelle := mesh.surface_get_material(0) as BaseMaterial3D
+	if quelle == null:
+		return null
+	var glanz := float(zustand.get("glanz", 0.6))
+	var m := ShaderMaterial.new()
+	m.shader = LACK_SHADER
+	m.set_shader_parameter("tex_farbe", quelle.albedo_texture)
+	m.set_shader_parameter("tex_maske", load(pfad))
+	m.set_shader_parameter("tex_normal", quelle.normal_texture)
+	m.set_shader_parameter("tex_orm", quelle.roughness_texture)
+	m.set_shader_parameter("farbe", lack)
+	m.set_shader_parameter("rauheit", clampf(0.46 - glanz * 0.24, 0.16, 0.9))
+	m.set_shader_parameter("metall", 0.10 + glanz * 0.12)
+	m.set_shader_parameter("klarlack", clampf(glanz, 0.0, 1.0))
+	m.set_shader_parameter("klarlack_rauheit", clampf(0.30 - glanz * 0.27, 0.03, 0.5))
+	m.set_shader_parameter("flakes", 0.55 if lack.s < 0.2 else 0.25)
+	m.set_shader_parameter("schmutz", float(zustand.get("schmutz", 0.2)))
+	m.set_shader_parameter("hoehe_halb", h * 0.5)
+	var rad := float(plan["raddurchmesser"]) * 0.5
+	m.set_shader_parameter("masse", Vector4(l, b, float(plan["hoehe_unterbau"]), float(plan.get("bodenfreiheit", 0.14))))
+	m.set_shader_parameter("achsen", Vector4(radstand(mesh), rad, rad * 1.2, 0.0))
+	var wurzel := Node3D.new()
+	wurzel.name = "Modell"
+	var mi := MeshInstance3D.new()  # text-ok: Klassenname
+	mi.name = "Karosserie"  # text-ok: Knotenname
+	mi.mesh = mesh
+	mi.material_override = m
+	mi.position = Vector3(0, h * 0.5, 0)
+	wurzel.add_child(mi)
+	return wurzel
+
+
+## Abstand der Achsen im eingepassten Netz: Mittel der Aufstandspunkte vorn und hinten.
+static func radstand(mesh: Mesh) -> float:
+	var unten := mesh.get_aabb().position.y + 0.03
+	var summe := 0.0
+	var anzahl := 0
+	for p in (mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array):
+		if p.y < unten:
+			summe += absf(p.z)
+			anzahl += 1
+	return 2.0 * summe / anzahl if anzahl > 0 else mesh.get_aabb().size.z * 0.6
