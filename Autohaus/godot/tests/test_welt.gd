@@ -1076,3 +1076,34 @@ func test_fahrbares_meshy_auto_hat_drehende_raeder_im_radlauf() -> void:
 		pruefe_wahr(auto.schild_lage.origin.y > float(typ["hoehe"]) * 0.55, "Zettel auf der Scheibe " + id)
 		auto.free()
 
+
+func test_rocketbox_figuren_stehen_aufrecht_mit_beiden_clips() -> void:
+	# AP148: jede Figur hat ein Skelett, die Clips zum Stehen und Gehen und steht in Menschengroesse auf den Fuessen.
+	for i in Statist.ARTEN.size():
+		var person := Statist.baue(i)
+		var name: String = Statist.ARTEN[i]
+		var skelett := person.find_children("*", "Skeleton3D", true, false)
+		pruefe_gleich(skelett.size(), 1, "ein Skelett " + name)
+		var ap := person.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+		for klipp in [Statist.KLIPP_STEHEN, Statist.KLIPP_GEHEN]:
+			pruefe_wahr(ap.has_animation(klipp), "Clip %s bei %s" % [klipp, name])
+		var sk := skelett[0] as Skeleton3D
+		var lage := Transform3D.IDENTITY
+		var k: Node = sk
+		while k != person:
+			lage = (k as Node3D).transform * lage
+			k = k.get_parent()
+		var kopf := (lage * sk.get_bone_global_rest(sk.find_bone("Bip01 Head")).origin).y
+		pruefe_wahr(kopf > 1.3 and kopf < 1.9, "Kopfhoehe %s: %f" % [name, kopf])
+		for klipp in [Statist.KLIPP_STEHEN, Statist.KLIPP_GEHEN]:
+			var anim := ap.get_animation(klipp)
+			var leer := 0
+			for t in anim.get_track_count():
+				if sk.find_bone(String(anim.track_get_path(t).get_concatenated_subnames())) < 0:
+					leer += 1
+			pruefe_gleich(leer, 0, "jede Spur trifft einen Knochen, %s %s" % [name, klipp])
+		var netz := person.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+		for f in netz.mesh.get_surface_count():
+			pruefe_wahr((netz.mesh.surface_get_material(f) as BaseMaterial3D).albedo_texture != null, "Textur %s Flaeche %d" % [name, f])
+		person.free()
+

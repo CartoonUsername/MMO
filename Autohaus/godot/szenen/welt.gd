@@ -484,8 +484,7 @@ func _hof_statisten(hof: Node3D, hofautos: Array) -> void:
 		if h % 3 == 0 and n > 0:
 			continue
 		var art := 1 + h % (Statist.ARTEN.size() - 1)
-		var geht := h % 7 == 1
-		var person := Statist.baue(art, Statist.KLIPP_GEHEN if geht else Statist.KLIPP_STEHEN, float(h % 100) / 100.0)
+		var person := Statist.baue(art, Statist.KLIPP_STEHEN, float(h % 100) / 10.0)  # AP148: niemand geht auf der Stelle
 		var lage := auto.global_transform
 		var boden := Vector3(lage.origin.x, hof.global_position.y, lage.origin.z)
 		person.position = boden + lage.basis.x.normalized() * (float(auto.typ.get("breite", 1.8)) * 0.5 + 0.9) \
