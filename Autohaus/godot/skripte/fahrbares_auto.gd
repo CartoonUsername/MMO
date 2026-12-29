@@ -40,6 +40,8 @@ var antrieb: Antrieb
 var _raeder_zug: Array = []
 var _raeder_lenk: Array = []
 var _raeder: Array = []
+var netz: Mesh  ## AP147: Karosserie des Meshy-Modells (Front -Z, Boden y = 0); null beim gebauten Modell
+var schild_lage := Transform3D()  ## Lage des Preisschilds im Meshy-Modell
 const BREMSANTEIL_VORN := 1.2   ## je Rad vorn; hinten 0,8 (Summe wie vorher, Bremsbalance 60/40)
 const BREMSANTEIL_HINTEN := 0.8
 
@@ -86,10 +88,19 @@ func _baue(lack: Color) -> void:
 	form.position = Vector3(0, bf + 0.05 + (H - bf - 0.05) * 0.5, 0)
 	add_child(form)
 	var basis := {"schmutz": 0.15, "glanz": 0.6} if optik.is_empty() else FahrzeugZustand.baudaten(optik)
-	var modell := FahrzeugModell.baue(typ, lack, basis, "", false)
-	if not OS.get_cmdline_user_args().has("--ohne-backen"):
-		FahrzeugModell.backe(modell)
-		FahrzeugModell.mit_fernmodell(modell, 40.0, 600.0)  # AP84
+	# AP147: Meshy-Modell mit eigenen Raedern aus demselben Netz; ohne Modell bleibt das gebaute
+	var meshy := MeshyAuto.fahr_knoten(MeshyAuto.id_fuer(Antrieb.segment_von(typ), MeshyAuto.wahl(fid)), typ, lack, basis,
+		float(optik.get("reifen_abnutzung", 0.0)))
+	var modell: Node3D
+	if meshy.is_empty():
+		modell = FahrzeugModell.baue(typ, lack, basis, "", false)
+		if not OS.get_cmdline_user_args().has("--ohne-backen"):
+			FahrzeugModell.backe(modell)
+			FahrzeugModell.mit_fernmodell(modell, 40.0, 600.0)  # AP84
+	else:
+		modell = meshy["modell"]
+		netz = meshy["netz"]
+		schild_lage = meshy["schild"]
 	if not optik.is_empty():
 		FahrzeugZustand.anwenden(modell, optik)  # AP114: Kratzer, Rost, Ausbleichen, Dellen
 	modell.rotation_degrees = Vector3(0, 180, 0)
@@ -117,11 +128,16 @@ func _baue(lack: Color) -> void:
 			if w.use_as_steering:
 				_raeder_lenk.append(w)
 			_raeder.append(w)
-			var r := FahrzeugModell.rad(typ, float(optik.get("reifen_abnutzung", 0.0)))
-			if not OS.get_cmdline_user_args().has("--ohne-backen"):
-				FahrzeugModell.backe_teil(r)
-			r.position.x = seite * FahrzeugModell.rad_versatz(typ)  # nur Optik, die Radphysik bleibt auf der Spur
-			w.add_child(r)
+			if meshy.is_empty():
+				var r := FahrzeugModell.rad(typ, float(optik.get("reifen_abnutzung", 0.0)))
+				if not OS.get_cmdline_user_args().has("--ohne-backen"):
+					FahrzeugModell.backe_teil(r)
+				r.position.x = seite * FahrzeugModell.rad_versatz(typ)  # nur Optik, die Radphysik bleibt auf der Spur
+				w.add_child(r)
+			else:
+				var reifen: MeshInstance3D = meshy["raeder"][Vector2i(seite, achse)]
+				reifen.position.x -= w.position.x  # nur entlang der Achse versetzt, die Radphysik bleibt auf der Spur
+				w.add_child(reifen)
 			add_child(w)
 
 

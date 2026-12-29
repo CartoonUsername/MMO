@@ -1047,3 +1047,32 @@ func test_meshy_auto_am_hof_zeigt_den_zustand() -> void:
 	pruefe_nahe((teil.get_instance_shader_parameter("abnutzung") as Vector4).y, 0.6, 1e-5, "Rost")
 	auto.free()
 
+
+func test_fahrbares_meshy_auto_hat_drehende_raeder_im_radlauf() -> void:
+	# AP147: je Segment die Karosserie ohne Raeder, vier runde Raeder nur entlang der Achse versetzt, Zettel und Laub
+	# finden die Karosserie.
+	for id in ["kompaktklasse", "mittelklasse", "oberklasse", "pickup", "suv_gelaendewagen", "sportwagen_coupe"]:
+		var typ: Dictionary = typen[id]
+		var auto := FahrbaresAuto.erzeuge(typ, Color.WHITE, {}, id)
+		pruefe_wahr(auto.netz != null, "Meshy-Modell bei " + id)
+		var r := float(typ["raddurchmesser"]) * 0.5
+		var n := 0
+		for w in auto.get_children().filter(func(k): return k is VehicleWheel3D):
+			var reifen := w.get_node_or_null("Reifen") as MeshInstance3D
+			if reifen == null:
+				continue
+			n += 1
+			var box := reifen.get_aabb()
+			pruefe_nahe(box.size.y, 2.0 * r, 0.03 * r, "Raddurchmesser hoch " + id)
+			pruefe_nahe(box.size.z, 2.0 * r, 0.03 * r, "Raddurchmesser laengs " + id)
+			pruefe_nahe(box.get_center().y, 0.0, 0.02, "Nabe auf der Achse " + id)
+			pruefe_nahe(box.get_center().z, 0.0, 0.02, "Nabe auf der Achse " + id)
+			pruefe_wahr(signf(w.position.x + reifen.position.x) == signf(w.position.x), "Rad auf seiner Seite " + id)
+			var dreiecke: int = reifen.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size() / 3
+			pruefe_wahr(dreiecke > 250 and dreiecke < 550, "Radnetz vollstaendig %s (%d)" % [id, dreiecke])
+		pruefe_gleich(n, 4, "vier Raeder " + id)
+		var y := MeshyAuto.oberkante(auto.netz, 0.0, 0.3)
+		pruefe_wahr(y > float(typ["hoehe"]) * 0.6 and y <= float(typ["hoehe"]) + 0.02, "Dach bei %s: %f" % [id, y])
+		pruefe_wahr(auto.schild_lage.origin.y > float(typ["hoehe"]) * 0.55, "Zettel auf der Scheibe " + id)
+		auto.free()
+

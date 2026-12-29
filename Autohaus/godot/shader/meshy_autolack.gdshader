@@ -59,4 +59,11 @@ void fragment() {
 	ROUGHNESS = mix(rau, 0.12, s);
 	CLEARCOAT = kl;
 	CLEARCOAT_ROUGHNESS = kl_rau;
+	// Innenseiten (sichtbar durch offene Radlaeufe) sind dunkel, nicht lackiert
+	if (!FRONT_FACING) {
+		ALBEDO = vec3(0.004);
+		METALLIC = 0.0;
+		ROUGHNESS = 1.0;
+		CLEARCOAT = 0.0;
+	}
 }

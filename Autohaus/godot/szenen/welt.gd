@@ -243,7 +243,10 @@ func _standzeit_spuren(herbst: float, schnee: float) -> void:
 		if typ.is_empty():
 			continue
 		var dichte := clampf(float(tage - STANDZEIT_SPUR_AB) / 60.0 + 0.3, 0.3, 1.0)
-		var spur := FahrzeugModell.standzeit_spur(typ, schnee >= 0.3, dichte, hash(auto.fid))
+		var auf := Callable()
+		if auto.netz != null:  # AP147: Laub und Schnee liegen auf dem Meshy-Netz
+			auf = func(x: float, z: float) -> float: return MeshyAuto.oberkante(auto.netz, x, z)
+		var spur := FahrzeugModell.standzeit_spur(typ, schnee >= 0.3, dichte, hash(auto.fid), auf)
 		spur.name = "Standzeit"  # text-ok: Knotenname
 		spur.transform = Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO) * spur.transform  # Modell im Auto um 180 Grad
 		auto.add_child(spur)
@@ -368,6 +371,8 @@ func _autos() -> void:
 				hof.global_transform * lokal + Vector3(0, 0.3, 0)))
 			# Preisschild hinter der Scheibe (AP68); das Modell im FahrbarenAuto ist um 180 Grad gedreht
 			var schild := FahrzeugModell.preisschild(typ)
+			if auto.netz != null:
+				schild.transform = auto.schild_lage
 			schild.transform = Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO) * schild.transform
 			auto.add_child(schild)
 		auto.handbremse = true

@@ -2,38 +2,39 @@
   "_hinweis": "AP146 (Vorschlag Claude, autorisiert, V63): Embleme und marken-aehnliche Kuehlergrills der Meshy-Autos uebermalen und je Modell eine Lackmaske erzeugen. Verarbeitet von tools/baue_meshy_autos.py.",
   "_quelle": "Masse aus orthografischen Front- und Heckbildern der Modelle (2026-12-29), Masse in Modelleinheiten: y = Hoehe ueber der Modellmitte, z = seitlich; keine Marktdaten.",
   "version": 1,
+  "_quelle_rad": "AP147: Radlage je Modell in Modelleinheiten (Front -x), gemessen an den losen Radteilen der Netze; limousine und pickup sind ein Stueck, dort aus den Aufstandspunkten und Bildpruefung.",
   "rad_radius": 0.155,
   "glas_ab_anteil": 0.6,
   "modelle": {
-    "auto_kleinwagen": {"embleme": [
+    "auto_kleinwagen": {"rad": {"vorn": -0.600, "hinten": 0.631, "y": -0.269, "radius": 0.157, "z": [0.278, 0.395]}, "embleme": [
       {"ende": "vorn", "z": 0.0, "y": -0.056, "rz": 0.032, "ry": 0.032, "fuellung": "farbe", "farbe": [22, 23, 25]},
       {"ende": "hinten", "z": 0.0, "y": 0.058, "rz": 0.024, "ry": 0.024, "fuellung": "lack"}]},
-    "auto_kompakt": {"embleme": [
+    "auto_kompakt": {"rad": {"vorn": -0.571, "hinten": 0.611, "y": -0.204, "radius": 0.160, "z": [0.270, 0.388]}, "embleme": [
       {"ende": "vorn", "z": 0.0, "y": -0.028, "rz": 0.04, "ry": 0.026, "fuellung": "farbe", "farbe": [22, 23, 25]},
       {"ende": "hinten", "z": 0.0, "y": 0.09, "rz": 0.042, "ry": 0.028, "fuellung": "lack"}]},
-    "auto_limousine": {"embleme": [
+    "auto_limousine": {"rad": {"vorn": -0.587, "hinten": 0.539, "y": -0.171, "radius": 0.155, "z": [0.245, 0.405]}, "embleme": [
       {"ende": "vorn", "form": "kasten", "z": 0.002, "y": -0.035, "rz": 0.152, "ry": 0.043, "fuellung": "gitter"},
       {"ende": "vorn", "z": 0.0, "y": 0.032, "rz": 0.018, "ry": 0.016, "fuellung": "lack"},
       {"ende": "hinten", "z": 0.0, "y": 0.123, "rz": 0.022, "ry": 0.022, "fuellung": "lack"},
       {"ende": "hinten", "z": 0.175, "y": 0.0, "rz": 0.03, "ry": 0.016, "fuellung": "lack"},
       {"ende": "hinten", "z": -0.17, "y": 0.0, "rz": 0.03, "ry": 0.016, "fuellung": "lack"},
       {"ende": "hinten", "form": "kasten", "z": 0.0, "y": 0.022, "rz": 0.068, "ry": 0.028, "fuellung": "farbe", "farbe": [204, 205, 207]}]},
-    "auto_kombi": {"embleme": [
+    "auto_kombi": {"rad": {"vorn": -0.587, "hinten": 0.527, "y": -0.169, "radius": 0.145, "z": [0.242, 0.361]}, "embleme": [
       {"ende": "vorn", "z": 0.0, "y": -0.037, "rz": 0.032, "ry": 0.034, "fuellung": "stege"},
       {"ende": "hinten", "z": 0.0, "y": 0.069, "rz": 0.03, "ry": 0.03, "fuellung": "lack"},
       {"ende": "hinten", "form": "kasten", "z": 0.0, "y": 0.012, "rz": 0.07, "ry": 0.024, "fuellung": "farbe", "farbe": [204, 205, 207]}]},
-    "auto_suv": {"embleme": [
+    "auto_suv": {"rad": {"vorn": -0.575, "hinten": 0.575, "y": -0.224, "radius": 0.165, "z": [0.273, 0.397]}, "embleme": [
       {"ende": "vorn", "z": 0.0, "y": 0.013, "rz": 0.04, "ry": 0.036, "fuellung": "farbe", "farbe": [17, 18, 21]},
       {"ende": "hinten", "z": 0.0, "y": 0.098, "rz": 0.03, "ry": 0.034, "fuellung": "farbe", "farbe": [92, 94, 100]}]},
-    "auto_transporter": {"embleme": [
+    "auto_transporter": {"rad": {"vorn": -0.607, "hinten": 0.560, "y": -0.250, "radius": 0.141, "z": [0.240, 0.333]}, "embleme": [
       {"ende": "vorn", "z": 0.0, "y": 0.0, "rz": 0.058, "ry": 0.034, "fuellung": "gitter"}]},
-    "auto_pickup": {"embleme": [
+    "auto_pickup": {"rad": {"vorn": -0.618, "hinten": 0.542, "y": -0.188, "radius": 0.168, "z": [0.176, 0.362]}, "embleme": [
       {"ende": "vorn", "z": 0.0, "y": 0.05, "rz": 0.03, "ry": 0.022, "fuellung": "farbe", "farbe": [40, 42, 46]}]},
-    "auto_cabrio": {"embleme": [
+    "auto_cabrio": {"rad": {"vorn": -0.577, "hinten": 0.550, "y": -0.140, "radius": 0.159, "z": [0.247, 0.386]}, "embleme": [
       {"ende": "vorn", "z": 0.0, "y": 0.006, "rz": 0.018, "ry": 0.018, "fuellung": "lack"},
       {"ende": "vorn", "z": 0.0, "y": -0.063, "rz": 0.018, "ry": 0.026, "fuellung": "lack"},
       {"ende": "hinten", "z": 0.0, "y": 0.111, "rz": 0.022, "ry": 0.022, "fuellung": "lack"}]},
-    "auto_sportwagen": {"embleme": [
+    "auto_sportwagen": {"rad": {"vorn": -0.555, "hinten": 0.572, "y": -0.122, "radius": 0.163, "z": [0.272, 0.401]}, "embleme": [
       {"ende": "vorn", "z": -0.008, "y": -0.072, "rz": 0.026, "ry": 0.02, "fuellung": "lack"}]}
   }
 }

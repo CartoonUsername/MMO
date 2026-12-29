@@ -245,7 +245,7 @@ static func preisschild(typ: Dictionary) -> MeshInstance3D:
 
 ## Laub oder Schnee auf Dach und Haube (AP82): Schnee als flache weisse Platten, Laub als verstreute kleine Blaetter.
 ## Lage im Modell (Front -Z); dichte 0..1.
-static func standzeit_spur(typ: Dictionary, schnee: bool, dichte: float, saat: int) -> MeshInstance3D:
+static func standzeit_spur(typ: Dictionary, schnee: bool, dichte: float, saat: int, auf: Callable = Callable()) -> MeshInstance3D:
 	var rs := float(typ["radstand"])
 	var hu := float(typ["hoehe_unterbau"])
 	var H := float(typ["hoehe"])
@@ -262,8 +262,10 @@ static func standzeit_spur(typ: Dictionary, schnee: bool, dichte: float, saat: i
 	rng.seed = saat
 	if schnee:
 		var weiss := Color(0.93, 0.94, 0.96)
-		WeltRequisiten.kiste(st, Vector3(B * 0.62, 0.07 * dichte + 0.02, (dach_ende - a_kopf) * 0.9), Vector3(0, H + 0.02, (a_kopf + dach_ende) * 0.5), weiss)
-		WeltRequisiten.kiste(st, Vector3(B * 0.7, 0.05 * dichte + 0.015, (a_fuss + L * 0.5) * 0.6), Vector3(0, hu + 0.03, (-L * 0.5 + a_fuss) * 0.5 + 0.1), weiss)
+		var dach_z := (a_kopf + dach_ende) * 0.5
+		var haube_z := (-L * 0.5 + a_fuss) * 0.5 + 0.1
+		WeltRequisiten.kiste(st, Vector3(B * 0.62, 0.07 * dichte + 0.02, (dach_ende - a_kopf) * 0.9), Vector3(0, _auflage(auf, 0.0, dach_z, H) + 0.02, dach_z), weiss)
+		WeltRequisiten.kiste(st, Vector3(B * 0.7, 0.05 * dichte + 0.015, (a_fuss + L * 0.5) * 0.6), Vector3(0, _auflage(auf, 0.0, haube_z, hu) + 0.03, haube_z), weiss)
 	else:
 		var n := int(12 + 40 * dichte)
 		for i in n:
@@ -271,6 +273,7 @@ static func standzeit_spur(typ: Dictionary, schnee: bool, dichte: float, saat: i
 			var z := rng.randf_range(a_kopf, dach_ende) if auf_dach else rng.randf_range(-L * 0.5 + 0.3, a_fuss)
 			var y := H + 0.012 if auf_dach else hu + 0.02
 			var x := rng.randf_range(-B * 0.3, B * 0.3)
+			y = _auflage(auf, x, z, y - 0.012) + 0.012
 			var farbe := Color(0.72, 0.40, 0.16).lerp(Color(0.80, 0.62, 0.22), rng.randf())
 			var lage := Transform3D(Basis(Vector3.UP, rng.randf() * TAU), Vector3(x, y, z))
 			var blatt := BoxMesh.new()
@@ -284,6 +287,14 @@ static func standzeit_spur(typ: Dictionary, schnee: bool, dichte: float, saat: i
 	mi.material_override = m
 	mi.visibility_range_end = 120.0
 	return mi
+
+
+## Hoehe der Karosserie unter Laub oder Schnee; ohne Netz oder Treffer die Hoehe aus dem Bauplan.
+static func _auflage(auf: Callable, x: float, z: float, sonst: float) -> float:
+	if not auf.is_valid():
+		return sonst
+	var y: float = auf.call(x, z)
+	return y if y > 0.0 else sonst
 
 
 ## Einsteiger (kurz, Schraeg- oder Stufenheck bis 4,3 m): Stahl; Sport und grosse Wagen: viele Speichen; sonst fuenf.
