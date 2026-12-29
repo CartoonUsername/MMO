@@ -62,6 +62,7 @@ Diese Datei sammelt, was der Projektinhaber selbst entschieden oder festgestellt
 | V56 | 2026-12-29 | **„mach weiter, Terrain3D auf Godot 4.7.2 prüfen“**, dann **„Ja testen“** (Download in einen Wegwerf-Ordner) – Vorschlag (Claude): Terrain3D v1.1.0-stable lädt in Godot 4.7.2 (Linux, ohne Fenster), Klasse erzeugbar; nicht geprüft: Forward-Plus-Zeichnen, Mac, Windows-Export, Draw Calls; Eintrag `werkzeug_terrain3d` bleibt `option`, nichts im Repo eingebaut | bestätigt |
 | V57 | 2026-12-29 | **„Ja Testszene“** – Vorschlag (Claude): Terrain3D-Testszene außerhalb des Repos gebaut und mit Compatibility im Software-Renderer gezeichnet (79 Draw Calls, 225.592 Dreiecke); Forward Plus hier nicht möglich, echte GPU, Mac, Windows und Einbau in die Welt ungeprüft; Eintrag bleibt `option` | bestätigt |
 | V58 | 2026-12-29 | **„Weiter prüfen“** (Terrain3D) – Vorschlag (Claude): Passung geprüft, die Region Grauthal ist durchgehend flach (y=0), Terrain3D taugt höchstens als ferne Bergkulisse; Höhendaten-Lizenzen (data.fv.at, EU-DEM) ungeklärt; Entscheidung beim Inhaber | bestätigt |
+| V59 | 2026-12-29 | **„Bergkulisse prüfen“** – Vorschlag (Claude): Vorarlberger Geländemodell-Datensätze auf data.gv.at stehen unter CC BY 4.0, aber nur als WMS/HTML; `data.fv.at` nicht erreichbar; EU-DEM ungeprüft; Empfehlung: eigene handgebaute Bergsilhouette ohne Plugin und ohne Fremddaten, Entscheidung beim Inhaber | bestätigt |
 
 ## Erläuterung zu V8 (Rechenweg, der im Spiel gelten soll)
 
