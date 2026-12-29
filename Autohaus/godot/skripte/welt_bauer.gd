@@ -62,6 +62,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_baeume()
 	_natur()
 	_hintergrund()
+	statistik["berge"] = WeltBerge.baue(self, karte)  # AP144: ferne Bergkette
 	_gewerbe()
 	_strassendetails()
 	_leben()

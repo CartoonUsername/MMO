@@ -1406,5 +1406,19 @@
     "arbeiter_je_baustelle": [2, 4],
     "arbeitstage": [0, 1, 2, 3, 4],
     "zeit": [420, 960]
+  },
+  "berge": {
+    "_hinweis": "AP144 (Vorschlag Claude 2026-12-29, Inhaber: Silhouette bauen): ferne Bergkette rund um die flache Region, zwei gestaffelte Reihen aus einem Netz. Nur Darstellung, keine Spielregel, keine Kollision. Hoehen und Abstaende in Metern.",
+    "_quelle": "Eigene Gestaltung, keine Fremddaten: Kammlinie aus ganzzahligen Sinusschwingungen mit festen Phasen; Masse frei gesetzt (Voralpen-Eindruck, Reihe 1 etwa 8 Grad, Reihe 2 etwa 10 Grad Hoehenwinkel von der Mitte aus)",
+    "seed": 20261229,
+    "segmente": 360,
+    "schaerfe": 1.6,
+    "fuss_tiefe_m": 80,
+    "reihen": [
+      {"abstand_m": 2600, "hoehe_min_m": 120, "hoehe_max_m": 520, "phasenversatz": 0.0,
+       "farbe_fuss": [0.30, 0.38, 0.27], "farbe_kamm": [0.46, 0.52, 0.45]},
+      {"abstand_m": 3600, "hoehe_min_m": 300, "hoehe_max_m": 900, "phasenversatz": 1.7,
+       "farbe_fuss": [0.38, 0.46, 0.44], "farbe_kamm": [0.62, 0.68, 0.72]}
+    ]
   }
 }
