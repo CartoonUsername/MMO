@@ -1871,6 +1871,38 @@
       "kosten_eur": 0,
       "status": "option",
       "im_spiel": false
+    },
+    {
+      "id": "werkzeug_terrain3d",
+      "art": "shader",
+      "meilenstein": "M4",
+      "herkunft": "frei",
+      "lizenz": "mit",
+      "quelle": "https://github.com/TokisanGames/Terrain3D",
+      "urheber": "Cory Petkovsek, Roope Palmroos und Mitwirkende",
+      "beschreibung": "Godot-4-Erweiterung fuer Gelaende (Hoehenkarten, Texturen, Pinsel). Nur Kandidat fuer die Region Grauthal, nichts heruntergeladen, nichts eingebaut. Vor dem Einbau pruefen: Passung zur bestehenden Kachel-Welt (welt_bauer.gd), Kompatibilitaet mit Godot 4.7.2 und dem Compatibility-Renderer, Draw-Call-Budget (Skill autohaus-welt-optik), Hoehendaten nur aus geprueften Quellen. Context7 vor jedem Code. Vorschlag (Claude), auf Wunsch des Inhabers 2026-12-29 eingetragen.",
+      "lizenz_geprueft": "2026-12-29: LICENSE im GitHub-Repo (main) lesen: MIT License, Copyright (c) 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors. Lizenztext vor dem Einbau beilegen.",
+      "namensnennung": "Terrain3D von Cory Petkovsek, Roope Palmroos und Mitwirkenden, MIT-Lizenz",
+      "geschaetzter_aufwand_stunden": 12,
+      "kosten_eur": 0,
+      "status": "option",
+      "im_spiel": false
+    },
+    {
+      "id": "werkzeug_material_maker",
+      "art": "shader",
+      "meilenstein": "M4",
+      "herkunft": "frei",
+      "lizenz": "mit",
+      "quelle": "https://github.com/RodZill4/material-maker",
+      "urheber": "Rodolphe Suescun und Mitwirkende",
+      "beschreibung": "Eigenstaendiges Werkzeug (selbst in Godot gebaut) zum Erzeugen prozeduraler Materialien und Texturen. Nur Kandidat, nichts heruntergeladen. Ausgabe waere eigene Arbeit des Projekts (Herkunft dann 'eigen'); das Werkzeug selbst wird nicht ausgeliefert. Vorschlag (Claude), auf Wunsch des Inhabers 2026-12-29 eingetragen.",
+      "lizenz_geprueft": "2026-12-29: LICENSE im GitHub-Repo (master) gelesen: MIT License, Copyright (c) 2018-present Rodolphe Suescun and contributors. Ob die Ausgabe fremdes Material aus Bibliotheken des Werkzeugs enthaelt, vor dem Einbau pruefen.",
+      "namensnennung": "Werkzeug Material Maker von Rodolphe Suescun und Mitwirkenden, MIT-Lizenz (nur falls Teile ausgeliefert werden)",
+      "geschaetzter_aufwand_stunden": 6,
+      "kosten_eur": 0,
+      "status": "option",
+      "im_spiel": false
     }
   ]
 }
