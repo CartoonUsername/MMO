@@ -65,6 +65,14 @@
       "kostenpflichtig": false,
       "bedingungen": "Nennung von Urheber, Titel, Lizenz und Aenderungen in den Credits."
     },
+    "mit": {
+      "name": "MIT-Lizenz",
+      "url": "https://opensource.org/license/mit",
+      "kommerziell": true,
+      "namensnennung_pflicht": true,
+      "kostenpflichtig": false,
+      "bedingungen": "Urheberrechtshinweis und Lizenztext muessen allen Kopien oder wesentlichen Teilen beiliegen (Credits und Lizenzdatei im Spiel)."
+    },
     "ofl_1_1": {
       "name": "SIL Open Font License 1.1",
       "url": "https://openfontlicense.org/",
@@ -1847,6 +1855,22 @@
       "status": "fertig",
       "im_spiel": false,
       "steam_ki_offenlegung": true
+    },
+    {
+      "id": "figur_rocketbox_bibliothek",
+      "art": "modell_figur",
+      "meilenstein": "M4",
+      "herkunft": "frei",
+      "lizenz": "mit",
+      "quelle": "https://github.com/microsoft/Microsoft-Rocketbox",
+      "urheber": "Microsoft (Rocketbox Avatar Library)",
+      "beschreibung": "Geriggte Menschenfiguren (Erwachsene, Kinder, Berufe) als moegliche Quelle fuer Kunden, Mitarbeiter und Statisten. Nur Kandidat: nichts heruntergeladen, nichts eingebaut. Vor dem Einbau pruefen: Dreiecks- und Texturbudget (Kap. 05), Stil zum Modellhof (stilisiert, eher nicht fotorealistisch), erfundene Personen statt realer Vorbilder, Formate (FBX) nach glTF umwandeln. Vorschlag (Claude), auf Wunsch des Inhabers 2026-12-29 eingetragen.",
+      "lizenz_geprueft": "2026-12-29: README des GitHub-Repos nennt 'November 2020 License Update: The library of avatars is now released under MIT License'; die LICENSE-Datei unter master war nicht abrufbar (404), also vor dem Einbau den genauen Lizenztext im Repo oder Release pruefen und beilegen.",
+      "namensnennung": "Figuren aus der Microsoft Rocketbox Avatar Library, MIT-Lizenz, Copyright Microsoft",
+      "geschaetzter_aufwand_stunden": 16,
+      "kosten_eur": 0,
+      "status": "option",
+      "im_spiel": false
     }
   ]
 }
