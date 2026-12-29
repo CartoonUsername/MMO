@@ -311,6 +311,18 @@ func _polygon_mesh(poly: Array, y: float, farbe: Color, rauheit: float = 0.95) -
 	return mi
 
 
+## AP145: Fototextur auf ein Bodenmaterial legen; fehlt sie, bleibt das Rechenmuster wie vorher.
+func _boden_textur(m: ShaderMaterial, name: String) -> void:
+	var s := Texturen.satz(name)
+	if s.is_empty():
+		return
+	m.set_shader_parameter("mit_textur", 1.0)
+	m.set_shader_parameter("tex_farbe", s["farbe"])
+	m.set_shader_parameter("tex_normal", s["normal"])
+	m.set_shader_parameter("textur_mass", float(s["mass_m"]))
+	m.set_shader_parameter("textur_staerke", float(s["boden_staerke"]))
+
+
 func _band(linie: Array, breite: float, y: float, mat: Material) -> MeshInstance3D:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -323,7 +335,9 @@ func _band(linie: Array, breite: float, y: float, mat: Material) -> MeshInstance
 		var ea := a - r * breite * 0.5 if i == 0 else a
 		var eb := b + r * breite * 0.5
 		var p := [ea + n, ea - n, eb - n, eb + n]
-		for k in [0, 2, 1, 0, 3, 2]:
+		# AP145: im Uhrzeigersinn von oben = Vorderseite; verkehrt herum drehte der Shader die Normale nach unten,
+		# die Fahrbahnen bekamen keine Sonne und waren fast schwarz
+		for k in [0, 1, 2, 0, 2, 3]:
 			st.add_vertex(Vector3(p[k].x, y, p[k].y))
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
@@ -350,6 +364,8 @@ func _boden() -> void:
 		var farbe := Color(f["farbe"][0], f["farbe"][1], f["farbe"][2])
 		var flaeche := _polygon_mesh(f["polygon"], 0.0 if f["art"] == "land" else 0.01, farbe)
 		flaeche.material_override = _shader_mat(BODEN_SHADER, farbe)  # Wiesen und Flaechen mit Farbvariation
+		if farbe.g > farbe.r and farbe.g > farbe.b:  # nur gruene Flaechen bekommen Gras, Ortsboden bleibt glatt
+			_boden_textur(flaeche.material_override, "wiese")
 		if f["art"] == "land" or f["id"] in ["oberdorne", "seegrund"]:
 			(flaeche.material_override as ShaderMaterial).set_shader_parameter("blumen", 1.0)  # Wiesenblumen (AP75)
 		add_child(flaeche)
@@ -406,7 +422,7 @@ func _ufer(a: Vector2, b: Vector2, bruecken: Array) -> void:
 
 func _strasse(s: Dictionary) -> void:
 	var feldweg: bool = s.get("belag", "") == "feldweg"
-	var farbe := Color(0.47, 0.40, 0.30) if feldweg else Color(0.36, 0.37, 0.39)
+	var farbe := Color(0.47, 0.40, 0.30) if feldweg else Color(0.27, 0.28, 0.30)
 	var belag := _shader_mat(BODEN_SHADER, farbe)  # Flicken und Spuren, ohne Sandton
 	belag.set_shader_parameter("trocken", 1.0 if feldweg else 0.0)
 	if s.get("platz", false):  # Kopfsteinpflaster auf den Plaetzen (Kap. 05b Nr. 32, AP86)
@@ -414,6 +430,8 @@ func _strasse(s: Dictionary) -> void:
 		belag.set_shader_parameter("pflaster", 1.0)
 		belag.set_shader_parameter("kopfstein", 1.0)
 		belag.set_shader_parameter("stein", Vector2(0.15, 0.12))
+	if not feldweg and not s.get("platz", false):
+		_boden_textur(belag, "asphalt")
 	add_child(_band(s["linie"], float(s["breite"]), STRASSE_Y, belag))
 	if s.get("bruecke", false):
 		var gelaender := _mat(Color(0.55, 0.56, 0.58), 0.7)
@@ -2619,6 +2637,7 @@ func _hintergrund() -> void:
 	land.mesh = pm
 	land.position = Vector3(mitte.x, -0.06, mitte.y)
 	land.material_override = _shader_mat(BODEN_SHADER, Color(0.36, 0.44, 0.29))
+	_boden_textur(land.material_override, "wiese")
 	add_child(land)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 20261204

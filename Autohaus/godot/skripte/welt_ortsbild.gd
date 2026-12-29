@@ -138,7 +138,7 @@ func _rechteck(st: SurfaceTool, mitte: Vector2, entlang: Vector2, laenge: float,
 	var e := entlang.normalized() * laenge * 0.5
 	var q := Vector2(-entlang.y, entlang.x).normalized() * breite * 0.5
 	var ecken := [mitte - e - q, mitte + e - q, mitte + e + q, mitte - e + q]
-	for k in [0, 2, 1, 0, 3, 2]:
+	for k in [0, 1, 2, 0, 2, 3]:  # AP145: von oben im Uhrzeigersinn, sonst bleiben die Wohnwege ohne Sonne schwarz
 		st.set_normal(Vector3.UP)
 		st.add_vertex(Vector3((ecken[k] as Vector2).x, y, (ecken[k] as Vector2).y))
 

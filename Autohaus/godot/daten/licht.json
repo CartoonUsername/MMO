@@ -22,8 +22,10 @@
   },
   "nebel": {
     "_quelle": "Kap. 05 Paragraf 4.2: Tag 0,0015, Abend 0,003 warm #E8B48A; Tag auf 0,0009 gesenkt, weil 0,0015 auf 1 km Sicht den Horizont ganz verschluckt (Vorschlag Claude)",
-    "dichte_tag": 0.0009,
-    "dichte_abend": 0.0022,
+    "_quelle_ap145": "Vorschlag Claude 2026-12-29 nach Inhaberbefund, das Bild wirke alt: Nebel nur noch zu 10 % auf den Himmel (Godot-Standard 100 % faerbte den blauen Himmel grau); Dichte Tag 0,0009 auf 0,00035 (rund 30 % auf 1 km statt 59 %), Abend 0,0022 auf 0,001",
+    "himmel_anteil": 0.1,
+    "dichte_tag": 0.00035,
+    "dichte_abend": 0.001,
     "farbe_abend": [0.91, 0.71, 0.54]
   },
   "glow": {

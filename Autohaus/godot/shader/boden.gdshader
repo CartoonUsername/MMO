@@ -7,6 +7,13 @@ uniform vec3 farbe : source_color = vec3(0.36, 0.44, 0.29);
 uniform float trocken = 1.0;  // 0 fuer Asphalt: keine sandigen Stellen
 uniform float blumen = 0.0;   // Wiesenblumen (AP75): Farbtupfer, die mit der Entfernung verschwinden
 
+// AP145: Fototextur (CC0) in Weltkoordinaten; die Farbe aus weltkarte.json bleibt, die Textur liefert nur die Zeichnung
+uniform float mit_textur = 0.0;
+uniform sampler2D tex_farbe : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float textur_mass = 3.0;      // Kantenlaenge einer Kachel in Metern
+uniform float textur_staerke = 0.8;
+
 global uniform float nass;    // Wetter (AP79): Regen macht Belaege dunkel und spiegelnd
 global uniform float schnee;  // Winter: Schnee auf Wiesen und nach oben zeigenden Flaechen
 global uniform float herbst;  // Herbst: Laub verfaerbt sich
@@ -58,6 +65,19 @@ void fragment() {
 	float fein = rauschen(welt.xz * 0.9);
 	vec3 f = farbe * (0.78 + 0.34 * gross) * (0.94 + 0.12 * fein);
 	f = mix(f, f * vec3(1.06, 1.02, 0.86), smoothstep(0.55, 0.8, gross) * trocken);  // trockenere Stellen
+	if (mit_textur > 0.5) {
+		vec2 uv = welt.xz / textur_mass;
+		vec3 t = texture(tex_farbe, uv).rgb;
+		vec3 weit = texture(tex_farbe, uv * 0.13 + vec2(0.37, 0.11)).rgb;  // zweite, grosse Kachel gegen sichtbare Wiederholung
+		// Mittelwert aus der kleinsten Mip-Stufe: so passt er zum Farbraum jedes Renderers
+		vec3 mittel = max(textureLod(tex_farbe, uv, 16.0).rgb, vec3(0.01));
+		// nur die Helligkeit uebernehmen: der Farbton kommt aus den Daten, sonst wird beiger Boden rosa
+		const vec3 hell = vec3(0.2126, 0.7152, 0.0722);
+		float zeichnung = dot(t, hell) / dot(mittel, hell) * mix(1.0, dot(weit, hell) / dot(mittel, hell), 0.5);
+		f *= mix(1.0, clamp(zeichnung, 0.4, 1.9), textur_staerke);
+		vec3 n = texture(tex_normal, uv).rgb * 2.0 - 1.0;
+		NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(n.x, 0.0, -n.y, 0.0)).xyz * 0.5);
+	}
 	if (blumen > 0.0) {
 		vec2 q = welt.xz * 3.0;
 		vec2 zelle = floor(q);

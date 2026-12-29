@@ -56,6 +56,7 @@ static func baue(eltern: Node) -> Environment:
 	env.fog_density = float(d["nebel"]["dichte_tag"])
 	env.fog_light_color = Color(0.80, 0.80, 0.78)
 	env.fog_sun_scatter = 0.12
+	env.fog_sky_affect = float(d["nebel"].get("himmel_anteil", 1.0))  # AP145: sonst legt sich der Nebel grau ueber den ganzen Himmel
 	env.fog_aerial_perspective = 0.6  # Ferne nimmt die Himmelsfarbe an: mehr Tiefe fuer wenig Kosten
 	var g := Einstellungen.grafik()  # Grafikstufe (AP66)
 	env.ssao_enabled = bool(g["ssao"])
