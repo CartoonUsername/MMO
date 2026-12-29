@@ -3,7 +3,7 @@ extends RefCounted
 ## AP144 (Vorschlag Claude 2026-12-29, Inhaber: „Silhouette bauen“): ferne Bergkette rund um die flache Region Grauthal.
 ## Zwei gestaffelte Kamm-Reihen aus einem einzigen Netz (ein Zeichenaufruf, rund 1.400 Dreiecke), ohne Fremddaten und
 ## ohne Plugin: die Kammlinie ist eine Summe ganzzahliger Sinusschwingungen mit festen Phasen (schliesst sich nahtlos,
-## immer gleich). Der Dunst der Umgebung faerbt die Ferne; die hintere Reihe ist heller und hoeher.
+## immer gleich). Der Nebel der Umgebung ist fuer die Kette aus (er bleicht sie sonst ganz aus), die Dunstfarbe steckt in den Daten: die hintere Reihe ist heller, blauer und hoeher.
 ## Zahlen in weltkarte.berge. Nur Darstellung, keine Spielregel, keine Kollision.
 
 const KULISSE_EBENE := 1 << 9  # Ebene 10: Kulisse, die Kartenkamera blendet sie aus (wie die Huegel)
@@ -64,6 +64,8 @@ static func baue(eltern: Node3D, karte: Dictionary) -> int:
 	mat.vertex_color_use_as_albedo = true
 	mat.roughness = 1.0
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED  # sonst ist die Kette gegen die Abendsonne fast schwarz
+	mat.disable_fog = true  # Nebel auf 3 bis 4 km schluckt jede Farbe; die Dunstfarbe steckt deshalb in den Daten
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.layers = KULISSE_EBENE
