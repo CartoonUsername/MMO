@@ -95,7 +95,7 @@ const PUTZ_SHADER := preload("res://shader/meshy_haus.gdshader")
 
 
 ## AP152: Material eines Hauses so ersetzen, dass die Instanzfarbe nur den Putz faerbt (shader/meshy_haus.gdshader).
-static func verputzt(form: ArrayMesh) -> ArrayMesh:
+static func verputzt(form: ArrayMesh, backstein: bool = false) -> ArrayMesh:
 	for s in form.get_surface_count():
 		var alt := form.surface_get_material(s) as BaseMaterial3D
 		if alt == null:
@@ -105,8 +105,27 @@ static func verputzt(form: ArrayMesh) -> ArrayMesh:
 		m.set_shader_parameter("tex_farbe", alt.albedo_texture)
 		m.set_shader_parameter("tex_normal", alt.normal_texture)
 		m.set_shader_parameter("tex_rm", alt.roughness_texture)
+		m.set_shader_parameter("wand_ist_ziegel", 1.0 if backstein else 0.0)
+		_haus_materialien(m)
 		form.surface_set_material(s, m)
 	return form
+
+
+## AP157: Ziegel, Dach, Putz und Holz aus dem gewaehlten Texturen-Satz; fehlt eines, bleibt die Vorlage.
+static func _haus_materialien(m: ShaderMaterial) -> void:
+	var saetze: Array = []
+	for art in ["ziegel", "dach", "putz", "holz"]:
+		var s := Texturen.welt(art)
+		if s.is_empty():
+			return
+		saetze.append([art, s])
+	var mass: Array = []
+	for paar in saetze:
+		for teil in ["farbe", "normal", "rau"]:
+			m.set_shader_parameter("%s_%s" % [paar[0], teil], paar[1][teil])
+		mass.append(float(paar[1]["mass_m"]))
+	m.set_shader_parameter("mass", Vector4(mass[0], mass[1], mass[2], mass[3]))
+	m.set_shader_parameter("mit_satz", 1.0)
 
 
 ## Instanzfarben fuer ein Meshy-Teil: nur die Helligkeit der alten Farbe bleibt als Streuung um 1 erhalten.

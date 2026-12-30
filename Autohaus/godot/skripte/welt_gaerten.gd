@@ -215,6 +215,8 @@ func _vorgaerten(details: Array) -> void:
 	w._kacheln("Vorgarten_Eingang", WeltRequisiten.vorgarten_eingang(lang, zaun, true), eingang, _weiss(eingang.size()), mat, 260.0)  # text-ok: Knotenname
 	w._kacheln("Vorgarten_Eingang_Seegrund", WeltRequisiten.vorgarten_eingang(lang, zaun, false), eingang_ohne, _weiss(eingang_ohne.size()), mat, 260.0)  # text-ok: Knotenname
 	w._kacheln("Vorgarten_Hecke", WeltRequisiten.einheitswuerfel(), hecke, hecke_farben, mat, 400.0)  # text-ok: Knotenname
+	for i in hecke.size():
+		w.nahlaub.hecke(hecke[i], hecke_farben[i])  # AP157: Blaetter in der Naehe
 	w._kacheln("Vorgarten_Holzzaun", WeltRequisiten.zaun_holz(), zaeune["holzzaun"], zaun_farben["holzzaun"], mat, 260.0)  # text-ok: Knotenname
 	w._kacheln("Vorgarten_Metallzaun", WeltRequisiten.zaun_metall(), zaeune["metallzaun"], zaun_farben["metallzaun"], mat, 260.0)  # text-ok: Knotenname
 	w._kacheln("Garten_Waeschespinne", WeltRequisiten.waeschespinne(), garten["waeschespinne"], garten_farben["waeschespinne"], mat, 260.0)  # text-ok: Knotenname
@@ -531,6 +533,10 @@ func _grundstuecke(details: Array) -> void:
 	var wuerfel := WeltRequisiten.einheitswuerfel()
 	var k := 200.0  # groessere Kacheln als bei Haeusern: weniger Zeichenaufrufe
 	w._kacheln("Grund_Hecke", wuerfel, hecke, hecke_f, blaettrig, 170.0, k)  # text-ok: Knotenname
+	for i in hecke.size():
+		w.nahlaub.hecke(hecke[i], hecke_f[i])
+	for t in busch:
+		w.nahlaub.busch(t, Color(0.27, 0.39, 0.20))
 	w._kacheln("Grund_Zaun", WeltRequisiten.zaun_holz(), zaun, zaun_f, mat, 110.0, k)  # text-ok: Knotenname
 	w._kacheln("Grund_Weg", wuerfel, weg, weg_f, mat, 110.0, k)  # text-ok: Knotenname
 	w._kacheln("Grund_Busch", WeltRequisiten.busch_klein(), busch, _weiss(busch.size()), blaettrig, 90.0, k)  # text-ok: Knotenname

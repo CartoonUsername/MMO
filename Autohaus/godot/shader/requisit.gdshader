@@ -8,6 +8,8 @@ global uniform float schnee;  // Winter: Schnee auf Wiesen und nach oben zeigend
 global uniform float herbst;  // Herbst: Laub verfaerbt sich
 varying vec3 nrm;
 varying vec3 wpos;
+varying vec3 lpos;  // AP157: Koernung und Holz haengen am Teil (in Metern), nicht an der Welt, sonst wandern sie beim Fahren
+varying vec3 lnrm;
 
 global uniform float wolkenschatten;
 // Wolkenschatten (AP100): grosse, weiche Flecken, die mit dem Wind ueber die Welt ziehen; 0 = kein Schatten.
@@ -26,6 +28,8 @@ float wolken_schatten(vec2 p, float zeit) {
 void vertex() {
 	nrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	lpos = VERTEX * vec3(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz), length(MODEL_MATRIX[2].xyz));
+	lnrm = NORMAL;
 	// Wind (AP94): Laub (Gruen deutlich ueber Rot und Blau) wiegt mit der Hoehe im Mesh; Phase aus der Weltlage,
 	// damit nicht alle Baeume im Gleichtakt schwingen. Stamm und alles Nicht-Gruene bleibt stehen.
 	vec3 c0 = COLOR.rgb;
@@ -40,6 +44,11 @@ void vertex() {
 }
 uniform float rauheit = 0.8;
 uniform float koernung = 0.0;  // AP155: Blattkoernung fuer Hecken und Buesche (0 = glatte Flaeche)
+// AP157 (V76): braune Teile bekommen Holzmaserung aus der Fototextur, alles etwas Koernung und Schmutz am Fuss
+uniform float metall = 0.0;
+uniform float mit_holz = 0.0;
+uniform sampler2D holz_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float holz_mass = 1.5;
 
 float korn(vec3 p) {
 	vec3 i = floor(p); vec3 f = fract(p);
@@ -73,8 +82,24 @@ void fragment() {
 	if (koernung > 0.0) {
 		c *= 1.0 + (korn(wpos * 7.0) * 0.6 + korn(wpos * 19.0) * 0.4 - 0.5) * 1.5 * koernung;
 	}
-	ALBEDO = c;
-	ROUGHNESS = mix(rauheit, 0.3, nass * (1.0 - laub));
 	float leuchte = 1.0 - COLOR.a;
+	float holz = mit_holz * step(COLOR.g * 1.15, COLOR.r) * step(COLOR.b * 1.12, COLOR.g) * step(COLOR.r, 0.75) * step(0.12, COLOR.r);
+	if (holz > 0.5) {
+		vec2 quer = abs(lnrm.x) > abs(lnrm.z) ? lpos.zy : lpos.xy;
+		if (abs(lnrm.y) > 0.7) {
+			quer = lpos.xz;
+		}
+		vec3 h = texture(holz_tex, quer / holz_mass).rgb;
+		vec3 mittel = max(textureLod(holz_tex, quer / holz_mass, 16.0).rgb, vec3(0.01));
+		c *= clamp(dot(h, vec3(0.33)) / dot(mittel, vec3(0.33)), 0.55, 1.6);
+	}
+	if (koernung == 0.0 && leuchte < 0.01) {
+		float k = korn(lpos * 28.0);
+		c *= 0.92 + 0.16 * k;
+		c *= 1.0 - (1.0 - oben) * smoothstep(0.55, 0.02, wpos.y) * (0.12 + 0.22 * korn(lpos * 4.0));
+	}
+	ALBEDO = c;
+	METALLIC = metall * step(leuchte, 0.01);
+	ROUGHNESS = mix(mix(rauheit, 0.75, holz), 0.3, nass * (1.0 - laub));
 	EMISSION = vec3(1.0, 0.82, 0.55) * leuchte * abend * 3.0;
 }

@@ -208,6 +208,18 @@ static func material(rauheit: float = 0.8) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = REQUISIT_SHADER
 	m.set_shader_parameter("rauheit", rauheit)
+	var holz := Texturen.welt("holz")
+	if not holz.is_empty():
+		m.set_shader_parameter("mit_holz", 1.0)
+		m.set_shader_parameter("holz_tex", holz["farbe"])
+		m.set_shader_parameter("holz_mass", float(holz["mass_m"]))
+	return m
+
+
+## AP157: Metall (Laternen, Masten): verzinkter Stahl statt Mattlack.
+static func metallstoff() -> ShaderMaterial:
+	var m := material(0.42)
+	m.set_shader_parameter("metall", 0.65)
 	return m
 
 
@@ -221,20 +233,37 @@ static func dach_material() -> ShaderMaterial:
 	return m
 
 
-## Laterne: Mast, Ausleger zur Strasse (-Z), flacher Kopf mit Leuchtflaeche unten.
+## Laterne (AP157 neu): Sockelhuelse, verjuengter Mast, gebogener Ausleger zur Strasse (-Z), Leuchtenkopf mit Glas.
 static func laterne() -> ArrayMesh:
 	var st := _neu()
+	var verzinkt := Color(0.50, 0.52, 0.54)
+	var dunkel := Color(0.30, 0.32, 0.34)
+	_kegel(st, 0.13, 0.11, 0.55, Vector3(0, 0.275, 0), dunkel)
+	kiste(st, Vector3(0.09, 0.3, 0.02), Vector3(0, 0.85, -0.085), dunkel)  # Wartungsklappe
+	_kegel(st, 0.085, 0.05, 5.25, Vector3(0, 3.15, 0), verzinkt)
+	var bogen := [Vector3(0, 5.72, 0), Vector3(0, 6.0, -0.16), Vector3(0, 6.12, -0.55), Vector3(0, 6.1, -1.05)]
+	for i in bogen.size() - 1:
+		var von: Vector3 = bogen[i]
+		var nach: Vector3 = bogen[i + 1]
+		var richtung := (nach - von).normalized()
+		balken(st, Vector3(0.06, 0.06, von.distance_to(nach) + 0.04),
+			Transform3D(Basis.looking_at(richtung, Vector3.RIGHT), (von + nach) * 0.5), verzinkt)
+	var kopf := SphereMesh.new()
+	kopf.radial_segments = 8
+	kopf.rings = 3
+	teil(st, kopf, Transform3D(Basis().scaled(Vector3(0.32, 0.17, 0.64)), Vector3(0, 6.07, -1.3)), dunkel)
+	teil(st, kopf, Transform3D(Basis().scaled(Vector3(0.22, 0.09, 0.42)), Vector3(0, 5.99, -1.33)), LEUCHTE)
+	return _fertig(st)
+
+
+static func _kegel(st: SurfaceTool, unten: float, oben: float, hoch: float, mitte: Vector3, farbe: Color) -> void:
 	var c := CylinderMesh.new()
-	c.top_radius = 0.06
-	c.bottom_radius = 0.09
-	c.height = 6.0
+	c.bottom_radius = unten
+	c.top_radius = oben
+	c.height = hoch
 	c.radial_segments = 8
 	c.rings = 0
-	teil(st, c, Transform3D(Basis(), Vector3(0, 3.0, 0)), Color(0.26, 0.28, 0.30))
-	kiste(st, Vector3(0.08, 0.08, 1.3), Vector3(0, 5.95, -0.6), Color(0.26, 0.28, 0.30))
-	kiste(st, Vector3(0.28, 0.12, 0.55), Vector3(0, 5.9, -1.3), Color(0.26, 0.28, 0.30))
-	kiste(st, Vector3(0.22, 0.02, 0.45), Vector3(0, 5.83, -1.3), LEUCHTE)
-	return _fertig(st)
+	teil(st, c, Transform3D(Basis(), mitte), farbe)
 
 
 ## Linde in Baumscheibe (Nr. 21; AP94 neu): Stamm mit Aesten und unregelmaessiger Krone wie die Laubbaeume, 6,8 m.
@@ -342,21 +371,55 @@ static func haltestelle() -> ArrayMesh:
 	kiste(st, Vector3(2.2, 0.06, 0.4), Vector3(0, 0.48, 0.6), HOLZ)
 	kiste(st, Vector3(2.6, 0.02, 0.3), Vector3(0, 2.44, 0.4), LEUCHTE)
 	walze(st, 0.04, 2.6, Transform3D(Basis(), Vector3(2.3, 1.3, -0.3)), STAHL, 6)
-	walze(st, 0.24, 0.04, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(2.3, 2.45, -0.3)), Color(0.95, 0.80, 0.20), 14)
-	walze(st, 0.15, 0.045, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(2.3, 2.45, -0.3)), Color(0.12, 0.45, 0.25), 14)
-	return _fertig(st)
+	walze(st, 0.245, 0.02, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(2.3, 2.45, -0.34)), Color(0.55, 0.56, 0.58), 16)
+	return _schildflaeche(_fertig(st), Vector3(2.3, 2.45, -0.354), 0.48, 0.48, 2, 16)
 
 
-## Ortstafel: zwei Pfosten, gelbe Tafel mit dunklem Rand (Nr. 6). Ohne Schrift (05 §3: kein Text im 3D-Raum).
-static func ortstafel() -> ArrayMesh:
+const SCHILDER := "res://assets/schilder/schilder.png"  ## tools/baue_schilder.py, 4 x 2 Felder
+static var _schild_stoff: StandardMaterial3D
+
+
+## AP157: flache Schildflaeche (Vorderseite nach -Z) aus Feld `feld` des Atlas an ein fertiges Netz haengen.
+## ecken: 4 = Rechteck breit x hoch, mehr = runde Scheibe.
+static func _schildflaeche(netz: ArrayMesh, mitte: Vector3, breit: float, hoch: float, feld: int, ecken: int = 4) -> ArrayMesh:
+	if netz.get_surface_count() > 0:
+		netz.surface_set_material(0, material(0.55))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var punkte: Array = []
+	if ecken == 4:
+		punkte = [Vector2(1, 1), Vector2(-1, 1), Vector2(-1, -1), Vector2(1, -1)]
+	else:
+		for i in ecken:
+			var w := TAU * i / ecken
+			punkte.append(Vector2(cos(w), sin(w)))
+	var zelle := Vector2(feld % 4, feld / 4)
+	for i in range(1, punkte.size() - 1):
+		for k in [0, i, i + 1]:
+			var e: Vector2 = punkte[k]
+			st.set_normal(Vector3(0, 0, -1))
+			# von -Z gesehen liegt +X links
+			st.set_uv((zelle + Vector2(0.5 - e.x * 0.497, 0.5 - e.y * 0.497)) * Vector2(0.25, 0.5))
+			st.add_vertex(mitte + Vector3(e.x * breit * 0.5, e.y * hoch * 0.5, 0.0))
+	st.generate_tangents()
+	netz = st.commit(netz)
+	if _schild_stoff == null:
+		_schild_stoff = StandardMaterial3D.new()
+		_schild_stoff.albedo_texture = Texturen.textur(SCHILDER)
+		_schild_stoff.roughness = 0.35  # Reflexfolie
+		_schild_stoff.cull_mode = BaseMaterial3D.CULL_DISABLED
+		_schild_stoff.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	netz.surface_set_material(netz.get_surface_count() - 1, _schild_stoff)
+	return netz
+
+
+## Ortstafel (Nr. 6; AP157 mit Ortsnamen): zwei Pfosten, gelbe Tafel 1,5 x 1,0 m; ort = Index in WeltBauer.SCHILD_ORTE.
+static func ortstafel(ort: int = 0) -> ArrayMesh:
 	var st := _neu()
 	for x in [-0.55, 0.55]:
-		walze(st, 0.04, 2.4, Transform3D(Basis(), Vector3(x, 1.2, 0.03)), Color(0.6, 0.6, 0.62), 6)
-	kiste(st, Vector3(1.5, 1.0, 0.03), Vector3(0, 2.0, 0), Color(0.12, 0.12, 0.12))
-	kiste(st, Vector3(1.4, 0.9, 0.04), Vector3(0, 2.0, -0.01), Color(0.95, 0.78, 0.15))
-	kiste(st, Vector3(1.0, 0.1, 0.045), Vector3(0, 2.1, -0.012), Color(0.15, 0.15, 0.15))
-	kiste(st, Vector3(0.7, 0.07, 0.045), Vector3(0, 1.9, -0.012), Color(0.15, 0.15, 0.15))
-	return _fertig(st)
+		walze(st, 0.04, 2.4, Transform3D(Basis(), Vector3(x, 1.2, 0.05)), Color(0.6, 0.6, 0.62), 6)
+	kiste(st, Vector3(1.52, 1.02, 0.025), Vector3(0, 2.0, 0), Color(0.55, 0.56, 0.58))
+	return _schildflaeche(_fertig(st), Vector3(0, 2.0, -0.016), 1.5, 1.0, 3 + ort)
 
 
 ## Leitpfosten: weiss mit schwarzem Band (Nr. 5).
@@ -377,25 +440,20 @@ static func strommast() -> ArrayMesh:
 	return _fertig(st)
 
 
-## Schild Fussgaengerueberweg (Nr. 8): blaues Quadrat mit weissem Dreieck auf Mast; Bildseite zeigt nach -Z.
+## Fussgaengerueberweg (Nr. 7a; AP157 mit Bildzeichen).
 static func schild_fussgaenger() -> ArrayMesh:
 	var st := _neu()
-	walze(st, 0.035, 2.6, Transform3D(Basis(), Vector3(0, 1.3, 0.03)), Color(0.62, 0.63, 0.65), 6)
-	kiste(st, Vector3(0.6, 0.6, 0.03), Vector3(0, 2.3, 0), Color(0.10, 0.30, 0.65))
-	kiste(st, Vector3(0.36, 0.06, 0.035), Vector3(0, 2.15, -0.001), WEISS)
-	kiste(st, Vector3(0.24, 0.06, 0.035), Vector3(0, 2.27, -0.001), WEISS)
-	kiste(st, Vector3(0.12, 0.06, 0.035), Vector3(0, 2.39, -0.001), WEISS)
-	return _fertig(st)
+	walze(st, 0.035, 2.6, Transform3D(Basis(), Vector3(0, 1.3, 0.05)), Color(0.62, 0.63, 0.65), 8)
+	kiste(st, Vector3(0.62, 0.62, 0.025), Vector3(0, 2.3, 0), Color(0.55, 0.56, 0.58))
+	return _schildflaeche(_fertig(st), Vector3(0, 2.3, -0.016), 0.6, 0.6, 1)
 
 
-## Tempo-Schild (Nr. 8): runde Tafel mit rotem Rand auf Mast, ohne Ziffern (kein Text im 3D-Raum).
+## Tempo-Schild (Nr. 8; AP157 mit Zahl): runde Tafel mit rotem Rand auf Mast.
 static func schild_tempo() -> ArrayMesh:
 	var st := _neu()
-	walze(st, 0.035, 2.5, Transform3D(Basis(), Vector3(0, 1.25, 0.03)), Color(0.62, 0.63, 0.65), 6)
-	walze(st, 0.32, 0.03, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, 2.2, 0)), Color(0.80, 0.10, 0.10), 18)
-	walze(st, 0.24, 0.035, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, 2.2, -0.002)), WEISS, 18)
-	kiste(st, Vector3(0.20, 0.10, 0.036), Vector3(0, 2.2, -0.003), Color(0.12, 0.12, 0.12))
-	return _fertig(st)
+	walze(st, 0.035, 2.5, Transform3D(Basis(), Vector3(0, 1.25, 0.05)), Color(0.62, 0.63, 0.65), 8)
+	walze(st, 0.305, 0.02, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, 2.2, 0.004)), Color(0.55, 0.56, 0.58), 20)
+	return _schildflaeche(_fertig(st), Vector3(0, 2.2, -0.012), 0.6, 0.6, 0, 20)
 
 
 ## Sheddach (Nr. 38): sechs Zaehne auf der Grundflaeche 1 x 1 (y 0..1), steile Glasflaechen nach -X, schraege
@@ -1021,22 +1079,60 @@ static func _figurteil(st: SurfaceTool, form: PrimitiveMesh, mitte: Vector3, far
 		st.add_vertex(ecken[i] + mitte)
 
 
-## Grasbueschel (AP91): acht schmale Halme als Dreiecke, nach aussen geneigt, 0,14 bis 0,30 m; UV.y = Hoehe (0 unten,
-## 1 Spitze) fuer Farbe und Wind im Gras-Shader.
-static func grasbueschel() -> ArrayMesh:
-	var st := _neu()
-	for i in 6:  # AP133: 6 statt 8 Halme je Buschel
-		var w := TAU * i / 6.0 + 0.37 * (i % 3)
-		var r := Vector3(cos(w), 0, sin(w))
-		var quer := Vector3(-r.z, 0, r.x) * 0.022
-		var fuss := r * (0.03 + 0.05 * float((i * 5) % 4) / 3.0)
-		var hoehe := 0.14 + 0.16 * float((i * 3) % 5) / 4.0
-		var spitze := fuss + r * (0.05 + 0.04 * (i % 2)) + Vector3(0, hoehe, 0)
-		for v in [[fuss - quer, 0.0], [spitze, 1.0], [fuss + quer, 0.0]]:
-			st.set_uv(Vector2(0.0, float(v[1])))
+## Grasbueschel (AP91; AP157 neu): einzelne gebogene, spitz zulaufende Halme. UV quer und laengs (1 = Spitze),
+## UV2.x waehlt den Halm in der Textur. Je Halm 2 * abschnitte - 1 Dreiecke.
+static func grasbueschel(halme: int = 9, abschnitte: int = 3, hoehe: float = 0.30, breite: float = 0.018,
+		streuung: float = 0.22, saat: int = 7) -> ArrayMesh:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = saat
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for h in halme:
+		var fuss := Vector3(rng.randf_range(-streuung, streuung), 0.0, rng.randf_range(-streuung, streuung))
+		var w := rng.randf() * TAU
+		var vor := Vector3(cos(w), 0.0, sin(w))
+		var quer := vor.cross(Vector3.UP).normalized()
+		var lang := hoehe * rng.randf_range(0.55, 1.25)
+		var neig := rng.randf_range(0.10, 0.75)  # wie weit sich die Spitze nach vorn legt
+		var welcher := rng.randf()
+		var reihen: Array = []
+		for i in abschnitte + 1:
+			var t := float(i) / abschnitte
+			var p := fuss + vor * (lang * neig * t * t) + Vector3.UP * (lang * (t - neig * 0.35 * t * t))
+			var steig := (vor * (2.0 * neig * t) + Vector3.UP * (1.0 - neig * 0.7 * t)).normalized()
+			var nrm := quer.cross(steig).normalized()
+			if nrm.y < 0.0:
+				nrm = -nrm
+			var halb := breite * 0.5 * (1.0 - pow(t, 1.8)) * rng.randf_range(0.9, 1.1)
+			reihen.append([p - quer * halb, p + quer * halb, nrm, t])
+		for i in abschnitte:
+			var u: Array = reihen[i]
+			var o: Array = reihen[i + 1]
+			var ecken := [[u[0], u[2], Vector2(0, u[3])], [o[0], o[2], Vector2(0, o[3])], [o[1], o[2], Vector2(1, o[3])],
+				[u[0], u[2], Vector2(0, u[3])], [o[1], o[2], Vector2(1, o[3])], [u[1], u[2], Vector2(1, u[3])]]
+			if i == abschnitte - 1:  # Spitze: ein Dreieck
+				ecken = [[u[0], u[2], Vector2(0, u[3])], [(o[0] + o[1]) * 0.5, o[2], Vector2(0.5, 1)], [u[1], u[2], Vector2(1, u[3])]]
+			for e in ecken:
+				st.set_normal(e[1])
+				st.set_uv(e[2])
+				st.set_uv2(Vector2(welcher, 0.0))
+				st.add_vertex(e[0])
+	return st.commit()
+
+
+## Zwei gekreuzte Flaechen fuer ein Gras mit Rispe (AP157), Fuss im Ursprung; UV.y 1 = unten.
+static func rispe(breite: float = 0.34, hoehe: float = 0.70) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for w in [0.0, PI * 0.5]:
+		var x := Vector3(cos(w), 0.0, sin(w)) * breite * 0.5
+		var y := Vector3(0.0, hoehe, 0.0)
+		for e in [[-x, Vector2(0, 1)], [-x + y, Vector2(0, 0)], [x + y, Vector2(1, 0)], [-x, Vector2(0, 1)],
+				[x + y, Vector2(1, 0)], [x, Vector2(1, 1)]]:
 			st.set_normal(Vector3.UP)
-			st.add_vertex(v[0])
-	return _fertig(st)
+			st.set_uv(e[1])
+			st.add_vertex(e[0])
+	return st.commit()
 
 
 # ------------------------------------------------------------------ Runde 10 (AP97; Vorschlag Claude 2026-12-03)

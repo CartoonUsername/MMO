@@ -201,7 +201,7 @@ func _wohnwege() -> void:
 	rm.material_override = _vertexfarb_mat(0.85)
 	w.add_child(rm)
 	if not w.siedlung_lampen.is_empty():
-		w._kacheln("Wohnweg_Laternen", WeltRequisiten.laterne(), w.siedlung_lampen, _weiss(w.siedlung_lampen.size()), WeltRequisiten.material(0.45), 450.0)  # text-ok: Knotenname
+		w._kacheln("Wohnweg_Laternen", WeltRequisiten.laterne(), w.siedlung_lampen, _weiss(w.siedlung_lampen.size()), WeltRequisiten.metallstoff(), 450.0)  # text-ok: Knotenname
 		w.laternen_lagen.append_array(w.siedlung_lampen)
 	statistik["wohnwege"] = {"wege": w.wohnwege.size(), "laternen": w.siedlung_lampen.size()}
 
@@ -820,7 +820,7 @@ func _uferpromenade() -> void:
 	w._kacheln("Promenade_Gelaender", WeltRequisiten.gelaender(), gel, _weiss(gel.size()), WeltRequisiten.material(0.6), 300.0)  # text-ok: Knotenname
 	w._kacheln("Promenade_Baenke", WeltRequisiten.bank(), baenke, _weiss(baenke.size()), _mat_req, 220.0)  # text-ok: Knotenname
 	w.baenke_lagen.append_array(baenke)  # AP105: Sitzende
-	w._kacheln("Promenade_Laternen", WeltRequisiten.laterne(), laternen, _weiss(laternen.size()), WeltRequisiten.material(0.45), 450.0)  # text-ok: Knotenname
+	w._kacheln("Promenade_Laternen", WeltRequisiten.laterne(), laternen, _weiss(laternen.size()), WeltRequisiten.metallstoff(), 450.0)  # text-ok: Knotenname
 	w.laternen_lagen.append_array(laternen)
 	statistik["promenade"] = {"laenge_m": int(x1 - x0), "gelaender": gel.size(), "baenke": baenke.size(), "laternen": laternen.size()}
 

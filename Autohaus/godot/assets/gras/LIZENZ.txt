@@ -1,0 +1,2 @@
+Halme und Rispengraeser: aus Foliage001 und Foliage003 von ambientCG (ambientcg.com), Lizenz CC0 1.0 (gemeinfrei),
+mit tools/baue_welttexturen.py freigestellt und angeordnet.

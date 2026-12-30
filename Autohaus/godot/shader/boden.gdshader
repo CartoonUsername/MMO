@@ -13,6 +13,14 @@ uniform sampler2D tex_farbe : source_color, filter_linear_mipmap_anisotropic, re
 uniform sampler2D tex_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float textur_mass = 3.0;      // Kantenlaenge einer Kachel in Metern
 uniform float textur_staerke = 0.8;
+// AP157 (V76): Belag in den echten Farben der Fototextur (Gehweg, Kopfstein, Asphalt), Kacheln laengs der Strasse
+// ueber UV in Metern, dazu Moos- und Erdflecken auf den Wiesen.
+uniform float textur_farbig = 0.0;  // 0 = nur Helligkeit (Farbe aus den Daten), 1 = Farbe der Textur
+uniform float textur_hell = 1.0;
+uniform float uv_meter = 0.0;       // 1 = UV sind Meter entlang und quer zur Strasse
+uniform float mit_moos = 0.0;
+uniform sampler2D tex_moos : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float moos_mass = 4.0;
 
 global uniform float nass;    // Wetter (AP79): Regen macht Belaege dunkel und spiegelnd
 global uniform float schnee;  // Winter: Schnee auf Wiesen und nach oben zeigenden Flaechen
@@ -66,7 +74,7 @@ void fragment() {
 	vec3 f = farbe * (0.78 + 0.34 * gross) * (0.94 + 0.12 * fein);
 	f = mix(f, f * vec3(1.06, 1.02, 0.86), smoothstep(0.55, 0.8, gross) * trocken);  // trockenere Stellen
 	if (mit_textur > 0.5) {
-		vec2 uv = welt.xz / textur_mass;
+		vec2 uv = (uv_meter > 0.5 ? UV : welt.xz) / textur_mass;
 		vec3 t = texture(tex_farbe, uv).rgb;
 		vec3 weit = texture(tex_farbe, uv * 0.13 + vec2(0.37, 0.11)).rgb;  // zweite, grosse Kachel gegen sichtbare Wiederholung
 		// Mittelwert aus der kleinsten Mip-Stufe: so passt er zum Farbraum jedes Renderers
@@ -75,6 +83,7 @@ void fragment() {
 		const vec3 hell = vec3(0.2126, 0.7152, 0.0722);
 		float zeichnung = dot(t, hell) / dot(mittel, hell) * mix(1.0, dot(weit, hell) / dot(mittel, hell), 0.5);
 		f *= mix(1.0, clamp(zeichnung, 0.4, 1.9), textur_staerke);
+		f = mix(f, t * textur_hell * (0.85 + 0.3 * gross), textur_farbig);
 		vec3 n = texture(tex_normal, uv).rgb * 2.0 - 1.0;
 		NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(n.x, 0.0, -n.y, 0.0)).xyz * 0.5);
 	}
@@ -88,6 +97,12 @@ void fragment() {
 		float sicht = clamp(1.0 - length(fwidth(q)) * 1.5, 0.0, 1.0);
 		vec3 bluete = mix(vec3(0.95, 0.93, 0.85), mix(vec3(0.95, 0.80, 0.25), vec3(0.62, 0.45, 0.80), step(0.5, hash(zelle + 7.0))), step(0.4, hash(zelle + 3.0)));
 		f = mix(f, bluete, tupfer * rund * sicht);
+	}
+	if (mit_moos > 0.5) {
+		// Flecken aus Moos und Erde, wo grossflaechiges Rauschen tief ist; dazwischen sattes Gras
+		float fleck = smoothstep(0.55, 0.78, rauschen(welt.xz * 0.07 + 31.0) * 0.7 + rauschen(welt.xz * 0.31) * 0.3);
+		vec3 m = texture(tex_moos, welt.xz / moos_mass).rgb;
+		f = mix(f * vec3(0.90, 0.99, 0.82), m * (0.9 + 0.3 * gross), fleck * 0.6);
 	}
 	float flach = smoothstep(0.6, 0.9, abs(nrm.y));
 	float rau = 0.96;

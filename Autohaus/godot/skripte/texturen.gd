@@ -54,6 +54,20 @@ static func satz(name: String) -> Dictionary:
 	return s
 
 
+## AP157 (V76): Satz "a" (Texturen des Inhabers) oder "b" (Auswahl Claude) der Welt; fuer Vergleichsbilder
+## ueberschreibbar mit --satz a|b hinter "--".
+static func welt_variante() -> String:
+	var args := OS.get_cmdline_user_args()
+	var i := args.find("--satz")
+	if i >= 0 and i + 1 < args.size():
+		return args[i + 1]
+	return str(daten().get("welt_variante", "a"))
+
+
+static func welt(art: String) -> Dictionary:
+	return satz("welt_%s_%s" % [welt_variante(), art])
+
+
 ## Linearer Farbfaktor, der die mittlere Texturfarbe (sRGB-Helligkeit h) auf die Zielfarbe (sRGB) bringt
 static func toenung(ziel: Color, h: float) -> Vector3:
 	var z := ziel.srgb_to_linear()

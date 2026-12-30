@@ -15,6 +15,7 @@ var ort_positionen: Dictionary = {}     ## Ort -> Vector3 (Mitte)
 var ort_drehung: Dictionary = {}        ## Ort -> Winkel um Y
 var gebaeude_boxen: Array = []          ## [Vector3 mitte, Vector2 groesse, winkel] - Kollision und Freihaltung
 var statistik := {"gebaeude": 0, "baeume": 0, "strassen": 0, "orte": 0}
+var nahlaub := Nahlaub.new()  ## AP157: Blaetter an Hecken und Bueschen in Kameranaehe
 var _kollision: StaticBody3D
 var _rng := RandomNumberGenerator.new()
 var _ortsbild: WeltOrtsbild
@@ -37,6 +38,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	welt = p_welt
 	_rng.seed = 20261129
 	_sicht_faktor = float(Einstellungen.grafik()["sicht"])
+	add_child(nahlaub)  # gehoert der Welt, auch wenn die Grafikstufe sie leer laesst
 	_kollision = StaticBody3D.new()
 	_kollision.name = "Kollision"
 	add_child(_kollision)
@@ -77,18 +79,22 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_see_und_rand()
 	_ortsbild.baue(sprache)
 	_nahgras()
+	if float(Einstellungen.grafik()["sicht"]) >= 0.7:
+		statistik["nahlaub"] = nahlaub.baue()
 	_verdecker_bauen()
 	_regionsnamen(sprache)
 
 
-## Nahgras (AP91, Vorschlag Claude 2026-12-02): Grasbueschel um die Kamera. Die Maske (2 m je Pixel) wird einmal beim
-## Bau gezeichnet: Strassen mit Gehweg, alle Gebaeude- und Feldflaechen (als umschliessendes Rechteck), Wasser. Das
-## Gitter springt in Zellschritten mit der Kamera (siehe gras.gdshader). Aus bei Grafikstufe "niedrig".
-const GRAS_PIXEL := 2.0
-const GRAS_ZELLE := 0.8  # AP131/AP133: vorher 0.55 (21.000 Bueschel), jetzt ~5.000 bei Radius 28
-const GRAS_RADIUS := 20.0  # AP139: vorher 28 m
+## Nahgras (AP91; AP157 neu, V76, Vorschlag Claude): einzelne Halme um die Kamera, dicht im nahen Ring, lockerer
+## im fernen, dazu Graeser mit Rispen. Die Maske (1 m je Pixel) wird einmal beim Bau gezeichnet: Strassen mit Gehweg,
+## alle Gebaeude- und Feldflaechen (als umschliessendes Rechteck), Wasser, grauer Ortsboden. Die Gitter springen in Zellschritten mit der
+## Kamera (siehe gras_platz.gdshaderinc), in 3 x 3 Kacheln, damit die Kacheln hinter der Kamera wegfallen. Zahlen in
+## weltkarte.nahgras. Aus bei Grafikstufe "niedrig".
+const GRAS_PIXEL := 1.0  # AP157: vorher 2 m, das Gras hoerte metertief vor jedem Strassenrand auf
 const GRAS_SHADER := preload("res://shader/gras.gdshader")
-var _gras: MultiMeshInstance3D
+const RISPEN_SHADER := preload("res://shader/gras_rispen.gdshader")
+const GRAS_BILDER := "res://assets/gras/"
+var _gras: Array = []  ## [Wurzelknoten, Zellschritt] je Ring
 
 
 func _nahgras() -> void:
@@ -100,14 +106,17 @@ func _nahgras() -> void:
 	var bild := Image.create(int((mx.x - mn.x) / GRAS_PIXEL), int((mx.y - mn.y) / GRAS_PIXEL), false, Image.FORMAT_L8)
 	bild.fill(Color.WHITE)
 	for s in karte["strassen"]:
-		var rand := float(s["breite"]) * 0.5 + (0.8 if s.get("belag", "") in ["feldweg", "landstrasse"] else GEHWEG_BREITE + 1.0)
-		for sch in _schritte(s["linie"], GRAS_PIXEL):
-			_maske_rechteck(bild, mn, sch[0], Vector2(rand, rand))
+		var halb := float(s["breite"]) * 0.5
+		var ohne: bool = s.get("belag", "") in ["feldweg", "landstrasse"] or s.get("land", false) or s.get("platz", false)
+		for sch in _schritte(s["linie"], GRAS_PIXEL * 2.0):
+			# AP157: nur wo wirklich ein Gehweg liegt (in den Orten), bleibt dessen Breite frei
+			var rand := halb + (0.4 if ohne or not region_bei(sch[0]) in ORTSREGIONEN else GEHWEG_BREITE + 0.3)
+			_maske_kreis(bild, mn, sch[0], rand)  # rund: an schraegen Strassen bleibt kein breiter Rand ohne Gras
 	for g in gebaeude_boxen:
 		var m: Vector3 = g[0]
 		var gr: Vector2 = g[1]
 		var wk := float(g[2])
-		var halb := Vector2(absf(cos(wk)) * gr.x + absf(sin(wk)) * gr.y, absf(sin(wk)) * gr.x + absf(cos(wk)) * gr.y) * 0.5 + Vector2.ONE
+		var halb := Vector2(absf(cos(wk)) * gr.x + absf(sin(wk)) * gr.y, absf(sin(wk)) * gr.x + absf(cos(wk)) * gr.y) * 0.5 + Vector2.ONE * 0.3
 		_maske_rechteck(bild, mn, Vector2(m.x, m.z), halb)
 	for wa in karte["wasser"]:
 		if wa.has("polygon"):
@@ -120,29 +129,71 @@ func _nahgras() -> void:
 		if wa.has("linie"):
 			for sch in _schritte(wa["linie"], GRAS_PIXEL):
 				_maske_rechteck(bild, mn, sch[0], Vector2.ONE * (float(wa["breite"]) * 0.5 + 3.0))
-	var radius := GRAS_RADIUS * minf(sicht, 1.3)
-	var n := int(ceil(radius * 2.0 / GRAS_ZELLE))
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = WeltRequisiten.grasbueschel()
-	mm.instance_count = n * n
-	for i in n:
-		for k in n:
-			mm.set_instance_transform(i * n + k, Transform3D(Basis(), Vector3((i - n * 0.5) * GRAS_ZELLE, 0.0, (k - n * 0.5) * GRAS_ZELLE)))
-	_gras = MultiMeshInstance3D.new()
-	_gras.name = "Nahgras"  # text-ok: Knotenname
-	_gras.multimesh = mm
-	var sm := ShaderMaterial.new()
-	sm.shader = GRAS_SHADER
-	sm.set_shader_parameter("maske", ImageTexture.create_from_image(bild))
-	sm.set_shader_parameter("welt_min", mn)
-	sm.set_shader_parameter("welt_groesse", mx - mn)
-	sm.set_shader_parameter("radius", radius)
-	sm.set_shader_parameter("zelle", GRAS_ZELLE)
-	_gras.material_override = sm
-	_gras.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_gras)
-	statistik["nahgras"] = {"bueschel": n * n, "radius_m": int(radius), "maske_px": [bild.get_width(), bild.get_height()]}
+	for f in karte["flaechen"]:
+		var farbe: Array = f["farbe"]
+		if not (farbe[1] > farbe[0] and farbe[1] > farbe[2]):  # AP157: auf grauem Ortsboden waechst nichts
+			_maske_polygon(bild, mn, f["polygon"])
+	var maske := ImageTexture.create_from_image(bild)
+	var cfg: Dictionary = karte["nahgras"]
+	var bueschel := 0
+	for ring in ["nah", "fern", "rispen"]:
+		var r: Dictionary = cfg[ring]
+		var sm := ShaderMaterial.new()
+		var form: ArrayMesh
+		if ring == "rispen":
+			sm.shader = RISPEN_SHADER
+			sm.set_shader_parameter("rispen", Texturen.textur(GRAS_BILDER + "rispen.png"))
+			form = WeltRequisiten.rispe(float(r["breite_m"]), float(r["hoehe_m"]))
+		else:
+			sm.shader = GRAS_SHADER
+			sm.set_shader_parameter("halme", Texturen.textur(GRAS_BILDER + "halme.png"))
+			form = WeltRequisiten.grasbueschel(int(r["halme"]), int(r["abschnitte"]), float(r["hoehe_m"]),
+				float(r["breite_m"]), float(r["streuung_m"]), 7 if ring == "nah" else 19)
+		var zelle := float(r["zelle_m"])
+		var radius := float(r["radius_m"]) * minf(sicht, 1.3)
+		sm.set_shader_parameter("maske", maske)
+		sm.set_shader_parameter("welt_min", mn)
+		sm.set_shader_parameter("welt_groesse", mx - mn)
+		sm.set_shader_parameter("radius", radius)
+		sm.set_shader_parameter("zelle", zelle)
+		sm.set_shader_parameter("innen", float(r.get("innen_m", 0.0)))
+		sm.set_shader_parameter("belegung", float(r["belegung"]))
+		bueschel += _gras_ring("Nahgras_" + ring, form, sm, zelle, radius)  # text-ok: Knotenname
+	statistik["nahgras"] = {"bueschel": bueschel, "maske_px": [bild.get_width(), bild.get_height()]}
+
+
+func _gras_ring(name_: String, form: Mesh, mat: Material, zelle: float, radius: float) -> int:
+	var n := int(ceil(radius * 2.0 / zelle))
+	var je := int(ceil(n / 3.0))
+	var wurzel := Node3D.new()
+	wurzel.name = name_
+	add_child(wurzel)
+	_gras.append([wurzel, zelle])
+	var zahl := 0
+	for kx in 3:
+		for kz in 3:
+			var orte: Array = []
+			for i in range(kx * je, mini((kx + 1) * je, n)):
+				for k in range(kz * je, mini((kz + 1) * je, n)):
+					var p := Vector3((i - n / 2) * zelle, 0.0, (k - n / 2) * zelle)
+					if Vector2(p.x, p.z).length() < radius + zelle:  # Ecken ausserhalb des Kreises sparen
+						orte.append(p)
+			if orte.is_empty():
+				continue
+			var mm := MultiMesh.new()
+			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.mesh = form
+			mm.instance_count = orte.size()
+			for j in orte.size():
+				mm.set_instance_transform(j, Transform3D(Basis(), orte[j]))
+			var mi := MultiMeshInstance3D.new()
+			mi.multimesh = mm
+			mi.material_override = mat
+			mi.extra_cull_margin = zelle + 0.3
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			wurzel.add_child(mi)
+			zahl += orte.size()
+	return zahl
 
 
 ## Schlagloch eintragen und Schlagloecher an einem Punkt finden (AP96).
@@ -173,14 +224,42 @@ func _maske_rechteck(bild: Image, mn: Vector2, mitte: Vector2, halb: Vector2) ->
 		bild.fill_rect(r, Color.BLACK)
 
 
+func _maske_kreis(bild: Image, mn: Vector2, mitte: Vector2, radius: float) -> void:
+	var z := -radius + GRAS_PIXEL * 0.5
+	while z < radius:
+		var x := sqrt(radius * radius - z * z)
+		_maske_rechteck(bild, mn, mitte + Vector2(0.0, z), Vector2(x, GRAS_PIXEL * 0.5))
+		z += GRAS_PIXEL
+
+
+## Vieleck in der Maske schwaerzen, Zeile fuer Zeile zwischen den Schnittpunkten mit den Kanten.
+func _maske_polygon(bild: Image, mn: Vector2, ecken: Array) -> void:
+	var z0 := INF
+	var z1 := -INF
+	for q in ecken:
+		z0 = minf(z0, q[1])
+		z1 = maxf(z1, q[1])
+	var z := z0 + GRAS_PIXEL * 0.5
+	while z < z1:
+		var x: Array = []
+		for i in ecken.size():
+			var a: Array = ecken[i]
+			var b: Array = ecken[(i + 1) % ecken.size()]
+			if (a[1] <= z) != (b[1] <= z):
+				x.append(lerpf(a[0], b[0], (z - a[1]) / (b[1] - a[1])))
+		x.sort()
+		for i in range(0, x.size() - 1, 2):
+			_maske_rechteck(bild, mn, Vector2((x[i] + x[i + 1]) * 0.5, z), Vector2((x[i + 1] - x[i]) * 0.5, GRAS_PIXEL * 0.5))
+		z += GRAS_PIXEL
+
+
 func _process(_delta: float) -> void:
-	if _gras == null:
-		return
 	var kam := get_viewport().get_camera_3d()
 	if kam == null:
 		return
 	var p := kam.global_position
-	_gras.global_position = Vector3(snappedf(p.x, GRAS_ZELLE), 0.0, snappedf(p.z, GRAS_ZELLE))
+	for g in _gras:
+		(g[0] as Node3D).global_position = Vector3(snappedf(p.x, g[1]), 0.0, snappedf(p.z, g[1]))
 
 
 # ------------------------------------------------------------------ Geometrie
@@ -365,6 +444,31 @@ func _boden_textur(m: ShaderMaterial, name: String) -> void:
 	m.set_shader_parameter("textur_staerke", float(s["boden_staerke"]))
 
 
+## AP157: Belag aus dem gewaehlten Texturen-Satz in seinen eigenen Farben (farbig 0 = nur Zeichnung).
+func _boden_welt(m: ShaderMaterial, art: String, farbig: float, hell: float = 1.0, staerke: float = 0.8) -> bool:
+	var s := Texturen.welt(art)
+	if s.is_empty():
+		return false
+	m.set_shader_parameter("mit_textur", 1.0)
+	m.set_shader_parameter("tex_farbe", s["farbe"])
+	m.set_shader_parameter("tex_normal", s["normal"])
+	m.set_shader_parameter("textur_mass", float(s["mass_m"]))
+	m.set_shader_parameter("textur_staerke", staerke)
+	m.set_shader_parameter("textur_farbig", farbig)
+	m.set_shader_parameter("textur_hell", hell)
+	return true
+
+
+## AP157: Moos- und Erdflecken auf gruenen Flaechen.
+func _boden_moos(m: ShaderMaterial) -> void:
+	var s := Texturen.welt("moos")
+	if s.is_empty():
+		return
+	m.set_shader_parameter("mit_moos", 1.0)
+	m.set_shader_parameter("tex_moos", s["farbe"])
+	m.set_shader_parameter("moos_mass", float(s["mass_m"]))
+
+
 func _band(linie: Array, breite: float, y: float, mat: Material) -> MeshInstance3D:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -408,6 +512,7 @@ func _boden() -> void:
 		flaeche.material_override = _shader_mat(BODEN_SHADER, farbe)  # Wiesen und Flaechen mit Farbvariation
 		if farbe.g > farbe.r and farbe.g > farbe.b:  # nur gruene Flaechen bekommen Gras, Ortsboden bleibt glatt
 			_boden_textur(flaeche.material_override, "wiese")
+			_boden_moos(flaeche.material_override)
 		if f["art"] == "land" or f["id"] in ["oberdorne", "seegrund"]:
 			(flaeche.material_override as ShaderMaterial).set_shader_parameter("blumen", 1.0)  # Wiesenblumen (AP75)
 		add_child(flaeche)
@@ -468,11 +573,14 @@ func _strasse(s: Dictionary) -> void:
 	var belag := _shader_mat(BODEN_SHADER, farbe)  # Flicken und Spuren, ohne Sandton
 	belag.set_shader_parameter("trocken", 1.0 if feldweg else 0.0)
 	if s.get("platz", false):  # Kopfsteinpflaster auf den Plaetzen (Kap. 05b Nr. 32, AP86)
-		belag = _shader_mat(HOF_BELAG, Color(0.47, 0.45, 0.41))
-		belag.set_shader_parameter("pflaster", 1.0)
-		belag.set_shader_parameter("kopfstein", 1.0)
-		belag.set_shader_parameter("stein", Vector2(0.15, 0.12))
-	if not feldweg and not s.get("platz", false):
+		belag = _shader_mat(BODEN_SHADER, Color(0.47, 0.45, 0.41))
+		belag.set_shader_parameter("trocken", 0.0)
+		if not _boden_welt(belag, "kopf", 1.0, 0.9):
+			belag = _shader_mat(HOF_BELAG, Color(0.47, 0.45, 0.41))
+			belag.set_shader_parameter("pflaster", 1.0)
+			belag.set_shader_parameter("kopfstein", 1.0)
+			belag.set_shader_parameter("stein", Vector2(0.15, 0.12))
+	elif not feldweg and not _boden_welt(belag, "asphalt", 0.25, 0.85, 0.55):
 		_boden_textur(belag, "asphalt")
 	var band := _band(s["linie"], float(s["breite"]), STRASSE_Y, belag)
 	if s.get("netz", false):  # AP154: erzeugte Strassen je Feld (FELD_M) zu einem Netz (ein Zeichenaufruf)
@@ -1542,7 +1650,7 @@ const MESHY_HAUS_SICHT := 800.0
 const MESHY_HAUS_NAH := 80.0  ## AP130/AP154: Meshy-Haus nur bis hierher, danach die Kiste (Dreiecksbudget)
 var _meshy_haeuser: Dictionary = {}  ## Datei -> [Lagen, Farben, Winkel]
 const PUTZ_HAEUSER := ["haus_mehrfamilie", "haus_satteldach", "haus_fachwerk", "haus_altbau", "haus_eckladen",  # text-ok: Dateinamen
-	"haus_mietshaus", "haus_siedlung", "haus_bungalow", "haus_bauernhaus"]  # text-ok: Dateinamen; Reihenhaus ist Backstein
+	"haus_mietshaus", "haus_siedlung", "haus_bungalow", "haus_bauernhaus", "haus_reihenhaus"]  # text-ok: Dateinamen
 const BACKSTEIN := Color(0.66, 0.38, 0.28)  ## Fernform des Reihenhauses
 
 
@@ -1936,6 +2044,8 @@ func _hausdetails() -> void:
 		grau.append(Color(0.55, 0.56, 0.57))
 	_kacheln("Haus_Dachaufbau", wuerfel, aufbau, grau, mat, 700.0)  # text-ok: Knotenname
 	_kacheln("Haus_Hecke", wuerfel, hecke, hecke_farben, mat, 500.0)  # text-ok: Knotenname
+	for i in hecke.size():
+		nahlaub.hecke(hecke[i], hecke_farben[i])  # AP157
 	_kacheln("Haus_Sheddach", WeltRequisiten.sheddach(), shed, shed_farben, mat, 5000.0)  # text-ok: Knotenname
 	var weiss_s: Array = []
 	for i in schornsteine.size():
@@ -2181,6 +2291,8 @@ func _strassenraum() -> void:
 					_gehweg_stueck(felder, lauf[seite], n * seite, halb)
 	var gm_mat := _shader_mat(BODEN_SHADER, Color(0.62, 0.61, 0.58))
 	gm_mat.set_shader_parameter("trocken", 0.0)
+	if _boden_welt(gm_mat, "gehweg", 0.9, 0.72):
+		gm_mat.set_shader_parameter("uv_meter", 1.0)
 	var km_mat := _mat(Color(0.74, 0.73, 0.70), 0.85)
 	for feld in felder:
 		for paar in [[felder[feld][0], gm_mat], [felder[feld][1], km_mat]]:
@@ -2196,7 +2308,7 @@ func _strassenraum() -> void:
 		var weiss: Array = []
 		for i in laternen.size():
 			weiss.append(Color.WHITE)
-		_kacheln("Laternen", WeltRequisiten.laterne(), laternen, weiss, WeltRequisiten.material(0.45), 450.0)  # text-ok: Knotenname
+		_kacheln("Laternen", WeltRequisiten.laterne(), laternen, weiss, WeltRequisiten.metallstoff(), 450.0)  # text-ok: Knotenname
 	statistik["laternen"] = laternen.size()
 	laternen_lagen = laternen.duplicate()
 	for l in laternen:
@@ -2213,6 +2325,16 @@ const HALTESTELLE_ABSTAND := 260.0
 const LEITPFOSTEN_ABSTAND := 50.0
 const STROMMAST_ABSTAND := 40.0
 const POLLER_ABSTAND := 4.0
+const SCHILD_ORTE := ["grauthal_mitte", "walbek", "lindhafen", "seegrund", "oberdorne"]  # Reihenfolge wie tools/baue_schilder.py
+
+
+## Welcher Ort steht auf der Ortstafel an `fuss`? Die Region dort oder ein paar Schritte die Strasse entlang.
+func _schild_ort(fuss: Vector2, r: Vector2) -> int:
+	for d in [0.0, 8.0, -8.0, 20.0, -20.0, 45.0, -45.0]:
+		var i := SCHILD_ORTE.find(region_bei(fuss + r * d))
+		if i >= 0:
+			return i
+	return 0
 const ZEBRA_REGIONEN := ["grauthal_mitte", "walbek", "seegrund", "lindhafen"]
 var _laternen_orte: Array = []
 var _rng_req := RandomNumberGenerator.new()
@@ -2221,7 +2343,7 @@ var _sicht_faktor := 1.0  ## aus der Grafikstufe: Sichtweite der Kleinteile
 
 func _requisiten() -> void:
 	_rng_req.seed = 20261201  # eigener Zufall: Baeume und Fuellbebauung bleiben, wo sie waren
-	var lagen := {"linde": [], "bank": [], "poller": [], "haltestelle": [], "ortstafel": [], "leitpfosten": [], "strommast": [],
+	var lagen := {"linde": [], "bank": [], "poller": [], "haltestelle": [], "leitpfosten": [], "strommast": [],
 		"heuballen": [], "schild_zebra": [], "schild_tempo": []}
 	var zebra := SurfaceTool.new()
 	zebra.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -2255,7 +2377,10 @@ func _requisiten() -> void:
 				for seite: float in [-1.0, 1.0]:
 					var fuss: Vector2 = p + n * seite * (halb + 1.2)
 					var blick := Vector3(r.x, 0, r.y) * seite
-					lagen["ortstafel"].append(Transform3D(Basis.looking_at(-blick, Vector3.UP), Vector3(fuss.x, 0.0, fuss.y)))
+					var tafel := "ortstafel_%d" % _schild_ort(fuss, r)
+					if not lagen.has(tafel):
+						lagen[tafel] = []
+					lagen[tafel].append(Transform3D(Basis.looking_at(-blick, Vector3.UP), Vector3(fuss.x, 0.0, fuss.y)))
 					var tempo: Vector2 = fuss + Vector2(r.x, r.y) * seite * 3.0
 					lagen["schild_tempo"].append(Transform3D(Basis.looking_at(-blick, Vector3.UP), Vector3(tempo.x, 0.0, tempo.y)))
 			# Zebrastreifen kurz vor und nach jeder Kreuzung in den Staedten
@@ -2319,11 +2444,15 @@ func _requisiten() -> void:
 	baenke_lagen.append_array(lagen["bank"])  # AP105: Sitzende
 	lagen["heuballen"] = _heuballen()
 	var formen := {"linde": WeltRequisiten.linde(), "bank": WeltRequisiten.bank(), "poller": WeltRequisiten.poller(),
-		"haltestelle": WeltRequisiten.haltestelle(), "ortstafel": WeltRequisiten.ortstafel(),
+		"haltestelle": WeltRequisiten.haltestelle(),
 		"leitpfosten": WeltRequisiten.leitpfosten(), "strommast": WeltRequisiten.strommast(), "heuballen": WeltRequisiten.heuballen(),
 		"schild_zebra": WeltRequisiten.schild_fussgaenger(), "schild_tempo": WeltRequisiten.schild_tempo()}
-	var sicht := {"linde": 420.0, "bank": 220.0, "poller": 80.0, "haltestelle": 350.0, "ortstafel": 350.0, "leitpfosten": 250.0,
+	var sicht := {"linde": 420.0, "bank": 220.0, "poller": 80.0, "haltestelle": 350.0, "leitpfosten": 250.0,
 		"strommast": 700.0, "heuballen": 450.0, "schild_zebra": 200.0, "schild_tempo": 250.0}
+	for art in lagen:
+		if art.begins_with("ortstafel_"):
+			formen[art] = WeltRequisiten.ortstafel(int(art.get_slice("_", 1)))
+			sicht[art] = 350.0
 	var anzahl := {}
 	var mat := WeltRequisiten.material()
 	for art in lagen:
@@ -2337,7 +2466,8 @@ func _requisiten() -> void:
 			var m: Array = MESHY_REQUISIT[art]
 			_kacheln_m("Requisit_" + art, m[0], formen[art], liste, farben, mat, sicht[art], m[1], m[2], m[3])  # text-ok: Knotenname
 		else:
-			_kacheln("Requisit_" + art, formen[art], liste, farben, mat, sicht[art])  # text-ok: Knotenname
+			var eigen: bool = art.begins_with("ortstafel_") or art in ["schild_zebra", "schild_tempo", "haltestelle"]  # AP157: Netz bringt seine Materialien mit
+			_kacheln("Requisit_" + art, formen[art], liste, farben, null if eigen else mat, sicht[art])  # text-ok: Knotenname
 	var zm := MeshInstance3D.new()
 	zm.name = "Zebrastreifen"
 	zm.mesh = zebra.commit()
@@ -2423,7 +2553,7 @@ func _kacheln_m(name_: String, id: String, alt: Mesh, lagen_: Array, farben: Arr
 		return
 	var ton := MeshyForm.neutral(farben)
 	if id in PUTZ_HAEUSER and form is ArrayMesh:  # AP152: eigene Putzfarbe je Haus statt Einheitsweiss
-		form = MeshyForm.verputzt(form as ArrayMesh)
+		form = MeshyForm.verputzt(form as ArrayMesh, id == "haus_reihenhaus")  # text-ok: Dateiname, AP157 Backstein
 		ton = farben
 	if nah <= 0.0:
 		_kacheln(name_, form, lagen_, ton, null, sicht, KACHEL, 0.0, schatten)
@@ -2575,18 +2705,23 @@ func _gehweg_stueck(felder: Dictionary, lauf: Array, aussen: Vector2, halb: floa
 			(st as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
 	var i1 := aussen * halb
 	var i2 := aussen * (halb + GEHWEG_BREITE)
+	var lang := a.distance_to(b)
 	_viereck(felder[feld][0], Vector3(a.x + i1.x, GEHWEG_Y, a.y + i1.y), Vector3(b.x + i1.x, GEHWEG_Y, b.y + i1.y),
-		Vector3(b.x + i2.x, GEHWEG_Y, b.y + i2.y), Vector3(a.x + i2.x, GEHWEG_Y, a.y + i2.y), Vector3.UP)
+		Vector3(b.x + i2.x, GEHWEG_Y, b.y + i2.y), Vector3(a.x + i2.x, GEHWEG_Y, a.y + i2.y), Vector3.UP,
+		[Vector2(0, 0), Vector2(lang, 0), Vector2(lang, GEHWEG_BREITE), Vector2(0, GEHWEG_BREITE)])
 	_viereck(felder[feld][1], Vector3(a.x + i1.x, STRASSE_Y, a.y + i1.y), Vector3(b.x + i1.x, STRASSE_Y, b.y + i1.y),
 		Vector3(b.x + i1.x, GEHWEG_Y, b.y + i1.y), Vector3(a.x + i1.x, GEHWEG_Y, a.y + i1.y), Vector3(-aussen.x, 0, -aussen.y))
 
 
-func _viereck(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, normale: Vector3) -> void:
+func _viereck(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, normale: Vector3, uv: Array = []) -> void:
 	# Godot zeichnet im Uhrzeigersinn gewickelte Flaechen als Vorderseite; je Strassenseite dreht sich die Reihenfolge
 	st.set_normal(normale)
-	var reihe := [a, b, c, a, c, d] if (b - a).cross(c - a).dot(normale) < 0.0 else [a, c, b, a, d, c]
-	for v in reihe:
-		st.add_vertex(v)
+	var reihe := [0, 1, 2, 0, 2, 3] if (b - a).cross(c - a).dot(normale) < 0.0 else [0, 2, 1, 0, 3, 2]
+	var ecken := [a, b, c, d]
+	for k: int in reihe:
+		if not uv.is_empty():
+			st.set_uv(uv[k])
+		st.add_vertex(ecken[k])
 
 
 ## Baeume in Seegrund, Oberdorne und im Umland: Stamm und Krone als zwei MultiMeshes, Stamm mit Kollision.
@@ -2760,6 +2895,8 @@ func _natur() -> void:
 		stein_f.append(Color(v, v * 0.98, v * 0.94))
 	var mat := WeltRequisiten.material(0.9)
 	var nadel_teile := _reihum(nadel, nadel_f, 2)  # AP129: je Art zwei Meshy-Formen reihum
+	for i in busch.size():
+		nahlaub.busch(busch[i], busch_f[i])  # AP157: Blaetter in der Naehe
 	var busch_teile := _reihum(busch, busch_f, 2)
 	var stein_teile := _reihum(stein, stein_f, 2)
 	var nadel_alt := WeltRequisiten.nadelbaum()
