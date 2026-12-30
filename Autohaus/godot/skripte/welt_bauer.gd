@@ -1466,7 +1466,8 @@ const MESHY_HAUS_RADIUS := 2000.0
 const MESHY_HAUS_SICHT := 800.0
 const MESHY_HAUS_NAH := 130.0  ## AP130: Meshy-Haus nur bis hierher, danach die Kiste (Dreiecksbudget)
 var _meshy_haeuser: Dictionary = {}  ## Datei -> [Lagen, Farben, Winkel]
-const PUTZ_HAEUSER := ["haus_mehrfamilie", "haus_satteldach", "haus_fachwerk"]  # text-ok: Dateinamen; Reihenhaus ist Backstein
+const PUTZ_HAEUSER := ["haus_mehrfamilie", "haus_satteldach", "haus_fachwerk", "haus_altbau", "haus_eckladen",  # text-ok: Dateinamen
+	"haus_mietshaus", "haus_siedlung", "haus_bungalow", "haus_bauernhaus"]  # text-ok: Dateinamen; Reihenhaus ist Backstein
 const BACKSTEIN := Color(0.66, 0.38, 0.28)  ## Fernform des Reihenhauses
 
 
@@ -1488,12 +1489,20 @@ func _meshy_haus_id(m: Vector2, h: float, region: String, siedlung: bool) -> Str
 			break
 	if not nah:
 		return ""
-	var form := _dachform(m, h, region, siedlung)
-	var w := _hash(m, 41.0)
-	var id := "haus_mehrfamilie" if form == "" else ("haus_satteldach" if w < 0.5 else ("haus_reihenhaus" if w < 0.8 else "haus_fachwerk"))
-	if siedlung and id == "haus_mehrfamilie":
-		id = "haus_satteldach"
+	var id := _hausmodell(m, _dachform(m, h, region, siedlung), region, siedlung)
 	return id if ResourceLoader.exists(MeshyForm.ORDNER + id + ".glb") else ""
+
+
+## AP153: Hausmodell aus weltkarte.hausmodelle, fest nach der Lage; ohne Eintrag bleibt die Kiste.
+func _hausmodell(m: Vector2, form: String, region: String, siedlung: bool) -> String:
+	var cfg: Dictionary = karte.get("hausmodelle", {})
+	var liste: Array = cfg.get("siedlung", [])
+	if not siedlung:
+		var je_region: Dictionary = cfg.get("flach" if form == "" else "dach", {})
+		liste = je_region.get(region, je_region.get("standard", []))
+	if liste.is_empty():
+		return ""
+	return str(liste[int(_hash(m, 41.0) * liste.size()) % liste.size()])
 
 
 ## Ein Haus der Fuellbebauung oder einer Siedlung eintragen: Freihaltung, Verdecker, Fassaden-Lage je Farbstufe und die
@@ -1501,23 +1510,30 @@ func _meshy_haus_id(m: Vector2, h: float, region: String, siedlung: bool) -> Str
 func _haus_eintragen(je_farbe: Dictionary, m: Vector2, br: float, tf: float, h: float, winkel: float, region: String,
 		zur_strasse: Vector2, farbe: Color, siedlung: bool = false) -> void:
 	gebaeude_boxen.append([Vector3(m.x, 0, m.y), Vector2(br, tf), winkel])
-	_verdecker.append([Vector3(m.x, 0, m.y), Vector3(br, h, tf), winkel])
 	# AP107: alle Haeuser in zwei MultiMeshes mit Instanzfarbe (vorher eins je Farbstufe, rund 20 mit Schatten);
 	# Siedlungshaeuser getrennt, weil sie im Erdgeschoss keine Laeden haben
 	var meshy_id := _meshy_haus_id(m, h, region, siedlung)
+	var hm := h * float(karte.get("hausmodelle", {}).get("hoehe_faktor", {}).get(meshy_id, 1.0))  # Bungalow bleibt flach
+	_verdecker.append([Vector3(m.x, 0, m.y), Vector3(br, hm, tf), winkel])  # Verdecker nie hoeher als das Haus
 	if meshy_id != "":
 		# AP129e: Haus aus Meshy statt Kiste mit Dach; Kollision und Freihaltung wie vorher, Details (Dach, Sockel) entfallen
 		if not _meshy_haeuser.has(meshy_id):
 			_meshy_haeuser[meshy_id] = [[], [], []]
 		# AP132: Fassade (Modell-X) liegt entlang der Strasse, die Front (Modell -Z nach der Drehung um 180 Grad) zeigt zur Strasse
 		var wm := atan2(-zur_strasse.x, -zur_strasse.y)
-		_meshy_haeuser[meshy_id][0].append(Transform3D(Basis(Vector3.UP, wm).scaled_local(Vector3(tf, h, br)), Vector3(m.x, h * 0.5, m.y)))
 		var putz := _putzfarbe(m)
 		if meshy_id == "haus_reihenhaus":  # Backstein, nur heller oder dunkler je Haus
 			var v := 0.85 + _hash(m, 43.0) * 0.3
 			putz = Color(BACKSTEIN.r * v, BACKSTEIN.g * v, BACKSTEIN.b * v)
-		_meshy_haeuser[meshy_id][1].append(putz)
-		_meshy_haeuser[meshy_id][2].append(wm)
+		# AP153: schmale Modelle auf breiten Grundstuecken mehrfach nebeneinander statt in die Breite gezogen
+		var soll := float(karte.get("hausmodelle", {}).get("hausbreite_m", {}).get(meshy_id, 0.0))
+		var teile := maxi(1, roundi(tf / soll)) if soll > 0.0 else 1
+		var basis := Basis(Vector3.UP, wm)
+		for i in teile:
+			var q := Vector3(m.x, hm * 0.5, m.y) + basis.x * ((i + 0.5) / float(teile) - 0.5) * tf
+			_meshy_haeuser[meshy_id][0].append(Transform3D(basis.scaled_local(Vector3(tf / teile, hm, br)), q))
+			_meshy_haeuser[meshy_id][1].append(putz if i == 0 else _putzfarbe(m + Vector2(i * 31.0, 0)))
+			_meshy_haeuser[meshy_id][2].append(wm)
 		_haus_details.append({"m": m, "br": br, "tf": tf, "h": h, "winkel": winkel, "region": region,
 			"zur_strasse": zur_strasse, "farbe": farbe, "siedlung": siedlung, "meshy": true})
 		return

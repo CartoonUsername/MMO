@@ -1404,7 +1404,24 @@
     "arbeitstage": [0, 1, 2, 3, 4],
     "zeit": [420, 960]
   },
-  "putzfarben": {
+  "hausmodelle": {
+  "_quelle": "Vorschlag (Claude, AP153, V71): welches Meshy-Haus wo steht; mehrfach genannt heisst haeufiger. Masse frei gesetzt, keine Spielregel.",
+  "flach": {
+   "standard": ["haus_mietshaus", "haus_mehrfamilie"],
+   "grauthal_mitte": ["haus_altbau", "haus_mehrfamilie", "haus_eckladen", "haus_mietshaus"]
+  },
+  "dach": {
+   "standard": ["haus_satteldach", "haus_reihenhaus", "haus_siedlung"],
+   "grauthal_mitte": ["haus_altbau", "haus_eckladen", "haus_reihenhaus", "haus_fachwerk"],
+   "walbek": ["haus_satteldach", "haus_reihenhaus", "haus_siedlung", "haus_fachwerk"],
+   "seegrund": ["haus_satteldach", "haus_siedlung", "haus_bungalow"],
+   "oberdorne": ["haus_bauernhaus", "haus_bauernhaus", "haus_fachwerk", "haus_satteldach"]
+  },
+  "siedlung": ["haus_satteldach", "haus_siedlung", "haus_bungalow", "haus_reihenhaus"],
+  "hoehe_faktor": {"haus_bungalow": 0.7},
+  "hausbreite_m": {"haus_eckladen": 9.0, "haus_altbau": 10.0}
+ },
+ "putzfarben": {
     "_quelle": "AP152: uebliche Putztoene deutscher Wohnhaeuser aus eigenem Wissen (Weiss, Creme, Ocker, Lachs, Salbei, Taubenblau, Sandgrau); Vorschlag (Claude)",
     "farben": [[1.0, 1.0, 1.0], [1.0, 0.97, 0.88], [1.0, 0.92, 0.77], [1.0, 0.90, 0.83], [0.91, 0.96, 0.88], [0.89, 0.94, 1.0], [0.95, 0.93, 0.89], [0.99, 0.86, 0.75]]
   },

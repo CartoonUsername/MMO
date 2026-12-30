@@ -1174,3 +1174,15 @@ func test_meshy_haeuser_bekommen_putzfarben() -> void:
 	for name in ["tex_farbe", "tex_normal", "tex_rm"]:
 		pruefe_wahr(m.get_shader_parameter(name) is Texture2D, "Textur " + name)
 	pruefe_wahr((karte["putzfarben"]["farben"] as Array).size() >= 4, "mehrere Putzfarben")
+
+
+func test_hausmodelle_sind_vorhanden_und_werden_verputzt() -> void:
+	# AP153: jedes Modell aus weltkarte.hausmodelle liegt vor und bekommt eine eigene Farbe
+	var cfg: Dictionary = karte["hausmodelle"]
+	var alle: Array = (cfg["siedlung"] as Array).duplicate()
+	for art in ["flach", "dach"]:
+		for region in cfg[art]:
+			alle.append_array(cfg[art][region])
+	for id in alle:
+		pruefe_wahr(ResourceLoader.exists(MeshyForm.ORDNER + str(id) + ".glb"), "Modell " + str(id))
+		pruefe_wahr(id in WeltBauer.PUTZ_HAEUSER or id == "haus_reihenhaus", "Farbe fuer " + str(id))

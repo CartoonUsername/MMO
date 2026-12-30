@@ -290,3 +290,7 @@ Vorschlag (Claude). **Befund:** Die Ablation (mit 90 Frames Wartezeit, sonst ste
 **Neue Messflags:** `--scheibe-dc 1` (geschätzte Zeichenaufrufe je Gruppe), `--scheibe-ablation autodc` (Knotenzahl je Gruppe), Ablation zeigt Draw-Call-Differenz je Gruppe und blendet auch Knoten direkt unter der Welt aus.
 
 **Rest:** Verkehrsautos (263.580 Dreiecke am Hof, davon viele im Schattendurchgang), Hof (53 Knoten); Dreiecksbudget 350.000 weiter überschritten (689.045).
+
+## AP153 Sechs weitere Haeuser (V71)
+
+Vorschlag (Claude), Kosten vom Inhaber am 2026-12-30 freigegeben (hoechstens 280 Credits). Je Haus Vorschau 20, Textur 2k 10, Remesh auf 4.000 Dreiecke 5 = 35 Credits, zusammen 210; Guthaben vorher 2.765, nachher 2.555. Kein Fehlversuch. Task-IDs je Haus in `daten/assets.json`. Die Waende sind weiss erzeugt, damit `shader/meshy_haus.gdshader` je Haus eine Putzfarbe auftragen kann.
