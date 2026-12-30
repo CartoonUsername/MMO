@@ -361,6 +361,20 @@ func test_einstellungen_speichern_und_laden() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(pfad))
 
 
+func test_grafik_vorgabe_ultra_und_alte_datei() -> void:
+	# AP159 (V78): ohne Datei Ultra; eine alte Datei mit "hoch" (ungefragt gespeichert) wird Ultra, eine neue Wahl bleibt.
+	var pfad := "user://test_grafikstufe.cfg"
+	pruefe_gleich(Einstellungen.lade(pfad + ".fehlt")["grafik"], "ultra", "Vorgabe ohne Datei")
+	for alt in [["hoch", "ultra"], ["niedrig", "niedrig"]]:
+		var cfg := ConfigFile.new()
+		cfg.set_value("spieler", "grafik", alt[0])
+		cfg.save(pfad)
+		pruefe_gleich(Einstellungen.lade(pfad)["grafik"], alt[1], "alte Datei mit " + alt[0])
+	Einstellungen.setze("grafik", "hoch", pfad)
+	pruefe_gleich(Einstellungen.lade(pfad)["grafik"], "hoch", "gewaehlt bleibt")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(pfad))
+
+
 func _katalogmodell(katalog: Dictionary, id: String) -> Dictionary:
 	for m in katalog["modelle"]:
 		if m["id"] == id:

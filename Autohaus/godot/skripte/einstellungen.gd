@@ -5,9 +5,11 @@ extends RefCounted
 
 const PFAD := "user://einstellungen.cfg"
 const VORGABEN := {"sprache": "de", "lautstaerke": 0.8, "vollbild": false, "einstieg_uebersprungen": false,
-	"schriftgroesse": 1.0, "dialoge": "kurz", "messung_lokal": false, "grafik": "hoch"}
+	"schriftgroesse": 1.0, "dialoge": "kurz", "messung_lokal": false, "grafik": "ultra",
+	"grafik_stand": 2}  # 2 seit AP159: davor stand "hoch" als Vorgabe ungefragt in jeder gespeicherten Datei
 
-## Grafikstufen (AP66, Recherche R13; Vorschlag Claude 2026-12-01). Hoch entspricht den Projekteinstellungen.
+## Grafikstufen (AP66, Recherche R13; Vorschlag Claude 2026-12-01). Hoch entspricht den Projekteinstellungen; Vorgabe ist
+## seit AP159 (V78) Ultra.
 ## msaa: 0 aus, 1 = 2x, 2 = 4x. skala < 1 nutzt FSR (nur Forward+), > 1 rechnet mit Ueberabtastung. sicht: Faktor auf
 ## die Sichtweite der Kleinteile in der Welt. Optik und Leistung, keine Spielregel.
 const GRAFIKSTUFEN := ["niedrig", "mittel", "hoch", "ultra"]
@@ -25,7 +27,7 @@ const GRAFIK := {
 
 static func grafik(werte: Dictionary = {}) -> Dictionary:
 	var w := werte if not werte.is_empty() else lade()
-	return GRAFIK.get(str(w.get("grafik", "hoch")), GRAFIK["hoch"])
+	return GRAFIK.get(str(w.get("grafik", VORGABEN["grafik"])), GRAFIK[VORGABEN["grafik"]])
 
 
 ## Wendet die Grafikstufe auf das Hauptfenster und den RenderingServer an. Im Kompatibilitaetsmodus (OpenGL) nur MSAA
@@ -54,6 +56,8 @@ static func lade(pfad: String = PFAD) -> Dictionary:
 	if cfg.load(pfad) == OK:
 		for k in VORGABEN:
 			werte[k] = cfg.get_value("spieler", k, VORGABEN[k])
+		if not cfg.has_section_key("spieler", "grafik_stand") and werte["grafik"] == "hoch":
+			werte["grafik"] = VORGABEN["grafik"]  # AP159: alte Vorgabe, keine Wahl des Spielers
 	return werte
 
 
