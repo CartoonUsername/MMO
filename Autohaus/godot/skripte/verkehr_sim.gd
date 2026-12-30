@@ -39,6 +39,9 @@ func _init(p_netz: Strassennetz, startwert: int = 20261130) -> void:
 		for e in netz.ausgaenge[k]:
 			if float(netz.kanten[e]["versatz"]) * 4.0 >= AMPEL_MINDESTBREITE:
 				breit = true
+		for e in netz.ausgaenge[k]:  # AP154: Einmuendungen der erzeugten Wohnstrassen bekommen keine Ampel
+			if str(netz.kanten[e]["strasse"]).begins_with("verbindung_netz_"):
+				breit = false
 		if breit:
 			ampeln[k] = netz.kanten[netz.ausgaenge[k][0]]["richtung"]
 

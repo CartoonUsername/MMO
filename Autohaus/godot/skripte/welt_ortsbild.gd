@@ -681,7 +681,7 @@ func _fahrbahnschaeden() -> void:
 	var loecher: Array = []
 	var loch_farben: Array = []
 	var flicken: Array = []
-	var strassen: Array = w.karte["strassen"]
+	var strassen: Array = w.handstrassen(true)
 	for s in strassen:
 		if s.get("bruecke", false) or s.get("platz", false):
 			continue
@@ -1035,7 +1035,7 @@ func _autobahn() -> void:
 	var z1 := float(mx[1]) + 300.0
 	var laenge := z1 - z0
 	var land: Dictionary = {}
-	for s in w.karte["strassen"]:
+	for s in w.handstrassen():
 		if s.get("belag", "") == "landstrasse":
 			land = s
 	var n := _knoten("Autobahn", Transform3D(Basis(), Vector3(AUTOBAHN_X, 0, (z0 + z1) * 0.5)))  # text-ok: Knotenname
@@ -1433,7 +1433,7 @@ func _lichtflecken() -> void:
 ## frei. Nur im Winter sichtbar (Gruppe "winter", welt.gd schaltet mit dem Wetter).
 func _schneehaufen() -> void:
 	var lagen: Array = []
-	var strassen: Array = w.karte["strassen"]
+	var strassen: Array = w.handstrassen()
 	for s in strassen:
 		if s.get("platz", false) or s.get("bruecke", false) or s.get("belag", "") in ["feldweg", "landstrasse"]:
 			continue

@@ -44,6 +44,13 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_wasser()
 	for s in karte["strassen"]:
 		_strasse(s)
+	for feld in _netz_baender:
+		var mi := MeshInstance3D.new()
+		mi.mesh = (_netz_baender[feld][0] as SurfaceTool).commit()
+		mi.material_override = _netz_baender[feld][1]
+		add_child(mi)
+	for feld in _netz_striche:
+		_mittelstreifen(_netz_striche[feld][0], _netz_striche[feld])
 	_orte(sprache)
 	_ortsbild = WeltOrtsbild.new(self)  # Runde 5 (AP86-AP89)
 	_ortsbild.vorab()
@@ -255,19 +262,54 @@ func _im_wasser(p: Vector2, rand: float) -> bool:
 
 
 func _neben_strasse(p: Vector2, rand: float) -> bool:
-	for s in karte["strassen"]:
-		if abstand_zur_linie(p, s["linie"]) < float(s["breite"]) * 0.5 + rand:
+	for e in _abschnitte(p, rand + 8.0):
+		if p.distance_to(Geometry2D.get_closest_point_to_segment(p, e[0], e[1])) < float(e[2]) + rand:
 			return true
 	return false
 
 
 func _frei(p: Vector2, radius: float) -> bool:
-	for g in gebaeude_boxen:
-		var m: Vector3 = g[0]
-		var gr: Vector2 = g[1]
-		if p.distance_to(Vector2(m.x, m.z)) < radius + maxf(gr.x, gr.y) * 0.6:
-			return false
-	return true
+	return _frei_bis(p, radius, gebaeude_boxen.size())
+
+
+## AP154: Rastersuche, damit tausende Haeuser und hunderte Strassen den Aufbau nicht quadratisch bremsen.
+const RASTER := 64.0
+var _str_raster: Dictionary = {}  ## Zelle -> [a, b, halbe Breite, Strasse]
+var _box_raster: Dictionary = {}  ## Zelle -> Nummern in gebaeude_boxen
+var _box_n := 0
+
+
+static func _zellen(von: Vector2, bis: Vector2) -> Array:
+	var a := Vector2i((von / RASTER).floor())
+	var b := Vector2i((bis / RASTER).floor())
+	var aus: Array = []
+	for x in range(a.x, b.x + 1):
+		for y in range(a.y, b.y + 1):
+			aus.append(Vector2i(x, y))
+	return aus
+
+
+## Strassenabschnitte, deren Rechteck die Umgebung von p (Halbweite rand) schneidet; ein Abschnitt kann mehrfach kommen.
+func _abschnitte(p: Vector2, rand: float) -> Array:
+	if _str_raster.is_empty():
+		for s in karte["strassen"]:
+			var linie: Array = s["linie"]
+			for i in linie.size() - 1:
+				var a := Vector2(linie[i][0], linie[i][1])
+				var b := Vector2(linie[i + 1][0], linie[i + 1][1])
+				for z in _zellen(a.min(b), a.max(b)):
+					if not _str_raster.has(z):
+						_str_raster[z] = []
+					_str_raster[z].append([a, b, float(s["breite"]) * 0.5, s])
+	var aus: Array = []
+	for z in _zellen(p - Vector2(rand, rand), p + Vector2(rand, rand)):
+		aus.append_array(_str_raster.get(z, []))
+	return aus
+
+
+## Die von Hand gesetzten Strassen; mit land auch die erzeugten Landstrassen (AP154).
+func handstrassen(land: bool = false) -> Array:
+	return karte["strassen"].filter(func(s): return not s.get("netz", false) or (land and s.get("belag", "") == "landstrasse"))
 
 
 # ------------------------------------------------------------------ Bausteine
@@ -432,7 +474,15 @@ func _strasse(s: Dictionary) -> void:
 		belag.set_shader_parameter("stein", Vector2(0.15, 0.12))
 	if not feldweg and not s.get("platz", false):
 		_boden_textur(belag, "asphalt")
-	add_child(_band(s["linie"], float(s["breite"]), STRASSE_Y, belag))
+	var band := _band(s["linie"], float(s["breite"]), STRASSE_Y, belag)
+	if s.get("netz", false):  # AP154: erzeugte Strassen je Feld (FELD_M) zu einem Netz (ein Zeichenaufruf)
+		var feld := Vector2i((Vector2(s["linie"][0][0], s["linie"][0][1]) / FELD_M).floor())
+		if not _netz_baender.has(feld):
+			_netz_baender[feld] = [SurfaceTool.new(), belag]
+		(_netz_baender[feld][0] as SurfaceTool).append_from(band.mesh, 0, Transform3D.IDENTITY)
+		band.free()
+	else:
+		add_child(band)
 	if s.get("bruecke", false):
 		var gelaender := _mat(Color(0.55, 0.56, 0.58), 0.7)
 		var linie: Array = s["linie"]
@@ -443,27 +493,34 @@ func _strasse(s: Dictionary) -> void:
 			var g := _band([[a.x + n.x, a.y + n.y], [b.x + n.x, b.y + n.y]], 0.4, 0.9, gelaender)
 			add_child(g)
 	if float(s["breite"]) >= 8.0 and not feldweg and not s.get("platz", false):
-		_mittelstreifen(s["linie"])
+		if s.get("netz", false):
+			var feld := Vector2i((Vector2(s["linie"][0][0], s["linie"][0][1]) / FELD_M).floor())
+			if not _netz_striche.has(feld):
+				_netz_striche[feld] = []
+			_netz_striche[feld].append(s["linie"])
+		else:
+			_mittelstreifen(s["linie"])
 	statistik["strassen"] += 1
 
 
-func _mittelstreifen(linie: Array) -> void:
+func _mittelstreifen(linie: Array, buendel: Array = []) -> void:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	var strich := BoxMesh.new()
 	strich.size = Vector3(0.15, 0.02, 3.0)
 	mm.mesh = strich
 	var lagen: Array = []
-	for i in linie.size() - 1:
-		var a := Vector2(linie[i][0], linie[i][1])
-		var b := Vector2(linie[i + 1][0], linie[i + 1][1])
-		var l := a.distance_to(b)
-		var r := (b - a).normalized()
-		var d := 4.0
-		while d < l - 2.0:
-			var p := a + r * d
-			lagen.append(Transform3D(Basis(Vector3.UP, atan2(r.x, r.y)), Vector3(p.x, STRASSE_Y + 0.02, p.y)))
-			d += 9.0
+	for zug: Array in (buendel if not buendel.is_empty() else [linie]):
+		for i in zug.size() - 1:
+			var a := Vector2(zug[i][0], zug[i][1])
+			var b := Vector2(zug[i + 1][0], zug[i + 1][1])
+			var l := a.distance_to(b)
+			var r := (b - a).normalized()
+			var d := 4.0
+			while d < l - 2.0:
+				var p := a + r * d
+				lagen.append(Transform3D(Basis(Vector3.UP, atan2(r.x, r.y)), Vector3(p.x, STRASSE_Y + 0.02, p.y)))
+				d += 9.0
 	mm.instance_count = lagen.size()
 	for i in lagen.size():
 		mm.set_instance_transform(i, lagen[i])
@@ -1317,6 +1374,8 @@ func _fuellbebauung() -> void:
 	for s in karte["strassen"]:
 		if s.get("bruecke", false) or s.get("belag", "") == "feldweg":
 			continue
+		if s.get("netz", false):  # AP154: an diesen Strassen stehen die Haeuser aus werlte_haeuser.json
+			continue
 		var linie: Array = s["linie"]
 		for i in linie.size() - 1:
 			var a := Vector2(linie[i][0], linie[i][1])
@@ -1350,6 +1409,7 @@ func _fuellbebauung() -> void:
 					_haus_eintragen(je_farbe, m, br, tf, h, winkel, region, -rechts * seite, farbe)
 				d += float(beb["abstand"])
 		_reihen_strasse(s, je_farbe)
+	_echte_haeuser(je_farbe, Daten.k("werlte_haeuser").get("haeuser", []))  # AP154: sonst ueberall nach Grundriss
 	var wuerfel := BoxMesh.new()
 	wuerfel.size = Vector3.ONE
 	for stufe in je_farbe:
@@ -1451,12 +1511,27 @@ func _reihen_strasse(s: Dictionary, je_farbe: Dictionary) -> void:
 
 ## Wie _frei, aber nur gegen die ersten `bis` Gebaeude (die der eigenen Reihe zaehlen nicht).
 func _frei_bis(p: Vector2, radius: float, bis: int) -> bool:
-	for k in bis:
-		var g: Array = gebaeude_boxen[k]
-		var m: Vector3 = g[0]
-		var gr: Vector2 = g[1]
-		if p.distance_to(Vector2(m.x, m.z)) < radius + maxf(gr.x, gr.y) * 0.6:
-			return false
+	if _box_n > gebaeude_boxen.size():
+		_box_raster.clear()
+		_box_n = 0
+	while _box_n < gebaeude_boxen.size():  # neue Eintraege nachziehen
+		var g: Array = gebaeude_boxen[_box_n]
+		var c := Vector2(g[0].x, g[0].z)
+		var r: float = maxf(g[1].x, g[1].y) * 0.6
+		for z in _zellen(c - Vector2(r, r), c + Vector2(r, r)):
+			if not _box_raster.has(z):
+				_box_raster[z] = []
+			_box_raster[z].append(_box_n)
+		_box_n += 1
+	for z in _zellen(p - Vector2(radius, radius), p + Vector2(radius, radius)):
+		for k in _box_raster.get(z, []):
+			if k >= bis:
+				continue
+			var g: Array = gebaeude_boxen[k]
+			var m: Vector3 = g[0]
+			var gr: Vector2 = g[1]
+			if p.distance_to(Vector2(m.x, m.z)) < radius + maxf(gr.x, gr.y) * 0.6:
+				return false
 	return true
 
 
@@ -1464,7 +1539,7 @@ func _frei_bis(p: Vector2, radius: float, bis: int) -> bool:
 ## alte Kiste mit Dach. Flachdach: Mehrfamilienhaus; sonst Satteldach, Reihenhaus oder Fachwerk nach einem Hash der Lage.
 const MESHY_HAUS_RADIUS := 2000.0
 const MESHY_HAUS_SICHT := 800.0
-const MESHY_HAUS_NAH := 130.0  ## AP130: Meshy-Haus nur bis hierher, danach die Kiste (Dreiecksbudget)
+const MESHY_HAUS_NAH := 80.0  ## AP130/AP154: Meshy-Haus nur bis hierher, danach die Kiste (Dreiecksbudget)
 var _meshy_haeuser: Dictionary = {}  ## Datei -> [Lagen, Farben, Winkel]
 const PUTZ_HAEUSER := ["haus_mehrfamilie", "haus_satteldach", "haus_fachwerk", "haus_altbau", "haus_eckladen",  # text-ok: Dateinamen
 	"haus_mietshaus", "haus_siedlung", "haus_bungalow", "haus_bauernhaus"]  # text-ok: Dateinamen; Reihenhaus ist Backstein
@@ -1481,7 +1556,9 @@ func _putzfarbe(m: Vector2) -> Color:
 
 
 func _meshy_haus_id(m: Vector2, h: float, region: String, siedlung: bool) -> String:
-	var nah := false
+	if region == "halle":  # AP154: Hallen und Scheunen bleiben Kisten mit Flachdach
+		return ""
+	var nah := region in ["vorort", "dorf", "hof"]  # AP154: auch weit draussen echte Haeuser
 	for id in ort_positionen:
 		var q: Vector3 = ort_positionen[id]
 		if Vector2(q.x, q.z).distance_squared_to(m) < MESHY_HAUS_RADIUS * MESHY_HAUS_RADIUS:
@@ -1547,6 +1624,51 @@ func _haus_eintragen(je_farbe: Dictionary, m: Vector2, br: float, tf: float, h: 
 		"zur_strasse": zur_strasse, "farbe": farbe, "siedlung": siedlung})
 
 
+## AP154 (V73): Haeuser mit Lage, Groesse und Drehung nach echten Grundrissen (daten/werlte_haeuser.json). Was auf
+## einer Strasse, im Wasser oder auf einem Ort des Spiels laege, faellt weg; untereinander gilt der Grundriss.
+func _echte_haeuser(je_farbe: Dictionary, haeuser: Array) -> void:
+	var bis := gebaeude_boxen.size()
+	var zahl := 0
+	var mitte := Vector2(karte["stadtnetz"]["bezug_spiel"][0], karte["stadtnetz"]["bezug_spiel"][1])
+	for e in haeuser:
+		var m := Vector2(e[0], e[1])
+		var front := float(e[2])
+		var tiefe := float(e[3])
+		var zur := Vector2(e[4], e[5]).normalized()
+		var klein := minf(front, tiefe) * 0.4
+		if _im_wasser(m, klein) or _ragt_auf_strasse(m, zur, front, tiefe) or not _frei_bis(m, klein, bis):
+			continue
+		var z := _hash(m, 51.0)
+		var innen := m.distance_to(mitte) < 450.0
+		var h := float(e[6])
+		var region := "vorort" if m.distance_to(mitte) < 1400.0 else "dorf"
+		var farbe := Color.from_hsv(0.02 + z * 0.1, 0.15 + _hash(m, 52.0) * 0.25, 0.38 + _hash(m, 53.0) * 0.24)
+		if int(e[7]) == 1:
+			region = "halle"
+			h = minf(h, 9.0) if h > 0.0 else 4.5 + z * 2.0
+			farbe = Color.from_hsv(0.08 + z * 0.5, 0.04 + _hash(m, 52.0) * 0.08, 0.55 + _hash(m, 53.0) * 0.25)
+		elif front * tiefe > 260.0 and region == "dorf":
+			region = "hof"
+		if h <= 0.0:
+			h = (7.5 if innen else 5.8) + z * 2.4
+		_haus_eintragen(je_farbe, m, tiefe, front, clampf(h, 4.0, 14.0), atan2(-zur.y, zur.x), region, zur, farbe)
+		zahl += 1
+	statistik["echte_haeuser"] = zahl
+
+
+## Liegt irgendein Rand des Grundrisses auf einer Fahrbahn? Probepunkte hoechstens 6 m auseinander.
+func _ragt_auf_strasse(m: Vector2, zur: Vector2, front: float, tiefe: float) -> bool:
+	var quer := Vector2(-zur.y, zur.x)
+	var nx := ceili(front / 6.0)
+	var nz := ceili(tiefe / 6.0)
+	for i in nx + 1:
+		for j in nz + 1:
+			var p := m + quer * front * (float(i) / nx - 0.5) * 0.95 + zur * tiefe * (float(j) / nz - 0.5) * 0.95
+			if _neben_strasse(p, 0.3):
+				return true
+	return false
+
+
 ## Siedlungen (AP104; Vorschlag Claude 2026-12-03): Wohnwege, die senkrecht von den Ortsstrassen abgehen, mit Haeusern
 ## auf beiden Seiten und einem Wendehammer am Ende. Kandidaten alle 23 m an jeder Strasse, gemischt nach einem Hash der
 ## Lage, damit die Wege sich ueber die Region verteilen; Masse und Hoechstzahl je Region aus weltkarte.siedlungen.
@@ -1563,7 +1685,7 @@ func _siedlungen(je_farbe: Dictionary) -> void:
 	var weg_b := float(cfg["wohnweg_breite"])
 	var kandidaten: Array = []
 	for s in karte["strassen"]:
-		if s.get("bruecke", false) or s.get("belag", "") in ["feldweg", "landstrasse"]:
+		if s.get("netz", false) or s.get("bruecke", false) or s.get("belag", "") in ["feldweg", "landstrasse"]:
 			continue
 		var linie: Array = s["linie"]
 		for i in linie.size() - 1:
@@ -1690,6 +1812,10 @@ static func _hash(p: Vector2, k: float) -> float:
 ## Gruenderzeitbloecke, Siedlungen Sattel und Walm mit einzelnen Mansarden. "" = Flachdach (Attika oder Sheddach).
 func _dachform(m: Vector2, h: float, region: String, siedlung: bool) -> String:
 	var z := _hash(m, 1.0)
+	if region == "halle":  # AP154
+		return ""
+	if region in ["vorort", "dorf", "hof"]:
+		return "sattel"
 	if siedlung:
 		return "sattel" if z < 0.45 else ("walm" if z < 0.82 else "mansard")
 	match region:
@@ -1998,15 +2124,17 @@ const GEHWEG_Y := 0.12
 const LATERNE_ABSTAND := 28.0
 
 
+const FELD_M := 800.0  ## AP154: Buendel fuer Asphalt und Gehwege, damit Fernes nicht mitgezeichnet wird
+var _netz_baender: Dictionary = {}
+var _netz_striche: Dictionary = {}
+
+
 func _strassenraum() -> void:
-	var gehweg := SurfaceTool.new()
-	gehweg.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var kante := SurfaceTool.new()
-	kante.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var felder := {}  ## Feld -> [Gehweg, Bordkante]
 	var laternen: Array = []
 	var strassen: Array = karte["strassen"]
 	for s in strassen:
-		if s.get("belag", "") in ["feldweg", "landstrasse"] or s.get("platz", false) or s.get("bruecke", false):
+		if s.get("belag", "") in ["feldweg", "landstrasse"] or s.get("platz", false) or s.get("bruecke", false) or s.get("land", false):
 			continue
 		var halb := float(s["breite"]) * 0.5
 		var linie: Array = s["linie"]
@@ -2024,6 +2152,13 @@ func _strassenraum() -> void:
 			for k in stuecke:
 				var a := a0.lerp(b0, float(k) / stuecke)
 				var b := a0.lerp(b0, float(k + 1) / stuecke)
+				var feld := Vector2i((a / FELD_M).floor())
+				if not felder.has(feld):
+					felder[feld] = [SurfaceTool.new(), SurfaceTool.new()]
+					for st in felder[feld]:
+						(st as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
+				var gehweg: SurfaceTool = felder[feld][0]
+				var kante: SurfaceTool = felder[feld][1]
 				for seite: float in [-1.0, 1.0]:
 					var mitte: Vector2 = (a + b) * 0.5 + n * seite * (halb + GEHWEG_BREITE * 0.5)
 					if not region_bei(mitte) in ORTSREGIONEN or _im_wasser(mitte, 1.0) or _quert_strasse(mitte, s, strassen):
@@ -2042,17 +2177,19 @@ func _strassenraum() -> void:
 							laternen.append(Transform3D(Basis.looking_at(nach_strasse, Vector3.UP), Vector3(fuss.x, GEHWEG_Y, fuss.y)))
 							bis_laterne = LATERNE_ABSTAND
 							seite_laterne = -seite_laterne
-	var gm := MeshInstance3D.new()
-	gm.mesh = gehweg.commit()
-	gm.material_override = _shader_mat(BODEN_SHADER, Color(0.62, 0.61, 0.58))
-	(gm.material_override as ShaderMaterial).set_shader_parameter("trocken", 0.0)
-	gm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # AP134: Gehweg ueber die ganze Welt, vorher in jeder Schattenstufe gezeichnet
-	add_child(gm)
-	var km := MeshInstance3D.new()
-	km.mesh = kante.commit()
-	km.material_override = _mat(Color(0.74, 0.73, 0.70), 0.85)
-	km.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # AP134
-	add_child(km)
+	var gm_mat := _shader_mat(BODEN_SHADER, Color(0.62, 0.61, 0.58))
+	gm_mat.set_shader_parameter("trocken", 0.0)
+	var km_mat := _mat(Color(0.74, 0.73, 0.70), 0.85)
+	for feld in felder:
+		for paar in [[felder[feld][0], gm_mat], [felder[feld][1], km_mat]]:
+			var netz: ArrayMesh = (paar[0] as SurfaceTool).commit()
+			if netz.get_surface_count() == 0:
+				continue
+			var mi := MeshInstance3D.new()
+			mi.mesh = netz
+			mi.material_override = paar[1]
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # AP134
+			add_child(mi)
 	if not laternen.is_empty():
 		var weiss: Array = []
 		for i in laternen.size():
@@ -2088,7 +2225,7 @@ func _requisiten() -> void:
 	zebra.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var leitungen := SurfaceTool.new()
 	leitungen.begin(Mesh.PRIMITIVE_LINES)
-	var strassen: Array = karte["strassen"]
+	var strassen: Array = handstrassen(true)  # AP154: Wohnstrassen bleiben ohne Moebel
 	for s in strassen:
 		if s.get("bruecke", false):
 			continue
@@ -2404,11 +2541,11 @@ func _heuballen() -> Array:
 
 
 ## Liegt ein Gehwegstueck auf einer anderen Strasse (Kreuzung, Einmuendung)? Dann bleibt es weg.
-func _quert_strasse(p: Vector2, eigene: Dictionary, strassen: Array) -> bool:
-	for t in strassen:
-		if t == eigene:
+func _quert_strasse(p: Vector2, eigene: Dictionary, _strassen: Array) -> bool:
+	for e in _abschnitte(p, 8.0 + GEHWEG_BREITE + 0.5):
+		if is_same(e[3], eigene):
 			continue
-		if abstand_zur_linie(p, t["linie"]) < float(t["breite"]) * 0.5 + GEHWEG_BREITE + 0.5:
+		if p.distance_to(Geometry2D.get_closest_point_to_segment(p, e[0], e[1])) < float(e[2]) + GEHWEG_BREITE + 0.5:
 			return true
 	return false
 
@@ -2448,6 +2585,15 @@ func _baeume() -> void:
 		if _im_wasser(p, 4.0) or _neben_strasse(p, 6.0) or not _frei(p, 3.0):
 			continue
 		lagen.append([p, _rng.randf_range(4.0, 9.0)])
+	# AP154: Alleebaeume an den erzeugten Landstrassen
+	for s in karte["strassen"]:
+		if not s.get("netz", false) or s.get("belag", "") != "landstrasse":
+			continue
+		for schritt in _schritte(s["linie"], 22.0):
+			for seite: float in [-1.0, 1.0]:
+				var q: Vector2 = schritt[0] + (schritt[1] as Vector2).orthogonal() * seite * (float(s["breite"]) * 0.5 + 3.2)
+				if not _im_wasser(q, 4.0) and not _neben_strasse(q, 1.5) and _frei(q, 2.0) and _hash(q, 121.0) < 0.85:
+					lagen.append([q, 6.0 + _hash(q, 122.0) * 3.0])
 	# AP94: drei Laubbaumarten (rund, breit, Birke) mit Aesten und unregelmaessiger Krone, in Kacheln (Sichtweite je
 	# Kachel). Die Art kommt aus dem Hash der Lage; die vier Zufallszuege je Baum bleiben wie vorher (Drehung, Farbton),
 	# damit alles, was danach aus _rng gezogen wird, an seinem Platz bleibt.
@@ -2526,7 +2672,7 @@ func _natur() -> void:
 			f.position = Vector3(p.x, 1.5, p.y)
 			_kollision.add_child(f)
 	# Buesche an Wegraendern ausserhalb der Staedte und in Oberdorne/Seegrund
-	for s in karte["strassen"]:
+	for s in handstrassen(true):
 		for schritt in _schritte(s["linie"], 9.0):
 			var p0: Vector2 = schritt[0]
 			var region := region_bei(p0)
@@ -2807,7 +2953,7 @@ func _strassendetails() -> void:
 	var planke: Array = []
 	var deckel: Array = []
 	var gullys: Array = []
-	for s in karte["strassen"]:
+	for s in handstrassen(true):
 		var halb := float(s["breite"]) * 0.5
 		var bruecke: bool = s.get("bruecke", false)
 		var land: bool = s.get("belag", "") == "landstrasse"

@@ -221,4 +221,4 @@ func _leitungsbau() -> void:
 
 
 func karte_strassen() -> Array:
-	return w.karte["strassen"]
+	return w.handstrassen()

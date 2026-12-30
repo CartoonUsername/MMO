@@ -8,6 +8,8 @@ extends RefCounted
 
 const VEREINEN_M := 2.0       ## Punkte naeher als das sind derselbe Knoten
 const BERUEHREN_M := 1.5      ## Ein Endpunkt so nah an einer anderen Strasse teilt sie
+const RASTER := 64.0          ## Zellgroesse der Suchraster (AP154)
+var _knoten_raster := {}
 
 var knoten: Array = []        ## Vector2 je Knoten
 var kanten: Array = []        ## gerichtete Kanten: {von, nach, laenge, richtung, rechts, tempo, versatz, strasse, gegen}
@@ -35,16 +37,32 @@ func _baue(karte: Dictionary) -> void:
 	for s in strassen:
 		for p in s["linie"]:
 			alle_punkte.append(_v(p))
-	# Echte Kreuzungen mitten auf zwei Abschnitten (ohne gemeinsamen Stuetzpunkt)
+	# Echte Kreuzungen mitten auf zwei Abschnitten (ohne gemeinsamen Stuetzpunkt); AP154: nur Abschnitte derselben Rasterzelle
+	var zellen := {}
+	var gesehen := {}
 	for i in strassen.size():
-		for j in range(i + 1, strassen.size()):
-			var la: Array = strassen[i]["linie"]
-			var lb: Array = strassen[j]["linie"]
-			for m in la.size() - 1:
-				for n in lb.size() - 1:
-					var x: Variant = Geometry2D.segment_intersects_segment(_v(la[m]), _v(la[m + 1]), _v(lb[n]), _v(lb[n + 1]))
+		var la: Array = strassen[i]["linie"]
+		for m in la.size() - 1:
+			var a := _v(la[m])
+			var b := _v(la[m + 1])
+			var nr := Vector2i(i, m)
+			for z in _zellen(a, b, 0.0):
+				for e in zellen.get(z, []):
+					if e[0] == i or gesehen.has([nr, e[1]]):
+						continue
+					gesehen[[nr, e[1]]] = true
+					var x: Variant = Geometry2D.segment_intersects_segment(e[2], e[3], a, b)
 					if x != null:
 						alle_punkte.append(x)
+				if not zellen.has(z):
+					zellen[z] = []
+				zellen[z].append([i, nr, a, b])
+	var punkt_raster := {}
+	for p in alle_punkte:
+		var z := Vector2i((p / RASTER).floor())
+		if not punkt_raster.has(z):
+			punkt_raster[z] = []
+		punkt_raster[z].append(p)
 	for s in strassen:
 		var linie: Array = s["linie"]
 		var folge: Array = []
@@ -56,10 +74,11 @@ func _baue(karte: Dictionary) -> void:
 			if l2 < 0.01:
 				continue
 			var teil: Array = [[0.0, a]]
-			for p in alle_punkte:
-				var u := clampf((p - a).dot(ab) / l2, 0.0, 1.0)
-				if u > 0.001 and u < 0.999 and (a + ab * u).distance_to(p) <= BERUEHREN_M:
-					teil.append([u, a + ab * u])
+			for z in _zellen(a, b, BERUEHREN_M):
+				for p in punkt_raster.get(z, []):
+					var u := clampf((p - a).dot(ab) / l2, 0.0, 1.0)
+					if u > 0.001 and u < 0.999 and (a + ab * u).distance_to(p) <= BERUEHREN_M:
+						teil.append([u, a + ab * u])
 			teil.sort_custom(func(x, y): return x[0] < y[0])
 			for t in teil:
 				folge.append(t[1])
@@ -67,7 +86,7 @@ func _baue(karte: Dictionary) -> void:
 		var kmh := float(tempo.get("standard", 50))
 		if s.get("platz", false):
 			kmh = float(tempo.get("platz", 20))
-		elif s["id"] in land:
+		elif s["id"] in land or s.get("belag", "") == "landstrasse":
 			kmh = float(tempo.get("landstrasse", 70))
 		elif float(s["breite"]) < 8.0:
 			kmh = float(tempo.get("schmal", 30))
@@ -80,10 +99,29 @@ func _baue(karte: Dictionary) -> void:
 			vorher = k
 
 
+## Rasterzellen, die das umschliessende Rechteck der Strecke (um rand erweitert) beruehrt.
+static func _zellen(a: Vector2, b: Vector2, rand: float) -> Array:
+	var von := Vector2i(((a.min(b) - Vector2(rand, rand)) / RASTER).floor())
+	var bis := Vector2i(((a.max(b) + Vector2(rand, rand)) / RASTER).floor())
+	var aus: Array = []
+	for x in range(von.x, bis.x + 1):
+		for y in range(von.y, bis.y + 1):
+			aus.append(Vector2i(x, y))
+	return aus
+
+
 func _knoten_fuer(p: Vector2) -> int:
-	for i in knoten.size():
-		if (knoten[i] as Vector2).distance_to(p) < VEREINEN_M:
-			return i
+	var best := -1
+	for z in _zellen(p, p, VEREINEN_M):
+		for i in _knoten_raster.get(z, []):
+			if (best < 0 or i < best) and (knoten[i] as Vector2).distance_to(p) < VEREINEN_M:
+				best = i
+	if best >= 0:
+		return best
+	var zelle := Vector2i((p / RASTER).floor())
+	if not _knoten_raster.has(zelle):
+		_knoten_raster[zelle] = []
+	_knoten_raster[zelle].append(knoten.size())
 	knoten.append(p)
 	ausgaenge.append([])
 	return knoten.size() - 1

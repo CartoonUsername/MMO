@@ -449,7 +449,7 @@ func _anreise_start() -> Transform3D:
 	var hof := _hof_einfahrt()
 	var bester: Array = []
 	var fehler_best := INF
-	for s in bauer.karte["strassen"]:
+	for s in bauer.handstrassen():
 		if s.get("platz", false):
 			continue
 		for i in 21:
@@ -1361,7 +1361,7 @@ func _kamera_setzen(sofort: bool, delta: float = 0.016) -> void:
 		var mn: Array = bauer.karte["massstab"]["welt_min"]
 		var mx: Array = bauer.karte["massstab"]["welt_max"]
 		kamera.projection = Camera3D.PROJECTION_ORTHOGONAL
-		kamera.size = float(mx[0] - mn[0]) * 0.62
+		kamera.size = maxf(float(mx[0] - mn[0]) * 0.62, float(mx[1] - mn[1]))  # AP154: groessere Welt ganz im Bild
 		kamera.global_transform = Transform3D(Basis.from_euler(Vector3(-PI * 0.5, 0, 0)),
 			Vector3((mn[0] + mx[0]) * 0.5, 1500.0, (mn[1] + mx[1]) * 0.5))
 		markierung.global_position = spieler().global_position + Vector3(0, 120, 0)
@@ -1401,6 +1401,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		KEY_M:
 			karte_an = not karte_an
 			_kamera_setzen(true)
+			_hilfe_text()
 		KEY_ESCAPE:
 			if anreise and ziel_art == "hof" and ziel_pos != Vector3.INF:
 				_ziel_erreicht()  # Anreise ueberspringen: direkt auf den Hof
@@ -1521,6 +1522,9 @@ func _kamera_zu_fuss(sofort: bool, delta: float) -> void:
 func _hilfe_text() -> void:
 	hilfe.text = T.t("welt.probefahrt_steuerung.zeile") if probe_liste != null else (
 		T.t("welt.steuerung_zu_fuss.zeile") if figur != null else T.t("welt.steuerung.zeile"))
+
+	if karte_an:  # AP154: Quellenangabe der Kartendaten (ODbL)
+		hilfe.text += "\n" + T.t("welt.kartenquelle.zeile")
 
 
 ## F: aus dem stehenden Auto aussteigen (links neben der Fahrertuer) oder in das naechste Auto einsteigen.

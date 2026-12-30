@@ -27,7 +27,7 @@
       "konzept",
       "steam_grafik",
       "video",
-      "textur"
+      "textur", "daten_karte"
     ],
     "meilenstein": ["M1", "M2", "M3", "M4", "M5", "M6"],
     "herkunft": ["eigen", "ki", "gekauft", "cc0", "frei"],
@@ -41,6 +41,14 @@
     "M4": {"stunden_max": 120, "eur_max": 0}
   },
   "lizenzen": {
+    "odbl_1_0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "kommerziell": true,
+      "namensnennung_pflicht": true,
+      "kostenpflichtig": false,
+      "bedingungen": "Nennung der Urheber sichtbar im Spiel und in der Store-Seite; die aus den Daten abgeleitete Datenbank (netz-Strassen in weltkarte.json, werlte_haeuser.json) muss selbst unter ODbL verfuegbar gemacht werden. Kein Rechtsrat - vor dem Verkauf pruefen."
+    },
     "eigen": {
       "name": "Eigenleistung des Projekts",
       "url": "",
@@ -2060,6 +2068,22 @@
       "kosten_eur": 0,
       "status": "option",
       "im_spiel": false
+    },
+    {
+      "id": "karte_grundriss_emsland",
+      "art": "daten_karte",
+      "meilenstein": "M4",
+      "herkunft": "frei",
+      "lizenz": "odbl_1_0",
+      "quelle": "https://docs.overturemaps.org/guides/transportation/ und /guides/buildings/, Ausgabe 2026-12-16.0",
+      "urheber": "OpenStreetMap-Mitwirkende, Overture Maps Foundation und weitere Quellen von Overture",
+      "beschreibung": "Strassennetz und Gebaeudegrundrisse einer Kleinstadt im Emsland mit Nebendoerfern, umgerechnet mit tools/baue_werlte.py (daten/werlte_haeuser.json, netz-Strassen in weltkarte.json). Keine echten Namen im Spiel. Vorschlag (Claude), AP154, V73.",
+      "lizenz_geprueft": "2026-12-30: Lizenz laut Overture-Dokumentation und OpenStreetMap: Themen transportation und buildings unter ODbL.",
+      "namensnennung": "Kartengrundlage (c) OpenStreetMap-Mitwirkende, Overture Maps (ODbL)",
+      "geschaetzter_aufwand_stunden": 4,
+      "kosten_eur": 0,
+      "status": "fertig",
+      "im_spiel": true
     }
   ]
 }

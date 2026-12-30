@@ -1186,3 +1186,25 @@ func test_hausmodelle_sind_vorhanden_und_werden_verputzt() -> void:
 	for id in alle:
 		pruefe_wahr(ResourceLoader.exists(MeshyForm.ORDNER + str(id) + ".glb"), "Modell " + str(id))
 		pruefe_wahr(id in WeltBauer.PUTZ_HAEUSER or id == "haus_reihenhaus", "Farbe fuer " + str(id))
+
+
+func test_haeuser_nach_grundriss() -> void:
+	# AP154: ein freier Grundriss wird ein Haus, einer auf der Fahrbahn faellt weg, eine Halle bleibt eine Kiste
+	var b := WeltBauer.new()
+	b.karte = karte
+	var s: Dictionary = karte["strassen"][0]
+	var a := Vector2(s["linie"][0][0], s["linie"][0][1])
+	var r := (Vector2(s["linie"][1][0], s["linie"][1][1]) - a).normalized()
+	var mitte := a + r * 60.0
+	var n := r.orthogonal()
+	var frei := Vector2(-4000.0, 2500.0)
+	b._echte_haeuser({}, [[mitte.x, mitte.y, 12, 10, n.x, n.y, 0, 0], [frei.x, frei.y, 12, 10, 0, 1, 0, 0],
+		[frei.x + 100.0, frei.y, 40, 25, 0, 1, 20, 1]])
+	pruefe_gleich(int(b.statistik["echte_haeuser"]), 2, "das Haus auf der Strasse fehlt")
+	pruefe_gleich(b.gebaeude_boxen.size(), 2, "zwei Grundrisse belegt")
+	pruefe_wahr(b._meshy_haus_id(frei, 7.0, "halle", false) == "", "Halle ohne Wohnhausmodell")
+	b.free()
+	var daten: Dictionary = lade_json("res://daten/kern/werlte_haeuser.json")
+	pruefe_wahr((daten["haeuser"] as Array).size() > 4000, "Grundrisse in den Kerndaten")
+	pruefe_wahr(str(daten["_quelle"]).contains("ODbL"), "Lizenz an den Daten")
+

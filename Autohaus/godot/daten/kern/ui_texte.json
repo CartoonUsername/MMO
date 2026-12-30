@@ -4199,6 +4199,11 @@
       "en": "Test drive: {fahrzeug}",
       "bildschirm": "welt"
     },
+    "welt.kartenquelle.zeile": {
+      "de": "Kartengrundlage © OpenStreetMap-Mitwirkende, Overture Maps (ODbL)",
+      "en": "Map data © OpenStreetMap contributors, Overture Maps (ODbL)",
+      "bildschirm": "welt"
+    },
     "welt.probefahrt_steuerung.zeile": {
       "de": "W/S: Gas und Bremse  ·  A/D: lenken  ·  Leertaste: Handbremse  ·  R: aufrichten  ·  C: Kamera  ·  M: Karte  ·  Esc: Probefahrt beenden",
       "en": "W/S: throttle and brake  ·  A/D: steer  ·  Space: handbrake  ·  R: reset  ·  C: camera  ·  M: map  ·  Esc: end test drive",
