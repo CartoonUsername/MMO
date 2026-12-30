@@ -21,6 +21,8 @@ uniform float uv_meter = 0.0;       // 1 = UV sind Meter entlang und quer zur St
 uniform float mit_moos = 0.0;
 uniform sampler2D tex_moos : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float moos_mass = 4.0;
+uniform sampler2D tex_moos_b : source_color, filter_linear_mipmap_anisotropic, repeat_enable;  // AP158: zweiter Satz
+uniform float moos_mass_b = 3.0;
 
 global uniform float nass;    // Wetter (AP79): Regen macht Belaege dunkel und spiegelnd
 global uniform float schnee;  // Winter: Schnee auf Wiesen und nach oben zeigenden Flaechen
@@ -101,7 +103,8 @@ void fragment() {
 	if (mit_moos > 0.5) {
 		// Flecken aus Moos und Erde, wo grossflaechiges Rauschen tief ist; dazwischen sattes Gras
 		float fleck = smoothstep(0.55, 0.78, rauschen(welt.xz * 0.07 + 31.0) * 0.7 + rauschen(welt.xz * 0.31) * 0.3);
-		vec3 m = texture(tex_moos, welt.xz / moos_mass).rgb;
+		vec3 m = mix(texture(tex_moos, welt.xz / moos_mass).rgb, texture(tex_moos_b, welt.xz / moos_mass_b).rgb,
+				smoothstep(0.42, 0.58, rauschen(welt.xz * 0.013 + 5.0)));
 		f = mix(f * vec3(0.90, 0.99, 0.82), m * (0.9 + 0.3 * gross), fleck * 0.6);
 	}
 	float flach = smoothstep(0.6, 0.9, abs(nrm.y));

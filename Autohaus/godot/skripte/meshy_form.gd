@@ -111,20 +111,17 @@ static func verputzt(form: ArrayMesh, backstein: bool = false) -> ArrayMesh:
 	return form
 
 
-## AP157: Ziegel, Dach, Putz und Holz aus dem gewaehlten Texturen-Satz; fehlt eines, bleibt die Vorlage.
+## AP157/AP158: Ziegel, Dach, Putz und Holz aus beiden Texturen-Saetzen (je Haus einer, shader/meshy_haus); fehlt
+## eines, bleibt die Vorlage.
 static func _haus_materialien(m: ShaderMaterial) -> void:
-	var saetze: Array = []
-	for art in ["ziegel", "dach", "putz", "holz"]:
-		var s := Texturen.welt(art)
-		if s.is_empty():
-			return
-		saetze.append([art, s])
-	var mass: Array = []
-	for paar in saetze:
-		for teil in ["farbe", "normal", "rau"]:
-			m.set_shader_parameter("%s_%s" % [paar[0], teil], paar[1][teil])
-		mass.append(float(paar[1]["mass_m"]))
-	m.set_shader_parameter("mass", Vector4(mass[0], mass[1], mass[2], mass[3]))
+	var stapel := Texturen.welt_stapel(["ziegel", "dach", "putz", "holz"])
+	if stapel.is_empty():
+		return
+	for teil in ["farbe", "normal", "rau"]:
+		m.set_shader_parameter("stapel_" + teil, stapel[teil])
+	for name in ["mass_a", "mass_b"]:
+		var w: Array = stapel[name]
+		m.set_shader_parameter(name, Vector4(w[0], w[1], w[2], w[3]))
 	m.set_shader_parameter("mit_satz", 1.0)
 
 

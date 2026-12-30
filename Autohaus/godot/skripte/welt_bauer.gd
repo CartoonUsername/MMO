@@ -445,8 +445,8 @@ func _boden_textur(m: ShaderMaterial, name: String) -> void:
 
 
 ## AP157: Belag aus dem gewaehlten Texturen-Satz in seinen eigenen Farben (farbig 0 = nur Zeichnung).
-func _boden_welt(m: ShaderMaterial, art: String, farbig: float, hell: float = 1.0, staerke: float = 0.8) -> bool:
-	var s := Texturen.welt(art)
+func _boden_welt(m: ShaderMaterial, art: String, farbig: float, hell: float = 1.0, staerke: float = 0.8, wahl: int = 0) -> bool:
+	var s := Texturen.welt(art, wahl)
 	if s.is_empty():
 		return false
 	m.set_shader_parameter("mit_textur", 1.0)
@@ -467,6 +467,9 @@ func _boden_moos(m: ShaderMaterial) -> void:
 	m.set_shader_parameter("mit_moos", 1.0)
 	m.set_shader_parameter("tex_moos", s["farbe"])
 	m.set_shader_parameter("moos_mass", float(s["mass_m"]))
+	var zweit := Texturen.welt("moos", 1)
+	m.set_shader_parameter("tex_moos_b", zweit.get("farbe", s["farbe"]))
+	m.set_shader_parameter("moos_mass_b", float(zweit.get("mass_m", s["mass_m"])))
 
 
 func _band(linie: Array, breite: float, y: float, mat: Material) -> MeshInstance3D:
@@ -575,12 +578,13 @@ func _strasse(s: Dictionary) -> void:
 	if s.get("platz", false):  # Kopfsteinpflaster auf den Plaetzen (Kap. 05b Nr. 32, AP86)
 		belag = _shader_mat(BODEN_SHADER, Color(0.47, 0.45, 0.41))
 		belag.set_shader_parameter("trocken", 0.0)
-		if not _boden_welt(belag, "kopf", 1.0, 0.9):
+		_plaetze += 1
+		if not _boden_welt(belag, "kopf", 1.0, 0.9, 0.8, _plaetze):  # AP158: abwechselnd beide Pflaster
 			belag = _shader_mat(HOF_BELAG, Color(0.47, 0.45, 0.41))
 			belag.set_shader_parameter("pflaster", 1.0)
 			belag.set_shader_parameter("kopfstein", 1.0)
 			belag.set_shader_parameter("stein", Vector2(0.15, 0.12))
-	elif not feldweg and not _boden_welt(belag, "asphalt", 0.25, 0.85, 0.55):
+	elif not feldweg and not _boden_welt(belag, "asphalt", 0.25, 0.85, 0.55, 0 if s.get("netz", false) else 1):  # AP158: Hauptstrassen neuer
 		_boden_textur(belag, "asphalt")
 	var band := _band(s["linie"], float(s["breite"]), STRASSE_Y, belag)
 	if s.get("netz", false):  # AP154: erzeugte Strassen je Feld (FELD_M) zu einem Netz (ein Zeichenaufruf)
@@ -2236,6 +2240,7 @@ const LATERNE_ABSTAND := 28.0
 
 
 const FELD_M := 800.0  ## AP154: Buendel fuer Asphalt und Gehwege, damit Fernes nicht mitgezeichnet wird
+var _plaetze := 0
 var _netz_baender: Dictionary = {}
 var _netz_striche: Dictionary = {}
 
@@ -2293,9 +2298,13 @@ func _strassenraum() -> void:
 	gm_mat.set_shader_parameter("trocken", 0.0)
 	if _boden_welt(gm_mat, "gehweg", 0.9, 0.72):
 		gm_mat.set_shader_parameter("uv_meter", 1.0)
+	var gm_b := _shader_mat(BODEN_SHADER, Color(0.62, 0.61, 0.58))  # AP158: Platten des zweiten Satzes
+	gm_b.set_shader_parameter("trocken", 0.0)
+	if _boden_welt(gm_b, "gehweg", 0.9, 0.72, 0.8, 1):
+		gm_b.set_shader_parameter("uv_meter", 1.0)
 	var km_mat := _mat(Color(0.74, 0.73, 0.70), 0.85)
 	for feld in felder:
-		for paar in [[felder[feld][0], gm_mat], [felder[feld][1], km_mat]]:
+		for paar in [[felder[feld][0], gm_mat], [felder[feld][1], km_mat], [felder[feld][2], gm_b]]:
 			var netz: ArrayMesh = (paar[0] as SurfaceTool).commit()
 			if netz.get_surface_count() == 0:
 				continue
@@ -2325,6 +2334,7 @@ const HALTESTELLE_ABSTAND := 260.0
 const LEITPFOSTEN_ABSTAND := 50.0
 const STROMMAST_ABSTAND := 40.0
 const POLLER_ABSTAND := 4.0
+const STADT_PFLASTER := ["grauthal_mitte", "lindhafen"]  # hier liegen die Platten aus Satz b
 const SCHILD_ORTE := ["grauthal_mitte", "walbek", "lindhafen", "seegrund", "oberdorne"]  # Reihenfolge wie tools/baue_schilder.py
 
 
@@ -2700,13 +2710,14 @@ func _gehweg_stueck(felder: Dictionary, lauf: Array, aussen: Vector2, halb: floa
 	var b: Vector2 = lauf[1]
 	var feld: Vector2i = lauf[2]
 	if not felder.has(feld):
-		felder[feld] = [SurfaceTool.new(), SurfaceTool.new()]
+		felder[feld] = [SurfaceTool.new(), SurfaceTool.new(), SurfaceTool.new()]  # Gehweg a, Bordkante, Gehweg b
 		for st in felder[feld]:
 			(st as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
 	var i1 := aussen * halb
 	var i2 := aussen * (halb + GEHWEG_BREITE)
 	var lang := a.distance_to(b)
-	_viereck(felder[feld][0], Vector3(a.x + i1.x, GEHWEG_Y, a.y + i1.y), Vector3(b.x + i1.x, GEHWEG_Y, b.y + i1.y),
+	var platten: int = 2 if region_bei((a + b) * 0.5) in STADT_PFLASTER else 0  # AP158
+	_viereck(felder[feld][platten], Vector3(a.x + i1.x, GEHWEG_Y, a.y + i1.y), Vector3(b.x + i1.x, GEHWEG_Y, b.y + i1.y),
 		Vector3(b.x + i2.x, GEHWEG_Y, b.y + i2.y), Vector3(a.x + i2.x, GEHWEG_Y, a.y + i2.y), Vector3.UP,
 		[Vector2(0, 0), Vector2(lang, 0), Vector2(lang, GEHWEG_BREITE), Vector2(0, GEHWEG_BREITE)])
 	_viereck(felder[feld][1], Vector3(a.x + i1.x, STRASSE_Y, a.y + i1.y), Vector3(b.x + i1.x, STRASSE_Y, b.y + i1.y),

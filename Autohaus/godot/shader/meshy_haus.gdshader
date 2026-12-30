@@ -12,19 +12,12 @@ uniform sampler2D tex_rm : hint_default_white, filter_linear_mipmap_anisotropic,
 
 uniform float mit_satz = 0.0;
 uniform float wand_ist_ziegel = 0.0;  // Backsteinhaus: helle Wandflaechen der Vorlage sind Mauerwerk
-uniform vec4 mass = vec4(1.0, 1.5, 2.0, 1.5);  // Kachel in Metern: Ziegel, Dach, Putz, Holz
-uniform sampler2D ziegel_farbe : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D ziegel_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D ziegel_rau : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D dach_farbe : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D dach_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D dach_rau : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D putz_farbe : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D putz_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D putz_rau : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D holz_farbe : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D holz_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D holz_rau : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+// AP158: beide Texturen-Saetze in drei Stapeln, Ebenen 0..3 = Satz a, 4..7 = Satz b (Ziegel, Dach, Putz, Holz)
+uniform sampler2DArray stapel_farbe : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2DArray stapel_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2DArray stapel_rau : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec4 mass_a = vec4(1.0, 1.5, 2.0, 1.5);  // Kachel in Metern: Ziegel, Dach, Putz, Holz
+uniform vec4 mass_b = vec4(1.2, 1.6, 2.0, 1.8);
 
 global uniform float wolkenschatten;
 
@@ -35,6 +28,7 @@ varying flat vec3 achse_x;    // Hausachsen in der Welt
 varying flat vec3 achse_z;
 varying flat float hoehe;
 varying flat float zufall_haus;
+varying flat float satz_haus;  // 0 = Satz a, 4 = Satz b
 
 float zufall(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float rauschen(vec2 p) {
@@ -55,6 +49,7 @@ void vertex() {
 	achse_z = normalize(MODEL_MATRIX[2].xyz);
 	hoehe = length(MODEL_MATRIX[1].xyz);
 	zufall_haus = zufall(floor(MODEL_MATRIX[3].xz));
+	satz_haus = 4.0 * step(0.5, zufall(floor(MODEL_MATRIX[3].xz) + 31.7));
 	vec3 c = COLOR.rgb;  // sRGB wie in den Daten, hier linear gemacht
 	putz = mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c));
 }
@@ -74,6 +69,11 @@ void fragment() {
 	float ersetzt = 0.0;  // Anteil, in dem die Normalenkarte der Vorlage wegfaellt
 
 	if (mit_satz > 0.5) {
+		vec4 mass = satz_haus > 0.5 ? mass_b : mass_a;
+		float l_ziegel = satz_haus;
+		float l_dach = satz_haus + 1.0;
+		float l_putz = satz_haus + 2.0;
+		float l_holz = satz_haus + 3.0;
 		// Flaechennormale der Welt: glatt fuer die Art der Flaeche, je Dreieck fuer die Lage der Kachel
 		vec3 glatt = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 		vec3 kante = normalize(cross(dFdx(welt), dFdy(welt)));
@@ -98,11 +98,11 @@ void fragment() {
 		vec2 uv_dach = vec2(u, -lokal.y / max(length(kante.xz), 0.35));  // Laenge entlang der Dachschraege
 		vec3 ton = clamp(t / max(hell, 0.02), vec3(0.6), vec3(1.6));     // Farbstich der Vorlage
 
-		vec3 zf = texture(ziegel_farbe, uv_wand / mass.x).rgb * (0.85 + 0.35 * zufall_haus);
-		vec3 df = texture(dach_farbe, uv_dach / mass.y).rgb * mix(vec3(1.0), ton, 0.35) * (0.9 + 0.6 * zufall_haus);
-		vec3 pf = texture(putz_farbe, uv_wand / mass.z).rgb;
-		vec3 hf = texture(holz_farbe, uv_wand.yx / mass.w).rgb * mix(vec3(1.0), ton, 0.5) * 1.5;
-		float koernung = helligkeit(pf) / max(helligkeit(textureLod(putz_farbe, uv_wand, 16.0).rgb), 0.01);
+		vec3 zf = texture(stapel_farbe, vec3(uv_wand / mass.x, l_ziegel)).rgb * (0.85 + 0.35 * zufall_haus);
+		vec3 df = texture(stapel_farbe, vec3(uv_dach / mass.y, l_dach)).rgb * mix(vec3(1.0), ton, 0.35) * (0.9 + 0.6 * zufall_haus);
+		vec3 pf = texture(stapel_farbe, vec3(uv_wand / mass.z, l_putz)).rgb;
+		vec3 hf = texture(stapel_farbe, vec3(uv_wand.yx / mass.w, l_holz)).rgb * mix(vec3(1.0), ton, 0.5) * 1.5;
+		float koernung = helligkeit(pf) / max(helligkeit(textureLod(stapel_farbe, vec3(uv_wand, l_putz), 16.0).rgb), 0.01);
 
 		f *= mix(1.0, clamp(koernung, 0.82, 1.18), putzflaeche);
 		f = mix(f, zf, ziegel);
@@ -116,19 +116,19 @@ void fragment() {
 		f *= 1.0 - senkrecht * (1.0 - glas) * (1.0 - smoothstep(0.1, 0.9, ueber_boden)) * (0.10 + 0.14 * fleck);
 		f *= 1.0 - putzflaeche * 0.07 * smoothstep(0.55, 0.85, rauschen(vec2(u * 3.0, ueber_boden * 0.35)));
 
-		rau = mix(rau, texture(putz_rau, uv_wand / mass.z).r, putzflaeche);
-		rau = mix(rau, texture(ziegel_rau, uv_wand / mass.x).r, ziegel);
-		rau = mix(rau, texture(dach_rau, uv_dach / mass.y).r, dach);
-		rau = mix(rau, texture(holz_rau, uv_wand.yx / mass.w).r, holz);
+		rau = mix(rau, texture(stapel_rau, vec3(uv_wand / mass.z, l_putz)).r, putzflaeche);
+		rau = mix(rau, texture(stapel_rau, vec3(uv_wand / mass.x, l_ziegel)).r, ziegel);
+		rau = mix(rau, texture(stapel_rau, vec3(uv_dach / mass.y, l_dach)).r, dach);
+		rau = mix(rau, texture(stapel_rau, vec3(uv_wand.yx / mass.w, l_holz)).r, holz);
 		rau = mix(rau, 0.06, glas);
 		metall *= 1.0 - max(max(ziegel, dach), max(holz, glas));
 		SPECULAR = mix(0.5, 0.8, glas);
 
 		// Relief: Kachel-Normalen ueber die Flaechennormale legen (T = u-Richtung, B = hangaufwaerts)
 		vec3 b = normalize(vec3(0.0, 1.0, 0.0) - kante * kante.y + vec3(0.0001));
-		vec2 n_ziegel = texture(ziegel_normal, uv_wand / mass.x).rg * 2.0 - 1.0;
-		vec2 n_dach = texture(dach_normal, uv_dach / mass.y).rg * 2.0 - 1.0;
-		vec2 n_putz = texture(putz_normal, uv_wand / mass.z).rg * 2.0 - 1.0;
+		vec2 n_ziegel = texture(stapel_normal, vec3(uv_wand / mass.x, l_ziegel)).rg * 2.0 - 1.0;
+		vec2 n_dach = texture(stapel_normal, vec3(uv_dach / mass.y, l_dach)).rg * 2.0 - 1.0;
+		vec2 n_putz = texture(stapel_normal, vec3(uv_wand / mass.z, l_putz)).rg * 2.0 - 1.0;
 		vec2 n = n_ziegel * ziegel * 1.1 + n_dach * dach * 1.3 + n_putz * putzflaeche * 0.3;
 		NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(u_achse * n.x + b * n.y, 0.0)).xyz);
 		ersetzt = max(max(ziegel, dach), max(glas, putzflaeche * 0.6));

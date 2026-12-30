@@ -213,6 +213,9 @@ static func material(rauheit: float = 0.8) -> ShaderMaterial:
 		m.set_shader_parameter("mit_holz", 1.0)
 		m.set_shader_parameter("holz_tex", holz["farbe"])
 		m.set_shader_parameter("holz_mass", float(holz["mass_m"]))
+		var zweit := Texturen.welt("holz", 1)
+		m.set_shader_parameter("holz_tex_b", zweit.get("farbe", holz["farbe"]))
+		m.set_shader_parameter("holz_mass_b", float(zweit.get("mass_m", holz["mass_m"])))
 	return m
 
 

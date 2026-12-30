@@ -23,6 +23,7 @@ WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUS = os.path.join(WURZEL, "godot", "texturen")
 GRAS = os.path.join(WURZEL, "godot", "assets", "gras")
 KOPF = {"User-Agent": "autohaus-assets"}
+KANTE = 2048  # AP158 (V77): volle 2K statt 1K
 POLYHAVEN = {"ziegel": "red_brick_03", "dach": "roof_tiles_14", "gehweg": "concrete_pavement",
              "holz": "wood_planks_grey", "putz": "painted_plaster_wall", "moos": "aerial_grass_rock",
              "kopf": "cobblestone_floor_08", "asphalt": "asphalt_02"}
@@ -42,26 +43,26 @@ def hole(url: str, ziel: str) -> str:
 def speichere(bild: Image.Image, ordner: str, name: str) -> None:
     os.makedirs(ordner, exist_ok=True)
     bild = bild.convert("RGB")
-    if bild.width > 1024:
-        bild = bild.resize((1024, 1024), Image.LANCZOS)
+    if bild.size != (KANTE, KANTE):  # alle gleich gross, sonst laesst sich kein Texturstapel bauen
+        bild = bild.resize((KANTE, KANTE), Image.LANCZOS)
     bild.save(os.path.join(ordner, name + ".jpg"), quality=88)
 
 
 def polyhaven(tmp: str) -> None:
     for art, kennung in POLYHAVEN.items():
         for name, teil in (("albedo", "diff"), ("normal", "nor_gl"), ("rau", "rough")):
-            url = f"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/{kennung}/{kennung}_{teil}_1k.jpg"
-            pfad = hole(url, os.path.join(tmp, f"{kennung}_{teil}.jpg"))
+            url = f"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/{kennung}/{kennung}_{teil}_2k.jpg"
+            pfad = hole(url, os.path.join(tmp, f"{kennung}_{teil}_2k.jpg"))
             speichere(Image.open(pfad), os.path.join(AUS, "welt_a", art), name)
 
 
-def ambientcg(tmp: str, kennung: str) -> dict:
-    """{Teilname: Bild} aus dem 1K-JPG-Paket; nur bekannte Dateinamen werden gelesen, nichts entpackt."""
-    paket = hole(f"https://ambientcg.com/get?file={kennung}_1K-JPG.zip", os.path.join(tmp, kennung + ".zip"))
+def ambientcg(tmp: str, kennung: str, stufe: str = "2K") -> dict:
+    """{Teilname: Bild} aus dem JPG-Paket; nur bekannte Dateinamen werden gelesen, nichts entpackt."""
+    paket = hole(f"https://ambientcg.com/get?file={kennung}_{stufe}-JPG.zip", os.path.join(tmp, f"{kennung}_{stufe}.zip"))
     aus = {}
     with zipfile.ZipFile(paket) as z:
         for teil in ("Color", "NormalGL", "Roughness", "Opacity"):
-            datei = f"{kennung}_1K-JPG_{teil}.jpg"
+            datei = f"{kennung}_{stufe}-JPG_{teil}.jpg"
             if datei in z.namelist():
                 aus[teil] = Image.open(io.BytesIO(z.read(datei)))
     return aus
@@ -82,7 +83,7 @@ def laeufe(belegt: list, mindest: int) -> list:
 
 def halme(tmp: str) -> None:
     """Die Halme des Atlas einzeln gerade ziehen: je Zeile auf volle Breite gestreckt, Spitze oben, 8 nebeneinander."""
-    teile = ambientcg(tmp, "Foliage001")
+    teile = ambientcg(tmp, "Foliage001", "1K")
     farbe = teile["Color"].convert("RGB")
     maske = teile["Opacity"].convert("L").point(lambda v: 255 if v > 127 else 0)
     w, h = farbe.size
@@ -112,7 +113,7 @@ def halme(tmp: str) -> None:
 
 def rispen(tmp: str) -> None:
     """Vier Graeser mit Rispe (freigestellt) in je ein Viertel eines Streifens, Fuss unten mittig."""
-    teile = ambientcg(tmp, "Foliage003")
+    teile = ambientcg(tmp, "Foliage003", "1K")
     farbe = teile["Color"].convert("RGB")
     maske = teile["Opacity"].convert("L")
     w, h = farbe.size

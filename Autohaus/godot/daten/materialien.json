@@ -1,8 +1,8 @@
 {
   "_hinweis": "PBR-Materialien am Hof (AP120). Nur Optik, keine Spielregel. Vorschlag (Claude, autorisiert) 2026-12-04. Texturen 1024 px aus ambientCG, Lizenz CC0 1.0 (Eintraege in daten/assets.json). Fehlt eine Textur, baut der Hof wie vorher mit Rechenmustern.",
   "_quelle": "Texturen: ambientCG (https://ambientcg.com, CC0 1.0, geprueft 2026-12-04). helligkeit = gemessene mittlere sRGB-Helligkeit der Farbkarte (PIL ImageStat). Kachelmasse geschaetzt aus Steinzahl und ueblichen Massen (Pflasterstein 20 x 10 cm), Zielhelligkeit und Rauheit nach Kap. 05 Paragraf 4 (Asphalt matt, Putz matt, Blech halbmatt) und Phase-A-Befund (Asphalt zu dunkel). Vorschlag Claude.",
-  "welt_hinweis": "AP157 (V76): Texturen der Welt in zwei Saetzen zum Vergleichen. welt_variante a = aus dem Bild des Inhabers (Poly Haven, CC0), b = Auswahl Claude (ambientCG, CC0). Kachelmasse: Poly Haven nach Angabe der Seite, ambientCG geschaetzt aus Steinzahl. Gebaut mit tools/baue_welttexturen.py.",
-  "welt_variante": "a",
+  "welt_hinweis": "AP157 (V76): Texturen der Welt in zwei Saetzen zum Vergleichen. welt_variante a = aus dem Bild des Inhabers (Poly Haven, CC0), b = Auswahl Claude (ambientCG, CC0); beide (AP158, V77) = gemischt: je Haus, Gehweg nach Ort, Strassen nach Art, Plaetze abwechselnd. 2048 px. Kachelmasse: Poly Haven nach Angabe der Seite, ambientCG geschaetzt aus Steinzahl. Gebaut mit tools/baue_welttexturen.py.",
+  "welt_variante": "beide",
   "welt_a_ziegel": {"ordner": "res://texturen/welt_a/ziegel", "quelle": "Poly Haven red_brick_03", "mass_m": 1.0},
   "welt_a_dach": {"ordner": "res://texturen/welt_a/dach", "quelle": "Poly Haven roof_tiles_14", "mass_m": 1.5},
   "welt_a_gehweg": {"ordner": "res://texturen/welt_a/gehweg", "quelle": "Poly Haven concrete_pavement", "mass_m": 1.8},

@@ -8,6 +8,7 @@ const PFAD_DATEN := "res://daten/materialien.json"
 static var _daten := {}
 static var _cache := {}
 static var _wand_cache := {}
+static var _stapel := {}
 static var aus := false  ## Schalter fuer Vergleichsbilder (--ohne-texturen)
 
 
@@ -54,18 +55,69 @@ static func satz(name: String) -> Dictionary:
 	return s
 
 
-## AP157 (V76): Satz "a" (Texturen des Inhabers) oder "b" (Auswahl Claude) der Welt; fuer Vergleichsbilder
-## ueberschreibbar mit --satz a|b hinter "--".
+## AP157/AP158 (V76, V77): Satz "a" (Texturen des Inhabers), "b" (Auswahl Claude) oder "beide" gemischt; fuer
+## Vergleichsbilder ueberschreibbar mit --satz a|b|beide hinter "--".
 static func welt_variante() -> String:
 	var args := OS.get_cmdline_user_args()
 	var i := args.find("--satz")
 	if i >= 0 and i + 1 < args.size():
 		return args[i + 1]
-	return str(daten().get("welt_variante", "a"))
+	return str(daten().get("welt_variante", "beide"))
 
 
-static func welt(art: String) -> Dictionary:
-	return satz("welt_%s_%s" % [welt_variante(), art])
+## Satz einer Art; bei "beide" entscheidet wahl (gerade = a, ungerade = b), wer wo welchen bekommt.
+static func welt(art: String, wahl: int = 0) -> Dictionary:
+	var v := welt_variante()
+	if v == "beide":
+		v = "b" if wahl % 2 == 1 else "a"
+	return satz("welt_%s_%s" % [v, art])
+
+
+## AP158: je Kartenart ein Texturstapel, Ebenen erst Satz wahl 0, dann wahl 1 in der Reihenfolge von arten; so
+## braucht ein Shader nur drei Texturplaetze fuer beide Saetze. {} wenn eine Textur fehlt.
+static func welt_stapel(arten: Array) -> Dictionary:
+	var schluessel := welt_variante() + str(arten) + str(aus)
+	if _stapel.has(schluessel):
+		return _stapel[schluessel]
+	var saetze: Array = []
+	for wahl in 2:
+		for art: String in arten:
+			var s := welt(art, wahl)
+			if s.is_empty():
+				return {}
+			saetze.append(s)
+	var fertig := {"mass_a": [], "mass_b": []}
+	for i in saetze.size():
+		fertig["mass_a" if i < arten.size() else "mass_b"].append(float(saetze[i]["mass_m"]))
+	for teil in ["farbe", "normal", "rau"]:
+		var bilder: Array[Image] = []
+		for s: Dictionary in saetze:
+			var bild := (s[teil] as Texture2D).get_image()
+			if bild == null or bild.is_empty():
+				return {}
+			bilder.append(bild)
+		var stapel := Texture2DArray.new()
+		if stapel.create_from_images(_angleichen(bilder)) != OK:
+			return {}
+		fertig[teil] = stapel
+	_stapel[schluessel] = fertig
+	return fertig
+
+
+## Ein Stapel verlangt gleiche Groesse, Format und Mip-Stufen; weichen Bilder ab, werden alle auf RGBA8 gebracht.
+static func _angleichen(bilder: Array[Image]) -> Array[Image]:
+	var erstes := bilder[0]
+	if bilder.all(func(b: Image) -> bool: return b.get_size() == erstes.get_size() and b.get_format() == erstes.get_format() and b.has_mipmaps() == erstes.has_mipmaps()):
+		return bilder
+	for b in bilder:
+		if b.is_compressed():
+			b.decompress()
+		b.clear_mipmaps()
+		b.convert(Image.FORMAT_RGBA8)
+		if b.get_size() != erstes.get_size():
+			b.resize(erstes.get_width(), erstes.get_height(), Image.INTERPOLATE_LANCZOS)
+		b.generate_mipmaps()
+	return bilder
 
 
 ## Linearer Farbfaktor, der die mittlere Texturfarbe (sRGB-Helligkeit h) auf die Zielfarbe (sRGB) bringt

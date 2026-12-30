@@ -25,11 +25,14 @@ float wolken_schatten(vec2 p, float zeit) {
 	return smoothstep(0.50, 0.64, n);
 }
 
+varying flat float holz_wahl;  // jede zweite Instanz bekommt das Holz aus Satz b
+
 void vertex() {
 	nrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	lpos = VERTEX * vec3(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz), length(MODEL_MATRIX[2].xyz));
 	lnrm = NORMAL;
+	holz_wahl = float(INSTANCE_ID & 1);
 	// Wind (AP94): Laub (Gruen deutlich ueber Rot und Blau) wiegt mit der Hoehe im Mesh; Phase aus der Weltlage,
 	// damit nicht alle Baeume im Gleichtakt schwingen. Stamm und alles Nicht-Gruene bleibt stehen.
 	vec3 c0 = COLOR.rgb;
@@ -49,6 +52,8 @@ uniform float metall = 0.0;
 uniform float mit_holz = 0.0;
 uniform sampler2D holz_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float holz_mass = 1.5;
+uniform sampler2D holz_tex_b : source_color, filter_linear_mipmap_anisotropic, repeat_enable;  // AP158
+uniform float holz_mass_b = 1.8;
 
 float korn(vec3 p) {
 	vec3 i = floor(p); vec3 f = fract(p);
@@ -89,14 +94,24 @@ void fragment() {
 		if (abs(lnrm.y) > 0.7) {
 			quer = lpos.xz;
 		}
-		vec3 h = texture(holz_tex, quer / holz_mass).rgb;
-		vec3 mittel = max(textureLod(holz_tex, quer / holz_mass, 16.0).rgb, vec3(0.01));
+		vec3 h;
+		vec3 mittel;
+		if (holz_wahl > 0.5) {
+			h = texture(holz_tex_b, quer / holz_mass_b).rgb;
+			mittel = max(textureLod(holz_tex_b, quer / holz_mass_b, 16.0).rgb, vec3(0.01));
+		} else {
+			h = texture(holz_tex, quer / holz_mass).rgb;
+			mittel = max(textureLod(holz_tex, quer / holz_mass, 16.0).rgb, vec3(0.01));
+		}
 		c *= clamp(dot(h, vec3(0.33)) / dot(mittel, vec3(0.33)), 0.55, 1.6);
 	}
 	if (koernung == 0.0 && leuchte < 0.01) {
 		float k = korn(lpos * 28.0);
 		c *= 0.92 + 0.16 * k;
 		c *= 1.0 - (1.0 - oben) * smoothstep(0.55, 0.02, wpos.y) * (0.12 + 0.22 * korn(lpos * 4.0));
+	}
+	if (distance(COLOR.rgb, vec3(0.74, 0.64, 0.40)) < 0.03) {  // AP158: Stroh der Heuballen, Halme laengs der Rolle
+		c *= 0.55 + 0.6 * korn(vec3(lpos.x * 7.0, lpos.y * 60.0, lpos.z * 60.0)) + 0.3 * korn(lpos * 14.0);
 	}
 	ALBEDO = c;
 	METALLIC = metall * step(leuchte, 0.01);
