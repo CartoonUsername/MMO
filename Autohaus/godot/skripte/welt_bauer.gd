@@ -2161,7 +2161,7 @@ func _strassenraum() -> void:
 				var kante: SurfaceTool = felder[feld][1]
 				for seite: float in [-1.0, 1.0]:
 					var mitte: Vector2 = (a + b) * 0.5 + n * seite * (halb + GEHWEG_BREITE * 0.5)
-					if not region_bei(mitte) in ORTSREGIONEN or _im_wasser(mitte, 1.0) or _quert_strasse(mitte, s, strassen):
+					if not region_bei(mitte) in ORTSREGIONEN or _im_wasser(mitte, 1.0) or _quert_strasse(mitte, s, strassen) or _in_eigener_kurve(mitte, s):
 						continue
 					var i1: Vector2 = n * seite * halb
 					var i2: Vector2 = n * seite * (halb + GEHWEG_BREITE)
@@ -2538,6 +2538,11 @@ func _heuballen() -> Array:
 			var q := p + Vector2(_rng_req.randf_range(-9, 9), _rng_req.randf_range(-9, 9))
 			aus.append(Transform3D(Basis(Vector3.UP, _rng_req.randf() * TAU), Vector3(q.x, 0.0, q.y)))
 	return aus
+
+
+## AP154: In scharfen Kurven laege der Gehweg auf der Fahrbahn der eigenen Strasse (Mitte naeher als die Gehwegbreite).
+func _in_eigener_kurve(p: Vector2, s: Dictionary) -> bool:
+	return abstand_zur_linie(p, s["linie"]) < float(s["breite"]) * 0.5 + GEHWEG_BREITE * 0.5 - 0.1
 
 
 ## Liegt ein Gehwegstueck auf einer anderen Strasse (Kreuzung, Einmuendung)? Dann bleibt es weg.

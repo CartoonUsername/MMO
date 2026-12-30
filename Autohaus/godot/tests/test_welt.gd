@@ -1208,3 +1208,12 @@ func test_haeuser_nach_grundriss() -> void:
 	pruefe_wahr((daten["haeuser"] as Array).size() > 4000, "Grundrisse in den Kerndaten")
 	pruefe_wahr(str(daten["_quelle"]).contains("ODbL"), "Lizenz an den Daten")
 
+
+func test_kein_gehweg_auf_der_eigenen_kurve() -> void:
+	# AP154: in einer scharfen Kurve faellt das Gehwegstueck weg, das auf der eigenen Fahrbahn laege
+	var b := WeltBauer.new()
+	var s := {"id": "kurve", "breite": 6.0, "linie": [[0, 0], [50, 0], [50, 50]]}
+	pruefe_wahr(b._in_eigener_kurve(Vector2(48.0, 4.2), s), "Stueck auf der Fahrbahn nach der Kurve")
+	pruefe_wahr(not b._in_eigener_kurve(Vector2(20.0, 4.2), s), "gerade Strecke behaelt den Gehweg")
+	b.free()
+
