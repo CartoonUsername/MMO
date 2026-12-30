@@ -1,48 +1,37 @@
-// Himmel (Kap. 05b Nr. 99, AP76; Vorschlag Claude 2026-12-02, Recherche R13): Verlauf Horizont-Zenit, Sonnenscheibe mit
-// Hof, Wolken aus Rauschen (zum Horizont flacher und duenner, unten schattiert, von der Sonne getoent). Ohne TIME: die
-// Wolken zieht Licht.wolken_ziehen ueber wolken_versatz (AP100, viermal je Sekunde, Spiegelungen schrittweise).
-// Farben setzt Licht.tageszeit.
+// AP150 (Vorschlag Claude, V68): Himmel aus echten Panoramen (godot/assets/himmel/, Poly Haven CC0): Wolkentag, Abend und
+// Regendecke, je nach Sonnenstand und Wetter ueberblendet. Jedes Bild wird so gedreht, dass seine Sonne dort steht, wo
+// das Sonnenlicht herkommt; so ziehen die Wolken im Lauf des Tages mit. Ersetzt den Rausch-Himmel (AP76).
 shader_type sky;
 
-uniform vec3 oben : source_color = vec3(0.20, 0.40, 0.74);
+uniform sampler2D tag_bild : source_color, filter_linear, repeat_enable;
+uniform sampler2D abend_bild : source_color, filter_linear, repeat_enable;
+uniform sampler2D regen_bild : source_color, filter_linear, repeat_enable;
+uniform vec3 sonne_u = vec3(0.6, 0.56, 0.4);  // Spalte der Sonne in Tag-, Abend- und Regenbild
+uniform float anteil_abend = 0.0;
+uniform float anteil_regen = 0.0;
+uniform float nacht = 0.0;
+uniform float helligkeit = 1.25;
 uniform vec3 horizont : source_color = vec3(0.82, 0.80, 0.74);
 uniform vec3 boden_horizont : source_color = vec3(0.62, 0.56, 0.46);
 uniform vec3 boden : source_color = vec3(0.30, 0.28, 0.24);
-uniform vec3 wolken_farbe : source_color = vec3(0.97, 0.96, 0.94);
-uniform float wolken_dichte : hint_range(0.0, 1.0) = 0.3;
-uniform vec2 wolken_versatz = vec2(0.0, 0.0);
-
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float rauschen(vec2 p) {
-	vec2 i = floor(p); vec2 f = fract(p);
-	vec2 u = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
-}
-float fbm(vec2 p) {
-	float s = 0.0; float a = 0.5;
-	for (int i = 0; i < 5; i++) { s += a * rauschen(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; }
-	return s;
-}
 
 void sky() {
 	vec3 d = EYEDIR;
 	float h = d.y;
-	vec3 c = mix(horizont, oben, pow(clamp(h, 0.0, 1.0), 0.42));
+	// Breite des Bildes: Blickrichtung, gedreht gegen die Richtung zur Sonne; Hoehe: Zenit 0 bis Horizont 1
+	float dreh = (atan(d.x, -d.z) - atan(LIGHT0_DIRECTION.x, -LIGHT0_DIRECTION.z)) / TAU;
+	float v = clamp(acos(clamp(h, 0.0, 1.0)) / (PI * 0.5), 0.0, 0.995);
+	// textureLod: ohne feste Stufe entstaende an der Nahtstelle links/rechts ein Strich
+	vec3 c = textureLod(tag_bild, vec2(dreh + sonne_u.x, v), 0.0).rgb;
+	c = mix(c, textureLod(abend_bild, vec2(dreh + sonne_u.y, v), 0.0).rgb, anteil_abend);
+	c = mix(c, textureLod(regen_bild, vec2(dreh + sonne_u.z, v), 0.0).rgb * 0.85, anteil_regen);
+	c *= helligkeit;
+	c *= mix(vec3(1.0), vec3(1.10, 0.90, 0.72), anteil_abend * (1.0 - anteil_regen) * (1.0 - nacht));  // Abendlicht: warm
+	c = mix(c, c * vec3(0.17, 0.22, 0.36), nacht);
+	// zum Horizont in die Dunstfarbe, darunter der Boden (fuer Spiegelungen und Umgebungslicht)
+	c = mix(horizont, c, smoothstep(-0.01, 0.07, h));
 	if (h < 0.0) {
-		c = mix(boden_horizont, boden, clamp(-h * 4.0, 0.0, 1.0));
-	}
-	float sd = clamp(dot(d, LIGHT0_DIRECTION), 0.0, 1.0);
-	vec3 sonne = LIGHT0_COLOR * LIGHT0_ENERGY;
-	c += sonne * (pow(sd, 300.0) * 0.35 + pow(sd, 12.0) * 0.12) * step(0.0, h + 0.05);
-	c += sonne * smoothstep(0.99955, 0.99975, sd) * 6.0;
-	if (h > 0.0) {
-		vec2 uv = d.xz / (h + 0.12) * 0.9 + wolken_versatz;
-		float n = fbm(uv);
-		float bedeckt = smoothstep(0.66 - wolken_dichte * 0.2, 0.80, n) * smoothstep(0.02, 0.2, h);  // klare Ballen, blauer Himmel dazwischen
-		float schatten = fbm(uv * 1.6 + vec2(0.35, 0.2));
-		vec3 w = mix(wolken_farbe * 0.72, wolken_farbe, smoothstep(0.35, 0.75, schatten));
-		w = mix(w, w * normalize(sonne + vec3(0.001)) * 1.4, pow(sd, 6.0) * 0.5);  // zur Sonne hin getoent
-		c = mix(c, w, bedeckt * 0.88);
+		c = mix(c, mix(boden_horizont, boden, clamp(-h * 4.0, 0.0, 1.0)), clamp(-h * 30.0, 0.0, 1.0));
 	}
 	COLOR = c;
 }

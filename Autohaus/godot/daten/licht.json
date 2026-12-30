@@ -10,6 +10,11 @@
     "energie_abend": 0.55,
     "_quelle_energie": "Kap. 05 Paragraf 4.2: Umgebung Tag 0,9, Abend 0,45; Abend um 0,10 angehoben, weil der Abend in Phase A in allen unbesonnten Flaechen schwarz war (Vorschlag Claude)"
   },
+  "himmel": {
+    "_quelle": "AP150: sonne_u = Spalte der Sonne je Panorama, ausgegeben von tools/baue_himmel.py; helligkeit nach Bildvergleich (Vorschlag Claude)",
+    "sonne_u": [0.602, 0.563, 0.402],
+    "helligkeit": 1.25
+  },
   "sonne": {
     "_quelle": "Kap. 05 Paragraf 4.2: Energie Tag 1,25, Abend 0,9",
     "energie_tag": 1.25,

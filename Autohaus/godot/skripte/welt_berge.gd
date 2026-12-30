@@ -9,6 +9,15 @@ extends RefCounted
 const KULISSE_EBENE := 1 << 9  # Ebene 10: Kulisse, die Kartenkamera blendet sie aus (wie die Huegel)
 
 
+static var _stoff: StandardMaterial3D  ## AP150: die Kette ist unbeleuchtet, Abend und Nacht toenen sie hier
+
+
+## Tageslicht der Kette (Licht.tageszeit): weiss am Tag, warm am Abend, dunkelblau in der Nacht.
+static func toenen(farbe: Color) -> void:
+	if _stoff != null:
+		_stoff.albedo_color = farbe
+
+
 ## Baut die Kette und gibt die Zahl der Dreiecke zurueck (0, wenn weltkarte.berge fehlt).
 static func baue(eltern: Node3D, karte: Dictionary) -> int:
 	var d: Dictionary = karte.get("berge", {})
@@ -67,6 +76,7 @@ static func baue(eltern: Node3D, karte: Dictionary) -> int:
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED  # sonst ist die Kette gegen die Abendsonne fast schwarz
 	mat.disable_fog = true  # Nebel auf 3 bis 4 km schluckt jede Farbe; die Dunstfarbe steckt deshalb in den Daten
 	mi.material_override = mat
+	_stoff = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.layers = KULISSE_EBENE
 	mi.extra_cull_margin = 2000.0  # das Netz ist riesig, die Sichtpruefung soll es nicht zu frueh verwerfen

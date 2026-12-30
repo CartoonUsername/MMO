@@ -1132,3 +1132,29 @@ func test_baeume_aus_blattwerk_passen_in_die_alte_form() -> void:
 		pruefe_wahr(dreiecke > 100 and dreiecke < 1500, "Dreiecke %s: %d" % [id, dreiecke])
 	pruefe_wahr(Laubwerk.passend("busch_rund", WeltRequisiten.busch()) == null, "andere Teile bleiben")
 
+
+func test_himmel_folgt_tageszeit_und_wetter() -> void:
+	# AP150: die drei Panoramen liegen am Himmel, Abend, Nacht und Regen blenden um; nachts sind auch die Berge dunkel.
+	var eltern := Node3D.new()
+	var env := Licht.baue(eltern)
+	var hm := env.sky.sky_material as ShaderMaterial
+	for name in ["tag_bild", "abend_bild", "regen_bild"]:
+		pruefe_wahr(hm.get_shader_parameter(name) is Texture2D, "Himmelsbild " + name)
+	WeltBerge.baue(eltern, karte)
+	var berge := eltern.find_child("Bergkette", true, false) as MeshInstance3D
+	var stoff := berge.material_override as StandardMaterial3D
+	Licht.tageszeit(780.0)
+	pruefe_wahr(float(hm.get_shader_parameter("anteil_abend")) < 0.05, "mittags Tageshimmel")
+	pruefe_wahr(float(hm.get_shader_parameter("nacht")) < 0.01, "mittags nicht Nacht")
+	var tag_hell := stoff.albedo_color.get_luminance()
+	Licht.tageszeit(1110.0)
+	pruefe_wahr(float(hm.get_shader_parameter("anteil_abend")) > 0.5, "abends Abendhimmel")
+	Licht.tageszeit(1320.0)
+	pruefe_wahr(float(hm.get_shader_parameter("nacht")) > 0.95, "nachts dunkel")
+	pruefe_wahr(stoff.albedo_color.get_luminance() < tag_hell * 0.4, "Berge nachts dunkel")
+	Licht.wetter(1.0, 0.0, 0.0)
+	pruefe_gleich(float(hm.get_shader_parameter("anteil_regen")), 1.0, "Regendecke")
+	Licht.wetter(0.0, 0.0, 0.0)
+	Licht.tageszeit(720.0)
+	eltern.free()
+

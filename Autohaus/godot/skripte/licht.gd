@@ -35,10 +35,15 @@ static func baue(eltern: Node) -> Environment:
 	var umgebung := WorldEnvironment.new()
 	var env := Environment.new()
 	var himmel := Sky.new()
-	var hm := ShaderMaterial.new()  # eigener Himmel mit Wolken (AP76)
+	var hm := ShaderMaterial.new()  # eigener Himmel aus Panoramen (AP150)
 	hm.shader = HIMMEL_SHADER
+	for name in ["tag", "abend", "regen"]:  # text-ok: Dateinamen
+		hm.set_shader_parameter(name + "_bild", load("res://assets/himmel/%s.jpg" % name))  # text-ok: Uniform und Pfad
+	var su: Array = daten().get("himmel", {}).get("sonne_u", [0.6, 0.56, 0.4])
+	hm.set_shader_parameter("sonne_u", Vector3(float(su[0]), float(su[1]), float(su[2])))
+	hm.set_shader_parameter("helligkeit", float(daten().get("himmel", {}).get("helligkeit", 1.25)))
 	himmel.sky_material = hm
-	himmel.process_mode = Sky.PROCESS_MODE_INCREMENTAL  # AP100: ziehende Wolken, Spiegelungen ueber mehrere Bilder nachgefuehrt
+	himmel.process_mode = Sky.PROCESS_MODE_INCREMENTAL  # AP100: Spiegelungen ueber mehrere Bilder nachfuehren
 	env.background_mode = Environment.BG_SKY
 	env.sky = himmel
 	var d := daten()
@@ -113,7 +118,7 @@ static func wetter(regen: float, schnee: float, herbst: float) -> void:
 	RenderingServer.global_shader_parameter_set("schnee", schnee)
 	RenderingServer.global_shader_parameter_set("herbst", herbst)
 	if _himmel != null:
-		_himmel.set_shader_parameter("wolken_dichte", lerpf(0.3, 0.95, regen))
+		_himmel.set_shader_parameter("anteil_regen", regen)
 	if _sonne != null and is_instance_valid(_sonne):
 		_sonne.light_energy *= lerpf(1.0, 0.45, regen)
 		_sonne.shadow_opacity = lerpf(1.0, 0.25, regen)  # bedeckt: weiches Licht, kaum Schatten
@@ -155,31 +160,19 @@ static func tageszeit(minuten: float) -> void:
 	_env.ambient_light_color = _farbe(d["umgebung"]["farbe_tag"]).lerp(_farbe(d["umgebung"]["farbe_abend"]), abend)
 	# AP119: Belichtung je Tageszeit, damit Abend und tiefe Sonne nicht in Schwarz absaufen
 	_env.tonemap_exposure = lerpf(float(d["belichtung"]["tag"]), float(d["belichtung"]["abend"]), maxf(warm * 0.5, abend))
-	_himmel.set_shader_parameter("horizont", Color(0.82, 0.80, 0.74).lerp(Color(0.95, 0.62, 0.40), maxf(warm * 0.6, abend)))
-	_himmel.set_shader_parameter("wolken_farbe", Color(0.97, 0.96, 0.94).lerp(Color(0.95, 0.70, 0.55), maxf(warm * 0.5, abend * 0.8)).lerp(Color(0.62, 0.64, 0.67), _regen))
-	_himmel.set_shader_parameter("oben", (Color(0.20, 0.40, 0.74).lerp(Color(0.18, 0.24, 0.42), abend)).lerp(Color(0.50, 0.54, 0.58), _regen * 0.8))
+	var nacht := smoothstep(3.0, -4.0, hoehe)
+	_himmel.set_shader_parameter("horizont", Color(0.82, 0.80, 0.74).lerp(Color(0.95, 0.62, 0.40), maxf(warm * 0.6, abend)).lerp(Color(0.56, 0.58, 0.61), _regen).darkened(0.75 * nacht))
+	_himmel.set_shader_parameter("anteil_abend", warm)
+	_himmel.set_shader_parameter("nacht", nacht)
+	WeltBerge.toenen(Color.WHITE.lerp(Color(1.0, 0.86, 0.76), warm).lerp(Color(0.17, 0.23, 0.40), nacht))  # AP150
 	_sonne.light_energy *= lerpf(1.0, 0.45, _regen)
-	_env.fog_light_color = Color(0.80, 0.80, 0.78).lerp(_farbe(d["nebel"]["farbe_abend"]), maxf(warm * 0.5, abend * 0.8))
+	_env.fog_light_color = Color(0.80, 0.80, 0.78).lerp(_farbe(d["nebel"]["farbe_abend"]), maxf(warm * 0.5, abend * 0.8)).darkened(0.75 * nacht)  # AP150: nachts kein heller Dunststreifen
 
 
-## Ziehende Wolken und ihre Schatten (AP100, Kap. 05b Nr. 99; Vorschlag Claude 2026-12-03). Der Himmel verschiebt die
-## Wolken viermal je Sekunde ein kleines Stueck (Spiegelungen werden schrittweise nachgefuehrt, PROCESS_MODE_INCREMENTAL);
-## die Schatten auf dem Boden laufen in den Shadern mit TIME. Staerke `wolkenschatten`: nur bei Sonne und lockeren Wolken,
-## bei Regen (geschlossene Decke) und nachts null.
-const WOLKEN_ZUG := Vector2(0.0035, 0.0012)  ## Verschiebung des Himmelsmusters je Sekunde
+## Wolkenschatten (AP100, Kap. 05b Nr. 99; Vorschlag Claude 2026-12-03): die Schatten auf dem Boden laufen in den Shadern
+## mit TIME. Staerke `wolkenschatten`: nur bei Sonne und lockeren Wolken, bei Regen und nachts null. Die Wolken am Himmel
+## drehen sich seit AP150 mit der Sonne.
 static var _sonnen_hoehe := 30.0
-static var _wolken := Vector2.ZERO
-static var _wolken_takt := 0.0
-
-
-static func wolken_ziehen(delta: float) -> void:
-	if _himmel == null:
-		return
-	_wolken += WOLKEN_ZUG * delta
-	_wolken_takt -= delta
-	if _wolken_takt <= 0.0:
-		_wolken_takt = 0.25
-		_himmel.set_shader_parameter("wolken_versatz", _wolken)
 
 
 static var wolkenschatten_wert := 0.0

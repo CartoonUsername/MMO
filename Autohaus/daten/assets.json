@@ -1075,6 +1075,24 @@
       "steam_ki_offenlegung": true
     },
     {
+      "id": "textur_himmel_polyhaven",
+      "art": "textur",
+      "meilenstein": "M2",
+      "herkunft": "cc0",
+      "lizenz": "cc0_1_0",
+      "quelle": "https://polyhaven.com/hdris/skies",
+      "urheber": "Poly Haven (polyhaven.com)",
+      "beschreibung": "AP150 (V68): 'Pure Sky'-Panoramen kloofendal_48d_partly_cloudy_puresky (Tag), kloppenheim_06_puresky (Abend), overcast_soil_puresky (Regen); tools/baue_himmel.py beschneidet auf die obere Haelfte, 4096 x 1024. Vorschlag (Claude, autorisiert), Poly Haven auf Vorschlag des Inhabers.",
+      "lizenz_geprueft": "2026-12-30: Poly Haven stellt alle Inhalte unter CC0 1.0; die Lizenzseite wurde in dieser Sitzung nicht erneut abgerufen, vor dem Steam-Build gegenpruefen.",
+      "datei": "godot/assets/himmel/",
+      "namensnennung": "Himmel von polyhaven.com, CC0",
+      "geschaetzter_aufwand_stunden": 2,
+      "kosten_eur": 0,
+      "status": "fertig",
+      "im_spiel": true,
+      "steam_ki_offenlegung": false
+    },
+    {
       "id": "textur_laub_ambientcg",
       "art": "textur",
       "meilenstein": "M2",

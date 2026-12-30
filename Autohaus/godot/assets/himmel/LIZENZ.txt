@@ -1,0 +1,5 @@
+Himmelspanoramen von Poly Haven (polyhaven.com), Lizenz CC0 1.0 (gemeinfrei):
+- kloofendal_48d_partly_cloudy_puresky
+- kloppenheim_06_puresky
+- overcast_soil_puresky
+Beschnitten und verkleinert mit tools/baue_himmel.py.

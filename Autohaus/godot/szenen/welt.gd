@@ -1571,7 +1571,6 @@ var _land := false
 
 
 func _process(delta: float) -> void:
-	Licht.wolken_ziehen(delta)  # AP100: ziehende Wolken
 	Licht.karte_setzen(karte_an)  # keine Wolkenschatten auf der Karte (je Bild, auch im Bildlauf mit fester Kamera)
 	if aktiv == null:
 		return
