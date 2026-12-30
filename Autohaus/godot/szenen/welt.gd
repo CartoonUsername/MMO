@@ -1494,6 +1494,7 @@ func _hud() -> void:
 	_hilfe_text()
 	hilfe.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	hilfe.position = Vector2(20, -34)
+	hilfe.grow_vertical = Control.GROW_DIRECTION_BEGIN  # AP154: die Quellenzeile der Karte waechst nach oben
 	ebene.add_child(hilfe)
 
 
