@@ -1652,6 +1652,7 @@ func _echte_haeuser(je_farbe: Dictionary, haeuser: Array) -> void:
 		if h <= 0.0:
 			h = (7.5 if innen else 5.8) + z * 2.4
 		_haus_eintragen(je_farbe, m, tiefe, front, clampf(h, 4.0, 14.0), atan2(-zur.y, zur.x), region, zur, farbe)
+		_haus_details.back()["echt"] = true  # AP155: bekommt einen Garten (WeltGaerten)
 		zahl += 1
 	statistik["echte_haeuser"] = zahl
 

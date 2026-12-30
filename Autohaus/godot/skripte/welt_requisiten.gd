@@ -480,6 +480,31 @@ static func busch() -> ArrayMesh:
 	return _fertig(st)
 
 
+## AP155: kleiner Busch im Garten (zwei grobe Ballen, rund 70 Dreiecke, weil es tausende sind).
+static func busch_klein() -> ArrayMesh:
+	var st := _neu()
+	var ball := SphereMesh.new()
+	ball.radial_segments = 6
+	ball.rings = 3
+	for b in [[Vector3(0, 0.4, 0), Vector3(1.0, 0.95, 0.95)], [Vector3(0.38, 0.28, 0.18), Vector3(0.7, 0.65, 0.7)]]:
+		teil(st, ball, Transform3D(Basis().scaled(b[1]), b[0]), Color(0.27, 0.39, 0.20), Vector3(0, 0.2, 0), 0.7)
+	return _fertig(st)
+
+
+## AP155: Gartenbaum von weitem (Stamm und ein grober Ballen, rund 50 Dreiecke) in den Massen des nahen Baums `vorbild`.
+static func baum_fern(vorbild: AABB) -> ArrayMesh:
+	var st := _neu()
+	var h := vorbild.end.y
+	var r := vorbild.size.x * 0.5
+	kiste(st, Vector3(r * 0.16, h * 0.4, r * 0.16), Vector3(0, h * 0.2, 0), Color(0.30, 0.22, 0.14))
+	var ball := SphereMesh.new()
+	ball.radial_segments = 6
+	ball.rings = 3
+	teil(st, ball, Transform3D(Basis().scaled(Vector3(r * 1.7, h * 0.65, r * 1.7)), Vector3(0, h * 0.64, 0)), Color(0.24, 0.36, 0.17),
+		Vector3(0, h * 0.5, 0), 0.6)
+	return _fertig(st)
+
+
 ## Schilf (Nr. 81): Buschel aus duennen, geneigten Halmen mit braunen Kolben.
 static func schilf() -> ArrayMesh:
 	var st := _neu()

@@ -39,6 +39,22 @@ void vertex() {
 	}
 }
 uniform float rauheit = 0.8;
+uniform float koernung = 0.0;  // AP155: Blattkoernung fuer Hecken und Buesche (0 = glatte Flaeche)
+
+float korn(vec3 p) {
+	vec3 i = floor(p); vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	vec2 s = vec2(0.0, 1.0);
+	float a = fract(sin(dot(i + s.xxx, vec3(12.9, 78.2, 37.7))) * 43758.5);
+	float b = fract(sin(dot(i + s.yxx, vec3(12.9, 78.2, 37.7))) * 43758.5);
+	float c = fract(sin(dot(i + s.xyx, vec3(12.9, 78.2, 37.7))) * 43758.5);
+	float d = fract(sin(dot(i + s.yyx, vec3(12.9, 78.2, 37.7))) * 43758.5);
+	float e = fract(sin(dot(i + s.xxy, vec3(12.9, 78.2, 37.7))) * 43758.5);
+	float g = fract(sin(dot(i + s.yxy, vec3(12.9, 78.2, 37.7))) * 43758.5);
+	float h = fract(sin(dot(i + s.xyy, vec3(12.9, 78.2, 37.7))) * 43758.5);
+	float j = fract(sin(dot(i + s.yyy, vec3(12.9, 78.2, 37.7))) * 43758.5);
+	return mix(mix(mix(a, b, f.x), mix(c, d, f.x), f.y), mix(mix(e, g, f.x), mix(h, j, f.x), f.y), f.z);
+}
 
 void fragment() {
 	vec3 c = COLOR.rgb;
@@ -54,6 +70,9 @@ void fragment() {
 	c = mix(c, vec3(0.92, 0.93, 0.95), schnee * oben * 0.85 * hell);
 	c *= mix(1.0, 0.8, nass * (1.0 - laub));
 	c *= 1.0 - wolkenschatten * wolken_schatten(wpos.xz, TIME);
+	if (koernung > 0.0) {
+		c *= 1.0 + (korn(wpos * 7.0) * 0.6 + korn(wpos * 19.0) * 0.4 - 0.5) * 1.5 * koernung;
+	}
 	ALBEDO = c;
 	ROUGHNESS = mix(rauheit, 0.3, nass * (1.0 - laub));
 	float leuchte = 1.0 - COLOR.a;

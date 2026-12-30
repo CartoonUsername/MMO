@@ -213,6 +213,17 @@ def pruefe(karte: dict, welt: dict) -> list[str]:
             for feld, wert in tc.items():
                 if feld != "regionen" and feld != "ab_hoehe" and not _anteil(wert):
                     fehler.append(f"W9 Gaerten {teil}: {feld} muss zwischen 0 und 1 liegen")
+    gr = (ga or {}).get("grundriss")
+    if gr is not None:
+        ef = gr.get("einfriedung", {})
+        if not all(_anteil(v) for v in ef.values()) or abs(sum(ef.values()) - 1.0) > 1e-6:
+            fehler.append("W9 Gaerten grundriss: einfriedung muss aus Anteilen bestehen, die sich zu 1 summieren")
+        anteile = [(f, gr.get(f)) for f in ("seitenhecke", "rueckhecke", "busch", "geraetehaus", "trampolin")]
+        for feld, wert in anteile + list(gr.get("baeume", {}).items()):
+            if not _anteil(wert):
+                fehler.append(f"W9 Gaerten grundriss: {feld} muss zwischen 0 und 1 liegen")
+        if not 0 < gr.get("baum_nah_m", 0) < gr.get("baum_fern_m", 0):
+            fehler.append("W9 Gaerten grundriss: baum_nah_m muss zwischen 0 und baum_fern_m liegen")
     ta = karte.get("tagesablauf")
     if ta is not None:
         fg = ta.get("fussgaenger", [])

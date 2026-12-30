@@ -2436,7 +2436,11 @@
     "hinten": {"waeschespinne": 0.35, "trampolin": 0.2, "geraetehaus": 0.3},
     "spielplatz_anteil": 0.5,
     "balkone": {"regionen": ["grauthal_mitte", "lindhafen", "walbek"], "ab_hoehe": 9, "anteil_haeuser": 0.7, "pflanzen": 0.35, "schuessel": 0.15},
-    "blumenkaesten": {"regionen": ["seegrund", "oberdorne", "walbek"], "anteil_haeuser": 0.55}
+    "blumenkaesten": {"regionen": ["seegrund", "oberdorne", "walbek"], "anteil_haeuser": 0.55},
+    "grundriss": {"_quelle": "Vorschlag (Claude, AP155, V74): Gaerten an den Haeusern nach Grundriss wie in norddeutschen Einfamilienhausgebieten (Hecke oder niedriger Zaun zur Strasse, Obst- und Laubbaeume hinter dem Haus, mehr Baeume um Hoefe); Anteile und Sichtweiten frei gesetzt, Sichtweiten wegen des Dreiecksbudgets",
+      "einfriedung": {"hecke": 0.55, "holzzaun": 0.25, "offen": 0.2}, "vorgarten_max_m": 18, "seitenhecke": 0.75, "rueckhecke": 0.5,
+      "baeume": {"hinten": 0.75, "zweiter": 0.4, "vorn": 0.55, "seite": 0.35, "dorf": 0.45}, "busch": 0.6, "geraetehaus": 0.22, "trampolin": 0.08,
+      "baum_nah_m": 75, "baum_fern_m": 320}
   },
   "tagesablauf": {
     "status": "Vorschlag (Claude), AP109 (Runde 13): wie viele Fussgaenger je Stunde unterwegs sind (Anteil von verkehr.fussgaenger), wann Sitzende, Kinder und Stehende draussen sind (Minuten ab Mitternacht, je Person um bis zu streuung_min verschoben) und wie viele Fussgaenger einen Hund fuehren. Nur Darstellung.",

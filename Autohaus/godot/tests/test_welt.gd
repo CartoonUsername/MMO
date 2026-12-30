@@ -1217,3 +1217,36 @@ func test_kein_gehweg_auf_der_eigenen_kurve() -> void:
 	pruefe_wahr(not b._in_eigener_kurve(Vector2(20.0, 4.2), s), "gerade Strecke behaelt den Gehweg")
 	b.free()
 
+
+func test_garten_bleibt_neben_strasse_und_haus() -> void:
+	# AP155: nichts vom Garten liegt auf Fahrbahn oder im Haus; vorn steht eine Grenze mit Oeffnung, hinten Gruen
+	var b := WeltBauer.new()
+	b.karte = karte.duplicate()
+	b.karte["strassen"] = [{"id": "weg", "breite": 6.0, "linie": [[-5100, 2000], [-4900, 2000]], "netz": true}]
+	var g := WeltGaerten.new(b)
+	var haeuser := 0
+	var vorn := 0
+	var baeume := 0
+	for i in 12:
+		var m := Vector2(-5080.0 + i * 14.0, 2013.0)
+		g._fein_dazu([Vector3(m.x, 0, m.y), Vector2(8, 10), PI * 0.5])
+	for i in 12:
+		var m := Vector2(-5080.0 + i * 14.0, 2013.0)
+		var plan := g.grundstueck_plan({"m": m, "zur_strasse": Vector2(0, -1), "br": 8.0, "tf": 10.0, "region": "dorf", "echt": true})
+		haeuser += 1
+		vorn += 1 if not plan["vorn"].is_empty() else 0
+		baeume += plan["baeume"].size()
+		var punkte: Array = plan["buesche"] + plan["geraetehaus"] + plan["trampolin"]
+		for s in plan["vorn"] + plan["grenzen"]:
+			punkte.append(s[0])
+		for bm in plan["baeume"]:
+			punkte.append(bm[0])
+		for p: Vector2 in punkte:
+			pruefe_wahr(absf(p.y - 2000.0) >= 3.0, "nicht auf der Fahrbahn")
+			pruefe_wahr(not g._am_haus(p, 0.0), "nicht im Haus")
+		for s in plan["vorn"]:
+			pruefe_wahr(absf((s[0] as Vector2).x - m.x) > 0.8, "Oeffnung vor der Tuer")
+	pruefe_wahr(vorn >= haeuser / 2, "die meisten haben eine Grenze zur Strasse")
+	pruefe_wahr(baeume >= haeuser, "im Schnitt mindestens ein Baum je Haus")
+	b.free()
+

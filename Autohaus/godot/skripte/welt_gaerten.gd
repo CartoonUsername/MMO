@@ -45,6 +45,7 @@ func baue(details: Array) -> void:
 	_vorgaerten(details)
 	_spielplaetze()
 	_fassaden(details)
+	_grundstuecke(details)
 	w.statistik["gaerten"] = statistik
 
 
@@ -302,6 +303,257 @@ func _fassaden(details: Array) -> void:
 			w.saison_knoten.append(k)
 	statistik["balkone"] = balkone[0].size() + balkone[1].size() + balkone[2].size()
 	statistik["blumenkaesten"] = kaesten.size()
+
+
+# ------------------------------------------------------------------ AP155
+## Gaerten an den Haeusern nach Grundriss (V74): vorn Hecke oder Zaun mit Oeffnung und Plattenweg, seitlich und hinten
+## Hecken, Baeume und Buesche, ab und zu Geraetehaus oder Trampolin. Was auf Strasse, Gehweg, Wasser, an einem Ort des
+## Spiels oder in einem Haus laege, faellt weg. Alles aus Hashes der Lage, der Weltzufall bleibt unberuehrt.
+const FEIN := 16.0       ## Zellgroesse der Haussuche
+const ORT_FREI := 22.0   ## so weit bleiben Gaerten von den Orten des Spiels weg
+var _fein := {}          ## Vector2i -> Eintraege aus gebaeude_boxen, die die Zelle beruehren koennen
+var _belegt := {}        ## [Art, Zelle] -> true, damit Nachbarn keine doppelten Hecken und Baeume setzen
+
+
+func _fein_dazu(g: Array) -> void:
+	var c := Vector2(g[0].x, g[0].z)
+	var r: float = (g[1] as Vector2).length() * 0.5 + 3.0  # 3 m: groesster Abstand, den _am_haus prueft
+	var von := Vector2i(((c - Vector2(r, r)) / FEIN).floor())
+	var bis := Vector2i(((c + Vector2(r, r)) / FEIN).floor())
+	for x in range(von.x, bis.x + 1):
+		for y in range(von.y, bis.y + 1):
+			var k := Vector2i(x, y)
+			if not _fein.has(k):
+				_fein[k] = []
+			_fein[k].append(g)
+
+
+## Liegt p naeher als rand (hoechstens 3 m) an einem Haus (gedrehte Boxen)?
+func _am_haus(p: Vector2, rand: float) -> bool:
+	for g in _fein.get(Vector2i((p / FEIN).floor()), []):
+		var d := p - Vector2(g[0].x, g[0].z)
+		var a: float = g[2]
+		if absf(d.dot(Vector2(cos(a), -sin(a)))) < g[1].x * 0.5 + rand and absf(d.dot(Vector2(sin(a), cos(a)))) < g[1].y * 0.5 + rand:
+			return true
+	return false
+
+
+## Frei: nicht am Haus, mindestens `weg` neben Fahrbahn und Gehweg (strassen: [a, b, Rand]), nicht im Wasser, kein Ort.
+func _platz(p: Vector2, haus: float, weg: float, strassen: Array) -> bool:
+	if _am_haus(p, haus):
+		return false
+	for e in strassen:
+		if p.distance_to(Geometry2D.get_closest_point_to_segment(p, e[0], e[1])) < float(e[2]) + weg:
+			return false
+	for q: Vector3 in w.ort_positionen.values():
+		if Vector2(q.x, q.z).distance_squared_to(p) < ORT_FREI * ORT_FREI:
+			return false
+	return not w._im_wasser(p, 1.0)
+
+
+## Merkt sich die Zelle (Kantenlaenge zelle) je Art; false, wenn dort schon etwas steht.
+func _neu_dort(art: String, p: Vector2, zelle: float) -> bool:
+	var k := [art, Vector2i((p / zelle).floor())]
+	if _belegt.has(k):
+		return false
+	_belegt[k] = true
+	return true
+
+
+## Stuecke (hoechstens 2,5 m) einer Grundstuecksgrenze von a nach b, soweit dort Platz ist: [Mitte, Laenge, Richtung].
+func _grenze(a: Vector2, b: Vector2, strassen: Array) -> Array:
+	var aus: Array = []
+	var l := a.distance_to(b)
+	if l < 0.8:
+		return aus
+	var r := (b - a) / l
+	var n := int(ceil(l / 2.5))
+	for i in n:
+		var p := a + r * (l / n) * (i + 0.5)
+		if _platz(p, 0.3, 0.15, strassen) and _neu_dort("grenze", p, 1.8):
+			aus.append([p, l / n, r])
+	return aus
+
+
+## Der Garten eines Hauses (Eintrag aus _haus_details) als Lagen in der Ebene. Braucht _fein (alle Haeuser).
+func grundstueck_plan(d: Dictionary) -> Dictionary:
+	var g: Dictionary = cfg["grundriss"]
+	var m: Vector2 = d["m"]
+	var zur: Vector2 = d["zur_strasse"]
+	var quer := Vector2(-zur.y, zur.x)
+	var tiefe := float(d["br"])
+	var front := float(d["tf"])
+	var vorn := m + zur * tiefe * 0.5
+	var plan := {"art": "", "vorn": [], "grenzen": [], "weg": [], "baeume": [], "buesche": [], "geraetehaus": [], "trampolin": []}
+	var ortschaft := w.region_bei(m) in WeltBauer.ORTSREGIONEN
+	var strassen: Array = []
+	var luecke := INF  # Abstand Hauswand bis Gehweg oder Fahrbahn vor der Front
+	for e in w._abschnitte(m, tiefe + front * 0.5 + 25.0):  # so weit reicht der Garten
+		var s: Dictionary = e[3]
+		var gehweg: bool = ortschaft and not (s.get("belag", "") in ["feldweg", "landstrasse"] or s.get("platz", false) or s.get("bruecke", false) or s.get("land", false))
+		var rand := float(e[2]) + (WeltBauer.GEHWEG_BREITE if gehweg else 0.0)
+		strassen.append([e[0], e[1], rand])
+		var q := Geometry2D.get_closest_point_to_segment(vorn, e[0], e[1])
+		if (q - vorn).normalized().dot(zur) > 0.7:
+			luecke = minf(luecke, vorn.distance_to(q) - rand)
+	var vorgarten := luecke >= 1.4 and luecke <= float(g["vorgarten_max_m"])
+	var tief := luecke - 0.4 if vorgarten else 2.5  # wo die vordere Grenze liegt, von der Front aus
+	var halb := front * 0.5 + 1.2
+	var hinten := 7.0 + WeltBauer._hash(m, 204.0) * 6.0
+	var bauernhof: bool = d["region"] == "hof"
+	var z := WeltBauer._hash(m, 201.0)
+	var anteile: Dictionary = g["einfriedung"]
+	if vorgarten:
+		if not bauernhof and z < float(anteile["hecke"]):
+			plan["art"] = "hecke"
+		elif not bauernhof and z < float(anteile["hecke"]) + float(anteile["holzzaun"]):
+			plan["art"] = "holzzaun"
+		if plan["art"] != "":
+			var c := vorn + zur * tief
+			plan["vorn"] = _grenze(c - quer * halb, c - quer * 0.9, strassen) + _grenze(c + quer * 0.9, c + quer * halb, strassen)
+		var mitte_weg := vorn + zur * tief * 0.5
+		if _platz(mitte_weg, 0.0, 0.0, strassen):
+			plan["weg"] = [mitte_weg, tief]
+	var seite := 1.0 if WeltBauer._hash(m, 202.0) < 0.5 else -1.0
+	var ende := m - zur * (tiefe * 0.5 + hinten)
+	if not bauernhof and WeltBauer._hash(m, 203.0) < float(g["seitenhecke"]):
+		plan["grenzen"] = _grenze(vorn + zur * tief + quer * halb * seite, ende + quer * halb * seite, strassen)
+	if not bauernhof and WeltBauer._hash(m, 206.0) < float(g["rueckhecke"]):
+		plan["grenzen"] += _grenze(ende - quer * halb, ende + quer * halb, strassen)
+	# Geraete zuerst, damit kein Baum hindurchwaechst
+	var rueck := m - zur * tiefe * 0.5
+	for art in [["geraetehaus", 207.0, rueck - zur * (hinten - 2.0) - quer * seite * (halb - 1.8), 1.6],
+			["trampolin", 208.0, rueck - zur * 4.5 + quer * seite * front * 0.2, 2.0]]:
+		if not bauernhof and WeltBauer._hash(m, art[1]) < float(g[art[0]]) and _platz(art[2], art[3], 1.0, strassen) and _neu_dort("baum", art[2], 3.5):
+			plan[art[0]] = [art[2]]
+	var b: Dictionary = g["baeume"]
+	var wunsch: Array = []  # [Anteil, Lage, Hoehe]
+	for i in 2:
+		wunsch.append([float(b["hinten"] if i == 0 else b["zweiter"]),
+			rueck - zur * (3.0 + WeltBauer._hash(m, 210.0 + i) * (hinten - 3.0)) + quer * (WeltBauer._hash(m, 212.0 + i) - 0.5) * front,
+			4.5 + WeltBauer._hash(m, 214.0 + i) * 3.0])
+	if vorgarten and tief > 3.5:
+		wunsch.append([float(b["vorn"]), vorn + zur * tief * 0.55 - quer * seite * (halb - 2.0), 3.0 + WeltBauer._hash(m, 216.0) * 1.4])
+	wunsch.append([float(b["seite"]), vorn - zur * 1.5 - quer * seite * (halb + 1.0), 4.5 + WeltBauer._hash(m, 225.0) * 2.0])  # zwischen den Haeusern, von der Strasse zu sehen
+	if d["region"] in ["dorf", "hof"]:
+		for i in 2:
+			wunsch.append([float(b["dorf"]), m + quer * seite * (halb + 2.0 + i * 3.5) - zur * (WeltBauer._hash(m, 217.0 + i) * 8.0 - 2.0),
+				6.0 + WeltBauer._hash(m, 219.0 + i) * 3.0])
+	for i in wunsch.size():
+		var p: Vector2 = wunsch[i][1]
+		var h: float = wunsch[i][2]
+		if WeltBauer._hash(m, 221.0 + i) < float(wunsch[i][0]) and _platz(p, minf(h * 0.3, 3.0), 1.0, strassen) and _neu_dort("baum", p, 3.5):
+			plan["baeume"].append([p, h])
+	var ecken := [vorn + zur * 0.8 - quer * (front * 0.5 - 0.7), vorn + zur * 0.8 + quer * (front * 0.5 - 0.7),
+		rueck - zur * 1.2 + quer * front * 0.3]
+	for i in ecken.size():
+		if WeltBauer._hash(m, 227.0 + i) < float(g["busch"]) and (i == 2 or vorgarten) and _platz(ecken[i], 0.2, 0.4, strassen):
+			plan["buesche"].append(ecken[i])
+	return plan
+
+
+func _grundstuecke(details: Array) -> void:
+	if not cfg.has("grundriss"):
+		return
+	for g in w.gebaeude_boxen:
+		_fein_dazu(g)
+	var hecke: Array = []
+	var hecke_f: Array = []
+	var zaun: Array = []
+	var zaun_f: Array = []
+	var weg: Array = []
+	var weg_f: Array = []
+	var busch: Array = []
+	var geraete: Array = []
+	var geraete_f: Array = []
+	var trampolin: Array = []
+	var trampolin_f: Array = []
+	var baeume := [[], []]
+	var baum_f := [[], []]
+	var gaerten := 0
+	for d in details:
+		if not d.get("echt", false) or d["region"] == "halle":
+			continue
+		var plan := grundstueck_plan(d)
+		var m: Vector2 = d["m"]
+		var zur: Vector2 = d["zur_strasse"]
+		var gruen := Color.from_hsv(0.26 + WeltBauer._hash(m, 230.0) * 0.06, 0.48, 0.28 + WeltBauer._hash(m, 231.0) * 0.12)
+		var stuecke: Array = plan["grenzen"].duplicate()
+		if plan["art"] == "hecke":
+			stuecke += plan["vorn"]
+		for s in stuecke:
+			var r: Vector2 = s[2]
+			var hoch := 0.9 + WeltBauer._hash(m, 232.0) * 0.5
+			var p: Vector2 = s[0]
+			hecke.append(Transform3D(Basis(Vector3.UP, atan2(-r.y, r.x)).scaled_local(Vector3(s[1], hoch, 0.55)), Vector3(p.x, hoch * 0.5, p.y)))
+			hecke_f.append(gruen)
+		if plan["art"] == "holzzaun":
+			var farben: Array = ZAUN_FARBEN["holzzaun"]
+			var farbe: Color = farben[int(WeltBauer._hash(m, 233.0) * farben.size()) % farben.size()]
+			for s in plan["vorn"]:
+				var r: Vector2 = s[2]
+				var p: Vector2 = s[0]
+				zaun.append(Transform3D(Basis(Vector3.UP, atan2(-r.y, r.x)).scaled_local(Vector3(float(s[1]) / 2.0, 1, 1)), Vector3(p.x, 0, p.y)))
+				zaun_f.append(farbe)
+		if not plan["weg"].is_empty():
+			var p: Vector2 = plan["weg"][0]
+			weg.append(Transform3D(Basis(Vector3.UP, atan2(zur.x, zur.y)).scaled_local(Vector3(1.1, 0.04, plan["weg"][1])), Vector3(p.x, 0.05, p.y)))
+			var v := 0.58 + WeltBauer._hash(m, 234.0) * 0.14
+			weg_f.append(Color(v, v * 0.97, v * 0.92))
+		for p: Vector2 in plan["buesche"]:
+			var g := 0.7 + WeltBauer._hash(p, 235.0) * 0.6
+			busch.append(Transform3D(Basis(Vector3.UP, WeltBauer._hash(p, 236.0) * TAU).scaled(Vector3.ONE * g), Vector3(p.x, 0, p.y)))
+		var dreh := Basis(Vector3.UP, atan2(zur.x, zur.y))
+		for p: Vector2 in plan["geraetehaus"]:
+			geraete.append(Transform3D(dreh, Vector3(p.x, 0, p.y)))
+			geraete_f.append(HAUS_FARBEN[int(WeltBauer._hash(m, 237.0) * HAUS_FARBEN.size()) % HAUS_FARBEN.size()])
+		for p: Vector2 in plan["trampolin"]:
+			trampolin.append(Transform3D(dreh, Vector3(p.x, 0, p.y)))
+			trampolin_f.append(TRAMPOLIN_FARBEN[int(WeltBauer._hash(m, 238.0) * TRAMPOLIN_FARBEN.size()) % TRAMPOLIN_FARBEN.size()])
+		for bm in plan["baeume"]:
+			var p: Vector2 = bm[0]
+			var h: float = bm[1]
+			var art := 1 if WeltBauer._hash(p, 239.0) > 0.65 else 0
+			baeume[art].append(Transform3D(Basis(Vector3.UP, WeltBauer._hash(p, 240.0) * TAU).scaled(Vector3(h * 0.95, h, h * 0.95)), Vector3(p.x, 0, p.y)))
+			var hell := 0.82 + WeltBauer._hash(p, 241.0) * 0.18
+			baum_f[art].append(Color(hell, hell, hell * 0.9))
+			var f := CollisionShape3D.new()
+			var c := CylinderShape3D.new()
+			c.radius = 0.25
+			c.height = 3.0
+			f.shape = c
+			f.position = Vector3(p.x, 1.5, p.y)
+			w._kollision.add_child(f)
+		gaerten += 1
+	var mat := WeltRequisiten.material(0.9)
+	var blaettrig := WeltRequisiten.material(0.95)
+	blaettrig.set_shader_parameter("koernung", 1.0)
+	var wuerfel := WeltRequisiten.einheitswuerfel()
+	var k := 200.0  # groessere Kacheln als bei Haeusern: weniger Zeichenaufrufe
+	w._kacheln("Grund_Hecke", wuerfel, hecke, hecke_f, blaettrig, 170.0, k)  # text-ok: Knotenname
+	w._kacheln("Grund_Zaun", WeltRequisiten.zaun_holz(), zaun, zaun_f, mat, 110.0, k)  # text-ok: Knotenname
+	w._kacheln("Grund_Weg", wuerfel, weg, weg_f, mat, 110.0, k)  # text-ok: Knotenname
+	w._kacheln("Grund_Busch", WeltRequisiten.busch_klein(), busch, _weiss(busch.size()), blaettrig, 90.0, k)  # text-ok: Knotenname
+	w._kacheln("Grund_Geraetehaus", WeltRequisiten.geraetehaus(), geraete, geraete_f, mat, 220.0, k)  # text-ok: Knotenname
+	w._kacheln("Grund_Trampolin", WeltRequisiten.trampolin(), trampolin, trampolin_f, mat, 130.0, k)  # text-ok: Knotenname
+	var nah := float(cfg["grundriss"]["baum_nah_m"])
+	var fern := float(cfg["grundriss"]["baum_fern_m"])
+	for art in 2:
+		var alt := WeltRequisiten.laubbaum(art)
+		var form: Mesh = Laubwerk.passend(WeltBauer.MESHY_LAUBBAUM[art], alt)
+		var name_ := "Grund_Baum%d" % art  # text-ok: Knotenname
+		var blatt: Material = null  # Laubwerk bringt Rinde und Blaetter selbst mit
+		if form == null:
+			form = alt
+			blatt = mat
+		# wie die Baeume an den Wegen: Schatten nur ganz nah, dahinter dieselbe Form ohne, von weitem ein grober Ballen
+		w._kacheln(name_ + "_nah", form, baeume[art], baum_f[art], blatt, WeltBauer.SCHATTEN_M, WeltBauer.NAH_KACHEL, 0.0, true, WeltBauer.NAH_RAND)  # text-ok: Knotenname
+		w._kacheln(name_ + "_mitte", form, baeume[art], baum_f[art], blatt, nah, WeltBauer.NAH_KACHEL, WeltBauer.SCHATTEN_M, false, WeltBauer.NAH_RAND)  # text-ok: Knotenname
+	# von weitem eine Form fuer beide Arten (ein Zeichenaufruf je Kachel)
+	w._kacheln("Grund_Baum_fern", WeltRequisiten.baum_fern(WeltRequisiten.laubbaum(0).get_aabb()), baeume[0] + baeume[1],  # text-ok: Knotenname
+		baum_f[0] + baum_f[1], mat, fern, WeltBauer.NAH_KACHEL, nah, false, WeltBauer.NAH_RAND)
+	statistik["grundstuecke"] = {"haeuser": gaerten, "heckenstuecke": hecke.size(), "zaunfelder": zaun.size(), "wege": weg.size(),
+		"baeume": baeume[0].size() + baeume[1].size(), "buesche": busch.size(), "geraetehaeuser": geraete.size(), "trampoline": trampolin.size()}
 
 
 func _ins_raster(g: Array) -> void:
