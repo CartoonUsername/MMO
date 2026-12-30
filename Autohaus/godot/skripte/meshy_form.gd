@@ -74,6 +74,24 @@ static func passend(id: String, alt: Mesh, nach: String = "hoehe", drehen: float
 	return ziel
 
 
+const PUTZ_SHADER := preload("res://shader/meshy_haus.gdshader")
+
+
+## AP152: Material eines Hauses so ersetzen, dass die Instanzfarbe nur den Putz faerbt (shader/meshy_haus.gdshader).
+static func verputzt(form: ArrayMesh) -> ArrayMesh:
+	for s in form.get_surface_count():
+		var alt := form.surface_get_material(s) as BaseMaterial3D
+		if alt == null:
+			continue
+		var m := ShaderMaterial.new()
+		m.shader = PUTZ_SHADER
+		m.set_shader_parameter("tex_farbe", alt.albedo_texture)
+		m.set_shader_parameter("tex_normal", alt.normal_texture)
+		m.set_shader_parameter("tex_rm", alt.roughness_texture)
+		form.surface_set_material(s, m)
+	return form
+
+
 ## Instanzfarben fuer ein Meshy-Teil: nur die Helligkeit der alten Farbe bleibt als Streuung um 1 erhalten.
 static func neutral(farben: Array) -> Array:
 	if farben.is_empty():

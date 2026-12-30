@@ -1164,3 +1164,13 @@ func test_himmel_folgt_tageszeit_und_wetter() -> void:
 	pruefe_wahr(absf(float(hm.get_shader_parameter("zug"))) <= 20.0 / 360.0 + 0.0001, "Zug begrenzt")
 	eltern.free()
 
+
+
+func test_meshy_haeuser_bekommen_putzfarben() -> void:
+	# AP152: Putz je Haus in eigener Farbe, die Fototextur bleibt erhalten
+	var form := MeshyForm.passend("haus_satteldach", BoxMesh.new(), "kiste", 180.0) as ArrayMesh
+	var m := MeshyForm.verputzt(form).surface_get_material(0) as ShaderMaterial
+	pruefe_wahr(m != null, "Putz-Material statt Einheitsweiss")
+	for name in ["tex_farbe", "tex_normal", "tex_rm"]:
+		pruefe_wahr(m.get_shader_parameter(name) is Texture2D, "Textur " + name)
+	pruefe_wahr((karte["putzfarben"]["farben"] as Array).size() >= 4, "mehrere Putzfarben")

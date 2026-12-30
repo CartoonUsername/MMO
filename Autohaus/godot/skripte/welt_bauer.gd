@@ -1375,10 +1375,17 @@ func _fuellbebauung() -> void:
 		for l in lagen_m.size():
 			var tl: Transform3D = lagen_m[l]
 			_box_kollision(tl.origin, tl.basis.get_scale(), float(_meshy_haeuser[id][2][l]))
-		_kacheln_m(id.replace("haus_", "Haus_M_"), id, wuerfel, lagen_m, _meshy_haeuser[id][1], _shader_mat(FASSADE, Color(0.7, 0.66, 0.6)), MESHY_HAUS_SICHT, MESHY_HAUS_NAH, "kiste", 180.0, true)  # text-ok: Knotenname
+		_kacheln_m(id.replace("haus_", "Haus_M_"), id, wuerfel, lagen_m, _meshy_haeuser[id][1], _fern_putz(), MESHY_HAUS_SICHT, MESHY_HAUS_NAH, "kiste", 180.0, true)  # text-ok: Knotenname
 		statistik["gebaeude"] += lagen_m.size()
 		statistik["meshy_haeuser"] = int(statistik.get("meshy_haeuser", 0)) + lagen_m.size()
 	_hausdetails()
+
+
+## Fernform der Meshy-Haeuser: Fassade in der Putzfarbe des Hauses, ohne die Backstein-Lotterie der Kisten (AP152).
+func _fern_putz() -> ShaderMaterial:
+	var mat := _shader_mat(FASSADE, Color(0.82, 0.80, 0.76))
+	mat.set_shader_parameter("ziegel_anteil", 0.0)
+	return mat
 
 
 ## AP132 (V41, Vorschlag Claude 2026-12-15): Hausreihen nach dem Vorbild deutscher Mittel- und Kleinstaedte, aus eigenem Wissen
@@ -1459,6 +1466,17 @@ const MESHY_HAUS_RADIUS := 2000.0
 const MESHY_HAUS_SICHT := 800.0
 const MESHY_HAUS_NAH := 130.0  ## AP130: Meshy-Haus nur bis hierher, danach die Kiste (Dreiecksbudget)
 var _meshy_haeuser: Dictionary = {}  ## Datei -> [Lagen, Farben, Winkel]
+const PUTZ_HAEUSER := ["haus_mehrfamilie", "haus_satteldach", "haus_fachwerk"]  # text-ok: Dateinamen; Reihenhaus ist Backstein
+const BACKSTEIN := Color(0.66, 0.38, 0.28)  ## Fernform des Reihenhauses
+
+
+## AP152: Putzfarbe eines Hauses aus weltkarte.putzfarben, fest nach der Lage.
+func _putzfarbe(m: Vector2) -> Color:
+	var farben: Array = karte.get("putzfarben", {}).get("farben", [])
+	if farben.is_empty():
+		return Color.WHITE
+	var f: Array = farben[int(_hash(m, 43.0) * farben.size()) % farben.size()]
+	return Color(float(f[0]), float(f[1]), float(f[2]))
 
 
 func _meshy_haus_id(m: Vector2, h: float, region: String, siedlung: bool) -> String:
@@ -1494,7 +1512,11 @@ func _haus_eintragen(je_farbe: Dictionary, m: Vector2, br: float, tf: float, h: 
 		# AP132: Fassade (Modell-X) liegt entlang der Strasse, die Front (Modell -Z nach der Drehung um 180 Grad) zeigt zur Strasse
 		var wm := atan2(-zur_strasse.x, -zur_strasse.y)
 		_meshy_haeuser[meshy_id][0].append(Transform3D(Basis(Vector3.UP, wm).scaled_local(Vector3(tf, h, br)), Vector3(m.x, h * 0.5, m.y)))
-		_meshy_haeuser[meshy_id][1].append(farbe)
+		var putz := _putzfarbe(m)
+		if meshy_id == "haus_reihenhaus":  # Backstein, nur heller oder dunkler je Haus
+			var v := 0.85 + _hash(m, 43.0) * 0.3
+			putz = Color(BACKSTEIN.r * v, BACKSTEIN.g * v, BACKSTEIN.b * v)
+		_meshy_haeuser[meshy_id][1].append(putz)
 		_meshy_haeuser[meshy_id][2].append(wm)
 		_haus_details.append({"m": m, "br": br, "tf": tf, "h": h, "winkel": winkel, "region": region,
 			"zur_strasse": zur_strasse, "farbe": farbe, "siedlung": siedlung, "meshy": true})
@@ -2242,6 +2264,9 @@ func _kacheln_m(name_: String, id: String, alt: Mesh, lagen_: Array, farben: Arr
 		_kacheln(name_, alt, lagen_, farben, mat, sicht)
 		return
 	var ton := MeshyForm.neutral(farben)
+	if id in PUTZ_HAEUSER and form is ArrayMesh:  # AP152: eigene Putzfarbe je Haus statt Einheitsweiss
+		form = MeshyForm.verputzt(form as ArrayMesh)
+		ton = farben
 	if nah <= 0.0:
 		_kacheln(name_, form, lagen_, ton, null, sicht, KACHEL, 0.0, schatten)
 		return

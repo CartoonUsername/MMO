@@ -264,6 +264,8 @@ func _fassaden(details: Array) -> void:
 	var balkon_farben := [[], [], []]
 	var kaesten: Array = []
 	for d in details:
+		if d.get("meshy", false):
+			continue  # AP152: Meshy-Haeuser haben ihre Fenster woanders, die Kaesten und Balkone schwebten davor
 		var m: Vector2 = d["m"]
 		var h: float = d["h"]
 		var region: String = d["region"]
