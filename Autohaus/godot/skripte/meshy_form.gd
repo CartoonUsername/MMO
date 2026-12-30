@@ -74,6 +74,23 @@ static func passend(id: String, alt: Mesh, nach: String = "hoehe", drehen: float
 	return ziel
 
 
+## AP156: dieselbe Form mit ungefaehr halb so vielen Dreiecken (erste LOD-Stufe von Godot), fuer mittlere Entfernungen.
+## Laesst sich eine Flaeche nicht vereinfachen, bleibt sie, wie sie ist.
+static func grob(form: ArrayMesh) -> ArrayMesh:
+	var quelle := ImporterMesh.new()
+	for s in form.get_surface_count():
+		quelle.add_surface(Mesh.PRIMITIVE_TRIANGLES, form.surface_get_arrays(s))
+	quelle.generate_lods(60.0, 25.0, [])
+	var ziel := ArrayMesh.new()
+	for s in form.get_surface_count():
+		var arr := form.surface_get_arrays(s)
+		if quelle.get_surface_lod_count(s) > 0:
+			arr[Mesh.ARRAY_INDEX] = quelle.get_surface_lod_indices(s, 0)
+		ziel.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		ziel.surface_set_material(s, form.surface_get_material(s))
+	return ziel
+
+
 const PUTZ_SHADER := preload("res://shader/meshy_haus.gdshader")
 
 

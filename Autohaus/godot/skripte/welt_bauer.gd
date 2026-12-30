@@ -506,8 +506,8 @@ func _strasse(s: Dictionary) -> void:
 func _mittelstreifen(linie: Array, buendel: Array = []) -> void:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	var strich := BoxMesh.new()
-	strich.size = Vector3(0.15, 0.02, 3.0)
+	var strich := PlaneMesh.new()  # AP156: flach (2 statt 12 Dreiecke), von der Seite ist ein 2-cm-Strich nicht zu sehen
+	strich.size = Vector2(0.15, 3.0)
 	mm.mesh = strich
 	var lagen: Array = []
 	for zug: Array in (buendel if not buendel.is_empty() else [linie]):
@@ -519,7 +519,7 @@ func _mittelstreifen(linie: Array, buendel: Array = []) -> void:
 			var d := 4.0
 			while d < l - 2.0:
 				var p := a + r * d
-				lagen.append(Transform3D(Basis(Vector3.UP, atan2(r.x, r.y)), Vector3(p.x, STRASSE_Y + 0.02, p.y)))
+				lagen.append(Transform3D(Basis(Vector3.UP, atan2(r.x, r.y)), Vector3(p.x, STRASSE_Y + 0.03, p.y)))
 				d += 9.0
 	mm.instance_count = lagen.size()
 	for i in lagen.size():
@@ -2150,34 +2150,35 @@ func _strassenraum() -> void:
 			var r := (b0 - a0) / l
 			var n := r.orthogonal()
 			var stuecke := maxi(1, int(ceil(l / 2.0)))
+			var lauf := {-1.0: [], 1.0: []}  # AP156: je Seite [Anfang, Ende, Feld]; ein Viereck je durchgehendem Stueck statt alle 2 m
 			for k in stuecke:
 				var a := a0.lerp(b0, float(k) / stuecke)
 				var b := a0.lerp(b0, float(k + 1) / stuecke)
 				var feld := Vector2i((a / FELD_M).floor())
-				if not felder.has(feld):
-					felder[feld] = [SurfaceTool.new(), SurfaceTool.new()]
-					for st in felder[feld]:
-						(st as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
-				var gehweg: SurfaceTool = felder[feld][0]
-				var kante: SurfaceTool = felder[feld][1]
 				for seite: float in [-1.0, 1.0]:
 					var mitte: Vector2 = (a + b) * 0.5 + n * seite * (halb + GEHWEG_BREITE * 0.5)
-					if not region_bei(mitte) in ORTSREGIONEN or _im_wasser(mitte, 1.0) or _quert_strasse(mitte, s, strassen) or _in_eigener_kurve(mitte, s):
+					var frei: bool = region_bei(mitte) in ORTSREGIONEN and not (_im_wasser(mitte, 1.0) or _quert_strasse(mitte, s, strassen) or _in_eigener_kurve(mitte, s))
+					var bisher: Array = lauf[seite]
+					if not bisher.is_empty() and (not frei or bisher[2] != feld):
+						_gehweg_stueck(felder, bisher, n * seite, halb)
+						bisher.clear()
+					if not frei:
 						continue
-					var i1: Vector2 = n * seite * halb
-					var i2: Vector2 = n * seite * (halb + GEHWEG_BREITE)
-					_viereck(gehweg, Vector3(a.x + i1.x, GEHWEG_Y, a.y + i1.y), Vector3(b.x + i1.x, GEHWEG_Y, b.y + i1.y),
-						Vector3(b.x + i2.x, GEHWEG_Y, b.y + i2.y), Vector3(a.x + i2.x, GEHWEG_Y, a.y + i2.y), Vector3.UP)
-					var nach_strasse: Vector3 = Vector3(-n.x * seite, 0, -n.y * seite)
-					_viereck(kante, Vector3(a.x + i1.x, STRASSE_Y, a.y + i1.y), Vector3(b.x + i1.x, STRASSE_Y, b.y + i1.y),
-						Vector3(b.x + i1.x, GEHWEG_Y, b.y + i1.y), Vector3(a.x + i1.x, GEHWEG_Y, a.y + i1.y), nach_strasse)
+					if bisher.is_empty():
+						bisher.assign([a, b, feld])
+					else:
+						bisher[1] = b
 					if seite == float(seite_laterne):
 						bis_laterne -= a.distance_to(b)
 						if bis_laterne <= 0.0:
 							var fuss: Vector2 = b + n * seite * (halb + GEHWEG_BREITE - 0.45)
+							var nach_strasse := Vector3(-n.x * seite, 0, -n.y * seite)
 							laternen.append(Transform3D(Basis.looking_at(nach_strasse, Vector3.UP), Vector3(fuss.x, GEHWEG_Y, fuss.y)))
 							bis_laterne = LATERNE_ABSTAND
 							seite_laterne = -seite_laterne
+			for seite: float in [-1.0, 1.0]:
+				if not lauf[seite].is_empty():
+					_gehweg_stueck(felder, lauf[seite], n * seite, halb)
 	var gm_mat := _shader_mat(BODEN_SHADER, Color(0.62, 0.61, 0.58))
 	gm_mat.set_shader_parameter("trocken", 0.0)
 	var km_mat := _mat(Color(0.74, 0.73, 0.70), 0.85)
@@ -2321,7 +2322,7 @@ func _requisiten() -> void:
 		"haltestelle": WeltRequisiten.haltestelle(), "ortstafel": WeltRequisiten.ortstafel(),
 		"leitpfosten": WeltRequisiten.leitpfosten(), "strommast": WeltRequisiten.strommast(), "heuballen": WeltRequisiten.heuballen(),
 		"schild_zebra": WeltRequisiten.schild_fussgaenger(), "schild_tempo": WeltRequisiten.schild_tempo()}
-	var sicht := {"linde": 420.0, "bank": 220.0, "poller": 200.0, "haltestelle": 350.0, "ortstafel": 350.0, "leitpfosten": 250.0,
+	var sicht := {"linde": 420.0, "bank": 220.0, "poller": 80.0, "haltestelle": 350.0, "ortstafel": 350.0, "leitpfosten": 250.0,
 		"strommast": 700.0, "heuballen": 450.0, "schild_zebra": 200.0, "schild_tempo": 250.0}
 	var anzahl := {}
 	var mat := WeltRequisiten.material()
@@ -2357,7 +2358,8 @@ const KACHEL := 400.0  # AP84: 200 -> 400 m, weniger Kacheln in Sichtweite = wen
 
 
 func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Material, sicht: float,
-		kachel: float = KACHEL, ab: float = 0.0, schatten: bool = false, rand: float = 0.7, nur_schatten: bool = false) -> void:
+		kachel: float = KACHEL, ab: float = 0.0, schatten: bool = false, rand: float = 0.7, nur_schatten: bool = false,
+		stumm: bool = false) -> void:
 	var gruppen := {}
 	for i in lagen_.size():
 		var o: Vector3 = (lagen_[i] as Transform3D).origin
@@ -2391,7 +2393,9 @@ func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Mate
 		elif schatten and sicht <= 450.0:
 			mi.visibility_range_end_margin = 25.0
 			mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-		if nur_schatten:  # AP136: unsichtbarer Schattenwerfer (einfache Form) fuer den Bereich, in dem das Meshy-Netz keinen Schatten wirft
+		if stumm:  # AP156
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		elif nur_schatten:  # AP136: unsichtbarer Schattenwerfer (einfache Form) fuer den Bereich, in dem das Meshy-Netz keinen Schatten wirft
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 		elif ab >= FERN_OHNE_SCHATTEN_AB and not schatten:  # AP142: ferne Haeuser (Sonne wirft Schatten nur 160 m weit, die Schattenschicht deckt bis ab)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -2424,7 +2428,11 @@ func _kacheln_m(name_: String, id: String, alt: Mesh, lagen_: Array, farben: Arr
 	if nah <= 0.0:
 		_kacheln(name_, form, lagen_, ton, null, sicht, KACHEL, 0.0, schatten)
 		return
-	if nah > SCHATTEN_M:  # AP136: Meshy-Netz wirft nur bis SCHATTEN_M Schatten, dahinter wirft die einfache Form ihn (Schattenwerfer ohne Bild)
+	if id.begins_with("haus_") and nah > SCHATTEN_M:  # AP156: das Netz wirft keinen Schatten, das tut eine Huelle mit 18 Dreiecken
+		_kacheln(name_ + "_nah", form, lagen_, ton, null, SCHATTEN_M, NAH_KACHEL, 0.0, true, NAH_RAND, false, true)  # text-ok: Knotenname
+		_kacheln(name_ + "_mitte", MeshyForm.grob(form as ArrayMesh), lagen_, ton, null, nah, NAH_KACHEL, SCHATTEN_M, false, NAH_RAND)  # text-ok: Knotenname
+		_kacheln(name_ + "_schatten", WeltRequisiten.haus_huelle(), lagen_, [], mat, nah, NAH_KACHEL, 0.0, true, NAH_RAND, true)  # text-ok: Knotenname
+	elif nah > SCHATTEN_M:  # AP136: Meshy-Netz wirft nur bis SCHATTEN_M Schatten, dahinter wirft die einfache Form ihn (Schattenwerfer ohne Bild)
 		_kacheln(name_ + "_nah", form, lagen_, ton, null, SCHATTEN_M, NAH_KACHEL, 0.0, true, NAH_RAND)  # text-ok: Knotenname
 		_kacheln(name_ + "_mitte", form, lagen_, ton, null, nah, NAH_KACHEL, SCHATTEN_M, false, NAH_RAND)  # text-ok: Knotenname
 		_kacheln(name_ + "_schatten", alt, lagen_, farben, mat, nah, NAH_KACHEL, SCHATTEN_M, true, NAH_RAND, true)  # text-ok: Knotenname
@@ -2554,6 +2562,23 @@ func _quert_strasse(p: Vector2, eigene: Dictionary, _strassen: Array) -> bool:
 		if p.distance_to(Geometry2D.get_closest_point_to_segment(p, e[0], e[1])) < float(e[2]) + GEHWEG_BREITE + 0.5:
 			return true
 	return false
+
+
+## Gehweg und Bordkante eines durchgehenden Stuecks [Anfang, Ende, Feld]; aussen zeigt von der Fahrbahnmitte zur Seite.
+func _gehweg_stueck(felder: Dictionary, lauf: Array, aussen: Vector2, halb: float) -> void:
+	var a: Vector2 = lauf[0]
+	var b: Vector2 = lauf[1]
+	var feld: Vector2i = lauf[2]
+	if not felder.has(feld):
+		felder[feld] = [SurfaceTool.new(), SurfaceTool.new()]
+		for st in felder[feld]:
+			(st as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
+	var i1 := aussen * halb
+	var i2 := aussen * (halb + GEHWEG_BREITE)
+	_viereck(felder[feld][0], Vector3(a.x + i1.x, GEHWEG_Y, a.y + i1.y), Vector3(b.x + i1.x, GEHWEG_Y, b.y + i1.y),
+		Vector3(b.x + i2.x, GEHWEG_Y, b.y + i2.y), Vector3(a.x + i2.x, GEHWEG_Y, a.y + i2.y), Vector3.UP)
+	_viereck(felder[feld][1], Vector3(a.x + i1.x, STRASSE_Y, a.y + i1.y), Vector3(b.x + i1.x, STRASSE_Y, b.y + i1.y),
+		Vector3(b.x + i1.x, GEHWEG_Y, b.y + i1.y), Vector3(a.x + i1.x, GEHWEG_Y, a.y + i1.y), Vector3(-aussen.x, 0, -aussen.y))
 
 
 func _viereck(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, normale: Vector3) -> void:
@@ -2857,8 +2882,8 @@ func _hintergrund() -> void:
 	var kugel := SphereMesh.new()
 	kugel.radius = 1.0
 	kugel.height = 2.0
-	kugel.radial_segments = 14  # AP133: vorher 24 x 12, die Huegel stehen im Dunst weit weg
-	kugel.rings = 7
+	kugel.radial_segments = 10  # AP156: vorher 14 x 7, die Huegel stehen im Dunst weit weg
+	kugel.rings = 5
 	mm.mesh = kugel
 	mm.instance_count = huegel.size()
 	for i in huegel.size():

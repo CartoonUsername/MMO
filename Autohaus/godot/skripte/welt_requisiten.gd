@@ -40,7 +40,7 @@ static func walze(st: SurfaceTool, radius: float, hoehe: float, lage: Transform3
 	c.bottom_radius = radius
 	c.height = hoehe
 	c.radial_segments = segmente
-	c.rings = 1
+	c.rings = 0  # AP156: ein Zwischenring aendert an einer geraden Walze nichts, kostet aber die Haelfte des Mantels
 	teil(st, c, lage, farbe)
 
 
@@ -58,6 +58,29 @@ static func _neu() -> SurfaceTool:
 static func einheitswuerfel() -> ArrayMesh:
 	var st := _neu()
 	kiste(st, Vector3.ONE, Vector3.ZERO, Color.WHITE)
+	return _fertig(st)
+
+
+## AP156: unsichtbarer Schattenwerfer eines Hauses im Einheitswuerfel: Waende etwas eingerueckt (sonst laege das Netz im
+## eigenen Schatten), darauf ein Walmdach. 22 Dreiecke statt rund 4.000.
+static func haus_huelle() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(0.84, 0.55, 0.84), Vector3(0, -0.225, 0), Color.WHITE)
+	var unten: Array = [Vector3(-0.46, 0.05, -0.46), Vector3(0.46, 0.05, -0.46), Vector3(0.46, 0.05, 0.46), Vector3(-0.46, 0.05, 0.46)]
+	var oben: Array = [Vector3(-0.12, 0.4, -0.12), Vector3(0.12, 0.4, -0.12), Vector3(0.12, 0.4, 0.12), Vector3(-0.12, 0.4, 0.12)]
+	var flaechen: Array = [[oben[0], oben[1], oben[2], oben[3]]]
+	for i in 4:
+		flaechen.append([unten[i], unten[(i + 1) % 4], oben[(i + 1) % 4], oben[i]])
+	for f in flaechen:
+		var normale: Vector3 = (f[2] - f[0]).cross(f[1] - f[0]).normalized()
+		if normale.dot(f[0] + f[2]) < 0.0:
+			normale = -normale
+		# im Uhrzeigersinn von aussen = Vorderseite
+		var reihe := [0, 1, 2, 0, 2, 3] if (f[1] - f[0]).cross(f[2] - f[0]).dot(normale) < 0.0 else [0, 2, 1, 0, 3, 2]
+		for v in reihe:
+			st.set_color(Color.WHITE)
+			st.set_normal(normale)
+			st.add_vertex(f[v])
 	return _fertig(st)
 
 
@@ -206,7 +229,7 @@ static func laterne() -> ArrayMesh:
 	c.bottom_radius = 0.09
 	c.height = 6.0
 	c.radial_segments = 8
-	c.rings = 1
+	c.rings = 0
 	teil(st, c, Transform3D(Basis(), Vector3(0, 3.0, 0)), Color(0.26, 0.28, 0.30))
 	kiste(st, Vector3(0.08, 0.08, 1.3), Vector3(0, 5.95, -0.6), Color(0.26, 0.28, 0.30))
 	kiste(st, Vector3(0.28, 0.12, 0.55), Vector3(0, 5.9, -1.3), Color(0.26, 0.28, 0.30))
@@ -302,8 +325,8 @@ static func bank() -> ArrayMesh:
 ## Poller mit weissem Band (Nr. 24).
 static func poller() -> ArrayMesh:
 	var st := _neu()
-	walze(st, 0.1, 0.9, Transform3D(Basis(), Vector3(0, 0.45, 0)), STAHL, 8)
-	walze(st, 0.102, 0.08, Transform3D(Basis(), Vector3(0, 0.78, 0)), WEISS, 8)
+	walze(st, 0.1, 0.9, Transform3D(Basis(), Vector3(0, 0.45, 0)), STAHL, 6)  # AP156: 6 statt 8 Seiten, es stehen Hunderte da
+	walze(st, 0.102, 0.08, Transform3D(Basis(), Vector3(0, 0.78, 0)), WEISS, 6)
 	return _fertig(st)
 
 
