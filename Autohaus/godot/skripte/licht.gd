@@ -170,9 +170,24 @@ static func tageszeit(minuten: float) -> void:
 
 
 ## Wolkenschatten (AP100, Kap. 05b Nr. 99; Vorschlag Claude 2026-12-03): die Schatten auf dem Boden laufen in den Shadern
-## mit TIME. Staerke `wolkenschatten`: nur bei Sonne und lockeren Wolken, bei Regen und nachts null. Die Wolken am Himmel
-## drehen sich seit AP150 mit der Sonne.
+## mit TIME. Staerke `wolkenschatten`: nur bei Sonne und lockeren Wolken, bei Regen und nachts null.
 static var _sonnen_hoehe := 30.0
+static var _zug_zeit := 0.0
+static var _zug_takt := 0.0
+
+
+## Ziehende Wolken (AP151): das Himmelsbild dreht sich langsam hin und zurueck, viermal je Sekunde ein kleines Stueck
+## (Spiegelungen werden schrittweise nachgefuehrt, PROCESS_MODE_INCREMENTAL).
+static func wolken_ziehen(delta: float) -> void:
+	if _himmel == null:
+		return
+	_zug_zeit += delta
+	_zug_takt -= delta
+	if _zug_takt <= 0.0:
+		_zug_takt = 0.25
+		var h: Dictionary = daten().get("himmel", {})
+		var weit := float(h.get("zug_grad", 20.0)) / 360.0
+		_himmel.set_shader_parameter("zug", weit * sin(TAU * _zug_zeit / float(h.get("zug_periode_s", 600.0))))
 
 
 static var wolkenschatten_wert := 0.0

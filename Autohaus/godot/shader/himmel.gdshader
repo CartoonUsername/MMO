@@ -11,6 +11,7 @@ uniform float anteil_abend = 0.0;
 uniform float anteil_regen = 0.0;
 uniform float nacht = 0.0;
 uniform float helligkeit = 1.25;
+uniform float zug = 0.0;  // Wolkenzug als Anteil einer Umdrehung, Licht.wolken_ziehen (AP151)
 uniform vec3 horizont : source_color = vec3(0.82, 0.80, 0.74);
 uniform vec3 boden_horizont : source_color = vec3(0.62, 0.56, 0.46);
 uniform vec3 boden : source_color = vec3(0.30, 0.28, 0.24);
@@ -19,7 +20,7 @@ void sky() {
 	vec3 d = EYEDIR;
 	float h = d.y;
 	// Breite des Bildes: Blickrichtung, gedreht gegen die Richtung zur Sonne; Hoehe: Zenit 0 bis Horizont 1
-	float dreh = (atan(d.x, -d.z) - atan(LIGHT0_DIRECTION.x, -LIGHT0_DIRECTION.z)) / TAU;
+	float dreh = (atan(d.x, -d.z) - atan(LIGHT0_DIRECTION.x, -LIGHT0_DIRECTION.z)) / TAU + zug;
 	float v = clamp(acos(clamp(h, 0.0, 1.0)) / (PI * 0.5), 0.0, 0.995);
 	// textureLod: ohne feste Stufe entstaende an der Nahtstelle links/rechts ein Strich
 	vec3 c = textureLod(tag_bild, vec2(dreh + sonne_u.x, v), 0.0).rgb;

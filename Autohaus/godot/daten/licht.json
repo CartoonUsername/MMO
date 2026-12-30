@@ -11,6 +11,9 @@
     "_quelle_energie": "Kap. 05 Paragraf 4.2: Umgebung Tag 0,9, Abend 0,45; Abend um 0,10 angehoben, weil der Abend in Phase A in allen unbesonnten Flaechen schwarz war (Vorschlag Claude)"
   },
   "himmel": {
+    "_quelle_zug": "AP151: die Wolken pendeln um hoechstens zug_grad, damit die Sonne im Bild nah am Sonnenlicht bleibt; schnellster Zug rund 0,2 Grad je Sekunde (Vorschlag Claude)",
+    "zug_grad": 20,
+    "zug_periode_s": 600,
     "_quelle": "AP150: sonne_u = Spalte der Sonne je Panorama, ausgegeben von tools/baue_himmel.py; helligkeit nach Bildvergleich (Vorschlag Claude)",
     "sonne_u": [0.602, 0.563, 0.402],
     "helligkeit": 1.25

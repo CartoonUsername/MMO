@@ -1156,5 +1156,11 @@ func test_himmel_folgt_tageszeit_und_wetter() -> void:
 	pruefe_gleich(float(hm.get_shader_parameter("anteil_regen")), 1.0, "Regendecke")
 	Licht.wetter(0.0, 0.0, 0.0)
 	Licht.tageszeit(720.0)
+	# AP151: die Wolken ziehen, bleiben aber in der Naehe der Sonne (hoechstens 20 Grad)
+	Licht.wolken_ziehen(60.0)
+	var zug := float(hm.get_shader_parameter("zug"))
+	Licht.wolken_ziehen(60.0)
+	pruefe_wahr(absf(float(hm.get_shader_parameter("zug")) - zug) > 0.005, "Wolken ziehen")
+	pruefe_wahr(absf(float(hm.get_shader_parameter("zug"))) <= 20.0 / 360.0 + 0.0001, "Zug begrenzt")
 	eltern.free()
 
