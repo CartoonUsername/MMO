@@ -2235,7 +2235,9 @@ const NAH_KACHEL := 100.0  ## AP129: feine Kacheln fuer die Meshy-Nahform (Sicht
 ## bis nah Meter, danach die alte Form (Baeume, Straeucher, zu viele Dreiecke fuer die ganze Sichtweite); sonst ersetzt Meshy ganz.
 func _kacheln_m(name_: String, id: String, alt: Mesh, lagen_: Array, farben: Array, mat: Material, sicht: float,
 		nah: float = 0.0, nach: String = "hoehe", drehen: float = 0.0, schatten: bool = false, ton_gesamt: Color = Color.WHITE) -> void:
-	var form := MeshyForm.passend(id, alt, nach, drehen, ton_gesamt)
+	var form: Mesh = Laubwerk.passend(id, alt)  # AP149: Baeume aus Blattwerk statt Meshy-Klumpen
+	if form == null:
+		form = MeshyForm.passend(id, alt, nach, drehen, ton_gesamt)
 	if form == null or lagen_.is_empty():
 		_kacheln(name_, alt, lagen_, farben, mat, sicht)
 		return

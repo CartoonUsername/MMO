@@ -518,8 +518,9 @@ func _hof_requisiten(hofautos: Array) -> void:
 		teil.rotation.y = float(t[3])
 		teil.name = "Hof_%s" % t[0]  # text-ok: Knotenname
 		add_child(teil)
-	for i in 2:  # AP129c Probe: zwei Meshy-Baeume hinter der Reihe (Asset requisit_baum_probe_meshy), Hoehe 7 m
-		var baum := Requisit3D.baue("res://assets/meshy/baum_probe.glb", 7.0)
+	for i in 2:  # zwei Baeume hinter der Reihe (AP129c, seit AP149 aus Blattwerk), Hoehe 7 m
+		var baum := MeshInstance3D.new()
+		baum.mesh = Laubwerk.baue("rund", 0, 7.0, 3.0, 40 + i)
 		baum.position = Vector3(ende.x - 9.0 + float(i) * 6.5, ende.y - 0.3, ende.z + 4.0 + float(i) * 1.5)
 		baum.rotation.y = float(i) * 2.3
 		baum.name = "Probebaum_%d" % i  # text-ok: Knotenname

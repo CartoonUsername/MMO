@@ -1107,3 +1107,28 @@ func test_rocketbox_figuren_stehen_aufrecht_mit_beiden_clips() -> void:
 			pruefe_wahr((netz.mesh.surface_get_material(f) as BaseMaterial3D).albedo_texture != null, "Textur %s Flaeche %d" % [name, f])
 		person.free()
 
+
+func test_baeume_aus_blattwerk_passen_in_die_alte_form() -> void:
+	# AP149: jede ersetzte Baumart hat Stamm und Laub mit Textur, passt in Hoehe und Breite und bleibt guenstig.
+	var alte := {"baum_probe": WeltRequisiten.laubbaum(0), "baum_breit": WeltRequisiten.laubbaum(1),
+		"baum_birke": WeltRequisiten.laubbaum(2), "baum_linde": WeltRequisiten.linde(),
+		"baum_fichte": WeltRequisiten.nadelbaum(), "baum_kiefer": WeltRequisiten.nadelbaum()}
+	for id: String in alte:
+		var alt: Mesh = alte[id]
+		var neu := Laubwerk.passend(id, alt)
+		pruefe_wahr(neu != null, "Laubwerk fuer " + id)
+		if neu == null:
+			continue
+		pruefe_gleich(neu.get_surface_count(), 2, "Rinde und Laub " + id)
+		var hoch := neu.get_aabb().end.y / alt.get_aabb().end.y
+		var breit := neu.get_aabb().size.x / alt.get_aabb().size.x
+		pruefe_wahr(hoch > 0.85 and hoch < 1.3, "Hoehe %s: %f" % [id, hoch])
+		pruefe_wahr(breit > 0.6 and breit < 1.6, "Breite %s: %f" % [id, breit])
+		var dreiecke := 0
+		for f in neu.get_surface_count():
+			var a := neu.surface_get_arrays(f)
+			var idx: Variant = a[Mesh.ARRAY_INDEX]
+			dreiecke += ((idx as PackedInt32Array).size() if idx != null else (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()) / 3
+		pruefe_wahr(dreiecke > 100 and dreiecke < 1500, "Dreiecke %s: %d" % [id, dreiecke])
+	pruefe_wahr(Laubwerk.passend("busch_rund", WeltRequisiten.busch()) == null, "andere Teile bleiben")
+

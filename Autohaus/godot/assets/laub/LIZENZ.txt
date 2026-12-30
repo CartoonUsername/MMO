@@ -1,0 +1,2 @@
+Blattfotos (LeafSet009, LeafSet010, LeafSet014, LeafSet019) und Rinde (Bark012) von ambientCG (ambientcg.com),
+Lizenz CC0 1.0 (gemeinfrei). Die Blattbueschel sind daraus mit tools/baue_laub.py zusammengesetzt.
