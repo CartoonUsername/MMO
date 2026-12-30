@@ -3452,6 +3452,9 @@ func _verdecker_bauen() -> void:
 	statistik["verdecker"] = _verdecker.size()
 
 
+var regionsschilder: Array[Label3D] = []
+
+
 func _regionsnamen(sprache: String) -> void:
 	for r in welt.get("regionen", []) + welt.get("gebiete", []).filter(func(g): return g["id"] == "lindhafen"):
 		for f in karte["flaechen"]:
@@ -3468,5 +3471,6 @@ func _regionsnamen(sprache: String) -> void:
 			l.pixel_size = 0.9
 			l.font_size = 64
 			l.outline_size = 12
-			l.visibility_range_begin = 1100.0  # nur in der Kartenansicht
+			l.visible = false  # AP160: nur auf der Karte; in der Ferne hingen die Namen sonst am Himmel
+			regionsschilder.append(l)
 			add_child(l)

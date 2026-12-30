@@ -1172,6 +1172,10 @@ func _grundstueck_schilder() -> void:
 func _verkehr() -> void:
 	var frei := Vector2(aktiv.global_position.x, aktiv.global_position.z) if aktiv else Vector2(INF, INF)
 	verkehr = Verkehr.erzeuge(bauer.karte, Daten.fahrzeuge.get("typen", {}), Daten.fahrzeuge.get("lackfarben", {}).keys(), frei)
+	if float(Einstellungen.grafik()["sicht"]) >= 1.0:  # AP160: gehende Figuren in der Naehe ab Grafikstufe Hoch
+		var figuren: Dictionary = bauer.karte.get("tagesablauf", {}).get("nah_figuren", {})
+		verkehr.nah.zahl = int(figuren.get("gehende", 0))
+		verkehr.nah.radius = float(figuren.get("radius_m", 0.0))
 	add_child(verkehr)
 	verkehr.angefahren.connect(func() -> void: _rempler_s = 6.0)
 
@@ -1347,13 +1351,13 @@ func _gischt_bauen() -> CPUParticles3D:
 func _kamera_setzen(sofort: bool, delta: float = 0.016) -> void:
 	if aktiv == null or kamera_fest:
 		return
-	if figur != null and not karte_an:
-		_kamera_zu_fuss(sofort, delta)
-		return
-	markierung.visible = karte_an
+	markierung.visible = karte_an  # auch zu Fuss, sonst bleiben die Kartenmarken nach dem Schliessen stehen
 	for n in get_children():
 		if n.has_meta("nur_karte"):
 			n.visible = karte_an
+	if figur != null and not karte_an:
+		_kamera_zu_fuss(sofort, delta)
+		return
 	umwelt.fog_enabled = not karte_an  # von 1.500 Metern Hoehe wuerde der Nebel alles bleichen
 	# Kulisse (Huegel jenseits der Weltgrenze, Ebene 10) gehoert nicht auf die Karte (AP77)
 	kamera.cull_mask = 0xFFFFF & ~(1 << 9) if karte_an else 0xFFFFF
@@ -1578,6 +1582,9 @@ var _land := false
 func _process(delta: float) -> void:
 	Licht.wolken_ziehen(delta)  # AP151: ziehende Wolken
 	Licht.karte_setzen(karte_an)  # keine Wolkenschatten auf der Karte (je Bild, auch im Bildlauf mit fester Kamera)
+	if bauer != null:
+		for schild in bauer.regionsschilder:
+			schild.visible = karte_an
 	if aktiv == null:
 		return
 	if bauer.menschen != null:  # AP106: Leute drehen sich um und gruessen

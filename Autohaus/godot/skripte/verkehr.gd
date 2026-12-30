@@ -47,6 +47,8 @@ static func _kegel_material() -> ShaderMaterial:
 	return _kegel_mat
 const FIGUR_SHADER := preload("res://shader/figur.gdshader")
 const GEHWEG_Y := 0.12
+var nah: NahFiguren = NahFiguren.new(self)  ## AP160: gehende Figuren in der Naehe
+var _nah_takt := 0.0
 var fussgaenger: Array = []    ## {index (im MultiMesh), kante, s, seite, richtung, weg, farbton, stil, groesse}
 var _fuss_kanten: Array = []   ## Kanten-IDs, an denen Gehwege liegen (Ortsstrassen)
 var _rng := RandomNumberGenerator.new()
@@ -389,7 +391,11 @@ func _fuss_schritt(dt: float, zentrum: Vector2) -> void:
 		var lage := Transform3D(Basis(Vector3.UP, atan2(-blick.x, -blick.y)).scaled(Vector3.ONE * float(f["groesse"])), Vector3(p.x, GEHWEG_Y, p.y))
 		var mm := _fuss_mm.multimesh
 		f["lage"] = lage.origin  # zum Nachlesen (der Dummy-Renderer liefert MultiMesh-Lagen nicht zurueck)
-		mm.set_instance_transform(int(f["index"]), lage)
+		if nah.hat(i):  # AP160: die Figur geht, die Boxfigur steht so lange unter der Welt
+			nah.stelle(i, lage.origin, atan2(-blick.x, -blick.y), float(f["groesse"]), Statist.KLIPP_STEHEN if steht else Statist.KLIPP_GEHEN)
+			mm.set_instance_transform(int(f["index"]), Transform3D(lage.basis, lage.origin - Vector3(0, 100.0, 0)))
+		else:
+			mm.set_instance_transform(int(f["index"]), lage)
 		mm.set_instance_custom_data(int(f["index"]), Color(float(f["weg"]), float(f["farbton"]), float(f["stil"]), 0.0 if steht else 1.0))
 		if int(f["hund"]) >= 0:
 			# der Hund laeuft rechts vor dem Halter und dreht sich mit ihm (auch zum Spieler, wenn der stehen bleibt)
@@ -398,6 +404,26 @@ func _fuss_schritt(dt: float, zentrum: Vector2) -> void:
 			f["hund_lage"] = hl.origin
 			hm.set_instance_transform(int(f["hund"]), hl)
 			hm.set_instance_custom_data(int(f["hund"]), Color(float(f["weg"]) * 2.2, 0.0, fposmod(float(f["stil"]) * 7.7, 1.0), 0.0 if steht else 1.0))
+
+
+## AP160: welche Fussgaenger gerade Figur sind (viermal je Sekunde; gesetzt werden sie in _fuss_schritt).
+func _nah_waehlen(dt: float) -> void:
+	_nah_takt -= dt
+	if nah.zahl <= 0 or _nah_takt > 0.0 or not is_inside_tree():
+		return
+	_nah_takt = 0.25
+	var kamera := get_viewport().get_camera_3d()
+	if kamera == null:
+		return
+	var p := Vector2(kamera.global_position.x, kamera.global_position.z)
+	var vorn := -kamera.global_transform.basis.z
+	var blick := Vector2(vorn.x, vorn.z).normalized()
+	var kandidaten: Array = []
+	for i in aktive_fussgaenger:
+		var wert := nah.wert(i, fussgaenger[i].get("lage", Vector3(INF, 0, 0)), p, blick)
+		if wert < INF:
+			kandidaten.append([wert, i, NahFiguren.art_fuer(i)])
+	nah.waehle(kandidaten)
 
 
 func _lichter_setzen() -> void:
@@ -450,6 +476,7 @@ func schritt(dt: float, hindernisse: Array, zentrum: Node3D = null) -> void:
 	if zentrum:
 		_rempler_pruefen(zentrum)
 	var mitte := Vector2(zentrum.global_position.x, zentrum.global_position.z) if zentrum else Vector2(INF, INF)
+	_nah_waehlen(dt)
 	_fuss_schritt(dt, mitte)
 	_takt -= dt
 	if zentrum and umkreis < INF and _takt <= 0.0:

@@ -1322,6 +1322,10 @@ func _menschen() -> void:
 	w.menschen.name = "Menschen"  # text-ok: Knotenname
 	w.add_child(w.menschen)
 	w.menschen.einrichten(null, daten, w.karte.get("tagesablauf", {}), ziele)
+	if w._sicht_faktor >= 1.0:  # AP160: Figuren in der Naehe ab Grafikstufe Hoch
+		var nah: Dictionary = w.karte.get("tagesablauf", {}).get("nah_figuren", {})
+		w.menschen.nah.zahl = int(nah.get("zahl", 0))
+		w.menschen.nah.radius = float(nah.get("radius_m", 0.0))
 	statistik["menschen"] = {"gesamt": lagen.size(), "stehen": zaehler[0], "sitzen": zaehler[2], "reden": zaehler[3], "platz": w.platz_menschen.size()}
 	statistik["wartende"] = lagen.size()
 

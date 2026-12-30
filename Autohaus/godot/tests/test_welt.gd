@@ -831,6 +831,13 @@ func test_tagesablauf_fussgaenger_und_hunde() -> void:
 	Licht.uhr_minuten = 720.0
 	v._fuss_schritt(0.1, irgendwo)
 	pruefe_gleich(v.aktive_fussgaenger, 110, "am Mittag wieder alle")
+	v.nah.zahl = 1  # AP160: ein Gehender als Figur, sie steht dort, wo die Boxfigur stuende
+	v.nah.waehle([[0.0, 3, NahFiguren.art_fuer(3)]])
+	v._fuss_schritt(0.1, irgendwo)
+	var figur := v.get_child(v.get_child_count() - 1) as Node3D
+	pruefe_nahe(figur.position.distance_to(v.fussgaenger[3]["lage"]), 0.0, 1e-4, "Figur an der Stelle des Fussgaengers")
+	v.nah.waehle([])
+	pruefe_wahr(not figur.visible, "abgewaehlt: ausgeblendet")
 	var gefunden := 0
 	for f in v.fussgaenger:
 		if int(f["hund"]) < 0:
@@ -843,6 +850,29 @@ func test_tagesablauf_fussgaenger_und_hunde() -> void:
 	pruefe_gleich(gefunden, hunde, "jeder Hund wird in der Naehe erkannt")
 	pruefe_wahr(v.hund_nah(Vector3(99999, 0, 0), 2.2).x == INF, "weit weg kein Hund")
 	v.free()
+
+
+func test_nah_figuren() -> void:
+	# AP160 (V79): nahe Stehende werden Figuren (hoechstens nah_zahl), Kinder und Sitzende nicht; weit weg wieder Box.
+	var daten := [[Transform3D(Basis(), Vector3(0, 0, 0)), 1.0, 0, {}], [Transform3D(Basis(), Vector3(3, 0, 0)), 1.0, 3, {}],
+		[Transform3D(Basis(), Vector3(6, 0, 0)), 1.0, 0, {"warn": true}], [Transform3D(Basis(), Vector3(1, 0, 1)), 0.6, 0, {}],
+		[Transform3D(Basis(), Vector3(1, 0, -1)), 1.0, 2, {}]]
+	var m := Menschen.new()
+	m.einrichten(null, daten)
+	m.nah.zahl = 2
+	m.nah.radius = 30.0
+	m.nah_figuren_setzen(Vector3.ZERO)
+	pruefe_gleich(m.ersetzt_zahl(), 2, "hoechstens zwei Figuren")
+	pruefe_wahr(m.ist_figur(0) and m.ist_figur(1), "die naechsten")
+	m.nah.zahl = 10
+	m.nah_figuren_setzen(Vector3.ZERO)
+	pruefe_gleich(m.ersetzt_zahl(), 3, "Kind und Sitzender bleiben Boxfigur")
+	m.nah_figuren_setzen(Vector3(500, 0, 0))
+	pruefe_gleich(m.ersetzt_zahl(), 0, "weit weg wieder Boxfiguren")
+	m.nah.zahl = 1
+	m.nah_figuren_setzen(Vector3(3, 0, 4), Vector2(0, 1))  # alle liegen hinter der Kamera: trotzdem die naechste
+	pruefe_wahr(m.ist_figur(1), "hinter der Kamera zaehlt erst, wenn vorn niemand steht")
+	m.free()
 
 
 func test_tagesablauf_menschen() -> void:

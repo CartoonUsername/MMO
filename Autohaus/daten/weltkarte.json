@@ -2443,6 +2443,13 @@
       "baum_nah_m": 75, "baum_fern_m": 320}
   },
   "tagesablauf": {
+    "nah_figuren": {
+      "status": "Vorschlag (Claude), AP160 (V79): die naechsten Passanten zur Kamera werden als Rocketbox-Figur gezeigt statt als Boxfigur. Sitzende und Kinder bleiben Boxfiguren (keine passende Figur). Nur Darstellung.",
+      "_quelle": "Zahl und Umkreis gewaehlt nach Kosten: je Figur rund 7.400 Dreiecke und 3 Flaechen (V65); zahl (Stehende) und gehende zusammen sind hoechstens rund die Haelfte des Szenenbudgets",
+      "zahl": 16,
+      "gehende": 8,
+      "radius_m": 35.0
+    },
     "status": "Vorschlag (Claude), AP109 (Runde 13): wie viele Fussgaenger je Stunde unterwegs sind (Anteil von verkehr.fussgaenger), wann Sitzende, Kinder und Stehende draussen sind (Minuten ab Mitternacht, je Person um bis zu streuung_min verschoben) und wie viele Fussgaenger einen Hund fuehren. Nur Darstellung.",
     "_quelle": "Tagesgang angelehnt an uebliche Fussgaengerzaehlungen in Innenstaedten (wenig in der Nacht, Spitzen mittags und zum Feierabend); Zeiten nach Oeffnungszeiten von Cafes und Spielplaetzen; Hundeanteil frei gesetzt",
     "fussgaenger": [0.05, 0.04, 0.03, 0.03, 0.04, 0.10, 0.30, 0.60, 0.70, 0.60, 0.70, 0.85, 1.00, 0.90, 0.80, 0.85, 0.95, 1.00, 0.85, 0.60, 0.40, 0.25, 0.15, 0.08],

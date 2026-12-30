@@ -9,6 +9,8 @@ extends Node
 ## wer nicht da ist, steht 100 m unter der Welt und gruesst nicht.
 ## AP110-AP112 (Runde 14): Leute mit eigenem Zeitfenster, Wochentagen (Bitmaske, Montag = 1) und Monat (0 jeder, positiv
 ## nur dieser, negativ alle ausser diesem): Marktleute, Festbesucher, Innung, Bauarbeiter; sie rufen eigene Saetze.
+## AP160 (V79, Vorschlag Claude): die naechsten Stehenden zur Kamera sind geriggte Rocketbox-Figuren (Statist), ihre
+## Boxfigur steht so lange unter der Welt. Sitzende und Kinder bleiben Boxfiguren.
 const RUFE := {
 	"markt": ["welt.ruf_markt_erdbeeren.zeile", "welt.ruf_markt_fisch.zeile", "welt.ruf_markt_aepfel.zeile", "welt.ruf_markt_blumen.zeile"],
 	"fest": ["welt.ruf_fest_prost.zeile", "welt.ruf_fest_karussell.zeile", "welt.ruf_fest_bratwurst.zeile"],
@@ -23,6 +25,8 @@ const GRUSS_DAUER := 2.6  ## so lange steht die Sprechblase
 const TAKT := 0.1
 const ZELLE := 16.0
 const DREHEN := 0.35      ## Anteil der Drehung je Takt
+
+var nah: NahFiguren = NahFiguren.new(self)  ## AP160: Figuren in der Naehe (zahl 0 = keine)
 
 var _mm: MultiMesh
 var _ziel: Array = []         ## AP130: je Person [MultiMesh der Kachel, Index darin, Mitte der Kachel]; leer = ein MultiMesh fuer alle
@@ -46,6 +50,7 @@ var _monat_vorher := -1
 var _tage: Array = []         ## je Person Bitmaske der Wochentage (127 = jeden Tag)
 var _monat: Array = []        ## je Person 0 = jeden Monat, m = nur im Monat m, -m = ausser im Monat m
 var _rufe: Array = []         ## je Person "" oder Schluessel in RUFE
+var _warn: Array = []         ## je Person: Arbeitskleidung (AP112)
 const WEG_UNTEN := 100.0      ## so tief stehen Abwesende (das MultiMesh bleibt gleich gross)
 var bildlauf_spieler := Vector3(INF, 0, 0)  ## Bildlauf: Spielerlage vorgeben
 
@@ -68,6 +73,7 @@ func einrichten(mi: MultiMeshInstance3D, daten: Array, ablauf: Dictionary = {}, 
 		_tage.append(int(sonder.get("tage", 127)))
 		_monat.append(int(sonder.get("monat", 0)))
 		_rufe.append(str(sonder.get("rufe", "")))
+		_warn.append(bool(sonder.get("warn", false)))
 		_da.append(true)
 		var z := -l.basis.z
 		var w := atan2(-z.x, -z.z)
@@ -160,8 +166,14 @@ func aktualisieren(delta: float, spieler: Vector3, zu_fuss: bool) -> void:
 	_takt = TAKT
 	if absf(Licht.uhr_minuten - _uhr_vorher) >= 2.0 or Licht.wochentag != _tag_vorher or Licht.monat != _monat_vorher:
 		uhr_setzen(Licht.uhr_minuten)
+	var kamera: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
+	if kamera != null:
+		var vorn := -kamera.global_transform.basis.z
+		nah_figuren_setzen(kamera.global_position, Vector2(vorn.x, vorn.z).normalized())
+	else:
+		nah_figuren_setzen(spieler)
 	var p := Vector2(spieler.x, spieler.z)
-	var nah: Dictionary = {}
+	var dreht: Dictionary = {}
 	var zk := Vector2i(floori(p.x / ZELLE), floori(p.y / ZELLE))
 	var naechster := -1
 	var naechster_d := INF
@@ -173,18 +185,18 @@ func aktualisieren(delta: float, spieler: Vector3, zu_fuss: bool) -> void:
 				var o: Vector3 = (_lagen[i] as Transform3D).origin
 				var d := Vector2(o.x, o.z).distance_to(p)
 				if d < NAH_M:
-					nah[i] = d
+					dreht[i] = d
 					if d < naechster_d:
 						naechster_d = d
 						naechster = i
 	# zum Spieler drehen, die anderen langsam zurueck in ihre Grundrichtung
-	for i in nah:
+	for i in dreht:
 		var o: Vector3 = (_lagen[i] as Transform3D).origin
 		var zum := Vector2(p.x - o.x, p.y - o.z)
 		_drehen(i, atan2(-zum.x, -zum.y))
 		_gedreht[i] = true
 	for i in _gedreht.keys():
-		if nah.has(i):
+		if dreht.has(i):
 			continue
 		_drehen(i, float(_grund_winkel[i]))
 		if absf(angle_difference(float(_winkel[i]), float(_grund_winkel[i]))) < 0.02:
@@ -195,6 +207,35 @@ func aktualisieren(delta: float, spieler: Vector3, zu_fuss: bool) -> void:
 		_gruessen(naechster, zu_fuss)
 
 
+## AP160: Wie viele Personen gerade als Figur gezeigt werden (Anzeige und Tests).
+func ersetzt_zahl() -> int:
+	return nah.anzahl()
+
+
+func ist_figur(i: int) -> bool:
+	return nah.hat(i)
+
+
+## AP160: die naechsten Stehenden um den Punkt o als Figur zeigen, die uebrigen wieder als Boxfigur.
+func nah_figuren_setzen(o: Vector3, blick: Vector2 = Vector2.ZERO) -> void:
+	if nah.zahl <= 0:
+		return
+	var p := Vector2(o.x, o.z)
+	var zk := Vector2i(floori(p.x / ZELLE), floori(p.y / ZELLE))
+	var weit := int(ceil((nah.radius + NahFiguren.BEHALTEN_M) / ZELLE))
+	var kandidaten: Array = []
+	for dx in range(-weit, weit + 1):
+		for dz in range(-weit, weit + 1):
+			for i in _raster.get(zk + Vector2i(dx, dz), []):
+				if int(_haltung[i]) == 2 or float(_groesse[i]) < 0.8 or not bool(_da[i]):
+					continue
+				var w := nah.wert(i, (_lagen[i] as Transform3D).origin, p, blick)
+				if w < INF:
+					kandidaten.append([w, i, NahFiguren.art_fuer(i, bool(_warn[i]) or str(_rufe[i]) == "bau")])
+	for i: int in nah.waehle(kandidaten):
+		_setzen(i)
+
+
 func _drehen(i: int, ziel: float) -> void:
 	_winkel[i] = lerp_angle(float(_winkel[i]), ziel, DREHEN)
 	_setzen(i)
@@ -202,8 +243,10 @@ func _drehen(i: int, ziel: float) -> void:
 
 func _setzen(i: int) -> void:
 	var l: Transform3D = _lagen[i]
-	var o := l.origin - Vector3(0, 0 if bool(_da[i]) else WEG_UNTEN, 0)
+	var o := l.origin - Vector3(0, 0 if bool(_da[i]) and not nah.hat(i) else WEG_UNTEN, 0)
 	var b := Basis(Vector3.UP, float(_winkel[i])).scaled(Vector3.ONE * float(_groesse[i]))
+	if nah.hat(i):
+		nah.stelle(i, l.origin, float(_winkel[i]), float(_groesse[i]))
 	if not _ziel.is_empty():  # AP130: Kachel-MultiMeshes, Lage relativ zur Kachelmitte
 		var z: Array = _ziel[i]
 		(z[0] as MultiMesh).set_instance_transform(int(z[1]), Transform3D(b, o - (z[2] as Vector3)))
