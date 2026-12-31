@@ -711,26 +711,47 @@ func _ortsaktionen_bauen() -> void:
 		var einfahrt: Vector3 = bauer.grundstueck_lagen[gid]["einfahrt"]
 		ortsaktionen.append({"ort": gid, "aktion": "grundstueck", "einfahrt": einfahrt, "richtung": Vector2.ZERO})
 		_ortsring(einfahrt, "grundstueck")
+	_ortsringe_bauen()
+
+
+var _ring_lagen: Array = []
+
+
+## AP161: alle Ringe an den Einfahrten in einem MultiMesh, ein Zeichenaufruf statt einer je Ring.
+func _ortsringe_bauen() -> void:
+	var torus := TorusMesh.new()
+	torus.inner_radius = 3.6
+	torus.outer_radius = 4.2
+	torus.rings = 32  # AP134
+	torus.ring_segments = 4
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(1.0, 0.78, 0.25)
+	mat.emission_enabled = true
+	mat.emission = Color(1.0, 0.7, 0.2)
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = torus
+	mm.instance_count = _ring_lagen.size()
+	for i in _ring_lagen.size():
+		mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(1, 0.05, 1)), _ring_lagen[i]))
+	var ringe := MultiMeshInstance3D.new()
+	ringe.name = "Ortsringe"
+	ringe.multimesh = mm
+	ringe.material_override = mat
+	ringe.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # flach am Boden
+	add_child(ringe)
+	_ring_lagen.clear()
 
 
 func _ortsring(einfahrt: Vector3, aktion: String) -> void:
 	if true:
-		var ring := MeshInstance3D.new()
-		var torus := TorusMesh.new()
-		torus.inner_radius = 3.6
-		torus.outer_radius = 4.2
-		torus.rings = 32  # AP134
-		torus.ring_segments = 4
-		ring.mesh = torus
-		ring.scale = Vector3(1, 0.05, 1)
 		var mat := StandardMaterial3D.new()
 		mat.albedo_color = Color(1.0, 0.78, 0.25)
 		mat.emission_enabled = true
 		mat.emission = Color(1.0, 0.7, 0.2)
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		ring.material_override = mat
-		ring.position = einfahrt
-		add_child(ring)
+		_ring_lagen.append(einfahrt)
 		var schild := Label3D.new()
 		var aktion_name := "welt.aktion_%s.beschriftung" % aktion  # alle Handlungen: test_texte.gd
 		schild.text = T.t("welt.ortsaktion_hinweis.zeile", {"aktion": T.t(aktion_name)})

@@ -82,6 +82,9 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	if float(Einstellungen.grafik()["sicht"]) >= 0.7:
 		statistik["nahlaub"] = nahlaub.baue()
 	_verdecker_bauen()
+	for n in _statisch:
+		Statisch.backe(n)
+	_flache_ohne_schatten()
 	_regionsnamen(sprache)
 
 
@@ -587,8 +590,8 @@ func _strasse(s: Dictionary) -> void:
 	elif not feldweg and not _boden_welt(belag, "asphalt", 0.25, 0.85, 0.55, 0 if s.get("netz", false) else 1):  # AP158: Hauptstrassen neuer
 		_boden_textur(belag, "asphalt")
 	var band := _band(s["linie"], float(s["breite"]), STRASSE_Y, belag)
-	if s.get("netz", false):  # AP154: erzeugte Strassen je Feld (FELD_M) zu einem Netz (ein Zeichenaufruf)
-		var feld := Vector2i((Vector2(s["linie"][0][0], s["linie"][0][1]) / FELD_M).floor())
+	if not s.get("platz", false):  # AP154/AP161: Strassen gleichen Belags je Feld (FELD_M) zu einem Netz (ein Zeichenaufruf)
+		var feld := [Vector2i((Vector2(s["linie"][0][0], s["linie"][0][1]) / FELD_M).floor()), bool(s.get("netz", false)), feldweg]
 		if not _netz_baender.has(feld):
 			_netz_baender[feld] = [SurfaceTool.new(), belag]
 		(_netz_baender[feld][0] as SurfaceTool).append_from(band.mesh, 0, Transform3D.IDENTITY)
@@ -1222,6 +1225,7 @@ func _ort_schmuck(id: String, mitte: Vector2, winkel: float, art: Dictionary) ->
 	n.name = "Schmuck_" + id  # text-ok: Knotenname
 	n.transform = lage
 	add_child(n)
+	_statisch.append(n)  # AP161: am Ende zusammenfassen
 	var vorn := -t * 0.5 - 0.08
 	if id == "nordkranz_filiale_walbek":
 		_kiste_mit(n, Vector3(b - 2.0, h * 0.72, 0.1), Vector3(0, h * 0.38, vorn), _mat(Color(0.14, 0.22, 0.30), 0.05))
@@ -1408,6 +1412,7 @@ func _schild(pos: Vector3, text: String, groesse: float) -> void:
 ## Grundstuecke der Immobilien-Engine (AP28): eingezaeunte Flaeche an der Strasse, Tor zur Strasse, bei der Halle
 ## in Lindhafen eine alte Halle, dazu ein Schild (Text setzt die Welt je nach Stand). Vor der Fuellbebauung, damit
 ## dort nichts anderes steht.
+var _statisch: Array = []                ## AP161: Knoten, deren Kleinteile am Ende zu je einem Netz werden
 var ort_gebaeude: Dictionary = {}       ## Ort -> [Haus, Dach, Fenster, Kollision], damit Standorte es zeigen oder verbergen (AP49)
 var grundstueck_lagen: Dictionary = {}   ## id -> {mitte: Vector3, winkel, groesse: Vector2, schild: Label3D}
 
@@ -1550,10 +1555,38 @@ func _fuellbebauung() -> void:
 		_kacheln_m(id.replace("haus_", "Haus_M_"), id, wuerfel, lagen_m, _meshy_haeuser[id][1], _fern_putz(), MESHY_HAUS_SICHT, MESHY_HAUS_NAH, "kiste", 180.0, true)  # text-ok: Knotenname
 		statistik["gebaeude"] += lagen_m.size()
 		statistik["meshy_haeuser"] = int(statistik.get("meshy_haeuser", 0)) + lagen_m.size()
+	_haus_fern_bauen(wuerfel)
 	_hausdetails()
 
 
 ## Fernform der Meshy-Haeuser: Fassade in der Putzfarbe des Hauses, ohne die Backstein-Lotterie der Kisten (AP152).
+## AP161: die ferne Kiste ist fuer jedes Hausmodell dasselbe Netz mit demselben Material. In der mittleren Ferne bleibt sie
+## je Modell (damit sie genau dort beginnt, wo die Meshy-Form desselben Modells endet), weiter weg gibt es ein MultiMesh je
+## Kachel fuer alle Modelle zusammen: weniger Zeichenaufrufe. Godot misst die Sichtweite zur Mitte jedes MultiMesh; die
+## Mitte eines Modells liegt hoechstens HAUS_MITTEN_M von der Kachelmitte, darum ueberlappen sich die beiden Kisten-Schichten
+## (gleiche Kisten, unsichtbar) und die gemeinsame beginnt weit genug hinter der Meshy-Form.
+const HAUS_MITTEN_M := 75.0
+const HAUS_BLENDE_M := 25.0  ## Ueberblendrand der Schichten in _kacheln
+var _haus_fern := {"lagen": [], "farben": []}
+
+
+## [Ende der Kiste je Modell, Beginn der gemeinsamen Kiste] als Werte fuer _kacheln bei Sichtfaktor f.
+static func haus_fern_grenzen(f: float) -> Array:
+	var ab := MESHY_HAUS_NAH + (HAUS_MITTEN_M + HAUS_BLENDE_M) / f
+	return [ab + HAUS_MITTEN_M / f, ab]
+
+
+func _haus_fern_bauen(kiste: Mesh) -> void:
+	var lagen: Array = _haus_fern["lagen"]
+	if not lagen.is_empty():
+		var vorher := get_child_count()
+		_kacheln("Haus_M_fern", kiste, lagen, _haus_fern["farben"], _fern_putz(), MESHY_HAUS_SICHT, NAH_KACHEL, haus_fern_grenzen(_sicht_faktor)[1])  # text-ok: Knotenname
+		for i in range(vorher, get_child_count()):  # Sichtweite zur Kachelmitte messen
+			(get_child(i) as MultiMeshInstance3D).custom_aabb = AABB(Vector3(-NAH_KACHEL * 0.65, -1.0, -NAH_KACHEL * 0.65),
+				Vector3(NAH_KACHEL * 1.3, 30.0, NAH_KACHEL * 1.3))
+	_haus_fern = {"lagen": [], "farben": []}
+
+
 func _fern_putz() -> ShaderMaterial:
 	var mat := _shader_mat(FASSADE, Color(0.82, 0.80, 0.76))
 	mat.set_shader_parameter("ziegel_anteil", 0.0)
@@ -2034,7 +2067,7 @@ func _hausdetails() -> void:
 			hecke_farben.append(Color.from_hsv(0.27 + _hash(m, 5.0) * 0.05, 0.45, 0.30 + _hash(m, 6.0) * 0.08))
 	var mat := WeltRequisiten.material(0.9)
 	var wuerfel := WeltRequisiten.einheitswuerfel()
-	_kacheln("Haus_Sockel", wuerfel, sockel, sockel_farben, mat, 900.0)  # text-ok: Knotenname
+	_kacheln("Haus_Sockel", wuerfel, sockel, sockel_farben, mat, 900.0, ZIERRAT_KACHEL)  # text-ok: Knotenname
 	# Daecher weltweit je Form ein MultiMesh ohne Sichtweite (von weitem sichtbar, wenige Zeichenaufrufe, AP103)
 	var dmat := WeltRequisiten.dach_material()
 	_mm_global("Haus_Satteldach", WeltRequisiten.satteldach(), daecher["sattel"], daecher_farben["sattel"], dmat)  # text-ok: Knotenname
@@ -2042,11 +2075,11 @@ func _hausdetails() -> void:
 	_mm_global("Haus_Mansarddach", WeltRequisiten.mansarddach(), daecher["mansard"], daecher_farben["mansard"], dmat)  # text-ok: Knotenname
 	_mm_global("Haus_Gauben", WeltRequisiten.gaube(), gauben, gauben_farben, mat)  # text-ok: Knotenname
 	_mm_global("Haus_Gaubendach", WeltRequisiten.gaube_dach(), gauben, gauben_dachfarben, dmat)  # text-ok: Knotenname
-	_kacheln("Haus_Attika", wuerfel, attika, attika_farben, mat, 5000.0)  # text-ok: Knotenname
+	_kacheln("Haus_Attika", wuerfel, attika, attika_farben, mat, 5000.0, ZIERRAT_KACHEL)  # text-ok: Knotenname
 	var grau: Array = []
 	for i in aufbau.size():
 		grau.append(Color(0.55, 0.56, 0.57))
-	_kacheln("Haus_Dachaufbau", wuerfel, aufbau, grau, mat, 700.0)  # text-ok: Knotenname
+	_kacheln("Haus_Dachaufbau", wuerfel, aufbau, grau, mat, 700.0, ZIERRAT_KACHEL)  # text-ok: Knotenname
 	_kacheln("Haus_Hecke", wuerfel, hecke, hecke_farben, mat, 500.0)  # text-ok: Knotenname
 	for i in hecke.size():
 		nahlaub.hecke(hecke[i], hecke_farben[i])  # AP157
@@ -2495,6 +2528,7 @@ func _requisiten() -> void:
 ## Welt hat seine Mitte weit weg und verschwand darum ganz (so fehlten die Laternen aus AP61 im Bild). Je Kachel ein
 ## eigenes MultiMesh, dann wirkt die Sichtweite je Viertel und spart Zeichenaufrufe in der Ferne.
 const KACHEL := 400.0  # AP84: 200 -> 400 m, weniger Kacheln in Sichtweite = weniger Zeichenaufrufe
+const ZIERRAT_KACHEL := 800.0  ## AP161: Sockel und Dachraender haben nur 12 Dreiecke je Stueck, grosse Kacheln sparen Aufrufe
 
 
 func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Material, sicht: float,
@@ -2572,6 +2606,10 @@ func _kacheln_m(name_: String, id: String, alt: Mesh, lagen_: Array, farben: Arr
 		_kacheln(name_ + "_nah", form, lagen_, ton, null, SCHATTEN_M, NAH_KACHEL, 0.0, true, NAH_RAND, false, true)  # text-ok: Knotenname
 		_kacheln(name_ + "_mitte", MeshyForm.grob(form as ArrayMesh), lagen_, ton, null, nah, NAH_KACHEL, SCHATTEN_M, false, NAH_RAND)  # text-ok: Knotenname
 		_kacheln(name_ + "_schatten", WeltRequisiten.haus_huelle(), lagen_, [], mat, nah, NAH_KACHEL, 0.0, true, NAH_RAND, true)  # text-ok: Knotenname
+		_kacheln(name_, alt, lagen_, farben, mat, haus_fern_grenzen(_sicht_faktor)[0], NAH_KACHEL, nah, true)
+		(_haus_fern["lagen"] as Array).append_array(lagen_)  # AP161: die weite Ferne erst am Ende, fuer alle Modelle zusammen
+		(_haus_fern["farben"] as Array).append_array(farben)
+		return
 	elif nah > SCHATTEN_M:  # AP136: Meshy-Netz wirft nur bis SCHATTEN_M Schatten, dahinter wirft die einfache Form ihn (Schattenwerfer ohne Bild)
 		_kacheln(name_ + "_nah", form, lagen_, ton, null, SCHATTEN_M, NAH_KACHEL, 0.0, true, NAH_RAND)  # text-ok: Knotenname
 		_kacheln(name_ + "_mitte", form, lagen_, ton, null, nah, NAH_KACHEL, SCHATTEN_M, false, NAH_RAND)  # text-ok: Knotenname
@@ -3450,6 +3488,17 @@ func _verdecker_bauen() -> void:
 	oi.occluder = occ
 	add_child(oi)
 	statistik["verdecker"] = _verdecker.size()
+
+
+## AP161: ganz flache Netze (Fahrbahnen, Plaetze, Boden) werfen keinen sichtbaren Schatten; jede Schattenstufe zeichnet
+## sie sonst trotzdem noch einmal.
+const FLACH_M := 0.02
+
+
+func _flache_ohne_schatten() -> void:
+	for mi: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):  # text-ok: Klassenname
+		if mi.mesh != null and (mi.transform * mi.mesh.get_aabb()).size.y < FLACH_M:  # gedreht: aufrecht stehende Flaechen behalten ihn
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 var regionsschilder: Array[Label3D] = []

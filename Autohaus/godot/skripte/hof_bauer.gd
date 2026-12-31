@@ -88,6 +88,8 @@ func baue() -> void:
 		_baustellen_beschriften()
 	if mit_fahrzeugen:
 		_fahrzeuge()
+	if mit_kollision:  # AP161: in der Weltansicht bewegt sich am Hof nichts mehr
+		Statisch.backe(self)
 
 	statistik = {
 		"grundstueck_qm": breite * tiefe,

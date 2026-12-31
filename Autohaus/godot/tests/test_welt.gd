@@ -1294,3 +1294,38 @@ func test_garten_bleibt_neben_strasse_und_haus() -> void:
 	pruefe_wahr(baeume >= haeuser, "im Schnitt mindestens ein Baum je Haus")
 	b.free()
 
+
+## AP161: unbewegte Teile mit gleichem Material werden ein Netz; alles Besondere bleibt, wie es ist.
+func test_statisch_backen() -> void:
+	var n := Node3D.new()
+	var kiste := func(farbe: Color, ort: Vector3) -> MeshInstance3D:
+		var mi := MeshInstance3D.new()
+		mi.mesh = BoxMesh.new()
+		var m := StandardMaterial3D.new()
+		m.albedo_color = farbe
+		mi.material_override = m
+		mi.position = ort
+		n.add_child(mi)
+		return mi
+	kiste.call(Color.RED, Vector3.ZERO)
+	kiste.call(Color.RED, Vector3(5, 0, 0))
+	kiste.call(Color.BLUE, Vector3(9, 0, 0))
+	(kiste.call(Color.RED, Vector3(0, 0, 7)) as MeshInstance3D).name = "Behalten"
+	(kiste.call(Color.RED, Vector3(0, 0, 8)) as MeshInstance3D).visible = false
+	pruefe_gleich(Statisch.backe(n), 1, "zwei rote werden eins")
+	pruefe_gleich(n.get_child_count(), 4, "blau, benannt, unsichtbar und das Gebackene")
+	var gebacken := n.get_child(3) as MeshInstance3D
+	pruefe_nahe(gebacken.mesh.get_aabb().size.x, 6.0, 1e-4, "beide Lagen im Netz")
+	n.free()
+
+
+## AP161: die gemeinsame Fern-Kiste beginnt weit hinter der Meshy-Form und ueberlappt die Kiste je Modell, in jeder Stufe.
+func test_haus_fern_ueberlappt() -> void:
+	for f: float in [0.6, 0.8, 1.0, 1.4]:
+		var g := WeltBauer.haus_fern_grenzen(f)
+		var ende_meshy := WeltBauer.MESHY_HAUS_NAH * f + WeltBauer.NAH_KACHEL * WeltBauer.NAH_RAND
+		var beginn_gemeinsam := float(g[1]) * f + WeltBauer.NAH_KACHEL * WeltBauer.NAH_RAND
+		var ende_je_modell := float(g[0]) * f + WeltBauer.NAH_KACHEL * 0.7
+		pruefe_wahr(beginn_gemeinsam - ende_meshy >= WeltBauer.HAUS_MITTEN_M + WeltBauer.HAUS_BLENDE_M - 0.01, "keine Kiste ueber dem Haus (%.1f)" % f)
+		pruefe_wahr(ende_je_modell - beginn_gemeinsam >= WeltBauer.HAUS_MITTEN_M + WeltBauer.HAUS_BLENDE_M - 0.01, "keine Luecke (%.1f)" % f)
+
