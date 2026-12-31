@@ -95,7 +95,7 @@ func _ready() -> void:
 	_verkehr()
 	_ortsaktionen_bauen()
 	kamera = Camera3D.new()
-	kamera.far = 6000.0
+	kamera.far = 12000.0  # AP163: von einer Kartenecke bis zur hinteren Bergkette sind es knapp 12 km
 	add_child(kamera)
 	kamera.make_current()
 	markierung = MeshInstance3D.new()

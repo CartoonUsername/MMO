@@ -88,7 +88,7 @@ static func baue(eltern: Node3D, karte: Dictionary) -> int:
 static func _kammwert(w: float, phasen: Array) -> float:
 	var s := 0.55 * sin(3.0 * w + phasen[0]) + 0.30 * sin(7.0 * w + phasen[1]) + 0.20 * sin(13.0 * w + phasen[2]) \
 		+ 0.12 * sin(29.0 * w + phasen[3]) + 0.07 * sin(61.0 * w + phasen[4])
-	return clampf(0.5 + 0.5 * s / 1.0, 0.0, 1.0)
+	return clampf(0.5 + 0.5 * s / 1.24, 0.0, 1.0)  # 1,24 = Summe der Anteile, sonst flach gekappte Kuppen (AP163)
 
 
 static func _dreieck(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, fuss: Color, kamm: Color, nrm: Vector3) -> void:

@@ -29,6 +29,23 @@ static func _farbe(werte: Array) -> Color:
 	return Color(float(werte[0]), float(werte[1]), float(werte[2]))
 
 
+## AP163: Abendfarben, Sterne und Mond aus daten/licht.json; fehlt ein Wert, gilt der Vorgabewert im Shader.
+static func _himmel_farben(hm: ShaderMaterial, h: Dictionary) -> void:
+	for name in ["sonnen_ton", "gegen_ton", "zenit_ton"]:  # text-ok: Schluessel
+		if h.has(name):
+			var w: Array = h[name]
+			hm.set_shader_parameter(name, Vector3(float(w[0]), float(w[1]), float(w[2])))
+	for name in ["glut", "horizont_gegen"]:  # text-ok: Schluessel
+		if h.has(name):
+			hm.set_shader_parameter(name, _farbe(h[name]))
+	for name in ["sterne_anteil", "mond_radius_grad"]:  # text-ok: Schluessel
+		if h.has(name):
+			hm.set_shader_parameter(name, float(h[name]))
+	var azimut := deg_to_rad(float(h.get("mond_azimut_grad", 135.0)))
+	var hoehe := deg_to_rad(float(h.get("mond_hoehe_grad", 25.0)))
+	hm.set_shader_parameter("mond_u", Vector3(sin(azimut) * cos(hoehe), sin(hoehe), -cos(azimut) * cos(hoehe)))
+
+
 static func baue(eltern: Node) -> Environment:
 	# Licht "Modellhof" (Kap. 05): tief stehende, warme Nachmittagssonne, Himmel mit warmem Horizont, leichter Dunst
 	# fuer Tiefe. Vorschlag Claude 2026-12-01; vorher flaches Mittagslicht, das alles grau wirken liess.
@@ -42,6 +59,7 @@ static func baue(eltern: Node) -> Environment:
 	var su: Array = daten().get("himmel", {}).get("sonne_u", [0.6, 0.56, 0.4])
 	hm.set_shader_parameter("sonne_u", Vector3(float(su[0]), float(su[1]), float(su[2])))
 	hm.set_shader_parameter("helligkeit", float(daten().get("himmel", {}).get("helligkeit", 1.25)))
+	_himmel_farben(hm, daten().get("himmel", {}))
 	himmel.sky_material = hm
 	himmel.process_mode = Sky.PROCESS_MODE_INCREMENTAL  # AP100: Spiegelungen ueber mehrere Bilder nachfuehren
 	env.background_mode = Environment.BG_SKY
@@ -164,7 +182,9 @@ static func tageszeit(minuten: float) -> void:
 	_himmel.set_shader_parameter("horizont", Color(0.82, 0.80, 0.74).lerp(Color(0.95, 0.62, 0.40), maxf(warm * 0.6, abend)).lerp(Color(0.56, 0.58, 0.61), _regen).darkened(0.75 * nacht))
 	_himmel.set_shader_parameter("anteil_abend", warm)
 	_himmel.set_shader_parameter("nacht", nacht)
-	WeltBerge.toenen(Color.WHITE.lerp(Color(1.0, 0.86, 0.76), warm).lerp(Color(0.17, 0.23, 0.40), nacht))  # AP150
+	var berg := Color.WHITE.lerp(Color(1.0, 0.86, 0.76), warm)
+	var bedeckt := Color.WHITE.lerp(_farbe(d.get("himmel", {}).get("berge_regen", [0.80, 0.76, 0.73])), _regen)  # AP163: grau unter grauem Himmel
+	WeltBerge.toenen((berg * bedeckt).lerp(Color(0.17, 0.23, 0.40), nacht))  # AP150
 	_sonne.light_energy *= lerpf(1.0, 0.45, _regen)
 	_env.fog_light_color = Color(0.80, 0.80, 0.78).lerp(_farbe(d["nebel"]["farbe_abend"]), maxf(warm * 0.5, abend * 0.8)).darkened(0.75 * nacht)  # AP150: nachts kein heller Dunststreifen
 

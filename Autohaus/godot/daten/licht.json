@@ -16,6 +16,17 @@
     "zug_periode_s": 600,
     "_quelle": "AP150: sonne_u = Spalte der Sonne je Panorama, ausgegeben von tools/baue_himmel.py; helligkeit nach Bildvergleich (Vorschlag Claude)",
     "sonne_u": [0.602, 0.563, 0.402],
+    "_quelle_ap163": "Vorschlag Claude, AP163: Abendfarben nach Bildvergleich (zur Sonne orange, gegenueber lila, oben blau; Faktoren auf das Panorama); Mondgroesse gegenueber dem echten Mond (0,26 Grad Radius) vergroessert, damit er am Bildschirm erkennbar ist; Lage frei gesetzt; sterne_anteil = Anteil der Rasterzellen mit Stern; berge_regen toent die Bergkette bei Regen grau",
+    "sonnen_ton": [1.18, 0.82, 0.56],
+    "gegen_ton": [0.86, 0.76, 0.96],
+    "zenit_ton": [0.60, 0.74, 1.10],
+    "glut": [1.0, 0.55, 0.22],
+    "horizont_gegen": [0.70, 0.58, 0.66],
+    "sterne_anteil": 0.008,
+    "mond_azimut_grad": 135,
+    "mond_hoehe_grad": 25,
+    "mond_radius_grad": 0.9,
+    "berge_regen": [0.80, 0.76, 0.73],
     "helligkeit": 1.25
   },
   "sonne": {

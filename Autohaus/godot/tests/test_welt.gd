@@ -1200,8 +1200,15 @@ func test_himmel_folgt_tageszeit_und_wetter() -> void:
 	pruefe_wahr(stoff.albedo_color.get_luminance() < tag_hell * 0.4, "Berge nachts dunkel")
 	Licht.wetter(1.0, 0.0, 0.0)
 	pruefe_gleich(float(hm.get_shader_parameter("anteil_regen")), 1.0, "Regendecke")
+	Licht.tageszeit(780.0)
+	pruefe_wahr(stoff.albedo_color.get_luminance() < tag_hell * 0.85, "Berge bei Regen grau (AP163)")
 	Licht.wetter(0.0, 0.0, 0.0)
 	Licht.tageszeit(720.0)
+	pruefe_wahr(absf((hm.get_shader_parameter("mond_u") as Vector3).length() - 1.0) < 0.001, "Mond hat eine Richtung (AP163)")
+	var spitze := 0.0  # AP163: keine flach gekappten Kuppen, die Kammhoehe erreicht den Anschlag nicht
+	for i in 720:
+		spitze = maxf(spitze, WeltBerge._kammwert(TAU * i / 720.0, [PI / 2.0, PI / 2.0, PI / 2.0, PI / 2.0, PI / 2.0]))
+	pruefe_wahr(spitze <= 1.0 and WeltBerge._kammwert(0.0, [PI / 2.0, PI / 2.0, PI / 2.0, PI / 2.0, PI / 2.0]) > 0.99, "Kamm nutzt die volle Hoehe")
 	# AP151: die Wolken ziehen, bleiben aber in der Naehe der Sonne (hoechstens 20 Grad)
 	Licht.wolken_ziehen(60.0)
 	var zug := float(hm.get_shader_parameter("zug"))
