@@ -122,7 +122,7 @@ func _knoten(name_: String) -> Node3D:
 
 
 ## MultiMesh mit Schatten und Sichtweite unter einem Knoten (wenige Lagen auf dem Platz).
-func _mm(eltern: Node3D, name_: String, form: Mesh, lagen: Array, sicht: float, schatten: bool = true) -> void:
+func _mm(eltern: Node3D, name_: String, form: Mesh, lagen: Array, sicht: float, schatten: bool = true, ab: float = 0.0) -> void:
 	if lagen.is_empty():
 		return
 	var mm := MultiMesh.new()
@@ -136,6 +136,7 @@ func _mm(eltern: Node3D, name_: String, form: Mesh, lagen: Array, sicht: float, 
 	mi.multimesh = mm
 	mi.material_override = WeltRequisiten.material(0.8)
 	mi.visibility_range_end = sicht
+	mi.visibility_range_begin = ab
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if schatten else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	eltern.add_child(mi)
 
@@ -166,6 +167,9 @@ func _markt(c: Vector3) -> void:
 		je_art[(i * 3 + reihe) % 5].append(lage)
 	for v in 5:
 		_mm(knoten, "Marktstand_%d" % v, WeltRequisiten.marktstand(v), je_art[v], 380.0)  # text-ok: Knotenname
+		var nah := float(m["ware_nah_m"])  # AP162: feine Ware nur in der Naehe, ohne Schatten
+		_mm(knoten, "Marktware_%d" % v, WeltMarktware.ware(v), je_art[v], nah, false)  # text-ok: Knotenname
+		_mm(knoten, "Marktware_fern_%d" % v, WeltMarktware.ware_fern(v), je_art[v], 380.0, false, nah)  # text-ok: Knotenname
 	var z: Array = m["zeit"]
 	var tage := Menschen.tage_maske(m["tage"])
 	var nicht_fest := -int(cfg["fest"]["monat"])

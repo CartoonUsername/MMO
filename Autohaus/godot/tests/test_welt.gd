@@ -903,6 +903,8 @@ func test_runde14_wicklung() -> void:
 		"Lichterkette": WeltRequisiten.lichterkette([Vector3(0, 6, 0), Vector3(12, 6, 3), Vector3(20, 6, -4)], 0.9)}
 	for v in 5:
 		meshes["Marktstand_%d" % v] = WeltRequisiten.marktstand(v)
+		meshes["Marktware_%d" % v] = WeltMarktware.ware(v)
+		meshes["Marktware_fern_%d" % v] = WeltMarktware.ware_fern(v)
 	for v in 4:
 		meshes["Bude_%d" % v] = WeltRequisiten.bude(v)
 	for name_ in meshes:

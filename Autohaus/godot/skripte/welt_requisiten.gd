@@ -1445,7 +1445,7 @@ static func stab(st: SurfaceTool, von: Vector3, bis: Vector3, dicke: float, farb
 	balken(st, Vector3(dicke, dicke, d.length()), Transform3D(Basis.looking_at(d, oben), (von + bis) * 0.5), farbe)
 
 
-const MARKT_MARKISEN := [[Color(0.72, 0.16, 0.13), Color(0.93, 0.91, 0.86)], [Color(0.16, 0.38, 0.28), Color(0.93, 0.91, 0.86)],
+const MARKT_MARKISEN := [[Color(0.86, 0.16, 0.13), Color(0.93, 0.91, 0.86)], [Color(0.16, 0.38, 0.28), Color(0.93, 0.91, 0.86)],
 	[Color(0.18, 0.30, 0.55), Color(0.93, 0.91, 0.86)], [Color(0.86, 0.58, 0.12), Color(0.93, 0.91, 0.86)],
 	[Color(0.45, 0.20, 0.40), Color(0.93, 0.91, 0.86)]]
 ## Waren je Standart: 0 Obst, 1 Gemuese, 2 Blumen, 3 Kaese und Brot, 4 Fisch (Gruentoene so, dass der Requisiten-Shader
@@ -1459,52 +1459,43 @@ const MARKT_WAREN := [
 const MARKT_STAND_BREITE := 3.2  ## Abstand der Staende in einer Reihe: 3,6 m
 
 
-## Marktstand (AP110), Ursprung Mitte am Boden, Kundschaft vor -Z: Tisch mit Tuch, Gestell, gestreifte Markise mit
-## Volant (vorn 2,25 m, hinten 2,55 m), sechs Kisten mit Ware, Preisschilder, Kistenstapel hinter dem Stand.
+## Marktstand (AP110, AP162), Ursprung Mitte am Boden, Kundschaft vor -Z: Tisch mit faltigem Tuch, Gestell, gestreifte
+## Markise mit gebogtem Volant (vorn 2,25 m, hinten 2,55 m), Lattenkisten hinter dem Stand. Die Ware ist ein eigenes Netz
+## (WeltMarktware), damit sie nur in der Naehe fein sein muss.
 static func marktstand(v: int) -> ArrayMesh:
 	var st := _neu()
 	var mk: Array = MARKT_MARKISEN[v % MARKT_MARKISEN.size()]
-	var waren: Array = MARKT_WAREN[v % MARKT_WAREN.size()]
-	kiste(st, Vector3(3.0, 0.05, 1.1), Vector3(0, 0.86, 0), WEISS)
-	kiste(st, Vector3(3.0, 0.8, 0.02), Vector3(0, 0.46, -0.56), mk[0])
-	kiste(st, Vector3(0.02, 0.8, 1.1), Vector3(-1.5, 0.46, 0), mk[0])
-	kiste(st, Vector3(0.02, 0.8, 1.1), Vector3(1.5, 0.46, 0), mk[0])
+	var tuch: Color = mk[0]
+	kiste(st, Vector3(3.04, 0.05, 1.14), Vector3(0, 0.86, 0), WEISS)
+	for i in 24:  # Falten: Streifen abwechselnd vor und zurueck, leicht unterschiedlich hell
+		var x0 := -1.52 + 3.04 * i / 24
+		var x1 := -1.52 + 3.04 * (i + 1) / 24
+		var z0 := -0.57 - 0.022 * (i % 2)
+		var z1 := -0.57 - 0.022 * ((i + 1) % 2)
+		var f := tuch if i % 2 == 0 else tuch.darkened(0.12)
+		# nur die Aussenseite: eine Rueckseite am selben Ort wuerfe Schattenflimmern auf die Vorderseite
+		_flaeche(st, [Vector3(x1, 0.835, -0.57), Vector3(x1, 0.06, z1), Vector3(x0, 0.06, z0), Vector3(x0, 0.835, -0.57)], f)
+	kiste(st, Vector3(0.02, 0.82, 1.14), Vector3(-1.52, 0.47, 0), tuch)
+	kiste(st, Vector3(0.02, 0.82, 1.14), Vector3(1.52, 0.47, 0), tuch)
 	for x in [-1.5, 1.5]:
-		kiste(st, Vector3(0.05, 2.25, 0.05), Vector3(x, 1.125, -0.85), STAHL)
-		kiste(st, Vector3(0.05, 2.55, 0.05), Vector3(x, 1.275, 0.75), STAHL)
+		walze(st, 0.028, 2.25, Transform3D(Basis(), Vector3(x, 1.125, -0.85)), STAHL, 6)
+		walze(st, 0.028, 2.55, Transform3D(Basis(), Vector3(x, 1.275, 0.75)), STAHL, 6)
+		stab(st, Vector3(x, 2.24, -0.85), Vector3(x, 2.54, 0.75), 0.04, STAHL)
 	kiste(st, Vector3(3.05, 0.05, 0.05), Vector3(0, 2.53, 0.75), STAHL)
-	var n := 6
+	var n := 8
 	for i in n:
 		var x0 := -1.6 + 3.2 * i / n
 		var x1 := -1.6 + 3.2 * (i + 1) / n
 		var f: Color = mk[i % 2]
-		_tuch(st, [Vector3(x0, 2.25, -0.95), Vector3(x1, 2.25, -0.95), Vector3(x1, 2.56, 0.8), Vector3(x0, 2.56, 0.8)], f)
-		_tuch(st, [Vector3(x0, 2.25, -0.95), Vector3(x0, 2.0, -0.95), Vector3(x1, 2.0, -0.95), Vector3(x1, 2.25, -0.95)], f)
-	for i in 6:
-		var x := -1.0 + (i % 3) * 1.0
-		var z := -0.24 + (i / 3) * 0.5
-		var hinten := 0.06 * (i / 3)
-		kiste(st, Vector3(0.9, 0.14, 0.44), Vector3(x, 0.955 + hinten, z), Color(0.70, 0.55, 0.36))
-		var ware: Color = waren[i]
-		if v == 2:  # Blumen: Straeusse ragen aus Eimern
-			for k in 3:
-				walze(st, 0.11, 0.24, Transform3D(Basis(), Vector3(x - 0.28 + k * 0.28, 1.15 + hinten, z)), STAHL, 6)
-				kiste(st, Vector3(0.24, 0.2, 0.24), Vector3(x - 0.28 + k * 0.28, 1.36 + hinten, z), waren[(i + k) % waren.size()])
-		elif v == 3:  # Kaeselaibe und Brote
-			for k in 2:
-				walze(st, 0.18, 0.11, Transform3D(Basis(), Vector3(x - 0.2 + k * 0.4, 1.09 + hinten, z)), ware, 10)
-		elif v == 4:  # Fisch auf Eis
-			kiste(st, Vector3(0.84, 0.05, 0.38), Vector3(x, 1.05 + hinten, z), Color(0.94, 0.96, 0.98))
-			for k in 3:
-				balken(st, Vector3(0.12, 0.05, 0.34), Transform3D(Basis(Vector3.UP, 0.25 * (k - 1)), Vector3(x - 0.26 + k * 0.26, 1.1 + hinten, z)), ware)
-		else:
-			kiste(st, Vector3(0.84, 0.08, 0.38), Vector3(x, 1.06 + hinten, z), ware)
-			for k in 4:
-				kiste(st, Vector3(0.11, 0.08, 0.11), Vector3(x - 0.3 + k * 0.2, 1.12 + hinten, z - 0.08 + (k % 2) * 0.14), ware.lightened(0.12))
-		kiste(st, Vector3(0.16, 0.1, 0.01), Vector3(x + 0.3, 1.13 + hinten, z - 0.23), WEISS)
-	kiste(st, Vector3(0.3, 0.12, 0.25), Vector3(1.15, 0.94, 0.38), STAHL)  # Waage
+		_tuch(st, [Vector3(x0, 2.27, -0.95), Vector3(x1, 2.27, -0.95), Vector3(x1, 2.57, 0.8), Vector3(x0, 2.57, 0.8)], f)
+		var bogen: Array = [Vector3(x0, 2.27, -0.95)]  # Volant mit rundem Zipfel
+		for k in 5:
+			var w := PI * k / 4.0
+			bogen.append(Vector3(lerpf(x0, x1, 0.5 - 0.5 * cos(w)), 2.12 - 0.11 * sin(w), -0.95))
+		bogen.append(Vector3(x1, 2.27, -0.95))
+		_tuch(st, bogen, f)
 	for k in 3:
-		kiste(st, Vector3(0.55, 0.3, 0.4), Vector3(-0.9 + (k % 2) * 0.6, 0.15 + (k / 2) * 0.3, 1.05), Color(0.70, 0.55, 0.36))
+		WeltMarktware.lattenkiste(st, Transform3D(Basis(Vector3.UP, 0.08 * (k - 1)), Vector3(-0.9 + (k % 2) * 0.62, 0.15 + (k / 2) * 0.3, 1.05)), 0.55, 0.29, 0.4)
 	return _fertig(st)
 
 

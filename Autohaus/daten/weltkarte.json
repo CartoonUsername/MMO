@@ -2461,10 +2461,10 @@
   },
   "platzleben": {
     "status": "Vorschlag (Claude), AP110/AP111 (Runde 14, Inhaber 2026-12-03 'mach weiter mit der naechsten Runde'): Kanon Kippenfeld (welt.json: 'heute Wochenmarkt und Treffpunkt. Hier steht im Juni das Hafenfest und im Januar der Innungsstand'). Wochentag aus dem Spieltag (Spieltag 1 = Montag, Vorschlag Claude), Monat aus dem Markttag. Nur Darstellung, keine Spielregel.",
-    "_quelle": "Wochenmarkt nach ueblichen Kleinstadtmaerkten (zwei Markttage, 7 bis 13 Uhr, 10 bis 15 Staende); Fest und Innungsstand nach Kanon, Zeiten und Zahlen frei gesetzt",
+    "_quelle": "Wochenmarkt nach ueblichen Kleinstadtmaerkten (zwei Markttage, 7 bis 13 Uhr, 10 bis 15 Staende); Fest und Innungsstand nach Kanon, Zeiten und Zahlen frei gesetzt; ware_nah_m (AP162, Vorschlag Claude): bis hierher Waren in echten Formen, weiter weg Haeufchen (spart Dreiecke)",
     "platz": "kippenfeld",
     "rand_m": 6,
-    "markt": {"tage": [2, 5], "zeit": [420, 780], "staende": 12, "kunden": 34},
+    "markt": {"tage": [2, 5], "zeit": [420, 780], "staende": 12, "kunden": 34, "ware_nah_m": 30},
     "fest": {"monat": 6, "zeit": [900, 1380], "besucher": 56},
     "innung": {"monat": 1, "zeit": [540, 1020], "besucher": 6}
   },
