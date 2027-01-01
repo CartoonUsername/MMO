@@ -2,7 +2,7 @@
   "_hinweis": "AP146 (Vorschlag Claude, autorisiert, V63): Embleme und marken-aehnliche Kuehlergrills der Meshy-Autos uebermalen und je Modell eine Lackmaske erzeugen. Verarbeitet von tools/baue_meshy_autos.py.",
   "_quelle": "Masse aus orthografischen Front- und Heckbildern der Modelle (2026-12-29), Masse in Modelleinheiten: y = Hoehe ueber der Modellmitte, z = seitlich; keine Marktdaten.",
   "version": 1,
-  "_quelle_kombi_grill": "AP165 (V84): Grillmasse am orthografischen Frontbild gemessen (2027-01-01); dunkle Querlamellen statt der senkrechten Chromstreben.",
+  "_quelle_kombi": "AP167 (V86): neues Kombi-Netz (12.000 Dreiecke); Radlage an den losen Radteilen, Heckzeichen am geraden Heckbild gemessen (2027-01-01).",
   "_quelle_grill": "AP166 (V85): Grillmasse aus geraden, unbeleuchteten Frontbildern (2027-01-01).",
   "_quelle_rad": "AP147: Radlage je Modell in Modelleinheiten (Front -x), gemessen an den losen Radteilen der Netze; limousine und pickup sind ein Stueck, dort aus den Aufstandspunkten und Bildpruefung.",
   "rad_radius": 0.155,
@@ -23,11 +23,8 @@
       {"ende": "hinten", "z": 0.175, "y": 0.0, "rz": 0.03, "ry": 0.016, "fuellung": "lack"},
       {"ende": "hinten", "z": -0.17, "y": 0.0, "rz": 0.03, "ry": 0.016, "fuellung": "lack"},
       {"ende": "hinten", "form": "kasten", "z": 0.0, "y": 0.022, "rz": 0.068, "ry": 0.028, "fuellung": "farbe", "farbe": [204, 205, 207]}]},
-    "auto_kombi": {"rad": {"vorn": -0.587, "hinten": 0.527, "y": -0.169, "radius": 0.145, "z": [0.242, 0.361]}, "embleme": [
-      {"ende": "vorn", "z": 0.002, "y": -0.043, "rz": 0.178, "ry": 0.045, "potenz": 4, "weit": 1.05, "blick": -0.6, "matt": true, "fuellung": "farbe", "farbe": [40, 43, 48]},
-      {"ende": "vorn", "z": 0.002, "y": -0.04, "rz": 0.162, "ry": 0.032, "potenz": 4, "weit": 1.0, "blick": -0.6, "matt": true, "fuellung": "lamellen", "anzahl": 3, "breite": 0.007, "farbe": [16, 17, 20], "steg": [96, 100, 108]},
-      {"ende": "hinten", "z": 0.0, "y": 0.069, "rz": 0.03, "ry": 0.03, "fuellung": "lack"},
-      {"ende": "hinten", "form": "kasten", "z": 0.0, "y": 0.012, "rz": 0.07, "ry": 0.024, "fuellung": "farbe", "farbe": [204, 205, 207]}]},
+    "auto_kombi": {"rad": {"vorn": -0.579, "hinten": 0.532, "y": -0.171, "radius": 0.142, "z": [0.252, 0.362]}, "embleme": [
+      {"ende": "hinten", "z": 0.0, "y": 0.082, "rz": 0.036, "ry": 0.018, "fuellung": "lack"}]},
     "auto_suv": {"rad": {"vorn": -0.575, "hinten": 0.575, "y": -0.224, "radius": 0.165, "z": [0.273, 0.397]}, "embleme": [
       {"ende": "vorn", "z": 0.0, "y": 0.013, "rz": 0.04, "ry": 0.036, "fuellung": "farbe", "farbe": [17, 18, 21]},
       {"ende": "vorn", "z": 0.0, "y": 0.015, "rz": 0.15, "ry": 0.031, "potenz": 2, "weit": 1.0, "blick": -0.6, "matt": true, "fuellung": "lamellen", "anzahl": 3, "breite": 0.006, "farbe": [16, 17, 20], "steg": [78, 82, 90]},
