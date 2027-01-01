@@ -2,45 +2,78 @@
   "_hinweis": "AP146 (Vorschlag Claude, autorisiert, V63): Embleme und marken-aehnliche Kuehlergrills der Meshy-Autos uebermalen und je Modell eine Lackmaske erzeugen. Verarbeitet von tools/baue_meshy_autos.py.",
   "_quelle": "Masse aus orthografischen Front- und Heckbildern der Modelle (2026-12-29), Masse in Modelleinheiten: y = Hoehe ueber der Modellmitte, z = seitlich; keine Marktdaten.",
   "version": 1,
-  "_quelle_kombi": "AP167 (V86): neues Kombi-Netz (12.000 Dreiecke); Radlage an den losen Radteilen, Heckzeichen am geraden Heckbild gemessen (2027-01-01).",
-  "_quelle_grill": "AP166 (V85): Grillmasse aus geraden, unbeleuchteten Frontbildern (2027-01-01).",
-  "_quelle_rad": "AP147: Radlage je Modell in Modelleinheiten (Front -x), gemessen an den losen Radteilen der Netze; limousine und pickup sind ein Stueck, dort aus den Aufstandspunkten und Bildpruefung.",
+  "_quelle_netze": "AP167/AP168 (V86, V87): neue Netze; Radlage an losen Radteilen, bei Netzen aus einem Stueck an geraden Seitenbildern; Zeichen und Grillbalken an geraden Front- und Heckbildern gemessen (2027-01-01).",
+  "_quelle_lackfarbe": "AP168: haeufigste helle bzw. bunte Farbe des Farbbilds (Histogramm, 2027-01-01); die Seitenflaechen dieser zwei Netze sind ueberwiegend schwarze Anbauteile.",
+  "_quelle_frontscheibe": "AP168: [y unten, y oben, halbe Breite unten, halbe Breite oben] der Frontscheibe, an geraden Frontbildern gemessen (2027-01-01).",
+  "_quelle_zuordnung": "AP168 (V87, Vorschlag Claude): welche erfundene Marke in welchem Segment welche Sondermodelle zeigt; reine Optik, keine Spielregel.",
+  "zuordnung": {
+    "morvanti/supersportler": ["auto_super_keil", "auto_super_rund"],
+    "morvanti/hypercar": ["auto_hypercar"],
+    "torrek/sportwagen_coupe": ["auto_gtcoupe", "auto_sportwagen"],
+    "torrek/cabrio_roadster": ["auto_roadster"],
+    "valtor/sportwagen_coupe": ["auto_sportcoupe"],
+    "valtor/obere_mittelklasse": ["auto_sportlimousine", "auto_sportkombi"],
+    "valtor/oberklasse": ["auto_sportlimousine", "auto_limousine"],
+    "valtor/suv_gelaendewagen": ["auto_sportsuv"],
+    "berghauer/suv_gelaendewagen": ["auto_gelaende"],
+    "halvaren/luxuslimousine": ["auto_luxus"],
+    "nirako/kompaktklasse": ["auto_sportkompakt", "auto_kompakt"]
+  },
   "rad_radius": 0.155,
+  "_quelle_rad_anteil_ohne_lack": "AP168: Felgen reichen bis rund 0,75 des Reifenradius, der Reifen ist schwarz; mit 1,0 blieb am Radlauf flacher Autos die Modellfarbe stehen (2027-01-01).",
+  "rad_anteil_ohne_lack": 0.82,
+  "_quelle_scheibe_rauer_als_lack": "AP168: Rauheit (0..1) in den Netzen von Lack um 0,13 bis 0,16 (Median), in Scheiben 0,27 bis 0,43; gemessen 2027-01-01.",
+  "scheibe_rauer_als_lack": 0.08,
   "glas_ab_anteil": 0.6,
   "modelle": {
-    "auto_kleinwagen": {"rad": {"vorn": -0.600, "hinten": 0.631, "y": -0.269, "radius": 0.157, "z": [0.278, 0.395]}, "embleme": [
-      {"ende": "vorn", "z": 0.0, "y": -0.056, "rz": 0.032, "ry": 0.032, "fuellung": "farbe", "farbe": [22, 23, 25]},
-      {"ende": "vorn", "z": 0.0, "y": -0.056, "rz": 0.162, "ry": 0.027, "potenz": 6, "weit": 1.0, "blick": -0.6, "matt": true, "fuellung": "lamellen", "anzahl": 2, "breite": 0.006, "farbe": [16, 17, 20], "steg": [70, 74, 82]},
-      {"ende": "hinten", "z": 0.0, "y": 0.058, "rz": 0.024, "ry": 0.024, "fuellung": "lack"}]},
-    "auto_kompakt": {"rad": {"vorn": -0.571, "hinten": 0.611, "y": -0.204, "radius": 0.160, "z": [0.270, 0.388]}, "embleme": [
-      {"ende": "vorn", "z": 0.0, "y": -0.028, "rz": 0.04, "ry": 0.026, "fuellung": "farbe", "farbe": [22, 23, 25]},
-      {"ende": "vorn", "z": 0.0, "y": -0.022, "rz": 0.165, "ry": 0.019, "potenz": 6, "weit": 1.0, "blick": -0.6, "matt": true, "fuellung": "lamellen", "anzahl": 1, "breite": 0.006, "farbe": [16, 17, 20], "steg": [70, 74, 82]},
-      {"ende": "hinten", "z": 0.0, "y": 0.09, "rz": 0.042, "ry": 0.028, "fuellung": "lack"}]},
-    "auto_limousine": {"rad": {"vorn": -0.587, "hinten": 0.539, "y": -0.171, "radius": 0.155, "z": [0.245, 0.405]}, "embleme": [
-      {"ende": "vorn", "z": 0.0, "y": -0.038, "rz": 0.153, "ry": 0.04, "potenz": 8, "weit": 1.0, "blick": -0.6, "matt": true, "fuellung": "lamellen", "anzahl": 4, "breite": 0.007, "farbe": [16, 17, 20], "steg": [104, 108, 116]},
-      {"ende": "vorn", "z": 0.0, "y": 0.032, "rz": 0.018, "ry": 0.016, "fuellung": "lack"},
-      {"ende": "hinten", "z": 0.0, "y": 0.123, "rz": 0.022, "ry": 0.022, "fuellung": "lack"},
-      {"ende": "hinten", "z": 0.175, "y": 0.0, "rz": 0.03, "ry": 0.016, "fuellung": "lack"},
-      {"ende": "hinten", "z": -0.17, "y": 0.0, "rz": 0.03, "ry": 0.016, "fuellung": "lack"},
-      {"ende": "hinten", "form": "kasten", "z": 0.0, "y": 0.022, "rz": 0.068, "ry": 0.028, "fuellung": "farbe", "farbe": [204, 205, 207]}]},
+    "auto_kleinwagen": {"rad": {"vorn": -0.596, "hinten": 0.62, "y": -0.244, "radius": 0.156, "z": [0.29, 0.404]}, "frontscheibe": [0.145, 0.34, 0.265, 0.225], "embleme": [
+      {"ende": "hinten", "z": -0.22, "y": 0.078, "rz": 0.037, "ry": 0.013, "fuellung": "lack"}]},
+    "auto_kompakt": {"rad": {"vorn": -0.582, "hinten": 0.612, "y": -0.205, "radius": 0.146, "z": [0.281, 0.387]}, "frontscheibe": [0.13, 0.285, 0.265, 0.225], "embleme": [
+      {"ende": "hinten", "z": 0.0, "y": 0.07, "rz": 0.024, "ry": 0.016, "fuellung": "lack"},
+      {"ende": "hinten", "form": "kasten", "z": 0.0, "y": 0.065, "rz": 0.026, "ry": 0.0095, "fuellung": "farbe", "farbe": [28, 28, 27], "matt": true}]},
+    "auto_limousine": {"rad": {"vorn": -0.58, "hinten": 0.532, "y": -0.166, "radius": 0.146, "z": [0.258, 0.366]}, "frontscheibe": [0.13, 0.26, 0.265, 0.215], "embleme": [
+      {"ende": "hinten", "z": 0.0, "y": 0.113, "rz": 0.021, "ry": 0.021, "fuellung": "lack"},
+      {"ende": "hinten", "form": "kasten", "z": 0.0, "y": 0.037, "rz": 0.088, "ry": 0.022, "fuellung": "farbe", "farbe": [60, 62, 66]}]},
     "auto_kombi": {"rad": {"vorn": -0.579, "hinten": 0.532, "y": -0.171, "radius": 0.142, "z": [0.252, 0.362]}, "embleme": [
       {"ende": "hinten", "z": 0.0, "y": 0.082, "rz": 0.036, "ry": 0.018, "fuellung": "lack"}]},
-    "auto_suv": {"rad": {"vorn": -0.575, "hinten": 0.575, "y": -0.224, "radius": 0.165, "z": [0.273, 0.397]}, "embleme": [
-      {"ende": "vorn", "z": 0.0, "y": 0.013, "rz": 0.04, "ry": 0.036, "fuellung": "farbe", "farbe": [17, 18, 21]},
-      {"ende": "vorn", "z": 0.0, "y": 0.015, "rz": 0.15, "ry": 0.031, "potenz": 2, "weit": 1.0, "blick": -0.6, "matt": true, "fuellung": "lamellen", "anzahl": 3, "breite": 0.006, "farbe": [16, 17, 20], "steg": [78, 82, 90]},
-      {"ende": "hinten", "z": 0.0, "y": 0.098, "rz": 0.03, "ry": 0.034, "fuellung": "farbe", "farbe": [92, 94, 100]}]},
-    "auto_transporter": {"rad": {"vorn": -0.607, "hinten": 0.560, "y": -0.250, "radius": 0.141, "z": [0.240, 0.333]}, "embleme": [
-      {"ende": "vorn", "z": 0.0, "y": 0.0, "rz": 0.058, "ry": 0.034, "fuellung": "farbe", "farbe": [22, 23, 25]},
-      {"ende": "vorn", "z": 0.0, "y": -0.002, "rz": 0.158, "ry": 0.029, "potenz": 6, "weit": 1.0, "blick": -0.6, "matt": true, "fuellung": "lamellen", "anzahl": 3, "breite": 0.006, "farbe": [16, 17, 20], "steg": [92, 96, 104]}]},
-    "auto_pickup": {"rad": {"vorn": -0.618, "hinten": 0.542, "y": -0.188, "radius": 0.168, "z": [0.176, 0.362]}, "embleme": [
-      {"ende": "vorn", "z": 0.0, "y": 0.05, "rz": 0.03, "ry": 0.022, "fuellung": "farbe", "farbe": [40, 42, 46]},
-      {"ende": "vorn", "z": 0.0, "y": 0.052, "rz": 0.136, "ry": 0.017, "potenz": 6, "weit": 1.0, "blick": -0.6, "matt": true, "fuellung": "lamellen", "anzahl": 2, "breite": 0.006, "farbe": [16, 17, 20], "steg": [92, 96, 104]}]},
-    "auto_cabrio": {"rad": {"vorn": -0.577, "hinten": 0.550, "y": -0.140, "radius": 0.159, "z": [0.247, 0.386]}, "embleme": [
-      {"ende": "vorn", "z": 0.0, "y": 0.006, "rz": 0.018, "ry": 0.018, "fuellung": "lack"},
-      {"ende": "vorn", "z": 0.0, "y": -0.063, "rz": 0.018, "ry": 0.026, "fuellung": "lack"},
-      {"ende": "hinten", "z": 0.0, "y": 0.111, "rz": 0.022, "ry": 0.022, "fuellung": "lack"}]},
-    "auto_sportwagen": {"rad": {"vorn": -0.555, "hinten": 0.572, "y": -0.122, "radius": 0.163, "z": [0.272, 0.401]}, "embleme": [
-      {"ende": "vorn", "z": -0.008, "y": -0.072, "rz": 0.026, "ry": 0.02, "fuellung": "lack"}]}
+    "auto_suv": {"rad": {"vorn": -0.583, "hinten": 0.532, "y": -0.203, "radius": 0.163, "z": [0.266, 0.373]}, "frontscheibe": [0.15, 0.3, 0.265, 0.22], "embleme": [
+      {"ende": "hinten", "z": 0.0, "y": 0.103, "rz": 0.025, "ry": 0.025, "fuellung": "lack"}]},
+    "auto_transporter": {"rad": {"vorn": -0.583, "hinten": 0.559, "y": -0.251, "radius": 0.138, "z": [0.266, 0.356]}, "frontscheibe": [0.14, 0.325, 0.275, 0.255], "embleme": [
+      {"ende": "hinten", "form": "kasten", "z": 0.0, "y": 0.008, "rz": 0.108, "ry": 0.023, "fuellung": "farbe", "farbe": [85, 87, 90]}]},
+    "auto_pickup": {"rad": {"vorn": -0.632, "hinten": 0.515, "y": -0.189, "radius": 0.148, "z": [0.221, 0.336]}, "frontscheibe": [0.16, 0.29, 0.25, 0.205], "embleme": []},
+    "auto_cabrio": {"rad": {"vorn": -0.575, "hinten": 0.524, "y": -0.144, "radius": 0.148, "z": [0.258, 0.37]}, "frontscheibe": [0.14, 0.28, 0.26, 0.2], "embleme": [
+      {"ende": "hinten", "z": 0.0, "y": 0.108, "rz": 0.028, "ry": 0.024, "fuellung": "lack"}]},
+    "auto_sportwagen": {"rad": {"vorn": -0.595, "hinten": 0.553, "y": -0.145, "radius": 0.152, "z": [0.278, 0.394]}, "frontscheibe": [0.13, 0.265, 0.275, 0.205], "embleme": [
+      {"ende": "hinten", "z": 0.0, "y": 0.093, "rz": 0.022, "ry": 0.022, "fuellung": "lack"},
+      {"ende": "hinten", "form": "kasten", "z": 0.02, "y": 0.03, "rz": 0.125, "ry": 0.027, "fuellung": "farbe", "farbe": [70, 72, 76]}]},
+    "auto_super_keil": {"rad": {"vorn": -0.475, "hinten": 0.585, "y": -0.089, "radius": 0.155, "z": [0.282, 0.421]}, "frontscheibe": [0.115, 0.22, 0.285, 0.185], "embleme": [
+      {"ende": "hinten", "z": 0.003, "y": 0.075, "rz": 0.05, "ry": 0.02, "fuellung": "lack"}]},
+    "auto_super_rund": {"rad": {"vorn": -0.5, "hinten": 0.602, "y": -0.09, "radius": 0.14, "z": [0.28, 0.4]}, "frontscheibe": [0.09, 0.19, 0.265, 0.165], "embleme": []},
+    "auto_hypercar": {"rad": {"vorn": -0.505, "hinten": 0.576, "y": -0.094, "radius": 0.153, "z": [0.273, 0.403]}, "lackfarbe": [214, 215, 220], "frontscheibe": [0.085, 0.16, 0.22, 0.14], "embleme": []},
+    "auto_gtcoupe": {"rad": {"vorn": -0.561, "hinten": 0.557, "y": -0.127, "radius": 0.148, "z": [0.284, 0.399]}, "frontscheibe": [0.13, 0.235, 0.265, 0.205], "embleme": [
+      {"ende": "hinten", "z": 0.008, "y": 0.11, "rz": 0.056, "ry": 0.014, "fuellung": "lack"}]},
+    "auto_sportcoupe": {"rad": {"vorn": -0.584, "hinten": 0.515, "y": -0.13, "radius": 0.147, "z": [0.27, 0.387]}, "frontscheibe": [0.115, 0.228, 0.275, 0.215], "embleme": [
+      {"ende": "hinten", "z": 0.0, "y": 0.085, "rz": 0.027, "ry": 0.027, "fuellung": "lack"}]},
+    "auto_roadster": {"rad": {"vorn": -0.533, "hinten": 0.564, "y": -0.14, "radius": 0.148, "z": [0.289, 0.405]}, "lackfarbe": [38, 107, 175], "frontscheibe": [0.14, 0.26, 0.285, 0.22], "embleme": [
+      {"ende": "hinten", "z": 0.0, "y": 0.065, "rz": 0.027, "ry": 0.027, "fuellung": "lack"},
+      {"ende": "hinten", "form": "kasten", "z": 0.0, "y": -0.037, "rz": 0.105, "ry": 0.028, "fuellung": "farbe", "farbe": [40, 42, 46]},
+      {"ende": "hinten", "potenz": 4, "z": 0.255, "y": 0.068, "rz": 0.064, "ry": 0.025, "fuellung": "lamellen", "anzahl": 1, "breite": 0.012, "farbe": [92, 14, 18], "steg": [170, 34, 34]},
+      {"ende": "hinten", "potenz": 4, "z": -0.255, "y": 0.068, "rz": 0.064, "ry": 0.025, "fuellung": "lamellen", "anzahl": 1, "breite": 0.012, "farbe": [92, 14, 18], "steg": [170, 34, 34]}]},
+    "auto_sportlimousine": {"rad": {"vorn": -0.597, "hinten": 0.532, "y": -0.141, "radius": 0.145, "z": [0.251, 0.367]}, "frontscheibe": [0.118, 0.245, 0.255, 0.195], "embleme": [
+      {"ende": "vorn", "z": 0.0, "y": -0.07, "rz": 0.212, "ry": 0.016, "fuellung": "lack", "form": "kasten", "matt": true, "blick": -0.6},
+      {"ende": "hinten", "z": 0.003, "y": 0.098, "rz": 0.023, "ry": 0.023, "fuellung": "lack"}]},
+    "auto_sportkombi": {"rad": {"vorn": -0.596, "hinten": 0.532, "y": -0.142, "radius": 0.147, "z": [0.276, 0.392]}, "frontscheibe": [0.115, 0.235, 0.275, 0.21], "embleme": [
+      {"ende": "vorn", "z": 0.0, "y": -0.07, "rz": 0.232, "ry": 0.017, "fuellung": "lack", "form": "kasten", "matt": true, "blick": -0.6},
+      {"ende": "hinten", "z": 0.0, "y": 0.072, "rz": 0.027, "ry": 0.027, "fuellung": "lack"}]},
+    "auto_sportkompakt": {"rad": {"vorn": -0.566, "hinten": 0.54, "y": -0.15, "radius": 0.147, "z": [0.259, 0.375]}, "frontscheibe": [0.115, 0.245, 0.265, 0.2], "embleme": [
+      {"ende": "vorn", "z": 0.0, "y": -0.065, "rz": 0.212, "ry": 0.016, "fuellung": "lack", "form": "kasten", "matt": true, "blick": -0.6},
+      {"ende": "hinten", "z": 0.0, "y": 0.1, "rz": 0.028, "ry": 0.021, "fuellung": "lack"}]},
+    "auto_sportsuv": {"rad": {"vorn": -0.59, "hinten": 0.543, "y": -0.188, "radius": 0.148, "z": [0.278, 0.393]}, "frontscheibe": [0.148, 0.285, 0.265, 0.21], "embleme": [
+      {"ende": "hinten", "z": 0.0, "y": 0.117, "rz": 0.019, "ry": 0.019, "fuellung": "lack"}]},
+    "auto_gelaende": {"rad": {"vorn": -0.65, "hinten": 0.494, "y": -0.275, "radius": 0.176, "z": [0.282, 0.398]}, "frontscheibe": [0.155, 0.325, 0.28, 0.26], "embleme": []},
+    "auto_luxus": {"rad": {"vorn": -0.672, "hinten": 0.572, "y": -0.134, "radius": 0.124, "z": [0.228, 0.328]}, "frontscheibe": [0.108, 0.22, 0.23, 0.195], "embleme": [
+      {"ende": "hinten", "form": "kasten", "z": 0.0, "y": 0.082, "rz": 0.022, "ry": 0.019, "fuellung": "farbe", "farbe": [10, 11, 14], "matt": true},
+      {"ende": "vorn", "z": 0.0, "y": 0.07, "rz": 0.009, "ry": 0.055, "fuellung": "lack"}]}
   },
   "_quelle_nur_embleme": "AP164: noch nicht eingebaute Modelle (keine Radlage, keine Lackmaske); Schriftzug am orthografischen Frontbild gemessen (2027-01-01).",
   "nur_embleme": {

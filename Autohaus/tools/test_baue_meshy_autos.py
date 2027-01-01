@@ -1,15 +1,27 @@
 """Bildschritte der Fahrzeugbereinigung (AP166): Scheiben, uebermalte Stellen, Netzfalten."""
+import io
 import unittest
 
 try:
     import numpy as np
-    from baue_meshy_autos import falten_glaetten, scheiben_schliessen, verlaufen
+    from PIL import Image
+    from baue_meshy_autos import falten_glaetten, schreibe_textur, scheiben_schliessen, verlaufen
 except ImportError:  # ohne numpy/Pillow wird das Werkzeug nicht benutzt
     np = None
 
 
 @unittest.skipIf(np is None, "numpy oder Pillow fehlt")
 class Bildschritte(unittest.TestCase):
+    def test_textur_behaelt_ihr_format(self):
+        for art, anfang in (("JPEG", b"\xff\xd8"), ("PNG", b"\x89P")):
+            puffer = io.BytesIO()
+            Image.new("RGB", (8, 8)).save(puffer, art)
+            daten = puffer.getvalue()
+            kopf = {"bufferViews": [{"byteLength": len(daten)}], "buffers": [{"byteLength": len(daten)}],
+                    "images": [{"bufferView": 0, "mimeType": "x"}]}
+            binaer = schreibe_textur(kopf, bytearray(daten), 0, np.ones((8, 8, 3), np.float32))
+            self.assertEqual(bytes(binaer[:2]), anfang)
+            self.assertEqual(kopf["images"][0]["mimeType"], "image/" + art.lower())
     def test_loch_in_der_scheibe_wird_geschlossen(self):
         belegt = np.ones((64, 64), bool)
         oben = np.zeros((64, 64), bool)

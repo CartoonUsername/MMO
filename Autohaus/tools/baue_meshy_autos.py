@@ -162,13 +162,22 @@ def textur(kopf, binaer, nr):
     ansicht = kopf["images"][bild_nr]["bufferView"]
     v = kopf["bufferViews"][ansicht]
     bild = Image.open(io.BytesIO(binaer[v.get("byteOffset", 0):v.get("byteOffset", 0) + v["byteLength"]])).convert("RGB")
-    kopf["images"][bild_nr]["mimeType"] = "image/png"  # zurueckgeschrieben wird immer PNG
     return np.asarray(bild, np.float32) / 255.0, ansicht
 
 
 def schreibe_textur(kopf, binaer, ansicht, rgb):
+    """Schreibt im Format der Vorlage: JPEG bleibt JPEG (AP168, sonst waechst das Repo je Auto um Megabytes), sonst PNG."""
+    anfang = kopf["bufferViews"][ansicht].get("byteOffset", 0)
+    jpg = bytes(binaer[anfang:anfang + 2]) == b"\xff\xd8"
     puffer = io.BytesIO()
-    Image.fromarray((rgb * 255 + 0.5).astype(np.uint8)).save(puffer, "PNG", optimize=True)
+    bild = Image.fromarray((rgb * 255 + 0.5).astype(np.uint8))
+    if jpg:
+        bild.save(puffer, "JPEG", quality=92, subsampling=0)
+    else:
+        bild.save(puffer, "PNG", optimize=True)
+    for eintrag in kopf["images"]:
+        if eintrag.get("bufferView") == ansicht:
+            eintrag["mimeType"] = "image/jpeg" if jpg else "image/png"
     return ersetze_ansicht(kopf, binaer, ansicht, puffer.getvalue())
 
 
@@ -256,6 +265,8 @@ def baue(name, eintrag, cfg):
     # Lackfarbe: Median der Seitenflaechen zwischen Schweller und Guertellinie
     seite = belegt & (np.abs(normale[..., 2]) > 0.85) & (anteil_y > 0.35) & (anteil_y < 0.55)
     lack = np.median(rgb[seite], 0)
+    if "lackfarbe" in eintrag:  # AP168: wo an der Seite mehr Anbauteile als Lack liegen, steht die Farbe in den Daten
+        lack = np.array(eintrag["lackfarbe"], np.float32) / 255.0
     l, cb, cr = farbraum(rgb)
     l0, cb0, cr0 = farbraum(lack)
     helligkeit = l / max(float(l0), 0.05)
@@ -298,17 +309,31 @@ def baue(name, eintrag, cfg):
         if e.get("matt"):
             neu = saum(neu, ort, belegt)
 
-    # Raeder sind nie Lack
-    boden = pos[pos[:, 1] < mn[1] + 0.015]
-    r = cfg["rad_radius"]
-    for wahl in (boden[:, 0] < 0, boden[:, 0] > 0):
-        cx = float(boden[wahl, 0].mean())
-        rad = (np.hypot(x - cx, y - (mn[1] + r)) < r) & (np.abs(z) > 0.55 * mx[2])
-        lack_bereich &= ~rad
+    # Raeder sind nie Lack; Naben und Radius je Modell (AP168: der feste Radius liess Radlaeufe in der Modellfarbe stehen)
+    if "rad" in eintrag:
+        lage_rad = eintrag["rad"]
+        naben, r, nabe_y = (lage_rad["vorn"], lage_rad["hinten"]), lage_rad["radius"], lage_rad["y"]
+    else:
+        boden = pos[pos[:, 1] < mn[1] + 0.015]
+        r = cfg["rad_radius"]
+        naben, nabe_y = [float(boden[w, 0].mean()) for w in (boden[:, 0] < 0, boden[:, 0] > 0)], mn[1] + r
+    for cx in naben:
+        lack_bereich &= ~((np.hypot(x - cx, y - nabe_y) < r * cfg["rad_anteil_ohne_lack"]) & (np.abs(z) > 0.55 * mx[2]))
     # Glas: oberhalb der Guertellinie alles Unbunte, das kein Lack ist
     oben = belegt & (anteil_y > eintrag.get("glas_ab_anteil", cfg["glas_ab_anteil"]))
+    # AP168: Spiegelungen in Scheiben haben die Farbe grauen Lacks, aber nicht seine Glaette (Rauheit = Gruenkanal)
+    mr = material["pbrMetallicRoughness"].get("metallicRoughnessTexture")
+    probe = seite & ist_lack
+    if mr is not None and probe.any():
+        rau = textur(kopf, binaer, mr["index"])[0][..., 1]
+        rau = np.asarray(Image.fromarray((rau * 255).astype(np.uint8)).resize((b, h), Image.BILINEAR), np.float32) / 255.0
+        lack_bereich &= ~(oben & (rau > float(np.percentile(rau[probe], 75)) + cfg["scheibe_rauer_als_lack"]))
     glas = oben & ~lack_bereich & (np.abs(cb) + np.abs(cr) < 0.09)
     glas = scheiben_schliessen(glas, oben, belegt)
+    if "frontscheibe" in eintrag:  # AP168: gemalte Spiegelungen in der Frontscheibe, an geraden Frontbildern gemessen
+        yu, yo, zu, zo = eintrag["frontscheibe"]
+        breite = zu + (zo - zu) * np.clip((y - yu) / (yo - yu), 0, 1)
+        glas |= belegt & (normale[..., 0] < -0.15) & (normale[..., 1] > 0.15) & (x < 0.05) & (y > yu) & (y < yo) & (np.abs(z) < breite)
     lack_bereich &= belegt & ~glas
 
     _l, _cb, _cr = farbraum(neu)

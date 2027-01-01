@@ -592,7 +592,7 @@ func _fahrzeuge() -> void:
 		# AP146: Meshy-Modell; ein platter Reifen ist daran nicht darstellbar, dann bleibt das gebaute Modell
 		var knoten: Node3D = null
 		if not bool(zustand.get("platt", false)):
-			knoten = MeshyAuto.hof_knoten(MeshyAuto.id_fuer(str(f.get("typ", "")), MeshyAuto.wahl(str(f.get("id", "")))), typ, lack, zustand)
+			knoten = MeshyAuto.hof_knoten(MeshyAuto.id_fuer(str(f.get("typ", "")), MeshyAuto.wahl(str(f.get("id", ""))), str(typ.get("marke", ""))), typ, lack, zustand)
 		if knoten == null:
 			knoten = FahrzeugBauer.baue(typ, lack, zustand, "")
 		else:

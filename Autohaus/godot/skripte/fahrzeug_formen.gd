@@ -82,6 +82,7 @@ static func bauplan_aus(formen: Dictionary, typen: Dictionary, marke: String, se
 	var t: Dictionary = typen.get(segment, typen.get("kompaktklasse", {})).duplicate(true)
 	t["form"] = zusammen(formen, marke, baujahr, {})
 	t["basis"] = segment
+	t["marke"] = marke  # AP168: waehlt das Sondermodell der Marke
 	return t
 
 

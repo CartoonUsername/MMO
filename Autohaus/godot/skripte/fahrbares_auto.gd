@@ -89,7 +89,7 @@ func _baue(lack: Color) -> void:
 	add_child(form)
 	var basis := {"schmutz": 0.15, "glanz": 0.6} if optik.is_empty() else FahrzeugZustand.baudaten(optik)
 	# AP147: Meshy-Modell mit eigenen Raedern aus demselben Netz; ohne Modell bleibt das gebaute
-	var meshy := MeshyAuto.fahr_knoten(MeshyAuto.id_fuer(Antrieb.segment_von(typ), MeshyAuto.wahl(fid)), typ, lack, basis,
+	var meshy := MeshyAuto.fahr_knoten(MeshyAuto.id_fuer(Antrieb.segment_von(typ), MeshyAuto.wahl(fid), str(typ.get("marke", ""))), typ, lack, basis,
 		float(optik.get("reifen_abnutzung", 0.0)))
 	var modell: Node3D
 	if meshy.is_empty():

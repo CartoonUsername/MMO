@@ -1069,7 +1069,7 @@ func test_platzleben_menschen() -> void:
 func test_meshy_autos_stehen_laengs() -> void:
 	# AP146: die Modelle liefern die Laenge entlang X; nach dem Einpassen muss sie entlang Z liegen, sonst sind die
 	# Autos gestaucht (Fehler bis 2026-12-29). Geprueft an den Faktoren: nirgends mehr als 1,6-fach verzerrt.
-	for id in ["auto_kleinwagen", "auto_kompakt", "auto_limousine", "auto_kombi", "auto_suv", "auto_transporter", "auto_pickup", "auto_cabrio", "auto_sportwagen"]:
+	for id in MeshyAuto._daten()["modelle"]:
 		var roh: Node3D = (load(MeshyForm.ORDNER + id + ".glb") as PackedScene).instantiate()
 		var masse: Vector3 = (roh.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).get_aabb().size
 		roh.free()
@@ -1115,12 +1115,38 @@ func test_fahrbares_meshy_auto_hat_drehende_raeder_im_radlauf() -> void:
 			pruefe_nahe(box.get_center().z, 0.0, 0.02, "Nabe auf der Achse " + id)
 			pruefe_wahr(signf(w.position.x + reifen.position.x) == signf(w.position.x), "Rad auf seiner Seite " + id)
 			var dreiecke: int = reifen.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size() / 3
-			pruefe_wahr(dreiecke > 250 and dreiecke < 550, "Radnetz vollstaendig %s (%d)" % [id, dreiecke])
+			pruefe_wahr(dreiecke > 250 and dreiecke < 1600, "Radnetz vollstaendig %s (%d)" % [id, dreiecke])
 		pruefe_gleich(n, 4, "vier Raeder " + id)
 		var y := MeshyAuto.oberkante(auto.netz, 0.0, 0.3)
 		pruefe_wahr(y > float(typ["hoehe"]) * 0.6 and y <= float(typ["hoehe"]) + 0.02, "Dach bei %s: %f" % [id, y])
 		pruefe_wahr(auto.schild_lage.origin.y > float(typ["hoehe"]) * 0.55, "Zettel auf der Scheibe " + id)
 		auto.free()
+
+
+func test_jede_marke_zeigt_ihr_sondermodell() -> void:
+	# AP168 (V87): jede Zuordnung nennt eingebaute Modelle mit Maske und Radlage; ohne Zuordnung bleibt der Grundtyp.
+	var daten := MeshyAuto._daten()
+	for schluessel: String in daten["zuordnung"]:
+		var teile := schluessel.split("/")
+		pruefe_wahr(typen.has(teile[1]), "Segment bekannt " + schluessel)
+		for id: String in daten["zuordnung"][schluessel]:
+			pruefe_wahr(daten["modelle"].has(id), "Radlage fuer " + id)
+			pruefe_wahr(ResourceLoader.exists(MeshyForm.ORDNER + id + ".glb"), "Modell " + id)
+			pruefe_wahr(ResourceLoader.exists(MeshyForm.ORDNER + id + "_maske.png"), "Maske " + id)
+		pruefe_wahr(MeshyAuto.id_fuer(teile[1], 0.0, teile[0]) == daten["zuordnung"][schluessel][0], "Sondermodell bei " + schluessel)
+	pruefe_wahr(MeshyAuto.id_fuer("suv_gelaendewagen", 0.0, "nirako") == "auto_suv", "ohne Zuordnung der Grundtyp")
+	# fahrbar: jedes Modell laesst sich in Karosserie und vier Raeder zerlegen
+	for schluessel: String in daten["zuordnung"]:
+		var teile := schluessel.split("/")
+		for i in (daten["zuordnung"][schluessel] as Array).size():
+			var w := (i + 0.5) / (daten["zuordnung"][schluessel] as Array).size()
+			var id := MeshyAuto.id_fuer(teile[1], w, teile[0])
+			var fahr := MeshyAuto.fahr_knoten(id, typen[teile[1]], Color.WHITE)
+			pruefe_wahr(not fahr.is_empty() and fahr["raeder"].size() == 4, "vier Raeder " + id)
+			if not fahr.is_empty():
+				(fahr["modell"] as Node).free()
+				for r: Node in (fahr["raeder"] as Dictionary).values():
+					r.free()
 
 
 func test_rocketbox_figuren_stehen_aufrecht_mit_beiden_clips() -> void:

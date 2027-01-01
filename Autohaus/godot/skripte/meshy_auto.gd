@@ -24,12 +24,19 @@ static var _radkasten: StandardMaterial3D
 
 
 ## Datei fuer einen Grundtyp; w in 0..1 waehlt unter mehreren; leer, wenn es keine gibt oder die Datei fehlt.
-static func id_fuer(basis: String, w: float) -> String:
-	var liste: Array = ID_JE_TYP.get(basis, [])
+## AP168 (V87): eine Marke kann je Segment eigene Sondermodelle haben (daten/meshy_autos.json "zuordnung").
+static func id_fuer(basis: String, w: float, marke: String = "") -> String:
+	var liste: Array = _daten().get("zuordnung", {}).get(marke + "/" + basis, ID_JE_TYP.get(basis, []))
 	if liste.is_empty():
 		return ""
 	var id: String = liste[int(w * liste.size()) % liste.size()]
 	return id if ResourceLoader.exists(MeshyForm.ORDNER + id + ".glb") else ""
+
+
+static func _daten() -> Dictionary:
+	if _lagen.is_empty():
+		_lagen = JSON.parse_string(FileAccess.get_file_as_string(LAGEN_DATEI))
+	return _lagen
 
 
 ## Welches Modell ein bestimmtes Auto traegt: aus seiner ID, damit es am Hof und in der Welt dasselbe ist.
@@ -251,9 +258,7 @@ static func _nur_nah(mi: MeshInstance3D) -> void:
 ## Karosserie stueckweise so, dass die Radlaeufe auf Radstand und Radradius des Fahrzeugs liegen. Die Raeder sind rund mit
 ## dem Durchmesser des Bauplans; sie duerfen nur entlang der Achse versetzt sein, sonst eiern sie beim Rollen.
 static func _zerlege(id: String, roh: Mesh, b: float, h: float, l: float, achsabstand: float, rad: float) -> Dictionary:
-	if _lagen.is_empty():
-		_lagen = JSON.parse_string(FileAccess.get_file_as_string(LAGEN_DATEI))
-	var lage: Dictionary = _lagen["modelle"].get(id, {}).get("rad", {})
+	var lage: Dictionary = _daten()["modelle"].get(id, {}).get("rad", {})
 	if lage.is_empty():
 		return {}
 	var szene: Node = (load(MeshyForm.ORDNER + id + ".glb") as PackedScene).instantiate()
