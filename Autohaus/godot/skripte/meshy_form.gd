@@ -91,6 +91,16 @@ static func grob(form: ArrayMesh) -> ArrayMesh:
 	return ziel
 
 
+## AP171: dieselbe Form mit Godots LOD-Stufen; zur Laufzeit gebaute Netze haben sonst keine, und ferne Wagen wuerden
+## mit allen Dreiecken gezeichnet. Welche Stufe zu sehen ist, waehlt Godot nach der Groesse auf dem Bildschirm.
+static func mit_lod(form: Mesh) -> ArrayMesh:
+	var quelle := ImporterMesh.new()
+	for s in form.get_surface_count():
+		quelle.add_surface(Mesh.PRIMITIVE_TRIANGLES, form.surface_get_arrays(s), [], {}, form.surface_get_material(s))
+	quelle.generate_lods(60.0, 60.0, [])
+	return quelle.get_mesh()
+
+
 const PUTZ_SHADER := preload("res://shader/meshy_haus.gdshader")
 
 

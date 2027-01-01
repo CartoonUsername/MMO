@@ -45,7 +45,7 @@ static func wahl(fid: String) -> float:
 
 
 ## Knoten mit dem eingepassten Auto; farbe tont den Lack (0.4 zu Weiss gemischt), sicht > 0 setzt die Sichtweite. nah > 0 (AP135):
-## das Meshy-Netz (~3.500 Dreiecke, wirft Schatten) nur bis dort, weiter weg ein Fernmodell aus zwei Kisten (24 Dreiecke, ohne Schatten).
+## das Meshy-Netz (mit LOD-Stufen, wirft Schatten) nur bis dort, weiter weg ein Fernmodell aus zwei Kisten (24 Dreiecke, ohne Schatten).
 static func knoten(id: String, plan: Dictionary, farbe: Color, sicht: float = 0.0, nah: float = 0.0) -> Node3D:
 	var b := float(plan["breite"])
 	var h := float(plan["hoehe"])
@@ -63,6 +63,7 @@ static func knoten(id: String, plan: Dictionary, farbe: Color, sicht: float = 0.
 					var neu := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
 					neu.albedo_color = ton
 					m.surface_set_material(s, neu)
+			m = MeshyForm.mit_lod(m)
 		_cache[schluessel] = m
 	var mesh: Mesh = _cache[schluessel]
 	if mesh == null:
@@ -159,7 +160,8 @@ static func _roh(id: String, plan: Dictionary) -> Mesh:
 	if not _cache.has(schluessel):
 		var kiste := BoxMesh.new()
 		kiste.size = Vector3(b, h, l)
-		_cache[schluessel] = MeshyForm.passend(id, kiste, "kiste", DREHUNG)
+		var form := MeshyForm.passend(id, kiste, "kiste", DREHUNG)
+		_cache[schluessel] = MeshyForm.mit_lod(form) if form != null else null
 	var mesh: Mesh = _cache[schluessel]
 	return mesh if mesh != null and mesh.surface_get_material(0) is BaseMaterial3D else null
 
@@ -318,6 +320,7 @@ static func _zerlege(id: String, roh: Mesh, b: float, h: float, l: float, achsab
 	rest[Mesh.ARRAY_INDEX] = PackedInt32Array(stapel[4])
 	var karosserie := ArrayMesh.new()
 	karosserie.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, rest)
+	karosserie = MeshyForm.mit_lod(karosserie)
 	return {"karosserie": karosserie, "raeder": raeder, "schild": _schildlage(karosserie, l),
 		"radkasten": _radkaesten(z_innen * b / s.z, achsabstand, rad)}
 
@@ -391,14 +394,16 @@ static func _radnetz(felder: Array, folge: PackedInt32Array, nabe: Vector3, stre
 	a[Mesh.ARRAY_INDEX] = neu_folge
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
-	return mesh
+	return MeshyForm.mit_lod(mesh)
 
 
 ## Hoehe der Oberflaeche ueber dem Punkt (x, z), -1 ohne Treffer. Fuer Zettel und Laub auf der Karosserie.
 static func oberkante(mesh: Mesh, x: float, z: float) -> float:
 	var felder := mesh.surface_get_arrays(0)
-	var ecken: PackedVector3Array = felder[Mesh.ARRAY_VERTEX]
-	var folge: PackedInt32Array = felder[Mesh.ARRAY_INDEX]
+	return _treffer(felder[Mesh.ARRAY_VERTEX], felder[Mesh.ARRAY_INDEX], x, z)
+
+
+static func _treffer(ecken: PackedVector3Array, folge: PackedInt32Array, x: float, z: float) -> float:
 	var hoch := -1.0
 	var von := Vector3(x, 10.0, z)
 	for t in range(0, folge.size(), 3):
@@ -410,11 +415,21 @@ static func oberkante(mesh: Mesh, x: float, z: float) -> float:
 
 ## Lage des Preisschilds auf der Windschutzscheibe: im Laengsprofil von vorn die erste Stelle auf 80 Prozent der Hoehe.
 static func _schildlage(mesh: Mesh, l: float) -> Transform3D:
+	var felder := mesh.surface_get_arrays(0)
+	var ecken: PackedVector3Array = felder[Mesh.ARRAY_VERTEX]
+	var folge: PackedInt32Array = felder[Mesh.ARRAY_INDEX]
+	var streifen := PackedInt32Array()  # AP171: nur Dreiecke an der Schildlinie, sonst stockt es bei 24.000 Dreiecken
+	for t in range(0, folge.size(), 3):
+		var xa := ecken[folge[t]].x
+		var xb := ecken[folge[t + 1]].x
+		var xc := ecken[folge[t + 2]].x
+		if minf(xa, minf(xb, xc)) <= SCHILD_X + 0.001 and maxf(xa, maxf(xb, xc)) >= SCHILD_X - 0.001:
+			streifen.append_array([folge[t], folge[t + 1], folge[t + 2]])
 	var profil: Array = []
 	var top := 0.0
 	for i in int(l / 0.05) + 1:
 		var z := -l * 0.5 + i * 0.05
-		var y := oberkante(mesh, SCHILD_X, z)
+		var y := _treffer(ecken, streifen, SCHILD_X, z)
 		profil.append(Vector2(z, y))
 		top = maxf(top, y)
 	for i in range(2, profil.size() - 2):

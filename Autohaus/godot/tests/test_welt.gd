@@ -1115,7 +1115,7 @@ func test_fahrbares_meshy_auto_hat_drehende_raeder_im_radlauf() -> void:
 			pruefe_nahe(box.get_center().z, 0.0, 0.02, "Nabe auf der Achse " + id)
 			pruefe_wahr(signf(w.position.x + reifen.position.x) == signf(w.position.x), "Rad auf seiner Seite " + id)
 			var dreiecke: int = reifen.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size() / 3
-			pruefe_wahr(dreiecke > 250 and dreiecke < 1600, "Radnetz vollstaendig %s (%d)" % [id, dreiecke])
+			pruefe_wahr(dreiecke > 250 and dreiecke < 4000, "Radnetz vollstaendig %s (%d)" % [id, dreiecke])  # AP171: 24.000 je Auto
 		pruefe_gleich(n, 4, "vier Raeder " + id)
 		var y := MeshyAuto.oberkante(auto.netz, 0.0, 0.3)
 		pruefe_wahr(y > float(typ["hoehe"]) * 0.6 and y <= float(typ["hoehe"]) + 0.02, "Dach bei %s: %f" % [id, y])

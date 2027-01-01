@@ -237,6 +237,67 @@ def glaette(kopf, binaer, material, netzdaten, embleme):
     return binaer
 
 
+def ebnen(pos, nrm, embleme):
+    """Nimmt das Relief kleiner Zeichen auch aus dem Netz (AP171: die selbst gebauten Netze sind fein genug, um es zu
+    zeigen): Die Flaeche wird aus dem Ring ringsum geschaetzt, die Ecken darunter wandern darauf. Gibt neue
+    Positionen, Normalen und die Zahl der bewegten Ecken zurueck."""
+    ort, richtung, bewegt = pos.copy(), nrm.copy(), 0
+    mn, mx = pos.min(0), pos.max(0)
+    for e in embleme:
+        if e["fuellung"] == "lamellen" or e["rz"] > 0.065 or e["ry"] > 0.06:
+            continue  # Grills und Kennzeichenfelder behalten ihre Form
+        seite = -1.0 if e["ende"] == "vorn" else 1.0
+        x, y, z = ort[:, 0], ort[:, 1], ort[:, 2]
+        nah = x * seite > (seite * (mx[0] if seite > 0 else mn[0])) - 0.2 * (mx[0] - mn[0])
+        dz, dy = (z - e["z"]) / e["rz"], (y - e["y"]) / e["ry"]
+        form = np.maximum(np.abs(dz), np.abs(dy))
+        ring = nah & (form > 1.35) & (form < 3.0) & (richtung[:, 0] * seite > 0.6)
+        if ring.sum() < 5:
+            continue
+        glieder = 6 if ring.sum() >= 14 else 3  # bei wenigen Ecken ringsum nur eine Ebene
+
+        def reihen(w):
+            u, v = y[w] - e["y"], z[w] - e["z"]
+            return np.stack([np.ones_like(u), u, v, u * u, v * v, u * v][:glieder], 1)
+
+        gilt = ring.copy()
+        for _ in range(3):  # Ausreisser (Fugen, Leisten) zaehlen nicht mit
+            k = np.linalg.lstsq(reihen(gilt), x[gilt], rcond=None)[0]
+            ab = np.abs(reihen(ring) @ k - x[ring])
+            gilt = ring.copy()
+            gilt[ring] = ab <= max(2.0 * float(np.median(ab)), 0.002)
+        innen = nah & (form <= 1.35)
+        soll = reihen(innen) @ k
+        dazu = np.abs(soll - x[innen]) < 0.025  # nur die Aussenhaut, nichts aus dem Inneren
+        nr = np.nonzero(innen)[0][dazu]
+        u, v = y[nr] - e["y"], z[nr] - e["z"]
+        ort[nr, 0] = soll[dazu]
+        k6 = np.zeros(6)
+        k6[:glieder] = k
+        n = np.stack([np.ones_like(u), -(k6[1] + 2 * k6[3] * u + k6[5] * v), -(k6[2] + 2 * k6[4] * v + k6[5] * u)], 1)
+        n[:, 0] *= seite
+        richtung[nr] = n / np.linalg.norm(n, axis=1, keepdims=True)
+        bewegt += len(nr)
+    return ort, richtung, bewegt
+
+
+def schreibe_feld(kopf, binaer, nr, werte):
+    """Schreibt ein gleich grosses Feld an seine Stelle zurueck (bei Positionen samt Grenzen)."""
+    a = kopf["accessors"][nr]
+    anfang = kopf["bufferViews"][a["bufferView"]].get("byteOffset", 0) + a.get("byteOffset", 0)
+    daten = werte.astype(np.float32).tobytes()
+    if "min" in a:
+        a["min"], a["max"] = werte.min(0).tolist(), werte.max(0).tolist()
+    return binaer[:anfang] + daten + binaer[anfang + len(daten):]
+
+
+def ebne_netz(kopf, binaer, embleme):
+    netz = kopf["meshes"][0]["primitives"][0]
+    p, n = netz["attributes"]["POSITION"], netz["attributes"]["NORMAL"]
+    ort, richtung, bewegt = ebnen(feld(kopf, binaer, p).astype(np.float32), feld(kopf, binaer, n).astype(np.float32), embleme)
+    return schreibe_feld(kopf, schreibe_feld(kopf, binaer, p, ort), n, richtung), bewegt
+
+
 def baue(name, eintrag, cfg):
     pfad = ORDNER / f"{name}.glb"
     kopf, binaer = lies_glb(pfad)
@@ -346,6 +407,7 @@ def baue(name, eintrag, cfg):
     binaer = falten_glaetten(kopf, binaer, netz["attributes"]["NORMAL"], netzdaten[0], netzdaten[1], eintrag.get("embleme", []))
     binaer = schreibe_textur(kopf, binaer, ansicht, neu)
     binaer = glaette(kopf, binaer, material, netzdaten, eintrag.get("embleme", []))
+    binaer = ebne_netz(kopf, binaer, eintrag.get("embleme", []))[0]
     kopf["asset"].setdefault("extras", {})["autohaus_bereinigt"] = True
     schreibe_glb(pfad, kopf, binaer)
     print(f"{name}: Lack {np.round(lack * 255).astype(int).tolist()} {100 * lack_bereich.sum() / belegt.sum():.0f} % Lack, "
