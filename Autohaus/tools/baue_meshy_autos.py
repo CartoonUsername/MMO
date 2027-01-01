@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """AP146: Embleme der Meshy-Autos uebermalen und je Modell eine Lackmaske bauen.
 
-Liest daten/meshy_autos.json, aendert die Grundfarben-Textur im GLB und schreibt
+Liest daten/meshy_autos.json, aendert die Grundfarben-Textur im GLB, glaettet an denselben Stellen Normalen- und
+Metall/Rauheits-Textur (sonst bleibt das Zeichen als Relief stehen) und schreibt
 godot/assets/meshy/<id>_maske.png: R = Lack, G = Helligkeit des Lacks / 2, B = Glas. Ein bereinigtes GLB traegt eine
 Marke und wird uebersprungen; zum Neubauen erst das Original holen (git show <Commit vor AP146>:<Pfad>).
 Aufruf: python3 tools/baue_meshy_autos.py  (braucht Pillow und numpy; danach Godot neu importieren)
@@ -99,6 +100,57 @@ def ausweiten(werte, gefuellt, schritte=8):
     return werte
 
 
+def textur(kopf, binaer, nr):
+    """Bild einer Textur als Feld 0..1, dazu seine bufferView."""
+    bild_nr = kopf["textures"][nr]["source"]
+    ansicht = kopf["images"][bild_nr]["bufferView"]
+    v = kopf["bufferViews"][ansicht]
+    bild = Image.open(io.BytesIO(binaer[v.get("byteOffset", 0):v.get("byteOffset", 0) + v["byteLength"]])).convert("RGB")
+    kopf["images"][bild_nr]["mimeType"] = "image/png"  # zurueckgeschrieben wird immer PNG
+    return np.asarray(bild, np.float32) / 255.0, ansicht
+
+
+def schreibe_textur(kopf, binaer, ansicht, rgb):
+    puffer = io.BytesIO()
+    Image.fromarray((rgb * 255 + 0.5).astype(np.uint8)).save(puffer, "PNG", optimize=True)
+    return ersetze_ansicht(kopf, binaer, ansicht, puffer.getvalue())
+
+
+def ort_und_ring(e, mn, mx, x, y, z, belegt, normale, weit=1.0):
+    """Texel eines Zeichens (weit > 1 greift ueber den Rand) und der Ring darum."""
+    vorn = e["ende"] == "vorn"
+    nah = x < mn[0] + 0.2 * (mx[0] - mn[0]) if vorn else x > mx[0] - 0.2 * (mx[0] - mn[0])
+    blick = normale[..., 0] < -0.15 if vorn else normale[..., 0] > 0.15
+    dz, dy = (z - e["z"]) / e["rz"], (y - e["y"]) / e["ry"]
+    form = np.maximum(np.abs(dz), np.abs(dy)) if e.get("form") == "kasten" else np.hypot(dz, dy)
+    return belegt & nah & blick & (form <= weit), belegt & nah & (form > weit) & (form < weit + 1.0)
+
+
+def glaette(kopf, binaer, material, netzdaten, embleme):
+    """Nimmt das Relief der Zeichen aus Normalen- und Metall/Rauheits-Textur (AP164, V4)."""
+    pos, nrm, uv, ecken = netzdaten
+    mn, mx = pos.min(0), pos.max(0)
+    ziele = [("normal", material.get("normalTexture")),
+             ("metall", material["pbrMetallicRoughness"].get("metallicRoughnessTexture"))]
+    for art, eintrag in ziele:
+        if eintrag is None:
+            continue
+        rgb, ansicht = textur(kopf, binaer, eintrag["index"])
+        h, b = rgb.shape[:2]
+        lage, normale = lage_je_texel(pos, nrm, uv, ecken, b, h)
+        belegt = ~np.isnan(lage[..., 0])
+        x, y, z = (np.nan_to_num(lage[..., i]) for i in range(3))
+        neu = rgb.copy()
+        for e in embleme:
+            ort, ring = ort_und_ring(e, mn, mx, x, y, z, belegt, normale, 1.35)
+            if art == "normal":
+                neu[ort] = np.array([128, 128, 255], np.float32) / 255.0  # glatte Flaeche
+            elif ring.any():
+                neu[ort] = np.median(rgb[ring], 0)
+        binaer = schreibe_textur(kopf, binaer, ansicht, neu)
+    return binaer
+
+
 def baue(name, eintrag, cfg):
     pfad = ORDNER / f"{name}.glb"
     kopf, binaer = lies_glb(pfad)
@@ -144,15 +196,12 @@ def baue(name, eintrag, cfg):
     neu = rgb.copy()
     lack_bereich = ist_lack.copy()
     for e in eintrag.get("embleme", []):
-        vorn = e["ende"] == "vorn"
-        nah = x < mn[0] + 0.2 * (mx[0] - mn[0]) if vorn else x > mx[0] - 0.2 * (mx[0] - mn[0])
-        blick = normale[..., 0] < -0.15 if vorn else normale[..., 0] > 0.15
-        dz, dy = (z - e["z"]) / e["rz"], (y - e["y"]) / e["ry"]
-        form = np.maximum(np.abs(dz), np.abs(dy)) if e.get("form") == "kasten" else np.hypot(dz, dy)
-        ort = belegt & nah & blick & (form <= 1.0)
+        ort, ring = ort_und_ring(e, mn, mx, x, y, z, belegt, normale)
         art = e["fuellung"]
+        if art == "glatt":  # nur Relief, Farbe bleibt
+            continue
         if art == "lack":
-            ring = belegt & nah & (form > 1.0) & (form < 2.2) & ist_lack
+            ring &= ist_lack
             neu[ort] = np.median(rgb[ring], 0) if ring.any() else lack
             lack_bereich |= ort
         else:
@@ -187,13 +236,42 @@ def baue(name, eintrag, cfg):
                       ausweiten(glas.astype(np.float32), belegt)], 2)
     Image.fromarray((maske * 255 + 0.5).astype(np.uint8)).save(ORDNER / f"{name}_maske.png", optimize=True)
 
-    puffer = io.BytesIO()
-    Image.fromarray((neu * 255 + 0.5).astype(np.uint8)).save(puffer, "PNG", optimize=True)
-    binaer = ersetze_ansicht(kopf, binaer, ansicht, puffer.getvalue())
+    netzdaten = (pos.copy(), nrm.copy(), uv.copy(), ecken.copy())
+    binaer = schreibe_textur(kopf, binaer, ansicht, neu)
+    binaer = glaette(kopf, binaer, material, netzdaten, eintrag.get("embleme", []))
     kopf["asset"].setdefault("extras", {})["autohaus_bereinigt"] = True
     schreibe_glb(pfad, kopf, binaer)
     print(f"{name}: Lack {np.round(lack * 255).astype(int).tolist()} {100 * lack_bereich.sum() / belegt.sum():.0f} % Lack, "
           f"{100 * glas.sum() / belegt.sum():.0f} % Glas")
+
+
+def nur_embleme(name, eintrag):
+    """Fahrzeuge ohne Lackmaske und Radlage (noch nicht im Spiel): nur Zeichen und Schrift entfernen."""
+    pfad = ORDNER / f"{name}.glb"
+    kopf, binaer = lies_glb(pfad)
+    if kopf["asset"].get("extras", {}).get("autohaus_bereinigt"):
+        print(f"{name}: schon bereinigt, uebersprungen")
+        return
+    netz = kopf["meshes"][0]["primitives"][0]
+    netzdaten = tuple(feld(kopf, binaer, netz["attributes"][n]).copy() for n in ("POSITION", "NORMAL", "TEXCOORD_0")) \
+        + (feld(kopf, binaer, netz["indices"]).ravel().copy(),)
+    material = kopf["materials"][netz.get("material", 0)]
+    rgb, ansicht = textur(kopf, binaer, material["pbrMetallicRoughness"]["baseColorTexture"]["index"])
+    h, b = rgb.shape[:2]
+    lage, normale = lage_je_texel(*netzdaten, b, h)
+    belegt = ~np.isnan(lage[..., 0])
+    x, y, z = (np.nan_to_num(lage[..., i]) for i in range(3))
+    pos = netzdaten[0]
+    for e in eintrag["embleme"]:
+        ort, ring = ort_und_ring(e, pos.min(0), pos.max(0), x, y, z, belegt, normale)
+        if ring.any():
+            rgb = rgb.copy()
+            rgb[ort] = np.median(rgb[ring], 0)
+    binaer = schreibe_textur(kopf, binaer, ansicht, rgb)
+    binaer = glaette(kopf, binaer, material, netzdaten, eintrag["embleme"])
+    kopf["asset"].setdefault("extras", {})["autohaus_bereinigt"] = True
+    schreibe_glb(pfad, kopf, binaer)
+    print(f"{name}: Zeichen entfernt")
 
 
 def main():
@@ -201,6 +279,9 @@ def main():
     for name, eintrag in cfg["modelle"].items():
         if len(sys.argv) < 2 or name in sys.argv[1:]:
             baue(name, eintrag, cfg)
+    for name, eintrag in cfg.get("nur_embleme", {}).items():
+        if len(sys.argv) < 2 or name in sys.argv[1:]:
+            nur_embleme(name, eintrag)
 
 
 if __name__ == "__main__":

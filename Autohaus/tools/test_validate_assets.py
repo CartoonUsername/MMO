@@ -96,8 +96,8 @@ class EchteDaten(unittest.TestCase):
         d, _ = lade()
         for a in d["assets"]:
             liz = d["lizenzen"][a["lizenz"]]
-            if a["kosten_eur"] > 0 or liz["kostenpflichtig"]:
-                self.assertEqual(a["status"], "option", a["id"])
+            if (a["kosten_eur"] > 0 or liz["kostenpflichtig"]) and not a.get("freigabe_inhaber"):
+                self.assertIn(a["status"], V.OHNE_SUMME, a["id"])
 
     def test_credits_nennen_alle_fremden(self):
         d, _ = lade()
@@ -219,6 +219,18 @@ class KiUndGeld(unittest.TestCase):
         d, kanon = lade()
         asset(d, "requisiten_ki3d_option")["art"] = "modell_fahrzeug"
         self.assertIn("V4", texte(V.pruefe_assets(d, kanon), V.WARNUNG))
+
+    def test_ki_fahrzeug_nach_markenpruefung_warnt_nicht(self):
+        d, kanon = lade()
+        a = asset(d, "requisiten_ki3d_option")
+        a["art"] = "modell_fahrzeug"
+        a["marken_geprueft"] = "2027-01-01"
+        self.assertNotIn("V4", texte(V.pruefe_assets(d, kanon), V.WARNUNG))
+
+    def test_marken_geprueft_ohne_datum_ist_fehler(self):
+        d, kanon = lade()
+        asset(d, "requisiten_ki3d_option")["marken_geprueft"] = "ja"
+        self.assertIn("marken_geprueft", texte(V.pruefe_assets(d, kanon)))
 
     def test_kosten_ohne_freigabe_muss_option_sein(self):
         d, kanon = lade()

@@ -36,5 +36,9 @@
       {"ende": "hinten", "z": 0.0, "y": 0.111, "rz": 0.022, "ry": 0.022, "fuellung": "lack"}]},
     "auto_sportwagen": {"rad": {"vorn": -0.555, "hinten": 0.572, "y": -0.122, "radius": 0.163, "z": [0.272, 0.401]}, "embleme": [
       {"ende": "vorn", "z": -0.008, "y": -0.072, "rz": 0.026, "ry": 0.02, "fuellung": "lack"}]}
+  },
+  "_quelle_nur_embleme": "AP164: noch nicht eingebaute Modelle (keine Radlage, keine Lackmaske); Schriftzug am orthografischen Frontbild gemessen (2027-01-01).",
+  "nur_embleme": {
+    "auto_lkw": {"embleme": [{"ende": "vorn", "form": "kasten", "z": 0.0, "y": -0.177, "rz": 0.034, "ry": 0.014}]}
   }
 }

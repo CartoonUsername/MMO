@@ -16,7 +16,8 @@ Was dieses Skript prueft:
      frei -> kostenlose fremde Lizenz); Pflicht zur Namensnennung -> Feld 'namensnennung'.
   5. KI: Herkunft ki nennt 'werkzeug'; landet das Ergebnis im Spiel, muss die Lizenz
      kommerziell sein und 'steam_ki_offenlegung' true sein; KI-Fahrzeugmodelle sind eine
-     WARNUNG (Markenrisiko, Vorgabe V4).
+     WARNUNG (Markenrisiko, Vorgabe V4), bis 'marken_geprueft' das Datum der Sichtpruefung
+     auf Embleme, Schriftzuege und markentypische Grills traegt.
   6. GELD NUR MIT FREIGABE: kosten_eur > 0 oder eine kostenpflichtige Lizenz verlangen
      status 'option' (oder 'verworfen'), solange 'freigabe_inhaber' kein Datum traegt.
      So wird kein kostenpflichtiger Dienst stillschweigend gesetzt.
@@ -307,7 +308,10 @@ def pruefe_asset(a: dict, i: int, d: dict, gesehen: set[str]) -> list[Befund]:
             b.append(Befund(FEHLER, pfad, "KI-Asset ohne Feld 'werkzeug'."))
         if a.get("im_spiel") is True and a.get("steam_ki_offenlegung") is not True:
             b.append(Befund(FEHLER, pfad, "KI-Asset im Spiel verlangt steam_ki_offenlegung=true (Steam-Inhaltsumfrage)."))
-        if a.get("art") == "modell_fahrzeug":
+        geprueft = a.get("marken_geprueft")
+        if geprueft not in (None, "") and not (isinstance(geprueft, str) and DATUM_MUSTER.match(geprueft)):
+            b.append(Befund(FEHLER, pfad, "'marken_geprueft' muss ein Datum JJJJ-MM-TT sein."))
+        if a.get("art") == "modell_fahrzeug" and not geprueft:
             b.append(Befund(WARNUNG, pfad, "KI-Fahrzeugmodell: Risiko, reale Formen oder Marken nachzubilden (V4)."))
 
     # Geld nur mit Freigabe
