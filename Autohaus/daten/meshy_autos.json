@@ -46,8 +46,7 @@
     "auto_sportwagen": {"rad": {"vorn": -0.595, "hinten": 0.553, "y": -0.145, "radius": 0.152, "z": [0.278, 0.394]}, "frontscheibe": [0.13, 0.265, 0.275, 0.205], "embleme": [
       {"ende": "hinten", "z": 0.0, "y": 0.093, "rz": 0.022, "ry": 0.022, "fuellung": "lack"},
       {"ende": "hinten", "form": "kasten", "z": 0.02, "y": 0.03, "rz": 0.125, "ry": 0.027, "fuellung": "farbe", "farbe": [70, 72, 76]}]},
-    "auto_super_keil": {"rad": {"vorn": -0.475, "hinten": 0.585, "y": -0.089, "radius": 0.155, "z": [0.282, 0.421]}, "frontscheibe": [0.115, 0.22, 0.285, 0.185], "embleme": [
-      {"ende": "hinten", "z": 0.003, "y": 0.075, "rz": 0.05, "ry": 0.02, "fuellung": "lack"}]},
+    "auto_super_keil": {"rad": {"vorn": -0.56, "hinten": 0.612, "y": -0.117, "radius": 0.152, "z": [0.3, 0.416]}, "frontscheibe": [0.112, 0.233, 0.278, 0.23], "embleme": []},
     "auto_super_rund": {"rad": {"vorn": -0.5, "hinten": 0.602, "y": -0.09, "radius": 0.14, "z": [0.28, 0.4]}, "frontscheibe": [0.09, 0.19, 0.265, 0.165], "embleme": []},
     "auto_hypercar": {"rad": {"vorn": -0.505, "hinten": 0.576, "y": -0.094, "radius": 0.153, "z": [0.273, 0.403]}, "lackfarbe": [214, 215, 220], "frontscheibe": [0.085, 0.16, 0.22, 0.14], "embleme": []},
     "auto_gtcoupe": {"rad": {"vorn": -0.561, "hinten": 0.557, "y": -0.127, "radius": 0.148, "z": [0.284, 0.399]}, "frontscheibe": [0.13, 0.235, 0.265, 0.205], "embleme": [
