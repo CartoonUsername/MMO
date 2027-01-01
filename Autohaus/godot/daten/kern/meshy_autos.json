@@ -2,6 +2,7 @@
   "_hinweis": "AP146 (Vorschlag Claude, autorisiert, V63): Embleme und marken-aehnliche Kuehlergrills der Meshy-Autos uebermalen und je Modell eine Lackmaske erzeugen. Verarbeitet von tools/baue_meshy_autos.py.",
   "_quelle": "Masse aus orthografischen Front- und Heckbildern der Modelle (2026-12-29), Masse in Modelleinheiten: y = Hoehe ueber der Modellmitte, z = seitlich; keine Marktdaten.",
   "version": 1,
+  "_quelle_kombi_grill": "AP165 (V84): Grillmasse am orthografischen Frontbild gemessen (2027-01-01); dunkle Querlamellen statt der senkrechten Chromstreben.",
   "_quelle_rad": "AP147: Radlage je Modell in Modelleinheiten (Front -x), gemessen an den losen Radteilen der Netze; limousine und pickup sind ein Stueck, dort aus den Aufstandspunkten und Bildpruefung.",
   "rad_radius": 0.155,
   "glas_ab_anteil": 0.6,
@@ -20,7 +21,8 @@
       {"ende": "hinten", "z": -0.17, "y": 0.0, "rz": 0.03, "ry": 0.016, "fuellung": "lack"},
       {"ende": "hinten", "form": "kasten", "z": 0.0, "y": 0.022, "rz": 0.068, "ry": 0.028, "fuellung": "farbe", "farbe": [204, 205, 207]}]},
     "auto_kombi": {"rad": {"vorn": -0.587, "hinten": 0.527, "y": -0.169, "radius": 0.145, "z": [0.242, 0.361]}, "embleme": [
-      {"ende": "vorn", "z": 0.0, "y": -0.037, "rz": 0.032, "ry": 0.034, "fuellung": "stege"},
+      {"ende": "vorn", "z": 0.002, "y": -0.043, "rz": 0.178, "ry": 0.045, "potenz": 4, "weit": 1.05, "blick": -0.6, "matt": true, "fuellung": "farbe", "farbe": [40, 43, 48]},
+      {"ende": "vorn", "z": 0.002, "y": -0.04, "rz": 0.162, "ry": 0.032, "potenz": 4, "weit": 1.0, "blick": -0.6, "matt": true, "fuellung": "lamellen", "anzahl": 3, "breite": 0.007, "farbe": [16, 17, 20], "steg": [96, 100, 108]},
       {"ende": "hinten", "z": 0.0, "y": 0.069, "rz": 0.03, "ry": 0.03, "fuellung": "lack"},
       {"ende": "hinten", "form": "kasten", "z": 0.0, "y": 0.012, "rz": 0.07, "ry": 0.024, "fuellung": "farbe", "farbe": [204, 205, 207]}]},
     "auto_suv": {"rad": {"vorn": -0.575, "hinten": 0.575, "y": -0.224, "radius": 0.165, "z": [0.273, 0.397]}, "embleme": [

@@ -120,10 +120,27 @@ def ort_und_ring(e, mn, mx, x, y, z, belegt, normale, weit=1.0):
     """Texel eines Zeichens (weit > 1 greift ueber den Rand) und der Ring darum."""
     vorn = e["ende"] == "vorn"
     nah = x < mn[0] + 0.2 * (mx[0] - mn[0]) if vorn else x > mx[0] - 0.2 * (mx[0] - mn[0])
-    blick = normale[..., 0] < -0.15 if vorn else normale[..., 0] > 0.15
+    schwelle = e.get("blick", 0.15)  # negativ: auch Falten, die zur Seite oder nach hinten zeigen
+    blick = normale[..., 0] < -schwelle if vorn else normale[..., 0] > schwelle
     dz, dy = (z - e["z"]) / e["rz"], (y - e["y"]) / e["ry"]
-    form = np.maximum(np.abs(dz), np.abs(dy)) if e.get("form") == "kasten" else np.hypot(dz, dy)
+    if e.get("form") == "kasten":
+        form = np.maximum(np.abs(dz), np.abs(dy))
+    else:  # "potenz" 2 = Ellipse, groesser = abgerundetes Rechteck
+        p = e.get("potenz", 2)
+        form = (np.abs(dz) ** p + np.abs(dy) ** p) ** (1.0 / p)
     return belegt & nah & blick & (form <= weit), belegt & nah & (form > weit) & (form < weit + 1.0)
+
+
+def saum(bild, ort, belegt, schritte=4):
+    """Zieht die Bemalung ueber den Inselrand, sonst blitzt dort an den Naehten der alte Inhalt durch."""
+    neu, gefuellt = bild.copy(), ort.copy()
+    for _ in range(schritte):
+        for achse, weg in ((0, 1), (0, -1), (1, 1), (1, -1)):
+            nachbar, da = np.roll(neu, weg, achse), np.roll(gefuellt, weg, achse)
+            frei = da & ~gefuellt & ~belegt
+            neu[frei] = nachbar[frei]
+            gefuellt |= frei
+    return neu
 
 
 def glaette(kopf, binaer, material, netzdaten, embleme):
@@ -142,11 +159,15 @@ def glaette(kopf, binaer, material, netzdaten, embleme):
         x, y, z = (np.nan_to_num(lage[..., i]) for i in range(3))
         neu = rgb.copy()
         for e in embleme:
-            ort, ring = ort_und_ring(e, mn, mx, x, y, z, belegt, normale, 1.35)
+            ort, ring = ort_und_ring(e, mn, mx, x, y, z, belegt, normale, e.get("weit", 1.35))
             if art == "normal":
                 neu[ort] = np.array([128, 128, 255], np.float32) / 255.0  # glatte Flaeche
+            elif e.get("matt"):  # Kunststoff: Rauheit (G) 0,55, Metall (B) 0,05
+                neu[ort, 1:] = np.array([0.55, 0.05], np.float32)
             elif ring.any():
                 neu[ort] = np.median(rgb[ring], 0)
+            if e.get("matt"):
+                neu = saum(neu, ort, belegt)
         binaer = schreibe_textur(kopf, binaer, ansicht, neu)
     return binaer
 
@@ -212,12 +233,16 @@ def baue(name, eintrag, cfg):
                 steg = np.mod(y, 0.016) < 0.005
                 neu[ort] = np.array([24, 26, 29], np.float32) / 255.0
                 neu[ort & steg] = np.array([96, 99, 104], np.float32) / 255.0
-            elif art == "stege":  # senkrechte Stege wie beim umgebenden Grill
-                steg = np.mod(z, 0.014) < 0.005
-                neu[ort] = np.array([30, 32, 36], np.float32) / 255.0
-                neu[ort & steg] = np.array([150, 153, 158], np.float32) / 255.0
+            elif art == "lamellen":  # wenige breite Querlamellen mit weicher Kante (AP165)
+                mitten = e["y"] + e["ry"] * np.linspace(-0.5, 0.5, e["anzahl"])
+                abstand = np.min([np.abs(y[ort] - m) for m in mitten], 0)
+                anteil = np.clip((e["breite"] / 2 - abstand) / 0.0025 + 0.5, 0, 1)[:, None]
+                grund, steg = (np.array(e[k], np.float32) / 255.0 for k in ("farbe", "steg"))
+                neu[ort] = grund + (steg - grund) * anteil
             else:
                 raise ValueError(f"{name}: unbekannte Fuellung {art}")
+        if e.get("matt"):
+            neu = saum(neu, ort, belegt)
 
     # Raeder sind nie Lack
     boden = pos[pos[:, 1] < mn[1] + 0.015]
