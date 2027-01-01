@@ -1,0 +1,122 @@
+{
+ "berg_kompakt": {
+  "preview": "01a2d253-0e90-719b-a1b1-09584b6b650c",
+  "refine": "01a2d253-baa0-72f8-a025-ef911dabce6f",
+  "remesh": "01a2d254-5cdf-7454-8b21-5203b3bdff3a"
+ },
+ "berg_pickup": {
+  "preview": "01a2d254-8c8c-70d1-b1bc-af9c09b39fea",
+  "refine": "01a2d255-370c-7722-8c83-65c6094ca61c",
+  "remesh": "01a2d255-d916-7268-be60-e17143271788"
+ },
+ "berg_transporter": {
+  "preview": "01a2d254-7d80-77c3-8459-ff2abf1950e8",
+  "refine": "01a2d255-285f-76e6-b139-76879aa4d548",
+  "remesh": "01a2d256-1a2d-7091-b4ee-d2d68341f6b6"
+ },
+ "kal_klein": {
+  "preview": "01a2d258-2295-7565-ba9a-3526796fab26",
+  "refine": "01a2d258-ce40-703f-b199-33c7ff3d5a3e",
+  "remesh": "01a2d259-70b0-7521-b7f0-d1a0c6647bba"
+ },
+ "kal_kleinst": {
+  "preview": "01a2d257-dfa5-7507-ae97-db0f0dc50ad8",
+  "refine": "01a2d258-8be0-7599-affb-2e2233df672e",
+  "remesh": "01a2d259-7dc1-7471-930b-49ef6aca0271"
+ },
+ "kal_kompakt": {
+  "preview": "01a2d258-3e56-7111-a8f4-668403dcb65c",
+  "refine": "01a2d258-e7d7-767e-86c1-a163d0989bdb",
+  "remesh": "01a2d259-8a3b-7404-9575-265fb1426fac"
+ },
+ "mir_cabrio": {
+  "preview": "01a2d252-d5ba-7799-b8d6-fc59c96a3f25",
+  "refine": "01a2d253-8020-73b0-a797-18036157bc42",
+  "remesh": "01a2d254-220e-77fb-9dc6-662dbd1b1fb4"
+ },
+ "mir_gross": {
+  "preview": "01a2d252-d478-76d3-a1f3-10f450d049da",
+  "refine": "01a2d253-7db8-7081-99e0-cc1c8d5d5c23",
+  "remesh": "01a2d254-1ff7-735c-9815-808d19cce408"
+ },
+ "mir_mittel": {
+  "preview": "01a2d252-d272-736d-b736-a2a23c773bd9",
+  "refine": "01a2d253-837c-73a7-a111-2ed1e00af60b",
+  "remesh": "01a2d254-25bb-73a5-884c-ea1de1b1ab86"
+ },
+ "mir_van": {
+  "preview": "01a2d252-fa18-7263-8e40-eeaa8f7f4ac3",
+  "refine": "01a2d253-aae9-76e9-bdfc-ce91c8d0decc",
+  "remesh": "01a2d254-10bf-7211-a9a3-0fd3624709df"
+ },
+ "mor_suv": {
+  "preview": "01a2d258-8da0-72c1-9f17-0b6bab9274ba",
+  "refine": "01a2d259-3928-7613-98f0-08a777f01ea3",
+  "remesh": "01a2d259-dbee-77f6-b55a-7706f547f85a"
+ },
+ "nir_klein": {
+  "preview": "01a2d254-8fb0-713f-9237-bc87a5e94488",
+  "refine": "01a2d255-39e5-7714-9bbd-561fb0155cea",
+  "remesh": "01a2d255-dc89-76b2-81ab-c59084b5e65d"
+ },
+ "nir_mittel": {
+  "preview": "01a2d254-91fc-722c-ab6a-81df1b01a2c0",
+  "refine": "01a2d255-3dbc-7279-a7dd-84a374ca6090",
+  "remesh": "01a2d255-dfc2-75f1-afe3-4efbaca610ca"
+ },
+ "nir_pickup": {
+  "preview": "01a2d256-4a23-7186-bad1-b1c369e6d4d7",
+  "refine": "01a2d256-f6fb-7668-9408-f2aa406e26d5",
+  "remesh": "01a2d257-99ac-72c0-8175-0f3a9a685ce3"
+ },
+ "nir_suv": {
+  "preview": "01a2d254-c905-76f7-80be-c51d97711450",
+  "refine": "01a2d255-7376-7534-8360-7ab18980847c",
+  "remesh": "01a2d256-65f0-72c7-ac25-25e20db8f3c2"
+ },
+ "nuv_klein": {
+  "preview": "01a2d256-4d0d-7040-90a9-5802bfa99449",
+  "refine": "01a2d256-f947-75aa-af79-190b59eca6d0",
+  "remesh": "01a2d257-ea25-7721-ab1b-700110575ea5"
+ },
+ "nuv_kompakt": {
+  "preview": "01a2d256-82c7-77f0-8f83-81c271df337b",
+  "refine": "01a2d257-2d43-772e-b654-d8a5cd0c4387",
+  "remesh": "01a2d257-d05c-707b-95e1-16bb24eb19dc"
+ },
+ "nuv_mittel": {
+  "preview": "01a2d256-87ed-731f-b9b3-7262b2d43cf5",
+  "refine": "01a2d257-3a73-774a-9600-8d4b4f948dad",
+  "remesh": "01a2d257-dd10-7243-9e0f-6e2c93236726"
+ },
+ "nuv_suv": {
+  "preview": "01a2d256-d375-73b8-bf38-b814aa3705b9",
+  "refine": "01a2d257-7d47-77f0-a6f3-beb70fff082a",
+  "remesh": "01a2d258-1f9d-7529-8e93-722f4d8f0c63"
+ },
+ "vor_golf": {
+  "preview": "01a2d251-7af1-7078-a0b6-fea0d1cc18dd",
+  "refine": "01a2d252-25cc-7298-99ec-12905ac6c344",
+  "remesh": "01a2d252-8c5d-73d6-975a-ac9eac2eb336"
+ },
+ "vor_klein": {
+  "preview": "01a2d251-7b2e-7301-a9e5-2fe353d4c8fe",
+  "refine": "01a2d252-274d-7445-9d0b-b9486d22fa6c",
+  "remesh": "01a2d252-c9c0-7527-87f6-fb92f2e5e07d"
+ },
+ "vor_mittel": {
+  "preview": "01a2d251-7b5e-70ee-9ed5-da20724030f1",
+  "refine": "01a2d252-266f-7715-b0ae-8dac9a0ee028",
+  "remesh": "01a2d252-8d39-74da-acda-075ec05d891e"
+ },
+ "vor_transporter": {
+  "preview": "01a2d251-7a98-761b-8a13-5c778216f566",
+  "refine": "01a2d252-28d4-75f7-908d-43f3fbee9411",
+  "remesh": "01a2d252-8f8d-750d-865a-77ba1d204f03"
+ },
+ "vor_van": {
+  "preview": "01a2d251-7b50-75e8-a663-386971a4f9e1",
+  "refine": "01a2d252-2a34-7066-8803-60dbb014a3a5",
+  "remesh": "01a2d252-913a-70d3-a393-eb7aa79b31c4"
+ }
+}
