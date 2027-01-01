@@ -12,11 +12,7 @@ var kamera: Camera3D
 var kamera_art := 0            ## 0 hinten, 1 nah, 2 hoch
 var karte_an := false
 var markierung: MeshInstance3D
-var hud_ort: Label
-var hud_tempo: Label
-var hud_gang: Label             ## AP24: Gang und Drehzahl
-var hud_auto: Label
-var hud_spuerbar: Label
+var hud: FahrHud               ## AP172: Anzeige beim Fahren und Gehen
 var spuerbar: Array = []
 var _hud_takt := 0.0
 var umwelt: Environment
@@ -24,8 +20,6 @@ var verkehr: Verkehr
 var _hund_saetze := 0              ## AP109: abwechselnd die beiden Saetze der Hundehalter
 const HUND_NAH_M := 2.2
 var probe_liste: ProbefahrtListe      ## nur waehrend einer Probefahrt (ProbefahrtAuftrag)
-var hud_probe: Label
-var hilfe: Label
 var spiel: KernSpiel                 ## Stand aus platz_1 (oder Vorschau); Ortsaktionen wirken darauf und speichern
 var spiel_aus_stand := false
 var ortsaktionen: Array = []         ## je Ort: {ort, aktion, einfahrt: Vector3}
@@ -36,7 +30,6 @@ var ort_meldung := ""
 var ort_bericht: Array = []          ## zuletzt gelesener Marktbericht am aktuellen Ort
 var _ort_takt := 0.0
 var _fahrsekunden := 0.0              ## gefahrene Zeit seit dem letzten Abgleich mit der Tagesuhr (1 s = 1 Spielminute)
-var hud_uhr: Label
 var _requisit_ort := Vector3.INF  ## AP129: Lage des ersten Reifenstapels (fuer die Nahkamera der Bildlaeufe)
 var _baum_ort := Vector3.INF  ## AP129c: Lage des ersten Probebaums (Nahkamera der Bildlaeufe)
 var _uhr_fest := -1.0  ## AP125: bei --uhr zeigt das HUD dieselbe Zeit wie das Licht
@@ -1423,6 +1416,8 @@ func _unhandled_input(e: InputEvent) -> void:
 				aktiv.aufrichten()
 		KEY_C:
 			kamera_art = (kamera_art + 1) % 3
+		KEY_H:
+			hud.hilfe_umschalten()
 		KEY_M:
 			karte_an = not karte_an
 			_kamera_setzen(true)
@@ -1448,19 +1443,6 @@ func _unhandled_input(e: InputEvent) -> void:
 
 
 # ------------------------------------------------------------------ Anzeige
-## Rechtsbuendig am rechten unteren Rand, waechst nach links (oben/unten: Abstand vom unteren Rand).
-func _rechts_unten(l: Label, oben: float, unten: float) -> void:
-	l.anchor_left = 1.0
-	l.anchor_right = 1.0
-	l.anchor_top = 1.0
-	l.anchor_bottom = 1.0
-	l.offset_left = -420.0
-	l.offset_right = -24.0
-	l.offset_top = oben
-	l.offset_bottom = unten
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-
-
 func _label(groesse: int, farbe: Color = Color(0.92, 0.94, 0.97)) -> Label:
 	var l := Label.new()
 	l.add_theme_font_size_override("font_size", groesse)
@@ -1470,57 +1452,19 @@ func _label(groesse: int, farbe: Color = Color(0.92, 0.94, 0.97)) -> Label:
 	return l
 
 
-## Halbdurchsichtige, abgerundete Tafel hinter dem HUD-Text (AP125).
-func _hud_tafel() -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.05, 0.07, 0.10, 0.62)
-	sb.border_color = Color(0.98, 0.84, 0.48, 0.55)
-	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(8)
-	sb.content_margin_left = 14.0
-	sb.content_margin_right = 14.0
-	sb.content_margin_top = 8.0
-	sb.content_margin_bottom = 8.0
-	return sb
-
-
 func _hud() -> void:
-	var ebene := CanvasLayer.new()
-	add_child(ebene)
-	var tafel := PanelContainer.new()  # AP125: HUD auf einer Tafel statt losem Text
-	tafel.position = Vector2(16, 12)
-	tafel.add_theme_stylebox_override("panel", _hud_tafel())
-	ebene.add_child(tafel)
-	var oben := VBoxContainer.new()
-	tafel.add_child(oben)
-	hud_ort = _label(22)
-	oben.add_child(hud_ort)
-	hud_auto = _label(16)
-	oben.add_child(hud_auto)
-	hud_spuerbar = _label(15, Color(0.98, 0.84, 0.48))
-	oben.add_child(hud_spuerbar)
-	hud_probe = _label(16, Color(0.92, 0.94, 0.97))
-	hud_probe.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	hud_probe.position = Vector2(-470, 14)
-	hud_probe.custom_minimum_size.x = 450
-	hud_probe.visible = probe_liste != null
-	hud_probe.add_theme_stylebox_override("normal", _hud_tafel())
-	ebene.add_child(hud_probe)
-	hud_uhr = _label(22)
-	_rechts_unten(hud_uhr, -168.0, -134.0)
-	ebene.add_child(hud_uhr)
-	hud_tempo = _label(40)
-	_rechts_unten(hud_tempo, -130.0, -78.0)
-	ebene.add_child(hud_tempo)
-	hud_gang = _label(20)
-	_rechts_unten(hud_gang, -76.0, -48.0)
-	ebene.add_child(hud_gang)
-	hilfe = _label(13, Color(0.8, 0.84, 0.88))
+	hud = FahrHud.new()
+	add_child(hud)
+	var orte := PackedVector2Array()
+	for e in ortsaktionen:
+		orte.append(Vector2(e["einfahrt"].x, e["einfahrt"].z))
+	hud.karte.lade(bauer.karte, orte)
+	hud.karte.norden_wort = T.t("welt.hud_norden.zeile")
+	hud.tacho.einheit = T.t("welt.hud_einheit.zeile")
+	hud.tacho.gang_wort = T.t("welt.hud_gang.zeile")
+	hud.tacho.skala_wort = T.t("welt.hud_drehzahl.zeile")
+	hud.hilfe_hinweis.text = T.t("welt.hud_hilfe.hinweis")
 	_hilfe_text()
-	hilfe.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	hilfe.position = Vector2(20, -34)
-	hilfe.grow_vertical = Control.GROW_DIRECTION_BEGIN  # AP154: die Quellenzeile der Karte waechst nach oben
-	ebene.add_child(hilfe)
 
 
 ## Kamera hinter der Figur; sie dreht sich langsam in die Laufrichtung, Q und E drehen sie selbst (AP25).
@@ -1546,11 +1490,11 @@ func _kamera_zu_fuss(sofort: bool, delta: float) -> void:
 
 
 func _hilfe_text() -> void:
-	hilfe.text = T.t("welt.probefahrt_steuerung.zeile") if probe_liste != null else (
+	var text := T.t("welt.probefahrt_steuerung.zeile") if probe_liste != null else (
 		T.t("welt.steuerung_zu_fuss.zeile") if figur != null else T.t("welt.steuerung.zeile"))
-
-	if karte_an:  # AP154: Quellenangabe der Kartendaten (ODbL)
-		hilfe.text += "\n" + T.t("welt.kartenquelle.zeile")
+	if karte_an:  # AP154: Quellenangabe der Kartendaten (ODbL), bleibt stehen
+		text += "\n" + T.t("welt.kartenquelle.zeile")
+	hud.hilfe_setzen(text, karte_an)
 
 
 ## F: aus dem stehenden Auto aussteigen (links neben der Fahrertuer) oder in das naechste Auto einsteigen.
@@ -1615,13 +1559,11 @@ func _process(delta: float) -> void:
 			if hund.x != INF and bauer.menschen.sagen(hund + Vector3(0, 2.2, 0),
 					T.t("welt.hund_tut_nichts.zeile" if _hund_saetze % 2 == 0 else "welt.hund_schnuppern.zeile")):
 				_hund_saetze += 1
-	hud_tempo.text = T.t("welt.tempo.zeile", {"kmh": int(round(spieler_tempo()))})
+	_hud_fahrt(delta)
 	if klang != null:
 		var dz: float = aktiv.antrieb.drehzahl if aktiv.antrieb != null else 800.0
 		klang.aktualisiere(delta, dz, figur == null, Licht._regen, Licht.abend_wert, _land)
 		klang.atmosphaere(delta, _land, Licht.abend_wert, Licht._regen)
-	hud_gang.text = T.t("welt.gang.zeile", {"gang": aktiv.gang_text(),
-		"drehzahl": int(round(aktiv.antrieb.drehzahl / 50.0)) * 50}) if figur == null and aktiv.antrieb != null else ""
 	if spiel != null and spiel.konfig.get("tagesuhr", false) and probe_liste == null:
 		var jetzt := spiel.uhr_minuten + int(_fahrsekunden)
 		if klang != null and jetzt / 60 != _letzte_stunde:  # AP102: Glocken zur vollen Stunde (nicht beim Start)
@@ -1631,10 +1573,10 @@ func _process(delta: float) -> void:
 		if _licht_minute != INF and absf(jetzt - _licht_minute) >= 2.0:
 			_licht_minute = jetzt
 			Licht.tageszeit(float(jetzt))
-		hud_uhr.text = T.t("welt.feierabend.zeile") if jetzt >= int(KernSpiel.TAGESUHR["feierabend"]) \
-			else T.t("welt.uhr.zeile", {"uhr": "%d:%02d" % [jetzt / 60, jetzt % 60]})  # text-ok: Uhrzeitformat
+		hud.zeige(hud.uhr, T.t("welt.feierabend.zeile") if jetzt >= int(KernSpiel.TAGESUHR["feierabend"]) \
+			else T.t("welt.uhr.zeile", {"uhr": "%d:%02d" % [jetzt / 60, jetzt % 60]}))  # text-ok: Uhrzeitformat
 	if _uhr_fest >= 0.0:
-		hud_uhr.text = T.t("welt.uhr.zeile", {"uhr": "%d:%02d" % [int(_uhr_fest) / 60, int(_uhr_fest) % 60]})  # text-ok: Uhrzeitformat
+		hud.zeige(hud.uhr, T.t("welt.uhr.zeile", {"uhr": "%d:%02d" % [int(_uhr_fest) / 60, int(_uhr_fest) % 60]}))  # text-ok: Uhrzeitformat
 	_hud_takt -= delta
 	if _hud_takt > 0.0:
 		return
@@ -1649,34 +1591,55 @@ func _process(delta: float) -> void:
 	var strasse := _name_aus("strassen", strasse_id) if strasse_id != "" and not strasse_id.begins_with("verbindung_") else ""
 	if strasse == "" and strasse_id == "":
 		strasse = T.t("welt.abseits.zeile")
-	var text := T.t("welt.ort.zeile", {"region": region if region != "" else "Grauthal", "strasse": strasse}).trim_suffix("  ·  ")  # text-ok: Eigenname
+	hud.zeige(hud.ort, region if region != "" else "Grauthal")  # text-ok: Eigenname
+	hud.zeige(hud.strasse, strasse)
 	var ort := bauer.ort_bei(p)
-	if ort != "":
-		text += "\n" + T.t("welt.in_der_naehe.zeile", {"ort": _name_aus("orte", ort)})
+	hud.zeige(hud.naehe, T.t("welt.in_der_naehe.zeile", {"ort": _name_aus("orte", ort)}) if ort != "" else "")
+	hud.zeige(hud.ziel, T.t("welt.ziel.zeile", {"ort": ziel_name, "meter": int(ziel_entfernung())})
+		if ziel_pos != Vector3.INF else "")
 	_rempler_s -= 0.3
-	if _rempler_s > 0.0:
-		text += "\n" + T.t("welt.angefahren.zeile")
-	if ziel_pos != Vector3.INF:
-		text += "\n" + T.t("welt.ziel.zeile", {"ort": ziel_name, "meter": int(ziel_entfernung())})
 	_start_hinweis_s -= 0.3
-	if _start_hinweis_s > 0.0 and anreise:
-		text += "\n" + T.t("welt.anreise_start.zeile", {"vorname": str(Startwahl.charakter.get("vorname", ""))})
-	hud_ort.text = text
-	hud_auto.text = T.t("welt.zu_fuss.zeile") if figur != null else T.t("welt.fahrzeug.zeile", {"fahrzeug": aktiv.titel})
-	var zeilen: Array = [T.t("welt.spuerbar.titel") + ":"]
-	if spuerbar.is_empty():
-		zeilen.append(T.t("welt.nichts_spuerbar.zeile"))
-	for s in spuerbar:
-		zeilen.append("· " + T.t(s))
-	hud_spuerbar.text = "\n".join(zeilen)
+	var meldung := ""
+	if _rempler_s > 0.0:
+		meldung = T.t("welt.angefahren.zeile")
+	elif _start_hinweis_s > 0.0 and anreise:
+		meldung = T.t("welt.anreise_start.zeile", {"vorname": str(Startwahl.charakter.get("vorname", ""))})
+	hud.zeige(hud.meldung, meldung)
+	hud.zeige(hud.kasse, T.t("welt.hud_kasse.zeile", {"betrag": T.eur(spiel.kasse_cent)}) if spiel != null and spiel_aus_stand else "")
+	hud.zeige(hud.zu_fuss, T.t("welt.zu_fuss.zeile") if figur != null else "")
+	hud.zeige(hud.fahrzeug, aktiv.titel if figur == null else "")
+	var zeilen: Array = []
+	if figur == null and (not spuerbar.is_empty() or probe_liste != null):  # ohne Befund bleibt das Feld weg
+		zeilen.append(T.t("welt.spuerbar.titel") + ":")
+		if spuerbar.is_empty():
+			zeilen.append(T.t("welt.nichts_spuerbar.zeile"))
+		for s in spuerbar:
+			zeilen.append("· " + T.t(s))
+	hud.zeige(hud.spuerbar, "\n".join(zeilen))
+	var p_zeilen: Array = []
 	if probe_liste != null:
-		var p_zeilen: Array = [T.t("welt.probefahrt.titel", {"fahrzeug": aktiv.titel})]
+		p_zeilen.append(T.t("welt.probefahrt.titel", {"fahrzeug": aktiv.titel}))
 		for bt in ProbefahrtListe.TESTS:
 			var test := "welt.probefahrt_test_%s.zeile" % bt  # alle Tests: test_texte.gd
 			p_zeilen.append(("✓  " if probe_liste.erledigt.has(bt) else "○  ") + T.t(test))
 		p_zeilen.append(T.t("welt.probefahrt_strecke.zeile", {"meter": int(probe_liste.strecke_m),
 			"mindest": int(ProbefahrtListe.MINDEST_STRECKE_M)}))
-		hud_probe.text = "\n".join(p_zeilen)
+	hud.zeige(hud.probe, "\n".join(p_zeilen))
+
+
+## Jedes Bild: Tacho und Minikarte folgen dem Auto oder der Figur.
+func _hud_fahrt(delta: float) -> void:
+	var zu_fuss := figur != null
+	hud.modus(karte_an, zu_fuss)
+	if karte_an:
+		return
+	var tempo := spieler_tempo()
+	if not zu_fuss and aktiv.antrieb != null:
+		hud.tacho.setze(int(round(tempo)), aktiv.antrieb.drehzahl, aktiv.antrieb.u_max, aktiv.gang_text())
+	var blick := -kamera.global_transform.basis.z
+	var wo := spieler().global_position
+	var ziel := Vector2(ziel_pos.x, ziel_pos.z) if ziel_pos != Vector3.INF else Vector2.INF
+	hud.karte.stand(Vector2(wo.x, wo.z), Vector2(blick.x, blick.z), ziel, tempo, delta)
 
 
 func _name_aus(liste: String, id: String) -> String:

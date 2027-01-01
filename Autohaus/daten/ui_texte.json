@@ -4002,11 +4002,6 @@
       "en": "Handed over. The money is in, the car is gone. Carry on with another car (Tab).",
       "bildschirm": "welt"
     },
-    "welt.fahrzeug.zeile": {
-      "de": "Du fährst: {fahrzeug}",
-      "en": "You are driving: {fahrzeug}",
-      "bildschirm": "welt"
-    },
     "welt.feierabend.zeile": {
       "de": "Feierabend: Orte haben geschlossen, fahren geht trotzdem.",
       "en": "Closing time: places are shut, but you can still drive.",
@@ -4067,6 +4062,38 @@
       "de": "HU vorführen: {kosten}",
       "en": "Present for test: {kosten}",
       "bildschirm": "welt"
+    },
+    "welt.hud_drehzahl.zeile": {
+      "de": "U/min × 1000",
+      "en": "rpm × 1000",
+      "bildschirm": "welt"
+    },
+    "welt.hud_einheit.zeile": {
+      "de": "km/h",
+      "en": "km/h",
+      "bildschirm": "welt",
+      "gleich_ok": true
+    },
+    "welt.hud_gang.zeile": {
+      "de": "Gang",
+      "en": "Gear",
+      "bildschirm": "welt"
+    },
+    "welt.hud_hilfe.hinweis": {
+      "de": "H: Steuerung zeigen",
+      "en": "H: show controls",
+      "bildschirm": "welt"
+    },
+    "welt.hud_kasse.zeile": {
+      "de": "Kasse {betrag}",
+      "en": "Cash {betrag}",
+      "bildschirm": "welt"
+    },
+    "welt.hud_norden.zeile": {
+      "de": "N",
+      "en": "N",
+      "bildschirm": "welt",
+      "gleich_ok": true
     },
     "welt.in_der_naehe.zeile": {
       "de": "In der Nähe: {ort}",
@@ -4173,12 +4200,6 @@
       "en": "Explore Grauthal",
       "bildschirm": "hof"
     },
-    "welt.ort.zeile": {
-      "de": "{region}  ·  {strasse}",
-      "en": "{region}  ·  {strasse}",
-      "bildschirm": "welt",
-      "gleich_ok": true
-    },
     "welt.ortsaktion.titel": {
       "de": "Du bist bei: {ort} ({aktion})",
       "en": "You are at: {ort} ({aktion})",
@@ -4278,12 +4299,6 @@
       "de": "W/S: Gas und Bremse  ·  A/D: lenken  ·  Leertaste: Handbremse  ·  F: aussteigen  ·  Tab: anderes Auto  ·  R: aufrichten  ·  C: Kamera  ·  M: Karte  ·  Esc: zurück zum Hof",
       "en": "W/S: throttle and brake  ·  A/D: steer  ·  Space: handbrake  ·  F: get out  ·  Tab: other car  ·  R: reset  ·  C: camera  ·  M: map  ·  Esc: back to the yard",
       "bildschirm": "welt"
-    },
-    "welt.tempo.zeile": {
-      "de": "{kmh} km/h",
-      "en": "{kmh} km/h",
-      "bildschirm": "welt",
-      "gleich_ok": true
     },
     "welt.uhr.zeile": {
       "de": "{uhr} Uhr",
@@ -4428,11 +4443,6 @@
     "welt.zu_fuss.zeile": {
       "de": "Du bist zu Fuß unterwegs.",
       "en": "You are on foot.",
-      "bildschirm": "welt"
-    },
-    "welt.gang.zeile": {
-      "de": "Gang {gang}  ·  {drehzahl} U/min",
-      "en": "Gear {gang}  ·  {drehzahl} rpm",
       "bildschirm": "welt"
     },
     "werkstatt.abgelehnt.meldung": {
