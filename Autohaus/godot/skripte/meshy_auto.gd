@@ -167,6 +167,7 @@ static func _lackmaterial(id: String, roh: Mesh, plan: Dictionary, lack: Color, 
 	m.set_shader_parameter("tex_normal", quelle.normal_texture)
 	m.set_shader_parameter("tex_orm", quelle.roughness_texture)
 	m.set_shader_parameter("farbe", lack)
+	m.set_shader_parameter("hoehe", float(plan["hoehe"]))
 	m.set_shader_parameter("rauheit", clampf(0.46 - glanz * 0.24, 0.16, 0.9))
 	m.set_shader_parameter("metall", 0.10 + glanz * 0.12)
 	m.set_shader_parameter("klarlack", clampf(glanz, 0.0, 1.0))

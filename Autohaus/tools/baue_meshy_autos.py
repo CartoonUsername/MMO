@@ -59,6 +59,31 @@ def feld(kopf, binaer, nr):
     return np.frombuffer(binaer, typ, a["count"] * spalten, start).reshape(a["count"], spalten)
 
 
+def falten_glaetten(kopf, binaer, nr, pos, nrm, embleme):
+    """Unter neu gemalten Grills hat das Netz noch die Falten der alten Streben: Eckennormalen dort angleichen."""
+    neu = nrm.copy()
+    mn, mx = pos.min(0), pos.max(0)
+    for e in embleme:
+        if not e.get("matt"):
+            continue
+        vorn = e["ende"] == "vorn"
+        nah = pos[:, 0] < mn[0] + 0.2 * (mx[0] - mn[0]) if vorn else pos[:, 0] > mx[0] - 0.2 * (mx[0] - mn[0])
+        p = e.get("potenz", 2)
+        form = (np.abs((pos[:, 2] - e["z"]) / e["rz"]) ** p + np.abs((pos[:, 1] - e["y"]) / e["ry"]) ** p) ** (1.0 / p)
+        anteil = np.where(nah, np.clip((1.5 - form) / 0.35, 0, 1), 0)[:, None]
+        blick = neu[nah & (form <= 1.15)]
+        blick = blick[(blick[:, 0] < 0) == vorn]  # nur nach aussen zeigende bestimmen die Richtung
+        if not len(blick):
+            continue
+        mittel = blick.sum(0) / np.linalg.norm(blick.sum(0))
+        neu = neu * (1 - anteil) + mittel * anteil
+        neu /= np.maximum(np.linalg.norm(neu, axis=1, keepdims=True), 1e-9)
+    a = kopf["accessors"][nr]
+    start = kopf["bufferViews"][a["bufferView"]].get("byteOffset", 0) + a.get("byteOffset", 0)
+    daten = neu.astype(np.float32).tobytes()
+    return binaer[:start] + daten + binaer[start + len(daten):]
+
+
 def lage_je_texel(pos, nrm, uv, ecken, breite, hoehe):
     """3D-Lage und Normale je Texel (NaN, wo die Textur nicht benutzt wird)."""
     lage = np.full((hoehe, breite, 3), np.nan, np.float32)
@@ -98,6 +123,37 @@ def ausweiten(werte, gefuellt, schritte=8):
             werte[neu] = nachbar[neu]
             gefuellt |= neu
     return werte
+
+
+def kasten_mittel(a, r):
+    """Mittelwert im Quadrat mit Halbkante r (ueber Summentabelle, ohne scipy)."""
+    n = 2 * r + 1
+    s = np.pad(a.astype(np.float64), ((r + 1, r), (r + 1, r)), mode="edge").cumsum(0).cumsum(1)
+    return (s[n:, n:] - s[:-n, n:] - s[n:, :-n] + s[:-n, :-n]) / (n * n)
+
+
+def scheiben_schliessen(glas, frei, belegt):
+    """Gemalte Spiegelungen gelten oft als Lack und lassen Flecken und Strichellinien in den Scheiben: Loecher schliessen."""
+    anteil = lambda a, r: kasten_mittel(a & belegt, r) / np.maximum(kasten_mittel(belegt, r), 1e-9)
+    weit = (kasten_mittel(glas, 4) > 1e-6) & frei
+    zu = glas | (frei & (anteil(weit | ~frei & glas, 4) > 0.999))
+    return zu | (frei & (anteil(zu, 8) > 0.6))
+
+
+def verlaufen(bild, ort, belegt, schritte=300):
+    """Fuellt ort weich aus seinen Raendern, damit eine uebermalte Stelle nicht als Fleck stehen bleibt."""
+    neu = bild.copy()
+    ys, xs = np.nonzero(ort)
+    if not len(ys):
+        return neu
+    f = (slice(max(ys.min() - 1, 0), ys.max() + 2), slice(max(xs.min() - 1, 0), xs.max() + 2))
+    teil, innen, gilt = neu[f], ort[f], (belegt | ort)[f].astype(np.float32)[..., None]
+    wege = ((0, 1), (0, -1), (1, 1), (1, -1))
+    zahl = sum(np.roll(gilt, w, a) for a, w in wege)
+    for _ in range(schritte):
+        mittel = sum(np.roll(teil * gilt, w, a) for a, w in wege) / np.maximum(zahl, 1.0)
+        teil[innen] = mittel[innen]
+    return neu
 
 
 def textur(kopf, binaer, nr):
@@ -159,15 +215,15 @@ def glaette(kopf, binaer, material, netzdaten, embleme):
         x, y, z = (np.nan_to_num(lage[..., i]) for i in range(3))
         neu = rgb.copy()
         for e in embleme:
-            ort, ring = ort_und_ring(e, mn, mx, x, y, z, belegt, normale, e.get("weit", 1.35))
+            ort, _ = ort_und_ring(e, mn, mx, x, y, z, belegt, normale, e.get("weit", 1.35))
+            if not e.get("matt"):  # weich aus dem Rand: eine platt gesetzte Stelle steht sonst als Fleck im Glanz
+                neu = verlaufen(neu, ort, belegt)
+                continue
             if art == "normal":
                 neu[ort] = np.array([128, 128, 255], np.float32) / 255.0  # glatte Flaeche
-            elif e.get("matt"):  # Kunststoff: Rauheit (G) 0,55, Metall (B) 0,05
+            else:  # Kunststoff: Rauheit (G) 0,55, Metall (B) 0,05
                 neu[ort, 1:] = np.array([0.55, 0.05], np.float32)
-            elif ring.any():
-                neu[ort] = np.median(rgb[ring], 0)
-            if e.get("matt"):
-                neu = saum(neu, ort, belegt)
+            neu = saum(neu, ort, belegt)
         binaer = schreibe_textur(kopf, binaer, ansicht, neu)
     return binaer
 
@@ -224,17 +280,15 @@ def baue(name, eintrag, cfg):
         if art == "lack":
             ring &= ist_lack
             neu[ort] = np.median(rgb[ring], 0) if ring.any() else lack
+            neu = verlaufen(neu, ort, belegt)
             lack_bereich |= ort
         else:
             lack_bereich &= ~ort
             if art == "farbe":
                 neu[ort] = np.array(e["farbe"], np.float32) / 255.0
-            elif art == "gitter":  # waagerechte Lamellen
-                steg = np.mod(y, 0.016) < 0.005
-                neu[ort] = np.array([24, 26, 29], np.float32) / 255.0
-                neu[ort & steg] = np.array([96, 99, 104], np.float32) / 255.0
             elif art == "lamellen":  # wenige breite Querlamellen mit weicher Kante (AP165)
-                mitten = e["y"] + e["ry"] * np.linspace(-0.5, 0.5, e["anzahl"])
+                n = e["anzahl"]
+                mitten = e["y"] + e["ry"] * (np.linspace(-0.5, 0.5, n) if n > 1 else np.zeros(1))
                 abstand = np.min([np.abs(y[ort] - m) for m in mitten], 0)
                 anteil = np.clip((e["breite"] / 2 - abstand) / 0.0025 + 0.5, 0, 1)[:, None]
                 grund, steg = (np.array(e[k], np.float32) / 255.0 for k in ("farbe", "steg"))
@@ -252,8 +306,10 @@ def baue(name, eintrag, cfg):
         rad = (np.hypot(x - cx, y - (mn[1] + r)) < r) & (np.abs(z) > 0.55 * mx[2])
         lack_bereich &= ~rad
     # Glas: oberhalb der Guertellinie alles Unbunte, das kein Lack ist
-    glas = belegt & (anteil_y > eintrag.get("glas_ab_anteil", cfg["glas_ab_anteil"])) & ~lack_bereich & (np.abs(cb) + np.abs(cr) < 0.09)
-    lack_bereich &= belegt
+    oben = belegt & (anteil_y > eintrag.get("glas_ab_anteil", cfg["glas_ab_anteil"]))
+    glas = oben & ~lack_bereich & (np.abs(cb) + np.abs(cr) < 0.09)
+    glas = scheiben_schliessen(glas, oben, belegt)
+    lack_bereich &= belegt & ~glas
 
     _l, _cb, _cr = farbraum(neu)
     schatten = np.clip(_l / max(float(l0), 0.05) * 0.5, 0, 1)
@@ -262,6 +318,7 @@ def baue(name, eintrag, cfg):
     Image.fromarray((maske * 255 + 0.5).astype(np.uint8)).save(ORDNER / f"{name}_maske.png", optimize=True)
 
     netzdaten = (pos.copy(), nrm.copy(), uv.copy(), ecken.copy())
+    binaer = falten_glaetten(kopf, binaer, netz["attributes"]["NORMAL"], netzdaten[0], netzdaten[1], eintrag.get("embleme", []))
     binaer = schreibe_textur(kopf, binaer, ansicht, neu)
     binaer = glaette(kopf, binaer, material, netzdaten, eintrag.get("embleme", []))
     kopf["asset"].setdefault("extras", {})["autohaus_bereinigt"] = True
