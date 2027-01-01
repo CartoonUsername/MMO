@@ -118,5 +118,11 @@
   "preview": "01a2d251-7b50-75e8-a663-386971a4f9e1",
   "refine": "01a2d252-2a34-7066-8803-60dbb014a3a5",
   "remesh": "01a2d252-913a-70d3-a393-eb7aa79b31c4"
+ },
+ "vor_golf2": {
+  "preview": "01a2d275-cab5-7542-a8ea-4252a281831d",
+  "refine": "01a2d276-9343-73df-a3d4-15d2ae992db9",
+  "ai_model": "meshy-t2.5",
+  "credits": 15
  }
 }
