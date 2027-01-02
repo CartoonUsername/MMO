@@ -708,18 +708,17 @@
     {"id": "verbindung_lindhafen_o4", "breite": 8, "linie": [[-4400, 40], [-3620, 40]]},
     {"id": "verbindung_lindhafen_o5", "breite": 8, "linie": [[-4400, 180], [-3620, 180]]},
     {"id": "verbindung_lindhafen_o6", "breite": 8, "linie": [[-4400, 320], [-3620, 320]]},
-    {"id": "verbindung_mitte_n1", "breite": 8, "neubau": true, "linie": [[360, -400], [360, -260], [360, -130], [360, 0], [360, 140], [360, 280]]},
-    {"id": "verbindung_mitte_n2", "breite": 8, "neubau": true, "linie": [[500, -400], [500, -260], [500, -130], [500, 0], [500, 140], [500, 280]]},
-    {"id": "verbindung_mitte_n3", "breite": 8, "neubau": true, "linie": [[640, -400], [640, -260], [640, -130], [640, 0], [640, 140], [640, 280]]},
-    {"id": "verbindung_mitte_n4", "breite": 8, "neubau": true, "linie": [[780, -400], [780, -260], [780, -130], [780, 0], [780, 140], [780, 280]]},
-    {"id": "verbindung_mitte_n5", "breite": 8, "neubau": true, "linie": [[900, -400], [900, -260], [900, -130], [900, 0], [900, 140], [900, 280]]},
-    {"id": "verbindung_mitte_o1", "breite": 8, "neubau": true, "linie": [[360, -400], [500, -400], [640, -400], [780, -400], [900, -400]]},
-    {"id": "verbindung_mitte_o2", "breite": 8, "neubau": true, "linie": [[360, -260], [500, -260], [640, -260], [780, -260], [900, -260]]},
-    {"id": "verbindung_mitte_o3", "breite": 8, "neubau": true, "linie": [[360, -130], [500, -130], [640, -130], [780, -130], [900, -130]]},
-    {"id": "verbindung_mitte_o4", "breite": 8, "neubau": true, "linie": [[360, 0], [500, 0], [640, 0], [780, 0], [900, 0]]},
-    {"id": "verbindung_mitte_o5", "breite": 8, "neubau": true, "linie": [[360, 140], [500, 140], [640, 140], [780, 140], [900, 140]]},
-    {"id": "verbindung_mitte_o6", "breite": 8, "neubau": true, "linie": [[360, 280], [500, 280], [640, 280], [780, 280], [900, 280]]},
-    {"id": "verbindung_mitte_ratsbogen", "breite": 8, "neubau": true, "linie": [[230, 0], [360, 0]]},
+    {"id": "verbindung_mitte_n1", "breite": 8, "neubau": true, "linie": [[520, -440], [520, -300], [520, -150], [520, 0], [520, 150]]},
+    {"id": "verbindung_mitte_n2", "breite": 8, "neubau": true, "linie": [[640, -440], [640, -300], [640, -150], [640, 0], [640, 150]]},
+    {"id": "verbindung_mitte_n3", "breite": 8, "neubau": true, "linie": [[760, -440], [760, -300], [760, -150], [760, 0], [760, 150]]},
+    {"id": "verbindung_mitte_n4", "breite": 8, "neubau": true, "linie": [[880, -440], [880, -300], [880, -150], [880, 0], [880, 150]]},
+    {"id": "verbindung_mitte_n5", "breite": 8, "neubau": true, "linie": [[1000, -440], [1000, -300], [1000, -150], [1000, 0], [1000, 150]]},
+    {"id": "verbindung_mitte_o1", "breite": 8, "neubau": true, "linie": [[520, -440], [640, -440], [760, -440], [880, -440], [1000, -440]]},
+    {"id": "verbindung_mitte_o2", "breite": 8, "neubau": true, "linie": [[520, -300], [640, -300], [760, -300], [880, -300], [1000, -300]]},
+    {"id": "verbindung_mitte_o3", "breite": 8, "neubau": true, "linie": [[520, -150], [640, -150], [760, -150], [880, -150], [1000, -150]]},
+    {"id": "verbindung_mitte_o4", "breite": 8, "neubau": true, "linie": [[520, 0], [640, 0], [760, 0], [880, 0], [1000, 0]]},
+    {"id": "verbindung_mitte_o5", "breite": 8, "neubau": true, "linie": [[520, 150], [640, 150], [760, 150], [880, 150], [1000, 150]]},
+    {"id": "verbindung_mitte_ratsbogen", "breite": 8, "neubau": true, "linie": [[230, 0], [520, 0]]},
     {
       "id": "verbindung_dornebruecke",
       "breite": 14,
@@ -2671,7 +2670,7 @@
     "betonfarben": [[0.80, 0.78, 0.73], [0.70, 0.66, 0.60], [0.62, 0.40, 0.32], [0.86, 0.85, 0.82], [0.55, 0.57, 0.60]],
     "gebiete": [
       {"region": "lindhafen", "mitte": [-4080, -110], "kern_m": 230, "radius_m": 460, "anzahl": 70, "hoehe_kern": [80, 150], "hoehe_rand": [38, 75]},
-      {"region": "grauthal_mitte", "mitte": [620, -60], "kern_m": 180, "radius_m": 480, "anzahl": 18, "hoehe_kern": [48, 85], "hoehe_rand": [28, 48]}
+      {"region": "grauthal_mitte", "mitte": [760, -140], "kern_m": 180, "radius_m": 480, "anzahl": 18, "hoehe_kern": [48, 85], "hoehe_rand": [28, 48]}
     ]
   },
   "hinterhaeuser": {
