@@ -108,6 +108,7 @@ func _alle_fenster() -> Array:
 		[s.erfolge_fenster, func(): s.erfolge_fenster.oeffne(s.spiel, s.kanon)],
 		[s.auftraege_fenster, func(): s.auftraege_fenster.oeffne(s.spiel, s.kanon)],
 		[s.bau_fenster, func(): s.bau_fenster.oeffne(s.spiel, s.kanon)],
+		[s.figur_fenster, func(): if s.spiel.charakter != null: s.figur_fenster.zeige(s.spiel, s.kanon)],
 	]
 
 

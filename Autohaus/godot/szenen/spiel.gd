@@ -29,6 +29,7 @@ var auktion_knopf: Button
 var boerse_fenster: BoerseFenster
 var abend_fenster: AbendFenster
 var pause_fenster: PauseFenster
+var figur_fenster: FigurFenster
 var einstellungen_fenster: EinstellungenFenster
 var einstieg_leiste: PanelContainer   ## gefuehrter Einstieg (ap_onboarding)
 var einstieg_text: Label
@@ -117,6 +118,11 @@ func _ready() -> void:
 		f.geschlossen.connect(_nach_fenster)
 	pause_fenster = PauseFenster.new()
 	add_child(pause_fenster)
+	figur_fenster = FigurFenster.new()
+	add_child(figur_fenster)
+	figur_fenster.befehl.connect(_auf_fenster_befehl.bind(figur_fenster))
+	figur_fenster.geschlossen.connect(_nach_fenster)
+	pause_fenster.figur.connect(func(): pause_fenster.schliesse(); figur_fenster.zeige(spiel, kanon))
 	einstellungen_fenster = EinstellungenFenster.new()
 	add_child(einstellungen_fenster)
 	einstellungen_fenster.geaendert.connect(_aktualisiere)
@@ -234,7 +240,7 @@ func _neues_spiel(seed: String) -> void:
 
 func _fenster_offen() -> bool:
 	for f in [fenster, gespraech_fenster, auktion_fenster, boerse_fenster, werkstatt_fenster, auszeichnen_fenster, abend_fenster, ausbau_fenster, immobilien_fenster, zweig_fenster, personal_fenster, verkauf_fenster, betrieb_fenster, einkauf_fenster,
-			kundenwerkstatt_fenster, rang_fenster, marke_fenster, kalender_fenster, rivalen_fenster, erfolge_fenster, auftraege_fenster, bau_fenster]:
+			kundenwerkstatt_fenster, rang_fenster, marke_fenster, kalender_fenster, rivalen_fenster, erfolge_fenster, auftraege_fenster, bau_fenster, figur_fenster]:
 		if f != null and f.visible:
 			return true
 	return false
@@ -254,6 +260,12 @@ func _auf_fenster_befehl(b: Dictionary, f: FensterBasis) -> void:
 		get_tree().change_scene_to_file("res://szenen/welt.tscn")
 		return
 	var r := spiel.befehl(b)
+	if b["art"] == "aussehen":  # AP175: sofort speichern, damit die Welt die neue Figur zeigt
+		_melde(r, T.t("charakter.geaendert.meldung"))
+		if r.get("ok", false):
+			_speichern()
+			f.schliesse()
+		return
 	if b["art"] == "pruefauftrag":
 		_melde(r, T.t("besichtigung.auftrag_erteilt.meldung", {"pruefschritt": FensterBasis.stufe_name(str(b["stufe"])),
 			"kosten": _eur(int(r.get("kosten_cent", 0)))}))

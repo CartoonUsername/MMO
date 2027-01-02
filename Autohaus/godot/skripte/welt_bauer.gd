@@ -1769,11 +1769,18 @@ func _haus_eintragen(je_farbe: Dictionary, m: Vector2, br: float, tf: float, h: 
 		"zur_strasse": zur_strasse, "farbe": farbe, "siedlung": siedlung})
 
 
+const NEBEN_SICHT := 700.0  ## AP174: Garagen und Schuppen sieht man nur bis hier
+const NEBEN_FARBEN := [Color(0.52, 0.27, 0.21), Color(0.62, 0.34, 0.25), Color(0.78, 0.76, 0.71), Color(0.55, 0.56, 0.57),
+	Color(0.44, 0.33, 0.24), Color(0.36, 0.22, 0.18)]  ## Klinker, Putz, Blech, Holz
+
+
 ## AP154 (V73): Haeuser mit Lage, Groesse und Drehung nach echten Grundrissen (daten/werlte_haeuser.json). Was auf
 ## einer Strasse, im Wasser oder auf einem Ort des Spiels laege, faellt weg; untereinander gilt der Grundriss.
 func _echte_haeuser(je_farbe: Dictionary, haeuser: Array) -> void:
 	var bis := gebaeude_boxen.size()
 	var zahl := 0
+	var neben: Array = []  # AP174: Garagen und Schuppen
+	var neben_farben: Array = []
 	var mitte := Vector2(karte["stadtnetz"]["bezug_spiel"][0], karte["stadtnetz"]["bezug_spiel"][1])
 	for e in haeuser:
 		var m := Vector2(e[0], e[1])
@@ -1784,6 +1791,13 @@ func _echte_haeuser(je_farbe: Dictionary, haeuser: Array) -> void:
 		if _im_wasser(m, klein) or _ragt_auf_strasse(m, zur, front, tiefe) or not _frei_bis(m, klein, bis):
 			continue
 		var z := _hash(m, 51.0)
+		if int(e[7]) == 2:
+			var hn := clampf(float(e[6]), 2.2, 4.2) if float(e[6]) > 0.0 else 2.4 + z * 0.8
+			var lage := Transform3D(Basis(Vector3.UP, atan2(-zur.y, zur.x)).scaled_local(Vector3(tiefe, hn, front)), Vector3(m.x, hn * 0.5, m.y))
+			gebaeude_boxen.append([Vector3(m.x, 0, m.y), Vector2(tiefe, front), atan2(-zur.y, zur.x)])
+			neben.append(lage)
+			neben_farben.append(NEBEN_FARBEN[int(_hash(m, 54.0) * NEBEN_FARBEN.size()) % NEBEN_FARBEN.size()])
+			continue
 		var innen := m.distance_to(mitte) < 450.0
 		var h := float(e[6])
 		var region := "vorort" if m.distance_to(mitte) < 1400.0 else "dorf"
@@ -1800,6 +1814,14 @@ func _echte_haeuser(je_farbe: Dictionary, haeuser: Array) -> void:
 		_haus_details.back()["echt"] = true  # AP155: bekommt einen Garten (WeltGaerten)
 		zahl += 1
 	statistik["echte_haeuser"] = zahl
+	statistik["nebengebaeude"] = neben.size()
+	if not neben.is_empty():
+		for l: Transform3D in neben:
+			_box_kollision(l.origin, l.basis.get_scale(), l.basis.get_euler().y)
+		var mat := StandardMaterial3D.new()
+		mat.vertex_color_use_as_albedo = true
+		mat.roughness = 0.9
+		_kacheln("Nebengebaeude", WeltRequisiten.nebengebaeude(), neben, neben_farben, mat, NEBEN_SICHT)  # text-ok: Knotenname
 
 
 ## Liegt irgendein Rand des Grundrisses auf einer Fahrbahn? Probepunkte hoechstens 6 m auseinander.
@@ -2784,12 +2806,19 @@ const MESHY_REQUISIT := {"linde": ["baum_linde", 50.0, "hoehe", 0.0], "bank": ["
 	"poller": ["poller", 0.0, "hoehe", 0.0], "heuballen": ["heuballen", 0.0, "hoehe", 0.0]}
 
 
+## AP174: Hoechstzahlen fuer den Bewuchs wachsen mit der Flaeche der Welt.
+func _flaechenfaktor() -> float:
+	var m: Dictionary = karte["massstab"]
+	var km2 := (float(m["welt_max"][0]) - float(m["welt_min"][0])) * (float(m["welt_max"][1]) - float(m["welt_min"][1])) / 1e6
+	return maxf(1.0, km2 / float(m.get("bewuchs_bezug_km2", km2)))
+
+
 func _baeume() -> void:
 	var lagen: Array = []
 	var mn: Array = karte["massstab"]["welt_min"]
 	var mx: Array = karte["massstab"]["welt_max"]
 	var versuche := 0
-	while lagen.size() < 1400 and versuche < 12000:
+	while lagen.size() < int(1400 * _flaechenfaktor()) and versuche < int(12000 * _flaechenfaktor()):
 		versuche += 1
 		var p := Vector2(_rng.randf_range(mn[0] + 20, mx[0] - 20), _rng.randf_range(mn[1] + 20, mx[1] - 20))
 		var region := region_bei(p)
@@ -2860,7 +2889,7 @@ func _natur() -> void:
 	# Waldstuecke
 	var waelder := 0
 	var versuche := 0
-	while waelder < 16 and versuche < 800:
+	while waelder < int(16 * _flaechenfaktor()) and versuche < int(800 * _flaechenfaktor()):
 		versuche += 1
 		var c := Vector2(_rng_natur.randf_range(mn[0] + 80, mx[0] - 80), _rng_natur.randf_range(mn[1] + 80, mx[1] - 80))
 		var region := region_bei(c)
@@ -2930,7 +2959,7 @@ func _natur() -> void:
 				schilf_f.append(Color(1, 1, 1).lerp(Color(1.1, 1.05, 0.8), _rng_natur.randf()))
 	# Findlinge
 	versuche = 0
-	while stein.size() < 140 and versuche < 3000:
+	while stein.size() < int(140 * _flaechenfaktor()) and versuche < int(3000 * _flaechenfaktor()):
 		versuche += 1
 		var p := Vector2(_rng_natur.randf_range(mn[0] + 40, mx[0] - 40), _rng_natur.randf_range(mn[1] + 40, mx[1] - 40))
 		var region := region_bei(p)
@@ -2972,7 +3001,7 @@ func _felder() -> void:
 	var lagen: Array = []
 	var zaun: Array = []
 	var versuche := 0
-	while lagen.size() < 34 and versuche < 2500:
+	while lagen.size() < int(34 * _flaechenfaktor()) and versuche < int(2500 * _flaechenfaktor()):
 		versuche += 1
 		var c := Vector2(rng.randf_range(mn[0] + 60, mx[0] - 60), rng.randf_range(mn[1] + 60, mx[1] - 60))
 		var region := region_bei(c)
@@ -3504,6 +3533,11 @@ func _flache_ohne_schatten() -> void:
 var regionsschilder: Array[Label3D] = []
 
 
+## AP174: Namen und Marken der Karte wachsen mit der Welt, sonst sind sie in der 11 km grossen nicht zu lesen.
+func kartenfaktor() -> float:
+	return (float(karte["massstab"]["welt_max"][1]) - float(karte["massstab"]["welt_min"][1])) / 3400.0
+
+
 func _regionsnamen(sprache: String) -> void:
 	for r in welt.get("regionen", []) + welt.get("gebiete", []).filter(func(g): return g["id"] == "lindhafen"):
 		for f in karte["flaechen"]:
@@ -3517,7 +3551,8 @@ func _regionsnamen(sprache: String) -> void:
 			l.text = str(r.get("name_" + sprache, r.get("name_de", r["id"])))
 			l.position = Vector3(mitte.x, 160, mitte.y)
 			l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			l.pixel_size = 0.9
+			l.pixel_size = kartenfaktor()
+			l.no_depth_test = true
 			l.font_size = 64
 			l.outline_size = 12
 			l.visible = false  # AP160: nur auf der Karte; in der Ferne hingen die Namen sonst am Himmel

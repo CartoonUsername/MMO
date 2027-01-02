@@ -2266,6 +2266,24 @@
       "steam_ki_offenlegung": false
     },
     {
+      "id": "figur_rocketbox_spieler",
+      "art": "modell_figur",
+      "meilenstein": "M4",
+      "herkunft": "frei",
+      "lizenz": "mit",
+      "quelle": "https://github.com/microsoft/Microsoft-Rocketbox",
+      "urheber": "Microsoft (Rocketbox Avatar Library)",
+      "beschreibung": "AP175 (V93): 16 Figuren der Microsoft Rocketbox Avatar Library fuer die eigene Figur (Female_Adult_01, 02, 03, 08, 09, 12, 15, Business_Female_01, Male_Adult_01, 03, 04, 08, 12, 17, Business_Male_01, 07); Clips idle, walk und run. Umgewandelt mit tools/baue_rocketbox.gd (Modus spieler), dazu je Figur selbst erzeugte Farbmasken und ein Vorschaubild. Vorschlag (Claude), auf Wunsch des Inhabers.",
+      "lizenz_geprueft": "2027-01-02: wie figur_rocketbox_bibliothek (MIT, Copyright (c) 2020 Microsoft); LICENSE-MIT.txt liegt bei und wird mit exportiert.",
+      "namensnennung": "Figuren aus der Microsoft Rocketbox Avatar Library, MIT-Lizenz, Copyright Microsoft",
+      "geschaetzter_aufwand_stunden": 10,
+      "kosten_eur": 0,
+      "status": "fertig",
+      "im_spiel": true,
+      "datei": "godot/assets/rocketbox/spieler/",
+      "steam_ki_offenlegung": false
+    },
+    {
       "id": "werkzeug_terrain3d",
       "art": "shader",
       "meilenstein": "M4",

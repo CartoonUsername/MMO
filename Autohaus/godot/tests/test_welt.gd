@@ -630,19 +630,34 @@ func test_zustand_am_fahrbaren_auto() -> void:
 
 
 func test_spielfigur_modell() -> void:
-	# AP20: die Figur steht auf dem Boden, ist rund 1,8 m gross und nimmt die Farben aus den Paletten.
-	var f := Spielfigur.baue({"haut": 3, "haar": 7, "kleidung": 2})
-	var oben := 0.0
-	for k in f.find_children("*", "MeshInstance3D", true, false):
-		var m := k as MeshInstance3D
-		var gelenk := (m.get_parent() as Node3D).position.y if m.get_parent() != f else 0.0
-		oben = maxf(oben, gelenk + m.position.y + m.get_aabb().size.y * 0.5)
-	pruefe_wahr(f.get_node_or_null("Bein_L") != null and f.get_node_or_null("Arm_R") != null, "Gelenke fuer die Geh-Animation")
-	Spielfigur.bewege(f, PI * 0.5, 1.0)
-	pruefe_wahr(absf((f.get_node("Bein_L") as Node3D).rotation.x) > 0.5, "Bein schwingt")
-	pruefe_wahr(oben > 1.7 and oben < 1.9, "Groesse %.2f m" % oben)
+	# AP175 (V93): geriggte Figur in der gewaehlten Groesse; Farben je Bereich, "wie die Vorlage" bleibt unveraendert.
+	pruefe_gleich(Spielfigur.figuren().size(), 16, "Figuren zur Wahl")
+	pruefe_gleich(Spielfigur.figuren()[Spielfigur.standard_figur("frau")]["geschlecht"], "f", "Anrede Frau")
+	pruefe_gleich(Spielfigur.figuren()[Spielfigur.standard_figur("herr")]["geschlecht"], "m", "Anrede Herr")
+	var alt := Spielfigur.vollstaendig({"haut": 3, "haar": 7, "kleidung": 2}, "frau")
+	pruefe_gleich([alt["haut"], alt["kleidung"], alt["hose"], alt["statur"]], [3, 2, Spielfigur.ORIGINAL, 1], "alter Stand")
+	for i in Spielfigur.figuren().size():
+		var f := Spielfigur.baue({"figur": i, "groesse": 184, "statur": 2, "haut": 5, "hose": 1})
+		var modell := f.get_node("Modell") as Node3D
+		pruefe_nahe(Spielfigur._hoehe(modell) * modell.scale.y, 1.84, 0.01, "Groesse Figur %d" % i)
+		pruefe_nahe(modell.scale.x / modell.scale.y, Spielfigur.STATUR[2], 1e-4, "Statur")
+		var gefaerbt := 0
+		for mi: MeshInstance3D in modell.find_children("*", "MeshInstance3D", true, false):
+			for s in mi.mesh.get_surface_count():
+				var m := mi.get_surface_override_material(s) as ShaderMaterial
+				pruefe_wahr(m != null and m.get_shader_parameter("bild") != null, "Material Figur %d" % i)
+				if m != null and m.shader == Spielfigur.SHADER and m.get_shader_parameter("farbe_g") != null:
+					pruefe_gleich((m.get_shader_parameter("farbe_g") as Vector4).w, 1.0, "Hose gefaerbt")
+					pruefe_gleich((m.get_shader_parameter("farbe_b") as Vector4).w, 0.0, "Schuhe wie Vorlage")
+					pruefe_wahr(m.get_shader_parameter("maske") != null and m.get_shader_parameter("normale") != null, "Maske")
+					gefaerbt += 1
+		pruefe_wahr(gefaerbt > 0, "Koerper gefunden, Figur %d" % i)
+		var spieler := f.get_meta("spieler") as AnimationPlayer
+		for tempo: Array in [[0.0, "parado"], [1.6, "andar"], [5.2, "correr"]]:
+			Spielfigur.bewege(f, tempo[0])
+			pruefe_gleich(str(spieler.assigned_animation), tempo[1], "Clip bei %.1f m/s" % tempo[0])
+		f.free()
 	pruefe_gleich(Spielfigur.farbe(Spielfigur.HAAR, 99), Spielfigur.HAAR[-1], "Index wird begrenzt")
-	f.free()
 
 
 func test_vor_ort_erst_nach_besuch() -> void:
@@ -1283,6 +1298,16 @@ func test_haeuser_nach_grundriss() -> void:
 	pruefe_gleich(b.gebaeude_boxen.size(), 2, "zwei Grundrisse belegt")
 	pruefe_wahr(b._meshy_haus_id(frei, 7.0, "halle", false) == "", "Halle ohne Wohnhausmodell")
 	b.free()
+	# AP174: eine Garage (Art 2) wird kein Wohnhaus, steht aber da und haelt ihren Platz frei
+	var g := WeltBauer.new()
+	g.karte = karte
+	g._kollision = StaticBody3D.new()
+	g._echte_haeuser({}, [[frei.x, frei.y, 6, 5, 0, 1, 0, 2]])
+	pruefe_gleich(int(g.statistik["echte_haeuser"]), 0, "Garage zaehlt nicht als Haus")
+	pruefe_gleich(int(g.statistik["nebengebaeude"]), 1, "Garage steht")
+	pruefe_gleich(g.gebaeude_boxen.size(), 1, "Garage haelt ihren Platz frei")
+	g._kollision.free()
+	g.free()
 	var daten: Dictionary = lade_json("res://daten/kern/werlte_haeuser.json")
 	pruefe_wahr((daten["haeuser"] as Array).size() > 4000, "Grundrisse in den Kerndaten")
 	pruefe_wahr(str(daten["_quelle"]).contains("ODbL"), "Lizenz an den Daten")

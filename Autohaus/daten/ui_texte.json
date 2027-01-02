@@ -1470,6 +1470,11 @@
       "en": "Paused",
       "bildschirm": "einstellung"
     },
+    "einstellung.pause_figur.knopf": {
+      "de": "Figur ändern",
+      "en": "Change character",
+      "bildschirm": "einstellung"
+    },
     "einstellung.pause_hauptmenue.knopf": {
       "de": "Speichern und zum Hauptmenü",
       "en": "Save and return to the main menu",
@@ -4786,6 +4791,229 @@
       "bildschirm": "alle",
       "kommentar": "{ereignis} ist der Kurztext eines Kanon-Ereignisses."
     },
+    "charakter.reiter_figur.knopf": {
+      "de": "Figur",
+      "en": "Character",
+      "bildschirm": "charakter"
+    },
+    "charakter.reiter_start.knopf": {
+      "de": "Name und Start",
+      "en": "Name and start",
+      "bildschirm": "charakter"
+    },
+    "charakter.hose.beschriftung": {
+      "de": "Hose oder Rock",
+      "en": "Trousers or skirt",
+      "bildschirm": "charakter"
+    },
+    "charakter.schuhe.beschriftung": {
+      "de": "Schuhe",
+      "en": "Shoes",
+      "bildschirm": "charakter"
+    },
+    "charakter.groesse.beschriftung": {
+      "de": "Größe",
+      "en": "Height",
+      "bildschirm": "charakter"
+    },
+    "charakter.groesse.zeile": {
+      "de": "{zentimeter} cm",
+      "en": "{zentimeter} cm",
+      "bildschirm": "charakter",
+      "gleich_ok": true
+    },
+    "charakter.statur.beschriftung": {
+      "de": "Statur",
+      "en": "Build",
+      "bildschirm": "charakter"
+    },
+    "charakter.statur_schmal.option": {
+      "de": "Schlank",
+      "en": "Slim",
+      "bildschirm": "charakter"
+    },
+    "charakter.statur_normal.option": {
+      "de": "Normal",
+      "en": "Average",
+      "bildschirm": "charakter"
+    },
+    "charakter.statur_kraeftig.option": {
+      "de": "Kräftig",
+      "en": "Stocky",
+      "bildschirm": "charakter"
+    },
+    "charakter.farbe_original.knopf": {
+      "de": "Wie Vorlage",
+      "en": "As shown",
+      "bildschirm": "charakter"
+    },
+    "charakter.ansicht_ganz.knopf": {
+      "de": "Ganze Figur",
+      "en": "Full body",
+      "bildschirm": "charakter"
+    },
+    "charakter.ansicht_gesicht.knopf": {
+      "de": "Gesicht",
+      "en": "Face",
+      "bildschirm": "charakter"
+    },
+    "charakter.drehen_links.knopf": {
+      "de": "Links drehen",
+      "en": "Turn left",
+      "bildschirm": "charakter"
+    },
+    "charakter.drehen_rechts.knopf": {
+      "de": "Rechts drehen",
+      "en": "Turn right",
+      "bildschirm": "charakter"
+    },
+    "charakter.figur.hinweis": {
+      "de": "Die Figur lässt sich auch mit gedrückter Maustaste drehen.",
+      "en": "You can also drag the character to turn it.",
+      "bildschirm": "charakter"
+    },
+    "charakter.figur_nummer.hinweis": {
+      "de": "Person {nummer}",
+      "en": "Person {nummer}",
+      "bildschirm": "charakter",
+      "gleich_ok": true
+    },
+    "charakter.aendern.titel": {
+      "de": "Figur ändern",
+      "en": "Change character",
+      "bildschirm": "charakter"
+    },
+    "charakter.uebernehmen.knopf": {
+      "de": "Übernehmen",
+      "en": "Apply",
+      "bildschirm": "charakter"
+    },
+    "charakter.abbrechen.knopf": {
+      "de": "Abbrechen",
+      "en": "Cancel",
+      "bildschirm": "charakter"
+    },
+    "charakter.geaendert.meldung": {
+      "de": "Deine Figur ist geändert.",
+      "en": "Your character has been changed.",
+      "bildschirm": "charakter"
+    },
+    "charakter.haut_0.option": {
+      "de": "Sehr hell",
+      "en": "Very light",
+      "bildschirm": "charakter"
+    },
+    "charakter.haut_1.option": {
+      "de": "Hell",
+      "en": "Light",
+      "bildschirm": "charakter"
+    },
+    "charakter.haut_2.option": {
+      "de": "Mittel",
+      "en": "Medium",
+      "bildschirm": "charakter"
+    },
+    "charakter.haut_3.option": {
+      "de": "Gebräunt",
+      "en": "Tan",
+      "bildschirm": "charakter"
+    },
+    "charakter.haut_4.option": {
+      "de": "Dunkel",
+      "en": "Dark",
+      "bildschirm": "charakter"
+    },
+    "charakter.haut_5.option": {
+      "de": "Sehr dunkel",
+      "en": "Very dark",
+      "bildschirm": "charakter"
+    },
+    "charakter.haar_0.option": {
+      "de": "Schwarz",
+      "en": "Black",
+      "bildschirm": "charakter"
+    },
+    "charakter.haar_1.option": {
+      "de": "Dunkelbraun",
+      "en": "Dark brown",
+      "bildschirm": "charakter"
+    },
+    "charakter.haar_2.option": {
+      "de": "Braun",
+      "en": "Brown",
+      "bildschirm": "charakter"
+    },
+    "charakter.haar_3.option": {
+      "de": "Blond",
+      "en": "Blond",
+      "bildschirm": "charakter",
+      "gleich_ok": true
+    },
+    "charakter.haar_4.option": {
+      "de": "Rot",
+      "en": "Red",
+      "bildschirm": "charakter"
+    },
+    "charakter.haar_5.option": {
+      "de": "Grau",
+      "en": "Grey",
+      "bildschirm": "charakter"
+    },
+    "charakter.haar_6.option": {
+      "de": "Weiß",
+      "en": "White",
+      "bildschirm": "charakter"
+    },
+    "charakter.haar_7.option": {
+      "de": "Blau",
+      "en": "Blue",
+      "bildschirm": "charakter"
+    },
+    "charakter.kleid_0.option": {
+      "de": "Dunkelblau",
+      "en": "Navy",
+      "bildschirm": "charakter"
+    },
+    "charakter.kleid_1.option": {
+      "de": "Weinrot",
+      "en": "Wine red",
+      "bildschirm": "charakter"
+    },
+    "charakter.kleid_2.option": {
+      "de": "Grün",
+      "en": "Green",
+      "bildschirm": "charakter"
+    },
+    "charakter.kleid_3.option": {
+      "de": "Anthrazit",
+      "en": "Charcoal",
+      "bildschirm": "charakter"
+    },
+    "charakter.kleid_4.option": {
+      "de": "Senfgelb",
+      "en": "Mustard",
+      "bildschirm": "charakter"
+    },
+    "charakter.kleid_5.option": {
+      "de": "Weiß",
+      "en": "White",
+      "bildschirm": "charakter"
+    },
+    "charakter.kleid_6.option": {
+      "de": "Braun",
+      "en": "Brown",
+      "bildschirm": "charakter"
+    },
+    "charakter.kleid_7.option": {
+      "de": "Türkis",
+      "en": "Teal",
+      "bildschirm": "charakter"
+    },
+    "charakter.haar_fest.hinweis": {
+      "de": "bleibt so",
+      "en": "stays as is",
+      "bildschirm": "charakter"
+    },
     "charakter.uebersicht.titel": {
       "de": "Wer übernimmt den Hof?",
       "en": "Who takes over the yard?",
@@ -4832,8 +5060,8 @@
       "bildschirm": "charakter"
     },
     "charakter.kleidung.beschriftung": {
-      "de": "Jacke",
-      "en": "Jacket",
+      "de": "Oberteil",
+      "en": "Top",
       "bildschirm": "charakter"
     },
     "charakter.herkunft.beschriftung": {
@@ -6650,6 +6878,11 @@
     "grund.aussehen_ungueltig.meldung": {
       "de": "Dieses Aussehen gibt es nicht. Wähle eins aus der Liste.",
       "en": "That appearance does not exist. Pick one from the list.",
+      "bildschirm": "alle"
+    },
+    "grund.keine_figur.meldung": {
+      "de": "Dieser Spielstand hat noch keine eigene Figur. Beginne ein neues Spiel, um eine anzulegen.",
+      "en": "This save has no character of its own yet. Start a new game to create one.",
       "bildschirm": "alle"
     },
     "grund.auswahl_ungueltig.meldung": {

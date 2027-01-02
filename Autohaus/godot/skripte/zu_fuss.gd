@@ -11,10 +11,9 @@ var modell: Node3D
 var eingabe := Vector2.ZERO   ## x rechts, y vor (relativ zur Blickrichtung)
 var blick_yaw := 0.0          ## Blickrichtung der Kamera um die Hochachse
 var rennen := false
-var _phase := 0.0
 
 
-static func erzeuge(aussehen: Dictionary) -> ZuFuss:
+static func erzeuge(aussehen: Dictionary, anrede: String = "keine") -> ZuFuss:
 	var z := ZuFuss.new()
 	z.name = "ZuFuss"
 	var form := CollisionShape3D.new()
@@ -24,7 +23,7 @@ static func erzeuge(aussehen: Dictionary) -> ZuFuss:
 	form.shape = kapsel
 	form.position.y = 0.88
 	z.add_child(form)
-	z.modell = Spielfigur.baue(aussehen)
+	z.modell = Spielfigur.baue(aussehen, anrede)
 	z.add_child(z.modell)
 	z.floor_snap_length = 0.4
 	return z
@@ -52,8 +51,7 @@ func _physics_process(dt: float) -> void:
 	var tempo := flach.length()
 	if tempo > 0.2:
 		modell.rotation.y = lerp_angle(modell.rotation.y, atan2(flach.x, flach.z), clampf(dt * 10.0, 0.0, 1.0))
-		_phase += dt * (5.0 + tempo * 1.6)
-	Spielfigur.bewege(modell, _phase, clampf(tempo / 2.0, 0.0, 1.0))
+	Spielfigur.bewege(modell, tempo)
 
 
 ## Blickrichtung des Modells (fuer Kamera und Verkehr).

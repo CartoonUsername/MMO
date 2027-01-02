@@ -1,104 +1,153 @@
 class_name Spielfigur
 extends RefCounted
-## Die Spielfigur als einfaches 3D-Modell (AP20): Beine, Rumpf mit Jacke, Arme, Kopf, Haar. Nur Darstellung;
-## die Farben kommen aus dem Charakter (Index je Palette, gleich im Kern gespeichert).
+## AP20/AP175 (V93, Vorschlag Claude): die Figur des Spielers. Eine geriggte Figur der Microsoft Rocketbox Avatar
+## Library (MIT; assets/rocketbox/spieler/, gebaut mit tools/baue_rocketbox.gd) mit waehlbaren Farben fuer Haut, Haar,
+## Oberteil, Hose und Schuhe, Koerpergroesse und Statur. Nur Darstellung; die Wahl speichert der Kern (Index je Palette).
 
-const HAUT := [Color(0.98, 0.84, 0.72), Color(0.93, 0.76, 0.62), Color(0.82, 0.62, 0.46), Color(0.66, 0.46, 0.32),
-	Color(0.48, 0.32, 0.22), Color(0.33, 0.22, 0.15)]
-const HAAR := [Color(0.08, 0.07, 0.06), Color(0.30, 0.19, 0.11), Color(0.55, 0.37, 0.20), Color(0.83, 0.69, 0.44),
-	Color(0.60, 0.22, 0.10), Color(0.70, 0.70, 0.72), Color(0.92, 0.92, 0.90), Color(0.20, 0.25, 0.55)]
+const ORDNER := "res://assets/rocketbox/spieler/"
+const SHADER := preload("res://shader/spielfigur.gdshader")
+const HAAR_SHADER := preload("res://shader/spielfigur_haar.gdshader")
+const ORIGINAL := 9  ## Farbe wie in der Vorlage der Figur
+const HAUT := [Color(0.79, 0.60, 0.50), Color(0.73, 0.53, 0.42), Color(0.65, 0.45, 0.34), Color(0.54, 0.36, 0.26),
+	Color(0.42, 0.28, 0.20), Color(0.30, 0.20, 0.15)]
+const HAAR := [Color(0.07, 0.06, 0.05), Color(0.20, 0.13, 0.08), Color(0.36, 0.24, 0.14), Color(0.57, 0.48, 0.35),
+	Color(0.42, 0.16, 0.08), Color(0.48, 0.48, 0.49), Color(0.72, 0.71, 0.69), Color(0.15, 0.19, 0.42)]
 const KLEIDUNG := [Color(0.16, 0.22, 0.38), Color(0.55, 0.14, 0.12), Color(0.22, 0.38, 0.24), Color(0.18, 0.18, 0.20),
 	Color(0.78, 0.62, 0.20), Color(0.86, 0.86, 0.84), Color(0.42, 0.28, 0.18), Color(0.20, 0.50, 0.62)]
+## Farbwahl je Feld des Aussehens; "kleidung" ist das Oberteil (so heisst es seit AP20 im Spielstand).
+const PALETTEN := {"haut": HAUT, "haar": HAAR, "kleidung": KLEIDUNG, "hose": KLEIDUNG, "schuhe": KLEIDUNG}
+const GROESSE_MIN := 155
+const GROESSE_MAX := 200
+const STATUR: Array[float] = [0.92, 1.0, 1.1]  ## schmal, normal, kraeftig (Breite und Tiefe)
+const KOPF_UEBER_KNOCHEN_M := 0.19  ## vom Kopfknochen bis zum Scheitel
+const GEH_TEMPO := 1.4   ## m/s, fuer die der Geh-Clip gemacht ist
+const LAUF_TEMPO := 3.8  ## ebenso der Lauf-Clip
+
+static var _figuren: Array = []
+
+
+## Die waehlbaren Figuren: [{datei, geschlecht "f"|"m", haut [r,g,b], mittel {...}, straehnen, haar_faerbbar}].
+static func figuren() -> Array:
+	if _figuren.is_empty():
+		var daten: Variant = JSON.parse_string(FileAccess.get_file_as_string(ORDNER + "figuren.json"))
+		if daten is Dictionary:
+			_figuren = (daten as Dictionary)["figuren"]
+	return _figuren
 
 
 static func farbe(palette: Array, index: int) -> Color:
 	return palette[clampi(index, 0, palette.size() - 1)]
 
 
-static func _teil(mesh: Mesh, pos: Vector3, farbe_: Color) -> MeshInstance3D:
-	var m := MeshInstance3D.new()
-	m.mesh = mesh
-	m.position = pos
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = farbe_
-	mat.roughness = 0.8
-	m.material_override = mat
-	return m
+## Erste Figur, die zur Anrede passt.
+static func standard_figur(anrede: String) -> int:
+	var will := "f" if anrede == "frau" else "m"
+	for i in figuren().size():
+		if figuren()[i]["geschlecht"] == will:
+			return i
+	return 0
 
 
-static func _kasten(groesse: Vector3) -> BoxMesh:
-	var b := BoxMesh.new()
-	b.size = groesse
-	return b
+## Alle Felder gesetzt: fehlende (alte Spielstaende) bekommen die Vorlage der Figur.
+static func vollstaendig(aussehen: Dictionary, anrede: String = "keine") -> Dictionary:
+	var figur := clampi(int(aussehen.get("figur", standard_figur(anrede))), 0, figuren().size() - 1)
+	var aus := {"figur": figur, "haut": ORIGINAL, "haar": ORIGINAL, "kleidung": ORIGINAL, "hose": ORIGINAL,
+		"schuhe": ORIGINAL, "groesse": 168 if figuren()[figur]["geschlecht"] == "f" else 180, "statur": 1}
+	for k: String in aus:
+		if k != "figur" and aussehen.has(k):
+			aus[k] = int(aussehen[k])
+	aus["groesse"] = clampi(aus["groesse"], GROESSE_MIN, GROESSE_MAX)
+	aus["statur"] = clampi(aus["statur"], 0, STATUR.size() - 1)
+	return aus
 
 
-static func _kugel(r: float) -> SphereMesh:
-	var k := SphereMesh.new()
-	k.radius = r
-	k.height = r * 2.0
-	k.radial_segments = 12
-	k.rings = 6
-	return k
+## Gewaehlte Farbe als (r, g, b, 1), "wie die Vorlage" als (0, 0, 0, 0).
+static func _wahl(a: Dictionary, feld: String) -> Vector4:
+	var palette: Array = PALETTEN[feld]
+	if int(a[feld]) >= palette.size():
+		return Vector4.ZERO
+	var c := farbe(palette, int(a[feld]))
+	return Vector4(c.r, c.g, c.b, 1.0)
 
 
-## Gesicht (AP23): Augen mit Pupillen, Brauen in Haarfarbe, Nase, Mund, Ohren. Kopfmitte y = 1,66, Blick +Z.
-static func _gesicht(wurzel: Node3D, haut: Color, haar: Color) -> void:
-	var dunkel := Color(0.08, 0.07, 0.07)
-	for seite in [-1.0, 1.0]:
-		wurzel.add_child(_teil(_kugel(0.021), Vector3(seite * 0.042, 1.675, 0.098), Color(0.96, 0.96, 0.94)))
-		wurzel.add_child(_teil(_kugel(0.011), Vector3(seite * 0.042, 1.675, 0.116), dunkel))
-		wurzel.add_child(_teil(_kasten(Vector3(0.048, 0.012, 0.014)), Vector3(seite * 0.043, 1.704, 0.108), haar.darkened(0.2)))
-		wurzel.add_child(_teil(_kugel(0.026), Vector3(seite * 0.118, 1.66, 0.0), haut.darkened(0.06)))
-	wurzel.add_child(_teil(_kasten(Vector3(0.024, 0.045, 0.03)), Vector3(0, 1.648, 0.118), haut.darkened(0.12)))
-	wurzel.add_child(_teil(_kasten(Vector3(0.052, 0.012, 0.012)), Vector3(0, 1.612, 0.108), Color(0.55, 0.22, 0.2)))
+static func _faerbe(modell: Node3D, eintrag: Dictionary, wahl: Dictionary) -> void:
+	var a := wahl.duplicate()
+	if not eintrag["haar_faerbbar"]:
+		a["haar"] = ORIGINAL
+	var mittel: Dictionary = eintrag["mittel"]
+	var vorlage: Array = eintrag["haut"]
+	for mi: MeshInstance3D in modell.find_children("*", "MeshInstance3D", true, false):  # text-ok: Klassenname
+		for i in mi.mesh.get_surface_count():
+			var alt := mi.mesh.surface_get_material(i) as BaseMaterial3D
+			var name := alt.resource_name
+			var m := ShaderMaterial.new()
+			if name.ends_with("opacity"):
+				m.shader = HAAR_SHADER
+				m.set_shader_parameter("farbe", _wahl(a, "haar"))
+				m.set_shader_parameter("maske", load(ORDNER + str(eintrag["datei"]) + "_haar.png"))
+				m.set_shader_parameter("mittel", float(mittel["haar"]))
+				m.set_shader_parameter("nur_wimpern", 1.0 if not eintrag["straehnen"] and a["haar"] < ORIGINAL else 0.0)
+			else:
+				var kopf := name.ends_with("head")
+				m.shader = SHADER
+				m.set_shader_parameter("normale", alt.normal_texture)
+				m.set_shader_parameter("maske", load(ORDNER + str(eintrag["datei"]) + ("_kopf.png" if kopf else "_koerper.png")))
+				m.set_shader_parameter("haut", _wahl(a, "haut"))
+				m.set_shader_parameter("haut_vorlage", Vector3(float(vorlage[0]), float(vorlage[1]), float(vorlage[2])))
+				m.set_shader_parameter("farbe_r", _wahl(a, "haar" if kopf else "kleidung"))
+				if not kopf:
+					m.set_shader_parameter("farbe_g", _wahl(a, "hose"))
+					m.set_shader_parameter("farbe_b", _wahl(a, "schuhe"))
+				m.set_shader_parameter("mittel", Vector3(float(mittel["haar_kopf"]), 0.3, 0.3) if kopf
+					else Vector3(float(mittel["oberteil"]), float(mittel["hose"]), float(mittel["schuhe"])))
+			m.set_shader_parameter("bild", alt.albedo_texture)
+			mi.set_surface_override_material(i, m)
 
 
-## aussehen: {"haut", "haar", "kleidung"} (Indizes). Blickrichtung +Z, Fuesse auf y = 0, rund 1,78 m.
-static func baue(aussehen: Dictionary) -> Node3D:
+## Scheitelhoehe der Vorlage aus dem Kopfknochen (Wurzel ohne Skalierung).
+static func _hoehe(modell: Node3D) -> float:
+	var skelett := modell.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D  # text-ok: Klassenname
+	var lage := skelett.get_bone_global_rest(skelett.find_bone("Bip01 Head"))  # text-ok: Knochenname
+	var k: Node = skelett
+	while k != modell:
+		lage = (k as Node3D).transform * lage
+		k = k.get_parent()
+	return lage.origin.y + KOPF_UEBER_KNOCHEN_M
+
+
+## aussehen: siehe vollstaendig(). Blickrichtung +Z, Fuesse auf y = 0.
+static func baue(aussehen: Dictionary, anrede: String = "keine") -> Node3D:
+	var a := vollstaendig(aussehen, anrede)
+	var eintrag: Dictionary = figuren()[a["figur"]]
 	var wurzel := Node3D.new()
 	wurzel.name = "Spielfigur"
-	var haut := farbe(HAUT, int(aussehen.get("haut", 1)))
-	var haar := farbe(HAAR, int(aussehen.get("haar", 1)))
-	var jacke := farbe(KLEIDUNG, int(aussehen.get("kleidung", 0)))
-	var hose := Color(0.14, 0.15, 0.18)
-	# Beine und Arme haengen an Gelenken (Huefte 0,82 m, Schulter 1,44 m), damit sie beim Gehen schwingen (AP25)
-	for seite in [-1.0, 1.0]:
-		var bein := Node3D.new()
-		bein.name = "Bein_L" if seite > 0.0 else "Bein_R"
-		bein.position = Vector3(seite * 0.11, 0.82, 0)
-		bein.add_child(_teil(_kasten(Vector3(0.16, 0.82, 0.18)), Vector3(0, -0.41, 0), hose))
-		bein.add_child(_teil(_kasten(Vector3(0.17, 0.08, 0.28)), Vector3(0, -0.78, 0.05), Color(0.10, 0.08, 0.07)))
-		wurzel.add_child(bein)
-		var arm := Node3D.new()
-		arm.name = "Arm_L" if seite > 0.0 else "Arm_R"
-		arm.position = Vector3(seite * 0.30, 1.44, 0)
-		arm.add_child(_teil(_kasten(Vector3(0.12, 0.62, 0.14)), Vector3(0, -0.31, 0), jacke))
-		arm.add_child(_teil(_kasten(Vector3(0.10, 0.10, 0.10)), Vector3(0, -0.67, 0), haut))
-		wurzel.add_child(arm)
-	wurzel.add_child(_teil(_kasten(Vector3(0.46, 0.66, 0.26)), Vector3(0, 1.15, 0), jacke))
-	wurzel.add_child(_teil(_kasten(Vector3(0.12, 0.08, 0.12)), Vector3(0, 1.52, 0), haut))
-	var kopf := SphereMesh.new()
-	kopf.radius = 0.12
-	kopf.height = 0.27
-	kopf.radial_segments = 16  # AP131
-	kopf.rings = 8
-	wurzel.add_child(_teil(kopf, Vector3(0, 1.66, 0), haut))
-	_gesicht(wurzel, haut, haar)
-	var schopf := SphereMesh.new()
-	schopf.radius = 0.127
-	schopf.height = 0.17
-	schopf.is_hemisphere = true
-	schopf.radial_segments = 16  # AP131
-	schopf.rings = 4
-	wurzel.add_child(_teil(schopf, Vector3(0, 1.718, -0.012), haar))
-	wurzel.add_child(_teil(_kugel(0.123), Vector3(0, 1.672, -0.03), haar))  # Hinterkopf
+	var modell: Node3D = (load(ORDNER + str(eintrag["datei"]) + ".glb") as PackedScene).instantiate()
+	modell.name = "Modell"  # text-ok: Knotenname
+	wurzel.add_child(modell)
+	_faerbe(modell, eintrag, a)
+	var s := float(a["groesse"]) / 100.0 / _hoehe(modell)
+	var breit := STATUR[a["statur"]]
+	modell.scale = Vector3(s * breit, s, s * breit)
+	var spieler := modell.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer  # text-ok: Klassenname
+	for n in ["parado", "andar", "correr"]:  # text-ok: Namen der Clips in der Datei
+		spieler.get_animation(n).loop_mode = Animation.LOOP_LINEAR
+	spieler.play("parado")  # text-ok: Name des Clips in der Datei
+	wurzel.set_meta("spieler", spieler)
 	return wurzel
 
 
-## Geh-Animation: phase laeuft mit der Strecke, staerke 0 (steht) bis 1 (rennt).
-static func bewege(figur: Node3D, phase: float, staerke: float) -> void:
-	var w := sin(phase) * 0.65 * staerke
-	for n in [["Bein_L", w], ["Bein_R", -w], ["Arm_L", -w * 0.8], ["Arm_R", w * 0.8]]:  # text-ok: Knotennamen
-		var k := figur.get_node_or_null(n[0])
-		if k != null:
-			(k as Node3D).rotation.x = n[1]
+## Clip und Abspieltempo passend zur Geschwindigkeit in m/s.
+static func clip_zu(tempo: float) -> Array:
+	if tempo < 0.15:
+		return ["parado", 1.0]  # text-ok: Name des Clips
+	if tempo < 3.0:
+		return ["andar", clampf(tempo / GEH_TEMPO, 0.5, 1.6)]  # text-ok: Name des Clips
+	return ["correr", clampf(tempo / LAUF_TEMPO, 0.8, 1.5)]  # text-ok: Name des Clips
+
+
+static func bewege(figur: Node3D, tempo: float) -> void:
+	var spieler := figur.get_meta("spieler") as AnimationPlayer
+	var c := clip_zu(tempo)
+	if spieler.assigned_animation != c[0]:
+		spieler.play(c[0], 0.2)
+	spieler.speed_scale = c[1]

@@ -767,8 +767,8 @@ func _ortsring(einfahrt: Vector3, aktion: String) -> void:
 		add_child(schild)
 		var scheibe := MeshInstance3D.new()
 		var zyl := CylinderMesh.new()
-		zyl.top_radius = 45.0
-		zyl.bottom_radius = 45.0
+		zyl.top_radius = 28.0 * bauer.kartenfaktor()
+		zyl.bottom_radius = 28.0 * bauer.kartenfaktor()
 		zyl.height = 2.0
 		scheibe.mesh = zyl
 		scheibe.material_override = mat
@@ -1396,6 +1396,7 @@ func _kamera_setzen(sofort: bool, delta: float = 0.016) -> void:
 			Vector3((mn[0] + mx[0]) * 0.5, 1500.0, (mn[1] + mx[1]) * 0.5))
 		markierung.global_position = spieler().global_position + Vector3(0, 120, 0)
 		markierung.rotation_degrees = Vector3(180, 0, 0)
+		markierung.scale = Vector3.ONE * bauer.kartenfaktor() * 0.7
 		return
 	kamera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	kamera.fov = 70.0
@@ -1515,7 +1516,7 @@ func _aus_oder_einsteigen() -> void:
 		if aktiv == null or aktiv.tempo_kmh() > 5.0:
 			return
 		var figur_daten: Dictionary = spiel.charakter if spiel != null and spiel.charakter != null else Startwahl.charakter
-		figur = ZuFuss.erzeuge(figur_daten.get("aussehen", {"haut": 1, "haar": 1, "kleidung": 0}))
+		figur = ZuFuss.erzeuge(figur_daten.get("aussehen", {}), str(figur_daten.get("anrede", "keine")))
 		add_child(figur)
 		var seite := aktiv.global_transform.basis.x.normalized()  # +X ist links, Blick nach +Z
 		var breite := float(aktiv.typ.get("breite", 1.8))

@@ -3,7 +3,7 @@
 """AP154 (V72, V73): baut Strassen und Haeuser der Region nach dem Grundriss einer echten Kleinstadt im Emsland.
 
 Quelle: Overture Maps (Strassen und Gebaeudegrundrisse, Anteile aus OpenStreetMap, Lizenz ODbL 1.0; Eintrag in
-daten/assets.json). Ortskern und nahe Doerfer 1:1, die Feldflur zu den fernen Doerfern gestaucht. Im Spiel stehen
+daten/assets.json). Massstab und Untergrenzen stehen in weltkarte.json (seit AP174 alles 1:1). Im Spiel stehen
 keine echten Namen. Von Hand gesetzte Strassen, Orte, Grundstuecke und Gewaesser bleiben; was sich damit
 ueberschneidet, faellt weg.
 
@@ -364,8 +364,43 @@ def rechteck(ring):
     return best[1:] if best else None
 
 
+def _ueberstand(m, n, front, tiefe, strassen):
+    """Groesste Ueberschneidung des Grundrisses mit einer Fahrbahn als (Weg x, Weg z), None = frei.
+    Probepunkte wie im Spiel (welt_bauer.gd _ragt_auf_strasse)."""
+    quer = (-n[1], n[0])
+    nx, nz = max(1, math.ceil(front / 6.0)), max(1, math.ceil(tiefe / 6.0))
+    schlimm = None
+    for i in range(nx + 1):
+        for j in range(nz + 1):
+            s, t = front * (i / nx - 0.5) * 0.95, tiefe * (j / nz - 0.5) * 0.95
+            p = (m[0] + quer[0] * s + n[0] * t, m[1] + quer[1] * s + n[1] * t)
+            for a, b, h in strassen.um(p, 12.0):
+                tief = h + 0.5 - abstand(p, a, b)[0]
+                l = math.dist(a, b)
+                if tief > 0.0 and l > 0.01 and (schlimm is None or tief > schlimm[0]):
+                    # quer zur Strasse, auf die Seite, auf der die Hausmitte liegt
+                    wx, wz = -(b[1] - a[1]) / l, (b[0] - a[0]) / l
+                    if (m[0] - a[0]) * wx + (m[1] - a[1]) * wz < 0.0:
+                        wx, wz = -wx, -wz
+                    schlimm = (tief, wx, wz)
+    return None if schlimm is None else (schlimm[1] * schlimm[0], schlimm[2] * schlimm[0])
+
+
+def ruecken(m, n, front, tiefe, strassen, hoechstens):
+    """Mitte, an der das Haus neben der Fahrbahn steht (hoechstens so weit verschoben), sonst None."""
+    p = m
+    for _ in range(8):
+        w = _ueberstand(p, n, front, tiefe, strassen)
+        if w is None:
+            return p
+        p = (p[0] + w[0], p[1] + w[1])
+        if math.dist(p, m) > hoechstens:
+            return None
+    return None
+
+
 def haeuser(gebaeude, um, gel, strassen, spec):
-    """[x, z, front, tiefe, zur_x, zur_z, hoehe (0 = im Spiel wuerfeln), Halle 0/1]"""
+    """[x, z, front, tiefe, zur_x, zur_z, hoehe (0 = im Spiel wuerfeln), Art 0 Haus / 1 Halle / 2 Nebengebaeude]"""
     aus = []
     for g in gebaeude:
         lok = [um.lokal(p) for p in wkb_punkte(g["geometry"])]
@@ -374,22 +409,17 @@ def haeuser(gebaeude, um, gel, strassen, spec):
             continue
         mitte, u, lu, lv = r
         flaeche = lu * lv
-        if flaeche < spec["min_grundflaeche_m2"] or min(lu, lv) < 5.0:
+        if flaeche < spec["min_grundflaeche_m2"] or min(lu, lv) < spec["min_seite_m"]:
             continue
         m = um.spiel(mitte)
         halb = min(lu, lv) * 0.5
         if gel.belegt(m, halb) or gel.nass(m, max(lu, lv) * 0.6):
             continue
         nah = None
-        for a, b, h in strassen.um(m, 70.0):
+        for a, b, _h in strassen.um(m, 70.0):
             d, q = abstand(m, a, b)
-            if d < h + halb * 0.6:
-                nah = "drauf"
-                break
             if d <= 70.0 and (nah is None or d < nah[0]):
                 nah = (d, q, (b[0] - a[0], b[1] - a[1]))
-        if nah == "drauf":
-            continue
         v = (-u[1], u[0])
         # Front = die Seite, die eher parallel zur naechsten Strasse liegt; ohne Strasse die lange Seite
         if nah:
@@ -402,6 +432,11 @@ def haeuser(gebaeude, um, gel, strassen, spec):
             n = (-n[0], -n[1])
         hoehe = g["height"] or (g["num_floors"] * 3.0 + 1.5 if g["num_floors"] else 0.0)
         halle = 1 if (g["subtype"] in HALLEN or g["class"] in HALLEN or flaeche > spec["halle_ab_m2"]) else 0
+        if flaeche < spec["neben_bis_m2"] or min(lu, lv) < 5.0:
+            halle = 2
+        m = ruecken(m, n, front, tiefe, strassen, spec["ruecken_max_m"])
+        if m is None or gel.belegt(m, halb) or gel.nass(m, max(lu, lv) * 0.6):
+            continue
         aus.append([round(m[0], 1), round(m[1], 1), round(front, 1), round(tiefe, 1), round(n[0], 2), round(n[1], 2),
                     round(hoehe, 1), halle])
     aus.sort()
@@ -471,7 +506,8 @@ def baue(karte, ordner: Path):
     hs = haeuser(lies(ordner / "building.parquet"), um, gel, strassen, spec)
     dichte = Raster()
     for h in hs:
-        dichte.neu(h[0], h[1], h[0], h[1], (h[0], h[1]))
+        if h[7] != 2:  # Schuppen und Garagen machen aus einer Landstrasse keine Ortschaft
+            dichte.neu(h[0], h[1], h[0], h[1], (h[0], h[1]))
     mit_art = [(p, (k, b, ortschaft(p, dichte))) for p, k, b in stuecke]
     neu = []
     for punkte, (klasse, bruecke, ort) in ketten(mit_art):
@@ -516,7 +552,8 @@ def main():
     HAEUSER.write_text('{\n "_quelle": %s,\n "felder": "x, z, front, tiefe, zur_x, zur_z, hoehe, halle",\n "haeuser": [\n%s\n ]\n}\n'
                        % (json.dumps(QUELLE, ensure_ascii=False), zeilen), encoding="utf-8")
     km = sum(math.dist(s["linie"][i], s["linie"][i + 1]) for s in neu for i in range(len(s["linie"]) - 1)) / 1000
-    print("GESCHRIEBEN: %d Strassen, %.1f km, %d Haeuser (davon %d Hallen)" % (len(neu), km, len(hs), sum(h[7] for h in hs)))
+    print("GESCHRIEBEN: %d Strassen, %.1f km, %d Gebaeude (davon %d Hallen, %d Nebengebaeude)"
+          % (len(neu), km, len(hs), sum(h[7] == 1 for h in hs), sum(h[7] == 2 for h in hs)))
 
 
 if __name__ == "__main__":

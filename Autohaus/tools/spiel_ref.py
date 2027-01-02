@@ -156,6 +156,23 @@ HERKUENFTE = {"werkstatt": {"diagnose_stufe": 2}, "verkauf": {"ruf_kaeufer": 5},
               "kaufmann": {"erspartes_cent": 300_000}}
 STARTAUTOS = ("kleinwagen", "mittelklasse", "transporter")
 ANREDEN = ("frau", "herr", "keine")
+# Aussehen der Spielfigur (nur Darstellung): die ersten drei immer, die weiteren seit AP175 und nur, wenn angegeben.
+AUSSEHEN_PFLICHT = {"haut": (0, 9), "haar": (0, 9), "kleidung": (0, 9)}
+AUSSEHEN_MEHR = {"figur": (0, 63), "hose": (0, 9), "schuhe": (0, 9), "groesse": (150, 205), "statur": (0, 2)}
+
+
+def aussehen_pruefen(a) -> dict | None:
+    """Gepruefte Kopie des Aussehens, None bei einem unbekannten Wert."""
+    if not isinstance(a, dict) or any(k not in a for k in AUSSEHEN_PFLICHT):
+        return None
+    aus = {}
+    for k, (lo, hi) in {**AUSSEHEN_PFLICHT, **AUSSEHEN_MEHR}.items():
+        if k not in a:
+            continue
+        if not isinstance(a[k], int) or not lo <= a[k] <= hi:
+            return None
+        aus[k] = a[k]
+    return aus
 # Bau-Engine (AP26, K10 ausbaustufen): hoechstens zwei Baustellen zugleich; Flaechen in Zehntel-Quadratmetern.
 BAUSTELLEN_MAX = 2
 AUSBAU = AD.lade()
@@ -756,6 +773,8 @@ class Spiel:
             ergebnis = self._angebot_besuchen(b)
         elif art == "spielfigur":
             ergebnis = self._spielfigur(b)
+        elif art == "aussehen":
+            ergebnis = self._aussehen(b)
         elif art == "haendlerkennzeichen":
             ergebnis = self._haendlerkennzeichen(b)
         elif art == "verschrotten":
@@ -3093,9 +3112,8 @@ class Spiel:
             return {"ok": False, "grund": "name_ungueltig"}
         if b.get("anrede") not in ANREDEN or b.get("herkunft") not in HERKUENFTE or b.get("startauto") not in STARTAUTOS:
             return {"ok": False, "grund": "auswahl_ungueltig"}
-        aussehen = b.get("aussehen", {})
-        if not isinstance(aussehen, dict) or any(not isinstance(aussehen.get(k), int) or not 0 <= aussehen[k] <= 9
-                                                  for k in ("haut", "haar", "kleidung")):
+        aussehen = aussehen_pruefen(b.get("aussehen", {}))
+        if aussehen is None:
             return {"ok": False, "grund": "aussehen_ungueltig"}
         wirkung = HERKUENFTE[b["herkunft"]]
         if "diagnose_stufe" in wirkung:
@@ -3105,10 +3123,20 @@ class Spiel:
         if "erspartes_cent" in wirkung:
             self.kasse_cent += wirkung["erspartes_cent"]  # Startkapital, kein Ertrag
         self.charakter = {"vorname": vorname, "nachname": nachname, "anrede": b["anrede"],
-                          "aussehen": {k: aussehen[k] for k in ("haut", "haar", "kleidung")},
+                          "aussehen": aussehen,
                           "herkunft": b["herkunft"], "startauto": b["startauto"],
                           "lack": str(b.get("lack", "silber"))}
         self._schreibe("spielfigur_festgelegt", {"herkunft": b["herkunft"], "startauto": b["startauto"]})
+        return {"ok": True}
+
+    def _aussehen(self, b: dict) -> dict:
+        """Aussehen der Spielfigur spaeter aendern (AP175): nur Darstellung, keine Wirkung, kein Ereignis."""
+        if self.charakter is None:
+            return {"ok": False, "grund": "keine_figur"}
+        aussehen = aussehen_pruefen(b.get("aussehen"))
+        if aussehen is None:
+            return {"ok": False, "grund": "aussehen_ungueltig"}
+        self.charakter = dict(self.charakter, aussehen=aussehen)
         return {"ok": True}
 
     # ------------------------------------------------------------------ Zulassungsstelle und Schrottplatz (AP18)

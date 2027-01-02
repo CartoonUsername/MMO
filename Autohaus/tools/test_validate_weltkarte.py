@@ -30,7 +30,8 @@ class Weltkarte(unittest.TestCase):
         k["strassen"].append({"id": "erfundene_allee", "breite": 8, "linie": [[0, 0], [10, 0]]})
         self.assertTrue(any("erfundene_allee" in f for f in V.pruefe(k, WELT)), "neuer Kanon-Name")
         k = copy.deepcopy(KARTE)
-        next(s for s in k["strassen"] if s["id"] == "bockwiesen")["linie"][0] = [300, -1500]
+        # ganz in die leere Ecke: seit AP174 kreuzen echte Nebenstrassen die Bockwiesen, ein loses Ende genuegt nicht mehr
+        next(s for s in k["strassen"] if s["id"] == "bockwiesen")["linie"] = [[-7390, -3390], [-7380, -3390]]
         self.assertTrue(any("W5" in f and "bockwiesen" in f for f in V.pruefe(k, WELT)), "abgehaengte Strasse")
         k = copy.deepcopy(KARTE)
         next(o for o in k["orte"] if o["id"] == "cafe_dorneblick")["gebaeude"] = "halle"  # ragt in die Dorne

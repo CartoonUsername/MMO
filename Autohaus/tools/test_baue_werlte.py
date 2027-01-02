@@ -36,6 +36,17 @@ class Formen(unittest.TestCase):
         self.assertAlmostEqual(min(lu, lv), 8, places=3)
         self.assertAlmostEqual(max(lu, lv), 12, places=3)
 
+    def test_haus_auf_der_fahrbahn_rueckt_zurueck_statt_zu_fehlen(self):
+        strassen = b.Raster()
+        strassen.strecke((-50.0, 0.0), (50.0, 0.0), 3.0)
+        # 10 x 8 m, Front zur Strasse (n = -z), ragt 2 m auf die Fahrbahn
+        m = b.ruecken((0.0, 5.0), (0.0, -1.0), 10.0, 8.0, strassen, 8.0)
+        self.assertIsNotNone(m)
+        self.assertGreaterEqual(m[1] - 8.0 * 0.95 / 2, 3.0)
+        self.assertAlmostEqual(m[0], 0.0, delta=0.1)
+        self.assertEqual(b.ruecken((0.0, 30.0), (0.0, -1.0), 10.0, 8.0, strassen, 8.0), (0.0, 30.0))
+        self.assertIsNone(b.ruecken((0.0, 1.0), (0.0, -1.0), 10.0, 8.0, strassen, 2.0))
+
     def test_ketten_verbindet_nur_gleichartige_ohne_abzweig(self):
         art = ("residential", False, True)
         stuecke = [([(0, 0), (10, 0)], art), ([(20, 0), (10, 0)], art), ([(20, 0), (30, 0)], ("primary", False, True))]

@@ -74,6 +74,9 @@ const HERKUENFTE := {"werkstatt": {"diagnose_stufe": 2}, "verkauf": {"ruf_kaeufe
 	"kaufmann": {"erspartes_cent": 300000}}
 const STARTAUTOS := ["kleinwagen", "mittelklasse", "transporter"]
 const ANREDEN := ["frau", "herr", "keine"]
+## Aussehen der Spielfigur (nur Darstellung): die ersten drei immer, die weiteren seit AP175 und nur, wenn angegeben.
+const AUSSEHEN_PFLICHT := {"haut": [0, 9], "haar": [0, 9], "kleidung": [0, 9]}
+const AUSSEHEN_MEHR := {"figur": [0, 63], "hose": [0, 9], "schuhe": [0, 9], "groesse": [150, 205], "statur": [0, 2]}
 ## Bau-Engine (wie spiel_ref, AP26): Daten in KernAusbauDaten (erzeugt aus betrieb.json).
 const BAUSTELLEN_MAX := 2
 ## Immobilien-Engine (wie spiel_ref, AP28).
@@ -843,6 +846,8 @@ func befehl(b: Dictionary) -> Dictionary:
 			ergebnis = _angebot_besuchen(b)
 		"spielfigur":
 			ergebnis = _spielfigur(b)
+		"aussehen":
+			ergebnis = _aussehen(b)
 		"haendlerkennzeichen":
 			ergebnis = _haendlerkennzeichen(b)
 		"verschrotten":
@@ -3516,12 +3521,9 @@ func _spielfigur(b: Dictionary) -> Dictionary:
 		return {"ok": false, "grund": "name_ungueltig"}
 	if not b.get("anrede") in ANREDEN or not HERKUENFTE.has(b.get("herkunft")) or not b.get("startauto") in STARTAUTOS:
 		return {"ok": false, "grund": "auswahl_ungueltig"}
-	var aussehen: Variant = b.get("aussehen", {})
-	if not aussehen is Dictionary:
+	var aussehen: Variant = aussehen_pruefen(b.get("aussehen", {}))
+	if aussehen == null:
 		return {"ok": false, "grund": "aussehen_ungueltig"}
-	for k in ["haut", "haar", "kleidung"]:
-		if not aussehen.get(k) is int or int(aussehen[k]) < 0 or int(aussehen[k]) > 9:
-			return {"ok": false, "grund": "aussehen_ungueltig"}
 	var wirkung: Dictionary = HERKUENFTE[b["herkunft"]]
 	if wirkung.has("diagnose_stufe"):
 		diagnose["stufe"] = maxi(int(diagnose["stufe"]), int(wirkung["diagnose_stufe"]))
@@ -3530,9 +3532,35 @@ func _spielfigur(b: Dictionary) -> Dictionary:
 	if wirkung.has("erspartes_cent"):
 		kasse_cent += int(wirkung["erspartes_cent"])
 	charakter = {"vorname": vorname, "nachname": nachname, "anrede": b["anrede"],
-		"aussehen": {"haut": int(aussehen["haut"]), "haar": int(aussehen["haar"]), "kleidung": int(aussehen["kleidung"])},
+		"aussehen": aussehen,
 		"herkunft": b["herkunft"], "startauto": b["startauto"], "lack": str(b.get("lack", "silber"))}
 	_schreibe("spielfigur_festgelegt", {"herkunft": b["herkunft"], "startauto": b["startauto"]})
+	return {"ok": true}
+
+
+## Gepruefte Kopie des Aussehens, null bei einem unbekannten Wert.
+static func aussehen_pruefen(a: Variant) -> Variant:
+	if not a is Dictionary or not (a as Dictionary).has_all(AUSSEHEN_PFLICHT.keys()):
+		return null
+	var grenzen := AUSSEHEN_PFLICHT.merged(AUSSEHEN_MEHR)
+	var aus := {}
+	for k: String in grenzen:
+		if not a.has(k):
+			continue
+		if not a[k] is int or int(a[k]) < int(grenzen[k][0]) or int(a[k]) > int(grenzen[k][1]):
+			return null
+		aus[k] = int(a[k])
+	return aus
+
+
+## Aussehen der Spielfigur spaeter aendern (AP175): nur Darstellung, keine Wirkung, kein Ereignis.
+func _aussehen(b: Dictionary) -> Dictionary:
+	if charakter == null:
+		return {"ok": false, "grund": "keine_figur"}
+	var aussehen: Variant = aussehen_pruefen(b.get("aussehen"))
+	if aussehen == null:
+		return {"ok": false, "grund": "aussehen_ungueltig"}
+	charakter = (charakter as Dictionary).merged({"aussehen": aussehen}, true)
 	return {"ok": true}
 
 

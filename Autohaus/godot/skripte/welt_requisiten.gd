@@ -84,6 +84,16 @@ static func haus_huelle() -> ArrayMesh:
 	return _fertig(st)
 
 
+## AP174: Garage oder Schuppen im Einheitswuerfel (Mitte im Ursprung): Waende, dunkleres Flachdach mit Rand und ein Tor
+## auf der Strassenseite (+X). Die Farbe je Haus kommt aus der Instanz.
+static func nebengebaeude() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(0.98, 0.94, 0.98), Vector3(0, -0.03, 0), Color.WHITE)
+	kiste(st, Vector3(1.0, 0.06, 1.0), Vector3(0, 0.47, 0), Color(0.34, 0.34, 0.36))
+	kiste(st, Vector3(0.02, 0.72, 0.7), Vector3(0.49, -0.14, 0), Color(0.62, 0.62, 0.64))
+	return _fertig(st)
+
+
 ## Satteldach: Prisma, Grundflaeche 1 x 1 bei y = 0, First entlang X in Hoehe 1. Giebel in Hellgrau, Flaechen weiss.
 static func satteldach() -> ArrayMesh:
 	var st := _neu()

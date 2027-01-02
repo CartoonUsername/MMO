@@ -1,0 +1,293 @@
+{
+ "_quelle": "erzeugt von tools/baue_rocketbox.gd aus der Microsoft Rocketbox Avatar Library (MIT)",
+ "figuren": [
+  {
+   "datei": "female_adult_01",
+   "geschlecht": "f",
+   "haar_faerbbar": true,
+   "haut": [
+    0.749,
+    0.537,
+    0.424
+   ],
+   "mittel": {
+    "haar": 0.475,
+    "haar_kopf": 0.412,
+    "hose": 0.304,
+    "oberteil": 0.467,
+    "schuhe": 0.166
+   },
+   "straehnen": true
+  },
+  {
+   "datei": "female_adult_02",
+   "geschlecht": "f",
+   "haar_faerbbar": true,
+   "haut": [
+    0.749,
+    0.529,
+    0.427
+   ],
+   "mittel": {
+    "haar": 0.087,
+    "haar_kopf": 0.107,
+    "hose": 0.201,
+    "oberteil": 0.708,
+    "schuhe": 0.222
+   },
+   "straehnen": true
+  },
+  {
+   "datei": "female_adult_03",
+   "geschlecht": "f",
+   "haar_faerbbar": true,
+   "haut": [
+    0.71,
+    0.482,
+    0.388
+   ],
+   "mittel": {
+    "haar": 0.065,
+    "haar_kopf": 0.073,
+    "hose": 0.108,
+    "oberteil": 0.258,
+    "schuhe": 0.182
+   },
+   "straehnen": true
+  },
+  {
+   "datei": "female_adult_08",
+   "geschlecht": "f",
+   "haar_faerbbar": true,
+   "haut": [
+    0.741,
+    0.537,
+    0.416
+   ],
+   "mittel": {
+    "haar": 0.136,
+    "haar_kopf": 0.129,
+    "hose": 0.272,
+    "oberteil": 0.491,
+    "schuhe": 0.151
+   },
+   "straehnen": true
+  },
+  {
+   "datei": "female_adult_09",
+   "geschlecht": "f",
+   "haar_faerbbar": true,
+   "haut": [
+    0.725,
+    0.486,
+    0.369
+   ],
+   "mittel": {
+    "haar": 0.197,
+    "haar_kopf": 0.174,
+    "hose": 0.088,
+    "oberteil": 0.266,
+    "schuhe": 0.193
+   },
+   "straehnen": true
+  },
+  {
+   "datei": "female_adult_12",
+   "geschlecht": "f",
+   "haar_faerbbar": true,
+   "haut": [
+    0.722,
+    0.518,
+    0.4
+   ],
+   "mittel": {
+    "haar": 0.129,
+    "haar_kopf": 0.11,
+    "hose": 0.215,
+    "oberteil": 0.121,
+    "schuhe": 0.378
+   },
+   "straehnen": true
+  },
+  {
+   "datei": "female_adult_15",
+   "geschlecht": "f",
+   "haar_faerbbar": true,
+   "haut": [
+    0.737,
+    0.514,
+    0.396
+   ],
+   "mittel": {
+    "haar": 0.246,
+    "haar_kopf": 0.238,
+    "hose": 0.151,
+    "oberteil": 0.271,
+    "schuhe": 0.107
+   },
+   "straehnen": false
+  },
+  {
+   "datei": "business_female_01",
+   "geschlecht": "f",
+   "haar_faerbbar": true,
+   "haut": [
+    0.627,
+    0.42,
+    0.282
+   ],
+   "mittel": {
+    "haar": 0.08,
+    "haar_kopf": 0.079,
+    "hose": 0.088,
+    "oberteil": 0.149,
+    "schuhe": 0.114
+   },
+   "straehnen": false
+  },
+  {
+   "datei": "male_adult_01",
+   "geschlecht": "m",
+   "haar_faerbbar": true,
+   "haut": [
+    0.729,
+    0.518,
+    0.424
+   ],
+   "mittel": {
+    "haar": 0.108,
+    "haar_kopf": 0.114,
+    "hose": 0.508,
+    "oberteil": 0.66,
+    "schuhe": 0.418
+   },
+   "straehnen": false
+  },
+  {
+   "datei": "male_adult_03",
+   "geschlecht": "m",
+   "haar_faerbbar": false,
+   "haut": [
+    0.694,
+    0.467,
+    0.369
+   ],
+   "mittel": {
+    "haar": 0.407,
+    "haar_kopf": 0.3,
+    "hose": 0.093,
+    "oberteil": 0.266,
+    "schuhe": 0.168
+   },
+   "straehnen": true
+  },
+  {
+   "datei": "male_adult_04",
+   "geschlecht": "m",
+   "haar_faerbbar": true,
+   "haut": [
+    0.42,
+    0.278,
+    0.208
+   ],
+   "mittel": {
+    "haar": 0.102,
+    "haar_kopf": 0.098,
+    "hose": 0.205,
+    "oberteil": 0.163,
+    "schuhe": 0.361
+   },
+   "straehnen": false
+  },
+  {
+   "datei": "male_adult_08",
+   "geschlecht": "m",
+   "haar_faerbbar": true,
+   "haut": [
+    0.647,
+    0.42,
+    0.337
+   ],
+   "mittel": {
+    "haar": 0.128,
+    "haar_kopf": 0.176,
+    "hose": 0.162,
+    "oberteil": 0.584,
+    "schuhe": 0.106
+   },
+   "straehnen": false
+  },
+  {
+   "datei": "male_adult_12",
+   "geschlecht": "m",
+   "haar_faerbbar": true,
+   "haut": [
+    0.388,
+    0.255,
+    0.184
+   ],
+   "mittel": {
+    "haar": 0.3,
+    "haar_kopf": 0.069,
+    "hose": 0.418,
+    "oberteil": 0.259,
+    "schuhe": 0.437
+   },
+   "straehnen": true
+  },
+  {
+   "datei": "male_adult_17",
+   "geschlecht": "m",
+   "haar_faerbbar": false,
+   "haut": [
+    0.533,
+    0.361,
+    0.235
+   ],
+   "mittel": {
+    "haar": 0.3,
+    "haar_kopf": 0.3,
+    "hose": 0.19,
+    "oberteil": 0.307,
+    "schuhe": 0.45
+   },
+   "straehnen": true
+  },
+  {
+   "datei": "business_male_01",
+   "geschlecht": "m",
+   "haar_faerbbar": true,
+   "haut": [
+    0.741,
+    0.51,
+    0.416
+   ],
+   "mittel": {
+    "haar": 0.095,
+    "haar_kopf": 0.108,
+    "hose": 0.029,
+    "oberteil": 0.083,
+    "schuhe": 0.057
+   },
+   "straehnen": false
+  },
+  {
+   "datei": "business_male_07",
+   "geschlecht": "m",
+   "haar_faerbbar": false,
+   "haut": [
+    0.722,
+    0.478,
+    0.369
+   ],
+   "mittel": {
+    "haar": 0.3,
+    "haar_kopf": 0.3,
+    "hose": 0.328,
+    "oberteil": 0.768,
+    "schuhe": 0.194
+   },
+   "straehnen": true
+  }
+ ]
+}

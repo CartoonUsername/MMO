@@ -1230,6 +1230,20 @@ class Spielfigur(unittest.TestCase):
     def spiel(self):
         return S.Spiel("figur", MODELL, KANON_KERN, dict(SPIELMODUS), QUESTS, VERHANDLUNG)
 
+    def test_aussehen_mehr_felder_und_spaeter_aendern(self):
+        s = self.spiel()
+        neu = {"haut": 9, "haar": 9, "kleidung": 2, "figur": 12, "hose": 9, "schuhe": 0, "groesse": 184, "statur": 2}
+        self.assertEqual(s.befehl({"art": "aussehen", "aussehen": neu})["grund"], "keine_figur")
+        s.befehl(dict(self.FIGUR, herkunft="verkauf"))
+        self.assertEqual(s.charakter["aussehen"], {"haut": 1, "haar": 2, "kleidung": 3})
+        kasse, ruf = s.kasse_cent, s.ruf_kaeufer
+        self.assertTrue(s.befehl({"art": "aussehen", "aussehen": neu})["ok"])
+        self.assertEqual((s.charakter["aussehen"], s.charakter["vorname"]), (neu, "Ada"))
+        self.assertEqual((s.kasse_cent, s.ruf_kaeufer), (kasse, ruf))
+        for falsch in ({"haut": 1}, dict(neu, groesse=120), dict(neu, statur=3), dict(neu, figur=-1), None):
+            self.assertEqual(s.befehl({"art": "aussehen", "aussehen": falsch})["grund"], "aussehen_ungueltig")
+        self.assertEqual(s.charakter["aussehen"], neu)
+
     def test_herkuenfte(self):
         s = self.spiel()
         kasse = s.kasse_cent
