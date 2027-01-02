@@ -1653,7 +1653,7 @@ func _reihen_strasse(s: Dictionary, je_farbe: Dictionary) -> void:
 				var radius := maxf(front, tiefe) * 0.3
 				if _im_wasser(m, maxf(front, tiefe) * 0.6) or _neben_strasse(m, front * 0.5 + 1.0) or not _frei_bis(m, radius, bis):
 					continue
-				_haus_eintragen(je_farbe, m, tiefe, front, h, atan2(r.x, r.y), region, -rechts * seite, farbe)
+				_haus_eintragen(je_farbe, m, tiefe, front, h, atan2(r.x, r.y), "neubau" if s.get("neubau", false) else region, -rechts * seite, farbe)  # AP177
 
 
 ## Wie _frei, aber nur gegen die ersten `bis` Gebaeude (die der eigenen Reihe zaehlen nicht).
@@ -1703,7 +1703,7 @@ func _putzfarbe(m: Vector2) -> Color:
 
 
 func _meshy_haus_id(m: Vector2, h: float, region: String, siedlung: bool) -> String:
-	if region in ["halle", "hinterhof", "lindhafen"]:  # AP154/AP177: Hallen, Hinterhaeuser und Grossstadtbloecke bleiben Kisten
+	if region in ["halle", "hinterhof", "lindhafen", "neubau"]:  # AP154/AP177: Hallen, Hinterhaeuser und Grossstadtbloecke bleiben Kisten
 		return ""
 	var nah := region in ["vorort", "dorf", "hof"]  # AP154: auch weit draussen echte Haeuser
 	for id in ort_positionen:
@@ -1761,10 +1761,12 @@ func _haus_eintragen(je_farbe: Dictionary, m: Vector2, br: float, tf: float, h: 
 		_haus_details.append({"m": m, "br": br, "tf": tf, "h": h, "winkel": winkel, "region": region,
 			"zur_strasse": zur_strasse, "farbe": farbe, "siedlung": siedlung, "meshy": true})
 		return
-	if region == "lindhafen":  # AP177: hellere Putzfarben, sonst wirkt die Grossstadt wie ein einziger Backsteinblock
+	if region in ["lindhafen", "neubau"]:  # AP177: hellere Putzfarben, sonst wirkt die Grossstadt wie ein einziger Backsteinblock
 		farbe = farbe.lerp(_putzfarbe(m), 0.6)
 	var stufe := 1 if siedlung else 0
-	if region == "lindhafen" or (region == "hinterhof" and region_bei(m) == "lindhafen"):  # AP177: je Stadtteil ein
+	if region == "neubau":
+		stufe = 4
+	elif region == "lindhafen" or (region == "hinterhof" and region_bei(m) == "lindhafen"):  # AP177: je Stadtteil ein
 		stufe = 2  # eigenes MultiMesh, sonst zeichnet jeder Blick (und Schatten) die ganze Grossstadt mit
 	elif region == "hinterhof":
 		stufe = 3
@@ -2254,7 +2256,7 @@ func _hausdetails() -> void:
 		aufbau_f.append(a[1])
 	_turm_aufbauten.clear()
 	_kacheln("Haus_Dachaufbau", wuerfel, aufbau, aufbau_f, mat, 700.0, ZIERRAT_KACHEL)  # text-ok: Knotenname
-	_kacheln("Haus_Dachzeug", wuerfel, dachzeug, dachzeug_f, mat, 260.0, FERN_KACHEL)  # text-ok: Knotenname
+	_kacheln("Haus_Dachzeug", wuerfel, dachzeug, dachzeug_f, mat, 220.0, KACHEL)  # text-ok: Knotenname
 	_kacheln("Haus_Hecke", wuerfel, hecke, hecke_farben, mat, 500.0)  # text-ok: Knotenname
 	for i in hecke.size():
 		nahlaub.hecke(hecke[i], hecke_farben[i])  # AP157
@@ -2663,7 +2665,7 @@ func _requisiten() -> void:
 	haltestellen = (lagen["haltestelle"] as Array).duplicate()  # AP90: Wartende
 	baenke_lagen.append_array(lagen["bank"])  # AP105: Sitzende
 	lagen["heuballen"] = _heuballen()
-	var formen := {"linde": WeltRequisiten.linde(), "bank": WeltRequisiten.bank(), "poller": WeltRequisiten.poller(),
+	var formen := {"linde": WeltRequisiten.linde_fern(), "bank": WeltRequisiten.bank(), "poller": WeltRequisiten.poller(),
 		"haltestelle": WeltRequisiten.haltestelle(),
 		"leitpfosten": WeltRequisiten.leitpfosten(), "strommast": WeltRequisiten.strommast(), "heuballen": WeltRequisiten.heuballen(),
 		"schild_zebra": WeltRequisiten.schild_fussgaenger(), "schild_tempo": WeltRequisiten.schild_tempo()}

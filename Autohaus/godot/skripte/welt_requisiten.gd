@@ -326,6 +326,21 @@ static func linde() -> ArrayMesh:
 	return _fertig(st)
 
 
+## AP177: ferne Linde, Stamm und Krone aus zwei groben Ballen (unter 100 Dreiecke), gleiche Hoehe und Laubfarbe wie nah.
+static func linde_fern() -> ArrayMesh:
+	var st := _neu()
+	kiste(st, Vector3(0.24, 3.4, 0.24), Vector3(0, 1.7, 0), Color(0.30, 0.23, 0.16))
+	var ball := SphereMesh.new()
+	ball.radius = 1.0
+	ball.height = 2.0
+	ball.radial_segments = 6
+	ball.rings = 2
+	var laub := Color(0.27, 0.40, 0.20)
+	teil(st, ball, Transform3D(Basis().scaled(Vector3(2.1, 1.9, 2.1)), Vector3(0, 4.3, 0)), laub)
+	teil(st, ball, Transform3D(Basis().scaled(Vector3(1.4, 1.3, 1.4)), Vector3(0.2, 5.6, 0.1)), laub)
+	return _fertig(st)
+
+
 ## Laubbaum (AP94; Vorschlag Claude 2026-12-02) in Einheitsgroesse (Hoehe etwa 1, die Welt skaliert je Instanz).
 ## art 0 rund (Linde, Ahorn), 1 breit (Kastanie, Eiche), 2 schlank (Birke mit heller Rinde).
 static func laubbaum(art: int) -> ArrayMesh:
