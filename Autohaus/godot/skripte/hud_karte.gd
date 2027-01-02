@@ -3,10 +3,10 @@ extends Control
 ## AP172 (V90, Vorschlag Claude): runde Minikarte unten links. Sie dreht sich mit der Blickrichtung (oben = voraus),
 ## zeigt Strassen, Wasser, Orte mit Handlung und das Fahrziel; beim schnellen Fahren zoomt sie heraus.
 
-const MASS := 210.0
+const MASS := 150.0
 const ECKEN := 40
-const PX_JE_M_STAND := 0.62   ## Massstab im Stand
-const PX_JE_M_FAHRT := 0.34   ## Massstab ab 100 km/h
+const PX_JE_M_STAND := 0.46   ## Massstab im Stand
+const PX_JE_M_FAHRT := 0.26   ## Massstab ab 100 km/h
 const WASSER := Color(0.22, 0.42, 0.62)
 const STRASSE := Color(0.72, 0.74, 0.76)
 
@@ -135,22 +135,22 @@ func _draw() -> void:
 	for o in _orte:
 		if mitte.distance_to(o) < reichweite * 0.94:
 			var p := bild(o, mitte, vorn, px_je_m, z)
-			draw_circle(p, 5.0, Color(0.06, 0.08, 0.10))
-			draw_circle(p, 3.5, Color(0.45, 0.80, 0.95))
+			draw_circle(p, 4.0, Color(0.06, 0.08, 0.10))
+			draw_circle(p, 2.8, Color(0.45, 0.80, 0.95))
 	draw_arc(z, r + 1.0, 0.0, TAU, 64, Color(0.06, 0.08, 0.10, 0.9), 5.0, true)
 	draw_arc(z, r - 1.5, 0.0, TAU, 64, Color(Farben.AKZENT, 0.8), 1.5, true)
 	var nord := bild(mitte + Vector2(0, -1), mitte, vorn, 1.0, z) - z
-	var np := z + nord.normalized() * (r - 12.0)
-	draw_circle(np, 9.0, Color(0.06, 0.08, 0.10, 0.95))
-	draw_string(ThemeDB.fallback_font, np + Vector2(-9.0, 4.5), norden_wort, HORIZONTAL_ALIGNMENT_CENTER, 18.0, 12,
+	var np := z + nord.normalized() * (r - 10.0)
+	draw_circle(np, 7.5, Color(0.06, 0.08, 0.10, 0.95))
+	draw_string(ThemeDB.fallback_font, np + Vector2(-8.0, 4.0), norden_wort, HORIZONTAL_ALIGNMENT_CENTER, 16.0, 11,
 		Farben.TEXT)
 	if ziel != Vector2.INF:
 		var zp := bild(ziel, mitte, vorn, px_je_m, z)
-		if zp.distance_to(z) > r - 9.0:  # ausserhalb: am Rand in seiner Richtung
-			zp = z + (zp - z).normalized() * (r - 9.0)
-		_raute(zp, 9.0, Color(0.06, 0.08, 0.10))
-		_raute(zp, 6.5, Farben.AKZENT)
-	var pfeil := PackedVector2Array([z + Vector2(0, -11), z + Vector2(8, 9), z + Vector2(0, 4.5), z + Vector2(-8, 9)])
+		if zp.distance_to(z) > r - 7.0:  # ausserhalb: am Rand in seiner Richtung
+			zp = z + (zp - z).normalized() * (r - 7.0)
+		_raute(zp, 7.0, Color(0.06, 0.08, 0.10))
+		_raute(zp, 5.0, Farben.AKZENT)
+	var pfeil := PackedVector2Array([z + Vector2(0, -8), z + Vector2(6, 7), z + Vector2(0, 3.5), z + Vector2(-6, 7)])
 	draw_colored_polygon(pfeil, Color.WHITE)
 	pfeil.append(pfeil[0])
 	draw_polyline(pfeil, Color(0.06, 0.08, 0.10), 2.0, true)

@@ -14,6 +14,16 @@ var karte_an := false
 var markierung: MeshInstance3D
 var hud: FahrHud               ## AP172: Anzeige beim Fahren und Gehen
 var spuerbar: Array = []
+const SPUERBAR_KURZ := {"welt.spuerbar_bremsen.hinweis": "welt.spuerbar_bremsen_kurz.zeile",
+	"welt.spuerbar_fahrwerk.hinweis": "welt.spuerbar_fahrwerk_kurz.zeile",
+	"welt.spuerbar_getriebe.hinweis": "welt.spuerbar_getriebe_kurz.zeile",
+	"welt.spuerbar_motor.hinweis": "welt.spuerbar_motor_kurz.zeile",
+	"welt.spuerbar_reifen.hinweis": "welt.spuerbar_reifen_kurz.zeile"}
+const MELDUNG_S := 7.0     ## so lange steht eine Meldung unter der Leiste
+const ZIEL_NAH_M := 60     ## ab hier sagt die Leiste, dass man im Lichtkegel halten soll
+var _meldung_text := ""
+var _meldung_s := 0.0
+var _feierabend_gemeldet := false
 var _hud_takt := 0.0
 var umwelt: Environment
 var verkehr: Verkehr
@@ -1212,12 +1222,14 @@ func _wechsle_auto() -> void:
 	aktiv = autos[(autos.find(aktiv) + 1) % autos.size()]
 	aktiv.handbremse = false
 	spuerbar.clear()
+	_meldung_s = 0.0  # AP173: die Meldung galt dem vorigen Auto
 	_kamera_setzen(true)
 
 
 func _auf_hinweis(schluessel: String) -> void:
 	if not schluessel in spuerbar:
 		spuerbar.append(schluessel)
+		_melde(T.t(schluessel))  # AP173: der ganze Satz einmal, in der Leiste bleibt die Kurzform
 
 
 # ------------------------------------------------------------------ Steuerung und Kamera
@@ -1461,8 +1473,6 @@ func _hud() -> void:
 	hud.karte.lade(bauer.karte, orte)
 	hud.karte.norden_wort = T.t("welt.hud_norden.zeile")
 	hud.tacho.einheit = T.t("welt.hud_einheit.zeile")
-	hud.tacho.gang_wort = T.t("welt.hud_gang.zeile")
-	hud.tacho.skala_wort = T.t("welt.hud_drehzahl.zeile")
 	hud.hilfe_hinweis.text = T.t("welt.hud_hilfe.hinweis")
 	_hilfe_text()
 
@@ -1573,7 +1583,11 @@ func _process(delta: float) -> void:
 		if _licht_minute != INF and absf(jetzt - _licht_minute) >= 2.0:
 			_licht_minute = jetzt
 			Licht.tageszeit(float(jetzt))
-		hud.zeige(hud.uhr, T.t("welt.feierabend.zeile") if jetzt >= int(KernSpiel.TAGESUHR["feierabend"]) \
+		var zu := jetzt >= int(KernSpiel.TAGESUHR["feierabend"])
+		if zu and not _feierabend_gemeldet:  # AP173: der ganze Satz einmal als Meldung, in der Leiste nur das Wort
+			_feierabend_gemeldet = true
+			_melde(T.t("welt.feierabend.zeile"))
+		hud.zeige(hud.uhr, T.t("welt.hud_feierabend.zeile") if zu
 			else T.t("welt.uhr.zeile", {"uhr": "%d:%02d" % [jetzt / 60, jetzt % 60]}))  # text-ok: Uhrzeitformat
 	if _uhr_fest >= 0.0:
 		hud.zeige(hud.uhr, T.t("welt.uhr.zeile", {"uhr": "%d:%02d" % [int(_uhr_fest) / 60, int(_uhr_fest) % 60]}))  # text-ok: Uhrzeitformat
@@ -1595,36 +1609,83 @@ func _process(delta: float) -> void:
 	hud.zeige(hud.strasse, strasse)
 	var ort := bauer.ort_bei(p)
 	hud.zeige(hud.naehe, T.t("welt.in_der_naehe.zeile", {"ort": _name_aus("orte", ort)}) if ort != "" else "")
-	hud.zeige(hud.ziel, T.t("welt.ziel.zeile", {"ort": ziel_name, "meter": int(ziel_entfernung())})
-		if ziel_pos != Vector3.INF else "")
+	var meter := int(ziel_entfernung()) if ziel_pos != Vector3.INF else 0
+	hud.zeige(hud.ziel, ziel_name if ziel_pos != Vector3.INF else "")
+	hud.ziel_rest.text = T.t("welt.hud_ziel_halten.zeile") if meter < ZIEL_NAH_M \
+		else T.t("welt.hud_ziel_rest.zeile", {"meter": meter})
 	_rempler_s -= 0.3
 	_start_hinweis_s -= 0.3
+	_meldung_s -= 0.3
 	var meldung := ""
 	if _rempler_s > 0.0:
 		meldung = T.t("welt.angefahren.zeile")
+	elif _meldung_s > 0.0:
+		meldung = _meldung_text
 	elif _start_hinweis_s > 0.0 and anreise:
 		meldung = T.t("welt.anreise_start.zeile", {"vorname": str(Startwahl.charakter.get("vorname", ""))})
 	hud.zeige(hud.meldung, meldung)
-	hud.zeige(hud.kasse, T.t("welt.hud_kasse.zeile", {"betrag": T.eur(spiel.kasse_cent)}) if spiel != null and spiel_aus_stand else "")
-	hud.zeige(hud.zu_fuss, T.t("welt.zu_fuss.zeile") if figur != null else "")
-	hud.zeige(hud.fahrzeug, aktiv.titel if figur == null else "")
-	var zeilen: Array = []
-	if figur == null and (not spuerbar.is_empty() or probe_liste != null):  # ohne Befund bleibt das Feld weg
-		zeilen.append(T.t("welt.spuerbar.titel") + ":")
-		if spuerbar.is_empty():
-			zeilen.append(T.t("welt.nichts_spuerbar.zeile"))
+	_hud_betrieb()
+	_hud_fahrzeug()
+
+
+## Bestand, Datum und Kasse aus dem Kern; ohne Spielstand (Vorschau) bleiben die Felder weg.
+func _hud_betrieb() -> void:
+	if hud.uhr.text == "":  # Probefahrt: die Uhr steht still, sie bleibt trotzdem sichtbar
+		var t := spiel.uhr_minuten if spiel != null and spiel.konfig.get("tagesuhr", false) else -1
+		hud.zeige(hud.uhr, T.t("welt.uhr.zeile", {"uhr": "%d:%02d" % [t / 60, t % 60]}) if t >= 0 else "")  # text-ok: Uhrzeitformat
+	if spiel == null or not spiel_aus_stand:
+		hud.zeige(hud.bestand, "")
+		hud.zeige(hud.kasse, "")
+		hud.datum.text = ""
+		return
+	var plaetze: Variant = spiel.konfig["stellplaetze"]
+	hud.zeige(hud.bestand, T.t("welt.hud_bestand.zeile", {"anzahl": spiel.bestand.size(),
+		"plaetze": str(int(plaetze)) if plaetze != null else "–"}))
+	hud.bestand_wort.text = T.t("welt.hud_bestand.titel") if spiel.ruf_kaeufer == 0 \
+		else T.t("welt.hud_ruf.zeile", {"punkte": "%+d" % spiel.ruf_kaeufer})  # text-ok: Vorzeichenformat
+	var d := KernKalender.datum(spiel.spieltag(), Daten.k("kanon"))
+	var wtag := "zeit.wochentag_%s.beschriftung" % d["wochentag"]  # alle Tage und Monate: test_texte.gd
+	var mon := "zeit.monat_%s.beschriftung" % d["monatsname"]
+	hud.datum.text = T.t("zeit.datum.zeile", {"wochentag": T.t(wtag), "tag": int(d["tag_im_monat"]), "monat": T.t(mon),
+		"jahr": int(d["jahr"])})
+	hud.zeige(hud.kasse, T.eur(spiel.kasse_cent))
+	var schuld := spiel.kreditschuld_cent()
+	hud.kasse_wort.text = T.t("welt.hud_kasse.titel") if schuld <= 0 \
+		else T.t("welt.hud_kredit.zeile", {"betrag": T.eur(schuld)})
+
+
+## Fahrzeug, was man daran spuert, und bei der Probefahrt die offenen Pruefpunkte.
+func _hud_fahrzeug() -> void:
+	if figur != null:
+		hud.fahrzeug.text = T.t("welt.hud_zu_fuss.titel")
+		hud.befund_setzen("", false)
+	else:
+		hud.fahrzeug.text = aktiv.titel
+		var kurz: Array = []
 		for s in spuerbar:
-			zeilen.append("· " + T.t(s))
-	hud.zeige(hud.spuerbar, "\n".join(zeilen))
+			kurz.append(T.t(str(SPUERBAR_KURZ.get(s, s))))
+		hud.befund_setzen(", ".join(kurz) if not kurz.is_empty() else T.t("welt.hud_ohne_befund.zeile"),
+			not kurz.is_empty())
 	var p_zeilen: Array = []
 	if probe_liste != null:
-		p_zeilen.append(T.t("welt.probefahrt.titel", {"fahrzeug": aktiv.titel}))
+		var offen := 0
 		for bt in ProbefahrtListe.TESTS:
+			if probe_liste.erledigt.has(bt):
+				continue
+			offen += 1
 			var test := "welt.probefahrt_test_%s.zeile" % bt  # alle Tests: test_texte.gd
-			p_zeilen.append(("✓  " if probe_liste.erledigt.has(bt) else "○  ") + T.t(test))
+			p_zeilen.append("○  " + T.t(test))
+		p_zeilen.push_front(T.t("welt.hud_probe.titel", {"fertig": ProbefahrtListe.TESTS.size() - offen,
+			"gesamt": ProbefahrtListe.TESTS.size()}))
 		p_zeilen.append(T.t("welt.probefahrt_strecke.zeile", {"meter": int(probe_liste.strecke_m),
 			"mindest": int(ProbefahrtListe.MINDEST_STRECKE_M)}))
 	hud.zeige(hud.probe, "\n".join(p_zeilen))
+
+
+## Kurze Meldung unter der Leiste.
+func _melde(text: String) -> void:
+	_meldung_text = text
+	_meldung_s = MELDUNG_S
 
 
 ## Jedes Bild: Tacho und Minikarte folgen dem Auto oder der Figur.

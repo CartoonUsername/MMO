@@ -4063,30 +4063,15 @@
       "en": "Present for test: {kosten}",
       "bildschirm": "welt"
     },
-    "welt.hud_drehzahl.zeile": {
-      "de": "U/min × 1000",
-      "en": "rpm × 1000",
-      "bildschirm": "welt"
-    },
     "welt.hud_einheit.zeile": {
       "de": "km/h",
       "en": "km/h",
       "bildschirm": "welt",
       "gleich_ok": true
     },
-    "welt.hud_gang.zeile": {
-      "de": "Gang",
-      "en": "Gear",
-      "bildschirm": "welt"
-    },
     "welt.hud_hilfe.hinweis": {
       "de": "H: Steuerung zeigen",
       "en": "H: show controls",
-      "bildschirm": "welt"
-    },
-    "welt.hud_kasse.zeile": {
-      "de": "Kasse {betrag}",
-      "en": "Cash {betrag}",
       "bildschirm": "welt"
     },
     "welt.hud_norden.zeile": {
@@ -4180,11 +4165,6 @@
       "en": "Not with this car: it is not part of your stock.",
       "bildschirm": "welt"
     },
-    "welt.nichts_spuerbar.zeile": {
-      "de": "Bisher fühlt sich alles in Ordnung an.",
-      "en": "So far everything feels fine.",
-      "bildschirm": "welt"
-    },
     "welt.nichts_zu_tun.zeile": {
       "de": "An diesem Auto gibt es hier nichts zu tun.",
       "en": "There is nothing to do on this car here.",
@@ -4213,11 +4193,6 @@
     "welt.ortsaktion_taste.zeile": {
       "de": "E: erste Möglichkeit, oder mit der Maus wählen",
       "en": "E: first option, or choose with the mouse",
-      "bildschirm": "welt"
-    },
-    "welt.probefahrt.titel": {
-      "de": "Probefahrt: {fahrzeug}",
-      "en": "Test drive: {fahrzeug}",
       "bildschirm": "welt"
     },
     "welt.kartenquelle.zeile": {
@@ -4263,11 +4238,6 @@
     "welt.sofort.zeile": {
       "de": "sofort fertig",
       "en": "done at once",
-      "bildschirm": "welt"
-    },
-    "welt.spuerbar.titel": {
-      "de": "Was du spürst",
-      "en": "What you feel",
       "bildschirm": "welt"
     },
     "welt.spuerbar_bremsen.hinweis": {
@@ -4420,11 +4390,6 @@
       "en": "Your own car",
       "bildschirm": "welt"
     },
-    "welt.ziel.zeile": {
-      "de": "Ziel: {ort}, noch {meter} m. Im Lichtkegel anhalten.",
-      "en": "Destination: {ort}, {meter} m to go. Stop inside the light.",
-      "bildschirm": "welt"
-    },
     "welt.anreise_start.zeile": {
       "de": "Willkommen in Grauthal, {vorname}. Fahr zum Hof Dornegg, die Lichtsäule zeigt den Weg. Esc: direkt hin.",
       "en": "Welcome to Grauthal, {vorname}. Drive to Dornegg Yard; the pillar of light shows the way. Esc: go straight there.",
@@ -4438,11 +4403,6 @@
     "welt.steuerung_zu_fuss.zeile": {
       "de": "W/A/S/D: gehen  ·  Shift: rennen  ·  Q/E: Blick drehen  ·  F: einsteigen  ·  M: Karte  ·  Esc: zurück zum Hof",
       "en": "W/A/S/D: walk  ·  Shift: run  ·  Q/E: turn view  ·  F: get in  ·  M: map  ·  Esc: back to the yard",
-      "bildschirm": "welt"
-    },
-    "welt.zu_fuss.zeile": {
-      "de": "Du bist zu Fuß unterwegs.",
-      "en": "You are on foot.",
       "bildschirm": "welt"
     },
     "werkstatt.abgelehnt.meldung": {
@@ -7387,6 +7347,86 @@
       "de": "Niedrig für schwache Rechner, Ultra nur mit starker Grafikkarte. Die Welt baut sich beim nächsten Betreten neu auf.",
       "en": "Low for weaker computers, Ultra only with a strong graphics card. The world rebuilds the next time you enter it.",
       "bildschirm": "einstellung"
+    },
+    "welt.hud_feierabend.zeile": {
+      "de": "Feierabend",
+      "en": "Closing time",
+      "bildschirm": "welt"
+    },
+    "welt.hud_ziel_rest.zeile": {
+      "de": "noch {meter} m",
+      "en": "{meter} m to go",
+      "bildschirm": "welt"
+    },
+    "welt.hud_ziel_halten.zeile": {
+      "de": "Im Lichtkegel anhalten",
+      "en": "Stop inside the light",
+      "bildschirm": "welt"
+    },
+    "welt.hud_bestand.zeile": {
+      "de": "{anzahl} von {plaetze}",
+      "en": "{anzahl} of {plaetze}",
+      "bildschirm": "welt"
+    },
+    "welt.hud_bestand.titel": {
+      "de": "Autos am Hof",
+      "en": "cars on the lot",
+      "bildschirm": "welt"
+    },
+    "welt.hud_ruf.zeile": {
+      "de": "am Hof, Ruf {punkte}",
+      "en": "on lot, rep {punkte}",
+      "bildschirm": "welt"
+    },
+    "welt.hud_kasse.titel": {
+      "de": "Kasse",
+      "en": "Cash",
+      "bildschirm": "welt"
+    },
+    "welt.hud_kredit.zeile": {
+      "de": "Kredit {betrag}",
+      "en": "Loan {betrag}",
+      "bildschirm": "welt"
+    },
+    "welt.hud_zu_fuss.titel": {
+      "de": "Zu Fuß",
+      "en": "On foot",
+      "bildschirm": "welt"
+    },
+    "welt.hud_ohne_befund.zeile": {
+      "de": "Nichts Auffälliges",
+      "en": "Nothing unusual",
+      "bildschirm": "welt"
+    },
+    "welt.hud_probe.titel": {
+      "de": "Probefahrt: {fertig} von {gesamt} geprüft",
+      "en": "Test drive: {fertig} of {gesamt} checked",
+      "bildschirm": "welt"
+    },
+    "welt.spuerbar_bremsen_kurz.zeile": {
+      "de": "Bremsen schwach",
+      "en": "Weak brakes",
+      "bildschirm": "welt"
+    },
+    "welt.spuerbar_fahrwerk_kurz.zeile": {
+      "de": "Zieht zur Seite",
+      "en": "Pulls to one side",
+      "bildschirm": "welt"
+    },
+    "welt.spuerbar_getriebe_kurz.zeile": {
+      "de": "Getriebe ruckt",
+      "en": "Gearbox jerks",
+      "bildschirm": "welt"
+    },
+    "welt.spuerbar_motor_kurz.zeile": {
+      "de": "Motor zieht schwach",
+      "en": "Weak engine",
+      "bildschirm": "welt"
+    },
+    "welt.spuerbar_reifen_kurz.zeile": {
+      "de": "Reifen rutschen",
+      "en": "Tyres slip",
+      "bildschirm": "welt"
     }
   }
 }

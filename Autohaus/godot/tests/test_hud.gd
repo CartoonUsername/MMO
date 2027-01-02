@@ -1,5 +1,5 @@
 extends Testfall
-## AP172: Minikarte (voraus ist oben, rechts ist rechts), Tachoskala, ausblendende Felder.
+## AP172/AP173: Minikarte (voraus ist oben, rechts ist rechts), Tachoskala, Infoleiste, ausblendende Felder.
 
 
 func test_minikarte_dreht_mit_der_blickrichtung() -> void:
@@ -21,17 +21,47 @@ func test_tachobogen_bleibt_auf_der_skala() -> void:
 
 func test_leeres_feld_verschwindet_und_zu_fuss_ohne_tacho() -> void:
 	var hud := FahrHud.new()
+	var zelle: Control = hud.ziel.get_parent().get_parent().get_parent()
 	hud.zeige(hud.ziel, "Hof")
-	pruefe_wahr((hud.ziel.get_parent() as Control).visible, "Tafel sichtbar")
+	pruefe_wahr(zelle.visible, "Zielzelle sichtbar")
 	hud.zeige(hud.ziel, "")
-	pruefe_wahr(not (hud.ziel.get_parent() as Control).visible, "leere Tafel weg")
+	pruefe_wahr(not zelle.visible, "ohne Ziel keine Zelle")
+	hud.zeige(hud.meldung, "Rums")
+	pruefe_wahr((hud.meldung.get_parent() as Control).visible, "Meldung sichtbar")
+	hud.zeige(hud.meldung, "")
+	pruefe_wahr(not (hud.meldung.get_parent() as Control).visible, "leere Tafel weg")
 	hud.modus(false, true)
 	pruefe_wahr(not hud.tacho.visible and hud.karte.visible, "zu Fuss nur die Karte")
 	hud.modus(true, false)
-	pruefe_wahr(not hud.tacho.visible and not hud.karte.visible, "auf der grossen Karte beides weg")
+	pruefe_wahr(not hud.tacho.visible and not hud.karte.visible and hud.leiste.visible, "grosse Karte: nur die Leiste")
 	hud.hilfe_setzen("W/S")
 	hud.hilfe_umschalten()
 	pruefe_wahr(not (hud.hilfe.get_parent() as Control).visible and hud.hilfe_hinweis.visible, "H blendet aus")
+	hud.free()
+
+
+func test_befund_warnt_nicht_nur_mit_farbe() -> void:
+	var hud := FahrHud.new()
+	hud.befund_setzen("Bremsen schwach", true)
+	pruefe_wahr(hud._warnzeichen.visible, "Dreieck vor dem Befund")
+	hud.befund_setzen("Nichts", false)
+	pruefe_wahr(not hud._warnzeichen.visible, "ohne Befund kein Dreieck")
+	hud.free()
+
+
+func test_leiste_passt_auf_das_steam_deck() -> void:
+	var hud := FahrHud.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(hud)
+	hud.zeige(hud.ort, "Walbek")
+	hud.strasse.text = "Eine sehr lange Strasse am Ende der Welt in Richtung Lindhafen"
+	hud.zeige(hud.ziel, "Hof des Autohauses Dornegg mit sehr langem Namen")
+	hud.fahrzeug.text = "Nirako Sportlimousine mit allem Drum und Dran"
+	hud.zeige(hud.bestand, "88 von 88")
+	hud.zeige(hud.uhr, "23:59 Uhr")
+	hud.datum.text = "Donnerstag, 28. September, Jahr 12"
+	hud.zeige(hud.kasse, "-9.999.999,99 €")
+	pruefe_wahr(hud.leiste.get_combined_minimum_size().x <= 1280.0,
+		"Leiste braucht %d px" % int(hud.leiste.get_combined_minimum_size().x))
 	hud.free()
 
 
