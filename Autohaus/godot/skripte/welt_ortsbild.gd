@@ -491,7 +491,7 @@ func _ortsfronten(sprache: String) -> void:
 	pf.set_shader_parameter("stein", Vector2(0.3, 0.3))
 	vp.material_override = pf
 	w.add_child(vp)
-	w._kacheln_m("Cafe_Tische", "cafe_tisch", WeltRequisiten.cafe_tisch(), tische, tisch_farben, _mat_req, 160.0)  # text-ok: Knotenname
+	w._kacheln_m("Cafe_Tische", "cafe_tisch", WeltRequisiten.cafe_tisch(), tische, tisch_farben, _mat_req, 160.0, 25.0)  # text-ok: Knotenname, AP176: Meshy-Tisch nur nah
 	_tische = tische  # AP105: Gaeste
 	w._kacheln_m("Fahrradstaender", "fahrradstaender", WeltRequisiten.fahrradstaender(), staender, _weiss(staender.size()), _mat_req, 160.0)  # text-ok: Knotenname
 	var sn := _knoten("Cafe_Schirme", Transform3D())  # text-ok: Knotenname

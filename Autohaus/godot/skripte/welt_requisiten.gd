@@ -269,6 +269,45 @@ static func laterne() -> ArrayMesh:
 	return _fertig(st)
 
 
+## AP176: ferne Laterne, 48 statt rund 240 Dreiecke (Mast, Ausleger, Kopf, Leuchtflaeche).
+static func laterne_fern() -> ArrayMesh:
+	var st := _neu()
+	var verzinkt := Color(0.50, 0.52, 0.54)
+	kiste(st, Vector3(0.13, 6.0, 0.13), Vector3(0, 3.0, 0), verzinkt)
+	kiste(st, Vector3(0.06, 0.06, 1.1), Vector3(0, 6.08, -0.55), verzinkt)
+	kiste(st, Vector3(0.3, 0.13, 0.6), Vector3(0, 6.07, -1.3), Color(0.30, 0.32, 0.34))
+	kiste(st, Vector3(0.2, 0.03, 0.4), Vector3(0, 5.99, -1.33), LEUCHTE)
+	return _fertig(st)
+
+
+## AP176: fernes Schilf, drei Halme (36 Dreiecke), etwas dicker als nah, damit die Buschel von weitem gleich dicht wirken.
+static func schilf_fern() -> ArrayMesh:
+	var st := _neu()
+	for i in 3:
+		var w := TAU * i / 3.0
+		var h := 1.6 + 0.3 * i
+		kiste(st, Vector3(0.12, h, 0.12), Vector3(cos(w) * 0.25, h * 0.5, sin(w) * 0.25), Color(0.55, 0.60, 0.32))
+	return _fertig(st)
+
+
+## AP176: Huegelkuppe = obere Haelfte einer Kugel mit Radius 1, dieselben Ecken wie SphereMesh mit 10 Seiten und 5 Ringen
+## (alle 30 Grad). Die untere Haelfte steckte immer im Boden.
+static func kuppe(seiten: int = 10, baender: int = 3) -> ArrayMesh:
+	var st := _neu()
+	var punkt := func(i: int, j: int) -> Vector3:
+		var v := PI * 0.5 * j / baender
+		var u := TAU * i / seiten
+		return Vector3(sin(u) * sin(v), cos(v), cos(u) * sin(v))
+	for j in range(1, baender + 1):
+		for i in range(1, seiten + 1):
+			var ecken: Array[Vector3] = [punkt.call(i - 1, j - 1), punkt.call(i, j - 1), punkt.call(i - 1, j),
+				punkt.call(i, j - 1), punkt.call(i, j), punkt.call(i - 1, j)]
+			for k in range(3 if j == 1 else 0, 6):  # am Scheitel faellt ein Dreieck zusammen
+				st.set_normal(ecken[k])
+				st.add_vertex(ecken[k])
+	return _fertig(st)
+
+
 static func _kegel(st: SurfaceTool, unten: float, oben: float, hoch: float, mitte: Vector3, farbe: Color) -> void:
 	var c := CylinderMesh.new()
 	c.bottom_radius = unten

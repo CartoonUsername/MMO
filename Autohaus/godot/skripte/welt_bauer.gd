@@ -2372,7 +2372,9 @@ func _strassenraum() -> void:
 		var weiss: Array = []
 		for i in laternen.size():
 			weiss.append(Color.WHITE)
-		_kacheln("Laternen", WeltRequisiten.laterne(), laternen, weiss, WeltRequisiten.metallstoff(), 450.0)  # text-ok: Knotenname
+		var metall := WeltRequisiten.metallstoff()  # AP176: nah die volle Laterne, dahinter die einfache
+		_kacheln("Laternen", WeltRequisiten.laterne(), laternen, weiss, metall, LATERNE_NAH, FERN_KACHEL, 0.0, false, NAH_RAND)  # text-ok: Knotenname
+		_kacheln("Laternen_fern", WeltRequisiten.laterne_fern(), laternen, weiss, metall, 450.0, FERN_KACHEL, LATERNE_NAH)  # text-ok: Knotenname
 	statistik["laternen"] = laternen.size()
 	laternen_lagen = laternen.duplicate()
 	for l in laternen:
@@ -2532,7 +2534,8 @@ func _requisiten() -> void:
 			_kacheln_m("Requisit_" + art, m[0], formen[art], liste, farben, mat, sicht[art], m[1], m[2], m[3])  # text-ok: Knotenname
 		else:
 			var eigen: bool = art.begins_with("ortstafel_") or art in ["schild_zebra", "schild_tempo", "haltestelle"]  # AP157: Netz bringt seine Materialien mit
-			_kacheln("Requisit_" + art, formen[art], liste, farben, null if eigen else mat, sicht[art])  # text-ok: Knotenname
+			var kachel: float = FERN_KACHEL if art == "poller" else KACHEL  # AP176: 80 m Sicht hiess mit 400-m-Kacheln 360 m
+			_kacheln("Requisit_" + art, formen[art], liste, farben, null if eigen else mat, sicht[art], kachel)  # text-ok: Knotenname
 	var zm := MeshInstance3D.new()
 	zm.name = "Zebrastreifen"
 	zm.mesh = zebra.commit()
@@ -2542,6 +2545,7 @@ func _requisiten() -> void:
 	lm.name = "Stromleitungen"
 	lm.mesh = leitungen.commit()
 	lm.material_override = _mat(Color(0.12, 0.12, 0.12), 0.8)
+	lm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # AP176: ein Draht wirft keinen sichtbaren Schatten
 	add_child(lm)
 	statistik["requisiten"] = anzahl
 
@@ -2600,6 +2604,9 @@ func _kacheln(name_: String, form: Mesh, lagen_: Array, farben: Array, mat: Mate
 		add_child(mi)
 
 
+const FERN_KACHEL := 200.0  ## AP176: Kacheln fuer nah/fern bei Laternen und Schilf
+const LATERNE_NAH := 45.0  ## AP176: volle Laterne bis Kachelmitte in LATERNE_NAH + 80 m
+const SCHILF_NAH := 60.0  ## AP176
 const FERN_OHNE_SCHATTEN_AB := 100.0  # AP142: Fernschichten ab dieser Nahgrenze (Haeuser 130 m) werfen keinen Schatten
 const CONTAINER_NAH := 120.0  # AP141: Containerrippen nur nah, dahinter eine Kiste
 const SCHATTEN_M := 30.0  ## AP136: Meshy-Netz wirft nur bis hierher Schatten (bei 60 m kein messbarer Gewinn, bei 20 m -9 %)
@@ -2982,7 +2989,11 @@ func _natur() -> void:
 		_kacheln_m("Natur_Nadelbaum_%d" % j, ["baum_fichte", "baum_kiefer"][j], nadel_alt, nadel_teile[j][0], nadel_teile[j][1], mat, 1200.0, 160.0)  # text-ok: Knotenname
 		_kacheln_m("Natur_Busch_%d" % j, ["busch_rund", "busch_bluete"][j], WeltRequisiten.busch(), busch_teile[j][0], busch_teile[j][1], mat, 350.0, 90.0)  # text-ok: Knotenname
 		_kacheln_m("Natur_Findling_%d" % j, ["findling_a", "findling_b"][j], WeltRequisiten.findling(), stein_teile[j][0], stein_teile[j][1], mat, 400.0)  # text-ok: Knotenname
-	_kacheln_m("Natur_Schilf", "schilf", WeltRequisiten.schilf(), schilf, schilf_f, mat, 300.0)  # text-ok: Knotenname
+	var schilf_meshy := MeshyForm.passend("schilf", WeltRequisiten.schilf())  # AP176: Meshy-Form nur nah  # text-ok: Dateiname
+	_kacheln("Natur_Schilf", schilf_meshy if schilf_meshy != null else WeltRequisiten.schilf(), schilf,  # text-ok: Knotenname
+		MeshyForm.neutral(schilf_f) if schilf_meshy != null else schilf_f, null if schilf_meshy != null else mat,
+		SCHILF_NAH, FERN_KACHEL, 0.0, false, NAH_RAND)  # text-ok: Knotenname
+	_kacheln("Natur_Schilf_fern", WeltRequisiten.schilf_fern(), schilf, schilf_f, mat, 300.0, FERN_KACHEL, SCHILF_NAH)  # text-ok: Knotenname
 	statistik["natur"] = {"waelder": waelder, "nadelbaeume": nadel.size(), "buesche": busch.size(), "schilf": schilf.size(), "findlinge": stein.size()}
 
 
@@ -3059,6 +3070,9 @@ static func _gier3(a: Vector3, b: Vector3) -> float:
 	return atan2(-d.z, d.x)
 
 
+const HUEGEL_TEILE := 6  ## AP176: Ausschnitte des Huegelrings
+
+
 ## Kulisse jenseits der Weltgrenze (Kap. 05b Nr. 83; AP77): grosse Bodenflaeche und ein Ring sanfter Huegel, dahinter
 ## nimmt der Dunst sie in die Himmelsfarbe. Ohne Kollision: die Randwaende der Welt halten Fahrer davor.
 func _hintergrund() -> void:
@@ -3091,29 +3105,29 @@ func _hintergrund() -> void:
 		var h := rng.randf_range(35.0, 110.0)
 		huegel.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled_local(Vector3(r, h, r * rng.randf_range(0.6, 1.0))), Vector3(p.x, -h * 0.35, p.y)))
 		farben.append(Color.from_hsv(rng.randf_range(0.20, 0.30), rng.randf_range(0.30, 0.45), rng.randf_range(0.36, 0.48)))
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.use_colors = true
-	var kugel := SphereMesh.new()
-	kugel.radius = 1.0
-	kugel.height = 2.0
-	kugel.radial_segments = 10  # AP156: vorher 14 x 7, die Huegel stehen im Dunst weit weg
-	kugel.rings = 5
-	mm.mesh = kugel
-	mm.instance_count = huegel.size()
-	for i in huegel.size():
-		mm.set_instance_transform(i, huegel[i])
-		mm.set_instance_color(i, farben[i])
-	var mi := MultiMeshInstance3D.new()
-	mi.name = "Huegel"  # text-ok: Knotenname
-	mi.multimesh = mm
+	# AP176: Kuppen statt Kugeln und Ausschnitte statt eines Rings: was hinter der Kamera liegt, faellt weg
+	var kuppe := WeltRequisiten.kuppe()
 	var mat := StandardMaterial3D.new()
 	mat.vertex_color_use_as_albedo = true
 	mat.roughness = 1.0
-	mi.material_override = mat
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.layers = 1 << 9  # Ebene 10: Kulisse, die Kartenkamera blendet sie aus
-	add_child(mi)
+	for teil in HUEGEL_TEILE:
+		var von := huegel.size() * teil / HUEGEL_TEILE
+		var bis := huegel.size() * (teil + 1) / HUEGEL_TEILE
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.mesh = kuppe
+		mm.instance_count = bis - von
+		for i in range(von, bis):
+			mm.set_instance_transform(i - von, huegel[i])
+			mm.set_instance_color(i - von, farben[i])
+		var mi := MultiMeshInstance3D.new()
+		mi.name = "Huegel_%d" % teil  # text-ok: Knotenname
+		mi.multimesh = mm
+		mi.material_override = mat
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.layers = 1 << 9  # Ebene 10: Kulisse, die Kartenkamera blendet sie aus
+		add_child(mi)
 	statistik["huegel"] = huegel.size()
 
 
@@ -3238,7 +3252,7 @@ func _strassendetails() -> void:
 		var weiss: Array = []
 		for i in (liste[0] as Array).size():
 			weiss.append(Color.WHITE)
-		_kacheln(liste[1], liste[2], liste[0], weiss, mat, liste[3])
+		_kacheln(liste[1], liste[2], liste[0], weiss, mat, liste[3], FERN_KACHEL if liste[3] <= 150.0 else KACHEL)  # AP176
 	statistik["strassendetails"] = {"gelaender": gel.size(), "leitplanken": planke.size(), "kanaldeckel": deckel.size(), "gullys": gullys.size()}
 
 
@@ -3484,7 +3498,7 @@ func _see_und_rand() -> void:
 	var w_f: Array = []
 	for i in graeber.size():
 		w_f.append(Color.WHITE)
-	_kacheln_m("Rand_Graeber", "grabstein", WeltRequisiten.grabstein(), graeber, w_f, mat, 300.0)  # text-ok: Knotenname
+	_kacheln_m("Rand_Graeber", "grabstein", WeltRequisiten.grabstein(), graeber, w_f, mat, 300.0, SCHATTEN_M)  # text-ok: Knotenname, AP176
 	statistik["see_rand"] = {"stege": stege.size(), "boote": boote.size(), "windraeder": tuerme.size(), "laermschutz": wand.size(),
 		"gaerten": gaerten.size(), "graeber": graeber.size()}
 
