@@ -28,6 +28,7 @@ Handel aus dem Regelkern (`kern/spiel.gd`) und Geschichte aus dem Drehbuch (`dat
 * Die Welt ist 11,3 × 8,8 km groß (AP174): Straßen und Häuser im Maßstab 1:1 nach den Kartendaten (`daten/werlte_haeuser.json`, `tools/baue_werlte.py`); See, Fluss, Lindhafen, Autobahn und die Spielorte sind gesetzt und verdrängen dort die echten Gebäude.
 * Die eigene Figur (AP175) wählt man beim neuen Spiel (Reiter „Figur“) oder später über Esc → „Figur ändern“: 16 Personen, Farben für Haut, Haar, Oberteil, Hose und Schuhe, Größe und Statur. Umwandeln der Vorlagen: `tools/baue_rocketbox.gd -- <Rocketbox-Klon> spieler`.
 * Leistung (AP176): Laternen, Schilf, Cafétische und Grabsteine haben ab wenigen Dutzend Metern eine einfache Fernform (`laterne_fern`, `schilf_fern` in `welt_requisiten.gd`; Abstände `LATERNE_NAH`, `SCHILF_NAH` in `welt_bauer.gd`).
+* Stadt (AP177): Hochhäuser (`weltkarte.hochhaeuser`, Glas mit `shader/hochhaus.gdshader`) und Hinterhäuser (`weltkarte.hinterhaeuser`); Lindhafen und der Osten von Grauthal-Mitte haben ein Straßenraster (`verbindung_lindhafen_*`, `verbindung_mitte_*`); Hallen tragen flache Blechdächer, Flachdächer Technik, Solarfelder und Lichtkuppeln.
 * Jeder Abend (Tag beenden) speichert automatisch (`user://spielstaende/platz_1`, Generationen mit Pruefsumme); beim naechsten Start geht es dort weiter. „Neues Spiel“ oder `-- --neu` beginnt neu.
 * Spielbar ist die Geschichte bis zum Epilog.
 

@@ -264,7 +264,8 @@
           30,
           70
         ]
-      }
+      },
+      "reihe": {"_quelle": "Vorschlag (Claude, AP177, V95): dichte Blockrandbebauung einer Grossstadt, sechs bis neun Geschosse; Masse frei gesetzt", "front": [14, 26], "tiefe": [13, 17], "hoehe": [19, 30], "luecke": [0, 0.5], "vorgarten": [0.3, 1.0], "block": [2, 4], "ausfall": 0.02}
     },
     {
       "id": "umland",
@@ -695,6 +696,30 @@
         ]
       ]
     },
+    {"id": "verbindung_lindhafen_n1", "breite": 8, "linie": [[-4400, -520], [-4400, 320]]},
+    {"id": "verbindung_lindhafen_n2", "breite": 8, "linie": [[-4240, -520], [-4240, 320]]},
+    {"id": "verbindung_lindhafen_n3", "breite": 8, "linie": [[-4080, -520], [-4080, 320]]},
+    {"id": "verbindung_lindhafen_n4", "breite": 8, "linie": [[-3920, -520], [-3920, 320]]},
+    {"id": "verbindung_lindhafen_n5", "breite": 8, "linie": [[-3760, -520], [-3760, 320]]},
+    {"id": "verbindung_lindhafen_n6", "breite": 8, "linie": [[-3620, -520], [-3620, 320]]},
+    {"id": "verbindung_lindhafen_o1", "breite": 8, "linie": [[-4400, -520], [-3620, -520]]},
+    {"id": "verbindung_lindhafen_o2", "breite": 8, "linie": [[-4400, -360], [-3620, -360]]},
+    {"id": "verbindung_lindhafen_o3", "breite": 8, "linie": [[-4400, -230], [-3620, -230]]},
+    {"id": "verbindung_lindhafen_o4", "breite": 8, "linie": [[-4400, 40], [-3620, 40]]},
+    {"id": "verbindung_lindhafen_o5", "breite": 8, "linie": [[-4400, 180], [-3620, 180]]},
+    {"id": "verbindung_lindhafen_o6", "breite": 8, "linie": [[-4400, 320], [-3620, 320]]},
+    {"id": "verbindung_mitte_n1", "breite": 8, "linie": [[360, -400], [360, -260], [360, -130], [360, 0], [360, 140], [360, 280]]},
+    {"id": "verbindung_mitte_n2", "breite": 8, "linie": [[500, -400], [500, -260], [500, -130], [500, 0], [500, 140], [500, 280]]},
+    {"id": "verbindung_mitte_n3", "breite": 8, "linie": [[640, -400], [640, -260], [640, -130], [640, 0], [640, 140], [640, 280]]},
+    {"id": "verbindung_mitte_n4", "breite": 8, "linie": [[780, -400], [780, -260], [780, -130], [780, 0], [780, 140], [780, 280]]},
+    {"id": "verbindung_mitte_n5", "breite": 8, "linie": [[900, -400], [900, -260], [900, -130], [900, 0], [900, 140], [900, 280]]},
+    {"id": "verbindung_mitte_o1", "breite": 8, "linie": [[360, -400], [500, -400], [640, -400], [780, -400], [900, -400]]},
+    {"id": "verbindung_mitte_o2", "breite": 8, "linie": [[360, -260], [500, -260], [640, -260], [780, -260], [900, -260]]},
+    {"id": "verbindung_mitte_o3", "breite": 8, "linie": [[360, -130], [500, -130], [640, -130], [780, -130], [900, -130]]},
+    {"id": "verbindung_mitte_o4", "breite": 8, "linie": [[360, 0], [500, 0], [640, 0], [780, 0], [900, 0]]},
+    {"id": "verbindung_mitte_o5", "breite": 8, "linie": [[360, 140], [500, 140], [640, 140], [780, 140], [900, 140]]},
+    {"id": "verbindung_mitte_o6", "breite": 8, "linie": [[360, 280], [500, 280], [640, 280], [780, 280], [900, 280]]},
+    {"id": "verbindung_mitte_ratsbogen", "breite": 8, "linie": [[230, 0], [360, 0]]},
     {
       "id": "verbindung_dornebruecke",
       "breite": 14,
@@ -2637,6 +2662,22 @@
   "putzfarben": {
     "_quelle": "AP152: uebliche Putztoene deutscher Wohnhaeuser aus eigenem Wissen (Weiss, Creme, Ocker, Lachs, Salbei, Taubenblau, Sandgrau); Vorschlag (Claude)",
     "farben": [[1.0, 1.0, 1.0], [1.0, 0.97, 0.88], [1.0, 0.92, 0.77], [1.0, 0.90, 0.83], [0.91, 0.96, 0.88], [0.89, 0.94, 1.0], [0.95, 0.93, 0.89], [0.99, 0.86, 0.75]]
+  },
+  "hochhaeuser": {
+    "_quelle": "Vorschlag (Claude, AP177, V95 'mehr haeuser mehr hoch haeuser'): Innenstadt mit Tuermen wie in Open-World-Spielen aus eigenem Wissen; Masse frei gesetzt, nur Darstellung und Kollision, keine Spielregel.",
+    "grundflaeche": [18, 30],
+    "glasanteil": 0.6,
+    "glasfarben": [[0.34, 0.46, 0.56], [0.28, 0.40, 0.42], [0.42, 0.44, 0.48], [0.50, 0.42, 0.34], [0.22, 0.28, 0.38]],
+    "betonfarben": [[0.80, 0.78, 0.73], [0.70, 0.66, 0.60], [0.62, 0.40, 0.32], [0.86, 0.85, 0.82], [0.55, 0.57, 0.60]],
+    "gebiete": [
+      {"region": "lindhafen", "mitte": [-4080, -110], "kern_m": 230, "radius_m": 460, "anzahl": 70, "hoehe_kern": [80, 150], "hoehe_rand": [38, 75]},
+      {"region": "grauthal_mitte", "mitte": [620, -60], "kern_m": 180, "radius_m": 480, "anzahl": 18, "hoehe_kern": [48, 85], "hoehe_rand": [28, 48]}
+    ]
+  },
+  "hinterhaeuser": {
+    "_quelle": "Vorschlag (Claude, AP177): zweite Haeuserzeile hinter der Strassenfront; Masse frei gesetzt",
+    "regionen": ["grauthal_mitte", "lindhafen"],
+    "abstand_m": 19, "ruecksprung_m": 25, "breite": [9, 14], "tiefe": [9, 13], "hoehe": [6, 13]
   },
   "berge": {
     "_hinweis": "AP144 (Vorschlag Claude 2026-12-29, Inhaber: Silhouette bauen): ferne Bergkette rund um die flache Region, zwei gestaffelte Reihen aus einem Netz. Nur Darstellung, keine Spielregel, keine Kollision. Hoehen und Abstaende in Metern.",

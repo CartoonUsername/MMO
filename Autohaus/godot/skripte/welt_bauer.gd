@@ -1488,6 +1488,7 @@ func _grundstuecke() -> void:
 func _fuellbebauung() -> void:
 	var je_farbe := {}
 	_siedlungen(je_farbe)  # AP104: zuerst, damit die Hausreihen an den Strassen die Wohnwege frei lassen
+	_hochhaeuser()  # AP177: vor den Reihen, damit die Tuerme ihren Platz behalten
 	for s in karte["strassen"]:
 		if s.get("bruecke", false) or s.get("belag", "") == "feldweg":
 			continue
@@ -1527,6 +1528,7 @@ func _fuellbebauung() -> void:
 				d += float(beb["abstand"])
 		_reihen_strasse(s, je_farbe)
 	_echte_haeuser(je_farbe, Daten.k("werlte_haeuser").get("haeuser", []))  # AP154: sonst ueberall nach Grundriss
+	_hinterhaeuser(je_farbe)  # AP177: zweite Zeile, nur wo noch Platz ist
 	var wuerfel := BoxMesh.new()
 	wuerfel.size = Vector3.ONE
 	for stufe in je_farbe:
@@ -1701,7 +1703,7 @@ func _putzfarbe(m: Vector2) -> Color:
 
 
 func _meshy_haus_id(m: Vector2, h: float, region: String, siedlung: bool) -> String:
-	if region == "halle":  # AP154: Hallen und Scheunen bleiben Kisten mit Flachdach
+	if region in ["halle", "hinterhof", "lindhafen"]:  # AP154/AP177: Hallen, Hinterhaeuser und Grossstadtbloecke bleiben Kisten
 		return ""
 	var nah := region in ["vorort", "dorf", "hof"]  # AP154: auch weit draussen echte Haeuser
 	for id in ort_positionen:
@@ -1759,7 +1761,13 @@ func _haus_eintragen(je_farbe: Dictionary, m: Vector2, br: float, tf: float, h: 
 		_haus_details.append({"m": m, "br": br, "tf": tf, "h": h, "winkel": winkel, "region": region,
 			"zur_strasse": zur_strasse, "farbe": farbe, "siedlung": siedlung, "meshy": true})
 		return
+	if region == "lindhafen":  # AP177: hellere Putzfarben, sonst wirkt die Grossstadt wie ein einziger Backsteinblock
+		farbe = farbe.lerp(_putzfarbe(m), 0.6)
 	var stufe := 1 if siedlung else 0
+	if region == "lindhafen" or (region == "hinterhof" and region_bei(m) == "lindhafen"):  # AP177: je Stadtteil ein
+		stufe = 2  # eigenes MultiMesh, sonst zeichnet jeder Blick (und Schatten) die ganze Grossstadt mit
+	elif region == "hinterhof":
+		stufe = 3
 	if not je_farbe.has(stufe):
 		je_farbe[stufe] = {"farbe": Color.WHITE, "lagen": [], "wohnen": siedlung}
 	# scaled_local: Masse entlang der Hausachsen (scaled() skaliert entlang der Weltachsen; gedrehte Haeuser
@@ -1822,6 +1830,121 @@ func _echte_haeuser(je_farbe: Dictionary, haeuser: Array) -> void:
 		mat.vertex_color_use_as_albedo = true
 		mat.roughness = 0.9
 		_kacheln("Nebengebaeude", WeltRequisiten.nebengebaeude(), neben, neben_farben, mat, NEBEN_SICHT)  # text-ok: Knotenname
+
+
+const HOCHHAUS_SHADER := preload("res://shader/hochhaus.gdshader")
+const TURM_SOCKEL_M := 8.0
+var _turm_aufbauten: Array = []  ## [Transform3D, Color]: Technik und Antennen, baut _hausdetails mit
+
+
+## AP177 (V95): Hochhaeuser in den Stadtkernen (weltkarte.hochhaeuser). Kandidaten auf einem Raster, zur Mitte hin
+## zuerst; was frei steht, bekommt einen Sockel mit Laeden, einen Schaft, eine zurueckgesetzte Spitze, Technik auf dem
+## Dach und teils eine Antenne. Alle Tuerme sind zwei MultiMeshes (Glas und Beton), man sieht sie von weitem.
+func _hochhaeuser() -> void:
+	var cfg: Dictionary = karte.get("hochhaeuser", {})
+	if cfg.is_empty():
+		return
+	var glas: Array = []
+	var glas_f: Array = []
+	var beton: Array = []
+	var beton_f: Array = []
+	var gf: Array = cfg["grundflaeche"]
+	var zahl := 0
+	for g in cfg["gebiete"]:
+		var mitte := Vector2(g["mitte"][0], g["mitte"][1])
+		var radius := float(g["radius_m"])
+		var kandidaten: Array = []
+		var n := int(radius / 20.0)
+		for ix in range(-n, n + 1):
+			for iz in range(-n, n + 1):
+				var p := mitte + Vector2(ix, iz) * 20.0
+				p += Vector2(_hash(p, 61.0) - 0.5, _hash(p, 62.0) - 0.5) * 14.0
+				if p.distance_to(mitte) <= radius:
+					kandidaten.append([p.distance_to(mitte) + _hash(p, 63.0) * 260.0, p])
+		kandidaten.sort_custom(func(a, b): return a[0] < b[0])
+		var hier := 0
+		for k in kandidaten:
+			if hier >= int(g["anzahl"]):
+				break
+			var p: Vector2 = k[1]
+			var br := lerpf(float(gf[0]), float(gf[1]), _hash(p, 64.0))
+			var tf := lerpf(float(gf[0]), float(gf[1]), _hash(p, 65.0))
+			var platz := maxf(br, tf) + 6.0
+			if region_bei(p) != str(g["region"]) or _im_wasser(p, platz * 0.7) or _neben_strasse(p, platz * 0.75) or not _frei(p, platz * 0.55):
+				continue
+			var spanne: Array = g["hoehe_kern"] if p.distance_to(mitte) < float(g["kern_m"]) else g["hoehe_rand"]
+			var h := lerpf(float(spanne[0]), float(spanne[1]), _hash(p, 66.0))
+			var ist_glas := _hash(p, 67.0) < float(cfg["glasanteil"])
+			var farben: Array = cfg["glasfarben"] if ist_glas else cfg["betonfarben"]
+			var c: Array = farben[int(_hash(p, 68.0) * farben.size()) % farben.size()]
+			var farbe := Color(c[0], c[1], c[2])
+			var ziel: Array = glas if ist_glas else beton
+			var ziel_f: Array = glas_f if ist_glas else beton_f
+			var basis := Basis()
+			var ort := Vector3(p.x, 0, p.y)
+			beton.append(Transform3D(basis.scaled_local(Vector3(br + 6.0, TURM_SOCKEL_M, tf + 6.0)), ort + Vector3(0, TURM_SOCKEL_M * 0.5, 0)))
+			beton_f.append(Color(0.74, 0.72, 0.68))
+			ziel.append(Transform3D(basis.scaled_local(Vector3(br, h, tf)), ort + Vector3(0, h * 0.5, 0)))
+			ziel_f.append(farbe)
+			var spitze := h * (0.08 + 0.1 * _hash(p, 69.0))
+			ziel.append(Transform3D(basis.scaled_local(Vector3(br * 0.72, spitze, tf * 0.72)), ort + Vector3(0, h + spitze * 0.5, 0)))
+			ziel_f.append(farbe)
+			var oben := h + spitze
+			_turm_aufbauten.append([Transform3D(basis.scaled_local(Vector3(br * 0.32, 3.0, tf * 0.32)), ort + Vector3(0, oben + 1.5, 0)), Color(0.48, 0.49, 0.51)])
+			if _hash(p, 70.0) < 0.45:
+				_turm_aufbauten.append([Transform3D(basis.scaled_local(Vector3(0.5, 16.0, 0.5)), ort + Vector3(0, oben + 11.0, 0)), Color(0.75, 0.22, 0.18)])
+			gebaeude_boxen.append([ort, Vector2(br + 6.0, tf + 6.0), 0.0])
+			_verdecker.append([ort, Vector3(br, h, tf), 0.0])
+			_box_kollision(ort + Vector3(0, h * 0.5, 0), Vector3(br, h, tf), 0.0)
+			_box_kollision(ort + Vector3(0, TURM_SOCKEL_M * 0.5, 0), Vector3(br + 6.0, TURM_SOCKEL_M, tf + 6.0), 0.0)
+			hier += 1
+		zahl += hier
+	var wuerfel := BoxMesh.new()
+	wuerfel.size = Vector3.ONE
+	var glas_mat := ShaderMaterial.new()
+	glas_mat.shader = HOCHHAUS_SHADER
+	var beton_mat := _shader_mat(FASSADE, Color.WHITE)
+	beton_mat.set_shader_parameter("ziegel_anteil", 0.0)
+	beton_mat.set_shader_parameter("achse", 3.0)
+	_mm_global("Hochhaus_Glas", wuerfel, glas, glas_f, glas_mat)  # text-ok: Knotenname
+	_mm_global("Hochhaus_Beton", wuerfel, beton, beton_f, beton_mat)  # text-ok: Knotenname
+	statistik["hochhaeuser"] = zahl
+	statistik["gebaeude"] += zahl
+
+
+## AP177: Hinterhaeuser hinter der Strassenfront der Stadtteile (weltkarte.hinterhaeuser), nur auf freien Flaechen.
+func _hinterhaeuser(je_farbe: Dictionary) -> void:
+	var cfg: Dictionary = karte.get("hinterhaeuser", {})
+	if cfg.is_empty():
+		return
+	var regionen: Array = cfg["regionen"]
+	var zahl := 0
+	for s in karte["strassen"]:
+		if s.get("netz", false) or s.get("bruecke", false) or s.get("belag", "") in ["feldweg", "landstrasse"]:
+			continue
+		var linie: Array = s["linie"]
+		for i in linie.size() - 1:
+			var a := Vector2(linie[i][0], linie[i][1])
+			var b := Vector2(linie[i + 1][0], linie[i + 1][1])
+			var l := a.distance_to(b)
+			var r := (b - a) / maxf(l, 0.001)
+			var d := 20.0
+			while d < l - 20.0:
+				for seite: float in [-1.0, 1.0]:
+					var n := Vector2(-r.y, r.x) * seite
+					var p := a + r * d
+					var br := lerpf(float(cfg["breite"][0]), float(cfg["breite"][1]), _hash(p + n, 71.0))
+					var tf := lerpf(float(cfg["tiefe"][0]), float(cfg["tiefe"][1]), _hash(p + n, 72.0))
+					var m := p + n * (float(s["breite"]) * 0.5 + float(cfg["ruecksprung_m"]) + tf * 0.5)
+					var radius := maxf(br, tf) * 0.55
+					if not regionen.has(region_bei(m)) or _im_wasser(m, radius) or _neben_strasse(m, radius + 3.0) or not _frei(m, radius):
+						continue
+					var farbe := Color.from_hsv(0.02 + _hash(m, 73.0) * 0.1, 0.15 + _hash(m, 74.0) * 0.25, 0.4 + _hash(m, 75.0) * 0.22)
+					var h := lerpf(float(cfg["hoehe"][0]), float(cfg["hoehe"][1]), _hash(m, 76.0))
+					_haus_eintragen(je_farbe, m, tf, br, h, atan2(r.x, r.y), "hinterhof", -n, farbe)
+					zahl += 1
+				d += float(cfg["abstand_m"])
+	statistik["hinterhaeuser"] = zahl
 
 
 ## Liegt irgendein Rand des Grundrisses auf einer Fahrbahn? Probepunkte hoechstens 6 m auseinander.
@@ -1967,6 +2090,9 @@ const PARK_GLANZ := 0.55
 ## Ziegelrot, Altrot, Anthrazit, Braun, Schiefergrau (AP103: dazu Schiefer fuer Mansarden und Villen)
 const DACHFARBEN := [Color(0.50, 0.24, 0.17), Color(0.42, 0.20, 0.15), Color(0.26, 0.26, 0.28), Color(0.36, 0.30, 0.26),
 	Color(0.30, 0.32, 0.36), Color(0.55, 0.30, 0.20)]
+## AP177: Trapezblech auf Hallen: Grau, Anthrazit, Moosgruen, Rostrot, Hellgrau
+const BLECHFARBEN := [Color(0.46, 0.48, 0.50), Color(0.24, 0.25, 0.28), Color(0.28, 0.36, 0.30), Color(0.48, 0.25, 0.18),
+	Color(0.64, 0.65, 0.66)]
 ## Dachhoehe als Anteil der kurzen Hausseite je Form (Gestaltung, keine Spielzahl)
 const DACHHOEHE := {"sattel": 0.38, "walm": 0.40, "mansard": 0.52}
 
@@ -1982,6 +2108,8 @@ func _dachform(m: Vector2, h: float, region: String, siedlung: bool) -> String:
 	var z := _hash(m, 1.0)
 	if region == "halle":  # AP154
 		return ""
+	if region == "hinterhof":  # AP177
+		return "sattel" if z < 0.65 else ""
 	if region in ["vorort", "dorf", "hof"]:
 		return "sattel"
 	if siedlung:
@@ -2014,6 +2142,9 @@ func _hausdetails() -> void:
 	var shed: Array = []
 	var shed_farben: Array = []
 	var schornsteine: Array = []
+	var aufbau_f: Array = []
+	var dachzeug: Array = []  # AP177: Solarfelder und Lichtkuppeln, nur aus der Naehe
+	var dachzeug_f: Array = []
 	for d in _haus_details:
 		var m: Vector2 = d["m"]
 		var br: float = d["br"]
@@ -2039,7 +2170,7 @@ func _hausdetails() -> void:
 			var dfarbe: Color = DACHFARBEN[int(_hash(m, 2.0) * DACHFARBEN.size()) % DACHFARBEN.size()]
 			daecher[form].append(lage)
 			daecher_farben[form].append(dfarbe)
-			if form in ["sattel", "mansard"] and lang >= 8.0:
+			if form in ["sattel", "mansard"] and lang >= 8.0 and region != "hinterhof":  # AP177: Hinterhaeuser ohne Gauben
 				# Gauben auf beiden Langseiten: beim Satteldach auf einem Drittel der Flaeche, bei der Mansarde auf dem
 				# steilen Unterteil; Fuss knapp unter der Dachflaeche, der Rest steckt im Dach
 				# Gaube 1,6 m tief, in der Tiefe 1,6-fach gestreckt, damit ihr First auch auf flacheren Daechern im Dach endet
@@ -2059,9 +2190,16 @@ func _hausdetails() -> void:
 						gauben.append(Transform3D(g_basis.scaled_local(Vector3(groesse, groesse, tiefe)), p))
 						gauben_farben.append(Color.WHITE)
 						gauben_dachfarben.append(dfarbe)
-			if _hash(m, 23.0) < (0.6 if region == "oberdorne" else 0.4):
+			if region != "hinterhof" and _hash(m, 23.0) < (0.6 if region == "oberdorne" else 0.4):
 				var oben := Vector3(m.x, h + dachhoehe * 0.62, m.y) + dreh * Vector3(lang * 0.22, 0, (kurz + 0.8) * 0.12)
 				schornsteine.append(Transform3D(dreh, oben))
+		elif region == "halle" and minf(br, tf) <= 30.0:
+			# AP177: Blechdach mit flacher Neigung statt grauer Platte
+			var lang_h := maxf(br, tf)
+			var kurz_h := minf(br, tf)
+			var dreh_h := basis if br >= tf else basis * Basis(Vector3.UP, PI * 0.5)
+			daecher["sattel"].append(Transform3D(dreh_h.scaled_local(Vector3(lang_h + 0.6, clampf(kurz_h * 0.14, 0.8, 3.0), kurz_h + 0.6)), Vector3(m.x, h, m.y)))
+			daecher_farben["sattel"].append(BLECHFARBEN[int(_hash(m, 81.0) * BLECHFARBEN.size()) % BLECHFARBEN.size()])
 		elif region == "walbek" and _hash(m, 14.0) < 0.55:
 			# alte Drahtzieherei: Sheddach mit Glasflaechen (Nr. 38)
 			shed.append(Transform3D(basis.scaled_local(Vector3(br, 2.4, tf)), Vector3(m.x, h, m.y)))
@@ -2073,6 +2211,19 @@ func _hausdetails() -> void:
 				var off := Vector3((_hash(m, 4.0 + k) - 0.5) * br * 0.6, 0, (_hash(m, 7.0 + k) - 0.5) * tf * 0.6)
 				var g := Vector3(1.2 + _hash(m, 9.0 + k) * 2.0, 1.0 + _hash(m, 11.0 + k), 1.2 + _hash(m, 13.0 + k) * 1.5)
 				aufbau.append(Transform3D(basis.scaled_local(g), Vector3(m.x, h + g.y * 0.5, m.y) + basis * off))
+				aufbau_f.append(Color(0.55, 0.56, 0.57))
+			if br >= 9.0 and tf >= 9.0:  # AP177: Treppenaufgang, Solarreihen oder Lichtkuppeln
+				if h > 9.0 and _hash(m, 82.0) < 0.6:
+					aufbau.append(Transform3D(basis.scaled_local(Vector3(2.6, 2.6, 3.2)), Vector3(m.x, h + 1.3, m.y) + basis * Vector3(br * 0.28, 0, -tf * 0.28)))
+					aufbau_f.append(farbe.darkened(0.15))
+				var wahl := _hash(m, 83.0)
+				if wahl < 0.65:
+					var solar := wahl < 0.35
+					for k in clampi(int(tf / 5.0), 1, 4):
+						var z_ort := (float(k) - (clampi(int(tf / 5.0), 1, 4) - 1) * 0.5) * 3.4
+						var mass := Vector3(br * 0.6, 0.25, 1.9) if solar else Vector3(1.5, 0.45, 1.5)
+						dachzeug.append(Transform3D(basis.scaled_local(mass), Vector3(m.x, h + 0.75, m.y) + basis * Vector3(-br * 0.08, 0, z_ort)))
+						dachzeug_f.append(Color(0.10, 0.14, 0.28) if solar else Color(0.78, 0.86, 0.92))
 		if region in PARK_REGIONEN and _hash(m, 21.0) < 0.45:
 			# Auto in der Einfahrt neben dem Haus, Nase zur Strasse
 			var zs: Vector2 = d["zur_strasse"]
@@ -2098,10 +2249,12 @@ func _hausdetails() -> void:
 	_mm_global("Haus_Gauben", WeltRequisiten.gaube(), gauben, gauben_farben, mat)  # text-ok: Knotenname
 	_mm_global("Haus_Gaubendach", WeltRequisiten.gaube_dach(), gauben, gauben_dachfarben, dmat)  # text-ok: Knotenname
 	_kacheln("Haus_Attika", wuerfel, attika, attika_farben, mat, 5000.0, ZIERRAT_KACHEL)  # text-ok: Knotenname
-	var grau: Array = []
-	for i in aufbau.size():
-		grau.append(Color(0.55, 0.56, 0.57))
-	_kacheln("Haus_Dachaufbau", wuerfel, aufbau, grau, mat, 700.0, ZIERRAT_KACHEL)  # text-ok: Knotenname
+	for a in _turm_aufbauten:
+		aufbau.append(a[0])
+		aufbau_f.append(a[1])
+	_turm_aufbauten.clear()
+	_kacheln("Haus_Dachaufbau", wuerfel, aufbau, aufbau_f, mat, 700.0, ZIERRAT_KACHEL)  # text-ok: Knotenname
+	_kacheln("Haus_Dachzeug", wuerfel, dachzeug, dachzeug_f, mat, 260.0, FERN_KACHEL)  # text-ok: Knotenname
 	_kacheln("Haus_Hecke", wuerfel, hecke, hecke_farben, mat, 500.0)  # text-ok: Knotenname
 	for i in hecke.size():
 		nahlaub.hecke(hecke[i], hecke_farben[i])  # AP157
