@@ -19,6 +19,8 @@
   "welt_b_moos": {"ordner": "res://texturen/welt_b/moos", "quelle": "ambientCG Ground037", "mass_m": 3.0},
   "welt_b_kopf": {"ordner": "res://texturen/welt_b/kopf", "quelle": "ambientCG PavingStones070", "mass_m": 1.8},
   "welt_b_asphalt": {"ordner": "res://texturen/welt_b/asphalt", "quelle": "ambientCG Asphalt026C", "mass_m": 3.0},
+  "turm_a": {"ordner": "res://texturen/turm_a", "quelle": "ambientCG Facade021A", "mass_m": 42.0},
+  "turm_b": {"ordner": "res://texturen/turm_b", "quelle": "ambientCG Facade025A", "mass_m": 42.0},
   "asphalt": {"ordner": "res://texturen/asphalt", "quelle": "ambientCG Asphalt031", "mass_m": 2.5, "helligkeit": 0.471, "ziel_farbe": [0.34, 0.33, 0.32], "rau_bereich": [0.72, 0.97], "normal_staerke": 1.0, "boden_staerke": 0.75},
   "wiese": {"ordner": "res://texturen/wiese", "quelle": "ambientCG Grass004", "mass_m": 3.5, "helligkeit": 0.40, "boden_staerke": 0.85, "rau_bereich": [0.85, 1.0]},
   "pflaster": {"ordner": "res://texturen/pflaster", "quelle": "ambientCG PavingStones081 (Fischgraetverband)", "mass_m": 1.0, "helligkeit": 0.50, "ziel_farbe": [0.47, 0.455, 0.45], "rau_bereich": [0.62, 0.95], "normal_staerke": 1.2},

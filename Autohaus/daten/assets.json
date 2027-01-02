@@ -2653,6 +2653,40 @@
       "kosten_eur": 0,
       "status": "fertig",
       "im_spiel": true
+    },
+    {
+     "id": "textur_turm_a",
+     "art": "textur",
+     "meilenstein": "M2",
+     "herkunft": "cc0",
+     "lizenz": "cc0_1_0",
+     "quelle": "https://ambientcg.com/a/Facade021A",
+     "urheber": "ambientCG (Lennart Demes)",
+     "beschreibung": "Hochhausfassade mit senkrechten Lamellen, 1024 px, Kachel 42 m (12 Stockwerke). AP178, Vorschlag (Claude, autorisiert).",
+     "lizenz_geprueft": "2027-01-02: ambientCG nennt fuer alle Assets 'CC0 Public Domain license' (ambientcg.com); kommerziell nutzbar, keine Namensnennung noetig, wir nennen trotzdem in den Credits",
+     "datei": "godot/texturen/turm_a/",
+     "namensnennung": "Textur Facade021A von ambientCG.com, CC0",
+     "geschaetzter_aufwand_stunden": 0.3,
+     "kosten_eur": 0,
+     "status": "fertig",
+     "im_spiel": true
+    },
+    {
+     "id": "textur_turm_b",
+     "art": "textur",
+     "meilenstein": "M2",
+     "herkunft": "cc0",
+     "lizenz": "cc0_1_0",
+     "quelle": "https://ambientcg.com/a/Facade025A",
+     "urheber": "ambientCG (Lennart Demes)",
+     "beschreibung": "Hochhausfassade mit Steinpfeilern, 1024 px, Kachel 42 m (12 Stockwerke). AP178, Vorschlag (Claude, autorisiert).",
+     "lizenz_geprueft": "2027-01-02: ambientCG nennt fuer alle Assets 'CC0 Public Domain license' (ambientcg.com); kommerziell nutzbar, keine Namensnennung noetig, wir nennen trotzdem in den Credits",
+     "datei": "godot/texturen/turm_b/",
+     "namensnennung": "Textur Facade025A von ambientCG.com, CC0",
+     "geschaetzter_aufwand_stunden": 0.3,
+     "kosten_eur": 0,
+     "status": "fertig",
+     "im_spiel": true
     }
   ]
 }

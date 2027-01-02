@@ -2,7 +2,9 @@
 // um die Hausmitte zentriert (vorher Weltachsen: gedrehte Haeuser hatten schiefe Rautenfenster), Fensterbank, Sturz
 // und Laibung mit Schatten, Glas mit Himmelsverlauf und Vorhaengen, Gesims je Stockwerk, Putzrauschen und
 // Schmutzfahnen, Backstein bei einem Teil der Haeuser (Weltbibel 01 §2.5), Erdgeschoss mit Schaufenstern oder Tuer.
-// `abend` (0..1) schaltet zufaellige Fenster als beleuchtet ein (Tageszeit, Kap. 05 §4.2). Keine Texturen.
+// `abend` (0..1) schaltet zufaellige Fenster als beleuchtet ein (Tageszeit, Kap. 05 §4.2).
+// AP178: Backstein und Putz als CC0-Fototexturen mit Relief (texturen/welt_a und welt_b), Fenster liegen in der Wand
+// (Laibung, Sohlbank und Sturz sichtbar je nach Blickwinkel, ohne zusaetzliche Dreiecke).
 shader_type spatial;
 
 uniform vec3 farbe : source_color = vec3(0.7, 0.65, 0.58);
@@ -14,11 +16,20 @@ global uniform float nass;
 global uniform float schnee;  // Tageszeit, gesetzt von Licht.tageszeit (AP71)
 uniform float ziegel_anteil = 0.28;  // Anteil der rotbraunen Haeuser mit Backstein
 uniform float laden_ab = 0.55;  // Haeuser mit Zufall >= laden_ab haben Laeden im Erdgeschoss; Wohnsiedlungen 2,0 (AP107)
+uniform float stadt = 0.0;  // AP178: 1 = Stadtblock (Ladenzeile mit Schildern, Gesimse, Lisenen, drei Fensterarten)
+uniform float mit_foto = 0.0;  // AP178: Fototexturen gesetzt (welt_bauer._shader_mat)
+uniform sampler2D tex_ziegel : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex_ziegel_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex_ziegel_b : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex_ziegel_b_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex_putz : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex_putz_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 
 varying vec3 welt;
 varying vec3 normale;
 varying flat vec3 mitte;
 varying vec3 hausfarbe;  // Instanzfarbe (MultiMesh der Fuellbebauung, AP107), sonst weiss
+varying float oben;  // AP178: Meter unter der Dachkante (nur Einheitswuerfel, sonst weit weg)
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float rauschen(vec2 p) {
@@ -87,6 +98,7 @@ void vertex() {
 	mitte = floor(MODEL_MATRIX[3].xyz);  // Hausmitte (auch je MultiMesh-Instanz), flach: ein Wert je Haus
 	// Hausfarbe je Instanz (sRGB wie `farbe`, darum hier linear gemacht): alle Haeuser in einem MultiMesh statt einer
 	// Farbstufe je Material, spart Zeichenaufrufe samt Schattenstufen (AP107). Ohne Instanzfarbe ist COLOR weiss.
+	oben = abs(VERTEX.y) < 0.501 ? (0.5 - VERTEX.y) * length(MODEL_MATRIX[1].xyz) : 100.0;
 	vec3 c = COLOR.rgb;
 	hausfarbe = mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c));
 }
@@ -105,7 +117,23 @@ void fragment() {
 	vec2 sp = vec2(lauf, hoehe);
 	float putz = rauschen(sp * 1.7) * 0.5 + rauschen(sp * 7.0) * 0.5;
 	vec3 f = grund * (0.93 + 0.12 * putz);
-	if (ziegel > 0.5) {
+	vec2 relief = vec2(0.0);  // Neigung aus der Normalen-Textur (entlang, hoch)
+	const vec3 HELL = vec3(0.2126, 0.7152, 0.0722);
+	if (mit_foto > 0.5 && ziegel > 0.5) {
+		bool b = fract(haus * 37.0) < 0.4;
+		vec2 uv = vec2(lauf, -hoehe) / (b ? 1.3 : 1.1);
+		vec3 t = b ? texture(tex_ziegel_b, uv).rgb : texture(tex_ziegel, uv).rgb;
+		vec3 mittel = max(b ? textureLod(tex_ziegel_b, uv, 16.0).rgb : textureLod(tex_ziegel, uv, 16.0).rgb, vec3(0.01));
+		// Steinfarbe aus dem Foto, je Haus zur Hausfarbe getoent
+		f = mix(t * 1.25, grund * dot(t, HELL) / dot(mittel, HELL), 0.35);
+		relief = (b ? texture(tex_ziegel_b_n, uv).rg : texture(tex_ziegel_n, uv).rg) * 2.0 - 1.0;
+	} else if (mit_foto > 0.5) {
+		vec2 uv = vec2(lauf + haus * 13.0, -hoehe) / 3.0;
+		vec3 t = texture(tex_putz, uv).rgb;
+		vec3 mittel = max(textureLod(tex_putz, uv, 16.0).rgb, vec3(0.01));
+		f = grund * clamp(1.0 + (dot(t, HELL) / dot(mittel, HELL) - 1.0) * 1.8, 0.65, 1.25);
+		relief = texture(tex_putz_n, uv).rg * 2.0 - 1.0;
+	} else if (ziegel > 0.5) {
 		vec2 st = vec2(lauf / 0.25, hoehe / 0.075);
 		st.x += step(1.0, mod(floor(st.y), 2.0)) * 0.5;
 		vec2 g = fract(st);
@@ -127,22 +155,41 @@ void fragment() {
 	float y1 = mix(0.80, mix(0.70, 0.78, laden), eg);
 	float im_fenster = step(x0, zelle.x) * step(zelle.x, 1.0 - x0) * step(y0, zelle.y) * step(zelle.y, y1);
 	// Haustuer statt Fenster in der mittleren Achse eines Wohnhauses
+	// AP178: Stadtbloecke je Haus mit hohen, breiten oder gewohnten Fenstern, Laeden immer
+	float art = hash(mod(mitte.xz, 991.0) * 0.53);
+	if (stadt > 0.5 && eg < 0.5) {
+		x0 = art < 0.33 ? 0.31 : (art < 0.66 ? 0.13 : 0.24);
+		y0 = art < 0.33 ? 0.10 : 0.27;
+		y1 = art < 0.33 ? 0.86 : 0.82;
+		im_fenster = step(x0, zelle.x) * step(zelle.x, 1.0 - x0) * step(y0, zelle.y) * step(zelle.y, y1);
+	} else if (stadt > 0.5) {
+		laden = 1.0;
+		x0 = 0.05;
+		y0 = 0.07;
+		y1 = 0.70;
+		im_fenster = step(x0, zelle.x) * step(zelle.x, 1.0 - x0) * step(y0, zelle.y) * step(zelle.y, y1);
+	}
 	float tuer = eg * (1.0 - laden) * (1.0 - step(0.5, abs(id.x))) * step(0.36, zelle.x) * step(zelle.x, 0.64) * step(zelle.y, 0.72);
 	float bank = step(x0 - 0.03, zelle.x) * step(zelle.x, 1.03 - x0) * step(y0 - 0.045, zelle.y) * step(zelle.y, y0) * (1.0 - eg);
 	float sturz = step(x0 - 0.01, zelle.x) * step(zelle.x, 1.01 - x0) * step(y1, zelle.y) * step(zelle.y, y1 + 0.03);
 	float gesims = step(0.965, zelle.y) * (1.0 - ziegel * 0.5);
 	float fenster = im_fenster * wand;
-	// Glas: Himmel oben heller, Laibungsschatten oben und links, Vorhaenge je Fenster
-	float fy = (zelle.y - y0) / max(0.01, y1 - y0);
-	float fx = (zelle.x - x0) / max(0.01, 1.0 - 2.0 * x0);
-	float schatten = smoothstep(0.86, 1.0, fy) + smoothstep(0.12, 0.0, fx) * 0.6;
+	// AP178: Das Glas liegt 24 cm tief in der Wand: Blickstrahl bis zur Glasebene verlaengern. Was dabei aus der
+	// Oeffnung hinauslaeuft, ist Laibung, Sohlbank oder Sturz.
+	vec3 blick = normalize(welt - INV_VIEW_MATRIX[3].xyz);
+	vec3 d = vec3(dot(blick, tangente), blick.y, dot(blick, -normale));
+	float tief = 0.24 * clamp(1.0 - max(fwidth(zelle).x, fwidth(zelle).y) * 5.0, 0.0, 1.0);
+	vec2 q = zelle + d.xy / max(d.z, 0.25) * tief / vec2(achse, geschoss);
+	float offen = step(x0, q.x) * step(q.x, 1.0 - x0) * step(y0, q.y) * step(q.y, y1);
+	// Glas: Himmel oben heller, Schatten unter dem Sturz, Vorhaenge je Fenster
+	float fy = (q.y - y0) / max(0.01, y1 - y0);
+	float fx = (q.x - x0) / max(0.01, 1.0 - 2.0 * x0);
+	float schatten = smoothstep(0.86, 1.0, fy) * 0.7 + smoothstep(0.12, 0.0, fx) * 0.35;
 	float z = hash(id + mod(mitte.xz, 97.0));
 	vec3 g = mix(glas * 0.8, glas * 1.6 + vec3(0.06, 0.08, 0.10), fy * 0.7);
 	// Raum dahinter (AP99): Blick in Wandkoordinaten (entlang, hoch, in die Wand), in der Ferne nur Glas
-	vec3 blick = normalize(welt - INV_VIEW_MATRIX[3].xyz);
-	vec3 d = vec3(dot(blick, tangente), blick.y, dot(blick, -normale));
 	float lampe_hell = 0.0;
-	vec3 innen = raum(zelle, d, achse, geschoss, 3.0 + 2.5 * hash(id + 5.5), z, eg * laden, lampe_hell);  // Raum so breit wie die Achse
+	vec3 innen = raum(clamp(q, vec2(0.0), vec2(1.0)), d, achse, geschoss, 3.0 + 2.5 * hash(id + 5.5), z, eg * laden, lampe_hell);  // Raum so breit wie die Achse
 	float nah = clamp(1.0 - max(fwidth(zelle).x, fwidth(zelle).y) * 6.0, 0.0, 1.0) * step(0.001, d.z);
 	float spiegel = 0.25 + 0.5 * pow(1.0 - clamp(d.z, 0.0, 1.0), 3.0);  // flacher Blick: mehr Himmel im Glas
 	g = mix(g, mix(innen * 0.75, g, spiegel), nah);
@@ -153,20 +200,59 @@ void fragment() {
 	f = mix(f, f * 0.82, sturz * wand * (1.0 - ziegel));
 	f = mix(f, f * 0.88, gesims * wand * (1.0 - eg));
 	f = mix(f, rahmen_farbe * 0.9, (step(x0 - 0.02, zelle.x) * step(zelle.x, 1.02 - x0) * step(y0 - 0.02, zelle.y) * step(zelle.y, y1 + 0.02) - im_fenster) * wand);
-	f = mix(f, g, fenster);
+	// AP178: Fensterkreuz bei allen Haeusern, nur aus der Naehe
+	float kreuz = clamp(step(abs(q.x - 0.5), 0.012) + step(abs(fy - 0.68), 0.018) * (1.0 - eg), 0.0, 1.0) * nah;
+	// AP178: in Laeden schaut man auch am Tag in den beleuchteten Raum, nicht auf eine blasse Scheibe
+	g = mix(g, innen * 0.85, 0.65 * eg * laden * nah * stadt);
+	float rand = clamp(step(q.x, x0 + 0.05 / achse) + step(1.0 - x0 - 0.05 / achse, q.x) + step(q.y, y0 + 0.06 / geschoss)
+		+ step(y1 - 0.06 / geschoss, q.y), 0.0, 1.0) * nah;  // Fensterrahmen am Glas
+	g = mix(g, rahmen_farbe * 0.85, max(kreuz, rand));
+	// Laibung: Sohlbank hell (Licht von oben), Sturz dunkel, Seiten dazwischen
+	vec3 laibung = grund * (q.y < y0 ? 1.1 : (q.y > y1 ? 0.35 : (q.x < x0 ? 0.55 : 0.8)));
+	laibung = mix(laibung, vec3(0.70, 0.68, 0.63), step(q.y, y0));
+	f = mix(f, mix(laibung, g, offen), fenster);
+	float scheibe = fenster * offen;
 	f = mix(f, vec3(0.30, 0.22, 0.16), tuer * wand);
+	if (stadt > 0.5) {
+		float fern = clamp(1.0 - fwidth(hoehe / geschoss) * 5.0, 0.0, 1.0);
+		vec3 stein = mix(grund, vec3(0.80, 0.77, 0.70), 0.6);
+		// Steinsockel im ersten Obergeschoss bei jedem zweiten Haus, Gesims je Stockwerk, Lisenen jede dritte Achse
+		float belle = step(1.0, id.y) * step(id.y, 1.0) * step(0.5, fract(art * 7.0));
+		f = mix(f, stein * (0.92 + 0.08 * step(0.08, fract(hoehe / 0.5))), belle * wand * (1.0 - fenster));
+		f = mix(f, stein, step(zelle.y, 0.055) * (1.0 - eg) * wand * fern);
+		float lisene = step(mod(id.x, 3.0), 0.5) * step(zelle.x, 0.09) * step(0.45, fract(art * 3.0)) * (1.0 - eg);
+		f = mix(f, stein * 0.96, lisene * wand);
+		// Ladenzeile: Sockel, Schilderband je Laden (zwei Achsen) mit hellen Buchstabenfeldern
+		float ladennr = floor((id.x + 1.0) / 2.0);
+		float w = hash(vec2(ladennr, art * 53.0));
+		vec3 schild = w < 0.2 ? vec3(0.42, 0.07, 0.06) : (w < 0.4 ? vec3(0.05, 0.16, 0.26) : (w < 0.6 ? vec3(0.07, 0.20, 0.12) : (w < 0.8 ? vec3(0.62, 0.50, 0.24) : vec3(0.08, 0.08, 0.09))));
+		float band = eg * step(0.75, zelle.y) * step(zelle.y, 0.92) * wand;
+		vec2 bu = vec2(lauf / 0.32, zelle.y);
+		float buchstabe = step(0.22, fract(bu.x)) * step(0.80, zelle.y) * step(zelle.y, 0.87) * step(0.25, hash(vec2(floor(bu.x), ladennr))) * step(abs(fract((id.x + 1.0 + zelle.x) / 2.0) - 0.5), 0.30);
+		f = mix(f, mix(schild, vec3(0.90, 0.88, 0.80), buchstabe * clamp(1.0 - fwidth(bu.x) * 2.5, 0.0, 1.0)), band);
+		f = mix(f, vec3(0.20, 0.19, 0.18), eg * step(zelle.y, 0.07) * wand);
+		f = mix(f, stein, eg * step(0.92, zelle.y) * wand);  // Kraggesims ueber den Laeden
+		// oberstes Geschoss heller abgesetzt
+		f = mix(f, f * 0.7 + stein * 0.35, step(oben, geschoss) * wand * (1.0 - fenster) * step(0.6, fract(art * 11.0)));
+	}
+	// AP178: Traufgesims mit Schlagschatten darunter
+	f = mix(f, mix(grund, vec3(0.86, 0.84, 0.80), 0.7), step(oben, 0.28) * wand);
+	f *= 1.0 - 0.35 * wand * step(0.28, oben) * smoothstep(0.95, 0.28, oben);
 	// Sockel und Bodennaehe dunkler, Dach dunkler
 	f *= mix(0.72, 1.0, smoothstep(0.0, 1.0, hoehe)) * mix(1.0, 0.78, 1.0 - wand);
 	f *= mix(1.0, 0.82, nass * wand * (1.0 - fenster));  // nasse Fassade etwas dunkler
 	f = mix(f, vec3(0.92, 0.93, 0.95), schnee * (1.0 - wand) * step(0.5, normale.y) * 0.9);  // Schnee auf dem Dach
 	f *= 1.0 - wolkenschatten * wolken_schatten(welt.xz, TIME);
 	ALBEDO = f;
-	ROUGHNESS = mix(0.9, 0.08, fenster);
+	ROUGHNESS = mix(0.9, 0.08, scheibe);
 	METALLIC = 0.0;
-	SPECULAR = mix(0.3, 0.8, fenster);
+	SPECULAR = mix(0.3, 0.8, scheibe);
+	float matt = wand * (1.0 - fenster);
+	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(tangente * relief.x + vec3(0.0, relief.y, 0.0), 0.0)).xyz * 0.9 * matt);
 	// Abend: etwa ein Drittel der Fenster warm erleuchtet, Laeden im Erdgeschoss heller
 	float an = step(0.62, hash(id * 1.7 + mod(mitte.xz, 89.0))) + eg * laden;
 	vec3 lampe = mix(vec3(1.0, 0.62, 0.30), vec3(0.95, 0.80, 0.55), hash(id + 3.1));  // warmes Licht, je Fenster etwas anders
 	vec3 licht = mix(vec3(1.0), innen * 1.6 + lampe_hell * 1.2, nah);  // abends leuchtet der Raum, nah mit Tiefe und Lampe
-	EMISSION = lampe * licht * fenster * clamp(an, 0.0, 1.0) * abend * 0.75;
+	EMISSION = lampe * licht * scheibe * clamp(an, 0.0, 1.0) * abend * 0.75
+		+ innen * lampe * scheibe * eg * laden * nah * stadt * (1.0 - abend) * 0.22;
 }

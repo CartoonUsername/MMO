@@ -1,12 +1,16 @@
 // Ziegeldaecher (AP103; Vorschlag Claude 2026-12-03): Farbe aus Vertex- mal Instanzfarbe wie bei den Requisiten, auf
 // geneigten Flaechen dazu Ziegelreihen (0,30 x 0,20 m, jede zweite Reihe halb versetzt), Moos in der Naehe des Bodens
 // der Dachflaeche, Schnee, Naesse und Wolkenschatten. Giebel und senkrechte Teile (Gauben, Schornsteine) bleiben glatt.
-// Muster aus der Weltlage, keine Texturen; weit weg wird das Muster zum Mittelton (fwidth), damit nichts flimmert.
+// Muster aus der Weltlage; weit weg wird das Muster zum Mittelton (fwidth), damit nichts flimmert.
+// AP178: mit CC0-Fototextur (Dachziegel samt Relief) statt des Rechenmusters.
 shader_type spatial;
 
 global uniform float nass;
 global uniform float schnee;
 global uniform float wolkenschatten;
+uniform float mit_foto = 0.0;
+uniform sampler2D tex_dach : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex_dach_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 varying vec3 nrm;
 varying vec3 welt;
 
@@ -49,7 +53,19 @@ void fragment() {
 	float unterkante = smoothstep(0.0, 0.18, g.y) * (1.0 - smoothstep(0.82, 1.0, g.y) * 0.5);
 	float naht = 1.0 - smoothstep(0.0, 0.06 + fwidth(q).x, min(g.x, 1.0 - g.x));
 	float ziegel = (0.88 + 0.2 * hash(zelle)) * mix(0.72, 1.0, unterkante) * (1.0 - 0.25 * naht);
-	c *= mix(1.0, mix(0.9, ziegel, sicht), flaeche);
+	vec3 laengs = normalize(cross(vec3(0.0, 1.0, 0.0), nrm) + vec3(0.00001));  // waagerecht in der Dachflaeche
+	vec2 relief = vec2(0.0);
+	if (mit_foto > 0.5) {
+		vec2 uv = vec2(dot(welt, laengs), -welt.y / max(0.35, sqrt(max(0.0, 1.0 - nrm.y * nrm.y)))) / 1.8;
+		vec3 t = texture(tex_dach, uv).rgb;
+		const vec3 HELL = vec3(0.2126, 0.7152, 0.0722);
+		float zeichnung = dot(t, HELL) / max(0.01, dot(textureLod(tex_dach, uv, 16.0).rgb, HELL));
+		c *= mix(1.0, clamp(zeichnung, 0.35, 1.9), flaeche);
+		relief = (texture(tex_dach_n, uv).rg * 2.0 - 1.0) * flaeche;
+	} else {
+		c *= mix(1.0, mix(0.9, ziegel, sicht), flaeche);
+	}
+	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(laengs * relief.x + normalize(vec3(0.0, 1.0, 0.0) - nrm * nrm.y + vec3(0.00001)) * relief.y, 0.0)).xyz);
 	// Moos und Alterung: fleckig, eher an der Traufe (unten) und auf der Nordseite
 	float moos = smoothstep(0.62, 0.78, rauschen(welt.xz * 0.35 + welt.y * 0.2)) * flaeche * (0.6 + 0.4 * step(0.0, -nrm.z));
 	c = mix(c, vec3(0.24, 0.27, 0.15), moos * 0.45);

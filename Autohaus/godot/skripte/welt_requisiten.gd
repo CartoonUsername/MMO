@@ -138,6 +138,34 @@ static func _doppelseitig(st: SurfaceTool, ecken: Array, farbe: Color) -> void:
 	_flaeche(st, [ecken[0], ecken[2], ecken[1]], farbe)
 
 
+## AP178: Prisma im Einheitswuerfel ueber einem Vieleck (Punkte gegen den Uhrzeigersinn von oben, x und z in -0,5..0,5),
+## flache Seiten und Deckel: Turmschaefte mit gefasten Ecken und runde Tuerme.
+static func prisma(punkte: Array) -> ArrayMesh:
+	var st := _neu()
+	var deckel: Array = []
+	for i in punkte.size():
+		var p: Vector2 = punkte[i]
+		var q: Vector2 = punkte[(i + 1) % punkte.size()]
+		_flaeche(st, [Vector3(p.x, -0.5, p.y), Vector3(q.x, -0.5, q.y), Vector3(q.x, 0.5, q.y), Vector3(p.x, 0.5, p.y)], Color.WHITE)
+		deckel.append(Vector3(p.x, 0.5, p.y))
+	_flaeche(st, deckel, Color.WHITE)
+	return _fertig(st)
+
+
+static func turm_fase(fase: float = 0.18) -> ArrayMesh:
+	var a := 0.5 - fase
+	return prisma([Vector2(0.5, a), Vector2(0.5, -a), Vector2(a, -0.5), Vector2(-a, -0.5), Vector2(-0.5, -a), Vector2(-0.5, a),
+		Vector2(-a, 0.5), Vector2(a, 0.5)])
+
+
+static func turm_rund(seiten: int = 16) -> ArrayMesh:
+	var punkte: Array = []
+	for i in seiten:
+		var w := TAU * i / seiten
+		punkte.append(Vector2(cos(w), -sin(w)) * 0.5)
+	return prisma(punkte)
+
+
 ## Walmdach: Grundflaeche 1 x 1 bei y = 0, First entlang X von -0,25 bis 0,25 in Hoehe 1; vier geneigte Flaechen,
 ## keine Giebel (Oberdorne, Seegrund).
 static func walmdach() -> ArrayMesh:
@@ -243,6 +271,11 @@ const DACH_SHADER := preload("res://shader/dach.gdshader")
 static func dach_material() -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = DACH_SHADER
+	var s := Texturen.welt("dach")  # AP178
+	if not s.is_empty():
+		m.set_shader_parameter("mit_foto", 1.0)
+		m.set_shader_parameter("tex_dach", s["farbe"])
+		m.set_shader_parameter("tex_dach_n", s["normal"])
 	return m
 
 
@@ -1400,10 +1433,14 @@ static func spielplatz() -> ArrayMesh:
 static func balkon(variante: int) -> ArrayMesh:
 	var st := _neu()
 	kiste(st, Vector3(2.6, 0.18, 1.3), Vector3(0, -0.09, -0.65), Color(0.72, 0.72, 0.70))
-	kiste(st, Vector3(2.6, 0.9, 0.04), Vector3(0, 0.47, -1.28), Color.WHITE)
+	var stahl := Color(0.22, 0.23, 0.25)  # AP178: Fuellung mit Luft darunter und darueber, Pfosten und Handlauf
+	kiste(st, Vector3(2.52, 0.56, 0.03), Vector3(0, 0.46, -1.27), Color.WHITE)
 	for x in [-1.28, 1.28]:
-		kiste(st, Vector3(0.04, 0.9, 1.26), Vector3(x, 0.47, -0.65), Color.WHITE)
-	kiste(st, Vector3(2.66, 0.05, 0.07), Vector3(0, 0.95, -1.28), Color(0.30, 0.31, 0.33))
+		kiste(st, Vector3(0.03, 0.56, 1.2), Vector3(x, 0.46, -0.65), Color.WHITE)
+		kiste(st, Vector3(0.05, 1.0, 0.05), Vector3(x, 0.5, -1.28), stahl)
+		kiste(st, Vector3(0.05, 0.05, 1.28), Vector3(x, 1.0, -0.65), stahl)
+	kiste(st, Vector3(0.05, 1.0, 0.05), Vector3(0, 0.5, -1.29), stahl)
+	kiste(st, Vector3(2.66, 0.06, 0.08), Vector3(0, 1.0, -1.28), stahl)
 	var kuebel := Color(0.55, 0.36, 0.26)
 	var gruen := Color(0.24, 0.42, 0.20)
 	var kugel := SphereMesh.new()

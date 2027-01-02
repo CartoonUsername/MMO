@@ -413,7 +413,21 @@ func _shader_mat(shader: Shader, farbe: Color) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = shader
 	m.set_shader_parameter("farbe", farbe)
+	if shader == FASSADE:
+		_foto_fassade(m)
 	return m
+
+
+## AP178: Fototexturen (Backstein aus beiden Saetzen, Putz) fuer den Fassaden-Shader; fehlen sie, bleibt das Rechenmuster.
+func _foto_fassade(m: ShaderMaterial) -> void:
+	var teile := {"ziegel": Texturen.welt("ziegel", 0), "ziegel_b": Texturen.welt("ziegel", 1), "putz": Texturen.welt("putz", 0)}
+	for name_ in teile:
+		var s: Dictionary = teile[name_]
+		if s.is_empty():
+			return
+		m.set_shader_parameter("tex_%s" % name_, s["farbe"])  # text-ok: Uniform-Name
+		m.set_shader_parameter("tex_%s_n" % name_, s["normal"])  # text-ok: Uniform-Name
+	m.set_shader_parameter("mit_foto", 1.0)
 
 
 func _polygon_mesh(poly: Array, y: float, farbe: Color, rauheit: float = 0.95) -> MeshInstance3D:
@@ -1545,6 +1559,8 @@ func _fuellbebauung() -> void:
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = mm
 		mi.material_override = _shader_mat(FASSADE, je_farbe[stufe]["farbe"])  # Fenster auch an den Bloecken
+		if stufe in [2, 4]:  # AP178: Stadtbloecke mit Ladenzeile und Gesimsen
+			(mi.material_override as ShaderMaterial).set_shader_parameter("stadt", 1.0)
 		if je_farbe[stufe]["wohnen"]:
 			(mi.material_override as ShaderMaterial).set_shader_parameter("laden_ab", 2.0)  # Siedlung: Haustuer statt Laden
 		add_child(mi)
@@ -1840,16 +1856,18 @@ var _turm_aufbauten: Array = []  ## [Transform3D, Color]: Technik und Antennen, 
 
 
 ## AP177 (V95): Hochhaeuser in den Stadtkernen (weltkarte.hochhaeuser). Kandidaten auf einem Raster, zur Mitte hin
-## zuerst; was frei steht, bekommt einen Sockel mit Laeden, einen Schaft, eine zurueckgesetzte Spitze, Technik auf dem
-## Dach und teils eine Antenne. Alle Tuerme sind zwei MultiMeshes (Glas und Beton), man sieht sie von weitem.
+## zuerst. AP178: was frei steht, bekommt eine verglaste Halle mit Vordach und eine von vier Formen (Stufenturm, Turm
+## mit gefasten Ecken und Kranz, Rundturm, Doppelscheibe), Dachtechnik und teils eine Antenne. Drei MultiMeshes
+## (Quader, Fase, Rund) mit einem Material, man sieht sie von weitem.
 func _hochhaeuser() -> void:
 	var cfg: Dictionary = karte.get("hochhaeuser", {})
 	if cfg.is_empty():
 		return
-	var glas: Array = []
-	var glas_f: Array = []
-	var beton: Array = []
-	var beton_f: Array = []
+	var lagen := {"quader": [], "fase": [], "rund": []}
+	var toene := {"quader": [], "fase": [], "rund": []}
+	var bau := func(form: String, mass: Vector3, fuss: Vector3, farbe: Color) -> void:
+		lagen[form].append(Transform3D(Basis().scaled_local(mass), fuss + Vector3(0, mass.y * 0.5, 0)))
+		toene[form].append(farbe)
 	var gf: Array = cfg["grundflaeche"]
 	var zahl := 0
 	for g in cfg["gebiete"]:
@@ -1879,37 +1897,64 @@ func _hochhaeuser() -> void:
 			var ist_glas := _hash(p, 67.0) < float(cfg["glasanteil"])
 			var farben: Array = cfg["glasfarben"] if ist_glas else cfg["betonfarben"]
 			var c: Array = farben[int(_hash(p, 68.0) * farben.size()) % farben.size()]
-			var farbe := Color(c[0], c[1], c[2])
-			var ziel: Array = glas if ist_glas else beton
-			var ziel_f: Array = glas_f if ist_glas else beton_f
-			var basis := Basis()
+			# Alpha waehlt die Fassadenart im Shader: 0, 0,25, 0,5 Glas, 0,75 Stein
+			var farbe := Color(c[0], c[1], c[2], float(int(_hash(p, 69.0) * 3.0) % 3) * 0.25 if ist_glas else 0.75)
 			var ort := Vector3(p.x, 0, p.y)
-			beton.append(Transform3D(basis.scaled_local(Vector3(br + 6.0, TURM_SOCKEL_M, tf + 6.0)), ort + Vector3(0, TURM_SOCKEL_M * 0.5, 0)))
-			beton_f.append(Color(0.74, 0.72, 0.68))
-			ziel.append(Transform3D(basis.scaled_local(Vector3(br, h, tf)), ort + Vector3(0, h * 0.5, 0)))
-			ziel_f.append(farbe)
-			var spitze := h * (0.08 + 0.1 * _hash(p, 69.0))
-			ziel.append(Transform3D(basis.scaled_local(Vector3(br * 0.72, spitze, tf * 0.72)), ort + Vector3(0, h + spitze * 0.5, 0)))
-			ziel_f.append(farbe)
-			var oben := h + spitze
-			_turm_aufbauten.append([Transform3D(basis.scaled_local(Vector3(br * 0.32, 3.0, tf * 0.32)), ort + Vector3(0, oben + 1.5, 0)), Color(0.48, 0.49, 0.51)])
+			var stein := Color(0.66, 0.63, 0.58, 0.75)
+			bau.call("quader", Vector3(br + 6.0, TURM_SOCKEL_M, tf + 6.0), ort, stein)
+			bau.call("quader", Vector3(br + 9.0, 0.35, tf + 9.0), ort + Vector3(0, 4.6, 0), Color(0.20, 0.21, 0.23, 0.75))  # Vordach
+			var oben := h
+			var typ := int(_hash(p, 71.0) * 4.0) % 4
+			match typ:
+				0:  # Stufenturm
+					bau.call("quader", Vector3(br, h * 0.55, tf), ort, farbe)
+					bau.call("quader", Vector3(br * 0.82, h * 0.26, tf * 0.82), ort + Vector3(0, h * 0.55, 0), farbe)
+					bau.call("quader", Vector3(br * 0.62, h * 0.19, tf * 0.62), ort + Vector3(0, h * 0.81, 0), farbe)
+				1:  # gefaste Ecken mit ueberstehendem Kranz
+					bau.call("fase", Vector3(br, h, tf), ort, farbe)
+					bau.call("fase", Vector3(br * 1.07, 1.3, tf * 1.07), ort + Vector3(0, h - 6.0, 0), farbe)
+					oben = h * 1.09
+					bau.call("fase", Vector3(br * 0.68, h * 0.09, tf * 0.68), ort + Vector3(0, h, 0), farbe)
+				2:  # Rundturm mit Deckel
+					var d := minf(br, tf) * 1.08
+					bau.call("rund", Vector3(d, h, d), ort, farbe)
+					bau.call("rund", Vector3(d * 1.08, 1.0, d * 1.08), ort + Vector3(0, h - 4.5, 0), farbe)
+					oben = h + 4.0
+					bau.call("rund", Vector3(d * 0.7, 4.0, d * 0.7), ort + Vector3(0, h, 0), farbe)
+				_:  # Doppelscheibe mit Kern dazwischen
+					bau.call("quader", Vector3(br * 0.46, h, tf), ort + Vector3(-br * 0.27, 0, 0), farbe)
+					bau.call("quader", Vector3(br * 0.46, h * 0.82, tf * 0.88), ort + Vector3(br * 0.27, 0, 0), farbe)
+					bau.call("quader", Vector3(br * 0.14, h + 4.0, tf * 0.5), ort, Color(0.62, 0.62, 0.62, 0.75))
+					oben = h + 4.0
+			var technik := Vector3(br * 0.24, 2.6, tf * 0.24)
+			var dach := ort + Vector3(-br * 0.27 if typ == 3 else 0.0, h if typ == 3 else oben, 0)
+			_turm_aufbauten.append([Transform3D(Basis().scaled_local(technik), dach + Vector3(0, technik.y * 0.5, 0)), Color(0.48, 0.49, 0.51)])
 			if _hash(p, 70.0) < 0.45:
-				_turm_aufbauten.append([Transform3D(basis.scaled_local(Vector3(0.5, 16.0, 0.5)), ort + Vector3(0, oben + 11.0, 0)), Color(0.75, 0.22, 0.18)])
+				_turm_aufbauten.append([Transform3D(Basis().scaled_local(Vector3(0.5, 18.0, 0.5)), dach + Vector3(0, 9.0, 0)), Color(0.75, 0.22, 0.18)])
+				_turm_aufbauten.append([Transform3D(Basis().scaled_local(Vector3(0.18, 9.0, 0.18)), dach + Vector3(0, 22.0, 0)), Color(0.85, 0.85, 0.86)])
 			gebaeude_boxen.append([ort, Vector2(br + 6.0, tf + 6.0), 0.0])
-			_verdecker.append([ort, Vector3(br, h, tf), 0.0])
+			var deck := Vector3(br * 0.7, h * 0.8, tf * 0.7) if typ >= 2 else Vector3(br * 0.9, h * (0.55 if typ == 0 else 0.95), tf * 0.9)
+			if typ == 2:  # der Rundturm ist nur so breit wie die kurze Seite, sonst verdeckte er zu viel
+				var rund := minf(br, tf) * 0.7
+				deck = Vector3(rund, h * 0.8, rund)
+			_verdecker.append([ort, deck, 0.0])
 			_box_kollision(ort + Vector3(0, h * 0.5, 0), Vector3(br, h, tf), 0.0)
 			_box_kollision(ort + Vector3(0, TURM_SOCKEL_M * 0.5, 0), Vector3(br + 6.0, TURM_SOCKEL_M, tf + 6.0), 0.0)
 			hier += 1
 		zahl += hier
 	var wuerfel := BoxMesh.new()
 	wuerfel.size = Vector3.ONE
-	var glas_mat := ShaderMaterial.new()
-	glas_mat.shader = HOCHHAUS_SHADER
-	var beton_mat := _shader_mat(FASSADE, Color.WHITE)
-	beton_mat.set_shader_parameter("ziegel_anteil", 0.0)
-	beton_mat.set_shader_parameter("achse", 3.0)
-	_mm_global("Hochhaus_Glas", wuerfel, glas, glas_f, glas_mat)  # text-ok: Knotenname
-	_mm_global("Hochhaus_Beton", wuerfel, beton, beton_f, beton_mat)  # text-ok: Knotenname
+	var mat := ShaderMaterial.new()
+	mat.shader = HOCHHAUS_SHADER
+	for satz_name in ["turm_a", "turm_b"]:  # AP178: Foto-Fassaden fuer Lamellen- und Steintuerme
+		var s := Texturen.satz(satz_name)
+		if not s.is_empty():
+			mat.set_shader_parameter("mit_%s" % satz_name, 1.0)  # text-ok: Uniform-Name
+			mat.set_shader_parameter("tex_%s" % satz_name, s["farbe"])  # text-ok: Uniform-Name
+			mat.set_shader_parameter("tex_%s_rau" % satz_name, s["rau"])  # text-ok: Uniform-Name
+	_mm_global("Hochhaus_Quader", wuerfel, lagen["quader"], toene["quader"], mat)  # text-ok: Knotenname
+	_mm_global("Hochhaus_Fase", WeltRequisiten.turm_fase(), lagen["fase"], toene["fase"], mat)  # text-ok: Knotenname
+	_mm_global("Hochhaus_Rund", WeltRequisiten.turm_rund(), lagen["rund"], toene["rund"], mat)  # text-ok: Knotenname
 	statistik["hochhaeuser"] = zahl
 	statistik["gebaeude"] += zahl
 
@@ -2095,6 +2140,9 @@ const DACHFARBEN := [Color(0.50, 0.24, 0.17), Color(0.42, 0.20, 0.15), Color(0.2
 ## AP177: Trapezblech auf Hallen: Grau, Anthrazit, Moosgruen, Rostrot, Hellgrau
 const BLECHFARBEN := [Color(0.46, 0.48, 0.50), Color(0.24, 0.25, 0.28), Color(0.28, 0.36, 0.30), Color(0.48, 0.25, 0.18),
 	Color(0.64, 0.65, 0.66)]
+## AP178: Markisenstoffe: Rot, Gruen, Blau, Creme, Senf
+const MARKISEN := [Color(0.66, 0.14, 0.12), Color(0.12, 0.34, 0.22), Color(0.12, 0.24, 0.45), Color(0.88, 0.83, 0.68),
+	Color(0.80, 0.58, 0.16)]
 ## Dachhoehe als Anteil der kurzen Hausseite je Form (Gestaltung, keine Spielzahl)
 const DACHHOEHE := {"sattel": 0.38, "walm": 0.40, "mansard": 0.52}
 
@@ -2226,6 +2274,19 @@ func _hausdetails() -> void:
 						var mass := Vector3(br * 0.6, 0.25, 1.9) if solar else Vector3(1.5, 0.45, 1.5)
 						dachzeug.append(Transform3D(basis.scaled_local(mass), Vector3(m.x, h + 0.75, m.y) + basis * Vector3(-br * 0.08, 0, z_ort)))
 						dachzeug_f.append(Color(0.10, 0.14, 0.28) if solar else Color(0.78, 0.86, 0.92))
+		if region in ["lindhafen", "neubau"] and h >= 9.0:
+			# AP178: Markisen ueber den Schaufenstern an der Strassenseite, je Laden zwei Fensterachsen
+			var zur: Vector2 = d["zur_strasse"]
+			var lang_m := Vector2(-zur.y, zur.x)
+			var wand: Vector2 = m + zur * br * 0.5
+			var dreh_m := Basis.looking_at(Vector3(zur.x, 0, zur.y), Vector3.UP) * Basis(Vector3.RIGHT, -0.4)
+			var laeden := int(tf / 6.8)
+			for k in laeden:
+				var wahl_m := _hash(m, 90.0 + k)
+				if wahl_m < 0.55:
+					var ort_m: Vector2 = wand + lang_m * ((float(k) - (laeden - 1) * 0.5) * 6.8) + zur * 0.55
+					dachzeug.append(Transform3D(dreh_m.scaled_local(Vector3(5.2, 0.1, 1.25)), Vector3(ort_m.x, 2.55, ort_m.y)))
+					dachzeug_f.append(MARKISEN[int(wahl_m * 31.0) % MARKISEN.size()])
 		if region in PARK_REGIONEN and _hash(m, 21.0) < 0.45:
 			# Auto in der Einfahrt neben dem Haus, Nase zur Strasse
 			var zs: Vector2 = d["zur_strasse"]
@@ -2510,7 +2571,8 @@ func _strassenraum() -> void:
 		gm_mat.set_shader_parameter("uv_meter", 1.0)
 	var gm_b := _shader_mat(BODEN_SHADER, Color(0.62, 0.61, 0.58))  # AP158: Platten des zweiten Satzes
 	gm_b.set_shader_parameter("trocken", 0.0)
-	if _boden_welt(gm_b, "gehweg", 0.9, 0.72, 0.8, 1):
+	# AP178: der zweite Plattensatz nur leicht farbig, sein Hell-Dunkel sah wie ein Schachbrett aus
+	if _boden_welt(gm_b, "gehweg", 0.3, 0.72, 0.45, 1):
 		gm_b.set_shader_parameter("uv_meter", 1.0)
 	var km_mat := _mat(Color(0.74, 0.73, 0.70), 0.85)
 	for feld in felder:

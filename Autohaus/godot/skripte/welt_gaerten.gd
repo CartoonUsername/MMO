@@ -18,7 +18,8 @@ const GESCHOSS := 3.1   ## fassade.gdshader `geschoss`
 const FENSTER_UNTEN := 0.30  ## y0 im Shader fuer Obergeschosse (Anteil des Geschosses)
 const FENSTER_OBEN := 0.80   ## y1
 const FENSTER_BREITE := 1.56 ## (1 - 2 * 0,27) * ACHSE
-const BALKON_FARBEN := [Color(1, 1, 1), Color(0.86, 0.87, 0.88), Color(0.92, 0.88, 0.80), Color(0.80, 0.84, 0.88)]
+const BALKON_FARBEN := [Color(0.94, 0.93, 0.90), Color(0.40, 0.42, 0.45), Color(0.72, 0.62, 0.48), Color(0.55, 0.66, 0.74),
+	Color(0.62, 0.30, 0.24)]  # AP178: Weiss, Anthrazit, Holz, Taubenblau, Rostrot
 const ZAUN_FARBEN := {"holzzaun": [Color(0.95, 0.95, 0.93), Color(0.62, 0.48, 0.34), Color(0.40, 0.48, 0.38)],
 	"metallzaun": [Color(0.22, 0.23, 0.25), Color(0.30, 0.32, 0.34)]}
 const HAUS_FARBEN := [Color(0.62, 0.48, 0.34), Color(0.45, 0.52, 0.42), Color(0.60, 0.30, 0.24), Color(0.70, 0.70, 0.66)]
