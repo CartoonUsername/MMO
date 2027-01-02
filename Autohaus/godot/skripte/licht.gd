@@ -74,13 +74,13 @@ static func baue(eltern: Node) -> Environment:
 	# AgX (Godot 4.4+, Kontrast seit 4.6) haelt Farbtoene in hellen Flaechen besser als ACES; Recherche 2026-12-01
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	env.tonemap_exposure = 1.1
-	env.tonemap_agx_contrast = 1.4
+	env.tonemap_agx_contrast = float(d.get("bild", {}).get("agx_kontrast", 1.4))
 	env.fog_enabled = true
 	env.fog_density = float(d["nebel"]["dichte_tag"])
 	env.fog_light_color = Color(0.80, 0.80, 0.78)
 	env.fog_sun_scatter = 0.12
 	env.fog_sky_affect = float(d["nebel"].get("himmel_anteil", 1.0))  # AP145: sonst legt sich der Nebel grau ueber den ganzen Himmel
-	env.fog_aerial_perspective = 0.6  # Ferne nimmt die Himmelsfarbe an: mehr Tiefe fuer wenig Kosten
+	env.fog_aerial_perspective = float(d["nebel"].get("luftperspektive", 0.6))  # Ferne nimmt die Himmelsfarbe an: mehr Tiefe fuer wenig Kosten
 	var g := Einstellungen.grafik()  # Grafikstufe (AP66)
 	env.ssao_enabled = bool(g["ssao"])
 	RenderingServer.environment_set_ssao_quality(int(g["ssao_q"]), int(g["ssao_q"]) < 2, 0.5, 2, 50.0, 300.0)
@@ -92,7 +92,7 @@ static func baue(eltern: Node) -> Environment:
 	env.glow_bloom = float(d["glow"]["bloom"])
 	env.glow_hdr_threshold = float(d["glow"]["schwelle"])
 	env.adjustment_enabled = true
-	env.adjustment_saturation = 1.06
+	env.adjustment_saturation = float(d.get("bild", {}).get("saettigung", 1.06))
 	env.adjustment_contrast = 1.0  # Kontrast kommt aus AgX, adjustment_contrast verschiebt Farbtoene
 	umgebung.environment = env
 	eltern.add_child(umgebung)
@@ -102,9 +102,9 @@ static func baue(eltern: Node) -> Environment:
 	sonne.light_energy = float(d["sonne"]["energie_tag"])
 	sonne.shadow_enabled = true
 	sonne.shadow_blur = 1.5
-	sonne.directional_shadow_max_distance = 160.0
+	sonne.directional_shadow_max_distance = float(d["sonne"].get("schatten_m", 160.0))  # AP179
 	sonne.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS  # AP142: zwei statt vier Schattenstufen, jede Stufe zeichnet die Szene erneut
-	sonne.directional_shadow_split_1 = 0.12
+	sonne.directional_shadow_split_1 = float(d["sonne"].get("schatten_naher_anteil", 0.12))
 	sonne.directional_shadow_blend_splits = true  # keine sichtbaren Kanten zwischen den Schattenstufen
 	eltern.add_child(sonne)
 	_env = env
@@ -142,7 +142,8 @@ static func wetter(regen: float, schnee: float, herbst: float) -> void:
 		_sonne.shadow_opacity = lerpf(1.0, 0.25, regen)  # bedeckt: weiches Licht, kaum Schatten
 	if _env != null:
 		_env.fog_density = lerpf(float(daten()["nebel"]["dichte_tag"]), 0.0016, regen)
-		_env.ambient_light_energy = lerpf(float(daten()["umgebung"]["energie_tag"]), 1.15, regen)
+		var u: Dictionary = daten()["umgebung"]
+		_env.ambient_light_energy = lerpf(float(u["energie_tag"]), float(u.get("energie_regen_tag", 1.15)), regen)
 	_wolkenschatten_setzen()
 
 
@@ -155,9 +156,11 @@ static func tageszeit(minuten: float) -> void:
 		return
 	var t := clampf((minuten - 420.0) / (1140.0 - 420.0), -0.1, 1.15)  # 7 Uhr = 0, 19 Uhr = 1
 	var bogen := sin(clampf(t, 0.0, 1.0) * PI)
-	var hoehe := lerpf(6.0, 52.0, bogen)
+	var tief := float(daten()["sonne"].get("hoehe_min_grad", 6.0))  # AP179: flacher fiel kaum Sonne in die Strassen
+	var hoehe := lerpf(tief, 52.0, bogen)
 	if t > 1.0:
-		hoehe = lerpf(6.0, -4.0, (t - 1.0) / 0.15)
+		var d_t := (t - 1.0) / 0.15  # Daemmerung: ab 3 Grad wird es dunkel, zur selben Uhrzeit wie vor AP179
+		hoehe = lerpf(tief, 3.0, d_t / 0.3) if d_t < 0.3 else lerpf(3.0, -4.0, (d_t - 0.3) / 0.7)
 	_sonne.rotation_degrees = Vector3(-hoehe, lerpf(-115.0, 45.0, clampf(t, 0.0, 1.0)), 0)
 	var warm := 1.0 - smoothstep(10.0, 34.0, hoehe)
 	_sonne.light_color = Color(1.0, 0.95, 0.88).lerp(Color(1.0, 0.70, 0.45), warm)
@@ -170,11 +173,16 @@ static func tageszeit(minuten: float) -> void:
 	RenderingServer.global_shader_parameter_set("morgen", morgen)
 	morgen_wert = morgen
 	var nebel := lerpf(float(d["nebel"]["dichte_tag"]), float(d["nebel"]["dichte_abend"]), maxf(warm * 0.5, abend))
-	_env.fog_density = lerpf(nebel, 0.0016, _regen) + morgen * 0.0009
+	_env.fog_density = lerpf(nebel, 0.0016, _regen) + morgen * float(d["nebel"].get("dichte_morgen", 0.0009))
 	_sonnen_hoehe = hoehe
 	_wolkenschatten_setzen()
 	abend_wert = abend
-	_env.ambient_light_energy = lerpf(float(d["umgebung"]["energie_tag"]), float(d["umgebung"]["energie_abend"]), abend) * lerpf(1.0, 1.5, _regen)
+	# AP179: bei tiefer Sonne liegen die Strassen im Schatten, dort mehr Streulicht (Godot: Energie wirkt nur auf den
+	# Farbanteil neben dem Himmel)
+	var voll := lerpf(float(d["umgebung"]["energie_tag"]), float(d["umgebung"].get("energie_tief", d["umgebung"]["energie_tag"])), warm)
+	var u: Dictionary = d["umgebung"]
+	var nass := lerpf(float(u.get("energie_regen_tag", 1.35)), float(u.get("energie_regen_abend", 0.825)), abend)
+	_env.ambient_light_energy = lerpf(lerpf(voll, float(u["energie_abend"]), abend), nass, _regen)
 	_env.ambient_light_color = _farbe(d["umgebung"]["farbe_tag"]).lerp(_farbe(d["umgebung"]["farbe_abend"]), abend)
 	# AP119: Belichtung je Tageszeit, damit Abend und tiefe Sonne nicht in Schwarz absaufen
 	_env.tonemap_exposure = lerpf(float(d["belichtung"]["tag"]), float(d["belichtung"]["abend"]), maxf(warm * 0.5, abend))

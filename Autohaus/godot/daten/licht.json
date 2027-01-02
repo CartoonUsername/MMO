@@ -4,10 +4,15 @@
   "umgebung": {
     "_quelle": "Godot-4.7-Doku Environment.ambient_light_sky_contribution (0 = nur Farbe, 1 = nur Himmel); 0,55 mischt Himmel und neutrale Farbe, weil der blaue Himmel allein alles mintgruen faerbte (licht.gd, Kommentar seit 2026-12-01)",
     "himmel_anteil": 0.55,
-    "farbe_tag": [0.66, 0.67, 0.70],
+    "farbe_tag": [0.62, 0.66, 0.76],
     "farbe_abend": [0.62, 0.52, 0.50],
-    "energie_tag": 0.9,
+    "energie_tag": 1.25,
+    "energie_tief": 2.2,
     "energie_abend": 0.55,
+    "energie_regen_tag": 1.35,
+    "energie_regen_abend": 0.825,
+    "_quelle_regen": "Vorschlag Claude, AP179: Umgebungslicht bei Regen wie vor AP179 (0,9 und 0,55 mal 1,5), damit Regentage nicht greller werden",
+    "_quelle_ap179": "Vorschlag Claude, AP179: Umgebungslicht Tag 0,9 auf 1,25 und kuehler; die Sonne ist staerker, ohne mehr Streulicht saeufen die Strassenschluchten ab",
     "_quelle_energie": "Kap. 05 Paragraf 4.2: Umgebung Tag 0,9, Abend 0,45; Abend um 0,10 angehoben, weil der Abend in Phase A in allen unbesonnten Flaechen schwarz war (Vorschlag Claude)"
   },
   "himmel": {
@@ -31,21 +36,33 @@
   },
   "sonne": {
     "_quelle": "Kap. 05 Paragraf 4.2: Energie Tag 1,25, Abend 0,9",
-    "energie_tag": 1.25,
-    "energie_abend": 0.9
+    "_quelle_ap179": "Vorschlag Claude, AP179 nach Inhaberbefund (flaches Licht): Bildvergleich in Forward+; Sonne staerker (1,7 und 1,35), tiefster Stand morgens und um 19 Uhr 15 statt 6 Grad, damit Fassaden Sonne bekommen; Schlagschatten bis 300 statt 160 m",
+    "energie_tag": 1.7,
+    "energie_abend": 1.35,
+    "hoehe_min_grad": 15,
+    "schatten_m": 300,
+    "schatten_naher_anteil": 0.09
   },
   "belichtung": {
     "_quelle": "AgX-Belichtung je Tageszeit, damit das Bild abends nicht absaeuft (Phase A, abend1935); Tag wie bisher 1,1",
-    "tag": 1.1,
-    "abend": 1.4
+    "tag": 1.25,
+    "abend": 1.45
   },
   "nebel": {
     "_quelle": "Kap. 05 Paragraf 4.2: Tag 0,0015, Abend 0,003 warm #E8B48A; Tag auf 0,0009 gesenkt, weil 0,0015 auf 1 km Sicht den Horizont ganz verschluckt (Vorschlag Claude)",
     "_quelle_ap145": "Vorschlag Claude 2026-12-29 nach Inhaberbefund, das Bild wirke alt: Nebel nur noch zu 10 % auf den Himmel (Godot-Standard 100 % faerbte den blauen Himmel grau); Dichte Tag 0,0009 auf 0,00035 (rund 30 % auf 1 km statt 59 %), Abend 0,0022 auf 0,001",
     "himmel_anteil": 0.1,
-    "dichte_tag": 0.00035,
+    "_quelle_ap179": "Vorschlag Claude, AP179: Dunst Tag 0,00035 auf 0,0002; Morgendunst (vorher fest 0,0009 im Code) auf 0,00022; Anteil Himmelsfarbe in der Ferne 0,6 auf 0,3: Hochhaeuser standen weiss im Dunst",
+    "dichte_tag": 0.0002,
+    "dichte_morgen": 0.00022,
+    "luftperspektive": 0.3,
     "dichte_abend": 0.001,
     "farbe_abend": [0.91, 0.71, 0.54]
+  },
+  "bild": {
+    "_quelle": "Vorschlag Claude, AP179: Farbsaettigung 1,06 auf 1,16 nach Bildvergleich; AgX-Kontrast bleibt 1,4 (1,5 machte die Strassen schwarz)",
+    "saettigung": 1.16,
+    "agx_kontrast": 1.4
   },
   "glow": {
     "_quelle": "Glow nur auf leuchtende Flaechen (Fenster, Laternen, Leuchten): Schwelle 1,0 nach Godot-Doku glow_hdr_threshold; Staerke 0,35 auf 0,6 nach Plan-Panel Phase A",
