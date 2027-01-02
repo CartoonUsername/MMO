@@ -24,6 +24,14 @@ uniform float moos_mass = 4.0;
 uniform sampler2D tex_moos_b : source_color, filter_linear_mipmap_anisotropic, repeat_enable;  // AP158: zweiter Satz
 uniform float moos_mass_b = 3.0;
 
+// AP180 (V98, Vorschlag Claude): Gebrauchsspuren und Gliederung
+uniform float spuren = 0.0;      // Fahrbahn: Reifenspuren, Flickstellen, Risse (UV = quer, laengs in Metern)
+uniform float fugen = 0.0;       // Bordstein und Rinne: Fugenabstand in Metern laengs (UV.x)
+uniform float flecken = 0.0;     // Gehweg: dunkle Flecken und ausgetretene Stellen
+uniform float maehen = 0.0;      // Rasen: Maehstreifen
+uniform float kies = 0.0;        // Kiesweg: helle und dunkle Koerner
+uniform float stadtboden = 0.0;  // grauer Ortsboden: Felder aus Platten, Asphalt, Kies und Gruen
+
 global uniform float nass;    // Wetter (AP79): Regen macht Belaege dunkel und spiegelnd
 global uniform float schnee;  // Winter: Schnee auf Wiesen und nach oben zeigenden Flaechen
 global uniform float herbst;  // Herbst: Laub verfaerbt sich
@@ -89,6 +97,70 @@ void fragment() {
 		vec3 n = texture(tex_normal, uv).rgb * 2.0 - 1.0;
 		NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(n.x, 0.0, -n.y, 0.0)).xyz * 0.5);
 	}
+	float rau_dazu = 0.0;
+	float nah = clamp(1.0 - length(fwidth(welt.xz)) * 2.5, 0.0, 1.0);  // Feines nur in der Naehe, sonst flimmert es
+	if (stadtboden > 0.5) {
+		// Felder von 11 x 14 m mit leicht verzogenen Raendern: Platten (Textur), Asphalt, Kies oder Gruen
+		vec2 q = (welt.xz + vec2(rauschen(welt.xz * 0.15), rauschen(welt.xz * 0.15 + 9.0)) * 1.2) / vec2(11.0, 14.0);
+		vec2 feld = floor(q);
+		float art = hash(feld + 3.7);
+		vec2 rand_m = min(fract(q), 1.0 - fract(q)) * vec2(11.0, 14.0);
+		float kante = 1.0 - smoothstep(0.10, 0.18, min(rand_m.x, rand_m.y));
+		float innen = smoothstep(0.7, 1.1, min(rand_m.x, rand_m.y));
+		if (art < 0.30) {  // Asphalt
+			f = vec3(0.075, 0.078, 0.085) * (0.8 + 0.5 * gross) * (0.85 + 0.3 * fein);
+			rau_dazu = -0.1;
+		} else if (art < 0.45) {  // Kies
+			f = vec3(0.30, 0.25, 0.18) * (0.75 + 0.5 * mix(0.5, hash(floor(welt.xz * 14.0)), nah)) * (0.85 + 0.3 * gross);
+		} else if (art < 0.68) {  // Gruenstreifen mit Steinfassung
+			vec3 gras = mix(texture(tex_moos, welt.xz / moos_mass).rgb, vec3(0.055, 0.15, 0.02), 0.75) * (0.7 + 0.7 * rauschen(welt.xz * 0.5));
+			gras *= 0.75 + 0.5 * mix(0.5, hash(floor(welt.xz * 9.0)), nah);  // Halmkoernung
+			f = mix(f, gras, innen);
+		}
+		f = mix(f, vec3(0.34, 0.33, 0.30), kante * nah);
+	}
+	if (maehen > 0.5) {
+		float bahn = step(0.5, fract((welt.x + welt.z) / 4.4));
+		f *= mix(0.86, 1.14, bahn);
+		// helle und dunkle Grasbueschel
+		f *= 0.82 + 0.36 * rauschen(welt.xz * 1.7);
+		f = mix(f, f * vec3(1.18, 1.08, 0.75), smoothstep(0.62, 0.8, rauschen(welt.xz * 0.23 + 4.0)) * 0.6);
+	}
+	if (kies > 0.5) {
+		float korn = hash(floor(welt.xz * 16.0));
+		f *= mix(1.0, 0.62 + 0.76 * korn, nah);
+		f *= 0.9 + 0.2 * rauschen(welt.xz * 0.7);
+	}
+	if (spuren > 0.5) {
+		// ausgefahrene Reifenspuren je Fahrstreifen, Oelstreifen in der Mitte, Flickstellen und Risse
+		float q = abs(UV.x);
+		float spur = max(1.0 - smoothstep(0.18, 0.55, abs(q - 0.95)), 1.0 - smoothstep(0.18, 0.55, abs(q - 2.55)));
+		f *= 1.0 - spur * (0.10 + 0.10 * rauschen(welt.xz * 0.4));
+		rau_dazu -= spur * 0.18;
+		f *= 1.0 - (1.0 - smoothstep(0.1, 0.5, abs(q - 1.75))) * smoothstep(0.35, 0.75, rauschen(welt.xz * 1.1)) * 0.16;
+		vec2 fz = welt.xz / vec2(2.6, 2.6);
+		vec2 fi = floor(fz);
+		if (hash(fi + 17.0) > 0.935) {
+			vec2 g = abs(fract(fz) - 0.5) - vec2(0.18 + hash(fi) * 0.25, 0.18 + hash(fi + 2.0) * 0.25);
+			float d = max(g.x, g.y);
+			f *= mix(1.0, 0.72 + 0.5 * hash(fi + 5.0), 1.0 - smoothstep(-0.01, 0.01, d));
+			f *= 1.0 - (1.0 - smoothstep(0.006, 0.02, abs(d))) * 0.5 * nah;
+		}
+		float riss = 1.0 - smoothstep(0.004, 0.018, abs(rauschen(welt.xz * 0.8 + rauschen(welt.xz * 2.3) * 0.6) - 0.5));
+		f *= 1.0 - riss * smoothstep(0.55, 0.75, rauschen(welt.xz * 0.09 + 8.0)) * 0.55 * nah;
+	}
+	if (fugen > 0.0) {
+		float s = fract(UV.x / fugen);
+		f *= 1.0 - (1.0 - smoothstep(0.015, 0.03, min(s, 1.0 - s) * fugen)) * 0.5 * nah;
+		f *= 0.85 + 0.3 * hash(vec2(floor(UV.x / fugen), floor(welt.x * 0.01)));
+	}
+	if (flecken > 0.5) {
+		vec2 q = welt.xz * 1.6;
+		vec2 id = floor(q);
+		vec2 g = fract(q) - 0.5 - (vec2(hash(id + 1.3), hash(id + 2.9)) - 0.5) * 0.6;
+		f *= 1.0 - (1.0 - smoothstep(0.05, 0.09, length(g))) * step(0.9, hash(id + 6.0)) * 0.45 * nah;
+		f *= 1.0 - smoothstep(0.62, 0.85, rauschen(welt.xz * 0.5 + 2.0)) * 0.14;
+	}
 	if (blumen > 0.0) {
 		vec2 q = welt.xz * 3.0;
 		vec2 zelle = floor(q);
@@ -134,6 +206,6 @@ void fragment() {
 	rau = mix(rau, 0.7, decke);
 	f *= 1.0 - wolkenschatten * wolken_schatten(welt.xz, TIME);
 	ALBEDO = f;
-	ROUGHNESS = rau;
+	ROUGHNESS = clamp(rau + rau_dazu, 0.03, 1.0);
 	SPECULAR = mix(0.2, 0.6, nass * (1.0 - gruen));
 }

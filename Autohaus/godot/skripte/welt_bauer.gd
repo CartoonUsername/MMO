@@ -57,6 +57,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	_ortsbild = WeltOrtsbild.new(self)  # Runde 5 (AP86-AP89)
 	_ortsbild.vorab()
 	WeltPlatzleben.vorab(self)  # Runde 14: Inneres des Kippenfelds frei von Fuellhaeusern
+	WeltPark.vorab(self)  # AP180: Parkbloecke frei
 	_grundstuecke()
 	_fuellbebauung()
 	ortsleben = Ortsleben.new()
@@ -64,6 +65,7 @@ func baue(p_karte: Dictionary, p_welt: Dictionary, sprache: String = "de") -> vo
 	add_child(ortsleben)
 	WeltBaustellen.new(self).baue(ortsleben)  # Runde 14 (AP112): vor Baeumen und Strassenraum, die weichen den Baustellen aus
 	_strassenraum()
+	WeltPark.new(self).baue()  # AP180: Parks und Hofgruen, vor dem Nahlaub
 	_requisiten()
 	_hafen()
 	_parkende_autos()
@@ -136,6 +138,8 @@ func _nahgras() -> void:
 		var farbe: Array = f["farbe"]
 		if not (farbe[1] > farbe[0] and farbe[1] > farbe[2]):  # AP157: auf grauem Ortsboden waechst nichts
 			_maske_polygon(bild, mn, f["polygon"])
+	for park: Rect2 in WeltPark.rechtecke(karte):  # AP180: im Park waechst Gras, auf Wegen, Teich und Beeten nicht
+		_maske_park(bild, mn, park, karte["parks"])
 	var maske := ImageTexture.create_from_image(bild)
 	var cfg: Dictionary = karte["nahgras"]
 	var bueschel := 0
@@ -233,6 +237,26 @@ func _maske_kreis(bild: Image, mn: Vector2, mitte: Vector2, radius: float) -> vo
 		var x := sqrt(radius * radius - z * z)
 		_maske_rechteck(bild, mn, mitte + Vector2(0.0, z), Vector2(x, GRAS_PIXEL * 0.5))
 		z += GRAS_PIXEL
+
+
+func _maske_park(bild: Image, mn: Vector2, r: Rect2, c: Dictionary) -> void:
+	var innen := r.grow(-1.5)
+	var a := ((innen.position - mn) / GRAS_PIXEL).ceil()
+	var b := ((innen.end - mn) / GRAS_PIXEL).floor()
+	bild.fill_rect(Rect2i(Vector2i(a), Vector2i(b - a)), Color.WHITE)
+	var m := r.get_center()
+	var weg := float(c["weg_m"])
+	var halb := weg * 0.5 + 0.4
+	_maske_rechteck(bild, mn, m, Vector2(halb, r.size.y * 0.5))
+	_maske_rechteck(bild, mn, m, Vector2(r.size.x * 0.5, halb))
+	var i1 := r.grow(-9.0 - weg * 0.5)
+	for seite in [-1.0, 1.0]:
+		_maske_rechteck(bild, mn, m + Vector2(0, seite * i1.size.y * 0.5), Vector2(i1.size.x * 0.5 + halb, halb))
+		_maske_rechteck(bild, mn, m + Vector2(seite * i1.size.x * 0.5, 0), Vector2(halb, i1.size.y * 0.5))
+	_maske_kreis(bild, mn, m, float(c["teich_radius_m"]) + 2.5 + weg + 0.4)
+	var schraeg := minf(r.size.x, r.size.y) * 0.24 * 0.75
+	for ecke: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+		_maske_kreis(bild, mn, m + ecke * schraeg, 4.2)
 
 
 ## Vieleck in der Maske schwaerzen, Zeile fuer Zeile zwischen den Schnittpunkten mit den Kanten.
@@ -501,9 +525,13 @@ func _band(linie: Array, breite: float, y: float, mat: Material) -> MeshInstance
 		var ea := a - r * breite * 0.5 if i == 0 else a
 		var eb := b + r * breite * 0.5
 		var p := [ea + n, ea - n, eb - n, eb + n]
+		# AP180: UV = (quer, laengs) in Metern fuer Fahrspuren im Boden-Shader
+		var lang := a.distance_to(b)
+		var uv := [Vector2(breite * 0.5, 0), Vector2(-breite * 0.5, 0), Vector2(-breite * 0.5, lang), Vector2(breite * 0.5, lang)]
 		# AP145: im Uhrzeigersinn von oben = Vorderseite; verkehrt herum drehte der Shader die Normale nach unten,
 		# die Fahrbahnen bekamen keine Sonne und waren fast schwarz
 		for k in [0, 1, 2, 0, 2, 3]:
+			st.set_uv(uv[k])
 			st.add_vertex(Vector3(p[k].x, y, p[k].y))
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
@@ -533,6 +561,14 @@ func _boden() -> void:
 		if farbe.g > farbe.r and farbe.g > farbe.b:  # nur gruene Flaechen bekommen Gras, Ortsboden bleibt glatt
 			_boden_textur(flaeche.material_override, "wiese")
 			_boden_moos(flaeche.material_override)
+		elif f["art"] == "region":  # AP180: grauer Ortsboden als Hoefe mit Platten, Asphalt, Kies und Gruenstreifen
+			var hof: ShaderMaterial = flaeche.material_override
+			if _boden_welt(hof, "gehweg", 0.45, 0.8, 0.6, 1):
+				hof.set_shader_parameter("stadtboden", 1.0)
+				var gruen := Texturen.welt("moos", 1)  # nur fuer die Gruenfelder, ohne Moosflecken auf den Platten
+				if not gruen.is_empty():
+					hof.set_shader_parameter("tex_moos", gruen["farbe"])
+					hof.set_shader_parameter("moos_mass", float(gruen["mass_m"]))
 		if f["art"] == "land" or f["id"] in ["oberdorne", "seegrund"]:
 			(flaeche.material_override as ShaderMaterial).set_shader_parameter("blumen", 1.0)  # Wiesenblumen (AP75)
 		add_child(flaeche)
@@ -603,6 +639,8 @@ func _strasse(s: Dictionary) -> void:
 			belag.set_shader_parameter("stein", Vector2(0.15, 0.12))
 	elif not feldweg and not _boden_welt(belag, "asphalt", 0.25, 0.85, 0.55, 0 if s.get("netz", false) else 1):  # AP158: Hauptstrassen neuer
 		_boden_textur(belag, "asphalt")
+	if not feldweg and not s.get("platz", false):
+		belag.set_shader_parameter("spuren", 1.0)  # AP180: Fahrspuren, Flickstellen, Risse
 	var band := _band(s["linie"], float(s["breite"]), STRASSE_Y, belag)
 	if not s.get("platz", false):  # AP154/AP161: Strassen gleichen Belags je Feld (FELD_M) zu einem Netz (ein Zeichenaufruf)
 		var feld := [Vector2i((Vector2(s["linie"][0][0], s["linie"][0][1]) / FELD_M).floor()), bool(s.get("netz", false)), feldweg]
@@ -2574,9 +2612,16 @@ func _strassenraum() -> void:
 	# AP178: der zweite Plattensatz nur leicht farbig, sein Hell-Dunkel sah wie ein Schachbrett aus
 	if _boden_welt(gm_b, "gehweg", 0.3, 0.72, 0.45, 1):
 		gm_b.set_shader_parameter("uv_meter", 1.0)
-	var km_mat := _mat(Color(0.74, 0.73, 0.70), 0.85)
+	var km_mat := _shader_mat(BODEN_SHADER, Color(0.74, 0.73, 0.70))  # AP180: Bordstein mit Fugen je Meter
+	km_mat.set_shader_parameter("trocken", 0.0)
+	km_mat.set_shader_parameter("fugen", 1.0)
+	var rinne_mat := _shader_mat(BODEN_SHADER, Color(0.46, 0.45, 0.43))
+	rinne_mat.set_shader_parameter("trocken", 0.0)
+	rinne_mat.set_shader_parameter("fugen", 0.5)
+	gm_mat.set_shader_parameter("flecken", 1.0)
+	gm_b.set_shader_parameter("flecken", 1.0)
 	for feld in felder:
-		for paar in [[felder[feld][0], gm_mat], [felder[feld][1], km_mat], [felder[feld][2], gm_b]]:
+		for paar in [[felder[feld][0], gm_mat], [felder[feld][1], km_mat], [felder[feld][2], gm_b], [felder[feld][3], rinne_mat]]:
 			var netz: ArrayMesh = (paar[0] as SurfaceTool).commit()
 			if netz.get_surface_count() == 0:
 				continue
@@ -2994,7 +3039,7 @@ func _gehweg_stueck(felder: Dictionary, lauf: Array, aussen: Vector2, halb: floa
 	var b: Vector2 = lauf[1]
 	var feld: Vector2i = lauf[2]
 	if not felder.has(feld):
-		felder[feld] = [SurfaceTool.new(), SurfaceTool.new(), SurfaceTool.new()]  # Gehweg a, Bordkante, Gehweg b
+		felder[feld] = [SurfaceTool.new(), SurfaceTool.new(), SurfaceTool.new(), SurfaceTool.new()]  # Gehweg a, Bordstein, Gehweg b, Rinne
 		for st in felder[feld]:
 			(st as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
 	var i1 := aussen * halb
@@ -3004,8 +3049,16 @@ func _gehweg_stueck(felder: Dictionary, lauf: Array, aussen: Vector2, halb: floa
 	_viereck(felder[feld][platten], Vector3(a.x + i1.x, GEHWEG_Y, a.y + i1.y), Vector3(b.x + i1.x, GEHWEG_Y, b.y + i1.y),
 		Vector3(b.x + i2.x, GEHWEG_Y, b.y + i2.y), Vector3(a.x + i2.x, GEHWEG_Y, a.y + i2.y), Vector3.UP,
 		[Vector2(0, 0), Vector2(lang, 0), Vector2(lang, GEHWEG_BREITE), Vector2(0, GEHWEG_BREITE)])
+	var uv := [Vector2(0, 0), Vector2(lang, 0), Vector2(lang, 0.2), Vector2(0, 0.2)]
 	_viereck(felder[feld][1], Vector3(a.x + i1.x, STRASSE_Y, a.y + i1.y), Vector3(b.x + i1.x, STRASSE_Y, b.y + i1.y),
-		Vector3(b.x + i1.x, GEHWEG_Y, b.y + i1.y), Vector3(a.x + i1.x, GEHWEG_Y, a.y + i1.y), Vector3(-aussen.x, 0, -aussen.y))
+		Vector3(b.x + i1.x, GEHWEG_Y, b.y + i1.y), Vector3(a.x + i1.x, GEHWEG_Y, a.y + i1.y), Vector3(-aussen.x, 0, -aussen.y), uv)
+	# AP180: heller Bordstein oben und eine gefugte Rinne auf der Fahrbahn
+	var bord := aussen * (halb + 0.2)
+	_viereck(felder[feld][1], Vector3(a.x + i1.x, GEHWEG_Y + 0.006, a.y + i1.y), Vector3(b.x + i1.x, GEHWEG_Y + 0.006, b.y + i1.y),
+		Vector3(b.x + bord.x, GEHWEG_Y + 0.006, b.y + bord.y), Vector3(a.x + bord.x, GEHWEG_Y + 0.006, a.y + bord.y), Vector3.UP, uv)
+	var rinne := aussen * (halb - 0.32)
+	_viereck(felder[feld][3], Vector3(a.x + rinne.x, STRASSE_Y + 0.008, a.y + rinne.y), Vector3(b.x + rinne.x, STRASSE_Y + 0.008, b.y + rinne.y),
+		Vector3(b.x + i1.x, STRASSE_Y + 0.008, b.y + i1.y), Vector3(a.x + i1.x, STRASSE_Y + 0.008, a.y + i1.y), Vector3.UP, uv)
 
 
 func _viereck(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, normale: Vector3, uv: Array = []) -> void:

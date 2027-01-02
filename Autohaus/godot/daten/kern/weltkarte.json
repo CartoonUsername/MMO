@@ -2662,6 +2662,7 @@
     "_quelle": "AP152: uebliche Putztoene deutscher Wohnhaeuser aus eigenem Wissen (Weiss, Creme, Ocker, Lachs, Salbei, Taubenblau, Sandgrau); Vorschlag (Claude)",
     "farben": [[1.0, 1.0, 1.0], [1.0, 0.97, 0.88], [1.0, 0.92, 0.77], [1.0, 0.90, 0.83], [0.91, 0.96, 0.88], [0.89, 0.94, 1.0], [0.95, 0.93, 0.89], [0.99, 0.86, 0.75]]
   },
+  "parks": {"_quelle": "Vorschlag (Claude, AP180, V98: Boden, Strasse, Buergersteig, Rasen, Pflanzen, Park ausbauen): zwei Stadtparks in freien Bloecken von Lindhafen und der Mitte, dazu Gruen in den Hoefen; Lagen und Mengen frei gesetzt, nur Darstellung und Kollision, keine Spielregel.", "liste": [{"id": "park_lindhafen", "mitte": [-3690, 110], "groesse": [120, 120]}, {"id": "park_mitte", "mitte": [940, 75], "groesse": [104, 132]}], "weg_m": 3.2, "teich_radius_m": 9, "hecke_hoehe_m": 1.0, "blumen_je_m2": 5, "baum_nah_m": 40, "baeume": 30, "buesche": 70, "saum": {"abstand_m": 9, "anteil": 0.7, "heckenanteil": 0.55}, "hofgruen": [{"region": "lindhafen", "baeume": 120, "gruppen": 320}, {"region": "grauthal_mitte", "baeume": 140, "gruppen": 380}]},
   "hochhaeuser": {
     "_quelle": "Vorschlag (Claude, AP177, V95 'mehr haeuser mehr hoch haeuser'): Innenstadt mit Tuermen wie in Open-World-Spielen aus eigenem Wissen; Masse frei gesetzt, nur Darstellung und Kollision, keine Spielregel.",
     "grundflaeche": [18, 30],

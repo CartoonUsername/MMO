@@ -1049,6 +1049,22 @@ func test_baustellen_lagen() -> void:
 	b.free()
 
 
+## AP180: Im Park stehen keine Haeuser, auf der anderen Strassenseite bleibt Platz fuer sie.
+func test_parks_bleiben_frei() -> void:
+	var rechtecke := WeltPark.rechtecke(karte)
+	pruefe_gleich(rechtecke.size(), 2, "zwei Parks")
+	for r: Rect2 in rechtecke:
+		var b := WeltBauer.new()
+		b.karte = karte
+		WeltPark.vorab(b)
+		var m := r.get_center()
+		pruefe_wahr(not b._frei(m, 6.0), "Parkmitte ist belegt")
+		pruefe_wahr(not b._frei(r.position + Vector2(8, 8), 6.0), "Parkecke ist belegt")
+		pruefe_wahr(b._frei(m + Vector2(r.size.x * 0.5 + 24.0, 0.0), 8.0), "gegenueber ist frei")
+		pruefe_wahr(not b._neben_strasse(m, minf(r.size.x, r.size.y) * 0.5), "keine Strasse durch den Park")
+		b.free()
+
+
 ## AP110/AP111: Marktleute und Festgaeste stehen auf dem Kippenfeld, Kunden vor und Haendler hinter den Staenden.
 func test_platzleben_menschen() -> void:
 	var b := WeltBauer.new()

@@ -31,6 +31,7 @@ Handel aus dem Regelkern (`kern/spiel.gd`) und Geschichte aus dem Drehbuch (`dat
 * Stadt (AP177): Hochhäuser (`weltkarte.hochhaeuser`, Glas mit `shader/hochhaus.gdshader`) und Hinterhäuser (`weltkarte.hinterhaeuser`); Lindhafen und der Osten von Grauthal-Mitte haben ein Straßenraster (`verbindung_lindhafen_*`, `verbindung_mitte_*`); Hallen tragen flache Blechdächer, Flachdächer Technik, Solarfelder und Lichtkuppeln. Straßen mit `neubau` bekommen moderne Flachdachblöcke ohne Meshy-Netz; Linden haben ab 50 m eine grobe Fernform (`linde_fern`).
 - Stadtoptik (AP178): `shader/fassade.gdshader` (Fototexturen aus `texturen/welt_a` und `welt_b`, Fenstertiefe per Blickstrahl, `stadt` = Ladenzeile), `shader/hochhaus.gdshader` (vier Fassadenarten, `texturen/turm_a` und `turm_b`), Turmformen in `welt_bauer._hochhaeuser`, Markisen in `_hausdetails`; ohne Texturen bleibt das Rechenmuster.
 - Licht (AP179): Sonnenstärke, tiefster Sonnenstand, Schattenweite, Dunst und Sättigung stehen in `daten/licht.json` (`sonne`, `umgebung`, `nebel`, `bild`), gelesen von `skripte/licht.gd`.
+- Boden und Parks (AP180): Parks, Hofgrün und Pflanzsaum stehen in `daten/weltkarte.json` unter `parks`, gebaut von `skripte/welt_park.gd`; Fahrspuren, Fugen, Hofflächen und Mähstreifen sind Schalter in `shader/boden.gdshader`.
 * Jeder Abend (Tag beenden) speichert automatisch (`user://spielstaende/platz_1`, Generationen mit Pruefsumme); beim naechsten Start geht es dort weiter. „Neues Spiel“ oder `-- --neu` beginnt neu.
 * Spielbar ist die Geschichte bis zum Epilog.
 
